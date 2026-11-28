@@ -45,3 +45,16 @@
       from: _TODO_
       to: "- 引き継ぎ元: specdojo-orchestrator（Claude Code、2026-11-28 夜のセッション）。 - 引き継ぎ先: 次に prj-0002 を扱う対話型オーケストレーター。"
   previous_event_id: reg_139ba5987e794f17a566022fdb5048f6
+- v: 1
+  id: reg_1f49b9196005485c9d9b1d48d7d90b8d
+  ts: "2026-11-28T14:46:26Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 有効な承認の範囲 を書く
+  changes:
+    - field: section
+      from: ""
+      to: 有効な承認の範囲
+  previous_event_id: reg_40278aaf9f1e41569e31fd77fe344d58
