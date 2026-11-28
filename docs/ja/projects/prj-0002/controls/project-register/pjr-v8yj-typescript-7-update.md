@@ -12,11 +12,11 @@ specdojo:
   registered_at: "2026-10-15T21:59:55Z"
 ---
 
-# PJR-V8YJ LP と assets の TypeScript を 7 に上げる
+# PJR-V8YJ LP の TypeScript を 7 に上げる
 
 ## 1. 概要
 
-specdojo 本体の PJR-Q3F0（TypeScript 7 などへの更新）に合わせ、specdojo-lp と specdojo-assets の TypeScript を 7 に上げる。typescript-eslint と @astrojs/check が TypeScript 7 に対応するまで待つ
+本体の PJR-Q3F0 に合わせ、specdojo-lp の TypeScript を 7 に上げる。typescript-eslint と @astrojs/check が TypeScript 7 に対応するまで待つ
 
 ## 2. 完了条件
 

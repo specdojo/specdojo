@@ -32,3 +32,22 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_70faea259256482e9375d9bf82334b80
+  ts: "2026-11-28T23:53:20Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: specdojo-assets の部分を prj-0002 の範囲の外として分けるため（indie の指示、2026-11-29）
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: title
+      from: LP と assets の TypeScript を 7 に上げる
+      to: LP の TypeScript を 7 に上げる
+    - field: description
+      from: specdojo 本体の PJR-Q3F0（TypeScript 7 などへの更新）に合わせ、specdojo-lp と specdojo-assets の TypeScript を 7 に上げる。typescript-eslint と @astrojs/check が TypeScript 7 に対応するまで待つ
+      to: 本体の PJR-Q3F0 に合わせ、specdojo-lp の TypeScript を 7 に上げる。typescript-eslint と @astrojs/check が TypeScript 7 に対応するまで待つ
+  previous_event_id: reg_ae9127a0c99e4541a084efcbb58a6815
