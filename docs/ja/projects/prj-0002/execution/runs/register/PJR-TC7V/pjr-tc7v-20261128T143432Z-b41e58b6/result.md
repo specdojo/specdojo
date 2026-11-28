@@ -45,3 +45,20 @@ worktree を保持して統合を停止した。対象外の変更を確認し�
 ## 4. 進め方
 
 reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0002:PJR-TC7V` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch | exec branch              | state     | PR             | commit snapshot             | recorded at              |
+| ------------------- | ----------------- | ------------------ | ------------------------ | --------- | -------------- | --------------------------- | ------------------------ |
+| `prj-0002:PJR-TC7V` | `specdojo-lp`     | `develop`          | `exec/prj-0002-PJR-TC7V` | unchanged | not applicable | not applicable (no changes) | 2026-11-28T14:39:52.003Z |
+| `prj-0002:PJR-TC7V` | `specdojo-assets` | `develop`          | `exec/prj-0002-PJR-TC7V` | unchanged | not applicable | not applicable (no changes) | 2026-11-28T14:39:52.003Z |
+
+<!-- markdownlint-enable MD013 -->
