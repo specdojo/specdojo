@@ -230,6 +230,15 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
   - waza-guide の Spec道の表記と食い違わないことを確かめ、結果を個票の対応結果に書く。
   - overview-guide の SpecDojo Unit と基本的な流れの章は、この回では変えない（別の todo で見直す）。
   - `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。CHANGELOG に書く事項の文案は、2 回目の変更を含めて書き直す。
+- 3 回目の実行（2026-11-29）: CSpE の定義の正本を、prj-0002 の PJR-PW1Y で決めた「分野: Continuous Specification Engineering」の章にそろえる（indie、2026-11-29）。この章は prj-0001 の develop になく、prj-0002 の develop の commit `58d39fc6e3` にある（`git show 58d39fc6e3:docs/ja/specdojo/philosophy/specdojo-philosophy.md` で読める）。
+  - その章の定義の文（日本語・英語）、近い概念との関係の表、略称の扱いを、意味を変えずに `specdojo-philosophy` へ取り込み、CSpE の定義の正本とする。理解の負債の章との並びは executor が決め、理由を個票の対応結果に書く。
+  - 理解の負債の章から CSpE の定義の言い換えを外し、分野の章を参照する。3 段（記して・形にして・磨き続ける）と CSpE の関係は、分野の定義と矛盾しない形で残す。
+  - Spec道が CSpE の愛称であることは、分野の章の 1 か所だけに書く。2 回目で足した文と重ねない。
+  - 取り込む章の中の Markdown リンクは、この文書の今の参照の書き方に合わせる。
+  - `needs-to-implementation-philosophy`・`specdojo-overview-guide`・`prj-overview` の CSpE の記述が分野の定義と食い違わないことを確かめ、食い違えば直す。
+  - `specdojo-overview-guide` の「SpecDojoとは」は、PJR-N31G の入力にある直し方を満たす。PJR-N31G はこの項目に含める。
+  - README は変えない（PJR-3FPD で扱う）。
+  - `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。CHANGELOG に書く事項の文案は、3 回目の変更を含めて書き直す。
 
 ## 4. 作業内容
 
