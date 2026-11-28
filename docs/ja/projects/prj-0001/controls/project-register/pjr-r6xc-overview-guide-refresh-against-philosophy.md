@@ -29,7 +29,15 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `specdojo-overview-guide` の「SpecDojo Unit と二種類の文書」と「プロジェクトの基本的な流れ」の章で、今の仕組みと違う記述を洗い出し、直す。今の仕組みは、登録簿運用ガイド・実践の型活用ガイド・exec 運用ガイド・オーケストレーター運用ガイド・コマンドリファレンスなど今の版の文書で確かめる。洗い出した記述ごとに、どこが古いか・根拠の文書の名前・どう直したかを個票の対応結果に表で書く。
+- 図（mermaid など）がある章は、図も本文と同じく今の仕組みに合わせる。
+- `specdojo-overview-guide` の全章を、`specdojo-philosophy` と `needs-to-implementation-philosophy` と突き合わせ、用語・概念の関係・段の名前の食い違いを直す。食い違いがなかった章も、確かめたことを個票の対応結果に書く。
+- philosophy の 2 文書は正本として変えない。philosophy 側を直すべきと判断したものは、直す案を個票の対応結果に書くだけにする。
+- 理解の負債・CSpE・Spec道の記述（PJR-6V26 で書いたもの）は、意味を変えない。
+- 英語版（`docs/en/`）・README は変えない。
+- `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
