@@ -1,0 +1,47 @@
+---
+specdojo:
+  id: prj-0001:pjr-3fpd-readme-cspe-positioning
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  difficulty: medium
+  owner: BA
+  registered_at: "2026-11-28T22:13:13Z"
+---
+
+# PJR-3FPD README と package.json の紹介文を Continuous Specification Engineering の位置付けに合わせる
+
+## 1. 概要
+
+README 冒頭と package.json の description を、specdojo-philosophy の分野の定義（Continuous Specification Engineering）に合わせて直す。prj-0002 の PJR-P8G7 から移した
+
+## 2. 入力
+
+- prj-0002 の PJR-P8G7 から移した。specdojo 本体の修正は prj-0001 の責務にすると indie が決めた（2026-11-29）。prj-0001 の同期ブランチの設定は prj-0002 を知らないため --from で指せず、ここに書く。
+- 正本は specdojo-philosophy の「分野: Continuous Specification Engineering」の章（定義の文・近い概念との関係・略称の扱い）。2026-11-29 の時点で、この章は prj-0002 の develop（commit 58d39fc6e3、prj-0002 の PJR-PW1Y）にだけあり、prj-0001 の develop にはない。章が prj-0001 に入るまで着手しない。
+- README 冒頭の「SpecDojo は、Spec道（仕様道）の道場です。」を「SpecDojo は、Continuous Specification Engineering（愛称 Spec道）を実践する道場です。」の趣旨に直し、続く文の「仕様駆動開発のツールに対しては、その上流で…」は残す。定義の文と関係の表は再掲せず、正本の章を参照する一文を置く。参照の表示名は正本の H1 の「SpecDojo の考え方」に合わせる。
+- 略称は CSpE（正本の「略称の扱い」）。使う場合は初出を「Continuous Specification Engineering（CSpE）」とする。CSE などの別の略称を書かない。
+- package.json は保護された設定のため、executor は変えない。prj-0002 の P8G7 で作った description の案: A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.
+
+## 3. 完了条件
+
+- _TODO_: 完了と判断できる具体的な条件を記載する。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
