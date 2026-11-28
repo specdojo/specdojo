@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_554a25f2990340ca85272a93807d91c8
+  ts: "2026-11-28T14:44:25Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 2026-11-28 夜の自律の作業の後に判断が要る事項
+    - field: description
+      from: ""
+      to: 夜に進めた PJR-9GB9・PJR-P8G7・PJR-TC7V の扱いと、着手を見送った PJR-B3W9・PJR-KGH2・PJR-7SE0 の進め方について、利用者の判断を待つ
+    - field: input
+      from: ""
+      to: '["PJR-PW1Y・PJR-MR7S は review のまま。確認は済んでおり、close するかを決める。","PJR-9GB9 は LP の develop に統合済みで review。LP の型検査・ビルド・ESLint・Prettier は specdojo-orchestrator が確かめた。見た目と文面を確認して close するかを決める。残課題は PJR-6V26 の後の定義の照合と、Roadmap の表の提供状況を 0.10.0 に合わせるか。","PJR-P8G7 は README を直して review。package.json の description の案は個票の対応結果にある。反映してよいかを決める。","PJR-TC7V は waiting。2 つの plan（pjr-9tsg の plan の 38 行目と、TC7V の 1 回目の run の plan の 36 行目）のラベル付きリンクを、specdojo-orchestrator が直接直して commit してよいかを決める。直すまで develop の validate:history-links と npm run check は失敗する。","PJR-B3W9 は waiting のまま。待っていた PJR-P14M は done。T01P と 50RQ で test は path に合うときだけ流れるため、残りは lint の数本と validate-schema を `parent_validations_exclude` で外すかと、prj-0002 での CLI の起動方法（npx ではなく node dist/specdojo.js）を決めるか。","PJR-KGH2 は、prj-0001 の PJR-6V26（open）も概要ガイドを見直すため、着手を見送った。6V26 との順番を決める。","PJR-7SE0 は担当と期限が未定のため、着手を見送った。"]'
+    - field: type
+      from: ""
+      to: question
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: PO
+    - field: registered
+      from: ""
+      to: "2026-11-28"
+    - field: due
+      from: ""
+      to: _TODO_
