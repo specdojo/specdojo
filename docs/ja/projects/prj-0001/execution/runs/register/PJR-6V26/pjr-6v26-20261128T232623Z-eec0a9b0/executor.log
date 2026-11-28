@@ -1,0 +1,19 @@
+2 回目の変更を入れました。philosophy に愛称の 1 文を足し、overview-guide に CSpE と Spec道 の関係を書き、個票も更新しています。Prettier では書き換えがなく、`npm run validate:history-links` は全ファイル `valid` でした。ただしパイプで出力を絞ったため、終了コードそのものは見ていません。
+
+**変更したファイル**
+- `docs/ja/specdojo/philosophy/specdojo-philosophy.md`: 小節 `SpecDojo の答え: 記して、形にして、磨き続ける` にある CSpE の定義の段落に、「『Spec道（仕様道）』は CSpE の愛称です。」の 1 文を足しました。ここを愛称の正本とします。ほかの記述は変えていません。
+- `docs/ja/specdojo/guides/specdojo-overview-guide.md`:
+  - 冒頭の「Spec道（仕様道）の道場」の段落に、Spec道 が Continuous Specification Engineering（CSpE）の愛称であることを書きました。CSpE の定義は philosophy を wikilink で参照し、言い換えは置いていません。
+  - 小節 `解く課題と答え` の表の後に、「3 段を回し続ける実践が CSpE（愛称は Spec道）」という 1 文を足しました。
+  - SpecDojo Unit と基本的な流れの章は変えていません。
+- 個票 `pjr-6v26-comprehension-debt-core-message.md`: 作業内容に No 5・6 の行を足し、状態は `done` にしました。対応結果には「2 回目の実施内容」の小節を新しく作り、CHANGELOG の文案は 2 回目の変更を含めて書き直しました。
+
+**waza-guide との突き合わせ**
+表記は「Spec道（仕様道）」で一致しています。食い違いがないため、waza-guide は変えていません。
+
+**迷って決めた点**
+overview-guide に「SpecDojo はその稽古の場です」と書きました。道場の比喩とつなげるためで、愛称の正本には philosophy の文を使います。理由は個票にも書いてあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の完了条件に沿って、specdojo-philosophy に Spec道 は CSpE の愛称だと書く 1 文を足し、specdojo-overview-guide の冒頭の段落と小節「解く課題と答え」に CSpE と Spec道 の関係を書いた（定義は philosophy を wikilink で参照）。waza-guide とは表記が一致することを確かめた。個票の作業内容・対応結果・CHANGELOG の文案も更新した。","handoff":["overview-guide の小節「解く課題と答え」では、定義を言い換えずに『3 段を回し続ける実践が CSpE（愛称は Spec道）で、SpecDojo はその稽古の場です。』と書いた。『稽古の場』は道場の比喩とつなげるために選んだ。愛称の正本は specdojo-philosophy の 1 文とする。","waza-guide の Spec道 の表記『Spec道（仕様道）』は philosophy・overview-guide と一致するため、waza-guide は変えていない。","CHANGELOG.md は変えていない。区分（Changed）と行の文案は個票の対応結果の小節『CHANGELOG に書く事項』に書いた。","残課題（1 回目からの持ち越し）: シビックテック入門ガイドの定義の文を直すかは indie が決める。英語版は翻訳の古さの検査で追う。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-6v26-comprehension-debt-core-message.md docs/ja/specdojo/guides/specdojo-overview-guide.md docs/ja/specdojo/philosophy/specdojo-philosophy.md","status":"passed","summary":"3 files unchanged"},{"command":"npm run validate:history-links","status":"passed","summary":"全ファイル valid で、違反の行は出なかった"}]}
+</specdojo_executor_evidence>
