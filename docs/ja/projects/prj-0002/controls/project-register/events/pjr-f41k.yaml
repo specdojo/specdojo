@@ -89,3 +89,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_dcb1ec28466b42cfa3f6ccf90feb31cb
+- v: 1
+  id: reg_1804286b5e4e4333b9e86ce392b012af
+  ts: "2026-11-28T22:46:59Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run --register（opus-executor）の結果を specdojo-orchestrator が完了条件・差分・検査で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: prj-scope を型に沿って下書きした。In は specdojo-lp の制作・公開・保守と prj-0002 の記録、Out は specdojo 本体（prj-0001）と specdojo-assets（別の project）。期間は _UNDECIDED_ で残し、based_on は外した
+  previous_event_id: reg_ae92b670a43f4ad5885cc17b1104419e

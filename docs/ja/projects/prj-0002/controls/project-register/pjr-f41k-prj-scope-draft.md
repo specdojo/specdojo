@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: PM
   registered_at: "2026-11-28T22:37:31Z"
+  completed_at: "2026-11-28T22:46:59Z"
+  conclusion: prj-scope を型に沿って下書きした。In は specdojo-lp の制作・公開・保守と prj-0002 の記録、Out は specdojo 本体（prj-0001）と specdojo-assets（別の project）。期間は _UNDECIDED_ で残し、based_on は外した
   approach: draft
   targets:
     - prj-0002:prj-scope
