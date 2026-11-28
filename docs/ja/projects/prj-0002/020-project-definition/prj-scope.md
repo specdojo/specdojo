@@ -2,7 +2,7 @@
 specdojo:
   id: prj-0002:prj-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:prj-scope-rulebook
   supersedes: []
 ---
@@ -34,8 +34,8 @@ prj-0002 は、specdojo-lp（`../specdojo-lp`）を作り、公開し、保つ�
 ## 3. 対象期間
 
 - LP は Cloudflare に配置済みで、独自ドメインで公開している（PJR-YM7M、2026-10-14）。本スコープは公開後の保守を含む。
-- _UNDECIDED_: prj-0002 の終わりを決める日付またはイベントは決まっていない。PO が prj-0002 の成功基準を決めるときに決める。
-- _UNDECIDED_: 初期の対象期間と継続改善の区切りは決まっていない。区切りを置くかどうかを、上記と同じときに PO が決める。
+- prj-0002 に終わりは設けない。LP は specdojo 本体の版と説明の変化に合わせて、継続的に変えるため（PO の決定、2026-11-29）。
+- 初期の対象期間は、specdojo の v1.0.0 のリリースまでとする。その後の LP の変更は、継続改善として扱う（PO の決定、2026-11-29）。
 
 ## 4. スコープ外
 
