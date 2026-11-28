@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-n31g-overview-guide-cspe-positioning
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: rejected
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-28T22:14:08Z"
+  completed_at: "2026-11-28T23:33:23Z"
+  conclusion: PJR-6V26 の 3 回目の実行に含めた（同じ概要ガイドの同じ箇所を扱うため）
 ---
 
 # PJR-N31G 概要ガイドの「SpecDojoとは」を Continuous Specification Engineering の位置付けに合わせる
