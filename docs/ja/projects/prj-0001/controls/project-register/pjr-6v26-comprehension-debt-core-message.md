@@ -224,6 +224,12 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
 - `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-11-29）: indie の確認で、philosophy の 2 文書と `prj-overview` はよい。`specdojo-overview-guide` に CSpE の記載がなく、Spec道との関係が書かれていない。「Spec道（仕様道）」は CSpE の愛称である（indie、2026-11-29）。
+  - `specdojo-philosophy` の CSpE の定義の箇所に、「Spec道（仕様道）」が CSpE の愛称であることを 1 文で書き、これを正本とする。それ以外の philosophy の記述は変えない。
+  - `specdojo-overview-guide` の冒頭の「Spec道（仕様道）の道場」の段落と、解く課題と答えの小節に、CSpE とその愛称の Spec道との関係を短く書く。CSpE の定義は `specdojo-philosophy` を wikilink で参照し、定義を言い換えて置かない。
+  - waza-guide の Spec道の表記と食い違わないことを確かめ、結果を個票の対応結果に書く。
+  - overview-guide の SpecDojo Unit と基本的な流れの章は、この回では変えない（別の todo で見直す）。
+  - `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。CHANGELOG に書く事項の文案は、2 回目の変更を含めて書き直す。
 
 ## 4. 作業内容
 
