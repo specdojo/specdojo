@@ -26,7 +26,10 @@ prj-0002 の PJR-9TSG の plan に外部 URL のラベル付きリンクが 1 �
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-9TSG の plan（`pjr-9tsg-20261102T110745Z-28a990e7-plan.md`）の「個票の入力（前提）」にある外部 URL のラベル付きリンクを、表示名と autolink（`<https://...>`）の形に直す。文の意味は変えない。
+- ほかの行とほかのファイルは変えない。
+- `npm run validate:history-links` が exit 0 で通る。
+- `npm run lint:md:changed` が通る。
 
 ## 4. 作業内容
 
