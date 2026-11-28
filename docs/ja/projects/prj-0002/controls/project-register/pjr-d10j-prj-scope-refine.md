@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-d10j-prj-scope-refine
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: PM
   registered_at: "2026-11-28T22:39:22Z"
+  completed_at: "2026-11-28T22:52:45Z"
+  conclusion: prj-scope を型（rulebook・recipe・sample）に照らし、直す点がないことを確かめた。_UNDECIDED_ は対象期間の 2 点が残る
   derived_from:
     - PJR-F41K
   depends_on:

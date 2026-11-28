@@ -95,3 +95,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_5268fd60b07048dd97794bf8cbc96e48
+- v: 1
+  id: reg_ba55871f255341a8a0e5f7c07e6ef4e9
+  ts: "2026-11-28T22:52:45Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run --register（sonnet-executor）の結果を specdojo-orchestrator が rulebook の必須の章・禁止事項・検査で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: prj-scope を型（rulebook・recipe・sample）に照らし、直す点がないことを確かめた。_UNDECIDED_ は対象期間の 2 点が残る
+  previous_event_id: reg_e3337b8e27a14e3a947ab34d9162bed2
