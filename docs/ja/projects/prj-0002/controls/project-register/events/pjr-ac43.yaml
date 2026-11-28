@@ -53,3 +53,16 @@
     - field: depends_on
       from: ""
       to: '["PJR-D10J"]'
+- v: 1
+  id: reg_9333101f48814754b7b454dccf5d9338
+  ts: "2026-11-28T23:38:55Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 確定の結果を記録する
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_05bf5f0726b5465583ab05491567e8db

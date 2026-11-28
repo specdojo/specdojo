@@ -47,7 +47,10 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 2026-11-29 に indie が prj-scope の In・Out と境界の判断の仕方を了承した。
+- 対象期間の `_UNDECIDED_` 2 点を indie が決めた。prj-0002 に終わりは設けない（LP は継続的に変えるため）。初期の対象期間は specdojo の v1.0.0 のリリースまでとし、その後は継続改善として扱う。
+- `based_on` は、プロジェクト概要（`prj-0002:prj-overview`）を作るまで外したままにする（indie の判断、A 案）。
+- specdojo-orchestrator が対象期間を反映し、`status` を `ready` に上げた（commit 7d2e77e605、develop への merge 904f2d3116）。`_TODO_`・`_UNDECIDED_`・`_CONTEXT_:` が残っていないこと、Prettier・markdownlint・frontmatter の検査が通ることを確かめた。
 
 ## 6. 関連ドキュメント
 
