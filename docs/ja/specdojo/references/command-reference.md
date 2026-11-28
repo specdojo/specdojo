@@ -1280,11 +1280,20 @@ specdojo exec worktree prune --project prj-0001
 
 `index` は frontmatter の `id` とファイルパスのインデックスを扱います。
 
-| コマンド             | 用途                                              | 例                                                     |
-| -------------------- | ------------------------------------------------- | ------------------------------------------------------ |
-| `build --only index` | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                          |
-| `index lookup`       | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook` |
-| `index replace`      | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`     |
+| コマンド                   | 用途                                              | 例                                                     |
+| -------------------------- | ------------------------------------------------- | ------------------------------------------------------ |
+| `build --only index`       | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                          |
+| `index lookup`             | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook` |
+| `index replace`            | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`     |
+| `index stale-translations` | 正本より古くなった翻訳を一覧にする                | `specdojo index stale-translations`                    |
+
+`index stale-translations` は、翻訳の variant（`.specdojo/index-config.yaml` の `locales` のうち正本の `ja` を除く言語の `docs/<locale>/` 配下の Markdown）ごとに、frontmatter の `specdojo.translated_from.commit` より後に正本（`docs/<translated_from.locale>/` の同じパス。`locale` がなければ `ja`）を変えた commit があるかを調べ、古くなった翻訳を一覧にします。各行に翻訳のパス、正本のパス、`translated_from.commit`、その後に正本を変えた commit の数と最新の commit を出します。差分は `git log <translated_from.commit>.. -- <正本のパス>` で確かめます。次の翻訳は古い翻訳と区別して一覧に出します。
+
+- `missing-translated-from`: `translated_from.commit` がない
+- `commit-not-found`: commit が git に見つからない
+- `source-missing`: 正本のファイルがない
+
+既定では一覧を出すだけで終了コード 0 の警告です。`--strict` を付けると、新しい翻訳以外が 1 件でもあれば終了コード 1 にします。翻訳の自動書き換えや直しの起票は行いません。
 
 `exec run` は agent に plan を渡す直前に `index replace --format path --missing keep` 相当の処理を行います。
 
