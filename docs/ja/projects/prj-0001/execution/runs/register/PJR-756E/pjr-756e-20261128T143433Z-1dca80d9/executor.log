@@ -1,0 +1,28 @@
+3 つの rulebook と 3 つの sample の図を、PJR-DM1N の決定どおりに描き直しました。図はすべて `d2` v0.9.0（ELK）で描けることを確かめました。`lint:d2`・`lint:md` などの親の検証は、決まりどおりここでは実行していません。結果は親 runner の実行を待ちます。
+
+**変えたもの**
+- **`cdfd-d2-rulebook`**: 「図の種類ごとの描き方」の節を足しました。
+  - 全体概要は、業務のまとまりのコンテナで囲みます。
+  - プロセスグループ別は、担当のレーンと「記録・保管」の枠を作り、受け渡しに「1.」「2.」の番号を付けます。
+  - ユースケース別は `shape: sequence_diagram` で描きます。
+  - あわせて、関係する節（概念表・本文構成・エッジ・凡例・スタイル）を直し、禁止事項は理由付きの表にしました。
+- **主の rulebook 3 つ**: 全体概要は、グループをコンテナで表す禁止を残したまま、業務のまとまりの囲みだけを認めました。プロセスグループ別にはレーンと番号への参照を、ユースケース別には `sequence_diagram` の描き方を足しました。
+- **sample 3 つ**: ノード・ラベル・ID・表は変えず、図の描き方だけを変えました。
+  - `cdfd-overview-sample`: 仕入・販売・在庫を「商品の流れ」、顧客・締めを「つけと締め」で囲み、凡例に囲みと番号の読み方を足しました。
+  - `cdfd-sample`: P-01・P-02 の図を担当のレーンに分け、受け渡しすべてに番号を付けました。
+  - `cdfd-uc-sample`: 通常の図と例外時の戻りの図を `sequence_diagram` にしました。
+- 個票の作業内容と対応結果（決めた点、残課題、「CHANGELOG に書く事項」）を書きました。`cdfd-mermaid-rulebook`・製品の CDFD・`CHANGELOG.md` は変えていません。
+
+**決めた点**
+- **レーンは横の帯にしていません。** `grid-rows` の帯を試すと、レーンをまたぐ線が直線になり、ほかのノードを横切りました。代わりに、担当ごとの囲みを見えない線で上から順に並べています。帯の形が要るかは、indie が文書サイトで見て決めてください。
+- **P-02 の図は縦に長くなりました（2081×4993、元は 2147×3268）。** 幅は元とほぼ同じなので、文字の大きさは変わりません。
+- **ユースケース別の開始・終了の出来事は、一番左と一番右の縦の線にしました。** D2 のノートは六角形にならないためです。この図では上下の並びが順序を表すので、番号は付けていません。
+- **まとまりの名前「商品の流れ」「つけと締め」は、図のために新しく付けました。** 一つのグループだけを囲むまとまりは作らない決まりにしています。
+
+**残っていること**
+- template と recipe は範囲外として変えていません。`cdfd-uc-template` は `direction: down` のままで、新しい rulebook と食い違います。`cdfd-template` にもレーンと番号の骨組みがありません。別の todo でそろえる必要があります。
+- 作業内容 4（親の検証）と 5（indie が文書サイトで確かめる）は `open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-d2-rulebook に図の種類ごとの描き方（全体概要: 業務のまとまりの囲み、プロセスグループ別: 担当のレーン・記録・保管・手順番号、ユースケース別: sequence_diagram）を足し、禁止事項を理由付きの表にした。主の CDFD rulebook 3 つの記述を合わせ、3 つの sample の図を業務の中身を変えずに描き直した。個票の作業内容と対応結果（決定理由・残課題・CHANGELOG の文案）を更新した。全 D2 ブロックが d2 v0.9.0（ELK）で描けることを確かめた。","handoff":["レーンは grid-rows / grid-columns の帯にせず、direction: down の ELK 配置で担当の囲みを見えない線の順に上から並べた。d2 v0.9.0 で格子を試すと、セルをまたぐ線が直線で引かれ、ほかのノードやレーンを横切ったため。帯の形が要るかは indie が文書サイトで確かめて決める（個票の作業内容 5）。","データストアと物理保管はレーンに入れず、一番下の「記録・保管」（store_area、破線の枠）にまとめた。外部主体と他グループの委譲先はその主体のレーンに置いた。イベントは出来事を起こした担当のレーンに置き、起こした担当を決められない出来事は起動するプロセスのレーンに置いた。","手順の番号は線一本に一つ振り、データストアの参照・更新と起動条件も数えた。分岐後は経路ごとにまとめて続きの番号を振り、経路ごとの範囲を図直後の注記に書いた（P-02: 受入品の経路 14〜19、返品の経路 20〜26）。","ユースケース別の開始・終了の出来事は、一番左・一番右の六角形の縦の線にした。D2 の sequence diagram のノートは六角形にならないため。上からの並びが順序を表すので番号は付けず、groups・spans は使わない。","全体概要のまとまりの名前（「商品の流れ」: 仕入・販売・在庫、「つけと締め」: 顧客・締め）は図のために新たに付けた。一つのグループだけを囲むまとまりは作らない決まりにした。","P-02 の図は縦に長くなった（2081×4993、元は 2147×3268）。幅は元とほぼ同じ。","範囲外の残課題: template（cdfd-overview-template・cdfd-template・cdfd-uc-template）と recipe は変えていない。cdfd-uc-template の D2 の骨組みは direction: down のままで rulebook の sequence_diagram と食い違い、cdfd-template にもレーンと番号の骨組みがない。別の todo でそろえる。","CHANGELOG に書く事項（個票の対応結果にも記載）: 区分は「型と文書」。行の文案: CDFD の D2 記法ルールに図の種類ごとの描き方を足しました。全体概要は業務のまとまりで囲み、プロセスグループ別は担当のレーンと受け渡しの手順番号で、ユースケース別は `sequence_diagram` で描きます。全体概要・プロセスグループ別・ユースケース別の rulebook と 3 つの sample をこの描き方に合わせました（PJR-DM1N、PJR-756E）。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"更新した個票を含め、履歴ファイルに違反なし"},{"command":"npx prettier --check (changed Markdown files)","status":"passed","summary":"cdfd-d2-rulebook.md と個票を prettier --write で整形し、変更した 8 ファイルの整形を確認した"},{"command":"node tmp/d2/render.mjs (d2 v0.9.0 ELK render of all changed D2 blocks)","status":"passed","summary":"rulebook の 7 ブロックと sample の 5 ブロックが、検証と描画ともエラーなく通った"},{"command":"npm run lint:d2","status":"not_run","summary":"親 runner が実行する（parent validation）"},{"command":"npm run lint:md","status":"not_run","summary":"親 runner が実行する（parent validation）"}]}
+</specdojo_executor_evidence>
