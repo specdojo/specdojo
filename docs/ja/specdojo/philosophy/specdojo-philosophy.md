@@ -63,7 +63,7 @@ SpecDojo は、理解の負債を増やさないための答えを次の 3 段�
 | 形にして   | 登録した項目を要求・仕様・設計・実装などの成果物につなぎ、計画・実行・結果を追える形にする |
 | 磨き続ける | 成果物を確かめ、判断と結果を記録し、改善点を次の作業につなぐ                               |
 
-この 3 段を回し続ける実践を **Continuous Specification Engineering（CSpE）** と呼びます。CSpE は、仕様を一度「完成」させるのではなく、要求・判断・成果物・検証の関係を変化に合わせて保ち続ける実践です。要求から実装までの各概念との関係は [[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]] を参照してください。
+この 3 段を回し続ける実践を **Continuous Specification Engineering（CSpE）** と呼びます。CSpE は、仕様を一度「完成」させるのではなく、要求・判断・成果物・検証の関係を変化に合わせて保ち続ける実践です。「Spec道（仕様道）」は CSpE の愛称です。要求から実装までの各概念との関係は [[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]] を参照してください。
 
 すでに負債がたまった成果物では、Kata に沿って次の 4 段で理解を取り戻します。各段の進め方は [[specdojo:civic-tech-starter-guide|シビックテック入門ガイド]] の `理解の負債と型` を参照してください。
 
