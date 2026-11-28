@@ -78,14 +78,6 @@ classes: {
       font-color: "#000000"
     }
   }
-  store_area: {
-    style: {
-      fill: "#ffffff"
-      stroke: "#90a4ae"
-      stroke-dash: 4
-      font-color: "#000000"
-    }
-  }
   process: {
     shape: rectangle
     style: {
@@ -144,21 +136,15 @@ supplier_lane: "仕入先" {
   class: lane
   supplier: "🏭 仕入先" { class: actor }
 }
-records: "記録・保管" {
-  class: store_area
-  product_master: "📐 商品台帳" { class: store_master }
-  purchase_record: "📒 仕入記録" { class: store_transaction }
-}
-
-# 配置制御用（受け渡しではない）
-inventory_lane -> owner_lane -> supplier_lane -> records: {style.opacity: 0}
+product_master: "📐 商品台帳" { class: store_master }
+purchase_record: "📒 仕入記録" { class: store_transaction }
 
 inventory_lane.inventory_group -> inventory_lane.request_received: "1. 補充依頼"
 inventory_lane.request_received -> owner_lane.order_determination: "2. 起動条件"
-owner_lane.order_determination <- records.product_master: "3. 仕入先・発注単位"
+owner_lane.order_determination <- product_master: "3. 仕入先・発注単位"
 owner_lane.order_determination -> owner_lane.order_approved: "4. 承認対象の発注内容"
 owner_lane.order_approved -> owner_lane.order_record_send: "5. 起動条件"
-owner_lane.order_record_send -> records.purchase_record: "6. 発注内容"
+owner_lane.order_record_send -> purchase_record: "6. 発注内容"
 owner_lane.order_record_send -> supplier_lane.supplier: "7. 発注"
 ```
 
@@ -174,14 +160,6 @@ classes: {
     style: {
       fill: "#ffffff"
       stroke: "#90a4ae"
-      font-color: "#000000"
-    }
-  }
-  store_area: {
-    style: {
-      fill: "#ffffff"
-      stroke: "#90a4ae"
-      stroke-dash: 4
       font-color: "#000000"
     }
   }
@@ -259,42 +237,34 @@ owner_lane: "店主代表" {
   rejected_goods_found: "⚡ 仕入記録確定後に返品対象がある" { class: event }
   return_handover: "↩️ 返品引渡し\nP-02-05" { class: process }
 }
-records: "記録・保管" {
-  class: store_area
-  purchase_record: "📒 仕入記録" { class: store_transaction }
-  inventory_record: "📒 在庫記録" { class: store_transaction }
-  display_shelf: "🏬 売場棚" { class: physical_store }
-}
-
-# 配置制御用（受け渡しではない）
-supplier_lane -> family_lane -> sales_lane -> owner_lane -> records: {style.opacity: 0}
+purchase_record: "📒 仕入記録" { class: store_transaction }
+inventory_record: "📒 在庫記録" { class: store_transaction }
+display_shelf: "🏬 売場棚" { class: physical_store }
 
 supplier_lane.supplier -> supplier_lane.goods_delivered: "1. 納品情報"
 supplier_lane.supplier -> family_lane.receiving: "2. 納品商品" { class: material_flow }
 supplier_lane.goods_delivered -> family_lane.receiving: "3. 起動条件"
-family_lane.receiving <- records.purchase_record: "4. 発注内容"
+family_lane.receiving <- purchase_record: "4. 発注内容"
 family_lane.receiving -> family_lane.order_matched: "5. 照合済みの納品"
-family_lane.receiving -> records.purchase_record: "6. 受入日時・数量"
+family_lane.receiving -> purchase_record: "6. 受入日時・数量"
 family_lane.receiving -> family_lane.inspection: "7. 検品対象商品" { class: material_flow }
 family_lane.order_matched -> family_lane.inspection: "8. 起動条件"
 family_lane.inspection -> family_lane.inspection_done: "9. 検品結果"
 family_lane.inspection_done -> family_lane.record_confirmation: "10. 起動条件"
-family_lane.record_confirmation -> records.purchase_record: "11. 仕入内容・検品結果"
-family_lane.record_confirmation -> records.inventory_record: "12. 入荷数量"
+family_lane.record_confirmation -> purchase_record: "11. 仕入内容・検品結果"
+family_lane.record_confirmation -> inventory_record: "12. 入荷数量"
 family_lane.record_confirmation -> family_lane.record_confirmed: "13. 確定結果"
-
 family_lane.record_confirmed -> family_lane.accepted_goods_exist: "14. 受入品あり"
 family_lane.accepted_goods_exist -> family_lane.shelf_replenishment: "15. 起動条件"
 family_lane.inspection -> family_lane.shelf_replenishment: "16. 受入品" { class: material_flow }
-family_lane.shelf_replenishment <- records.purchase_record: "17. 確定済みの入荷数量・受入結果"
-family_lane.shelf_replenishment -> records.display_shelf: "18. 売場商品" { class: material_flow }
+family_lane.shelf_replenishment <- purchase_record: "17. 確定済みの入荷数量・受入結果"
+family_lane.shelf_replenishment -> display_shelf: "18. 売場商品" { class: material_flow }
 family_lane.shelf_replenishment -> sales_lane.sales_group: "19. 入荷数量・受入結果"
-
 family_lane.record_confirmed -> owner_lane.rejected_goods_found: "20. 返品対象あり"
 owner_lane.rejected_goods_found -> owner_lane.return_handover: "21. 起動条件"
 family_lane.inspection -> owner_lane.return_handover: "22. 返品対象商品" { class: material_flow }
-owner_lane.return_handover <- records.purchase_record: "23. 返品対象の検品結果"
-owner_lane.return_handover -> records.purchase_record: "24. 返品情報"
+owner_lane.return_handover <- purchase_record: "23. 返品対象の検品結果"
+owner_lane.return_handover -> purchase_record: "24. 返品情報"
 supplier_lane.supplier <- owner_lane.return_handover: "25. 返品連絡"
 supplier_lane.supplier <- owner_lane.return_handover: "26. 返品商品" { class: material_flow }
 ```
