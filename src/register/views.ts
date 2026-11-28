@@ -6,6 +6,7 @@ import {
   injectRegisterRows,
   parsePjrIndex,
   REGISTER_INDEX_TEMPLATE,
+  REGISTER_TEMPLATE_ROOTS,
   type TableHeading,
 } from "./core.js";
 import type { RegisterItemView, RegisterPaths } from "./command-types.js";
@@ -48,7 +49,7 @@ type ViewGroup = { label: string; items: PjrDisplayItem[] };
 // 派生ビューの外枠（H1・note・章見出し・frontmatter）は template が所有する。
 // template をロードして生成物形へ平坦化し、`_PROJECT_ID_` を実プロジェクト ID へ置換する。
 function loadViewTemplate(templateFileName: string, projectId: string): string {
-  const templatePath = resolveSpecdojoTemplatePath(templateFileName);
+  const templatePath = resolveSpecdojoTemplatePath(templateFileName, REGISTER_TEMPLATE_ROOTS);
   const raw = readFileSync(templatePath, "utf8");
   return flattenTemplateFrontmatter(raw).replace(/_PROJECT_ID_/g, projectId);
 }

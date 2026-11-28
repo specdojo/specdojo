@@ -22,6 +22,7 @@ import {
   type RegisterItemFieldUpdates,
 } from "./item.js";
 import { resolveSpecdojoTemplatePath } from "../docs/template-resolution.js";
+import { REGISTER_TEMPLATE_ROOTS } from "./core.js";
 import type { RegisterAddFields, RegisterCommandDependencies } from "./command-types.js";
 import { validateRegisterApproachTargetsForProject } from "./approach.js";
 import { normalizeDependsOn, validateRegisterDependencies } from "./dependency.js";
@@ -290,7 +291,10 @@ export function registerCreateCommands(
         ...(opts.commitType !== undefined ? { commitType: opts.commitType } : {}),
         ...(commitScope !== undefined ? { commitScope } : {}),
       };
-      const templatePath = resolveSpecdojoTemplatePath(`pjr-${opts.type}-template.md`);
+      const templatePath = resolveSpecdojoTemplatePath(
+        `pjr-${opts.type}-template.md`,
+        REGISTER_TEMPLATE_ROOTS,
+      );
 
       const { assignedId: displayId, ticketFilename } = planRegisterItem({
         existingIds: loadRegisterItems(paths).map((view) => view.id),
