@@ -32,7 +32,7 @@ SpecDojo に関わるすべての読者の入口となる文書であり、個�
 
 ## 1. SpecDojoとは
 
-SpecDojo は、Spec道（仕様道）の道場です。Spec道 は、Continuous Specification Engineering（CSpE）の愛称です。CSpE の定義は [[specdojo:specdojo-philosophy|SpecDojo の考え方]] の `SpecDojo の答え: 記して、形にして、磨き続ける` を正本とします。
+SpecDojo は、Continuous Specification Engineering（CSpE）を実践する道場です。愛称は Spec道（仕様道）です。CSpE の定義と近い概念との関係は [[specdojo:specdojo-philosophy|SpecDojo の考え方]] の `分野: Continuous Specification Engineering` を正本とします。
 
 プロダクトの構築・改修に必要な情報を、単発の説明資料ではなく、相互に参照できる構造化された成果物として管理します。
 人が内容と判断理由を理解でき、AI とツールが成果物を作成・検証・更新できる状態を目指します。
@@ -49,7 +49,7 @@ SpecDojo の答えは、**記して、形にして、磨き続ける。** です
 | 形にして   | register の項目から成果物へつなぎ、計画・実行・結果を追える形にする |
 | 磨き続ける | 成果物を確かめ、判断と結果を記録して、改善点を次の作業につなぐ      |
 
-この 3 段を回し続ける実践が CSpE（愛称は Spec道）で、SpecDojo はその稽古の場です。
+この 3 段を運用の間も回し続けることが CSpE の実践で、SpecDojo はその稽古の場です。
 
 すでに理解の負債がある成果物は、型に沿って **復元・確認状態・人の確定・記録** の 4 段で理解を取り戻します。型に沿って既存のコードや記録から仕様を起こし、確かめた部分と推測の部分を分け、推測を人が確かめて確定し、以後の「なぜ」を register に残します。進め方は [[specdojo:civic-tech-starter-guide|シビックテック入門ガイド]] を参照してください。
 
@@ -265,13 +265,13 @@ CLI の導入は
 
 本節の philosophy 2件は、作業を始める前に通読する必要はありません。文書体系を設計・保守するときや、記述の粒度・責務の判断に迷ったときに読めば足ります。
 
-| 目的                                       | 参照先                                                                            |
-| ------------------------------------------ | --------------------------------------------------------------------------------- |
-| SpecDojoの基本方針と設計理由を知る         | [SpecDojo の考え方](../philosophy/specdojo-philosophy.md)                         |
-| 要求・要件・仕様・設計・実装の違いを知る   | [要求から実装までの考え方](../philosophy/needs-to-implementation-philosophy.md)   |
-| 文書の分類、ライフサイクル、配置を理解する | [ドキュメント構成ガイド](docs-structure-guide.md)                                 |
-| ファイル単位のディレクトリ配置を引く       | [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) |
-| 型の種別・役割・成果物との関係を理解する   | [型の構成ガイド](practice-system-composition-guide.md)                            |
+| 目的                                                         | 参照先                                                                            |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| 理解の負債と CSpE の定義、SpecDojoの基本方針と設計理由を知る | [SpecDojo の考え方](../philosophy/specdojo-philosophy.md)                         |
+| 要求・要件・仕様・設計・実装の違いを知る                     | [要求から実装までの考え方](../philosophy/needs-to-implementation-philosophy.md)   |
+| 文書の分類、ライフサイクル、配置を理解する                   | [ドキュメント構成ガイド](docs-structure-guide.md)                                 |
+| ファイル単位のディレクトリ配置を引く                         | [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) |
+| 型の種別・役割・成果物との関係を理解する                     | [型の構成ガイド](practice-system-composition-guide.md)                            |
 
 ### 8.2. 作成する成果物を決める
 
