@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-pw1y-cse-definition
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-21T05:58:36Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-28T23:25:46Z"
+  conclusion: CSpE の定義の文・関係の表・略称（CSpE）を specdojo-philosophy の章にまとめた。本体への取り込みは prj-0001 で同じ内容を起票して進めているため、prj-0002 からは移さない。README と概要ガイドへの反映は prj-0001 の PJR-3FPD・PJR-N31G に移した
   derived_from:
     - PJR-WBWX
 ---
