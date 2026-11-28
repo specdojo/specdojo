@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   registered_at: "2026-11-28T22:50:38Z"
+  completed_at: "2026-11-28T23:15:00Z"
+  conclusion: deploy.yml の開発中の版のビルドで external_projects.prj-0002 を外した（0c0a6cf53a）。site/next の公開の run 46199121936 が build・deploy とも成功した
 ---
 
 # PJR-PQ9P site/next の公開で prj-0002 が external_projects と衝突してビルドが止まる
