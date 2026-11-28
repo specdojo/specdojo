@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   owner: BA
   registered_at: "2026-11-21T09:48:15Z"
@@ -40,14 +40,17 @@ README 冒頭と package.json の description を、specdojo-philosophy の分�
 
 ## 4. 作業内容
 
-| No  | 作業                                                    | 担当 | 状態 | メモ |
-| --- | ------------------------------------------------------- | ---- | ---- | ---- |
-| 1   | README 冒頭の位置付けの文を直し、正本の章への参照を置く | BA   | open | -    |
-| 2   | `package.json` の `description` を直す                  | BA   | open | -    |
+| No  | 作業                                                    | 担当 | 状態 | メモ                                                           |
+| --- | ------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------- |
+| 1   | README 冒頭の位置付けの文を直し、正本の章への参照を置く | BA   | done | 反映済み                                                       |
+| 2   | `package.json` の `description` を直す                  | BA   | open | 保護された設定のため executor は変更しない。案を対応結果に記載 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `README.md` 冒頭を「Continuous Specification Engineering（CSpE、愛称 Spec道）を実践する道場」へ直し、正本の章への参照を置いた。定義の文と関係の表は再掲していない。続く「仕様駆動開発のツールに対しては、その上流で…」は残した。
+- `package.json` は保護された設定のため変更していない。`description` の案（利用者の承認のもとで反映する）:
+  `A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.`
+- 残課題: 上記 `description` の反映（承認待ち）。
 
 ## 6. 関連ドキュメント
 
