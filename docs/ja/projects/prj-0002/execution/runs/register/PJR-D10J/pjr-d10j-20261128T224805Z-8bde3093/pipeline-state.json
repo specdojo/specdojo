@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-D10J",
   "run_id": "pjr-d10j-20261128T224805Z-8bde3093",
-  "updated_at": "2026-11-28T22:50:44.573Z",
+  "updated_at": "2026-11-28T22:51:07.291Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,12 +29,29 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-28T22:50:44.573Z",
-      "completed_at": null,
-      "artifact_ref": null
+      "completed_at": "2026-11-28T22:51:07.291Z",
+      "artifact_ref": null,
+      "repos": {
+        "specdojo-lp": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "specdojo-assets": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-28T22:51:03.841Z"
+        }
+      }
     }
   },
   "artifacts": {
