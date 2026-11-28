@@ -9,6 +9,12 @@ import { validateBranchTemplate } from "./branch-template.js";
 import { VALID_COMMIT_TYPES } from "./commit-types.js";
 import { validateCommitMessageTemplate } from "./commit-message-template.js";
 import { load } from "./yaml.js";
+import {
+  DEFAULT_KATA_LOCALE,
+  invalidKataLocaleMessage,
+  isKataLocale,
+  type KataLocale,
+} from "./kata-locale.js";
 import Ajv2020Module from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
 import type { AgentStageRole, Proficiency, SchedulerStrategy, TaskMode } from "./agent-types.js";
@@ -328,6 +334,8 @@ export type SpecDojoConfig = {
   current_project?: string;
   /** Repository-wide authority used by locally authored kata. */
   kata_authority?: string;
+  /** Language of the kata resolved from SpecDojo (`ja` when omitted). */
+  kata_locale?: KataLocale;
   /** Repository-wide protected agent registry. Must stay under .specdojo/. */
   agent_members_path?: string;
   projects: Record<string, SpecDojoProjectConfig>;
@@ -362,6 +370,10 @@ export function getKataAuthority(
   rootDir: string = specdojoRootDir(),
 ): string {
   return config?.kata_authority?.trim() || defaultKataAuthority(rootDir);
+}
+
+export function getKataLocale(config: SpecDojoConfig | null): KataLocale {
+  return config?.kata_locale ?? DEFAULT_KATA_LOCALE;
 }
 
 export function isSpecdojoSourceRepository(rootDir: string = specdojoRootDir()): boolean {
@@ -1193,6 +1205,10 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
     throw new Error(
       `Invalid .specdojo/specdojo.config.json: kata_authority must match ${KATA_AUTHORITY_PATTERN}`,
     );
+  }
+
+  if (parsed.kata_locale !== undefined && !isKataLocale(parsed.kata_locale)) {
+    throw new Error(invalidKataLocaleMessage(parsed.kata_locale, ".specdojo/specdojo.config.json"));
   }
 
   for (const [projectId, project] of Object.entries(parsed.projects)) {
