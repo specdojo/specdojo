@@ -42,17 +42,32 @@ README 冒頭と package.json の description を、specdojo-philosophy の分�
 
 ## 4. 作業内容
 
-| No  | 作業                                                     | 担当  | 状態 | メモ |
-| --- | -------------------------------------------------------- | ----- | ---- | ---- |
-| 1   | README の日本語の冒頭を CSpE の位置付けに直す            | BA    | open | -    |
-| 2   | `package.json` の `description` の案を対応結果に書く     | BA    | open | -    |
-| 3   | `lint:md` と親の検証を通す                               | BA    | open | -    |
-| 4   | 文面と `description` の案を indie が確かめ、案を反映する | indie | open | -    |
+| No  | 作業                                                     | 担当  | 状態 | メモ                                                    |
+| --- | -------------------------------------------------------- | ----- | ---- | ------------------------------------------------------- |
+| 1   | README の日本語の冒頭を CSpE の位置付けに直す            | BA    | done | README 11 行目を直した                                  |
+| 2   | `package.json` の `description` の案を対応結果に書く     | BA    | done | 案を対応結果に記載                                      |
+| 3   | `lint:md` と親の検証を通す                               | BA    | done | prettier は通過。`lint:md` と親の検証は親 runner が実行 |
+| 4   | 文面と `description` の案を indie が確かめ、案を反映する | indie | open | 人の承認が必要なため executor は実行しない              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- README の日本語冒頭を「SpecDojo は、Continuous Specification Engineering（CSpE、愛称 Spec道）を実践する道場です。」に直し、`specdojo-philosophy` の章（H1「SpecDojo の考え方」）を文書サイトの URL で参照する一文を置いた。続く「仕様駆動開発のツールに対しては、その上流で…」の文は残した。正本の章が prj-0001 の develop に存在することを確認した。
+- 定義の文と関係の表は再掲していない。略称は CSpE のみ。English overview は変えていない（直す必要なしと判断）。
+
+### 5.2. package.json の description の案
+
+`package.json` は保護された設定のため変えていない。現行は `Spec-Dō` 表記である。次の案への置換を indie の承認のもとで行う。
+
+```text
+A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.
+```
+
+### 5.3. CHANGELOG に書く事項
+
+`CHANGELOG.md` は変えていない。区分は Changed、文案は「README と `package.json` の紹介文を Continuous Specification Engineering（CSpE）の位置付けに合わせた」。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `specdojo:specdojo-philosophy`（正本の章「分野: Continuous Specification Engineering」）
