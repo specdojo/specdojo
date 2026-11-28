@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   owner: BA
   registered_at: "2026-11-28T13:45:13Z"
   due_on: "2026-12-31"
+  block_reason: "executor reported incomplete: specdojo-lp の日本語ページを理解の負債を中心の課題とするメッセージに組み直し、Hero と Roadmap に Continuous Specification Engineering（CSpE）の名称と位置づけを載せた。title・description・比喩の注記・CHANGELOG も反映し、個票の作業内容と対応結果を更…"
   derived_from:
     - prj-0001:PJR-6V26
 ---
@@ -229,17 +230,53 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
 
 ## 4. 作業内容
 
-| No  | 作業                                                    | 担当 | 状態 | メモ |
-| --- | ------------------------------------------------------- | ---- | ---- | ---- |
-| 1   | 文案に沿って各節の本文を書き直す                        | BA   | open | -    |
-| 2   | Hero と Roadmap に CSpE の名称と位置づけを載せる        | BA   | open | -    |
-| 3   | title・description と比喩の注記を決める                 | BA   | open | -    |
-| 4   | ビルドと検査を通し、6V26 の正本の定義との食い違いを見る | BA   | open | -    |
+| No  | 作業                                                    | 担当 | 状態 | メモ                                                                                                                                                                                    |
+| --- | ------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 文案に沿って各節の本文を書き直す                        | BA   | done | Hero・Problems・RegisterTypes・ToolFit・GetStarted・Roadmap を直し、Collaboration・Closing の節を足した                                                                                 |
+| 2   | Hero と Roadmap に CSpE の名称と位置づけを載せる        | BA   | done | Hero に「Continuous Specification Engineering（CSpE）の道場」、Roadmap に定義の節を置いた                                                                                               |
+| 3   | title・description と比喩の注記を決める                 | BA   | done | 判断と理由は対応結果に書いた。注記はヒーローの下に置いた                                                                                                                                |
+| 4   | ビルドと検査を通し、6V26 の正本の定義との食い違いを見る | BA   | open | Prettier・ESLint・markdownlint は通った。`astro check` と `astro build` は executor のサンドボックスで実行が許されず、人による実行を待つ。6V26 は open のため、食い違いの確認は後で行う |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+specdojo-lp の日本語のページ（英語版はない）を、indie の文案と「実装メモ」に沿って組み直した。英語の本文は変えていない。
+
+変更したファイル（specdojo-lp）:
+
+- `src/components/sections/Hero.astro`: 見出しを「人類最大の借金、理解の負債。」にし、文案の問いかけと背景の 2 段落を置いた。「SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。」の文を足し、今の標語「記して、形にして、磨き続ける。」は見出しの下に署名として残した。マスコットと「はじめよう、Spec道（仕様道）」、3 つのボタンは残した。比喩の注記はヒーローの下に小さく置いた。
+- `src/components/sections/Problems.astro`: 「理解の負債とは」（定義と 4 つの症状）、「速くつくるだけでは、未来に残らない」、「SpecDojo の答え: 記して、形にして、磨き続ける。」の 3 節に組み直した。
+- `src/components/sections/RegisterTypes.astro`: 見出しを「小さな記録から始められる」にして導入文を足し、「register の考え方」は見出しの上のラベルに移した。8 種類の定義と plan モードとの比較は変えていない。「会話は流れても、判断は残せる。」を足した。
+- `src/components/sections/Collaboration.astro`（新規）: 「人が理解し、AI が実行する」の 4 段と、自動化の範囲が版や設定で違うことの注記。
+- `src/components/sections/ToolFit.astro`: 見出しを「既存の道具と、競うよりつなぐ」にし、元の問い「何に困ったら、何を使う？」はラベルに残した。SDD（Spec Kit・OpenSpec・Kiro）の行を「併用。SpecDojo はその上流で、SDD が入力とする要求・仕様・設計を整え、判断の記録と運用中の維持まで扱う」にし、正本の関係の表（上流・併用）にそろえた。比較の表と出典は残した。
+- `src/components/sections/GetStarted.astro`: 手順とコード例の前に「はじめよう」の導入（todo を 1 つ記録するところから）を足した。手順・コード例・`#start`・`#run` のアンカーは変えていない。
+- `src/components/sections/Roadmap.astro`: 冒頭の文を文案の「今できること、その先へ」の文に替え、末尾に CSpE の節（正本の日本語の定義の文、Spec道 と道場の位置づけ、提供範囲）を足した。
+- `src/components/sections/Closing.astro`（新規）: 「未来の誰かが、理解できるように」と、Quick Start・GitHub への導線。
+- `src/lib/links.ts`: `githubUrl` を足した。`src/pages/index.astro`: 新しい 2 節を並べ、title と description を直した。NextSteps の導線は変えていない。
+- `CHANGELOG.md`: `Unreleased` の「変更」に 3 項目を足した（README の「変更履歴の更新」の決まりに従った）。
+
+決めたことと理由:
+
+- title と description: 個票の文案には frontmatter の案が含まれていないため、文案の言葉から作った。title は「SpecDojo — 人類最大の借金、理解の負債。記して、形にして、磨き続ける。」で、新しい見出しと署名を並べた。description には正式名称を含め、「SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。」で始めた。分野の名前で検索した人が LP にたどり着けるようにするためと、Hero の位置づけと一致させるため。
+- CSpE の初出: ページの初出は Hero の「Continuous Specification Engineering（CSpE）」。Roadmap の節の見出しは「CSpE（継続的仕様エンジニアリング）」とし、本文で正式名称を繰り返した。CSE などの別の略称は使っていない。
+- 文案の節の割り当て: 実装メモにない「人が理解し、AI が実行する」と「未来の誰かが、理解できるように」は、既存の節に混ぜず、新しい節にした。どちらも既存の節の役割と重ならないため。文案の 8 種類の表は、RegisterTypes の既存の定義と重なるため載せていない。
+- 文案のリンク: 文案のドキュメントの URL（`spec-dojo-handbook`）は、LP の既存の `src/lib/links.ts` の URL と違うため使わず、既存の URL を使った。GitHub は `specdojo` の `package.json` の `repository` と同じ URL にした。
+- Roadmap の提供範囲: specdojo の本体は 0.10.0（2026-11-28）まで出ており、schedule・routine・job・grade のコマンドを含む。ただし LP の表の「準備中」は LP の案内の判断であり、この todo の範囲では変えなかった。CSpE の節では「いま入口として使えるのは register、ほかは準備中、最新の範囲はドキュメントとリリース情報で確かめる」と書いた。表の状態を「いま使える」に替えるかは indie の判断を待つ。
+- 理解の負債の定義: prj-0001 の PJR-6V26 は open で、`specdojo-philosophy` にはまだ理解の負債の定義がない。文案の定義をそのまま使い、`Problems.astro` にその旨のコメントを残した。6V26 で正本が決まったら、LP の定義と「記して・形にして・磨き続ける」の説明を正本に合わせる。
+- 英語版: LP に英語のページはなく、英語の文案は扱っていない。英語話者による確認の後に別の todo で扱う。
+
+検査: Prettier（`src` と `CHANGELOG.md`）・ESLint（`eslint .`）・markdownlint（`CHANGELOG.md`）は通った。`astro check`（`npm run typecheck`）と `astro build`（`npm run build`）は executor のサンドボックスで実行が許されず、まだ流していない。
+
+残課題:
+
+- specdojo-lp で `npm run typecheck` と `npm run build` を流し、通ることを確かめる（作業内容の 4）。
+- PJR-6V26 の完了後に、理解の負債の定義を正本と照らし合わせる。
+- Roadmap の表の schedule・routine + job の状態を、0.10.0 に合わせて「いま使える」に替えるかを決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-6v26-comprehension-debt-core-message]]: 起票の元。理解の負債の定義の正本を直す todo。
+- [[prj-0001:pjr-y5rd-civic-tech-comprehension-debt]]: 理解の負債とシビックテックの位置づけ。
+- [[prj-0002:pjr-t1th-lp-cse-positioning]]: この todo に含めた CSpE の反映の todo。
+- [[prj-0002:pjr-pw1y-cse-definition]]: CSpE の定義と略称の決定。
+- [[specdojo:specdojo-philosophy]]: CSpE の定義の正本（「分野: Continuous Specification Engineering」の章）。
+- specdojo-lp（`src/pages/index.astro`・`src/components/sections/` の各節・`CHANGELOG.md`）: 対象。

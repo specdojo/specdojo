@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-P8G7",
+  "run_id": "pjr-p8g7-20261128T141453Z-112ff249",
+  "updated_at": "2026-11-28T14:16:57.469Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T14:16:16.551Z",
+      "completed_at": "2026-11-28T14:16:28.580Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-P8G7/pjr-p8g7-20261128T141453Z-112ff249/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-11-28T14:16:43.154Z",
+      "completed_at": "2026-11-28T14:16:43.154Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-P8G7/pjr-p8g7-20261128T141453Z-112ff249/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T14:15:05.464Z",
+      "completed_at": "2026-11-28T14:16:16.547Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T14:16:43.165Z",
+      "completed_at": "2026-11-28T14:16:57.469Z",
+      "artifact_ref": null,
+      "repos": {
+        "specdojo-lp": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "specdojo-assets": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-28T14:16:54.554Z"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-P8G7/pjr-p8g7-20261128T141453Z-112ff249/plan.md",
+    "result_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-P8G7/pjr-p8g7-20261128T141453Z-112ff249/result.md"
+  }
+}
