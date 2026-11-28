@@ -75,4 +75,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - LP の本文の変更は完了条件を満たしているため、specdojo-lp の src と CHANGELOG.md は変えない。specdojo-orchestrator が 2026-11-28 に sandbox の外で specdojo-lp の npm run typecheck（0 errors）と npm run build（成功）を流して確かめた。evidence ではこの 2 つを passed とし、確かめた主体が specdojo-orchestrator であることを summary に書く。npm run validate:history-links の失敗は、統合先の develop に既にある PJR-9TSG の plan の違反で、この項目の範囲の外である。変えた個票が valid であることを記録し、完了の妨げにしない。個票の作業内容の 4 を done にし、対応結果の検証結果を更新して、完了として報告する。
 
+## 再開の指示（2026-11-28T14:25:58.235Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 履歴のリンクの検査は、全体ではなく、この項目で変えた履歴のファイルに絞って流す: node packages/docs-lint/bin/specdojo-docs-lint.js history-links docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md 。全体の npm run validate:history-links は、統合先にもともとある PJR-9TSG の plan の違反で失敗し、この項目の範囲の外のため流さない。PJR-9TSG の plan は直さない。このことを個票の対応結果と報告の handoff に書く。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0002/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

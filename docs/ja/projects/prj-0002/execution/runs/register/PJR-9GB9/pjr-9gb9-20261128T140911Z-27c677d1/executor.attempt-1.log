@@ -1,0 +1,32 @@
+LP の日本語ページを書き直し、CSpE（Continuous Specification Engineering）の名称と位置づけも載せました。ただし LP の型検査（`astro check`）とビルド（`astro build`）はまだ通していません。サンドボックスで実行が許されなかったため、個票の作業内容の 4 は `open` のまま残しています。
+
+**変更した節（specdojo-lp）**
+- **Hero**: 見出しを「人類最大の借金、理解の負債。」にし、文案の問いかけと背景の文、「SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。」を足しました。今の標語は署名として見出しの下に残し、マスコット・Spec道・3 つのボタンは変えていません。「人類最大の借金」が比喩であるという注記はヒーローの下に置きました。
+- **Problems**: 「理解の負債とは」「速くつくるだけでは、未来に残らない」「SpecDojo の答え」の 3 節に組み直しました。
+- **RegisterTypes**: 見出しを「小さな記録から始められる」にし、導入文を足しました。8 種類の定義と plan モードとの比較は変えていません。
+- **ToolFit**: 見出しを「既存の道具と、競うよりつなぐ」にしました。SDD の行は正本の関係の表（上流・併用）にそろえ、比較の表と出典は残しています。
+- **GetStarted**: 手順とコード例の前に導入を足しただけで、手順・コード例・`#start`・`#run` は変えていません。NextSteps も変えていません。
+- **Roadmap**: 冒頭の文を文案の文に替え、末尾に CSpE の節（正本の定義の文、道場としての位置づけ、提供範囲）を足しました。
+- **新しい節**: 実装メモで割り当てのなかった 2 つの文案は、既存の節と役割が重ならないので新しい節にしました（`Collaboration.astro`「人が理解し、AI が実行する」、`Closing.astro`「未来の誰かが、理解できるように」）。
+- `index.astro` の title・description、`links.ts` に `githubUrl`、`CHANGELOG.md` の `Unreleased` に 3 項目を足しました。英語の本文は変えていません。
+
+**決めたこと**
+- **title と description**: 個票の文案に frontmatter の案が入っていなかったため、文案の言葉から作りました。description には正式名称を入れました。分野の名前で探した人がたどり着けるようにし、Hero の位置づけとそろえるためです。
+- **略称**: 初出は Hero の「Continuous Specification Engineering（CSpE）」です。CSE などの別の略称は使っていません。
+- **ドキュメントの URL**: 文案の URL（`spec-dojo-handbook`）は今のリンク先と違うため使わず、`links.ts` の URL を使いました。
+- **提供範囲**: SpecDojo 本体は 0.10.0 まで出ていて、schedule・routine・job・grade のコマンドも入っています。ただ、Roadmap の表の「準備中」は LP での案内の判断なので、この todo では変えていません。
+
+**検査**
+- Prettier・ESLint・markdownlint（`CHANGELOG.md`）は通りました。
+- 個票の記法の検査（`validate:history-links`）では、変更していない PJR-9TSG の plan に既存の違反が 1 件残っていて失敗します。直さずに残しました。
+
+**判断が必要なこと**
+1. specdojo-lp で `npm run typecheck` と `npm run build` を実行してください。
+2. Roadmap の表で schedule・routine + job を「いま使える」に替えるかを決めてください。
+3. PJR-6V26 がまだ open のため、理解の負債の定義は文案のものを使っています。正本が決まったら合わせる必要があります。
+
+申し送りは個票の対応結果にも書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"specdojo-lp の日本語ページを理解の負債を中心の課題とするメッセージに組み直し、Hero と Roadmap に Continuous Specification Engineering（CSpE）の名称と位置づけを載せた。title・description・比喩の注記・CHANGELOG も反映し、個票の作業内容と対応結果を更新した。specdojo-lp の `astro check` と `astro build` は executor のサンドボックスで実行が許されず、ビルドが通ることを確かめる完了条件が残る。","handoff":["specdojo-lp で `npm run typecheck`（`astro check`）と `npm run build`（`astro build`）を実行し、通ることを確かめる。executor のサンドボックスでは実行が許されなかった。個票の作業内容の 4 は `open` のまま残した。","title と description: 個票の文案には frontmatter の案が含まれていないため、文案の言葉から作った。title は「SpecDojo — 人類最大の借金、理解の負債。記して、形にして、磨き続ける。」。description には正式名称を含め「SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。」で始めた。分野の名前で検索した人がたどり着けるようにし、Hero の位置づけとそろえるため。","Roadmap の提供範囲: specdojo 本体は 0.10.0（2026-11-28）まで出ており、schedule・routine・job・grade のコマンドを含む。LP の表の「準備中」は案内の判断としてこの todo では変えず、CSpE の節には「いま入口として使えるのは register、ほかは準備中、最新はドキュメントとリリース情報で確かめる」と書いた。表の状態を替えるかは indie の判断が要る。","理解の負債の定義: prj-0001 の PJR-6V26 は open で、正本（`specdojo-philosophy`）にまだ定義がない。文案の定義を使い、`Problems.astro` にコメントを残した。6V26 の完了後に LP の定義を正本に合わせる。","文案の節の割り当て: 実装メモにない「人が理解し、AI が実行する」と「未来の誰かが、理解できるように」は、新しい節 `Collaboration.astro` と `Closing.astro` にした。文案の 8 種類の表は RegisterTypes の既存の定義と重なるため載せなかった。文案のドキュメント URL（`spec-dojo-handbook`）は既存の `links.ts` と違うため使わなかった。","`npm run validate:history-links` は、変更していない `docs/ja/projects/prj-0002/execution/exec/plans/pjr-9tsg-20261102T110745Z-28a990e7-plan.md` の 38 行にある既存の違反（ラベル付き外部 URL）で失敗する。本 todo の範囲外のため直していない。"],"validations":[{"command":"npx prettier --check src CHANGELOG.md","status":"passed","summary":"specdojo-lp: --write で整形した後、全ファイルが Prettier のスタイルに合っている"},{"command":"npx eslint .","status":"passed","summary":"specdojo-lp: ESLint のエラーなし"},{"command":"npx markdownlint-cli2 CHANGELOG.md","status":"passed","summary":"specdojo-lp: 0 issues"},{"command":"npx astro check","status":"requires_human","summary":"specdojo-lp の型検査（npm run typecheck）。executor のサンドボックスで実行が許されなかったため、人による実行が要る"},{"command":"npx astro build","status":"requires_human","summary":"specdojo-lp のビルド（npm run build）。executor のサンドボックスで実行が許されなかったため、人による実行が要る"},{"command":"npm run validate:history-links","status":"failed","summary":"変更した個票 pjr-9gb9 は valid。変更していない既存の pjr-9tsg の plan の違反 1 件で exit 1"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-9GB9",
+  "run_id": "pjr-9gb9-20261128T140911Z-27c677d1",
+  "updated_at": "2026-11-28T14:23:21.516Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T14:21:15.282Z",
+      "completed_at": "2026-11-28T14:22:53.030Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-28T14:23:12.203Z",
+      "completed_at": "2026-11-28T14:23:21.516Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/result.md"
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/plan.md",
+    "result_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-28T14:21:15.260Z",
+      "notes": [
+        "LP の本文の変更は完了条件を満たしているため、specdojo-lp の src と CHANGELOG.md は変えない。specdojo-orchestrator が 2026-11-28 に sandbox の外で specdojo-lp の npm run typecheck（0 errors）と npm run build（成功）を流して確かめた。evidence ではこの 2 つを passed とし、確かめた主体が specdojo-orchestrator であることを summary に書く。npm run validate:history-links の失敗は、統合先の develop に既にある PJR-9TSG の plan の違反で、この項目の範囲の外である。変えた個票が valid であることを記録し、完了の妨げにしない。個票の作業内容の 4 を done にし、対応結果の検証結果を更新して、完了として報告する。"
+      ]
+    }
+  ]
+}
