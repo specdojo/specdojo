@@ -82,3 +82,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_6ade3aad83f74a7ab28545c1578acd67
+- v: 1
+  id: reg_e3337b8e27a14e3a947ab34d9162bed2
+  ts: "2026-11-28T22:52:11Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 実施した作業に合わせて表を更新する
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_5268fd60b07048dd97794bf8cbc96e48
