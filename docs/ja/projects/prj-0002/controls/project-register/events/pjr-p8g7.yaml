@@ -116,3 +116,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_dd1f538391cf40e2b08dc65ee53c4273
+- v: 1
+  id: reg_e036e35de0de4447993c83f51412786b
+  ts: "2026-11-28T22:15:15Z"
+  action: reject
+  actor: indie
+  from_status: review
+  to_status: rejected
+  reason: prj-0002 は specdojo-lp のための project とする indie の決定（2026-11-29、B 案）
+  changes:
+    - field: status
+      from: review
+      to: rejected
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: specdojo 本体の修正は prj-0001 の責務とするため、prj-0001 の PJR-3FPD へ移した。prj-0002 で直した README は feature/prj-0002/playbook-scope で P8G7 の前に戻した
+  previous_event_id: reg_766abab37a92468389bd374332abd76c

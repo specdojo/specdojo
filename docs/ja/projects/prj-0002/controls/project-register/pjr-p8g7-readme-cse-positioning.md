@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-p8g7-readme-cse-positioning
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: rejected
   priority: medium
   owner: BA
   registered_at: "2026-11-21T09:48:15Z"
   due_on: null
+  completed_at: "2026-11-28T22:15:15Z"
+  conclusion: specdojo 本体の修正は prj-0001 の責務とするため、prj-0001 の PJR-3FPD へ移した。prj-0002 で直した README は feature/prj-0002/playbook-scope で P8G7 の前に戻した
   derived_from:
     - PJR-PW1Y
   commit_type: docs
