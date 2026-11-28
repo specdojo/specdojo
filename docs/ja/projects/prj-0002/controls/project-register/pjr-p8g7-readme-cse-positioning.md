@@ -34,7 +34,7 @@ README 冒頭と package.json の description を、specdojo-philosophy の分�
 
 - README 冒頭で、SpecDojo が Continuous Specification Engineering（愛称 Spec道）を実践する道場であることが読み取れる。
 - README から specdojo-philosophy の分野の定義の章を参照でき、定義の文と関係の表を再掲していない。
-- `package.json` の `description` が英語の定義の文と矛盾しない文になっている。
+- `package.json` は保護された設定のため、executor は変更しない。`description` を英語の定義の文と矛盾しない文にする案を、個票の対応結果と報告の `handoff` に書く。反映は利用者の承認のもとで行う。
 - 略称を使う場合は CSpE で、初出が「Continuous Specification Engineering（CSpE）」になっている。CSE などの別の略称を使っていない。
 - `npm run lint:md` が通る。
 

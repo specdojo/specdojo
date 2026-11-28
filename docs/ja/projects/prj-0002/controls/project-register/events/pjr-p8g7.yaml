@@ -38,3 +38,16 @@
     - field: commit_type
       from: ""
       to: docs
+- v: 1
+  id: reg_e8f3487162724f8192fa8967850eaabe
+  ts: "2026-11-28T14:08:12Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: package.json は保護された設定のため、description は案を書く形に直す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e01e44bbc8f145d9a5ba658938209296
