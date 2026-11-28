@@ -31,6 +31,7 @@ prj-0002 の PJR-9TSG の plan に外部 URL のラベル付きリンクが 1 �
 - ほかの行とほかのファイルは変えない。
 - `npm run validate:history-links` が exit 0 で通る。
 - `npm run lint:md:changed` が通る。
+- 2 回目の実行（2026-11-28）: 1 回目の実行の plan（`pjr-tc7v-20261128T142913Z-6629249c` の run の `plan.md`）は、起票時の入力に書き写されたラベル付きリンクを含むため、同じ形に直す。直すのはその 1 行だけとする。入力は 2 回目の前に specdojo-orchestrator が直した。
 
 ## 4. 作業内容
 

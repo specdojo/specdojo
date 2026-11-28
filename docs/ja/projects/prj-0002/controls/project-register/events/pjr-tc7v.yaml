@@ -106,3 +106,16 @@
       from: '["2026-11-28 の PJR-9GB9 の実行で、executor の npm run validate:history-links が exit 1 になった。原因は pjr-9tsg-20261102T110745Z-28a990e7-plan.md の 38 行目の [SpecDojo](https://specdojo.org/) で、9GB9 とは関係がない（specdojo-orchestrator が develop で確かめた）。"]'
       to: '["2026-11-28 の PJR-9GB9 の実行で、executor の npm run validate:history-links が exit 1 になった。原因は pjr-9tsg-20261102T110745Z-28a990e7-plan.md の 38 行目の、表示名 SpecDojo と URL <https://specdojo.org/> のラベル付きリンクで、9GB9 とは関係がない（specdojo-orchestrator が develop で確かめた）。"]'
   previous_event_id: reg_3096a46cb2954666837277787bea224c
+- v: 1
+  id: reg_736afd606ca94fdca44e516d1ff951e4
+  ts: "2026-11-28T14:33:37Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: 1 回目の run の plan も直す 2 回目の実行を足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_5ea005de23254dc1b28b2cdef131ab1e
