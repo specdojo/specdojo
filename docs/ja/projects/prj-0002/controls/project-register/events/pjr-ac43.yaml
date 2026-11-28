@@ -79,3 +79,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_9333101f48814754b7b454dccf5d9338
+- v: 1
+  id: reg_c99a0e87ea184186b1e117385292b236
+  ts: "2026-11-28T23:40:07Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: done
+  reason: indie が内容を了承し、残りの判断を決めた（2026-11-29）
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: prj-scope を確定し status を ready にした。In・Out は了承、対象期間は終わりを設けず初期を specdojo v1.0.0 のリリースまでとし、based_on はプロジェクト概要を作るまで外す
+  previous_event_id: reg_f1768d9d1b7648e88335ce1fb45ff0e9

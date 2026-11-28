@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: PO
   registered_at: "2026-11-28T22:40:04Z"
+  completed_at: "2026-11-28T23:40:07Z"
+  conclusion: prj-scope を確定し status を ready にした。In・Out は了承、対象期間は終わりを設けず初期を specdojo v1.0.0 のリリースまでとし、based_on はプロジェクト概要を作るまで外す
   derived_from:
     - PJR-D10J
   depends_on:
