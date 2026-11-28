@@ -97,7 +97,7 @@ specdojo:
 
 ## 5. 概念データフロー（概要）
 
-本書は、プロセスグループを代表ノードにするプロセスグループ方式を採用し、五つのグループとデータストアの受け渡しを示す。代表ノード 5、データストア 8、物理保管 1 の計 14 ノードのため、1 図で示す。
+本書は、プロセスグループを代表ノードにするプロセスグループ方式を採用し、五つのグループとデータストアの受け渡しを示す。代表ノード 5、データストア 8、物理保管 1 の計 14 ノードのため、1 図で示す。業務のまとまりとして、商品を仕入れて売る仕入・販売・在庫を「商品の流れ」、常連客のつけと店の締めを扱う顧客・締めを「つけと締め」で囲む。
 
 仕入から販売と締めまでのデータの関係
 
@@ -105,6 +105,13 @@ specdojo:
 direction: down
 
 classes: {
+  area: {
+    style: {
+      fill: "#fafafa"
+      stroke: "#9e9e9e"
+      font-color: "#000000"
+    }
+  }
   process: {
     shape: rectangle
     style: {
@@ -160,20 +167,26 @@ supplier: "🏭 仕入先" {
 customer: "🧑 顧客" {
   class: actor
 }
-purchasing: "🚚 仕入\nP-01〜P-02" {
-  class: process
+goods_flow: "商品の流れ" {
+  class: area
+  purchasing: "🚚 仕入\nP-01〜P-02" {
+    class: process
+  }
+  sales: "🛒 販売\nP-03〜P-04" {
+    class: process
+  }
+  inventory: "📦 在庫\nP-05〜P-06" {
+    class: process
+  }
 }
-sales: "🛒 販売\nP-03〜P-04" {
-  class: process
-}
-inventory: "📦 在庫\nP-05〜P-06" {
-  class: process
-}
-customer_management: "👥 顧客\nP-07〜P-08" {
-  class: process
-}
-closing: "🧮 締め\nP-09〜P-10" {
-  class: process
+credit_and_closing: "つけと締め" {
+  class: area
+  customer_management: "👥 顧客\nP-07〜P-08" {
+    class: process
+  }
+  closing: "🧮 締め\nP-09〜P-10" {
+    class: process
+  }
 }
 product_master: "📐 商品台帳" {
   class: store_master
@@ -204,47 +217,47 @@ display_shelf: "🏬 売場棚" {
 }
 
 # 配置制御用（受け渡しではない）
-purchasing -> sales -> inventory -> customer_management -> closing: {style.opacity: 0}
+goods_flow.purchasing -> goods_flow.sales -> goods_flow.inventory -> credit_and_closing.customer_management -> credit_and_closing.closing: {style.opacity: 0}
 
-product_master -> purchasing: "仕入先・発注単位"
-purchasing <- inventory: "補充依頼"
-supplier <- purchasing: "発注"
-supplier -> purchasing: "商品" {
+product_master -> goods_flow.purchasing: "仕入先・発注単位"
+goods_flow.purchasing <- goods_flow.inventory: "補充依頼"
+supplier <- goods_flow.purchasing: "発注"
+supplier -> goods_flow.purchasing: "商品" {
   class: material_flow
 }
-purchasing -> display_shelf: "商品" {
+goods_flow.purchasing -> display_shelf: "商品" {
   class: material_flow
 }
-purchasing -> purchase_record: "仕入情報"
-purchasing -> inventory_record: "入荷数量"
-purchasing -> sales: "入荷数量・受入結果"
-customer -> sales: "購入依頼・支払"
-display_shelf -> sales: "商品" {
+goods_flow.purchasing -> purchase_record: "仕入情報"
+goods_flow.purchasing -> inventory_record: "入荷数量"
+goods_flow.purchasing -> goods_flow.sales: "入荷数量・受入結果"
+customer -> goods_flow.sales: "購入依頼・支払"
+display_shelf -> goods_flow.sales: "商品" {
   class: material_flow
 }
-customer <- sales: "商品" {
+customer <- goods_flow.sales: "商品" {
   class: material_flow
 }
-product_master -> sales: "売価"
-customer_master -> sales: "つけ上限"
-sales <- credit_ledger: "つけ残高"
-sales -> sales_record: "販売情報"
-sales -> credit_ledger: "つけ販売情報"
-sales_record -> inventory: "販売数量"
-product_master -> inventory: "補充基準"
-inventory -> inventory_record: "販売による出庫数量"
-customer -> customer_management: "登録依頼・つけの支払"
-credit_ledger -> customer_management: "つけ残高"
-customer_master <- customer_management: "顧客情報・つけ上限"
-credit_ledger <- customer_management: "精算記録"
-sales_record -> closing: "当日の販売"
-purchase_record -> closing: "当日の仕入額"
-inventory_record -> closing: "在庫差異"
-credit_ledger -> closing: "つけ残高合計"
-closing -> daily_closing_record: "日次締め"
-closing -> monthly_report: "月次の売上・欠品・つけ残高"
-product_master <- closing: "売価・補充基準の見直し"
-customer_master <- closing: "つけ上限の見直し"
+product_master -> goods_flow.sales: "売価"
+customer_master -> goods_flow.sales: "つけ上限"
+goods_flow.sales <- credit_ledger: "つけ残高"
+goods_flow.sales -> sales_record: "販売情報"
+goods_flow.sales -> credit_ledger: "つけ販売情報"
+sales_record -> goods_flow.inventory: "販売数量"
+product_master -> goods_flow.inventory: "補充基準"
+goods_flow.inventory -> inventory_record: "販売による出庫数量"
+customer -> credit_and_closing.customer_management: "登録依頼・つけの支払"
+credit_ledger -> credit_and_closing.customer_management: "つけ残高"
+customer_master <- credit_and_closing.customer_management: "顧客情報・つけ上限"
+credit_ledger <- credit_and_closing.customer_management: "精算記録"
+sales_record -> credit_and_closing.closing: "当日の販売"
+purchase_record -> credit_and_closing.closing: "当日の仕入額"
+inventory_record -> credit_and_closing.closing: "在庫差異"
+credit_ledger -> credit_and_closing.closing: "つけ残高合計"
+credit_and_closing.closing -> daily_closing_record: "日次締め"
+credit_and_closing.closing -> monthly_report: "月次の売上・欠品・つけ残高"
+product_master <- credit_and_closing.closing: "売価・補充基準の見直し"
+customer_master <- credit_and_closing.closing: "つけ上限の見直し"
 ```
 
 仕入・販売・在庫・顧客・締めの五つのグループが、商品と支払を受け渡し、台帳や記録を読み書きして店舗運営を支える関係を示す。
@@ -282,11 +295,13 @@ customer_master <- closing: "つけ上限の見直し"
 
 本プロダクトの全 CDFD（本書、プロセスグループ別 CDFD、ユースケース別 CDFD）が共通して参照するノード形状・色・絵文字の対応を示す。個々の CDFD は、本章の定義を再掲せず、本章への参照に留める。
 
-図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用し、`direction: down` で縦に配置する。プロセスは五つのプロセスグループの代表ノード、データストアは一覧の各行をノードとする。
+図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用する。全体概要とプロセスグループ別 CDFD は `direction: down` で縦に配置し、ユースケース別 CDFD は `sequence_diagram` で描く。全体概要のプロセスは五つのプロセスグループの代表ノード、データストアは一覧の各行をノードとする。
 
-矢印は情報または実行要求の受け渡しであり、実行順や毎回の通過を意味しない。更新の線は更新前の参照を含む。配置制御用の非表示の線は受け渡しを表さない。
+全体概要は業務のまとまりを薄いグレーの枠で、プロセスグループ別 CDFD は担当のレーンを白地の枠で、データストアと物理保管をまとめる記録・保管を白地の破線の枠で囲む。
 
-起点イベントと担当はプロセス領域の表に置き、図では省略する。店主代表と家族利用者代表は領域の担当であり、対象範囲外の顧客と仕入先だけを外部主体にする。
+矢印は情報または実行要求の受け渡しであり、全体概要では実行順や毎回の通過を意味しない。順序は、プロセスグループ別 CDFD では受け渡しのラベル先頭の手順の番号で、ユースケース別 CDFD では矢印の上から下への並びで表す。更新の線は更新前の参照を含む。配置制御用の非表示の線は受け渡しを表さない。
+
+全体概要の図では、起点イベントと担当をプロセス領域の表に置き、図から省く。店主代表と家族利用者代表は領域の担当であり、対象範囲外の顧客と仕入先だけを外部主体にする。
 
 ```d2
 direction: down
@@ -386,8 +401,11 @@ process_node -> physical_store_node: "物の流れ" {
 | データストア（トランザクションデータ） | 円柱（`shape: cylinder`） | 中間の緑（`#c8e6c9` / `#2e7d32`） | 保管物が伝わる絵文字（例: 📒） |
 | 物理保管 | 大角丸四角形（`style.border-radius: 20`） | 中間の緑（トランザクションデータと同じ） | 保管場所が伝わる絵文字（例: 🏬） |
 | 外部主体 | 四角形（`shape: rectangle`） | グレー（`#f5f7fa` / `#607d8b`） | 主体が伝わる絵文字（例: 🧑） |
-| 情報の流れ | ラベル付き通常線 `->`（戻りは `<-`） | — | — |
-| 物の流れ | ラベル付き太線 `->`（`material_flow` class） | — | — |
+| 業務のまとまり（全体概要） | コンテナ（`area` class） | 薄いグレーの塗りと枠（`#fafafa` / `#9e9e9e`） | なし |
+| 担当のレーン（プロセスグループ別） | 一番外のコンテナ（`lane` class）。表示ラベルは担当名 | 白の塗りとグレーの枠（`#ffffff` / `#90a4ae`） | なし |
+| 記録・保管（プロセスグループ別） | 一番下のコンテナ（`store_area` class）。担当ではない | 担当のレーンと同じ色の破線の枠 | なし |
+| 情報の流れ | ラベル付き通常線 `->`（戻りは `<-`）。プロセスグループ別はラベル先頭に手順の番号 | — | — |
+| 物の流れ | ラベル付き太線 `->`（`material_flow` class）。番号はほかの線と同じ | — | — |
 
 データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。マスタ・構成データは、他のプロセスから参照される比較的安定した基準情報（商品台帳、顧客台帳）を指す。トランザクションデータは、業務活動に伴い都度更新される記録（販売記録、仕入記録、在庫記録、つけ台帳、日次締め記録、月次報告）を指す。物理保管は現物の保管先であり、いずれの区分にも属さない。物理保管にトランザクションデータと同じ色を使うのは、「データストア」の章で述べたとおり図に置くための例外であり、区分への所属を意味しない。
 

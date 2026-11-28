@@ -69,7 +69,7 @@ specdojo:
 在庫が承認済みの補充依頼を仕入へ渡し、仕入が入荷数量・受入結果を記録して、販売が売場商品を引き受ける。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -125,19 +125,19 @@ start: "⚡ 在庫が補充基準を\n下回った" { class: event }
 inventory: "📦 在庫\nP-05〜P-06" { class: process }
 purchasing: "🚚 仕入\nP-01〜P-02" { class: process }
 sales: "🛒 販売\nP-03〜P-04" { class: process }
-end: "⚡ 販売が売場商品を\n扱える" { class: event }
 product_master: "📐 商品台帳" { class: store_master }
 inventory_record: "📒 在庫記録" { class: store_transaction }
 purchase_record: "📒 仕入記録" { class: store_transaction }
 display_shelf: "🏬 売場棚" { class: physical_store }
+end: "⚡ 販売が売場商品を\n扱える" { class: event }
 
 start -> inventory: "起動条件"
 product_master -> inventory: "補充基準"
-product_master -> purchasing: "仕入先・発注単位"
 inventory_record -> inventory: "在庫数量"
 inventory -> purchasing: "補充依頼（商品・数量・承認）"
+product_master -> purchasing: "仕入先・発注単位"
 purchasing -> purchase_record: "発注・受入結果"
-inventory_record <- purchasing: "入荷数量"
+purchasing -> inventory_record: "入荷数量"
 purchasing -> display_shelf: "受入品" { class: material_flow }
 purchasing -> sales: "入荷数量・受入結果"
 display_shelf -> sales: "売場商品" { class: material_flow }
@@ -151,7 +151,7 @@ sales -> end: "販売対象の引受結果"
 仕入は補充依頼の不足を在庫へ返し、販売は受入結果や売場配置の不一致を仕入へ返す。返された側は、補完・再判断した情報を再提示する。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -169,9 +169,9 @@ inventory: "📦 在庫\nP-05〜P-06" { class: process }
 purchasing: "🚚 仕入\nP-01〜P-02" { class: process }
 sales: "🛒 販売\nP-03〜P-04" { class: process }
 
-inventory <- purchasing: "不足項目・商品候補・現在庫・補充基準"
+purchasing -> inventory: "不足項目・商品候補・現在庫・補充基準"
 inventory -> purchasing: "修正・再承認済みの補充依頼"
-purchasing <- sales: "数量の差異・未確定の受入結果・配置状況"
+sales -> purchasing: "数量の差異・未確定の受入結果・配置状況"
 purchasing -> sales: "照合・配置確認済みの入荷数量・受入結果"
 ```
 
