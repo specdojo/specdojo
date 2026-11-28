@@ -93,3 +93,16 @@
       from: "-"
       to: "executor reported incomplete: PJR-9TSG の plan の 38 行目は autolink に直し、個票を更新した。ただし validate:history-links は、runner 管理の run の plan.md が 36 行目に同じラベル付きリンクの引用を持つため、まだ 1 件失敗する。"
   previous_event_id: reg_34abb75d0ff24e9a8c20d49264e2f81a
+- v: 1
+  id: reg_5ea005de23254dc1b28b2cdef131ab1e
+  ts: "2026-11-28T14:33:03Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: 入力に書き写したラベル付きリンクが履歴のリンクの検査に当たるため、記法を使わない文に直す
+  changes:
+    - field: input
+      from: '["2026-11-28 の PJR-9GB9 の実行で、executor の npm run validate:history-links が exit 1 になった。原因は pjr-9tsg-20261102T110745Z-28a990e7-plan.md の 38 行目の [SpecDojo](https://specdojo.org/) で、9GB9 とは関係がない（specdojo-orchestrator が develop で確かめた）。"]'
+      to: '["2026-11-28 の PJR-9GB9 の実行で、executor の npm run validate:history-links が exit 1 になった。原因は pjr-9tsg-20261102T110745Z-28a990e7-plan.md の 38 行目の、表示名 SpecDojo と URL <https://specdojo.org/> のラベル付きリンクで、9GB9 とは関係がない（specdojo-orchestrator が develop で確かめた）。"]'
+  previous_event_id: reg_3096a46cb2954666837277787bea224c
