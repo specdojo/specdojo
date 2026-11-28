@@ -42,9 +42,12 @@ README 冒頭と package.json の description を、specdojo-philosophy の分�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                     | 担当  | 状態 | メモ |
+| --- | -------------------------------------------------------- | ----- | ---- | ---- |
+| 1   | README の日本語の冒頭を CSpE の位置付けに直す            | BA    | open | -    |
+| 2   | `package.json` の `description` の案を対応結果に書く     | BA    | open | -    |
+| 3   | `lint:md` と親の検証を通す                               | BA    | open | -    |
+| 4   | 文面と `description` の案を indie が確かめ、案を反映する | indie | open | -    |
 
 ## 5. 対応結果
 
