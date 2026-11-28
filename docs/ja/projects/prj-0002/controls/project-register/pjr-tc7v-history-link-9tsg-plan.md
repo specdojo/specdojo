@@ -10,7 +10,7 @@ specdojo:
   item_status: waiting
   priority: low
   registered_at: "2026-11-28T14:25:04Z"
-  block_reason: "executor reported incomplete: PJR-9TSG の plan の 38 行目は autolink に直し、個票を更新した。ただし validate:history-links は、runner 管理の run の plan.md が 36 行目に同じラベル付きリンクの引用を持つため、まだ 1 件失敗する。"
+  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/integrate.log; files=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/plan.md"
   derived_from:
     - PJR-9GB9
 ---
