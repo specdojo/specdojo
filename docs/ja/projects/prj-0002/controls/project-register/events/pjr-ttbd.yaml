@@ -38,3 +38,19 @@
     - field: derived_from
       from: ""
       to: '["PJR-V8YJ"]'
+- v: 1
+  id: reg_f6cd954e23b34b348feaadfaae0c8765
+  ts: "2026-11-28T23:55:07Z"
+  action: defer
+  actor: indie
+  from_status: open
+  to_status: deferred
+  reason: indie の指示（2026-11-29）
+  changes:
+    - field: status
+      from: open
+      to: deferred
+    - field: conclusion
+      from: "-"
+      to: specdojo-assets の作業は prj-0002 の範囲の外とし、別に作る project で扱うため。その project ができたら移す
+  previous_event_id: reg_ef3c66c84f31410c8cc9a62bb700190e

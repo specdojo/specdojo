@@ -7,9 +7,10 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: deferred
   priority: low
   registered_at: "2026-11-28T23:54:02Z"
+  conclusion: specdojo-assets の作業は prj-0002 の範囲の外とし、別に作る project で扱うため。その project ができたら移す
   derived_from:
     - PJR-V8YJ
 ---
