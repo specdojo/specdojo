@@ -29,3 +29,19 @@
     - field: registered
       from: ""
       to: "2026-11-28"
+- v: 1
+  id: reg_40278aaf9f1e41569e31fd77fe344d58
+  ts: "2026-11-28T14:45:56Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 引き継ぎ元と先 を書く
+  changes:
+    - field: section
+      from: ""
+      to: 引き継ぎ元と先
+    - field: description
+      from: _TODO_
+      to: "- 引き継ぎ元: specdojo-orchestrator（Claude Code、2026-11-28 夜のセッション）。 - 引き継ぎ先: 次に prj-0002 を扱う対話型オーケストレーター。"
+  previous_event_id: reg_139ba5987e794f17a566022fdb5048f6
