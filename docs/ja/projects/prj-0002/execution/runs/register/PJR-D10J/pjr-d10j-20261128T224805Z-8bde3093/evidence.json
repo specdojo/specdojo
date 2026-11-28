@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-D10J",
+  "run_id": "pjr-d10j-20261128T224805Z-8bde3093",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-28T22:50:03.858Z",
+    "completed_at": "2026-11-28T22:50:26.589Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/events/pjr-d10j.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/pjr-d10j-prj-scope-refine.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/pjr-d10j-prj-scope-refine.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": ".../controls/project-register/pjr-d10j-prj-scope-refine.md     |  7 +++++--\n .../pjr-d10j-20261128T224805Z-8bde3093/pipeline-state.json     | 10 +++++-----\n 2 files changed, 10 insertions(+), 7 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run lint:md:changed",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "親 runner が実行する許可リストの検査のため、executor では実行・報告しない。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:fm:changed",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "親 runner が実行する許可リストの検査のため、executor では実行・報告しない。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0002:pjr-d10j-prj-scope-refine\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0002:pjr-index\n  item_type: todo\n  item_status: in-progress\n  priority: high\n  difficulty: medium\n  owner: PM\n  registered_at: \"2026-11-28T22:39:22Z\"\n  derived_from:\n    - PJR-F41K\n  depends_on:\n    - PJR-F41K\n  approach: fully-guided\n  targets:\n    - prj-0002:prj-scope\n \n… output omitted …\n表の列（対象・内容・境界／対象（Out）・理由・補足／項目・内容）、H1、frontmatter（`id`・`rulebook`）、禁止事項（設計詳細・スコープ外の未記載・どの業務も支えない対象システムの行・個人情報・受入条件の詳細化）は適合しており、本文の修正は不要と判断した。In・Out と境界の判断は、運用メモの「prj-0001 との分担」を正とする記述になっており矛盾しない。新しい事実は加えていない。\n- 磨いた点: なし（既存記述を維持）。\n- 残した `_UNDECIDED_`（対象期間の章、2 件）: prj-0002 の終わりを決める日付またはイベント、初期の対象期間と継続改善の区切りの有無。いずれも PO が成功基準を決めるときに決める。事実が入力にも登録簿にもないため残した。\n- 申し送り: `based_on` に `prj-0002:prj-overview` を置くかは、plan に `based_on` なしとあるため見送った。必要なら別途判断する。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0002:prj-scope]]"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8189 file(s), 91 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 67 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8189 file(s), 36 diagram(s), 36 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nl)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0002-PJR-D10J/project/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0002-PJR-D10J/project/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "prj-scope.md を prj-scope-rulebook に照らして確認した。章構成・表の列・H1・frontmatter・禁止事項はすべて適合しており、運用メモの「prj-0001 との分担」とも矛盾しない。修正が要る箇所はなく、本文は変更していない。個票 PJR-D10J の「対応結果」と「関連ドキュメント」を記入した。残した `_UNDECIDED_` は 2 件で、どちらも対象期間の章にある。1 件目は prj-0002 の終わりを決める日付またはイベント、2 件目は初期の対象期間と継続改善の区切りの有無。事実が入力にも登録簿にもないため、そのまま残した。",
+  "completion_status": "complete",
+  "handoff": [
+    "磨いた点: なし。構造・用語・表の整合は既に rulebook に適合しており、既存記述を維持した。",
+    "残した `_UNDECIDED_`（2 件、どちらも対象期間の章）: (1) prj-0002 の終わりを決める日付またはイベント。(2) 初期の対象期間と継続改善の区切りを置くかどうか。どちらも PO が成功基準を決めるときに決める。",
+    "`based_on` に `prj-0002:prj-overview` を置くかは、plan が `based_on` なしとしているため見送った。必要なら別途判断してほしい。",
+    "個票 PJR-D10J の「対応結果」と「関連ドキュメント」に同内容を記入済み。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0002/execution/runs/register/PJR-D10J/pjr-d10j-20261128T224805Z-8bde3093/executor.log",
+      "bytes": 2121,
+      "truncated": false
+    }
+  ]
+}
