@@ -4,11 +4,12 @@ specdojo:
   type: exec-result
   task_id: PJR-D10J
   mode: edit
-  status: in_progress
+  status: complete
   project_id: prj-0002
   origin: register
   plan_ref: runs/register/PJR-D10J/pjr-d10j-20261128T224805Z-8bde3093/plan.md
   started_at: "2026-11-28T22:48:38.145Z"
+  completed_at: "2026-11-28T22:50:44.557Z"
   agent: sonnet-executor
   approach: fully-guided
   targets:
@@ -19,16 +20,21 @@ specdojo:
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- prj-scope.md を prj-scope-rulebook に照らして確認した。章構成・表の列・H1・frontmatter・禁止事項はすべて適合しており、運用メモの「prj-0001 との分担」とも矛盾しない。修正が要る箇所はなく、本文は変更していない。個票 PJR-D10J の「対応結果」と「関連ドキュメント」を記入した。残した `_UNDECIDED_` は 2 件で、どちらも対象期間の章にある。1 件目は prj-0002 の終わりを決める日付またはイベント、2 件目は初期の対象期間と継続改善の区切りの有無。事実が入力にも登録簿にもないため、そのまま残した。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- なし
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- 磨いた点: なし。構造・用語・表の整合は既に rulebook に適合しており、既存記述を維持した。
+- 残した `_UNDECIDED_`（2 件、どちらも対象期間の章）: (1) prj-0002 の終わりを決める日付またはイベント。(2) 初期の対象期間と継続改善の区切りを置くかどうか。どちらも PO が成功基準を決めるときに決める。
+- `based_on` に `prj-0002:prj-overview` を置くかは、plan が `based_on` なしとしているため見送った。必要なら別途判断してほしい。
+- 個票 PJR-D10J の「対応結果」と「関連ドキュメント」に同内容を記入済み。
+- 適用外の検証: `npm run lint:md:changed`（親 runner が実行する許可リストの検査のため、executor では実行・報告しない。）
+- 適用外の検証: `npm run lint:fm:changed`（親 runner が実行する許可リストの検査のため、executor では実行・報告しない。）
 
 ## 4. 進め方と実践の型の適用
 
-_TODO_: `approach` に従ってどう進めたか、その進め方の中で実践の型（rulebook / recipe / sample / template）をどう適用したかを記入する（`draft` で任された範囲・提案値ごとの出典と選定理由・反映した元の指示、`fully-guided` で rulebook / recipe / sample に沿って既存成果物をどう磨き込んだか、`recipe-guided` で recipe のみを基準にした内容、`freeform` で実践の型より優先した実例やプロジェクト文脈、`retrofit` で実際に参照した実装パス・抽出した現在動作・反映/新設判断・未反映の乖離・未確認範囲、`rulebook-authoring` などの authoring 系で手本から一般化した内容・変更しなかった手本・参照の付け替えまたは見送り、`rulebook-maintenance` などの maintenance 系で見直した実践の型とその根拠、など）。実践の型を基準にしなかった場合は、その判断と代わりに根拠にした内容も記入する。複数文書間に矛盾があり rulebook を正として判断した箇所、参照範囲から外れていた文書とその代わりに根拠にした内容があれば、あわせて記録する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
