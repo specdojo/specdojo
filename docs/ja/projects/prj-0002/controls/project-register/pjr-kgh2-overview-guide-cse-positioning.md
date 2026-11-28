@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-kgh2-overview-guide-cse-positioning
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: rejected
   priority: medium
   owner: BA
   registered_at: "2026-11-21T09:48:25Z"
   due_on: null
+  completed_at: "2026-11-28T22:16:20Z"
+  conclusion: specdojo 本体の修正は prj-0001 の責務とするため、prj-0001 の PJR-N31G へ移した。着手前のため戻す変更はない
   derived_from:
     - PJR-PW1Y
   commit_type: docs

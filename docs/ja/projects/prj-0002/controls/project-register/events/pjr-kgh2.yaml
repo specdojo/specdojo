@@ -38,3 +38,22 @@
     - field: commit_type
       from: ""
       to: docs
+- v: 1
+  id: reg_16690933fe7f48c289df9ba09335a968
+  ts: "2026-11-28T22:16:20Z"
+  action: reject
+  actor: indie
+  from_status: open
+  to_status: rejected
+  reason: prj-0002 は specdojo-lp のための project とする indie の決定（2026-11-29、B 案）
+  changes:
+    - field: status
+      from: open
+      to: rejected
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: specdojo 本体の修正は prj-0001 の責務とするため、prj-0001 の PJR-N31G へ移した。着手前のため戻す変更はない
+  previous_event_id: reg_822889a1c58e4fda8f1805dfff9ce23e
