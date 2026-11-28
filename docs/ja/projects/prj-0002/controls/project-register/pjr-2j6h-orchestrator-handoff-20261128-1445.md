@@ -46,7 +46,13 @@ specdojo:
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+- 2026-11-28 に v0.10.0 と prj-0001 の develop（`902f741042`）を prj-0002 の develop へ取り込み、origin へ push した。その後の記帳と run の commit は push していない。
+- prj-0002 の CLI は `node dist/specdojo.js` で起動した。PATH の `specdojo` は prj-0001 の checkout（`specdojo`）の dist につながっている。
+- codex は 2026-12-01 01:00 JST まで使わない（indie の依頼）。夜の run は opus-executor・sonnet-executor と sonnet-reporter で流した。
+- specdojo-lp の型検査とビルドは executor の sandbox で流せない。sandbox の外で `ASTRO_TELEMETRY_DISABLED=1 npm run typecheck` と `npm run build` を流して確かめる。
+- 起票の `--input` に、違反と同じ記法（外部 URL のラベル付きリンク）を書き写さない。入力は run の plan に写され、plan は runner が守る記録のため executor では直せない。
+- prj-0001 の PJR-0GPZ: 旧い置き場（`exec/plans`・`exec/results`）の変更は、統合で黙って外され、run は成功と報告される。直るまでは、こうしたファイルの直しを exec に任せない。
+- prj-0001 の同期ブランチの設定は prj-0002 を知らないため、prj-0001 への起票で `--from prj-0002:...` は使えない。由来は入力に書いた。
 
 ## 6. 関連ドキュメント
 

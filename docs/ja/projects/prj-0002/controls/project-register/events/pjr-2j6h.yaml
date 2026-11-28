@@ -58,3 +58,16 @@
       from: ""
       to: 有効な承認の範囲
   previous_event_id: reg_40278aaf9f1e41569e31fd77fe344d58
+- v: 1
+  id: reg_6f5be9874ac5400bb90714cd6c82bd98
+  ts: "2026-11-28T14:46:55Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 注意点 を書く
+  changes:
+    - field: section
+      from: ""
+      to: 注意点
+  previous_event_id: reg_1f49b9196005485c9d9b1d48d7d90b8d
