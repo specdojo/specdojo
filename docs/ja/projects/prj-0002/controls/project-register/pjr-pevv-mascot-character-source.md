@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: deferred
   priority: medium
   owner: UX
   registered_at: "2026-10-12T09:49:26Z"
   due_on: "2026-10-31"
+  conclusion: specdojo-assets の作業は prj-0002 の範囲の外とし、別に作る project で扱うため。その project ができたら移す
 ---
 
 # PJR-PEVV 道着を着たカワウソのキャラクターの設定と原本を作る

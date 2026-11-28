@@ -32,3 +32,19 @@
     - field: due
       from: ""
       to: "2026-10-31"
+- v: 1
+  id: reg_f888b8221dfd401a855149c877acb6d3
+  ts: "2026-11-28T23:54:34Z"
+  action: defer
+  actor: indie
+  from_status: open
+  to_status: deferred
+  reason: indie の指示（2026-11-29）
+  changes:
+    - field: status
+      from: open
+      to: deferred
+    - field: conclusion
+      from: "-"
+      to: specdojo-assets の作業は prj-0002 の範囲の外とし、別に作る project で扱うため。その project ができたら移す
+  previous_event_id: reg_cdce51bf464841bcb29f50ab3e3076ed
