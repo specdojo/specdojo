@@ -1,0 +1,43 @@
+---
+specdojo:
+  id: prj-0002:pjr-tc7v-history-link-9tsg-plan
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0002:pjr-index
+  item_type: todo
+  item_status: open
+  priority: low
+  registered_at: "2026-11-28T14:25:04Z"
+  derived_from:
+    - PJR-9GB9
+---
+
+# PJR-TC7V PJR-9TSG の plan のラベル付きリンクを autolink に直す
+
+## 1. 概要
+
+prj-0002 の PJR-9TSG の plan に外部 URL のラベル付きリンクが 1 件あり、npm run validate:history-links と npm run check が develop で失敗するため、記法を autolink に直す
+
+## 2. 入力
+
+- 2026-11-28 の PJR-9GB9 の実行で、executor の npm run validate:history-links が exit 1 になった。原因は pjr-9tsg-20261102T110745Z-28a990e7-plan.md の 38 行目の [SpecDojo](https://specdojo.org/) で、9GB9 とは関係がない（specdojo-orchestrator が develop で確かめた）。
+
+## 3. 完了条件
+
+- _TODO_: 完了と判断できる具体的な条件を記載する。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
