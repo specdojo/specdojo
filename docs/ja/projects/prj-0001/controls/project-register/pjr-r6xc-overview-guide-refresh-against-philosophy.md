@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   registered_at: "2026-11-28T23:22:58Z"
@@ -41,17 +41,66 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                   | 担当  | 状態 | メモ |
-| --- | ---------------------------------------------------------------------- | ----- | ---- | ---- |
-| 1   | SpecDojo Unit と基本的な流れの章の古い記述を洗い出し、今の仕組みに直す | BA    | open | -    |
-| 2   | 全章を philosophy の 2 文書と突き合わせ、食い違いを直す                | BA    | open | -    |
-| 3   | `lint:md`・`validate:history-links` と親の検証を通す                   | BA    | open | -    |
-| 4   | 文面を indie が確かめる                                                | indie | open | -    |
+| No  | 作業                                                                   | 担当  | 状態 | メモ                                                                                                             |
+| --- | ---------------------------------------------------------------------- | ----- | ---- | ---------------------------------------------------------------------------------------------------------------- |
+| 1   | SpecDojo Unit と基本的な流れの章の古い記述を洗い出し、今の仕組みに直す | BA    | done | 対応結果の「今の仕組みと違っていた記述」の表に 8 件                                                              |
+| 2   | 全章を philosophy の 2 文書と突き合わせ、食い違いを直す                | BA    | done | 3 件を直し、残りの章は食い違いなしを確認                                                                         |
+| 3   | `lint:md`・`validate:history-links` と親の検証を通す                   | BA    | done | 対象ファイルの markdownlint と `validate:history-links` を executor で実行。`lint:md` ほかは親 runner が実行する |
+| 4   | 文面を indie が確かめる                                                | indie | open | 人の確認のため executor は実行できない                                                                           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`specdojo-overview-guide` だけを直した。philosophy の 2 文書、英語版、README、`CHANGELOG.md` は変えていない。理解の負債・CSpE・Spec道の記述（「SpecDojoとは」と「解く課題と答え」）は変えていない。
+
+### 5.1. 今の仕組みと違っていた記述
+
+| No  | 章                                | 古かった記述                                                                                                                                                                                                                        | 根拠の文書                                                                                                                                                                                               | 直し方                                                                                                                                                                                                                                                                                              |
+| --- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | SpecDojo Unitと二種類の文書       | Unit を「プロダクト文脈に属する文書群」とだけ書き、型（Kata）を含めていなかった                                                                                                                                                     | [[specdojo:docs-structure-guide\|ドキュメント構成ガイド]] の「SpecDojoで扱うドキュメントの全体構成」                                                                                                     | Unit をプロダクトドキュメント・プロジェクトドキュメント・型をまとめて扱う管理境界と書き直した                                                                                                                                                                                                       |
+| 2   | SpecDojo Unitと二種類の文書（図） | 図が Unit の下に文書を並べるだけで、型がなく、既定の別リポジトリ構成での置き場所も表していなかった                                                                                                                                  | [[specdojo:docs-structure-guide\|ドキュメント構成ガイド]] の「別リポジトリ構成」                                                                                                                         | 図を Unit の中にプロダクトリポジトリ `app1/`（プロダクトドキュメント）とプロジェクトリポジトリ `app1-specdojo/`（プロジェクトドキュメント・型）を置く形に描き直し、本文の重複していた配置の説明を図に寄せた                                                                                         |
+| 3   | SpecDojo Unitと二種類の文書       | プロダクトリポジトリを変更する方法に触れていなかった                                                                                                                                                                                | [[specdojo:docs-structure-guide\|ドキュメント構成ガイド]] の「採用条件」「現行実装の境界」                                                                                                               | project に `repos` を宣言し、exec の worktree 実行でリポジトリごとに統合する旨を 1 文足し、採用条件・現行実装の境界の参照先を示した                                                                                                                                                                 |
+| 4   | SpecDojo Unitと二種類の文書（表） | プロジェクトドキュメントのライフサイクルが「完了後に残す」で、構成ガイドの「完了後はアーカイブされます」と食い違っていた                                                                                                            | [[specdojo:docs-structure-guide\|ドキュメント構成ガイド]] の「プロジェクトドキュメント」                                                                                                                 | 「完了後はアーカイブする」にそろえた                                                                                                                                                                                                                                                                |
+| 5   | プロジェクトの基本的な流れ        | epic を「業務の起点」とだけ書き、全体計画の正本として範囲・順序・期間を持つこと、`dashboard build` で確かめることを書いていなかった                                                                                                 | [[specdojo:register-operation-guide\|登録簿運用ガイド]] の「track の仕事を epic と子 todo で管理する」「全体計画を確認する」                                                                             | 手順 3 を、epic が `domains`・`depends_on`・予定開始日と期限を持ち `dashboard build` で確かめる形に直し、図の epic の箱も合わせた                                                                                                                                                                   |
+| 6   | プロジェクトの基本的な流れ        | 「カタログ作成 todo の完了から `catalog_status` が導出され」と、互換用 timeline の表示のための値を、strategy 作成の前提のように書いていた。子 todo の作り方（`--approach` と `--target`）と strategy の展開に使うコマンドもなかった | [[specdojo:command-reference\|CLIコマンドリファレンス]] の register 専用 approach（`catalog-planning`・`strategy-planning`）、[[specdojo:exec-operation-guide\|exec運用ガイド]] の「実行経路の使い分け」 | 手順 4 を、`--approach catalog-planning --target domain:<id>` と `--approach strategy-planning --target track:<id>` の子 todo を `exec run --register` で実行し、`schedule strategy generate` と `schedule build --track` で Schedule に展開する形に直した。`catalog_status` には触れないことにした |
+| 7   | プロジェクトの基本的な流れ        | schedule の実行に使うコマンドがなかった                                                                                                                                                                                             | [[specdojo:schedule-operation-guide\|Schedule実行運用ガイド]] の「自動実行」、[[specdojo:exec-operation-guide\|exec運用ガイド]]                                                                          | 手順 5 と図に `exec run --auto`（`--track` で絞る）/ `--task` を書いた                                                                                                                                                                                                                              |
+| 8   | 成果物から実行管理への展開（表）  | `exec run --track` / `--auto` と書いていたが、`--track` は `--auto` が必須の絞り込みで、単独の実行の入口ではない                                                                                                                    | [[specdojo:schedule-operation-guide\|Schedule実行運用ガイド]] の「自動実行フロー」                                                                                                                       | `exec run --auto`（`--track` で絞る）/ `--task` に直した。担当章の外だが、同じ流れの説明で事実と違うため直した                                                                                                                                                                                      |
+
+### 5.2. philosophy の 2 文書との突き合わせ
+
+| 章                           | 結果                     | 内容                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SpecDojoとは（提供するもの） | 直した                   | 流（Ryu）の値を「型の整備状況と grade の結果から」導くとしていたが、[[specdojo:specdojo-philosophy\|SpecDojo の考え方]] の「三つの関係」は目的（strategy の `approach_rules`）と Kata の判定結果から導くとしている。schedule では `approach_rules` の目的と型の整備状況・grade から `schedule strategy generate` が導き、register の todo では `--approach` で宣言する、と直した |
+| SpecDojoとは（それ以外の節） | 食い違いなし             | 理解の負債、記して・形にして・磨き続ける、4 段（復元・確認状態・人の確定・記録）、CSpE と Spec道 の書き方は philosophy の「SpecDojo が解く課題: 理解の負債」「分野: Continuous Specification Engineering」と一致した                                                                                                                                                             |
+| 基本方針                     | 直した                   | Kata・Waza・Ryu の行で Ryu が「型をどこまで基準にするか」だけになっており、philosophy の「型の整備状況と目的に応じた進め方を選ぶ」が抜けていた。「目的と型の整備状況に応じて」を足した。Docs as Code・Human & AI Readability は一致した（ID とトレーサビリティは philosophy の設計原則で Docs as Code に対応づけられている）                                                     |
+| SpecDojo Unitと二種類の文書  | 食い違いなし             | philosophy の 2 文書は Unit と文書分類を扱わない（[[specdojo:needs-to-implementation-philosophy\|要求から実装までの考え方]] は分類と配置を扱わないことを明記している）                                                                                                                                                                                                           |
+| 型の役割                     | 直した                   | 「型は 8 種類の文書として具体化される」とだけ書いており、philosophy の「三つの概念と役割」が Kata の実体を rulebook / recipe / sample / template の 4 種とすることとのつながりが読めなかった。8 種類は型の構成ガイドに合わせて残し、4 種が成果物を作る基準そのもので philosophy が Kata の実体とするものだと明記した                                                             |
+| プロジェクトの基本的な流れ   | 直した（5.1 と合わせて） | philosophy の「磨き続ける」と「三つの関係」の循環（成果物から maintenance 系で型を見直す）が流れに出ていなかった。図に「改善点を次の項目へ」の戻りを足し、手順 8 に改善点の起票と maintenance 系の `approach` による型の見直しを足した。要求から実装までの概念は工程や作成順を固定しないという考え方とも食い違いはない                                                           |
+| 成果物から実行管理への展開   | 食い違いなし             | 技のマトリクスと「流が型をどこまで基準にするかを決める」は philosophy と一致した                                                                                                                                                                                                                                                                                                 |
+| 遂行を支える機能             | 食い違いなし             | philosophy の「小さく始めて、必要に応じて拡張する」と一致した                                                                                                                                                                                                                                                                                                                    |
+| 目的別の次の読み物           | 食い違いなし             | philosophy の 2 文書の位置付けと説明は各文書の冒頭と一致した                                                                                                                                                                                                                                                                                                                     |
+
+### 5.3. philosophy 側を直す案
+
+- [[specdojo:specdojo-philosophy|SpecDojo の考え方]] の「三つの概念と役割」は Kata の実体を実践の型 4 種とし、[[specdojo:practice-system-composition-guide|型の構成ガイド]] は型を 8 種の文書で構成するとしている。philosophy の表の下に「philosophy / standard / guide / reference は実践の型を支える文書で、型の構成ガイドでは型の 8 種別に含める」と 1 文足すと、広い意味の型と Kata の実体の関係が philosophy からも読める。本タスクでは philosophy を変えていない。
+
+### 5.4. 迷った点と決めたこと
+
+- `catalog_status` は、`src/register/catalog-status.ts` で catalog-planning の todo の状態から導き、互換用 timeline と dashboard の表示に使う値である。strategy-planning の前提ではないため、入口の文書では触れないことにした。
+- 型の種別数は、型の構成の正本である型の構成ガイドに合わせて 8 種のまま残し、philosophy の Kata（4 種）との関係を本文で明記することにした。philosophy を変えない完了条件があるため。
+- 成果物から実行管理への展開の表の `exec run --track` は担当の 2 章の外だが、同じガイドの事実の誤りで、流れの章と同じコマンドの説明のため直した。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Changed
+- 行の文案: 全体概要ガイドの「SpecDojo Unitと二種類の文書」と「プロジェクトの基本的な流れ」を今の仕組みに合わせました。Unit に型を含め、図を別リポジトリ構成の配置で描き直し、epic・`catalog-planning`・`strategy-planning`・`exec run --auto` による流れに改めました。あわせて流（Ryu）の導出と型の 4 種・8 種の関係を SpecDojo の考え方とそろえました（PJR-R6XC）。
+
+### 5.6. 残課題
+
+- 作業内容 4（文面を indie が確かめる）は人の確認のため残っている。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-overview-guide|全体概要ガイド]]: 変更した文書。
+- [[specdojo:specdojo-philosophy|SpecDojo の考え方]]、[[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]]: 突き合わせた正本。
+- [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]、[[specdojo:register-operation-guide|登録簿運用ガイド]]、[[specdojo:exec-operation-guide|exec運用ガイド]]、[[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、[[specdojo:command-reference|CLIコマンドリファレンス]]、[[specdojo:practice-system-composition-guide|型の構成ガイド]]: 今の仕組みの根拠。
+- PJR-6V26: 派生元。
