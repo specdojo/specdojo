@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ff77d181fbae460ca70c671a779531a8
+  ts: "2026-11-28T22:37:32Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: prj-0002 のプロジェクトスコープを下書きする
+    - field: description
+      from: ""
+      to: prj-0002 が specdojo-lp だけを扱い、specdojo 本体の修正は prj-0001、specdojo-assets は別の project が扱うことを、prj-scope の型に沿ってプロジェクトスコープに下書きする
+    - field: input
+      from: ""
+      to: '["indie の決定（2026-11-29）: prj-0002 は specdojo-lp（../specdojo-lp）を作り、公開し、保つための project である。specdojo 本体の修正は prj-0001 の責務とする。specdojo-assets は別に作る project で扱い、prj-0002 の範囲から外す。","目的は、今後 prj-0002 と prj-0001 の範囲で誤解が出ないようにすること（indie の依頼、2026-11-29）。分担の詳細は prj-0002 の運用メモ（pm-orchestrator-playbook）の「prj-0001 との分担」の章にある。","2026-11-29 に、本体の修正にあたる prj-0002 の PJR-P8G7（README と package.json の紹介文）と PJR-KGH2（概要ガイド）を reject し、prj-0001 の PJR-3FPD・PJR-N31G へ移した。具体例として使ってよい。","雛形は deliverable scaffold で作成済み（commit 15c680fa37）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: PM
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: approach
+      from: ""
+      to: draft
+    - field: targets
+      from: ""
+      to: '["prj-0002:prj-scope"]'
+    - field: target_path
+      from: ""
+      to: docs/ja/projects/prj-0002/020-project-definition/prj-scope.md
+    - field: target_rulebook
+      from: ""
+      to: specdojo:prj-scope-rulebook

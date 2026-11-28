@@ -1,0 +1,59 @@
+---
+specdojo:
+  id: prj-0002:pjr-f41k-prj-scope-draft
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0002:pjr-index
+  item_type: todo
+  item_status: open
+  priority: high
+  difficulty: hard
+  owner: PM
+  registered_at: "2026-11-28T22:37:31Z"
+  approach: draft
+  targets:
+    - prj-0002:prj-scope
+  target_path: docs/ja/projects/prj-0002/020-project-definition/prj-scope.md
+  target_rulebook: specdojo:prj-scope-rulebook
+---
+
+# PJR-F41K prj-0002 のプロジェクトスコープを下書きする
+
+## 1. 概要
+
+prj-0002 が specdojo-lp だけを扱い、specdojo 本体の修正は prj-0001、specdojo-assets は別の project が扱うことを、prj-scope の型に沿ってプロジェクトスコープに下書きする
+
+## 2. 入力
+
+- indie の決定（2026-11-29）: prj-0002 は specdojo-lp（../specdojo-lp）を作り、公開し、保つための project である。specdojo 本体の修正は prj-0001 の責務とする。specdojo-assets は別に作る project で扱い、prj-0002 の範囲から外す。
+- 目的は、今後 prj-0002 と prj-0001 の範囲で誤解が出ないようにすること（indie の依頼、2026-11-29）。分担の詳細は prj-0002 の運用メモ（pm-orchestrator-playbook）の「prj-0001 との分担」の章にある。
+- 2026-11-29 に、本体の修正にあたる prj-0002 の PJR-P8G7（README と package.json の紹介文）と PJR-KGH2（概要ガイド）を reject し、prj-0001 の PJR-3FPD・PJR-N31G へ移した。具体例として使ってよい。
+- 雛形は deliverable scaffold で作成済み（commit 15c680fa37）。
+
+## 3. 完了条件
+
+- prj-scope-rulebook の章構成と必須の表に沿って、プロジェクトスコープの `_TODO_` を埋める。recipe・sample・template を参照する。
+- 対象範囲（In）に specdojo-lp の制作・公開・保守が、スコープ外（Out）に specdojo 本体の修正（prj-0001 が扱う）と specdojo-assets の変更（別に作る project が扱う）が、それぞれ理由とともに書かれている。
+- 境界の判断の仕方が、運用メモの「prj-0001 との分担」の章と矛盾しない。分担の表を丸ごと再掲せず、運用メモを参照する。
+- 書く事実は、本個票の入力と prj-0002 の登録簿の記録で確かめられるものに限る。確かめられない事実（目的の数値、期間、関係者の合意など）は推測で埋めず、`_UNDECIDED_` で残す。
+- frontmatter の `based_on` が指すプロジェクト概要（`prj-0002:prj-overview`）は prj-0002 にまだない。参照を残すか外すかを executor が決め、決めた内容と理由を本個票の対応結果と報告の `handoff` に書く。
+- 対象の成果物と本個票のほかのファイルは変えない。
+- `npm run lint:md:changed` と `npm run lint:fm:changed` が通る。
+
+## 4. 作業内容
+
+| No  | 作業                                                 | 担当 | 状態 | メモ |
+| --- | ---------------------------------------------------- | ---- | ---- | ---- |
+| 1   | 型と運用メモの分担を読み、In・Out と境界の判断を書く | PM   | open | -    |
+| 2   | 確かめられない事実を `_UNDECIDED_` で残す            | PM   | open | -    |
+| 3   | `based_on` の扱いを決め、検査を流す                  | PM   | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
