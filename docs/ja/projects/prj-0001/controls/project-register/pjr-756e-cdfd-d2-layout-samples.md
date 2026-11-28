@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: hard
   owner: BA
   registered_at: "2026-11-28T14:00:03Z"
   due_on: "2026-12-31"
@@ -46,9 +47,13 @@ PJR-DM1N の決定に沿って cdfd-d2-rulebook に図の種類ごとの描き�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                | 担当  | 状態 | メモ |
+| --- | ------------------------------------------------------------------- | ----- | ---- | ---- |
+| 1   | `cdfd-d2-rulebook` に図の種類ごとの描き方を足し、禁止事項の表を直す | BA    | open | -    |
+| 2   | 主の CDFD の rulebook 3 つで、図の描き方の記述の食い違いを直す      | BA    | open | -    |
+| 3   | 3 つの sample の D2 の図を描き直す（業務の中身・ID・表は変えない）  | BA    | open | -    |
+| 4   | `lint:d2`・`lint:md` と親の検証を通す                               | BA    | open | -    |
+| 5   | 文書サイトで 3 つの図を indie が確かめる                            | indie | open | -    |
 
 ## 5. 対応結果
 
@@ -56,4 +61,10 @@ _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-dm1n-cdfd-diagram-layout|PJR-DM1N]] CDFD の図の描き方の決定（根拠）
+- [[prj-0001:pjr-pys2-kata-wave-6-notation|PJR-PYS2]] 親の項目
+- [[prj-0001:pjr-t1d1-cdfd-concise-documents|PJR-T1D1]] 製品の CDFD をそろえる後続
+- [[specdojo:cdfd-d2-rulebook]]
+- [[specdojo:cdfd-overview-sample]]
+- [[specdojo:cdfd-sample]]
+- [[specdojo:cdfd-uc-sample]]
