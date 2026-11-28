@@ -180,3 +180,19 @@
       from: in-progress
       to: review
   previous_event_id: reg_3e8b97b127ec4ed39f6e31b2503f6094
+- v: 1
+  id: reg_792c396da3214a93aa683f7725897cee
+  ts: "2026-11-28T14:43:36Z"
+  action: wait
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: waiting
+  reason: 直す 2 つの plan は runner が守る履歴の記録で、executor の変更は統合で外される（9TSG の plan の直しは prj-0001 の PJR-0GPZ の不具合で黙って失われた）。exec では完了できないため、利用者の承認のもとで specdojo-orchestrator が直接直す
+  changes:
+    - field: status
+      from: review
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: 直す 2 つの plan は runner が守る履歴の記録で、executor の変更は統合で外される（9TSG の plan の直しは prj-0001 の PJR-0GPZ の不具合で黙って失われた）。exec では完了できないため、利用者の承認のもとで specdojo-orchestrator が直接直す
+  previous_event_id: reg_78839696cb6049aa8a48c9ccde45e9bc

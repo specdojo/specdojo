@@ -7,9 +7,10 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: waiting
   priority: low
   registered_at: "2026-11-28T14:25:04Z"
+  block_reason: 直す 2 つの plan は runner が守る履歴の記録で、executor の変更は統合で外される（9TSG の plan の直しは prj-0001 の PJR-0GPZ の不具合で黙って失われた）。exec では完了できないため、利用者の承認のもとで specdojo-orchestrator が直接直す
   derived_from:
     - PJR-9GB9
 ---
