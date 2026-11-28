@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-TC7V
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0002
   origin: register
   plan_ref: runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/plan.md
   started_at: "2026-11-28T14:34:34.822Z"
-  completed_at: "2026-11-28T14:37:22.391Z"
+  completed_at: "2026-11-28T14:39:38.415Z"
   agent: sonnet-executor
-  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/integrate.log; files=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/plan.md"
 ---
 
 # Edit Result

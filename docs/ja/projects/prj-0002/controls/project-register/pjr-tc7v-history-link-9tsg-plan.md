@@ -7,10 +7,9 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: low
   registered_at: "2026-11-28T14:25:04Z"
-  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/integrate.log; files=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/plan.md"
   derived_from:
     - PJR-9GB9
 ---
@@ -35,9 +34,9 @@ prj-0002 の PJR-9TSG の plan に外部 URL のラベル付きリンクが 1 �
 
 ## 4. 作業内容
 
-| No  | 作業                                         | 担当 | 状態 | メモ |
-| --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | plan のラベル付きリンクを autolink に直す    | DEV  | done | 9TSG の plan と 1 回目の run の plan の計 2 行 |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                              |
+| --- | -------------------------------------------- | ---- | ---- | ----------------------------------------------------------------- |
+| 1   | plan のラベル付きリンクを autolink に直す    | DEV  | done | 9TSG の plan と 1 回目の run の plan の計 2 行                    |
 | 2   | 履歴のリンクの検査と Markdown の lint を流す | DEV  | done | validate:history-links を実行。lint:md:changed は親 runner が実行 |
 
 ## 5. 対応結果

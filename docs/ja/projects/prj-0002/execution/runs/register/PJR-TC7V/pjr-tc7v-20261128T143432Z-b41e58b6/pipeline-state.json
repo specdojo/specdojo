@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-TC7V",
   "run_id": "pjr-tc7v-20261128T143432Z-b41e58b6",
-  "updated_at": "2026-11-28T14:37:23.117Z",
+  "updated_at": "2026-11-28T14:39:38.448Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "failed",
-      "actor": "sonnet-executor",
-      "attempts": 1,
-      "started_at": "2026-11-28T14:37:22.406Z",
-      "completed_at": "2026-11-28T14:37:23.117Z",
+      "status": "running",
+      "actor": "sonnet-reporter",
+      "attempts": 2,
+      "started_at": "2026-11-28T14:39:38.448Z",
+      "completed_at": null,
       "artifact_ref": null,
       "repos": {
         "project": {

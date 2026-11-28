@@ -1,0 +1,10 @@
+PJR-TC7V の作業は終わりました。外部 URL のラベル付きリンクを 2 行とも autolink に直し、`npm run validate:history-links` で `invalid` が 0 件になったことを確認しました。
+
+- **PJR-9TSG の plan:** `pjr-9tsg-20261102T110745Z-28a990e7-plan.md` の 38 行目を `本番の SpecDojo（<https://specdojo.org/>）は` にしました。
+- **1 回目の run の `plan.md`:** `pjr-tc7v-20261128T142913Z-6629249c` の 36 行目も同じ形にしました。完了条件の 2 回目の実行の項に当たります。
+- **個票:** 作業内容の 2 行を `done` にし、対応結果を記入しました。
+- **未実行の検査:** `npm run lint:md:changed` は、親 runner が実行する検査なので実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-9TSG の plan と 1 回目の run の plan.md の計 2 行を autolink 形式に修正し、個票の作業内容と対応結果を更新した。validate:history-links は invalid 0 件。","handoff":[],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"invalid が 0 件であることを確認した"}]}
+</specdojo_executor_evidence>
