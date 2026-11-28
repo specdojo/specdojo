@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-F41K",
+  "run_id": "pjr-f41k-20261128T224103Z-c27719ea",
+  "updated_at": "2026-11-28T22:44:28.490Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T22:42:20.086Z",
+      "completed_at": "2026-11-28T22:43:58.758Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-F41K/pjr-f41k-20261128T224103Z-c27719ea/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-11-28T22:44:14.939Z",
+      "completed_at": "2026-11-28T22:44:14.939Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-F41K/pjr-f41k-20261128T224103Z-c27719ea/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T22:41:22.756Z",
+      "completed_at": "2026-11-28T22:42:20.082Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T22:44:14.955Z",
+      "completed_at": "2026-11-28T22:44:28.490Z",
+      "artifact_ref": null,
+      "repos": {
+        "specdojo-lp": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "specdojo-assets": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-28T22:44:26.252Z"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-F41K/pjr-f41k-20261128T224103Z-c27719ea/plan.md",
+    "result_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-F41K/pjr-f41k-20261128T224103Z-c27719ea/result.md"
+  }
+}

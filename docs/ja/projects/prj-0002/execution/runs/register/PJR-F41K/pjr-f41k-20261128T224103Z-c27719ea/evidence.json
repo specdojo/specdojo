@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-F41K",
+  "run_id": "pjr-f41k-20261128T224103Z-c27719ea",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-28T22:42:20.086Z",
+    "completed_at": "2026-11-28T22:43:58.598Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0002/020-project-definition/prj-scope.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/events/pjr-f41k.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/pjr-f41k-prj-scope-draft.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0002/020-project-definition/prj-scope.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/pjr-f41k-prj-scope-draft.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../prj-0002/020-project-definition/prj-scope.md   | 70 ++++++++++------------\n .../project-register/pjr-f41k-prj-scope-draft.md   |  5 +-\n .../pipeline-state.json                            | 10 ++--\n 3 files changed, 42 insertions(+), 43 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0002/020-project-definition/prj-scope.md",
+      "status": "passed",
+      "summary": "変更した成果物を整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0002/020-project-definition/prj-scope.md docs/ja/projects/prj-0002/controls/project-register/pjr-f41k-prj-scope-draft.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "変更した個票を含め、すべて valid"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8187 file(s), 91 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 67 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8187 file(s), 36 diagram(s), 36 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nl)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0002-PJR-F41K/project/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0002-PJR-F41K/project/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "prj-0002:prj-scope の雛形を埋めた。In は specdojo-lp の制作・公開・保守と prj-0002 の記録の管理、Out は specdojo 本体の修正（prj-0001）と specdojo-assets の変更（別に作る project）で、どちらも理由付き。境界の判断基準は運用メモの「prj-0001 との分担」を参照している。prj-0002 の終わりと継続改善との区切りは _UNDECIDED_ で残した。frontmatter の `based_on` からまだ存在しない prj-0002:prj-overview を外し、個票の「対応結果」の章を書いた。",
+  "completion_status": "complete",
+  "handoff": [
+    "`based_on` の扱い: `prj-0002:prj-overview` がまだないため、prj-scope の frontmatter の `based_on` から外した。存在しない文書を根拠に指すと参照が解決せず、根拠を追えないため。プロジェクト概要を作ったときに `based_on` へ戻す。PJR-F41K の「対応結果」にも同じ内容を書いた。",
+    "未決事項: prj-0002 の終わりを決める日付またはイベントと、初期対象と継続改善の区切りを `_UNDECIDED_` で残した。PO が成功基準を決めるときに決める。",
+    "PO の判断が必要: 登録簿に specdojo-assets を変える項目（PJR-PEVV と、PJR-V8YJ の assets の部分）が open のまま残っている。新しいスコープではこれらは prj-0002 の範囲外。",
+    "参照した型: prj-scope-rulebook、prj-scope-recipe、prj-scope-sample、prj-scope-template。事実の根拠: PJR-F41K の入力、pm-orchestrator-playbook の「prj-0001 との分担」、PJR-YM7M（Cloudflare への配置と独自ドメイン）、PJR-HKTJ と PJR-FSMC（アセットの書き出し）、pm-members（承認者は PO）。外部の調査はしていない。成果物の中に `_CONTEXT_` の指示はなかった。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0002/execution/runs/register/PJR-F41K/pjr-f41k-20261128T224103Z-c27719ea/executor.log",
+      "bytes": 4296,
+      "truncated": false
+    }
+  ]
+}

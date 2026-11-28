@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: hard
   owner: PM
@@ -52,7 +52,10 @@ prj-0002 が specdojo-lp だけを扱い、specdojo 本体の修正は prj-0001�
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容: [[prj-0002:prj-scope]] の `_TODO_` を型に沿って埋めた。In は specdojo-lp の制作・公開・保守と prj-0002 の記録の管理、Out は specdojo 本体の修正（prj-0001）と specdojo-assets の変更（別に作る project）とし、理由を付けた。境界の判断基準は運用メモの「prj-0001 との分担」を参照し、表は再掲していない。
+- 未確定の事実: prj-0002 の終わりの日付・イベントと、初期対象と継続改善の区切りは `_UNDECIDED_` で残した。
+- `based_on` の扱い: `prj-0002:prj-overview` はまだないため、frontmatter から外した。存在しない文書を根拠に指すと参照が解決せず、根拠を追えないため。プロジェクト概要を作ったときに `based_on` へ戻す。
+- 残課題: 登録簿に specdojo-assets を変える項目（PJR-PEVV、PJR-V8YJ の assets の部分）が open のまま残っている。新しいスコープでは prj-0002 の範囲外のため、扱いを PO が決める。
 
 ## 6. 関連ドキュメント
 

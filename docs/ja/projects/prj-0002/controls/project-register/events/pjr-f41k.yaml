@@ -50,3 +50,29 @@
     - field: target_rulebook
       from: ""
       to: specdojo:prj-scope-rulebook
+- v: 1
+  id: reg_a5bdd32d5d8d4ef4b766ded6ebd7ab7b
+  ts: "2026-11-28T22:41:16Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ff77d181fbae460ca70c671a779531a8
+- v: 1
+  id: reg_dcb1ec28466b42cfa3f6ccf90feb31cb
+  ts: "2026-11-28T22:44:26Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a5bdd32d5d8d4ef4b766ded6ebd7ab7b
