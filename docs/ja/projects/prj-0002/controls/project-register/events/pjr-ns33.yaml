@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_2cf08c0c8ae74648849c4ec85f0af9e3
+  ts: "2026-11-28T23:38:04Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 次の取り込みで、共有の文書（philosophy・README）は prj-0001 の版を採る
+    - field: description
+      from: ""
+      to: prj-0002 の develop だけにある specdojo-philosophy（PW1Y）と README（P8G7）の変更を、次に prj-0001 の develop を取り込むとき prj-0001 の版に置き換える
+    - field: input
+      from: ""
+      to: '["prj-0002 の develop には、共有の文書を prj-0002 の側だけで変えた commit がある: specdojo-philosophy の「分野: Continuous Specification Engineering」の章（58d39fc6e3、PJR-PW1Y、2026-11-21）と、README の冒頭（4b244c6569・5e03e544f0、PJR-P8G7、2026-11-28）","indie の判断（2026-11-29）: specdojo 本体の文書の修正は prj-0001 の責務とする。PW1Y の章は prj-0001 の PJR-6V26 の 3 回目で prj-0001 の philosophy に取り込み、CSpE の定義の正本にする。README は prj-0001 の PJR-3FPD で直す","prj-0001 の develop にこれらが統合された後に prj-0002 が取り込むと、2 つのファイルで衝突する。衝突したら prj-0001 の版を採り、prj-0002 の側の変更は残さない","prj-0001 の 6V26・3FPD が統合されるまで着手しない。担当・期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["prj-0001:PJR-6V26"]'
