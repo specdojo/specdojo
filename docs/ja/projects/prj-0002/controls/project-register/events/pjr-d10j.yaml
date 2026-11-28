@@ -56,3 +56,16 @@
     - field: depends_on
       from: ""
       to: '["PJR-F41K"]'
+- v: 1
+  id: reg_6ade3aad83f74a7ab28545c1578acd67
+  ts: "2026-11-28T22:48:39Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e03542522a234c2c95ece530cee76803
