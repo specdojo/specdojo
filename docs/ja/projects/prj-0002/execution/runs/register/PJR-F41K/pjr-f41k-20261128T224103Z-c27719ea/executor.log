@@ -1,0 +1,19 @@
+prj-0002 のプロジェクトスコープを下書きしました。整形のあと markdownlint と `npm run validate:history-links` が通っています。`npm run lint:md:changed` と `npm run lint:fm:changed` はこの後 runner が実行します。
+
+**変更したファイル**
+- `docs/ja/projects/prj-0002/020-project-definition/prj-scope.md`: 雛形の `_TODO_` をすべて埋めました。
+  - **対象（In）**: specdojo-lp を作る・公開する・保つことと、prj-0002 の記録の管理です。
+  - **スコープ外（Out）**: specdojo 本体の修正（prj-0001 が扱う）と specdojo-assets の変更（別に作る project が扱う）です。どちらも理由を付け、本体の修正の例として PJR-P8G7・PJR-KGH2 を prj-0001 の PJR-3FPD・PJR-N31G へ移した件を書きました。
+  - **境界の判断基準**: 運用メモの「prj-0001 との分担」を参照し、分担の表は再掲していません。
+  - **未確定の事実**: prj-0002 の終わりと、初期対象と継続改善の区切りは決まっていないため、`_UNDECIDED_` で残しました。
+- `docs/ja/projects/prj-0002/controls/project-register/pjr-f41k-prj-scope-draft.md`: 「対応結果」の章に、実施内容・`based_on` の扱い・残課題を書きました。
+
+**`based_on` の扱い**
+- プロジェクト概要 `prj-0002:prj-overview` はまだないため、frontmatter の `based_on` から外しました。ない文書を指すと参照が解決せず、根拠を追えないためです。概要を作ったときに戻します。
+
+**PO の判断が必要なこと**
+- 登録簿の PJR-PEVV と PJR-V8YJ（assets の部分）は specdojo-assets を変える項目で、open のまま残っています。今回のスコープでは prj-0002 の範囲外なので、扱いを決めてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"prj-0002:prj-scope の雛形を埋めた。In は specdojo-lp の制作・公開・保守と prj-0002 の記録の管理、Out は specdojo 本体の修正（prj-0001）と specdojo-assets の変更（別に作る project）で、どちらも理由付き。境界の判断基準は運用メモの「prj-0001 との分担」を参照している。prj-0002 の終わりと継続改善との区切りは _UNDECIDED_ で残した。frontmatter の `based_on` からまだ存在しない prj-0002:prj-overview を外し、個票の「対応結果」の章を書いた。","handoff":["`based_on` の扱い: `prj-0002:prj-overview` がまだないため、prj-scope の frontmatter の `based_on` から外した。存在しない文書を根拠に指すと参照が解決せず、根拠を追えないため。プロジェクト概要を作ったときに `based_on` へ戻す。PJR-F41K の「対応結果」にも同じ内容を書いた。","未決事項: prj-0002 の終わりを決める日付またはイベントと、初期対象と継続改善の区切りを `_UNDECIDED_` で残した。PO が成功基準を決めるときに決める。","PO の判断が必要: 登録簿に specdojo-assets を変える項目（PJR-PEVV と、PJR-V8YJ の assets の部分）が open のまま残っている。新しいスコープではこれらは prj-0002 の範囲外。","参照した型: prj-scope-rulebook、prj-scope-recipe、prj-scope-sample、prj-scope-template。事実の根拠: PJR-F41K の入力、pm-orchestrator-playbook の「prj-0001 との分担」、PJR-YM7M（Cloudflare への配置と独自ドメイン）、PJR-HKTJ と PJR-FSMC（アセットの書き出し）、pm-members（承認者は PO）。外部の調査はしていない。成果物の中に `_CONTEXT_` の指示はなかった。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0002/020-project-definition/prj-scope.md","status":"passed","summary":"変更した成果物を整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0002/020-project-definition/prj-scope.md docs/ja/projects/prj-0002/controls/project-register/pjr-f41k-prj-scope-draft.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含め、すべて valid"}]}
+</specdojo_executor_evidence>
