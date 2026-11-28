@@ -1,0 +1,20 @@
+再開の指示どおり、個票を更新してこの todo を完了にしました。今回変えたのは個票だけで、specdojo-lp の src と `CHANGELOG.md` は前回のまま触っていません。
+
+**個票の更新内容**（`pjr-9gb9-lp-comprehension-debt-message.md`）
+- 作業内容の 4 を `done` にしました。メモには、`npm run typecheck`（0 errors）と `npm run build`（成功）を specdojo-orchestrator が 2026-11-28 に sandbox の外で確かめたことを書きました。
+- 対応結果の検証結果も同じ内容に直しました。残課題からビルド確認を外し、`validate:history-links` の失敗は範囲外であることを書き足しました。
+- 編集後に Prettier で整形し、`--check` が通ることを確かめました。
+
+**`npm run validate:history-links` は失敗のまま**
+この個票は valid です。失敗は、変えていない PJR-9TSG の plan の 38 行にある既存の違反（ラベル付き外部 URL）によるもので、この項目の範囲の外です。
+
+**確かめられなかったこと**
+specdojo-lp の worktree の差分を見るための `git status` は承認が必要で実行できませんでした。specdojo-lp の 10 ファイルは、前回の試行の変更一覧をもとに `changed` として報告しています。
+
+**後で決めること**
+- PJR-6V26 が終わったら、理解の負債の定義を正本の `specdojo-philosophy` と照らし合わせます。
+- Roadmap の表で、schedule・routine + job の状態を 0.10.0 に合わせて「いま使える」に替えるかは indie の判断待ちです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"再開の指示に従い、specdojo-lp の src と CHANGELOG.md は変えず、個票の作業内容の 4 を done にし、対応結果の検証結果を更新した。typecheck と build は specdojo-orchestrator が sandbox の外で確かめた。validate:history-links の失敗は範囲外の PJR-9TSG の plan の既存の違反で、変えた個票は valid。","handoff":["PJR-6V26 の完了後に、LP の理解の負債の定義と「記して・形にして・磨き続ける」の説明を正本（`specdojo-philosophy`）に照らし合わせる。","Roadmap の表の schedule・routine + job の状態を、specdojo 0.10.0 に合わせて「いま使える」に替えるかを indie が決める。","title は「SpecDojo — 人類最大の借金、理解の負債。記して、形にして、磨き続ける。」とし、description は正式名称を含めて「SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。」で始めた（文案に frontmatter の案がなかったため。分野名で検索した人がたどり着けるようにするため）。","`npm run validate:history-links` は `docs/ja/projects/prj-0002/execution/exec/plans/pjr-9tsg-20261102T110745Z-28a990e7-plan.md` の 38 行にある既存の違反で失敗する。この項目の範囲外で、別途直す必要がある。"],"validations":[{"command":"npm run typecheck (specdojo-lp)","status":"passed","summary":"specdojo-orchestrator が 2026-11-28 に sandbox の外で specdojo-lp の astro check を流し、0 errors を確かめた"},{"command":"npm run build (specdojo-lp)","status":"passed","summary":"specdojo-orchestrator が 2026-11-28 に sandbox の外で specdojo-lp の astro build を流し、成功を確かめた"},{"command":"npx prettier --check docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npm run validate:history-links","status":"failed","summary":"変えた個票 pjr-9gb9 は valid。失敗は統合先の develop に既にある PJR-9TSG の plan（38 行のラベル付き外部 URL）の違反で、この項目の範囲外のため完了の妨げにしない"}],"target_coverage":[{"target":"docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md","status":"changed","path":"docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md"},{"target":"specdojo-lp:CHANGELOG.md","status":"changed","path":"specdojo-lp:CHANGELOG.md"},{"target":"specdojo-lp:src/components/sections/GetStarted.astro","status":"changed","path":"specdojo-lp:src/components/sections/GetStarted.astro"},{"target":"specdojo-lp:src/components/sections/Hero.astro","status":"changed","path":"specdojo-lp:src/components/sections/Hero.astro"},{"target":"specdojo-lp:src/components/sections/Problems.astro","status":"changed","path":"specdojo-lp:src/components/sections/Problems.astro"},{"target":"specdojo-lp:src/components/sections/RegisterTypes.astro","status":"changed","path":"specdojo-lp:src/components/sections/RegisterTypes.astro"},{"target":"specdojo-lp:src/components/sections/Roadmap.astro","status":"changed","path":"specdojo-lp:src/components/sections/Roadmap.astro"},{"target":"specdojo-lp:src/components/sections/ToolFit.astro","status":"changed","path":"specdojo-lp:src/components/sections/ToolFit.astro"},{"target":"specdojo-lp:src/lib/links.ts","status":"changed","path":"specdojo-lp:src/lib/links.ts"},{"target":"specdojo-lp:src/pages/index.astro","status":"changed","path":"specdojo-lp:src/pages/index.astro"},{"target":"specdojo-lp:src/components/sections/Closing.astro","status":"changed","path":"specdojo-lp:src/components/sections/Closing.astro"},{"target":"specdojo-lp:src/components/sections/Collaboration.astro","status":"changed","path":"specdojo-lp:src/components/sections/Collaboration.astro"}]}
+</specdojo_executor_evidence>

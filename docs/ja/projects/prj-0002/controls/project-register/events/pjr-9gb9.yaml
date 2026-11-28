@@ -141,3 +141,32 @@
       from: "-"
       to: "executor validation failed or not run: npm run validate:history-links"
   previous_event_id: reg_4c36f51126b842598300bc1e5faf8b9a
+- v: 1
+  id: reg_405783d7e356478baa701fe277cd404b
+  ts: "2026-11-28T14:25:46Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor validation failed or not run: npm run validate:history-links"
+      to: "-"
+  previous_event_id: reg_5cc3cfe4634f4b3db7dfc5ef0ada13a6
+- v: 1
+  id: reg_826cb9b24e764927b5d826ddb14c4766
+  ts: "2026-11-28T14:27:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_405783d7e356478baa701fe277cd404b

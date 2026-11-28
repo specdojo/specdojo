@@ -2,35 +2,66 @@
   "schema_version": 1,
   "task_id": "PJR-9GB9",
   "run_id": "pjr-9gb9-20261128T140911Z-27c677d1",
-  "updated_at": "2026-11-28T14:18:22.828Z",
+  "updated_at": "2026-11-28T14:28:01.324Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "opus-executor",
-      "attempts": 1,
-      "started_at": "2026-11-28T14:12:13.605Z",
-      "completed_at": "2026-11-28T14:18:22.828Z",
-      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/evidence.json"
-    },
-    "reporter": {
-      "status": "pending",
-      "actor": "sonnet-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
-    },
-    "prepare": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-11-28T14:11:13.806Z",
-      "completed_at": "2026-11-28T14:12:13.602Z",
-      "artifact_ref": null
+      "started_at": "2026-11-28T14:25:58.261Z",
+      "completed_at": "2026-11-28T14:26:57.496Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-11-28T14:27:16.070Z",
+      "completed_at": "2026-11-28T14:27:16.070Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T14:27:38.462Z",
+      "completed_at": "2026-11-28T14:28:01.324Z",
+      "artifact_ref": null,
+      "repos": {
+        "specdojo-lp": {
+          "status": "merged",
+          "commit": "cea0cc638177837d01b44dbfd20b34565734b458",
+          "merged_at": "2026-11-28T14:27:57.743Z"
+        },
+        "specdojo-assets": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-28T14:27:57.743Z"
+        }
+      }
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/plan.md",
     "result_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261128T140911Z-27c677d1/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-28T14:21:15.260Z",
+      "notes": [
+        "LP の本文の変更は完了条件を満たしているため、specdojo-lp の src と CHANGELOG.md は変えない。specdojo-orchestrator が 2026-11-28 に sandbox の外で specdojo-lp の npm run typecheck（0 errors）と npm run build（成功）を流して確かめた。evidence ではこの 2 つを passed とし、確かめた主体が specdojo-orchestrator であることを summary に書く。npm run validate:history-links の失敗は、統合先の develop に既にある PJR-9TSG の plan の違反で、この項目の範囲の外である。変えた個票が valid であることを記録し、完了の妨げにしない。個票の作業内容の 4 を done にし、対応結果の検証結果を更新して、完了として報告する。"
+      ]
+    },
+    {
+      "at": "2026-11-28T14:25:58.235Z",
+      "notes": [
+        "履歴のリンクの検査は、全体ではなく、この項目で変えた履歴のファイルに絞って流す: node packages/docs-lint/bin/specdojo-docs-lint.js history-links docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md 。全体の npm run validate:history-links は、統合先にもともとある PJR-9TSG の plan の違反で失敗し、この項目の範囲の外のため流さない。PJR-9TSG の plan は直さない。このことを個票の対応結果と報告の handoff に書く。"
+      ]
+    }
+  ]
 }
