@@ -37,6 +37,7 @@ README 冒頭と package.json の description を、specdojo-philosophy の分�
 - `package.json` は保護された設定のため、executor は変更しない。`description` を英語の定義の文と矛盾しない文にする案を、個票の対応結果と報告の `handoff` に書く。反映は利用者の承認のもとで行う。
 - 略称を使う場合は CSpE で、初出が「Continuous Specification Engineering（CSpE）」になっている。CSE などの別の略称を使っていない。
 - `npm run lint:md` が通る。
+- 2 回目の実行（2026-11-28）: README の正本の章への参照の表示名を、正本の H1 の「SpecDojo の考え方」に合わせる。ほかの文は変えない。
 
 ## 4. 作業内容
 

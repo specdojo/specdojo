@@ -77,3 +77,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_f206e1d32954466d88d0e6de468c2888
+- v: 1
+  id: reg_556b4c534d3b4354818ed65a8525a450
+  ts: "2026-11-28T14:13:48Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: README の参照の表示名が正本の H1 と違うため 2 回目の実行で直す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_434c01ac647c4b7c9b7d2931ca87fe60
