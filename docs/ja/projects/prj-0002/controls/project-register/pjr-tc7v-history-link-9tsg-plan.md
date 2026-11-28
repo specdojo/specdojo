@@ -7,9 +7,10 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: low
   registered_at: "2026-11-28T14:25:04Z"
+  block_reason: "executor reported incomplete: PJR-9TSG の plan の 38 行目は autolink に直し、個票を更新した。ただし validate:history-links は、runner 管理の run の plan.md が 36 行目に同じラベル付きリンクの引用を持つため、まだ 1 件失敗する。"
   derived_from:
     - PJR-9GB9
 ---

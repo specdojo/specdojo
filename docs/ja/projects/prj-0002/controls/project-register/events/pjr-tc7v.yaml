@@ -64,3 +64,32 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_4e834f96c9734f9280506401d623b75d
+- v: 1
+  id: reg_34abb75d0ff24e9a8c20d49264e2f81a
+  ts: "2026-11-28T14:29:14Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_653b510c0cf64e5d8922d4d3c469b6c4
+- v: 1
+  id: reg_3096a46cb2954666837277787bea224c
+  ts: "2026-11-28T14:31:18Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: PJR-9TSG の plan の 38 行目は autolink に直し、個票を更新した。ただし validate:history-links は、runner 管理の run の plan.md が 36 行目に同じラベル付きリンクの引用を持つため、まだ 1 件失敗する。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: PJR-9TSG の plan の 38 行目は autolink に直し、個票を更新した。ただし validate:history-links は、runner 管理の run の plan.md が 36 行目に同じラベル付きリンクの引用を持つため、まだ 1 件失敗する。"
+  previous_event_id: reg_34abb75d0ff24e9a8c20d49264e2f81a
