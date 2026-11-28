@@ -2,31 +2,47 @@
   "schema_version": 1,
   "task_id": "PJR-TC7V",
   "run_id": "pjr-tc7v-20261128T143432Z-b41e58b6",
-  "updated_at": "2026-11-28T14:34:47.020Z",
+  "updated_at": "2026-11-28T14:37:23.117Z",
   "stages": {
     "executor": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "sonnet-executor",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "attempts": 1,
+      "started_at": "2026-11-28T14:36:20.921Z",
+      "completed_at": "2026-11-28T14:37:05.321Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/evidence.json"
     },
     "reporter": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
       "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "started_at": "2026-11-28T14:37:22.383Z",
+      "completed_at": "2026-11-28T14:37:22.383Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/result.md"
     },
     "prepare": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-28T14:34:47.020Z",
-      "completed_at": null,
+      "completed_at": "2026-11-28T14:36:20.914Z",
       "artifact_ref": null
+    },
+    "integrate": {
+      "status": "failed",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-28T14:37:22.406Z",
+      "completed_at": "2026-11-28T14:37:23.117Z",
+      "artifact_ref": null,
+      "repos": {
+        "project": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "uncommitted=1; log=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/integrate.log; files=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/plan.md"
+        }
+      }
     }
   },
   "artifacts": {

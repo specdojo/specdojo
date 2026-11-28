@@ -7,9 +7,10 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: low
   registered_at: "2026-11-28T14:25:04Z"
+  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/integrate.log; files=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/plan.md"
   derived_from:
     - PJR-9GB9
 ---
@@ -36,13 +37,15 @@ prj-0002 の PJR-9TSG の plan に外部 URL のラベル付きリンクが 1 �
 
 | No  | 作業                                         | 担当 | 状態 | メモ |
 | --- | -------------------------------------------- | ---- | ---- | ---- |
-| 1   | plan のラベル付きリンクを autolink に直す    | DEV  | open | -    |
-| 2   | 履歴のリンクの検査と Markdown の lint を流す | DEV  | open | -    |
+| 1   | plan のラベル付きリンクを autolink に直す    | DEV  | done | 9TSG の plan と 1 回目の run の plan の計 2 行 |
+| 2   | 履歴のリンクの検査と Markdown の lint を流す | DEV  | done | validate:history-links を実行。lint:md:changed は親 runner が実行 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 9TSG の plan の 38 行目を `本番の SpecDojo（<https://specdojo.org/>）は` に直した。
+- 1 回目の run の `plan.md` の 36 行目も同じ形に直した。
+- 残課題なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `PJR-9TSG`、`PJR-9GB9`

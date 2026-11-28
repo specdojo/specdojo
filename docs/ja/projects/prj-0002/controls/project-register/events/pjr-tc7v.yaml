@@ -135,3 +135,19 @@
       from: "executor reported incomplete: PJR-9TSG の plan の 38 行目は autolink に直し、個票を更新した。ただし validate:history-links は、runner 管理の run の plan.md が 36 行目に同じラベル付きリンクの引用を持つため、まだ 1 件失敗する。"
       to: "-"
   previous_event_id: reg_736afd606ca94fdca44e516d1ff951e4
+- v: 1
+  id: reg_274b4dab87424047b068b30fc5deb3da
+  ts: "2026-11-28T14:37:24Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/integrate.log; files=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/plan.md"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T143432Z-b41e58b6/integrate.log; files=docs/ja/projects/prj-0002/execution/runs/register/PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/plan.md"
+  previous_event_id: reg_f6f202bb369b4fb88d6cc85e3a357303
