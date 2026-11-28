@@ -109,3 +109,35 @@
       from: "-"
       to: "executor reported incomplete: specdojo-lp の日本語ページを理解の負債を中心の課題とするメッセージに組み直し、Hero と Roadmap に Continuous Specification Engineering（CSpE）の名称と位置づけを載せた。title・description・比喩の注記・CHANGELOG も反映し、個票の作業内容と対応結果を更…"
   previous_event_id: reg_10ab4d8533ed4ddc8c81ca57ba0c5c4f
+- v: 1
+  id: reg_4c36f51126b842598300bc1e5faf8b9a
+  ts: "2026-11-28T14:21:02Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: specdojo-lp の日本語ページを理解の負債を中心の課題とするメッセージに組み直し、Hero と Roadmap に Continuous Specification Engineering（CSpE）の名称と位置づけを載せた。title・description・比喩の注記・CHANGELOG も反映し、個票の作業内容と対応結果を更…"
+      to: "-"
+  previous_event_id: reg_31e29b0f1ded40d1b0ab21f30d8b7a9a
+- v: 1
+  id: reg_5cc3cfe4634f4b3db7dfc5ef0ada13a6
+  ts: "2026-11-28T14:23:24Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: npm run validate:history-links"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: npm run validate:history-links"
+  previous_event_id: reg_4c36f51126b842598300bc1e5faf8b9a
