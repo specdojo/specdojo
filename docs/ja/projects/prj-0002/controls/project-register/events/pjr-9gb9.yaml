@@ -80,3 +80,32 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_cb9d121f9ad44e0c920068df394b44ee
+- v: 1
+  id: reg_10ab4d8533ed4ddc8c81ca57ba0c5c4f
+  ts: "2026-11-28T14:11:04Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_2927287238c74a248087d38f4b1f9bde
+- v: 1
+  id: reg_31e29b0f1ded40d1b0ab21f30d8b7a9a
+  ts: "2026-11-28T14:18:23Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: specdojo-lp の日本語ページを理解の負債を中心の課題とするメッセージに組み直し、Hero と Roadmap に Continuous Specification Engineering（CSpE）の名称と位置づけを載せた。title・description・比喩の注記・CHANGELOG も反映し、個票の作業内容と対応結果を更…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: specdojo-lp の日本語ページを理解の負債を中心の課題とするメッセージに組み直し、Hero と Roadmap に Continuous Specification Engineering（CSpE）の名称と位置づけを載せた。title・description・比喩の注記・CHANGELOG も反映し、個票の作業内容と対応結果を更…"
+  previous_event_id: reg_10ab4d8533ed4ddc8c81ca57ba0c5c4f

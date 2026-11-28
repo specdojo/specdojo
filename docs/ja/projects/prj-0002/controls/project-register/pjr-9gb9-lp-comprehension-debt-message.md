@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   owner: BA
   registered_at: "2026-11-28T13:45:13Z"
   due_on: "2026-12-31"
+  block_reason: "executor reported incomplete: specdojo-lp の日本語ページを理解の負債を中心の課題とするメッセージに組み直し、Hero と Roadmap に Continuous Specification Engineering（CSpE）の名称と位置づけを載せた。title・description・比喩の注記・CHANGELOG も反映し、個票の作業内容と対応結果を更…"
   derived_from:
     - prj-0001:PJR-6V26
 ---
