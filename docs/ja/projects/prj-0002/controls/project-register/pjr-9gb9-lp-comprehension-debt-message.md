@@ -12,7 +12,7 @@ specdojo:
   owner: BA
   registered_at: "2026-11-28T13:45:13Z"
   due_on: "2026-12-31"
-  block_reason: "executor reported incomplete: specdojo-lp の日本語ページを理解の負債を中心の課題とするメッセージに組み直し、Hero と Roadmap に Continuous Specification Engineering（CSpE）の名称と位置づけを載せた。title・description・比喩の注記・CHANGELOG も反映し、個票の作業内容と対応結果を更…"
+  block_reason: "executor validation failed or not run: npm run validate:history-links"
   derived_from:
     - prj-0001:PJR-6V26
 ---
@@ -230,12 +230,12 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
 
 ## 4. 作業内容
 
-| No  | 作業                                                    | 担当 | 状態 | メモ                                                                                                                                                                                    |
-| --- | ------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 文案に沿って各節の本文を書き直す                        | BA   | done | Hero・Problems・RegisterTypes・ToolFit・GetStarted・Roadmap を直し、Collaboration・Closing の節を足した                                                                                 |
-| 2   | Hero と Roadmap に CSpE の名称と位置づけを載せる        | BA   | done | Hero に「Continuous Specification Engineering（CSpE）の道場」、Roadmap に定義の節を置いた                                                                                               |
-| 3   | title・description と比喩の注記を決める                 | BA   | done | 判断と理由は対応結果に書いた。注記はヒーローの下に置いた                                                                                                                                |
-| 4   | ビルドと検査を通し、6V26 の正本の定義との食い違いを見る | BA   | open | Prettier・ESLint・markdownlint は通った。`astro check` と `astro build` は executor のサンドボックスで実行が許されず、人による実行を待つ。6V26 は open のため、食い違いの確認は後で行う |
+| No  | 作業                                                    | 担当 | 状態 | メモ                                                                                                                                                                                                                  |
+| --- | ------------------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 文案に沿って各節の本文を書き直す                        | BA   | done | Hero・Problems・RegisterTypes・ToolFit・GetStarted・Roadmap を直し、Collaboration・Closing の節を足した                                                                                                               |
+| 2   | Hero と Roadmap に CSpE の名称と位置づけを載せる        | BA   | done | Hero に「Continuous Specification Engineering（CSpE）の道場」、Roadmap に定義の節を置いた                                                                                                                             |
+| 3   | title・description と比喩の注記を決める                 | BA   | done | 判断と理由は対応結果に書いた。注記はヒーローの下に置いた                                                                                                                                                              |
+| 4   | ビルドと検査を通し、6V26 の正本の定義との食い違いを見る | BA   | done | Prettier・ESLint・markdownlint は通った。`npm run typecheck`（0 errors）と `npm run build`（成功）は specdojo-orchestrator が 2026-11-28 に sandbox の外で確かめた。6V26 は open のため、食い違いの確認は残課題にした |
 
 ## 5. 対応結果
 
@@ -264,11 +264,10 @@ specdojo-lp の日本語のページ（英語版はない）を、indie の文�
 - 理解の負債の定義: prj-0001 の PJR-6V26 は open で、`specdojo-philosophy` にはまだ理解の負債の定義がない。文案の定義をそのまま使い、`Problems.astro` にその旨のコメントを残した。6V26 で正本が決まったら、LP の定義と「記して・形にして・磨き続ける」の説明を正本に合わせる。
 - 英語版: LP に英語のページはなく、英語の文案は扱っていない。英語話者による確認の後に別の todo で扱う。
 
-検査: Prettier（`src` と `CHANGELOG.md`）・ESLint（`eslint .`）・markdownlint（`CHANGELOG.md`）は通った。`astro check`（`npm run typecheck`）と `astro build`（`npm run build`）は executor のサンドボックスで実行が許されず、まだ流していない。
+検査: Prettier（`src` と `CHANGELOG.md`）・ESLint（`eslint .`）・markdownlint（`CHANGELOG.md`）は通った。`astro check`（`npm run typecheck`）は 0 errors、`astro build`（`npm run build`）は成功した。この 2 つは executor のサンドボックスで実行が許されないため、specdojo-orchestrator が 2026-11-28 に sandbox の外で流して確かめた。`npm run validate:history-links` は、統合先の develop に既にある PJR-9TSG の plan の違反で失敗する。この項目の範囲の外であり、この項目で変えた個票は違反に当たらない。
 
 残課題:
 
-- specdojo-lp で `npm run typecheck` と `npm run build` を流し、通ることを確かめる（作業内容の 4）。
 - PJR-6V26 の完了後に、理解の負債の定義を正本と照らし合わせる。
 - Roadmap の表の schedule・routine + job の状態を、0.10.0 に合わせて「いま使える」に替えるかを決める。
 
