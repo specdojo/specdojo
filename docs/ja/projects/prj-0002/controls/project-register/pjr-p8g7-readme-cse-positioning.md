@@ -51,6 +51,7 @@ README 冒頭と package.json の description を、specdojo-philosophy の分�
 - `README.md` 冒頭を「Continuous Specification Engineering（CSpE、愛称 Spec道）を実践する道場」へ直し、正本の章への参照を置いた。定義の文と関係の表は再掲していない。続く「仕様駆動開発のツールに対しては、その上流で…」は残した。
 - `package.json` は保護された設定のため変更していない。`description` の案（利用者の承認のもとで反映する）:
   `A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.`
+- 2 回目の実行（2026-11-28）: README の正本の章への参照の表示名を「SpecDojo の哲学」から正本 H1 の「SpecDojo の考え方」へ直した。ほかの文は変えていない。
 - 残課題: 上記 `description` の反映（承認待ち）。
 
 ## 6. 関連ドキュメント

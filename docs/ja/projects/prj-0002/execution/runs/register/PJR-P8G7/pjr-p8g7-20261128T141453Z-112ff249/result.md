@@ -4,11 +4,12 @@ specdojo:
   type: exec-result
   task_id: PJR-P8G7
   mode: edit
-  status: in_progress
+  status: complete
   project_id: prj-0002
   origin: register
   plan_ref: runs/register/PJR-P8G7/pjr-p8g7-20261128T141453Z-112ff249/plan.md
   started_at: "2026-11-28T14:14:54.294Z"
+  completed_at: "2026-11-28T14:16:43.158Z"
   agent: sonnet-executor
 ---
 
@@ -16,16 +17,17 @@ specdojo:
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- README の正本参照の表示名を「SpecDojo の考え方」に修正し、個票の対応結果に追記した。package.json は保護設定のため未変更で、description の案を個票と handoff に記載済み。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- `README.md`: 変更、+1 / -1 行
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- package.json の description は保護された設定のため未変更。反映案（利用者の承認のもとで反映）: A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.
+- 作業内容の表の No.2 は open のまま（上記 description の反映待ち）。
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
