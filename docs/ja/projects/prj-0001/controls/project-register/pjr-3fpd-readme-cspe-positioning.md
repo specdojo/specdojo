@@ -30,7 +30,15 @@ README 冒頭と package.json の description を、specdojo-philosophy の分�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- README の日本語の冒頭の「SpecDojo は、Spec道（仕様道）の道場です。」を、「SpecDojo は、Continuous Specification Engineering（CSpE、愛称 Spec道）を実践する道場です。」の趣旨に直す。続く「仕様駆動開発のツールに対しては、その上流で…」の文は残し、`specdojo-philosophy` の分野の章の近い概念との関係の表と矛盾しないことを確かめる。
+- 定義の文と関係の表は README に再掲せず、`specdojo-philosophy` の「分野: Continuous Specification Engineering」の章を参照する一文を置く。参照の表示名は正本の H1 に合わせ、リンクは README の既存の書き方（文書サイトの URL）に合わせる。
+- 略称は CSpE だけを使う。CSE などの別の略称を書かない。
+- prj-0002 の PJR-P8G7 で直した README の文（`git show 5e03e544f0 -- README.md` で読める）を参考にしてよい。
+- README の英語の概要（English overview）は変えない。直すべきと判断した場合は、案を個票の対応結果に書く。
+- `package.json` の `description` は保護された設定のため変えない。入力の案を確かめ、直した案を個票の対応結果と報告の `handoff` に書く。反映は indie の承認のもとで行う。
+- `npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
