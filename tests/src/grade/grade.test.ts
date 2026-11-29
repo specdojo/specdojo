@@ -31,7 +31,10 @@ import {
   type GradeSubmission,
   pipelineContentHash,
 } from "../../../src/grade/grade.js";
-import { resolveGradeReferencePathsFromCatalog } from "../../../src/grade/targets.js";
+import {
+  repoRelativePath,
+  resolveGradeReferencePathsFromCatalog,
+} from "../../../src/grade/targets.js";
 import type { ReviewViewpointsDoc } from "../../../src/review/types.js";
 import type { MemberRoster } from "../../../src/shared/specdojo-config.js";
 import type { GradeResult, StoredGradeFinding } from "../../../src/grade/result.js";
@@ -1311,6 +1314,45 @@ LEVEL: 4
       `${root}/docs/ja/specdojo/rulebooks/example-rulebook.md`,
       `${root}/docs/ja/specdojo/templates/example-template.md`,
     ]);
+  });
+
+  it("adds the guide authoring standard as a reference for a guide", () => {
+    const references = resolveGradeReferencePathsFromCatalog(
+      "docs/ja/specdojo/guides/kata-guide.md",
+      [],
+    ).map((reference) => repoRelativePath(reference));
+
+    expect(references).toEqual(["docs/ja/specdojo/standards/guide-authoring-standard.md"]);
+  });
+
+  it("does not add a standard as its own reference", () => {
+    const references = resolveGradeReferencePathsFromCatalog(
+      "docs/ja/specdojo/standards/standard-authoring-standard.md",
+      [],
+    );
+
+    expect(references).toEqual([]);
+  });
+
+  it("writes a guide plan that uses the guide authoring standard as the measure", () => {
+    const outputDirectory = "logs/grade-plan-guide-test";
+    try {
+      const plans = writeGradePlans({
+        target: "deliverable",
+        paths: ["docs/ja/specdojo/guides/kata-guide.md"],
+        referenceExampleCandidates: [],
+        viewpoints,
+        projectId: "prj-0001",
+        outputDirectory,
+      });
+
+      expect(plans).toHaveLength(1);
+      const content = readFileSync(plans[0].path, "utf8");
+      expect(content).toContain("- `docs/ja/specdojo/standards/guide-authoring-standard.md`");
+      expect(content).toContain("判定する物差しとして使う");
+    } finally {
+      rmSync(outputDirectory, { recursive: true, force: true });
+    }
   });
 
   it("ignores stale generated YAML pages when loading Kata references", () => {
