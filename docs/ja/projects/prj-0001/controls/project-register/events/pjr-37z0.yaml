@@ -67,3 +67,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_ff8f1d26249a410f875a55a817ae42a2
+- v: 1
+  id: reg_40bb2ae86e9240268f7be5787a764923
+  ts: "2026-11-29T14:01:21Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: executor rate limit reached
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: executor rate limit reached
+  previous_event_id: reg_ed70868c63d74ba7b955227e4bc83ad4
