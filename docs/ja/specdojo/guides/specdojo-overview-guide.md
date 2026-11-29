@@ -28,7 +28,7 @@ SpecDojo に関わるすべての読者の入口となる文書であり、個�
 **次に読む文書**
 
 - 目的から guide と reference を探す場合は、本書の `目的別の次の読み物` を参照してください。SpecDojo の guide と reference を目的別にまとめた唯一の一覧です。
-- 文書の分類から把握する場合は [ドキュメント構成ガイド](docs-structure-guide.md)、CLI の操作から始める場合は [遂行の技活用ガイド](waza-guide.md) を参照してください。
+- 文書の分類から把握する場合は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]、CLI の操作から始める場合は [[specdojo:waza-guide|遂行の技活用ガイド]] を参照してください。
 
 ## 1. SpecDojoとは
 
@@ -86,7 +86,7 @@ SpecDojo が提供するものは、大きく次の三つです。
 | 型（Kata） | どう作るか | rulebook / recipe / sample / template と、それを支える文書で、成果物を作るための方針、規約、手順、具体例、雛形を提供する    |
 | 技（Waza） | どう回すか | register / schedule / routine + Job と CLI で、記帳・実戦・評定・講評を回し、成果物の計画、実行、状態管理、機械検証を進める |
 
-流（Ryu、`approach`）は、成果物・型・技をつなぐ属性です。タスクごとに「型をどこまで基準にして技を使うか」を表し、技の使い方の種類ではありません。schedule のタスクでは、strategy の `approach_rules` が宣言する目的（intent）と型の整備状況・grade の結果から、`schedule strategy generate` が値を導き出します。register の todo では `--approach` で宣言します。詳細は [実践の進め方ガイド](ryu-guide.md) を参照してください。
+流（Ryu、`approach`）は、成果物・型・技をつなぐ属性です。タスクごとに「型をどこまで基準にして技を使うか」を表し、技の使い方の種類ではありません。schedule のタスクでは、strategy の `approach_rules` が宣言する目的（intent）と型の整備状況・grade の結果から、`schedule strategy generate` が値を導き出します。register の todo では `--approach` で宣言します。詳細は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 技は、横軸を PDCA、縦軸を回し方（register / schedule / routine + Job）とするマトリクスで整理できます。詳細は `成果物から実行管理への展開` を参照してください。
 
@@ -104,7 +104,7 @@ SpecDojo では、文書をプロジェクトを定義・実行・検証する�
 | Kata・Waza・Ryu（型・技・流） | 成果物の作り方を Kata（rulebook / recipe / sample / template）として整え、Waza（`specdojo` CLI）で回し、Ryu（`approach`）で目的と型の整備状況に応じてタスクごとに型をどこまで基準にするかを表す |
 | Human & AI Readability        | 人が判断理由を理解でき、AI とツールが解析・生成・検証できる構造にする                                                                                                                           |
 
-Waza（技）のうち、`register` を「記帳」、`exec` を「実戦」、`grade` を「評定」、`review` を「講評」と呼びます。これらは表示と文書で使う名前であり、CLI のコマンド名は変わりません。Ryu（流）の名前と `approach` の対応は [実践の進め方ガイド](ryu-guide.md) を参照してください。
+Waza（技）のうち、`register` を「記帳」、`exec` を「実戦」、`grade` を「評定」、`review` を「講評」と呼びます。これらは表示と文書で使う名前であり、CLI のコマンド名は変わりません。Ryu（流）の名前と `approach` の対応は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 SpecDojo の文書は、説明・判断・方針を記述する Markdown と、人が管理する構造化データを記述する YAML、ツール連携・実行記録・生成物を記述する JSON を使い分けます。
 文書やデータを識別・管理できるように、形式に応じたメタデータを埋め込みます。
@@ -114,11 +114,11 @@ SpecDojo の文書は、説明・判断・方針を記述する Markdown と、�
 - JSON は Frontmatter を持たず、用途別のスキーマが定めるトップレベルの構造化項目にメタデータを記述します。
 
 具体的な項目、必須条件、配置、検証方法は
-[ドキュメントメタ情報標準](../standards/document-metadata-standard.md)
+[[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
 と各形式のスキーマを正本とします。
 
 これらの設計理由、規約と設定の責務分担、運用上の判断基準は
-[SpecDojo の考え方](../philosophy/specdojo-philosophy.md)
+[[specdojo:specdojo-philosophy|SpecDojo の考え方]]
 を参照してください。
 
 ## 3. SpecDojo Unitと二種類の文書
@@ -153,7 +153,7 @@ flowchart TB
 | プロジェクトドキュメント | 目的、スコープ、変更内容、実行・判断の記録   | プロジェクトごとに作成し、完了後はアーカイブする |
 
 文書の分類、ライフサイクル、命名、ディレクトリ配置と、別リポジトリ構成の採用条件・現行実装の境界は
-[ドキュメント構成ガイド](docs-structure-guide.md)
+[[specdojo:docs-structure-guide|ドキュメント構成ガイド]]
 を参照してください。
 
 ## 4. 型の役割
@@ -174,11 +174,11 @@ SpecDojo では、成果物と、それを作るための型（Kata）を分け�
 
 これらは同じ内容を再掲するものではなく、それぞれ異なる問いに答えます。
 上表は概要です。各種別の役割、種別間の関係、成果物への紐付け方（rulebook フィールドや frontmatter による解決の仕組み）の正本は
-[型の構成ガイド](practice-system-composition-guide.md)
+[[specdojo:practice-system-composition-guide|型の構成ガイド]]
 です。
 
-このうち成果物を作る基準そのものになり、exec plan が成果物の作成・レビュー時に参照するのは、rulebook / recipe / sample / template の4種です。この4種を **実践の型** と呼び、[SpecDojo の考え方](../philosophy/specdojo-philosophy.md) で Kata の実体とするのもこの4種です。philosophy / standard は全体に効く前提・共通規約として常に踏まえ、guide / reference は個別成果物に紐づかない横断文書として理解と参照に使います。実践の型を `approach` に応じてどこまで参照するかは
-[実践の進め方ガイド](ryu-guide.md)
+このうち成果物を作る基準そのものになり、exec plan が成果物の作成・レビュー時に参照するのは、rulebook / recipe / sample / template の4種です。この4種を **実践の型** と呼び、[[specdojo:specdojo-philosophy|SpecDojo の考え方]] で Kata の実体とするのもこの4種です。philosophy / standard は全体に効く前提・共通規約として常に踏まえ、guide / reference は個別成果物に紐づかない横断文書として理解と参照に使います。実践の型を `approach` に応じてどこまで参照するかは
+[[specdojo:ryu-guide|実践の進め方ガイド]]
 を参照してください。
 
 ここでいう `reference` は文書種別です。実践の型として exec plan が参照する rulebook / recipe / sample / template とは別の役割として扱います。
@@ -213,11 +213,11 @@ flowchart LR
 8. 確かめて見つかった改善点や計画外の対応は、次の register の項目にします。成果物から型そのものを見直す場合は、maintenance 系の `approach` で型を直します。
 
 トラックの構成と実行順序は
-[トラック設計ガイド](track-design-guide.md)、
+[[specdojo:track-design-guide|トラック設計ガイド]]、
 個々の成果物の目的は
-[成果物リファレンス](../references/deliverables-reference.md)、
+[[specdojo:deliverables-reference|成果物リファレンス]]、
 成果物を確定するレビューは
-[レビューガイド](review-guide.md)
+[[specdojo:review-guide|レビューガイド]]
 を参照してください。
 
 ## 6. 成果物から実行管理への展開
@@ -232,96 +232,96 @@ flowchart LR
 
 A 列はいずれも、runner が確定して commit し、次の周回の起点にする点でそろっています。C 列は、誰が確かめるかの違いとして読めます。どの行でも、タスクの流（`approach`）が型をどこまで基準にするかを決めます。
 
-register が業務の起点・着手承認・完了判断を持ち、途中の進み具合は schedule が持ちます。両者は親子の階層関係として連携し、成果物カタログの成果物をトラック・実行フェーズ（またはパス）・タスクへ展開し、plan の生成、実行、result の記録という流れで作業状態と結果を記録します。成果物カタログ・Schedule・実行管理（dct/sch/exec）の詳細な関係と図解は [ドキュメント構成ガイド](docs-structure-guide.md) の `成果物カタログ・Schedule・実行管理の関係` を参照してください。
+register が業務の起点・着手承認・完了判断を持ち、途中の進み具合は schedule が持ちます。両者は親子の階層関係として連携し、成果物カタログの成果物をトラック・実行フェーズ（またはパス）・タスクへ展開し、plan の生成、実行、result の記録という流れで作業状態と結果を記録します。成果物カタログ・Schedule・実行管理（dct/sch/exec）の詳細な関係と図解は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] の `成果物カタログ・Schedule・実行管理の関係` を参照してください。
 
 成果物カタログと Schedule の関係、タスク設計は
-[Schedule設計ガイド](schedule-design-guide.md)、
+[[specdojo:schedule-design-guide|Schedule設計ガイド]]、
 schedule実行の運用は
-[Schedule実行運用ガイド](schedule-operation-guide.md)、
+[[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、
 plan と result の管理は
-[plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md)
+[[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]
 を参照してください。
 
 CLI の導入は
-[遂行の技活用ガイド](waza-guide.md)、
+[[specdojo:waza-guide|遂行の技活用ガイド]]、
 実行と状態管理は
-[exec運用ガイド](exec-operation-guide.md)
+[[specdojo:exec-operation-guide|exec運用ガイド]]
 を参照してください。
 
 ## 7. 遂行を支える機能
 
 主となる成果物作成フローのほかに、継続的なプロジェクト運営を支える機能があります。
 
-| 機能               | 用途                                                                 | 参照先                                           |
-| ------------------ | -------------------------------------------------------------------- | ------------------------------------------------ |
-| grade / review     | 成果物の品質評価と、タスクの完了可否の判断を分けて記録する           | [レビュー](review-guide.md)                      |
-| プロジェクト登録簿 | 立ち上げ時の課題・判断と、進行中の計画外事項を管理する               | [登録簿運用](register-operation-guide.md)        |
-| routine            | 変更済み・未評価・旧 rubric の文書など、時刻条件のある作業を実行する | [routine運用](routine-operation-guide.md)        |
-| branch / worktree  | プロジェクトやタスクの変更を分離して安全に統合する                   | [ブランチワークフロー](branch-workflow-guide.md) |
-| exec設定           | エージェント、実行要件、権限、共通ポリシーを設定する                 | [exec設定](exec-config-guide.md)                 |
+| 機能               | 用途                                                                 | 参照先                                                   |
+| ------------------ | -------------------------------------------------------------------- | -------------------------------------------------------- |
+| grade / review     | 成果物の品質評価と、タスクの完了可否の判断を分けて記録する           | [[specdojo:review-guide\|レビュー]]                      |
+| プロジェクト登録簿 | 立ち上げ時の課題・判断と、進行中の計画外事項を管理する               | [[specdojo:register-operation-guide\|登録簿運用]]        |
+| routine            | 変更済み・未評価・旧 rubric の文書など、時刻条件のある作業を実行する | [[specdojo:routine-operation-guide\|routine運用]]        |
+| branch / worktree  | プロジェクトやタスクの変更を分離して安全に統合する                   | [[specdojo:branch-workflow-guide\|ブランチワークフロー]] |
+| exec設定           | エージェント、実行要件、権限、共通ポリシーを設定する                 | [[specdojo:exec-config-guide\|exec設定]]                 |
 
 これらはすべてのプロジェクトで一度に導入する必要はありません。register は未整理事項がある立ち上げ時にも使用し、合意済みの計画作業へ移った後は、必要になった管理機能を段階的に利用します。
 
 ## 8. 目的別の次の読み物
 
-本章は SpecDojo の philosophy、guide、reference を目的から引くための一覧です。文書が増えたときは本章を更新し、他の文書には同じ横断一覧を置きません。シナリオ（やりたいこと）から進め方の筋道を辿る場合は [ユースケース別ガイド](use-case-guide.md) を参照してください。本章はトピックから文書を引く索引、ユースケース別ガイドは状況ごとの進め方を示す筋道として役割を分けます。
+本章は SpecDojo の philosophy、guide、reference を目的から引くための一覧です。文書が増えたときは本章を更新し、他の文書には同じ横断一覧を置きません。シナリオ（やりたいこと）から進め方の筋道を辿る場合は [[specdojo:use-case-guide|ユースケース別ガイド]] を参照してください。本章はトピックから文書を引く索引、ユースケース別ガイドは状況ごとの進め方を示す筋道として役割を分けます。
 
 ### 8.1. SpecDojoの考え方を理解する
 
 本節の philosophy 2件は、作業を始める前に通読する必要はありません。文書体系を設計・保守するときや、記述の粒度・責務の判断に迷ったときに読めば足ります。
 
-| 目的                                                         | 参照先                                                                            |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| 理解の負債と CSpE の定義、SpecDojoの基本方針と設計理由を知る | [SpecDojo の考え方](../philosophy/specdojo-philosophy.md)                         |
-| 要求・要件・仕様・設計・実装の違いを知る                     | [要求から実装までの考え方](../philosophy/needs-to-implementation-philosophy.md)   |
-| 文書の分類、ライフサイクル、配置を理解する                   | [ドキュメント構成ガイド](docs-structure-guide.md)                                 |
-| ファイル単位のディレクトリ配置を引く                         | [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) |
-| 型の種別・役割・成果物との関係を理解する                     | [型の構成ガイド](practice-system-composition-guide.md)                            |
+| 目的                                                         | 参照先                                                                      |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| 理解の負債と CSpE の定義、SpecDojoの基本方針と設計理由を知る | [[specdojo:specdojo-philosophy\|SpecDojo の考え方]]                         |
+| 要求・要件・仕様・設計・実装の違いを知る                     | [[specdojo:needs-to-implementation-philosophy\|要求から実装までの考え方]]   |
+| 文書の分類、ライフサイクル、配置を理解する                   | [[specdojo:docs-structure-guide\|ドキュメント構成ガイド]]                   |
+| ファイル単位のディレクトリ配置を引く                         | [[specdojo:directory-layout-reference\|ディレクトリレイアウトリファレンス]] |
+| 型の種別・役割・成果物との関係を理解する                     | [[specdojo:practice-system-composition-guide\|型の構成ガイド]]              |
 
 ### 8.2. 作成する成果物を決める
 
-| 目的                                                               | 参照先                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------- |
-| 成果物の種類、目的、主な内容を調べる                               | [成果物リファレンス](../references/deliverables-reference.md) |
-| トラックの構成と実行順序を設計する                                 | [トラック設計ガイド](track-design-guide.md)                   |
-| rulebook / recipe / sample / template を使い分ける                 | [実践の型活用ガイド](kata-guide.md)                           |
-| 小さなシビックテックのチームで最初に使う型の組と、残す順番を決める | [シビックテック入門ガイド](civic-tech-starter-guide.md)       |
+| 目的                                                               | 参照先                                                          |
+| ------------------------------------------------------------------ | --------------------------------------------------------------- |
+| 成果物の種類、目的、主な内容を調べる                               | [[specdojo:deliverables-reference\|成果物リファレンス]]         |
+| トラックの構成と実行順序を設計する                                 | [[specdojo:track-design-guide\|トラック設計ガイド]]             |
+| rulebook / recipe / sample / template を使い分ける                 | [[specdojo:kata-guide\|実践の型活用ガイド]]                     |
+| 小さなシビックテックのチームで最初に使う型の組と、残す順番を決める | [[specdojo:civic-tech-starter-guide\|シビックテック入門ガイド]] |
 
 ### 8.3. 成果物の作成を計画する
 
 | 目的                                                                                       | 参照先                                                  |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
 | epic の依存・範囲・期間で全体計画を管理する                                                | [[specdojo:register-operation-guide\|登録簿運用ガイド]] |
-| 成果物カタログから Schedule への流れを理解する、フェーズ・タスク・依存関係・反復を設計する | [Schedule設計ガイド](schedule-design-guide.md)          |
+| 成果物カタログから Schedule への流れを理解する、フェーズ・タスク・依存関係・反復を設計する | [[specdojo:schedule-design-guide\|Schedule設計ガイド]]  |
 
 ### 8.4. プロジェクトを実行・管理する
 
-| 目的                                                                    | 参照先                                                            |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 最短手順で1タスクを動かしてみる                                         | [Quick Startガイド](quick-start-guide.md)                         |
-| CLIの役割、初期設定、代表フローを知る                                   | [遂行の技活用ガイド](waza-guide.md)                               |
-| コマンドとオプションを調べる                                            | [CLIコマンドリファレンス](../references/command-reference.md)     |
-| 実行経路（schedule / register / routine）を使い分け、中断・再実行を扱う | [exec運用ガイド](exec-operation-guide.md)                         |
-| scheduleタスクを自動・手動で実行する                                    | [Schedule実行運用ガイド](schedule-operation-guide.md)             |
-| grade と review の役割、判定語彙、評価結果の読み方を理解する            | [レビューガイド](review-guide.md)                                 |
-| 定期実行する                                                            | [routine運用ガイド](routine-operation-guide.md)                   |
-| 課題、リスク、変更要求、意思決定を管理する                              | [登録簿運用ガイド](register-operation-guide.md)                   |
-| エージェント、権限、exec の共通設定を変更する                           | [exec設定ガイド](exec-config-guide.md)                            |
-| planとresultの生成・保管・再実行を理解する                              | [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md) |
-| projectとtaskのブランチを運用する                                       | [ブランチワークフローガイド](branch-workflow-guide.md)            |
-| worktreeを使って手動で隔離実行する                                      | [exec worktree運用ガイド](exec-worktree-guide.md)                 |
-| 対話でCLI操作を進める                                                   | [オーケストレーター運用ガイド](orchestrator-operation-guide.md)   |
-| 任意の Dev Container や常時稼働ホストで実行環境を分離する               | [常時稼働ホスト運用ガイド](remote-host-development-guide.md)      |
-| プロジェクトを管理用の別リポジトリへ移す手順と安全確認を行う            | [[specdojo:project-move-guide\|プロジェクト移行ガイド]]           |
+| 目的                                                                    | 参照先                                                                    |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 最短手順で1タスクを動かしてみる                                         | [[specdojo:quick-start-guide\|Quick Startガイド]]                         |
+| CLIの役割、初期設定、代表フローを知る                                   | [[specdojo:waza-guide\|遂行の技活用ガイド]]                               |
+| コマンドとオプションを調べる                                            | [[specdojo:command-reference\|CLIコマンドリファレンス]]                   |
+| 実行経路（schedule / register / routine）を使い分け、中断・再実行を扱う | [[specdojo:exec-operation-guide\|exec運用ガイド]]                         |
+| scheduleタスクを自動・手動で実行する                                    | [[specdojo:schedule-operation-guide\|Schedule実行運用ガイド]]             |
+| grade と review の役割、判定語彙、評価結果の読み方を理解する            | [[specdojo:review-guide\|レビューガイド]]                                 |
+| 定期実行する                                                            | [[specdojo:routine-operation-guide\|routine運用ガイド]]                   |
+| 課題、リスク、変更要求、意思決定を管理する                              | [[specdojo:register-operation-guide\|登録簿運用ガイド]]                   |
+| エージェント、権限、exec の共通設定を変更する                           | [[specdojo:exec-config-guide\|exec設定ガイド]]                            |
+| planとresultの生成・保管・再実行を理解する                              | [[specdojo:plan-result-lifecycle-guide\|plan/resultライフサイクルガイド]] |
+| projectとtaskのブランチを運用する                                       | [[specdojo:branch-workflow-guide\|ブランチワークフローガイド]]            |
+| worktreeを使って手動で隔離実行する                                      | [[specdojo:exec-worktree-guide\|exec worktree運用ガイド]]                 |
+| 対話でCLI操作を進める                                                   | [[specdojo:orchestrator-operation-guide\|オーケストレーター運用ガイド]]   |
+| 任意の Dev Container や常時稼働ホストで実行環境を分離する               | [[specdojo:remote-host-development-guide\|常時稼働ホスト運用ガイド]]      |
+| プロジェクトを管理用の別リポジトリへ移す手順と安全確認を行う            | [[specdojo:project-move-guide\|プロジェクト移行ガイド]]                   |
 
-登録簿を agent 実行と並行して記帳する場合は、記帳コマンドの `--commit` が同じ project の `register lifecycle` 枠を使います。provider 設定を配布するときは `config scaffold` を使います。Dev Container は必須ではなく、必要な場合だけ `devcontainer scaffold` で追加します。各操作の詳細は上表のガイドと [CLIコマンドリファレンス](../references/command-reference.md) を参照してください。
+登録簿を agent 実行と並行して記帳する場合は、記帳コマンドの `--commit` が同じ project の `register lifecycle` 枠を使います。provider 設定を配布するときは `config scaffold` を使います。Dev Container は必須ではなく、必要な場合だけ `devcontainer scaffold` で追加します。各操作の詳細は上表のガイドと [[specdojo:command-reference|CLIコマンドリファレンス]] を参照してください。
 
 ### 8.5. 成果物を確定・編集する
 
-| 目的                                               | 参照先                                          |
-| -------------------------------------------------- | ----------------------------------------------- |
-| 妥当性、整合性、トレーサビリティを確認して確定する | [レビューガイド](review-guide.md)               |
-| Markdownの見出し番号や表を編集する                 | [ドキュメント編集ガイド](docs-editing-guide.md) |
+| 目的                                               | 参照先                                                  |
+| -------------------------------------------------- | ------------------------------------------------------- |
+| 妥当性、整合性、トレーサビリティを確認して確定する | [[specdojo:review-guide\|レビューガイド]]               |
+| Markdownの見出し番号や表を編集する                 | [[specdojo:docs-editing-guide\|ドキュメント編集ガイド]] |
 
 最初に全機能を理解する必要はありません。
 導入時は「構成を理解する」「必要な成果物を選ぶ」「小さな Schedule で実行する」の順に進み、必要に応じて登録簿、レビュー、自動実行へ範囲を広げます。

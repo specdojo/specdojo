@@ -11,7 +11,7 @@ specdojo:
 
 Branch Workflow Guide
 
-[Git ブランチ運用標準](../standards/git-branching-standard.md) に従い、project `develop`、feature、exec worktree を作成・同期・統合・終了する手順を説明します。対象読者は、複数の `prj-xxxx` と Git worktree を同じリポジトリで運用する開発者・運用者です。
+[[specdojo:git-branching-standard|Git ブランチ運用標準]] に従い、project `develop`、feature、exec worktree を作成・同期・統合・終了する手順を説明します。対象読者は、複数の `prj-xxxx` と Git worktree を同じリポジトリで運用する開発者・運用者です。
 
 **対象読者**
 
@@ -23,7 +23,7 @@ Branch Workflow Guide
 
 **次に読む文書**
 
-- exec の実行経路は [exec運用ガイド](exec-operation-guide.md)、worktree の分割操作は [exec worktree運用ガイド](exec-worktree-guide.md) を参照してください。
+- exec の実行経路は [[specdojo:exec-operation-guide|exec運用ガイド]]、worktree の分割操作は [[specdojo:exec-worktree-guide|exec worktree運用ガイド]] を参照してください。
 
 ## 1. 前提と全体像
 
@@ -165,7 +165,7 @@ git status --short
 
 `projects.<project-id>.sync.enabled` が `true` の project（専用ブランチへの同期）では、経路が次のように変わります。登録簿の個票とイベントは `project/<project-id>/sync/register`、schedule の実行イベントは `project/<project-id>/sync/exec-events` に載り、exec の commit には含まれません。これらは `specdojo register branch-merge --project <project-id>` の merge commit で develop へ入ります。develop や feature の作業の前に実行してください（`exec run --register --worktree` は worktree を作る前に自動で取り込みます）。develop では個票とイベントを直接変えないでください。設定と運用は [[specdojo:register-operation-guide|登録簿運用ガイド]] の `専用ブランチへの同期（v0.10.0）` を参照してください。以下の記述は、同期を使わない project の経路です。
 
-worktree 実行の `prepare execution` / `apply task changes` と実行管理の記帳は exec ブランチに保持されます。成功時に project `develop` の first-parent へ追加されるのは `--no-ff` の merge commit 1件だけで、subject は Schedule タスクなら `exec(<task-id>): <task name>`、register 項目なら `exec(register <PJR-ID>): <title>` です。register 実行では `start → review` の遷移をこの merge commit に同梱し、失敗時は `start → waiting` の遷移、plan、result を `wait` commit 1件にまとめます（worktree は再開のため保持します）。再開後に成功した場合も merge commit 1件です。Schedule の run（`exec run` / `exec resume` / `exec cycle`）の終わりには、統合の後に runner が書いたイベントと run の記録をまとめた記帳の commit（`exec(run): record execution events and run records`）が run ごとに 1 件加わります（[Schedule実行運用ガイド](schedule-operation-guide.md) の「実行記録の記帳」）。squash / rebase は使わず、既存履歴は書き換えません。
+worktree 実行の `prepare execution` / `apply task changes` と実行管理の記帳は exec ブランチに保持されます。成功時に project `develop` の first-parent へ追加されるのは `--no-ff` の merge commit 1件だけで、subject は Schedule タスクなら `exec(<task-id>): <task name>`、register 項目なら `exec(register <PJR-ID>): <title>` です。register 実行では `start → review` の遷移をこの merge commit に同梱し、失敗時は `start → waiting` の遷移、plan、result を `wait` commit 1件にまとめます（worktree は再開のため保持します）。再開後に成功した場合も merge commit 1件です。Schedule の run（`exec run` / `exec resume` / `exec cycle`）の終わりには、統合の後に runner が書いたイベントと run の記録をまとめた記帳の commit（`exec(run): record execution events and run records`）が run ごとに 1 件加わります（[[specdojo:schedule-operation-guide|Schedule実行運用ガイド]] の「実行記録の記帳」）。squash / rebase は使わず、既存履歴は書き換えません。
 
 ```bash
 specdojo exec run \
@@ -174,7 +174,7 @@ specdojo exec run \
   --worktree
 ```
 
-段階ごとに確認する場合は [exec worktree運用ガイド](exec-worktree-guide.md) の分割手順を使います。特に `worktree merge` の直前には、root worktree が対象 project の `develop` であることを再確認します。
+段階ごとに確認する場合は [[specdojo:exec-worktree-guide|exec worktree運用ガイド]] の分割手順を使います。特に `worktree merge` の直前には、root worktree が対象 project の `develop` であることを再確認します。
 
 ```bash
 git branch --show-current
@@ -251,7 +251,7 @@ git log --oneline origin/main..project/prj-0001/develop
 
 ## 7. 承認方式を使い分ける
 
-登録項目の承認は、既定で commit（register の状態遷移とチケット個票の承認節）で残し、PR 承認は強制する 3 ケースに限定します。判定条件は [Git ブランチ運用標準](../standards/git-branching-standard.md) の `承認ゲートと PR 強制条件` を参照します。type 別の承認方式・承認者・承認節への書き戻しは [[specdojo:register-operation-guide|登録簿運用ガイド]] の「承認フローと承認者」「PO 留保事項の PR 承認運用」を正本とします。
+登録項目の承認は、既定で commit（register の状態遷移とチケット個票の承認節）で残し、PR 承認は強制する 3 ケースに限定します。判定条件は [[specdojo:git-branching-standard|Git ブランチ運用標準]] の `承認ゲートと PR 強制条件` を参照します。type 別の承認方式・承認者・承認節への書き戻しは [[specdojo:register-operation-guide|登録簿運用ガイド]] の「承認フローと承認者」「PO 留保事項の PR 承認運用」を正本とします。
 
 この承認方式は register 項目の正式な承認証跡を選ぶものです。人または対話型 agent が内容を書いた変更を feature Pull Request で事前レビューする経路とは別に判定します。PR 強制3ケース以外でも内容変更は feature Pull Request で統合し、register 項目の正式承認は commit とチケット個票へ残します。
 

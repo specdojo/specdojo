@@ -23,7 +23,7 @@ SpecDojo で扱うドキュメントの編集に役立つ、Visual Studio Code�
 
 **次に読む文書**
 
-- 文書の配置は [ドキュメント構成ガイド](docs-structure-guide.md)、成果物の記述内容は対象の rulebook を参照してください。
+- 文書の配置は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]、成果物の記述内容は対象の rulebook を参照してください。
 
 ## 1. VS Code 拡張を準備する
 
