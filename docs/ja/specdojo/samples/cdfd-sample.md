@@ -121,18 +121,25 @@ classes: {
   }
 }
 
-vars: {
-  d2-legend: {
-    legend_lane: "担当のレーン" {
-      class: lane
-    }
-    legend_from: {
-      style.opacity: 0
-    }
-    legend_to: {
-      style.opacity: 0
-    }
-    legend_from -> legend_to: "情報の流れ（番号は手順）"
+legend: "凡例" {
+  near: top-center
+  style: {
+    fill: "#ffffff"
+    stroke: "#424242"
+    font-size: 20
+  }
+  legend_lane: "担当のレーン" {
+    class: lane
+    style.font-size: 20
+  }
+  legend_info_from: "" {
+    style.opacity: 0
+  }
+  legend_info_to: "" {
+    style.opacity: 0
+  }
+  legend_info_from -> legend_info_to: "情報の流れ（番号は手順）" {
+    style.font-size: 20
   }
 }
 
@@ -227,27 +234,35 @@ classes: {
   }
 }
 
-vars: {
-  d2-legend: {
-    legend_lane: "担当のレーン" {
-      class: lane
-    }
-    legend_from: {
-      style.opacity: 0
-    }
-    legend_to: {
-      style.opacity: 0
-    }
-    legend_from -> legend_to: "情報の流れ（番号は手順）"
-    legend_goods_from: {
-      style.opacity: 0
-    }
-    legend_goods_to: {
-      style.opacity: 0
-    }
-    legend_goods_from -> legend_goods_to: "物の流れ（番号は手順）" {
-      class: material_flow
-    }
+legend: "凡例" {
+  near: top-center
+  style: {
+    fill: "#ffffff"
+    stroke: "#424242"
+    font-size: 44
+  }
+  legend_lane: "担当のレーン" {
+    class: lane
+    style.font-size: 44
+  }
+  legend_info_from: "" {
+    style.opacity: 0
+  }
+  legend_info_to: "" {
+    style.opacity: 0
+  }
+  legend_info_from -> legend_info_to: "情報の流れ（番号は手順）" {
+    style.font-size: 44
+  }
+  legend_goods_from: "" {
+    style.opacity: 0
+  }
+  legend_goods_to: "" {
+    style.opacity: 0
+  }
+  legend_goods_from -> legend_goods_to: "物の流れ（番号は手順）" {
+    class: material_flow
+    style.font-size: 44
   }
 }
 
