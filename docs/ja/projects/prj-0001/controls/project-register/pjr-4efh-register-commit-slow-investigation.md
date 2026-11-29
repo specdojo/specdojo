@@ -9,7 +9,10 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: hard
+  owner: DEV
   registered_at: "2026-11-28T14:35:56Z"
+  due_on: "2026-12-07"
 ---
 
 # PJR-4EFH register の記帳の --commit が 1 件に 1 分前後かかる原因を調べる
