@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: ARC
@@ -42,13 +42,46 @@ trc-requirements-to-tests の rulebook と sample を、テストコードの ta
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                       | 担当 | 状態 | メモ                                                                                 |
+| --- | ------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------ |
+| 1   | rulebook を tag から生成するビューに改める | ARC  | done | `trc-requirements-to-tests-rulebook` を全面改訂                                      |
+| 2   | sample を新しい形に改める                  | ARC  | done | `trc-requirements-to-tests-sample` を改訂                                            |
+| 3   | PJR-RJV2 の論点が満たされるかを確かめる    | ARC  | done | 対応結果の「PJR-RJV2 の確認」に記載                                                  |
+| 4   | 型の grade                                 | ARC  | open | agent を起動するため executor では流さない。統合後にオーケストレーターが opus で流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- rulebook: 正本をテストコードの tag（`@req:<要求文書ID>:<項目ID>`）の 1 か所にし、「トレース」の表と `trace_key` を廃止した。項目単位で結ぶのは受入・総合テストだけとし、単体・内部結合・外部結合は仕様の文書の単位とした。生成の手順に、存在しない ID と、テストの無い要求の検査を加えた。充足状況は、カタログ概要が割り当てた段に有効なテストがあるかで判定する。
+- sample: 新しい標準列（確かめる段・対応テスト）と、検査で見つけた参照の表で作り直した。
+
+### 5.2. 決めた内容と理由
+
+- tag の書式は `@req:<要求文書ID>:<項目ID>` とした。Playwright の tag は `@` で始める必要があり、文書 ID と項目 ID の組を 1 つの文字列で持てるため。
+- 要求項目ごとに確かめる段はカタログ概要が決める（PJR-N8ZH の「人が決めるのは段だけ」に従う）。
+- テストの合否は扱わない（従来どおり）。有効かどうか（`skip`・`fixme`）だけを充足の判定に使う。
+- 生成コマンドは PJR-32BZ に委ね、それまでは手作業の手順を残した。rulebook の `_UNDECIDED_`（生成コマンドと recipe・template の要否）は、生成コマンドを PJR-32BZ とすることで解消した。recipe・template は追加しない。
+
+### 5.3. PJR-RJV2 の確認
+
+PJR-RJV2 の論点（トレースの表を手で書く文書から生成のビューに変えるか）は、要求→テストについては満たされる。正本が tag に一本化され、漏れの検出（テストの無い要求）と宛先のない参照（存在しない ID）が生成の検査になった。残る点は 2 つある。
+
+- 要求→仕様（`trc-requirements-to-specs`）は本項目の対象外で、PJR-RJV2 の論点は残る。
+- 生成コマンドは未実装（PJR-32BZ）。それまで手作業の手順に依存する。
+
+全件レビューの trc の sample の段の扱いは、PJR-RJV2 の決定に委ねる。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: `trc-requirements-to-tests` の型を、テストコードの tag（`@req:<要求文書ID>:<項目ID>`）から生成するビューに改めた。テストの文書ごとの「トレース」の表と `trace_key` を廃止した。
+
+### 5.5. 残課題
+
+- 型の grade（opus）をオーケストレーターが統合後に流す。
+- atc・stc の rulebook と sample には「トレース」の表と `trace_key` の記述が残る。PJR-0GMT で改訂する。
+- `dct-test-specs.yaml` の目録の記述は本項目で変えていない。
 
 ## 6. 関連ドキュメント
 
