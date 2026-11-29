@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildExecutorEvidence } from "../../../src/exec/evidence.js";
 import { worktreeBuildEnvironment } from "../../../src/exec/worktree.js";
 import {
@@ -10,7 +10,7 @@ import {
   localConfigEnvironment,
   resolveLocalConfigPath,
 } from "../../../src/shared/local-config.js";
-import { loadConfig } from "../../../src/shared/specdojo-config.js";
+import { loadConfig, requireRepoRoot } from "../../../src/shared/specdojo-config.js";
 import { DEFAULT_GITIGNORE_PATTERNS } from "../../../src/shared/specdojo-gitignore.js";
 import { buildValidator } from "../../helpers/schema.js";
 
@@ -142,14 +142,24 @@ describe("loadConfig with a local config", () => {
     expect(() => loadConfig(root)).toThrow(/projects\.prj-9999: project is not declared/);
   });
 
-  it("validates a local repository path like a shared one and names the local file", () => {
+  it("warns about a missing local repository path with the local file name and requires it on use", () => {
     const localPath = writeLocal(root, {
       version: 1,
       projects: { "prj-0001": { repos: [{ name: "missing", path: "../missing" }] } },
     });
+    const write = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
 
-    expect(() => loadConfig(root)).toThrow(`with local overrides from ${localPath}`);
-    expect(() => loadConfig(root)).toThrow(/repos\[1\]\.path "\.\.\/missing" does not exist/);
+    const loaded = loadConfig(root);
+
+    const output = write.mock.calls.map((call) => String(call[0])).join("");
+    expect(output).toMatch(/repos\[1\]\.path "\.\.\/missing" does not exist/);
+    expect(output).toContain(`with local overrides from ${localPath}`);
+    const repo = loaded.config?.projects["prj-0001"].repos?.[1];
+    expect(repo).toBeDefined();
+    expect(() => requireRepoRoot(root, repo!)).toThrow(
+      /Product repository "missing".*does not exist/,
+    );
+    write.mockRestore();
   });
 });
 

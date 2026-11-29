@@ -278,6 +278,39 @@ afterEach(() => {
 });
 
 describe("multi-repository task worktrees", () => {
+  it("rejects preparing a missing product repository with its name and resolved path", async () => {
+    const fixture = setup();
+    const missingRoot = join(fixture.repo, "missing-product");
+    const products = resolveProductRepos(fixture.repo, {
+      repos: [{ name: "missing", path: "missing-product" }],
+    });
+
+    await expect(
+      ensureProductWorktrees({
+        products,
+        worktreeBase: fixture.worktreeBase,
+        taskId: WORKTREE_TASK_ID,
+      }),
+    ).rejects.toThrow(
+      `Product repository "missing" does not exist: ${missingRoot} (check repos[].path)`,
+    );
+    expect(existsSync(join(fixture.worktreeBase, TASK_DIR_NAME, "missing"))).toBe(false);
+  });
+
+  it("blocks integration with the resolved path when the product checkout disappears", async () => {
+    const fixture = setup();
+    const worktree = await prepare(fixture);
+    const product = worktree.repos![0]!;
+    const missingRoot = join(fixture.repo, "missing-product");
+
+    expect(productMergeBlockers({ ...product, repoRoot: missingRoot })).toEqual([
+      {
+        repo: product.name,
+        message: `Product repository does not exist: ${missingRoot} (check repos[].path)`,
+      },
+    ]);
+  });
+
   it("creates <base>/<task>/project and one worktree per product repository", async () => {
     const fixture = setup();
 

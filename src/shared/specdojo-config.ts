@@ -213,6 +213,18 @@ export function resolveRepoRoot(
   return resolve(repositoryIdentityRoot(rootDir), repo.path);
 }
 
+/** Require a product directory only when resolving a path inside that repository. */
+export function requireRepoRoot(
+  rootDir: string,
+  repo: Pick<SpecDojoRepoConfig, "name" | "path">,
+): string {
+  const repoRoot = resolveRepoRoot(rootDir, repo);
+  const at = `Product repository "${repo.name}" (repos[].path "${repo.path}", resolved to ${repoRoot})`;
+  if (!existsSync(repoRoot)) throw new Error(`${at} does not exist`);
+  if (!statSync(repoRoot).isDirectory()) throw new Error(`${at} is not a directory`);
+  return repoRoot;
+}
+
 export const DEFAULT_PROJECT_CONTEXT = ["prj-overview"] as const;
 
 // Agent runtime provider family. Selects which providers.<name> override in
@@ -688,8 +700,8 @@ export function validateExternalProjects(
 
 /**
  * Validate `projects.<projectId>.repos`. Returns one message per problem (empty when valid) so
- * loadConfig can report every misconfigured repository at once. `path` is resolved from
- * `rootDir` (the SpecDojo root) and must exist.
+ * loadConfig can report every misconfigured repository at once. Missing directories are
+ * allowed here and required only by operations that use them.
  */
 export function validateProjectRepos(
   projectId: string,
@@ -755,9 +767,7 @@ export function validateProjectRepos(
         typeof name === "string" && REPO_NAME_PATTERN.test(name)
           ? resolveRepoRoot(rootDir, { name, path })
           : resolve(rootDir, path);
-      if (!existsSync(absolutePath)) {
-        errors.push(`${at}.path "${path}" does not exist (resolved to ${absolutePath})`);
-      } else if (!statSync(absolutePath).isDirectory()) {
+      if (existsSync(absolutePath) && !statSync(absolutePath).isDirectory()) {
         errors.push(`${at}.path "${path}" is not a directory (resolved to ${absolutePath})`);
       }
     }
@@ -791,6 +801,29 @@ export function validateProjectRepos(
     }
   });
   return errors;
+}
+
+const warnedMissingProjectRepos = new Set<string>();
+
+/** Warn once per declaration and resolved path, after shared/local config validation. */
+function warnMissingProjectRepos(
+  rootDir: string,
+  config: SpecDojoConfig,
+  localPath?: string,
+): void {
+  const localNote = localPath ? ` with local overrides from ${localPath}` : "";
+  for (const [projectId, project] of Object.entries(config.projects)) {
+    for (const [index, repo] of (project.repos ?? []).entries()) {
+      const repoRoot = resolveRepoRoot(rootDir, repo);
+      if (existsSync(repoRoot)) continue;
+      const message =
+        `projects.${projectId}.repos[${index}].path "${repo.path}" does not exist ` +
+        `(repository "${repo.name}", resolved to ${repoRoot})${localNote}`;
+      if (warnedMissingProjectRepos.has(message)) continue;
+      warnedMissingProjectRepos.add(message);
+      process.stderr.write(`WARN: ${message}. Operations using this repository will fail.\n`);
+    }
+  }
 }
 
 /**
@@ -850,7 +883,7 @@ export function resolveRepoQualifiedPath(
   return {
     repo: ref.repo,
     path: ref.path,
-    absolutePath: resolve(resolveRepoRoot(rootDir, repo), ref.path),
+    absolutePath: resolve(requireRepoRoot(rootDir, repo), ref.path),
   };
 }
 
@@ -1263,6 +1296,7 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
   }
 
   warnMissingExternalProjects(rootDir, effective);
+  warnMissingProjectRepos(rootDir, effective, local?.path);
 
   return local
     ? {
