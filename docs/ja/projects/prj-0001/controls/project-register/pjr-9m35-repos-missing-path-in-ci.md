@@ -9,6 +9,7 @@ specdojo:
   item_type: issue
   item_status: waiting
   priority: medium
+  difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T03:35:11Z"
   due_on: "2026-12-10"

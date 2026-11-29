@@ -83,3 +83,16 @@
       from: "-"
       to: "parent validation failed: test-unit"
   previous_event_id: reg_4894ac9880544634b7baedfb33489d83
+- v: 1
+  id: reg_3f30a03f1bf1454ab0a1201d2cdee586
+  ts: "2026-11-29T14:05:12Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: fields updated
+  changes:
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_126782ba512c427198b8755e05c03c5c
