@@ -29,7 +29,17 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `init --lefthook` と `config scaffold --lefthook` が生成する `lefthook.yml` の pre-commit に、実行記録の認証情報の検査（このリポジトリの `evidence-secret-scan` と同じもの）と、登録簿の専用ブランチに登録簿以外を入れない確かめ（このリポジトリの `register-branch-guard` と同じもの）を足す。
+- 同じ `lefthook.yml` に pre-push を足し、実行記録の配置の検査と、登録簿の専用ブランチへの push の検査を流す。main への push を拒む検査は、既定では入れず、選んだときだけ入れる形にする。選び方（オプション名など）は executor が決める。
+- 入口は依存なしで動く plain JS とし、配る pre-commit の入口（`specdojo-pre-commit.mjs`）の決まり（主の作業ツリーの道具を使う、判定できないときは流す）に合わせる。`sync` を使わない project では、専用ブランチの検査は何もしない。
+- GitHub Actions の workflow は、選んだ人だけに生成する。生成の入口（例: `config scaffold --github-actions`）と中身（実行記録の配置の検査と認証情報の検査）を決めて実装する。登録簿の専用ブランチの push では動かさず、統合ブランチと PR で動かす（2026-11-30 の prj-0001 の判断と同じ）。既にある workflow は `--force` なしでは上書きしない。
+- 単体テストまたは統合テストで、生成される `lefthook.yml` と workflow の中身、専用ブランチと通常のブランチでの hook の動き、既存のファイルを上書きしないことを確かめる。
+- `npm pack` を空のリポジトリに入れて生成し、hook が動くことを確かめた手順と結果を個票の対応結果に書く。
+- 設定ガイドとコマンドリファレンスの `init`・`config scaffold` の記述を直す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・このリポジトリの `lefthook.yml`・`.github/workflows/` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
