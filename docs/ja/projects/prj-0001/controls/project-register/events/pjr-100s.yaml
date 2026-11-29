@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_24187762fa8343708428b0b5595f8ece
+  ts: "2026-11-29T09:42:56Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: guide・philosophy などを書き方の標準で grade し、改善の周期を回せるようにする
+    - field: description
+      from: ""
+      to: kata と同じく、guide・philosophy・standard・reference をそれぞれの書き方の標準で grade し、改善の todo につなげる周期を回せるようにする。grade の対象に足りない点があれば実装する
+    - field: input
+      from: ""
+      to: '["indie の提起（2026-11-29）: guide や philosophy も kata と同様、grade で評価して改善するサイクルを入れたほうがよい","オーケストレーターの確認（2026-11-29）: guide-authoring-standard と philosophy-authoring-standard はある。grade の --target は kata と deliverable で、guide は --path で選べるが、評価の物差しの対応は未確認","担当 ARC・期限 2026-12-31 は indie の指定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-31"
