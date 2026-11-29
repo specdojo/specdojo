@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T10:05:13Z"
   due_on: "2026-11-30"
-  block_reason: "executor reported incomplete: repos[].path の解決を主の作業ツリー基準に直し、記帳が残っていない場合の案内も直した。単体テストを追加し、tests/src/shared と typecheck は通った。専用 worktree で commit まで確かめる統合テストと案内文のテストは未追加。"
   derived_from:
     - PJR-EKGQ
 ---
