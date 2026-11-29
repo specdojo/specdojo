@@ -73,8 +73,8 @@ direction: down
 classes: {
   lane: {
     style: {
-      fill: "#ffffff"
-      stroke: "#90a4ae"
+      fill: "#f3eef8"
+      stroke: "#9575cd"
       font-color: "#000000"
     }
   }
@@ -121,6 +121,21 @@ classes: {
   }
 }
 
+vars: {
+  d2-legend: {
+    legend_lane: "担当のレーン" {
+      class: lane
+    }
+    legend_from: {
+      style.opacity: 0
+    }
+    legend_to: {
+      style.opacity: 0
+    }
+    legend_from -> legend_to: "情報の流れ（番号は手順）"
+  }
+}
+
 inventory_lane: "在庫グループ" {
   class: lane
   inventory_group: "📦 在庫グループ" { class: actor }
@@ -158,8 +173,8 @@ direction: down
 classes: {
   lane: {
     style: {
-      fill: "#ffffff"
-      stroke: "#90a4ae"
+      fill: "#f3eef8"
+      stroke: "#9575cd"
       font-color: "#000000"
     }
   }
@@ -208,6 +223,30 @@ classes: {
   material_flow: {
     style: {
       stroke-width: 3
+    }
+  }
+}
+
+vars: {
+  d2-legend: {
+    legend_lane: "担当のレーン" {
+      class: lane
+    }
+    legend_from: {
+      style.opacity: 0
+    }
+    legend_to: {
+      style.opacity: 0
+    }
+    legend_from -> legend_to: "情報の流れ（番号は手順）"
+    legend_goods_from: {
+      style.opacity: 0
+    }
+    legend_goods_to: {
+      style.opacity: 0
+    }
+    legend_goods_from -> legend_goods_to: "物の流れ（番号は手順）" {
+      class: material_flow
     }
   }
 }

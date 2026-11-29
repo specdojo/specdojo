@@ -161,7 +161,7 @@ Conceptual Data Flow Diagram Overview Documentation Rulebook
 
 - 複数の詳細 CDFD が共通の記法・形状・色・絵文字を使う場合に設けます。
 - 採用記法（Mermaid または D2）を宣言し、サンプル図と対応表を示します。構成方式も宣言できます。記法が未宣言なら Mermaid の既定凡例を使います。
-- 詳細 CDFD は本章を参照し、凡例を再掲しません。
+- 詳細 CDFD は本章を参照し、凡例を再掲しません。D2 で全体概要とプロセスグループ別の図の中に置く凡例（囲みと使用線種）は、[[specdojo:cdfd-d2-rulebook|D2 記法ルール]] の「凡例と可読性」に従い、再掲に当たりません。
 
 ### 6.9. 未決事項
 
