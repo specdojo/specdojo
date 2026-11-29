@@ -306,3 +306,19 @@
       from: "-"
       to: LP を理解の負債を中心のメッセージに書き直し、4 回の実行で Hero・FAQ・補足・Spec道 の言い方まで直した。indie が LP の表示と文面を確かめて OK とした
   previous_event_id: reg_cf41a35769954422acabb03304150f21
+- v: 1
+  id: reg_04dcdc7de27944bd90e84d4674ea7142
+  ts: "2026-11-29T02:30:58Z"
+  action: reopen
+  actor: indie
+  from_status: done
+  to_status: review
+  reason: CHANGELOG の Unreleased の 1 項目目が古い見出し（句点つき）のままのため、indie の指示で 5 回目として直す
+  changes:
+    - field: status
+      from: done
+      to: review
+    - field: completed
+      from: "2026-11-29"
+      to: "-"
+  previous_event_id: reg_9f815d1a8d714afa89da8ae7ef791c84
