@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   owner: DEV
   registered_at: "2026-11-29T03:35:11Z"
   due_on: "2026-12-10"
+  block_reason: "parent validation failed: test-unit"
 ---
 
 # PJR-9M35 CI で project の repos の置き場がないと、設定の読み込みで exec validate が止まる
