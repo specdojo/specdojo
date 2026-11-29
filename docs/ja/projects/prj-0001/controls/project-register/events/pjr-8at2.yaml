@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_76d34aa7879e4becb34593ea6df938ab
+  ts: "2026-11-29T23:04:06Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: register の記帳を、ロックを分けることと複数の項目をまとめることでさらに速くする
+    - field: description
+      from: ""
+      to: 00EK・XRR7・25TB・M1SQ の後も、run の統合と重なったときのロックの待ちと、1 件ごとの commit と push が残る。内訳を測り直し、ロックを分ける・複数の項目をまとめて記帳する、などで速くする
+    - field: input
+      from: ""
+      to: '["indie の依頼（2026-11-30）: 他に register を高速化する対策はないか。オーケストレーターの案 1〜5 のうち推奨（測り直してから 1・2 を先に）で進める","オーケストレーターの観測（2026-11-29）: run の統合と重なった記帳で、commit の前に約 2 分待った。13 件の close では 1 件ごとに約 40 秒かかった","担当 DEV・期限 2026-12-10 は推奨で、indie が承認した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-4EFH"]'
+- v: 1
+  id: reg_8907b742018a4a4d8011eb324003a7c1
+  ts: "2026-11-29T23:04:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_76d34aa7879e4becb34593ea6df938ab

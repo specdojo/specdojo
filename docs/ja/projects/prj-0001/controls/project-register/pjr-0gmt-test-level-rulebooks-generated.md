@@ -30,7 +30,14 @@ utc・itc・etc・stc・atc と tsp-index の rulebook と sample を、対象�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-N8ZH の決定内容に従い、テストの段（utc・itc・etc・stc・atc）の概要（`<level>c-index`）と対象別（`<level>c-<term>`）の rulebook と sample、tsp-index の rulebook と sample を改訂する。
+- 対象別の文書は、テストコードとテストのレポートから生成するビューとし、手で書くのは自動化しないテストのケースだけにする。生成の手順は、PJR-N8ZH の生成のコマンドの todo の実装に合わせて書く。実装の前に書く部分は `_UNDECIDED_` で残し、理由を書く。
+- 単体テストの rulebook と sample に、画面の部品のテスト（1 つの部品を描画し、依存を差し替える）を含め、除外の表を直す。テストの単位を部品ごとに切らない決まりは残す。
+- 型の grade は agent を起動するため executor では流さない。統合の後にオーケストレーターが opus の評価者で流し、pass でなければ同じ項目の次の回として直す。
+- 作業を終える前に `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
