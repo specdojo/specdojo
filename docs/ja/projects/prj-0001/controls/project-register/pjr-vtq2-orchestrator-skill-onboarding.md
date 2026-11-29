@@ -31,15 +31,9 @@ specdojo:
 
 ## 3. 完了条件
 
-- PJR-R2J1 の対応結果の「onboarding �
-- 聞く項目と順番」に沿って、`specdojo-onboarding` の skill を作る。本文の「導入直後の進め方」は呼び出しの一文に置き換える。
--
-- プロダクトのリポジトリのブランチの流れ（git flow・GitHub flow など）を聞き、答えから `repos[].integration_branch` を決める（indie の追加、2026-11-29）。ブランチ運用ガイドの「GitHub flow と git flow �
-- の `integration_branch` の選び方」を参�
-- する。
--
-- 設定を書く前に差分を示して承認を得る手順と、`config show`・`exec validate` �
-- 確かめる手順を書く。
+- PJR-R2J1 の対応結果の「onboarding で聞く項目と順番」に沿って、`specdojo-onboarding` の skill を作る。本文の「導入直後の進め方」は呼び出しの一文に置き換える。
+- プロダクトのリポジトリのブランチの流れ（git flow・GitHub flow など）を聞き、答えから `repos[].integration_branch` を決める（indie の追加、2026-11-29）。ブランチ運用ガイドの「GitHub flow と git flow での `integration_branch` の選び方」を参照する。
+- 設定を書く前に差分を示して承認を得る手順と、`config show`・`exec validate` で確かめる手順を書く。
 - オーケストレーターの本文・skill・`.claude/`・`.agents/` は保護された設定のため、executor は変えない。executor が流す場合は、変更の全文の案を個票の対応結果と報告の `handoff` に書く。反映は indie の承認のもと、オーケストレーターが feature ブランチで行う（skill `specdojo-exec-in-session` の手順）。
 - 本文の正本と 4 つの環境のラッパーは、`npm run orchestrator:sync` で写し、`npm run lint:orchestrator-sync` を通す。
 - `npm run -s lint:md` を通し、親の検証を通す。

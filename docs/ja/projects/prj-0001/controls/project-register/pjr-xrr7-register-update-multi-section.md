@@ -30,18 +30,9 @@ register update で複数の章を 1 回の記帳・1 回の commit で書ける
 
 ## 3. 完了条件
 
-- `register update` の `--section` と `--section-file` を繰り返し指定�
-- き、指定した順に組にして複数の章を 1 回の記帳と 1 回の commit �
-- 書けるようにする（PJR-4EFH の案 4）。
--
-- `--section` と `--section-file` の数が合わないときは、記帳の前にエラー�
-- 止まる。1 つだけ指定する今の使い方は変えない。
--
-- 単体テストまたは統合テスト�
-- 、2 つの章を 1 回�
-- 書けること、数が合わないときに止まること、1 つだけの指定が今ま�
-- どおり動くことを確かめる。
--
+- `register update` の `--section` と `--section-file` を繰り返し指定でき、指定した順に組にして複数の章を 1 回の記帳と 1 回の commit で書けるようにする（PJR-4EFH の案 4）。
+- `--section` と `--section-file` の数が合わないときは、記帳の前にエラーで止まる。1 つだけ指定する今の使い方は変えない。
+- 単体テストまたは統合テストで、2 つの章を 1 回で書けること、数が合わないときに止まること、1 つだけの指定が今までどおり動くことを確かめる。
 - コマンドリファレンスの `register update` の記述を直す。
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
