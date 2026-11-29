@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-00EK",
   "run_id": "pjr-00ek-20261129T061616Z-cc87f8a1",
-  "updated_at": "2026-11-29T06:25:28.030Z",
+  "updated_at": "2026-11-29T06:26:43.263Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-29T06:25:28.030Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T06:26:43.263Z",
       "artifact_ref": null
     }
   },
