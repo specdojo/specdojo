@@ -121,3 +121,16 @@
       from: "executor reported incomplete: repos[].path の解決を主の作業ツリー基準に直し、記帳が残っていない場合の案内も直した。単体テストを追加し、tests/src/shared と typecheck は通った。専用 worktree で commit まで確かめる統合テストと案内文のテストは未追加。"
       to: "-"
   previous_event_id: reg_5d34f5c189dc4527b0af6c2a201cf91a
+- v: 1
+  id: reg_4ca25e4ea9dc49fb97796cdd00afb94c
+  ts: "2026-11-29T11:12:47Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5dda997e252f4001a9baf1e95c30e8d7
