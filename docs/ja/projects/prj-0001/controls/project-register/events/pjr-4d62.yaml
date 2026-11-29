@@ -80,3 +80,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_34fdb1e7669a451a9c3905672b1a7688
+- v: 1
+  id: reg_705f1f5ab44140469a657735e145af57
+  ts: "2026-11-29T08:11:09Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_4a1c2dac48f6440bb5d0dac912d70bbf
