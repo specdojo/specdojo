@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-11-29T13:24:29Z"
   due_on: "2026-11-29"
+  completed_at: "2026-11-29T13:26:36Z"
+  conclusion: "specdojo 0.11.0 と @specdojo/docs-site 0.7.2 を公開した（PR #46、タグ v0.11.0・docs-site-v0.7.2、npm の latest を確認）"
 ---
 
 # PJR-ZDK0 v0.11.0 をリリースする
