@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-11-28T14:44:25Z"
+  completed_at: "2026-11-29T04:10:21Z"
+  conclusion: 夜に進めた項目と見送った項目の扱いを、すべて indie が決めた（各項目の扱いは回答・結論の表）
 ---
 
 # PJR-066M 2026-11-28 夜の自律の作業の後に判断が要る事項
