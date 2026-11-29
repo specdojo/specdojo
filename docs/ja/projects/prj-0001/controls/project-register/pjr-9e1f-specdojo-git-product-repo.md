@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9e1f-specdojo-git-product-repo
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T13:06:14Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-29T21:02:40Z"
+  conclusion: specdojo git が、-C の先に設定が無いときはコマンドを打った作業ツリーの設定とロックを使うようにし、プロダクトリポジトリへの add・commit を流せるようにした
 ---
 
 # PJR-9E1F プロダクトリポジトリへの書き込みの git 操作を specdojo git で流せない
