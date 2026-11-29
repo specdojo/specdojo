@@ -96,3 +96,35 @@
       from: "-"
       to: "parent validation failed: test-docs"
   previous_event_id: reg_5c99847eb0524352b94c0176b18e3089
+- v: 1
+  id: reg_51b3ec9953224b35b431857ca021c823
+  ts: "2026-11-29T07:23:59Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-docs"
+      to: "-"
+  previous_event_id: reg_787e8486dd184bd38adcdf9c509fa6b0
+- v: 1
+  id: reg_c15918b4dad7452ab786def85f40e70c
+  ts: "2026-11-29T07:30:49Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-fm-changed"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-fm-changed"
+  previous_event_id: reg_51b3ec9953224b35b431857ca021c823

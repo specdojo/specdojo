@@ -67,3 +67,29 @@
       from: _TODO_
       to: "2026-12-31"
   previous_event_id: reg_c6d8e85148f2424e927b58ec831bf70b
+- v: 1
+  id: reg_76d204fc356541d786ed965944f04678
+  ts: "2026-11-29T07:32:23Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_8eb69e4be95b4f7d9d16fa9fbd75f116
+- v: 1
+  id: reg_f3da4cb18dc54c3c912b49fb90c44360
+  ts: "2026-11-29T07:35:54Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_76d204fc356541d786ed965944f04678

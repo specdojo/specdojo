@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: BA
@@ -45,14 +45,29 @@ kata-guide・practice-system-composition-guide に kata_locale と kata の置�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                               | 担当 | 状態 | メモ                                                  |
+| --- | ------------------------------------------------------------------ | ---- | ---- | ----------------------------------------------------- |
+| 1   | `kata_locale` と旧配置の今の挙動を実装・設定リファレンスで確かめる | BA   | done | `src/kata/authoring.ts`・`src/kata/command.ts` を確認 |
+| 2   | `kata-guide` と `practice-system-composition-guide` を直す         | BA   | done | KG-1・KG-2・PC-1・PC-2。リンクは wikilink             |
+| 3   | CHANGELOG に書く事項と食い違いを対応結果に記録する                 | BA   | done | 設定・コマンドリファレンスは対象外のため残課題へ      |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 確認: `src/kata/authoring.ts`（`resolveAuthoredKata` が旧 `docs/ja/kata/` を読み警告）と `src/kata/command.ts`（`kata list` が旧配置も列挙）で、旧配置は 0.10.0 でも読まれている。KG-2 の「未確認」は、読まれている、と確定した。
+- KG-1・PC-1: 両ガイドに `kata_locale` の 1 文（選んだ言語の `docs/<locale>/specdojo/` を先に探し、無ければ `ja`）を足し、[[specdojo:specdojo-config-reference|設定リファレンス]] へ誘導した。
+- KG-2・PC-2: 「0.4.4 のあいだ／では」の版の限定を外し、旧配置を移行互換として今も読む、と直した。廃止の時期は実装・CHANGELOG のどちらにも無いため書いていない。
+- 食い違い（直していない）: X-3 は「1 文書に正本を置いて他は参照にする」だが、設定リファレンス（75 行付近）とコマンドリファレンス（286 行付近）にも同じ「0.4.4 のあいだ」の文言が残る。完了条件で対象外のため触れていない。
+
+### 5.1. CHANGELOG に書く事項
+
+なし（利用者向けの挙動は変えず、文書の記述を実装に合わせただけ）。
+
+### 5.2. 残課題
+
+- 設定リファレンス・コマンドリファレンスの「0.4.4 のあいだ」を同じ趣旨で直す別の todo が要る。
+- 旧配置の読み取りをいつ廃止するかは未定。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:kata-guide|Kata Guide]]
+- [[specdojo:specdojo-config-reference|設定リファレンス]]
