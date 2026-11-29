@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-9gb9-lp-comprehension-debt-message
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-28T13:45:13Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T02:17:43Z"
+  conclusion: LP を理解の負債を中心のメッセージに書き直し、4 回の実行で Hero・FAQ・補足・Spec道 の言い方まで直した。indie が LP の表示と文面を確かめて OK とした
   derived_from:
     - prj-0001:PJR-6V26
 ---

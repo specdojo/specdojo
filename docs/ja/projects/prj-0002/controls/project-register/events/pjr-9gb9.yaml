@@ -287,3 +287,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_eef9ac9865d14da187cc6e7352ca32eb
+- v: 1
+  id: reg_9f815d1a8d714afa89da8ae7ef791c84
+  ts: "2026-11-29T02:17:43Z"
+  action: close
+  actor: indie
+  from_status: review
+  to_status: done
+  reason: exec run --register の 4 回の実行の後、specdojo-orchestrator が LP の検査を sandbox の外で流して確かめ、indie が LP を確認して承認した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: LP を理解の負債を中心のメッセージに書き直し、4 回の実行で Hero・FAQ・補足・Spec道 の言い方まで直した。indie が LP の表示と文面を確かめて OK とした
+  previous_event_id: reg_cf41a35769954422acabb03304150f21
