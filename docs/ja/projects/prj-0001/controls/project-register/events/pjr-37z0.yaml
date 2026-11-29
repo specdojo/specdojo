@@ -189,3 +189,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_daf38c0d4a434b74aaef8ae5bec4bf3b
+- v: 1
+  id: reg_a2684e5ce1084d35a92b07da404e449a
+  ts: "2026-11-29T21:25:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2026-11-30 にオーケストレーターが worktree で目印を入れた build を行い、npm start -- --help に目印が出て、PATH の specdojo --help には出ないことを確かめた。既存の start script を使うため保護された設定の変更は無い。1 回目は difficulty が無く codex で流れて上限で止まり、sonnet で再開した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 本体の checkout では npm run build の後に npm start -- `<コマンド>` で、その checkout の dist を起動する方法に決め、CONTRIBUTING.md と運用メモに書いた
+  previous_event_id: reg_2100a649193d4e81b4eac7f50fa642b7
