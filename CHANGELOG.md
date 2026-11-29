@@ -4,9 +4,42 @@ SpecDojo の利用者に影響する変更を記録します。
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-11-29
+
+### 追加
+
+- `register update` の `--section` と `--section-file` を繰り返し指定できるようにし、複数の章を 1 回の記帳と 1 回の commit で差し替えられるようにしました。数が合わない場合や同じ章を重ねた場合は、記帳の前に止まります（PJR-XRR7）。
+- 設定の `kata_locale`（`ja` / `en`）で kata の言語を選べるようにしました。選んだ言語の版が無い kata は日本語版を使い、`kata list` の `LOCALE` 列に `ja (fallback)` と出します。`init` は project 名の後に言語を聞き、非対話では `--kata-locale` で指定できます（PJR-3R7V）。
+- `specdojo index stale-translations` を足しました。`translated_from.commit` より後に正本が変わった翻訳を一覧にします。`--strict` を付けると、見つかったときに終了コード 1 で終わります（PJR-4N4K）。
+
+### 利用者から見て動きが変わる点
+
+- `kata list` の最後に `LOCALE` 列を足しました。既存の列の位置は変わりません（PJR-3R7V）。
+- README を英語の `README.md` と日本語の `README.ja.md` に分け、頭に言語を切り替えるリンクを置きました。npm のパッケージには両方を入れます。README と `package.json` の紹介文は、Continuous Specification Engineering（CSpE）の位置付けに合わせました（PJR-3D50・PJR-3FPD）。
+
+### 性能
+
+- `register` の `--commit` で、専用ブランチの worktree の全体を調べる git status を、1 件あたり 5 回から 2 回に減らしました。commit の対象の確かめは、対象のファイルだけを調べます（PJR-00EK）。
+- 利用者に配る pre-commit の入口（`specdojo-pre-commit.mjs`）が、登録簿の専用ブランチへの commit では `register-build` と `catalog-validate` を飛ばすようにしました。CLI が commit の前に同じ検査を済ませているためです（PJR-M1SQ）。
+
+### 型と文書
+
+- 「SpecDojo の考え方」に、理解の負債を解く中心の課題とする章と、SpecDojo が実践する分野 Continuous Specification Engineering（CSpE）の章（定義の文・近い概念との関係・略称の扱い）を足しました。CSpE の愛称を「Spec道（仕様道）」としました（PJR-6V26）。
+- 全体概要ガイドの「SpecDojo Unitと二種類の文書」と「プロジェクトの基本的な流れ」を、今の仕組みに合わせました（PJR-R6XC）。
+- CDFD の D2 と Mermaid の記法ルールに、図の種類ごとの描き方を足しました。全体概要は業務のまとまりで囲み、プロセスグループ別は担当のレーンと受け渡しの手順番号で描きます。凡例は全体概要の共通の凡例にまとめました。3 つの sample もこの描き方に直しました（PJR-756E・PJR-TE6P）。
+- CDFD のユースケース別の図（シーケンス図）の記法を、新しい rulebook の `cdfd-d2-sequence-rulebook` と `cdfd-mermaid-sequence-rulebook` に分けました。`cdfd-d2-rulebook` と `cdfd-mermaid-rulebook` は、ID を変えずに全体概要とプロセスグループ別の記法の冊にしました（PJR-HHSD）。
+- ガイドの古い記述を直しました。コマンドの書き方・状態・設定値・実行記録の置き場の誤り、kata の言語の設定、登録簿の同期と `guarded-push`、`project move --check`、routine の grade と cron の説明を、今の実装に合わせました。重複していた説明の正本を決め、文書へのリンクを wikilink にそろえました（PJR-VYS5・PJR-XFCT・PJR-31BQ・PJR-FQSZ・PJR-R85P・PJR-5T8B・PJR-A2N6・PJR-A9PW・PJR-SFZ7・PJR-4D62・PJR-3BZV・PJR-QQA0）。
+- v0.3.0 の移行ガイドを非推奨にしました。移行の注意の正本は CHANGELOG の「移行の注意」です（PJR-VKRJ）。
+- シビックテック入門ガイドに、用語の説明とリンクを足しました（PJR-AQJE）。
+
 ### 不具合修正
 
-- `@specdojo/docs-site` を 0.7.1 にしました。0.7.0 は、開発中の版の帯のために `themeConfig` に足した項目（`specdojoChannel`・`specdojoStableUrl`）が型になく、公開の型検査で止まったため npm に出していません。SpecDojo 0.10.0 と一緒に使う版は 0.7.1 です。
+- `sync` の専用 worktree などの linked worktree で、`repos[].path` を主の作業ツリーから解決するようにしました。これまでは専用 worktree から解決したため、`repos` を宣言した project で、登録簿の記帳が設定の読み込みで止まっていました。記帳が何も残っていないときに、残っていると案内しないようにもしました（PJR-WVWZ）。
+- 利用者に配る pre-commit の入口が、作業ツリーに `node_modules` が無いときは、主の作業ツリーの `node_modules` から道具を探すようにしました。登録簿の専用 worktree で `npm ci` を流さなくても、記帳の commit が通ります（PJR-NTWB）。
+- オーケストレーターの指示が、専用ブランチへの push と develop への取り込みの 2 か所で互換の `register_sync` だけを挙げていたため、正規の `sync` も併記しました（PJR-EQ9J）。
+- `exec smoke` が、`sync`（`register_sync`）の有効な project で、reopen の後に専用ブランチを取り込んでから `exec run` を始めるようにしました。done のままと判定されて run が止まることがなくなりました。取り込めないときは `[smoke:merge]` で止まります（PJR-8TPF）。
+- `exec` の worktree の統合で、旧い置き場（`exec/plans/`・`exec/results/`）にある別の項目の plan・result の変更を黙って捨てず、`runs/` 配下と同じく範囲の外として報告し、統合を止めるようにしました（PJR-FB3D）。
+- `@specdojo/docs-site` を 0.7.2 にしました。開発中の版の帯の背景を不透明にし、CDFD のシーケンス図の記法ルールをサイドバーに足しました。0.7.1 は、0.7.0 で `themeConfig` に足した項目（`specdojoChannel`・`specdojoStableUrl`）が型になく、公開の型検査で止まったため出し直した版です。
 
 ## [0.10.0] - 2026-11-28
 
