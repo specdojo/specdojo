@@ -50,8 +50,51 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 直す箇所の一覧
+
+正本と写しは保護された設定のため、executor は変えない。各ファイルで 2 か所（基本方針の push の項目 / 別の project への起票の段落）を直す。
+
+- 正本 `.agents/specdojo-orchestrator.agent.md`: 13 行目 / 152 行目
+- 配布の写し `templates/claude/agents/specdojo-orchestrator.md`、`templates/codex/agents/specdojo-orchestrator.toml`: 20 行目 / 159 行目
+- 配布の写し `templates/codex/orchestrator.md`、`templates/antigravity/orchestrator.md`: 13 行目 / 152 行目
+- 配布の写し `templates/opencode/agents/specdojo-orchestrator.md`: 117 行目 / 256 行目
+- 配備の写し `.claude/agents/specdojo-orchestrator.md`、`.codex/agents/specdojo-orchestrator.toml`: 20 行目 / 159 行目
+- 配備の写し `.github/agents/specdojo-orchestrator.md`: 21 行目 / 160 行目
+
+skill・ガイド・リファレンス・standards は `sync` を併記済みで直す箇所はない。`pm-orchestrator-playbook.md` の 137 行目は 2026-11-25 時点の経緯の記録、`lefthook.yml` 11 行目はコメントで、いずれも直さない。
+
+### 5.2. 直した後の全文の文案
+
+基本方針の push の項目:
+
+```text
+- 破壊的変更や直接の `git push` は行わない。`sync`（または互換の `register_sync`）を有効にした project の登録簿の専用ブランチへの push は、specdojo のコマンド（`register ... --commit`・`exec run`・`register branch-push`）に任せる。
+```
+
+別の project への起票の段落（変わるのは次の 1 文だけで、ほかの文は現状のまま）:
+
+```text
+`sync`（または互換の `register_sync`）を有効にした project では、記帳が専用ブランチへ commit・push されるため、develop への取り込みは登録簿運用ガイドに従う。
+```
+
+### 5.3. 反映の手順
+
+- 正本を直したあと、`npm run orchestrator:sync` で写しへ反映し、`npm run lint:orchestrator-sync` で一致を確かめる。indie の承認のもとオーケストレーターが行う。
+- executor は保護された指示・ラッパー・配布用の写し・skill を変えていない。保護されていない文書に直すものはなかった。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 行の文案:
+
+```text
+- オーケストレーターの指示が、専用ブランチへの push と develop への取り込みの 2 か所で互換の `register_sync` だけを挙げていたため、正規の `sync` も併記した（PJR-EQ9J）。
+```
+
+### 5.5. 再発防止
+
+設定の呼び名を変える変更では、ガイドだけでなく指示の正本と写しも `grep` で探して直す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 派生元: PJR-WVWZ
