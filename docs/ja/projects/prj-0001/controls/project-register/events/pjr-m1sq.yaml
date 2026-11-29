@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b5376182302744d0b4e99167fe99dd4d
+- v: 1
+  id: reg_abfd9855d91b4a6088afbfd8a5de3d5b
+  ts: "2026-11-29T11:03:48Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（702ea0486b）と対応結果を完了条件と照らして確かめた。判定は設定の専用ブランチ名で行い、判定できないときは流す。統合テストと親の検証が通っている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 配る pre-commit の入口が、設定の専用ブランチへの commit では register-build と catalog-validate を飛ばすようにした
+  previous_event_id: reg_c8a661f9dfd54b27a7d52deb922b280b
