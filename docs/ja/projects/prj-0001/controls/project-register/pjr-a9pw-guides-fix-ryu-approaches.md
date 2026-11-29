@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a9pw-guides-fix-ryu-approaches
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:13:14Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:13:48Z"
+  conclusion: ryu-guide の approach の一覧を今の実装の値と照らして補った
   derived_from:
     - PJR-ECY2
 ---
