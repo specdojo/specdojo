@@ -13,7 +13,7 @@ specdojo:
   owner: BA
   registered_at: "2026-11-29T05:15:55Z"
   due_on: "2026-12-31"
-  block_reason: "parent validation failed: test-docs"
+  block_reason: "parent validation failed: lint-fm-changed"
   derived_from:
     - PJR-XE6W
 ---
