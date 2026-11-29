@@ -33,7 +33,7 @@ prj-0002 の PJR-9TSG の plan に外部 URL のラベル付きリンクが 1 �
 
 次の入力を作業の前提として参照する。完了条件は別節に従う。
 
-- 2026-11-28 の PJR-9GB9 の実行で、executor の npm run validate:history-links が exit 1 になった。原因は pjr-9tsg-20261102T110745Z-28a990e7-plan.md の 38 行目の [SpecDojo](https://specdojo.org/) で、9GB9 とは関係がない（specdojo-orchestrator が develop で確かめた）。
+- 2026-11-28 の PJR-9GB9 の実行で、executor の npm run validate:history-links が exit 1 になった。原因は pjr-9tsg-20261102T110745Z-28a990e7-plan.md の 38 行目の 表示名 SpecDojo と URL <https://specdojo.org/> のラベル付きリンク で、9GB9 とは関係がない（specdojo-orchestrator が develop で確かめた）。
 
 ## 3. 進め方
 
