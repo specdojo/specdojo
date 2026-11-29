@@ -244,6 +244,8 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
   - Hero の見出しを「人類最大の借金、理解の負債」にする。句点を外し、改行の `<br />` も外す。幅が足りずに折り返すときは「、」の後で折り返し、「人類最大の借金、」と「理解の負債」のそれぞれが途中で切れないようにする。ページの title と Closing の文の「理解の負債。」は文の区切りのため変えない。
   - ページ内のリンク（Hero のボタン・NextSteps など）の飛び先が、並べ替えの後も正しい。
   - CHANGELOG の `Unreleased` に、この回の変更を足す。
+- 4 回目の実行（2026-11-29）: indie の確認を受けて、Hero の CSpE の文を「SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。Spec道（仕様道）は、この分野の愛称です。仕様を継続して保つこの分野の実践を通して、理解の負債を増やさない開発を支えます。」にする。Roadmap の CSpE の節で Spec道 と道場の関係を述べる文も、「愛称」の言い方にそろえる。「通称」は使わない。ほかの文言は変えない。CHANGELOG の `Unreleased` に、この回の変更を足す。
+- 4 回目の実行（2026-11-29）の続き: 3 回目で統合した `src/components/sections/Faq.astro`・`src/components/sections/Hero.astro`・`src/components/sections/RegisterTypes.astro` が Prettier の検査（`npx prettier --check src CHANGELOG.md README.md`）に通らないため、Prettier で整形し、検査が通ることを確かめる。整形のほかに中身は変えない。
 
 ## 4. 作業内容
 

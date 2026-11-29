@@ -248,3 +248,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_2f201329306a4b8989dbb7add9784200
+- v: 1
+  id: reg_4a33fcc1c2004f178705f3bcfb6b5cd8
+  ts: "2026-11-29T00:36:40Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: Hero の Spec道 の言い方と、3 回目の整形の漏れを直す 4 回目の実行を足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_9cf2554d40ef40348c1769863cc1957e
