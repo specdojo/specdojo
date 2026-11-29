@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-HHSD",
   "run_id": "pjr-hhsd-20261129T024932Z-9a409a84",
-  "updated_at": "2026-11-29T02:56:21.253Z",
+  "updated_at": "2026-11-29T02:58:20.590Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-29T02:56:21.253Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T02:58:20.590Z",
       "artifact_ref": null
     }
   },
