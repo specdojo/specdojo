@@ -1,0 +1,33 @@
+`exec smoke` は、`sync`（`register_sync`）が有効な project では、reopen の後に記帳の専用ブランチを取り込んでから `exec run` を始めるようになりました。取り込みの段は `[smoke:merge]` です。取り込みのテスト 3 件を足し、smoke のテストは 21 件とも通っています。型検査・lint・`npm run test:unit` の全件は実行しておらず、親 runner の検証に任せています。
+
+- **動作:** 取り込みには `register branch-merge` と同じ関数を使います。`sync` が無効な project では、この段を飛ばして今までどおり動きます。
+- **`--dry-run`:** `sync` が有効な project でだけ、取り込みの段を表示します。
+- **失敗時:** 取り込みに失敗すると `exec run` を始めず、`[smoke:merge] failed: <原因>` を出して終了コード 1 で止まります。
+- **確認の基準の読み直し:** 確認の基準にする event は、取り込みの後に読むよう変えました。前に読むと reopen の event が今回の run の分に数えられ、最後の確認の段で止まるためです。
+- **テスト:** 順序の部分を `reopenMergeAndRun` に切り出しました。テストでは専用ブランチと現在のブランチを模したもので、次の 3 点を確かめています。
+  - `sync` が有効なとき、reopen を取り込んだ後に open の個票で run が始まる。
+  - `sync` が無効なとき、取り込みの段が動かない。
+  - 取り込みに失敗したとき、run を始めない。
+- **コマンドリファレンス:** 「統合後の runner 動作確認」に取り込みの段を書き、失敗時に出る段の名前に `merge` を足しました。
+- **個票:** 作業内容 1・2 を `done` にしました。対応結果には、実施内容、決めた点、CHANGELOG の文案、残課題を書いています。
+
+自分で決めた点は次の 4 つで、個票と `handoff` にも書きました。
+
+- 個票が open / review で reopen を飛ばすときも、取り込みは行います。対象 ID の追記の commit も専用ブランチに入るためです。
+- 取り込みは子プロセスを起動せず、関数を直接呼びます。失敗の原因を段の名前と一緒に出せるためです。
+- `sync` が無効な project の `--dry-run` には、取り込みの段を出しません。
+- 現在のブランチが専用ブランチのときは、`register branch-merge` と同じく取り込まずに進みます。
+
+作業内容 3 は `open` のままです。実 agent を起動する確認のため、統合と build の後に、オーケストレーターが JSEY で smoke を流す必要があります。
+
+保護された設定と `CHANGELOG.md` は変えていません。
+
+変更したファイル:
+- `src/exec/smoke.ts`
+- `tests/src/exec/smoke.test.ts`
+- `docs/ja/specdojo/references/command-reference.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-8tpf-smoke-merge-register-branch-after-reopen.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"exec smoke now runs a [smoke:merge] stage (same intake as register branch-merge) between reopen and exec run when sync/register_sync is enabled; skipped when disabled; merge failure stops before exec run with exit 1. Tests, command reference and ticket updated.","handoff":["作業内容 3（統合と build の後に JSEY で runner の動きを確かめる）は実 agent の起動が要るため open のまま。orchestrator が統合と build の後に exec smoke --register PJR-JSEY で確かめる。","決めた点: reopen を飛ばす場合（open / review）も取り込みを行う。対象 ID の追記の commit も専用ブランチへ入るため。","決めた点: 子プロセスの register branch-merge ではなく、同じ関数 `mergeRegisterBranch` を直接呼ぶ。失敗の原因を段の名前と一緒に出せるため。","決めた点: 無効な project の --dry-run には取り込みの段を出さない（今までどおり）。現在のブランチが専用ブランチなら register branch-merge と同じく取り込まずに進む。","決めた点: verify の基準 event（`before`）は取り込みの後に読む。前に読むと reopen の event が今回の run の分に入り verify が止まるため。","CHANGELOG 文案（Fixed）: `exec smoke` が、`sync`（`register_sync`）の有効な project で、reopen の後に記帳の専用ブランチを取り込んでから `exec run` を始めるようにした。done のままと判定されて run が止まらなくなった。取り込めないときは `[smoke:merge]` で止まる（PJR-8TPF）。"],"validations":[{"command":"npx vitest run tests/src/exec/smoke.test.ts","status":"passed","summary":"21 tests passed (3 new reopenMergeAndRun tests)"},{"command":"npx prettier --check src/exec/smoke.ts tests/src/exec/smoke.test.ts","status":"passed","summary":"All matched files use Prettier code style (after --write on the test file and Markdown files)"},{"command":"npm run validate:history-links","status":"passed","summary":"No Markdown link violations; changed ticket is valid"}]}
+</specdojo_executor_evidence>
