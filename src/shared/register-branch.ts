@@ -384,7 +384,11 @@ function recoveryError(target: RegisterBranchTarget, worktree: string, error: un
   );
 }
 
-/** Serializes all writers sharing this branch across linked worktrees. Keeps the worktree on failure. */
+/**
+ * Serializes all writers sharing this branch across linked worktrees. Keeps the worktree on failure.
+ * `operation` receives a worktree whose whole status was verified clean after the lock was taken,
+ * so it may rely on that instead of scanning the worktree again.
+ */
 export async function inRegisterBranch<T>(
   target: RegisterBranchTarget,
   operation: (worktree: string) => Promise<T>,

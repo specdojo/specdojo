@@ -368,7 +368,8 @@ async function commitRegisterMutation(
   targets: ReadonlySet<string>,
   message?: readonly string[],
 ): Promise<void> {
-  const changed = worktreeStatusPaths(repoRoot).filter(
+  // Only declared targets are committed, so the status is limited to them (PJR-00EK).
+  const changed = worktreeStatusPaths(repoRoot, [...targets]).filter(
     (path) =>
       targets.has(path) &&
       !preexisting.has(path) &&
@@ -425,7 +426,9 @@ async function commitRegisterMutation(
     await checkInterruption();
 
     for (let attempt = 0; attempt < REGISTER_COMMIT_STABILIZATION_ATTEMPTS; attempt++) {
-      const remaining = worktreeStatusPaths(repoRoot).filter((path) => changed.includes(path));
+      const remaining = worktreeStatusPaths(repoRoot, changed).filter((path) =>
+        changed.includes(path),
+      );
       if (remaining.length === 0) {
         const sha = gitOutput(repoRoot, ["rev-parse", "--short", "HEAD"]).trim();
         process.stdout.write(`Committed: ${sha} (${result.id})\n`);
@@ -438,7 +441,9 @@ async function commitRegisterMutation(
       await checkInterruption();
     }
 
-    const remaining = worktreeStatusPaths(repoRoot).filter((path) => changed.includes(path));
+    const remaining = worktreeStatusPaths(repoRoot, changed).filter((path) =>
+      changed.includes(path),
+    );
     if (remaining.length === 0) {
       const sha = gitOutput(repoRoot, ["rev-parse", "--short", "HEAD"]).trim();
       process.stdout.write(`Committed: ${sha} (${result.id})\n`);
@@ -523,7 +528,10 @@ async function runRegisterMutationLocally(
   );
 
   await mutex.runExclusive(async () => {
-    const preexisting = new Set(worktreeStatusPaths(repoRoot));
+    // inRegisterBranch has just verified the whole sync worktree clean under the branch lock, so
+    // the sync path reuses that scan instead of repeating it. Changes left outside the commit
+    // targets are still caught by the full scan before the push (PJR-00EK).
+    const preexisting = new Set(syncTarget ? [] : worktreeStatusPaths(repoRoot));
     const commitTargets = new Set<string>();
     if (requireCleanRegister) {
       const registerPrefix = `${repoRelative(repoRoot, paths.projectRegisterPath)}/`;
