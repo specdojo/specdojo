@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -95,5 +95,68 @@ describe("specdojo-pre-commit register sync branch skip", () => {
     const repoRoot = createRepo("project/prj-0001/sync/register", undefined);
 
     expect(runHook(repoRoot, "register-build").stdout).not.toContain("skipped register-build");
+  });
+});
+
+describe("specdojo-pre-commit tool root", () => {
+  function createFakeMarkdownlint(root: string, marker: string): void {
+    const dir = join(root, "node_modules/markdownlint-cli");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, "markdownlint.js"),
+      `console.log("${marker} cwd=" + process.cwd() + " args=" + process.argv.slice(2).join(","));\n`,
+      "utf8",
+    );
+  }
+
+  function createMainAndWorktree(): { mainRoot: string; worktreeRoot: string } {
+    const mainRoot = realpathSync(createRepo("main", undefined));
+    git(mainRoot, ["commit", "-q", "-m", "init"]);
+    const worktreeRoot = `${mainRoot}-wt`;
+    tempDirs.push(worktreeRoot);
+    git(mainRoot, ["worktree", "add", "-q", "-b", "side", worktreeRoot]);
+    writeFileSync(join(worktreeRoot, "a.md"), "# a\n", "utf8");
+    return { mainRoot, worktreeRoot: realpathSync(worktreeRoot) };
+  }
+
+  function runMarkdownlint(cwd: string) {
+    const result = spawnSync(process.execPath, [hookPath, "markdownlint", "a.md"], {
+      cwd,
+      env: gitEnvironment(),
+      encoding: "utf8",
+    });
+    return { status: result.status, stdout: result.stdout };
+  }
+
+  it("uses the main worktree tools when the linked worktree has no node_modules", () => {
+    const { mainRoot, worktreeRoot } = createMainAndWorktree();
+    createFakeMarkdownlint(mainRoot, "MAIN");
+
+    const actual = runMarkdownlint(worktreeRoot);
+
+    expect(actual.status).toBe(0);
+    expect(actual.stdout).toContain("MAIN");
+    expect(actual.stdout).toContain(`cwd=${worktreeRoot}`);
+  });
+
+  it("prefers the current worktree node_modules when present", () => {
+    const { mainRoot, worktreeRoot } = createMainAndWorktree();
+    createFakeMarkdownlint(mainRoot, "MAIN");
+    createFakeMarkdownlint(worktreeRoot, "LOCAL");
+
+    const actual = runMarkdownlint(worktreeRoot);
+
+    expect(actual.stdout).toContain("LOCAL");
+    expect(actual.stdout).not.toContain("MAIN");
+  });
+
+  it("skips with a one-line message when neither worktree has node_modules", () => {
+    const { worktreeRoot } = createMainAndWorktree();
+
+    const actual = runMarkdownlint(worktreeRoot);
+
+    expect(actual.status).toBe(0);
+    expect(actual.stdout).toContain("skipped");
+    expect(actual.stdout).toContain("unavailable");
   });
 });

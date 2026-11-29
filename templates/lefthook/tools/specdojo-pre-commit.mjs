@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join, posix } from "node:path";
+import { dirname, join, posix, resolve } from "node:path";
 
 const repoRoot = process.cwd();
 const command = process.argv[2];
@@ -28,6 +28,26 @@ function cleanGitEnvironment() {
     delete env[name];
   }
   return env;
+}
+
+// 道具（node_modules）の置き場。今の作業ツリーに無ければ、共通の .git の親（主の作業ツリー）を使う。
+// 作業する場所と検査するファイルは常に今の作業ツリーのままで、道具だけを借りる。
+let cachedToolRoot;
+function toolRoot() {
+  if (cachedToolRoot !== undefined) return cachedToolRoot;
+  cachedToolRoot = repoRoot;
+  if (existsSync(join(repoRoot, "node_modules"))) return cachedToolRoot;
+  const result = spawnSync("git", ["rev-parse", "--git-common-dir"], {
+    cwd: repoRoot,
+    env: cleanGitEnvironment(),
+    encoding: "utf8",
+  });
+  if (result.error || result.status !== 0) return cachedToolRoot;
+  const mainRoot = dirname(resolve(repoRoot, result.stdout.trim()));
+  if (mainRoot !== repoRoot && existsSync(join(mainRoot, "node_modules"))) {
+    cachedToolRoot = mainRoot;
+  }
+  return cachedToolRoot;
 }
 
 function runNode(entry, args) {
@@ -93,7 +113,7 @@ function runSpecDojoForChangedProjects(key, args) {
     return directory && changed.some((file) => isWithin(file, directory));
   });
   if (projects.length === 0) return 0;
-  const specdojoCli = join(repoRoot, "node_modules", "specdojo", "dist", "specdojo.js");
+  const specdojoCli = join(toolRoot(), "node_modules", "specdojo", "dist", "specdojo.js");
   for (const { id } of projects) {
     const status = runNode(specdojoCli, [...args, "--project", id]);
     if (status !== 0) return status;
@@ -156,8 +176,8 @@ function skipOnSyncBranch(command) {
 
 function getIgnoreModule() {
   const tryPaths = [
-    join(repoRoot, "node_modules", "markdownlint-cli", "markdownlint.js"),
-    join(repoRoot, "package.json"),
+    join(toolRoot(), "node_modules", "markdownlint-cli", "markdownlint.js"),
+    join(toolRoot(), "package.json"),
   ];
   for (const candidatePath of tryPaths) {
     if (existsSync(candidatePath)) {
@@ -226,7 +246,7 @@ let status;
 switch (command) {
   case "git-lock-warning":
     // A warning must never block a user's commit, including with an older installed CLI.
-    runNode(join(repoRoot, "node_modules", "specdojo", "dist", "specdojo.js"), [
+    runNode(join(toolRoot(), "node_modules", "specdojo", "dist", "specdojo.js"), [
       "git",
       "--warn-unlocked",
     ]);
@@ -237,7 +257,7 @@ switch (command) {
     status =
       targetFiles.length === 0
         ? 0
-        : runNode(join(repoRoot, "node_modules", "prettier", "bin", "prettier.cjs"), [
+        : runNode(join(toolRoot(), "node_modules", "prettier", "bin", "prettier.cjs"), [
             "--write",
             "--",
             ...targetFiles,
@@ -249,7 +269,7 @@ switch (command) {
     status =
       targetFiles.length === 0
         ? 0
-        : runNode(join(repoRoot, "node_modules", "markdownlint-cli", "markdownlint.js"), [
+        : runNode(join(toolRoot(), "node_modules", "markdownlint-cli", "markdownlint.js"), [
             "--",
             ...targetFiles,
           ]);
