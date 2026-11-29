@@ -379,7 +379,9 @@ viewpoints:
         - specdojo:br-rulebook
         - specdojo:ccd-mermaid-rulebook
         - specdojo:cdfd-d2-rulebook
+        - specdojo:cdfd-d2-sequence-rulebook
         - specdojo:cdfd-mermaid-rulebook
+        - specdojo:cdfd-mermaid-sequence-rulebook
         - specdojo:cdfd-overview-rulebook
         - specdojo:cdfd-rulebook
         - specdojo:cdfd-uc-rulebook
@@ -600,7 +602,9 @@ viewpoints:
         - specdojo:br-rulebook
         - specdojo:ccd-mermaid-rulebook
         - specdojo:cdfd-d2-rulebook
+        - specdojo:cdfd-d2-sequence-rulebook
         - specdojo:cdfd-mermaid-rulebook
+        - specdojo:cdfd-mermaid-sequence-rulebook
         - specdojo:cdfd-rulebook
         - specdojo:cdfd-uc-rulebook
         - specdojo:cdr-rulebook

@@ -1,0 +1,20 @@
+シーケンス図の記法を新しい 2 冊の rulebook に分けました。今の 2 冊は ID を変えずに flowchart の冊子として残しています。個票の作業内容は No 1・2 を `done` にしました。No 3（親の検証）と No 4（indie の確認）は理由を書いて `open` のままです。`lint:md`・`lint:fm`・`validate:schema` は親 runner が実行するため、私は流していません。
+
+**変えたファイル**
+- 新規: `cdfd-d2-sequence-rulebook.md` と `cdfd-mermaid-sequence-rulebook.md`（`docs/ja/specdojo/rulebooks/`）。描き方、参加者の種類、開始・終了の出来事、矢印の線種、使わない構文、禁止事項を今の 2 冊から移しました。色・絵文字・エッジラベル・凡例の考え方は flowchart の冊子への wikilink で参照し、シーケンス図での違いだけを書いています。
+- `cdfd-d2-rulebook.md`・`cdfd-mermaid-rulebook.md`: ユースケース別の記述をすべて消し、重ねて残していません。H1 に「（全体概要・プロセスグループ別）」を足し、冒頭にシーケンス図の冊子への参照を書きました。
+- `cdfd-uc-rulebook.md`: `includes` と本文の参照をシーケンス図の 2 冊に替えました。`cdfd-overview-rulebook` と `cdfd-rulebook` の `includes` は元から flowchart の 2 冊なので、変えていません。
+- `docs/ja/specdojo/defaults/pm-review-viewpoints.yaml`: 新しい 2 冊を `confirmed_default` に足しました。rulebook を足したときにこれを怠ると、unit テストの観点の網羅チェックが落ちるためです。
+- 個票: 対応結果に、実施内容、決めた点と理由、CHANGELOG に書く事項（区分「型と文書」と文案）、残課題を書き、関連ドキュメントも埋めました。
+
+**確かめたこと**
+- `kata list --kind rulebook` に新しい 2 冊が出ます。
+- 観点の網羅チェックは 115 冊すべてを判定済みで通りました。
+- 変えた rulebook と個票の markdownlint、`validate:history-links` はエラーなしでした。
+
+**確かめてほしいこと**
+- `cdfd-overview-template` と `cdfd-overview-sample` の凡例の章は、ユースケース別も含む記法の参照先が、まだ D2 の flowchart の冊子だけです。sample は変えない条件があるので、template と sample の両方をそのままにしました。シーケンス図の冊子も載せるかは別の項目で決めてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"CDFD のシーケンス図の記法を cdfd-d2-sequence-rulebook と cdfd-mermaid-sequence-rulebook に分けた。今の 2 冊は ID を変えずに flowchart の冊子として残し、ユースケース別の記述を除いた。cdfd-uc-rulebook の includes と参照を新しい 2 冊に替え、pm-review-viewpoints.yaml の confirmed_default に新しい 2 冊を足した。個票の作業内容 No 1・2 を done にし、対応結果を書いた。","handoff":["今の 2 冊（cdfd-d2-rulebook・cdfd-mermaid-rulebook）の H1 に「（全体概要・プロセスグループ別）」を足した。ID を変えずに、扱う図の種類が題から分かるようにするため。今の 2 冊の本文のほかの箇所で使っていない「詳細 CDFD」の定義の文は消した。","新しい rulebook を足すと tests/src/docs/viewpoint-document-kinds-check.test.ts が落ちるため、pm-review-viewpoints.yaml の 2 つの観点の `confirmed_default` に新しい 2 冊を足した。今の 2 冊と同じく既定の扱い（適用する）とした。","cdfd-uc-sample・cdfd-uc-template・cdfd-uc-recipe は記法の冊子を参照していないため変えていない。cdfd-overview-template と cdfd-overview-sample の「凡例（本プロダクト共通）」は、ユースケース別も含む記法の参照先が D2 の flowchart の冊子だけである。sample を変えない条件があるため、template と sample の両方を据え置いた。シーケンス図の冊子も載せるかは別の項目で決める。","CHANGELOG に書く事項（区分: 型と文書）: - CDFD のユースケース別の図（シーケンス図）の記法を、新しい rulebook の cdfd-d2-sequence-rulebook と cdfd-mermaid-sequence-rulebook に分けました。cdfd-d2-rulebook と cdfd-mermaid-rulebook は ID を変えずに全体概要とプロセスグループ別（flowchart）の記法の冊子とし、cdfd-uc-rulebook の includes をシーケンス図の 2 冊に替えました（PJR-HHSD）。","個票の作業内容 No 3（lint:md・lint:fm・validate:schema と親の検証）は親 runner の結果で閉じる。No 4 は indie が文面と分け方を確かめる。"],"validations":[{"command":"npx specdojo kata list --kind rulebook","status":"passed","summary":"specdojo:cdfd-d2-sequence-rulebook と specdojo:cdfd-mermaid-sequence-rulebook が一覧に出る"},{"command":"npx tsx src/docs/viewpoint-document-kinds-check.ts","status":"passed","summary":"document_kinds decisions cover all 115 rulebooks"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/rulebooks/cdfd-*.md","status":"passed","summary":"7 files, 0 issues"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-hhsd-cdfd-sequence-notation-rulebooks.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write (changed rulebooks, viewpoints yaml, ticket)","status":"passed","summary":"整形済み"},{"command":"npm run validate:history-links","status":"passed","summary":"違反の出力なし"}]}
+</specdojo_executor_evidence>
