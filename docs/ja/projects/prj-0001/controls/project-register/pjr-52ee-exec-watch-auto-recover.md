@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-52ee-exec-watch-auto-recover
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: sol-executor
   registered_at: "2026-11-13T14:08:16Z"
+  completed_at: "2026-11-29T22:30:31Z"
+  conclusion: 実行を見張り、失敗の種類に応じて再開か停止かを決める仕組みは、子の 4 件（40EE・3M4M・YNQG・T4E0）で入った
   commit_type: feat
   commit_scope: exec
 ---
