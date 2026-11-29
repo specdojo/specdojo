@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-9M35",
   "run_id": "pjr-9m35-20261129T131822Z-51f0c848",
-  "updated_at": "2026-11-29T14:14:31.520Z",
+  "updated_at": "2026-11-29T14:15:42.416Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,11 +21,11 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-9M35/pjr-9m35-20261129T131822Z-51f0c848/result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-29T14:14:31.520Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T14:15:42.416Z",
       "artifact_ref": null
     }
   },
