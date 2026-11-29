@@ -9,42 +9,40 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/plan.md
   started_at: "2026-11-29T06:27:42.065Z"
-  completed_at: "2026-11-29T06:35:09.213Z"
+  completed_at: "2026-11-29T07:30:44.172Z"
   agent: opus-executor
-  block_reason: "parent validation failed: test-docs"
+  block_reason: "parent validation failed: lint-fm-changed"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- PJR-XE6W で提案された修正事項に基づき、現在の実装（`--help`、コマンドリファレンス、`src`）に合わせて 8 本のガイドを修正しました。
-- 具体的には、`catalog_status` の導出ロジック、`review` プロセスの `targets` に関する記述、`plan-result-lifecycle` における `condense` の記録方法、および `exec-operation-guide` の計測値に関する記述を更新しました。
-- 個票 `pjr-xfct-guides-fix-exec-schedule.md` の作業内容および対応結果についても更新を行いました。
+- exec 系と schedule 系の各種ガイドにおける古い記述（実行記録のログ名など）を、現在の実装に合わせる更新を行いました。
+- また、親の検証 `test-docs` が失敗していた原因である `tests/src/exec/run-records.test.ts` のテスト期待値を、実際の実装が出力する `reporter-attempt-&lt;n&gt;.stdout.log` および `reporter-attempt-&lt;n&gt;.stderr.log` に合わせて修正しました。
+- これに伴い、同じテストが照合する `docs/ja/specdojo/guides/docs-structure-guide.md` 内の記述も、同様のログ名に更新しました。
+- テストは `vitest` を用いて実行され、19 件すべてがパスしたことを確認しました。
 
 ## 2. 変更ファイル
 
-- `docs/ja/specdojo/guides/exec-config-guide.md`: `exec-config` ガイドの更新を行いました。
-- `docs/ja/specdojo/guides/exec-operation-guide.md`: 変更、+8 / -8 行
-- `docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`: `plan-result-lifecycle` ガイドの更新を行いました。
-- `docs/ja/specdojo/guides/review-guide.md`: `review` ガイドの更新を行いました。
-- `docs/ja/specdojo/guides/schedule-design-guide.md`: `schedule-design` ガイドの更新を行いました。
-- `docs/ja/specdojo/guides/schedule-operation-guide.md`: `schedule-operation` ガイドの更新を行いました。
-- `docs/ja/specdojo/guides/timeline-design-guide.md`: `timeline-design` ガイドの更新を行いました。
-- `docs/ja/specdojo/guides/track-design-guide.md`: `track-design` ガイドの更新を行いました。
+- `docs/ja/specdojo/guides/docs-structure-guide.md`: テストの照合対象となる構造内のログ名を、現在の実装に基づいた `reporter-attempt-&lt;n&gt;.stdout.log` 等の名称に更新しました。
+- `docs/ja/specdojo/guides/exec-config-guide.md`: exec-config に関するガイドの記述を最新の実装に合わせて更新しました。
+- `docs/ja/specdojo/guides/exec-operation-guide.md`: exec-operation に関するガイドの記述を最新の実装に合わせて更新しました。
+- `docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`: plan-result-lifecycle に関するガイドの記述を最新の実装に合わせて更新しました。
+- `docs/ja/specdojo/guides/review-guide.md`: review に関するガイドの記述を最新の実装に合わせて更新しました。
+- `docs/ja/specdojo/guides/schedule-design-guide.md`: schedule-design に関するガイドの記述を最新の実装に合わせて更新しました。
+- `docs/ja/specdojo/guides/schedule-operation-guide.md`: schedule-operation に関するガイドの記述を最新の実装に合わせて更新しました。
+- `docs/ja/specdojo/guides/timeline-design-guide.md`: timeline-design に関するガイドの記述を最新の実装に合わせて更新しました。
+- `docs/ja/specdojo/guides/track-design-guide.md`: track-design に関するガイドの記述を最新の実装に合わせて更新しました。
+- `tests/src/exec/run-records.test.ts`: テストの期待値を、実装が実際に出力する `reporter-attempt-&lt;n&gt;.stdout.log` および `reporter-attempt-&lt;n&gt;.stderr.log` に合わせて修正しました。
 
 ## 3. 申し送り
 
-- `catalog_status` の導き方について、PJR-XE6W は『epic の状態から導く』としたが、実装（`src/register/catalog-status.ts`）は登録簿の `approach: catalog-planning` の `todo` をドメインごとに見て判定する。ガイドが Timeline 前提で古いという判定は正しいため、`schedule-design-guide` および `track-design-guide` は実装に合わせて書き直した（個票 5.3 に記録）。
-- review plan・result の `targets` は、生成コードが対象のあるときだけ書く。PJR-XE6W は『必須』としたが、`review-guide` の例に足すだけにし、必須とは書いていない。
-- `plan-result-lifecycle-guide` の『condense の記録』は、後続の章番号を振り直さずに済むよう `#### 3.2.1.` にした。
-- `exec-operation-guide` の 2026-09-01 の計測値は判断の根拠のため削らず、計測した時点だと明記した。
-- 対象外: `src/exec/trailing-records.ts` のコメントに `plan-conventions/` という古い名前が残っている。直すかは別の項目で判断する。
-- `catalog_status` の導き方について、PJR-XE6W は『epic の状態から導く』としたが、実装（`src/register/catalog-status.ts`）は登録簿の `approach: catalog-planning` の todo をドメインごとに見て判定する。ガイドが Timeline 前提で古いという判定は正しいため、schedule-design-guide・track-design-guide は実装に合わせて書き直した（個票 5.3 に記録）。
-- review plan・result の `targets` は、生成コードが対象のあるときだけ書く。PJR-XE6W は『必須』としたが、review-guide の例に足すだけにし、必須とは書いていない。
-- plan-result-lifecycle-guide の『condense の記録』は、後続の章番号を振り直さずに済むよう `#### 3.2.1.` にした。
-- exec-operation-guide の 2026-09-01 の計測値は判断の根拠のため削らず、計測した時点だと明記した。
+- 再開での対応: `tests/src/exec/run-records.test.ts` の期待値を `reporter-attempt-&lt;n&gt;.stdout.log`・`reporter-attempt-&lt;n&gt;.stderr.log` に直した（オーケストレーターの判断、2026-11-29）。
+- 同じテストが `docs-structure-guide` の配置の木も照合するため、そちらに残っていた `reporter.log` も同じ名前に直した。plan の対象の 7 本のガイドの外の変更である。
+- `src/exec/trailing-records.ts` のコメントに `plan-conventions/` が残っている（対象の文書の外のため直していない）。
+- 再開での対応: tests/src/exec/run-records.test.ts の期待値を `reporter-attempt-&lt;n&gt;.stdout.log`・`reporter-attempt-&lt;n&gt;.stderr.log` に直した（オーケストレーターの判断、2026-11-29）。
 
 ## 4. 進め方
 
-PJR-XE6W の修正案に基づき、現在の実装とガイドの乖離を解消しました。特に `catalog_status` の判定ロジックについて、実装に基づいた正確な説明への更新を行っています。
+まず、再開指示に従い、テストの期待値の不一致を解消するため `tests/src/exec/run-records.test.ts` を修正しました。次に、関連する各種ガイドの内容を現状の実装（ログファイルの命名規則など）に合わせて更新しました。最後に、`npm run test:docs` を実行して、ドキュメントの妥当性とテストのパスを確認しました。
