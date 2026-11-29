@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-n8zh-test-docs-generated-from-code
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T08:59:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T23:03:09Z"
+  conclusion: "案 B: テストコードを正本にし、テストの対象別の文書はテストコードとレポートから生成する。手で書くのは tsp-index・カタログ概要・自動化しないテストだけ。トレースは受入・総合テストと BAC・SAC の ID を tag で結ぶ"
 ---
 
 # PJR-N8ZH テストの対象別の文書を、コードとテストのレポートから生成する方針を決める
