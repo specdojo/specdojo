@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-SVKR",
   "run_id": "pjr-svkr-20261129T212635Z-ab56ca46",
-  "updated_at": "2026-11-29T22:57:54.666Z",
+  "updated_at": "2026-11-29T23:00:03.789Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,11 +21,11 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-SVKR/pjr-svkr-20261129T212635Z-ab56ca46/result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
       "attempts": 1,
       "started_at": "2026-11-29T22:57:54.666Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T23:00:03.789Z",
       "artifact_ref": null
     }
   },
