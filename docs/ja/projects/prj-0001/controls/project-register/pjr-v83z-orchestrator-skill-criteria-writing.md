@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T05:36:26Z"
   due_on: "2026-12-31"
-  block_reason: "executor validation failed or not run: npm run lint:orchestrator-sync"
+  completed_at: "2026-11-29T22:23:44Z"
+  conclusion: 完了条件の書き方を skill specdojo-criteria-writing に切り出した（5d7f861da4）
   derived_from:
     - PJR-R2J1
 ---
