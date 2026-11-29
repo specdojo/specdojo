@@ -1,0 +1,13 @@
+PJR-6XYD の普及の計画を新しい文書にまとめ、個票の対応結果も更新しました。`pm-oss-outreach-plan.md` は Prettier で整形し、markdownlint でエラーがないことを確認しました。個票は Prettier のみで、markdownlint は流していません。`lint:md`・`lint:fm` と他の検査は親 runner の担当で、まだ流していません。
+
+- **新しい文書**: `docs/ja/projects/prj-0001/030-project-management/pm-oss-outreach-plan.md`(id は `prj-0001:pm-oss-outreach-plan`、`status` は `draft`)。
+  - **普及の表**: 対象のコミュニティ、伝える事例、届け方、時期を 3 段にしました。第 1 段(公開後 1〜3 か月)は OpenFisca-Japan で、PJR-F636 と PJR-Q5YP の結果を待ってから始めます。
+  - **利用者に伝える内容**: PJR-T2X5 の約束(`npx specdojo update` で順次上げる、v1.0 まで破壊的な変更をしない 5 つの対象)を入れました。
+  - **README と概要の案**: 中核の一文と、README・文書サイトの概要それぞれの置き場所の案を書きました。反映は別作業で、README と文書サイトは変更していません。
+  - **指標**: prj-overview の短期指標(公開後 9 か月)に対応させ、成功の目安と方向を変える目安を表にしました。
+- **個票**: `pjr-6xyd-oss-outreach-plan.md` の作業内容の表を `done` にし、対応結果と関連ドキュメントを書きました。「CHANGELOG に書く事項」の小節は「なし」です。
+- **変更していないもの**: `CHANGELOG.md`、保護された設定、`pjr-index.md`、result。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"普及の計画 pm-oss-outreach-plan.md を新規作成し、個票の作業内容・対応結果・関連ドキュメントを更新した。CHANGELOG は変更なし。","handoff":["指標の数値（外部の利用者 3 件以上、6 か月で 0 件なら範囲を絞る、など）は既存の基準が無いため executor が初期の目安として置いた。第 1 段の結果を見て PO が見直す。","時期を 3 段（公開後 1〜3、3〜6、3〜9 か月）とし、第 1 段は PJR-F636・PJR-Q5YP の結果を待つと決めた。結果のない段階で事例として語らないため。","README と文書サイトの概要への反映は未実施（案のみ）。利用者の承認のもと feature ブランチで別作業として行う。","勉強会の対象の集まりと日程は人が決める後続作業とした。","CHANGELOG に書く事項: なし。"],"validations":[{"command":"npx prettier --write (変更した 2 ファイル)","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/030-project-management/pm-oss-outreach-plan.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_run","summary":"個票に Markdown リンクは書いておらず wikilink のみのため未実行"}]}
+</specdojo_executor_evidence>
