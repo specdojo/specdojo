@@ -4,11 +4,12 @@ specdojo:
   type: exec-result
   task_id: PJR-9GB9
   mode: edit
-  status: in_progress
+  status: complete
   project_id: prj-0002
   origin: register
   plan_ref: runs/register/PJR-9GB9/pjr-9gb9-20261129T023208Z-04c3ffaf/plan.md
   started_at: "2026-11-29T02:32:09.062Z"
+  completed_at: "2026-11-29T02:33:50.561Z"
   agent: sonnet-executor
 ---
 
@@ -16,16 +17,17 @@ specdojo:
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- 5回目: specdojo-lp の CHANGELOG の Unreleased の2か所だけを直した。1項目目の見出しの引用を句点なしにし、折り返しの項目を「、」の後で切れることだけを述べる文にした。この回のための項目は足していない。個票に作業 No 19 と対応結果を追記し、個票は Prettier で整形した。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- `specdojo-lp:CHANGELOG.md`: 変更
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- 5回目は specdojo-lp の CHANGELOG.md の Unreleased だけを変更した。src とほかの節は未変更。CHANGELOG の Prettier（npx prettier --check src CHANGELOG.md README.md）と markdownlint は、executor では流しておらず、親 runner と orchestrator が流す。
+- 適用外の検証: `npm run lint:md`（親 runner が実行する検査のため、executor では報告しない）
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
