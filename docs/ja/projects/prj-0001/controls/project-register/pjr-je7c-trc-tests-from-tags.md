@@ -30,7 +30,15 @@ trc-requirements-to-tests の rulebook と sample を、テストコードの ta
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-N8ZH の決定内容に従い、trc-requirements-to-tests の rulebook と sample を、テストコードの tag・annotation に書いた要求の ID（BAC・SAC の文書の ID とシナリオの ID の組）から生成するビューに改める。テストの文書ごとの「トレース」の表と独自の `trace_key` を使わない形にする。
+- 項目単位で結ぶのは受入テスト・総合テストと要求だけとし、単体・内部結合・外部結合は仕様の文書の単位で結ぶ。
+- テストの無い要求と、存在しない ID を指すテストを、生成のときの検査で検出する決まりを書く。
+- PJR-RJV2（トレースの表を生成のビューに変えるか）の論点が、この改訂で満たされるかを確かめ、個票の対応結果に書く。
+- 型の grade で、改訂した rulebook と sample がそれぞれ pass になることを確かめる。評価者は opus を `--by` で指定する。
+- 作業を終える前に `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
