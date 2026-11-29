@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-JSEY",
   "run_id": "pjr-jsey-20261129T114300Z-23627739",
-  "updated_at": "2026-11-29T11:47:53.132Z",
+  "updated_at": "2026-11-29T11:49:16.558Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-29T11:47:53.132Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T11:49:16.558Z",
       "artifact_ref": null
     }
   },
