@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_154212c8289c44db9ea1e6724b40e857
+  ts: "2026-11-29T02:37:22Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CDFD のシーケンス図の記法を、D2 と Mermaid の別の rulebook に分ける
+    - field: description
+      from: ""
+      to: ユースケース別のシーケンス図の記法を cdfd-d2-sequence-rulebook と cdfd-mermaid-sequence-rulebook に分け、今の 2 冊は flowchart の冊子として残す
+    - field: input
+      from: ""
+      to: '["indie の指摘（2026-11-29）: Mermaid と D2 で、シーケンス図と flowchart は rulebook のファイルを分けたほうがよいのではないか","indie の決定（2026-11-29）: 今の 2 冊は ID を変えずに flowchart の冊子として残し、シーケンス図の 2 冊を新しく作る（案 A）","担当 BA・期限 2026-12-31 は PJR-756E にそろえた（indie が変えてよい）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-756E","PJR-TE6P"]'
+- v: 1
+  id: reg_5148c041d484456089bc94cdba3c6125
+  ts: "2026-11-29T02:38:05Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_154212c8289c44db9ea1e6724b40e857
+- v: 1
+  id: reg_79a98ba2d77446cd811481ac72be81f4
+  ts: "2026-11-29T02:38:49Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_5148c041d484456089bc94cdba3c6125
