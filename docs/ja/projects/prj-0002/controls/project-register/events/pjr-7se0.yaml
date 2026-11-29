@@ -51,3 +51,16 @@
       from: _TODO_
       to: "2026-12-31"
   previous_event_id: reg_e0b670ad6b6249ba84fb55128059ffb1
+- v: 1
+  id: reg_99a309a78ad046078a35b870f886d26b
+  ts: "2026-11-29T04:03:46Z"
+  action: update
+  actor: indie
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_5fbeaa6e5f6340449588b43f4cbd763e

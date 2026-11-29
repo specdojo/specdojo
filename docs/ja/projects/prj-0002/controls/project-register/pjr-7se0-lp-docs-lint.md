@@ -24,12 +24,12 @@ specdojo:
 
 ## 2. 完了条件
 
-- `specdojo-lp` の devDependencies に `@specdojo/docs-lint` を加え、`package-lock.json` を更新する。
-- `specdojo-lp` に `lint:md`（対象は `**/*.md`、`node_modules` などの生成物は除く）と `.markdownlint.yaml` を置き、`npm run lint:md` が通る。`.markdownlint.yaml` は `specdojo init` が生成する内容に合わせる。
-- `specdojo-lp` に `lint:fm`（対象は `docs/**/*.md`）を置き、`npm run lint:fm` が通る。rulebook を解決できず動かない場合は `lint:fm` を見送り、理由を対応結果に書く。
-- 検査を通すために文書を直した場合は、書式だけを直し、内容を変えない。
-- `specdojo-lp` で `npm run build` が成功する。
-- 変更は `specdojo-lp` の `feature/prj-0002/lp-docs-lint` で commit し、`develop` へ `--no-ff` で取り込む。`git push` は行わない。
+- 2026-10-29 の 1 回目の対応（LP の `1e7f1d6`）で、`@specdojo/docs-lint` と `lint:md`・`.markdownlint.yaml` を入れ、`lint:fm` の schema の読み込み先として specdojo 本体（`specdojo` `^0.5.0`）も devDependencies に入れた。
+- 2 回目（2026-11-29）: indie の決定（案 A）により、specdojo 本体を LP に入れない。
+  - `specdojo-lp` の devDependencies から `specdojo` を外し、`package-lock.json` を更新する。
+  - 本体を schema の読み込み先としてだけ使う `lint:fm` の script と `.remarkrc.yaml` をやめる。`lint:md` と `@specdojo/docs-lint` は残す。
+  - `specdojo-lp` で `npm run lint:md`・`npm run format:check`・ESLint・`npm run typecheck`・`npm run build` が通る。
+  - `package.json` は executor が編集できないため、indie の承認のもと specdojo-orchestrator が `feature/prj-0002/lp-drop-specdojo-package` で直し、`develop` へ `--no-ff` で取り込む。`git push` は行わない。
 
 ## 3. 作業内容
 
