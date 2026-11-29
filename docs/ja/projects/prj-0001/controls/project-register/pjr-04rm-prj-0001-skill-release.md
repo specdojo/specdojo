@@ -29,7 +29,12 @@ prj-0001 だけで使う prj-0001-release を作り、運用メモのリリー�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-R2J1 の対応結果の「実装の todo の分け方」の 5 に沿って、`prj-0001-release` の skill を `.agents/skills/` に作る。配布しない（`templates/` に写さない）。prj-0001 のオーケストレーター運用メモの「リリースの手順」は呼び出しの一文に置き換える。
+- オーケストレーターの本文・skill・`.claude/`・`.agents/` は保護された設定のため、executor は変えない。executor が流す場合は、変更の全文の案を個票の対応結果と報告の `handoff` に書く。反映は indie の承認のもと、オーケストレーターが feature ブランチで行う（skill `specdojo-exec-in-session` の手順）。
+- 本文の正本と 4 つの環境のラッパーは、`npm run orchestrator:sync` で写し、`npm run lint:orchestrator-sync` を通す。
+- `npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
