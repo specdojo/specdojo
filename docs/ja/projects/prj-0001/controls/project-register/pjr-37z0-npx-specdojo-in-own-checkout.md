@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T04:07:13Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-29T21:25:38Z"
+  conclusion: 本体の checkout では npm run build の後に npm start -- `<コマンド>` で、その checkout の dist を起動する方法に決め、CONTRIBUTING.md と運用メモに書いた
 ---
 
 # PJR-37Z0 本体の checkout で npx specdojo が、その checkout の dist を使わない

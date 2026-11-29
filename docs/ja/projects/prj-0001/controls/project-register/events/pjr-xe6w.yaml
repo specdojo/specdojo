@@ -90,3 +90,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_acdf65cee06a4898908b7c1fd01b3b63
+- v: 1
+  id: reg_709220378a144b11816ca676dbaa4b1a
+  ts: "2026-11-29T21:23:39Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた todo（XFCT・A2N6・3BZV）は 2026-11-30 に確かめて close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 実行と計画のガイドの古い記述を洗い出し、直す todo に分けた
+  previous_event_id: reg_454804ada3314209bc2984f379c4bf79

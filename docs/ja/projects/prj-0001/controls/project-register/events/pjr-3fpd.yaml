@@ -90,3 +90,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_2107c5d06936419291b56fe4e0fbd19a
+- v: 1
+  id: reg_159f922955524a54867461221cc2959c
+  ts: "2026-11-29T21:22:26Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: package.json の description をオーケストレーターが反映し（def5fc55eb）、v0.11.0 で公開した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: README と package.json の紹介文を CSpE の位置付けに合わせた
+  previous_event_id: reg_7221f67ced5e42c48bca8b821db83005

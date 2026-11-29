@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-3fpd-readme-cspe-positioning
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-28T22:13:13Z"
+  completed_at: "2026-11-29T21:22:26Z"
+  conclusion: README と package.json の紹介文を CSpE の位置付けに合わせた
 ---
 
 # PJR-3FPD README と package.json の紹介文を Continuous Specification Engineering の位置付けに合わせる
