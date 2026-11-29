@@ -87,18 +87,9 @@ CLI は利用リポジトリへローカル導入されるため、`npx specdojo
 
 ## 導入直後の進め方
 
-`config init` の直後に使えるのは register である。catalog や schedule は設定キーの追加が要るため、いきなり案内しない。次の順で進める。
+導入の直後、「何から始めればよいか」と聞かれたとき、起票の内容に設定が足りないと分かったときは、skill `specdojo-onboarding`（`.agents/skills/specdojo-onboarding/SKILL.md`）があればその手順に従う。
 
-```bash
-npx specdojo config init
-npx specdojo register scaffold --project <project-id>
-npx specdojo register add --project <project-id> --type todo --title "<title>"
-npx specdojo register build --project <project-id>
-```
-
-利用者が「何から始めればよいか」と尋ねた場合は、まず解決したい課題を `issue`、決めたいことを `decision`、やることを `todo` として起票することを勧める。成果物カタログや Schedule は、扱う成果物が定まってから広げる。
-
-catalog へ進む段階になったら、`.specdojo/specdojo.config.json` へ `catalog_path` などのキーを追加する必要がある。キーの一覧と役割は設定リファレンスにある。
+`config init` の直後に使えるのは register である。catalog や schedule は設定キーの追加が要るため、いきなり案内しない。
 
 ## 登録簿（register）の使い方
 
