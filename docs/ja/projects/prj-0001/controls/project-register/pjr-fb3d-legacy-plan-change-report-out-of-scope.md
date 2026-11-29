@@ -29,7 +29,17 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- worktree の統合の commit 範囲の分け方（`src/exec/worktree-ops-commit.ts` の `partitionCommitTargets`）で、commit の対象から外した変更のうち、旧い置き場の plan・result（`isPlanOrResultRecord` に当たるもの）を、`runs/` 配下の実行記録と同じく範囲の外として報告し、統合を止める（`commit-scope: integration blocked`、worktree を残す）。
+- 今の run 自身の plan・result の扱い、許された plan の編集（`allowEditedPlan`）、`runs/` 配下の実行記録の扱いは変えない。
+- `isCommitTargetPath` が commit の対象から外す変更のうち、ほかに報告されずに捨てられるものがないかを調べる。あれば同じく報告するか、捨ててよい理由を個票の対応結果に書く。
+- 単体テストまたは統合テストで、次を確かめている。
+  - 旧い置き場の別の項目の plan を変えた run は、統合が止まり、worktree が残り、変更したパスが報告に出る。
+  - 今の run の result は従来どおり commit される。
+  - `runs/` 配下の別の run の plan の変更は、従来どおり止まる。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
