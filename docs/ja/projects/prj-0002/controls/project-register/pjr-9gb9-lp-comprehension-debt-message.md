@@ -235,12 +235,17 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
 
 ## 4. 作業内容
 
-| No  | 作業                                                    | 担当 | 状態 | メモ                                                                                                                                                                                                                                                              |
-| --- | ------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 文案に沿って各節の本文を書き直す                        | BA   | done | Hero・Problems・RegisterTypes・ToolFit・GetStarted・Roadmap を直し、Collaboration・Closing の節を足した                                                                                                                                                           |
-| 2   | Hero と Roadmap に CSpE の名称と位置づけを載せる        | BA   | done | Hero に「Continuous Specification Engineering（CSpE）の道場」、Roadmap に定義の節を置いた                                                                                                                                                                         |
-| 3   | title・description と比喩の注記を決める                 | BA   | done | 判断と理由は対応結果に書いた。注記はヒーローの下に置いた                                                                                                                                                                                                          |
-| 4   | ビルドと検査を通し、6V26 の正本の定義との食い違いを見る | BA   | done | Prettier・ESLint・markdownlint は通った。`npm run typecheck`（0 errors）と `npm run build`（成功）は specdojo-orchestrator が 2026-11-28 に sandbox の外で確かめた。履歴のリンクの検査は個票に絞って流し valid。6V26 は open のため、食い違いの確認は残課題にした |
+| No  | 作業                                                              | 担当 | 状態 | メモ                                                                                                                                                                                                                                                              |
+| --- | ----------------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 文案に沿って各節の本文を書き直す                                  | BA   | done | Hero・Problems・RegisterTypes・ToolFit・GetStarted・Roadmap を直し、Collaboration・Closing の節を足した                                                                                                                                                           |
+| 2   | Hero と Roadmap に CSpE の名称と位置づけを載せる                  | BA   | done | Hero に「Continuous Specification Engineering（CSpE）の道場」、Roadmap に定義の節を置いた                                                                                                                                                                         |
+| 3   | title・description と比喩の注記を決める                           | BA   | done | 判断と理由は対応結果に書いた。注記はヒーローの下に置いた                                                                                                                                                                                                          |
+| 4   | ビルドと検査を通し、6V26 の正本の定義との食い違いを見る           | BA   | done | Prettier・ESLint・markdownlint は通った。`npm run typecheck`（0 errors）と `npm run build`（成功）は specdojo-orchestrator が 2026-11-28 に sandbox の外で確かめた。履歴のリンクの検査は個票に絞って流し valid。6V26 は open のため、食い違いの確認は残課題にした |
+| 5   | 2 回目: Hero の配置を組み替える                                   | BA   | done | 見出しと問いかけを横幅いっぱいに置き、下を本文（左）とマスコット（右）の 2 列にした。文言は変えていない                                                                                                                                                           |
+| 6   | 2 回目: register の種類に `handoff` を足して 9 種類にする         | BA   | done | RegisterTypes・NextSteps・README の 8 を 9 に直した                                                                                                                                                                                                               |
+| 7   | 2 回目: GetStarted の導入のコマンドを 5 行にする                  | BA   | done | 個票の 5 行のとおり                                                                                                                                                                                                                                               |
+| 8   | 2 回目: Roadmap の schedule・routine + job を「いま使える」にする | BA   | done | 表の状態と、導入文・Kata・Waza・Ryu・CSpE の節の提供状況の文を合わせた                                                                                                                                                                                            |
+| 9   | 2 回目: CHANGELOG の `Unreleased` に追記し、検査を通す            | BA   | done | Prettier・ESLint・markdownlint・`astro check`（0 errors）・`astro build`（成功）は通った                                                                                                                                                                          |
 
 ## 5. 対応結果
 
@@ -271,10 +276,21 @@ specdojo-lp の日本語のページ（英語版はない）を、indie の文�
 
 検査: Prettier（`src` と `CHANGELOG.md`）・ESLint（`eslint .`）・markdownlint（`CHANGELOG.md`）は通った。`astro check`（`npm run typecheck`）は 0 errors、`astro build`（`npm run build`）は成功した。この 2 つは executor のサンドボックスで実行が許されないため、specdojo-orchestrator が 2026-11-28 に sandbox の外で流して確かめた。履歴のリンクの検査は、この項目で変えた履歴のファイル（この個票）に絞って `node packages/docs-lint/bin/specdojo-docs-lint.js history-links docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md` で流し、valid だった。全体の `npm run validate:history-links` は、統合先の develop に既にある PJR-9TSG の plan の違反で失敗するため流していない。PJR-9TSG の plan はこの項目の範囲の外のため直していない。
 
+2 回目の実行（2026-11-29）で変更したファイル（specdojo-lp）:
+
+- `src/components/sections/Hero.astro`: ラベル「はじめよう、Spec道（仕様道）」・見出し・問いかけを横幅いっぱいに置き、その下を 2 列（`md:grid-cols-[3fr_2fr]`）にして、左に背景の段落・CSpE の文・標語・3 つのボタン・比喩の注記を、右にマスコットを置いた。`md` より狭い幅では 1 列に積む。文言は変えていない。
+- `src/components/sections/RegisterTypes.astro`: `handoff`（セッション・LLM の切り替えの引き継ぎ）を足した。説明は登録簿運用ガイドの種類の表と pjr-rulebook の `handoff` の決まり（受け取ったら閉じる）に合わせた。本文・比較の表・コメントの 8 を 9 に直した。補助の種類が 6 つになったため、そのカードの並びを 4 列から 3 列にし、2 行にそろえた。
+- `src/components/sections/NextSteps.astro`・`README.md`: 種類の数の 8 を 9 に直した。`CHANGELOG.md` の 2026-11-02 の節の「8 種類」は公開済みの履歴のため変えていない。
+- `src/components/sections/GetStarted.astro`: 導入のコマンドを個票の 5 行にした。
+- `src/components/sections/Roadmap.astro`: schedule と routine + job を「いま使える」にした。表の上の導入文、「作り方も、磨いていく」の本文、CSpE の節の提供状況の文をこれに合わせ、型と評定で成果物を保つ仕組みは準備中と書いた。「作り方も、磨いていく」の「準備中」の印は残した。
+- `CHANGELOG.md`: `Unreleased` の「変更」にこの回の 4 項目を足した。
+
+2 回目の検査: Prettier（`src`・`CHANGELOG.md`・`README.md`）・ESLint（`eslint .`）・markdownlint（`CHANGELOG.md`・`README.md`）は通った。`astro check` は 0 errors、`astro build` は成功した（今回は executor の中で流せた）。
+
 残課題:
 
 - PJR-6V26 の完了後に、理解の負債の定義を正本と照らし合わせる。
-- Roadmap の表の schedule・routine + job の状態を、0.10.0 に合わせて「いま使える」に替えるかを決める。
+- README の構成の表は「7 つの節」のままで、1 回目に足した Collaboration・Closing の節が載っていない。2 回目の指示の範囲の外のため直していない。
 
 ## 6. 関連ドキュメント
 

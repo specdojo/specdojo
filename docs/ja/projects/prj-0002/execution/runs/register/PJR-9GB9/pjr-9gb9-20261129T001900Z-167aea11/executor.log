@@ -1,0 +1,28 @@
+2 回目の指示（2026-11-29）の 5 項目を specdojo-lp に反映しました。整形・lint・型検査・ビルドはどれも通っています。ほかの文言と節は変えていません。
+
+**変更したファイル（specdojo-lp）**
+
+- `src/components/sections/Hero.astro`: ラベル・見出し・問いかけを横幅いっぱいに置き、その下を 2 列にしました。左は本文・CSpE の文・標語・3 つのボタン・比喩の注記、右はマスコットです。スマホの幅では縦に積みます。文言は変えていません。
+- `src/components/sections/RegisterTypes.astro`: `handoff`（セッション・LLM の切り替えの引き継ぎ）を足して 9 種類にしました。説明は登録簿運用ガイドと pjr-rulebook に合わせています。本文・比較の表・コメントの 8 は 9 に直しました。
+- `src/components/sections/NextSteps.astro`・`README.md`: 種類の数の 8 を 9 に直しました。
+- `src/components/sections/GetStarted.astro`: 導入のコマンドを、個票で指定された 5 行にしました。
+- `src/components/sections/Roadmap.astro`: schedule と routine + job を「いま使える」にしました。表の上の導入文、「作り方も、磨いていく」の本文、CSpE の節の提供状況の文もこれに合わせました。型と評定で成果物を保つ仕組みは「準備中」のままです。
+- `CHANGELOG.md`: `Unreleased` の「変更」に、この回の 4 項目を足しました。
+
+**私が決めたこと**
+
+- 補助の種類のカードが 6 枚になったので、並びを 4 列から 3 列にして 2 行にそろえました。
+- CHANGELOG の 2026-11-02 の節にある「8 種類」は公開済みの履歴なので、変えていません。
+
+**個票**（`pjr-9gb9-lp-comprehension-debt-message.md`）: 作業内容の表に 2 回目の行（No 5〜9）を `done` で足し、対応結果を書きました。前回の残課題「Roadmap の状態を変えるか」は今回の指示で片付いたので外しました。
+
+**残っていること**
+
+- PJR-6V26 が終わったら、理解の負債の定義をその正本と照らし合わせる必要があります。
+- README の構成の表は「7 つの節」のままで、1 回目に足した Collaboration・Closing の節が載っていません。今回の指示の範囲の外なので直していません。
+
+**検査**: Prettier（`src`・`CHANGELOG.md`・`README.md`）、ESLint（`eslint .`）、markdownlint（LP の 2 ファイルと個票）、`npx astro check`（0 errors）、`npx astro build`（成功）。個票は履歴のリンクの検査も valid でした。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-9GB9 の 2 回目の指示を specdojo-lp に反映した。Hero を 2 列に組み替え、register に handoff を足して 9 種類にし、GetStarted の導入コマンドを 5 行にし、Roadmap の schedule と routine + job を「いま使える」にし、CHANGELOG の Unreleased に追記した。個票の作業内容の表と対応結果も更新した。検査はすべて通った。","handoff":["2 回目で決めたこと: RegisterTypes の補助の種類が 6 つになったため、そのカードの並びを md で 4 列から 3 列にして 2 行にそろえた。CHANGELOG の 2026-11-02 の節の「8 種類」は公開済みの履歴のため変えていない。","残課題: PJR-6V26 の完了後に、理解の負債の定義を正本と照らし合わせる。","残課題: specdojo-lp の README の構成の表は「7 つの節」のままで、1 回目に足した Collaboration・Closing の節が載っていない。2 回目の指示の範囲の外のため直していない。"],"validations":[{"command":"npx prettier --check src CHANGELOG.md README.md","status":"passed","summary":"specdojo-lp: All matched files use Prettier code style"},{"command":"npx eslint .","status":"passed","summary":"specdojo-lp: エラーなし"},{"command":"npx astro check","status":"passed","summary":"specdojo-lp: 18 files, 0 errors, 0 warnings, 0 hints"},{"command":"npx astro build","status":"passed","summary":"specdojo-lp: 1 page built, Complete"},{"command":"npx markdownlint-cli2 specdojo-lp:CHANGELOG.md specdojo-lp:README.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md","status":"passed","summary":"0 issues"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js history-links docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md","status":"passed","summary":"valid（変更した履歴のファイルは個票だけ）"}]}
+</specdojo_executor_evidence>
