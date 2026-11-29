@@ -5999,3 +5999,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b0068fc66f03469da7eb5d73a7fa78f1
+- v: 1
+  id: reg_5838cc1da8af49139cf30c9d72876969
+  ts: "2026-11-29T11:56:32Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: Smoke passed（start=reg_b0068fc66f03469da7eb5d73a7fa78f1、review=reg_2fe638e5e4104bf68cbd883f50be9011）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: PJR-FB3D・PJR-8TPF の統合後に exec smoke で start → review と実体 actor（sonnet-executor）を確かめた（2026-11-29）。8TPF の取り込みの段で、1 回で通った
+      to: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: XRR7・00EK・WVWZ・NTWB）"
+  previous_event_id: reg_2fe638e5e4104bf68cbd883f50be9011
