@@ -51,7 +51,7 @@ describe("run-checks-parallel parseArguments", () => {
 });
 
 describe("run-checks-parallel runStaticChecks", () => {
-  it("lists the same static checks as npm run check before npm test", () => {
+  it("lists the static checks of npm run check before npm test plus the docs-site typecheck", () => {
     expect(tool.STATIC_CHECKS).toEqual([
       "typecheck",
       "lint:ts",
@@ -63,6 +63,7 @@ describe("run-checks-parallel runStaticChecks", () => {
       "validate:schema",
       "validate:catalog",
       "validate:history-links",
+      "docs-site:typecheck",
     ]);
   });
 
