@@ -34,7 +34,7 @@ trc-requirements-to-tests の rulebook と sample を、テストコードの ta
 - 項目単位で結ぶのは受入テスト・総合テストと要求だけとし、単体・内部結合・外部結合は仕様の文書の単位で結ぶ。
 - テストの無い要求と、存在しない ID を指すテストを、生成のときの検査で検出する決まりを書く。
 - PJR-RJV2（トレースの表を生成のビューに変えるか）の論点が、この改訂で満たされるかを確かめ、個票の対応結果に書く。
-- 型の grade で、改訂した rulebook と sample がそれぞれ pass になることを確かめる。評価者は opus を `--by` で指定する。
+- 型の grade は agent を起動するため executor では流さない。統合の後にオーケストレーターが opus の評価者で流し、pass でなければ同じ項目の次の回として直す。
 - 作業を終える前に `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
