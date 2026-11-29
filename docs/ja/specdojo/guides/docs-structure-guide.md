@@ -522,6 +522,16 @@ git log <target-branch> -E --grep='^Refs: (prj-0001:)?PJR-XXXX$' --format='%H %s
 できます。PR は squash 後の commit とレビュー経緯を結ぶ補助参照、hash は確認時点を固定する補助値
 です。
 
+merge の方式ごとに、`Refs:` と記録した SHA の残り方は次のとおりです。
+
+| merge の方式 | `Refs:`（プロダクト → プロジェクト）                                                                     | 記録した SHA（プロジェクト → プロダクト）                 |
+| ------------ | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| merge commit | 残る                                                                                                     | 統合先の祖先として残る                                    |
+| rebase merge | exec branch 上の commit の `Refs:` は残る。runner の merge commit は直線化で落ちる                       | SHA が変わると先祖ではなくなる                            |
+| squash merge | GitHub の設定次第。「Pull request title」だけでは消え、「Pull request title and commit details」なら残る | 統合先の祖先ではなくなる。GitHub では PR の参照から辿れる |
+
+squash merge を使う場合は、squash の commit メッセージに `Refs:` の行を残す設定（GitHub で「Pull request title and commit details」を選ぶなど）にします。`Refs: <project-id>:<item-id>` が消えると追跡が切れるためです。
+
 #### 10.5.2. 逆参照の範囲
 
 別リポジトリ構成は SpecDojo の状態遷移や実行記録を app の履歴から分離しますが、app の変更理由を

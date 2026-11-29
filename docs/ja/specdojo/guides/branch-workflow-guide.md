@@ -251,20 +251,11 @@ git log --oneline origin/main..project/prj-0001/develop
 
 ## 7. 承認方式を使い分ける
 
-登録項目の承認は、既定で commit（register の状態遷移とチケット個票の承認節）で残し、PR 承認は強制する 3 ケースに限定します。判定条件は [Git ブランチ運用標準](../standards/git-branching-standard.md) の `承認ゲートと PR 強制条件`、type 別の承認フローは [登録簿運用ガイド](register-operation-guide.md) の `承認フローと承認者` を参照します。
+登録項目の承認は、既定で commit（register の状態遷移とチケット個票の承認節）で残し、PR 承認は強制する 3 ケースに限定します。判定条件は [Git ブランチ運用標準](../standards/git-branching-standard.md) の `承認ゲートと PR 強制条件` を参照します。type 別の承認方式・承認者・承認節への書き戻しは [[specdojo:register-operation-guide|登録簿運用ガイド]] の「承認フローと承認者」「PO 留保事項の PR 承認運用」を正本とします。
 
 この承認方式は register 項目の正式な承認証跡を選ぶものです。人または対話型 agent が内容を書いた変更を feature Pull Request で事前レビューする経路とは別に判定します。PR 強制3ケース以外でも内容変更は feature Pull Request で統合し、register 項目の正式承認は commit とチケット個票へ残します。
 
-commit ベースで承認する場合（`decision` / `risk` / `question` / `issue` / `todo` の通常運用）は、チケット個票の承認節と register の状態遷移で承認事実を残します。
-
-```bash
-specdojo register close \
-  --project prj-0001 \
-  --id PJR-0005 \
-  --conclusion "回答者・回答日を承認節に記入し decided へ遷移"
-```
-
-PR 承認を強制する 3 ケース（`develop → main` 昇格 / `change-request` 承認 / 不可逆・高リスク・framework schema 破壊的変更）では、承認対象の差分を Pull Request として作成し、承認者が approve します。作成者自身の承認は職務分離のためカウントしません。
+PR 強制ケースの差分は、`project/<project-id>/develop` から切った feature ブランチで作り、develop を base にした Pull Request にします。承認者の強制は、次の `CODEOWNERS` と branch protection で行います。
 
 ```bash
 git switch project/prj-0001/develop
@@ -272,8 +263,6 @@ git switch -c feature/prj-0001/schema-change
 # 変更を commit した後に PR を作成する
 gh pr create --base project/prj-0001/develop --title "PJR-XXXX schema 破壊的変更" --body "対象個票: prj-0001:pjr-xxxx-topic"
 ```
-
-merge 後は、承認者・承認日・承認対象・証跡（PR URL・merge SHA）をチケット個票の承認節へ書き戻します。`main` と `project/<project-id>/develop` の承認者は `CODEOWNERS` と branch protection で強制します。
 
 ### 7.1. CODEOWNERS と branch protection を設定する
 
@@ -356,25 +345,9 @@ git push origin --delete feature/branch-policy
 
 GitHub flow で register の worktree 実行ごとにトピックを変える場合は、`exec run --integration-branch <repo>=<branch>` で設定ファイルを書き換えずに統合先を指定できます。指定がない場合は `repos[].integration_branch`、それも省略した場合はそのリポジトリの現在のブランチを使います。
 
-### 10.2. merge の方式ごとの `Refs:` の残り方
+### 10.2. merge の方式と `Refs:` による追跡
 
-プロダクト側の exec branch 上の commit と merge commit には trace key `Refs: <project-id>:<item-id>` が付きます。merge の方式ごとに、この `Refs:` と記録した SHA の残り方が次のとおりです。
-
-| merge の方式 | `Refs:`（プロダクト → プロジェクト）                                                                     | 記録した SHA（プロジェクト → プロダクト）                 |
-| ------------ | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| merge commit | 残る                                                                                                     | 統合先の祖先として残る                                    |
-| rebase merge | exec branch 上の commit の `Refs:` は残る。runner の merge commit は直線化で落ちる                       | SHA が変わると先祖ではなくなる                            |
-| squash merge | GitHub の設定次第。「Pull request title」だけでは消え、「Pull request title and commit details」なら残る | 統合先の祖先ではなくなる。GitHub では PR の参照から辿れる |
-
-squash merge を使う場合は、squash の commit メッセージに `Refs:` の行を残す設定（GitHub で「Pull request title and commit details」を選ぶなど）にします。`Refs: <project-id>:<item-id>` が消えると追跡が切れるためです。
-
-### 10.3. 追跡を trace key で行う
-
-追跡は SHA ではなく trace key（`Refs: <project-id>:<item-id>`）を主にします。`git log --grep` で辿れます。
-
-```bash
-git log --grep "Refs: <project-id>:<item-id>" --oneline
-```
+プロダクト側の exec branch 上の commit と merge commit には trace key `Refs: <project-id>:<item-id>` が付き、追跡は SHA ではなくこの trace key で行います。merge の方式ごとの `Refs:` と記録した SHA の残り方、squash merge で `Refs:` を残す設定、`git log --grep` による確認は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] の「result によるトレーサビリティ」を正本とします。
 
 ## 11. 作業前後のチェックリスト
 
