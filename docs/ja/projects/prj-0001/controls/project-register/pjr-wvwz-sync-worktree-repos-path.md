@@ -32,7 +32,7 @@ register_sync を有効にし repos を宣言した project で、.git/specdojo/
 - 利用者の報告: 0.10.0 では `external_projects` の path を linked worktree でも主の作業ツリーから解決するよう直されている（PJR-EKGQ）が、repos の path は同じ扱いになっていない
 - 利用者の期待: 専用 worktree で読む設定の相対パスを主の作業ツリーから解決する、または登録簿の記帳に要らない repos の存在の検査を sync の記帳では飛ばす
 - オーケストレーターの見立て（2026-11-29）: src/shared/specdojo-config.ts の resolveRepoRoot が path を rootDir（専用 worktree）から解決している。設定リファレンスは path を主の作業ツリーのルートからの相対とし、linked worktree でも基準を変えないと定める。主の作業ツリーを求める repositoryIdentityRoot は project の path の解決では使われている
-- 担当・期限は未定（indie が指定していない）
+- 担当 DEV・期限 2026-11-30 は indie の指定（2026-11-29）
 
 ## 3. 影響範囲
 
