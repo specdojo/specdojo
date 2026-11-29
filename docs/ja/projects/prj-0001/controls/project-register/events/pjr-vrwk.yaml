@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_43c2e67052274aa2ac3439109afbefd8
+  ts: "2026-11-29T13:07:30Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 再開の指示の山括弧が plan に素のまま入り、lint で親の検証が落ちないようにする
+    - field: description
+      from: ""
+      to: exec run の --resume-note の文を plan に書くとき、山括弧のプレースホルダが素のまま入り lint-fm-changed で親の検証が落ちるため、plan に書く前に安全な形にする
+    - field: input
+      from: ""
+      to: '["オーケストレーターの観測（2026-11-29）: PJR-XFCT の再開で、指示文の reporter-attempt と山括弧の n が plan の 72 行目に素のまま入り、lint-fm-changed で止まった。plan の行を手で直して流し直した","担当 DEV・期限 2026-12-10 は indie の承認（推奨どおり）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-XFCT"]'
+- v: 1
+  id: reg_785b22da744842da8c09cf325d7f6164
+  ts: "2026-11-29T13:08:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_43c2e67052274aa2ac3439109afbefd8

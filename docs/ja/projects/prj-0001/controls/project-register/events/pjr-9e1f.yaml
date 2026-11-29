@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_39a8e2d9cd7443a8b20c57afbc98fc74
+  ts: "2026-11-29T13:06:16Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロダクトリポジトリへの書き込みの git 操作を specdojo git で流せない
+    - field: description
+      from: ""
+      to: プロダクトリポジトリとプロジェクトリポジトリを分けた構成で、プロダクトリポジトリへの書き込みの git 操作を specdojo git で流せない。-C を付けても、-C の先で設定を探して No config found で止まる
+    - field: input
+      from: ""
+      to: '["利用者の報告（2026-11-29、indie 経由）: プロダクトリポジトリとプロジェクトリポジトリを分けた際に、プロダクトリポジトリで npx specdojo git が動かなかった。-C を付けてもうまく動かなかった","オーケストレーターの再現（2026-11-29）: specdojo 0.11.0 を入れたプロジェクトリポジトリから npx specdojo git --project prj-0001 -- -C ../product の status は通り、add と commit は No config found: ../product/.specdojo/specdojo.config.json で止まった","オーケストレーターの見立て: src/commands/git.ts の runSerializedGit が gitRoot(globals, cwd) で -C の先のルートを求め、そこで設定を読む","担当 DEV・期限 2026-12-10 は indie の承認（推奨どおり）"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_e5c1c181fed84b6b94f1c4c99c1e7da4
+  ts: "2026-11-29T13:06:52Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_39a8e2d9cd7443a8b20c57afbc98fc74

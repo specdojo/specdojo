@@ -38,3 +38,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-VDHC"]'
+- v: 1
+  id: reg_98ca300c5e524da987470fa5edfd6b9f
+  ts: "2026-11-29T13:05:40Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_b77d81eee56a42d0aff05d1a7e520f0f
