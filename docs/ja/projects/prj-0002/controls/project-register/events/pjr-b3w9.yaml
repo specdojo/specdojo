@@ -48,3 +48,22 @@
       from: "-"
       to: run.parent_validations は共有の親の検証へ追記するだけで減らせないため、project ごとに置き換える仕組みを本体で用意する方針（案 B）を利用者が選んだ。prj-0001 の PJR-P14M の実装を待つ
   previous_event_id: reg_9f3220642fb9491ab2ee1d930aa38194
+- v: 1
+  id: reg_93e607f74a534dcba0422f833df1060a
+  ts: "2026-11-29T04:08:09Z"
+  action: update
+  actor: indie
+  from_status: waiting
+  to_status: waiting
+  reason: section "概要" updated
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: title
+      from: prj-0002 専用の exec 既定設定を用意する
+      to: prj-0002 の run の親の検証を、specdojo-lp の検証と prj-0002 の作業に合わせる
+    - field: description
+      from: 文書だけを変える prj-0002 の作業で specdojo 本体の全テストが親の検証として走らないよう、親の検証を lint 程度に絞った prj-0002 専用の exec 既定設定を用意する
+      to: specdojo.config.json の prj-0002 の run に、specdojo-lp で流す親の検証を足し、要らない本体の検証を外す。CLI の起動方法は prj-0001 の PJR-37Z0 へ切り出した
+  previous_event_id: reg_8edf2e6f87bb41299e9162f4fc7b7d43

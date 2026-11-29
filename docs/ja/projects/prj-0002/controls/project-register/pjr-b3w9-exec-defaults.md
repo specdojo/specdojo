@@ -14,18 +14,13 @@ specdojo:
   block_reason: run.parent_validations は共有の親の検証へ追記するだけで減らせないため、project ごとに置き換える仕組みを本体で用意する方針（案 B）を利用者が選んだ。prj-0001 の PJR-P14M の実装を待つ
 ---
 
-# PJR-B3W9 prj-0002 専用の exec 既定設定を用意する
+# PJR-B3W9 prj-0002 の run の親の検証を、specdojo-lp の検証と prj-0002 の作業に合わせる
 
 ## 1. 概要
 
-文書だけを変える prj-0002 の作業で specdojo 本体の全テストが親の検証として走らないよう、親の検証を lint 程度に絞った prj-0002 専用の exec 既定設定を用意する
+specdojo.config.json の prj-0002 の run に、specdojo-lp で流す親の検証を足し、要らない本体の検証を外す。CLI の起動方法は prj-0001 の PJR-37Z0 へ切り出した
 
-あわせて、CLI の起動方法も扱う。2026-10-11 の PJR-CM5W の実行で、次の事実を観測した。
-
-- specdojo 本体の checkout（`specdojo-prj-0002`）には `node_modules/.bin/specdojo` がない。パッケージは自分自身を `bin` へリンクしないためである。
-- このため、そこで `npx specdojo` を実行すると、npx は checkout 自体を `~/.npm/_npx/<hash>/node_modules/specdojo` へ導入し、その複製を実行する。
-- この複製は導入した時点のコードのまま残る。`project/prj-0002/develop` に修正を取り込んでも反映されず、修正前の CLI が worktree 準備を実行して失敗した。
-- 回避策として、本体 checkout の `dist/specdojo.js` を `node` で直接起動して実行した。exec 既定設定とあわせて、prj-0002 で使う CLI の起動方法を決める。
+CLI の起動方法（本体の checkout で `npx specdojo` が、その checkout の dist を使わない件）は本体の課題のため、prj-0001 の PJR-37Z0 へ切り出した（indie の判断、2026-11-29）。
 
 ## 2. 完了条件
 
