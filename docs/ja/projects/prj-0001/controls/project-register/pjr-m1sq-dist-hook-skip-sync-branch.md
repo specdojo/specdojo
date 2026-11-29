@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -43,14 +43,31 @@ PJR-25TB はこのリポジトリの lefthook.yml だけを直したため、利
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                          | 担当 | 状態 | メモ                                                                     |
+| --- | ------------------------------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------ |
+| 1   | 配る入口 `specdojo-pre-commit.mjs` に専用ブランチの判定と `register-build`・`catalog-validate` の飛ばしを追加 | DEV  | done | 飛ばしたときは 1 行を出力する                                            |
+| 2   | 統合テストを追加し、運用ガイド（`command-reference.md`）へ追記                                                | DEV  | done | `tests/templates/lefthook/tools/specdojo-pre-commit.integration.test.ts` |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `templates/lefthook/tools/specdojo-pre-commit.mjs` に、今のブランチ名を `git symbolic-ref --short -q HEAD` で取り、設定の専用ブランチと照らす判定を足した。`register-build` と `catalog-validate` だけが、一致したときに `[specdojo-hook] skipped <command>: ...` を 1 行出して終了コード 0 で終わる。
+- 判定の方法: `sync.enabled` が true の project は `sync.branches.<kind>.branch`（無ければ `project/<id>/sync/<kind>`）の 2 本、そうでなく `register_sync.enabled` が true の project は `register_sync.branch`（無ければ `project/<id>/register`）を専用ブランチとする。lefthook.yml の `project/*/sync/*` の固定指定より、改名された専用ブランチにも効く。
+- 設定の読み取り失敗・detached HEAD・設定なしでは飛ばさず、今までどおり流す。入口は Node 標準だけの plain JS のまま。
+- `docs/ja/specdojo/references/command-reference.md` の配るフックの説明へ、専用ブランチで飛ばすことを追記した。
+- 統合テストで、既定名・改名・互換の専用ブランチで飛ばすこと、develop・feature では流れること、設定なしでは流れることを確かめた（git を使うため統合テスト）。
+- 保護された設定は変えていない。
+
+### 5.2. CHANGELOG に書く事項
+
+- 区分: Changed
+- 案: 利用者に配る `specdojo-pre-commit.mjs` が、登録簿の専用ブランチへの commit では `register-build` と `catalog-validate` を飛ばすようにした（PJR-M1SQ）。
+
+### 5.3. 残課題
+
+- なし。親の検証（`test:integration` など）は runner が実行する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `PJR-25TB`（このリポジトリの `lefthook.yml` の飛ばし）

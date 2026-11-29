@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-eq9j-orchestrator-sync-wording
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-29T10:20:23Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-29T10:35:19Z"
+  conclusion: オーケストレーターの指示の 2 か所に正規の sync を併記し、正本と 10 個の写しへ反映した
   derived_from:
     - PJR-WVWZ
 ---
