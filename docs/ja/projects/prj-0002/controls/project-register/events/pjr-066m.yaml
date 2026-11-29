@@ -48,3 +48,16 @@
       from: ""
       to: 回答・結論
   previous_event_id: reg_554a25f2990340ca85272a93807d91c8
+- v: 1
+  id: reg_c9c73b40705541aab8dca42bd6e3f03f
+  ts: "2026-11-29T04:09:44Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "回答・結論" updated
+  changes:
+    - field: section
+      from: ""
+      to: 回答・結論
+  previous_event_id: reg_1938ad02dc2343ddaf1554db1900fa09
