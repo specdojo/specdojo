@@ -232,6 +232,18 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
   - GetStarted（`src/components/sections/GetStarted.astro`）: 導入の手順のコマンドを、`mkdir -p landing-page-workspace/landing-page-specdojo`・`cd landing-page-workspace/landing-page-specdojo`・`git init`・`npm init -y`・`npm install --save-dev specdojo` の 5 行にする。
   - Roadmap（`src/components/sections/Roadmap.astro`）: schedule と routine + job の状態を「いま使える」にする。型と評定で成果物を保つ仕組みは「準備中」のまま残す。表の下の CSpE の節と Kata・Waza・Ryu の説明で、提供の状況を述べる文をこれに合わせる。
   - CHANGELOG の `Unreleased` に、この回の変更を足す。
+- 3 回目の実行（2026-11-29）: indie の確認を受けて、specdojo-lp の構成を次のとおり直す。比較の表と ToolFit の文言は変えず、置き場所だけを変える。
+  - `src/pages/index.astro` の節の並びを、Hero・Problems・RegisterTypes・よくある質問（新しい節）・Collaboration・GetStarted・NextSteps・Roadmap・Closing・補足（新しい節）の順にする。
+  - 補足の節は、ページの最後に置き、ほかの道具との違いとしてまとめる。RegisterTypes にある plan モードとの比較の表をここへ移し、ToolFit の節の内容（見出し・表・出典）もここに置く。RegisterTypes から比較の表を外したあとも、register の種類の説明は変えない。
+  - よくある質問の節に、次の 5 問を置く。答えはそれぞれ 1〜2 行とし、今の ToolFit の表・plan モードとの比較の表・GetStarted に書いてある内容だけから作る。各問に、詳しい説明への「詳しく」のリンクを置く（1〜3 は補足の節の該当箇所、4・5 は GetStarted）。
+    - Claude Code や Codex の plan モードと何が違うの？
+    - GitHub Issues と何が違うの？
+    - Spec Kit・OpenSpec・Kiro などと何が違うの？
+    - 開発中のプロジェクトにも後から入れられる？
+    - AI エージェントがなくても使える？
+  - Hero の見出しを「人類最大の借金、理解の負債」にする。句点を外し、改行の `<br />` も外す。幅が足りずに折り返すときは「、」の後で折り返し、「人類最大の借金、」と「理解の負債」のそれぞれが途中で切れないようにする。ページの title と Closing の文の「理解の負債。」は文の区切りのため変えない。
+  - ページ内のリンク（Hero のボタン・NextSteps など）の飛び先が、並べ替えの後も正しい。
+  - CHANGELOG の `Unreleased` に、この回の変更を足す。
 
 ## 4. 作業内容
 

@@ -209,3 +209,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_91c104ed174b44889277d03f0486a729
+- v: 1
+  id: reg_f479d3978df841c0b07f9a55300fdd14
+  ts: "2026-11-29T00:28:20Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: indie の確認による 3 回目の実行の直しを足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_57af9b65ac0c40a695601dbfff2b7ba0
