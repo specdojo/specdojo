@@ -82,6 +82,7 @@ git add . && git commit -m "chore: initialize SpecDojo project"
 ```text
 Project ID [prj-0001]:                              <- Enter（prj-0001）
 Project name [My Project]: LP サイト改善プロジェクト <- プロジェクト名を入力
+Kata language (ja / en) [ja]:                       <- Enter（日本語）
 Create a project register? [Y/n]:                   <- Enter（登録簿を作る）
 Your nickname [owner]: owner                        <- あなたのニックネーム
 Your display name [Project Owner]: サイト責任者      <- 表示名
@@ -90,7 +91,10 @@ Delegate work to agents (exec)? [y/N]: y            <- y（AI への作業委譲
 Create a Dev Container? [y/N]: n                    <- Enter（手元環境で進める）
 Keep agent sessions running with tmux (macOS / WSL / Linux)? [y/N]: n <- Enter（tmux を使わない）
 Create Git hooks with lefthook? [y/N]: n            <- Enter（初期設定では作らない）
+Set up Slidev for kata? [y/N]: n                    <- Enter（作らない）
 ```
+
+型（kata）の言語と Slidev は、`--kata-locale`・`--slidev` でも指定できます（`npx specdojo init --help`）。
 
 初期化が完了すると、選んだ provider のオーケストレーター起動スクリプトが案内されます。次のコマンドでオーケストレーターを起動します。
 
@@ -545,17 +549,17 @@ npx specdojo register close \
 
 register には上記のほか、以下の種別があります。目的に応じて使い分けてください。詳しい種別の選び方と状態遷移は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
 
-| 種別             | 主な用途                                   | 完了時の状態         |
-| ---------------- | ------------------------------------------ | -------------------- |
-| `todo`           | 完了条件を定義して実行する作業項目         | `done`               |
-| `issue`          | 症状・原因・影響を調査して解決する問題     | `done`               |
-| `decision`       | 選択肢を比較し理由を残して下す意思決定     | `decided`            |
-| `question`       | まだ答えの出ていない論点や確認事項         | `decided`            |
-| `change-request` | 合意済みの仕様やスコープを変更する要求     | `done`               |
-| `risk`           | 発生前に備える潜在的な危険・不確実性       | `done`               |
-| `note`           | 後から参照するための観察記録・メモ         | `open`（蓄積）       |
-| `epic`           | 複数の作業を束ねるトラック単位の大括り     | `done`（人が判断）   |
-| `handoff`        | セッション・LLM を切り替えるときの引き継ぎ | `done`（受け取った） |
+| 種別             | 主な用途                                   | 完了時の状態                  |
+| ---------------- | ------------------------------------------ | ----------------------------- |
+| `todo`           | 完了条件を定義して実行する作業項目         | `done`                        |
+| `issue`          | 症状・原因・影響を調査して解決する問題     | `done`                        |
+| `decision`       | 選択肢を比較し理由を残して下す意思決定     | `decided`                     |
+| `question`       | まだ答えの出ていない論点や確認事項         | `decided`                     |
+| `change-request` | 合意済みの仕様やスコープを変更する要求     | `done`                        |
+| `risk`           | 発生前に備える潜在的な危険・不確実性       | `done`                        |
+| `note`           | 後から参照するための観察記録・メモ         | `done`（`conclusion` を残す） |
+| `epic`           | 複数の作業を束ねるトラック単位の大括り     | `done`（人が判断）            |
+| `handoff`        | セッション・LLM を切り替えるときの引き継ぎ | `done`（受け取った）          |
 
 ## 4. 発展: worktreeで1タスクを隔離実行する
 

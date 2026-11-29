@@ -69,7 +69,7 @@ flowchart TD
 
 ### 1.1. 各ケースに共通する準備
 
-共通の導入は [[specdojo:quick-start-guide|Quick Start ガイド]] の「準備」とプロダクト接続の手順を使います。以下は、その準備を終えた後の対話です。
+共通の導入は [[specdojo:quick-start-guide|Quick Start ガイド]] の「導入とオーケストレーターの起動」と「管理対象リポジトリと Git flow の設定」の手順を使います。以下は、その準備を終えた後の対話です。
 
 - プロダクトは既存リポジトリ、または各フレームワークの公式生成ツールや Unity Hub で作ります。生成時のバージョンと追加設定を記録します。
 - 両方のリポジトリに初期 commit があり、SpecDojo 側は作業用の `develop` ブランチ、プロダクト側は合意した統合先ブランチが存在することを確認します。
@@ -108,7 +108,7 @@ flowchart TD
 
 各ケースでは、まず register に相談から生じた判断・調査・文書作成を記録します。継続的に管理する文書が増えたら、成果物カタログ（`dct-*.yaml`）に文書の ID・パス・完了条件を宣言し、strategy から schedule に展開します。仕様書が `ready` になっただけでは、Hero や API の実装タスクは生成されません。
 
-- **文書作成の経路**: カタログと `sch-strategy-<track>.yaml` を準備し、`schedule build` で文書の作成・レビュー・確定を計画します。既に register で作成した文書の todo と同じ作業を重複して実行しないよう、対象と進捗を整理します。
+- **文書作成の経路**: カタログと `sch-strategy-<track>.yaml` を準備し、`build --only schedule --track <track>` で文書の作成・レビュー・確定を計画します。既に register で作成した文書の todo と同じ作業を重複して実行しないよう、対象と進捗を整理します。
 - **実装の経路**: 確定した文書を入力に、宣言済みのプロダクトリポジトリの変更範囲・完了条件・検証方法を持つ todo を register に起票し、その採番結果を指定して実行します。
 
 成果物文書の ID は各文書の frontmatter を正本とします。`dct-*.yaml` はカタログのファイル名であり、UI 仕様書やデータモデル仕様書そのものの ID ではありません。以下に挙げる未作成文書の名前は作成候補です。
@@ -121,9 +121,9 @@ flowchart TD
 `lp` track のカタログ、strategy、担当と依存関係、agent 設定が準備済みの場合の例です。Next.js や Unity では、実際に定義した track を指定します。
 
 ```bash
-npx specdojo schedule build --project prj-0001 --track lp --dry-run
+npx specdojo build --only schedule --project prj-0001 --track lp --dry-run
 # 生成内容を確認してから書き込む
-npx specdojo schedule build --project prj-0001 --track lp
+npx specdojo build --only schedule --project prj-0001 --track lp
 npx specdojo exec refresh --project prj-0001
 npx specdojo exec status --project prj-0001 --state todo
 # refresh の出力と execution/generated/ready.json で Ready を確認した agent タスクを指定
@@ -232,7 +232,7 @@ npx specdojo register add --project prj-0001 --type todo \
   --owner alice --due 2026-12-15 --by specdojo-orchestrator --commit
 ```
 
-decision は起票だけで採択済みになりません。承認者・判断理由を個票に記録して状態を進めます。文書の完成後、2.4 の合意に基づき実装用の別 todo を作ります。入力に書く文書パスは、作成済みの実際のパスに置き換えます。
+decision は起票だけで採択済みになりません。承認者・判断理由を個票に記録し、`register close --status decided --conclusion <結論>` で完了します（手順は [[specdojo:quick-start-guide|Quick Start ガイド]] を参照）。文書の完成後、2.4 の合意に基づき実装用の別 todo を作ります。入力に書く文書パスは、作成済みの実際のパスに置き換えます。
 
 ```bash
 npx specdojo register add --project prj-0001 --type todo \
