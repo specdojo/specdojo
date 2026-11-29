@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-11-29T02:59:41Z"
-  block_reason: "executor validation failed or not run: npm run format:check"
 ---
 
 # PJR-5PM4 specdojo-lp の公開済み変更を CHANGELOG の 2026-11-29 節へ移す
@@ -47,8 +46,8 @@ PR #4 の本番公開を受け、LP の CHANGELOG の Unreleased にある 11 �
 
 - 実施内容: specdojo-lp の `CHANGELOG.md` で、`Unreleased` の「変更」11 件を内容と分類を保ったまま `## 2026-11-29` 節へ移した。節は `## 2026-11-25` の上に置き、その上に空の `## Unreleased` を残した。
 - 公開範囲の根拠: 個票の入力にある PR #4 の取り込み（main と develop の tree が同一）に基づき、11 件すべてを公開済みとした。`git diff` による再照合は実行できなかったため、未公開の項目は見つかっていない。
-- 検証: `npm run lint:md` と `npm run format:check` は、親 runner の検証に任せた。
-- 残課題: `067906c` との照合を人が確認する。
+- 検証: specdojo-orchestrator が 2026-11-29 に sandbox の外でこの worktree の specdojo-lp にて `npm run format:check` と `npm run lint:md` を実行し、どちらも成功した（exit 0）。CHANGELOG の差分は `## Unreleased` の下に `## 2026-11-29` の見出しを足しただけで、11 件はそのまま 2026-11-29 の節に入っている。executor はこの結果を記録しただけで、再実行していない。親 runner の検証は runner が別に実行する。
+- 残課題: `067906c` との `git diff` による照合は executor の sandbox で実行できず、人が確認する。
 
 ## 6. 関連ドキュメント
 

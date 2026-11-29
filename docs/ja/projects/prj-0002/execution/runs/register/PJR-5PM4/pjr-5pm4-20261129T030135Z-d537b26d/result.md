@@ -4,35 +4,49 @@ specdojo:
   type: exec-result
   task_id: PJR-5PM4
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0002
   origin: register
   plan_ref: runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/plan.md
   started_at: "2026-11-29T03:01:36.463Z"
-  completed_at: "2026-11-29T03:06:18.547Z"
+  completed_at: "2026-11-29T03:08:56.628Z"
   agent: sonnet-executor
-  block_reason: "executor validation failed or not run: npm run format:check"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- specdojo-lp の `CHANGELOG.md` で、Unreleased にあった 11 件（PJR-9GB9 の LP のメッセージの書き直し）を `## 2026-11-29` の節へ移し、空の Unreleased を上に残した。executor は直接読んで確認した。
-- specdojo-orchestrator が sandbox の外で specdojo-lp の `npm run format:check` と `npm run lint:md` を実行し、どちらも成功（exit 0）した。executor は再実行せず、その結果を個票の対応結果へ記録した。
-- runner の検証では `lint-md-changed`、`lint-fm-changed`、`lint-mermaid`、`lint-d2`、`validate-schema` が成功した。他の検査は変更の種類に当てはまらず `not_applicable` である。
-- PR #4 の merge commit 067906c との git 照合は sandbox で実行できず、人の確認が残る。
+- specdojo-lp の CHANGELOG.md では、Unreleased にあった 11 件を `## 2026-11-29` の節へ移し済みです。節は `## 2026-11-25` の上にあり、その上に空の `## Unreleased` が残っています。個票の対応結果には、公開範囲の根拠、変更内容、検証結果、残課題を記載済みです。PR #4 の merge commit `067906c` との git の履歴照合は、executor の sandbox では実行できませんでした。作業内容の表の No 2 は、その理由を書いたうえで `open` のままにしています。
 
 ## 2. 変更ファイル
 
-- `specdojo-lp:CHANGELOG.md`: `## Unreleased` の下に `## 2026-11-29` の見出しを足し、Unreleased の「変更」にあった 11 件をそのまま 2026-11-29 の節へ移した。空の Unreleased は上に残した。
+- `specdojo-lp:CHANGELOG.md`: 変更
 
 ## 3. 申し送り
 
-- 作業内容の表の No 2（067906c との git 照合）は `open` のままで、人が確認する。
-- specdojo-orchestrator が sandbox の外で specdojo-lp の npm run format:check と npm run lint:md を実行し、どちらも成功（exit 0）した。executor は再実行せず、結果を個票へ記録しただけである。
-- PR #4 の merge commit 067906c との git diff による照合は executor の sandbox で実行できなかった。作業内容の表の No 2 は open のままで、人が確認する。
+- `067906c` との git diff による照合は executor の sandbox で実行できなかった。個票の作業内容の表 No 2 は `open` のままで、人が確認する。
+- LP の `npm run format:check` と `npm run lint:md` は、specdojo-orchestrator が sandbox の外でこの worktree の specdojo-lp で流して成功した（exit 0）。統合後に orchestrator が再確認する。
+- 人の確認が必要: `npm run format:check`（specdojo-orchestrator が sandbox の外でこの worktree の specdojo-lp で流して成功（exit 0）。統合後に orchestrator が再確認する）
+- 人の確認が必要: `npm run lint:md`（specdojo-orchestrator が sandbox の外でこの worktree の specdojo-lp で流して成功（exit 0）。統合後に orchestrator が再確認する）
 
 ## 4. 進め方
 
-CHANGELOG の差分を直接読み、見出しの追加と 11 件の移動だけであることを確認した。成果物は変えず、orchestrator が実行した `format:check` と `lint:md` の成功結果を個票の対応結果へ記録した。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
+
+## 5. トレーサビリティ
+
+runner がプロダクトリポジトリの処理後に記録した状態と、統合先の commit snapshot です。
+プロジェクトリポジトリの統合は、この result を含む merge commit で確認します。
+その merge commit には `Refs: prj-0002:PJR-5PM4` を付けます。
+`branch-only` の行は未統合です。exec branch を保持し、push と PR 作成はプロダクト側で行います。
+PR が `not applicable` の行では、runner は PR を作成していません。
+
+<!-- markdownlint-disable MD013 -->
+
+| trace key           | repository        | integration branch | exec branch              | state     | PR             | commit snapshot                            | recorded at              |
+| ------------------- | ----------------- | ------------------ | ------------------------ | --------- | -------------- | ------------------------------------------ | ------------------------ |
+| `prj-0002:PJR-5PM4` | `specdojo-lp`     | `develop`          | `exec/prj-0002-PJR-5PM4` | merged    | not applicable | `d0a60d3042953a21e798d6ea9823953620a3dfd9` | 2026-11-29T03:09:15.927Z |
+| `prj-0002:PJR-5PM4` | `specdojo-assets` | `develop`          | `exec/prj-0002-PJR-5PM4` | unchanged | not applicable | not applicable (no changes)                | 2026-11-29T03:09:15.927Z |
+
+<!-- markdownlint-enable MD013 -->
