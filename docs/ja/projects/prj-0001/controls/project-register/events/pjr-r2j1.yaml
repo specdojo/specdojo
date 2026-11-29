@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e58789bbd55f43ab90948ac87678d792
+  ts: "2026-11-29T03:11:51Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: オーケストレーターの本文から skill に切り出す機能を洗い出す
+    - field: description
+      from: ""
+      to: オーケストレーターの本文の肥大化を避けるため、onboarding やリリースの手順など skill に切り出す候補と基準、配り方、実装の todo の分け方をまとめる（調査だけ）
+    - field: input
+      from: ""
+      to: '["indie の提案（2026-11-29）: onboarding のときに、todo の起票の状況などから repos の設定を促し、specdojo.config.json を利用者に色々聞いて整えるようにしたい。agent.md に書くと肥大化するため、skill にしてオーケストレーターから呼び出したい","indie の提案（2026-11-29）: リリースの手順などもオーケストレーターの手順にしたい。skill に切り出したほうがよい機能を洗い出してほしい","2026-11-29 の時点で、オーケストレーターの本文（.agents/specdojo-orchestrator.agent.md）は 266 行。配っている skill は specdojo-exec-in-session の 1 つ","担当・期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_53f2050f11a04731ab4809d3a2ce2251
+  ts: "2026-11-29T03:13:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e58789bbd55f43ab90948ac87678d792
+- v: 1
+  id: reg_3321dcb2670d4975bc1b3e9e0413a15f
+  ts: "2026-11-29T03:14:28Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_53f2050f11a04731ab4809d3a2ce2251
