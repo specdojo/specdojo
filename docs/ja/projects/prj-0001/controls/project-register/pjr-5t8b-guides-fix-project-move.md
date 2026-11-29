@@ -30,8 +30,7 @@ project-move-guide を project move --check と register_sync の運用に合わ
 
 ## 3. 完了条件
 
-- PJR-X250 の対応結果の T2（P1・P3・P4・P5）を、`project-move-guide` �
-- 直す。
+- PJR-X250 の対応結果の T2（P1・P3・P4・P5）を、`project-move-guide` で直す。
 - 直す前に、根拠を今の `--help`・コマンドリファレンス・設定リファレンス・実装で確かめ直す。洗い出しの判定と今の実装が食い違う点は直さず、個票の対応結果に書く。
 - 「実践の型」「遂行の技」「実践の進め方」の言い方は変えない（PJR-SV58 で決める）。
 - 変えた箇所の文書へのリンクは wikilink（`[[id]]` または `[[id|表示名]]`）で書く（indie の決定、2026-11-29）。
