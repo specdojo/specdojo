@@ -83,7 +83,7 @@ Schedule は用途別に4種類のファイルで管理します。
 | `sch-strategy-<track>.yaml` | track schedule の自動生成ルール                  |
 | `sch-track-<track>.yaml`    | 展開済みの Task / Milestone 定義                 |
 
-`sch-strategy-<track>.yaml` は `schedule build` の生成入力であり、DCT・Timeline・`approach_rules`・Kata grade・標準 profile から `schedule strategy generate` で更新できます。`schedule build` 後は `sch-track-<track>.yaml` が実行対象になります。
+`sch-strategy-<track>.yaml` は `schedule build` の生成入力であり、DCT・epic（旧 Timeline）・`approach_rules`・Kata grade・標準 profile から `schedule strategy generate` で更新できます。`schedule build` 後は `sch-track-<track>.yaml` が実行対象になります。
 
 strategy の scope は catalog と成果物の二段階で指定します。`scope.catalogs[].local_ids` を省略すると、従来どおりその catalog で `include_kinds` に一致する全成果物が対象です。指定した場合は一致する成果物との積集合だけが対象となり、`approach_rules` と `owner_rules` はその部分集合を重複なく網羅します。カタログに存在しない `local_id`、選択外の rule、rule の欠落・重複はエラーになります。
 
@@ -96,7 +96,7 @@ scope:
   include_kinds: [work]
 ```
 
-同じ成果物を複数 strategy が選択しても構いません。生成 task ID は `T-<TRACK>-<local_id>-<suffix>` なので、各 track の作成・レビュー・完了状態は `exec refresh` と dashboard で別々に扱われます。成果物カタログを定義する track は Timeline の `catalog_status: primary` で示し、別 track による再修正はその定義責任や所属ドメインを変更しません。`schedule strategy generate` は既存 strategy の catalog ごとの `local_ids` を維持し、選択外の成果物には rule やタスクを生成しません。
+同じ成果物を複数 strategy が選択しても構いません。生成 task ID は `T-<TRACK>-<local_id>-<suffix>` なので、各 track の作成・レビュー・完了状態は `exec refresh` と dashboard で別々に扱われます。成果物カタログを定義する track は `catalog_status: primary` の track です。`catalog_status` は登録簿から導き、track のドメインごとのカタログ計画（`approach: catalog-planning` の todo）がすべて `done` なら `primary` になります。旧 `tml-index.yaml` の値と食い違う場合は登録簿から導いた値を使い、警告を出します。別 track による再修正はその定義責任や所属ドメインを変更しません。`schedule strategy generate` は既存 strategy の catalog ごとの `local_ids` を維持し、選択外の成果物には rule やタスクを生成しません。
 
 計画成果物を Schedule に載せるプロジェクトでは、専用の `planning` ドメインと `planning` トラックを用います。人または agent が更新する計画入力は `kind: work`、track と milestones は `kind: generated` としてカタログへ登録します。ただし `sch-strategy-planning` 自身は `kind: control` とするか planning scope 外へ置き、strategy が自身の作成タスクを生成する循環を避けます。`dct-<domain>.yaml` 自身と `generated/` 配下の表示用生成物は Schedule 対象にしません。
 
@@ -109,7 +109,7 @@ strategy から track への生成フロー、展開する情報、反復、タ�
 `sch-track-<track>.yaml` は原則として手書きせず、次の流れで生成します。
 
 ```text
-成果物カタログ（dct-*.yaml）+ Timeline + strategy の approach_rules + Kata grade
+成果物カタログ（dct-*.yaml）+ epic（旧 Timeline）+ strategy の approach_rules + Kata grade
   -> specdojo schedule strategy generate --track <track>
   -> sch-strategy-<track>.yaml
   -> specdojo schedule build --track <track> --force
@@ -452,11 +452,11 @@ Slack が `0` の Task はクリティカルパスに乗ります。これらの
 
 ### 4.4. Anti-patterns
 
-| Anti-pattern                       | 問題                                                                              |
-| ---------------------------------- | --------------------------------------------------------------------------------- |
-| 巨大 Task（1日以上）               | 一度のエージェント実行で完了しにくい                                              |
-| 過剰依存チェーン                   | Ready タスクが少なくなり並列性が落ちる                                            |
-| `duration_days: 0` の Task         | ゼロ期間は Milestone を使う                                                       |
-| `depends_on` の省略                | 前提なしでも `[]` と明示する                                                      |
-| 成果物パスを Schedule に直接書く   | パスは成果物カタログが管理する                                                    |
-| `sch-strategy` に agent 個体を書く | strategy は作業要件を持ち、agent 個体は `.specdojo/agent-members.yaml` に集約する |
+| Anti-pattern                                                       | 問題                                                                                                                  |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| 巨大 Task（1日以上）                                               | 一度のエージェント実行で完了しにくい                                                                                  |
+| 過剰依存チェーン                                                   | Ready タスクが少なくなり並列性が落ちる                                                                                |
+| `duration_days: 0` の Task                                         | ゼロ期間は Milestone を使う                                                                                           |
+| `depends_on` の省略                                                | 前提なしでも `[]` と明示する                                                                                          |
+| 成果物パスを Schedule に直接書く                                   | パスは成果物カタログが管理する                                                                                        |
+| `sch-strategy` に agent の定義（provider・起動コマンドなど）を書く | strategy は作業要件と phase の `agent` による指名だけを持ち、agent の定義は `.specdojo/agent-members.yaml` に集約する |

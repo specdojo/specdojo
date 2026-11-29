@@ -52,10 +52,11 @@ execution/
     evidence.json
     pipeline-state.json
     executor.log
-    reporter.log
+    reporter-attempt-<n>.stdout.log
+    reporter-attempt-<n>.stderr.log
 ```
 
-ログは実行した段に応じて保存し、親検証・統合のログも同じディレクトリに置きます。human の実行は result のみです。完了しても保存先は変わりません。共通規約の版は `execution/conventions/`、成果物ごとの評価結果は `execution/grade/results/`、job の状態管理 JSON は `execution/jobs/runs/` に残します。
+ログは実行した段に応じて保存し、親検証・統合のログも同じディレクトリに置きます。reporter のログは失敗した形式試行ごとの `reporter-attempt-<n>.stdout.log`・`reporter-attempt-<n>.stderr.log` だけで、成功した reporter のログは残しません。human の実行は result のみです。完了しても保存先は変わりません。共通規約の版は `execution/conventions/`、成果物ごとの評価結果は `execution/grade/results/`、job の状態管理 JSON は `execution/jobs/runs/` に残します。
 
 ### 1.3. 配置の検査
 
@@ -110,8 +111,8 @@ state と evidence は元も残し、ログは退避先へ移します。退避�
 旧配置（`exec/plans/`・`exec/results/`・`exec/evidence/`）の記録は CLI の通常の探索では使いません。移行コマンド `exec migrate-records` は 0.10.0 で削除しました。現在は新形式の実行記録配置（`execution/runs/`）が標準形式であり、通常の運用や検査を通すために旧記録の移行は不要です。旧記録を使う場合は、`git mv` で `runs/` へ手で移してください。移さない場合の制約は次のとおりです。
 
 - `exec run --register ... --resume` と schedule の executor 再開は、`runs/` 内の checkpoint を候補にするため旧 `exec/evidence/` の run を発見しません。schedule の通常実行・統合再開も、plan・result の通常の探索では旧配置を参照しません。保存済みイベントや checkpoint の明示的なパス参照を読む経路はありますが、旧配置を自動探索する互換機能ではありません。
-- `dashboard build` の実行記録一覧と plan・result 件数には、旧配置の記録が含まれません。`exec archive` や task ID からの plan・result の取得も `runs/` のみを探索します。
-- `register build` は個票とイベントから派生ビューを作り、旧記録の探索やリンクの移行はしません。個票にある既存リンクは元ファイルが残れば利用できますが、検査の成功によって補完・更新されることはありません。
+- `specdojo build --only dashboard` の実行記録一覧と plan・result 件数には、旧配置の記録が含まれません。`exec archive` や task ID からの plan・result の取得も `runs/` のみを探索します。
+- `specdojo build --only register` は個票とイベントから派生ビューを作り、旧記録の探索やリンクの移行はしません。個票にある既存リンクは元ファイルが残れば利用できますが、検査の成功によって補完・更新されることはありません。
 
 ### 2.4. deliverable指定の解決
 
@@ -172,7 +173,7 @@ register のカタログなしの成果物 plan は、個票の `target_path`・
 
 実践の型の扱いは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照します。
 
-### condense の記録
+#### 3.2.1. condense の記録
 
 `condense` は既存の 1 文書を対象とする edit で、標準フローでは磨き込みの後・review の前に置きます。plan は `xep-condense-template.md`、result は `xer-condense-template.md` を使います。判定基準は [[specdojo:pm-review-viewpoints]] の `vp-arc-conciseness` とし、判断に要る背景・制約・例外・完了条件と意味を維持します。
 
@@ -195,12 +196,15 @@ Kata の手入れ plan は成果物ごとの最新の完了済み `condense` res
 result は実行記録です。agent では plan と対になり、human では作業指示も兼ねます。`claim` または `exec run` が scaffold 生成します。
 result テンプレートも plan と同じ `docs/ja/specdojo/exec-templates/` 配下に置きます。
 
-| 条件                                          | 代表テンプレート                           |
-| --------------------------------------------- | ------------------------------------------ |
-| `mode: edit`                                  | `xer-template.md`                          |
-| `mode: review`                                | `xrr-template.md`                          |
-| `mode: edit` + `approach: finalize`           | `xer-human-finalize-template.md`           |
-| `mode: edit` + `approach: bootstrap-finalize` | `xer-human-bootstrap-finalize-template.md` |
+| 条件                                                  | 代表テンプレート                           |
+| ----------------------------------------------------- | ------------------------------------------ |
+| `mode: edit`                                          | `xer-template.md`                          |
+| `mode: review`                                        | `xrr-template.md`                          |
+| `mode: edit` + `approach: finalize`                   | `xer-human-finalize-template.md`           |
+| `mode: edit` + `approach: bootstrap-finalize`         | `xer-human-bootstrap-finalize-template.md` |
+| `mode: edit` + `approach: condense`                   | `xer-condense-template.md`                 |
+| `mode: edit` + `approach: cross-deliverable-dedup`    | `xer-cross-deliverable-dedup-template.md`  |
+| `mode: edit` + `execution: human` + `approach: draft` | `xer-human-draft-template.md`              |
 
 result の `status` は、個々の実行試行がどの状態にあるかを表します。
 

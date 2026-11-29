@@ -32,12 +32,12 @@ exec が扱う関心事、タスクの出どころによる実行経路の選び
 
 `exec` は次の関心事を分けて扱います。
 
-| 関心事           | 内容                                                      | 代表コマンド                                   |
-| ---------------- | --------------------------------------------------------- | ---------------------------------------------- |
-| plan生成         | schedule または catalog から作業指示を作る                | `exec plan` / `exec run`                       |
-| 状態追跡         | claim / complete / reopen / block などの event を記録する | `exec claim` / `exec complete` / `exec reopen` |
-| 隔離             | task worktree で成果物変更を隔離する                      | `exec run --worktree` / `exec worktree`        |
-| スケジューリング | Ready と CPM から次タスクを選んで claim する              | `exec scheduler` / `exec run --auto`           |
+| 関心事           | 内容                                                       | 代表コマンド                                   |
+| ---------------- | ---------------------------------------------------------- | ---------------------------------------------- |
+| plan生成         | schedule・catalog・register の個票・Job から作業指示を作る | `exec plan` / `exec run`                       |
+| 状態追跡         | claim / complete / reopen / block などの event を記録する  | `exec claim` / `exec complete` / `exec reopen` |
+| 隔離             | task worktree で成果物変更を隔離する                       | `exec run --worktree` / `exec worktree`        |
+| スケジューリング | Ready と CPM から次タスクを選んで claim する               | `exec scheduler` / `exec run --auto`           |
 
 既定の `exec run --task` はカレントリポジトリで単発実行し、状態イベントや worktree を作りません。
 
@@ -230,7 +230,7 @@ Schedule taskの状態eventは、`execution_path/exec/events/`へ1 event 1 JSON�
 - malformed eventをファイル単位で特定し、履歴全体へ暗黙にfoldすることを防げます。
 - `reopen`や`release`による訂正を過去eventの書換えではなく後続eventとして残せます。
 
-task単位への集約は技術的には可能ですが、現在の形式とは互換でない変更です。読取側の混在形式対応、既存eventの時系列を保つ移行、移行前後のfold結果の一致検証が必要になります。2026-09-01時点の対象projectでは606ファイル、JSON本文の合計は227,784 byteで、JSONはdoc-indexの走査対象外です。ファイル数に起因する検証時間、Git操作、ストレージなどの運用上の問題は確認されていないため、現時点では集約しません。将来、計測可能な問題が生じた場合は、ファイル数ではなく影響指標と移行時のfold結果一致を受入条件として別の変更で判断します。
+task単位への集約は技術的には可能ですが、現在の形式とは互換でない変更です。読取側の混在形式対応、既存eventの時系列を保つ移行、移行前後のfold結果の一致検証が必要になります。この判断をした時点の計測（2026-09-01、対象project）では606ファイル、JSON本文の合計は227,784 byteで、JSONはdoc-indexの走査対象外です。ファイル数に起因する検証時間、Git操作、ストレージなどの運用上の問題は確認されていないため、現時点では集約しません。将来、計測可能な問題が生じた場合は、ファイル数ではなく影響指標と移行時のfold結果一致を受入条件として別の変更で判断します。
 
 ### 1.6. 同一planによるagent比較
 
@@ -951,4 +951,4 @@ specdojo register add \
 3. **人間による確定（finalize）**:
    人が成果物を確認し、`done_criteria` を満たしていること、未反映の `_CONTEXT_:` が残っていないことをチェックします。問題がなければ `status` を `ready` へ昇格し、個票を close します。
 
-夜間や自動でまとめて実行する場合は、本ガイドの「2. 実行の列の組み方」と同様に、これらを 1 本の列に並べて順に流します。先行タスクが成功して統合されることで、後続タスクがその成果物を引き継いで実行されます。
+夜間や自動でまとめて実行する場合は、`exec queue` でこれらを 1 本の列に予約して順に流します（[[specdojo:command-reference|コマンドリファレンス]] の「実行の予約（exec queue）」）。先行タスクが成功して統合されることで、後続タスクがその成果物を引き継いで実行されます。
