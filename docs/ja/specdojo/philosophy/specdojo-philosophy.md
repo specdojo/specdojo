@@ -11,7 +11,7 @@ specdojo:
 
 SpecDojo Philosophy
 
-SpecDojo が解く中心の課題である理解の負債と、その答え、SpecDojo が実践する分野 Continuous Specification Engineering（CSpE）の定義、基本方針（Docs as Code / Kata・Waza・Ryu / Human & AI Readability）、道場のメタファーである Kata・Waza・Ryu の関係、それらを構造化ドキュメントへ適用する設計・運用の原則を示します。理解の負債と CSpE の定義は本書を正本とします。実行・エージェント固有の方針は各 guide を正本とします。
+本書は、SpecDojo が解く中心の課題である理解の負債とその答え、SpecDojo が実践する分野 Continuous Specification Engineering（CSpE）の定義を示します。あわせて、基本方針（Docs as Code / Kata・Waza・Ryu / Human & AI Readability）と、道場のメタファーとしての三者の関係、それらを構造化ドキュメントへ適用する設計・運用の原則を示します。理解の負債と CSpE の定義は本書を正本とします。実行・エージェント固有の方針は各 guide を正本とします。
 本書は規範（must）ではなく、規約の設計理由と判断原則を扱います。判定可能な規約は各 standard を正本とします。
 
 **対象読者**

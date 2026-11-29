@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   owner: BA
@@ -43,14 +43,22 @@ release-v0-3-0-migration-guide を deprecated にし、各版の移行の注意�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                             | 担当 | 状態 | メモ                                         |
+| --- | ---------------------------------------------------------------- | ---- | ---- | -------------------------------------------- |
+| 1   | 移行ガイドを deprecated にし、冒頭に正本の案内を書く             | BA   | done | 本文のほかの記述は未変更                     |
+| 2   | ドキュメント構成ガイドに、版ごとの移行ガイドを作らない方針を書く | BA   | done | 「ディレクトリ・ファイルの命名ルール」の末尾 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- [[specdojo:release-v0-3-0-migration-guide]] の `specdojo.status` を `deprecated` にし、冒頭に正本が `CHANGELOG.md` の「移行の注意」であること、v0.2.1 から v0.3.0 への移行だけを扱い今の版には合わせていないことを書いた。本文のほかは未変更。
+- [[specdojo:docs-structure-guide]] の「ディレクトリ・ファイルの命名ルール」末尾に、版ごとの移行ガイドを作らない方針を 1 文で書いた。
+- 本文の記述は直さないため、`--help` などとの突き合わせで直す箇所はなく、食い違いの記録もない。
+
+### 5.1. CHANGELOG に書く事項
+
+なし（利用者の操作に影響しない文書の状態変更のため）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:release-v0-3-0-migration-guide]]
+- [[specdojo:docs-structure-guide]]

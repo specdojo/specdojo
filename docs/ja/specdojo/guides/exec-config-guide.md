@@ -21,7 +21,7 @@ SpecDojo のエージェント実行は、`sch-strategy-<track>.yaml` の phase 
 
 **次に読む文書**
 
-- 設定を使った実行手順は [exec運用ガイド](exec-operation-guide.md)、Schedule 側の実行要件は [Schedule設計ガイド](schedule-design-guide.md) を参照してください。
+- 設定を使った実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]]、Schedule 側の実行要件は [[specdojo:schedule-design-guide|Schedule設計ガイド]] を参照してください。
 
 初回設定では、すべての章を読む必要はありません。
 
@@ -85,11 +85,11 @@ phase_sets:
 | `agent`          | 任意 | `executor`（必須）と `reporter`（任意）の nickname。CLI の stage override に次いで優先                                                                                                                            |
 | `agent_pipeline` | 任意 | executor、reporter の 2 stage と stage ごとの `capabilities` / `proficiency`。省略時は従来の単一 agent フロー                                                                                                     |
 
-`approach` の値ごとの意味と、rulebook / recipe / sample / template の参照方針は [実践の進め方ガイド](ryu-guide.md) を参照します。
+`approach` の値ごとの意味と、rulebook / recipe / sample / template の参照方針は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照します。
 
 `*-authoring` は register の `--target` 順序で新規 kata ID と手本を表すため、Schedule の phase では使用できません。strategy に指定すると plan 生成時に停止します。
 
-pipeline では `agent_pipeline.stages` を `executor`、`reporter` の順に定義します。各 stage は `stage_role` と任意の `capabilities` / `proficiency` を持ちます。特定 member を使う phase は、これと併せて `agent.executor` / `agent.reporter` を指定します。pipeline の構造例は [Schedule設計ガイド](schedule-design-guide.md) の `executor / reporter pipeline` を参照してください。
+pipeline では `agent_pipeline.stages` を `executor`、`reporter` の順に定義します。各 stage は `stage_role` と任意の `capabilities` / `proficiency` を持ちます。特定 member を使う phase は、これと併せて `agent.executor` / `agent.reporter` を指定します。pipeline の構造例は [[specdojo:schedule-design-guide|Schedule設計ガイド]] の `executor / reporter pipeline` を参照してください。
 
 解決順序は `--executor-by` / `--reporter-by`、phase の `agent`、`capabilities` / `proficiency` / `priority` による自動選択です。CLI は緊急の差し替えに使います。指定した member は対応する `stage_role` を持つ必要があり、`schedule build` が phase の nickname と role を検証します。従来の単一 agent タスクでは stage override を使用できません。
 
@@ -163,7 +163,7 @@ phase の by-name agent や `--executor-by` / `--reporter-by` で指名した ag
 
 ## 4. 実行フロー
 
-`providers.<provider>.max_concurrency` は1つの `exec run` プロセス内の provider 枠を制御します。project ごとの `exec-run.lock` が手動実行・routine・CI の run 全体を排他し、同一 run 内の `--parallel` はこのロックの内側で動作します。例外は register の worktree 実行へ `exec run --register ... --worktree --join` で合流する run です。この場合は、register pipeline の executor と reporter が `exec/.locks/provider-<provider>/` の枠を取得するため、`max_concurrency` は合流した run を跨いで効きます（[exec運用ガイド](exec-operation-guide.md) の「実行中の register worktree 実行へ後から合流する」を参照）。
+`providers.<provider>.max_concurrency` は1つの `exec run` プロセス内の provider 枠を制御します。project ごとの `exec-run.lock` が手動実行・routine・CI の run 全体を排他し、同一 run 内の `--parallel` はこのロックの内側で動作します。例外は register の worktree 実行へ `exec run --register ... --worktree --join` で合流する run です。この場合は、register pipeline の executor と reporter が `exec/.locks/provider-<provider>/` の枠を取得するため、`max_concurrency` は合流した run を跨いで効きます（[[specdojo:exec-operation-guide|exec運用ガイド]] の「実行中の register worktree 実行へ後から合流する」を参照）。
 
 手動 CLI の busy 時既定は `--if-busy fail` です。必要に応じて `wait` または `skip` を明示します。routine は待機で cron worker を占有しないよう常に `--if-busy skip` を渡し、再試行は次回の cron tick に委ねます。
 
@@ -417,10 +417,7 @@ pipeline:
       }
 ```
 
-`related: true` は統合の前の確認を速くするためのもので、全件の代わりにはなりません。全件は次の時機に流します。
-
-- 夜間: 統合先の checkout で `npm run test:integration`（単体テストも含めるなら `npm test`）を流します。routine や cron など、run の外の定期の実行に載せます。
-- リリースの前: `npm run check:release` で全件を流します。手順は [exec運用ガイド](exec-operation-guide.md) を参照してください。
+`related: true` は統合の前の確認を速くするためのもので、全件の代わりにはなりません。全件を流す時機（夜間・リリースの前）と失敗したときの直し方は、[[specdojo:exec-operation-guide|exec運用ガイド]] の「executor / reporter pipelineの実行と復旧」を正本とします。
 
 `pipeline.commit_hook_skips` は、runner の統合の commit で流し直さない Git hook（lefthook のコマンド名）を宣言します。`covered_by` に並べた親の検証がその run ですべて `passed` のときだけ、commit を `LEFTHOOK_EXCLUDE` 付きで実行します。`not_applicable` や失敗した検証は代わりにならないため、その場合は hook を流します。人が手で commit するときの hook は変わりません。
 
@@ -435,7 +432,7 @@ pipeline:
 
 `run.register_execution` は、`exec run --register` の既定の実行場所です。`worktree` または `in-place` を指定します。省略時は既存リポジトリとの互換性のため `in-place` です。CLI の `--worktree` / `--in-place` は設定を上書きし、同時指定はエラーになります。
 
-`run.register_post_review` は、register の worktree 統合後に読み取り専用 review pipeline を実行し、todo / issue を verdict に応じて自動 close または `waiting` へ遷移するかを指定する boolean です。既定は `false` です。CLI の `--post-review` でもその run だけ有効にできます。review executor の既定は `claude-expert-review-executor` で、`--review-by` が優先されます。詳しい判定と、runner 自身を変更した項目を自動 close しない規則は [exec運用ガイド](exec-operation-guide.md) を参照してください。
+`run.register_post_review` は、register の worktree 統合後に読み取り専用 review pipeline を実行し、todo / issue を verdict に応じて自動 close または `waiting` へ遷移するかを指定する boolean です。既定は `false` です。CLI の `--post-review` でもその run だけ有効にできます。review executor の既定は `claude-expert-review-executor` で、`--review-by` が優先されます。詳しい判定と、runner 自身を変更した項目を自動 close しない規則は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照してください。
 
 `run.max_concurrent_runs` は、同じ project で同時に動かせる `exec run` プロセスの数の上限です。最初の run と、register の worktree 実行へ `--join` で合流する run の合計で数えます。正の整数だけを指定でき、省略時や不正な値の場合は `4` です。`1` を指定すると `--join` は無効になります。現在の使用数は `exec slots --project <project-id>` で確認できます。
 
@@ -459,7 +456,7 @@ provider ごとに挙動が異なる設定は `providers.<provider>` に置き�
 - `max_concurrency`: その provider の agent を 1 ラウンドで同時に走らせる上限（正の整数）。未指定・0 以下・非整数は「上限なし」として扱います。register の worktree 実行では、`--join` で合流した run を跨いで数えます。
 - `agent_timeout_seconds`: その provider の agent の CLI を 1 回起動してから終わるまでの時間の上限（秒、1〜2147483 の整数）。未指定なら上限はなく、CLI が終わるまで待ちます。範囲外や整数でない値は起動前にエラーで止めます。
 
-`{nickname}` のような `{lower_snake}` は実行のたびに展開される実行時変数であり、ファイルに記法のまま残った状態が完成形です。テンプレート成果物の記入プレースホルダ `_UPPER_SNAKE_`（一度埋めたら消える）とは別の記法で、使い分けは [Template 記述標準](../standards/template-authoring-standard.md) の `他のプレースホルダ記法との使い分け` を正本とします。
+`{nickname}` のような `{lower_snake}` は実行のたびに展開される実行時変数であり、ファイルに記法のまま残った状態が完成形です。テンプレート成果物の記入プレースホルダ `_UPPER_SNAKE_`（一度埋めたら消える）とは別の記法で、使い分けは [[specdojo:template-authoring-standard|Template 記述標準]] の `他のプレースホルダ記法との使い分け` を正本とします。
 
 ```yaml
 providers:
@@ -682,7 +679,7 @@ executor の出力は、そのまま reporter へ渡さずに run 単位の evid
 
 引き渡しの方針は次のとおりです。
 
-- reporter へ渡すのは、plan と `evidence.json` の内容と出力 JSON Schema だけです。ログ本文・生 diff は渡しません。
+- reporter へ渡すのは、plan と `evidence.json` の内容と出力 JSON Schema だけです。ログ本文・生 diff は渡しません。runner の判定は reporter 専用の `runner_context` で渡します。`runner_managed_attempt_changes` は executor の試行中に実際に変わった runner 管理記録のパスと状態で、reporter は executor の最終メッセージがその変更に触れたのに `changed_files` にないという理由だけで確認を求めません。`mechanically_not_applicable` は runner が適用外と確定した検証で、reporter は同じ検証の実行を申し送りで求めません。
 - ログは `evidence.json` の `log_refs` に参照（パス・バイト数・切り詰めの有無）としてだけ現れます。ログ本文を読むのは人です。
 - 保存前に上限を適用します。`executor.log` は全体で 64KiB、失敗した reporter のログは stdout / stderr の各ファイルを 64KiB とします。失敗した親検証は stdout / stderr をそれぞれ 1MiB まで取得し、両方を 1 つのログへ保存します。1MiB を超えたストリームは先頭と末尾を残して中間を省略します。最終メッセージと diff サマリは各 4,000 文字、検証結果は 50 件、変更ファイルは 1,000 件までです。超過分を切り詰めた事実は `log_refs.truncated` に残します。
 - 保存前に秘匿値を伏せ字化します。対象は `Bearer`、OpenAI・Anthropic・GitHub（fine-grained を含む）・AWS・Google・Slack のキーやトークン、JWT、秘密鍵の PEM ブロック全体、URL の認証情報、`api_key` / `access_token` / `password` などの名前付きの値です。evidence と executor / reporter のログに適用します。
@@ -851,14 +848,14 @@ exec の plan は done_criteria と成果物本文から生成され、agent は
 
 provider によらず、exec の実行構造そのものが次の境界を提供します。
 
-| 対策                       | 内容                                                                                                                                     |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| worktree 隔離              | agent はタスク専用 worktree 内で作業し、root の作業ツリーへ直接書き込まない                                                              |
-| git 操作の分離             | `git add` / `commit` / `merge` は specdojo CLI が親プロセスで行い、agent には git 権限を与えない                                         |
-| Git 環境・状態ガード       | repository 固有環境を除去し、agent 前後の HEAD・local config 変更を検知して block する                                                   |
-| ready 昇格の human-only 化 | `docs/` 配下の成果物や型の `status` の `ready` への昇格を commit 時に検出し、agent 実行では block する。`tests/` などの fixture は対象外 |
-| commit 対象の除外          | `plan.md`、対象 run 以外の `execution/runs/`、`exec/events/`、`generated/` は commit しない                                              |
-| merge の重複ガード         | root 側の未 commit 変更と merge 対象パスが重複する場合は merge しない                                                                    |
+| 対策                       | 内容                                                                                                                                          |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| worktree 隔離              | agent はタスク専用 worktree 内で作業し、root の作業ツリーへ直接書き込まない                                                                   |
+| git 操作の分離             | `git add` / `commit` / `merge` は specdojo CLI が親プロセスで行い、agent には git 権限を与えない                                              |
+| Git 環境・状態ガード       | repository 固有環境を除去し、agent 前後の HEAD・local config 変更を検知して block する                                                        |
+| ready 昇格の human-only 化 | `docs/` 配下の成果物や型の `status` の `ready` への昇格を commit 時に検出し、agent 実行では block する。`tests/` などの fixture は対象外      |
+| commit 対象の除外          | plan や対象 run 以外の実行記録などを commit しない。一覧は [[specdojo:exec-worktree-guide\|exec worktree運用ガイド]] の「commit」を正本とする |
+| merge の重複ガード         | root 側の未 commit 変更と merge 対象パスが重複する場合は merge しない                                                                         |
 
 ### 8.2. provider 別の権限設定
 

@@ -30,14 +30,9 @@ register の記帳の --commit で、作業ツリーの全体の走査（status�
 
 ## 3. 完了条件
 
-- PJR-4EFH の案 3 として、`register ... --commit` の 1 件の記帳�
-- 行う作業ツリーの全体の走査（status にあたる処理、約 7 回）を、結果の使い回しか範囲の絞り込み�
-- 減らす。
--
+- PJR-4EFH の案 3 として、`register ... --commit` の 1 件の記帳で行う作業ツリーの全体の走査（status にあたる処理、約 7 回）を、結果の使い回しか範囲の絞り込みで減らす。
 - 直す前と後の回数を、個票の対応結果に書く。
--
-- 走査を減らしても、専用ブランチの未 commit の変更を見落とさないことを、単体テストまたは統合テスト�
-- 確かめる。
+- 走査を減らしても、専用ブランチの未 commit の変更を見落とさないことを、単体テストまたは統合テストで確かめる。
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。

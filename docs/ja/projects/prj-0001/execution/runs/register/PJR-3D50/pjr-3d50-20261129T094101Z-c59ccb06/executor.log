@@ -1,0 +1,17 @@
+`README.md` を英語だけにし、日本語の本文を `README.ja.md` に移しました。ただし `README.ja.md` は npm のパッケージに同梱されません。
+
+`npm pack --dry-run` で確認したところ、`package.json` の `files` に `README.md` しかないためです。npmjs.com が表示するのは `README.md` だけなので、日本語版を同梱する必要がなければ変更は不要です。`package.json` は保護された設定なので変えていません。同梱するなら、indie の承認のもとでオーケストレーターが `files` に `"README.ja.md"` を足してください。
+
+- **言語リンク:** 両ファイルの頭に「English | 日本語」の行を置きました。リンクは `https://github.com/specdojo/specdojo/blob/main/` から始まる絶対 URL です。
+- **英語版:** 今の日本語本文と同じ範囲を訳しました。「English overview」の節は独立した節にせず、冒頭の説明に取り込んでいます。英語版がない文書サイトのページは日本語ページを指し、リンクの後ろに `(Japanese)` と付けました。
+- **日本語版:** 英語の概要の節を除いて、ほかは変えていません。
+- **参照箇所:** README の節や文言を参照する文書・テスト・スクリプトは見つからず、直したものはありません。`tests/` 配下の `README.md` やテンプレートの README は別物なので触っていません。
+- **個票:** 作業内容の表と対応結果を更新しました。行 5（`package.json` の反映）は、人の承認が必要なので `open` のままです。
+- **`description` の案:** PJR-3FPD の案をそのまま使うのが妥当と判断しました。反映は indie の承認のもとで行います。
+- **CHANGELOG に書く事項:** 区分は Changed。文案は「README を英語の `README.md` と日本語の `README.ja.md` に分け、頭に言語を切り替えるリンクを置いた」です。`CHANGELOG.md` は変えていません。
+
+`prettier --check` は 3 ファイルとも通りました。`markdownlint` も `README.md` と `README.ja.md` でエラーは出ていません。個票には `markdownlint` を実行していません。`npm run lint:md` は親の runner が実行します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"README.md を英語化し、日本語本文を README.ja.md へ移して、両方の頭に絶対 URL の言語リンクを置いた。個票の作業内容と対応結果を更新した。README.ja.md は npm パッケージに同梱されない。package.json は保護された設定のため変更せず、案を handoff に書いた。","handoff":["npm pack --dry-run の結果、README.ja.md は同梱されない。package.json の files は README.md のみのため。同梱する場合は indie の承認のもとオーケストレーターが files に \"README.ja.md\" を足す。不要なら変更なし。","package.json の description の案（PJR-3FPD の案と同じ）: A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI. 反映は indie の承認のもとオーケストレーターが行う。","CHANGELOG に書く事項: 区分は Changed。文案は「README を英語の README.md と日本語の README.ja.md に分け、頭に言語を切り替えるリンクを置いた」。CHANGELOG.md は変えていない。","判断: 英語の概要の節は独立した節にせず冒頭の説明へ取り込んだ。英語版のない文書サイトのページは日本語ページへリンクし (Japanese) と付けた。README.md の相対リンクは元のまま残した。","README の節や文言を参照する文書・テスト・スクリプトは見つからず、直したものはない。"],"validations":[{"command":"npx prettier --check README.md README.ja.md docs/ja/projects/prj-0001/controls/project-register/pjr-3d50-readme-english-japanese-split.md","status":"passed","summary":"3 ファイルとも Prettier の整形に準拠している"},{"command":"npx markdownlint README.md README.ja.md","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"not_run","summary":"変更した個票はリンクを書いていないが、このコマンドは実行していない"}]}
+</specdojo_executor_evidence>

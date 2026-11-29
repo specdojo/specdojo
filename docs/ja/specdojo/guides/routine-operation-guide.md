@@ -9,11 +9,11 @@ specdojo:
 
 Routine Operation Guide
 
-`routine` は `rtn-*.yaml` の定義に基づき、Schedule の依存グラフとは独立にタスクを定期実行する、時刻条件のトリガー層です。routine 自体は実行機構を持たず、何を実行するかは Job Definition に委ねます。Job が schedule 実行または register 実行を呼び出します。実行経路の比較は [exec運用ガイド](exec-operation-guide.md) を参照します。
+`routine` は `rtn-*.yaml` の定義に基づき、Schedule の依存グラフとは独立にタスクを定期実行する、時刻条件のトリガー層です。routine 自体は実行機構を持たず、何を実行するかは Job Definition に委ねます。Job が schedule 実行または register 実行を呼び出します。実行経路の比較は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照します。
 
-routineは、既存の未完了Schedule/Register項目を探索するほか、再利用可能なJob Definitionから期間・revisionごとのjob runを生成できます。週報や変更文書の翻訳は[Job実行設計](../../product/040-system-design/sysd-job-execution.md)を参照してください。
+routineは、既存の未完了Schedule/Register項目を探索するほか、再利用可能なJob Definitionから期間・revisionごとのjob runを生成できます。週報や変更文書の翻訳は[[sysd-job-execution|Job実行設計]]を参照してください。
 
-継続品質評価は `job-grade-kata` や `job-grade-deliverable` の Job Definition から `action.kind: job` の routine で定期起動します。Job の `task.command` は選択条件ごとの `grade list` の和集合を Run ごとに固定し、各文書の executor 実行と marker の機械変換・反映を `grade run` に任せます（PJR-R7BQ）。`grade run` は単段で評価します。Job runnerは`task.command`からその入口を直接起動してevidenceを記録し、成功後の結果判断だけを`task.analysis`のreporter agentへ委譲します。責務の切り分け基準は [Job定義標準](../standards/job-definition-standard.md) を参照します。
+継続品質評価は `job-grade-kata` や `job-grade-deliverable` の Job Definition から `action.kind: job` の routine で定期起動します。Job の `task.command` は選択条件ごとの `grade list` の和集合を Run ごとに固定し、各文書の executor 実行と marker の機械変換・反映を `grade run` に任せます（PJR-R7BQ）。`grade run` は単段で評価します。Job runnerは`task.command`からその入口を直接起動してevidenceを記録し、成功後の結果判断だけを`task.analysis`のreporter agentへ委譲します。責務の切り分け基準は [[specdojo:job-definition-standard|Job定義標準]] を参照します。
 
 `grade run` は選んだ文書を単段の pipeline で通しで評価し、定期実行は `job-grade-kata` / `job-grade-deliverable` を routine から起動して行います。`grade list` / `plan` / `apply` / `validate` / `result` などの部品も個別に使えます。成果物の grade には project の `catalog_path` が必要です。1 文書の最小手順は [CLI コマンドリファレンス](../references/command-reference.md#81-npm-package-で-1-文書を評価する)を参照してください。
 
@@ -27,8 +27,8 @@ routineは、既存の未完了Schedule/Register項目を探索するほか、�
 
 **次に読む文書**
 
-- schedule 実行の詳細は [Schedule実行運用ガイド](schedule-operation-guide.md)、register 実行の詳細は [登録簿運用ガイド](register-operation-guide.md) を参照してください。
-- レートリミット再開のための routine 例は [exec運用ガイド](exec-operation-guide.md) の `中断・訂正・再実行` を参照してください。
+- schedule 実行の詳細は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、register 実行の詳細は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
+- レートリミット再開のための routine 例は [[specdojo:exec-operation-guide|exec運用ガイド]] の `中断・訂正・再実行` を参照してください。
 
 ## 1. routineの定義
 

@@ -9,7 +9,7 @@ specdojo:
 
 Plan and Result Lifecycle Guide
 
-`exec plan` / `exec run` / `exec claim` が扱う plan と result の生成、命名、再実行、アーカイブを説明します。exec の実行手順は [exec運用ガイド](exec-operation-guide.md) を参照します。
+`exec plan` / `exec run` / `exec claim` が扱う plan と result の生成、命名、再実行、アーカイブを説明します。exec の実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照します。
 
 **対象読者**
 
@@ -21,7 +21,7 @@ Plan and Result Lifecycle Guide
 
 **次に読む文書**
 
-- 実行手順は [exec運用ガイド](exec-operation-guide.md)、plan が参照する資料の使い分けは [実践の進め方ガイド](ryu-guide.md) を参照してください。
+- 実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]]、plan が参照する資料の使い分けは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 ## 1. planとresultの基本
 
@@ -160,7 +160,7 @@ plan の構造と生成規則は schema・本ガイド・各テンプレート�
 
 保存する plan では、末尾に展開済みの共通規約を `` `共通規約 sha256:<内容のハッシュ>` `<リポジトリルートからのパス>` `` の形で記録します。パスは `docs/ja/projects/<project-id>/execution/conventions/<SHA-256>.txt` などで、Markdown リンクにはしません。規約本体は `<execution_path>/conventions/<SHA-256>.txt` に版ごとに一度だけ保存し、整形で内容が変わらないようプレーンテキストで保持します。版は mode・schema の解決後の本文（末尾の改行を含む）から計算します。規約本文の資源への参照はリポジトリ相対とし、別 checkout の同梱資源は package 内の相対パスにするため、端末の絶対パスで版が変わりません。agent と reporter へ渡す前に保存した版を復元するため、テンプレートの更新後や再開時も当時の規約が届きます。`exec run --plan` と `agent run --plan` も同じ読み取りを使います。参照先が欠けている場合やハッシュが一致しない場合は、版とパスを示すエラーで停止します。規約を埋め込んだ既存 plan と、末尾に `[共通規約 sha256:<内容のハッシュ>](<plan からの相対パス>)` を持つ旧形式もそのまま読めます。復元するのは末尾の独立した段落の参照だけで、個票から転記した本文やコードブロックの例は読み取りません。plan に指示を追記するときは、この参照より前に置いてください。別 checkout で使うときは規約ファイルも同じルート相対パスに引き継ぎます。旧形式の plan を移す場合は、plan からの相対参照を維持してください。
 
-`execution: human` のタスクに `exec plan` を実行するとエラーになります。human の確定手順は [Human Finalize 実行レシピ](../recipes/exec-human-finalize-recipe.md)、共通規約は [Human Finalize 実行標準](../standards/exec-human-finalize-standard.md)を正本とし、human result から参照します。
+`execution: human` のタスクに `exec plan` を実行するとエラーになります。human の確定手順は [[specdojo:exec-human-finalize-recipe|Human Finalize 実行レシピ]]、共通規約は [[specdojo:exec-human-finalize-standard|Human Finalize 実行標準]]を正本とし、human result から参照します。
 
 `approach` が指定されていれば `xep-fully-guided-template.md`、`xep-condense-template.md`、`xep-recipe-guided-template.md`、`xep-freeform-template.md`、`xep-retrofit-template.md`、`xep-rulebook-maintenance-template.md` のような approach 別テンプレートを優先します。該当テンプレートが存在しない場合は標準テンプレートにフォールバックします。
 
@@ -170,7 +170,7 @@ register のカタログなしの成果物 plan は、個票の `target_path`・
 
 `draft`・`fully-guided`・`recipe-guided` の edit plan にも `evidence_refs` を読み取り専用で展開します。未指定・カタログなしでは「なし」と示し、生成を拒否しません。これらの plan の `depends_on` は、既存文書を wikilink、未作成文書をインラインコードと「未作成」で表示します。未作成の依存の内容は推測せず _TODO_ / _ASSUMPTION_ として残し、存在しないことだけを理由に実行を止めません。`condense` など他 approach と review の plan は従来のままです。
 
-実践の型の扱いは [実践の進め方ガイド](ryu-guide.md) を参照します。
+実践の型の扱いは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照します。
 
 ### condense の記録
 
@@ -225,7 +225,7 @@ worktree を再利用する `exec resume` では、再開直前の worktree resu
 
 ## 4. アーカイブと再実行
 
-完了済み plan の扱いと、完了済み task をやり直すときの手順を示します。
+完了済み plan の扱いと、完了済み task をやり直したときの記録を示します。
 
 ### 4.1. アーカイブ
 
@@ -239,20 +239,6 @@ specdojo exec archive --project <project-id> --task <task-id>
 
 ### 4.2. 再実行
 
-完了済み task をやり直す場合は、新しい run の plan / result を生成してカレントリポジトリで実行します。
+完了済み task をやり直すと、次の `exec plan` / `exec run` は新しい run の plan / result を作ります。`reopen` は過去 run の plan / result を変更せず、過去の完了状態は保存した記録と `complete` / `reopen` event で追跡します。同じ run の続きは `exec resume` で再開します。
 
-```bash
-specdojo exec run --project <project-id> --task <task-id>
-```
-
-状態イベントは追加されません。完了判定を取り消して Schedule の進捗へ再度反映したい場合は、`reopen`、`claim`、`run`、`complete` を明示的に実行します。
-
-```bash
-specdojo exec reopen --project <project-id> --task <task-id> --by <human-actor> --msg "completion criteria unmet"
-specdojo exec refresh --project <project-id>
-specdojo exec claim --project <project-id> --task <task-id> --by <actor> --msg "rerun"
-specdojo exec run --project <project-id> --task <task-id>
-specdojo exec complete --project <project-id> --task <task-id> --by <actor> --msg "rerun done"
-```
-
-`reopen` は過去 run の plan / result を変更しません。次の `exec plan` / `exec run` は新しい run を作り、過去の完了状態は保存した記録と `complete` / `reopen` event で追跡します。同じ run の続きは `exec resume` で再開します。
+軽量の再実行と、`reopen` で完了判定を取り消してから `claim`・`run`・`complete` をやり直す手順、`reopen` の条件は [[specdojo:exec-operation-guide|exec運用ガイド]] の「完了済みタスクをtodoに戻す」「完了済みタスクの再実行」を正本とします。

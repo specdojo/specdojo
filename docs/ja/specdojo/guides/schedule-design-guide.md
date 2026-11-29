@@ -11,7 +11,7 @@ specdojo:
 
 Schedule Design Guide
 
-Schedule の役割、`sch-strategy` から `sch-track` への展開、タスク粒度、依存関係、CPM の考え方を説明します。コマンドの短い使い方は [CLIコマンドリファレンス](../references/command-reference.md) を参照します。
+Schedule の役割、`sch-strategy` から `sch-track` への展開、タスク粒度、依存関係、CPM の考え方を説明します。コマンドの短い使い方は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照します。
 
 **対象読者**
 
@@ -23,7 +23,7 @@ Schedule の役割、`sch-strategy` から `sch-track` への展開、タスク�
 
 **次に読む文書**
 
-- 実行手順は [Schedule実行運用ガイド](schedule-operation-guide.md)、exec 設定は [exec設定ガイド](exec-config-guide.md)、`approach` による実践の型の参照方針は [実践の進め方ガイド](ryu-guide.md) を参照してください。
+- 実行手順は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、exec 設定は [[specdojo:exec-config-guide|exec設定ガイド]]、`approach` による実践の型の参照方針は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 ## 1. Scheduleの基本
 
@@ -69,8 +69,8 @@ flowchart LR
 
 各層の詳細なルールは、それぞれの rulebook を正本とします。
 
-- 成果物カタログ: [成果物カタログ（ドメイン別）作成ルール](../rulebooks/dct-rulebook.md)
-- Schedule: [スケジュール作成ルール](../rulebooks/sch-rulebook.md)
+- 成果物カタログ: [[specdojo:dct-rulebook|成果物カタログ（ドメイン別）作成ルール]]
+- Schedule: [[specdojo:sch-rulebook|スケジュール作成ルール]]
 
 ### 1.2. Scheduleファイル
 
@@ -288,7 +288,7 @@ phase_sets:
 | `proficiency`  | 必要な習熟度を示す。`frontier` は明示要求時だけ自動選択の候補になる |
 | `agent`        | executor / reporter を nickname で指名する                          |
 
-`approach` の値ごとの意味と、rulebook / recipe / sample / template の参照方針は [実践の進め方ガイド](ryu-guide.md) を参照します。エージェント選択の詳細は [exec設定ガイド](exec-config-guide.md) を参照します。
+`approach` の値ごとの意味と、rulebook / recipe / sample / template の参照方針は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照します。エージェント選択の詳細は [[specdojo:exec-config-guide|exec設定ガイド]] を参照します。
 
 ### 3.2. executor / reporter pipeline
 
@@ -325,7 +325,7 @@ phase_sets:
 - 通常は `stage_role` と実行要件に一致する member を実行時に自動選択します。provider の利用枠を phase ごとに計画する場合は、phase の `agent.executor` / `agent.reporter` に `.specdojo/agent-members.yaml` の nickname を指定します。
 - `agent` と `agent_pipeline` は併用できます。`--executor-by` / `--reporter-by`、成果物単位に指名を上書きする `owner_rules[].phase_overrides[].agent`、phase の `agent`、stage の `capabilities` / `proficiency` による自動選択の順で解決します。ready の作り直し・タスクの表示・実行のどれでも同じ順で、strategy を持つトラックでは、トラックへ展開した `agent` を使いません（トラックへ展開する情報を参照）。
 - by-name の agent が rate limit になった場合は別 agent へ自動フォールバックせず、タスクを待機状態にします。再開時も同じ agent を使い、緊急の差し替えだけを CLI の stage override で行います。
-- 登録簿の項目（`exec run --register`）は per-item のパイプライン宣言を持たないため、`agent_pipeline` の YAML 定義は使いません。代わりに `--executor-by <nickname>` と `--reporter-by <nickname>` を両方指定すると、同じ executor/reporter 2段階（evidence の受け渡し・result 描画を含む）で実行します。詳細は [CLIコマンドリファレンス](../references/command-reference.md) の `exec run` を参照します。
+- 登録簿の項目（`exec run --register`）は per-item のパイプライン宣言を持たないため、`agent_pipeline` の YAML 定義は使いません。代わりに `--executor-by <nickname>` と `--reporter-by <nickname>` を両方指定すると、同じ executor/reporter 2段階（evidence の受け渡し・result 描画を含む）で実行します。詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] の `exec run` を参照します。
 
 ### 3.3. `bootstrap` と `retrofit` のフェーズ順序
 

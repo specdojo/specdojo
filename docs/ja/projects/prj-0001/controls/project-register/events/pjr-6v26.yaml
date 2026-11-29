@@ -239,3 +239,42 @@
       from: in-progress
       to: review
   previous_event_id: reg_ebab2bb1dc4b4b61acdc1ba20a96bf90
+- v: 1
+  id: reg_a62400de20814678bf4647573d5bc1ee
+  ts: "2026-11-29T09:33:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_7592c430d5ac44ab9b5d290b3f79be79
+- v: 1
+  id: reg_f4dfc0e2346b4041a93fb162d995440d
+  ts: "2026-11-29T09:41:18Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_a62400de20814678bf4647573d5bc1ee
+- v: 1
+  id: reg_18b9e91c7c0243dc9ca8c317d154f4d1
+  ts: "2026-11-29T09:47:21Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_f4dfc0e2346b4041a93fb162d995440d
