@@ -30,11 +30,8 @@ branch-workflow-guide に register_sync の専用ブランチと guarded-push �
 
 ## 3. 完了条件
 
-- PJR-X250 の対応結果の T3（B1・B2・B3・B5）を、`branch-workflow-guide` �
-- 直す。
--
-- 配布するガイドが SpecDojo 本体の script や prj-0001 の id を指す箇所は、利用者の環境�
-- 読める書き方に直す。
+- PJR-X250 の対応結果の T3（B1・B2・B3・B5）を、`branch-workflow-guide` で直す。
+- 配布するガイドが SpecDojo 本体の script や prj-0001 の id を指す箇所は、利用者の環境で読める書き方に直す。
 - 直す前に、根拠を今の `--help`・コマンドリファレンス・設定リファレンス・実装で確かめ直す。洗い出しの判定と今の実装が食い違う点は直さず、個票の対応結果に書く。
 - 「実践の型」「遂行の技」「実践の進め方」の言い方は変えない（PJR-SV58 で決める）。
 - 変えた箇所の文書へのリンクは wikilink（`[[id]]` または `[[id|表示名]]`）で書く（indie の決定、2026-11-29）。

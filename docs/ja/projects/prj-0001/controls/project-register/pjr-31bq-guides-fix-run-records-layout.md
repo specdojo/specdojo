@@ -30,11 +30,8 @@ waza-guide・docs-structure-guide・ディレクトリレイアウトリファ�
 
 ## 3. 完了条件
 
-- PJR-ECY2 の対応結果の WG-1・WG-2（X-2）と、PJR-X250 の対応結果の S1〜S5 を、`waza-guide`・`docs-structure-guide`・`directory-layout-reference` �
-- 直す。
--
-- ガイドとリファレンスのどちらが正しいかは、今の実装�
-- 確かめて決め、理由を個票の対応結果に書く。
+- PJR-ECY2 の対応結果の WG-1・WG-2（X-2）と、PJR-X250 の対応結果の S1〜S5 を、`waza-guide`・`docs-structure-guide`・`directory-layout-reference` で直す。
+- ガイドとリファレンスのどちらが正しいかは、今の実装で確かめて決め、理由を個票の対応結果に書く。
 - 直す前に、根拠を今の `--help`・コマンドリファレンス・設定リファレンス・実装で確かめ直す。洗い出しの判定と今の実装が食い違う点は直さず、個票の対応結果に書く。
 - 「実践の型」「遂行の技」「実践の進め方」の言い方は変えない（PJR-SV58 で決める）。
 - 変えた箇所の文書へのリンクは wikilink（`[[id]]` または `[[id|表示名]]`）で書く（indie の決定、2026-11-29）。

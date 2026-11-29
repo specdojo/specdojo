@@ -13,7 +13,7 @@ specdojo:
   owner: BA
   registered_at: "2026-11-29T05:15:55Z"
   due_on: "2026-12-31"
-  block_reason: "parent validation failed: lint-fm-changed"
+  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/plan.md"
   derived_from:
     - PJR-XE6W
 ---
@@ -31,11 +31,8 @@ exec-config・plan-result-lifecycle・schedule・timeline・track・review・exe
 
 ## 3. 完了条件
 
-- PJR-XE6W の対応結果の「修正の todo に分ける案」の No 1・No 2・No 3 に挙げた点を、`exec-config-guide`・`plan-result-lifecycle-guide`・`schedule-operation-guide`・`schedule-design-guide`・`track-design-guide`・`timeline-design-guide`・`review-guide`・`exec-operation-guide` �
-- 直す。
--
-- 重複した説明の整理（同じ案の No 5）はこの項目�
-- は行わない。
+- PJR-XE6W の対応結果の「修正の todo に分ける案」の No 1・No 2・No 3 に挙げた点を、`exec-config-guide`・`plan-result-lifecycle-guide`・`schedule-operation-guide`・`schedule-design-guide`・`track-design-guide`・`timeline-design-guide`・`review-guide`・`exec-operation-guide` で直す。
+- 重複した説明の整理（同じ案の No 5）はこの項目では行わない。
 - 直す前に、根拠を今の `--help`・コマンドリファレンス・設定リファレンス・実装で確かめ直す。洗い出しの判定と今の実装が食い違う点は直さず、個票の対応結果に書く。
 - 「実践の型」「遂行の技」「実践の進め方」の言い方は変えない（PJR-SV58 で決める）。
 - 変えた箇所の文書へのリンクは wikilink（`[[id]]` または `[[id|表示名]]`）で書く（indie の決定、2026-11-29）。

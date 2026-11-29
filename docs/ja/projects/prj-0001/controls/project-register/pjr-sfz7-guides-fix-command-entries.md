@@ -30,8 +30,7 @@ docs-editing・register-operation・project-move の各ガイドで、内部互�
 
 ## 3. 完了条件
 
-- PJR-X250 の対応結果の T1（E1・G1・G2・P2）を、`docs-editing-guide`・`register-operation-guide`・`project-move-guide` �
-- 直す。
+- PJR-X250 の対応結果の T1（E1・G1・G2・P2）を、`docs-editing-guide`・`register-operation-guide`・`project-move-guide` で直す。
 - 直す前に、根拠を今の `--help`・コマンドリファレンス・設定リファレンス・実装で確かめ直す。洗い出しの判定と今の実装が食い違う点は直さず、個票の対応結果に書く。
 - 「実践の型」「遂行の技」「実践の進め方」の言い方は変えない（PJR-SV58 で決める）。
 - 変えた箇所の文書へのリンクは wikilink（`[[id]]` または `[[id|表示名]]`）で書く（indie の決定、2026-11-29）。

@@ -30,11 +30,8 @@ kata-guide・practice-system-composition-guide に kata_locale と kata の置�
 
 ## 3. 完了条件
 
-- PJR-ECY2 の対応結果の KG-1・KG-2・PC-1・PC-2（X-3）を、`kata-guide`・`practice-system-composition-guide` �
-- 直す。
--
-- `kata_locale` の記述は、PJR-3R7V �
-- 実装した今の動き（設定リファレンス・コマンドリファレンス）に合わせる。
+- PJR-ECY2 の対応結果の KG-1・KG-2・PC-1・PC-2（X-3）を、`kata-guide`・`practice-system-composition-guide` で直す。
+- `kata_locale` の記述は、PJR-3R7V で実装した今の動き（設定リファレンス・コマンドリファレンス）に合わせる。
 - 直す前に、根拠を今の `--help`・コマンドリファレンス・設定リファレンス・実装で確かめ直す。洗い出しの判定と今の実装が食い違う点は直さず、個票の対応結果に書く。
 - 「実践の型」「遂行の技」「実践の進め方」の言い方は変えない（PJR-SV58 で決める）。
 - 変えた箇所の文書へのリンクは wikilink（`[[id]]` または `[[id|表示名]]`）で書く（indie の決定、2026-11-29）。
