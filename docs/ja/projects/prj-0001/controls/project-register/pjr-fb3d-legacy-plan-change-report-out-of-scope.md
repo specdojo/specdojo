@@ -43,16 +43,40 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当         | 状態 | メモ |
-| --- | ------------------------------------------------------ | ------------ | ---- | ---- |
-| 1   | 実装を直す                                             | DEV          | open | -    |
-| 2   | テストを書き、型検査・lint・単体テストと親の検証を通す | DEV          | open | -    |
-| 3   | 統合の後に JSEY で runner の動きを確かめる             | orchestrator | open | -    |
+| No  | 作業                                                   | 担当         | 状態 | メモ                                                                      |
+| --- | ------------------------------------------------------ | ------------ | ---- | ------------------------------------------------------------------------- |
+| 1   | 実装を直す                                             | DEV          | done | `partitionCommitTargets` の報告の対象に旧い置き場の plan・result を足した |
+| 2   | テストを書き、型検査・lint・単体テストと親の検証を通す | DEV          | done | 統合テストを足した。型検査・lint・単体テストは親の検証で確かめる          |
+| 3   | 統合の後に JSEY で runner の動きを確かめる             | orchestrator | open | 統合の後にオーケストレーターが行う。executor は実行できない               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `src/exec/worktree-ops-commit.ts` の `partitionCommitTargets` で、`isCommitTargetPath` が外した変更のうち、`runs/` 配下の実行記録に加えて、`isPlanOrResultRecord` に当たる旧い置き場（`exec/plans/`・`exec/results/`）の plan・result を `outOfScope` に入れるようにした。`assertCommitScope` がこれを報告し、`commit-scope: integration blocked` で統合を止め、worktree を残す。
+- 今の run の plan（`planRel`）は報告の対象から外し、従来の扱い（`allowEditedPlan` で許す、`runs/` 配下なら従来どおり報告する）を変えていない。今の run の result は `isCommitTargetPath` が先に commit の対象とするため、従来どおり commit される。
+- `tests/src/exec/worktree-ops.integration.test.ts` にテストを足した。旧い置き場の別の項目の plan と、`runs/` 配下の別の run の plan を変えた run は、統合が止まり、HEAD が進まず、worktree が残り、両方のパスが `integrate.log` と標準出力に出る。変更を戻すと、今の run の result と成果物が commit される。
+
+### 5.2. ほかに報告されずに捨てられる変更の調査
+
+`isCommitTargetPath` が外す残りの変更は次のとおりで、報告せずに捨ててよいと判断した。
+
+- `.specdojo/doc-index.json`: root と worktree の双方で runner が作り直す生成物で、agent は書けない。
+- `tmp/` 配下: agent の一時ファイルの置き場として commit から外すと決めている（executor の指示でも `tmp/` を案内している）。
+- `exec/events/` 配下: runner が書く状態遷移の記録で、登録簿の同期の側で扱う。
+- `generated/` 配下: 作り直せる生成物。
+
+### 5.3. 決めたこと
+
+- 今の run の plan が旧い置き場にある場合は、報告の対象に足さなかった。完了条件の「今の run 自身の plan・result の扱いは変えない」を優先した。`runs/` 配下の今の run の plan は従来から報告されて止まるため、扱いの差は旧い置き場にある今の run の plan だけに残る。
+- テストは実 Git と worktree を使うため、統合テストに置いた。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `exec` の worktree の統合で、旧い置き場（`exec/plans/`・`exec/results/`）にある別の項目の plan・result の変更を黙って捨てず、`runs/` 配下と同じく範囲の外として報告し、統合を止めるようにした（PJR-FB3D）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 起票元: PJR-0GPZ
+- 実装: `src/exec/worktree-ops-commit.ts`、`tests/src/exec/worktree-ops.integration.test.ts`
