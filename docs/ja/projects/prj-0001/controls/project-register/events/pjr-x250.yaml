@@ -64,3 +64,16 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_61a588c316c548ac8d789d6ed4788a1e
+- v: 1
+  id: reg_2f719e96c4a74157be88657d13408074
+  ts: "2026-11-29T04:20:12Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3a776d8456d84eae8db7107682120f56
