@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-A2N6",
   "run_id": "pjr-a2n6-20261129T064124Z-8c05c4ad",
-  "updated_at": "2026-11-29T06:46:15.274Z",
+  "updated_at": "2026-11-29T06:47:25.703Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-29T06:46:15.274Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T06:47:25.703Z",
       "artifact_ref": null
     }
   },
