@@ -67,3 +67,16 @@
       from: _TODO_
       to: "2026-12-31"
   previous_event_id: reg_f049b347105e402ba26fc7e1268b9fc2
+- v: 1
+  id: reg_9c9977384b0140a5bd66f7bced93dde1
+  ts: "2026-11-29T05:55:39Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_81983c9f2ef145eda5ee2553f66ba640
