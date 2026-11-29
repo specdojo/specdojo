@@ -4,11 +4,12 @@ specdojo:
   type: exec-result
   task_id: PJR-VRWK
   mode: edit
-  status: in_progress
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-VRWK/pjr-vrwk-20261129T134854Z-b1129da9/plan.md
   started_at: "2026-11-29T13:49:00.059Z"
+  completed_at: "2026-11-29T13:55:21.813Z"
   agent: sonnet-executor
 ---
 
@@ -16,16 +17,18 @@ specdojo:
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- `--resume-note` の山括弧プレースホルダを plan に書く前にインラインコードで囲む処理（`escapeAnglePlaceholders`）を追加した。単体テスト、リファレンス、個票も更新した。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- `docs/ja/specdojo/references/command-reference.md`: 変更、+1 / -1 行
+- `src/exec/run/resume-notes.ts`: 変更、+21 / -1 行
+- `tests/src/exec/run/resume-notes.test.ts`: 変更、+25 / -0 行
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- なし
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
