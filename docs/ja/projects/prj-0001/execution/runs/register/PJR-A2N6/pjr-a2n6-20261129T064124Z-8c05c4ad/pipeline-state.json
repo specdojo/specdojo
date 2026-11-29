@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-A2N6",
+  "run_id": "pjr-a2n6-20261129T064124Z-8c05c4ad",
+  "updated_at": "2026-11-29T06:42:20.265Z",
+  "stages": {
+    "executor": {
+      "status": "pending",
+      "actor": "sonnet-executor",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "running",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T06:42:20.265Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-A2N6/pjr-a2n6-20261129T064124Z-8c05c4ad/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-A2N6/pjr-a2n6-20261129T064124Z-8c05c4ad/result.md"
+  }
+}
