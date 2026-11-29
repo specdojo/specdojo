@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3bzv-guides-dedupe-canonical
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-29T05:24:22Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:15:44Z"
+  conclusion: exec 系と docs 系のガイドで重複した説明の正本を決め、ほかは wikilink で参照するようにした
   derived_from:
     - PJR-XE6W
 ---

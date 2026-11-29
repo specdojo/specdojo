@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vkrj-guides-deprecate-v030-migration
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-11-29T05:27:01Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:17:02Z"
+  conclusion: v0.3.0 移行ガイドを非推奨にし、版ごとの移行ガイドを作らない方針を docs-structure-guide に書いた
   derived_from:
     - PJR-X250
 ---

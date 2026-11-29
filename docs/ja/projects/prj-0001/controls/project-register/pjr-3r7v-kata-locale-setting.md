@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3r7v-kata-locale-setting
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-28T00:21:32Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:18:56Z"
+  conclusion: 設定の kata_locale で kata の言語を選べるようにした
   derived_from:
     - PJR-F4MG
 ---

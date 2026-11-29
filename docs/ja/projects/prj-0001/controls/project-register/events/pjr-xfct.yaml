@@ -202,3 +202,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_0e438215608346ef9717e6263905bf3b
+- v: 1
+  id: reg_0db39e85a8be4b18ad4f3fe093e416f4
+  ts: "2026-11-29T21:10:07Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 変えたファイルが完了条件の対象の文書に収まり、対応結果に直した点と直さなかった点が書かれていることを確かめた（2026-11-30）。lint:md・validate:history-links と親の検証が通っている。対象の外の docs-structure-guide は、実行記録の配置の木の reporter のログ名を同じ事実に合わせた 2 行で、test-docs が全ガイドの木をそろえて確かめるため必要だった。古いテストの期待値の直しはオーケストレーターの判断による
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: exec 系と schedule 系のガイド 8 冊の設定値・実行記録・コマンドの記述を今の実装に合わせた
+  previous_event_id: reg_37d8d500586c4d158ea36dc0877791cd

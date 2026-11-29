@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: medium
   owner: DEV
@@ -49,8 +49,29 @@ specdojo 本体の checkout には node_modules/.bin/specdojo がなく、npx sp
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 決めた方法
+
+- 本体の checkout・worktree では、対象のルートで `npm run build` の後に `npm start -- <コマンドと引数>` を使う。既存の `start` script（`node dist/specdojo.js`）がその checkout の dist を直接起動するため、`package.json` は変えない。
+- 理由: 自分自身を bin へリンクする案は `package.json` などの保護された設定や環境ごとの `npm link` を要し、別 checkout の誤起動を再発させ得る。既存 script なら追加の設定が要らない。
+- 「提示するコマンドは `npx specdojo` で統一する」は、依存として導入した利用リポジトリ向けとして残す。本体では `npm start --` を使う。配布する本文の指示は変えない（本文の文案は不要。運用メモで本体向けの例外を明記した）。
+- `npm start` は build しないため、`src/` の変更・merge・ブランチ切り替え後は `npm run build` を先に実行する。
+
+### 5.2. 確認結果
+
+- 手順: `src/specdojo.ts` の CLI 説明へ一時的な識別文字列を加え、`npm run build` の後 `npm start -- --help` に現れることを確認する。確認後は変更を戻して再度 build し、文字列が消えることを確かめる。
+- 結果: オーケストレーターがこの worktree で確かめ、通った（2026-11-30）。`src/specdojo.ts` の説明に目印を一時的に入れて build すると、`npm start -- --help` には目印が出て、PATH の `specdojo --help` には出なかった。目印は戻して build し直した。`npm run build` は executor の sandbox で流せないため、executor の検証には挙げず、このオーケストレーターの確認で代える。
+
+### 5.3. 変更した文書
+
+- `CONTRIBUTING.md`: 「本体の checkout で CLI を起動する」を追加した。
+- `docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md`: 第 1.1 節を追加し、本体向けのコマンド例を `npm start --` へ直した。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Documentation
+- 行の文案: 本体の checkout で `npx specdojo` が別 checkout を起動する問題に対し、`npm start -- <コマンド>` で起動する手順を `CONTRIBUTING.md` に追加した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `CONTRIBUTING.md` の「本体の checkout で CLI を起動する」
+- `docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md` の第 1.1 節

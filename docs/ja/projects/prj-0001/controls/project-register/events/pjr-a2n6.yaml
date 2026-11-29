@@ -106,3 +106,22 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_4c1462a4e0114fa2905592e5b745caf8
+- v: 1
+  id: reg_97f64984100e4c08a717b2250e828a30
+  ts: "2026-11-29T21:13:11Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 変えたファイルが完了条件の対象の文書に収まり、対応結果に直した点と直さなかった点が書かれていることを確かめた（2026-11-30）。lint:md・validate:history-links と親の検証が通っている。対象は 1 冊
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: routine-operation-guide の grade と cron の説明を作り直した
+  previous_event_id: reg_ebcb504cbe0044c5b13c132ba03a239f
