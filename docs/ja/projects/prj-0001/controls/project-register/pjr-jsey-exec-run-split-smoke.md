@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
@@ -138,8 +138,9 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-11-27 23:18 | PJR-1TYG | sonnet-executor        |
 | 2026-11-28 08:06 | PJR-YNQG | sonnet-executor        |
 | 2026-11-29 00:42 | PJR-3R7V | sonnet-executor        |
+| 2026-11-29 10:04 | PJR-8TPF | sonnet-executor        |
 
-今回の確認対象は、対象一覧のうち最も新しく統合された PJR-3R7V とした（統合 merge commit `8c217bd266`、2026-11-29 00:30 JST）。この worktree の HEAD に含まれることを `git log --merges` で確認した。executor の nickname は `sonnet-executor` とした。
+今回の確認対象は、対象一覧のうち最も新しく統合された PJR-8TPF とした（統合 merge commit `d450e25a80`、2026-11-29 09:59 JST）。この worktree の HEAD に含まれることを `git log --merges` で確認した。executor の nickname は `sonnet-executor` とした。
 
 申し送り: executor が変更した成果物は本個票のみ。親 runner の検証（lint-ts・lint-fm・lint-md・lint-mermaid・lint-d2・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。
 
