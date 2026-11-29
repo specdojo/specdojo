@@ -30,7 +30,16 @@ PJR-25TB はこのリポジトリの lefthook.yml だけを直したため、利
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 利用者のリポジトリに配る pre-commit の入口（`templates/lefthook/tools/specdojo-pre-commit.mjs`）で、登録簿の専用ブランチへの commit のときは `register-build` と `catalog-validate` を飛ばす。PJR-25TB でこのリポジトリの `lefthook.yml` に入れた飛ばしと同じ考え方とする。
+- 専用ブランチかどうかは、今のブランチ名が設定の専用ブランチ（`sync` の `branches`、互換の `register_sync` のブランチ、どちらも既定の名前を含む）に一致するかで判定する。設定を読めない場合や detached HEAD の場合は飛ばさず、今までどおり流す。判定の方法は executor が決め、理由を個票の対応結果に書く。
+- 飛ばしたときは、飛ばしたことと理由を 1 行で出力する。
+- 入口は依存なしで動く plain JS のまま保つ（TypeScript 実装ルールの hook の入口の決まり）。
+- 単体テストまたは統合テストで、専用ブランチでは 2 つを飛ばすこと、develop・feature のブランチでは今までどおり流すこと、判定できない場合は流すことを確かめる。
+- 配るフックの説明がある文書（登録簿運用ガイドなど）に、専用ブランチで飛ばすことを書き足す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
