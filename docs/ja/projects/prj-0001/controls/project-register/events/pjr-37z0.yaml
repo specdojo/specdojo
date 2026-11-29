@@ -176,3 +176,16 @@
       from: "executor validation failed or not run: npm run build"
       to: "-"
   previous_event_id: reg_bbb0e4250ef245af8df139a2e44b4988
+- v: 1
+  id: reg_2100a649193d4e81b4eac7f50fa642b7
+  ts: "2026-11-29T21:20:53Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_daf38c0d4a434b74aaef8ae5bec4bf3b
