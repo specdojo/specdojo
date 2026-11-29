@@ -4,12 +4,14 @@ specdojo:
   type: exec-result
   task_id: PJR-WVWZ
   mode: edit
-  status: in_progress
+  status: blocked
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-WVWZ/pjr-wvwz-20261129T101837Z-abb471b1/plan.md
   started_at: "2026-11-29T10:18:44.011Z"
+  completed_at: "2026-11-29T10:21:45.916Z"
   agent: sonnet-executor
+  block_reason: "executor reported incomplete: repos[].path の解決を主の作業ツリー基準に直し、記帳が残っていない場合の案内も直した。単体テストを追加し、tests/src/shared と typecheck は通った。専用 worktree で commit まで確かめる統合テストと案内文のテストは未追加。"
 ---
 
 # Edit Result

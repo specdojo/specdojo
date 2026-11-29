@@ -2,15 +2,15 @@
   "schema_version": 1,
   "task_id": "PJR-WVWZ",
   "run_id": "pjr-wvwz-20261129T101837Z-abb471b1",
-  "updated_at": "2026-11-29T10:19:32.013Z",
+  "updated_at": "2026-11-29T10:21:45.911Z",
   "stages": {
     "executor": {
-      "status": "pending",
+      "status": "blocked",
       "actor": "sonnet-executor",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "attempts": 1,
+      "started_at": "2026-11-29T10:20:17.423Z",
+      "completed_at": "2026-11-29T10:21:45.911Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WVWZ/pjr-wvwz-20261129T101837Z-abb471b1/evidence.json"
     },
     "reporter": {
       "status": "pending",
@@ -21,11 +21,11 @@
       "artifact_ref": null
     },
     "prepare": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-29T10:19:32.013Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T10:20:17.419Z",
       "artifact_ref": null
     }
   },
