@@ -30,13 +30,13 @@ specdojo:
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                         |
+| ------------ | -------------------------------------------- |
+| スコープ     | `specdojo git` の設定解決のみ                |
+| スケジュール | 影響なし                                     |
+| コスト       | 小                                           |
+| 品質         | 分離構成でロックを取った書き込みが可能になる |
+| 関係者       | プロダクトリポジトリを分けた利用者           |
 
 ## 4. 対応方針
 
@@ -49,8 +49,17 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+- 解決内容: `src/commands/git.ts` に `resolveGitExecutionPath` を追加した。`-C` などで指した先に `.specdojo/specdojo.config.json` があればその設定を使い（同じリポジトリの worktree を指す従来の使い方）、無ければコマンドを打った作業ツリーの設定とロックを使う。git の操作自体は従来どおり `-C` の先で行う。
+- 確認結果: 統合テスト（`tests/src/commands/git.integration.test.ts`）に、設定の無いプロダクトリポジトリを `-C` で指した `add` が、プロジェクトリポジトリの lifecycle ロックを待って通る場合を追加した。既存の `-C ..` の worktree 指定テストと設定なしの拒否テストは変えていない。`specdojo git` の記述は `docs/ja/specdojo/references/command-reference.md` を直した。
+- 判断: `--repo`（`repos` の別名）は足さなかった。`-C` で足りるため。保護された設定の変更は無い。オーケストレーター指示の本文へ足す文案は、プロダクトリポジトリでの書き込みは「プロジェクトリポジトリから `npx specdojo git --project <id> -- -C <プロダクトリポジトリ> add|commit ...` で流す」の 1 行。
+- 再発防止: 上記の統合テスト。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `specdojo git` の書き込みが、`-C` で設定を持たないプロダクトリポジトリを指すと `No config found` で止まる問題を修正。指した先に設定が無いときは、コマンドを打った作業ツリーの設定とロックを使う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `src/commands/git.ts`
+- `docs/ja/specdojo/references/command-reference.md`
