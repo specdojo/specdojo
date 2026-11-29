@@ -38,3 +38,22 @@
     - field: derived_from
       from: ""
       to: '["PJR-JSEY"]'
+- v: 1
+  id: reg_6c77cc5d9efc4f75b6d618dc65eaf0cc
+  ts: "2026-11-29T01:10:09Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: specdojo-orchestrator が差分・対応結果・JSEY で確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: PJR-8TPF で直した。exec smoke は reopen の後に専用ブランチを取り込んでから exec run を始める
+  previous_event_id: reg_074b39e4aa034e6589813803683cae35

@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-28T15:46:12Z"
+  completed_at: "2026-11-29T01:10:09Z"
+  conclusion: PJR-8TPF で直した。exec smoke は reopen の後に専用ブランチを取り込んでから exec run を始める
   derived_from:
     - PJR-JSEY
 ---
