@@ -624,6 +624,140 @@ describe("register update --section CLI", () => {
       }
     });
   });
+  it("register update で 2 つの章を 1 回の記帳で差し替え、1 件のイベントに両方の章を記録する", async () => {
+    await withRepo(async ({ root, registerDir }) => {
+      const stdoutLines: string[] = [];
+      vi.spyOn(process.stdout, "write").mockImplementation((str) => {
+        stdoutLines.push(String(str));
+        return true;
+      });
+      const ticket = buildSampleTicket();
+      const ticketPath = join(registerDir, "pjr-ab12-topic.md");
+      writeFileSync(ticketPath, ticket, "utf8");
+      writeInitialEvent(registerDir, "PJR-AB12", "pjr-ab12-topic.md", ticket);
+      const criteriaFile = join(root, "criteria.md");
+      writeFileSync(criteriaFile, "- 2 つの章を 1 回で書けること\n", "utf8");
+      const resultFile = join(root, "result.md");
+      writeFileSync(resultFile, "対応した結果\n", "utf8");
+      const args = [
+        "update",
+        "--id",
+        "PJR-AB12",
+        "--section",
+        "完了条件",
+        "--section-file",
+        criteriaFile,
+        "--section",
+        "対応結果",
+        "--section-file",
+        resultFile,
+      ];
+
+      await runRegister([...args, "--dry-run"]);
+      expect(readFileSync(ticketPath, "utf8")).toBe(ticket);
+      expect(stdoutLines.join("")).toContain("  section: 完了条件\n  section: 対応結果\n");
+
+      await runRegister(args);
+
+      const updatedTicket = readFileSync(ticketPath, "utf8");
+      expect(updatedTicket).toContain(
+        "## 3. 完了条件\n\n- 2 つの章を 1 回で書けること\n\n## 4. 作業内容",
+      );
+      expect(updatedTicket).toContain("## 5. 対応結果\n\n対応した結果\n");
+      expect(updatedTicket).toContain("## 2. 入力\n\n- 前提条件1\n\n## 3. 完了条件");
+      const events = readEvents(registerDir, "PJR-AB12");
+      expect(events).toHaveLength(2);
+      const lastEvent = events.at(-1)!;
+      expect(lastEvent.reason).toBe('sections "完了条件", "対応結果" updated');
+      expect(lastEvent.changes.filter((change) => change.field === "section")).toEqual([
+        { field: "section", from: "", to: "完了条件" },
+        { field: "section", from: "", to: "対応結果" },
+      ]);
+      expect(process.exitCode).toBeUndefined();
+    });
+  });
+
+  it("--section と --section-file の数が合わない・同じ章を重ねるときは記帳の前に止まる", async () => {
+    await withRepo(async ({ root, registerDir }) => {
+      vi.spyOn(process.stdout, "write").mockReturnValue(true);
+      const stderrLines: string[] = [];
+      vi.spyOn(process.stderr, "write").mockImplementation((str) => {
+        stderrLines.push(String(str));
+        return true;
+      });
+      const ticket = buildSampleTicket();
+      const ticketPath = join(registerDir, "pjr-ab12-topic.md");
+      writeFileSync(ticketPath, ticket, "utf8");
+      writeInitialEvent(registerDir, "PJR-AB12", "pjr-ab12-topic.md", ticket);
+      const sectionFile = join(root, "valid.md");
+      writeFileSync(sectionFile, "- 本文のみ\n", "utf8");
+
+      const cases: Array<{ args: string[]; message: string }> = [
+        {
+          args: ["--section", "完了条件", "--section-file", sectionFile, "--section", "対応結果"],
+          message: "got 2 --section and 1 --section-file",
+        },
+        {
+          args: [
+            "--section",
+            "完了条件",
+            "--section-file",
+            sectionFile,
+            "--section",
+            "完了条件",
+            "--section-file",
+            sectionFile,
+          ],
+          message: '--section "完了条件" must not be specified more than once',
+        },
+      ];
+      for (const testCase of cases) {
+        process.exitCode = undefined;
+        stderrLines.length = 0;
+        await runRegister(["update", "--id", "PJR-AB12", ...testCase.args]);
+        expect(process.exitCode).toBe(1);
+        expect(stderrLines.join("")).toContain(testCase.message);
+        expect(readFileSync(ticketPath, "utf8")).toBe(ticket);
+      }
+      expect(readEvents(registerDir, "PJR-AB12")).toHaveLength(1);
+    });
+  });
+
+  it("2 つ目の章が個票に無いときは 1 つ目の章も書かない", async () => {
+    await withRepo(async ({ root, registerDir }) => {
+      vi.spyOn(process.stdout, "write").mockReturnValue(true);
+      const stderrLines: string[] = [];
+      vi.spyOn(process.stderr, "write").mockImplementation((str) => {
+        stderrLines.push(String(str));
+        return true;
+      });
+      const ticket = buildSampleTicket();
+      const ticketPath = join(registerDir, "pjr-ab12-topic.md");
+      writeFileSync(ticketPath, ticket, "utf8");
+      writeInitialEvent(registerDir, "PJR-AB12", "pjr-ab12-topic.md", ticket);
+      const sectionFile = join(root, "valid.md");
+      writeFileSync(sectionFile, "- 本文のみ\n", "utf8");
+
+      await runRegister([
+        "update",
+        "--id",
+        "PJR-AB12",
+        "--section",
+        "完了条件",
+        "--section-file",
+        sectionFile,
+        "--section",
+        "存在しない章",
+        "--section-file",
+        sectionFile,
+      ]);
+
+      expect(process.exitCode).toBe(1);
+      expect(stderrLines.join("")).toContain('Section "存在しない章" not found in ticket');
+      expect(readFileSync(ticketPath, "utf8")).toBe(ticket);
+      expect(readEvents(registerDir, "PJR-AB12")).toHaveLength(1);
+    });
+  });
 });
 
 describe("pairSectionOptions", () => {
