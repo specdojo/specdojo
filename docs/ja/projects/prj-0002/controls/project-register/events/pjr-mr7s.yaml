@@ -103,3 +103,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_86cce6c534fa4485aa71483c2082ec07
+- v: 1
+  id: reg_05141d153d9b4697b1708a3f0b73d02d
+  ts: "2026-11-29T03:50:52Z"
+  action: close
+  actor: indie
+  from_status: review
+  to_status: done
+  reason: specdojo-orchestrator が統合後の差分と PC・スマホの表示を確かめ、indie が close を承認した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: LP の「これから」に型（Kata）・技（Waza）・流（Ryu）の役割と PDCA 表との関係を載せ、表記を routine + job にそろえた
+  previous_event_id: reg_e680613c0c514a3da9ba82c936176a10

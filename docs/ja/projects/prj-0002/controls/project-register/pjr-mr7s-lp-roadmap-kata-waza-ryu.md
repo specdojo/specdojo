@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-mr7s-lp-roadmap-kata-waza-ryu
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-01T12:32:06Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-29T03:50:52Z"
+  conclusion: LP の「これから」に型（Kata）・技（Waza）・流（Ryu）の役割と PDCA 表との関係を載せ、表記を routine + job にそろえた
   derived_from:
     - PJR-7T8X
 ---
