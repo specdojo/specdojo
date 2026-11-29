@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-25TB",
+  "run_id": "pjr-25tb-20261129T063632Z-7ddca1e6",
+  "updated_at": "2026-11-29T06:37:28.186Z",
+  "stages": {
+    "executor": {
+      "status": "pending",
+      "actor": "sonnet-executor",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "running",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T06:37:28.186Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-25TB/pjr-25tb-20261129T063632Z-7ddca1e6/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-25TB/pjr-25tb-20261129T063632Z-7ddca1e6/result.md"
+  }
+}
