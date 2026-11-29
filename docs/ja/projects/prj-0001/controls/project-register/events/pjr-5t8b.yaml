@@ -54,3 +54,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_8f6d57691d934eea871a96356f5ba951
+- v: 1
+  id: reg_b4b5707d6fc148dcae0f9b876074ae8e
+  ts: "2026-11-29T05:44:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: due
+      from: _TODO_
+      to: "2026-12-31"
+  previous_event_id: reg_a47c3fc4b2d2407ebb1bdcbbbd855cf2

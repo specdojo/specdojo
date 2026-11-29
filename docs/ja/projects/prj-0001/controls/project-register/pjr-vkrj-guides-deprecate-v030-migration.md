@@ -12,6 +12,7 @@ specdojo:
   difficulty: easy
   owner: BA
   registered_at: "2026-11-29T05:27:01Z"
+  due_on: "2026-12-31"
   derived_from:
     - PJR-X250
 ---

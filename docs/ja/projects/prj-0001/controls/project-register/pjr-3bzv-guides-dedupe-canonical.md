@@ -12,6 +12,7 @@ specdojo:
   difficulty: hard
   owner: BA
   registered_at: "2026-11-29T05:24:22Z"
+  due_on: "2026-12-31"
   derived_from:
     - PJR-XE6W
 ---
