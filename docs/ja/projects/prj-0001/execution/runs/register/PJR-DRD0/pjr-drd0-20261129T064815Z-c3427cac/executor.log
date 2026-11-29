@@ -1,0 +1,33 @@
+PJR-DRD0 の土台を作り終えました。skill を足すときは、正本とラッパーを対で置くだけで写しと検査の対象に入ります。ただし本文の冒頭の文と `lefthook.yml` の glob は保護された設定なので変えておらず、全文の案を個票に書いて残しています。反映するまで、新しく足した skill は hook の自動の同期にかかりません。
+
+**仕組みの変更**
+- 写す対象は、`SKILL_COPIES` の一覧をやめて走査で決めるようにしました。`.agents/skills` と `.claude/skills` の下で `specdojo-` で始まるディレクトリを調べ、中のファイルをすべて写します。`prj-0001-` などの配らない skill は名前の頭で除きます。
+- `npm run lint:orchestrator-sync` は次の 4 つを見つけるようになりました。
+  - `ORPHAN`: 正本から消えた skill の写しが残っている。`npm run orchestrator:sync` が消します。
+  - `UNPAIRED`: 正本と Claude Code の入口の片方しかない。
+  - `SKILL CALL`: 本文で skill を呼ぶ行に、正本のパス `.agents/skills/<name>/SKILL.md` が無い。
+  - `SKILL CALL`: 配らない skill か、正本の無い skill を呼んでいる。
+- オーケストレーター運用ガイドの「設定ファイルの構成」に、skill の足し方と検査の内容、呼び出しの一文の形「skill `<name>`（`.agents/skills/<name>/SKILL.md`）に従う」を書きました。
+
+**検証**
+- 今のリポジトリで `npm run lint:orchestrator-sync` は通りました（12 targets）。本文にある `specdojo-exec-in-session` の呼び出しも新しい検査を通ります。
+- `npm run orchestrator:sync` も通り、写しの更新はありませんでした。
+- `npm run validate:history-links`、変えたファイルへの prettier・markdownlint、2 つの `.mjs` への eslint も問題ありませんでした。
+- 同期の検査のテストは単体で流して 16 件通りました。
+
+**残り（作業内容では `open` のまま）**
+- 本文の冒頭の文と hook の glob の反映: indie の承認のもと、オーケストレーターが feature ブランチで行います。反映した後に `npm run orchestrator:sync` と `npm run lint:orchestrator-sync` を通してください。
+- agy で `.agents/skills/` の skill を呼べるか: 実際に agy を起動しないと分からず、ここでは確かめられません。
+
+決めた点とその理由、CHANGELOG の文案（区分 Changed）は個票の対応結果に書きました。
+
+変更したファイル:
+- `tools/validate-orchestrator-sync.mjs`
+- `tools/generate-orchestrator-wrappers.mjs`
+- `tests/tools/validate-orchestrator-sync.test.ts`
+- `docs/ja/specdojo/guides/orchestrator-operation-guide.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-drd0-orchestrator-skills-foundation.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"skill の写しの対象を一覧（`SKILL_COPIES`）から `specdojo-` で始まるディレクトリの走査に変え、ORPHAN・UNPAIRED・SKILL CALL の検査、テスト、運用ガイドの記述を足した。保護された設定（本文の冒頭の文・`lefthook.yml` の glob）は変えず、全文の案を個票と handoff に書いた。","handoff":["本文の正本 `.agents/specdojo-orchestrator.agent.md` の 5 行目を次の全文に置き換える案: 「この文書がオーケストレーターへの指示の本体である。自分と同じ名前の agent の定義や Skill（`SKILL.md`）を別に探して読まない。本文が skill の名前と正本のパス（`.agents/skills/<name>/SKILL.md`）を挙げた場面では、そのパスの skill を読んで従う。そのパスに無いときは、skill が無いことを利用者に伝え、`npx specdojo config scaffold --provider <name>` での導入を案内し、本文の要点で進める。」 反映は indie の承認のもと feature ブランチで行い（skill `specdojo-exec-in-session` の手順）、反映後に `npm run orchestrator:sync` と `npm run lint:orchestrator-sync` を通す。","`lefthook.yml` の `orchestrator-sync` の glob を次の全文に置き換える案（今は `specdojo-exec-in-session` の 2 ファイルだけを見ており、skill を足すと hook の自動の同期が働かない）: glob: \"{.agents/specdojo-orchestrator.agent.md,.claude/agents/specdojo-orchestrator.md,.github/agents/specdojo-orchestrator.md,.codex/agents/specdojo-orchestrator.toml,.opencode/agents/gemma-orchestrator.md,.opencode/agents/qwen-orchestrator.md,templates/*/agents/specdojo-orchestrator.*,.agents/skills/**,.claude/skills/**,templates/agent-skills/**,templates/claude/skills/**}\"","決めた点: 一覧に足す方式ではなくディレクトリの走査にした（一覧・テスト・glob の書き足し漏れを無くすため）。配らない skill は PJR-R2J1 で決めた名前の決まり（`specdojo-` は配る、`prj-0001-` は配らない）を使い、接頭辞で除く。skill のディレクトリの全ファイルを写す（init が `templates/agent-skills/**` を丸ごと配るため）。正本から消えた skill の写しは `orchestrator:sync` が消す。呼び出しの一文の検査は 1 行の中で見る。","人の確認が要る: agy から `.agents/skills/` の skill を呼べるかを実際の agy で確かめる（作業内容の 5、`open`）。","CHANGELOG の文案（区分 Changed）: `npm run lint:orchestrator-sync` と `npm run orchestrator:sync` が、配る skill を一覧ではなく `.agents/skills/` と `.claude/skills/` の `specdojo-` で始まるディレクトリの走査で決めるようにした。正本から消えた skill の写し、正本とラッパーの片方しかない skill、本文の呼び出しの一文に正本のパスが無いことも検出する。"],"validations":[{"command":"npm run lint:orchestrator-sync","status":"passed","summary":"orchestrator body sync: OK (12 targets)"},{"command":"npm run orchestrator:sync","status":"passed","summary":"already up to date (12 targets)"},{"command":"npm run validate:history-links","status":"passed","summary":"変えた個票を含め違反なし"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-drd0-orchestrator-skills-foundation.md","status":"passed","summary":"整形済み（tools・tests・guide も prettier --write で unchanged）"}]}
+</specdojo_executor_evidence>
