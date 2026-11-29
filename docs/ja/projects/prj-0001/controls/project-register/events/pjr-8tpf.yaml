@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_1afacdb856764076888d933dc6adb7f2
+  ts: "2026-11-29T00:36:06Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: exec smoke で、reopen の後に登録簿の専用ブランチを取り込んでから exec run を始める
+    - field: description
+      from: ""
+      to: register\_sync が有効な project で、exec smoke が reopen の記帳を統合先へ取り込んでから exec run を始めるようにする
+    - field: input
+      from: ""
+      to: '["PJR-0FBB の対応として起票した。原因と観測は PJR-0FBB の入力にある","indie の留守の間にオーケストレーターが流す（2026-11-29、自立的に進める指示）。担当 DEV は種類から入れた。期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-0FBB"]'
+- v: 1
+  id: reg_c6d8ed87e99f48a8ad309375f79282dc
+  ts: "2026-11-29T00:36:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_1afacdb856764076888d933dc6adb7f2
+- v: 1
+  id: reg_eea2f78c36b847c98b335df5ee709263
+  ts: "2026-11-29T00:38:01Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_c6d8ed87e99f48a8ad309375f79282dc

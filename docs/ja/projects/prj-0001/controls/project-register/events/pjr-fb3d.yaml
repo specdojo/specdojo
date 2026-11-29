@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_cfa8039a534f44318ae2a97ca790642f
+  ts: "2026-11-29T00:33:42Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 旧い置き場の plan・result の変更を、統合で範囲の外として報告して止める
+    - field: description
+      from: ""
+      to: 統合の commit 範囲から外した旧い置き場の plan・result の変更を、runs/ 配下と同じく範囲の外として報告し、統合を止める
+    - field: input
+      from: ""
+      to: '["PJR-0GPZ の対応として起票した。原因と観測は PJR-0GPZ の入力にある","indie の留守の間にオーケストレーターが流す（2026-11-29、自立的に進める指示）。担当 DEV は種類から入れた。期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-0GPZ"]'
+- v: 1
+  id: reg_b5565a6c6ddc4a15bb106c6ca754e933
+  ts: "2026-11-29T00:34:27Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_cfa8039a534f44318ae2a97ca790642f
+- v: 1
+  id: reg_b78296c673bf4e348b6935506f7a6170
+  ts: "2026-11-29T00:35:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_b5565a6c6ddc4a15bb106c6ca754e933
