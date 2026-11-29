@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-5PM4",
+  "run_id": "pjr-5pm4-20261129T030135Z-d537b26d",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-29T03:03:01.429Z",
+    "completed_at": "2026-11-29T03:03:22.595Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/events/pjr-5pm4.yaml",
+      "status": "MM"
+    },
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/pjr-5pm4-lp-changelog-release-2026-11-29.md",
+      "status": "M"
+    },
+    {
+      "path": "specdojo-lp:CHANGELOG.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0002/controls/project-register/pjr-5pm4-lp-changelog-release-2026-11-29.md",
+      "status": "M"
+    },
+    {
+      "path": "specdojo-lp:CHANGELOG.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../pjr-5pm4-lp-changelog-release-2026-11-29.md                | 10 +++++++---\n .../pjr-5pm4-20261129T030135Z-d537b26d/pipeline-state.json     | 10 +++++-----\n 2 files changed, 12 insertions(+), 8 deletions(-)\n[specdojo-lp]\nCHANGELOG.md | 2 ++\n 1 file changed, 2 insertions(+)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run lint:md",
+      "status": "not_run",
+      "summary": "親 runner の検証に任せた"
+    },
+    {
+      "source": "executor",
+      "command": "npm run format:check",
+      "status": "not_run",
+      "summary": "親 runner の検証に任せた"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0002:pjr-5pm4-lp-changelog-release-2026-11-29\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0002:pjr-index\n  item_type: todo\n  item_status: in-progress\n  priority: medium\n  difficulty: easy\n  owner: BA\n  registered_at: \"2026-11-29T02:59:41Z\"\n---\n\n# PJR-5PM4 specdojo-lp の公開済み変更を CHANGELOG の 2026-11-29 節へ移す\n\n## 1. 概要\n\nPR #4 の本番公開を受け、LP の CHANGELOG の\n… output omitted …\nとの照合 | BA | open | sandbox で git の履歴参照が承認待ちになり実行できなかった。人が確認する |\n\n## 5. 対応結果\n\n- 実施内容: specdojo-lp の `CHANGELOG.md` で、`Unreleased` の「変更」11 件を内容と分類を保ったまま `## 2026-11-29` 節へ移した。節は `## 2026-11-25` の上に置き、その上に空の `## Unreleased` を残した。\n- 公開範囲の根拠: 個票の入力にある PR #4 の取り込み（main と develop の tree が同一）に基づき、11 件すべてを公開済みとした。`git diff` による再照合は実行できなかったため、未公開の項目は見つかっていない。\n- 検証: `npm run lint:md` と `npm run format:check` は、親 runner の検証に任せた。\n- 残課題: `067906c` との照合を人が確認する。\n\n## 6. 関連ドキュメント\n\n- `prj-0002:pjr-index`"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8203 file(s), 91 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 67 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8203 file(s), 36 diagram(s), 36 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nl)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0002-PJR-5PM4/project/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0002-PJR-5PM4/project/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "repo": "project",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "specdojo-lp の CHANGELOG の Unreleased にあった11件を 2026-11-29 節へ移し、空の Unreleased を残した。個票の対応結果も更新した。PR #4 の merge commit との git による照合は承認待ちで実行できなかった。",
+  "completion_status": "complete",
+  "handoff": [
+    "PR #4 の merge commit 067906c と CHANGELOG の 11 件の照合は、sandbox で git の履歴参照が承認待ちになり実行できなかった。個票の根拠（main と develop の tree が同一）に基づいて 11 件すべてを移した。人が git diff で確認する。",
+    "LP の npm run lint:md と npm run format:check は親 runner の検証に任せた。executor では実行していない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/executor.attempt-1.log",
+      "bytes": 2025,
+      "truncated": false
+    }
+  ]
+}

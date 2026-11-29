@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-11-29T02:59:41Z"
-  block_reason: "executor validation failed or not run: npm run format:check"
 ---
 
 # PJR-5PM4 specdojo-lp の公開済み変更を CHANGELOG の 2026-11-29 節へ移す
@@ -38,10 +37,10 @@ PR #4 の本番公開を受け、LP の CHANGELOG の Unreleased にある 11 �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | CHANGELOG の Unreleased の 11 件を 2026-11-29 節へ移す | BA | done | 空の `Unreleased` を残した |
-| 2   | PR #4 の merge commit との照合 | BA | open | sandbox で git の履歴参照が承認待ちになり実行できなかった。人が確認する |
+| No  | 作業                                                   | 担当 | 状態 | メモ                                                                    |
+| --- | ------------------------------------------------------ | ---- | ---- | ----------------------------------------------------------------------- |
+| 1   | CHANGELOG の Unreleased の 11 件を 2026-11-29 節へ移す | BA   | done | 空の `Unreleased` を残した                                              |
+| 2   | PR #4 の merge commit との照合                         | BA   | open | sandbox で git の履歴参照が承認待ちになり実行できなかった。人が確認する |
 
 ## 5. 対応結果
 

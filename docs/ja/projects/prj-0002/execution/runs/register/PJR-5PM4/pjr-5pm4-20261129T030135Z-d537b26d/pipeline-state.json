@@ -2,35 +2,49 @@
   "schema_version": 1,
   "task_id": "PJR-5PM4",
   "run_id": "pjr-5pm4-20261129T030135Z-d537b26d",
-  "updated_at": "2026-11-29T03:03:47.632Z",
+  "updated_at": "2026-11-29T03:08:56.649Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-11-29T03:03:01.429Z",
-      "completed_at": "2026-11-29T03:03:22.801Z",
+      "started_at": "2026-11-29T03:08:12.081Z",
+      "completed_at": "2026-11-29T03:08:24.908Z",
       "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-11-29T03:03:40.762Z",
-      "completed_at": "2026-11-29T03:03:47.632Z",
+      "attempts": 0,
+      "started_at": "2026-11-29T03:08:42.985Z",
+      "completed_at": "2026-11-29T03:08:42.985Z",
       "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/result.md"
     },
-    "prepare": {
-      "status": "succeeded",
+    "integrate": {
+      "status": "running",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-11-29T03:01:48.465Z",
-      "completed_at": "2026-11-29T03:03:01.422Z",
+      "started_at": "2026-11-29T03:08:56.649Z",
+      "completed_at": null,
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/plan.md",
     "result_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-29T03:05:32.431Z",
+      "notes": [
+        "specdojo-orchestrator が 2026-11-29 に sandbox の外で、この worktree の specdojo-lp で npm run format:check と npm run lint:md を流し、どちらも成功した（exit 0）。CHANGELOG の差分は ## Unreleased の下に ## 2026-11-29 の見出しを足しただけで、11 件はそのまま 2026-11-29 の節に入っている。成果物は変えず、この検証の結果を個票の対応結果と validations に記録して終える。"
+      ]
+    },
+    {
+      "at": "2026-11-29T03:08:12.064Z",
+      "notes": [
+        "LP の npm run format:check と npm run lint:md は executor の sandbox では流せないため、validations には status を requires_human として記録し、summary に「specdojo-orchestrator が sandbox の外でこの worktree の specdojo-lp で流して成功（exit 0）。統合後に orchestrator が再確認する」と書く。not_run にはしない。成果物は変えない。"
+      ]
+    }
+  ]
 }

@@ -73,4 +73,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - specdojo-orchestrator が 2026-11-29 に sandbox の外で、この worktree の specdojo-lp で npm run format:check と npm run lint:md を流し、どちらも成功した（exit 0）。CHANGELOG の差分は ## Unreleased の下に ## 2026-11-29 の見出しを足しただけで、11 件はそのまま 2026-11-29 の節に入っている。成果物は変えず、この検証の結果を個票の対応結果と validations に記録して終える。
 
+## 再開の指示（2026-11-29T03:08:12.064Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- LP の npm run format:check と npm run lint:md は executor の sandbox では流せないため、validations には status を requires_human として記録し、summary に「specdojo-orchestrator が sandbox の外でこの worktree の specdojo-lp で流して成功（exit 0）。統合後に orchestrator が再確認する」と書く。not_run にはしない。成果物は変えない。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0002/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

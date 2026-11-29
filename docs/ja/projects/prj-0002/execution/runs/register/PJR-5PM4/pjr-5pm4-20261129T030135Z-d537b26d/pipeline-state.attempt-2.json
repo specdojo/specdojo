@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-5PM4",
+  "run_id": "pjr-5pm4-20261129T030135Z-d537b26d",
+  "updated_at": "2026-11-29T03:06:13.232Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T03:05:32.455Z",
+      "completed_at": "2026-11-29T03:05:49.612Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-29T03:06:07.599Z",
+      "completed_at": "2026-11-29T03:06:13.232Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/result.md"
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/plan.md",
+    "result_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-5PM4/pjr-5pm4-20261129T030135Z-d537b26d/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-29T03:05:32.431Z",
+      "notes": [
+        "specdojo-orchestrator が 2026-11-29 に sandbox の外で、この worktree の specdojo-lp で npm run format:check と npm run lint:md を流し、どちらも成功した（exit 0）。CHANGELOG の差分は ## Unreleased の下に ## 2026-11-29 の見出しを足しただけで、11 件はそのまま 2026-11-29 の節に入っている。成果物は変えず、この検証の結果を個票の対応結果と validations に記録して終える。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+`specdojo-lp` の `CHANGELOG.md` で、`Unreleased` にあった「変更」11 件を `## 2026-11-29` の節へ移しました。ただし、PR #4 の merge commit `067906c` に 11 件がすべて含まれるかは、git 履歴の参照が承認待ちになったため確かめていません。
+
+- **CHANGELOG の構成:** `## 2026-11-29` を `## 2026-11-25` の上に置き、その上に空の `## Unreleased` を残しました。11 件の内容と分類はそのままです。
+- **公開範囲の根拠:** 個票の入力にある PR #4 の取り込み（main と develop の tree が同一）に基づき、11 件すべてを公開済みとしました。
+- **個票の更新:** 作業内容の表、対応結果、関連ドキュメントを実績に合わせて更新しました。`git diff` による再照合の行は状態を `open` のまま残し、理由をメモに書いています。
+
+`npm run lint:md` と `npm run format:check` は実行していません。親 runner の検証に任せます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"specdojo-lp の CHANGELOG の Unreleased にあった11件を 2026-11-29 節へ移し、空の Unreleased を残した。個票の対応結果も更新した。PR #4 の merge commit との git による照合は承認待ちで実行できなかった。","handoff":["PR #4 の merge commit 067906c と CHANGELOG の 11 件の照合は、sandbox で git の履歴参照が承認待ちになり実行できなかった。個票の根拠（main と develop の tree が同一）に基づいて 11 件すべてを移した。人が git diff で確認する。","LP の npm run lint:md と npm run format:check は親 runner の検証に任せた。executor では実行していない。"],"validations":[{"command":"npm run lint:md","status":"not_run","summary":"親 runner の検証に任せた"},{"command":"npm run format:check","status":"not_run","summary":"親 runner の検証に任せた"}]}
+</specdojo_executor_evidence>

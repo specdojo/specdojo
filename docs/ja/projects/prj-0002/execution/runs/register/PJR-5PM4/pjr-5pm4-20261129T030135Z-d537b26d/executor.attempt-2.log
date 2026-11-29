@@ -1,0 +1,10 @@
+CHANGELOG の移動は完了条件どおりでした。個票の対応結果には、orchestrator が行った検証の結果を記録しました。
+
+- **CHANGELOG:** `Unreleased` は空で、その下の `## 2026-11-29` に「変更」の 11 件がそのまま入っています。この節は `## 2026-11-25` より上です。
+- **検証:** `npm run format:check` と `npm run lint:md` は、orchestrator が sandbox の外で実行して成功しています。私は再実行していません。
+- **未確認:** 今回の worktree への変更は、`git diff` を承認なしでは実行できず確認していません。CHANGELOG の中身は直接読んで確かめました。
+- **残課題:** PR #4 の merge commit `067906c` との照合は、sandbox で git の履歴参照ができず、人が確認する必要があります。作業内容の表の No 2 は、その理由を付けて `open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"CHANGELOG の Unreleased にあった 11 件は 2026-11-29 節へ移っており、空の Unreleased が上に残っていることを直接読んで確認した。orchestrator による format:check と lint:md の成功結果を個票の対応結果へ記録した。067906c との git 照合は sandbox で実行できず、人の確認が残る。","handoff":["specdojo-orchestrator が sandbox の外で specdojo-lp の npm run format:check と npm run lint:md を実行し、どちらも成功（exit 0）した。executor は再実行せず、結果を個票へ記録しただけである。","PR #4 の merge commit 067906c との git diff による照合は executor の sandbox で実行できなかった。作業内容の表の No 2 は open のままで、人が確認する。"],"validations":[{"command":"npm run format:check","status":"not_run","summary":"executor は実行していない。specdojo-orchestrator が sandbox の外で specdojo-lp にて実行し、成功（exit 0）した結果を個票へ記録した。"},{"command":"npm run lint:md","status":"not_run","summary":"executor は実行していない。親 runner の検証に設定されている。specdojo-orchestrator が sandbox の外で specdojo-lp にて実行し、成功（exit 0）した結果を個票へ記録した。"}],"target_coverage":[{"target":"docs/ja/projects/prj-0002/controls/project-register/pjr-5pm4-lp-changelog-release-2026-11-29.md","status":"changed","path":"docs/ja/projects/prj-0002/controls/project-register/pjr-5pm4-lp-changelog-release-2026-11-29.md"},{"target":"specdojo-lp:CHANGELOG.md","status":"changed","path":"specdojo-lp:CHANGELOG.md"}]}
+</specdojo_executor_evidence>
