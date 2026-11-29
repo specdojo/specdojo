@@ -2,12 +2,14 @@
 specdojo:
   id: specdojo:release-v0-3-0-migration-guide
   type: guide
-  status: draft
+  status: deprecated
 ---
 
 # v0.3.0 移行ガイド
 
 Migration Guide for v0.3.0
+
+> このガイドは非推奨です。各版の移行の注意は `CHANGELOG.md` の「移行の注意」を正本とします。このガイドは v0.2.1 から v0.3.0 への移行だけを扱い、今の版には合わせていません。
 
 SpecDojo v0.2.1 から v0.3.0 へ更新するときに、利用者側の設定、overlay、コピー済みの実行
 テンプレート、既存の grade 結果を移行する手順を示します。既定値をそのまま参照している
