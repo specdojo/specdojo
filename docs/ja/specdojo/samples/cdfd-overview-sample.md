@@ -112,13 +112,6 @@ classes: {
       font-color: "#000000"
     }
   }
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-      font-color: "#000000"
-    }
-  }
   process: {
     shape: rectangle
     style: {
@@ -165,42 +158,6 @@ classes: {
     style: {
       stroke-width: 3
     }
-  }
-}
-
-legend: "凡例" {
-  near: top-center
-  style: {
-    fill: "#ffffff"
-    stroke: "#424242"
-    font-size: 32
-  }
-  legend_area: "業務のまとまり" {
-    class: area
-    style.font-size: 32
-  }
-  legend_lane: "担当のレーン" {
-    class: lane
-    style.font-size: 32
-  }
-  legend_info_from: "" {
-    style.opacity: 0
-  }
-  legend_info_to: "" {
-    style.opacity: 0
-  }
-  legend_info_from -> legend_info_to: "情報・実行要求の流れ" {
-    style.font-size: 32
-  }
-  legend_goods_from: "" {
-    style.opacity: 0
-  }
-  legend_goods_to: "" {
-    style.opacity: 0
-  }
-  legend_goods_from -> legend_goods_to: "物の流れ" {
-    class: material_flow
-    style.font-size: 32
   }
 }
 
@@ -337,7 +294,7 @@ credit_and_closing.closing -> credit_and_closing.customer_master: "つけ上限�
 
 図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用する。全体概要とプロセスグループ別 CDFD は `direction: down` で縦に配置し、ユースケース別 CDFD は `sequence_diagram` で描く。全体概要のプロセスは五つのプロセスグループの代表ノード、データストアは一覧の各行をノードとする。
 
-全体概要は業務のまとまりを薄いグレーの枠で囲み、まとまりの中に、そのまとまりのグループが主に読み書きするデータストアと物理保管を入れる。プロセスグループ別 CDFD は担当のレーンを薄い紫の塗りの枠で囲み、データストアと物理保管はどのレーンにも入れずに枠の外へ置く。両者の図の上の端には、囲みと線種を載せた凡例を置き、ノードの形状と色は本章に任せる。全体概要の図の凡例は本プロダクト共通として業務のまとまりと担当のレーンの両方を載せ、プロセスグループ別 CDFD の図の凡例は担当のレーンとその図で使う線種を載せる。
+全体概要は業務のまとまりを薄いグレーの枠で囲み、まとまりの中に、そのまとまりのグループが主に読み書きするデータストアと物理保管を入れる。プロセスグループ別 CDFD は担当のレーンを薄い紫の塗りの枠で囲み、データストアと物理保管はどのレーンにも入れずに枠の外へ置く。囲みと線種の見本は、ノードの見本とともに本章の凡例の図に載せ、各図の中には凡例を置かない。
 
 矢印は情報または実行要求の受け渡しであり、全体概要では実行順や毎回の通過を意味しない。順序は、プロセスグループ別 CDFD では受け渡しのラベル先頭の手順の番号で、ユースケース別 CDFD では矢印の上から下への並びで表す。更新の線は更新前の参照を含む。配置制御用の非表示の線は受け渡しを表さない。
 
@@ -347,6 +304,20 @@ credit_and_closing.closing -> credit_and_closing.customer_master: "つけ上限�
 direction: down
 
 classes: {
+  area: {
+    style: {
+      fill: "#fafafa"
+      stroke: "#9e9e9e"
+      font-color: "#000000"
+    }
+  }
+  lane: {
+    style: {
+      fill: "#f3eef8"
+      stroke: "#9575cd"
+      font-color: "#000000"
+    }
+  }
   process: {
     shape: rectangle
     style: {
@@ -422,6 +393,12 @@ transaction_store: "🗄️ トランザクションデータ" {
 physical_store_node: "🏬 物理保管" {
   class: physical_store
 }
+area_sample: "業務のまとまり" {
+  class: area
+}
+lane_sample: "担当のレーン" {
+  class: lane
+}
 
 actor_node -> process_node: "情報の流れ"
 event_node -> process_node: "起動条件"
@@ -430,6 +407,9 @@ process_node -> transaction_store: "更新"
 process_node -> physical_store_node: "物の流れ" {
   class: material_flow
 }
+# 配置制御用（受け渡しではない）。囲みの見本をデータストアの下の段に置き、図の幅を抑える
+master_store -> area_sample: {style.opacity: 0}
+transaction_store -> lane_sample: {style.opacity: 0}
 ```
 
 <!-- prettier-ignore -->
