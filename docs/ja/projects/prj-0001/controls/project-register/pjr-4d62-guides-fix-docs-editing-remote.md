@@ -41,14 +41,49 @@ docs-editing-guide と remote-host-development-guide の導入手順・lint・�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                            | 担当 | 状態 | メモ                                  |
+| --- | ----------------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------- |
+| 1   | 根拠の確かめ直し（`--help`・`package.json`・`lefthook.yml`・workflow・各 provider の settings） | BA   | done | E2〜E6・R1〜R5 の判定は今の実装と一致 |
+| 2   | `docs-editing-guide` の修正（E2〜E5）                                                           | BA   | done | E6 は確認の結果、直す点なし           |
+| 3   | `remote-host-development-guide` の修正（R1〜R4）                                                | BA   | done | R5 は確認の結果、直す点なし           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+`docs-editing-guide`:
+
+- E2: VSIX の手順が SpecDojo 本体のリポジトリでだけ動くと明記した。本体を持たない利用者向けの手順は Marketplace 公開まで無いと書いた。
+- E3: D2 の検査の段落を、`lint:d2`・`check`・`lefthook.yml`・`exec-defaults.yaml`・`deploy.yml` へ反映済みの記述に直した。
+- E4: 参照を章名「Markdown 表フォーマットガイド」の章に直し、Prettier の記述を「使っているリポジトリ」に限定した。
+- E5: markdownlint（記法）と remark（frontmatter・文書構成の schema）の使い分けを足し、検証コマンドを `specdojo-docs-lint` の `markdownlint`・`remark`・`glossary-references` に揃えた。remark は schema 検査の唯一の手段なので、推奨は維持した。
+- E6: `packages/docs-site/package.json` の `@mermaid-js/mermaid-cli ^12.0.0` と `mermaid-config.json` の `layout: elk` を確認した。記述と一致するため変更なし。
+
+`remote-host-development-guide`:
+
+- R1: 既定は人が再開し、`watch.remedies` で選んだ種類は見張りが自動で再開すると追記した。
+- R2: `doctor --devcontainer --tmux` の案内を足した。
+- R3: 2 節（`remoteEnv`・`shutdownAction`）は削らず、旧版向けと冒頭に明記して残した。
+- R4: E2E の節を SpecDojo 本体の開発者向けと明示した。
+- R5: `templates/claude/settings.{edit,report,review}.json` は `gh` を拒否し、`settings.orchestrator.json` は読み取りだけ許可する。`.codex/rules/specdojo.rules` は全 `gh` を禁止する。記述と一致するため変更なし。
+
+### 5.2. 判断した点
+
+- remark を今も推奨するか: 推奨を維持した（`lint:fm` が remark で frontmatter と構成を検査しているため）。
+- 旧版向けの節（R3）: 旧版で生成した環境の利用者が参照するため、削らずに残した。
+- Marketplace の公開状況: 外部の状態は確かめられないため、既存の「公開していない」の記述を維持した。公開時は手順の差し替えが要る。
+
+### 5.3. CHANGELOG に書く事項
+
+なし（文書の記述修正のみで、コマンド・設定・挙動の変更はない）。
+
+### 5.4. 検証
+
+親の検証（`lint:md` など）と `validate:history-links` は親 runner の結果を正とする。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:docs-editing-guide]]
+- [[specdojo:remote-host-development-guide]]
+- [[specdojo:register-operation-guide]]
+- [[specdojo:command-reference]]
