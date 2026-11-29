@@ -226,6 +226,12 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
 - specdojo-lp のビルドと検査が通る。
 - CHANGELOG は prj-0002 の決まりに従う。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-11-29）: indie の確認を受けて、specdojo-lp を次のとおり直す。ほかの文言と節は変えない。
+  - Hero（`src/components/sections/Hero.astro`）: 見出し「人類最大の借金、理解の負債。」と問いかけ「AI は、つくる速度を変えた。では、私たちは理解し続けられるだろうか。」を Hero の先頭に横幅いっぱいで置き、その下の 2 列の左に残りの本文・標語・ボタン・比喩の注記を、右にマスコットの画像を置く。スマホの幅では縦に積む。比喩の注記は左の列の下に残す。文言は変えない。
+  - RegisterTypes（`src/components/sections/RegisterTypes.astro`）: register の種類に `handoff`（セッションや LLM を切り替えるときの引き継ぎ）を足して 9 種類にする。説明は登録簿運用ガイドの種類の表と pjr-rulebook に合わせる。specdojo-lp の中で種類の数を 8 と書いている箇所（本文・比較の表・コメント）は 9 に直す。
+  - GetStarted（`src/components/sections/GetStarted.astro`）: 導入の手順のコマンドを、`mkdir -p landing-page-workspace/landing-page-specdojo`・`cd landing-page-workspace/landing-page-specdojo`・`git init`・`npm init -y`・`npm install --save-dev specdojo` の 5 行にする。
+  - Roadmap（`src/components/sections/Roadmap.astro`）: schedule と routine + job の状態を「いま使える」にする。型と評定で成果物を保つ仕組みは「準備中」のまま残す。表の下の CSpE の節と Kata・Waza・Ryu の説明で、提供の状況を述べる文をこれに合わせる。
+  - CHANGELOG の `Unreleased` に、この回の変更を足す。
 
 ## 4. 作業内容
 
