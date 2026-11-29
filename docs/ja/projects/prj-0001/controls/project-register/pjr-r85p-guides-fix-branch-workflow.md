@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-r85p-guides-fix-branch-workflow
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:21:38Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:11:58Z"
+  conclusion: branch-workflow-guide に登録簿の同期と guarded-push を反映し、本体固有の記述を利用者の環境で読める書き方にした
   derived_from:
     - PJR-X250
 ---
