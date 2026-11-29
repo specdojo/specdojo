@@ -57,3 +57,16 @@
       from: ""
       to: 対応方針
   previous_event_id: reg_a36fc507855a4db286964807ddcbd4ff
+- v: 1
+  id: reg_3cbe01664cd14dbbab675fb7535f7ac6
+  ts: "2026-11-29T10:23:35Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_aee2631a455c4ff3a0fe9a2abf254a2e
