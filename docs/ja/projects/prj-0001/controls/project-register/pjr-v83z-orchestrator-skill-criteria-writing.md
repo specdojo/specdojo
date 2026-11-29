@@ -12,6 +12,7 @@ specdojo:
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T05:36:26Z"
+  due_on: "2026-12-31"
   derived_from:
     - PJR-R2J1
 ---
