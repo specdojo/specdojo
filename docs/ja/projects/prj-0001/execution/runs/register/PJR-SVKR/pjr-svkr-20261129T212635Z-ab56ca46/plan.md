@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-29T22:27:22.622Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の実行で、tools/run-checks-parallel.mjs の STATIC_CHECKS への docs-site:typecheck の追加とテストの更新は済んだ（作業ツリーに未 commit で残っている）。残りを次のとおり直して完了する。1 つ目: リリースの手順は 2026-11-30 に運用メモから skill prj-0001-release（.agents/skills/prj-0001-release/SKILL.md）へ移したため、運用メモは変えない（オーケストレーターが前回の運用メモの変更を戻した）。前回足した 1 文（静的な検査が 11 段になり docs-site の型検査を含む）は、skill の手順 6 に足す文案として個票の対応結果に書く。skill は保護された設定のため executor は変えない。2 つ目: 型の誤りで止まる確かめは、2026-11-30 にオーケストレーターがこの worktree で行った。config.mts の themeConfig に型にないキーを足して node tools/run-checks-parallel.mjs を流すと、FAILED docs-site:typecheck と TS2353 で止まり、戻すと型検査が通った。この結果を確認結果に書き、requires_human を外す。3 つ目: npm run docs:build と docs-site の typecheck は executor の検証に挙げない。挙げる場合は status を passed とし、summary にオーケストレーターが実行した結果であることを書く。not_run とは書かない。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

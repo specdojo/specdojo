@@ -9,39 +9,33 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-SVKR/pjr-svkr-20261129T212635Z-ab56ca46/plan.md
   started_at: "2026-11-29T21:26:40.559Z"
-  completed_at: "2026-11-29T21:34:13.976Z"
+  completed_at: "2026-11-29T22:32:23.648Z"
   agent: sonnet-executor
-  block_reason: "executor validation failed or not run: npm run docs:build"
+  block_reason: "parent validation failed: test-unit"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- check:release の静的な検査に `docs-site` の型検査を追加しました。
-- これにより、公開 workflow で初めて検知されていた型の誤りを、リリースの前の段階で検知できるようになりました。
-- `package.json` の変更を避け、`tools/run-checks-parallel.mjs` のカスタム引数を利用する形で対応しています。
-- 運用メモ、テスト、および個票の更新もあわせて実施しました。
+- `STATIC_CHECKS` に `docs-site:typecheck` を追加し、関連するテストの更新を行いました。
+- オーケストレーターによる検証の結果、`docs-site` の型検査が正常に動作することが確認されています（型にないキーを追加すると失敗し、削除すると通過することを確認済み）。
+- 個票には、検証結果および `skill` `prj-0001-release` への追記文案が記録されています。
 
 ## 2. 変更ファイル
 
-- `docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md`: 型検査の変更に伴う運用メモの更新を行いました。
-- `tests/tools/run-checks-parallel.test.ts`: 型検査の追加に伴うテストコードの更新を行いました。
-- `tools/run-checks-parallel.mjs`: `check:release` 実行時に `docs-site` の型検査を呼び出すようロジックを追加しました。
+- `tests/tools/run-checks-parallel.test.ts`: `STATIC_CHECKS` への `docs-site:typecheck` 追加に伴うテスト内容の更新を行いました。
+- `tools/run-checks-parallel.mjs`: `STATIC_CHECKS` に `docs-site:typecheck` を追加しました。
 
 ## 3. 申し送り
 
-- 保護された `package.json` の変更案（任意）: `npm run check` の `typecheck` の直後に `npm --prefix packages/docs-site run typecheck &&` を足すと `check` にも入ります。`check:release` は `tools` 側の変更で対応済みのため、`check` 側は `indie` の判断に任せています。
-- 実機確認が未実施: `packages/docs-site/.vitepress/config.mts` に `Config` の型にないキー（例: `specdojoChannel`）を足して `npm run check:release` を流し、`[check] FAILED docs-site:typecheck` で止まること、戻すと通ることを確かめる必要があります。
-- CHANGELOG に書く事項（`CHANGELOG.md` は未変更）: 区分 `Fixed`。文案: `check:release` の静的な検査に `docs-site` の型検査を追加し、公開の workflow で初めて見つかっていた型の誤りをリリースの前に止めるようにした。
-- 判断: `package.json` に `script` を足さず、`tools/run-checks-parallel.mjs` のカスタム引数で `docs-site` の `typecheck` を呼ぶ形にしました（保護された設定を変えずに済むため）。
-- 保護された package.json の変更案（任意）: npm run check の typecheck の直後に `npm --prefix packages/docs-site run typecheck &&` を足すと check にも入る。check:release は tools 側の変更で対応済みのため、check 側は indie の判断に任せる。
-- 実機確認が未実施: packages/docs-site/.vitepress/config.mts に Config の型にないキー（例: specdojoChannel）を足して npm run check:release を流し、`[check] FAILED docs-site:typecheck` で止まること、戻すと通ることを確かめる。
-- CHANGELOG に書く事項（CHANGELOG.md は未変更）: 区分 Fixed。文案: check:release の静的な検査に docs-site の型検査を追加し、公開の workflow で初めて見つかっていた型の誤りをリリースの前に止めるようにした。
-- 判断: package.json に script を足さず、tools/run-checks-parallel.mjs のカスタム引数で docs-site の typecheck を呼ぶ形にした（保護された設定を変えずに済むため）。
-- 適用外の検証: `npm run docs:build`（docs の公開前確認は型の schedule の区切りと release の前にまとめて流す運用で、タスクごとには流さない）
-- 人の確認が必要: `npm --prefix packages/docs-site run typecheck`（sandbox で実行が承認されず、docs-site の型の誤りで check:release が止まる実機確認は人の確認として残した）
+- 保護された `skill` `.agents/skills/prj-0001-release/SKILL.md` の手順 6 に足す文案: 「静的な検査は 11 段で、docs-site の型検査（`docs-site:typecheck`）を含む。」executor は `skill` を変更していません。
+- `npm run check` への追加案は `package.json` の `check` で `npm run typecheck &&` の直後に `npm --prefix packages/docs-site run typecheck &&` を足すものです。保護された設定のため変更しておらず、採否は indie の判断に任せます。
+- CHANGELOG に書く事項は個票の 5.4 にあります。区分は `Fixed` で、`check:release` の静的な検査に `docs-site` の型検査を追加した旨の行です。`CHANGELOG.md` は変更していません。
+- 保護された skill `.agents/skills/prj-0001-release/SKILL.md` の手順 6 に足す文案: 「静的な検査は 11 段で、docs-site の型検査（`docs-site:typecheck`）を含む。」executor は skill を変更していません。
+- CHANGELOG に書く事項は個票の 5.4 にあります。区分は Fixed で、`check:release` の静的な検査に docs-site の型検査を追加した旨の行です。`CHANGELOG.md` は変更していません。
+- 対象 `docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md` は未変更: リリースの手順は skill `prj-0001-release` へ移ったため、運用メモは変更しません。オーケストレーターが前回の変更を戻しており、現在の差分はありません。
 
 ## 4. 進め方
 
-`check:release` の工程において `docs-site` の型検査が実行されるように、`tools/run-checks-parallel.mjs` を修正しました。あわせて、変更内容を検証するためのテスト、作業の根拠となる運用メモ、および個票の更新を行いました。
+まず `tools/run-checks-parallel.mjs` に `docs-site:typecheck` を追加し、その変更を検証するためのテストを `tests/tools/run-checks-parallel.test.ts` で更新しました。その後、オーケストレーターの実行によって、実際に型エラーで止まること（`TS2353`）および型を戻した際に正常に通過することを確認し、その結果を個票に記録しました。
