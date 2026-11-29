@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-0t83-grade-rework-bloats-documents
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-16T22:28:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:26:48Z"
+  conclusion: grade の手直しの完了条件に直す範囲・大きさ・読みやすさ・止める条件を書く決まりを運用メモに足し、運用の記述を共通の正本への参照にする試行（8S4T）と展開の todo につないだ
   derived_from:
     - PJR-CPZH
   commit_type: docs
