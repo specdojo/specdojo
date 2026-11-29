@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-ecy2-guides-audit-intro
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   registered_at: "2026-11-29T02:59:24Z"
+  completed_at: "2026-11-29T21:23:02Z"
+  conclusion: 入門と考え方のガイドの古い記述を洗い出し、直す todo に分けた
 ---
 
 # PJR-ECY2 ガイドの古い記述を洗い出す（入門と考え方）
