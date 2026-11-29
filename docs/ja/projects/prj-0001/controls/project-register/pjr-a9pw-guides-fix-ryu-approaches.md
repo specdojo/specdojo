@@ -44,14 +44,37 @@ ryu-guide に説明のない approach（catalog-planning・strategy-planning な
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                              | 担当 | 状態 | メモ                                                                                                                           |
+| --- | ------------------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | RG-1・RG-2 の根拠を `register add --help`・コマンドリファレンス・exec-templates で確かめ直す      | BA   | done | `catalog-planning`・`strategy-planning` は `--approach` の値で、テンプレートも実在する。`condense` の 2 テンプレートも実在する |
+| 2   | `ryu-guide` に「計画の作成」の小節を足し、目的の分岐図・導入文に載せ、`condense` の表記をそろえる | BA   | done | 1.2.6 を新設。1.2.1〜1.2.5 の番号は変えていない                                                                                |
+| 3   | 整形と lint を確認する                                                                            | BA   | done | prettier と markdownlint は問題なし。親の検証は runner が実行する                                                              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- RG-1: `docs/ja/specdojo/guides/ryu-guide.md` の `approach` 一覧に「1.2.6. 計画の作成」を足した。`catalog-planning`（`catalog_path` が必要）と `strategy-planning`（`catalog_path` と `schedule_path` が必要）を表にし、詳細は [[specdojo:command-reference]]・[[specdojo:exec-operation-guide]]・[[specdojo:schedule-design-guide]] への参照に置いた。導入文の「5種」は「6種」にし、1.1 の分岐図と本文にも載せた。
+- RG-2: `condense` の対応テンプレートを、ほかの行と同じ `[edit](...)` / `[result](...)` の形式にした。
+
+### 5.2. 判断した点
+
+- 対応テンプレートの 3 ファイル（`xep-catalog-planning-template.md`・`xep-strategy-planning-template.md`・`xep-condense-template.md`、`xer-condense-template.md`）は frontmatter の `id` を持たず、doc-index にもない。そのため wikilink にできず、同じ表のほかの行と同じ相対リンクにした。wikilink を使ったのは `id` のある 3 文書だけである。
+- 新しい小節は、既存の番号を動かさないよう末尾の 1.2.6 に置いた。
+- 洗い出しの判定と今の実装が食い違う点はなかった。
+
+### 5.3. CHANGELOG に書く事項
+
+なし（ガイドの説明の補足だけで、挙動は変わらない）。
+
+### 5.4. 残課題
+
+- なし。英語版（`docs/en/`）は変えていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 変更対象: [[specdojo:ryu-guide]]
+- 根拠: [[specdojo:command-reference]]
+- 根拠: [[specdojo:exec-operation-guide]]
+- 根拠: [[specdojo:schedule-design-guide]]
+- 元の洗い出し: [[prj-0001:pjr-ecy2-guides-audit-intro]]
