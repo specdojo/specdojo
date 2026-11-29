@@ -30,9 +30,12 @@ sync の専用 worktree で repos を宣言した project の記帳が止まる�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                              | 担当                  | 状態 | メモ                                           |
+| --- | --------------------------------------------------------------------------------- | --------------------- | ---- | ---------------------------------------------- |
+| 1   | CHANGELOG を集め、版を 0.11.0（docs-site 0.7.2）に上げる                          | specdojo-orchestrator | done | feature/prj-0001/release-v0.11.0（0b5c79d1ad） |
+| 2   | check:release・npm audit・docs:build・npm pack の空のリポジトリでの導入を確かめる | specdojo-orchestrator | done | テスト 5434 件、脆弱性 0 件                    |
+| 3   | develop の push と PR #46 の作成・マージ、タグの push、npm の stage の承認        | indie                 | done | タグ v0.11.0・docs-site-v0.7.2                 |
+| 4   | npm の latest と、npm から入れた 0.11.0 の導入を確かめる                          | specdojo-orchestrator | done | init・register add・kata list                  |
 
 ## 5. 対応結果
 
