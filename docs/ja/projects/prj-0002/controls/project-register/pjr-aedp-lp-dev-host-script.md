@@ -1,0 +1,49 @@
+---
+specdojo:
+  id: prj-0002:pjr-aedp-lp-dev-host-script
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0002:pjr-index
+  item_type: todo
+  item_status: open
+  priority: low
+  difficulty: easy
+  owner: DEV
+  registered_at: "2026-11-29T03:00:30Z"
+---
+
+# PJR-AEDP specdojo-lp に、devcontainer の外から開ける開発サーバーの起動コマンドを足す
+
+## 1. 概要
+
+devcontainer の中で起動した LP の開発サーバーを母艦のブラウザで開くたびに `--host` を付けなくて済むよう、外から開ける起動コマンドを足す。
+
+## 2. 入力
+
+- devcontainer の中では `npm run dev -- --host` としないと、母艦から LP を表示できない（indie、2026-11-29）。
+- PO の決定により、`npm run dev` は変えず、`npm run dev:host` を足す案 A とする。`dev` を `--host` にすると、devcontainer の外で起動したときも同じネットワークの他の機器から見えるため。
+- specdojo-lp のリポジトリには devcontainer の設定がない。
+
+## 3. 完了条件
+
+- specdojo-lp の `package.json` の scripts に `"dev:host": "astro dev --host"` を足す。`dev` とほかの scripts、依存関係は変えない。
+- specdojo-lp の README の開発用サーバーの節に、devcontainer の中で起動して母艦から開くときは `npm run dev:host` を使うことと、そのときは同じネットワークの他の機器からも見えることを書く。既定の `npm run dev` の説明は残す。
+- CHANGELOG は来訪者に見える変更の記録のため、足さない。画面と設定はほかに変えない。`main` への統合、`git push`、PR の作成は行わない。
+- LP で `npm run format:check` と `npm run lint:md` が成功する。runner に設定された親の検証を通す。
+- 変更内容と検証結果を本個票の対応結果に残す。pipeline で申し送りがあれば `handoff` にも書く。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
