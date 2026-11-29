@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T05:33:43Z"
   due_on: "2026-12-31"
-  block_reason: "executor validation failed or not run: npm run lint:orchestrator-sync"
+  completed_at: "2026-11-29T22:23:08Z"
+  conclusion: 導入直後に登録簿の状況から足りない設定を 1 問ずつ聞く手順を、skill specdojo-onboarding にまとめた（9b9b6d01c0）
   derived_from:
     - PJR-R2J1
 ---
