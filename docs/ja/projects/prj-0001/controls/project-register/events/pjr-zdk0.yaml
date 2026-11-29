@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f3ec47b9e82f4ce08923922dc014f273
+  ts: "2026-11-29T13:24:32Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: v0.11.0 をリリースする
+    - field: description
+      from: ""
+      to: sync の専用 worktree で repos を宣言した project の記帳が止まる不具合などを早く届けるため、v0.10.0 以降の変更を 0.11.0 として出す
+    - field: input
+      from: ""
+      to: '["indie の指示（2026-11-29）: 不具合を早めにリリースしたい。案 A（不具合とコードの変更を確かめて出す）で、25TB と package.json を今回の版に入れる"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-11-29"
