@@ -2,15 +2,16 @@
 specdojo:
   id: prj-0002:pjr-tc7v-history-link-9tsg-plan
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: low
   registered_at: "2026-11-28T14:25:04Z"
-  block_reason: 直す 2 つの plan は runner が守る履歴の記録で、executor の変更は統合で外される（9TSG の plan の直しは prj-0001 の PJR-0GPZ の不具合で黙って失われた）。exec では完了できないため、利用者の承認のもとで specdojo-orchestrator が直接直す
+  completed_at: "2026-11-29T03:50:08Z"
+  conclusion: 2 つの plan の外部 URL のラベル付きリンクを autolink に直し、validate:history-links が通るようにした
   derived_from:
     - PJR-9GB9
 ---
