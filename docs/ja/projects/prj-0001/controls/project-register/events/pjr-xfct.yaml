@@ -144,3 +144,16 @@
       from: "parent validation failed: lint-fm-changed"
       to: "-"
   previous_event_id: reg_c15918b4dad7452ab786def85f40e70c
+- v: 1
+  id: reg_15a3cb24c6fb4566a4a68f7294cf5c7d
+  ts: "2026-11-29T08:04:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: in-progress
+  to_status: in-progress
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_ea137337c4cd49be89596b9446814af9
