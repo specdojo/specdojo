@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-X250"]'
+- v: 1
+  id: reg_f24269136aaa4d93a194593b76588c29
+  ts: "2026-11-29T05:19:26Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_a1a404f32cd642e4a84e425ce73d23f2
