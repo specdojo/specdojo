@@ -67,3 +67,16 @@
       from: "-"
       to: "executor reported incomplete: README と個票は更新したが、specdojo-lp の package.json への編集が権限設定で拒否され、dev:host スクリプトを足せなかった。"
   previous_event_id: reg_f1418366e7804a46a6d429a058648f8b
+- v: 1
+  id: reg_3505500ff5554beb9cb2431fb595415d
+  ts: "2026-11-29T03:22:22Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_24bfce0e34a44976b211dbccd45a9263

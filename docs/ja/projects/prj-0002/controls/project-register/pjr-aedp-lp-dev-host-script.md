@@ -37,9 +37,11 @@ devcontainer の中で起動した LP の開発サーバーを母艦のブラウ
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                    | 担当                  | 状態 | メモ                                                                                                        |
+| --- | ------------------------------------------------------- | --------------------- | ---- | ----------------------------------------------------------------------------------------------------------- |
+| 1   | `package.json` に `dev:host` を足す                     | specdojo-orchestrator | done | executor は `package.json` の編集を権限設定で拒まれたため、indie の承認（案 A）のもと orchestrator が足した |
+| 2   | README の開発用サーバーの節に `npm run dev:host` を書く | specdojo-orchestrator | done | executor が worktree で書いた文をそのまま使った                                                             |
+| 3   | LP の `format:check` と `lint:md` を通す                | specdojo-orchestrator | done | どちらも成功した                                                                                            |
 
 ## 5. 対応結果
 
