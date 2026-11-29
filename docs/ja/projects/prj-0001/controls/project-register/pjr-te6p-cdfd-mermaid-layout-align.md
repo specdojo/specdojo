@@ -48,18 +48,47 @@ PJR-DM1N と PJR-756E で D2 に決めた図の種類ごとの描き方を cdfd-
 
 ## 4. 作業内容
 
-| No  | 作業                                                             | 担当         | 状態 | メモ |
-| --- | ---------------------------------------------------------------- | ------------ | ---- | ---- |
-| 1   | `cdfd-mermaid-rulebook` に図の種類ごとの描き方を足し、各章を直す | BA           | open | -    |
-| 2   | 主の CDFD の rulebook 3 つの Mermaid の記述をそろえる            | BA           | open | -    |
-| 3   | `lint:md` と親の検証を通す                                       | BA           | open | -    |
-| 4   | 統合の後に `docs:build` で mermaid の例の描画を確かめる          | orchestrator | open | -    |
-| 5   | 文面を indie が確かめる                                          | indie        | open | -    |
+| No  | 作業                                                             | 担当         | 状態 | メモ                                                                                 |
+| --- | ---------------------------------------------------------------- | ------------ | ---- | ------------------------------------------------------------------------------------ |
+| 1   | `cdfd-mermaid-rulebook` に図の種類ごとの描き方を足し、各章を直す | BA           | done | 「図の種類ごとの描き方」の章を足し、全体方針・本文構成・記述ガイド・禁止事項を直した |
+| 2   | 主の CDFD の rulebook 3 つの Mermaid の記述をそろえる            | BA           | done | `flowchart TB` の記述と「D2 では」に限った記述を、記法を問わない書き方へ直した       |
+| 3   | `lint:md` と親の検証を通す                                       | BA           | done | 例の 7 図を `tools/lint-mermaid.mjs` で確かめた。`lint:md` などは親の runner が流す  |
+| 4   | 統合の後に `docs:build` で mermaid の例の描画を確かめる          | orchestrator | open | executor は `docs:build` を流さない決まりのため、統合の後にオーケストレーターが行う  |
+| 5   | 文面を indie が確かめる                                          | indie        | open | 人の確認のため、executor は行えない                                                  |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `cdfd-mermaid-rulebook` に「図の種類ごとの描き方」を足した。全体概要は `area` class の `subgraph` で業務のまとまりを囲み、プロセスグループ別は `lane` class の `subgraph` で担当のレーンを作って受け渡しに手順の番号を付け、ユースケース別は `sequenceDiagram` で描く。D2 と同じ意味の決まりは `cdfd-d2-rulebook` を参照し、Mermaid で表せない部分だけを書いた。
+- 全体方針の方向を、全体概要とプロセスグループ別は `flowchart TB`（全体概要は `LR` も可）、ユースケース別は `sequenceDiagram` に改めた。本文構成の表に `classDef`・コンテナ・`class` 指定の行を足し、禁止事項を D2 にそろえて表にした。
+- 担当はレーンで表すため、プロセスの表示ラベルに「（担当: ロール）」を付ける決まりと例を外した。
+- `cdfd-uc-rulebook` の「Mermaid は `flowchart TB`」を `sequenceDiagram` に改め、`cdfd-rulebook`・`cdfd-overview-rulebook` の「D2 では」に限った囲み・凡例の記述を、記法を問わない書き方に改めた。
+- 例の Mermaid は、文書サイトの mermaid 12.3.0 の構文検査（`node tools/lint-mermaid.mjs`）で 7 図とも通った。描画の確認はタスク 4 に残す。
+
+### 5.2. 決めた点と理由
+
+- 開始・終了の出来事: 参加者の種類 `boundary` にした。ほかの概念に使わない種類で、矢印の起点・終点にできるためである。ノートは矢印を結べず、既定の参加者ではプロセスと形状で区別できないため、使わないことにした。
+- ほかの参加者の種類: データストアは `database`、物理保管は `collections`、外部主体は `actor`、参加単位は種類を指定しない既定の参加者にした。`database 名前` のキーワードの書き方は mermaid 12.3.0 で構文エラーになったため、`participant ID@{ "type": "..." } as 表示ラベル` の書き方に決めた。
+- `sequenceDiagram` の線種: 線の太さを変えられないため、情報は `->>`（実線）、物は `-->>`（点線）とした。点線を応答に使わないことも書いた。
+- `sequenceDiagram` の色: `classDef` を持たないため色を付けず、参加者の種類で区別することにした。
+- 図の中の凡例: Mermaid には D2 の `d2-legend` に当たる仕組みがない。そのため D2 が図の中に載せる囲みの種類と線種は、図直後の注記に書くことにした。凡例用の `subgraph` は使わない（`subgraph` の決まりと食い違うため）。
+- 囲みの色: D2 と同じ `area`（`#fafafa` / `#9e9e9e`）・`lane`（`#f3eef8` / `#9575cd`）とし、`subgraph` を置く図では `classDef` を必ず付けることにした。Mermaid の既定の囲みの塗りでは、まとまりとレーンを見分けられないためである。
+- 戻りの線: Mermaid の `flowchart` には `a <- b` がない（構文エラーを確かめた）。そのため、渡す側から書いて並びを ELK に任せることにした。配置制御の線には `~~~` を使い、D2 と同じく、まとまりをまたぐ線とレーンどうしの線には使わないことにした。
+- ノード ID: `end` は予約語のため ID に使わない、と書いた（D2 の例は `end` を ID にしている）。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: `cdfd-mermaid-rulebook` に図の種類ごとの描き方を足した。全体概要は `subgraph` による業務のまとまりの囲み、プロセスグループ別は担当のレーンと受け渡しの手順番号、ユースケース別は `sequenceDiagram`（開始・終了の出来事は `boundary` の参加者）で描く。あわせて主の CDFD の rulebook の Mermaid の記述をそろえた（PJR-TE6P）。
+
+### 5.4. 残課題
+
+- タスク 4（統合の後の `docs:build` による描画の確認）とタスク 5（indie による文面の確認）が残る。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:cdfd-mermaid-rulebook|Mermaid を用いた概念データフロー図 作成ルール]]（変更先）
+- [[specdojo:cdfd-d2-rulebook|D2 を用いた概念データフロー図 作成ルール]]（意味をそろえた正本。変更なし）
+- [[specdojo:cdfd-overview-rulebook]]・[[specdojo:cdfd-rulebook]]・[[specdojo:cdfd-uc-rulebook]]（Mermaid の記述をそろえた）
+- [[prj-0001:pjr-756e-cdfd-d2-layout-samples]]・[[prj-0001:pjr-dm1n-cdfd-diagram-layout]]（D2 の描き方を決めた項目）
