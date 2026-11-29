@@ -11,6 +11,7 @@ type ValidateOrchestratorSync = (rootDir: string) => Array<{
   path: string;
   line: number;
   offset: number;
+  kind?: string;
 }>;
 type RunValidateOrchestratorSync = (options: {
   rootDir: string;
@@ -20,7 +21,7 @@ type RunValidateOrchestratorSync = (options: {
 
 let orchestratorSource: string;
 let orchestratorWrappers: Wrapper[];
-let skillCopies: SkillCopy[];
+let listSkillCopies: (rootDir: string) => SkillCopy[];
 let generateOrchestratorWrappers: (rootDir: string) => string[];
 let validateOrchestratorSync: ValidateOrchestratorSync;
 let runValidateOrchestratorSync: RunValidateOrchestratorSync;
@@ -31,13 +32,13 @@ beforeAll(async () => {
   const entryModule = (await import(moduleUrl)) as {
     ORCHESTRATOR_SOURCE: string;
     ORCHESTRATOR_WRAPPERS: Wrapper[];
-    SKILL_COPIES: SkillCopy[];
+    listSkillCopies: (rootDir: string) => SkillCopy[];
     validateOrchestratorSync: ValidateOrchestratorSync;
     runValidateOrchestratorSync: RunValidateOrchestratorSync;
   };
   orchestratorSource = entryModule.ORCHESTRATOR_SOURCE;
   orchestratorWrappers = entryModule.ORCHESTRATOR_WRAPPERS;
-  skillCopies = entryModule.SKILL_COPIES;
+  listSkillCopies = entryModule.listSkillCopies;
   validateOrchestratorSync = entryModule.validateOrchestratorSync;
   runValidateOrchestratorSync = entryModule.runValidateOrchestratorSync;
   const generatorUrl = pathToFileURL(path.resolve("tools/generate-orchestrator-wrappers.mjs")).href;
@@ -60,10 +61,23 @@ function wrapperFixtureContent(wrapper: Wrapper, body: string): string {
   return `name = "fixture"\ndeveloper_instructions = """\n${body}"""\n`;
 }
 
-async function createFixture(
-  body = "# Shared body\n\nSame instructions.\n",
-  writeSkillCopies = true,
-) {
+// 本文が skill を呼ぶ一文の形。名前と正本のパスを同じ行に書く。
+const DEFAULT_BODY =
+  "# Shared body\n\nSame instructions.\n\n" +
+  "- skill `specdojo-fixture`（`.agents/skills/specdojo-fixture/SKILL.md`）に従う。\n";
+
+const FIXTURE_SKILL_COPIES: SkillCopy[] = [
+  {
+    source: ".agents/skills/specdojo-fixture/SKILL.md",
+    path: "templates/agent-skills/specdojo-fixture/SKILL.md",
+  },
+  {
+    source: ".claude/skills/specdojo-fixture/SKILL.md",
+    path: "templates/claude/skills/specdojo-fixture/SKILL.md",
+  },
+];
+
+async function createFixture(body = DEFAULT_BODY, writeSkillCopies = true) {
   const rootDir = await mkdtemp(path.join(tmpdir(), "orchestrator-sync-"));
   temporaryDirectories.push(rootDir);
 
@@ -77,12 +91,22 @@ async function createFixture(
   for (const wrapper of orchestratorWrappers) {
     write(wrapper.path, wrapperFixtureContent(wrapper, body));
   }
-  for (const copy of skillCopies) {
+  for (const copy of FIXTURE_SKILL_COPIES) {
     write(copy.source, `---\nname: skill\n---\n\n# ${copy.source}\n`);
     if (writeSkillCopies) write(copy.path, `---\nname: skill\n---\n\n# ${copy.source}\n`);
   }
 
   return { rootDir, write };
+}
+
+function runAndCollectErrors(rootDir: string): { exitCode: number; errors: string } {
+  const errors: string[] = [];
+  const exitCode = runValidateOrchestratorSync({
+    rootDir,
+    report: (message) => errors.push(message),
+    confirm: () => undefined,
+  });
+  return { exitCode, errors: errors.join("") };
 }
 
 describe("tools/validate-orchestrator-sync.mjs", () => {
@@ -173,42 +197,119 @@ describe("tools/validate-orchestrator-sync.mjs", () => {
     expect(errors.join("\n")).toContain(target!.path);
   });
 
-  it("skill の配布原本が正本の .agents/skills と Claude Code のラッパーを templates へ写す", () => {
-    expect(skillCopies).toEqual([
+  it("リポジトリの skill の写しは specdojo- で始まる skill を走査して決まる", () => {
+    expect(listSkillCopies(process.cwd())).toEqual(
+      expect.arrayContaining([
+        {
+          source: ".agents/skills/specdojo-exec-in-session/SKILL.md",
+          path: "templates/agent-skills/specdojo-exec-in-session/SKILL.md",
+        },
+        {
+          source: ".claude/skills/specdojo-exec-in-session/SKILL.md",
+          path: "templates/claude/skills/specdojo-exec-in-session/SKILL.md",
+        },
+      ]),
+    );
+  });
+
+  it("skill のディレクトリを足すと一覧を書き足さずに写しの対象へ入り、付属のファイルも写す", async () => {
+    const fixture = await createFixture();
+    fixture.write(".agents/skills/specdojo-added/SKILL.md", "# added\n");
+    fixture.write(".agents/skills/specdojo-added/references/steps.md", "# steps\n");
+    fixture.write(".claude/skills/specdojo-added/SKILL.md", "# added wrapper\n");
+
+    expect(listSkillCopies(fixture.rootDir)).toEqual([
       {
-        source: ".agents/skills/specdojo-exec-in-session/SKILL.md",
-        path: "templates/agent-skills/specdojo-exec-in-session/SKILL.md",
+        source: ".agents/skills/specdojo-added/SKILL.md",
+        path: "templates/agent-skills/specdojo-added/SKILL.md",
       },
       {
-        source: ".claude/skills/specdojo-exec-in-session/SKILL.md",
-        path: "templates/claude/skills/specdojo-exec-in-session/SKILL.md",
+        source: ".agents/skills/specdojo-added/references/steps.md",
+        path: "templates/agent-skills/specdojo-added/references/steps.md",
       },
+      FIXTURE_SKILL_COPIES[0],
+      {
+        source: ".claude/skills/specdojo-added/SKILL.md",
+        path: "templates/claude/skills/specdojo-added/SKILL.md",
+      },
+      FIXTURE_SKILL_COPIES[1],
     ]);
+  });
+
+  it("specdojo- で始まらない skill は配らず、写しの対象に入れない", async () => {
+    const fixture = await createFixture();
+    fixture.write(".agents/skills/prj-0001-release/SKILL.md", "# release\n");
+
+    expect(listSkillCopies(fixture.rootDir)).toEqual(FIXTURE_SKILL_COPIES);
+    expect(validateOrchestratorSync(fixture.rootDir)).toEqual([]);
   });
 
   it("skill の写しが無いと写し漏れとして終了コード1を返す", async () => {
     const fixture = await createFixture(undefined, false);
-    const errors: string[] = [];
 
-    const exitCode = runValidateOrchestratorSync({
-      rootDir: fixture.rootDir,
-      report: (message) => errors.push(message),
-      confirm: () => undefined,
-    });
+    const { exitCode, errors } = runAndCollectErrors(fixture.rootDir);
 
     expect(exitCode).toBe(1);
-    for (const copy of skillCopies) {
-      expect(errors.join("")).toContain(`MISSING ${copy.path}`);
+    for (const copy of FIXTURE_SKILL_COPIES) {
+      expect(errors).toContain(`MISSING ${copy.path}`);
     }
   });
 
   it("skill の写しが正本と食い違うと不一致を検出する", async () => {
     const fixture = await createFixture();
-    const target = skillCopies[0]!;
+    const target = FIXTURE_SKILL_COPIES[0]!;
     fixture.write(target.path, "---\nname: skill\n---\n\n# Stale\n");
 
     expect(validateOrchestratorSync(fixture.rootDir)).toEqual([
       expect.objectContaining({ path: target.path }),
+    ]);
+  });
+
+  it("正本に無い skill の写しが配布原本に残ると ORPHAN を報告し、同期で消す", async () => {
+    const fixture = await createFixture();
+    const orphan = "templates/agent-skills/specdojo-removed/SKILL.md";
+    fixture.write(orphan, "# removed\n");
+
+    expect(runAndCollectErrors(fixture.rootDir)).toEqual({
+      exitCode: 1,
+      errors: expect.stringContaining(`ORPHAN ${orphan}`),
+    });
+    expect(generateOrchestratorWrappers(fixture.rootDir)).toEqual([orphan]);
+    expect(validateOrchestratorSync(fixture.rootDir)).toEqual([]);
+  });
+
+  it("配る skill の Claude Code の入口が無いと UNPAIRED を報告する", async () => {
+    const fixture = await createFixture();
+    fixture.write(".agents/skills/specdojo-added/SKILL.md", "# added\n");
+    fixture.write("templates/agent-skills/specdojo-added/SKILL.md", "# added\n");
+
+    const { exitCode, errors } = runAndCollectErrors(fixture.rootDir);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toContain("UNPAIRED .claude/skills/specdojo-added/SKILL.md");
+  });
+
+  it("本文が skill を呼ぶ行に正本のパスが無いと SKILL CALL を報告する", async () => {
+    const body = "# Body\n\n- skill `specdojo-fixture` に従う。\n";
+    const fixture = await createFixture(body);
+
+    const { exitCode, errors } = runAndCollectErrors(fixture.rootDir);
+
+    expect(exitCode).toBe(1);
+    expect(errors).toContain(`SKILL CALL ${orchestratorSource} (line 3)`);
+    expect(errors).toContain("`.agents/skills/specdojo-fixture/SKILL.md`");
+  });
+
+  it("本文が配らない skill や正本の無い skill を呼ぶと SKILL CALL を報告する", async () => {
+    const body =
+      "# Body\n\n" +
+      "- skill `prj-0001-release`（`.agents/skills/prj-0001-release/SKILL.md`）に従う。\n" +
+      "- skill `specdojo-absent`（`.agents/skills/specdojo-absent/SKILL.md`）に従う。\n";
+    const fixture = await createFixture(body);
+
+    expect(validateOrchestratorSync(fixture.rootDir)).toEqual([
+      expect.objectContaining({ path: orchestratorSource, line: 3, kind: "call" }),
+      expect.objectContaining({ path: orchestratorSource, line: 4, kind: "call" }),
     ]);
   });
 
@@ -217,7 +318,7 @@ describe("tools/validate-orchestrator-sync.mjs", () => {
 
     const updated = generateOrchestratorWrappers(fixture.rootDir);
 
-    expect(updated).toEqual(skillCopies.map((copy) => copy.path));
+    expect(updated).toEqual(FIXTURE_SKILL_COPIES.map((copy) => copy.path));
     expect(validateOrchestratorSync(fixture.rootDir)).toEqual([]);
   });
 });

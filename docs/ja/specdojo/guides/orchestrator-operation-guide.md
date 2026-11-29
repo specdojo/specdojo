@@ -216,4 +216,11 @@ push の入口は `npx specdojo guarded-push --project <id> [--branch <branch>] 
 2. `npm run orchestrator:sync` を実行し、環境別ラッパーと配布テンプレートへ本文を生成します。
 3. `npm run lint:orchestrator-sync` を実行し、すべての同期対象が SSOT とバイト単位で一致することを確認します。
 
-skill `specdojo-exec-in-session` の正本 `.agents/skills/specdojo-exec-in-session/SKILL.md` と Claude Code のラッパー `.claude/skills/specdojo-exec-in-session/SKILL.md` も、同じ `npm run orchestrator:sync` でファイル全体を `templates/agent-skills/` と `templates/claude/skills/` の配布原本へ写し、`npm run lint:orchestrator-sync` が写し漏れを検出します。配布原本は手で直しません。同期対象の一覧は `tools/validate-orchestrator-sync.mjs` を正本とします。pre-commit hook は対象ファイルの変更時に `npm run orchestrator:sync` を実行し、本文の反映漏れを自動で補います。モデル・権限・provider の変更は本文ではなく、各ラッパーの frontmatter / TOML 側で行います。
+skill の正本 `.agents/skills/<name>/` と Claude Code のラッパー `.claude/skills/<name>/` も、同じ `npm run orchestrator:sync` でファイル全体を `templates/agent-skills/` と `templates/claude/skills/` の配布原本へ写します。写す対象は一覧に書かず、両方の置き場の `specdojo-` で始まるディレクトリを走査して決めるため、skill を足すときは正本とラッパーを対で置くだけで済みます。`specdojo-` で始まらない skill（例: prj-0001 だけで使う `prj-0001-` の skill）は配りません。配布原本は手で直しません。`npm run lint:orchestrator-sync` は次を検出します。
+
+- 写し漏れと正本との食い違い
+- 正本から消えた skill の写し（`orchestrator:sync` が配布原本から消します）
+- 正本とラッパーの片方しかない skill
+- 本文が skill を呼ぶ行に、skill の名前と正本のパス（`.agents/skills/<name>/SKILL.md`）の両方が無いこと、または配らない skill・正本の無い skill を呼んでいること
+
+本文の呼び出しの一文は「skill `<name>`（`.agents/skills/<name>/SKILL.md`）に従う」の形で書きます。native の仕組みで skill が出てこない環境（skill を配っていない agy など）でも、パスを読めば同じ手順を参照できます。同期と検査の実装は `tools/validate-orchestrator-sync.mjs` を正本とします。pre-commit hook は対象ファイルの変更時に `npm run orchestrator:sync` を実行し、本文の反映漏れを自動で補います。モデル・権限・provider の変更は本文ではなく、各ラッパーの frontmatter / TOML 側で行います。

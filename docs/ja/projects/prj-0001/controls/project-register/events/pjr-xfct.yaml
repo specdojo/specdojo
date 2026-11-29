@@ -67,3 +67,32 @@
       from: _TODO_
       to: "2026-12-31"
   previous_event_id: reg_c0ba719efcae4cf08339481d27eade22
+- v: 1
+  id: reg_5c99847eb0524352b94c0176b18e3089
+  ts: "2026-11-29T06:27:51Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_43a68d0f43574069b85e72339fb7d01e
+- v: 1
+  id: reg_787e8486dd184bd38adcdf9c509fa6b0
+  ts: "2026-11-29T06:35:14Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-docs"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-docs"
+  previous_event_id: reg_5c99847eb0524352b94c0176b18e3089

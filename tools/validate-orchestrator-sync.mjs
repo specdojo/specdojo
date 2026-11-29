@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const ORCHESTRATOR_SOURCE = ".agents/specdojo-orchestrator.agent.md";
@@ -27,18 +27,109 @@ export const ORCHESTRATOR_WRAPPERS = [
   { path: "templates/antigravity/orchestrator.md", format: "raw" },
 ];
 
-// 利用者へ配る skill の写し。正本のファイル全体をそのまま templates/ の配布原本へ写す。
+// 利用者へ配る skill の置き場。source 配下のディレクトリを走査し、名前が
+// DISTRIBUTED_SKILL_PREFIX で始まる skill のファイル全体を path 配下の配布原本へ写す。
+// skill を足すたびに一覧を書き足さずに済むよう、一覧ではなく走査で対象を決める。
+// prj-0001 だけで使う skill（`prj-0001-` で始まる名前）は配らないため、接頭辞で除く。
 // source は保護された設定のため executor は変えず、写しだけを orchestrator:sync で作り直す。
-export const SKILL_COPIES = [
-  {
-    source: ".agents/skills/specdojo-exec-in-session/SKILL.md",
-    path: "templates/agent-skills/specdojo-exec-in-session/SKILL.md",
-  },
-  {
-    source: ".claude/skills/specdojo-exec-in-session/SKILL.md",
-    path: "templates/claude/skills/specdojo-exec-in-session/SKILL.md",
-  },
+export const SKILL_ROOTS = [
+  { source: ".agents/skills", path: "templates/agent-skills" },
+  { source: ".claude/skills", path: "templates/claude/skills" },
 ];
+
+export const DISTRIBUTED_SKILL_PREFIX = "specdojo-";
+
+const SKILL_ENTRY_FILE = "SKILL.md";
+
+function toPosix(relativePath) {
+  return relativePath.split(sep).join("/");
+}
+
+function listFiles(rootDir, relativeDir) {
+  const absoluteDir = resolve(rootDir, relativeDir);
+  if (!existsSync(absoluteDir)) return [];
+  const files = [];
+  for (const entry of readdirSync(absoluteDir, { withFileTypes: true })) {
+    const relativePath = join(relativeDir, entry.name);
+    if (entry.isDirectory()) files.push(...listFiles(rootDir, relativePath));
+    else if (entry.isFile()) files.push(toPosix(relativePath));
+  }
+  return files.sort();
+}
+
+export function listDistributedSkills(rootDir, skillRoot) {
+  const absoluteDir = resolve(rootDir, skillRoot);
+  if (!existsSync(absoluteDir)) return [];
+  return readdirSync(absoluteDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && entry.name.startsWith(DISTRIBUTED_SKILL_PREFIX))
+    .map((entry) => entry.name)
+    .sort();
+}
+
+// 写す対象を { source, path } の一覧で返す。順序は置き場・skill 名・ファイルの順で固定する。
+export function listSkillCopies(rootDir = process.cwd()) {
+  const copies = [];
+  for (const root of SKILL_ROOTS) {
+    for (const name of listDistributedSkills(rootDir, root.source)) {
+      const sourceDir = `${root.source}/${name}`;
+      for (const source of listFiles(rootDir, sourceDir)) {
+        copies.push({ source, path: `${root.path}/${source.slice(root.source.length + 1)}` });
+      }
+    }
+  }
+  return copies;
+}
+
+// 配布原本にあるが正本に無いファイル。skill の削除や改名の後に残った写しである。
+export function listOrphanSkillCopies(rootDir = process.cwd()) {
+  const expected = new Set(listSkillCopies(rootDir).map((copy) => copy.path));
+  return SKILL_ROOTS.flatMap((root) => listFiles(rootDir, root.path)).filter(
+    (copyPath) => !expected.has(copyPath),
+  );
+}
+
+// 配る skill は、正本（.agents/skills）と Claude Code の入口（.claude/skills）を対で持つ。
+function findUnpairedSkills(rootDir) {
+  const [canonicalRoot, claudeRoot] = SKILL_ROOTS;
+  const canonical = new Set(listDistributedSkills(rootDir, canonicalRoot.source));
+  const claude = new Set(listDistributedSkills(rootDir, claudeRoot.source));
+  const problems = [];
+  for (const name of [...new Set([...canonical, ...claude])].sort()) {
+    for (const root of [canonicalRoot, claudeRoot]) {
+      const entryPath = `${root.source}/${name}/${SKILL_ENTRY_FILE}`;
+      if (!existsSync(resolve(rootDir, entryPath))) {
+        problems.push({ path: entryPath, line: 1, offset: 0, kind: "unpaired" });
+      }
+    }
+  }
+  return problems;
+}
+
+// 本文が skill を呼ぶ一文は、skill の名前と正本のパスを同じ行に書く。native の仕組みで
+// skill が出てこない環境でも、パスを Read すれば同じ手順を読めるようにするためである。
+// 本文は利用者へ配るため、配らない skill（接頭辞の無いもの）は呼ばない。
+export function findSkillCallProblems(rootDir, body, bodyPath = ORCHESTRATOR_SOURCE) {
+  const problems = [];
+  const lines = body.split("\n");
+  lines.forEach((text, index) => {
+    for (const match of text.matchAll(/skill `([^`]+)`/gu)) {
+      const name = match[1];
+      const canonicalPath = `${SKILL_ROOTS[0].source}/${name}/${SKILL_ENTRY_FILE}`;
+      let reason;
+      if (!name.startsWith(DISTRIBUTED_SKILL_PREFIX)) {
+        reason = `配らない skill ${name} を本文から呼んでいます`;
+      } else if (!text.includes(`\`${canonicalPath}\``)) {
+        reason = `skill ${name} の正本のパス \`${canonicalPath}\` が同じ行にありません`;
+      } else if (!existsSync(resolve(rootDir, canonicalPath))) {
+        reason = `skill ${name} の正本 ${canonicalPath} がありません`;
+      }
+      if (reason) {
+        problems.push({ path: bodyPath, line: index + 1, offset: 0, kind: "call", reason });
+      }
+    }
+  });
+  return problems;
+}
 
 export function extractMarkdownBody(source, filePath = "Markdown wrapper") {
   const frontmatter = /^---\r?\n[\s\S]*?^---\r?\n/mu.exec(source);
@@ -85,11 +176,11 @@ export function validateOrchestratorSync(rootDir = process.cwd()) {
     }
   }
 
-  for (const copy of SKILL_COPIES) {
+  for (const copy of listSkillCopies(rootDir)) {
     const expected = readFileSync(resolve(rootDir, copy.source), "utf8");
     const copyPath = resolve(rootDir, copy.path);
     if (!existsSync(copyPath)) {
-      mismatches.push({ path: copy.path, line: 1, offset: 0, missing: true });
+      mismatches.push({ path: copy.path, line: 1, offset: 0, kind: "missing" });
       continue;
     }
     const actual = readFileSync(copyPath, "utf8");
@@ -98,10 +189,32 @@ export function validateOrchestratorSync(rootDir = process.cwd()) {
     }
   }
 
+  for (const orphan of listOrphanSkillCopies(rootDir)) {
+    mismatches.push({ path: orphan, line: 1, offset: 0, kind: "orphan" });
+  }
+  mismatches.push(...findUnpairedSkills(rootDir));
+  mismatches.push(...findSkillCallProblems(rootDir, canonical));
+
   return mismatches;
 }
 
-const TARGET_COUNT = () => ORCHESTRATOR_WRAPPERS.length + SKILL_COPIES.length;
+const TARGET_COUNT = (rootDir) => ORCHESTRATOR_WRAPPERS.length + listSkillCopies(rootDir).length;
+
+function describeMismatch(mismatch) {
+  if (mismatch.kind === "missing") {
+    return `MISSING ${mismatch.path} (run npm run orchestrator:sync)`;
+  }
+  if (mismatch.kind === "orphan") {
+    return `ORPHAN ${mismatch.path} (no source skill; run npm run orchestrator:sync)`;
+  }
+  if (mismatch.kind === "unpaired") {
+    return `UNPAIRED ${mismatch.path} (a distributed skill needs both .agents/skills and .claude/skills)`;
+  }
+  if (mismatch.kind === "call") {
+    return `SKILL CALL ${mismatch.path} (line ${mismatch.line}): ${mismatch.reason}`;
+  }
+  return `MISMATCH ${mismatch.path} (line ${mismatch.line}, byte ${mismatch.offset})`;
+}
 
 export function runValidateOrchestratorSync({
   rootDir = process.cwd(),
@@ -111,21 +224,12 @@ export function runValidateOrchestratorSync({
   try {
     const mismatches = validateOrchestratorSync(rootDir);
     if (mismatches.length === 0) {
-      confirm(`orchestrator body sync: OK (${TARGET_COUNT()} targets)\n`);
+      confirm(`orchestrator body sync: OK (${TARGET_COUNT(rootDir)} targets)\n`);
       return 0;
     }
 
     for (const mismatch of mismatches) {
-      if (mismatch.missing) {
-        report(
-          `orchestrator body sync: MISSING ${mismatch.path} (run npm run orchestrator:sync)\n`,
-        );
-        continue;
-      }
-      report(
-        `orchestrator body sync: MISMATCH ${mismatch.path} ` +
-          `(line ${mismatch.line}, byte ${mismatch.offset})\n`,
-      );
+      report(`orchestrator body sync: ${describeMismatch(mismatch)}\n`);
     }
     return 1;
   } catch (error) {

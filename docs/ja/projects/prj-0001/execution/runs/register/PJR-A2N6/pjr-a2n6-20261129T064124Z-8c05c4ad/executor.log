@@ -1,0 +1,25 @@
+`routine-operation-guide` の grade と cron の説明を、今の実装に合わせて直しました。`npm run -s lint:md` と `npm run validate:history-links` は通っています。
+
+PJR-XE6W の 5.11 の No 1〜11 は、すべて `--help`・コード・routine 定義と照らし直してから直しました。
+- **冒頭:** 「v0.3.0 の grade は試験的」を外し、`grade run` を前提にしました。
+- **action の種類:** `job` と `specdojo` の 2 種に直しました。
+- **見出し:** 番号を振り直しました。
+- **時刻:** Kata 評価は 5 時にそろえ、cron の例は実物の `0 * * * *` にしました。
+- **評価者:** Job の必須入力 `by` と `fallback_by` で説明しました。
+- **script 前提の記述:** `grade run` 前提に直しました。
+- **件数:** 導入時の件数は削り、数え方のコマンドだけ残しました。
+- **無効の注記:** prj-0001 の routine が `enabled: false` であることを書きました。
+- **コマンド名:** `exec resume --due`、`build --only dashboard` に直しました。
+- **互換の入口:** `dashboard build` は互換の入口と注記しました。
+
+個票の作業内容と対応結果も更新しました。CHANGELOG に書く事項は「なし」です。
+
+直さなかった点は 2 つです。
+- **`by` の不足:** `rtn-grade-recheck`・`rtn-grade-kata`・`rtn-grade-deliverable-recheck` の `inputs` に `by` がありません。有効にする前に足す必要があります。routine 定義は対象外なので変えていません。
+- **無効にした理由:** No 9 の意図は未確認です。ガイドには「prj-0001 では無効」と事実だけ書き、理由は定義の注記の範囲に留めました。
+
+個票の作業内容 No 4（grade の起動確認）は、executor が grade を起動しないため `open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"routine-operation-guide の grade・cron の説明を 5.11 の No 1〜11 に沿って今の実装へ直し、個票の作業内容と対応結果を記入した。","handoff":["`rtn-grade-recheck`・`rtn-grade-kata`・`rtn-grade-deliverable-recheck` の `inputs` に必須入力 `by` がない。有効にする前に足す必要がある。routine 定義は対象外のため未変更で、別の todo での判断が必要。","`rtn-grade-recheck` の `inputs` 内の注記（評価者は Job 定義で指定した agy-expert-executor）が古い。","5.11 の No 9 の意図（routine を無効にした理由）は未確認。ガイドには prj-0001 の定義が `enabled: false` である事実だけを書いた。","英語 finding の翻訳（`gemma26-translator`）の段落と表の「表示化」行は 5.11 の対象外のため、今の実装との照合をしていない。","CHANGELOG に書く事項: なし。","個票の作業内容 No 4（grade の起動確認）は executor が起動しないため `open` のまま。"],"validations":[{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"passed","summary":"個票と履歴ファイルに Markdown リンクの違反なし"},{"command":"npx prettier --write docs/ja/specdojo/guides/routine-operation-guide.md","status":"passed","summary":"整形済み"}]}
+</specdojo_executor_evidence>

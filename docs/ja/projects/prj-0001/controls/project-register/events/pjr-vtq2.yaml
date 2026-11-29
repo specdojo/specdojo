@@ -67,3 +67,32 @@
       from: _TODO_
       to: "2026-12-31"
   previous_event_id: reg_8d8ac48b6b514d3a919aee5db0b78322
+- v: 1
+  id: reg_f27372d2b8b04abe8f83c95b2ddaa33d
+  ts: "2026-11-29T07:04:16Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_d81cd6d72a094d55ab071a365e67868a
+- v: 1
+  id: reg_ab3c7b0b0dde4a99864ffa864121bf34
+  ts: "2026-11-29T07:10:37Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: npm run lint:orchestrator-sync"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: npm run lint:orchestrator-sync"
+  previous_event_id: reg_f27372d2b8b04abe8f83c95b2ddaa33d
