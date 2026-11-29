@@ -189,3 +189,16 @@
       from: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/plan.md"
       to: "-"
   previous_event_id: reg_1d2bca3d111f4d92b4bdf1251e9bcbf4
+- v: 1
+  id: reg_37d8d500586c4d158ea36dc0877791cd
+  ts: "2026-11-29T10:03:52Z"
+  action: review
+  actor: gemma26-reporter
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_0e438215608346ef9717e6263905bf3b
