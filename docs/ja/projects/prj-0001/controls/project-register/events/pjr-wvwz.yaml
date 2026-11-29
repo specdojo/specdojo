@@ -89,3 +89,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_2ff3dabfc6a04510a3cb0f8b16c033f2
+- v: 1
+  id: reg_5d34f5c189dc4527b0af6c2a201cf91a
+  ts: "2026-11-29T10:22:00Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: repos[].path の解決を主の作業ツリー基準に直し、記帳が残っていない場合の案内も直した。単体テストを追加し、tests/src/shared と typecheck は通った。専用 worktree で commit まで確かめる統合テストと案内文のテストは未追加。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: repos[].path の解決を主の作業ツリー基準に直し、記帳が残っていない場合の案内も直した。単体テストを追加し、tests/src/shared と typecheck は通った。専用 worktree で commit まで確かめる統合テストと案内文のテストは未追加。"
+  previous_event_id: reg_1d591fab04244c3d81b612f2ba8ad5c7
