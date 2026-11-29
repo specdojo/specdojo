@@ -83,3 +83,45 @@
       from: "-"
       to: "parent validation failed: test-unit"
   previous_event_id: reg_4894ac9880544634b7baedfb33489d83
+- v: 1
+  id: reg_3f30a03f1bf1454ab0a1201d2cdee586
+  ts: "2026-11-29T14:05:12Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: fields updated
+  changes:
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_126782ba512c427198b8755e05c03c5c
+- v: 1
+  id: reg_5568bc9015254d4b8a4b585ae008a296
+  ts: "2026-11-29T14:09:23Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-unit"
+      to: "-"
+  previous_event_id: reg_3f30a03f1bf1454ab0a1201d2cdee586
+- v: 1
+  id: reg_e956dc10c4df486485d34670e8bddaea
+  ts: "2026-11-29T14:15:10Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5568bc9015254d4b8a4b585ae008a296

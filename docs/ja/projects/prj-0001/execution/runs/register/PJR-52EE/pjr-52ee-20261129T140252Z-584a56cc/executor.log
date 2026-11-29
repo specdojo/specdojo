@@ -1,0 +1,21 @@
+PJR-52EE は親の項目で、作業はすでに 4 件の子の todo に分けてあります。4 件（PJR-40EE・PJR-3M4M・PJR-YNQG・PJR-T4E0）はどれも `item_status: done` でした。このタスクで実装や成果物は変えておらず、親の個票だけを直しました。
+
+**個票で直したところ**（`docs/ja/projects/prj-0001/controls/project-register/pjr-52ee-exec-watch-auto-recover.md`）
+
+- **作業内容の表**: `_TODO_` だった行を 3 行に置き換え、すべて `done` にしました。中身は、子の完了の確認、完了条件ごとの突き合わせ、CHANGELOG.md に子の記載があることの確認です。
+- **対応結果**: 次の 3 節を足しました。
+  - 「子の完了の確認」: 完了条件ごとに、どの子で満たしたかと回帰テストのファイルを書きました。
+  - 「迷った点と決めたこと」
+  - 「CHANGELOG に書く事項」: なし（子の 4 件で記載済み）。
+- **関連ドキュメント**: 登録簿運用ガイド、exec設定ガイド、routine運用ガイド、CLIコマンドリファレンス、Job実行設計、子の 4 件を載せました。
+
+**迷った点と決めたこと**
+
+- 子の個票には、統合の後に orchestrator が行う確認（`exec smoke` と routine 1 回の実行）の行が `open` のまま残っています。見張りの朝報告が 2026-11-28 まで毎日書かれているので、本番の routine で確かめられたと判断し、親の close を止める理由にはしませんでした。行そのものを `done` にしたわけではありません。
+- 保護された設定の変更案は、子の申し送りのとおり人の判断に残しました。案は 3 つで、prj-0001 の `.specdojo/exec-defaults.yaml` に `watch.remedies` を足す、routine に `--if-busy skip` を足す、cron の間隔を変える、です。
+
+**検証**: Prettier と markdownlint は問題なし、`validate:history-links` は失敗の行が出ませんでした。typecheck・lint・テストなどは親の runner が流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-52EE は親の項目。4 件の子の todo（PJR-40EE・PJR-3M4M・PJR-YNQG・PJR-T4E0）が done であること、完了条件と CHANGELOG の記載が子で満たされていることを確かめ、親の個票の作業内容・対応結果・関連ドキュメントを更新した。実装と成果物は変えていない。","handoff":["子の 4 件の作業内容に、統合の後の `exec smoke` と routine 1 回の実行の行が `open` のまま残っている。朝報告 `execution/reports/watch-scan/` が 2026-11-28 まで毎日書かれているので、本番の routine で確かめられたと判断し、親の close を止める理由にしなかった。","保護された設定の変更案は人の判断に残した。prj-0001 の `.specdojo/exec-defaults.yaml` に `watch.remedies` を足す案（PJR-3M4M）、`rtn-exec-watch-scan` に `--if-busy skip` を足す案（PJR-T4E0）、cron の間隔を 30 分にする案（PJR-40EE）。","CHANGELOG に書く事項: なし（利用者に影響する変更は子の 4 件で CHANGELOG.md に記載済み）。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-52ee-exec-watch-auto-recover.md","status":"passed","summary":"整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-52ee-exec-watch-auto-recover.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"valid 以外の行が出なかった"}]}
+</specdojo_executor_evidence>

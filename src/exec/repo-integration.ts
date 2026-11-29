@@ -355,6 +355,9 @@ function checkoutOfBranch(repoRoot: string, branch: string): string | undefined 
  */
 export function productMergeBlockers(product: ProductWorktree): RepoIntegrationBlocker[] {
   const block = (message: string): RepoIntegrationBlocker => ({ repo: product.name, message });
+  if (!existsSync(product.repoRoot)) {
+    return [block(`Product repository does not exist: ${product.repoRoot} (check repos[].path)`)];
+  }
   if (!existsSync(product.path)) return [block(`worktree is missing: ${product.path}`)];
   const blockers: RepoIntegrationBlocker[] = [];
   const leftover = worktreeStatusPaths(product.path).filter((path) => !isProductExcludedPath(path));

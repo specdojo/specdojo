@@ -357,6 +357,63 @@ describe("run record layout audit", () => {
     },
   );
 
+  it("exec validate --records-only ignores missing repos of both the target and another project", async () => {
+    const f = fixture();
+    for (const key of envKeys) delete process.env[key];
+    f.write(
+      join(f.repoRoot, ".specdojo/specdojo.config.json"),
+      JSON.stringify({
+        version: 1,
+        current_project: "test",
+        projects: {
+          test: {
+            execution_path: "execution",
+            repos: [{ name: "app1", path: "missing-app1" }],
+          },
+          other: { repos: [{ name: "app2", path: "missing-app2" }] },
+        },
+      }),
+    );
+    const paths = runRecordPaths(f.executionPath, "register", "PJR-TEST", "run-1");
+    for (const path of [paths.plan, paths.result, paths.evidence]) f.write(path);
+    process.chdir(f.repoRoot);
+    let output = "";
+    vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      output += String(chunk);
+      return true;
+    });
+    const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    const run = async () => {
+      const program = new Command();
+      registerExecCommands(program);
+      await program.parseAsync([
+        "node",
+        "specdojo",
+        "exec",
+        "validate",
+        "--project",
+        "test",
+        "--records-only",
+      ]);
+    };
+
+    await run();
+    expect(process.exitCode).toBe(0);
+    expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toContain(
+      'projects.other.repos[0].path "missing-app2" does not exist',
+    );
+    expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toContain(
+      'projects.test.repos[0].path "missing-app1" does not exist',
+    );
+    expect(output).not.toContain("ERROR:");
+
+    rmSync(paths.result);
+    output = "";
+    await run();
+    expect(process.exitCode).toBe(1);
+    expect(output).toContain("execution/runs/register/PJR-TEST/run-1/result.md: [missing]");
+  });
+
   it("rejects conflicting validation scopes", async () => {
     const program = new Command();
     program.exitOverride().configureOutput({ writeErr: () => {} });
