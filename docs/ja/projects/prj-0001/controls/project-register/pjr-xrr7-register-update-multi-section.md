@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -50,14 +50,37 @@ register update で複数の章を 1 回の記帳・1 回の commit で書ける
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                     | 担当 | 状態 | メモ                                                         |
+| --- | ---------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| 1   | `register update` の `--section` / `--section-file` を繰り返し指定にし、指定順に組にする | DEV  | done | `src/register/create-commands.ts`・`section.ts`              |
+| 2   | 個票更新と topic 変更の経路で複数の章を 1 件の event に記録する                          | DEV  | done | `src/register/update.ts`・`renumber.ts`・`command-types.ts`  |
+| 3   | 単体テストを足す（2 章を 1 回で書く・数の不一致・重複・途中の章のエラー）                | DEV  | done | `tests/src/register/section.test.ts`。1 組の既存テストは維持 |
+| 4   | コマンドリファレンスの `register update` の記述を直す                                    | DEV  | done | `docs/ja/specdojo/references/command-reference.md`           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `register update` の `--section` と `--section-file` を繰り返し指定にし、`register add` と同じ `pairSectionOptions` で指定順に組にした。数の不一致・空の値・同じ章の重複は、章のファイルを読む前（記帳の前）にエラーで止める。
+- 複数の章は個票へ指定順に適用し、1 件の event（本文が変わった章ごとの `field: section`）と 1 回の commit で記帳する。どれか 1 つの章が個票に無い・ファイルが読めない・見出しを含む場合は、どの章も書かない。`--dry-run` は章ごとに `section:` の行を出す。
+- 1 組だけの指定は、出力・event の `reason`（`section "<章>" updated`）・エラーの文言（`must be specified together` を含む）とも今までどおりである。2 組以上の `reason` は `sections "A", "B" updated` とした。
+- `--topic` と併用する経路（`retopicPjrItem`）も複数の章を受け取るようにした。
+
+### 5.2. 判断した点
+
+- 同じ章を 2 回指定した場合はエラーにした。後勝ちで黙って上書きすると、event に同じ章が 2 件残り、意図を読み違えやすいためである。`register add` には同じ制約を足していない（本項目の範囲外のため）。
+- 数の不一致のエラー文言を `--section and --section-file must be specified together in pairs (got N --section and M --section-file)` にそろえた。1 つだけ指定する今のエラーの文言（`must be specified together`）を含めたまま、数を示すためである。`register add` の同じエラーも同じ文言になる。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Added
+- 文案: `register update` の `--section` と `--section-file` を繰り返し指定できるようにし、複数の章を 1 回の記帳と 1 回の commit で差し替えられるようにした。数が合わない場合や同じ章を重ねた場合は記帳の前に止まる（PJR-XRR7）。
+
+### 5.4. 残課題
+
+- なし
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 起票の元: PJR-4EFH（案 4）
+- 影響先: [[specdojo:command-reference|コマンドリファレンス]] の `register update`
