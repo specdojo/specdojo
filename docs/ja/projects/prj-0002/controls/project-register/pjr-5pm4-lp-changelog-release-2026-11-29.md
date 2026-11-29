@@ -7,11 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-11-29T02:59:41Z"
+  block_reason: "executor validation failed or not run: npm run format:check"
 ---
 
 # PJR-5PM4 specdojo-lp の公開済み変更を CHANGELOG の 2026-11-29 節へ移す
