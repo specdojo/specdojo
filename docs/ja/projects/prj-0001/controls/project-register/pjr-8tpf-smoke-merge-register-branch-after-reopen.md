@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-8tpf-smoke-merge-register-branch-after-reopen
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T00:36:03Z"
+  completed_at: "2026-11-29T01:08:54Z"
+  conclusion: exec smoke に reopen の後の取り込みの段を足した（d450e25a80）。単体テストと、実際の JSEY が 1 回で通ったことで確かめた
   derived_from:
     - PJR-0FBB
 ---
