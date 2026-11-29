@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-XFCT
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/plan.md
   started_at: "2026-11-29T06:27:42.065Z"
-  completed_at: "2026-11-29T08:08:29.718Z"
+  completed_at: "2026-11-29T10:03:13.570Z"
   agent: opus-executor
-  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/plan.md"
 ---
 
 # Edit Result

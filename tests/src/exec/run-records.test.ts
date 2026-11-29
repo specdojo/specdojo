@@ -106,7 +106,8 @@ describe("run record layout", () => {
             records.evidence,
             records.state,
             records.log("executor.log"),
-            records.log("reporter.log"),
+            records.log("reporter-attempt-<n>.stdout.log"),
+            records.log("reporter-attempt-<n>.stderr.log"),
           ].map(normalize),
         ]);
         expect(content).toContain(`\`${origin}\``);

@@ -245,7 +245,8 @@ execution/
     evidence.json
     pipeline-state.json
     executor.log
-    reporter.log
+    reporter-attempt-<n>.stdout.log
+    reporter-attempt-<n>.stderr.log
   conventions/
   exec/events/
   grade/results/
