@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-fb3d-legacy-plan-change-report-out-of-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T00:33:38Z"
+  completed_at: "2026-11-29T01:08:12Z"
+  conclusion: 旧い置き場の plan・result の変更を範囲の外として報告し統合を止めるようにした（a38125f8dc）。統合テストと JSEY で確かめた
   derived_from:
     - PJR-0GPZ
 ---
