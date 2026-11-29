@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-7se0-lp-docs-lint
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-10-29T14:22:37Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T04:05:55Z"
+  conclusion: LP は @specdojo/docs-lint の lint:md で Markdown を検査し、specdojo 本体のパッケージと lint:fm は入れない
   derived_from:
     - PJR-HDTZ
 ---

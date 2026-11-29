@@ -90,3 +90,22 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_bcc63daa88b0412cb289cb5d0baac2d6
+- v: 1
+  id: reg_da3eb85c543444f6ba54c598d913b513
+  ts: "2026-11-29T04:05:55Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: indie の決定（案 A）のもと specdojo-orchestrator が LP を直し、検査とビルドが通ることを確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: LP は @specdojo/docs-lint の lint:md で Markdown を検査し、specdojo 本体のパッケージと lint:fm は入れない
+  previous_event_id: reg_1a79626ea6124c979a893d31420c3302
