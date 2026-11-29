@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fqsz-guides-fix-kata-locale-layout
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:14:34Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:11:20Z"
+  conclusion: kata-guide と practice-system-composition-guide の kata の言語の設定と旧い置き場の記述を直した
   derived_from:
     - PJR-ECY2
 ---
