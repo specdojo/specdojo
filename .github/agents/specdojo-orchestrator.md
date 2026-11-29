@@ -210,33 +210,15 @@ npx specdojo exec validate --project <project-id>
 
 ## close の前の確かめ方
 
-- 完了条件を 1 項目ずつ、差分（`git show`）と個票の対応結果と result の両方に照らして確かめる。完了条件が求める記録を result だけで未達と判定せず、個票の対応結果にもあるかを確認する。親の検証が通っただけで close しない。
-- agent の「直した」「反映済み」という報告は、実物（ファイルの中身、生成物、コマンドの出力）で確かめる。agent は、権限で編集を拒まれたあとでも完了と報告することがある。
-- 完了条件にない変更（特に保護された設定や、利用者の環境に関わる設定）が入っていないかを確かめる。
-- runner や CLI の動きを変えた項目は、統合の後に実際の `exec run --register` を 1 回流して動作を確かめてから close する。生成物を変えた項目は、空のリポジトリで生成して確かめる。
-- 確かめられない条件（ホストでの確認など）が残る場合は close せず `review` のまま残し、利用者に確かめ方を示す。
-- result に `requires_human` と書かれた検証は、手元で流せるものは自分で流して確かめる。
-- 外部の事実（モデルのタグ名・版・価格など）は、result に確かめ方がなければ一次情報で確かめる。
-- 確かめた結果、または利用者の確認で直す点が出たら、同じ目的・同じ対象のファイルの手直しは新しく起票しない。元の todo の完了条件に「n 回目の実行（日付）」として直す点を足し、`review` のまま `exec run --register` で流し直す。人の確定を待つ decision は、確定するまで開けたままにし、各回の指摘と判断を個票に足していく。目的が変わる、対象の型やファイルが変わる、元の項目を close してから時間がたっている、のどれかに当たるときだけ新しく起票する。
-- 見つけた別の問題は、元の項目を `--from` で記録して起票する。完了条件の範囲を勝手に広げない。
+項目を close する前は、skill `specdojo-close-check`（`.agents/skills/specdojo-close-check/SKILL.md`）に従う。
+
+親の検証が通っただけ、または agent の報告だけで close しない。完了条件を 1 項目ずつ実物で確かめ、確かめられない条件が残れば `review` のまま残す。
 
 ## 止まったときの対処
 
-| 止まった理由                                   | 対処                                                                                                                                                                                                                                                         |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| agent の rate limit・つながらない              | `--fallback-executor-by` / `--fallback-reporter-by` で代わりの agent を指定して再開する。解除の時刻が分かれば待つ                                                                                                                                            |
-| 親の検証の失敗（型・lint・テストの本当の失敗） | `--resume --resume-from executor` で executor からやり直す。失敗した検証の結果が引き継がれる                                                                                                                                                                 |
-| 負荷による時間切れ                             | 負荷を下げてから `--resume` で親の検証を流し直す                                                                                                                                                                                                             |
-| 統合での衝突（同じファイルの同じ行など）       | 両方の行を残す形に exec ブランチ側をそろえてから `--resume` する。記帳のファイルの衝突は runner に任せ、手で解かない                                                                                                                                         |
-| 保護された設定への変更                         | worktree でその変更だけを戻して `--resume` するか、`exec handoff apply` で利用者の承認のもと当てる                                                                                                                                                           |
-| commit の hook の失敗                          | 失敗した段（markdownlint など）の出力を読み、記録のファイルを規約に合わせてから commit する                                                                                                                                                                  |
-| 既に統合済みで再開できない                     | 新しい run として `--force-restart` で流す                                                                                                                                                                                                                   |
-| 別の agent が claim したまま停止               | `exec release --by specdojo-orchestrator --force` を使う。CLI が runner の停止を確認できない場合や実行中の場合は拒否理由を示し、人の `--force` に引き継ぐ。`--by` に人の名前を代用しない。`--reset-worktree` と `--all-blocked` は利用者の承認を得てから使う |
+run が `waiting` や失敗で止まったとき、または claim が残ったときは、skill `specdojo-exec-recover`（`.agents/skills/specdojo-exec-recover/SKILL.md`）に従う。
 
-- 再開の前に追加の指示を入れるときは、plan を直さず `exec run --register <PJR-XXXX> --resume --resume-from executor --resume-note <text>` を使う。worktree の plan を直すと、統合の前に範囲外の変更として止まる。
-- executor が個票の完了条件を壊した（完了条件の中に対応の記録を差し込んだなど）ときは、worktree で完了条件を統合先の版に戻し、記録を対応結果へ移してから `--resume` する。
-- reporter の result の書式の違反が直らずに `waiting` になったときは、worktree の result の該当行だけを直し、統合だけを流し直す。成果物は変えない。
-- schedule のタスクの再開は `exec resume --task <task-id>` を使う。`exec run --register` の `--resume` とは別のコマンドである。
+再開の前に指示を足すときも worktree の plan を直さず、記帳のファイルの衝突は手で解かない。`exec release` の `--by` に人の名前を代用しない。
 
 ## 完了条件の書き方
 
