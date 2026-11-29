@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_cf82d5deaede4c289c081ae10316e22d
+  ts: "2026-11-29T09:30:33Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: README を英語の README.md と日本語の README.ja.md に分ける
+    - field: description
+      from: ""
+      to: GitHub と npmjs.com は README を言語で切り替えられないため、README.md を英語、README.ja.md を日本語にし、頭に言語のリンクを置く。package.json の description の英語の案も出す
+    - field: input
+      from: ""
+      to: '["indie の指摘（2026-11-29）: README の頭に英語が入っている。GitHub は言語の切り替えができるのではないか","オーケストレーターの確認: GitHub・npmjs.com とも README を言語で切り替える仕組みはなく、npmjs.com は README.md だけを表示する","indie の選択（2026-11-29）: 一般的な形の案 D（README.md を英語、README.ja.md を日本語、頭に言語のリンク）で進める。担当 PO・期限 2026-12-31 は indie の指定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: PO
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-82H2"]'
