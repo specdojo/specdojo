@@ -135,6 +135,14 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 - 手直しで合格した型の 090 は `exec reopen` してから流し直す。`exec reopen` は人の actor だけが使えるため、オーケストレーターはスクリプト（`tmp/orchestrator/` に置く）を用意して利用者に流してもらう。持ち主以外の claim の release（`--force`）も同じ（扱いは PJR-E189）。
 - 個票の完了条件や作業内容などの章の本文を差し替えるときは、`register update --section <章の名前> --section-file <path>` を使う（[[prj-0001:pjr-7kxw-register-update-section-body|PJR-7KXW]]）。`--section-file` は見出しを含むファイルを受け付けないため、対応結果に小節（「CHANGELOG に書く事項」など）を書くときは個票を直接直して commit する。統合中の run がないこと（`.git/index.lock` がないこと）を確かめ、commit は対象のファイルだけに限る（`commit -- <path>`）。
 
+### 6.4. guide・philosophy・standard・reference の評価
+
+- guide・philosophy・standard・reference は、kata と同じく評価 → 改善の todo → 手直しの周期で回す。評価は `grade run --target deliverable --path <document.md>` で流す。自動探索では選ばれないため、`--path` を繰り返して対象を明示する。plan は文書の `type` に対応する `<type>-authoring-standard` を物差しとして参考資料に載せる（PJR-100S）。
+- 評価者は `--by` と `--fallback-by` で明示する。省くと名簿の既定の評価者になり、使わないと決めた agent が選ばれることがある。
+- 定期の見直しでは、`grade list --target deliverable --path ... --changed-only` と `--ungraded` で、本文が変わった文書と未評価の文書を選ぶ。書き方の標準を直したときは `--changed-only` で拾えないため、その種類の文書を `--path` で明示して流し直す。
+- 指摘は文書ごとに改善の todo を起票し、完了条件に「`grade` の verdict が `pass`」と手直しの範囲（「grade の指摘への手直しの範囲と止め方」）を書く。標準そのものの問題が原因の指摘は、標準の手直しの todo に分ける。
+- 手直しの合否は、手直し後の `grade run --target deliverable --path <document.md>` の verdict が `pass` であることで判定する。
+
 ## 7. 落とし穴
 
 - 待機が自分自身を数える: `while pgrep -f "register PJR-XXXX"` のような待機は、待機のコマンドの文字列にも同じ語が含まれるため、自分自身に一致して終わらない。結果の行の有無か、プロセスの番号（`kill -0 <pid>`）で待つ。
