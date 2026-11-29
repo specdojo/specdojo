@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XE6W",
+  "run_id": "pjr-xe6w-20261129T033751Z-8b611b01",
+  "updated_at": "2026-11-29T03:39:08.002Z",
+  "stages": {
+    "executor": {
+      "status": "pending",
+      "actor": "opus-executor",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "running",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T03:39:08.002Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE6W/pjr-xe6w-20261129T033751Z-8b611b01/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XE6W/pjr-xe6w-20261129T033751Z-8b611b01/result.md"
+  }
+}
