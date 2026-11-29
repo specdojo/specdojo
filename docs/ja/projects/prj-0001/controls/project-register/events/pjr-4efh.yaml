@@ -80,3 +80,29 @@
       from: _TODO_
       to: "2026-12-07"
   previous_event_id: reg_c5c1cc7d2cfa47108cb729c4e1bb4b76
+- v: 1
+  id: reg_4fcdb35de2504e30b9e9d24b95470792
+  ts: "2026-11-29T04:03:53Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_aa8b165b38c8412083bd2be190882fad
+- v: 1
+  id: reg_c78bbc8e8ba249f8a6241d93e69e7159
+  ts: "2026-11-29T04:18:35Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_4fcdb35de2504e30b9e9d24b95470792
