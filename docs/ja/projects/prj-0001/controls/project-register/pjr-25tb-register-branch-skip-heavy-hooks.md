@@ -29,7 +29,15 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-4EFH の案 1 の `lefthook.yml` の変更の全文の案を、個票の対応結果と報告の `handoff` に書く。`lefthook.yml` は保護された設定のため executor は変えない。反映は indie の承認のもとオーケストレーターが行う。
+-
+- 飛ばす条件（専用ブランチの名前、または個票とイベントだけの commit）と、飛ばしても検査が抜けない理由（CLI が commit の前に作り直しと検査を済ませていること）を書く。
+-
+- 反映した後に、記帳 1 件の時間をオーケストレーターが測り直す手順を書く。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
