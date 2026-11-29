@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-m1sq-dist-hook-skip-sync-branch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T10:30:48Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-29T11:03:48Z"
+  conclusion: 配る pre-commit の入口が、設定の専用ブランチへの commit では register-build と catalog-validate を飛ばすようにした
   derived_from:
     - PJR-25TB
 ---
