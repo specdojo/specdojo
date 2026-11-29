@@ -112,3 +112,16 @@
       from: "parent validation failed: test-unit"
       to: "-"
   previous_event_id: reg_3f30a03f1bf1454ab0a1201d2cdee586
+- v: 1
+  id: reg_e956dc10c4df486485d34670e8bddaea
+  ts: "2026-11-29T14:15:10Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5568bc9015254d4b8a4b585ae008a296
