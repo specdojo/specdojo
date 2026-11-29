@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: high
   difficulty: hard
   registered_at: "2026-11-28T14:42:44Z"
+  completed_at: "2026-11-29T01:09:31Z"
+  conclusion: PJR-FB3D で直した。旧い置き場の plan・result の変更は範囲の外として報告され、統合が止まる
 ---
 
 # PJR-0GPZ 旧い置き場の plan・result への変更が commit の範囲から黙って外され、run が成功で終わる
