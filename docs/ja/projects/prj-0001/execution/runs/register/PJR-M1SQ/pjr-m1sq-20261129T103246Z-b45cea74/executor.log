@@ -1,0 +1,17 @@
+`specdojo-pre-commit.mjs` は、登録簿の専用ブランチへの commit で `register-build` と `catalog-validate` を飛ばすようになりました。追加した統合テスト 7 件は通りました。
+
+`npm run typecheck`・`npm run test:unit`・`npm run lint:ts`・`npm run lint:md:changed` も通りました。`lint:ts` の警告は 45 件で、エラーはありません。親 runner の検証と `npm run test:integration` の全件は、この実行では流していません。
+
+- **判定:** 今のブランチ名を、設定の専用ブランチと照らします。
+  - `sync.enabled` が true の project は、`sync.branches.<kind>.branch` です。未指定なら `project/<id>/sync/<kind>` になります。
+  - そうでなく `register_sync.enabled` が true の project は、`register_sync.branch` です。未指定なら `project/<id>/register` になります。
+  - 一致したときは `[specdojo-hook] skipped <command>: ...` を 1 行出して終了コード 0 で終わります。
+- **今までどおり流す場合:** 設定を読めないとき、detached HEAD のとき、設定がないとき、develop や feature のブランチのときです。
+- **入口:** Node 標準だけで動く plain JS のままです。
+- **テスト:** `tests/templates/lefthook/tools/specdojo-pre-commit.integration.test.ts` を追加しました。実 Git を使うため統合テストにしています。detached HEAD の場合は、テストを書いていません。
+- **文書:** `command-reference.md` の配るフックの説明に、専用ブランチで飛ばすことを書き足しました。
+- **個票:** 作業内容の表、対応結果、「CHANGELOG に書く事項」の小節を更新しました。`CHANGELOG.md` と保護された設定は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"配る pre-commit の入口 specdojo-pre-commit.mjs が、登録簿の専用ブランチ（sync の branches、互換の register_sync、どちらも既定名を含む）の commit で register-build と catalog-validate を飛ばすようにした。飛ばしたときは 1 行出力する。設定を読めない場合・detached HEAD・設定なしでは今までどおり流す。統合テストを追加し、command-reference.md と個票の対応結果（CHANGELOG 案を含む）を更新した。","handoff":["判定は、今のブランチ名と、project ごとの sync.branches（未指定なら project/<id>/sync/<kind>）または互換の register_sync.branch（未指定なら project/<id>/register）との一致で行う。sync.enabled または register_sync.enabled が true の project だけを対象にした。lefthook.yml の project/*/sync/* の固定指定と違い、改名された専用ブランチにも効く。","detached HEAD の判定はテストしていない。git symbolic-ref が失敗する場合に流す実装で、コードの上でのみ確認した。","CHANGELOG 案（区分 Changed）: 利用者に配る specdojo-pre-commit.mjs が、登録簿の専用ブランチへの commit では register-build と catalog-validate を飛ばすようにした（PJR-M1SQ）。個票の対応結果にも同じ案を書いた。","親の検証（npm run test:integration など）は runner が実行する。"],"validations":[{"command":"npm run typecheck","status":"passed","summary":"エラーなし"},{"command":"npm run lint:ts","status":"passed","summary":"エラー 0 件、警告 45 件（既存の max-lines など）"},{"command":"npm run test:unit","status":"passed","summary":"276 ファイル、4865 件が成功"},{"command":"npm run lint:md:changed","status":"passed","summary":"エラーなし"},{"command":"npx vitest run --config vitest.integration.config.ts tests/templates","status":"passed","summary":"追加した統合テスト 7 件が成功"}]}
+</specdojo_executor_evidence>
