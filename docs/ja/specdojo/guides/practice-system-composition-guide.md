@@ -43,7 +43,9 @@ SpecDojo core の rulebook / standard / recipe / sample / template は、npm pac
 
 文書 ID のインデックスは、利用リポジトリの `docs/` と、resolver が返す package ルート配下の上記 5 種別のディレクトリを別スコープとして走査します。同一スコープ内で同じ ID が複数のファイルにあればエラーです。利用リポジトリと package の間で同じ ID がある場合は正常な override として利用リポジトリ側を採用します。どちらにも存在しない ID は未解決のままです。
 
-0.4.4 では移行互換として旧 `docs/ja/kata/<種類>s/` も読みます。旧配置を見つけた場合は authority サブディレクトリへの移動を案内し、新旧に同じ ID がある場合は新配置を優先して警告します。
+旧 `docs/ja/kata/<種類>s/` も移行互換として読みます。旧配置を見つけた場合は authority サブディレクトリへの移動を案内し、新旧に同じ ID がある場合は新配置を優先して警告します。
+
+上記の `docs/ja/specdojo/` は既定の言語 `ja` の配置です。設定の `kata_locale` で `en` を選ぶと `docs/en/specdojo/` の同じ ID・同じ相対パスの文書を先に探し、無ければ `ja` に戻ります。詳細は [[specdojo:specdojo-config-reference|設定リファレンス]] を参照してください。
 
 package の探索では `node_modules` 全体を再帰走査せず、resolver が返した SpecDojo package の対象ディレクトリだけを読みます。この解決結果は CLI の wikilink とカタログ検証に使います。VitePress で package 側文書を配信するためのステージングは、docs サイトのビルド責務として別に扱います。
 

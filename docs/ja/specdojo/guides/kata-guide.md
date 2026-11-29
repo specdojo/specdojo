@@ -72,7 +72,9 @@ template は、記述する部分を _TODO_ などのプレースホルダとし
 
 利用者が作る kata はリポジトリ単位の `kata_authority` を使い、`docs/ja/specdojo/{rulebooks,recipes,samples,templates}/<kata_authority>/` に置きます。たとえば `customer:payment-rulebook` の配置は `docs/ja/specdojo/rulebooks/customer/payment-rulebook.md` です。`specdojo:` は SpecDojo 本体専用であり、利用者リポジトリでは新規作成できません。これにより、同じリポジトリの複数 project で型を共有しながら、将来追加される同名の同梱 kata と衝突しません。
 
-0.4.4 のあいだは旧 `docs/ja/kata/` 配置も読みますが、解決時に新配置への移動案内を出します。同じ ID が新旧の両方にある場合は authority サブディレクトリ側を使い、旧ファイルの削除を案内します。
+旧 `docs/ja/kata/<種類>s/` 配置も移行互換として読み、解決時に新配置への移動案内を標準エラーへ出します。同じ ID が新旧の両方にある場合は authority サブディレクトリ側を使い、旧ファイルの削除を案内します。
+
+SpecDojo 同梱の kata は、設定の `kata_locale`（`ja` / `en`、既定 `ja`）で選んだ言語の `docs/<locale>/specdojo/<種類>s/` を先に探し、無ければ `ja` に戻ります。キーと解決順は [[specdojo:specdojo-config-reference|設定リファレンス]] を参照してください。
 
 `kind: generated` の成果物には実践の型を適用しません。成果物ごとの型宣言は置かず、`kind` から非適用を導出します。rulebook を持たない成果物は成果物カタログの `rulebook: not-needed` で表します。
 

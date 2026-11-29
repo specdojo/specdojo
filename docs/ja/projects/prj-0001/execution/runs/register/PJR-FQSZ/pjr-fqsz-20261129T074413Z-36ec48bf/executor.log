@@ -1,0 +1,11 @@
+`kata-guide` と `practice-system-composition-guide` を直しました。親の検証と `npm run validate:history-links` は実行していません。`prettier --write` は 3 ファイルに通しました。
+
+- **旧配置の確認:** 旧 `docs/ja/kata/` は 0.10.0 でも読まれています。`src/kata/authoring.ts` が旧配置を読んで警告を出し、`src/kata/command.ts` の `kata list` も旧配置を列挙します。
+- **旧配置の記述（KG-2・PC-2）:** 両ガイドの「0.4.4 のあいだ／では」を外し、移行互換として今も読む、と直しました。廃止時期は実装にも CHANGELOG にもないので書いていません。
+- **`kata_locale` の記述（KG-1・PC-1）:** 両ガイドに 1 文を足しました。選んだ言語の `docs/<locale>/specdojo/` を先に探し、無ければ `ja` に戻る、という内容です。設定リファレンスへは wikilink で誘導しています。
+- **個票:** 作業内容、対応結果、「CHANGELOG に書く事項」（なし）、残課題、関連ドキュメントを埋めました。
+- **直さなかった食い違い:** 設定リファレンスとコマンドリファレンスにも同じ「0.4.4 のあいだ」の文言が残っています。完了条件の対象外なので触っていません。X-3 の「1 文書に正本を置いて他は参照にする」は、この 2 文書を直す別の todo に回します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"kata-guide と practice-system-composition-guide に kata_locale の 1 文を足し、旧配置の記述を実装（0.10.0 でも読まれている）に合わせて直した。個票の作業内容・対応結果を更新した。","handoff":["設定リファレンスとコマンドリファレンスにも「0.4.4 のあいだ」の文言が残る。完了条件で対象外のため未修正。X-3 の「1 文書に正本を置いて他は参照にする」とあわせて別の todo で直す。","旧 docs/ja/kata/ の読み取りは src/kata/authoring.ts と src/kata/command.ts で今も有効。ガイドは版の限定を外し「移行互換として今も読む」とした。廃止時期は未定のため書いていない。","CHANGELOG に書く事項: なし（文書の記述を実装に合わせただけ）。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-fqsz-guides-fix-kata-locale-layout.md docs/ja/specdojo/guides/kata-guide.md docs/ja/specdojo/guides/practice-system-composition-guide.md","status":"passed","summary":"3 ファイルを整形した。ガイド 2 本は変更なし。"},{"command":"npm run validate:history-links","status":"not_run","summary":"個票は履歴蓄積ファイルで検査の対象だが、実行していない。個票の Markdown リンクは wikilink のみで書いた。"}]}
+</specdojo_executor_evidence>
