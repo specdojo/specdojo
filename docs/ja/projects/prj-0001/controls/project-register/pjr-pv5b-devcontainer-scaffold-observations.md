@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-10-12T03:21:44Z"
+  completed_at: "2026-11-29T22:31:14Z"
+  conclusion: devcontainer scaffold の実機確認の気づきは、PJR-2H5F と PJR-J2AS で直した
 ---
 
 # PJR-PV5B devcontainer scaffold の実機確認で気づいた点
