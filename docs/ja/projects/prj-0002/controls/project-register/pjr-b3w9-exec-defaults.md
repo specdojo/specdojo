@@ -24,7 +24,10 @@ CLI の起動方法（本体の checkout で `npx specdojo` が、その checkou
 
 ## 2. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `.specdojo/specdojo.config.json` の `projects.prj-0002.run` に、indie が承認した `parent_validations`（specdojo-lp で流す検証）と `parent_validations_exclude` を書く。共有の `.specdojo/exec-defaults.yaml` は変えない。
+- 設定は保護された設定のため、indie の承認のもと specdojo-orchestrator が `feature/prj-0002/<topic>` で直し、develop へ `--no-ff` で取り込む。
+- `exec run --register --dry-run` が設定のエラーなく通り、統合の後に prj-0002 の項目を 1 件 `exec run --register` で流して、specdojo-lp の検証が親の検証として流れることを確かめる。
+- 運用メモの「止まったときの再開」の、LP の検査を `requires_human` で記録する回避策を、設定の後の動きに合わせて書き直す。
 
 ## 3. 作業内容
 
