@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-25TB",
   "run_id": "pjr-25tb-20261129T063632Z-7ddca1e6",
-  "updated_at": "2026-11-29T06:39:24.719Z",
+  "updated_at": "2026-11-29T06:40:35.451Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-29T06:39:24.719Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T06:40:35.451Z",
       "artifact_ref": null
     }
   },
