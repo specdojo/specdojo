@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-FQSZ",
   "run_id": "pjr-fqsz-20261129T074413Z-36ec48bf",
-  "updated_at": "2026-11-29T07:46:44.984Z",
+  "updated_at": "2026-11-29T07:47:56.156Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-29T07:46:44.984Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T07:47:56.156Z",
       "artifact_ref": null
     }
   },
