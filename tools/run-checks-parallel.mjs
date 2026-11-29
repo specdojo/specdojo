@@ -19,7 +19,20 @@ export const STATIC_CHECKS = [
   "validate:schema",
   "validate:catalog",
   "validate:history-links",
+  "docs-site:typecheck",
 ];
+
+/**
+ * `npm run <name>` では引けない検査の引数（PJR-SVKR）。
+ * docs-site の型検査はルートの package.json に script が無いため、パッケージ側の script を呼ぶ。
+ */
+const CUSTOM_NPM_ARGS = {
+  "docs-site:typecheck": ["--prefix", "packages/docs-site", "run", "--silent", "typecheck"],
+};
+
+function npmArguments(script) {
+  return CUSTOM_NPM_ARGS[script] ?? ["run", "--silent", script];
+}
 
 const USAGE = `Usage: node tools/run-checks-parallel.mjs [--test] [--max-workers <n>] [--concurrency <n>]
 
@@ -67,7 +80,7 @@ function npmCommand() {
 function runNpmScript(script, env) {
   const startedAt = Date.now();
   return new Promise((resolve) => {
-    const child = spawn(npmCommand(), ["run", "--silent", script], {
+    const child = spawn(npmCommand(), npmArguments(script), {
       env,
       shell: process.platform === "win32",
       stdio: ["ignore", "pipe", "pipe"],
