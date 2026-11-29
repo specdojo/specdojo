@@ -2,15 +2,16 @@
 specdojo:
   id: prj-0001:pjr-06y5-orchestrator-handoff-20261128-1548
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-28T15:49:00Z"
   due_on: null
+  completed_at: "2026-11-29T01:12:02Z"
 ---
 
 # PJR-06Y5 オーケストレーターの引き継ぎ（2026-11-28 15:48 UTC）
