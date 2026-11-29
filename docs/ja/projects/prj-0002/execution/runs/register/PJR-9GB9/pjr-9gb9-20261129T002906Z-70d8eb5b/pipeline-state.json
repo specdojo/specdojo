@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-9GB9",
   "run_id": "pjr-9gb9-20261129T002906Z-70d8eb5b",
-  "updated_at": "2026-11-29T00:34:26.680Z",
+  "updated_at": "2026-11-29T00:34:43.435Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,12 +29,29 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-29T00:34:26.680Z",
-      "completed_at": null,
-      "artifact_ref": null
+      "completed_at": "2026-11-29T00:34:43.435Z",
+      "artifact_ref": null,
+      "repos": {
+        "specdojo-lp": {
+          "status": "merged",
+          "commit": "865b222fef59593d58ce4c85dba25e38edd89ebf",
+          "merged_at": "2026-11-29T00:34:39.880Z"
+        },
+        "specdojo-assets": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-29T00:34:39.881Z"
+        }
+      }
     }
   },
   "artifacts": {
