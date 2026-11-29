@@ -41,7 +41,11 @@ specdojo:
 
 ## 4. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 1 回目（2026-10-29）: `@specdojo/docs-lint` を devDependencies に入れ、`lint:md`・`lint:fm`・`.markdownlint.yaml`・`.remarkrc.yaml` を置いた（LP の `1e7f1d6`）。`lint:fm` が frontmatter の schema を `specdojo` パッケージから読むため、specdojo 本体 `^0.5.0` も入れた。この時点で個票を close していなかった。
+- 2 回目（2026-11-29）: indie から、LP に specdojo 本体のパッケージは入れないほうがよいとの指摘があり、案 A（本体を外し `lint:fm` をやめる）に決めた。specdojo-orchestrator が LP の `feature/prj-0002/lp-drop-specdojo-package` で、`specdojo` を devDependencies から外し、`lint:fm` の script と `.remarkrc.yaml` を消して、`develop` へ取り込んだ（`4f61691`、merge `244fddd`）。
+- `package-lock.json` からは specdojo とその依存の記載が消えた。あわせて、先に `package.json` へ足していた `license` が lock の root に入った。
+- 検証: LP で `npm run lint:md`・`npm run format:check`・`npx eslint .`・`npm run typecheck`（0 errors）・`npm run build` が通った。
+- 残課題: LP の設計文書 2 つ（`tsd-*.md`）の frontmatter は検査しなくなった。docs-lint が schema を自分で持つようになれば、`lint:fm` を戻せる。
 
 ## 5. 関連ドキュメント
 
