@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-XFCT"]'
+- v: 1
+  id: reg_785b22da744842da8c09cf325d7f6164
+  ts: "2026-11-29T13:08:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_43c2e67052274aa2ac3439109afbefd8

@@ -30,7 +30,11 @@ exec run の --resume-note の文を plan に書くとき、山括弧のプレ�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- runner が `--resume-note` の文を plan に書くとき、山括弧のプレースホルダ（`<n>` など）が素のまま入り、frontmatter の lint（`lint-fm-changed`）で親の検証が落ちる（2026-11-29 の PJR-XFCT で起きた）。plan に書く前に、山括弧を含む語をコードの書式で囲むか、別の安全な形にする。
+- 直し方は executor が決め、理由を個票の対応結果に書く。すでにコードの書式で書かれた部分は二重に囲まない。
+- 山括弧を含む再開の指示で plan を作り、lint が通ることを単体テストまたは統合テストで確かめる。
+- コマンドリファレンスの `--resume-note` の記述に、書き方の注意が要れば足す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えず、変更が要る場合は案を個票の対応結果と報告の `handoff` に書く。作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。`CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
