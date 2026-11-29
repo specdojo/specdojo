@@ -67,3 +67,16 @@
       from: _TODO_
       to: "2026-12-31"
   previous_event_id: reg_4736b6c682df4076a1a22ada642dd57e
+- v: 1
+  id: reg_050845918be04d648e9c1d302a22541d
+  ts: "2026-11-29T06:00:49Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ae35fe9f9e314cb39c10511266583400
