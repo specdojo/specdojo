@@ -225,7 +225,7 @@ worktree を再利用する `exec resume` では、再開直前の worktree resu
 
 ## 4. アーカイブと再実行
 
-完了済み plan の扱いと、完了済み task をやり直すときの手順を示します。
+完了済み plan の扱いと、完了済み task をやり直したときの記録を示します。
 
 ### 4.1. アーカイブ
 
@@ -239,20 +239,6 @@ specdojo exec archive --project <project-id> --task <task-id>
 
 ### 4.2. 再実行
 
-完了済み task をやり直す場合は、新しい run の plan / result を生成してカレントリポジトリで実行します。
+完了済み task をやり直すと、次の `exec plan` / `exec run` は新しい run の plan / result を作ります。`reopen` は過去 run の plan / result を変更せず、過去の完了状態は保存した記録と `complete` / `reopen` event で追跡します。同じ run の続きは `exec resume` で再開します。
 
-```bash
-specdojo exec run --project <project-id> --task <task-id>
-```
-
-状態イベントは追加されません。完了判定を取り消して Schedule の進捗へ再度反映したい場合は、`reopen`、`claim`、`run`、`complete` を明示的に実行します。
-
-```bash
-specdojo exec reopen --project <project-id> --task <task-id> --by <human-actor> --msg "completion criteria unmet"
-specdojo exec refresh --project <project-id>
-specdojo exec claim --project <project-id> --task <task-id> --by <actor> --msg "rerun"
-specdojo exec run --project <project-id> --task <task-id>
-specdojo exec complete --project <project-id> --task <task-id> --by <actor> --msg "rerun done"
-```
-
-`reopen` は過去 run の plan / result を変更しません。次の `exec plan` / `exec run` は新しい run を作り、過去の完了状態は保存した記録と `complete` / `reopen` event で追跡します。同じ run の続きは `exec resume` で再開します。
+軽量の再実行と、`reopen` で完了判定を取り消してから `claim`・`run`・`complete` をやり直す手順、`reopen` の条件は [[specdojo:exec-operation-guide|exec運用ガイド]] の「完了済みタスクをtodoに戻す」「完了済みタスクの再実行」を正本とします。

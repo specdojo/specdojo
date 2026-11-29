@@ -1,0 +1,21 @@
+ガイドで重複していた 7 つの説明について、それぞれ正本を 1 か所に決め、ほかのガイドは wikilink の参照に置き換えました。`npm run validate:history-links` は通りました。`lint:md` などは親 runner の検証で確かめます。
+
+| 重複していた説明 | 正本にした文書 |
+| --- | --- |
+| register の実行場所と post-review の既定（XE6W 5.2 No 3） | exec設定ガイド |
+| 検証の判定規則（XE6W 5.2 No 4・5.3 No 7） | exec設定ガイドの「evidence とログの引き渡し方針」 |
+| `related: true` のときに全件テストを流す時機（XE6W 5.2 No 5） | exec運用ガイド |
+| reopen からやり直す再実行の手順（XE6W 5.2 No 6・5.5 No 5） | exec運用ガイド |
+| commit から除くパスの一覧（XE6W 5.4 No 1） | exec worktree運用ガイドの「commit」 |
+| `Refs:` の運用（X250 S6・B6） | ドキュメント構成ガイドの「result によるトレーサビリティ」 |
+| 承認方式（X250 B4・G3） | 登録簿運用ガイド |
+
+- **消す側にしかなかった説明は、正本へ移してから消しました。** `runner_context` の 2 項目、merge の方式ごとの表と squash の設定、承認節への書き戻しが当たります。
+- **洗い出しと実装の食い違いが 1 点ありました。** 実装は `.specdojo/doc-index.json` も commit から除きますが、除外の表にありませんでした。正本の表に 1 行足し、個票の対応結果に書きました。
+- **T9（G4）の見張りの節は移さないと決めました。** 設定は exec設定ガイド、動きと記録は登録簿運用ガイドに既に分かれていて重複がありません。行数の上限もなく、新しいガイドを作るとこの項目の対象の外になります。
+
+変えたのは対象のガイド 8 本と個票だけで、英語版と `CHANGELOG.md` は変えていません。CHANGELOG の区分と行の文案は個票の対応結果に書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"exec 系 4 本と docs 系のガイドで重複していた 7 種類の説明について正本を決め、ほかは wikilink の参照に置き換えた。対象は PJR-XE6W の No 5 と、PJR-X250 の T8（S6・B4・B6・G3）・T9（G4）。消す側にしかなかった事実（`runner_context` の 2 項目、merge の方式の表と squash の設定、承認節への書き戻し）は正本へ移した。除外の正本の表には、実装で確かめた `.specdojo/doc-index.json` を足した。T9（G4）は節を移さないと決めた。個票の作業内容と対応結果（正本と理由の表、食い違い、判断した点、CHANGELOG の文案）を更新した。変えたファイル: docs/ja/specdojo/guides/ の exec-operation-guide.md、exec-config-guide.md、exec-worktree-guide.md、plan-result-lifecycle-guide.md、docs-structure-guide.md、branch-workflow-guide.md、register-operation-guide.md、release-v0-3-0-migration-guide.md と、個票 pjr-3bzv-guides-dedupe-canonical.md。","handoff":["T9（G4）: 登録簿運用ガイドの見張り・手当て・診断の節は移さないと決めた。設定は exec設定ガイド、動きと記録は登録簿運用ガイドに既に分かれていて重複がない。`guide-authoring-standard` に行数の上限がなく、移し先の exec運用ガイドも 1,000 行近い。新しいガイドを作るとこの項目の対象の外になる。長さが問題になれば、別の項目で分けるかを決める。","洗い出しと実装の食い違い: XE6W 5.4 No 1 の除外の表に `.specdojo/doc-index.json` がなかった（`src/exec/worktree-ops-commit.ts` の `isCommitTargetPath` は除く）。正本にした exec worktree運用ガイドの表に 1 行足した。","変えた箇所の文書へのリンクは wikilink で書いた。変えていない箇所の Markdown リンク（例: exec運用ガイドの「失敗理由の要約だけでは」の段落）はそのままにした。","CHANGELOG に書く事項（個票の 5.5 と同じ）: 区分は「変更（文書）」。行の文案は「exec 系と文書・ブランチ・登録簿のガイドで重複していた説明（register の実行場所と post-review の既定、検証の判定規則、全件テストの時機、再実行の手順、commit から除くパス、`Refs:` の運用、承認方式）の正本を決め、ほかのガイドは参照に置き換えた（PJR-3BZV）。」"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含む履歴蓄積ファイルがすべて valid"},{"command":"npx prettier --write <changed md files>","status":"passed","summary":"変更したガイド 8 本と個票を整形した（変わったのは表の列の揃えだけ）"}]}
+</specdojo_executor_evidence>
