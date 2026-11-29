@@ -7,12 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  completed_at: "2026-11-29T01:07:33Z"
   conclusion: PJR-FB3D・PJR-8TPF の統合後に exec smoke で start → review と実体 actor（sonnet-executor）を確かめた（2026-11-29）。8TPF の取り込みの段で、1 回で通った
   autopilot: approved
 ---

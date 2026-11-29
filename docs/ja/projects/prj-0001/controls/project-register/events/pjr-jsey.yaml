@@ -5957,3 +5957,19 @@
       from: PJR-3R7V の統合後に exec smoke で start → review と実体 actor（sonnet-executor）を確かめた（2026-11-29）
       to: PJR-FB3D・PJR-8TPF の統合後に exec smoke で start → review と実体 actor（sonnet-executor）を確かめた（2026-11-29）。8TPF の取り込みの段で、1 回で通った
   previous_event_id: reg_277ad37147d64720b5a0d2a24b6a84b3
+- v: 1
+  id: reg_4dae229edb674ddb8967a8aac5a9e489
+  ts: "2026-11-29T11:39:55Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-XRR7・PJR-00EK・PJR-WVWZ・PJR-NTWB の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-11-29"
+      to: "-"
+  previous_event_id: reg_a85b1bb09b624548840b60e34e7c5da6
