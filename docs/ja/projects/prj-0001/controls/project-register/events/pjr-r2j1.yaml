@@ -64,3 +64,16 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_53f2050f11a04731ab4809d3a2ce2251
+- v: 1
+  id: reg_c91edbd1115c41958dd7876fbd310de0
+  ts: "2026-11-29T03:29:17Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3321dcb2670d4975bc1b3e9e0413a15f
