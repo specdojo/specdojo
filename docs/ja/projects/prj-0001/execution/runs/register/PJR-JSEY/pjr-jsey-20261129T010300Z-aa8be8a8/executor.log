@@ -1,0 +1,10 @@
+個票の「対応結果」の表に 1 行を追記し、確認対象を PJR-8TPF に更新しました。変更したのは個票だけです。
+
+- **追記した行:** `2026-11-29 10:04`、`PJR-8TPF`、`sonnet-executor`。
+- **確認対象の根拠:** 対象一覧のうち最も新しく統合されたのが PJR-8TPF です。統合 merge commit は `d450e25a80`（2026-11-29 09:59 JST）で、`git log --merges` で確認しました。
+- **本文の更新:** 表の下の説明文の確認対象と merge commit も PJR-8TPF に書き換えました。
+- **検証:** `npx prettier --check` は通りました。親 runner の検証（lint・typecheck・test・validate-schema）は実行していません。runner 側の結果を正とします。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果に PJR-8TPF の確認行（2026-11-29 10:04 JST、sonnet-executor）を追記し、下の説明文も更新した。変更は個票のみ。","handoff":["親 runner の検証（lint-ts・lint-fm・lint-md・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合は後続段で確認する。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-jsey-exec-run-split-smoke.md","status":"passed","summary":"整形違反なし"}]}
+</specdojo_executor_evidence>
