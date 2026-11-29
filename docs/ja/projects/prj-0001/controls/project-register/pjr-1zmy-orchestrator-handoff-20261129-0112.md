@@ -76,4 +76,12 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pm-orchestrator-playbook|オーケストレーター運用メモ]]
+- [[prj-0001:pjr-06y5-orchestrator-handoff-20261128-1548|PJR-06Y5]] 前の引き継ぎ
+- [[prj-0001:pjr-htym-night-20261128-review-followups|PJR-HTYM]] 夜の review で出た判断
+- [[prj-0001:pjr-756e-cdfd-d2-layout-samples|PJR-756E]] CDFD の D2 の記法と sample
+- [[prj-0001:pjr-te6p-cdfd-mermaid-layout-align|PJR-TE6P]] CDFD の Mermaid の記法
+- [[prj-0001:pjr-6v26-comprehension-debt-core-message|PJR-6V26]] 理解の負債と CSpE
+- [[prj-0001:pjr-r6xc-overview-guide-refresh-against-philosophy|PJR-R6XC]] 全体概要ガイドの見直し
+- [[prj-0001:pjr-3fpd-readme-cspe-positioning|PJR-3FPD]] README の CSpE の位置付け
+- [[prj-0001:pjr-4efh-register-commit-slow-investigation|PJR-4EFH]] 記帳が遅い原因の調査

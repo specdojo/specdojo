@@ -71,3 +71,16 @@
       from: ""
       to: 注意点
   previous_event_id: reg_ee2079fd88594437946e7dfeebefd8dd
+- v: 1
+  id: reg_a2e129414e844b2eae54861a97afdade
+  ts: "2026-11-29T01:15:22Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "関連ドキュメント" updated
+  changes:
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_ede2f48c71ca4511a4c2087ab00a4bcc
