@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-XFCT",
   "run_id": "pjr-xfct-20261129T062736Z-706f26dd",
-  "updated_at": "2026-11-29T10:03:13.589Z",
+  "updated_at": "2026-11-29T10:04:22.739Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,11 +21,11 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
       "attempts": 2,
       "started_at": "2026-11-29T10:03:13.589Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T10:04:22.739Z",
       "artifact_ref": null,
       "repos": {
         "project": {
