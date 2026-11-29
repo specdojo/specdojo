@@ -85,7 +85,7 @@ describe("register branch synchronization", () => {
   let remote: string;
   let peer: string;
 
-  function fixture(sync: unknown = { enabled: true }): void {
+  function fixture(sync: unknown = { enabled: true }, repos?: unknown): void {
     parent = mkdtempSync(join(tmpdir(), "specdojo-register-sync-"));
     repo = join(parent, "repo");
     peer = join(parent, "peer");
@@ -105,6 +105,7 @@ describe("register branch synchronization", () => {
             schedule_path: "schedule",
             execution_path: "execution",
             register_sync: sync,
+            ...(repos === undefined ? {} : { repos }),
           },
         },
       }),
@@ -522,6 +523,28 @@ fi
       "create it from the project develop branch",
     );
     expect(existsSync(join(repo, ticket("PJR-AB12", "missing-branch")))).toBe(false);
+  });
+
+  it("commits bookkeeping in the sync worktree when repos paths exist only relative to the main worktree", async () => {
+    fixture({ enabled: true }, [{ name: "product", path: "../product-repo" }]);
+    mkdirSync(join(parent, "product-repo"));
+    await add("PJR-AB12", "repos-path");
+    expect(process.exitCode).toBeUndefined();
+    expect(git(remote, "show", `${BRANCH}:${ticket("PJR-AB12", "repos-path")}`)).toContain(
+      "repos-path",
+    );
+  });
+
+  it("does not claim bookkeeping is preserved when nothing was left behind", async () => {
+    fixture();
+    const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    const target = resolveRegisterBranchTarget(PROJECT)!;
+    await expect(
+      inRegisterBranch(target, async () => {
+        throw new Error("boom");
+      }),
+    ).rejects.toThrow(/nothing was committed or pushed/);
+    expect(stderr).not.toHaveBeenCalledWith(expect.stringContaining("preserved locally"));
   });
 
   it("does not create a worktree, fetch or push on dry-run", async () => {

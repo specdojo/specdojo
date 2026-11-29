@@ -201,7 +201,7 @@ export function isMultiRepoProjectWorktree(rootDir: string): boolean {
 }
 
 /**
- * Absolute root of a declared repository. Normally `path` is resolved from the SpecDojo root.
+ * Absolute root of a declared repository. `path` is resolved from the main working tree root, even inside a linked worktree.
  * Inside the project worktree of a multi-repository exec task, the repository is the sibling
  * worktree `<task-name>/<repo-name>/`, so `path` (written for the main checkout) is not used.
  */
@@ -210,7 +210,7 @@ export function resolveRepoRoot(
   repo: Pick<SpecDojoRepoConfig, "name" | "path">,
 ): string {
   if (isMultiRepoProjectWorktree(rootDir)) return join(dirname(resolve(rootDir)), repo.name);
-  return resolve(rootDir, repo.path);
+  return resolve(repositoryIdentityRoot(rootDir), repo.path);
 }
 
 export const DEFAULT_PROJECT_CONTEXT = ["prj-overview"] as const;
