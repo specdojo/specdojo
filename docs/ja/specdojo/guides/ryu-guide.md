@@ -23,8 +23,8 @@ SpecDojo は道場のメタファーとして、進め方（`approach`）を「R
 
 **次に読む文書**
 
-- 実践の型そのものの役割と使い分けは [実践の型活用ガイド](kata-guide.md) を参照してください。
-- `approach` をタスクに設定し schedule で実行する方法は [Schedule設計ガイド](schedule-design-guide.md) を参照してください。
+- 実践の型そのものの役割と使い分けは [[specdojo:kata-guide|実践の型活用ガイド]] を参照してください。
+- `approach` をタスクに設定し schedule で実行する方法は [[specdojo:schedule-design-guide|Schedule設計ガイド]] を参照してください。
 
 ## 1. 整備状況に応じた進め方（approach）
 
@@ -36,9 +36,9 @@ SpecDojo は道場のメタファーとして、進め方（`approach`）を「R
 | 内容が作成・更新基準として信頼できるか                     | `specdojo grade`                       | grade result の `verdict`         |
 | 実在・要否宣言・参照切れ・実装エビデンスと approach の導出 | コード（`schedule strategy generate`） | 生成 strategy の phase `approach` |
 
-実行時は strategy から生成された `approach` に従います。導出規則は [Schedule設計ガイド](schedule-design-guide.md) の `intent 宣言と approach の決定論的導出` を参照してください。
+実行時は strategy から生成された `approach` に従います。導出規則は [[specdojo:schedule-design-guide|Schedule設計ガイド]] の `intent 宣言と approach の決定論的導出` を参照してください。
 
-実践の型そのものの役割と使い分けは [実践の型活用ガイド](kata-guide.md) を参照してください。本ガイドは、それらを `approach` に応じてどこまで基準にするかという進め方を扱います。
+実践の型そのものの役割と使い分けは [[specdojo:kata-guide|実践の型活用ガイド]] を参照してください。本ガイドは、それらを `approach` に応じてどこまで基準にするかという進め方を扱います。
 
 ### 1.1. approach の選び方
 
@@ -72,7 +72,7 @@ flowchart TD
 
 ### 1.2. approach 一覧
 
-`approach` は、目的に応じて「成果物の作成・更新」「初期整備・実装反映・横断整理」「実践の型の新規作成」「実践の型のメンテナンス」「human による確定」「計画の作成」の6種に分けられます。以下の表にある edit / review は plan テンプレート、result は実行記録のテンプレートです。テンプレートには各 `approach` で行う具体的な手順が定義されています。mode や execution に対応する専用テンプレートがない場合のフォールバック規則は [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md) を参照してください。
+`approach` は、目的に応じて「成果物の作成・更新」「初期整備・実装反映・横断整理」「実践の型の新規作成」「実践の型のメンテナンス」「human による確定」「計画の作成」の6種に分けられます。以下の表にある edit / review は plan テンプレート、result は実行記録のテンプレートです。テンプレートには各 `approach` で行う具体的な手順が定義されています。mode や execution に対応する専用テンプレートがない場合のフォールバック規則は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 #### 1.2.1. 成果物の作成・更新
 
@@ -293,16 +293,16 @@ flowchart LR
 
 指定方法と plan に展開される完了条件は [[specdojo:command-reference|コマンドリファレンス]]、register での進め方は [[specdojo:exec-operation-guide|exec運用ガイド]]、strategy の生成は [[specdojo:schedule-design-guide|Schedule設計ガイド]] を参照してください。
 
-`approach` を指定しない場合は、存在するすべての実践の型をそれぞれの役割に沿って活用します。schedule で `approach` をどこで設定し `exec refresh` でどう解決するかは [Schedule設計ガイド](schedule-design-guide.md) を参照してください。
+`approach` を指定しない場合は、存在するすべての実践の型をそれぞれの役割に沿って活用します。schedule で `approach` をどこで設定し `exec refresh` でどう解決するかは [[specdojo:schedule-design-guide|Schedule設計ガイド]] を参照してください。
 
-これらの `approach` に沿って作業する plan は、`specdojo exec plan` または `specdojo exec run` で生成できます。plan・result の生成規則は [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md)、実行手順は [exec運用ガイド](exec-operation-guide.md) を参照してください。
+これらの `approach` に沿って作業する plan は、`specdojo exec plan` または `specdojo exec run` で生成できます。plan・result の生成規則は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]、実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照してください。
 
 ### 1.3. 参照の共通原則
 
 `approach` にかかわらず適用する原則です。
 
 - 書き方の矛盾時の優先: `draft` / `fully-guided` は rulebook（規約）を優先し、template の章構成が食い違っても rulebook を正とします。`recipe-guided` は rulebook を参照範囲に含めないため recipe を優先します。
-- 参照範囲: `fully-guided` は宣言された文書だけを参照します。対象成果物、rulebook / 併せて適用する rulebook / recipe / sample、`depends_on` 成果物、対象成果物 frontmatter の `based_on`、`project_context`、個票の `入力`、カタログの `brief` を含み、未宣言の文書や外部の情報は探索しません。`入力` と `brief` は未指定なら plan に載りません。`draft` はこれらに template・成果物内の文脈・任された調査に必要な出典つき外部情報を加えます。`recipe-guided` および未指定では、対象成果物に紐づく実践の型・`depends_on` 成果物・プロジェクトコンテキスト（→ [遂行の技活用ガイド](waza-guide.md)）に限定し、他のプロジェクト文書を独自に探索しません。`freeform` は類似実例やプロジェクト文脈を参照するため対象外です。
+- 参照範囲: `fully-guided` は宣言された文書だけを参照します。対象成果物、rulebook / 併せて適用する rulebook / recipe / sample、`depends_on` 成果物、対象成果物 frontmatter の `based_on`、`project_context`、個票の `入力`、カタログの `brief` を含み、未宣言の文書や外部の情報は探索しません。`入力` と `brief` は未指定なら plan に載りません。`draft` はこれらに template・成果物内の文脈・任された調査に必要な出典つき外部情報を加えます。`recipe-guided` および未指定では、対象成果物に紐づく実践の型・`depends_on` 成果物・プロジェクトコンテキスト（→ [[specdojo:waza-guide|遂行の技活用ガイド]]）に限定し、他のプロジェクト文書を独自に探索しません。`freeform` は類似実例やプロジェクト文脈を参照するため対象外です。
 - edit の実装の根拠: `draft` / `fully-guided` / `recipe-guided` は、plan に展開されたカタログの `evidence_refs` も読み取り専用で参照します。`recipe-guided` では個票の `入力` も参照します。実装は現在動作の事実、rulebook（`recipe-guided` では recipe）は書き方、`depends_on` と個票の `入力` は意図された仕様の根拠です。承認根拠のない乖離は意図された仕様を保持して result に記録し、実装から業務判断や将来方針を推測しません。実装の根拠は `targets`・変更許可範囲・commit 対象に含めません。`evidence_refs` 未指定やカタログなしだけでは異常終了しません。
 - edit の未作成の依存: 上記 3 approach の plan は、未作成の `depends_on` を wikilink ではなくインラインコードと「未作成」で示します。未作成だけでは止めず、内容を推測せず _TODO_ / _ASSUMPTION_ と不足する根拠・次のアクションを残します。review や `condense` など他 approach の参照方針は変わりません。
 - 既存記述の尊重: `fully-guided` / `recipe-guided` および未指定では既存記述を尊重し、`depends_on` の最新の決定と矛盾する箇所、および参照範囲に含む実践の型に適合しない箇所（rulebook を参照範囲に含む `fully-guided` / 未指定では、rulebook の必須要素の欠落・禁止事項への抵触・章構成の不適合）のみ最小限を修正し、不足は加筆・補強します。実践の型への適合は内容の全面書き換えではなく、既存記述を保持したままの章立ての移し替えと必須要素の補完として行います。あわせて、同一成果物内で重複している記述は正本を1箇所に定めて統合し、参照範囲に含む実践の型の必須要素にも `done_criteria` にも寄与しない記述は削除します（rulebook を参照範囲に含む `fully-guided` / 未指定では rulebook の必須要素が基準）。統合・削除は既存記述の尊重の例外であり、判断根拠を result に記録することで担保します。`freeform` は対象外です。上記のいずれにも該当しない場合（完成度・整合性・読みやすさの向上など）は、それだけを理由に修正しません。rulebook が複数の構成を許容している場合（例: 領域単位・グループ単位のいずれの粒度も認める場合）、他章との見た目の整合を理由により詳細な構成へ書き換えません。
@@ -362,10 +362,10 @@ review でも「整備状況に応じた進め方（approach）」を使いま�
 
 ## 4. 関連ドキュメント
 
-- [実践の型活用ガイド](kata-guide.md): rulebook / recipe / sample / template それぞれの役割と使い分け
-- [型の構成ガイド](practice-system-composition-guide.md): 実践の型を含む型（Kata）の種別と役割
-- [Schedule設計ガイド](schedule-design-guide.md): `approach` をタスクに設定し schedule で実行する方法
-- [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md): `exec plan` / `exec run` による plan・result の生成・命名・再実行
-- [exec運用ガイド](exec-operation-guide.md): exec plan を使った実行フロー
-- [レビューガイド](review-guide.md): レビューの進め方と、実践の型の活用方法
-- [遂行の技活用ガイド](waza-guide.md): プロジェクトコンテキストなど plan 生成時に渡す設定
+- [[specdojo:kata-guide|実践の型活用ガイド]]: rulebook / recipe / sample / template それぞれの役割と使い分け
+- [[specdojo:practice-system-composition-guide|型の構成ガイド]]: 実践の型を含む型（Kata）の種別と役割
+- [[specdojo:schedule-design-guide|Schedule設計ガイド]]: `approach` をタスクに設定し schedule で実行する方法
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]: `exec plan` / `exec run` による plan・result の生成・命名・再実行
+- [[specdojo:exec-operation-guide|exec運用ガイド]]: exec plan を使った実行フロー
+- [[specdojo:review-guide|レビューガイド]]: レビューの進め方と、実践の型の活用方法
+- [[specdojo:waza-guide|遂行の技活用ガイド]]: プロジェクトコンテキストなど plan 生成時に渡す設定

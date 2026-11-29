@@ -9,7 +9,7 @@ specdojo:
 
 Exec Operation Guide
 
-`specdojo exec` が扱う3つの実行経路（schedule / register / routine）の関心事と選び方、中断・訂正・再実行、human タスクの扱いを説明します。経路ごとの実行手順は、schedule実行が [Schedule実行運用ガイド](schedule-operation-guide.md)、register実行が [登録簿運用ガイド](register-operation-guide.md)、routineによる定期起動が [routine運用ガイド](routine-operation-guide.md) です。コマンド一覧は [CLIコマンドリファレンス](../references/command-reference.md) を参照します。
+`specdojo exec` が扱う3つの実行経路（schedule / register / routine）の関心事と選び方、中断・訂正・再実行、human タスクの扱いを説明します。経路ごとの実行手順は、schedule実行が [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、register実行が [[specdojo:register-operation-guide|登録簿運用ガイド]]、routineによる定期起動が [[specdojo:routine-operation-guide|routine運用ガイド]] です。コマンド一覧は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照します。
 
 **対象読者**
 
@@ -21,8 +21,8 @@ Exec Operation Guide
 
 **次に読む文書**
 
-- schedule タスクの自動・手動実行は [Schedule実行運用ガイド](schedule-operation-guide.md)、登録簿運用は [登録簿運用ガイド](register-operation-guide.md)、routineによる定期実行は [routine運用ガイド](routine-operation-guide.md) を参照してください。
-- エージェント設定は [exec設定ガイド](exec-config-guide.md)、plan・result の管理は [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md)、手動隔離実行は [exec worktree運用ガイド](exec-worktree-guide.md) を参照してください。
+- schedule タスクの自動・手動実行は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、登録簿運用は [[specdojo:register-operation-guide|登録簿運用ガイド]]、routineによる定期実行は [[specdojo:routine-operation-guide|routine運用ガイド]] を参照してください。
+- エージェント設定は [[specdojo:exec-config-guide|exec設定ガイド]]、plan・result の管理は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]、手動隔離実行は [[specdojo:exec-worktree-guide|exec worktree運用ガイド]] を参照してください。
 
 ## 1. execの基本
 
@@ -58,19 +58,19 @@ agent にタスクを実行させる経路には、業務の起点・着手承�
 
 迷った場合は次で判断します。
 
-- 業務の起点・着手承認・完了判断、未整理な課題や判断、単発の対応・調査、およびカタログや strategy の計画は register を使う（`register add` で登録し、agent 実行可能な type は `exec run --register`。まとまった仕事は track ごとに `epic` を起票する。手順は [登録簿運用ガイド](register-operation-guide.md)）。
-- `epic` のもとで成果物カタログと依存関係を展開し、途中の進み具合を管理しながら進める作業は schedule 実行を使う（`exec run --auto` / `--task`。手順は [Schedule実行運用ガイド](schedule-operation-guide.md)）。
-- 上記のいずれかを決まった時刻条件で繰り返したい場合は routine を使う（`rtn-*.yaml` を定義して外部スケジューラから `routine run --due` を呼ぶ。手順は [routine運用ガイド](routine-operation-guide.md)）。
+- 業務の起点・着手承認・完了判断、未整理な課題や判断、単発の対応・調査、およびカタログや strategy の計画は register を使う（`register add` で登録し、agent 実行可能な type は `exec run --register`。まとまった仕事は track ごとに `epic` を起票する。手順は [[specdojo:register-operation-guide|登録簿運用ガイド]]）。
+- `epic` のもとで成果物カタログと依存関係を展開し、途中の進み具合を管理しながら進める作業は schedule 実行を使う（`exec run --auto` / `--task`。手順は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]）。
+- 上記のいずれかを決まった時刻条件で繰り返したい場合は routine を使う（`rtn-*.yaml` を定義して外部スケジューラから `routine run --due` を呼ぶ。手順は [[specdojo:routine-operation-guide|routine運用ガイド]]）。
 
 register 実行は exec events を記録しないため、schedule の Ready・CPM・phase gate には影響しません。まとまった仕事は track ごとに `epic` を起票し、その子 todo でカタログ作成（`catalog-planning`）や strategy 作成（`strategy-planning`）を進めて schedule へ展開します。途中の進み具合は schedule が持ち、トラック完了時に人が `epic` の完了を判断して close します。
 
-登録の判断、type の選び方、個票の作成などの台帳運用は [登録簿運用ガイド](register-operation-guide.md) を参照します。
+登録の判断、type の選び方、個票の作成などの台帳運用は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照します。
 
 #### 反復可能なJob
 
 週報作成や更新文書の翻訳は、完了済みの同一Schedule taskを再実行するのではなく、期間やrevision範囲ごとに新しい実行単位を生成する必要があります。また、定常作業の実行履歴をregisterへ起票し続けると、課題・判断の台帳という責務が曖昧になります。
 
-このため、Schedule/Registerとは別の実行対象の出どころとしてJobを使用します。Jobは再利用可能な作業定義、job runは入力を確定した1回限りの実行単位とし、plan生成後のagent実行は既存exec基盤を共用します。手動実行は`exec run --job <job-id> --input key=value`、定期起動はroutineの`action.kind: job`を使用します。詳細は[Job実行設計](../../product/040-system-design/sysd-job-execution.md)を参照してください。
+このため、Schedule/Registerとは別の実行対象の出どころとしてJobを使用します。Jobは再利用可能な作業定義、job runは入力を確定した1回限りの実行単位とし、plan生成後のagent実行は既存exec基盤を共用します。手動実行は`exec run --job <job-id> --input key=value`、定期起動はroutineの`action.kind: job`を使用します。詳細は[[sysd-job-execution|Job実行設計]]を参照してください。
 
 ### 1.3. ユースケース別の選び方
 
@@ -102,7 +102,7 @@ register 実行の場所は `run.register_execution` か CLI の `--worktree` / 
 
 通常は、失敗時の変更を隔離でき、`--resume` / `--force-restart` を使える worktree を選びます。worktree の準備時間が作業時間に見合わない、変更対象が小さく、失敗時に作業ツリーへ残る差分をその場で整理できる場合だけ `--in-place` を使います。in-place では `--resume` / `--force-restart` / `--join` と `--parallel` は使えません。`--register-commit` は in-place だけで意味を持ち、worktree は常に checkpoint と統合 commit を作ります。
 
-schedule タスクの自動実行・手動実行の具体的な手順は [Schedule実行運用ガイド](schedule-operation-guide.md)、routine の定義と実行は [routine運用ガイド](routine-operation-guide.md) を参照してください。
+schedule タスクの自動実行・手動実行の具体的な手順は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、routine の定義と実行は [[specdojo:routine-operation-guide|routine運用ガイド]] を参照してください。
 
 自動実行を 1 つの track に限る場合は、`exec run --auto --track <track>` を使います。`--parallel`・`--loop`・`--dry-run` と併用でき、失敗後もほかの track のタスクを選びません。たとえば `specdojo exec run --project prj-0001 --auto --track data-flow-uc-rewrite --parallel 3` で、その track から最大 3 件を選びます。`--track` は単一指定で、`--auto` 以外との併用と存在しない track はエラーになります。省略時は全 track が対象です。
 
@@ -361,7 +361,7 @@ specdojo exec release \
   --reset-worktree
 ```
 
-`--reset-worktree` は未commitの result や成果物変更を破棄します。内容を確認したい場合は、先に [exec worktree運用ガイド](exec-worktree-guide.md) の `status` を使います。
+`--reset-worktree` は未commitの result や成果物変更を破棄します。内容を確認したい場合は、先に [[specdojo:exec-worktree-guide|exec worktree運用ガイド]] の `status` を使います。
 
 他の actor が claim した task を戻す場合、人は `--force` を使えます。`specdojo-orchestrator` も、claim に記録された runner PID の終了を CLI が確認できる場合に限って `--force` を使えます。実行中の run や判定情報のない旧 claim、読めない lock がある場合は拒否されます。拒否理由を確認し、人の `--force` に引き継ぎます。詳細な判定条件とイベント記録は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照してください。
 
@@ -433,7 +433,7 @@ AI モデルの rate limit に達した場合、`exec run` は `.specdojo/exec-d
 
 再開時刻（due）が記録されたタスクは、一括で再開する `exec resume --due` と、指定したタスクを即時再開する `exec resume --task <task-id>` の両方を利用できます。定時実行による自動復旧には `--due` を使い、個別の動作確認や手動での早期再開には `--task` を選ぶことができます。
 
-定時起動する場合は routine から `job-exec-resume` を参照します。due 判定と `blocked -> doing` の確保は scheduler lock 内で行われるため、多重起動でも同じ task を重複実行しません。詳細は [routine運用ガイド](routine-operation-guide.md) を参照してください。
+定時起動する場合は routine から `job-exec-resume` を参照します。due 判定と `blocked -> doing` の確保は scheduler lock 内で行われるため、多重起動でも同じ task を重複実行しません。詳細は [[specdojo:routine-operation-guide|routine運用ガイド]] を参照してください。
 
 ```yaml
 id: rtn-exec-limit-resume
@@ -448,9 +448,9 @@ action:
 
 延期 task の再開に続けて Ready task も自動実行したい場合は、`job-exec-resume` と `job-exec-auto` を別 routine に分けず、`job-exec-cycle` を使います。再開 → doc-index 再構築 → 古い track の再生成 → 状態再計算 → `--auto` loop を単一の project 実行ロック内で順次実行するため、実行順が routine ファイル名順や cron 時刻差に依存せず、step 間に手動実行・別 routine・CI が割り込みません。
 
-track の再生成では、`exec validate` の警告と同じ鮮度判定を使います。`sch-track-<track>.yaml` がないか、`sch-strategy-<track>.yaml` の更新時刻が track より新しい場合だけ、`schedule build --track <track> --force` を実行します。再生成が不要ならコマンドも追加ログも発生しません。再生成に失敗した場合は、古い track のまま Ready task を選ばず cycle を停止します。単発の `exec run` と `exec refresh` は自動再生成しません。再開対象が再延期されても、依存しない Ready task の実行は継続します。詳細は [routine運用ガイド](routine-operation-guide.md) の順次実行（exec-cycle）を参照してください。
+track の再生成では、`exec validate` の警告と同じ鮮度判定を使います。`sch-track-<track>.yaml` がないか、`sch-strategy-<track>.yaml` の更新時刻が track より新しい場合だけ、`schedule build --track <track> --force` を実行します。再生成が不要ならコマンドも追加ログも発生しません。再生成に失敗した場合は、古い track のまま Ready task を選ばず cycle を停止します。単発の `exec run` と `exec refresh` は自動再生成しません。再開対象が再延期されても、依存しない Ready task の実行は継続します。詳細は [[specdojo:routine-operation-guide|routine運用ガイド]] の順次実行（exec-cycle）を参照してください。
 
-provider別の `max_concurrency` や agent 選択は [exec設定ガイド](exec-config-guide.md) を参照します。
+provider別の `max_concurrency` や agent 選択は [[specdojo:exec-config-guide|exec設定ガイド]] を参照します。
 
 指名した executor / reporter が provider API やローカル LLM へ接続できず、`connection_error_detection` に一致した場合は、対応する fallback 指定があれば1回だけ切り替えます。この判定は `--on-rate-limit` とは独立しているため、rate limit を `stop` または `wait` にしていても接続不能時の fallback は働きます。fallback 未指定時は通常の失敗として停止します。
 
@@ -485,7 +485,7 @@ agent ログは人が調査するための参照先で、reporter には渡り�
 
 runner は、形式の検査を通った reporter の出力から result を描画し、書き込む前に統合の前の検査（`Result Markdown notation violation before commit`）と同じ markdownlint の規則で検査します。規則はリポジトリの markdownlint の設定、なければ SpecDojo の既定です。リポジトリに `packages/docs-lint` の中国語の字体の規則（MD061）があれば、`lint:md` と同じくそれも加えます。違反があれば、描画した行・規則・内容を示して reporter に書き直させます。書き直しは出力形式エラーの再実行と同じ枠（最大3回）で数え、上限まで直らなければ reporter を `failed` にし、違反の行と規則を理由に残します。markdownlint がない環境では、統合の前の検査と同じくこの検査を省きます。
 
-失敗理由の要約だけでは原因が分からない場合は、記録済み `evidence.json` の `log_refs` から stdout / stderr を個別に確認します。ログは Git 管理対象の evidence ディレクトリにありますが、失敗中の worktree では未コミットのため、`--force-restart` などで破棄する前に確認します（詳細は [exec設定ガイド](exec-config-guide.md) の `evidence とログの引き渡し方針`）。
+失敗理由の要約だけでは原因が分からない場合は、記録済み `evidence.json` の `log_refs` から stdout / stderr を個別に確認します。ログは Git 管理対象の evidence ディレクトリにありますが、失敗中の worktree では未コミットのため、`--force-restart` などで破棄する前に確認します（詳細は [[specdojo:exec-config-guide|exec設定ガイド]] の `evidence とログの引き渡し方針`）。
 
 stage 別の失敗と対応は次のとおりです。
 
@@ -501,7 +501,7 @@ stage 別の失敗と対応は次のとおりです。
 
 YAML の表示のページ（同じ階層の `generated/<名前>.md`）は git の管理外で、worktree の準備のときに作られます。親 runner は親検証の前に、ページより新しい YAML、または変更した YAML でページがまだ無いものがあれば、worktree で `specdojo build --only yaml-pages` と同じ生成を流してページを作り直します。executor が変えた YAML も、再開で統合先から取り込んだ YAML も対象です。YAML を変えない run では作り直しません。作り直しが失敗した場合は、変えた YAML と生成の出力を `yaml-pages` の `failed` として記録し、親検証の失敗として扱います。`lint-md-changed`・`lint-fm-changed` は、変えた YAML の表示のページも検査の対象に含めます。ページは commit の対象に入りません。
 
-`test-unit`・`test-integration` に `related: true` を設定した場合（[exec設定ガイド](exec-config-guide.md) の `pipeline.parent_validations`）、親検証は変更に関係するテストだけを流すため、依存を辿れない見逃しが統合先に入り得ます。流さなかったテストは evidence の `test_selection.omitted_tests` で確かめられます。全件は次のとおり run の外で流し、失敗したら原因の run を `test_selection` で探して直します。
+`test-unit`・`test-integration` に `related: true` を設定した場合（[[specdojo:exec-config-guide|exec設定ガイド]] の `pipeline.parent_validations`）、親検証は変更に関係するテストだけを流すため、依存を辿れない見逃しが統合先に入り得ます。流さなかったテストは evidence の `test_selection.omitted_tests` で確かめられます。全件は次のとおり run の外で流し、失敗したら原因の run を `test_selection` で探して直します。
 
 1. 夜間: 統合先の checkout で `npm run test:integration` を流します（単体テストも含めるなら `npm test`）。routine や cron など定期の実行に載せ、結果を朝に確かめます。
 2. リリースの前: `npm run check:release` を流し、全件が通ってからリリースの手順へ進みます。`related: true` を設定していない場合も同じです。
@@ -686,7 +686,7 @@ run は新しいタスクを claim せず、走っているタスクを統合と
 
 `execution: human` のタスク（finalize など）はエージェントを起動しません。`exec run` / `exec worktree agent` で agent による実行を強制する場合は、登録済み agent の nickname を `--by` で明示します。人が result を作業の入口として、最終確認・修正と確定を行います。
 
-human task の plan は生成しません。対象タスクを claim すると、`exec claim` が `execution: human`、`approach`、`targets` を持つ result を scaffold します。この result が作業指示と確認記録の正本です。確定手順は [Human Finalize 実行レシピ](../recipes/exec-human-finalize-recipe.md)、共通規約は [Human Finalize 実行標準](../standards/exec-human-finalize-standard.md)を参照します。
+human task の plan は生成しません。対象タスクを claim すると、`exec claim` が `execution: human`、`approach`、`targets` を持つ result を scaffold します。この result が作業指示と確認記録の正本です。確定手順は [[specdojo:exec-human-finalize-recipe|Human Finalize 実行レシピ]]、共通規約は [[specdojo:exec-human-finalize-standard|Human Finalize 実行標準]]を参照します。
 
 確定作業のスコープは `approach` で明示します。`finalize` は成果物のみを確定し、`bootstrap-finalize` は bootstrap と対になり、成果物と実践の型（rulebook / recipe / sample / template）をまとめて確定します。claim が scaffold する result には、done_criteria の確認チェックリストと確定対象のチェックリストが焼き込まれます。確認・昇格の記録はこの result のチェックリストに残します。
 

@@ -24,27 +24,27 @@ SpecDojoで扱うドキュメントの全体構成について、以下のガイ
 
 **次に読む文書**
 
-- 要求・要件・仕様・設計・実装の違いは [要求から実装までの考え方](../philosophy/needs-to-implementation-philosophy.md) を参照してください。
-- トラックの構成と実行順序は [トラック設計ガイド](track-design-guide.md)、各成果物の目的は [成果物リファレンス](../references/deliverables-reference.md) を参照してください。
-- ファイル単位の完全なディレクトリ構成は [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) を参照してください。
+- 要求・要件・仕様・設計・実装の違いは [[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]] を参照してください。
+- トラックの構成と実行順序は [[specdojo:track-design-guide|トラック設計ガイド]]、各成果物の目的は [[specdojo:deliverables-reference|成果物リファレンス]] を参照してください。
+- ファイル単位の完全なディレクトリ構成は [[specdojo:directory-layout-reference|ディレクトリレイアウトリファレンス]] を参照してください。
 
 **この文書が扱わないこと**
 
 - 要求・要件・仕様・設計・実装の定義そのもの
 - プロジェクトで成果物を選定・検討する順序や GO/NOT GO の判断
-- Schedule 上の詳細な実行順序・担当者・日付・反復（構造的な関係ではなく運用の詳細は [Schedule設計ガイド](schedule-design-guide.md) / [Schedule実行運用ガイド](schedule-operation-guide.md) を参照）
+- Schedule 上の詳細な実行順序・担当者・日付・反復（構造的な関係ではなく運用の詳細は [[specdojo:schedule-design-guide|Schedule設計ガイド]] / [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]] を参照）
 
 本書の分類と構成は、文書の管理単位と配置を表します。開発工程や成果物の作成順を表すものではありません。
 
 目的に応じて、最初から全章を読む必要はありません。
 
-| 確認したいこと                    | 読む章                                                                            |
-| --------------------------------- | --------------------------------------------------------------------------------- |
-| 文書の分類と責任の考え方          | `SpecDojoで扱うドキュメントの全体構成`〜`ドキュメントオーナー`                    |
-| 成果物・DCT・Schedule・execの関係 | `成果物と型の関係`〜`成果物カタログ・Schedule・実行管理の関係`                    |
-| ディレクトリの命名・構成方針      | `ディレクトリ・ファイルの命名ルール` 以降                                         |
-| プロダクトと別リポジトリで運用    | `別リポジトリ構成`                                                                |
-| ファイル単位の完全な配置一覧      | [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) |
+| 確認したいこと                    | 読む章                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| 文書の分類と責任の考え方          | `SpecDojoで扱うドキュメントの全体構成`〜`ドキュメントオーナー`              |
+| 成果物・DCT・Schedule・execの関係 | `成果物と型の関係`〜`成果物カタログ・Schedule・実行管理の関係`              |
+| ディレクトリの命名・構成方針      | `ディレクトリ・ファイルの命名ルール` 以降                                   |
+| プロダクトと別リポジトリで運用    | `別リポジトリ構成`                                                          |
+| ファイル単位の完全な配置一覧      | [[specdojo:directory-layout-reference\|ディレクトリレイアウトリファレンス]] |
 
 ## 1. SpecDojoで扱うドキュメントの全体構成
 
@@ -102,7 +102,7 @@ SpecDojoで扱うドキュメントの全体構成について、以下のガイ
 | ビジネスオーナー | 🧭   | BO   | 最終的な価値判断の主体     |
 | エンジニア       | ⚙️   | EN   | 技術的実現と品質判断の主体 |
 
-実際の責任は Role code で定義します。🧭 は主に `PO` / `BA`、⚙️ は主に `ARC` / `DEV` / `QE` に対応しますが、プロジェクトごとの責務分担を正とします。Role、Member、Task owner の定義は [人と組織の定義標準](../standards/people-and-organization-definition-standard.md) を参照してください。
+実際の責任は Role code で定義します。🧭 は主に `PO` / `BA`、⚙️ は主に `ARC` / `DEV` / `QE` に対応しますが、プロジェクトごとの責務分担を正とします。Role、Member、Task owner の定義は [[specdojo:people-and-organization-definition-standard|人と組織の定義標準]] を参照してください。
 
 ## 4. ドキュメントの構成
 
@@ -202,7 +202,7 @@ flowchart TB
 
 ## 5. 成果物と型の関係
 
-成果物と、その作成を支援する型（Kata、philosophy / standard / rulebook / recipe / template / sample / guide / reference）の関係、各種別の役割、成果物への紐付け方（解決の仕組み）は [型の構成ガイド](practice-system-composition-guide.md) を正本とします。`approach` に応じた rulebook / recipe / sample / template の参照方針は [実践の進め方ガイド](ryu-guide.md) を参照してください。
+成果物と、その作成を支援する型（Kata、philosophy / standard / rulebook / recipe / template / sample / guide / reference）の関係、各種別の役割、成果物への紐付け方（解決の仕組み）は [[specdojo:practice-system-composition-guide|型の構成ガイド]] を正本とします。`approach` に応じた rulebook / recipe / sample / template の参照方針は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 ## 6. 成果物カタログ・Schedule・実行管理の関係
 
@@ -220,7 +220,7 @@ flowchart TB
             └─ タスク（成果物×フェーズ の実行アトム）
 ```
 
-内容分類軸は成果物の性質を表す静的な分類で、実行順序を固定しません。実行管理軸は、成果物をいつ・どの単位でまとめて進めるかを表す動的な管理構造です。要求・要件・仕様・設計・実装の違いは [要求から実装までの考え方](../philosophy/needs-to-implementation-philosophy.md) を参照してください。
+内容分類軸は成果物の性質を表す静的な分類で、実行順序を固定しません。実行管理軸は、成果物をいつ・どの単位でまとめて進めるかを表す動的な管理構造です。要求・要件・仕様・設計・実装の違いは [[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]] を参照してください。
 
 ### 6.1. dct・sch・execの対応
 
@@ -275,7 +275,7 @@ flowchart LR
   DEL --> TASK
 ```
 
-成果物カタログと Schedule の関係、タスク設計は [Schedule設計ガイド](schedule-design-guide.md)、schedule実行の運用は [Schedule実行運用ガイド](schedule-operation-guide.md)、plan と result の管理は [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md) を参照してください。
+成果物カタログと Schedule の関係、タスク設計は [[specdojo:schedule-design-guide|Schedule設計ガイド]]、schedule実行の運用は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、plan と result の管理は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ## 7. ディレクトリ・ファイルの命名ルール
 
@@ -319,7 +319,7 @@ idと対応させない場合（日本語名称を使用する場合等）は、
 
 派生ビューは `controls/generated/`、`schedule/generated/` など横断ディレクトリの直下に置きます。旧 sch-assessment は廃止済みのため、専用のサブディレクトリは作りません。routine の状態・履歴・lock は [[specdojo:routine-operation-guide|routine 運用ガイド]] に従って Git の外の端末側へ保存し、exec の lock は Git が無視する `execution/exec/.locks/` に置きます。
 
-再利用可能なJob Definitionは`jobs/`、各回のjob runは`execution/jobs/`へ置きます。詳細は[Job実行設計](../../product/040-system-design/sysd-job-execution.md)を参照してください。
+再利用可能なJob Definitionは`jobs/`、各回のjob runは`execution/jobs/`へ置きます。詳細は[[sysd-job-execution|Job実行設計]]を参照してください。
 
 ### 8.2. ディレクトリ構成の概観
 
@@ -373,7 +373,7 @@ product/
 └── 090-operations/                   # 運用（方針・設計・手順）
 ```
 
-ファイル単位の完全なツリーは [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) の `プロダクトドキュメントの構成` を参照してください。
+ファイル単位の完全なツリーは [[specdojo:directory-layout-reference|ディレクトリレイアウトリファレンス]] の `プロダクトドキュメントの構成` を参照してください。
 
 ## 10. 別リポジトリ構成
 

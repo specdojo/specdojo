@@ -21,7 +21,7 @@ agent の実行を止めずに開発を続けるため、常時稼働するホ�
 
 **次に読む文書**
 
-- 定期実行の設定は [routine運用ガイド](routine-operation-guide.md)、agent の実行設定は [exec設定ガイド](exec-config-guide.md) を参照してください。
+- 定期実行の設定は [[specdojo:routine-operation-guide|routine運用ガイド]]、agent の実行設定は [[specdojo:exec-config-guide|exec設定ガイド]] を参照してください。
 
 ## 1. なぜ常時稼働ホストが要るか
 
@@ -185,7 +185,7 @@ npx specdojo exec run --project <project-id> --register <PJR-XXXX> --worktree
 0 * * * * cd /path/to/project && npx specdojo routine run --due >> /var/log/specdojo-routine.log 2>&1
 ```
 
-設定の詳細は [routine運用ガイド](routine-operation-guide.md) を参照してください。取りこぼした実行枠の扱い（`missed_run`）と重複起動の扱い（`overlap`）は routine 定義で指定します。
+設定の詳細は [[specdojo:routine-operation-guide|routine運用ガイド]] を参照してください。取りこぼした実行枠の扱い（`missed_run`）と重複起動の扱い（`overlap`）は routine 定義で指定します。
 
 ## 6. 既知の制限
 
@@ -277,7 +277,7 @@ ssh <ホスト名> 'printf "PATH=%s\n" "$PATH"; command -v node || true; command
 - ネットワーク到達手段は認証付きのものを使う。SSH を公開する場合は鍵認証のみとし、パスワード認証を無効にする。
 - API key、SSH 秘密鍵、tailnet 名などをターミナルの scrollback やコマンド履歴へ残さない。
 - agent の認証状態は秘密情報として扱う。リポジトリや設定ファイルへ書かない。
-- agent の権限を広げる指定（全ツール許可、権限確認の省略、完全アクセス）は通常運用で使わない。境界は worktree、保護設定、commit 許可リストで作る。詳細は [exec設定ガイド](exec-config-guide.md) を参照してください。
+- agent の権限を広げる指定（全ツール許可、権限確認の省略、完全アクセス）は通常運用で使わない。境界は worktree、保護設定、commit 許可リストで作る。詳細は [[specdojo:exec-config-guide|exec設定ガイド]] を参照してください。
 
 常時稼働させる以上、ホスト自体の更新と監視は利用者の責任範囲です。
 

@@ -9,7 +9,7 @@ specdojo:
 
 Orchestrator Operation Guide
 
-会話から `specdojo` CLI を実行する対話型オーケストレーターエージェント `specdojo-orchestrator` の使い方を説明します。起動方法、対話の進め方、承認を伴う実行、安全上の制約、設定ファイルの構成を扱います。個別コマンドの詳細は [CLIコマンドリファレンス](../references/command-reference.md) を、CLI 全体像は [遂行の技活用ガイド](waza-guide.md) を参照します。
+会話から `specdojo` CLI を実行する対話型オーケストレーターエージェント `specdojo-orchestrator` の使い方を説明します。起動方法、対話の進め方、承認を伴う実行、安全上の制約、設定ファイルの構成を扱います。個別コマンドの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を、CLI 全体像は [[specdojo:waza-guide|遂行の技活用ガイド]] を参照します。
 
 **対象読者**
 
@@ -21,7 +21,7 @@ Orchestrator Operation Guide
 
 **次に読む文書**
 
-- タスク実行の運用は [exec運用ガイド](exec-operation-guide.md)、登録簿の運用は [登録簿運用ガイド](register-operation-guide.md)、コマンド詳細は [CLIコマンドリファレンス](../references/command-reference.md) を参照してください。
+- タスク実行の運用は [[specdojo:exec-operation-guide|exec運用ガイド]]、登録簿の運用は [[specdojo:register-operation-guide|登録簿運用ガイド]]、コマンド詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照してください。
 - 夜間・見張りの運用（`orchestrator night`・`watch-*` など）は [[specdojo:register-operation-guide|登録簿運用ガイド]] と [[specdojo:command-reference|コマンドリファレンス]] を参照してください。
 
 ## 1. オーケストレーターの位置づけ
@@ -37,7 +37,7 @@ Orchestrator Operation Guide
 | 実行対象         | 成果物または result の編集     | `specdojo` サブコマンドの実行       |
 | claim / complete | 実行しない                     | `specdojo` コマンドとして実行しうる |
 
-CLI を直接操作する場合の代表フローは [遂行の技活用ガイド](waza-guide.md) の `代表フロー` を参照します。オーケストレーターは、この代表フローを会話で組み立てて実行する用途に向きます。
+CLI を直接操作する場合の代表フローは [[specdojo:waza-guide|遂行の技活用ガイド]] の `代表フロー` を参照します。オーケストレーターは、この代表フローを会話で組み立てて実行する用途に向きます。
 
 ## 2. 起動方法
 
@@ -99,7 +99,7 @@ scaffold が追加する `orch:*` は `specdojo orchestrator launch` を経由�
 
 OpenCode は起動引数に追加ルートの指定を持たないため、選択した orchestrator agent の `permission.external_directory` を実行時の inline config で上書きします。全外部ディレクトリを拒否してから宣言済みルートだけを許可し、同じルートの `permission.edit` も許可します。`edit` は起動場所からの相対パスで照合されるため、相対パスのパターンで渡します。設定ファイル自体は変更しません。
 
-分離環境が必要な場合は、追加の任意手順として `devcontainer scaffold` を利用できます。既存の `.devcontainer/` は上書きされず、provider の設定ディレクトリは名前付きボリュームへ保存されます。詳細は [CLIコマンドリファレンス](../references/command-reference.md) の `devcontainer` を参照してください。
+分離環境が必要な場合は、追加の任意手順として `devcontainer scaffold` を利用できます。既存の `.devcontainer/` は上書きされず、provider の設定ディレクトリは名前付きボリュームへ保存されます。詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] の `devcontainer` を参照してください。
 
 ### 2.2. VS Code から使う
 
@@ -146,7 +146,7 @@ agy --settings templates/antigravity/settings.orchestrator.json \
 
 読み取り・状況確認のみのコマンド（`--help` / `list` / `status` / `where` / `validate` / `--dry-run`）は、説明の上でそのまま実行します。
 
-対象 project は、`--project <id>` → 環境変数 `SPECDOJO_PROJECT` → `specdojo.config.json` の `current_project` → `projects` 先頭、の順で解決します（[遂行の技活用ガイド](waza-guide.md) の `プロジェクト解決順序` を参照）。会話で対象を特定できない場合は確認します。
+対象 project は、`--project <id>` → 環境変数 `SPECDOJO_PROJECT` → `specdojo.config.json` の `current_project` → `projects` 先頭、の順で解決します（[[specdojo:waza-guide|遂行の技活用ガイド]] の `プロジェクト解決順序` を参照）。会話で対象を特定できない場合は確認します。
 
 ### 3.1. plan モードと register の使い分け
 
