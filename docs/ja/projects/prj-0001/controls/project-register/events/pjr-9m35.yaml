@@ -54,3 +54,16 @@
       from: _TODO_
       to: "2026-12-10"
   previous_event_id: reg_0b1586ccd69d437a8de8cda210e0a967
+- v: 1
+  id: reg_4894ac9880544634b7baedfb33489d83
+  ts: "2026-11-29T13:19:08Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1cfec76462f2499cb9ec550093246085
