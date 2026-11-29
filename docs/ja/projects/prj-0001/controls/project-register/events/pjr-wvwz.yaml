@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_6712a886ebc6481fb845a1042cd3058c
+  ts: "2026-11-29T10:05:17Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: sync の専用 worktree で repos の相対パスを解決できず、register の記帳が止まる
+    - field: description
+      from: ""
+      to: register\_sync を有効にし repos を宣言した project で、.git/specdojo/sync 以下の専用 worktree で設定を読むと repos[].path を worktree から解決して存在しないと判定し、register ... --commit が止まる。止まった後の案内も記帳が残っているかのように誤っている
+    - field: input
+      from: ""
+      to: "[\"利用者の報告（2026-11-29、indie 経由）: specdojo 0.10.0。projects.prj-0001.sync.enabled: true、remote: origin、ブランチ名は既定。repos[0].path は \\\"../OpenFisca-Japan\\\"（主の作業ツリーから見た相対パス）\",\"利用者の報告: 専用 worktree は既定の .git/specdojo/sync/register/`<hash>`/worktree で、register branch-push が作った\",\"利用者の報告: register update --project prj-0001 --id PJR-VCZT --section 作業内容 --section-file `<file>` --commit -m … が Invalid .specdojo/specdojo.config.json で止まった。エラーは projects.prj-0001.repos[0].path \\\"../OpenFisca-Japan\\\" does not exist (resolved to …/.git/specdojo/sync/register/`<hash>`/OpenFisca-Japan)\",\"利用者の報告: 止まった後、専用 worktree・専用ブランチ・develop のどれにも変更も commit も残らず、push も起きていない。ただしエラーの出力は Register bookkeeping is preserved locally と案内している\",\"利用者の報告: 0.10.0 では `external_projects` の path を linked worktree でも主の作業ツリーから解決するよう直されている（PJR-EKGQ）が、repos の path は同じ扱いになっていない\",\"利用者の期待: 専用 worktree で読む設定の相対パスを主の作業ツリーから解決する、または登録簿の記帳に要らない repos の存在の検査を sync の記帳では飛ばす\",\"オーケストレーターの見立て（2026-11-29）: src/shared/specdojo-config.ts の resolveRepoRoot が path を rootDir（専用 worktree）から解決している。設定リファレンスは path を主の作業ツリーのルートからの相対とし、linked worktree でも基準を変えないと定める。主の作業ツリーを求める repositoryIdentityRoot は project の path の解決では使われている\",\"担当・期限は未定（indie が指定していない）\"]"
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-EKGQ"]'
+- v: 1
+  id: reg_dbe7e51171fe4fe0a22d3af85fc91350
+  ts: "2026-11-29T10:06:12Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sections "影響範囲", "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-11-30"
+  previous_event_id: reg_6712a886ebc6481fb845a1042cd3058c
+- v: 1
+  id: reg_2ff3dabfc6a04510a3cb0f8b16c033f2
+  ts: "2026-11-29T10:06:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: input
+      from: "[\"利用者の報告（2026-11-29、indie 経由）: specdojo 0.10.0。projects.prj-0001.sync.enabled: true、remote: origin、ブランチ名は既定。repos[0].path は \\\"../OpenFisca-Japan\\\"（主の作業ツリーから見た相対パス）\",\"利用者の報告: 専用 worktree は既定の .git/specdojo/sync/register/`<hash>`/worktree で、register branch-push が作った\",\"利用者の報告: register update --project prj-0001 --id PJR-VCZT --section 作業内容 --section-file `<file>` --commit -m … が Invalid .specdojo/specdojo.config.json で止まった。エラーは projects.prj-0001.repos[0].path \\\"../OpenFisca-Japan\\\" does not exist (resolved to …/.git/specdojo/sync/register/`<hash>`/OpenFisca-Japan)\",\"利用者の報告: 止まった後、専用 worktree・専用ブランチ・develop のどれにも変更も commit も残らず、push も起きていない。ただしエラーの出力は Register bookkeeping is preserved locally と案内している\",\"利用者の報告: 0.10.0 では `external_projects` の path を linked worktree でも主の作業ツリーから解決するよう直されている（PJR-EKGQ）が、repos の path は同じ扱いになっていない\",\"利用者の期待: 専用 worktree で読む設定の相対パスを主の作業ツリーから解決する、または登録簿の記帳に要らない repos の存在の検査を sync の記帳では飛ばす\",\"オーケストレーターの見立て（2026-11-29）: src/shared/specdojo-config.ts の resolveRepoRoot が path を rootDir（専用 worktree）から解決している。設定リファレンスは path を主の作業ツリーのルートからの相対とし、linked worktree でも基準を変えないと定める。主の作業ツリーを求める repositoryIdentityRoot は project の path の解決では使われている\",\"担当・期限は未定（indie が指定していない）\"]"
+      to: "[\"利用者の報告（2026-11-29、indie 経由）: specdojo 0.10.0。projects.prj-0001.sync.enabled: true、remote: origin、ブランチ名は既定。repos[0].path は \\\"../OpenFisca-Japan\\\"（主の作業ツリーから見た相対パス）\",\"利用者の報告: 専用 worktree は既定の .git/specdojo/sync/register/`<hash>`/worktree で、register branch-push が作った\",\"利用者の報告: register update --project prj-0001 --id PJR-VCZT --section 作業内容 --section-file `<file>` --commit -m … が Invalid .specdojo/specdojo.config.json で止まった。エラーは projects.prj-0001.repos[0].path \\\"../OpenFisca-Japan\\\" does not exist (resolved to …/.git/specdojo/sync/register/`<hash>`/OpenFisca-Japan)\",\"利用者の報告: 止まった後、専用 worktree・専用ブランチ・develop のどれにも変更も commit も残らず、push も起きていない。ただしエラーの出力は Register bookkeeping is preserved locally と案内している\",\"利用者の報告: 0.10.0 では `external_projects` の path を linked worktree でも主の作業ツリーから解決するよう直されている（PJR-EKGQ）が、repos の path は同じ扱いになっていない\",\"利用者の期待: 専用 worktree で読む設定の相対パスを主の作業ツリーから解決する、または登録簿の記帳に要らない repos の存在の検査を sync の記帳では飛ばす\",\"オーケストレーターの見立て（2026-11-29）: src/shared/specdojo-config.ts の resolveRepoRoot が path を rootDir（専用 worktree）から解決している。設定リファレンスは path を主の作業ツリーのルートからの相対とし、linked worktree でも基準を変えないと定める。主の作業ツリーを求める repositoryIdentityRoot は project の path の解決では使われている\",\"担当 DEV・期限 2026-11-30 は indie の指定（2026-11-29）\"]"
+  previous_event_id: reg_dbe7e51171fe4fe0a22d3af85fc91350
+- v: 1
+  id: reg_1d591fab04244c3d81b612f2ba8ad5c7
+  ts: "2026-11-29T10:18:55Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_2ff3dabfc6a04510a3cb0f8b16c033f2
+- v: 1
+  id: reg_5d34f5c189dc4527b0af6c2a201cf91a
+  ts: "2026-11-29T10:22:00Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: repos[].path の解決を主の作業ツリー基準に直し、記帳が残っていない場合の案内も直した。単体テストを追加し、tests/src/shared と typecheck は通った。専用 worktree で commit まで確かめる統合テストと案内文のテストは未追加。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: repos[].path の解決を主の作業ツリー基準に直し、記帳が残っていない場合の案内も直した。単体テストを追加し、tests/src/shared と typecheck は通った。専用 worktree で commit まで確かめる統合テストと案内文のテストは未追加。"
+  previous_event_id: reg_1d591fab04244c3d81b612f2ba8ad5c7
+- v: 1
+  id: reg_5dda997e252f4001a9baf1e95c30e8d7
+  ts: "2026-11-29T11:04:36Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: repos[].path の解決を主の作業ツリー基準に直し、記帳が残っていない場合の案内も直した。単体テストを追加し、tests/src/shared と typecheck は通った。専用 worktree で commit まで確かめる統合テストと案内文のテストは未追加。"
+      to: "-"
+  previous_event_id: reg_5d34f5c189dc4527b0af6c2a201cf91a
+- v: 1
+  id: reg_4ca25e4ea9dc49fb97796cdd00afb94c
+  ts: "2026-11-29T11:12:47Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5dda997e252f4001a9baf1e95c30e8d7
+- v: 1
+  id: reg_ae598bff7827469cba8e3da27caad1ab
+  ts: "2026-11-29T11:59:11Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-29）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。統合テストで repos を持つ設定の専用 worktree の記帳が commit されることを確かめている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: linked worktree でも repos[].path を主の作業ツリーから解決し、記帳が残っていないときに残っていると案内しないようにした
+  previous_event_id: reg_4ca25e4ea9dc49fb97796cdd00afb94c

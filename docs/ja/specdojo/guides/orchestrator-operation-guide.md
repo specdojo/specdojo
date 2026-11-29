@@ -9,7 +9,7 @@ specdojo:
 
 Orchestrator Operation Guide
 
-会話から `specdojo` CLI を実行する対話型オーケストレーターエージェント `specdojo-orchestrator` の使い方を説明します。起動方法、対話の進め方、承認を伴う実行、安全上の制約、設定ファイルの構成を扱います。個別コマンドの詳細は [CLIコマンドリファレンス](../references/command-reference.md) を、CLI 全体像は [遂行の技活用ガイド](waza-guide.md) を参照します。
+会話から `specdojo` CLI を実行する対話型オーケストレーターエージェント `specdojo-orchestrator` の使い方を説明します。起動方法、対話の進め方、承認を伴う実行、安全上の制約、設定ファイルの構成を扱います。個別コマンドの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を、CLI 全体像は [[specdojo:waza-guide|遂行の技活用ガイド]] を参照します。
 
 **対象読者**
 
@@ -21,7 +21,8 @@ Orchestrator Operation Guide
 
 **次に読む文書**
 
-- タスク実行の運用は [exec運用ガイド](exec-operation-guide.md)、登録簿の運用は [登録簿運用ガイド](register-operation-guide.md)、コマンド詳細は [CLIコマンドリファレンス](../references/command-reference.md) を参照してください。
+- タスク実行の運用は [[specdojo:exec-operation-guide|exec運用ガイド]]、登録簿の運用は [[specdojo:register-operation-guide|登録簿運用ガイド]]、コマンド詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照してください。
+- 夜間・見張りの運用（`orchestrator night`・`watch-*` など）は [[specdojo:register-operation-guide|登録簿運用ガイド]] と [[specdojo:command-reference|コマンドリファレンス]] を参照してください。
 
 ## 1. オーケストレーターの位置づけ
 
@@ -36,7 +37,7 @@ Orchestrator Operation Guide
 | 実行対象         | 成果物または result の編集     | `specdojo` サブコマンドの実行       |
 | claim / complete | 実行しない                     | `specdojo` コマンドとして実行しうる |
 
-CLI を直接操作する場合の代表フローは [遂行の技活用ガイド](waza-guide.md) の `代表フロー` を参照します。オーケストレーターは、この代表フローを会話で組み立てて実行する用途に向きます。
+CLI を直接操作する場合の代表フローは [[specdojo:waza-guide|遂行の技活用ガイド]] の `代表フロー` を参照します。オーケストレーターは、この代表フローを会話で組み立てて実行する用途に向きます。
 
 ## 2. 起動方法
 
@@ -98,7 +99,7 @@ scaffold が追加する `orch:*` は `specdojo orchestrator launch` を経由�
 
 OpenCode は起動引数に追加ルートの指定を持たないため、選択した orchestrator agent の `permission.external_directory` を実行時の inline config で上書きします。全外部ディレクトリを拒否してから宣言済みルートだけを許可し、同じルートの `permission.edit` も許可します。`edit` は起動場所からの相対パスで照合されるため、相対パスのパターンで渡します。設定ファイル自体は変更しません。
 
-分離環境が必要な場合は、追加の任意手順として `devcontainer scaffold` を利用できます。既存の `.devcontainer/` は上書きされず、provider の設定ディレクトリは名前付きボリュームへ保存されます。詳細は [CLIコマンドリファレンス](../references/command-reference.md) の `devcontainer` を参照してください。
+分離環境が必要な場合は、追加の任意手順として `devcontainer scaffold` を利用できます。既存の `.devcontainer/` は上書きされず、provider の設定ディレクトリは名前付きボリュームへ保存されます。詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] の `devcontainer` を参照してください。
 
 ### 2.2. VS Code から使う
 
@@ -145,7 +146,7 @@ agy --settings templates/antigravity/settings.orchestrator.json \
 
 読み取り・状況確認のみのコマンド（`--help` / `list` / `status` / `where` / `validate` / `--dry-run`）は、説明の上でそのまま実行します。
 
-対象 project は、`--project <id>` → 環境変数 `SPECDOJO_PROJECT` → `specdojo.config.json` の `current_project` → `projects` 先頭、の順で解決します（[遂行の技活用ガイド](waza-guide.md) の `プロジェクト解決順序` を参照）。会話で対象を特定できない場合は確認します。
+対象 project は、`--project <id>` → 環境変数 `SPECDOJO_PROJECT` → `specdojo.config.json` の `current_project` → `projects` 先頭、の順で解決します（[[specdojo:waza-guide|遂行の技活用ガイド]] の `プロジェクト解決順序` を参照）。会話で対象を特定できない場合は確認します。
 
 ### 3.1. plan モードと register の使い分け
 
@@ -159,15 +160,15 @@ Claude Code の plan モードで作成される plan は、会話の中でア�
 
 両者の違いを次の観点で対比します。
 
-| 観点                      | plan モードの plan（会話の下書き）                                 | プロジェクト登録簿（register）                                                                                              |
-| :------------------------ | :----------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
-| **識別**                  | ランダムな名前（UUID 等）。会話外や後からの参照は困難              | `PJR-XXXX` の恒久的な ID。コミットログや他文書から `Refs:` で追跡可能                                                       |
-| **種類**                  | 種別の区別なし（Markdown の自由記述）                              | 明確な種別区分（`decision`・`todo`・`issue`・`question`・`risk`・`note` など）                                              |
-| **状態の遷移とイベント**  | 状態管理なし（会話終了や時間経過とともに消去）                     | 明示的な状態遷移（`open` → `in-progress` → `resolved` / `closed` 等）と `events/pjr-XXXX.yaml` による変更履歴の追跡         |
-| **exec・commit との接続** | exec の plan / result や Git コミットとの体系的な紐付けなし        | `specdojo exec` の plan / result への接続（[[specdojo:exec-operation-guide\|exec運用ガイド]] 参照）、統合コミットとの紐付け |
-| **意思決定の記録**        | 決定内容や合意の経緯が会話ログに埋もれて散逸する                   | `decision` による決定者・決定日・承認方式（合意・レビュー・委任等）の確実な記録                                             |
-| **履歴の永続性**          | 既定で一時ディレクトリに保存され、一定期間（約 30 日）で削除される | リポジトリ内の個票（`pjr-XXXX-<topic>.md`）として Git 履歴とともに永続管理                                                  |
-| **一覧での見渡し**        | 会話横断での俯瞰や残課題の一覧化は困難                             | 生成される一覧（`pjr-index.md`）や派生ビューにより、全体の状況や残課題を一覧で見渡し可能                                    |
+| 観点                      | plan モードの plan（会話の下書き）                                 | プロジェクト登録簿（register）                                                                                                                                                              |
+| :------------------------ | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **識別**                  | ランダムな名前（UUID 等）。会話外や後からの参照は困難              | `PJR-<id>` の恒久的な ID。コミットログや他文書から `Refs:` で追跡可能                                                                                                                       |
+| **種類**                  | 種別の区別なし（Markdown の自由記述）                              | 明確な種別区分（`decision`・`todo`・`issue`・`question`・`risk`・`note` など）                                                                                                              |
+| **状態の遷移とイベント**  | 状態管理なし（会話終了や時間経過とともに消去）                     | 明示的な状態遷移（`open` → `in-progress` → `review` → `done` / `decided` 等。詳細は [[specdojo:register-operation-guide\|登録簿運用ガイド]]）と `events/pjr-<id>.yaml` による変更履歴の追跡 |
+| **exec・commit との接続** | exec の plan / result や Git コミットとの体系的な紐付けなし        | `specdojo exec` の plan / result への接続（[[specdojo:exec-operation-guide\|exec運用ガイド]] 参照）、統合コミットとの紐付け                                                                 |
+| **意思決定の記録**        | 決定内容や合意の経緯が会話ログに埋もれて散逸する                   | `decision` による決定者・決定日・承認方式（合意・レビュー・委任等）の確実な記録                                                                                                             |
+| **履歴の永続性**          | 既定で一時ディレクトリに保存され、一定期間（約 30 日）で削除される | リポジトリ内の個票（`pjr-<id>-<topic>.md`）として Git 履歴とともに永続管理                                                                                                                  |
+| **一覧での見渡し**        | 会話横断での俯瞰や残課題の一覧化は困難                             | 生成される一覧（`generated/pjr-index.md`）や派生ビューにより、全体の状況や残課題を一覧で見渡し可能                                                                                          |
 
 #### 運用の流れ
 
@@ -215,4 +216,11 @@ push の入口は `npx specdojo guarded-push --project <id> [--branch <branch>] 
 2. `npm run orchestrator:sync` を実行し、環境別ラッパーと配布テンプレートへ本文を生成します。
 3. `npm run lint:orchestrator-sync` を実行し、すべての同期対象が SSOT とバイト単位で一致することを確認します。
 
-skill `specdojo-exec-in-session` の正本 `.agents/skills/specdojo-exec-in-session/SKILL.md` と Claude Code のラッパー `.claude/skills/specdojo-exec-in-session/SKILL.md` も、同じ `npm run orchestrator:sync` でファイル全体を `templates/agent-skills/` と `templates/claude/skills/` の配布原本へ写し、`npm run lint:orchestrator-sync` が写し漏れを検出します。配布原本は手で直しません。同期対象の一覧は `tools/validate-orchestrator-sync.mjs` を正本とします。pre-commit hook は対象ファイルの変更時に `npm run orchestrator:sync` を実行し、本文の反映漏れを自動で補います。モデル・権限・provider の変更は本文ではなく、各ラッパーの frontmatter / TOML 側で行います。
+skill の正本 `.agents/skills/<name>/` と Claude Code のラッパー `.claude/skills/<name>/` も、同じ `npm run orchestrator:sync` でファイル全体を `templates/agent-skills/` と `templates/claude/skills/` の配布原本へ写します。写す対象は一覧に書かず、両方の置き場の `specdojo-` で始まるディレクトリを走査して決めるため、skill を足すときは正本とラッパーを対で置くだけで済みます。`specdojo-` で始まらない skill（例: prj-0001 だけで使う `prj-0001-` の skill）は配りません。配布原本は手で直しません。`npm run lint:orchestrator-sync` は次を検出します。
+
+- 写し漏れと正本との食い違い
+- 正本から消えた skill の写し（`orchestrator:sync` が配布原本から消します）
+- 正本とラッパーの片方しかない skill
+- 本文が skill を呼ぶ行に、skill の名前と正本のパス（`.agents/skills/<name>/SKILL.md`）の両方が無いこと、または配らない skill・正本の無い skill を呼んでいること
+
+本文の呼び出しの一文は「skill `<name>`（`.agents/skills/<name>/SKILL.md`）に従う」の形で書きます。native の仕組みで skill が出てこない環境（skill を配っていない agy など）でも、パスを読めば同じ手順を参照できます。同期と検査の実装は `tools/validate-orchestrator-sync.mjs` を正本とします。pre-commit hook は対象ファイルの変更時に `npm run orchestrator:sync` を実行し、本文の反映漏れを自動で補います。モデル・権限・provider の変更は本文ではなく、各ラッパーの frontmatter / TOML 側で行います。

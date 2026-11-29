@@ -1,0 +1,18 @@
+`project-move-guide` を直し、個票の対応結果を書きました。`markdownlint` は指摘 0 件、`validate:history-links` も末尾の出力は valid でした。`npm run lint:md` と親の検証は、この sandbox では流していません。
+
+**ガイドの変更（P1・P3・P4・P5）**
+- **P1:** 「取り返しのつかない操作の前の確認」の `[!IMPORTANT]`（PJR-9XEG は準備中）を、`project move prj-0002 --check` を使う案内に差し替えました。手順 1 の前提にも `--check` を足しました。
+- **P3:** Node.js の `>=22.13` を「`engines` が示す版以上」に書き換えました。確かめ方に `npx specdojo doctor` を足しました。
+- **P4:** 手順 1 の前提と新設の 2.1.1「専用ブランチの取り込み」に、`register branch-merge` を足しました。手順 3 には、移行先での `register branch-push`（先に `--dry-run`）を足しました。手順 4 の前提には、`sync` で起票する相手は v0.10.0 以上が要ることを足しました。
+- **P5:** 例の版 `0.7.0` を `<版>` に置き換えました。
+
+文書への参照は wikilink で書きました。英語版と `CHANGELOG.md` は変えていません。個票には「CHANGELOG に書く事項」の小節を作りました（区分は Documentation です）。
+
+**洗い出しと実装の食い違い**
+- P4 は、別リポジトリへの移行を実機では確かめていません。`register-operation-guide`・`command-reference`・`specdojo-config-reference` の記述だけを根拠に書いたので、人による実機確認が要ります。
+- `project move --check` は専用ブランチを点検しません。ガイドでは手で確かめる手順にしました。
+- P2 のコマンド名は、ガイドの現行本文がすでに `build --only` で、直す箇所はありませんでした。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"project-move-guide を P1・P3・P4・P5 に合わせて修正し、個票の作業内容・対応結果（CHANGELOG 小節を含む）を記入した。P4 は実機未確認。","handoff":["P4（専用ブランチの扱い）は register-operation-guide・command-reference・設定リファレンスの記述と src/project/move-check.ts が sync を点検しない点を根拠に書いた。移行先での register branch-push の手順は実機未確認のため、人による確認が必要。","project move --check は専用ブランチを点検しないため、ガイドでは手で確かめる手順にした。点検の拡張は別 todo の候補。","P2（register build など）は現行ガイドが既に build --only を使っており、この todo では直す箇所が無かった。","CHANGELOG に書く事項: 区分 Documentation、project-move-guide を project move --check と専用ブランチ（sync）の運用に合わせた。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/project-move-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-5t8b-guides-fix-project-move.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/specdojo/guides/project-move-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-5t8b-guides-fix-project-move.md","status":"passed","summary":"整形済み"},{"command":"npm run validate:history-links","status":"passed","summary":"出力末尾は valid"}]}
+</specdojo_executor_evidence>

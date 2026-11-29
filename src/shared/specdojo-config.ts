@@ -9,6 +9,12 @@ import { validateBranchTemplate } from "./branch-template.js";
 import { VALID_COMMIT_TYPES } from "./commit-types.js";
 import { validateCommitMessageTemplate } from "./commit-message-template.js";
 import { load } from "./yaml.js";
+import {
+  DEFAULT_KATA_LOCALE,
+  invalidKataLocaleMessage,
+  isKataLocale,
+  type KataLocale,
+} from "./kata-locale.js";
 import Ajv2020Module from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
 import type { AgentStageRole, Proficiency, SchedulerStrategy, TaskMode } from "./agent-types.js";
@@ -195,7 +201,7 @@ export function isMultiRepoProjectWorktree(rootDir: string): boolean {
 }
 
 /**
- * Absolute root of a declared repository. Normally `path` is resolved from the SpecDojo root.
+ * Absolute root of a declared repository. `path` is resolved from the main working tree root, even inside a linked worktree.
  * Inside the project worktree of a multi-repository exec task, the repository is the sibling
  * worktree `<task-name>/<repo-name>/`, so `path` (written for the main checkout) is not used.
  */
@@ -204,7 +210,7 @@ export function resolveRepoRoot(
   repo: Pick<SpecDojoRepoConfig, "name" | "path">,
 ): string {
   if (isMultiRepoProjectWorktree(rootDir)) return join(dirname(resolve(rootDir)), repo.name);
-  return resolve(rootDir, repo.path);
+  return resolve(repositoryIdentityRoot(rootDir), repo.path);
 }
 
 export const DEFAULT_PROJECT_CONTEXT = ["prj-overview"] as const;
@@ -328,6 +334,8 @@ export type SpecDojoConfig = {
   current_project?: string;
   /** Repository-wide authority used by locally authored kata. */
   kata_authority?: string;
+  /** Language of the kata resolved from SpecDojo (`ja` when omitted). */
+  kata_locale?: KataLocale;
   /** Repository-wide protected agent registry. Must stay under .specdojo/. */
   agent_members_path?: string;
   projects: Record<string, SpecDojoProjectConfig>;
@@ -362,6 +370,10 @@ export function getKataAuthority(
   rootDir: string = specdojoRootDir(),
 ): string {
   return config?.kata_authority?.trim() || defaultKataAuthority(rootDir);
+}
+
+export function getKataLocale(config: SpecDojoConfig | null): KataLocale {
+  return config?.kata_locale ?? DEFAULT_KATA_LOCALE;
 }
 
 export function isSpecdojoSourceRepository(rootDir: string = specdojoRootDir()): boolean {
@@ -1193,6 +1205,10 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
     throw new Error(
       `Invalid .specdojo/specdojo.config.json: kata_authority must match ${KATA_AUTHORITY_PATTERN}`,
     );
+  }
+
+  if (parsed.kata_locale !== undefined && !isKataLocale(parsed.kata_locale)) {
+    throw new Error(invalidKataLocaleMessage(parsed.kata_locale, ".specdojo/specdojo.config.json"));
   }
 
   for (const [projectId, project] of Object.entries(parsed.projects)) {

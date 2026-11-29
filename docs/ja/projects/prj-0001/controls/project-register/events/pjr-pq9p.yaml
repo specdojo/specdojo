@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_13f8a963269d4edca86d2af17080f3ec
+  ts: "2026-11-28T22:50:42Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: site/next の公開で prj-0002 が external\_projects と衝突してビルドが止まる
+    - field: description
+      from: ""
+      to: deploy.yml の開発中の版のビルドが prj-0002 を projects に足し、external\_projects の同じ ID と衝突して設定の検査で止まった
+    - field: input
+      from: ""
+      to: '["観測（2026-11-29）: site/next の push（a836b941f0）で Deploy VitePress site の run 46196755457 が docs:generate の loadConfig で `external_projects.prj-0002` collides with local project id prj-0002 により失敗した。開発中の版は 11-25 の版のまま","対応: feature/prj-0001/deploy-next-external-projects（0c0a6cf53a）で、重ねるビルドの設定の複製から `external_projects.prj-0002` を外し、develop へ取り込んだ（39f567b5c0）。手元で設定の書き換えを再現し、旧は衝突、新は読み込めることを確かめた","close は、修正を含む site/next の公開の workflow が成功してから行う"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_b90d36338d7840e5870f52ddfbfec948
+  ts: "2026-11-28T23:15:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: specdojo-orchestrator が直し、公開の成功を確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: deploy.yml の開発中の版のビルドで external_projects.prj-0002 を外した（0c0a6cf53a）。site/next の公開の run 46199121936 が build・deploy とも成功した
+  previous_event_id: reg_13f8a963269d4edca86d2af17080f3ec

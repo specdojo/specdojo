@@ -9,7 +9,7 @@ specdojo:
 
 Kata Guide
 
-SpecDojo で成果物を作成・更新・レビューするときに、rulebook / recipe / sample / template（実践の型）がそれぞれ何を担い、成果物を書くときにどう使い分けるかを説明します。整備状況に応じてどこまで参照するか（`approach`）の選び方は [実践の進め方ガイド](ryu-guide.md) を参照してください。
+SpecDojo で成果物を作成・更新・レビューするときに、rulebook / recipe / sample / template（実践の型）がそれぞれ何を担い、成果物を書くときにどう使い分けるかを説明します。整備状況に応じてどこまで参照するか（`approach`）の選び方は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 **対象読者**
 
@@ -22,12 +22,12 @@ SpecDojo で成果物を作成・更新・レビューするときに、rulebook
 
 **次に読む文書**
 
-- 整備状況に応じた進め方（`approach`）の選び方は [実践の進め方ガイド](ryu-guide.md) を参照してください。
-- 実践の型そのものの種別と役割は [型の構成ガイド](practice-system-composition-guide.md) を参照してください。
+- 整備状況に応じた進め方（`approach`）の選び方は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+- 実践の型そのものの種別と役割は [[specdojo:practice-system-composition-guide|型の構成ガイド]] を参照してください。
 
 ## 1. 実践の型の使い分け
 
-実践の型は rulebook / recipe / sample / template の4種です。各種別の役割の正本は [型の構成ガイド](practice-system-composition-guide.md) とし、本章では成果物を書くときの使い方を示します。
+実践の型は rulebook / recipe / sample / template の4種です。各種別の役割の正本は [[specdojo:practice-system-composition-guide|型の構成ガイド]] とし、本章では成果物を書くときの使い方を示します。
 
 | 種別     | 役割                           | 確認できること                                     |
 | -------- | ------------------------------ | -------------------------------------------------- |
@@ -40,9 +40,9 @@ SpecDojo で成果物を作成・更新・レビューするときに、rulebook
 
 template は、記述する部分を _TODO_ などのプレースホルダとして配置した雛形です。内容が埋まった完成例である sample と役割を分担し、成果物作成の開始点として使います。
 
-4 種類すべてが揃っているとは限りません。整備状況に応じてどこまで参照するかは、`approach`（進め方）で切り替えます。詳細は [実践の進め方ガイド](ryu-guide.md) を参照してください。
+4 種類すべてが揃っているとは限りません。整備状況に応じてどこまで参照するかは、`approach`（進め方）で切り替えます。詳細は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
-ファイルが存在することと、内容を基準にできることは別です。存在・宣言形式・参照切れはコードが判定し、内容品質は `specdojo grade` の共通 rubric で評価します。Schedule は保存済み grade と strategy の intent から approach を都度導出します。詳しくは [Schedule設計ガイド](schedule-design-guide.md) の `intent 宣言と approach の決定論的導出` を参照してください。
+ファイルが存在することと、内容を基準にできることは別です。存在・宣言形式・参照切れはコードが判定し、内容品質は `specdojo grade` の共通 rubric で評価します。Schedule は保存済み grade と strategy の intent から approach を都度導出します。詳しくは [[specdojo:schedule-design-guide|Schedule設計ガイド]] の `intent 宣言と approach の決定論的導出` を参照してください。
 
 ## 2. 実践の型を作る条件
 
@@ -72,24 +72,26 @@ template は、記述する部分を _TODO_ などのプレースホルダとし
 
 利用者が作る kata はリポジトリ単位の `kata_authority` を使い、`docs/ja/specdojo/{rulebooks,recipes,samples,templates}/<kata_authority>/` に置きます。たとえば `customer:payment-rulebook` の配置は `docs/ja/specdojo/rulebooks/customer/payment-rulebook.md` です。`specdojo:` は SpecDojo 本体専用であり、利用者リポジトリでは新規作成できません。これにより、同じリポジトリの複数 project で型を共有しながら、将来追加される同名の同梱 kata と衝突しません。
 
-0.4.4 のあいだは旧 `docs/ja/kata/` 配置も読みますが、解決時に新配置への移動案内を出します。同じ ID が新旧の両方にある場合は authority サブディレクトリ側を使い、旧ファイルの削除を案内します。
+旧 `docs/ja/kata/<種類>s/` 配置も移行互換として読み、解決時に新配置への移動案内を標準エラーへ出します。同じ ID が新旧の両方にある場合は authority サブディレクトリ側を使い、旧ファイルの削除を案内します。
+
+SpecDojo 同梱の kata は、設定の `kata_locale`（`ja` / `en`、既定 `ja`）で選んだ言語の `docs/<locale>/specdojo/<種類>s/` を先に探し、無ければ `ja` に戻ります。キーと解決順は [[specdojo:specdojo-config-reference|設定リファレンス]] を参照してください。
 
 `kind: generated` の成果物には実践の型を適用しません。成果物ごとの型宣言は置かず、`kind` から非適用を導出します。rulebook を持たない成果物は成果物カタログの `rulebook: not-needed` で表します。
 
 ## 3. 進め方（approach）との参照分担
 
-実践の型の「使い分け」と「進め方」は次のように役割を分けます。本ガイドは型の役割・使い分けを扱い、進め方の選択・一覧・メンテナンス・review への適用は [実践の進め方ガイド](ryu-guide.md) を正本とします。
+実践の型の「使い分け」と「進め方」は次のように役割を分けます。本ガイドは型の役割・使い分けを扱い、進め方の選択・一覧・メンテナンス・review への適用は [[specdojo:ryu-guide|実践の進め方ガイド]] を正本とします。
 
-| 知りたいこと                                                   | 参照先                                  |
-| -------------------------------------------------------------- | --------------------------------------- |
-| rulebook / recipe / sample / template それぞれの役割と使い分け | 本ガイド `実践の型の使い分け`           |
-| 整備状況・タスク目的に応じた `approach` の選び方と一覧         | [実践の進め方ガイド](ryu-guide.md)      |
-| `approach` にかかわらず適用する参照の共通原則                  | [実践の進め方ガイド](ryu-guide.md)      |
-| 実践の型メンテナンス（`*-maintenance`）の進め方                | [実践の進め方ガイド](ryu-guide.md)      |
-| review でどこまで実践の型に照らすか                            | [実践の進め方ガイド](ryu-guide.md)      |
-| kata そのものを agent の段でレビューする方法                   | 本ガイド `kata を agent でレビューする` |
+| 知りたいこと                                                   | 参照先                                     |
+| -------------------------------------------------------------- | ------------------------------------------ |
+| rulebook / recipe / sample / template それぞれの役割と使い分け | 本ガイド `実践の型の使い分け`              |
+| 整備状況・タスク目的に応じた `approach` の選び方と一覧         | [[specdojo:ryu-guide\|実践の進め方ガイド]] |
+| `approach` にかかわらず適用する参照の共通原則                  | [[specdojo:ryu-guide\|実践の進め方ガイド]] |
+| 実践の型メンテナンス（`*-maintenance`）の進め方                | [[specdojo:ryu-guide\|実践の進め方ガイド]] |
+| review でどこまで実践の型に照らすか                            | [[specdojo:ryu-guide\|実践の進め方ガイド]] |
+| kata そのものを agent の段でレビューする方法                   | 本ガイド `kata を agent でレビューする`    |
 
-型そのものの種別と型全体での位置づけは [型の構成ガイド](practice-system-composition-guide.md) を正本とします。
+型そのものの種別と型全体での位置づけは [[specdojo:practice-system-composition-guide|型の構成ガイド]] を正本とします。
 
 ## 4. Slidev の kata を検証する
 
@@ -289,7 +291,7 @@ agent は strategy の phase の `agent` で指名します。reporter は書き
 
 ## 7. 関連ドキュメント
 
-- [実践の進め方ガイド](ryu-guide.md): `approach` の選び方・一覧、参照の共通原則、メンテナンス・review への適用
-- [型の構成ガイド](practice-system-composition-guide.md): 実践の型を含む型（Kata）の種別と役割
-- [プロジェクト概要 作成レシピ](../recipes/prj-overview-recipe.md): rulebook / recipe / sample の役割分担の記述例
-- [レビューガイド](review-guide.md): レビューの進め方と、実践の型の活用方法
+- [[specdojo:ryu-guide|実践の進め方ガイド]]: `approach` の選び方・一覧、参照の共通原則、メンテナンス・review への適用
+- [[specdojo:practice-system-composition-guide|型の構成ガイド]]: 実践の型を含む型（Kata）の種別と役割
+- [[specdojo:prj-overview-recipe|プロジェクト概要 作成レシピ]]: rulebook / recipe / sample の役割分担の記述例
+- [[specdojo:review-guide|レビューガイド]]: レビューの進め方と、実践の型の活用方法

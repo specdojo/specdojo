@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a02b23313dc44bbfb5cefcc1b2bf83a5
+  ts: "2026-11-29T04:07:16Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 本体の checkout で npx specdojo が、その checkout の dist を使わない
+    - field: description
+      from: ""
+      to: specdojo 本体の checkout には node\_modules/.bin/specdojo がなく、npx specdojo は npx の複製か npm link の別の checkout を起動するため、その checkout で直した CLI が使われない
+    - field: input
+      from: ""
+      to: '["由来: prj-0002 の PJR-B3W9 から、本体の部分を切り出した（2026-11-29、indie の判断）。prj-0001 の同期の設定が prj-0002 を知らないため --from は使えない。","2026-10-11 の prj-0002 の PJR-CM5W の実行で観測した: パッケージは自分自身を bin へリンクしないため、本体の checkout（specdojo-prj-0002）で npx specdojo を打つと、npx が checkout を `~/.npm/_npx/``<hash>``/node_modules/specdojo` へ導入した複製を起動し、project/prj-0002/develop へ取り込んだ修正が反映されず worktree の準備で失敗した。","2026-11-29 の specdojo-prj-0002 では、npx specdojo は PATH の npm link（/workspaces/specdojo-workspace/specdojo/dist/specdojo.js、別の checkout）を起動する。版は同じ 0.10.0 だが、checkout ごとの変更は反映されない。prj-0002 のオーケストレーターは node dist/specdojo.js で起動して避けている。","オーケストレーターの指示は、提示するコマンドを npx specdojo で統一するとしている。直し方（本体の checkout での起動方法を決めて文書にする、npm script を用意する、など）は prj-0001 で決める。"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: low
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_

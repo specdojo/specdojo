@@ -1,0 +1,10 @@
+個票 `pjr-jsey-exec-run-split-smoke.md` の「対応結果」の表に 1 行追記しました。確認対象は、対象一覧のうち最も新しく統合された PJR-3R7V です。lint や test などの検証は、親 runner の実行に任せたため、まだ実行していません。
+
+- **追記した行:** `2026-11-29 00:42 | PJR-3R7V | sonnet-executor`。
+- **確認対象の根拠:** PJR-3R7V は統合 merge commit `8c217bd266`（2026-11-29 00:30 JST）で、この worktree の HEAD の `git log --merges` に含まれています。対象一覧のどの項目もこれより後には統合されていません。
+- **併せて更新:** 作業内容表のメモを PJR-3R7V に変え、確認対象の説明段落を今回の run に合わせて書き換えました。
+- **変更ファイル:** 編集したのは個票だけです。`git diff --stat` には `pipeline-state.json` も出ましたが、これは runner が管理するファイルで、私は編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果表に 2026-11-29 00:42 / PJR-3R7V / sonnet-executor の 1 行を追記し、作業内容のメモと確認対象の説明段落を更新した。編集したファイルは個票のみ。親の検証は runner に任せた。","handoff":["確認対象は PJR-3R7V（merge commit 8c217bd266、2026-11-29 00:30 JST）。親 runner の検証・reporter・統合は後続段で確認する。"],"validations":[{"command":"npm run lint:md","status":"not_run","summary":"親 runner が実行する検証のため、executor では実行していない"}]}
+</specdojo_executor_evidence>

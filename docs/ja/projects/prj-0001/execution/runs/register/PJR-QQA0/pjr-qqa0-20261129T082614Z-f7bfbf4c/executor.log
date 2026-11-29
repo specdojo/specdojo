@@ -1,0 +1,18 @@
+`docs/ja/specdojo/guides/` の 20 ガイドで、`docs/` 配下の文書を指す Markdown リンクを wikilink に置き換えました。一部のリンクは置き換えずに残しています。`lint:md` などの親検証は、まだ結果を見ていません。
+
+実行したのは `npm run validate:history-links` だけで、出力の末尾 3 件はすべて `valid` でした。置き換え後は grep で、`docs/` 配下の文書を指す Markdown リンクの残りが下の 2 種類だけであることを確かめました。
+
+- **書き方:** リンク先の id は各文書の frontmatter で確かめました。表のセル内は `[[id\|表示名]]` とエスケープしています。
+- **件数:** ガイドごとの件数は、個票の対応結果に書きました。置き換え時の一覧からの集計なので、1 件程度ずれている可能性があります。
+- **個票:** 作業内容の 3 行はすべて `done` にしました。「CHANGELOG に書く事項」の小節は「なし」と書いています。
+
+置き換えなかったリンクは次の 2 種類です。
+
+- **`ryu-guide` の `exec-templates` 配下 29 件:** テンプレートに `id` の frontmatter がなく、wikilink にできません。
+- **`routine-operation-guide` の見出し付きリンク 1 件:** 見出しへの移動が失われるため、置き換えていません。
+
+次の点は決めていません。`exec-templates` にどう `id` を持たせるか、またはリンクを外すかと、見出し付き wikilink の扱いです。どちらも個票の対応結果に残課題として書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"20 ガイドで docs 配下の文書への Markdown リンクを wikilink に置き換えた。exec-templates 配下 29 件（id なし）と見出し付き 1 件は Markdown リンクのまま残した。個票の作業内容・対応結果・CHANGELOG 小節（なし）を更新した。","handoff":["決定: `ryu-guide` の `exec-templates` 配下 29 件は frontmatter の `id` がなく wikilink にできないため Markdown リンクのまま残した。次のアクション: テンプレートへ `id` を持たせるか、リンクを外すかを決める。","決定: `routine-operation-guide` の `command-reference.md#81-...` は見出しの移動を保つため置き換えなかった。次のアクション: 見出し付き wikilink 記法の扱いを確かめてからそろえる。","ガイドごとの置き換え件数は置き換え時の一覧からの集計で、1 件程度のずれがありうる（個票の対応結果に記載）。","CHANGELOG に書く事項: なし。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"個票を含む履歴ファイルのリンク記法の検査は valid（出力の末尾 3 件を確認）"},{"command":"grep -rnoE '\\]\\([^)]*\\.md[^)]*\\)' docs/ja/specdojo/guides","status":"passed","summary":"docs 配下の文書への Markdown リンクの残りは、exec-templates 配下 29 件と見出し付き 1 件だけであることを確認した"},{"command":"npm run lint:md","status":"not_applicable","reason":"親 runner が実行する許可リスト済みの検査のため、executor では実行しない"}]}
+</specdojo_executor_evidence>

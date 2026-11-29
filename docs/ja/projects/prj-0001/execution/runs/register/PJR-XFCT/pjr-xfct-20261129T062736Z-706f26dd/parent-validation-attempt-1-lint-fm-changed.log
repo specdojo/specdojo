@@ -1,0 +1,18 @@
+parent validation: lint-fm-changed
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.10.0 lint:fm:changed
+> node tools/lint-changed.mjs fm
+
+
+
+--- stderr ---
+[4m[31mdocs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/pjr-xfct-20261129T062736Z-706f26dd/plan.md[39m[24m
+72:168-72:171 [31merror[39m [1m未エスケープの山括弧プレースホルダ [36m`<n>`[39m を検知しました。実在しない HTML タグ名のため、VitePress の Vue コンパイラが未クローズタグと解釈し docs:build が失敗します。インラインコード（バッククォート）で囲んでください（例: [36m`<n>`[39m）。[22m
+72:242-72:251 [31merror[39m [1m未エスケープの山括弧プレースホルダ [36m`<attempt>`[39m を検知しました。実在しない HTML タグ名のため、VitePress の Vue コンパイラが未クローズタグと解釈し docs:build が失敗します。インラインコード（バッククォート）で囲んでください（例: [36m`<attempt>`[39m）。[22m
+72:252-72:260 [31merror[39m [1m未エスケープの山括弧プレースホルダ [36m`<stream>`[39m を検知しました。実在しない HTML タグ名のため、VitePress の Vue コンパイラが未クローズタグと解釈し docs:build が失敗します。インラインコード（バッククォート）で囲んでください（例: [36m`<stream>`[39m）。[22m
+
+[31m✖[39m 3 errors

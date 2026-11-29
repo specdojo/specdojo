@@ -1,0 +1,28 @@
+PJR-VTQ2 の個票に、skill `specdojo-onboarding` の全文案と反映の手順を書きました。本文・skill・`.agents/`・`.claude/`・`templates/` は保護された設定なので、完了条件のとおり変えていません。反映はオーケストレーターが feature ブランチで行います。`npm run orchestrator:sync` と `npm run lint:orchestrator-sync` は反映の段で流すので、まだ通していません。
+
+**変更したファイル**: `docs/ja/projects/prj-0001/controls/project-register/pjr-vtq2-orchestrator-skill-onboarding.md` だけです。
+
+- **完了条件**: 本文が文字化けしていたので、PJR-R2J1 とブランチワークフローガイドの見出しから元の文を戻しました。意味は変えていません。
+- **作業内容の表**: 5 行を書き、そのうち 4 行が `done` です。No.4（案を保護された設定へ反映する）は executor には書けないため、理由をメモに書いて `open` のまま残しました。
+- **対応結果**:
+  - skill の正本（`.agents/skills/specdojo-onboarding/SKILL.md`）の全文案
+    - 流れ: 状況を読む（質問しない）→ 足りない項目を 1 問ずつ 8 問聞く → ブランチの流れから統合先を決める → 差分を示して承認を得る → `config show`・`exec validate` で確かめる
+    - 統合先は、ブランチの流れ（git flow・GitHub flow など）の答えから表で `integration_branch` と `integration_strategy` を決めます。
+  - Claude Code の入口（`.claude/skills/specdojo-onboarding/SKILL.md`）の全文案
+  - 本文の「導入直後の進め方」を、呼び出しの一文と、守らないと利用者が詰まる要点 1 行に置き換える案
+  - 反映の手順、決めた点、CHANGELOG の文案（追加と変更の 2 行）
+
+**検証**: 個票に `prettier` と `markdownlint-cli2` を流し、問題は 0 件でした。`npm run validate:history-links` の出力にも違反はありませんでした。
+
+**オーケストレーターへの申し送り**
+- 反映の手順は個票の「反映の手順」に書いてあります。
+  - 最後に、空のリポジトリで `npm pack` を入れて `init` を流し、skill が配られることを確かめてください。
+- PJR-R2J1 の案から変えた点（理由は個票の「決めた点と申し送り」にあります）:
+  - 6 問を 8 問に分けました。
+  - 同期の設定は、新しく有効にする形の `sync` も入れました。
+  - GitHub flow で `main` への PR を必須にする場合の行（`main` と `branch-only`）を表に足しました。
+  - 決められないときは `integration_branch` を書かず、`main` に統合される恐れを伝えるようにしました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Recorded the full draft of skill `specdojo-onboarding` (canonical skill, Claude Code entry, replacement of the body section on getting started), how to apply it, decisions, and CHANGELOG draft lines in the PJR-VTQ2 ticket. Also restored the garbled completion criteria. Protected settings were left unchanged as the completion criteria require; `orchestrator:sync` and `lint:orchestrator-sync` run when the orchestrator applies the draft.","handoff":["Draft of protected-config changes: the full texts of `.agents/skills/specdojo-onboarding/SKILL.md`, `.claude/skills/specdojo-onboarding/SKILL.md`, and the replacement for the body section on getting started in `.agents/specdojo-orchestrator.agent.md` are in the ticket pjr-vtq2-orchestrator-skill-onboarding.md, response sections 5.1-5.3. Apply them under indie's approval on a feature branch (e.g. `feature/prj-0001/orchestrator-skill-onboarding`) using skill `specdojo-exec-in-session`. Remove the outer 4-backtick fences when writing the files.","After applying: run `npm run orchestrator:sync` (copies to the 4 wrappers and to `templates/agent-skills/specdojo-onboarding/` and `templates/claude/skills/specdojo-onboarding/`), then `npm run lint:orchestrator-sync`, `npm run -s lint:md`, and the parent validations. Then install `npm pack` into an empty repository and confirm `init` distributes the skill.","Work row 4 (apply to protected settings) stays `open` because the executor cannot write protected settings. Close the ticket only after the orchestrator has applied the change and confirmed it.","Decisions (reasons in ticket 5.5): restored the garbled completion criteria without changing their meaning; added `sync` in addition to `register_sync`; split the 6 questions into 8 (branch flow and worktree setup on their own); added a GitHub flow row for required PRs to `main` (`main` + `branch-only`); when the branch flow is undecided, leave `integration_branch` unset and warn that runs would integrate into `main`; config keys are not restated in the skill (config reference is the source of truth).","CHANGELOG draft (ticket 5.6): 追加 — オーケストレーターの skill `specdojo-onboarding` を足しました（PJR-VTQ2）。変更 — 本文の「導入直後の進め方」を skill を呼ぶ一文に置き換えました（PJR-VTQ2）。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-vtq2-orchestrator-skill-onboarding.md","status":"passed","summary":"Formatted the ticket"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-vtq2-orchestrator-skill-onboarding.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"No violations in the output"},{"command":"npm run lint:orchestrator-sync","status":"not_applicable","reason":"The orchestrator body, wrappers, and skills were not changed (protected settings); the orchestrator runs this when applying the draft"}]}
+</specdojo_executor_evidence>

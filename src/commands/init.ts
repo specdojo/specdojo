@@ -26,6 +26,12 @@ import {
   gitignorePatternsForLayouts,
 } from "../shared/specdojo-gitignore.js";
 import { specdojoPackageRootDir } from "../shared/package-paths.js";
+import {
+  DEFAULT_KATA_LOCALE,
+  KATA_LOCALES,
+  parseKataLocaleOption,
+  type KataLocale,
+} from "../shared/kata-locale.js";
 import { runDevcontainerHostScript } from "../devcontainer/host-script.js";
 import {
   detectHostOs,
@@ -55,6 +61,7 @@ export type InitOptions = {
   yes?: boolean;
   project?: string;
   name?: string;
+  kataLocale?: string;
   register?: boolean;
   nickname?: string;
   displayName?: string;
@@ -73,6 +80,7 @@ export type InitOptions = {
 export type InitAnswers = {
   projectId: string;
   projectName: string;
+  kataLocale: KataLocale;
   register: boolean;
   nickname: string;
   displayName: string;
@@ -223,6 +231,7 @@ export async function collectInitAnswers(
     const answers = validateAnswers({
       projectId: options.project?.trim() || DEFAULTS.projectId,
       projectName: options.name?.trim() || DEFAULTS.projectName,
+      kataLocale: parseKataLocaleOption(options.kataLocale, "--kata-locale"),
       register: options.register !== false,
       nickname: options.nickname?.trim() || DEFAULTS.nickname,
       displayName: options.displayName?.trim() || DEFAULTS.displayName,
@@ -238,6 +247,7 @@ export async function collectInitAnswers(
     for (const [label, used] of [
       ["project", !options.project],
       ["name", !options.name],
+      [`kata-locale=${DEFAULT_KATA_LOCALE}`, !options.kataLocale],
       ["nickname", !options.nickname],
       ["display-name", !options.displayName],
       ["provider", !options.provider],
@@ -258,6 +268,7 @@ export async function collectInitAnswers(
   try {
     const projectDefault = options.project?.trim() || DEFAULTS.projectId;
     const nameDefault = options.name?.trim() || DEFAULTS.projectName;
+    const kataLocaleDefault = parseKataLocaleOption(options.kataLocale, "--kata-locale");
     const registerDefault = options.register !== false;
     const nicknameDefault = options.nickname?.trim() || DEFAULTS.nickname;
     const displayNameDefault = options.displayName?.trim() || DEFAULTS.displayName;
@@ -276,6 +287,11 @@ export async function collectInitAnswers(
       prompter,
       `Project name [${nameDefault}]: `,
       (answer) => validateProjectName(answer.trim() || nameDefault),
+    );
+    const kataLocale = await promptUntilValid(
+      prompter,
+      `Kata language (${KATA_LOCALES.join(" / ")}) [${kataLocaleDefault}]: `,
+      (answer) => parseKataLocaleOption(answer.trim() || kataLocaleDefault, "kata language"),
     );
     const register = await promptUntilValid(
       prompter,
@@ -340,6 +356,7 @@ export async function collectInitAnswers(
     return validateAnswers({
       projectId,
       projectName,
+      kataLocale,
       register,
       nickname,
       displayName,
@@ -372,6 +389,7 @@ function buildConfig(answers: InitAnswers, repoRoot: string): SpecDojoConfig {
   return {
     version: 1,
     current_project: answers.projectId,
+    kata_locale: answers.kataLocale,
     ...(answers.exec ? { agent_members_path: ".specdojo/agent-members.yaml" } : {}),
     projects: { [answers.projectId]: project },
   };
@@ -865,6 +883,7 @@ export function registerInitCommand(program: Command): void {
     .option("--yes", "Use defaults without prompting", false)
     .option("--project <id>", "Project ID (default: prj-0001)")
     .option("--name <name>", "Project display name")
+    .option("--kata-locale <locale>", `Kata language (${KATA_LOCALES.join("|")}; default: ja)`)
     .option("--no-register", "Do not create the project register")
     .option("--nickname <nickname>", "Human member nickname")
     .option("--display-name <name>", "Human member display name")

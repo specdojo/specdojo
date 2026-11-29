@@ -172,7 +172,7 @@ export function replaceTicketSection(
 }
 
 /**
- * `register add` の繰り返し指定 `--section` / `--section-file` を指定順に組にする。
+ * `register add` / `register update` の繰り返し指定 `--section` / `--section-file` を指定順に組にする。
  * 数が合わない場合や空の値はエラーにする。
  */
 export function pairSectionOptions(
@@ -183,7 +183,7 @@ export function pairSectionOptions(
   const sectionFiles = files ?? [];
   if (sectionNames.length !== sectionFiles.length) {
     throw new Error(
-      `--section and --section-file must be specified in pairs (got ${sectionNames.length} --section and ${sectionFiles.length} --section-file)`,
+      `--section and --section-file must be specified together in pairs (got ${sectionNames.length} --section and ${sectionFiles.length} --section-file)`,
     );
   }
   return sectionNames.map((rawName, index) => {
@@ -195,14 +195,28 @@ export function pairSectionOptions(
   });
 }
 
+/**
+ * 個票の本文で、指定された章を指定順に差し替える。
+ * 本文が実際に変わった章の名前を `changedNames` に指定順で返す。
+ */
+export function replaceTicketSections(
+  content: string,
+  sections: readonly { name: string; content: string }[],
+): { content: string; changedNames: string[] } {
+  let updated = content;
+  const changedNames: string[] = [];
+  for (const section of sections) {
+    const result = replaceTicketSection(updated, section.name, section.content);
+    updated = result.content;
+    if (result.changed) changedNames.push(section.name);
+  }
+  return { content: updated, changedNames };
+}
+
 /** 起票する個票の本文で、指定された章を順に差し替える。 */
 export function applyTicketSections(
   content: string,
   sections: readonly { name: string; content: string }[],
 ): string {
-  let updated = content;
-  for (const section of sections) {
-    updated = replaceTicketSection(updated, section.name, section.content).content;
-  }
-  return updated;
+  return replaceTicketSections(content, sections).content;
 }

@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join, posix } from "node:path";
+import { dirname, join, posix, resolve } from "node:path";
 
 const repoRoot = process.cwd();
 const command = process.argv[2];
@@ -28,6 +28,26 @@ function cleanGitEnvironment() {
     delete env[name];
   }
   return env;
+}
+
+// 道具（node_modules）の置き場。今の作業ツリーに無ければ、共通の .git の親（主の作業ツリー）を使う。
+// 作業する場所と検査するファイルは常に今の作業ツリーのままで、道具だけを借りる。
+let cachedToolRoot;
+function toolRoot() {
+  if (cachedToolRoot !== undefined) return cachedToolRoot;
+  cachedToolRoot = repoRoot;
+  if (existsSync(join(repoRoot, "node_modules"))) return cachedToolRoot;
+  const result = spawnSync("git", ["rev-parse", "--git-common-dir"], {
+    cwd: repoRoot,
+    env: cleanGitEnvironment(),
+    encoding: "utf8",
+  });
+  if (result.error || result.status !== 0) return cachedToolRoot;
+  const mainRoot = dirname(resolve(repoRoot, result.stdout.trim()));
+  if (mainRoot !== repoRoot && existsSync(join(mainRoot, "node_modules"))) {
+    cachedToolRoot = mainRoot;
+  }
+  return cachedToolRoot;
 }
 
 function runNode(entry, args) {
@@ -93,7 +113,7 @@ function runSpecDojoForChangedProjects(key, args) {
     return directory && changed.some((file) => isWithin(file, directory));
   });
   if (projects.length === 0) return 0;
-  const specdojoCli = join(repoRoot, "node_modules", "specdojo", "dist", "specdojo.js");
+  const specdojoCli = join(toolRoot(), "node_modules", "specdojo", "dist", "specdojo.js");
   for (const { id } of projects) {
     const status = runNode(specdojoCli, [...args, "--project", id]);
     if (status !== 0) return status;
@@ -101,10 +121,63 @@ function runSpecDojoForChangedProjects(key, args) {
   return 0;
 }
 
+function currentBranch() {
+  const result = spawnSync("git", ["symbolic-ref", "--short", "-q", "HEAD"], {
+    cwd: repoRoot,
+    env: cleanGitEnvironment(),
+    encoding: "utf8",
+  });
+  if (result.error || result.status !== 0) return undefined;
+  return result.stdout.trim() || undefined;
+}
+
+// 登録簿の専用ブランチ（sync の branches、互換の register_sync、どちらも既定名を含む）の名前を集める。
+function syncBranchNames() {
+  const names = new Set();
+  for (const { id, project } of configuredProjects()) {
+    if (project.sync?.enabled === true) {
+      for (const kind of ["register", "exec-events"]) {
+        const configured = project.sync.branches?.[kind]?.branch;
+        names.add(
+          typeof configured === "string" && configured.trim()
+            ? configured.trim()
+            : `project/${id}/sync/${kind}`,
+        );
+      }
+    } else if (project.register_sync?.enabled === true) {
+      const configured = project.register_sync.branch;
+      names.add(
+        typeof configured === "string" && configured.trim()
+          ? configured.trim()
+          : `project/${id}/register`,
+      );
+    }
+  }
+  return names;
+}
+
+// 設定を読めない場合や detached HEAD では false を返し、検査を今までどおり流す。
+function isSyncBranchCommit() {
+  try {
+    const branch = currentBranch();
+    return branch !== undefined && syncBranchNames().has(branch);
+  } catch {
+    return false;
+  }
+}
+
+function skipOnSyncBranch(command) {
+  if (!isSyncBranchCommit()) return false;
+  process.stdout.write(
+    `[specdojo-hook] skipped ${command}: the register sync branch is checked by the CLI before commit.\n`,
+  );
+  return true;
+}
+
 function getIgnoreModule() {
   const tryPaths = [
-    join(repoRoot, "node_modules", "markdownlint-cli", "markdownlint.js"),
-    join(repoRoot, "package.json"),
+    join(toolRoot(), "node_modules", "markdownlint-cli", "markdownlint.js"),
+    join(toolRoot(), "package.json"),
   ];
   for (const candidatePath of tryPaths) {
     if (existsSync(candidatePath)) {
@@ -173,7 +246,7 @@ let status;
 switch (command) {
   case "git-lock-warning":
     // A warning must never block a user's commit, including with an older installed CLI.
-    runNode(join(repoRoot, "node_modules", "specdojo", "dist", "specdojo.js"), [
+    runNode(join(toolRoot(), "node_modules", "specdojo", "dist", "specdojo.js"), [
       "git",
       "--warn-unlocked",
     ]);
@@ -184,7 +257,7 @@ switch (command) {
     status =
       targetFiles.length === 0
         ? 0
-        : runNode(join(repoRoot, "node_modules", "prettier", "bin", "prettier.cjs"), [
+        : runNode(join(toolRoot(), "node_modules", "prettier", "bin", "prettier.cjs"), [
             "--write",
             "--",
             ...targetFiles,
@@ -196,17 +269,21 @@ switch (command) {
     status =
       targetFiles.length === 0
         ? 0
-        : runNode(join(repoRoot, "node_modules", "markdownlint-cli", "markdownlint.js"), [
+        : runNode(join(toolRoot(), "node_modules", "markdownlint-cli", "markdownlint.js"), [
             "--",
             ...targetFiles,
           ]);
     break;
   }
   case "register-build":
-    status = runSpecDojoForChangedProjects("project_register_path", ["register", "build"]);
+    status = skipOnSyncBranch(command)
+      ? 0
+      : runSpecDojoForChangedProjects("project_register_path", ["register", "build"]);
     break;
   case "catalog-validate":
-    status = runSpecDojoForChangedProjects("catalog_path", ["catalog", "validate"]);
+    status = skipOnSyncBranch(command)
+      ? 0
+      : runSpecDojoForChangedProjects("catalog_path", ["catalog", "validate"]);
     break;
   default:
     process.stderr.write(`Unknown SpecDojo hook command: ${command ?? "(missing)"}\n`);

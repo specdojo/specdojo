@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "queue_id": "grade-qr23-then-g5dy-2026-11-27",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-27T12:06:55.281Z",
+  "updated_at": "2026-11-27T12:20:09.814Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "grade",
+      "argv": [
+        "grade",
+        "run",
+        "--target",
+        "kata",
+        "--project",
+        "prj-0001",
+        "--kata",
+        "ifx-file",
+        "--run-id",
+        "qr23-ifx-file-20261127",
+        "--by",
+        "opus-review-executor",
+        "--fallback-by",
+        "sonnet-review-executor",
+        "--if-busy",
+        "wait"
+      ],
+      "started_at": "2026-11-27T12:06:55.638Z",
+      "completed_at": "2026-11-27T12:10:40.966Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 2,
+      "on_failure": "stop",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--project",
+        "prj-0001",
+        "--register",
+        "PJR-G5DY",
+        "--worktree",
+        "--executor-by",
+        "sonnet-executor",
+        "--fallback-executor-by",
+        "sol-executor",
+        "--reporter-by",
+        "sonnet-reporter",
+        "--fallback-reporter-by",
+        "luna-reporter",
+        "--on-rate-limit",
+        "fallback",
+        "--if-busy",
+        "wait"
+      ],
+      "started_at": "2026-11-27T12:10:40.970Z",
+      "completed_at": "2026-11-27T12:20:09.810Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}

@@ -360,11 +360,13 @@ function recoveryError(target: RegisterBranchTarget, worktree: string, error: un
   const cause = error instanceof Error ? error.message : String(error);
   // Prevent a later unrelated command from accidentally publishing an unresolved claim or
   // a partial mutation. The marker clears once manual recovery is clean and present remotely.
+  let hasLocalBookkeeping = false;
   if (existsSync(join(worktree, ".git"))) {
     if (
       worktreeStatusPaths(worktree).length ||
       gitResult(worktree, ["merge-base", "--is-ancestor", "HEAD", "FETCH_HEAD"]).status === 1
     ) {
+      hasLocalBookkeeping = true;
       writeFileSync(
         recoveryMarker(worktree),
         "Recover unpublished register bookkeeping before continuing.\n",
@@ -372,6 +374,14 @@ function recoveryError(target: RegisterBranchTarget, worktree: string, error: un
     }
   }
   const command = branchPushCommand(target);
+  if (!hasLocalBookkeeping) {
+    return new Error(
+      `${cause}\nNo register bookkeeping was left in worktree ${worktree} or branch ${target.branch}; ` +
+        `nothing was committed or pushed. If the remote branch is missing, create it from the project ` +
+        `develop branch with ${command}. Otherwise fix the cause above and run the command again.`,
+      { cause: error },
+    );
+  }
   return new Error(
     `${cause}\nRegister bookkeeping is preserved locally; inspect worktree ${worktree} ` +
       `and branch ${target.branch}. If the remote branch is missing, create it from the project ` +
@@ -384,7 +394,11 @@ function recoveryError(target: RegisterBranchTarget, worktree: string, error: un
   );
 }
 
-/** Serializes all writers sharing this branch across linked worktrees. Keeps the worktree on failure. */
+/**
+ * Serializes all writers sharing this branch across linked worktrees. Keeps the worktree on failure.
+ * `operation` receives a worktree whose whole status was verified clean after the lock was taken,
+ * so it may rely on that instead of scanning the worktree again.
+ */
 export async function inRegisterBranch<T>(
   target: RegisterBranchTarget,
   operation: (worktree: string) => Promise<T>,

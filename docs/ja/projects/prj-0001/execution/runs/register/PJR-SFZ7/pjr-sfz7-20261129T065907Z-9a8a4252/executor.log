@@ -1,0 +1,18 @@
+3 つのガイドで、内部互換の入口や古い書き方のコマンドを `npx specdojo build --only <区分>` に直しました。`npm run validate:history-links` は通りました。`npm run lint:md` は流していません。親 runner の検証に任せます。
+
+直した内容は次のとおりです。
+- **`docs-editing-guide`（E1）:** `npx tsx src/specdojo.ts index build` を `npx specdojo build --only index` にしました。
+- **`register-operation-guide`（G1・G2）:** `src/specdojo.ts` 経由の書き方と、コマンド例・本文中の `register build`・`dashboard build`・`index build` を、それぞれ `build --only register`・`build --only dashboard`・`build --only index` にしました。
+- **`project-move-guide`（P2）:** `register build`・`dashboard build` を、`build --only register --project prj-0002` と `build --only dashboard --project prj-0002` にしました。
+
+直す前に `npx specdojo build --help` を確かめ、`--only` に `register`・`dashboard`・`index` があることを見ました。洗い出しと今の実装が食い違う点は見つかりませんでした。`command-reference` と設定リファレンスの読み直しは、今回していません。
+
+G2 の「初出で `build --only register` を示し、以降は『登録簿の再生成』と書く」案は採らず、コマンド名だけを全面的に置き換えました。個票の対応結果にもこの判断を書いています。
+
+個票の「CHANGELOG に書く事項」は「なし」にしました。`CHANGELOG.md` と英語版は変えていません。
+
+個票には、作業内容の表と対応結果（実施内容・判断・CHANGELOG・残課題）を記入しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3ガイドのコマンドを build --only <区分> にそろえ、個票の作業内容・対応結果（CHANGELOG は「なし」）を更新した。","handoff":["G2 は注記で残す案ではなく build --only への全面置換を選んだ。内部互換の入口を残すと誤用につながるため。「登録簿の再生成」という言い換えは行わず、コマンド名だけ置き換えた。","洗い出しと今の実装の食い違いは見つからなかった。確認は npx specdojo build --help で行い、command-reference と設定リファレンスの読み直しはしていない。","CHANGELOG に書く事項: なし。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"個票と履歴ファイルが valid"},{"command":"npx specdojo build --help","status":"passed","summary":"--only に register・dashboard・index があることを確認"}]}
+</specdojo_executor_evidence>
