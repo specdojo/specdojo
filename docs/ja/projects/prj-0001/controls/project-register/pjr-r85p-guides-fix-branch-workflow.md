@@ -45,14 +45,32 @@ branch-workflow-guide に register_sync の専用ブランチと guarded-push �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                  | 担当 | 状態 | メモ                           |
+| --- | --------------------- | ---- | ---- | ------------------------------ |
+| 1   | B1・B2・B3・B5 の修正 | BA   | done | `branch-workflow-guide` を修正 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`branch-workflow-guide`（日本語版のみ）を次のとおり直した。根拠は `package.json`（`worktree:sync` は `tools/worktree/sync.sh`、配布物に含まれない）、`register-operation-guide` の `専用ブランチへの同期（v0.10.0）`、`git-branching-standard`、`orchestrator-operation-guide` の guarded-push 節、`.github/CODEOWNERS` で確かめた。食い違いはなかった。
+
+- B1: `SpecDojo execを実行する` に、`sync.enabled` の project では個票とイベントが `sync/register`・`sync/exec-events` に載り、`register branch-merge` で develop へ入る経路を追記した。`project developをmainへ統合する` の手順 1 に、昇格前の `register branch-merge` と未統合の確認を足した。
+- B2: `worktree:sync` を `git fetch` と `git merge origin/project/<id>/develop` に置き換えた。`worktree:sync` は本体の開発者向けで配布物に含まれない旨を明記した。
+- B3: 前提と全体像に、人が手で push する手順とオーケストレーターの `guarded-push` を分けて書いた。
+- B5: `@naoji3x` を `<code-owner>` に置き換えた。
+- 追加した文書への参照は wikilink で書いた。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Changed（ドキュメント）
+- 文案: `branch-workflow-guide` に専用ブランチへの同期と guarded-push の運用を反映し、配布物に含まれない `worktree:sync` と固有の Code Owner 名の記述を `git` の手順と `<code-owner>` に置き換えた。
+
+### 5.2. 判断した点
+
+- `worktree:sync` は削除せず、`git merge` の手順を主にして本体の開発者向けと注記した。
+- 「実践の型」などの言い方と英語版は変えていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:branch-workflow-guide]]
+- [[specdojo:register-operation-guide]]
+- [[specdojo:orchestrator-operation-guide]]
