@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qqa0-guides-wikilink-unify
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:25:42Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:16:23Z"
+  conclusion: ガイドの docs の下の文書への Markdown リンクを wikilink にそろえた
   derived_from:
     - PJR-ECY2
 ---
