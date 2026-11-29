@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-9GB9",
+  "run_id": "pjr-9gb9-20261129T023208Z-04c3ffaf",
+  "updated_at": "2026-11-29T02:34:03.767Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T02:33:08.791Z",
+      "completed_at": "2026-11-29T02:33:35.874Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261129T023208Z-04c3ffaf/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-11-29T02:33:50.558Z",
+      "completed_at": "2026-11-29T02:33:50.558Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261129T023208Z-04c3ffaf/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T02:32:16.218Z",
+      "completed_at": "2026-11-29T02:33:08.787Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T02:33:50.568Z",
+      "completed_at": "2026-11-29T02:34:03.767Z",
+      "artifact_ref": null,
+      "repos": {
+        "specdojo-lp": {
+          "status": "merged",
+          "commit": "fd169ddb1b7ea8989303d5e620562946f6e5eace",
+          "merged_at": "2026-11-29T02:34:01.042Z"
+        },
+        "specdojo-assets": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-11-29T02:34:01.042Z"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261129T023208Z-04c3ffaf/plan.md",
+    "result_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261129T023208Z-04c3ffaf/result.md"
+  }
+}

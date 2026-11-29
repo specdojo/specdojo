@@ -274,6 +274,7 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
 | 16  | 4 回目: CHANGELOG の `Unreleased` に追記する                                 | BA   | done | 1 項目を足した                                                                                                                                                                                                                                                                                                           |
 | 17  | 4 回目: Faq・Hero・RegisterTypes を Prettier で整形し、検査を通す            | BA   | done | LP の Prettier とプラグインを絶対パスで指す一時の設定（`tmp/` に置いた）で `--write` と `--check` を流し、`src`・`CHANGELOG.md`・`README.md` がすべて通った                                                                                                                                                              |
 | 18  | 4 回目: specdojo-lp の ESLint・`astro check`・`astro build` を通す           | BA   | done | executor の sandbox では specdojo-lp を作業ディレクトリにしたコマンドが承認待ちで止まり、流せなかった。orchestrator が sandbox の外で流して確かめる。specdojo-orchestrator が 2026-11-29 に sandbox の外で流し、ESLint・`astro check`（0 errors）・`astro build`・markdownlint は通った                                  |
+| 19  | 5 回目: CHANGELOG の `Unreleased` の見出しの引用と句点の項目を直す           | BA   | done | 1 項目目の見出しを「人類最大の借金、理解の負債」（句点なし）にし、折り返しの項目は「、」の後で切れることだけを述べる文にした。項目は足していない。`src` は変えていない                                                                                                                                                   |
 
 ## 5. 対応結果
 
@@ -348,6 +349,8 @@ specdojo-lp の日本語のページ（英語版はない）を、indie の文�
 - Hero の見出しの整形: Prettier は `<span class="inline-block">人類最大の借金、</span><span class="inline-block">理解の負債</span>` を 2 行に分けた。この結果、2 つの `span` の間に空白が入り、「、」の後に半角ほどの隙間が表示されうる。整形のほかに中身を変えない条件のため、そのままにした。隙間が気になる場合は、indie の確認の後に `prettier-ignore` か `h1` の `flex flex-wrap` で詰める。
 
 4 回目の検査: Prettier の `--check`（`src`・`CHANGELOG.md`・`README.md`）は通った。ESLint・`astro check`・`astro build` は sandbox で流せなかった。
+
+5 回目の実行（2026-11-29）で変更したファイル（specdojo-lp）: `CHANGELOG.md` の `Unreleased` だけ。1 項目目の見出しの引用を句点なしにし、折り返しの項目を「ヒーローの見出しが折り返すときは、「、」の後で切れるようにしました。」にした。Prettier と markdownlint の検査は親 runner と orchestrator が流す。
 
 残課題:
 
