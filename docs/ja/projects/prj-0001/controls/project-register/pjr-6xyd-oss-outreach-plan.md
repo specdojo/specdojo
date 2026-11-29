@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: PO
@@ -42,14 +42,33 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                       | 担当 | 状態 | メモ                                                  |
+| --- | -------------------------- | ---- | ---- | ----------------------------------------------------- |
+| 1   | 普及の計画の作成           | PO   | done | コミュニティ・事例・届け方・時期の表を作成            |
+| 2   | README・概要の位置づけの案 | PO   | done | 中核の文と置き場所の案を記載。反映は別作業            |
+| 3   | 更新方針と指標の整理       | PO   | done | PJR-T2X5 の約束と、成否の指標・方向を変える目安を記載 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容と成果物
+
+[[prj-0001:pm-oss-outreach-plan|v0.10.0 の後の普及の計画]]を作成した。対象のコミュニティ・事例・届け方・時期の表、利用者に伝える更新の約束（PJR-T2X5）、README と文書サイトの概要の位置づけの案、成否の指標と方向を変える目安（prj-overview の短期指標に対応）を含む。README・文書サイトは変更していない。
+
+### 5.2. 判断した内容と理由
+
+- 時期は 3 段（公開後 1〜3、3〜6、3〜9 か月）とし、第 1 段は PJR-F636・PJR-Q5YP の結果を待つ。結果のない段階で事例として語らないため。
+- 指標の数値（外部の利用者 3 件以上など）は根拠となる既存の基準が無いため、初期の目安として置いた（_ASSUMPTION_ ではなく計画内で「第 1 段の結果で人が見直す」と明記）。
+- 勉強会の対象の集まりと日程は、人が決める後続作業とした。
+
+### 5.3. CHANGELOG に書く事項
+
+なし（`CHANGELOG.md` は変えない。計画の文書のみの追加で、利用者への影響はない）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pm-oss-outreach-plan]]
+- [[prj-0001:pjr-y5rd-civic-tech-comprehension-debt]]
+- [[prj-0001:pjr-t2x5-compat-policy-until-v1]]
+- [[prj-0001:pjr-f636-onboarding-ci-matrix]]
+- [[prj-0001:pjr-q5yp-comprehension-debt-measurement]]
+- [[prj-0001:prj-overview]]

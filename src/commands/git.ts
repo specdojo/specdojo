@@ -203,6 +203,21 @@ function gitRoot(globals: string[], cwd: string): string {
   return result.stdout.trim();
 }
 
+// `-C` の先に設定があればその設定（同じリポジトリの worktree を指す従来の使い方）、無ければ
+// コマンドを打った作業ツリーの設定を使う（設定を持たないプロダクトリポジトリを指す場合、PJR-9E1F）。
+export function resolveGitExecutionPath(
+  globals: string[],
+  cwd: string,
+  projectOption?: string,
+): string {
+  const targetRoot = gitRoot(globals, cwd);
+  if (existsSync(join(targetRoot, ".specdojo", "specdojo.config.json"))) {
+    return gitExecutionPath(targetRoot, projectOption);
+  }
+  const callerRoot = globals.length === 0 ? targetRoot : gitRoot([], cwd);
+  return gitExecutionPath(callerRoot, projectOption);
+}
+
 export function unlockedGitWarning(
   executionPath: string,
   env: NodeJS.ProcessEnv,
@@ -253,7 +268,7 @@ export async function runSerializedGit(
   const cwd = options.cwd ?? process.cwd();
   const { globals, needsLock } = inspectGitArguments(args);
   if (!needsLock) return runGitChild(args, cwd, false);
-  const executionPath = gitExecutionPath(gitRoot(globals, cwd), options.project);
+  const executionPath = resolveGitExecutionPath(globals, cwd, options.project);
   const mutex = new CrossProcessMutex(
     registerLifecyclePoolPath(executionPath),
     {

@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f3ec47b9e82f4ce08923922dc014f273
+  ts: "2026-11-29T13:24:32Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: v0.11.0 をリリースする
+    - field: description
+      from: ""
+      to: sync の専用 worktree で repos を宣言した project の記帳が止まる不具合などを早く届けるため、v0.10.0 以降の変更を 0.11.0 として出す
+    - field: input
+      from: ""
+      to: '["indie の指示（2026-11-29）: 不具合を早めにリリースしたい。案 A（不具合とコードの変更を確かめて出す）で、25TB と package.json を今回の版に入れる"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-11-29"
+- v: 1
+  id: reg_872a68853cfb48d5853cb6f19689f9a6
+  ts: "2026-11-29T13:25:56Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_f3ec47b9e82f4ce08923922dc014f273
+- v: 1
+  id: reg_f44a7d841edf4aa9b6bef7a2aa0593b7
+  ts: "2026-11-29T13:26:36Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: check:release（5434 件）・npm audit（0 件）・docs:build・npm pack の空のリポジトリでの導入・exec smoke（PJR-JSEY）・npm から入れた 0.11.0 の init・register add・kata list を確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: "specdojo 0.11.0 と @specdojo/docs-site 0.7.2 を公開した（PR #46、タグ v0.11.0・docs-site-v0.7.2、npm の latest を確認）"
+  previous_event_id: reg_872a68853cfb48d5853cb6f19689f9a6

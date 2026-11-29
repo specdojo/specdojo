@@ -32,3 +32,22 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_a1284f821329473da01e229da7e1fcfd
+  ts: "2026-11-29T13:18:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: indie の承認（2026-11-29）で、役目を終えた note を閉じる
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 0.4.6 の時点の coderdojo-lessons への申し送りで、0.11.0 を公開した今は古くなった
+  previous_event_id: reg_0c75a16abb6e4f689b9a63ac013db001
