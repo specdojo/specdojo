@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4n4k-translation-staleness-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-27T23:35:02Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:20:16Z"
+  conclusion: index stale-translations で、正本より古くなった翻訳を一覧にできるようにした
   derived_from:
     - PJR-F4MG
 ---
