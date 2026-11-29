@@ -1,0 +1,21 @@
+4 回目の文言の修正と Prettier の整形はできました。ESLint・`astro check`・`astro build` は sandbox の中で流せなかったため、orchestrator が sandbox の外で確かめる必要があります。
+
+**specdojo-lp で変えたこと**
+- **Hero**: CSpE の文を個票の指定どおりにしました。「Spec道（仕様道）は、この分野の愛称です。」が加わっています。
+- **Roadmap**: CSpE の節の「日本語では Spec道 と呼び」を「Spec道（仕様道）はこの分野の愛称で、SpecDojo はその道場です。」に直しました。「通称」はどこにも使っていません。
+- **CHANGELOG**: `Unreleased` にこの回の 1 項目を足しました。
+- **整形**: `Faq.astro`・`Hero.astro`・`RegisterTypes.astro` を Prettier で整形しました。中身は変えていません。
+
+**検査**
+- Prettier の `--check`（`src`・`CHANGELOG.md`・`README.md`）は通りました。
+- sandbox では specdojo-lp を作業ディレクトリにできず、LP の設定のままではプラグインが読み込めませんでした。そこで、同じ設定をプラグインの絶対パスで書き直した一時の設定（`tmp/lp-prettierrc.json`）を作って流しました。
+- 個票の履歴リンクの検査は valid でした。
+
+**確認してほしいこと**
+Prettier が Hero の見出しの 2 つの `span` を別の行に分けました。このため「人類最大の借金、」と「理解の負債」の間に小さな隙間が表示されるかもしれません。今回の条件は「整形のほかに中身を変えない」ため、そのままにしています。ブラウザで見て気になる場合は、`prettier-ignore` を付けるか、`h1` を `flex flex-wrap` にすると詰められます。
+
+個票には作業内容の No 15〜18 と、この回の対応結果を書きました。No 18（ESLint・`astro check`・`astro build`）は理由を書いて `open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"4 回目: Hero と Roadmap の CSpE の文を「愛称」の言い方にそろえ、CHANGELOG の Unreleased に追記し、Faq・Hero・RegisterTypes を Prettier で整形した（LP の Prettier の --check は通過）。個票の作業内容 No 15〜18 と対応結果を更新した。","handoff":["specdojo-lp で `npx prettier --check src CHANGELOG.md README.md`・`npm run lint:ts`・`npm run typecheck`・`npm run build` を sandbox の外で流して確かめる（個票の作業内容 No 18）。executor では specdojo-lp を作業ディレクトリにしたコマンドが承認待ちで止まり、ESLint・astro check・astro build を流せなかった。","Prettier は、LP の .prettierrc.json と同じ内容で、プラグインと tailwindStylesheet を絶対パスで書いた一時の設定（project の tmp/lp-prettierrc.json）で流した。結果は LP での `npx prettier --check` と一致するはず。","Prettier が Hero の h1 の 2 つの inline-block の span を別の行に分けたため、「、」の後に小さな隙間が表示されるかもしれない。整形のほかに中身を変えない条件のため、そのままにした。ブラウザで確かめ、必要なら prettier-ignore か h1 の flex flex-wrap で詰める。","PJR-6V26 の完了後に、理解の負債の定義を正本と照らし合わせる（前回からの残課題）。"],"validations":[{"command":"node specdojo-lp/node_modules/prettier/bin/prettier.cjs --config tmp/lp-prettierrc.json --check specdojo-lp:src specdojo-lp:CHANGELOG.md specdojo-lp:README.md","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npx prettier --write docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md","status":"passed","summary":"個票を整形した"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js history-links docs/ja/projects/prj-0002/controls/project-register/pjr-9gb9-lp-comprehension-debt-message.md","status":"passed","summary":"valid"},{"command":"npm --prefix specdojo-lp run lint:ts","status":"requires_human","summary":"sandbox で specdojo-lp を作業ディレクトリにできず流せない。orchestrator が sandbox の外で確かめる"},{"command":"npm --prefix specdojo-lp run typecheck","status":"requires_human","summary":"sandbox で specdojo-lp でのコマンドが承認待ちで止まる。orchestrator が sandbox の外で astro check を流す"},{"command":"npm --prefix specdojo-lp run build","status":"requires_human","summary":"sandbox で specdojo-lp でのコマンドが承認待ちで止まる。orchestrator が sandbox の外で astro build を流す"}]}
+</specdojo_executor_evidence>

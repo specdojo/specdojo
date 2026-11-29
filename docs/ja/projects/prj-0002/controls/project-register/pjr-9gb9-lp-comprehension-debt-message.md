@@ -265,6 +265,10 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
 | 12  | 3 回目: Hero の見出しを句点・改行なしにする                                  | BA   | done | 2 つの句を `inline-block` にし、「、」の後だけで折り返すようにした                                                                                                                                                                                                |
 | 13  | 3 回目: CHANGELOG と README を直す                                           | BA   | done | `Unreleased` に 3 項目を足し、README の構成の表に新しい節を載せた                                                                                                                                                                                                 |
 | 14  | 3 回目: specdojo-lp の Prettier・ESLint・`astro check`・`astro build` を通す | BA   | open | executor の sandbox では specdojo-lp でのコマンドの実行が承認待ちで止まり、流せなかった。README の表の整形だけは手で揃えた。orchestrator が sandbox の外で流して確かめる                                                                                          |
+| 15  | 4 回目: Hero と Roadmap の CSpE の文を「愛称」の言い方にそろえる             | BA   | done | Hero は個票の文のとおり。Roadmap は「Spec道（仕様道）はこの分野の愛称で、SpecDojo はその道場です。」にした。「通称」は使っていない                                                                                                                                |
+| 16  | 4 回目: CHANGELOG の `Unreleased` に追記する                                 | BA   | done | 1 項目を足した                                                                                                                                                                                                                                                    |
+| 17  | 4 回目: Faq・Hero・RegisterTypes を Prettier で整形し、検査を通す            | BA   | done | LP の Prettier とプラグインを絶対パスで指す一時の設定（`tmp/` に置いた）で `--write` と `--check` を流し、`src`・`CHANGELOG.md`・`README.md` がすべて通った                                                                                                       |
+| 18  | 4 回目: specdojo-lp の ESLint・`astro check`・`astro build` を通す           | BA   | open | executor の sandbox では specdojo-lp を作業ディレクトリにしたコマンドが承認待ちで止まり、流せなかった。orchestrator が sandbox の外で流して確かめる                                                                                                               |
 
 ## 5. 対応結果
 
@@ -326,8 +330,23 @@ specdojo-lp の日本語のページ（英語版はない）を、indie の文�
 
 3 回目の検査: executor の sandbox では、specdojo-lp でのコマンド（Prettier・ESLint・`astro check`・`astro build`、`git -C` を含む）の実行が承認待ちで止まり、流せなかった。README の表は手で揃えた。`.astro` の整形、型検査、ビルドは orchestrator が sandbox の外で確かめる必要がある。
 
+4 回目の実行（2026-11-29）で変更したファイル（specdojo-lp）:
+
+- `src/components/sections/Hero.astro`: CSpE の文を「SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。Spec道（仕様道）は、この分野の愛称です。仕様を継続して保つこの分野の実践を通して、理解の負債を増やさない開発を支えます。」にした。
+- `src/components/sections/Roadmap.astro`: CSpE の節の「日本語では Spec道 と呼び、SpecDojo はその道場です。」を「Spec道（仕様道）はこの分野の愛称で、SpecDojo はその道場です。」にした。
+- `CHANGELOG.md`: `Unreleased` の「変更」にこの回の 1 項目を足した。
+- `src/components/sections/Faq.astro`・`Hero.astro`・`RegisterTypes.astro`: Prettier で整形した。中身は変えていない。
+
+4 回目で決めたことと理由:
+
+- Prettier の流し方: sandbox では specdojo-lp を作業ディレクトリにできず、`.prettierrc.json` のプラグインが解決できなかった。プラグインと `tailwindStylesheet` を絶対パスで書いた同じ内容の一時の設定を作り、LP の Prettier で流した。設定の中身は LP のものと同じため、結果は `npx prettier --check src CHANGELOG.md README.md` と一致するはずである。
+- Hero の見出しの整形: Prettier は `<span class="inline-block">人類最大の借金、</span><span class="inline-block">理解の負債</span>` を 2 行に分けた。この結果、2 つの `span` の間に空白が入り、「、」の後に半角ほどの隙間が表示されうる。整形のほかに中身を変えない条件のため、そのままにした。隙間が気になる場合は、indie の確認の後に `prettier-ignore` か `h1` の `flex flex-wrap` で詰める。
+
+4 回目の検査: Prettier の `--check`（`src`・`CHANGELOG.md`・`README.md`）は通った。ESLint・`astro check`・`astro build` は sandbox で流せなかった。
+
 残課題:
 
+- 4 回目の変更について、specdojo-lp で `npx prettier --check src CHANGELOG.md README.md`・`npm run lint:ts`・`npm run typecheck`・`npm run build` を流す（作業内容の No 18）。Hero の見出しの 2 つの `span` の間の隙間を、ブラウザで確かめる。
 - PJR-6V26 の完了後に、理解の負債の定義を正本と照らし合わせる。
 - 3 回目の変更について、specdojo-lp で `npx prettier --check src README.md CHANGELOG.md`・`npm run lint:ts`・`npm run lint:md`・`npm run typecheck`・`npm run build` を流す（作業内容の No 14）。Prettier が `.astro` の改行の位置を直す場合は `--write` で直してよい。
 
