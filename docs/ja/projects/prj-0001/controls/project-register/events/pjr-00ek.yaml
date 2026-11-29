@@ -106,3 +106,22 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_fc0cd9f7a7334f26813bf44e85f41fd4
+- v: 1
+  id: reg_706b27a620104ddd99e3b43167b31489
+  ts: "2026-11-29T11:58:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-29）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。対象のパスに絞った status でも未 commit の変更を見落とさないことは統合テストで確かめている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: register の --commit の全体の git status を 1 件 5 回から 2 回に減らした
+  previous_event_id: reg_74b77532e67f44bea49f5efe70a22297

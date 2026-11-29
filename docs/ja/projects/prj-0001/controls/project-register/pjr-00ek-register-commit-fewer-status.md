@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-00ek-register-commit-fewer-status
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T05:31:02Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T11:58:00Z"
+  conclusion: register の --commit の全体の git status を 1 件 5 回から 2 回に減らした
   derived_from:
     - PJR-4EFH
 ---
