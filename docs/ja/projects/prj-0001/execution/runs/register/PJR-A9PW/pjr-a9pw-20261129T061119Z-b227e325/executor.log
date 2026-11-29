@@ -1,0 +1,21 @@
+`ryu-guide` に `catalog-planning` と `strategy-planning` の説明を足し、`condense` の表記を他の行にそろえました。実行した確認は prettier、markdownlint、`validate:history-links` です。
+
+**変更内容**
+- RG-1: `docs/ja/specdojo/guides/ryu-guide.md` に「1.2.6. 計画の作成」を新設しました。`catalog-planning`（`catalog_path` が必要）と `strategy-planning`（`catalog_path` と `schedule_path` が必要）を表にしました。
+- RG-1: 詳細はコマンドリファレンス、exec 運用ガイド、Schedule 設計ガイドへの wikilink にしました。導入文の「5種」は「6種」に直し、1.1 の分岐図と本文にも載せました。
+- RG-2: `condense` の対応テンプレートを、他の行と同じ `[edit](...)` / `[result](...)` の形式にしました。
+- 個票の作業内容・対応結果・関連ドキュメントを更新しました。CHANGELOG に書く事項は「なし」です。
+
+**確認結果**
+- prettier は ryu-guide と個票の両方に実行し、markdownlint は ryu-guide だけに実行して、どちらも指摘なしでした。
+- `validate:history-links` はエラーなしでした。出力は末尾の 5 行しか確認していません。
+- 親の検証（`lint:md` など）は runner が実行します。
+
+**判断した点**
+- 4 つのテンプレートファイルは frontmatter の `id` がなく、doc-index にもありません。wikilink にできないため、同じ表の他の行と同じ相対リンクにしました。
+- 新しい小節は、既存の 1.2.1〜1.2.5 の番号を動かさないよう末尾に置きました。
+- RG-1・RG-2 の洗い出しと今の実装が食い違う点はありませんでした。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"ryu-guide に catalog-planning・strategy-planning の小節（1.2.6）を足し、分岐図・導入文を更新し、condense の対応テンプレートの表記をそろえた。個票の対応結果も更新した。","handoff":["判断: 対応テンプレートの 4 ファイル（xep-catalog-planning-template.md・xep-strategy-planning-template.md・xep-condense-template.md・xer-condense-template.md）は frontmatter の id がなく doc-index にもないため、wikilink にできない。同じ表のほかの行と同じ相対リンクにした。wikilink は id のある 3 文書（command-reference・exec-operation-guide・schedule-design-guide）だけに使った。","判断: 新しい小節は既存の番号を動かさないよう末尾の 1.2.6 に置いた。","CHANGELOG に書く事項: なし。","洗い出しの判定と今の実装が食い違う点はなかった。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/guides/ryu-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-a9pw-guides-fix-ryu-approaches.md","status":"passed","summary":"両ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/ryu-guide.md","status":"passed","summary":"指摘なし"},{"command":"npm run -s validate:history-links","status":"passed","summary":"エラーなし（出力は末尾 5 行のみ確認）"}]}
+</specdojo_executor_evidence>
