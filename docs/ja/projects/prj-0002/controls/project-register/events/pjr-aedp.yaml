@@ -38,3 +38,32 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_f1418366e7804a46a6d429a058648f8b
+  ts: "2026-11-29T03:10:18Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_04e4f337216f4a9a91241f14696fa826
+- v: 1
+  id: reg_24bfce0e34a44976b211dbccd45a9263
+  ts: "2026-11-29T03:13:08Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: README と個票は更新したが、specdojo-lp の package.json への編集が権限設定で拒否され、dev:host スクリプトを足せなかった。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: README と個票は更新したが、specdojo-lp の package.json への編集が権限設定で拒否され、dev:host スクリプトを足せなかった。"
+  previous_event_id: reg_f1418366e7804a46a6d429a058648f8b
