@@ -3,8 +3,40 @@ import { readFileSync } from "node:fs";
 import { inlineCodeAnglePlaceholders } from "../shared/text.js";
 import { nowUtcTimestamp } from "./date.js";
 import { CELL_NONE, type PjrItem } from "./item.js";
-import type { RegisterCommandDependencies } from "./command-types.js";
+import type {
+  RegisterCommandDependencies,
+  RegisterMutationContext,
+  RegisterMutationOptions,
+  RegisterMutationResult,
+} from "./command-types.js";
 import { registerWorkTableIssueMessage, registerWorkTableIssues } from "./work-table.js";
+
+const ID_OPTION_DESCRIPTION =
+  "Item ID (PJR-XXXX); repeat or separate with commas to record several items in one commit";
+
+// `--id A --id B` と `--id A,B` のどちらでも複数の項目を受け取る（PJR-8AT2）。
+export function collectRegisterIds(value: string, previous: string[] | undefined): string[] {
+  const ids = value
+    .split(",")
+    .map((id) => id.trim())
+    .filter((id) => id !== "");
+  return [...(previous ?? []), ...ids];
+}
+
+export function uniqueRegisterIds(ids: readonly string[] | undefined): string[] {
+  const list = ids ?? [];
+  if (list.length === 0) throw new Error("--id requires at least one item ID");
+  const seen = new Set<string>();
+  const duplicates = list.filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
+  if (duplicates.length > 0) {
+    throw new Error(
+      `--id lists the same item more than once: ${[...new Set(duplicates)].join(", ")}`,
+    );
+  }
+  return [...list];
+}
+
+type Mutation = (context: RegisterMutationContext) => RegisterMutationResult;
 
 export function registerTransitionCommands(
   reg: Command,
@@ -23,10 +55,27 @@ export function registerTransitionCommands(
     updateTicketStatusForItem,
   } = dependencies;
 
+  // Every transition applies the same options to each listed item, so a batch is one mutation per
+  // ID and the shared runner commits and pushes them together.
+  const runForIds = async (
+    command: string,
+    opts: RegisterMutationOptions & { id?: string[] },
+    mutateOne: (id: string) => Mutation,
+  ): Promise<void> => {
+    let mutations: Mutation[];
+    try {
+      mutations = uniqueRegisterIds(opts.id).map(mutateOne);
+    } catch (error) {
+      dependencies.printCommandError(error);
+      return;
+    }
+    await runRegisterMutation(command, opts, mutations);
+  };
+
   // --- close ---
   const closeCmd = reg.command("close").description("Set item status to done or decided");
   addProjectOption(closeCmd);
-  closeCmd.requiredOption("--id <id>", "Item ID (PJR-XXXX)");
+  closeCmd.requiredOption("--id <id>", ID_OPTION_DESCRIPTION, collectRegisterIds);
   closeCmd.option("--status <status>", "done or decided (auto from item type if omitted)");
   closeCmd.option("--conclusion <text>", "Conclusion or resolution summary");
   closeCmd.option(
@@ -38,9 +87,9 @@ export function registerTransitionCommands(
   closeCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(closeCmd);
   closeCmd.action(async (opts) => {
-    await runRegisterMutation("close", opts, (context) => {
+    await runForIds("close", opts, (id) => (context) => {
       const { paths } = context;
-      const view = loadItemForUpdate(paths, opts.id, "require-active");
+      const view = loadItemForUpdate(paths, id, "require-active");
       const item = view.item;
       assertTerminalOperationAllowed(item, "close");
       if (view.ticketPath) {
@@ -102,7 +151,7 @@ export function registerTransitionCommands(
   // --- reject ---
   const rejectCmd = reg.command("reject").description("Set item status to rejected");
   addProjectOption(rejectCmd);
-  rejectCmd.requiredOption("--id <id>", "Item ID (PJR-XXXX)");
+  rejectCmd.requiredOption("--id <id>", ID_OPTION_DESCRIPTION, collectRegisterIds);
   rejectCmd.option("--conclusion <text>", "Reason for rejection");
   rejectCmd.option(
     "--completed <datetime>",
@@ -113,9 +162,9 @@ export function registerTransitionCommands(
   rejectCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(rejectCmd);
   rejectCmd.action(async (opts) => {
-    await runRegisterMutation("reject", opts, (context) => {
+    await runForIds("reject", opts, (id) => (context) => {
       const { paths } = context;
-      const view = loadItemForUpdate(paths, opts.id, "require-active");
+      const view = loadItemForUpdate(paths, id, "require-active");
       const item = view.item;
       assertTerminalOperationAllowed(item, "reject");
       assertRegisterItemCommitTargetsClean(context, view);
@@ -151,16 +200,16 @@ export function registerTransitionCommands(
   // --- defer ---
   const deferCmd = reg.command("defer").description("Set item status to deferred");
   addProjectOption(deferCmd);
-  deferCmd.requiredOption("--id <id>", "Item ID (PJR-XXXX)");
+  deferCmd.requiredOption("--id <id>", ID_OPTION_DESCRIPTION, collectRegisterIds);
   deferCmd.option("--conclusion <text>", "Reason for deferral");
   deferCmd.option("--by <actor>", "Actor recorded in the append-only register event");
   deferCmd.option("--reason <text>", "Reason recorded in the append-only register event");
   deferCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(deferCmd);
   deferCmd.action(async (opts) => {
-    await runRegisterMutation("defer", opts, (context) => {
+    await runForIds("defer", opts, (id) => (context) => {
       const { paths } = context;
-      const view = loadItemForUpdate(paths, opts.id, "require-active");
+      const view = loadItemForUpdate(paths, id, "require-active");
       const item = view.item;
       assertTerminalOperationAllowed(item, "defer");
       assertRegisterItemCommitTargetsClean(context, view);
@@ -186,7 +235,7 @@ export function registerTransitionCommands(
   // --- reopen ---
   const reopenCmd = reg.command("reopen").description("Reopen a terminal-status item");
   addProjectOption(reopenCmd);
-  reopenCmd.requiredOption("--id <id>", "Item ID (PJR-XXXX)");
+  reopenCmd.requiredOption("--id <id>", ID_OPTION_DESCRIPTION, collectRegisterIds);
   reopenCmd.option(
     "--status <status>",
     "Target status: open | in-progress | waiting | review",
@@ -197,9 +246,9 @@ export function registerTransitionCommands(
   reopenCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(reopenCmd);
   reopenCmd.action(async (opts) => {
-    await runRegisterMutation("reopen", opts, (context) => {
+    await runForIds("reopen", opts, (id) => (context) => {
       const { paths } = context;
-      const view = loadItemForUpdate(paths, opts.id, "require-terminal");
+      const view = loadItemForUpdate(paths, id, "require-terminal");
       const item = view.item;
       assertRegisterItemCommitTargetsClean(context, view);
 
@@ -225,15 +274,15 @@ export function registerTransitionCommands(
   // --- start ---
   const startCmd = reg.command("start").description("Set item status to in-progress");
   addProjectOption(startCmd);
-  startCmd.requiredOption("--id <id>", "Item ID (PJR-XXXX)");
+  startCmd.requiredOption("--id <id>", ID_OPTION_DESCRIPTION, collectRegisterIds);
   startCmd.option("--by <actor>", "Actor recorded in the append-only register event");
   startCmd.option("--reason <text>", "Reason recorded in the append-only register event");
   startCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(startCmd);
   startCmd.action(async (opts) => {
-    await runRegisterMutation("start", opts, (context) => {
+    await runForIds("start", opts, (id) => (context) => {
       const { paths } = context;
-      const view = loadItemForUpdate(paths, opts.id, "require-active");
+      const view = loadItemForUpdate(paths, id, "require-active");
       const item = view.item;
       assertRegisterItemCommitTargetsClean(context, view);
       const updated: PjrItem = { ...item, status: "in-progress" };
@@ -253,19 +302,19 @@ export function registerTransitionCommands(
   // --- wait ---
   const waitCmd = reg.command("wait").description("Set item status to waiting");
   addProjectOption(waitCmd);
-  waitCmd.requiredOption("--id <id>", "Item ID (PJR-XXXX)");
+  waitCmd.requiredOption("--id <id>", ID_OPTION_DESCRIPTION, collectRegisterIds);
   waitCmd.option("--reason <text>", "Reason for waiting");
   waitCmd.option("--conclusion <text>", "Deprecated alias for --reason");
   waitCmd.option("--by <actor>", "Actor recorded in the append-only register event");
   waitCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(waitCmd);
   waitCmd.action(async (opts) => {
-    await runRegisterMutation("wait", opts, (context) => {
+    await runForIds("wait", opts, (id) => (context) => {
       if (opts.reason !== undefined && opts.conclusion !== undefined) {
         throw new Error("Specify only one of --reason or --conclusion");
       }
       const { paths } = context;
-      const view = loadItemForUpdate(paths, opts.id, "require-active");
+      const view = loadItemForUpdate(paths, id, "require-active");
       const item = view.item;
       assertRegisterItemCommitTargetsClean(context, view);
       const reason = (opts.reason ?? opts.conclusion)?.trim();
@@ -292,15 +341,15 @@ export function registerTransitionCommands(
   // --- review ---
   const reviewCmd = reg.command("review").description("Set item status to review");
   addProjectOption(reviewCmd);
-  reviewCmd.requiredOption("--id <id>", "Item ID (PJR-XXXX)");
+  reviewCmd.requiredOption("--id <id>", ID_OPTION_DESCRIPTION, collectRegisterIds);
   reviewCmd.option("--by <actor>", "Actor recorded in the append-only register event");
   reviewCmd.option("--reason <text>", "Reason recorded in the append-only register event");
   reviewCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(reviewCmd);
   reviewCmd.action(async (opts) => {
-    await runRegisterMutation("review", opts, (context) => {
+    await runForIds("review", opts, (id) => (context) => {
       const { paths } = context;
-      const view = loadItemForUpdate(paths, opts.id, "require-active");
+      const view = loadItemForUpdate(paths, id, "require-active");
       const item = view.item;
       assertRegisterItemCommitTargetsClean(context, view);
       const updated: PjrItem = { ...item, status: "review" };

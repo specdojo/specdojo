@@ -5,6 +5,7 @@ import {
   acquirePoolSlotSync,
   CrossProcessMutex,
   releaseLock,
+  type LockHandle,
   type SyncWaitOptions,
 } from "./cross-process-lock.js";
 import { gitOutput, gitResult, repoRelative, worktreeStatusPaths } from "./git.js";
@@ -154,6 +155,7 @@ export function assertRegisterBranchPaths(
 function branchStoragePaths(target: RegisterBranchTarget): {
   storage: string;
   pool: string;
+  metadataPool: string;
   worktree: string;
 } {
   const commonDir = resolve(
@@ -166,18 +168,38 @@ function branchStoragePaths(target: RegisterBranchTarget): {
     target.kind === "legacy"
       ? join(commonDir, "specdojo", "register", key)
       : join(commonDir, "specdojo", "sync", target.kind, key);
-  // Branch creation and worktree discovery share repository metadata across projects.
+  // Each branch has its own lock, so a register write no longer waits for the exec-events writes
+  // of a run's integration (PJR-8AT2). The repository-wide lock is kept only for the short steps
+  // that share the main worktree's metadata across branches and projects: the fetch into its
+  // FETCH_HEAD, branch creation and `git worktree add`.
   return {
     storage,
-    pool: join(commonDir, "specdojo", "register", "lock"),
+    pool: join(storage, "lock"),
+    metadataPool: join(commonDir, "specdojo", "register", "lock"),
     worktree: join(storage, "worktree"),
   };
 }
 
-function branchStorage(target: RegisterBranchTarget): { pool: string; worktree: string } {
+type BranchStorage = { pool: string; metadataPool: string; worktree: string };
+
+function branchStorage(target: RegisterBranchTarget): BranchStorage {
   const paths = branchStoragePaths(target);
   mkdirSync(paths.storage, { recursive: true });
-  return { pool: paths.pool, worktree: paths.worktree };
+  return { pool: paths.pool, metadataPool: paths.metadataPool, worktree: paths.worktree };
+}
+
+const BRANCH_LOCK_OWNER = { actor: "SpecDojo", label: "register sync" } as const;
+
+function branchMutex(target: RegisterBranchTarget, pool: string): CrossProcessMutex {
+  return new CrossProcessMutex(pool, BRANCH_LOCK_OWNER, {
+    onWait: () => process.stdout.write(`Waiting for the sync branch lock of ${target.branch}\n`),
+  });
+}
+
+function metadataMutex(pool: string): CrossProcessMutex {
+  return new CrossProcessMutex(pool, BRANCH_LOCK_OWNER, {
+    onWait: () => process.stdout.write("Waiting for the repository lock of the sync branches\n"),
+  });
 }
 
 /** The worktree that has the register branch checked out, and where the sync would create one. */
@@ -237,8 +259,12 @@ export async function inRegisterBranchLock<T>(
   operation: () => Promise<T> | T,
 ): Promise<T> {
   const storage = branchStorage(target);
-  const mutex = new CrossProcessMutex(storage.pool, { actor: "SpecDojo", label: "register sync" });
-  return mutex.runExclusive(async () => operation());
+  // branch-push creates, fetches and recovers the branch from the main worktree throughout, so it
+  // also holds the repository-wide lock. The order (branch, then repository) matches
+  // inRegisterBranch, so the two cannot deadlock.
+  return branchMutex(target, storage.pool).runExclusive(() =>
+    metadataMutex(storage.metadataPool).runExclusive(async () => operation()),
+  );
 }
 
 function worktreeForBranch(target: RegisterBranchTarget): string | undefined {
@@ -298,7 +324,39 @@ function assertOutgoingCommits(
   }
 }
 
-function prepareWorktree(target: RegisterBranchTarget, fallback: string): string {
+/**
+ * Runs `operation` under the repository-wide lock without taking any branch lock. Develop's intake
+ * fetches each sync branch into the main worktree's FETCH_HEAD, the same file the branch writers
+ * fetch into, so it holds this lock only for that fetch.
+ */
+export function withSyncRepositoryLockSync<T>(target: RegisterBranchTarget, operation: () => T): T {
+  const acquired = acquirePoolSlotSync(
+    branchStorage(target).metadataPool,
+    1,
+    { actor: "SpecDojo", label: "register intake" },
+    { timeoutMs: REGISTER_BRANCH_SYNC_WAIT_MS },
+  );
+  if (acquired.kind !== "acquired") {
+    const seconds = (acquired.waitedMs / 1000).toFixed(1);
+    throw new Error(
+      `The repository lock of the sync branches is still busy after waiting ${seconds}s; retry the intake of ${target.branch}.`,
+    );
+  }
+  try {
+    return operation();
+  } finally {
+    releaseLock(acquired.handle);
+  }
+}
+
+/**
+ * The steps that touch the main worktree's metadata, run under the repository-wide lock. Two
+ * branches fetched from the same main worktree at once would overwrite each other's FETCH_HEAD.
+ */
+function prepareRepositoryMetadata(
+  target: RegisterBranchTarget,
+  fallback: string,
+): { worktree: string; remoteHead: string } {
   // Fetch the exact ref even if a single-branch clone has a narrower fetch refspec.
   gitOutput(target.repoRoot, ["fetch", "--", target.remote, `refs/heads/${target.branch}`]);
   // FETCH_HEAD is per worktree. Carry the fetched object to a newly created worktree explicitly.
@@ -314,6 +372,15 @@ function prepareWorktree(target: RegisterBranchTarget, fallback: string): string
     gitOutput(target.repoRoot, ["worktree", "add", "--", fallback, target.branch]);
     worktree = fallback;
   }
+  return { worktree, remoteHead };
+}
+
+/** The steps inside the branch's own worktree, run under the branch lock only. */
+function prepareWorktree(
+  target: RegisterBranchTarget,
+  worktree: string,
+  remoteHead: string,
+): string {
   assertClean(worktree);
   assertRecovered(worktree, remoteHead);
   // Never rebase unrelated, locally accumulated product commits onto the register branch.
@@ -404,11 +471,13 @@ export async function inRegisterBranch<T>(
   operation: (worktree: string) => Promise<T>,
 ): Promise<T> {
   const storage = branchStorage(target);
-  const mutex = new CrossProcessMutex(storage.pool, { actor: "SpecDojo", label: "register sync" });
-  return mutex.runExclusive(async () => {
+  return branchMutex(target, storage.pool).runExclusive(async () => {
     let worktree = worktreeForBranch(target) ?? storage.worktree;
     try {
-      worktree = prepareWorktree(target, storage.worktree);
+      const prepared = await metadataMutex(storage.metadataPool).runExclusive(() =>
+        prepareRepositoryMetadata(target, storage.worktree),
+      );
+      worktree = prepareWorktree(target, prepared.worktree, prepared.remoteHead);
       return await operation(worktree);
     } catch (error) {
       throw recoveryError(target, worktree, error);
@@ -434,24 +503,36 @@ export function inRegisterBranchSync<T>(
 ): T {
   const storage = branchStorage(target);
   const timeoutMs = wait.timeoutMs ?? REGISTER_BRANCH_SYNC_WAIT_MS;
-  const acquired = acquirePoolSlotSync(
-    storage.pool,
-    1,
-    { actor: "SpecDojo", label: "schedule sync" },
-    { ...wait, timeoutMs },
-  );
-  if (acquired.kind !== "acquired") {
-    const seconds = (acquired.waitedMs / 1000).toFixed(1);
+  const now = wait.now ?? Date.now;
+  const startedAt = now();
+  // The branch lock and the repository lock share one wait limit.
+  const acquire = (pool: string): LockHandle => {
+    const remaining = Math.max(0, timeoutMs - (now() - startedAt));
+    const acquired = acquirePoolSlotSync(
+      pool,
+      1,
+      { actor: "SpecDojo", label: "schedule sync" },
+      { ...wait, timeoutMs: remaining },
+    );
+    if (acquired.kind === "acquired") return acquired.handle;
+    const seconds = ((now() - startedAt) / 1000).toFixed(1);
     const reason =
       acquired.kind === "timeout"
         ? `is still busy after waiting ${seconds}s (limit ${timeoutMs / 1000}s)`
         : `is busy in this process (waited ${seconds}s)`;
     throw new Error(`Register branch ${target.branch} ${reason}; retry the schedule operation.`);
-  }
-  const handle = acquired.handle;
+  };
+  const handle = acquire(storage.pool);
   let worktree = worktreeForBranch(target) ?? storage.worktree;
   try {
-    worktree = prepareWorktree(target, storage.worktree);
+    const metadata = acquire(storage.metadataPool);
+    let prepared: { worktree: string; remoteHead: string };
+    try {
+      prepared = prepareRepositoryMetadata(target, storage.worktree);
+    } finally {
+      releaseLock(metadata);
+    }
+    worktree = prepareWorktree(target, prepared.worktree, prepared.remoteHead);
     return operation(worktree);
   } catch (error) {
     throw recoveryError(target, worktree, error);
