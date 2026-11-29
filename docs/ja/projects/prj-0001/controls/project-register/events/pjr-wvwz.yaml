@@ -134,3 +134,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_5dda997e252f4001a9baf1e95c30e8d7
+- v: 1
+  id: reg_ae598bff7827469cba8e3da27caad1ab
+  ts: "2026-11-29T11:59:11Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-29）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。統合テストで repos を持つ設定の専用 worktree の記帳が commit されることを確かめている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: linked worktree でも repos[].path を主の作業ツリーから解決し、記帳が残っていないときに残っていると案内しないようにした
+  previous_event_id: reg_4ca25e4ea9dc49fb97796cdd00afb94c

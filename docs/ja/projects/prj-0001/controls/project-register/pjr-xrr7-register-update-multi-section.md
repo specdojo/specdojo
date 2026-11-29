@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xrr7-register-update-multi-section
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T05:29:41Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T11:57:13Z"
+  conclusion: register update の --section と --section-file を繰り返し指定でき、複数の章を 1 回の記帳と commit で書けるようにした
   derived_from:
     - PJR-4EFH
 ---

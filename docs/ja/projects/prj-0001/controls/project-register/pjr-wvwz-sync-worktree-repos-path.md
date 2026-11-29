@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T10:05:13Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-29T11:59:11Z"
+  conclusion: linked worktree でも repos[].path を主の作業ツリーから解決し、記帳が残っていないときに残っていると案内しないようにした
   derived_from:
     - PJR-EKGQ
 ---
