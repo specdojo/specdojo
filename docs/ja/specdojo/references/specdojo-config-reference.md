@@ -286,7 +286,7 @@ project の `integration_branch` は、`repos[].integration_branch` とは別の
 | キー                      | 必須 | 既定値                         | 役割・利用箇所                                                                                                                       |
 | ------------------------- | ---- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `name`                    | 必須 | なし                           | `targets`・`paths` の接頭辞に使うリポジトリ名です。`[a-z0-9-]` だけを使い、project 内で一意です。`project` は予約名で使えません。    |
-| `path`                    | 必須 | なし                           | リポジトリのルートです。SpecDojo ルートからの相対パスで書き、実在するディレクトリを指します。                                        |
+| `path`                    | 必須 | なし                           | リポジトリのルートです。SpecDojo ルートからの相対パスで書きます。利用時には実在するディレクトリが必要です。                          |
 | `integration_branch`      | 任意 | そのリポジトリの現在のブランチ | exec が変更を統合する先のブランチです。exec branch もこのブランチの先端から作ります。                                                |
 | `integration_strategy`    | 任意 | `merge`                        | `merge` は merge commit、`ff` は早送りだけで統合します。`branch-only` は作業ブランチを保持してプロダクト側の PR レビューに渡します。 |
 | `branch_template`         | 任意 | `exec/{project}-{id}`          | プロダクトの作業ブランチ名です。`{id}` または `{topic}` を含めます。                                                                 |
@@ -420,10 +420,12 @@ exec worktree の中で設定を読む場合（agent が worktree で `specdojo`
 - `name` が `[a-z0-9-]` 以外の文字を含む、または同じ project 内で重複している。
 - `name` がいずれかの project ID と同じである。`<name>:<...>` が doc id とリポジトリのパスのどちらか区別できなくなるためです。
 - `name` が予約名 `project` である。プロジェクトリポジトリの worktree のディレクトリ名と重なるためです。
-- `path` が空、絶対パス、存在しない、またはディレクトリでない。
+- `path` が空、絶対パス、または実在するファイルなどディレクトリでないものを指す。
 - 宣言に無いキーがある、`integration_branch` が空文字、`integration_strategy` が `merge` / `branch-only` / `ff` 以外、`setup` の値が真偽値でない。
 
-設定の形は `docs/specdojo/schemas/v1/specdojo-config.schema.yaml` でも検証できます。リポジトリ名と project ID の重複と `path` の実在は schema で表せないため、CLI の読み込み時の検証が正本です。
+未配置の `path` は設定読み込みを止めず、project ID・リポジトリ名・設定の `path`・解決先を標準エラーに警告します。共有設定とローカル設定を合成した後に判定し、同じ宣言と解決先への警告はプロセス内で 1 回だけ出します。`exec validate --records-only` など、そのリポジトリを使わない操作は実行できます。worktree の準備・統合や `<repo>:<path>` の実パス解決など、利用する操作では未配置のリポジトリと解決先を示して停止します。
+
+設定の形は `docs/specdojo/schemas/v1/specdojo-config.schema.yaml` でも検証できます。リポジトリ名と project ID の重複や、実在する `path` がディレクトリかどうかは schema で表せないため、CLI の読み込み時の検証が正本です。
 
 ### 6.1. 文書サイトへの取り込み
 
