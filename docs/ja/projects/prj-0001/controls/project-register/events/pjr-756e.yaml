@@ -210,3 +210,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_d55b1ec633d0472fb7b9d1c0bf5d4fe1
+- v: 1
+  id: reg_71cb0dfd56904d5287cf875a13761c39
+  ts: "2026-11-29T03:08:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_00d1d1be7a284abab7861e60a492c7a7
