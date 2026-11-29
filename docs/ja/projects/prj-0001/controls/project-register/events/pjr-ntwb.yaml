@@ -83,3 +83,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_536c99c9dfd0434093a09bf912d58007
+- v: 1
+  id: reg_db256e76ee5d4f8ea5265f89f5cf0de7
+  ts: "2026-11-29T11:59:58Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-29）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。フックの実際の動きは v0.11.0 のリリース手順 7（空のリポジトリへの導入）でも確かめる
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 配る pre-commit の入口が、作業ツリーに node_modules が無ければ主の作業ツリーの道具を使うようにした
+  previous_event_id: reg_d63798974fe6493ebb51dafd4d4ec2f8

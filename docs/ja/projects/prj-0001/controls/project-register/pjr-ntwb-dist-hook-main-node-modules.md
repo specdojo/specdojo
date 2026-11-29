@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ntwb-dist-hook-main-node-modules
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T10:40:47Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-29T11:59:58Z"
+  conclusion: 配る pre-commit の入口が、作業ツリーに node_modules が無ければ主の作業ツリーの道具を使うようにした
   derived_from:
     - PJR-M1SQ
   depends_on:
