@@ -106,3 +106,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_45196439368d48e2b3676c8d5f0ca67e
+- v: 1
+  id: reg_28f9a952fe374a4686fa230a96309802
+  ts: "2026-11-29T21:15:44Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 変えたファイルが完了条件の対象の文書に収まり、対応結果に直した点と直さなかった点が書かれていることを確かめた（2026-11-30）。lint:md・validate:history-links と親の検証が通っている。正本と理由は対応結果の表にある
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: exec 系と docs 系のガイドで重複した説明の正本を決め、ほかは wikilink で参照するようにした
+  previous_event_id: reg_1786918d0e4c490e860152ca9973caca
