@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-100s-grade-guides-philosophy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T09:42:53Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:05:19Z"
+  conclusion: guide・philosophy・standard・reference を、type に合う書き方の標準を物差しにして grade できるようにした
 ---
 
 # PJR-100S guide・philosophy などを書き方の標準で grade し、改善の周期を回せるようにする

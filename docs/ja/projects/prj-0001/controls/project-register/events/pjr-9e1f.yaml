@@ -77,3 +77,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_9085604046c740168d28c8fb31a2f923
+- v: 1
+  id: reg_0d5cd1c705f34d6a9e6eff6bdef7ef80
+  ts: "2026-11-29T21:02:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と対応結果を完了条件に照らした。統合テストは add を確かめている。commit は 2026-11-30 にオーケストレーターが検査用の別リポジトリで開発中の CLI から -C の add と commit を流して確かめた。指示の本文へ足す文案は保護された設定のため、indie の承認のもとで反映する
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: specdojo git が、-C の先に設定が無いときはコマンドを打った作業ツリーの設定とロックを使うようにし、プロダクトリポジトリへの add・commit を流せるようにした
+  previous_event_id: reg_04796f2d2dd54053b986f38008a53875
