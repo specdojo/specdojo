@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-R2J1"]'
+- v: 1
+  id: reg_8d8ac48b6b514d3a919aee5db0b78322
+  ts: "2026-11-29T05:34:26Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_f22c44cf707041f091975d0b43ead3d1
