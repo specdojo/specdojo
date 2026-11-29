@@ -247,6 +247,10 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
   - CHANGELOG の `Unreleased` に、この回の変更を足す。
 - 4 回目の実行（2026-11-29）: indie の確認を受けて、Hero の CSpE の文を「SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。Spec道（仕様道）は、この分野の愛称です。仕様を継続して保つこの分野の実践を通して、理解の負債を増やさない開発を支えます。」にする。Roadmap の CSpE の節で Spec道 と道場の関係を述べる文も、「愛称」の言い方にそろえる。「通称」は使わない。ほかの文言は変えない。CHANGELOG の `Unreleased` に、この回の変更を足す。
 - 4 回目の実行（2026-11-29）の続き: 3 回目で統合した `src/components/sections/Faq.astro`・`src/components/sections/Hero.astro`・`src/components/sections/RegisterTypes.astro` が Prettier の検査（`npx prettier --check src CHANGELOG.md README.md`）に通らないため、Prettier で整形し、検査が通ることを確かめる。整形のほかに中身は変えない。
+- 5 回目の実行（2026-11-29）: indie の指示を受けて、specdojo-lp の CHANGELOG の `Unreleased` だけを次のとおり直す。`src` とほかの節は変えない。
+  - 1 項目目で、ヒーローの見出しを引いている箇所を、今の見出し「人類最大の借金、理解の負債」（句点なし）にする。
+  - 見出しの句点を外したことを述べる項目は、1 項目目と重ならないよう、折り返すときは「、」の後で切れるようにしたことだけを述べる文にする。
+  - この回のための項目は足さない。Prettier と markdownlint の検査が通る。
 
 ## 4. 作業内容
 
