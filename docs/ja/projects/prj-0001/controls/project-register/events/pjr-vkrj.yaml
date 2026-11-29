@@ -106,3 +106,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_e7fd6bb369a24dc2a325b51390631115
+- v: 1
+  id: reg_cc1035c21eab4deca3647e7f27e4001f
+  ts: "2026-11-29T21:17:03Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 変えたファイルが完了条件の対象の文書に収まり、対応結果に直した点と直さなかった点が書かれていることを確かめた（2026-11-30）。lint:md・validate:history-links と親の検証が通っている。移行の注意の正本は CHANGELOG
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: v0.3.0 移行ガイドを非推奨にし、版ごとの移行ガイドを作らない方針を docs-structure-guide に書いた
+  previous_event_id: reg_1d80cd8861e24f73a6251b36d9160db7
