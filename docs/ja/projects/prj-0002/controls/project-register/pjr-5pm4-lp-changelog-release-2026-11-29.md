@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0002:pjr-5pm4-lp-changelog-release-2026-11-29
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: BA
   registered_at: "2026-11-29T02:59:41Z"
+  completed_at: "2026-11-29T03:14:14Z"
+  conclusion: LP の CHANGELOG の Unreleased の 11 件を 2026-11-29 の節へ移し、空の Unreleased を残した
 ---
 
 # PJR-5PM4 specdojo-lp の公開済み変更を CHANGELOG の 2026-11-29 節へ移す

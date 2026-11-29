@@ -141,3 +141,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_b2bcb6bf6cbc4da99a45557d4e540843
+- v: 1
+  id: reg_fb5006319c7844c69c0ca8e60638517d
+  ts: "2026-11-29T03:14:14Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "統合後の LP で差分が見出しの 2 行だけであること、format:check と lint:md が通ること、PR #4 の tree と一致することを specdojo-orchestrator が確かめた"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: LP の CHANGELOG の Unreleased の 11 件を 2026-11-29 の節へ移し、空の Unreleased を残した
+  previous_event_id: reg_3b53c52cfa464aeeb6227532b6e27c6c
