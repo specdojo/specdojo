@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9m35-repos-missing-path-in-ci
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T03:35:11Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-29T21:04:27Z"
+  conclusion: 置き場の無い repos を設定の読み込みでは警告にとどめ、そのリポジトリを使う操作でだけ名前と解決先の分かるエラーにした
 ---
 
 # PJR-9M35 CI で project の repos の置き場がないと、設定の読み込みで exec validate が止まる
