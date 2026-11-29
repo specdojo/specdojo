@@ -25,6 +25,7 @@ specdojo:
 - indie の提案（2026-11-29）: リリースの手順などもオーケストレーターの手順にしたい。skill に切り出したほうがよい機能を洗い出してほしい
 - 2026-11-29 の時点で、オーケストレーターの本文（.agents/specdojo-orchestrator.agent.md）は 266 行。配っている skill は specdojo-exec-in-session の 1 つ
 - 担当・期限は未定
+- indie の追加（2026-11-29、調査の後）: onboarding では、プロダクトのリポジトリのブランチの流れ（git flow・GitHub flow など）も聞く。答えから `repos[].integration_branch` を決める（ブランチ運用ガイドの「GitHub flow と git flow での `integration_branch` の選び方」）。onboarding の skill の実装の todo の完了条件に入れる
 
 ## 3. 完了条件
 

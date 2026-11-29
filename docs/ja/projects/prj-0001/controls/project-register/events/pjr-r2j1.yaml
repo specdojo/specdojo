@@ -90,3 +90,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_c91edbd1115c41958dd7876fbd310de0
+- v: 1
+  id: reg_90d6047ff8bf4ba5872d39591d49589e
+  ts: "2026-11-29T03:50:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: fields updated
+  changes:
+    - field: input
+      from: '["indie の提案（2026-11-29）: onboarding のときに、todo の起票の状況などから repos の設定を促し、specdojo.config.json を利用者に色々聞いて整えるようにしたい。agent.md に書くと肥大化するため、skill にしてオーケストレーターから呼び出したい","indie の提案（2026-11-29）: リリースの手順などもオーケストレーターの手順にしたい。skill に切り出したほうがよい機能を洗い出してほしい","2026-11-29 の時点で、オーケストレーターの本文（.agents/specdojo-orchestrator.agent.md）は 266 行。配っている skill は specdojo-exec-in-session の 1 つ","担当・期限は未定"]'
+      to: '["indie の提案（2026-11-29）: onboarding のときに、todo の起票の状況などから repos の設定を促し、specdojo.config.json を利用者に色々聞いて整えるようにしたい。agent.md に書くと肥大化するため、skill にしてオーケストレーターから呼び出したい","indie の提案（2026-11-29）: リリースの手順などもオーケストレーターの手順にしたい。skill に切り出したほうがよい機能を洗い出してほしい","2026-11-29 の時点で、オーケストレーターの本文（.agents/specdojo-orchestrator.agent.md）は 266 行。配っている skill は specdojo-exec-in-session の 1 つ","担当・期限は未定","indie の追加（2026-11-29、調査の後）: onboarding では、プロダクトのリポジトリのブランチの流れ（git flow・GitHub flow など）も聞く。答えから `repos[].integration_branch` を決める（ブランチ運用ガイドの「GitHub flow と git flow での `integration_branch` の選び方」）。onboarding の skill の実装の todo の完了条件に入れる"]'
+  previous_event_id: reg_0adea131be1b464487760672ef2f6700
