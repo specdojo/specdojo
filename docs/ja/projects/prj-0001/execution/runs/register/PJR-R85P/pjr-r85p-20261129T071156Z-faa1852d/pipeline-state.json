@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-R85P",
   "run_id": "pjr-r85p-20261129T071156Z-faa1852d",
-  "updated_at": "2026-11-29T07:14:55.040Z",
+  "updated_at": "2026-11-29T07:16:05.366Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-29T07:14:55.040Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T07:16:05.366Z",
       "artifact_ref": null
     }
   },
