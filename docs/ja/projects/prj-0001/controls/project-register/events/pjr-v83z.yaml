@@ -96,3 +96,19 @@
       from: "-"
       to: "executor validation failed or not run: npm run lint:orchestrator-sync"
   previous_event_id: reg_8c15b8e8aa1b45519e1d4d3e48becada
+- v: 1
+  id: reg_d6fb3e242ec646709c577aea78d134d5
+  ts: "2026-11-29T22:22:24Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_6ac198c420fd4195b239110a4c8e529d
