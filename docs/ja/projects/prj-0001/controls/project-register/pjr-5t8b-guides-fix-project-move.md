@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: BA
@@ -42,14 +42,43 @@ project-move-guide を project move --check と register_sync の運用に合わ
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                        | 担当 | 状態 | メモ                                                      |
+| --- | --------------------------------------------------------------------------- | ---- | ---- | --------------------------------------------------------- |
+| 1   | P1・P3・P4・P5 の根拠を `--help` 相当のリファレンス・設定・実装で確かめ直す | BA   | done | `command-reference`・`package.json`・`src/project` を確認 |
+| 2   | `project-move-guide` を直す                                                 | BA   | done | wikilink で参照                                           |
+| 3   | lint と親の検証                                                             | BA   | done | `lint:md` と `validate:history-links` は親 runner が実行  |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+対象は `project-move-guide` だけです。
+
+- P1: 4.2 の `[!IMPORTANT]`（PJR-9XEG は準備中）を、`project move prj-0002 --check` を使う案内に差し替えた。手順 1 の前提にも `--check` の実行（`needs-cleanup` が無いこと）を足した。根拠は `command-reference` の `project move` の節と `src/project/command.ts`（`--check` 必須、移す操作は未自動化）。
+- P3: Node.js の `>=22.13` を、`engines` が示す版以上と書き換え、3.3 の確かめ方に `npx specdojo doctor` を足した。`package.json` の `engines` は `>=22.17`。版の数値を書かないので、今後ずれない。
+- P4: 手順 1 の前提と 2.1.1「専用ブランチの取り込み」に、`register branch-merge` で専用ブランチを取り込んでから切り出すことを足した。手順 3 に、移行先で `register branch-push`（`--dry-run` を先に）で専用ブランチを用意することを足した。手順 4 の前提に、`sync` で起票する相手は v0.10.0 以上が要ることを足した。
+- P5: 例の版 `0.7.0` を `<版>` に置き換えた。
+- 変えた箇所の文書への参照は wikilink で書いた。「実践の型」などの言い方、英語版、`CHANGELOG.md` は変えていない。
+
+### 5.2. 洗い出しと今の実装の食い違い
+
+- P4 の「実機で確かめてから書く」は、executor の sandbox で別リポジトリへの移行を実機で流せないため、実機では確かめていない。`register-operation-guide`・`command-reference`・`specdojo-config-reference` の `branch-merge`・`branch-push` の記述と、`src/project/move-check.ts` が `sync` を点検しない（`sync` の語が無い）ことだけを根拠にした。移行先の専用ブランチの作成手順は、人による実機の確認が要る。
+- `project move --check` の点検に専用ブランチは含まれない。そのためガイドでは手で確かめる手順にした。点検の拡張は別の todo の候補。
+- 洗い出しの P2（`register build` など）は T1 の範囲で、この todo では直していない。ただしガイドの現行本文は `build --only` を使っており、直す箇所は残っていなかった。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Documentation
+- 文案: `project-move-guide` を `project move --check` と専用ブランチ（`sync`）の運用に合わせた。
+
+### 5.4. 残課題
+
+- 移行先での専用ブランチ作成手順（`register branch-push`）の実機確認。
+- `project move --check` に専用ブランチの点検を足すかどうかの判断。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:project-move-guide]]
+- [[specdojo:command-reference]]
+- [[specdojo:register-operation-guide]]
+- [[specdojo:specdojo-config-reference]]
