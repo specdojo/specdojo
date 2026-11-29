@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T05:33:43Z"
   due_on: "2026-12-31"
+  block_reason: "executor validation failed or not run: npm run lint:orchestrator-sync"
   derived_from:
     - PJR-R2J1
 ---
