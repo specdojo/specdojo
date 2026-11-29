@@ -141,3 +141,16 @@
       from: "parent validation failed: test-unit"
       to: "-"
   previous_event_id: reg_fbb954fff3224445aa1f2678cf6cd61b
+- v: 1
+  id: reg_7e407015a4eb40e18a7b02042e888491
+  ts: "2026-11-29T22:59:31Z"
+  action: review
+  actor: gemma26-reporter
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_85ad459559ad4bd5a93b08d23c5c0549
