@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-DRD0",
   "run_id": "pjr-drd0-20261129T064815Z-c3427cac",
-  "updated_at": "2026-11-29T06:57:08.707Z",
+  "updated_at": "2026-11-29T06:58:15.916Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-29T06:57:08.707Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T06:58:15.916Z",
       "artifact_ref": null
     }
   },
