@@ -55,7 +55,25 @@ register_sync を有効にし repos を宣言した project で、.git/specdojo/
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- 原因: `resolveRepoRoot`（`src/shared/specdojo-config.ts`）が `repos[].path` を専用 worktree のルートから解決していた。コードを読んで確認した。
+- 修正: 多リポジトリ task worktree 以外では `repositoryIdentityRoot(rootDir)`（主の作業ツリー）から解決する。多リポジトリ task worktree の兄弟 worktree 解決は変えていない。
+- 案内の修正: `src/shared/register-branch.ts` の `recoveryError` は、worktree に未 commit の変更も未 push の commit も無い場合、`Register bookkeeping is preserved locally` と案内せず、何も残っていないこと・commit も push もされていないことを示して再実行を促す。
+
+### 5.2. 確認結果
+
+- `tests/src/shared/specdojo-config-repos.test.ts` に linked worktree から主の作業ツリー基準で解決される単体テストを追加し、`tests/src/shared` 全件が通った。`npm run typecheck` も通った。
+- 未実施: 専用 worktree で commit まで確かめる統合テストと、案内文のテストは追加していない（統合テストは親の検証に回す）。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `sync` の専用 worktree など linked worktree で、`repos[].path` を主の作業ツリーから解決するようにした。記帳が残っていないときは、残っていると案内しないようにした。
+
+### 5.4. 再発防止
+
+- 申し送り: _TODO_ ではなく未了として、統合テストと案内文のテスト追加が残る。
 
 ## 6. 関連ドキュメント
 
