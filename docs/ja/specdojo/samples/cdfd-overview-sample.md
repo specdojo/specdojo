@@ -112,6 +112,13 @@ classes: {
       font-color: "#000000"
     }
   }
+  lane: {
+    style: {
+      fill: "#f3eef8"
+      stroke: "#9575cd"
+      font-color: "#000000"
+    }
+  }
   process: {
     shape: rectangle
     style: {
@@ -161,27 +168,39 @@ classes: {
   }
 }
 
-vars: {
-  d2-legend: {
-    legend_area: "業務のまとまり" {
-      class: area
-    }
-    legend_from: {
-      style.opacity: 0
-    }
-    legend_to: {
-      style.opacity: 0
-    }
-    legend_from -> legend_to: "情報・実行要求の流れ"
-    legend_goods_from: {
-      style.opacity: 0
-    }
-    legend_goods_to: {
-      style.opacity: 0
-    }
-    legend_goods_from -> legend_goods_to: "物の流れ" {
-      class: material_flow
-    }
+legend: "凡例" {
+  near: top-center
+  style: {
+    fill: "#ffffff"
+    stroke: "#424242"
+    font-size: 32
+  }
+  legend_area: "業務のまとまり" {
+    class: area
+    style.font-size: 32
+  }
+  legend_lane: "担当のレーン" {
+    class: lane
+    style.font-size: 32
+  }
+  legend_info_from: "" {
+    style.opacity: 0
+  }
+  legend_info_to: "" {
+    style.opacity: 0
+  }
+  legend_info_from -> legend_info_to: "情報・実行要求の流れ" {
+    style.font-size: 32
+  }
+  legend_goods_from: "" {
+    style.opacity: 0
+  }
+  legend_goods_to: "" {
+    style.opacity: 0
+  }
+  legend_goods_from -> legend_goods_to: "物の流れ" {
+    class: material_flow
+    style.font-size: 32
   }
 }
 
@@ -318,7 +337,7 @@ credit_and_closing.closing -> credit_and_closing.customer_master: "つけ上限�
 
 図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用する。全体概要とプロセスグループ別 CDFD は `direction: down` で縦に配置し、ユースケース別 CDFD は `sequence_diagram` で描く。全体概要のプロセスは五つのプロセスグループの代表ノード、データストアは一覧の各行をノードとする。
 
-全体概要は業務のまとまりを薄いグレーの枠で囲み、まとまりの中に、そのまとまりのグループが主に読み書きするデータストアと物理保管を入れる。プロセスグループ別 CDFD は担当のレーンを薄い紫の塗りの枠で囲み、データストアと物理保管はどのレーンにも入れずに枠の外へ置く。両者の図の中には、囲みとその図で使う線種だけを載せた D2 の凡例を置き、ノードの形状と色は本章に任せる。
+全体概要は業務のまとまりを薄いグレーの枠で囲み、まとまりの中に、そのまとまりのグループが主に読み書きするデータストアと物理保管を入れる。プロセスグループ別 CDFD は担当のレーンを薄い紫の塗りの枠で囲み、データストアと物理保管はどのレーンにも入れずに枠の外へ置く。両者の図の上の端には、囲みと線種を載せた凡例を置き、ノードの形状と色は本章に任せる。全体概要の図の凡例は本プロダクト共通として業務のまとまりと担当のレーンの両方を載せ、プロセスグループ別 CDFD の図の凡例は担当のレーンとその図で使う線種を載せる。
 
 矢印は情報または実行要求の受け渡しであり、全体概要では実行順や毎回の通過を意味しない。順序は、プロセスグループ別 CDFD では受け渡しのラベル先頭の手順の番号で、ユースケース別 CDFD では矢印の上から下への並びで表す。更新の線は更新前の参照を含む。配置制御用の非表示の線は受け渡しを表さない。
 
