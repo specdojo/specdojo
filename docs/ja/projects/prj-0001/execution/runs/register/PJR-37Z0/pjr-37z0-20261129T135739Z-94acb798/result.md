@@ -4,12 +4,14 @@ specdojo:
   type: exec-result
   task_id: PJR-37Z0
   mode: edit
-  status: in_progress
+  status: blocked
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-37Z0/pjr-37z0-20261129T135739Z-94acb798/plan.md
   started_at: "2026-11-29T13:57:44.827Z"
+  completed_at: "2026-11-29T14:01:16.394Z"
   agent: sol-executor
+  block_reason: "executor rate limit reached"
 ---
 
 # Edit Result
