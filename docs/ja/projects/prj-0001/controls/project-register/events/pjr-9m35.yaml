@@ -125,3 +125,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_5568bc9015254d4b8a4b585ae008a296
+- v: 1
+  id: reg_2049d4fb2787406bbce92f1ae507af92
+  ts: "2026-11-29T21:04:27Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と対応結果を完了条件に照らした。exec validate --records-only が未配置の repos でも通ること、使う操作ではエラーになることを回帰テストで確かめている。1 回目は difficulty が無く codex で流れ、test-unit の既存のテストの期待値の更新を sonnet の再開で行った。親の検証が通っている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 置き場の無い repos を設定の読み込みでは警告にとどめ、そのリポジトリを使う操作でだけ名前と解決先の分かるエラーにした
+  previous_event_id: reg_e956dc10c4df486485d34670e8bddaea

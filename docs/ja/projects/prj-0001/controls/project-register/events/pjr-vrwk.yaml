@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_7064961d33b34b76af946854e3492f2f
+- v: 1
+  id: reg_9919d5c56c7c454fb5ebd0505a435d75
+  ts: "2026-11-29T21:03:35Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（src/exec/run/resume-notes.ts、テスト 2 件、コマンドリファレンス）と対応結果を完了条件に照らした。既存のコードスパンを二重に囲まないこともテストで確かめている。親の検証が通っている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: --resume-note の山括弧を含む語を、plan に書く前にインラインコードで囲むようにした
+  previous_event_id: reg_56b0744e409244f4ae3a15fdb8cf1aec
