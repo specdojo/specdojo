@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hcyb-orchestrator-skill-exec-recover-close-check
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T05:35:04Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T22:20:18Z"
+  conclusion: 止まったときの対処と close の前の確かめ方を、skill specdojo-exec-recover と specdojo-close-check に切り出した
   derived_from:
     - PJR-R2J1
 ---

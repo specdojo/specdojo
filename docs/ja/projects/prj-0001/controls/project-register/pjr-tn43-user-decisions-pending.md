@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-tn43-user-decisions-pending
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   owner: PO
   registered_at: "2026-11-15T07:32:46Z"
+  completed_at: "2026-11-29T22:32:02Z"
+  conclusion: 11-15 の判断待ちの一覧としての役目を終えた。残りは各項目と kata-wave-1 の schedule で追う
 ---
 
 # PJR-TN43 利用者の判断待ちの一覧と推奨（2026-11-15）

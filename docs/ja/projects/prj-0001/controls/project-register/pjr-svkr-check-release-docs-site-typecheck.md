@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   owner: DEV
@@ -50,7 +50,29 @@ packages/docs-site の typecheck（tsc -p .vitepress/tsconfig.json）が npm run
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- `check:release` は `tools/run-checks-parallel.mjs` の `STATIC_CHECKS` を流すため、末尾に `docs-site:typecheck` を足した。実体は `npm --prefix packages/docs-site run --silent typecheck`（`tsc -p .vitepress/tsconfig.json --noEmit`）。ルートの `package.json` に script を足さずに済むため、保護された設定は変えていない。
+- `tests/tools/run-checks-parallel.test.ts` の静的な検査の一覧の期待値を更新した。
+- リリースの手順は skill `prj-0001-release`（`.agents/skills/prj-0001-release/SKILL.md`）へ移っており、保護された設定のため executor は変えない。運用メモも変えない。skill の手順 6 に足す文案: 「静的な検査は 11 段で、docs-site の型検査（`docs-site:typecheck`）を含む。」
+
+### 5.2. 確認結果
+
+- 2026-11-30 にオーケストレーターがこの worktree で確かめた。`packages/docs-site/.vitepress/config.mts` の `themeConfig` に型にないキーを足して `node tools/run-checks-parallel.mjs` を流すと、`FAILED docs-site:typecheck` と TS2353 で止まった。戻すと型検査が通った。
+
+### 5.3. 保護された設定の変更案（`npm run check`）
+
+- `npm run check` の `package.json` は変えていない。`npm run check` にも入れる場合は、`"check"` の `npm run typecheck &&` の直後に `npm --prefix packages/docs-site run typecheck &&` を足す案。
+- 判断: `check:release` は上記のツール変更で止まるため、`check` 側は indie の判断に任せる。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed（または Changed）
+- 行の文案: `check:release` の静的な検査に docs-site の型検査を追加し、公開の workflow で初めて見つかっていた型の誤りをリリースの前に止めるようにした。
+
+### 5.5. 再発防止策
+
+- 公開の workflow が流す検査は、`check:release` にも入っているかをリリースの手順で照らす。
 
 ## 6. 関連ドキュメント
 
