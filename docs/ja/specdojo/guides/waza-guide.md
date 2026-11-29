@@ -41,7 +41,7 @@ SpecDojo は道場のメタファーとして、`specdojo` CLI のコマンド�
 | 定期実行定義               | `rtn-*.yaml`               | `routine`      |
 | ドキュメントIDインデックス | `.specdojo/doc-index.json` | `index`        |
 
-保存先を確認するときは `specdojo where <種類> --project <id>` を使います。種類は `exec`・`catalog`・`schedule`・`timeline`・`job`・`routine` です。たとえば `specdojo where exec --project prj-0001` で実行記録の保存先を確認できます。旧 `<種類> where` は1版の移行期間後に削除するため、新しい構文へ置き換えてください。
+保存先を確認するときは `specdojo where <種類> --project <id>` を使います。種類は `exec`・`catalog`・`schedule`・`timeline`・`job`・`routine`・`playbook` の7つです。たとえば `specdojo where exec --project prj-0001` で実行記録の保存先を確認できます。
 
 ### 1.1. 技の名前
 
@@ -106,16 +106,16 @@ repo-root/
 │           │  ├─ project-register/
 │           │  └─ reviews/
 │           └─ execution/
+│              ├─ runs/
+│              │  └─ <出どころ>/<項目 ID>/<run ID>/   # plan.md・result.md など
 │              ├─ exec/
 │              │  ├─ events/
-│              │  ├─ plans/
-│              │  ├─ results/
 │              │  └─ .locks/
 │              └─ generated/
 └─ tools/
 ```
 
-実際のパスは `.specdojo/specdojo.config.json` の project 設定で変更できます。ファイル単位の完全なディレクトリ構成は [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) を参照してください。
+実際のパスは `.specdojo/specdojo.config.json` の project 設定で変更できます。ファイル単位の完全なディレクトリ構成は [[specdojo:directory-layout-reference|ディレクトリレイアウトリファレンス]] を参照してください。実行記録の配置は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照します。
 
 ## 3. 初期設定
 
