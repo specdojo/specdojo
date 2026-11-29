@@ -33,10 +33,11 @@ specdojo:
 
 ## 3. 作業内容
 
-| No  | 作業                                   | 担当         | 状態 | メモ |
-| --- | -------------------------------------- | ------------ | ---- | ---- |
-| 1   | docs-lint を入れ、script と設定を置く  | orchestrator | open | -    |
-| 2   | 検査とビルドを通し、develop へ取り込む | orchestrator | open | -    |
+| No  | 作業                                                        | 担当                  | 状態 | メモ                                                                         |
+| --- | ----------------------------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------------- |
+| 1   | docs-lint を入れ、script と設定を置く                       | specdojo-orchestrator | done | 2026-10-29、LP の `1e7f1d6`                                                  |
+| 2   | specdojo 本体を外し、`lint:fm` と `.remarkrc.yaml` をやめる | specdojo-orchestrator | done | 2026-11-29、LP の `4f61691`、merge `244fddd`                                 |
+| 3   | 検査とビルドを通し、develop へ取り込む                      | specdojo-orchestrator | done | `lint:md`・`format:check`・ESLint・`typecheck`（0 errors）・`build` が通った |
 
 ## 4. 対応結果
 
