@@ -338,11 +338,11 @@ projects/<prj-id>/
 ├── schedule/                   # Schedule（sch-*.yaml）
 ├── routines/                   # 定期実行ルーチン（rtn-*.yaml）
 ├── jobs/                       # 再利用可能なJob Definition（job-*.yaml）
-├── execution/                  # 実行管理（plans / results / events / generated）
+├── execution/                  # 実行管理（runs / exec/events / grade / jobs / generated）
 └── reporting/                  # レポート（進捗報告・議事録）
 ```
 
-ファイル単位の完全なツリーは [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) の `プロジェクトドキュメントの構成` を参照してください。
+ファイル単位の完全なツリーは [[specdojo:directory-layout-reference|ディレクトリレイアウトリファレンス]] の `プロジェクトドキュメントの構成` を参照してください。
 
 `reporting/progress-reports/` は週報などの成果物を初めて保存するときに作成します。job・routine の定義を置くだけでは作成されません。agent 型 job は作業指示を exec plan に展開し、報告本文と保存先ディレクトリの作成を agent が行います。出力先は project の `base_path` からの相対パスです。
 
@@ -416,7 +416,7 @@ VS Code でプロジェクトリポジトリとプロダクトリポジトリを
 
 `app1-specdojo/` には `docs/ja/projects/` と `docs/ja/specdojo/` を置きます。前者はプロジェクト固有の目的・判断・計画・実行記録、後者は SpecDojo が配布する型と、種類ディレクトリ配下の authority サブディレクトリに置く利用者作成の rulebook / recipe / sample / template です。この境界により、プロダクトの内容と同じ revision が必要な文書は `app1/`、SpecDojo の記帳と再利用可能な型は `app1-specdojo/` の履歴に残ります。
 
-プロダクト文書の catalog `base_path` を別リポジトリへ解決する機能と、[[prj-0001:pjr-xkks-grade-sidecar|PJR-XKKS grade result のサイドカー化]] で定める成果物へ書き込まない grade 運用は、プロダクト文書を成果物として管理する場合の前提です。exec はプロダクト文書をファイルとして変更・統合できますが、catalog・grade・doc index の対象にはしません。
+プロダクト文書の catalog `base_path` を別リポジトリへ解決する機能と、成果物へ書き込まず、結果を文書別のサイドカー（`execution/grade/results/`）へ保存する grade 運用は、プロダクト文書を成果物として管理する場合の前提です。exec はプロダクト文書をファイルとして変更・統合できますが、catalog・grade・doc index の対象にはしません。
 
 ### 10.4. 現行実装の境界
 
@@ -505,11 +505,11 @@ rebase や squash により commit hash は変わるため、統合後の commit
 3. 統合後の app リポジトリで次を実行し、統合先ブランチから到達可能な commit が表示されることを
    確認する。
 
-```bash
-git log <target-branch> --grep='^Refs: prj-0001:PJR-XXXX$' --format='%H %s'
-```
+   ```bash
+   git log <target-branch> --grep='^Refs: prj-0001:PJR-XXXX$' --format='%H %s'
+   ```
 
-1. 表示された最終 hash と PR 番号または URL を result へ記録する。対象 commit が表示されなければ、
+4. 表示された最終 hash と PR 番号または URL を result へ記録する。対象 commit が表示されなければ、
    SpecDojo 側を統合せず、app 側のトレースキーを是正する。
 
 修飾形を導入する前の履歴も含めて検索する場合は、修飾なしの `Refs: PJR-XXXX` も対象にします。修飾なしの ID は別のプロジェクトの同じ ID にも一致し得るため、表示された commit がどのプロジェクトの項目かを result や期間で確かめます。
@@ -561,7 +561,7 @@ app1-specdojo-worktrees/
 統合は次の順序で行います。
 
 1. 全リポジトリで commit 対象を commit し、merge するリポジトリでは merge 可否、`branch-only` では exec worktree に未 commit の変更が無いことを事前に検査する。1つでも検査に失敗したリポジトリがあれば、どのリポジトリも統合しない。
-2. 宣言順にプロダクトを処理する。`repos[].integration_strategy` が `merge`（既定）の場合は exec branch を統合先ブランチへ merge commit で統合し、`branch-only` の場合は merge せず exec branch を保持する。プロダクト側の commit と merge commit には `Refs: <project-id>:<item-id>` を付ける（register 項目の場合）。
+2. 宣言順にプロダクトを処理する。`repos[].integration_strategy` が `merge`（既定）の場合は exec branch を統合先ブランチへ merge commit で、`ff` の場合は早送りだけで統合し、`branch-only` の場合は merge せず exec branch を保持する。プロダクト側の commit と merge commit には `Refs: <project-id>:<item-id>` を付ける（register 項目の場合）。
 3. プロダクトの trace key、exec branch 名、状態、統合先の commit snapshot を、プロジェクト側の result 本文へ記録する（register 項目の場合）。`branch-only` は未統合と明示し、統合先の snapshot と PR は `not applicable` とする。
 4. プロジェクトの exec branch を `app1-specdojo/` の統合先ブランチへ統合する。
 5. 処理成功後に全リポジトリの worktree を撤去する。`merge` の exec branch とプロジェクトの exec branch は削除し、`branch-only` の exec branch は変更の有無によらず残す。
