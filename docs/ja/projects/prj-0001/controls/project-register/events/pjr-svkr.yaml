@@ -64,3 +64,16 @@
       from: "-"
       to: easy
   previous_event_id: reg_98ca300c5e524da987470fa5edfd6b9f
+- v: 1
+  id: reg_25a63096797b4ef8bece4c2ffaf5bb4a
+  ts: "2026-11-29T21:27:27Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0bb5eb982c61479ebd06db2dc9ea4da5
