@@ -109,3 +109,19 @@
       from: "executor validation failed or not run: npm run docs:build"
       to: "-"
   previous_event_id: reg_0cc08b0f08934d08a8cd760f89553808
+- v: 1
+  id: reg_fbb954fff3224445aa1f2678cf6cd61b
+  ts: "2026-11-29T22:32:41Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-unit"
+  previous_event_id: reg_f45f1d3cc7dd44b7ad1c07432134fd75
