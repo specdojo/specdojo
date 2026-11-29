@@ -45,7 +45,10 @@ devcontainer の中で起動した LP の開発サーバーを母艦のブラウ
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 対応経路: `exec run --register` の executor は、specdojo-lp の `package.json` への編集を権限設定（`Edit(./package.json)` を拒む規則）で拒まれて止まった。indie の承認（案 A、2026-11-29）のもと、specdojo-orchestrator が specdojo-lp の `feature/prj-0002/lp-dev-host` で直し、`develop` へ `--no-ff` で取り込んだ（`c6b50d1`、merge `5fb550e`）。
+- 実施内容: `package.json` の scripts に `"dev:host": "astro dev --host"` を足した。`dev` は変えていない。README の開発用サーバーの節に、devcontainer の中で起動して母艦から開くときは `npm run dev:host` を使うことと、そのときは同じネットワークの他の機器からも見えることを書いた。CHANGELOG は変えていない。
+- 検証: LP で `npm run format:check` と `npm run lint:md` が成功した。`npm run dev:host` で、開発サーバーが Network のアドレス（`http://172.17.0.3:4321/`）を示すことを確かめた。
+- 残課題: executor の run の worktree（`prj-0002-PJR-AEDP`）は統合せずに残っている。片付けは利用者の承認のもとで行う。
 
 ## 6. 関連ドキュメント
 

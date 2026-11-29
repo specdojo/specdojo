@@ -80,3 +80,16 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_24bfce0e34a44976b211dbccd45a9263
+- v: 1
+  id: reg_cc0587e4420d4e6588486b454a1489c6
+  ts: "2026-11-29T03:23:12Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_3505500ff5554beb9cb2431fb595415d
