@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e2a0b9284ca1445ba8c408037b56f086
+  ts: "2026-11-29T08:59:34Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: テストの対象別の文書を、コードとテストのレポートから生成する方針を決める
+    - field: description
+      from: ""
+      to: テストは戦略・方針（tsp-index）とカタログ概要（`<level>c-index`）を手で書き、対象別（`<level>c-<term>`）はテストコードとレポートから生成する方針にするか、トレースの持ち方・手で残す範囲・単体テストで画面の部品を扱うかと併せて決める
+    - field: input
+      from: ""
+      to: '["indie の提起（2026-11-29）: Vitest・Testing Library・Storybook・Playwright を前提にすれば、単体・内部結合・外部結合・総合・受入の各テストを自動化できる。テストはテスト戦略・方針とカタログ概要を書き、後はコードから生成する方針のほうが良いのではないか","indie の提起（2026-11-29）: utc-index-sample と utc-index-rulebook は単体テストで画面を扱わないとしているが、Storybook や Vitest で単体でも画面のテストはある程度できる","indie の懸念（2026-11-29）: トレースの管理が面倒になる。良い方法を決めたい","オーケストレーターの推奨は案 B（コードを正本にし、対象別は生成、手で書くのは受入のシナリオと自動化しないテストだけ）。担当 ARC・期限 2026-12-31 は indie の指定"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-31"
