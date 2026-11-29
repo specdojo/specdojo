@@ -80,3 +80,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_11f1a53ba6364f5d9e34a56f9a9e6c70
+- v: 1
+  id: reg_e7fd6bb369a24dc2a325b51390631115
+  ts: "2026-11-29T08:34:47Z"
+  action: start
+  actor: qwen-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_5fb224bd6bea4bf888c44c0d442fb619
