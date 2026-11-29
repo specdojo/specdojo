@@ -65,7 +65,14 @@ specdojo:
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+- push の待ち: develop は origin より先に進んでいる（2026-11-29 10:30 JST 時点で 70 件前後）。`guarded-push --dry-run` で範囲を示し、indie の承認を得て送る。その後 indie が `site/next` を push すると、756E の 3 回目と TE6P が開発中の版に出る。
+- indie に確かめてもらう review: 756E（レーンの薄い紫の背景と図の中の凡例）、TE6P（Mermaid の rulebook。開始・終了の出来事は参加者の種類 `boundary`）、6V26 の 3 回目と R6XC（philosophy・overview-guide の文面）、3FPD（README と `package.json` の `description` の案。案の反映は承認の後に feature ブランチで行う）、AQJE・4N4K・3R7V。
+- 2026-11-29 の朝に、CSpE の定義が prj-0002 の PW1Y の章と 6V26 の章で二つに分かれていたのを、PW1Y の章を正本にしてそろえた（indie の判断、案 A）。PJR-N31G は 6V26 に含めて reject した。prj-0002 の develop に残る philosophy・README の変更は、prj-0002 の PJR-NS33 で次の取り込みのときに prj-0001 の版を採る。NS33 の commit は prj-0002 の作業ツリーの `feature/prj-0002/prj-scope-finalize` に入っている。
+- 開発中の版の公開が、deploy.yml の設定の衝突で止まっていたのを直した（PJR-PQ9P、close 済み）。
+- 中断の後にやり直した schedule の run 3 件の plan.md だけが残り、pre-push の検査で止まったため消した（a836b941f0）。
+- runner の 2 件を直して close した: 旧い置き場の plan・result の変更を範囲の外として報告する（FB3D ← 0GPZ）、`exec smoke` が reopen の後に専用ブランチを取り込む（8TPF ← 0FBB）。JSEY は 1 回で通った。
+- 判断待ち: PJR-HTYM（夜の review で出た後続と未決）、PJR-4EFH（記帳が遅い）の担当と期限。TE6P の担当 BA・期限 12-31 はオーケストレーターが 756E に合わせて入れた値で、indie の確認を待つ。
+- `../worktrees/deploy-next-fix`（`feature/prj-0001/deploy-next-external-projects`、develop へ取り込み済み）の作業ツリーが残っている。
 
 ## 6. 関連ドキュメント
 
