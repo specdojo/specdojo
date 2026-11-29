@@ -15,7 +15,8 @@ prj-0002 は、specdojo-lp（`../specdojo-lp`）を作り、公開し、保つ�
 
 - 扱う範囲と扱わない範囲は「prj-0001 との分担」に書く。
 - 2026-11-29 に indie が決めた分担をもとに書いた。分担を変えるとき、または specdojo-assets の project ができたときに書き直す。
-- 「prj-0001 との分担」のほかの章は、まだ書いていない。
+- 「リリースの手順」は、2026-11-29 に indie が決めた進め方をもとに書いた。
+- 「prj-0001 との分担」と「リリースの手順」のほかの章は、まだ書いていない。
 
 ## 2. agent の使い分けと癖
 
@@ -59,9 +60,18 @@ _TODO_: 任意。並べて流すときの衝突を避ける完了条件の書き
 
 ## 9. リリースの手順
 
-_TODO_: 成果物を公開・配布するプロジェクトでは必須。公開・配布しなければ章を消し、番号を詰める。
+LP のリリースとは、specdojo-lp の `develop` を `main` へ取り込み、本番へ配置することである。prj-0001 と同じく、リリースごとに todo を起票し、`exec run --register` で流す（indie の決定、2026-11-29）。CHANGELOG の書き方と、`develop`・`main` の運用は specdojo-lp の README を正とし、ここでは繰り返さない。
 
-1. _TODO_: 各手順に、次へ進む条件を添える。
+1. 公開する項目がすべて close されていることを確かめ、利用者が specdojo-lp の `develop` を push する。
+   - 次へ進む条件: `origin/main..origin/develop` に、公開する変更だけがある。
+2. オーケストレーターが PR の本文を作り、PR を作るコマンドを利用者に渡す。利用者が PR を作り、`main` へ merge する。
+   - 次へ進む条件: 利用者から、PR の番号と、本番への配置が終わった日（公開日）を受け取る。
+3. リリースの todo を起票する。タイトルは「specdojo-lp の公開済み変更を CHANGELOG の `<公開日>` 節へ移す」、優先度は medium、難しさは easy、担当は BA とする。完了条件は PJR-0YVR に倣い、次を含める。
+   - 公開済みの範囲は、PR の merge commit と照らして確かめる。公開日は利用者から受け取った日を使い、commit の日から推測しない。
+   - 変えてよいのは、LP の `CHANGELOG.md` と個票の対応結果だけとする。LP で `npm run lint:md` と `npm run format:check` が通る。
+4. `exec run --register <PJR-XXXX> --worktree` で流す。
+   - 次へ進む条件: 統合した後の CHANGELOG の差分が、移した項目と空の `## Unreleased` だけで、検査が通る。オーケストレーターが確かめてから close する。
+5. 利用者が specdojo-lp の `develop` を push する。CHANGELOG を移した変更は、次のリリースで `main` に入る。
 
 ## 10. prj-0001 との分担
 
