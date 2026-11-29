@@ -464,3 +464,17 @@ describe("repository paths inside a multi-repository exec worktree", () => {
     ).toEqual({ repo: "app1", path: "src/a.ts", absolutePath: join(app1Dir, "src", "a.ts") });
   });
 });
+
+describe("resolveRepoRoot in a linked worktree", () => {
+  it("resolves path from the main working tree root, not the linked worktree", () => {
+    const linked = join(resolve(root, ".."), "linked-wt");
+    const gitdir = join(root, ".git", "worktrees", "linked-wt");
+    mkdirSync(linked, { recursive: true });
+    mkdirSync(gitdir, { recursive: true });
+    writeFileSync(join(linked, ".git"), `gitdir: ${gitdir}\n`, "utf8");
+
+    const actual = resolveRepoRoot(linked, { name: "app1", path: "../app1" });
+
+    expect(actual).toBe(resolve(root, "..", "app1"));
+  });
+});

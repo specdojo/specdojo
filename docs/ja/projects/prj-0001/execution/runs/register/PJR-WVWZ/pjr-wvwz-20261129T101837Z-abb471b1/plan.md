@@ -71,4 +71,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-29T11:05:56.444Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の実行で、repos の path の解決と案内の直しと単体テストは済んだ（作業ツリーに未 commit で残っている）。残りの 3 つを行って完了させる。1 つ目は、sync を有効にし repos を宣言した一時のリポジトリで、専用 worktree を使う register update の commit が通り、専用ブランチに commit が残ることを確かめる統合テスト。2 つ目は、記帳が残っていない失敗のときに、記帳が残っていると案内しないことを確かめるテスト。3 つ目は、案内の直しで落ちるようになった既存の統合テスト tests/src/register/register-branch.integration.test.ts の stops with initialization guidance before writing if the remote branch is absent を通すこと。remote のブランチが無いときの初期化の案内（create it from the project develop branch を含む文言）は今までどおり出す。直した後に npm run typecheck、npm run lint:ts、npm run test:unit と、このテストのファイルを通す（オーケストレーターの指示、2026-11-29）。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`
