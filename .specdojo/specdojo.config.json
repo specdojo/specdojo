@@ -41,7 +41,14 @@
       ],
       "run": {
         "register_date_timezone": "Asia/Tokyo",
-        "exec_defaults": ".specdojo/exec-defaults.yaml"
+        "exec_defaults": ".specdojo/exec-defaults.yaml",
+        "parent_validations": [
+          { "id": "format-check", "repo": "specdojo-lp" },
+          { "id": "lint-md", "repo": "specdojo-lp" },
+          { "id": "lint-ts", "repo": "specdojo-lp" },
+          { "id": "typecheck", "repo": "specdojo-lp" },
+          { "id": "build", "repo": "specdojo-lp" }
+        ]
       }
     }
   }
