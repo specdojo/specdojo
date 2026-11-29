@@ -106,3 +106,22 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_6f7e8d47d1284de39306d65f82a96dd6
+- v: 1
+  id: reg_68bb423ef2d64b418d60988d9b0bd4c9
+  ts: "2026-11-29T11:57:13Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-29）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。PJR-N8ZH で 3 章を 1 回で記帳できることも実際に確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: register update の --section と --section-file を繰り返し指定でき、複数の章を 1 回の記帳と commit で書けるようにした
+  previous_event_id: reg_bbd2f1963c134b79874eb14b6fa3d803
