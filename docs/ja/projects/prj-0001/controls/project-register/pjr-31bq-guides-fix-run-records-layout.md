@@ -12,6 +12,7 @@ specdojo:
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:11:51Z"
+  due_on: "2026-12-31"
   derived_from:
     - PJR-ECY2
 ---
