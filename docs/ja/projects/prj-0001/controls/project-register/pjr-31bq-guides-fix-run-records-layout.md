@@ -45,14 +45,38 @@ waza-guide・docs-structure-guide・ディレクトリレイアウトリファ�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                          | 担当 | 状態 | メモ                                                   |
+| --- | ------------------------------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------ |
+| 1   | 根拠の確認（`where --help`、設定リファレンス、`src/exec/validate-records.ts`、`plan-result-lifecycle-guide`） | BA   | done | 洗い出しと実装は一致                                   |
+| 2   | `waza-guide`・`docs-structure-guide`・`directory-layout-reference` の修正                                     | BA   | done | WG-1・WG-2・X-2・S1〜S5                                |
+| 3   | 検証                                                                                                          | BA   | done | `lint:md`・`validate:history-links` は親 runner が実行 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `waza-guide`: WG-1 `where` の種類を 7 つ（`playbook` を追加）にし、移行期間の文を削除。WG-2 標準ツリーの `execution/` を `runs/<出どころ>/<項目 ID>/<run ID>/` と `exec/{events,.locks}` に直した。リファレンスへのリンクは wikilink にした。
+- `directory-layout-reference`: X-2・S2 `execution/` のツリーを `runs/`（`plan.md`・`result.md`・`evidence.json`・`pipeline-state.json`・ログ）、`conventions/`、`exec/{events,.locks}` に直した。`exec/plans`・`exec/results` は削除した。
+- `docs-structure-guide`: S1 概観の木の注記を `runs / exec/events / grade / jobs / generated` に直した。S3 `integration_strategy` に `ff` を足した。S4 番号付きリストのコードブロックをリスト内に入れ、番号を 4 にした。S5 prj-0001 の個票への参照を外し、設計の説明に置き換えた。リファレンスへのリンクは wikilink にした。
+
+### 5.2. 判断の理由
+
+- ガイドとリファレンスのどちらが正しいか: 配置は `runs/` が正本。`plan-result-lifecycle-guide` が `exec/plans/`・`results/` を旧配置とし、`src/exec/validate-records.ts` も旧配置として扱うため、リファレンスを直した。
+- `where` の種類は `npx specdojo where --help` で 7 つ（`playbook` を含む）、`catalog where` は存在しないことを確かめた。`ff` は設定リファレンスの `integration_strategy` の行にある。
+- 洗い出しの判定と実装が食い違う点: なし。
+- 「実践の型」「遂行の技」「実践の進め方」の言い方は変えていない。英語版・`CHANGELOG.md` も変えていない。
+
+### 5.3. CHANGELOG に書く事項
+
+なし（文書の記述の修正だけで、挙動・CLI・設定は変わらない）。
+
+### 5.4. 残課題
+
+- なし。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:waza-guide]]
+- [[specdojo:docs-structure-guide]]
+- [[specdojo:directory-layout-reference]]
+- [[specdojo:plan-result-lifecycle-guide]]
