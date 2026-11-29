@@ -52,6 +52,11 @@ PJR-DM1N の決定に沿って cdfd-d2-rulebook に図の種類ごとの描き�
   - 見直しで囲みの分け方や配置の決まりを変える場合は、`cdfd-d2-rulebook` も合わせて直し、理由を対応結果に書く。
   - `cdfd-uc-sample` は変えない。業務の中身（プロセス・イベント・データストア・受け渡しの ID と表）は変えない。
   - `npm run lint:d2` と `npm run -s lint:md` を通し、親の検証を通す。CHANGELOG に書く事項の文案は、2 回目の変更を含めて書き直す。
+- 3 回目の実行（2026-11-29）: indie の確認で、`cdfd-overview-sample` はよい。`cdfd-sample` もおおむねよい。次の 2 点を直す。
+  - `cdfd-sample` の担当のレーンに薄い背景色を付け、レーンの範囲を読み取りやすくする。全体概要のまとまりの囲みと見分けがつく色にする。`cdfd-d2-rulebook` の `lane` class の例と、`cdfd-overview-sample` の凡例の表の文言（白地の枠）も合わせて直す。
+  - `cdfd-overview-sample` と `cdfd-sample` の図の中に、D2 の凡例（`vars` の `d2-legend`）を置き、少なくとも囲み（全体概要は業務のまとまり、プロセスグループ別は担当のレーン）を載せる。ほかのノードや線の種類も載せるかは executor が決め、理由を個票の対応結果に書く。凡例の置き方を `cdfd-d2-rulebook` に書く。
+  - `cdfd-uc-sample` の図、業務の中身（プロセス・イベント・データストア・受け渡しの ID と表）、囲みの分け方と位置（2 回目に決めたもの）は変えない。
+  - `npm run lint:d2` と `npm run -s lint:md` を通し、親の検証を通す。CHANGELOG に書く事項の文案は、3 回目の変更を含めて書き直す。
 
 ## 4. 作業内容
 
