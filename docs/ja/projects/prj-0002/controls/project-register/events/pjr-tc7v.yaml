@@ -196,3 +196,16 @@
       from: "-"
       to: 直す 2 つの plan は runner が守る履歴の記録で、executor の変更は統合で外される（9TSG の plan の直しは prj-0001 の PJR-0GPZ の不具合で黙って失われた）。exec では完了できないため、利用者の承認のもとで specdojo-orchestrator が直接直す
   previous_event_id: reg_78839696cb6049aa8a48c9ccde45e9bc
+- v: 1
+  id: reg_1891b0b3257c47a8b98c3367a9057489
+  ts: "2026-11-29T03:49:32Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_792c396da3214a93aa683f7725897cee

@@ -42,8 +42,11 @@ prj-0002 の PJR-9TSG の plan に外部 URL のラベル付きリンクが 1 �
 
 ## 5. 対応結果
 
-- 9TSG の plan の 38 行目を `本番の SpecDojo（<https://specdojo.org/>）は` に直した。
-- 1 回目の run の `plan.md` の 36 行目も同じ形に直した。
+- exec の 2 回の実行で executor が直した 2 行は、plan が runner の守る記録のため統合で外された（9TSG の plan の直しは prj-0001 の PJR-0GPZ の不具合で黙って失われた）。
+- indie の承認（2026-11-29）のもと、specdojo-orchestrator が develop で直接直した（`fd5a11ee31`）。
+  - 9TSG の plan の 38 行目を `本番の SpecDojo（<https://specdojo.org/>）は` にした。
+  - 1 回目の run の `plan.md` の 36 行目は、リンクを説明する文のため「表示名 SpecDojo と URL `<https://specdojo.org/>` のラベル付きリンク」と書き直した。
+- 検証: `npm run validate:history-links` が exit 0 で通り、2 つのファイルは Prettier の検査に通った。
 - 残課題なし。
 
 ## 6. 関連ドキュメント
