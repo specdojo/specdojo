@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-29T21:02:50.138Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- npm run build と npm start の確かめは、オーケストレーターがこの worktree で行って通った（2026-11-30）。src/specdojo.ts の説明に目印を一時的に入れて build すると、npm start -- --help には目印が出て、PATH の specdojo --help には出なかった。目印は戻して build し直した。この結果を個票の対応結果に書き、npm run build は executor の検証に挙げない（sandbox で流せないため、オーケストレーターの確かめで代える）。ほかの作業は前回で済んでいるので、文書を見直して完了する。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`
