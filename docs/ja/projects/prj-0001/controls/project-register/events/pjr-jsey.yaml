@@ -5938,3 +5938,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_908a297f3037472f86249d19a83e858a
+- v: 1
+  id: reg_a85b1bb09b624548840b60e34e7c5da6
+  ts: "2026-11-29T01:07:33Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: specdojo-orchestrator が差分・対応結果・JSEY で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: PJR-3R7V の統合後に exec smoke で start → review と実体 actor（sonnet-executor）を確かめた（2026-11-29）
+      to: PJR-FB3D・PJR-8TPF の統合後に exec smoke で start → review と実体 actor（sonnet-executor）を確かめた（2026-11-29）。8TPF の取り込みの段で、1 回で通った
+  previous_event_id: reg_277ad37147d64720b5a0d2a24b6a84b3
