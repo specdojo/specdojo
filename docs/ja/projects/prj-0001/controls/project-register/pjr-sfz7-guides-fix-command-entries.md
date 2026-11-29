@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sfz7-guides-fix-command-entries
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:18:42Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:14:24Z"
+  conclusion: docs-editing-guide・register-operation-guide・project-move-guide のコマンドの書き方を今の入口にそろえた
   derived_from:
     - PJR-X250
 ---
