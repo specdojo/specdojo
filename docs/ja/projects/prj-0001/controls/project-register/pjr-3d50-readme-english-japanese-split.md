@@ -31,7 +31,16 @@ GitHub と npmjs.com は README を言語で切り替えられないため、REA
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `README.md` を英語だけの README にする。内容は今の日本語の本文と同じ範囲とし、今の英語の概要の節を取り込む。用語は英語版の文書サイト（Quick Start guide・Civic Tech Starter Guide など）の訳語に合わせる。
+- 今の日本語の本文を `README.ja.md` へ移す。日本語の内容は変えない。
+- `README.md` と `README.ja.md` の頭に、言語を切り替えるリンクの行（「English \| 日本語」の形）を置く。リンクは npmjs.com の頁でも動くよう、`https://github.com/specdojo/specdojo/blob/main/` から始まる絶対 URL にする。
+- `README.ja.md` が npm のパッケージに含まれるかを `npm pack --dry-run` で確かめ、結果を個票の対応結果に書く。
+- `README.md` の節や文言を参照している文書・テスト・スクリプトがあれば洗い出し、直したものと直さなかったものを個票の対応結果に書く。
+- `package.json` の `description` の英語の案を、PJR-3FPD の案と照らして個票の対応結果と報告の `handoff` に書く。`package.json` は保護された設定のため executor は変えない。反映は indie の承認のもとオーケストレーターが行う。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
