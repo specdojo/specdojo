@@ -1,0 +1,16 @@
+`branch-workflow-guide`（日本語版）の B1・B2・B3・B5 を直しました。ほかの文書と英語版は変えていません。`npm run -s lint:md` は実行していません（親 runner が流します）。`npm run validate:history-links` は出力の末尾 5 行だけ確認しており、すべて `valid` でした。
+
+直す前に、`package.json`、`register-operation-guide`、`git-branching-standard`、`orchestrator-operation-guide`、`.github/CODEOWNERS` と照らしました。洗い出しの判定と食い違う点はありませんでした。`specdojo --help` は実行を拒否されたため、`guarded-push` と `register branch-*` のオプションは、これらの文書の記述との照合に留まります。
+
+- **B1:**
+  - 「SpecDojo execを実行する」に、`sync.enabled` の project の経路を追記しました。個票とイベントは `sync/register`・`sync/exec-events` に載り、`register branch-merge` の merge commit で develop へ入ります。
+  - 「project developをmainへ統合する」の手順 1 に、昇格前の `register branch-merge` と未統合ブランチの確認を足しました。
+- **B2:** `worktree:sync` の手順を `git fetch` と `git merge origin/project/<id>/develop` に置き換えました。`worktree:sync` は本体の開発者向けで配布物に含まれない旨を注記しました。
+- **B3:** 前提と全体像に、人が手で行う `git push` と、オーケストレーターの `guarded-push`（先に `--dry-run`、送るたびに承認）を分けて書きました。
+- **B5:** `@naoji3x` を `<code-owner>` に置き換えました。
+
+追加した参照はすべて wikilink で書いています。個票には、作業内容の表と対応結果を記入しました。「CHANGELOG に書く事項」の小節も作りました。`CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"branch-workflow-guide（日本語版）の B1・B2・B3・B5 を反映し、個票の作業内容・対応結果・CHANGELOG 小節を記入した。","handoff":["判断: `worktree:sync` は削除せず、`git merge` の手順を主にして「SpecDojo 本体の開発者向けで配布物に含まれない」と注記した。","CHANGELOG に書く事項: 区分は Changed（ドキュメント）。`branch-workflow-guide` に専用ブランチへの同期と guarded-push の運用を反映し、配布物に含まれない `worktree:sync` と固有の Code Owner 名の記述を `git` の手順と `<code-owner>` に置き換えた。","`specdojo guarded-push --help` と `register --help` はサンドボックスで実行を拒否されたため、オプションの確認は register-operation-guide・orchestrator-operation-guide・git-branching-standard の記述との照合に留まる。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"出力の末尾を確認し、すべて valid"},{"command":"npx prettier --write docs/ja/specdojo/guides/branch-workflow-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-r85p-guides-fix-branch-workflow.md","status":"passed","summary":"2 ファイルを整形"}]}
+</specdojo_executor_evidence>
