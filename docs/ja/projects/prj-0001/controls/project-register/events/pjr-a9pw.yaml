@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-ECY2"]'
+- v: 1
+  id: reg_0352ba8a50bd4a679cad6b2d603c95b7
+  ts: "2026-11-29T05:13:56Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_fb32bce607224419bfb5d1ea2df7c75f
