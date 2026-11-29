@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5t8b-guides-fix-project-move
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:20:07Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:12:35Z"
+  conclusion: project-move-guide を project move --check と登録簿の同期の運用に合わせた
   derived_from:
     - PJR-X250
 ---
