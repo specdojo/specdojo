@@ -61,3 +61,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_59e78cc1a0b140e5a1db04d27f133845
+- v: 1
+  id: reg_aa8b165b38c8412083bd2be190882fad
+  ts: "2026-11-29T03:17:29Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: difficulty
+      from: "-"
+      to: hard
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-07"
+  previous_event_id: reg_c5c1cc7d2cfa47108cb729c4e1bb4b76
