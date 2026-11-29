@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-8TPF",
+  "run_id": "pjr-8tpf-20261129T004951Z-2f1e68af",
+  "updated_at": "2026-11-29T00:50:51.141Z",
+  "stages": {
+    "executor": {
+      "status": "pending",
+      "actor": "opus-executor",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "running",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T00:50:51.141Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-8TPF/pjr-8tpf-20261129T004951Z-2f1e68af/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-8TPF/pjr-8tpf-20261129T004951Z-2f1e68af/result.md"
+  }
+}
