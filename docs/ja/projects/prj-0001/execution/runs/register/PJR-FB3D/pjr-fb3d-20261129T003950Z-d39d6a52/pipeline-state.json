@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-FB3D",
   "run_id": "pjr-fb3d-20261129T003950Z-d39d6a52",
-  "updated_at": "2026-11-29T00:47:21.936Z",
+  "updated_at": "2026-11-29T00:48:49.267Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-29T00:47:21.936Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T00:48:49.267Z",
       "artifact_ref": null
     }
   },
