@@ -29,7 +29,18 @@ register_sync が有効な project で、exec smoke が reopen の記帳を統�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `exec smoke` は、`register_sync` が有効な project では、確認用の個票への対象の記帳と reopen の後、`exec run` を始める前に、登録簿の専用ブランチを統合先へ取り込む（`register branch-merge` と同じ処理）。`register_sync` が無効な project では、今までどおりの手順で動く。
+- `--dry-run` の出力に、取り込みの段（`[smoke:...]` の形）を表示する。
+- 取り込みに失敗したら `exec run` を始めず、段の名前と原因を示して終了コード 1 で止まる。
+- 単体テストまたは統合テストで、次を確かめている。
+  - `register_sync` が有効な project で、done の確認用の個票を reopen した後の `exec run` が、open の個票を読んで始まる。
+  - `register_sync` が無効な project では取り込みの段が動かない。
+  - 取り込みに失敗したときは `exec run` を始めない。
+- [[specdojo:command-reference|コマンドリファレンス]] の「統合後の runner 動作確認」に、取り込みの段を書く。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 

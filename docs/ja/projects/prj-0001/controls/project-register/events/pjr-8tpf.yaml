@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-0FBB"]'
+- v: 1
+  id: reg_c6d8ed87e99f48a8ad309375f79282dc
+  ts: "2026-11-29T00:36:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_1afacdb856764076888d933dc6adb7f2
