@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-29T03:00:30Z"
-  block_reason: "executor reported incomplete: README と個票は更新したが、specdojo-lp の package.json への編集が権限設定で拒否され、dev:host スクリプトを足せなかった。"
+  completed_at: "2026-11-29T03:23:50Z"
+  conclusion: specdojo-lp に npm run dev:host（astro dev --host）を足し、README に使い方を書いた
 ---
 
 # PJR-AEDP specdojo-lp に、devcontainer の外から開ける開発サーバーの起動コマンドを足す
