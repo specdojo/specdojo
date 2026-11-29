@@ -61,7 +61,7 @@ SpecDojo を追加します。
 ### 1.2. SpecDojo 拡張でできること
 
 SpecDojo 拡張は、ワークスペースの `.specdojo/doc-index.json` を使って文書 ID を解決します。
-リンクが解決されない場合は、リポジトリのルートで `npx tsx src/specdojo.ts index build` を実行して
+リンクが解決されない場合は、リポジトリのルートで `npx specdojo build --only index` を実行して
 インデックスを更新してください。
 
 | 機能                   | 操作                                                                                                |
