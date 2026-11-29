@@ -720,7 +720,7 @@ agent が exec 実行時に読み込む provider 固有の設定（agent 定義�
 | opencode | `agents/*.md`（permission frontmatter 込みの agent 定義）、`opencode.json`（Ollama 接続・モデル設定）                                                 | `.opencode/agents/`、`opencode.json`   |
 | copilot  | `agent-members-snippet.yaml`（agent 定義）と `exec-defaults-snippet.yaml`（`providers.copilot` の command template・rate limit 検出）の参照スニペット | `.specdojo/copilot/`                   |
 
-4 つの provider には、skill `specdojo-exec-in-session`（オーケストレーターが会話の中で登録簿の項目を実装する手順）も配ります。正本 `templates/agent-skills/specdojo-exec-in-session/SKILL.md` を `.agents/skills/specdojo-exec-in-session/SKILL.md` へ置きます。Codex・OpenCode・Copilot は `.agents/skills` を読むため、正本だけを置きます。Claude Code は `.claude/skills` だけを読むため、正本を読ませるラッパー `templates/claude/skills/specdojo-exec-in-session/SKILL.md` を `.claude/skills/specdojo-exec-in-session/SKILL.md` へ併せて置きます。どちらも、既にあるファイルは `--force` なしでは上書きしません。
+4 つの provider には、オーケストレーターが場面ごとに読む skill も配ります。`specdojo-exec-in-session`（会話の中で登録簿の項目を実装する）、`specdojo-exec-recover`（止まった run を再開する）、`specdojo-close-check`（close の前に確かめる）、`specdojo-onboarding`（導入直後に設定を整える）、`specdojo-criteria-writing`（完了条件を書く）の 5 つです。正本 `templates/agent-skills/<name>/SKILL.md` を `.agents/skills/<name>/SKILL.md` へ置きます。Codex・OpenCode・Copilot は `.agents/skills` を読むため、正本だけを置きます。Claude Code は `.claude/skills` だけを読むため、正本を読ませるラッパー `templates/claude/skills/<name>/SKILL.md` を `.claude/skills/<name>/SKILL.md` へ併せて置きます。どちらも、既にあるファイルは `--force` なしでは上書きしません。
 
 導入手順と手動設定（`.codex/config.toml` や接続先 URL の調整、Modelfile によるローカル派生タグの作成など）は各 `templates/<provider>/README.md` を参照します。
 

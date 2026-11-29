@@ -24,7 +24,7 @@ specdojo:
 
 ## 2. 登録簿項目の完了条件の書き方（CHANGELOG を個票の申し送りでまとめる）
 
-prj-0001 の CHANGELOG の決まりは、PJR-EPQ3 の決定どおり、配布する本文の「完了条件の書き方」にある推奨の方式（項目では `CHANGELOG.md` を変えず、個票の対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書き、リリースで集める）とする。見出しの形の文字列を完了条件に書かないことも本文に従う。prj-0001 では次を加える。
+prj-0001 の CHANGELOG の決まりは、PJR-EPQ3 の決定どおり、skill `specdojo-criteria-writing` にある推奨の方式（項目では `CHANGELOG.md` を変えず、個票の対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書き、リリースで集める）とする。見出しの形の文字列を完了条件に書かないことも同じ skill に従う。prj-0001 では次を加える。
 
 - 影響がなければ小節に『なし』と書かせる。利用者に影響する変更がある項目は必ずこの節に書いておく。空欄や「_TODO_」のまま `close` しない。
 - 個票を道具で直すときは、行頭の見出し（行頭が `###` で始まる行）に合わせる。2026-11-22 の PJR-86BN・PJR-MS7X では、完了条件の中の文字列を見出しと取り違えて記録を差し込んだ。
@@ -59,7 +59,7 @@ npm start -- exec run --project prj-0001 --register <PJR-ID> --worktree \
 - grade は一度に 1 本しか流せない。別の grade が流れていると busy で即座に断られるため、終了を待ってから流す（回避策: [[prj-0001:pjr-36pw-grade-run-if-busy-wait|PJR-36PW]]）。型の一覧をまとめて grade したい場合は、`grade run --target kata --kata <name>` を繰り返して 1 回で流せる（[[prj-0001:pjr-sw7t-grade-kata-batch|PJR-SW7T]]）。rate limit の後も続けるのは `--kata` のときだけで、代わりの agent への切り替えはない（PJR-XA6Y）。
 - 0:00 の夜間の routine は、別の run が lock を持っていると skip され、流し直されない。夜に手で長い run を流すときは、routine とぶつからないかを先に確かめる（回避策: [[prj-0001:pjr-kvwh-routine-busy-skip-not-retried|PJR-KVWH]]）。
 - 新方（PJR-EPQ3）では項目ごとに `CHANGELOG.md` を変えない。実装の範囲が重なる項目は runner が先行項目の統合まで待たせる。個票の入力・完了条件に対象の相対パスを書き、推定できない項目も直列化したい列には `--unknown-scope serialize` を付ける。推定と再開の規則は [[specdojo:exec-operation-guide|exec運用ガイド]] の「変更範囲が重なる項目の順番待ち」に従う。
-- 旧方の行（未公開の版の節へ直接書いた `CHANGELOG.md`）が残っている間は、その項目は新方と混ぜて並べる場合、まだ `CHANGELOG.md` を書くため衝突の可能性が残る。リリースまでに旧方の行を集めて `## [Unreleased]` へまとめた後（第 9 節）に列を組むのが安全である。
+- 旧方の行（未公開の版の節へ直接書いた `CHANGELOG.md`）が残っている間は、その項目は新方と混ぜて並べる場合、まだ `CHANGELOG.md` を書くため衝突の可能性が残る。リリースまでに旧方の行を集めて `## [Unreleased]` へまとめた後（skill `prj-0001-release`）に列を組むのが安全である。
 - 統合の commit のときにも検査が走る。並行の検証と重なると、`tests/src/exec/pipeline-e2e.integration.test.ts` などの E2E が時間切れで落ちることがある。落ちた場合は、負荷が下がってから `--resume` で統合からやり直す。
 - 列は本体の checkout のルートから `nohup setsid node dist/specdojo.js exec queue run <queue-id> --project prj-0001` で流す。`npx` で流すと、統合の後の dist の作り直しの間に npx の置き場が作り直され、次の段が `MODULE_NOT_FOUND` で始まらないことがある。
 - `exec resume --task`（schedule のタスクの再開）は列の段にできない。列には `exec run` だけを並べ、再開は単独で流す。
@@ -135,6 +135,14 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 - 手直しで合格した型の 090 は `exec reopen` してから流し直す。`exec reopen` は人の actor だけが使えるため、オーケストレーターはスクリプト（`tmp/orchestrator/` に置く）を用意して利用者に流してもらう。持ち主以外の claim の release（`--force`）も同じ（扱いは PJR-E189）。
 - 個票の完了条件や作業内容などの章の本文を差し替えるときは、`register update --section <章の名前> --section-file <path>` を使う（[[prj-0001:pjr-7kxw-register-update-section-body|PJR-7KXW]]）。`--section-file` は見出しを含むファイルを受け付けないため、対応結果に小節（「CHANGELOG に書く事項」など）を書くときは個票を直接直して commit する。統合中の run がないこと（`.git/index.lock` がないこと）を確かめ、commit は対象のファイルだけに限る（`commit -- <path>`）。
 
+### 6.4. guide・philosophy・standard・reference の評価
+
+- guide・philosophy・standard・reference は、kata と同じく評価 → 改善の todo → 手直しの周期で回す。評価は `grade run --target deliverable --path <document.md>` で流す。自動探索では選ばれないため、`--path` を繰り返して対象を明示する。plan は文書の `type` に対応する `<type>-authoring-standard` を物差しとして参考資料に載せる（PJR-100S）。
+- 評価者は `--by` と `--fallback-by` で明示する。省くと名簿の既定の評価者になり、使わないと決めた agent が選ばれることがある。
+- 定期の見直しでは、`grade list --target deliverable --path ... --changed-only` と `--ungraded` で、本文が変わった文書と未評価の文書を選ぶ。書き方の標準を直したときは `--changed-only` で拾えないため、その種類の文書を `--path` で明示して流し直す。
+- 指摘は文書ごとに改善の todo を起票し、完了条件に「`grade` の verdict が `pass`」と手直しの範囲（「grade の指摘への手直しの範囲と止め方」）を書く。標準そのものの問題が原因の指摘は、標準の手直しの todo に分ける。
+- 手直しの合否は、手直し後の `grade run --target deliverable --path <document.md>` の verdict が `pass` であることで判定する。
+
 ## 7. 落とし穴
 
 - 待機が自分自身を数える: `while pgrep -f "register PJR-XXXX"` のような待機は、待機のコマンドの文字列にも同じ語が含まれるため、自分自身に一致して終わらない。結果の行の有無か、プロセスの番号（`kill -0 <pid>`）で待つ。
@@ -159,28 +167,9 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 
 ## 9. リリースの手順
 
-0.4.1 と 0.4.2 で行った手順である。PJR-EPQ3 以降は、各項目が `CHANGELOG.md` を書かず個票の申し送りから集めるため、下記の手順で集めて書く。旧来の行は `## [Unreleased]` に書かれたまま残り、リリースでそのまま版の節へ移す。
+リリースの todo を起票・実行するときは、skill `prj-0001-release`（`.agents/skills/prj-0001-release/SKILL.md`）に従う。
 
-1. 範囲の項目がすべて close されていることを確かめ、リリースの todo を起票する。
-2. 集める範囲をきめる。前のリリースの `## [<直近の版>] - <日付>` の日時から、このリリースの todo が `close` される直前までに `close`（register event で `close` / `complete` が記録）された項目をすべて対象とする。登録簿の一覧または register event を日時の順で読み、close の記録から項目を引く。
-3. 各対象の個票の対応結果から、見出しの文言「CHANGELOG に書く事項」（Markdown の連番ルールにより `### <n>.<m>. CHANGELOG に書く事項` のように書かれている）を探して集め、区分（追加・変更・不具合修正など）と行の文案を、CHANGELOG の `## [<版>] - <日付>` の節へまとめる。影響が『なし』と残った項目は対象から外す。個別に `## [Unreleased]` へ書かれていた行（旧方）もここへ取り込み、取り込んだ分は `## [Unreleased]` から消す。
-4. 漏れを確かめる。手順 2 で決めた範囲の close 済み項目の個票について、register event の `close` 件数と集めた個票の件数を照合し、未確認の項目が残っていないかを確かめる。また、「なし」以外の文案が書かれた項目がすべて手順 3 の節に漏れなく取り込まれていることを確かめてから、手順 5 の feature ブランチへの commit に進む。
-5. feature ブランチ（`feature/prj-0001/release-v<版>`）で `npm version <版> --no-git-tag-version --ignore-scripts` と、手順 3 でまとめた `## [<版>] - <日付>` の節を commit する。docs-lint に変更があれば、その版も上げる。
-6. そのブランチで `npm ci`（`packages/*` も）をしてから `npm run check:release` を流す。`npm run check` と同じ検査を、静的な検査 10 段は並べて、`npm test` は並列 4（`VITEST_MAX_WORKERS=4`）で流す（PJR-5RAY。2026-11-21 の named volume の上で `npm run check` 281 秒に対し 141 秒）。`npm run test:integration` は `npm test` が unit と integration の両方を流すため重ねて流さない。`npm audit --omit=dev --audit-level=high` も流し、公開の workflow の関門で止まらないことを先に確かめる（「依存とコードのセキュリティ検査」）。ドキュメントの公開前確認が必要な場合は `npm run docs:build` を流す。
-7. `npm pack` した tarball を空のリポジトリに入れ、`init` と、その版で変えた機能（lefthook、名簿の雛形など）、`register add` と `exec run --register` を確かめる。
-8. feature ブランチを develop へ `--no-ff` で取り込み、PR の本文を作って、push と PR 作成のコマンドを利用者に渡す。
-9. 利用者が PR を merge commit でマージし、タグを付けて push し、`npm stage` で公開を承認する。stage の ID は公開の workflow のログ（`staged with id`）にある。承認は 2FA を通した経路で行う（npmjs.com、または手元の端末で `npx -y npm@^11.15.0 login` の後に `npx -y npm@^11.15.0 stage approve <stage-id>`）。npm 11.15 より前には `npm stage` が無く、2FA を迂回する token では 401 になる。
-10. npm の `latest`、タグで起動した workflow の結果、npm から入れた版での導入を確かめ、リリースの todo を close する。
-
-### 9.1. WSL の導入確認
-
-リリース手順 7 で、WSL2 の Linux 側のホーム配下に空の Git リポジトリを 2 つ作り、その版の `npm pack` の tarball をそれぞれ `npm install --save-dev` で導入する。Node.js 22.17 以上、Git の名前・メールと agent CLI を用意する。Dev Container も試す場合は Docker Desktop の WSL 連携を有効にする。実際の agent の認証情報は記録に残さない。
-
-- [ ] 手元: `npx specdojo doctor`、`npx specdojo init --yes --provider claude --no-tmux`、`npx specdojo register add --project prj-0001 --type todo --title "WSL check"` を実行する。
-- [ ] tmux: 別の空リポジトリで `npx specdojo doctor --tmux`、`npx specdojo init --yes --provider claude --tmux`、同じ `register add` を実行する。`tmux new -s specdojo-check` で入り、`Ctrl-b`、`d` で離脱し、`tmux attach -t specdojo-check` で再接続できることを確認する。
-- [ ] 両方で各コマンドが成功し、生成された個票に指定したタイトルがあることを確認する。WSL の版、package の版、実施日と結果をリリースの個票に記録し、失敗時は修正して再実行する。
-
-### 9.2. 文書サイトの 2 つの版
+### 9.1. 文書サイトの 2 つの版
 
 文書サイトは、本番（`/specdojo/`）と開発中の版（`/specdojo/next/`）を並べて公開する（PJR-98HS）。
 
