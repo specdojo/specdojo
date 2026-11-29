@@ -207,7 +207,7 @@ overrides:
 Prettier で整形し、staged の Markdown だけを markdownlint で検査します。
 また、`.specdojo/specdojo.config.json` の `project_register_path` 配下に staged の変更がある project では
 `specdojo register build`、`catalog_path` 配下に変更がある project では `specdojo catalog validate` を
-実行します。`catalog_path` がない構成には catalog の command を生成せず、テストは hook に含めません。
+実行します。ただし登録簿の専用ブランチ（`sync` の `branches`、互換の `register_sync` のブランチ。どちらも既定名を含む）への commit では、CLI が commit の前に検査を済ませているため、この 2 つを飛ばして 1 行の案内を出します。設定を読めない場合や detached HEAD では飛ばしません。`catalog_path` がない構成には catalog の command を生成せず、テストは hook に含めません。
 
 ```bash
 specdojo config scaffold --lefthook --dry-run

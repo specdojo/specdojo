@@ -101,6 +101,59 @@ function runSpecDojoForChangedProjects(key, args) {
   return 0;
 }
 
+function currentBranch() {
+  const result = spawnSync("git", ["symbolic-ref", "--short", "-q", "HEAD"], {
+    cwd: repoRoot,
+    env: cleanGitEnvironment(),
+    encoding: "utf8",
+  });
+  if (result.error || result.status !== 0) return undefined;
+  return result.stdout.trim() || undefined;
+}
+
+// 登録簿の専用ブランチ（sync の branches、互換の register_sync、どちらも既定名を含む）の名前を集める。
+function syncBranchNames() {
+  const names = new Set();
+  for (const { id, project } of configuredProjects()) {
+    if (project.sync?.enabled === true) {
+      for (const kind of ["register", "exec-events"]) {
+        const configured = project.sync.branches?.[kind]?.branch;
+        names.add(
+          typeof configured === "string" && configured.trim()
+            ? configured.trim()
+            : `project/${id}/sync/${kind}`,
+        );
+      }
+    } else if (project.register_sync?.enabled === true) {
+      const configured = project.register_sync.branch;
+      names.add(
+        typeof configured === "string" && configured.trim()
+          ? configured.trim()
+          : `project/${id}/register`,
+      );
+    }
+  }
+  return names;
+}
+
+// 設定を読めない場合や detached HEAD では false を返し、検査を今までどおり流す。
+function isSyncBranchCommit() {
+  try {
+    const branch = currentBranch();
+    return branch !== undefined && syncBranchNames().has(branch);
+  } catch {
+    return false;
+  }
+}
+
+function skipOnSyncBranch(command) {
+  if (!isSyncBranchCommit()) return false;
+  process.stdout.write(
+    `[specdojo-hook] skipped ${command}: the register sync branch is checked by the CLI before commit.\n`,
+  );
+  return true;
+}
+
 function getIgnoreModule() {
   const tryPaths = [
     join(repoRoot, "node_modules", "markdownlint-cli", "markdownlint.js"),
@@ -203,10 +256,14 @@ switch (command) {
     break;
   }
   case "register-build":
-    status = runSpecDojoForChangedProjects("project_register_path", ["register", "build"]);
+    status = skipOnSyncBranch(command)
+      ? 0
+      : runSpecDojoForChangedProjects("project_register_path", ["register", "build"]);
     break;
   case "catalog-validate":
-    status = runSpecDojoForChangedProjects("catalog_path", ["catalog", "validate"]);
+    status = skipOnSyncBranch(command)
+      ? 0
+      : runSpecDojoForChangedProjects("catalog_path", ["catalog", "validate"]);
     break;
   default:
     process.stderr.write(`Unknown SpecDojo hook command: ${command ?? "(missing)"}\n`);
