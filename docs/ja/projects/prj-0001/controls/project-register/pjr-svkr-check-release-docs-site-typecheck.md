@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-28T12:46:43Z"
   due_on: "2026-12-31"
+  block_reason: "executor validation failed or not run: npm run docs:build"
   derived_from:
     - PJR-VDHC
 ---
