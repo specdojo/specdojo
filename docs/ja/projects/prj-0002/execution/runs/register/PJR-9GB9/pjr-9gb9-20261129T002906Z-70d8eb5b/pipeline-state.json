@@ -2,29 +2,37 @@
   "schema_version": 1,
   "task_id": "PJR-9GB9",
   "run_id": "pjr-9gb9-20261129T002906Z-70d8eb5b",
-  "updated_at": "2026-11-29T00:29:15.991Z",
+  "updated_at": "2026-11-29T00:34:26.680Z",
   "stages": {
     "executor": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "opus-executor",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "attempts": 1,
+      "started_at": "2026-11-29T00:30:12.713Z",
+      "completed_at": "2026-11-29T00:34:10.365Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261129T002906Z-70d8eb5b/evidence.json"
     },
     "reporter": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
       "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "started_at": "2026-11-29T00:34:26.651Z",
+      "completed_at": "2026-11-29T00:34:26.651Z",
+      "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-9GB9/pjr-9gb9-20261129T002906Z-70d8eb5b/result.md"
     },
     "prepare": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-29T00:29:15.991Z",
+      "completed_at": "2026-11-29T00:30:12.707Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "running",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T00:34:26.680Z",
       "completed_at": null,
       "artifact_ref": null
     }

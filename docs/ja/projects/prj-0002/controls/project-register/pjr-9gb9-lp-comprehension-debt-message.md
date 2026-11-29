@@ -247,17 +247,22 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
 
 ## 4. 作業内容
 
-| No  | 作業                                                              | 担当 | 状態 | メモ                                                                                                                                                                                                                                                              |
-| --- | ----------------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 文案に沿って各節の本文を書き直す                                  | BA   | done | Hero・Problems・RegisterTypes・ToolFit・GetStarted・Roadmap を直し、Collaboration・Closing の節を足した                                                                                                                                                           |
-| 2   | Hero と Roadmap に CSpE の名称と位置づけを載せる                  | BA   | done | Hero に「Continuous Specification Engineering（CSpE）の道場」、Roadmap に定義の節を置いた                                                                                                                                                                         |
-| 3   | title・description と比喩の注記を決める                           | BA   | done | 判断と理由は対応結果に書いた。注記はヒーローの下に置いた                                                                                                                                                                                                          |
-| 4   | ビルドと検査を通し、6V26 の正本の定義との食い違いを見る           | BA   | done | Prettier・ESLint・markdownlint は通った。`npm run typecheck`（0 errors）と `npm run build`（成功）は specdojo-orchestrator が 2026-11-28 に sandbox の外で確かめた。履歴のリンクの検査は個票に絞って流し valid。6V26 は open のため、食い違いの確認は残課題にした |
-| 5   | 2 回目: Hero の配置を組み替える                                   | BA   | done | 見出しと問いかけを横幅いっぱいに置き、下を本文（左）とマスコット（右）の 2 列にした。文言は変えていない                                                                                                                                                           |
-| 6   | 2 回目: register の種類に `handoff` を足して 9 種類にする         | BA   | done | RegisterTypes・NextSteps・README の 8 を 9 に直した                                                                                                                                                                                                               |
-| 7   | 2 回目: GetStarted の導入のコマンドを 5 行にする                  | BA   | done | 個票の 5 行のとおり                                                                                                                                                                                                                                               |
-| 8   | 2 回目: Roadmap の schedule・routine + job を「いま使える」にする | BA   | done | 表の状態と、導入文・Kata・Waza・Ryu・CSpE の節の提供状況の文を合わせた                                                                                                                                                                                            |
-| 9   | 2 回目: CHANGELOG の `Unreleased` に追記し、検査を通す            | BA   | done | Prettier・ESLint・markdownlint・`astro check`（0 errors）・`astro build`（成功）は通った                                                                                                                                                                          |
+| No  | 作業                                                                         | 担当 | 状態 | メモ                                                                                                                                                                                                                                                              |
+| --- | ---------------------------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 文案に沿って各節の本文を書き直す                                             | BA   | done | Hero・Problems・RegisterTypes・ToolFit・GetStarted・Roadmap を直し、Collaboration・Closing の節を足した                                                                                                                                                           |
+| 2   | Hero と Roadmap に CSpE の名称と位置づけを載せる                             | BA   | done | Hero に「Continuous Specification Engineering（CSpE）の道場」、Roadmap に定義の節を置いた                                                                                                                                                                         |
+| 3   | title・description と比喩の注記を決める                                      | BA   | done | 判断と理由は対応結果に書いた。注記はヒーローの下に置いた                                                                                                                                                                                                          |
+| 4   | ビルドと検査を通し、6V26 の正本の定義との食い違いを見る                      | BA   | done | Prettier・ESLint・markdownlint は通った。`npm run typecheck`（0 errors）と `npm run build`（成功）は specdojo-orchestrator が 2026-11-28 に sandbox の外で確かめた。履歴のリンクの検査は個票に絞って流し valid。6V26 は open のため、食い違いの確認は残課題にした |
+| 5   | 2 回目: Hero の配置を組み替える                                              | BA   | done | 見出しと問いかけを横幅いっぱいに置き、下を本文（左）とマスコット（右）の 2 列にした。文言は変えていない                                                                                                                                                           |
+| 6   | 2 回目: register の種類に `handoff` を足して 9 種類にする                    | BA   | done | RegisterTypes・NextSteps・README の 8 を 9 に直した                                                                                                                                                                                                               |
+| 7   | 2 回目: GetStarted の導入のコマンドを 5 行にする                             | BA   | done | 個票の 5 行のとおり                                                                                                                                                                                                                                               |
+| 8   | 2 回目: Roadmap の schedule・routine + job を「いま使える」にする            | BA   | done | 表の状態と、導入文・Kata・Waza・Ryu・CSpE の節の提供状況の文を合わせた                                                                                                                                                                                            |
+| 9   | 2 回目: CHANGELOG の `Unreleased` に追記し、検査を通す                       | BA   | done | Prettier・ESLint・markdownlint・`astro check`（0 errors）・`astro build`（成功）は通った                                                                                                                                                                          |
+| 10  | 3 回目: 節の並びを変え、補足の節に比較の表と ToolFit をまとめる              | BA   | done | `Supplement.astro` を足し、plan モードとの比較の表を RegisterTypes から移し、ToolFit をその中に置いた。表と文言は変えていない                                                                                                                                     |
+| 11  | 3 回目: よくある質問の節に 5 問と「詳しく」のリンクを置く                    | BA   | done | `Faq.astro` を足した。1〜3 は補足の各箇所、4・5 は GetStarted へリンクした                                                                                                                                                                                        |
+| 12  | 3 回目: Hero の見出しを句点・改行なしにする                                  | BA   | done | 2 つの句を `inline-block` にし、「、」の後だけで折り返すようにした                                                                                                                                                                                                |
+| 13  | 3 回目: CHANGELOG と README を直す                                           | BA   | done | `Unreleased` に 3 項目を足し、README の構成の表に新しい節を載せた                                                                                                                                                                                                 |
+| 14  | 3 回目: specdojo-lp の Prettier・ESLint・`astro check`・`astro build` を通す | BA   | open | executor の sandbox では specdojo-lp でのコマンドの実行が承認待ちで止まり、流せなかった。README の表の整形だけは手で揃えた。orchestrator が sandbox の外で流して確かめる                                                                                          |
 
 ## 5. 対応結果
 
@@ -299,10 +304,30 @@ specdojo-lp の日本語のページ（英語版はない）を、indie の文�
 
 2 回目の検査: Prettier（`src`・`CHANGELOG.md`・`README.md`）・ESLint（`eslint .`）・markdownlint（`CHANGELOG.md`・`README.md`）は通った。`astro check` は 0 errors、`astro build` は成功した（今回は executor の中で流せた）。
 
+3 回目の実行（2026-11-29）で変更したファイル（specdojo-lp）:
+
+- `src/pages/index.astro`: 節の並びを Hero・Problems・RegisterTypes・Faq・Collaboration・GetStarted・NextSteps・Roadmap・Closing・Supplement にした。
+- `src/components/sections/Supplement.astro`（新規）: ページの最後の「補足: ほかの道具との違い」（`#supplement`）。RegisterTypes から移した plan モードとの比較（`#plan-mode`、見出し・本文・表は元のまま）と、ToolFit を置いた。
+- `src/components/sections/ToolFit.astro`: 補足の中に置くため、`section` を `div`（`#tool-fit` のまま）にし、見出しを h2 から h3、GitHub Issues の囲みの見出しを h3 から h4 に下げた。囲みに `#github-issues` を付けた。文言・表・出典は変えていない。
+- `src/components/sections/RegisterTypes.astro`: 比較の表とそのデータ・型を外した。種類の説明は変えていない。
+- `src/components/sections/Faq.astro`（新規）: 「よくある質問」（`#faq`）の 5 問。答えは補足の 2 つの表とその本文、GetStarted の手順・用意するもの・コマンドの案内だけから作った。「詳しく」の飛び先は、1 が `#plan-mode`、2 が `#github-issues`、3 が `#tool-fit`、4 が `#start`、5 が `#prerequisites`。
+- `src/components/sections/GetStarted.astro`: 「始める前に用意するもの」の囲みに `#prerequisites` を付けた。手順・コード例・文言は変えていない。
+- `src/components/sections/Hero.astro`: 見出しを「人類最大の借金、理解の負債」にし、句点と `<br />` を外した。「人類最大の借金、」と「理解の負債」をそれぞれ `inline-block` にして、折り返すときは「、」の後だけで切れるようにした。
+- `README.md`: 構成の表に Faq・Collaboration・Closing・Supplement を載せ、index の節の数と Problems・ToolFit の説明を今の内容に合わせた（2 回目の残課題を片づけた）。
+- `CHANGELOG.md`: `Unreleased` の「変更」にこの回の 3 項目を足した。
+
+3 回目で決めたことと理由:
+
+- Hero の見出しの文字の大きさ: 最も狭い幅（`sm` 未満）では、今の `text-display-small`（36px）だと「人類最大の借金、」の 8 文字がヒーローの内側の幅（375px の画面で約 247px）に収まらず、句の途中で切れる。句の途中で切らないという条件を守るため、`sm` 未満だけ `text-headline-medium`（28px）にした。`sm` 以上の大きさは変えていない。
+- ページ内のリンク: Hero の `#start`・`#run` は GetStarted のアンカーのままで、並べ替えの後も飛び先は同じ。NextSteps のリンクはすべて外部の URL で、並べ替えの影響を受けない。旧 `#tool-fit` は補足の中に残したため、外から張られたリンクも補足の道具の表へ飛ぶ。
+- FAQ の 5 問の答えで、「AI エージェントがなくても使える？」は、GetStarted の「Claude Code は会話で進める場合と AI に実行させる場合に必要」と「CLI を直接実行することもできる」から、起票と一覧づくりは AI なしで進められると答えた。
+
+3 回目の検査: executor の sandbox では、specdojo-lp でのコマンド（Prettier・ESLint・`astro check`・`astro build`、`git -C` を含む）の実行が承認待ちで止まり、流せなかった。README の表は手で揃えた。`.astro` の整形、型検査、ビルドは orchestrator が sandbox の外で確かめる必要がある。
+
 残課題:
 
 - PJR-6V26 の完了後に、理解の負債の定義を正本と照らし合わせる。
-- README の構成の表は「7 つの節」のままで、1 回目に足した Collaboration・Closing の節が載っていない。2 回目の指示の範囲の外のため直していない。
+- 3 回目の変更について、specdojo-lp で `npx prettier --check src README.md CHANGELOG.md`・`npm run lint:ts`・`npm run lint:md`・`npm run typecheck`・`npm run build` を流す（作業内容の No 14）。Prettier が `.astro` の改行の位置を直す場合は `--write` で直してよい。
 
 ## 6. 関連ドキュメント
 
