@@ -44,14 +44,24 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                               | 担当 | 状態 | メモ                                                         |
+| --- | ------------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------ |
+| 1   | 入口に `toolRoot()` を足し、道具の探索先を主の作業ツリーへ広げる   | DEV  | done | `specdojo-pre-commit.mjs`。plain JS のまま                   |
+| 2   | 統合テストを足す                                                   | DEV  | done | 主の道具を使う・今の作業ツリー優先・どちらにも無ければ飛ばす |
+| 3   | 登録簿運用ガイドに専用 worktree では `npm ci` が要らないことを書く | DEV  | done | `register-operation-guide.md` の branch-merge の段落の後     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `templates/lefthook/tools/specdojo-pre-commit.mjs` に `toolRoot()` を追加した。今の作業ツリーに `node_modules` があればそれを使い、無ければ `git rev-parse --git-common-dir` の親（主の作業ツリー）の `node_modules` を使う。どちらにも無ければ従来どおり `unavailable` を 1 行出力して飛ばす。cwd・検査対象は今の作業ツリーのまま、symlink は作らない。markdownlint・prettier・specdojo CLI・`ignore` モジュールの探索に適用した。
+- `tests/templates/lefthook/tools/specdojo-pre-commit.integration.test.ts` に 3 件追加（主の道具を使う、今の作業ツリー優先、どちらにも無ければ飛ばす）。
+- `docs/ja/specdojo/guides/register-operation-guide.md` に専用 worktree で `npm ci` が不要な旨を追記した。
+- 保護された設定は変更していない。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: 配る pre-commit の入口が、作業ツリーに `node_modules` が無いとき主の作業ツリーの `node_modules` から道具を探す。専用 worktree で `npm ci` は不要。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `PJR-M1SQ`（同じファイルを変更した先行項目）
