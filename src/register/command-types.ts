@@ -105,10 +105,13 @@ export type RegisterCommandDependencies = {
   printCommandError: (error: unknown) => void;
   generateDerivedViewFiles: (paths: RegisterPaths, scope: BuildScope) => ViewFile[];
   writeDerivedViews: (paths: RegisterPaths, scope: BuildScope) => ViewFile[];
+  // 配列を渡すと、同じ種類の複数の記帳を 1 回の commit と push にまとめる。
   runRegisterMutation: (
     command: string,
     opts: RegisterMutationOptions,
-    mutate: (context: RegisterMutationContext) => RegisterMutationResult,
+    mutations:
+      | ((context: RegisterMutationContext) => RegisterMutationResult)
+      | readonly ((context: RegisterMutationContext) => RegisterMutationResult)[],
   ) => Promise<void>;
   registerEventActor: (opts: { by?: string; project?: string }) => string;
   loadRegisterItems: (paths: RegisterPaths) => RegisterItemView[];

@@ -286,7 +286,9 @@ specdojo register close \
   --commit
 ```
 
-`--commit` は register の worktree 実行の記帳・統合と同じ `register lifecycle` 枠が空くまで待ち、枠の内側で記帳、`build --only register` 相当の検証・再生成、commit を順に行います。commit 対象はそのコマンドが新たに変更した個票・event・参照文書だけで、開始前からあるほかの未 commit 変更は残します。対象個票やevent自体に開始前の変更がある場合は、既存差分を混ぜないため書き込み前に停止します。既定の件名は `docs(register PJR-XXXX): <command> <title>` で、`-m <message>` または `--message <message>` で上書きできます。`-m` を繰り返すと、`git commit -m` と同じく 1 つ目を件名、2 つ目以降を本文の段落にします。commit に失敗した場合は、記帳済みで未 commit のファイルを示して終了コード 1 で終わります。`--dry-run` と同時に指定した場合は表示だけを行い、枠の取得と commit は行いません。
+状態遷移コマンド（`close`・`reject`・`defer`・`reopen`・`start`・`wait`・`review`）は、`--id` を繰り返すか（`--id PJR-0005 --id PJR-0006`）カンマで区切ると（`--id PJR-0005,PJR-0006`）、同じ種類の記帳を複数の項目へまとめて行えます。`--conclusion` などのほかのオプションは全項目に同じ値を使います。`--commit` を付けると、全項目を 1 回の commit と 1 回の push に入れます。1 件でも検証や書き込みで失敗すると、書いた項目も元に戻し、どれも commit しません。既定の件名は `docs(register): <command> PJR-0005, PJR-0006` で、本文に 1 行ずつ ID と題名を書きます。`-m` の `{id}` は、カンマで区切った ID の並びに置き換えます。`--commit` が無い場合は指定の順に書き、最初の失敗で止まります（それまでの項目は書いたまま残ります）。
+
+`--commit` は register の worktree 実行の記帳・統合と同じ `register lifecycle` 枠が空くまで待ち、枠の内側で記帳、`build --only register` 相当の検証・再生成、commit を順に行います。commit 対象はそのコマンドが新たに変更した個票・event・参照文書だけで、開始前からあるほかの未 commit 変更は残します。対象個票やevent自体に開始前の変更がある場合は、既存差分を混ぜないため書き込み前に停止します。既定の件名は `docs(register PJR-XXXX): <command> <title>` で、`-m <message>` または `--message <message>` で上書きできます。`-m` を繰り返すと、`git commit -m` と同じく 1 つ目を件名、2 つ目以降を本文の段落にします。commit に失敗した場合は、記帳済みで未 commit のファイルを示して終了コード 1 で終わります。`--dry-run` と同時に指定した場合は表示だけを行い、枠の取得と commit は行いません。専用ブランチへの同期を有効にした project では、この枠を取りません（「専用ブランチへの同期（v0.10.0）」）。
 
 ほかのファイルがすでに stage されていても、初回 commit と hook 整形後の amend は対象パスだけを記録し、既存の staged 変更を保持します。実行中に別タスクの exec event が増えても対象へ取り込みません。stage 後の検査や commit・amend が失敗した場合、または `SIGINT`・`SIGTERM`・`SIGHUP` で中断された場合は、そのコマンドが stage した対象だけを unstage し、作業ツリーの本文を残します。Git の実行中に届いた中断は Git が戻ってから処理します。初回 commit 後の失敗・中断では commit が残るため、本文と HEAD の差分を確認してから再実行してください。
 
@@ -305,7 +307,9 @@ specdojo register branch-push --project prj-0001
 
 ほかの利用者は初回の同期時にリモートからローカルブランチと worktree を作れます。既存の専用 worktree は再利用し、無ければ Git 共通ディレクトリ配下に作成して保持します。hook が使う依存関係や、追跡外の名簿などが必要な環境では、事前に専用 worktree を用意して必要なセットアップを行ってください。元の worktree の未 commit 変更は専用ブランチへコピーしません。
 
-同期は fetch と `pull --rebase` の後に記帳し、non-fast-forward なら再び `pull --rebase` して push し直します。push は最大 3 回です。同じリポジトリの同期処理は、どの専用ブランチへの同期も共通のロックで直列化します。schedule の同期処理が busy になった場合は、処理の終了後にコマンドを再実行してください。
+同期は fetch と `pull --rebase` の後に記帳し、non-fast-forward なら再び `pull --rebase` して push し直します。push は最大 3 回です。
+
+同期のロックは専用ブランチごとに分かれています。同じ専用ブランチへの同期は、そのブランチのロックで直列化します。register のブランチへの記帳は、run の統合が書く exec-events のブランチの記帳や、root の作業ツリーの `register lifecycle` 枠を待ちません。専用 worktree は develop を触らず、同じ worktree へ書くのはそのブランチのロックを持つ処理だけのため、分けても記帳が混ざりません。リポジトリに 1 つの共通のロックは、元の worktree の `FETCH_HEAD` へ fetch する間と、ブランチ・専用 worktree を作る間だけ持ちます。`register branch-push` は専用ブランチを作り直す処理のため、ブランチのロックと共通のロックの両方を最後まで持ちます。develop への取り込み（`register branch-merge` と run の統合の中の取り込み）は develop を書くため、今までどおり `register lifecycle` 枠の内側で行い、fetch の間だけ共通のロックを持ちます。待つ間は、待っているロックを表示します。schedule の同期処理が busy になった場合は、処理の終了後にコマンドを再実行してください。
 
 schedule の claim・complete なども、`execution_path/exec/events/` のイベントだけを exec-events のブランチの専用 worktree へ commit・push します。イベントの読み取りもそのブランチを参照し、既に claim されたタスクへの claim を拒否します。
 
