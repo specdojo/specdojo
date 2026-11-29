@@ -67,3 +67,29 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_5148c041d484456089bc94cdba3c6125
+- v: 1
+  id: reg_045f327896924f58991e52950c7330ee
+  ts: "2026-11-29T02:49:48Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_79a98ba2d77446cd811481ac72be81f4
+- v: 1
+  id: reg_a3257728871349ff93bcbcb90a451960
+  ts: "2026-11-29T02:57:45Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_045f327896924f58991e52950c7330ee
