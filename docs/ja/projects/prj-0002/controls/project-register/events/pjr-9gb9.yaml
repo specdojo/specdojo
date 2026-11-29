@@ -348,3 +348,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_c2ee7be3ab3b486a996e6e16d964f8ff
+- v: 1
+  id: reg_007fe62238e9417b8eb6b299c4b7f33d
+  ts: "2026-11-29T02:34:54Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 5 回目の統合の差分が CHANGELOG の 2 行だけであることと、Prettier・markdownlint が通ることを specdojo-orchestrator が確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: LP を理解の負債を中心のメッセージに書き直し、4 回の実行で Hero・FAQ・補足・Spec道 の言い方まで直した。indie が LP の表示と文面を確かめて OK とした
+      to: 5 回目で CHANGELOG の Unreleased の見出しの引用を今の見出しにそろえた。LP の表示と文面は indie が確かめて OK としている
+  previous_event_id: reg_44a9a4834c704c58bda8f825710d04ba
