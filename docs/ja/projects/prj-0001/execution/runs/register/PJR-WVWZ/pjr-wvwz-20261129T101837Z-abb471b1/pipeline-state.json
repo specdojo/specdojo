@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-WVWZ",
   "run_id": "pjr-wvwz-20261129T101837Z-abb471b1",
-  "updated_at": "2026-11-29T11:11:57.404Z",
+  "updated_at": "2026-11-29T11:14:00.106Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,11 +21,11 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WVWZ/pjr-wvwz-20261129T101837Z-abb471b1/result.md"
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-29T11:11:57.404Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T11:14:00.106Z",
       "artifact_ref": null
     }
   },
