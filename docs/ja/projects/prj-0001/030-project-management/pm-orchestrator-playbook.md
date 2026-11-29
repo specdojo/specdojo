@@ -16,6 +16,12 @@ specdojo:
 - 書いてある内容は 0.4.1 から 0.10.0 までの運用で実際に起きたことに基づき、2026-11-25 に今の運用へ合わせた（PJR-69ZX）。状況が変わったら書き直す。
 - どの利用者のオーケストレーターにも効く知見は配布する本文へ移し、本書には残さない。
 
+### 1.1. 本体の checkout での CLI 起動
+
+本体の checkout / worktree では、対象のルートで `npm run build` の後、`npm start -- <コマンドと引数>` を使う（既存 script は `node dist/specdojo.js`）。`src/` の変更・merge・ブランチ切り替え後は再度 build する。導入から起動先の確認までの手順は `CONTRIBUTING.md` の「本体の checkout で CLI を起動する」に従う。
+
+配布する本文の「提示するコマンドは `npx specdojo` で統一する」は、SpecDojo を依存として導入した利用リポジトリ向けである。本体では `npx specdojo` が別 checkout や npx の複製を起動し得るため、提示・実行とも `npm start --` を使う。運用メモを引く最初のコマンドも `npm start -- where playbook --project prj-0001` とする（PJR-37Z0）。
+
 ## 2. 登録簿項目の完了条件の書き方（CHANGELOG を個票の申し送りでまとめる）
 
 prj-0001 の CHANGELOG の決まりは、PJR-EPQ3 の決定どおり、配布する本文の「完了条件の書き方」にある推奨の方式（項目では `CHANGELOG.md` を変えず、個票の対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書き、リリースで集める）とする。見出しの形の文字列を完了条件に書かないことも本文に従う。prj-0001 では次を加える。
@@ -40,7 +46,7 @@ grade の大きさの指標と冗長さの判定は [[specdojo:review-guide|レ�
 登録簿の項目は `exec run --register` で流す。夜間や複数件をまとめて流すときは、次の形で「列」を組む。
 
 ```bash
-npx specdojo exec run --project prj-0001 --register <PJR-ID> --worktree \
+npm start -- exec run --project prj-0001 --register <PJR-ID> --worktree \
   --join --if-busy wait --on-rate-limit fallback
 ```
 
@@ -55,7 +61,7 @@ npx specdojo exec run --project prj-0001 --register <PJR-ID> --worktree \
 - 新方（PJR-EPQ3）では項目ごとに `CHANGELOG.md` を変えない。実装の範囲が重なる項目は runner が先行項目の統合まで待たせる。個票の入力・完了条件に対象の相対パスを書き、推定できない項目も直列化したい列には `--unknown-scope serialize` を付ける。推定と再開の規則は [[specdojo:exec-operation-guide|exec運用ガイド]] の「変更範囲が重なる項目の順番待ち」に従う。
 - 旧方の行（未公開の版の節へ直接書いた `CHANGELOG.md`）が残っている間は、その項目は新方と混ぜて並べる場合、まだ `CHANGELOG.md` を書くため衝突の可能性が残る。リリースまでに旧方の行を集めて `## [Unreleased]` へまとめた後（第 9 節）に列を組むのが安全である。
 - 統合の commit のときにも検査が走る。並行の検証と重なると、`tests/src/exec/pipeline-e2e.integration.test.ts` などの E2E が時間切れで落ちることがある。落ちた場合は、負荷が下がってから `--resume` で統合からやり直す。
-- 列は `nohup setsid specdojo exec queue run <queue-id> --project prj-0001` で流す。`npx` で流すと、統合の後の dist の作り直しの間に npx の置き場が作り直され、次の段が `MODULE_NOT_FOUND` で始まらないことがある。
+- 列は本体の checkout のルートから `nohup setsid node dist/specdojo.js exec queue run <queue-id> --project prj-0001` で流す。`npx` で流すと、統合の後の dist の作り直しの間に npx の置き場が作り直され、次の段が `MODULE_NOT_FOUND` で始まらないことがある。
 - `exec resume --task`（schedule のタスクの再開）は列の段にできない。列には `exec run` だけを並べ、再開は単独で流す。
 - `exec queue status` の出力を `head` で途中で切ると EPIPE で落ちる。状態を読むときは `awk` などで最後まで読む。
 - 列の終わりを待って次を流すときは、待機のスクリプトを書かず `exec queue` で予約する（[[specdojo:command-reference|コマンドリファレンス]] の「実行の予約（exec queue）」）。予約ファイル（`execution/queues/<queue-id>.json`）は記帳と同じく commit する。どうしても待機を書く場合も、相手のプロセスを `pgrep -f` のパターンで探さない（`落とし穴` を参照）。
@@ -104,7 +110,7 @@ runner・register・exec のコードを変えた項目は、統合の後に PJR
 統合後に本体で `npm run build` を実行し、新しいプロセスで次を流す。先に `--dry-run` を付けると、書き込みや agent 起動をせず手順を確認できる。
 
 ```bash
-npx specdojo exec smoke --project prj-0001 --register PJR-JSEY \
+npm start -- exec smoke --project prj-0001 --register PJR-JSEY \
   --targets PJR-8NB8 --executor-by claude-executor --reporter-by gemma26-reporter
 ```
 
@@ -133,11 +139,11 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
 
 - 待機が自分自身を数える: `while pgrep -f "register PJR-XXXX"` のような待機は、待機のコマンドの文字列にも同じ語が含まれるため、自分自身に一致して終わらない。結果の行の有無か、プロセスの番号（`kill -0 <pid>`）で待つ。
 - commit メッセージの本文は 1 行 100 文字以内（commitlint の `body-max-line-length`）。長い文は折り返す。
-- orchestrator の commit・merge・add・checkout などは `npx specdojo git --project prj-0001 -- <Git の引数>` で実行し、runner の統合と同じ `exec-lifecycle` ロックに並べる。例: `npx specdojo git --project prj-0001 -- commit -m "docs: update playbook"`。`status`・`log`・`diff` はロックを待たない。ロックなしの commit を検知する pre-commit 警告の設定案は [[prj-0001:pjr-30sa-specdojo-git-serialized|PJR-30SA]] にある。
+- orchestrator の commit・merge・add・checkout などは `npm start -- git --project prj-0001 -- <Git の引数>` で実行し、runner の統合と同じ `exec-lifecycle` ロックに並べる。例: `npm start -- git --project prj-0001 -- commit -m "docs: update playbook"`。`status`・`log`・`diff` はロックを待たない。ロックなしの commit を検知する pre-commit 警告の設定案は [[prj-0001:pjr-30sa-specdojo-git-serialized|PJR-30SA]] にある。
 - YAML の成果物を変えた項目は、close の前に `specdojo build --only yaml-pages` で表示のページを作り直し、`npx markdownlint-cli2 docs/**/generated/<name>.md` を流す（PJR-TF6F が入るまでの回避策）。
 - skill `specdojo-exec-in-session` の手順で自分の worktree を作ったら、commit の前に `npx tsx src/specdojo.ts build` で生成物（登録簿の一覧など）を作る。作らないと commit の hook の `index-build` が止まる。
 - skill `specdojo-exec-in-session` の手順で `src/` を変えた項目を develop へ merge したら、本体で `npm run build` を流して dist を作り直す。dist が `src/` より古いと、次の run は始まる前に止まる。このリポジトリはパッケージ `specdojo` 自身のため、配る skill の正本には書かず、ここに置く（PJR-09HA）。
-- 別の作業ツリー（`../specdojo-prj-0002`）の中で `npx specdojo` を打つと、その作業ツリー自身の `dist/` が動く（このリポジトリはパッケージ `specdojo` 自身のため）。古いブランチでは古い CLI が動くので、本体の `dist/specdojo.js` を直接使うか、その作業ツリーで build する。
+- 別の本体 checkout（`../specdojo-prj-0002` など）でも、そのルートで build し `npm start --` を使う。`npx specdojo` はその作業ツリー自身の `dist/` を使う保証がない（第 1.1 節）。
 - 保護された設定（`.specdojo/`・`package.json`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`CLAUDE.md`・`AGENTS.md`・`lefthook.yml` など）は agent が書けない。変更が要る登録簿項目は、executor に変更案を個票の対応結果と報告の `handoff` に書かせ（result へ直接書ける実行形態だけ result にも）、オーケストレーターが利用者の承認を得て feature ブランチで反映する（PJR-SAZC・PJR-EPQ3）。
 - devcontainer では、exec の worktree（`../worktrees`）と各 `node_modules` が named volume にある（PJR-TATP）。ホストからは container の worktree が見えないため、ホストで `git worktree prune` を流さない（`gc.worktreePruneExpire=never` で `git gc` には消させない）。同じ項目の run を、ホストと container で同時に流さない（worktree が環境ごとに別になる）。ホストで直接動かすときは、ホストで一度 `npm ci` を流す。
 

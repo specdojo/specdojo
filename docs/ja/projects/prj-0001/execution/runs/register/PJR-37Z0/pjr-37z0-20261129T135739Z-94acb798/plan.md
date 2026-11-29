@@ -73,4 +73,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - npm run build と npm start の確かめは、オーケストレーターがこの worktree で行って通った（2026-11-30）。src/specdojo.ts の説明に目印を一時的に入れて build すると、npm start -- --help には目印が出て、PATH の specdojo --help には出なかった。目印は戻して build し直した。この結果を個票の対応結果に書き、npm run build は executor の検証に挙げない（sandbox で流せないため、オーケストレーターの確かめで代える）。ほかの作業は前回で済んでいるので、文書を見直して完了する。
 
+## 再開の指示（2026-11-29T21:19:05.088Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- npm run build は、2026-11-30 06:05 にオーケストレーターがこの worktree で実行して通った（目印を入れた build で npm start -- --help に目印が出て、PATH の specdojo --help には出なかった。目印は戻して build し直した）。executor は npm run build を流さない。報告の validations に npm run build を挙げる場合は、status を passed とし、summary にオーケストレーターが実行した結果であることを書く。not_run とは書かない。ほかの作業は済んでいるので、そのまま完了する。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

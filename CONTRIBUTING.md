@@ -113,6 +113,22 @@ npm パッケージとして配布される `src/` 由来のコードが実行�
 
 型だけの import は実行時依存に含みません。テストや `tools/` だけが使うパッケージは、従来どおり `devDependencies` に置けます。`src/` に外部パッケージの import を追加した場合は、`npm run check` で依存宣言の検査まで通ることを確認してください。
 
+### 4.7. 本体の checkout で CLI を起動する
+
+SpecDojo 本体の checkout とその worktree では、対象 checkout のルートで次を実行します。依存が未導入なら先に `npm ci` を実行してください。
+
+```bash
+npm run build
+npm start -- --help
+npm start -- where playbook --project prj-0001
+```
+
+既存の `start` script は `node dist/specdojo.js` です。`npm start -- <サブコマンドと引数>` は、その checkout の `dist/specdojo.js` を直接起動します。`--` は npm と CLI の引数を区切ります。`src/` の変更・merge・ブランチ切り替えの後は、起動前に `npm run build` で dist を作り直します。`npm start` 自体は build しません。
+
+本体パッケージは自分自身を `node_modules/.bin/specdojo` へリンクしないため、本体での `npx specdojo` や裸の `specdojo` は npx の複製や PATH 上の別 checkout を起動することがあります。`--version` が同じでも実行元の確認にはなりません。利用リポジトリへ SpecDojo を依存として導入した場合の `npx specdojo` と使い分け、オーケストレーターへも本体では `npm start --` でコマンドを提示・実行するよう伝えます。
+
+build した変更の確認には、対象機能が変わる読み取りコマンドを同じ checkout から実行します。起動先だけを調べる場合は、`src/specdojo.ts` の CLI 説明へ一時的な識別文字列を加え、build 後の `npm start -- --help` に現れることを確かめられます。確認後は変更を戻して再度 build し、識別文字列が消えることまで確認します。
+
 ## 5. npm への公開
 
 `main` への昇格と公開は別の操作です。昇格しただけでは何も公開されません。公開とサイトの更新は、`main` 上の commit に付けたタグの push で GitHub Actions が起動し、Trusted Publishing（OIDC）で npm へ登録します。ただし**そのままでは公開されません**。staged publishing を使っており、公開は maintainer の承認が要ります。
