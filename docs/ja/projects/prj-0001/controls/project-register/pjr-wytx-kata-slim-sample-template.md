@@ -8,11 +8,13 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-slim-3
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-17T23:20:25Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T22:38:22Z"
+  conclusion: すべての sample と template から文書の運用の記述を外す epic の子の項目はすべて終わった
   depends_on:
     - PJR-DJZD
 ---
