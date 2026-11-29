@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_10deb1c0cb60434580decafb06d5b86c
+  ts: "2026-11-29T02:59:42Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: specdojo-lp の公開済み変更を CHANGELOG の 2026-11-29 節へ移す
+    - field: description
+      from: ""
+      to: "PR #4 の本番公開を受け、LP の CHANGELOG の Unreleased にある 11 件を 2026-11-29 の節へ移し、次の Unreleased を残す。"
+    - field: input
+      from: ""
+      to: '["PR #4（develop → main）は 2026-11-29T11:37:20+09:00 に merge commit で main へ取り込まれ、マージコミットは 067906c0d726e7201170231aa8b539baef36f869 である。main と develop の tree は同じ（29731e0a59）。","PO の決定により、公開日は日本時間の 2026-11-29 とする。","公開した変更は CHANGELOG の Unreleased の「変更」にある 11 件（PJR-9GB9 の LP のメッセージの書き直し）である。","CHANGELOG の更新は specdojo-lp の README の「変更履歴の更新」の決まりに従う。前例は PJR-0YVR。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_

@@ -1,0 +1,50 @@
+---
+specdojo:
+  id: prj-0002:pjr-5pm4-lp-changelog-release-2026-11-29
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0002:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  difficulty: easy
+  owner: BA
+  registered_at: "2026-11-29T02:59:41Z"
+---
+
+# PJR-5PM4 specdojo-lp の公開済み変更を CHANGELOG の 2026-11-29 節へ移す
+
+## 1. 概要
+
+PR #4 の本番公開を受け、LP の CHANGELOG の Unreleased にある 11 件を 2026-11-29 の節へ移し、次の Unreleased を残す。
+
+## 2. 入力
+
+- PR #4（develop → main）は 2026-11-29T11:37:20+09:00 に merge commit で main へ取り込まれ、マージコミットは 067906c0d726e7201170231aa8b539baef36f869 である。main と develop の tree は同じ（29731e0a59）。
+- PO の決定により、公開日は日本時間の 2026-11-29 とする。
+- 公開した変更は CHANGELOG の Unreleased の「変更」にある 11 件（PJR-9GB9 の LP のメッセージの書き直し）である。
+- CHANGELOG の更新は specdojo-lp の README の「変更履歴の更新」の決まりに従う。前例は PJR-0YVR。
+
+## 3. 完了条件
+
+- specdojo-lp の `CHANGELOG.md` の `Unreleased` にある公開済みの 11 件を、内容と分類（「変更」）を保って `## 2026-11-29` の節へ移す。公開済みの範囲は、PR #4 の merge commit（`067906c`）に含まれる変更と照らして確かめ、未公開の項目が見つかれば `Unreleased` に残す。
+- `## 2026-11-29` の節は既存の `## 2026-11-25` より上に置き、その上に次の変更を記録できる空の `## Unreleased` を残す。公開日には決定済みの 2026-11-29 を使い、SpecDojo 本体や `package.json` の版と結び付けない。
+- 変更してよいのは、LP の `CHANGELOG.md` と本個票の対応結果だけとする。`## 2026-11-25` より前の節、画面、設定、依存関係、README は変えない。`main` への統合、`git push`、PR の作成は行わない。
+- LP で `npm run lint:md` と `npm run format:check` が成功する。runner に設定された親の検証を通す。
+- 公開範囲の根拠、変更内容、検証結果、残課題を本個票の対応結果に残す。pipeline で申し送りがあれば `handoff` にも書く。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
