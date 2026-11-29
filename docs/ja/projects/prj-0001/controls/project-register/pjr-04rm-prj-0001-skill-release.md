@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-04rm-prj-0001-skill-release
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T05:37:47Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T22:20:53Z"
+  conclusion: prj-0001 のリリースの手順を、prj-0001 専用の skill prj-0001-release に移した
   derived_from:
     - PJR-R2J1
 ---
