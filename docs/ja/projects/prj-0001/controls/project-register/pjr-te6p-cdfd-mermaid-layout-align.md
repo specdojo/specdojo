@@ -33,7 +33,18 @@ PJR-DM1N と PJR-756E で D2 に決めた図の種類ごとの描き方を cdfd-
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `cdfd-mermaid-rulebook` に、PJR-DM1N と PJR-756E で D2 に決めた図の種類ごとの描き方を、Mermaid で表す決まりとして足す。
+  - 全体概要: `flowchart` の `subgraph` で業務のまとまりを囲み、まとまりの中に、主に読み書きするデータストアと物理保管を入れる。グループ自体を `subgraph` で表すことの禁止は、まとまりの囲みに限って外す。
+  - プロセスグループ別: `subgraph` で担当ごとのレーンを作り、プロセスを担当のレーンに置く。データストアと物理保管はレーンの外に置く。受け渡しのラベルの先頭に手順の番号を付ける。
+  - ユースケース別: `sequenceDiagram` で、参加する単位を縦の線に、受け渡しを上から順の矢印で描く。データストアは参加者の種類 `database` で表す。Mermaid の参加者は六角形にできないため、開始と終了の出来事の表し方を executor が決め、理由を個票の対応結果に書く。
+  - 囲みの色と凡例の書き方を、D2 の決まり（`cdfd-d2-rulebook`）と意味がそろうように書く。
+- `cdfd-mermaid-rulebook` の全体方針（方向の決まり）・本文構成・記述ガイド・禁止事項を、上の決まりと食い違わないように直す。
+- `cdfd-uc-rulebook` と、図の描き方に触れる `cdfd-overview-rulebook`・`cdfd-rulebook` の Mermaid の記述（例: ユースケース別を `flowchart TB` で描く）を、上の決まりに合わせて直す。
+- 決まりの例の Mermaid のコードを、文書サイトの mermaid（12.3）で描画できる形にする。`npm run docs:build` はオーケストレーターが統合の後に流すため、executor は流さない。
+- `cdfd-d2-rulebook` と 3 つの sample、製品の CDFD は変えない。
+- `npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
