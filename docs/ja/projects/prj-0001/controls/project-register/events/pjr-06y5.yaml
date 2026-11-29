@@ -84,3 +84,19 @@
       from: ""
       to: 関連ドキュメント
   previous_event_id: reg_f9c1388d2a4b412992e6eb2366d6a526
+- v: 1
+  id: reg_ccb4b0bf91e747938ef494bbf525fd30
+  ts: "2026-11-29T01:12:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: 同じセッションが続けて受け取り、新しい handoff で置き換えた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+  previous_event_id: reg_fe1b64284ca342f88f915f9265a780b7
