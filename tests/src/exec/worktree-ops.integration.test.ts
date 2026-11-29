@@ -1994,6 +1994,56 @@ describe("exec worktree ops", () => {
     },
   );
 
+  it("blocks integration on legacy plan changes of another item and still commits the current result (PJR-FB3D)", async () => {
+    const fixture = setupRepository();
+    const taskId = "PJR-0137";
+    const stem = "pjr-0137-20261129T000000Z-aabbccdd";
+    const worktree = await prepare(
+      fixture,
+      stem,
+      stem,
+      planWithIdentity(taskId, { mode: "edit", origin: "register", targets: [] }),
+    );
+    const currentRecords = taskRecordPaths("execution", taskId, stem);
+    const legacyPlan = "execution/exec/plans/PJR-9999-plan.md";
+    const otherRunPlan = `execution/runs/register/${taskId}/run-2/plan.md`;
+    writeFile(join(worktree.path, "docs", "a.md"), "# deliverable\n");
+    writeFile(
+      join(worktree.path, currentRecords.result),
+      `# Result ${taskId}\n\nstatus: complete\n`,
+    );
+    writeFile(join(worktree.path, legacyPlan), "# legacy plan edited by agent\n");
+    writeFile(join(worktree.path, otherRunPlan), "# other run plan edited by agent\n");
+    const scopeLogPath = join(worktree.path, currentRecords.directory, "integrate.log");
+    const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const before = git(worktree.path, "rev-parse", "HEAD");
+
+    expect(() =>
+      commitWorktreeChanges({ context: fixture.context, worktree, taskId: stem, scopeLogPath }),
+    ).toThrow(/uncommitted=2;/);
+    const log = readFileSync(scopeLogPath, "utf8");
+    expect(log).toContain("commit-scope: integration blocked;");
+    expect(log).toContain(`  ${legacyPlan}`);
+    expect(log).toContain(`  ${otherRunPlan}`);
+    expect(stdout.mock.calls.map(([message]) => String(message)).join("")).toContain(legacyPlan);
+    expect(git(worktree.path, "rev-parse", "HEAD")).toBe(before);
+    expect(existsSync(worktree.path)).toBe(true);
+    expect(git(worktree.path, "status", "--porcelain", "-uall")).toContain(legacyPlan);
+
+    // 別の項目の旧い置き場の plan を確認して戻すと、今の run の result は従来どおり commit される。
+    rmSync(join(worktree.path, "execution", "exec", "plans"), { recursive: true });
+    rmSync(join(worktree.path, `execution/runs/register/${taskId}/run-2`), { recursive: true });
+    const committed = commitWorktreeChanges({
+      context: fixture.context,
+      worktree,
+      taskId: stem,
+      scopeLogPath,
+    });
+    expect(committed.committed).toBe(true);
+    expect(committed.targets).toEqual(expect.arrayContaining(["docs/a.md", currentRecords.result]));
+    expect(committed.targets).not.toContain(legacyPlan);
+  });
+
   it("blocks register commits until non-target additions are reviewed", async () => {
     const fixture = setupRepository();
     const taskId = "PJR-0142";
