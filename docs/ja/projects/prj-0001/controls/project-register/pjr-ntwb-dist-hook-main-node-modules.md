@@ -32,7 +32,15 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 利用者のリポジトリに配る pre-commit の入口（`templates/lefthook/tools/specdojo-pre-commit.mjs`）で、markdownlint など `node_modules` の道具を探すとき、今の作業ツリーに無ければ主の作業ツリーの `node_modules` を使う。主の作業ツリーは `git rev-parse --git-common-dir` で求めた共通の `.git` の親とする。どちらにも無ければ、今の specdojo のコマンドと同じく飛ばしたことを 1 行で出力して飛ばす。
+- 道具だけを主の作業ツリーから使い、作業する場所と検査するファイルは今の作業ツリー（専用 worktree など）のままにする。symlink は作らず、作業ツリーにファイルを置かない。
+- 入口は依存なしで動く plain JS のまま保つ（TypeScript 実装ルールの hook の入口の決まり）。PJR-M1SQ の変更と同じファイルのため、M1SQ の後に入る変更として衝突しない形にする。
+- 単体テストまたは統合テストで、`node_modules` の無い linked worktree で主の作業ツリーの道具が使われること、今の作業ツリーにあればそれを使うこと、どちらにも無ければ飛ばすことを確かめる。
+- 配るフックの説明がある文書（登録簿運用ガイドなど）に、専用 worktree では `npm ci` が要らないことを書き足す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 

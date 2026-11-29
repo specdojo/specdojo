@@ -44,3 +44,16 @@
     - field: depends_on
       from: ""
       to: '["PJR-M1SQ"]'
+- v: 1
+  id: reg_37bcbdb193374579a5b9355179b016cb
+  ts: "2026-11-29T10:41:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e8da07db8e124e0a8ba68926d5437cfd
