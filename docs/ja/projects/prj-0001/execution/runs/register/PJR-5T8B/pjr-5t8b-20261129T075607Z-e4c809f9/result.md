@@ -4,11 +4,12 @@ specdojo:
   type: exec-result
   task_id: PJR-5T8B
   mode: edit
-  status: in_progress
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-5T8B/pjr-5t8b-20261129T075607Z-e4c809f9/plan.md
   started_at: "2026-11-29T07:56:13.065Z"
+  completed_at: "2026-11-29T07:59:38.694Z"
   agent: sonnet-executor
 ---
 
@@ -16,16 +17,19 @@ specdojo:
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- project-move-guide を P1・P3・P4・P5 に合わせて修正し、個票の作業内容・対応結果（CHANGELOG 小節を含む）を記入した。P4 は実機未確認。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- `docs/ja/specdojo/guides/project-move-guide.md`: 変更、+32 / -7 行
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- P4（専用ブランチの扱い）は register-operation-guide・command-reference・設定リファレンスの記述と src/project/move-check.ts が sync を点検しない点を根拠に書いた。移行先での register branch-push の手順は実機未確認のため、人による確認が必要。
+- project move --check は専用ブランチを点検しないため、ガイドでは手で確かめる手順にした。点検の拡張は別 todo の候補。
+- P2（register build など）は現行ガイドが既に build --only を使っており、この todo では直す箇所が無かった。
+- CHANGELOG に書く事項: 区分 Documentation、project-move-guide を project move --check と専用ブランチ（sync）の運用に合わせた。
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
