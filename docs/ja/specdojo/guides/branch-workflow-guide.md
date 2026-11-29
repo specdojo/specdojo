@@ -52,6 +52,8 @@ main
 
 以降の例では project ID に `prj-0001` を使用します。
 
+以降の `git push` は、人が手で push する手順です。対話型オーケストレーターは `git push` を使わず、`specdojo guarded-push --project <project-id>` で `project/<project-id>/develop` と `feature/<project-id>/*` だけに送ります。先に `--dry-run` で送るブランチ・remote・commit の範囲と件数を示し、送るたびに利用者の承認を得ます。詳細は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] と [[specdojo:command-reference|CLI コマンドリファレンス]] の guarded-push 節を参照してください。登録簿の同期専用ブランチは `register branch-push` で送ります。
+
 ## 2. project developを準備する
 
 新しい project の統合ブランチを作る場合は、更新済みの `main` を起点にします。
@@ -112,12 +114,15 @@ git worktree add \
   project/prj-0001/develop
 ```
 
-worktree 内でベースの最新変更を確認・取り込みするときは、project `develop` を明示します。
+worktree 内でベースの最新変更を確認・取り込みするときは、project `develop` を明示して `git` で取り込みます。
 
 ```bash
-npm run worktree:sync -- --base project/prj-0001/develop --dry-run
-npm run worktree:sync -- --base project/prj-0001/develop
+git fetch origin
+git log --oneline HEAD..origin/project/prj-0001/develop
+git merge origin/project/prj-0001/develop
 ```
+
+リモートを使わない環境では、`origin/project/prj-0001/develop` をローカルの `project/prj-0001/develop` に読み替えます。SpecDojo 本体のリポジトリには同期用の script（`npm run worktree:sync`）がありますが、配布物には含まれないため、利用者の環境では使えません。
 
 統合後に worktree と branch を片付けます。
 
@@ -158,6 +163,8 @@ git status --short
 
 自動実行では、SpecDojo が worktree の準備、agent 実行、commit、現在ブランチへの統合、状態更新を行います。
 
+`projects.<project-id>.sync.enabled` が `true` の project（専用ブランチへの同期）では、経路が次のように変わります。登録簿の個票とイベントは `project/<project-id>/sync/register`、schedule の実行イベントは `project/<project-id>/sync/exec-events` に載り、exec の commit には含まれません。これらは `specdojo register branch-merge --project <project-id>` の merge commit で develop へ入ります。develop や feature の作業の前に実行してください（`exec run --register --worktree` は worktree を作る前に自動で取り込みます）。develop では個票とイベントを直接変えないでください。設定と運用は [[specdojo:register-operation-guide|登録簿運用ガイド]] の `専用ブランチへの同期（v0.10.0）` を参照してください。以下の記述は、同期を使わない project の経路です。
+
 worktree 実行の `prepare execution` / `apply task changes` と実行管理の記帳は exec ブランチに保持されます。成功時に project `develop` の first-parent へ追加されるのは `--no-ff` の merge commit 1件だけで、subject は Schedule タスクなら `exec(<task-id>): <task name>`、register 項目なら `exec(register <PJR-ID>): <title>` です。register 実行では `start → review` の遷移をこの merge commit に同梱し、失敗時は `start → waiting` の遷移、plan、result を `wait` commit 1件にまとめます（worktree は再開のため保持します）。再開後に成功した場合も merge commit 1件です。Schedule の run（`exec run` / `exec resume` / `exec cycle`）の終わりには、統合の後に runner が書いたイベントと run の記録をまとめた記帳の commit（`exec(run): record execution events and run records`）が run ごとに 1 件加わります（[Schedule実行運用ガイド](schedule-operation-guide.md) の「実行記録の記帳」）。squash / rebase は使わず、既存履歴は書き換えません。
 
 ```bash
@@ -189,17 +196,18 @@ git merge origin/main
 
 取り込み後は、変更対象に必要な test、build、schema 検証を実行します。生成物を持つ構成では、必要に応じて再生成も行います。
 
-feature または exec worktree 側へ project `develop` の更新を取り込む場合は、worktree 内でベースを明示します。
+feature または exec worktree 側へ project `develop` の更新を取り込む場合は、worktree 内でベースを明示して merge します。
 
 ```bash
-npm run worktree:sync -- --base project/prj-0001/develop
+git fetch origin
+git merge origin/project/prj-0001/develop
 ```
 
 ## 6. project developをmainへ統合する
 
 project の変更が受入可能になったら、次の順序で `main` への統合を準備します。
 
-1. project `develop` に未統合の feature / exec がないか確認します。
+1. project `develop` に未統合の feature / exec がないか確認します。同期を有効にした project では、先に `specdojo register branch-merge --project <project-id>` で専用ブランチを develop へ取り込み、`git branch --no-merged project/<project-id>/develop` に `sync/register`・`sync/exec-events` が残っていないことを確認します。
 2. 最新の `main` を project `develop` へ mergeします。
 3. project 全体に必要な test、build、schema 検証を実行します。
 4. project register、exec result、未解決事項を確認します。
@@ -282,7 +290,7 @@ merge 後は、承認者・承認日・承認対象・証跡（PR URL・merge SH
 
 設定後、管理者は次を確認します。
 
-1. `main` を base にした PR で `@naoji3x` が Code Owner として review request される。
+1. `main` を base にした PR で `<code-owner>`（`CODEOWNERS` に指定した user または team）が Code Owner として review request される。
 2. 未承認、作成者自身の操作、古い承認、未成功の必須 CI の各状態では `main` へ merge できない。
 3. PR 強制ケースの差分を base にした `project/<project-id>/develop` 向け PR で、Code Owner の承認なしに merge できない。
 4. 統合専用 actor による通常の `exec → develop` だけが bypass でき、人の変更は bypass できない。
@@ -295,25 +303,20 @@ PR の作成者と独立した Code Owner がいない場合、PR 強制 3 ケ�
 
 ## 8. 複数projectを並行する
 
-`worktree:sync` は既定で main worktree が checkout しているブランチをベースにします。複数 project の worktree が同時に存在する場合は、対象 project の `develop` を毎回明示します。
+複数 project の worktree が同時に存在する場合は、取り込み元を暗黙の現在ブランチに任せず、対象 project の `develop` を毎回明示して merge します。
 
 ```bash
-npm run worktree:sync -- --base project/prj-0001/develop
+git fetch origin
+git merge origin/project/prj-0001/develop
 ```
 
-| 状況                                      | 対応                                                   |
-| ----------------------------------------- | ------------------------------------------------------ |
-| main worktree が対象 project の `develop` | 自動判定を利用できるが、実行前に現在ブランチを確認する |
-| main worktree が別 project の `develop`   | `--base project/<project-id>/develop` を指定する       |
-| 定型コマンドや自動実行から同期する        | `SPECDOJO_WORKTREE_BASE_BRANCH` でベースを固定する     |
-| 複数 project が同じ共通ファイルを変更する | 統合順序を決め、共通変更を `main` 経由で同期する       |
+| 状況                                      | 対応                                              |
+| ----------------------------------------- | ------------------------------------------------- |
+| main worktree が対象 project の `develop` | 実行前に現在ブランチを確認する                    |
+| main worktree が別 project の `develop`   | `project/<project-id>/develop` を明示して取り込む |
+| 複数 project が同じ共通ファイルを変更する | 統合順序を決め、共通変更を `main` 経由で同期する  |
 
-環境変数で固定する例:
-
-```bash
-export SPECDOJO_WORKTREE_BASE_BRANCH=project/prj-0001/develop
-npm run worktree:sync
-```
+SpecDojo 本体のリポジトリでは `npm run worktree:sync -- --base <branch>` と環境変数 `SPECDOJO_WORKTREE_BASE_BRANCH` も使えます。これは本体の開発者向けで、配布物には含まれません。
 
 ## 9. 既存featureブランチを移行する
 
