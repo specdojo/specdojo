@@ -35,3 +35,19 @@
     - field: derived_from
       from: ""
       to: '["PJR-HDTZ"]'
+- v: 1
+  id: reg_5fbeaa6e5f6340449588b43f4cbd763e
+  ts: "2026-11-29T03:51:57Z"
+  action: update
+  actor: indie
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-31"
+  previous_event_id: reg_e0b670ad6b6249ba84fb55128059ffb1

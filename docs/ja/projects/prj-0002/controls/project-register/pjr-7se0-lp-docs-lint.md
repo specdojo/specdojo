@@ -9,7 +9,9 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  owner: DEV
   registered_at: "2026-10-29T14:22:37Z"
+  due_on: "2026-12-31"
   derived_from:
     - PJR-HDTZ
 ---
