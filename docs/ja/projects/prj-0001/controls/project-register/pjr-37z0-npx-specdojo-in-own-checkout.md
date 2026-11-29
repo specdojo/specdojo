@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T04:07:13Z"
   due_on: "2026-12-10"
+  block_reason: "executor validation failed or not run: npm run build"
 ---
 
 # PJR-37Z0 本体の checkout で npx specdojo が、その checkout の dist を使わない
