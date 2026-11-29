@@ -550,8 +550,8 @@ specdojo schedule strategy generate \
 | `--commit-type <type>`       | Conventional Commits の type を指定（`update` は `-` で削除）       | `add` / `update`                                 |
 | `--commit-scope <scope>`     | Conventional Commits の scope を指定（`update` は `-` で削除）      | `add` / `update`                                 |
 | `--topic <slug>`             | 個票ファイル名と文書 ID の論点部分を指定・更新する                  | `add` / `update`                                 |
-| `--section <name>`           | 差し替える個票の章の名前（見出し番号を除いた名前）                  | `add` / `update`                                 |
-| `--section-file <path>`      | 差し替え後の章の本文を含む Markdown ファイルのパス                  | `add` / `update`                                 |
+| `--section <name>`           | 差し替える個票の章の名前（見出し番号を除いた名前、繰り返し可）      | `add` / `update`                                 |
+| `--section-file <path>`      | 組になる章の本文を含む Markdown ファイルのパス（繰り返し可）        | `add` / `update`                                 |
 | `--commit`                   | 記帳・再生成・commit（同期設定が有効なら push）                     | `add` / `update` / `renumber` / 遷移             |
 | `-m, --message <message>`    | `--commit` のcommitメッセージを上書きする（繰り返し可）             | `add` / `update` / `renumber` / 遷移             |
 | `--dry-run`                  | 書き込みを行わず変更対象を表示する                                  | `add` / `update` / `renumber` / 遷移 / `migrate` |
@@ -605,6 +605,8 @@ specdojo exec run --project prj-0001 --register <PJR-ID> --worktree
 
 `register update --section <章の名前> --section-file <path>` は、個票の 1 つの章の本文を指定した Markdown ファイルの内容で差し替えます。章は見出しの番号を除いた名前（`完了条件`、`作業内容` など）で指定します。指定した章の見出し行（`## 3. 完了条件` など）はそのまま残し、次の同じ深さ（またはそれより浅い）見出しまでの本文だけを置き換えます。ほかの章や Frontmatter は変更しません。章の本文には、章より 1 段深い小節の見出し（`###`）を含められます。章の見出し（`##` 以浅）や `####` 以深の見出しを含むファイルは拒みます。個票に存在しない章名、読み込めないファイル、または `###` 以外の Markdown 見出しを含むファイルを指定した場合はエラーになり、個票は変更されません。変更は `action: update` の event に `field: section` として記録され、`--commit` と併用した場合は変更された個票とイベントファイルのみが commit されます。
 
+`--section` と `--section-file` はどちらも繰り返し指定でき、指定した順に組にして複数の章を 1 回の記帳（1 件の event と 1 回の commit）で差し替えます。event には本文が変わった章ごとに `field: section` を指定順に記録します。数が合わない場合、同じ章を 2 回指定した場合、いずれかの組が上記のエラーに当たる場合は、どの章も書き込まずにエラーになります。
+
 ```bash
 # 完了条件の章本文をファイルから差し替える
 specdojo register update --project prj-0001 --id PJR-AB12 \
@@ -613,6 +615,11 @@ specdojo register update --project prj-0001 --id PJR-AB12 \
 # 作業内容の章本文を差し替えてコミットする
 specdojo register update --project prj-0001 --id PJR-AB12 \
   --section 作業内容 --section-file tmp/new-tasks.md --commit
+
+# 作業内容と対応結果の章を 1 回の記帳で差し替えてコミットする
+specdojo register update --project prj-0001 --id PJR-AB12 \
+  --section 作業内容 --section-file tmp/new-tasks.md \
+  --section 対応結果 --section-file tmp/new-results.md --commit
 ```
 
 `register add` でも `--section` と `--section-file` を指定でき、template から作った個票の章を起票と同時に埋めます。どちらも繰り返し指定でき、指定した順に組にします。数が合わない場合や、template にない章名・読み込めないファイル・Markdown 見出しを含むファイルを指定した場合は、個票を作らずにエラーになります。外部 project への `register add` では使えません。

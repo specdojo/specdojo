@@ -1,0 +1,26 @@
+`register update` の `--section` と `--section-file` を繰り返し指定できるようにしました。指定した順に組にして、複数の章を 1 回の記帳（event 1 件）と 1 回の commit で書けます。`register add` が使っている組み合わせの処理（`pairSectionOptions`）をそのまま使っています。
+
+対象の 2 つのテストファイルは通りました（42 件）。ただし `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` 全体はまだ流していません。個票の完了条件はこの 3 つを求めていますが、pipeline の指示で親 runner がこの後に流すことになっており、その結果を正とします。
+
+- **数が合わない・値が空・同じ章を 2 回指定**: 章のファイルを読む前（記帳の前）にエラーで止まります。
+- **途中の章でエラー**: 個票に無い章名、読めないファイル、見出しを含むファイルのどれかに当たると、どの章も書き込みません。
+- **1 組だけの指定**: 出力、event の `reason`（`section "<章>" updated`）、エラー文言とも今までどおりです。2 組以上のときの `reason` は `sections "A", "B" updated` です。event には、本文が変わった章ごとに `field: section` を指定順に残します。`--dry-run` では章ごとに `section:` の行を出します。
+- **`--topic` と併用したとき**: この経路でも複数の章を書けます。
+
+**私が決めた点**（個票の対応結果にも書きました）
+
+- 同じ章を 2 回指定したらエラーにしました。後の指定で黙って上書きすると、同じ章の記録が event に 2 件残って紛らわしいためです。`register add` には同じ制約を足していません。
+- 数が合わないときのエラー文言を `--section and --section-file must be specified together in pairs (got N --section and M --section-file)` にそろえました。今の文言を含めたまま数も示すためで、`register add` のエラーも同じ文言に変わります。
+
+**変更したファイル**
+
+- 実装: `src/register/section.ts`（複数の章を順に適用する `replaceTicketSections` を追加）、`create-commands.ts`、`update.ts`、`renumber.ts`、`command-types.ts`
+- テスト: `tests/src/register/section.test.ts` に 3 件追加しました（2 章を 1 回で書く、数の不一致と重複で止まる、2 つ目の章が無いと何も書かない）。1 組だけの既存テストはそのまま通ります。
+- 文書: `docs/ja/specdojo/references/command-reference.md`（オプション表・説明の段落・例）
+- 個票: 作業内容の表をすべて `done` にし、対応結果に実施内容・判断した点・「CHANGELOG に書く事項」（区分 Added と行の文案）を書きました。`CHANGELOG.md` と保護された設定は変えていません。
+
+検証では、`tsc -b`・対象テストの vitest・対象範囲の eslint が通りました（eslint はエラー 0 件。警告 5 件は既存の関数の長さに関するものです）。prettier と markdownlint も問題なく、`npm run validate:history-links` も全件 valid です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`register update` の `--section` / `--section-file` を繰り返し指定にし、複数の章を 1 回の記帳と 1 回の commit で差し替えられるようにした。数の不一致と重複は記帳の前に止まり、1 組だけの指定は今までどおり動く。テスト・コマンドリファレンス・個票も更新した。","handoff":["判断: 同じ章を 2 回指定した場合はエラーにした（後勝ちで上書きすると event に同じ章が 2 件残り紛らわしいため）。`register add` には同じ制約を足していない（本項目の範囲外）。","判断: 数が合わないときのエラー文言を `--section and --section-file must be specified together in pairs (got N --section and M --section-file)` にそろえた。1 組だけのときの文言（`must be specified together`）を含めたまま数も示すため。`register add` の同じエラーも同じ文言になる。","CHANGELOG に書く事項（個票の対応結果にも記載）: 区分 Added。文案「`register update` の `--section` と `--section-file` を繰り返し指定できるようにし、複数の章を 1 回の記帳と 1 回の commit で差し替えられるようにした。数が合わない場合や同じ章を重ねた場合は記帳の前に止まる（PJR-XRR7）。」","`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` は親 runner の検証で確かめる（executor では `tsc -b`、対象テストの vitest、対象範囲の eslint をエラー 0 件で確認済み）。"],"validations":[{"command":"npx vitest run tests/src/register/section.test.ts tests/src/commands/orchestrator-handoff.test.ts","status":"passed","summary":"2 ファイル 42 件が成功"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-xrr7-register-update-multi-section.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"整形済み（変更なし）"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xrr7-register-update-multi-section.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"全件 valid（違反なし）"}]}
+</specdojo_executor_evidence>
