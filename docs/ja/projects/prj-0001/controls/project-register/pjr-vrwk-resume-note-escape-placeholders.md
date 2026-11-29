@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -38,14 +38,24 @@ exec run の --resume-note の文を plan に書くとき、山括弧のプレ�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                             | 担当 | 状態 | メモ                                                       |
+| --- | ------------------------------------------------ | ---- | ---- | ---------------------------------------------------------- |
+| 1   | 再開の指示の山括弧をコードの書式で囲む処理を追加 | DEV  | done | `escapeAnglePlaceholders` を `resumeNotesSection` で適用   |
+| 2   | 単体テストとコマンドリファレンスの更新           | DEV  | done | 山括弧入りの指示で plan を作る確認と、`--resume-note` 注記 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `src/exec/run/resume-notes.ts` に `escapeAnglePlaceholders` を追加し、plan に書く前に山括弧を含む語（`reporter-attempt-<n>` など）を連結した語ごとインラインコードで囲む。lint の検出（`remark-no-unescaped-angle-placeholder`）と同じ単位で囲む。
+- 直し方の理由: 利用者の文を変えず、lint が見る単位で囲めば意味を保ったまま通る。既存のコードスパンは先に切り出して除外するため二重に囲まない。
+- テスト: `tests/src/exec/run/resume-notes.test.ts` に、囲む・二重に囲まない・plan にコード外の山括弧が残らないことを確かめる 2 件を追加した。
+- `docs/ja/specdojo/references/command-reference.md` の `--resume-note` に自動で囲む旨を追記した。
+- 保護された設定の変更は不要。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 案: `exec run --resume-note` の指示に含まれる山括弧のプレースホルダを、plan へ書く前にインラインコードで囲み、`lint-fm-changed` で親の検証が落ちないようにした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 派生元: PJR-XFCT
