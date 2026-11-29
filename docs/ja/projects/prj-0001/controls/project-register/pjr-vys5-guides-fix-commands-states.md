@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vys5-guides-fix-commands-states
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:10:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:09:22Z"
+  conclusion: use-case-guide・orchestrator-operation-guide・quick-start-guide の手順・コマンド・状態の誤りを直した
   derived_from:
     - PJR-ECY2
 ---
