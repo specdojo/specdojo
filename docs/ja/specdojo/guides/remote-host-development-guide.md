@@ -34,7 +34,7 @@ SpecDojo は自律実行を前提とします。次の 2 つが作業端末の�
 
 ノート PC で作業する場合、蓋を閉じる、スリープする、移動する、といった操作で実行が止まります。作業端末とは別に、**動き続けるホストで実行する**構成にすると、この依存が切れます。
 
-`exec run --worktree` は worktree を保持するため、中断しても `--resume` で再開できます。ただし再開の操作は人が行う必要があり、夜間の `routine` では翌朝まで止まります。
+`exec run --worktree` は worktree を保持するため、中断しても `--resume` で再開できます。既定では再開の操作を人が行うため、夜間の `routine` では翌朝まで止まります。exec-defaults の `watch.remedies` で選んだ種類だけは、見張り（routine `rtn-exec-watch-scan`）が再開を自動で打ちます。詳しくは [[specdojo:register-operation-guide|register運用ガイド]] の「止まった実行に手当てを打つ」を参照してください。
 
 ## 2. 構成の要素
 
@@ -50,6 +50,8 @@ SpecDojo は自律実行を前提とします。次の 2 つが作業端末の�
 この文書では Tailscale + SSH + tmux + devcontainer の組み合わせを例にしますが、役割が満たせれば置き換えて構いません。
 
 ### 2.1. Dev Container を生成する（任意）
+
+導入前の前提は `npx specdojo doctor --devcontainer --tmux` で確かめられます。Docker、Dev Container CLI、tmux が足りなければ、入れ方を表示して終了コード 1 で終わります。詳細は [[specdojo:command-reference|コマンドリファレンス]] の `doctor` を参照してください。
 
 利用リポジトリに `.devcontainer/` がない場合は、指定した provider の CLI を含む最小構成を生成できます。まず dry-run で対象を確認します。
 
@@ -97,7 +99,7 @@ scaffold は、常時稼働ホストへの接続と tmux セッションの維�
 
 ### 2.2. 生成した Dev Container をホストで実地確認する
 
-SpecDojo 本体の開発者は、Docker daemon と Dev Container CLI を利用できる Mac のホストで、次の E2E を実行できます。ホストとコンテナで `node_modules` を共有しているため `tsx` は使えません。スクリプトは Node の標準ライブラリだけを使っており、Node 22.18 以上（型を外して直接動かせる版）が必要です。
+この節は SpecDojo 本体のリポジトリの開発者向けです（利用リポジトリには `tools/e2e/` がありません）。SpecDojo 本体の開発者は、Docker daemon と Dev Container CLI を利用できる Mac のホストで、次の E2E を実行できます。ホストとコンテナで `node_modules` を共有しているため `tsx` は使えません。スクリプトは Node の標準ライブラリだけを使っており、Node 22.18 以上（型を外して直接動かせる版）が必要です。
 
 ```bash
 node tools/e2e/devcontainer-host-e2e.ts
@@ -242,7 +244,7 @@ ssh <ホスト名> 'printf "PATH=%s\n" "$PATH"; command -v node || true; command
 
 ### 6.3. コンテナ内の端末で ~/.local/bin の CLI が見つからない
 
-v0.4.0 などで生成した Dev Container 環境では、`devcontainer.json` に `remoteEnv` がないため、コンテナ作成後に開く端末や VS Code のターミナルで `~/.local/bin` が `PATH` に入らず、Claude Code などの CLI が見つからない場合があります。
+現在の `devcontainer scaffold` は `remoteEnv` を出力するため、この節は v0.4.0 などの旧版で生成した環境向けです。旧版で生成した Dev Container 環境では、`devcontainer.json` に `remoteEnv` がないため、コンテナ作成後に開く端末や VS Code のターミナルで `~/.local/bin` が `PATH` に入らず、Claude Code などの CLI が見つからない場合があります。
 
 既存の環境を修正するには、`.devcontainer/devcontainer.json` に `remoteEnv` を追加（または既存の `remoteEnv` に `PATH` を追加）し、コンテナをリビルドしてください。
 
@@ -256,7 +258,7 @@ v0.4.0 などで生成した Dev Container 環境では、`devcontainer.json` �
 
 ### 6.4. クライアント切断時にコンテナが停止する
 
-以前のバージョンで生成した Dev Container 環境では、`devcontainer.json` に `shutdownAction` が指定されていないため、VS Code などのクライアントを切断した際にコンテナが自動的に停止し、コンテナ内で実行中の tmux セッションやバックグラウンド処理が中断することがあります。
+現在の `devcontainer scaffold` は `shutdownAction: "none"` を出力するため、この節も旧版向けです。以前のバージョンで生成した Dev Container 環境では、`devcontainer.json` に `shutdownAction` が指定されていないため、VS Code などのクライアントを切断した際にコンテナが自動的に停止し、コンテナ内で実行中の tmux セッションやバックグラウンド処理が中断することがあります。
 
 既存の環境を修正するには、`.devcontainer/devcontainer.json` に `"shutdownAction": "none"` を追加してください。
 
