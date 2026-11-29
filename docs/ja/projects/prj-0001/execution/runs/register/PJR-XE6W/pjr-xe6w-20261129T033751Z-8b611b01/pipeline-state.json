@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-XE6W",
   "run_id": "pjr-xe6w-20261129T033751Z-8b611b01",
-  "updated_at": "2026-11-29T04:01:24.379Z",
+  "updated_at": "2026-11-29T04:02:42.303Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-29T04:01:24.379Z",
-      "completed_at": null,
+      "completed_at": "2026-11-29T04:02:42.303Z",
       "artifact_ref": null
     }
   },
