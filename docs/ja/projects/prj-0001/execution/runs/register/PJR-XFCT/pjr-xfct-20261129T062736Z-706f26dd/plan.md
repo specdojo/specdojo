@@ -69,6 +69,6 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
 
-- 親の検証 test-docs が tests/src/exec/run-records.test.ts の「keeps the full plan-result-lifecycle-guide layout tree aligned with the path module」で落ちた。ガイドの reporter-attempt-<n>.stdout.log・stderr.log への直しは実装（src/exec/evidence.ts が reporter-attempt-<attempt>.<stream>.log を書く）と実物の実行記録に合っており正しい。古いのはテストの期待値（records.log("reporter.log")）のほうなので、このテストの期待値を実装の名前に合わせて直す（オーケストレーターの判断、2026-11-29）。ガイドの直しは戻さない。直した後に npm run test:docs を通す。
+- 親の検証 test-docs が tests/src/exec/run-records.test.ts の「keeps the full plan-result-lifecycle-guide layout tree aligned with the path module」で落ちた。ガイドの `reporter-attempt-<n>.stdout.log`・stderr.log への直しは実装（src/exec/evidence.ts が `reporter-attempt-<attempt>.<stream>.log` を書く）と実物の実行記録に合っており正しい。古いのはテストの期待値（records.log("reporter.log")）のほうなので、このテストの期待値を実装の名前に合わせて直す（オーケストレーターの判断、2026-11-29）。ガイドの直しは戻さない。直した後に npm run test:docs を通す。
 
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`
