@@ -1,0 +1,53 @@
+---
+specdojo:
+  id: prj-0001:pjr-drd0-orchestrator-skills-foundation
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  difficulty: hard
+  owner: ARC
+  registered_at: "2026-11-29T05:32:22Z"
+  derived_from:
+    - PJR-R2J1
+---
+
+# PJR-DRD0 オーケストレーターの skill を足す仕組みを整える
+
+## 1. 概要
+
+skill を足すたびに必要な写し・検査・本文の呼び出しの書き方を整える
+
+## 2. 入力
+
+- indie の承認（2026-11-29）: PJR-R2J1 の結果から、オーケストレーターがまとめた修正・実装の todo の 1 つとして起票した
+- 担当は種類から入れた。期限は未定
+
+## 3. 完了条件
+
+- PJR-R2J1 の対応結果の「実装の todo の分け方」の 1（土台）を行う。`tools/validate-orchestrator-sync.mjs` の skill の写しの一�
+- をディレクトリの走査にするか一�
+- に足すかを決め、本文の呼び出しの一文の書き方（skill の名前と正本のパスの両方）を本文の冒頭の決まりと食い違わないように整える。
+- オーケストレーターの本文・skill・`.claude/`・`.agents/` は保護された設定のため、executor は変えない。executor が流す場合は、変更の全文の案を個票の対応結果と報告の `handoff` に書く。反映は indie の承認のもと、オーケストレーターが feature ブランチで行う（skill `specdojo-exec-in-session` の手順）。
+- 本文の正本と 4 つの環境のラッパーは、`npm run orchestrator:sync` で写し、`npm run lint:orchestrator-sync` を通す。
+- `npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
