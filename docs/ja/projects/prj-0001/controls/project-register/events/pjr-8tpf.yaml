@@ -93,3 +93,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_8fc46e1e30cf449b8ee00adfd7641ffe
+- v: 1
+  id: reg_f542e8de734d4f889fbc908d3f52853b
+  ts: "2026-11-29T01:08:54Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: specdojo-orchestrator が差分・対応結果・JSEY で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: exec smoke に reopen の後の取り込みの段を足した（d450e25a80）。単体テストと、実際の JSEY が 1 回で通ったことで確かめた
+  previous_event_id: reg_e01efc2356d7454888bec953e38062a7

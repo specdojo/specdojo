@@ -93,3 +93,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b5e5b9fd29c148eb8581453e7cf03095
+- v: 1
+  id: reg_234d8ac4de3e4b618083f2e0e99a3b09
+  ts: "2026-11-29T01:08:12Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: specdojo-orchestrator が差分・対応結果・JSEY で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 旧い置き場の plan・result の変更を範囲の外として報告し統合を止めるようにした（a38125f8dc）。統合テストと JSEY で確かめた
+  previous_event_id: reg_20b2d53b0cbd4458a84cd31c36cf7a64

@@ -38,3 +38,22 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_2de92d60182a4a8bb4e0607523311d1c
+  ts: "2026-11-29T01:09:31Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: specdojo-orchestrator が差分・対応結果・JSEY で確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: PJR-FB3D で直した。旧い置き場の plan・result の変更は範囲の外として報告され、統合が止まる
+  previous_event_id: reg_badfc40422ac44a58ab3f0b93649e910
