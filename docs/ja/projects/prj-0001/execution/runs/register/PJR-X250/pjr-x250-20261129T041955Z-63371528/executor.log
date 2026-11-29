@@ -1,0 +1,24 @@
+PJR-X250 の調査を終え、結果は個票の対応結果にまとめました。ガイドと他の文書、`CHANGELOG.md` は変えていません。個票のほか、作業用の `tmp/check-links.mjs` と `tmp/cmds.sh` を作りました。`tmp/` 配下なので commit 対象外です。
+
+`prettier` で個票を整形し、`npm run -s validate:history-links` は通りました。個票への markdownlint は出力が空でした。`lint:md` ほか親検証は、親 runner が実行します。
+
+## 調査結果
+
+- **対象と照合先:** 7 本を全文読み、`--help` の出力、コマンド・設定・ディレクトリのリファレンス、`CHANGELOG.md`、`package.json`、実コードと照合しました。wikilink と相対リンクにリンク切れはありませんでした。
+- **洗い出した点:** 7 ガイドの表に計 36 件あります（`docs-structure-guide` 6、`docs-editing-guide` 6、`branch-workflow-guide` 6、`project-move-guide` 5、`remote-host-development-guide` 5、`register-operation-guide` 5、`release-v0-3-0-migration-guide` 6）。確認できなかった点は 3 件（`docs-editing-guide` 1 件、`remote-host-development-guide` 1 件、`release-v0-3-0-migration-guide` の公開手順）で、古いとは判定していません。
+- **主な古い記述:**
+  - `project-move-guide` は `project move --check` を「準備中」と書いています。
+  - `release-v0-3-0-migration-guide` は、0.10.0 で削除済みの `config migrate-members` を案内しています。
+  - `branch-workflow-guide` は、同期ブランチ（`sync`）を使う構成の経路を書いていません。
+  - `docs-editing-guide` は、反映済みの `lint:d2` を未反映として書いています。
+  - `register-operation-guide`、`docs-editing-guide`、`project-move-guide` は、ヘルプ非表示の内部互換コマンド（`register build` など）を標準の操作として書いています。
+- **ガイドどうしの食い違い・重複:** `docs-structure-guide` の `execution/` の注記と `runs/` の配置が食い違っています。`directory-layout-reference` も `runs/` が無く古いです。承認方式と `Refs:` の運用が、複数のガイドで重複しています。
+- **todo の分割案:** 9 件の案（T1〜T9）を、対象ガイド・含める点・直す量の見込み・先に決めることとともに 5.9 に書きました。
+- **CHANGELOG に書く事項:** 「なし」と書きました。
+- **作業内容の表:** 行 1〜3 を `done` にしました。行 4（起票して indie に見せる）は orchestrator の作業なので `open` のままです。
+
+`pipeline-state.json` が変更されていますが、これは runner が更新するファイルで、私は編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"対象 7 ガイドを今の CLI・リファレンス・CHANGELOG・コードと照合し、ガイドごとの表、修正 todo 9 件の分割案、CHANGELOG 事項「なし」を個票の対応結果に書いた。ガイドと他の文書は変更していない。","handoff":["個票の 5.9 に修正 todo の分割案 T1 から T9 を書いた。orchestrator が indie に見せて起票を決める（作業内容の行 4 は open のまま）。","決めたこと: `register build`・`dashboard build`・`index build` などの内部互換の入口は、動くため誤りではなく「推奨の入口と違う」と判定した（G2・P2・E1・G1）。","決めたこと: S2 は、ガイドとリファレンスの `runs/` の食い違いのうちリファレンス側（`directory-layout-reference`）が古いと見て、ガイドではなくリファレンスを直す案にした。直す側は todo で確定する。","決めたこと: 配布するガイドが本体の script（`worktree:sync`・`docs:build`・`npm run check`）や prj-0001 の個票 id を指す点は、利用者の環境で動かない可能性として拾った。意図した記述なら、本体の開発者向けと明記する方向にする。","決めたこと: 版固有の `release-v0-3-0-migration-guide` を残すか削るかの方針が無いため、V6 を直す量「大」として T4 で decision を先に置く案にした。","決めたこと: `docs-structure-guide` の `ryu-guide` への参照は「実践の進め方」の言い方に当たるため、拾わなかった。","未確認: E6（docs-site の Mermaid/ELK）、R5（`gh` の権限の説明）、V5 の公開手順の正本、`kata list` の `SOURCE` の出力、`pipeline-state.json` の `stages.integrate.repos` と `SPECDOJO_REPO_<NAME>`、`xrp-*`・`xrr-*` の中身、actor の nickname の一部。これらは古いとは判定していない。","CLI の help の文言（`register --help` の `pjr-index.md`）は、ガイドの todo ではなく別の小さな todo として起票する案。","担当・期限は未定のまま。個票の入力どおり、置き換えていない。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"個票を含む履歴ファイルの Markdown リンク検査が通った"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-x250-guides-audit-docs.md","status":"passed","summary":"個票を整形した"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-x250-guides-audit-docs.md","status":"passed","summary":"個票に対する markdownlint は出力なしで終了した"},{"command":"npm run lint:md","status":"not_applicable","reason":"親 runner が実行する許可済みの検証。親の結果が正"}]}
+</specdojo_executor_evidence>
