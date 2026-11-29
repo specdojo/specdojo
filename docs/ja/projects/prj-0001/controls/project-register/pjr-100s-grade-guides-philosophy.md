@@ -29,7 +29,14 @@ kata と同じく、guide・philosophy・standard・reference をそれぞれの
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- guide・philosophy・standard・reference を、それぞれの書き方の標準（guide-authoring-standard・philosophy-authoring-standard・standard-authoring-standard・reference-authoring-standard）を物差しにして `grade` で評価できるかを調べ、結果を個票の対応結果に書く。調べることは、選び方（`--target`・`--path`）、評価の物差しの解決、結果の保存先、`--changed-only` などの選び方が働くかとする。
+- 足りない点があれば、`grade` の対象の種類に足す実装を行う。実装する場合は、単体テストまたは統合テストで、guide を 1 本選んで評価の計画を作れることと、物差しに対応する書き方の標準が使われることを確かめる。実装の範囲が大きい場合は、実装を別の todo に分ける案を個票の対応結果に書いて止めてよい。
+- kata の grade の周期（評価 → 改善の todo → 型の手直し）と同じ形で、guide などの評価を回す運用の案を、運用メモに足す文案として個票の対応結果に書く。運用メモへの反映はオーケストレーターが行う。
+- コマンドリファレンスの `grade` の記述を、実装に合わせて直す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
