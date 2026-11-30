@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-FBMR",
+  "run_id": "pjr-fbmr-20261130T141630Z-288af638",
+  "updated_at": "2026-11-30T14:16:52.313Z",
+  "stages": {
+    "executor": {
+      "status": "pending",
+      "actor": "sonnet-executor",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "running",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-30T14:16:52.313Z",
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FBMR/pjr-fbmr-20261130T141630Z-288af638/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FBMR/pjr-fbmr-20261130T141630Z-288af638/result.md"
+  }
+}
