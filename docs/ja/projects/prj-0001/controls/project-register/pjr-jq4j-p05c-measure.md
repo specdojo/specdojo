@@ -8,7 +8,7 @@ specdojo:
     - prj-0001:pjr-index
   item_type: todo
   item_status: open
-  priority: medium
+  priority: low
   registered_at: "2026-11-30T12:52:08Z"
 ---
 
