@@ -210,3 +210,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_81639f2bde994883803ebf6c7a4bf791
+- v: 1
+  id: reg_702b46a32b1940339fa0ee6ac1a66888
+  ts: "2026-11-30T01:54:12Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "4 回目の後の型の grade（opus、2026-11-30）で rulebook が pass 95、sample が pass 96。残る minor は手直しの範囲と止め方の決まりに従い記録だけにする: 言い直しの集約（F001）、備考の空の値をコマンドの - にそろえる（F002）、項目 ID のない項目をコマンドが検出しない（F003、requirements.ts）、sample の要求列の書式と充足状況サマリの手書きの例（F004・F005）。3 回目の完了条件の @req: 省略の但し書きはオーケストレーターの誤りで、4 回目で直した"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: "trc-requirements-to-tests の型を、自動化したテストはテストコードの @req: tag、自動化しないテストはケースの表の要求列から生成するビューに改め、生成の手順を specdojo test-docs generate の手順にした"
+  previous_event_id: reg_05be5e03c5a94d588c0b4dac76d831f4
