@@ -67,16 +67,24 @@ _GROUP_NAME_ グループは全体概要の _AREA_COUNT_ 領域を引き継ぐ�
 
 ## 5. 概念データフロー
 
-_TODO_: 「プロセス領域」の各表の行を一つのプロセスノードとして配置し、同一グループ内の領域間の受け渡し、起点イベント、「データストア」の各行、必要な外部主体、グループ外の委譲先をつなぐ。条件付き・選択プロセスは、起動する経路と非起動でも正常完了する経路の双方をたどれるようにする。図は領域ごと、または業務の性質が近いプロセスごとに分ける。一図のプロセスノードが 15 個を超える場合も分割する。
+_TODO_: 「プロセス領域」の各表の行を一つのプロセスノードとして配置し、同一グループ内の領域間の受け渡し、起点イベント、「データストア」の各行、必要な外部主体、グループ外の委譲先をつなぐ。条件付き・選択プロセスは、起動する経路と非起動でも正常完了する経路の双方をたどれるようにする。図は領域ごと、または業務の性質が近いプロセスごとに分ける。一図のプロセスノードが 15 個を超える場合も分割する。プロセスは主な担当のレーンに置き、受け渡しのラベルの先頭に手順の番号を付けて、誰が・どの順で・何を渡すかを読めるようにする。
 
 ### 5.1. _FLOW_SCOPE_NAME_（_AREA_ID_RANGE_）
 
-<!-- 以下は D2 の例。記法は全体概要の「凡例（本プロダクト共通）」の宣言に従う。凡例が D2 を宣言した場合は specdojo:cdfd-d2-rulebook に従い、凡例が Mermaid を宣言した場合、記法を宣言しない場合、または凡例がない場合は、本図を specdojo:cdfd-mermaid-rulebook に従う Mermaid の flowchart へ置き換える。色・絵文字の割り当ては凡例があればそれに合わせる。対象グループで使わない雛形のノード・線・classes は削除し、物を渡す線には material_flow class、現物の保管先には physical_store class を使う。 -->
+<!-- 以下は D2 の例。記法は全体概要の「凡例（本プロダクト共通）」の宣言に従う。凡例が D2 を宣言した場合は specdojo:cdfd-d2-rulebook に従い、凡例が Mermaid を宣言した場合、記法を宣言しない場合、または凡例がない場合は、本図を specdojo:cdfd-mermaid-rulebook に従う Mermaid の flowchart へ置き換える（レーンは subgraph、lane class）。色・絵文字の割り当ては凡例があればそれに合わせる。対象グループで使わない雛形のノード・線・classes は削除し、物を渡す線には material_flow class、現物の保管先には physical_store class を使う。 -->
+
+<!-- レーンと手順番号の約束: 担当（人・システム・外部主体・他グループ）ごとに一番外のコンテナ（lane class）を作り、表示ラベルを担当名にする。プロセスは主な担当のレーン、外部主体と他グループの委譲先代表ノードはその主体のレーン、イベントは出来事を起こした担当のレーン（起こした担当を決められない出来事は起動するプロセスのレーン）に置く。データストアと物理保管はどのレーンにも入れず一番外に置く。レーンは、手順の番号で最初に登場する担当が一番上になる順に書き、上にあるノードへ戻る線は a <- b と書く。レーンどうしに配置制御用の線を引かず、grid-rows・grid-columns も使わない。番号は図ごとに 1 から、受け渡しが起こる順に一本ずつ振り、データストアの参照・更新とイベントからの起動条件も数える。条件で経路が分かれる場合は、分かれる前までを通して振り、分かれた後は先に書く経路から経路ごとに続きの番号を振る。 -->
 
 ```d2
 direction: down
 
 classes: {
+  lane: {
+    style: {
+      fill: "#f3eef8"
+      stroke: "#9575cd"
+    }
+  }
   process: {
     shape: rectangle
     style: {
@@ -134,19 +142,25 @@ classes: {
   }
 }
 
-external: "_EXTERNAL_NAME_" { class: actor }
-start_event: "_START_EVENT_" { class: event }
-process: "_PROCESS_ID_ _PROCESS_NAME_" { class: process }
+external_lane: "_EXTERNAL_ROLE_NAME_" {
+  class: lane
+  external: "_EXTERNAL_NAME_" { class: actor }
+  start_event: "_START_EVENT_" { class: event }
+}
+owner_lane: "_OWNER_ROLE_NAME_" {
+  class: lane
+  process: "_PROCESS_ID_ _PROCESS_NAME_" { class: process }
+}
 master_store: "_MASTER_STORE_NAME_" { class: store_master }
 transaction_store: "_TRANSACTION_STORE_NAME_" { class: store_transaction }
 
-external -> start_event: "_EVENT_INPUT_LABEL_"
-start_event -> process: "起動条件"
-master_store -> process: "_REFERENCE_LABEL_"
-process -> transaction_store: "_OUTPUT_LABEL_"
+external_lane.external -> external_lane.start_event: "1. _EVENT_INPUT_LABEL_"
+external_lane.start_event -> owner_lane.process: "2. 起動条件"
+owner_lane.process <- master_store: "3. _REFERENCE_LABEL_"
+owner_lane.process -> transaction_store: "4. _OUTPUT_LABEL_"
 ```
 
-_TODO_: 凡例の適用元を書く。全体概要に「凡例（本プロダクト共通）」がある場合はその章を参照し、ない場合は「ノード形状・線種・色・絵文字は `specdojo:cdfd-mermaid-rulebook` の既定凡例に従う」と書く。続けて、使用した線種（D2 は `->`・`<-` と `material_flow` class、Mermaid は `-->` / `==>`）、省略した入出力と理由、別図と共有するノード、他グループの内部処理を省略したことを 1〜2 文で書く。状態名をノードとして並べず、状態間の遷移を描かない。
+_TODO_: 凡例の適用元を書く。全体概要に「凡例（本プロダクト共通）」がある場合はその章を参照し、ない場合は「ノード形状・線種・色・絵文字は `specdojo:cdfd-mermaid-rulebook` の既定凡例に従う」と書く。続けて、使用した線種（D2 は `->`・`<-` と `material_flow` class、Mermaid は `-->` / `==>`。Mermaid は囲みの種類も）、省略した入出力と理由、別図と共有するノード、他グループの内部処理を省略したことを 1〜2 文で書く。条件で経路が分かれる図では、経路ごとの番号の範囲も書く。状態名をノードとして並べず、状態間の遷移を描かない。
 
 <!-- 図が一つで足りる場合は 5.1 の見出しを削除して図を直下へ置く。複数図に分ける場合は 5.2 以降として同じ「見出し＋図＋直後の注記」を繰り返す。 -->
 
