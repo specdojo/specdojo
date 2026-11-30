@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "queue_id": "day-2026-12-01-grade11",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-30T15:38:23.266Z",
+  "updated_at": "2026-11-30T15:43:04.673Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "grade",
+      "argv": [
+        "grade",
+        "run",
+        "--project",
+        "prj-0001",
+        "--target",
+        "deliverable",
+        "--run-id",
+        "bps-f0c7-2026-12-01",
+        "--by",
+        "opus-review-executor",
+        "--fallback-by",
+        "sol-review-executor",
+        "--path",
+        "docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md",
+        "--path",
+        "docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md",
+        "--path",
+        "docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md"
+      ],
+      "started_at": "2026-11-30T15:38:23.703Z",
+      "completed_at": "2026-11-30T15:43:04.671Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}

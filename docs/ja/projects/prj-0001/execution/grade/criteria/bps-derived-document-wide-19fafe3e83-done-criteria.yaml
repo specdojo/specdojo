@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: bps-derived-document-wide-grade-criteria
+document: bps-derived-document-wide
+path: docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md
+graded_at: "2026-11-30T17:45:11.340Z"
+graded_by: sol-review-executor
+content_hash: 9b61346d04a079da57b9f094db3c7e9c47e28ec70be7ea68da21db7cd136754a
+summary:
+  satisfied: 3
+  unsatisfied: 2
+  total: 5
+criteria:
+  - id: DC-001
+    text: トリガー・前提・入力・処理・出力が業務観点で正確に記述されていること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: unsatisfied
+    reason: YAML ゼロ件時に索引生成まで省略する読みになる分岐があり、要求区分に対応する処理を正確に確定できない。
+  - id: DC-002
+    text: プロセスのスコープと業務的妥当性を承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-purpose-alignment
+    status: satisfied
+  - id: DC-003
+    text: システム設計・機能設計の入力として参照できること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: satisfied
+  - id: DC-004
+    text: テストシナリオ設計・受入条件との対応が確認できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: unsatisfied
+    reason: 索引を含む要求の YAML ゼロ件時、および T-02 のページ未生成・CLI 不在時について受入条件との対応が不足している。
+  - id: DC-005
+    text: 実装設計（サービス・ユースケース）の基礎として参照できること
+    roles:
+      - DEV
+    viewpoint: vp-dev-implementation-readiness
+    status: satisfied

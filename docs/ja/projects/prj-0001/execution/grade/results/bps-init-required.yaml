@@ -1,0 +1,311 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-init-required
+path: docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 80
+graded_at: "2026-11-30T17:56:24.780Z"
+graded_by: sol-review-executor
+content_hash: fe36a95545fbb3959851cfd61d9f421e7a2a8650ab93cbaf65dd8e259882a5df
+source_hashes:
+  catalog-entry: 0a5f3ccd1a121ebf53ae21aa4cb922c02cafbfc681383fd0bf3f2e11bbadef7f
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 94
+  planning:
+    score: 83
+  business:
+    score: 83
+  consistency:
+    score: 75
+  architecture:
+    score: 92
+  usability:
+    score: 100
+  implementation:
+    score: 75
+  quality:
+    score: 50
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 3
+    score: 75
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 3
+    score: 75
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 2
+    score: 50
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 2
+    score: 50
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 2
+    score: 50
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 3
+    score: 75
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 6
+  minor: 6
+  note: 1
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 55
+    anchor: >-
+      `S-02` で条件付きの導入条件を選んだ場合、その確定と配置は [[bps-init-optional|初期セットアップ・条件付きプロセス]] が担い、`S-05` で合流する。`S-05`
+      の記録は初期化の外で実施者が行う（[[specdojo:quick-start-guide|Quick Start ガイド]]）。記録前の状態では、作業ツリーで動く後続の実行が設定を読めない。
+    message: 条件付きプロセスへ渡して S-05 で合流する説明では、必須側の S-03・S-04 をいつ実施するかが明確でないため、共通構成の初期化と条件付き構成の配置の実施順を示して作業計画に使えるようにする必要がある。
+    message_ja: 条件付きプロセスへ渡して S-05 で合流する説明では、必須側の S-03・S-04 をいつ実施するかが明確でないため、共通構成の初期化と条件付き構成の配置の実施順を示して作業計画に使えるようにする必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 91
+    anchor: >-
+      | `U-02` _UNDECIDED_: 稼働構成が既にあるリポジトリでは初期化が稼働構成を書かず、別のプロジェクトを登録しない。2
+      件目のプロジェクトの追加をどの領域の流れとするかが定まっていない                       | 3章、`T-01`          | 本流れは稼働構成のないリポジトリに限る。追加は `P-12`
+      の扱いとして留保する                                        |
+    message: U-02 の追加プロジェクトの扱いと U-03 の再実施検証には、当面の扱いだけがあり、課題・リスクとしての引き継ぎ先や確認責任を追える登録項目への参照がないため、それぞれの追跡先を示す必要がある。
+    message_ja: U-02 の追加プロジェクトの扱いと U-03 の再実施検証には、当面の扱いだけがあり、課題・リスクとしての引き継ぎ先や確認責任を追える登録項目への参照がないため、それぞれの追跡先を示す必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 55
+    anchor: >-
+      `S-02` で条件付きの導入条件を選んだ場合、その確定と配置は [[bps-init-optional|初期セットアップ・条件付きプロセス]] が担い、`S-05` で合流する。`S-05`
+      の記録は初期化の外で実施者が行う（[[specdojo:quick-start-guide|Quick Start ガイド]]）。記録前の状態では、作業ツリーで動く後続の実行が設定を読めない。
+    message: >-
+      条件付きの導入条件を選ぶと条件付きプロセスから S-05 へ合流するが、その参照先はプロジェクト登録・人間名簿などを作成する必須側の S-03
+      を代替していないため、条件付き処理でも共通の必須構成を作成する経路と、登録簿なし・provider なしの場合に適用する出力条件を明記する必要がある。
+    message_ja: >-
+      条件付きの導入条件を選ぶと条件付きプロセスから S-05 へ合流するが、その参照先はプロジェクト登録・人間名簿などを作成する必須側の S-03
+      を代替していないため、条件付き処理でも共通の必須構成を作成する経路と、登録簿なし・provider なしの場合に適用する出力条件を明記する必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 30
+    anchor: "- 実施場所が一時ディレクトリの直下でない。不成立なら `E-02` とする。"
+    message: >-
+      本文30行・71行は「一時ディレクトリの直下」を禁止するが、復元元として挙げた src/commands/init.ts:772 はリポジトリのルートと tmpdir()
+      自体が一致する場合だけを拒否するため、一時ディレクトリ配下のプロジェクトまで禁止すると読める記述を、実装の境界に合わせて修正する必要がある。
+    message_ja: >-
+      本文30行・71行は「一時ディレクトリの直下」を禁止するが、復元元として挙げた src/commands/init.ts:772 はリポジトリのルートと tmpdir()
+      自体が一致する場合だけを拒否するため、一時ディレクトリ配下のプロジェクトまで禁止すると読める記述を、実装の境界に合わせて修正する必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 71
+    anchor: >-
+      | `E-02`  | `S-03`         | 実施場所が一時ディレクトリの直下である                                                       |
+      流れ全体。何も書き込まない | ARC  |
+      初期化を拒否する                                                                                         | プロジェクトリポジトリへ移って
+      `S-02` からやり直す                                                       |
+    message: E-02 の「一時ディレクトリの直下」では、一時ディレクトリ自体とその配下のリポジトリを区別できないため、拒否する場所と許容する場所を明示して設計入力となる制約を確定する必要がある。
+    message_ja: E-02 の「一時ディレクトリの直下」では、一時ディレクトリ自体とその配下のリポジトリを区別できないため、拒否する場所と許容する場所を明示して設計入力となる制約を確定する必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 初期セットアップ・必須プロセス"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 24%（1,153 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 24%（1,153 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F007
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 55
+    anchor: >-
+      `S-02` で条件付きの導入条件を選んだ場合、その確定と配置は [[bps-init-optional|初期セットアップ・条件付きプロセス]] が担い、`S-05` で合流する。`S-05`
+      の記録は初期化の外で実施者が行う（[[specdojo:quick-start-guide|Quick Start ガイド]]）。記録前の状態では、作業ツリーで動く後続の実行が設定を読めない。
+    message: >-
+      条件付きプロセスへ分岐した場合に、共通のプロジェクト登録・名簿作成と provider
+      配置のどこを必須側で実行し、どこを参照先で置き換えるかが定まっていないため、条件ごとの実行対象と合流条件を示してサービス・ユースケース設計の入力を確定する必要がある。
+    message_ja: >-
+      条件付きプロセスへ分岐した場合に、共通のプロジェクト登録・名簿作成と provider
+      配置のどこを必須側で実行し、どこを参照先で置き換えるかが定まっていないため、条件ごとの実行対象と合流条件を示してサービス・ユースケース設計の入力を確定する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-dev-testability
+    line: 84
+    anchor: >-
+      | 記録と引き渡し | `S-04` まで完了する                                     | 生成物が Git
+      に記録され、オーケストレーターから最初の起票へ進める                     | Git の履歴、次の手順の案内                   |
+    message: 8章には E-04 に対応する受入行がなく、原本不足や途中書き込み失敗で停止すること、既書き込み分が残ること、原因除去後の再実施で必要な構成が揃うことを確認する入力条件・期待結果・記録を定義する必要がある。
+    message_ja: 8章には E-04 に対応する受入行がなく、原本不足や途中書き込み失敗で停止すること、既書き込み分が残ること、原因除去後の再実施で必要な構成が揃うことを確認する入力条件・期待結果・記録を定義する必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 55
+    anchor: >-
+      `S-02` で条件付きの導入条件を選んだ場合、その確定と配置は [[bps-init-optional|初期セットアップ・条件付きプロセス]] が担い、`S-05` で合流する。`S-05`
+      の記録は初期化の外で実施者が行う（[[specdojo:quick-start-guide|Quick Start ガイド]]）。記録前の状態では、作業ツリーで動く後続の実行が設定を読めない。
+    message: 条件付き経路で必須構成を成立させる処理が不明確なため DC-001・DC-003・DC-005 を、E-04 の受入対応がないため DC-004 を充足と判断できず、実行経路と受入観点を補う必要がある。
+    message_ja: 条件付き経路で必須構成を成立させる処理が不明確なため DC-001・DC-003・DC-005 を、E-04 の受入対応がないため DC-004 を充足と判断できず、実行経路と受入観点を補う必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-qe-verifiability
+    line: 83
+    anchor: >-
+      | 既存ファイル   | `E-03` の条件に当たる                                   |
+      既存の内容が保たれ、スキップした対象を示す                                            | 初期化の出力、既存ファイルの差分なし         |
+    message: >-
+      既存ファイルの確認記録を一律に「差分なし」としているが、E-03 は既存の除外規則への不足分追記を許可しているため、既存の .gitignore
+      への正常な追記を不合格にしないよう、追記を許容する条件と変更してはいけない既存内容を分けて定義する必要がある。
+    message_ja: >-
+      既存ファイルの確認記録を一律に「差分なし」としているが、E-03 は既存の除外規則への不足分追記を許可しているため、既存の .gitignore
+      への正常な追記を不合格にしないよう、追記を許容する条件と変更してはいけない既存内容を分けて定義する必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 73
+    anchor: >-
+      | `E-04`  | `S-04`         | 配る原本が欠けている、または書き込みが途中で失敗した                                         | 失敗した時点以降の配置    
+      | ARC  | 理由を示して停止する。書き込めた分は残る                                                                 |
+      原因を除いて再実施する。既存のファイルはスキップされる。_ASSUMPTION_: 再実施で残りを補える（9章 `U-03`） |
+    message: E-04 は「書き込みが途中で失敗した」場合を扱う一方、対象ステップを S-04 だけに限定しており、S-03 の稼働構成・名簿・登録簿の書き込み失敗の停止範囲と再開先がないため、対象を広げるか別の例外へ対応付ける必要がある。
+    message_ja: E-04 は「書き込みが途中で失敗した」場合を扱う一方、対象ステップを S-04 だけに限定しており、S-03 の稼働構成・名簿・登録簿の書き込み失敗の停止範囲と再開先がないため、対象を広げるか別の例外へ対応付ける必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ops-operability
+    line: 73
+    anchor: >-
+      | `E-04`  | `S-04`         | 配る原本が欠けている、または書き込みが途中で失敗した                                         | 失敗した時点以降の配置    
+      | ARC  | 理由を示して停止する。書き込めた分は残る                                                                 |
+      原因を除いて再実施する。既存のファイルはスキップされる。_ASSUMPTION_: 再実施で残りを補える（9章 `U-03`） |
+    message: >-
+      E-04 は既書き込み分を残して再実施するが、3章は稼働構成が存在しないことを前提としているため、S-03
+      完了後の失敗から復旧する場合に既存構成を伴う再実施を許す条件と確認対象を明示し、新規開始の対象外条件と区別する必要がある。
+    message_ja: >-
+      E-04 は既書き込み分を残して再実施するが、3章は稼働構成が存在しないことを前提としているため、S-03
+      完了後の失敗から復旧する場合に既存構成を伴う再実施を許す条件と確認対象を明示し、新規開始の対象外条件と区別する必要がある。
+    cause:
+      type: document
+  - id: F013
+    severity: major
+    rule: vp-qe-config-validity
+    line: 73
+    anchor: >-
+      | `E-04`  | `S-04`         | 配る原本が欠けている、または書き込みが途中で失敗した                                         | 失敗した時点以降の配置    
+      | ARC  | 理由を示して停止する。書き込めた分は残る                                                                 |
+      原因を除いて再実施する。既存のファイルはスキップされる。_ASSUMPTION_: 再実施で残りを補える（9章 `U-03`） |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 1
+  total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-003:
+      - ARC
+    DC-004:
+      - QE
+    DC-005:
+      - DEV
+  detail_ref: bps-init-required-grade-criteria
+size_metrics:
+  characters: 4823
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.26
+  operations_characters: 1153
+  operations_ratio: 0.24

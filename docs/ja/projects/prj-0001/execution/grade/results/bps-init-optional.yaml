@@ -1,0 +1,293 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-init-optional
+path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 79
+graded_at: "2026-11-30T17:53:11.820Z"
+graded_by: sol-review-executor
+content_hash: ff84a898cbcd0ce8a06d7ad60b5d21a6ea61e4e96f2b467dcbffccc06e8d5929
+source_hashes:
+  catalog-entry: c7f336c700867842e8e25a8e5dbaa8b256b4b1e36c29faf442a96c1618bea90c
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 88
+  planning:
+    score: 100
+  business:
+    score: 75
+  consistency:
+    score: 50
+  architecture:
+    score: 100
+  usability:
+    score: 100
+  implementation:
+    score: 75
+  quality:
+    score: 56
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 1
+    score: 25
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 3
+    score: 75
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 2
+    score: 50
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 2
+    score: 50
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 9
+  minor: 1
+  note: 0
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 66
+    anchor: >-
+      | provider ごとの雛形と起動入口 | 全参加者、AI Agent     | 選んだ provider の分だけ揃い、選ばない provider の分がない         | 稼働構成                
+      | オーケストレーターの起動         |
+    message: >-
+      出力の確定条件を「選ばない provider の分がない」としているが、既存構成を保護する方針では、以前からある未選択 provider
+      の構成は残り得る。今回新たに配置する対象と既存構成を含む最終状態を区別し、既存構成を削除せずに満たせる受入条件へ修正する必要がある。
+    message_ja: >-
+      出力の確定条件を「選ばない provider の分がない」としているが、既存構成を保護する方針では、以前からある未選択 provider
+      の構成は残り得る。今回新たに配置する対象と既存構成を含む最終状態を区別し、既存構成を削除せずに満たせる受入条件へ修正する必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 80
+    anchor: >-
+      | `E-04`  | `S-05`         | 規模別の雛形からカタログを作れない                                                            |
+      カタログ以降の配置         | ARC  | 理由を示して停止する。注意の対象は示して続ける                                           |
+      原因を除いて再実施する。カタログを作らずに進め、後から `P-03` で整えることも代替成果とする     |
+    message: >-
+      E-04
+      は同じ検出条件に「理由を示して停止する」と「注意の対象は示して続ける」を併記しており、停止と継続を選ぶ条件が分からない。カタログを確定できない失敗と、配置を継続できる警告を分け、それぞれの後続処理と代替成果を定義する必要がある。
+    message_ja: >-
+      E-04
+      は同じ検出条件に「理由を示して停止する」と「注意の対象は示して続ける」を併記しており、停止と継続を選ぶ条件が分からない。カタログを確定できない失敗と、配置を継続できる警告を分け、それぞれの後続処理と代替成果を定義する必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 78
+    anchor: >-
+      | `E-02`  | `S-04`         | 選んだ provider の配布原本に通常の executor か reporter の定義がない                          |
+      委譲の構成以降             | ARC  | 理由を示して停止する。それまでに書いた構成は残る                                         | 原本を直すか provider
+      を選び直して再実施する。_ASSUMPTION_: 再実施で残りを補える（9章 `U-02`） |
+    message: >-
+      本文29行は必須プロセスの前提条件を要求し、参照先 docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
+      の3章は「対象のリポジトリに稼働構成がまだない」と定めているが、E-02 は書き込んだ構成を残して再実施するとしている。既存の稼働構成がある状態で再開できる例外条件と再開位置を、両文書で整合させる必要がある。
+    message_ja: >-
+      本文29行は必須プロセスの前提条件を要求し、参照先 docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
+      の3章は「対象のリポジトリに稼働構成がまだない」と定めているが、E-02 は書き込んだ構成を残して再実施するとしている。既存の稼働構成がある状態で再開できる例外条件と再開位置を、両文書で整合させる必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 80
+    anchor: >-
+      | `E-04`  | `S-05`         | 規模別の雛形からカタログを作れない                                                            |
+      カタログ以降の配置         | ARC  | 理由を示して停止する。注意の対象は示して続ける                                           |
+      原因を除いて再実施する。カタログを作らずに進め、後から `P-03` で整えることも代替成果とする     |
+    message: E-04 に停止と継続の判定基準がなく、S-06 以降を実行する条件と S-08 へ到達できる条件を実装設計で確定できない。警告で続ける場合と失敗で中断する場合を分け、各経路で残る構成と次のステップを明示する必要がある。
+    message_ja: E-04 に停止と継続の判定基準がなく、S-06 以降を実行する条件と S-08 へ到達できる条件を実装設計で確定できない。警告で続ける場合と失敗で中断する場合を分け、各経路で残る構成と次のステップを明示する必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-dev-testability
+    line: 84
+    anchor: >-
+      | 観点           | 入力条件                                                   |
+      期待する業務成果                                                                   | 確認可能な記録                        |
+    message: >-
+      受入観点にカタログの正常配置、Dev Container・tmux・Git hook・CI・Slidev の選択反映、登録簿を作らない選択を直接確認する行がなく、E-02・E-04
+      の確認も停止理由の表示までにとどまる。対象となる出力と再開後の到達状態について、入力条件・期待結果・確認記録を対応付ける必要がある。
+    message_ja: >-
+      受入観点にカタログの正常配置、Dev Container・tmux・Git hook・CI・Slidev の選択反映、登録簿を作らない選択を直接確認する行がなく、E-02・E-04
+      の確認も停止理由の表示までにとどまる。対象となる出力と再開後の到達状態について、入力条件・期待結果・確認記録を対応付ける必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 66
+    anchor: >-
+      | provider ごとの雛形と起動入口 | 全参加者、AI Agent     | 選んだ provider の分だけ揃い、選ばない provider の分がない         | 稼働構成                
+      | オーケストレーターの起動         |
+    message: >-
+      DC-001 が求める出力の正確性は既存構成保護と未選択 provider 不在の条件が両立しないため、DC-004 が求める受入条件との対応は条件付き構成と再開経路の確認不足のため、DC-005 が求める実装設計への接続は
+      E-04 の停止・継続条件が未確定のため満たされていない。各不足を本文で解消する必要がある。
+    message_ja: >-
+      DC-001 が求める出力の正確性は既存構成保護と未選択 provider 不在の条件が両立しないため、DC-004 が求める受入条件との対応は条件付き構成と再開経路の確認不足のため、DC-005 が求める実装設計への接続は
+      E-04 の停止・継続条件が未確定のため満たされていない。各不足を本文で解消する必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-verifiability
+    line: 86
+    anchor: >-
+      | provider の組  | 2 つの provider を選ぶ。別の実施では provider をなしにする | 選んだ provider の分だけ雛形と起動入口が揃う。なしでは雛形も案内もない             |
+      起動入口、初期化の次の手順の案内      |
+    message: >-
+      provider をなしにした場合の期待結果を「雛形も案内もない」としているが、E-03
+      は既存の雛形を保持するため、既存雛形がある入力では保護に成功してもこの条件に不合格となる。新規配置がないこと、起動案内がないこと、既存内容が保持されることを分けて判定できる条件にする必要がある。
+    message_ja: >-
+      provider をなしにした場合の期待結果を「雛形も案内もない」としているが、E-03
+      は既存の雛形を保持するため、既存雛形がある入力では保護に成功してもこの条件に不合格となる。新規配置がないこと、起動案内がないこと、既存内容が保持されることを分けて判定できる条件にする必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 80
+    anchor: >-
+      | `E-04`  | `S-05`         | 規模別の雛形からカタログを作れない                                                            |
+      カタログ以降の配置         | ARC  | 理由を示して停止する。注意の対象は示して続ける                                           |
+      原因を除いて再実施する。カタログを作らずに進め、後から `P-03` で整えることも代替成果とする     |
+    message: >-
+      E-04 の停止範囲は「カタログ以降の配置」とされる一方、処置には継続も含まれ、その場合の合流先がない。停止する例外と継続する経路を分離し、S-05
+      の完了条件および91行の「成功と扱わず」という期待結果との対応を揃える必要がある。
+    message_ja: >-
+      E-04 の停止範囲は「カタログ以降の配置」とされる一方、処置には継続も含まれ、その場合の合流先がない。停止する例外と継続する経路を分離し、S-05
+      の完了条件および91行の「成功と扱わず」という期待結果との対応を揃える必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-ops-operability
+    line: 98
+    anchor: >-
+      | `U-02` _ASSUMPTION_: 途中で停止した後の再実施で残りを補えることは、既存ファイルのスキップ（`src/commands/init.ts`）から推した。途中の状態からの再実施を確かめた記録はない |
+      `E-02`、`E-04`       | 再実施を再開手段とする。確かめた記録ができたら仮定を外す                                                          |
+    message: >-
+      再実施を再開手段としているが、途中停止後には稼働構成が残る一方、29行で継承する前提は稼働構成がない状態を要求している。元の導入条件を保持して未配置分を補う再開経路と、条件を変更する場合に P-12
+      へ渡す境界を明示する必要がある。
+    message_ja: >-
+      再実施を再開手段としているが、途中停止後には稼働構成が残る一方、29行で継承する前提は稼働構成がない状態を要求している。元の導入条件を保持して未配置分を補う再開経路と、条件を変更する場合に P-12
+      へ渡す境界を明示する必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-qe-config-validity
+    line: 78
+    anchor: >-
+      | `E-02`  | `S-04`         | 選んだ provider の配布原本に通常の executor か reporter の定義がない                          |
+      委譲の構成以降             | ARC  | 理由を示して停止する。それまでに書いた構成は残る                                         | 原本を直すか provider
+      を選び直して再実施する。_ASSUMPTION_: 再実施で残りを補える（9章 `U-02`） |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+level_corrections:
+  - viewpoint: vp-ba-requirements-completeness
+    original_level: 2
+    corrected_level: 1
+done_criteria:
+  satisfied: 2
+  total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
+    DC-005:
+      - DEV
+  detail_ref: bps-init-optional-grade-criteria
+size_metrics:
+  characters: 5168
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.35
+  operations_characters: 971
+  operations_ratio: 0.19

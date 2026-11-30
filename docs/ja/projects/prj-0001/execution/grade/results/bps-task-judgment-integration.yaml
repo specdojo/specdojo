@@ -1,0 +1,260 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-task-judgment-integration
+path: docs/ja/product/010-business-specs/030-business-model/bps-task-judgment-integration.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 92
+graded_at: "2026-11-30T17:38:30.460Z"
+graded_by: opus-review-executor
+content_hash: d5b9864b6bccbacaeab87ea4ae3790a256a5cb5b93f7d5cc277856eae5f611f1
+source_hashes:
+  catalog-entry: be05960cf19ed55aac09844cebd91521ff6104d6e3928d915c7124c39797847e
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bps-task-verification: d04d7954b6d67effc5eaabc654cd6da3a2131bcb38c28421863d9fb89ccdd365
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 92
+  business:
+    score: 100
+  consistency:
+    score: 88
+  architecture:
+    score: 100
+  usability:
+    score: 88
+  implementation:
+    score: 100
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 3
+    score: 75
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 1
+  minor: 9
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 13
+    anchor: >-
+      - 対象外: 検証そのもの（[[bps-task-verification|成果検証]]）、成果物の品質の評価（[[bps-deliverable-evaluation|成果物評価]]）、業務上の完了可否の判断と成果物の
+      `status` の `ready`
+      への更新（[[bps-task-completion|タスク完了]]）、複数タスクの成果の統合の順番と後片付け（`bps-parallel-sync-integration`・`bps-parallel-main-promotion`）、結果の記述の規則の詳細（`br-execution-result-judgment`）
+    message: >-
+      対象外で「結果の記述の規則の詳細」の委譲先にした `br-execution-result-judgment` は、カタログにあるだけで成果物がまだない。未作成の依存として未決事項に挙げ、作成までの S-01
+      の記述規則の扱いを示すべきである。
+    message_ja: >-
+      対象外で「結果の記述の規則の詳細」の委譲先にした `br-execution-result-judgment` は、カタログにあるだけで成果物がまだない。未作成の依存として未決事項に挙げ、作成までの S-01
+      の記述規則の扱いを示すべきである。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: >-
+      本書は [[cdfd-overview|概念データフロー図（全体概要）]] の `P-07` のうち、統合と記録を具体化する。内容は現行の SpecDojo の動きから復元した。根拠は
+      [[specdojo:exec-operation-guide|exec運用ガイド]] の executor / reporter pipeline と blocked
+      タスクの復帰の節、[[specdojo:exec-worktree-guide|exec worktree運用ガイド]] の commit・merge・complete / block
+      の節、[[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]、[[sf-task-execution|システム化機能（タスク実行）]]
+      の「統合・完了と状態」である。本書が記録する完了は、後続のタスクへ進むための作業の報告であり、[[bps-task-completion|タスク完了]] の判断を置き換えない。
+    message: 「本書が記録する完了は…タスク完了の判断を置き換えない」は、7行目（業務目的）・13行目（対象外）・56行目（S-05 の補足）と同じ判断の言い直しである。1か所（S-05 の補足など）にまとめ、ほかは削ってよい。
+    message_ja: 「本書が記録する完了は…タスク完了の判断を置き換えない」は、7行目（業務目的）・13行目（対象外）・56行目（S-05 の補足）と同じ判断の言い直しである。1か所（S-05 の補足など）にまとめ、ほかは削ってよい。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 25
+    anchor: "`T-02` は結果と状態の記録（`S-01`、`S-05`）だけを行い、統合を起動しない。`T-03` は作業と記述を繰り返さず `S-03` から再開する。"
+    message: >-
+      「`T-02` は結果と状態の記録だけを行い統合を起動しない。`T-03` は S-03 から再開する」は、S-02（停止は統合を起動しない）とトリガー表の `T-03`
+      の開始条件・入力で読み取れる内容の繰り返しなので、削るか表へまとめられる。
+    message_ja: >-
+      「`T-02` は結果と状態の記録だけを行い統合を起動しない。`T-03` は S-03 から再開する」は、S-02（停止は統合を起動しない）とトリガー表の `T-03`
+      の開始条件・入力で読み取れる内容の繰り返しなので、削るか表へまとめられる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 成果統合・実行結果記録"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.72 倍（6,559 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.72 倍（6,559 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 成果統合・実行結果記録"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,631 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,631 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 72
+    anchor: >-
+      | `E-01`  | `S-01`       | 記録の担当が決められた形式で結果を記述できない、または記法の検査に決められた回数だけ通らない | 対象タスクの統合と完了の記録 | owner ロール |
+      作業と検証の成果と証跡を保持し、記述の失敗を作業の失敗と区別して中断を記録する                                |
+      保存済みの証跡から記述だけをやり直す。作業は繰り返さない                                                                             |
+    message: E-01 の検出条件「記法の検査に決められた回数だけ通らない」は回数の正本や参照先がなく、pass / fail を判定できない。値を決める文書を参照するか、未決事項に挙げるべきである。
+    message_ja: E-01 の検出条件「記法の検査に決められた回数だけ通らない」は回数の正本や参照先がなく、pass / fail を判定できない。値を決める文書を参照するか、未決事項に挙げるべきである。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 83
+    anchor: >-
+      | register 系の遷移          | register 系の対象を統合した                              |
+      登録項目が審査待ちへ遷移し、業務上の完了は人の判断に残る                                                     |
+      登録簿、結果                           |
+    message: S-05 で記録する schedule・register・job の3系統のうち、job 系（ジョブの実行の結果の記録）を確かめる受入観点の行がない。
+    message_ja: S-05 で記録する schedule・register・job の3系統のうち、job 系（ジョブの実行の結果の記録）を確かめる受入観点の行がない。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 48
+    anchor: >-
+      | `S-01`      | `P-07-05`     | owner ロール（記録の担当の AI Agent が支援） | 実行計画、検証結果を含む証跡、停止の記録 |
+      記録の担当が実行計画と証跡から実施内容・変更の説明・申し送りを記述する。runner
+      は結果の記法を確かめ、変更の一覧と成否・停止の理由を証跡から機械的に書く。記録の担当の記述で成否を変えない                                                                                          
+      | 実施内容、変更の一覧、検証結果、成否（成功、停止）、申し送りを持つ結果がある               | `E-01` |
+    message: S-01 の出力「成否（成功、停止）」には、成果検証が統合不可と判定したときの失敗が含まれない。82行目の受入観点「結果に失敗または停止の理由が残り」と食い違うので、成否の値をそろえるべきである。
+    message_ja: S-01 の出力「成否（成功、停止）」には、成果検証が統合不可と判定したときの失敗が含まれない。82行目の受入観点「結果に失敗または停止の理由が残り」と食い違うので、成否の値をそろえるべきである。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 30
+    anchor: "- 統合する場合、統合先に別の操作の途中の変更（stage 済みの変更、統合対象と重なる未確定の変更）がない。ある場合は `E-03` とする。"
+    message: "前提条件の「stage 済みの変更」は git の実装用語で、本文のほかの箇所の業務用語（統合先・未確定の変更）と言い方がそろっていない。業務上の論理名（例: 統合の準備に入ったままの変更）に言い換えるべきである。"
+    message_ja: "前提条件の「stage 済みの変更」は git の実装用語で、本文のほかの箇所の業務用語（統合先・未確定の変更）と言い方がそろっていない。業務上の論理名（例: 統合の準備に入ったままの変更）に言い換えるべきである。"
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-qe-config-validity
+    line: 94
+    anchor: >-
+      | _ASSUMPTION_: CDFD プロセス `P-07-04`・`P-07-05`
+      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）と保管庫の旧
+      CDFD（`archive/ja/product/trash/cdfd-do.md`）の個別プロセスに従った                                            |
+      処理                 | `P-07-04`・`P-07-05` として対応付ける。全体概要または詳細 CDFD が個別プロセスを定めたら、ID と名称を照合して直す         |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-task-judgment-integration-grade-criteria
+size_metrics:
+  characters: 6559
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.72
+  operations_characters: 1631
+  operations_ratio: 0.25

@@ -1,0 +1,266 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-derived-document-wide
+path: docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 81
+graded_at: "2026-11-30T17:45:11.340Z"
+graded_by: sol-review-executor
+content_hash: 9b61346d04a079da57b9f094db3c7e9c47e28ec70be7ea68da21db7cd136754a
+source_hashes:
+  catalog-entry: 7eba175d36c87c7d1942a8c8170fc837a5b4eb591486060013c1927de59145bf
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 83
+  consistency:
+    score: 50
+  architecture:
+    score: 100
+  usability:
+    score: 100
+  implementation:
+    score: 75
+  quality:
+    score: 63
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 2
+    score: 50
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 3
+    score: 75
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 6
+  minor: 2
+  note: 1
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 50
+    anchor: >-
+      表示ページだけの要求は `S-01` → `S-02` → `S-04`、索引だけの要求は `S-01` → `S-03` → `S-04`
+      へ進む。一括生成では表示ページの後、別領域の進捗表示を経て索引を作る。前段失敗時は後続を起動しない。表示対象の YAML がゼロ件なら、生成なしの正常結果として `S-04` へ進む。
+    message: >-
+      「表示対象の YAML がゼロ件なら、生成なしの正常結果として S-04 へ進む」の適用範囲が限定されておらず、Markdown だけの索引要求やページ・索引の両方の要求でも S-03
+      を省略する読みになる。ゼロ件で省略するのは表示ページ生成だけと明記し、索引が要求されている場合は S-03 へ進む分岐を示す必要がある。
+    message_ja: >-
+      「表示対象の YAML がゼロ件なら、生成なしの正常結果として S-04 へ進む」の適用範囲が限定されておらず、Markdown だけの索引要求やページ・索引の両方の要求でも S-03
+      を省略する読みになる。ゼロ件で省略するのは表示ページ生成だけと明記し、索引が要求されている場合は S-03 へ進む分岐を示す必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 50
+    anchor: >-
+      表示ページだけの要求は `S-01` → `S-02` → `S-04`、索引だけの要求は `S-01` → `S-03` → `S-04`
+      へ進む。一括生成では表示ページの後、別領域の進捗表示を経て索引を作る。前段失敗時は後続を起動しない。表示対象の YAML がゼロ件なら、生成なしの正常結果として `S-04` へ進む。
+    message: >-
+      本文は表示対象 YAML がゼロ件なら S-04 へ進むとしているが、docs/ja/specdojo/references/command-reference.md 第10〜11章は index を独立した生成区分とし、一括
+      build でも yaml-pages の後に index を実行する。src/commands/build.ts でも YAML の生成件数による index の省略は行わないため、YAML
+      ゼロ件時にも要求された索引生成を継続する記述へ整合させる必要がある。
+    message_ja: >-
+      本文は表示対象 YAML がゼロ件なら S-04 へ進むとしているが、docs/ja/specdojo/references/command-reference.md 第10〜11章は index を独立した生成区分とし、一括
+      build でも yaml-pages の後に index を実行する。src/commands/build.ts でも YAML の生成件数による index の省略は行わないため、YAML
+      ゼロ件時にも要求された索引生成を継続する記述へ整合させる必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 文書全体対象の派生生成"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,304 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,304 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F004
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 50
+    anchor: >-
+      表示ページだけの要求は `S-01` → `S-02` → `S-04`、索引だけの要求は `S-01` → `S-03` → `S-04`
+      へ進む。一括生成では表示ページの後、別領域の進捗表示を経て索引を作る。前段失敗時は後続を起動しない。表示対象の YAML がゼロ件なら、生成なしの正常結果として `S-04` へ進む。
+    message: >-
+      表示ページだけ・索引だけの経路を示した直後に、対象区分を問わない YAML ゼロ件時の終了経路が置かれている。Markdown のみの範囲で索引生成を実装する際に S-03
+      の実行要否が相反するため、対象区分ごとのゼロ件処理と合流先を確定する必要がある。
+    message_ja: >-
+      表示ページだけ・索引だけの経路を示した直後に、対象区分を問わない YAML ゼロ件時の終了経路が置かれている。Markdown のみの範囲で索引生成を実装する際に S-03
+      の実行要否が相反するため、対象区分ごとのゼロ件処理と合流先を確定する必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-dev-testability
+    line: 80
+    anchor: >-
+      | runner の先行生成  | worktree に表示の古い対象 YAML がある                | 親検証の前にページを再生成し、検証対象に渡す                         |
+      ページの内容、runner の生成出力        |
+    message: >-
+      runner の受入観点は古い表示ページの再生成だけで、T-02 に記載した変更・未追跡 YAML のページ未生成時と CLI
+      不在時の省略を確認できない。それぞれについて、生成または省略の期待結果、確認記録、親検証への引き渡しを受入表に追加する必要がある。
+    message_ja: >-
+      runner の受入観点は古い表示ページの再生成だけで、T-02 に記載した変更・未追跡 YAML のページ未生成時と CLI
+      不在時の省略を確認できない。それぞれについて、生成または省略の期待結果、確認記録、親検証への引き渡しを受入表に追加する必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 50
+    anchor: >-
+      表示ページだけの要求は `S-01` → `S-02` → `S-04`、索引だけの要求は `S-01` → `S-03` → `S-04`
+      へ進む。一括生成では表示ページの後、別領域の進捗表示を経て索引を作る。前段失敗時は後続を起動しない。表示対象の YAML がゼロ件なら、生成なしの正常結果として `S-04` へ進む。
+    message: DC-001 が要求する処理の正確性について、YAML ゼロ件時の S-04 への直接遷移が索引要求にも適用される記述を解消できていない。索引の実行要否を対象区分ごとに確定し、第8章の期待結果と対応させる必要がある。
+    message_ja: DC-001 が要求する処理の正確性について、YAML ゼロ件時の S-04 への直接遷移が索引要求にも適用される記述を解消できていない。索引の実行要否を対象区分ごとに確定し、第8章の期待結果と対応させる必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 78
+    anchor: >-
+      | 対象ゼロ・変更なし | 対象 YAML がない、または既存ページと同内容           | ゼロ件または変更なしを返し、既存ページを変更しない                   |
+      生成件数、生成前後の差分               |
+    message: >-
+      「対象 YAML がない」場合の期待成果がページの生成件数と既存ページの非変更に限られ、Markdown が存在する索引要求で索引を生成・更新したかを判定できない。表示ページだけの要求と索引を含む要求を分け、後者の索引保存・ID
+      検索の期待結果を明記する必要がある。
+    message_ja: >-
+      「対象 YAML がない」場合の期待成果がページの生成件数と既存ページの非変更に限られ、Markdown が存在する索引要求で索引を生成・更新したかを判定できない。表示ページだけの要求と索引を含む要求を分け、後者の索引保存・ID
+      検索の期待結果を明記する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 50
+    anchor: >-
+      表示ページだけの要求は `S-01` → `S-02` → `S-04`、索引だけの要求は `S-01` → `S-03` → `S-04`
+      へ進む。一括生成では表示ページの後、別領域の進捗表示を経て索引を作る。前段失敗時は後続を起動しない。表示対象の YAML がゼロ件なら、生成なしの正常結果として `S-04` へ進む。
+    message: >-
+      26行では表示ページ・索引・両方を選べ、47行では索引の保存を完了条件としている一方、50行の末文は YAML ゼロ件だけで S-04 へ進ませる。索引対象の Markdown
+      がある場合にも索引保存を飛ばせるため、索引要求を保持する条件を加えて本文内の分岐と完了条件を一致させる必要がある。
+    message_ja: >-
+      26行では表示ページ・索引・両方を選べ、47行では索引の保存を完了条件としている一方、50行の末文は YAML ゼロ件だけで S-04 へ進ませる。索引対象の Markdown
+      がある場合にも索引保存を飛ばせるため、索引要求を保持する条件を加えて本文内の分岐と完了条件を一致させる必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-config-validity
+    line: 89
+    anchor: >-
+      | _ASSUMPTION_: 個別プロセス ID の対応はカタログの概要に基づく仮定。根拠は
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` | 処理の CDFD プロセス列   |
+      共通の留保と対応確定後の扱いは [[prj-0001:bps-derived-project-scoped\|project 構成依存の派生生成]] 第 9 章に従う |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 3
+  total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
+  detail_ref: bps-derived-document-wide-grade-criteria
+size_metrics:
+  characters: 4707
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.23
+  operations_characters: 1304
+  operations_ratio: 0.28

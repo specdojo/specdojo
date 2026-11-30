@@ -4,11 +4,11 @@ document: specdojo:cdfd-uc-rulebook
 path: docs/ja/specdojo/rulebooks/cdfd-uc-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 93
-graded_at: "2026-11-29T13:57:02.962Z"
-graded_by: sol-review-executor
-content_hash: 2324fa458cbe4c78f3aace5d66573c2c7cb37aea4d146b29c0835897841c48ff
+verdict: pass
+score: 95
+graded_at: "2026-11-30T15:06:20.557Z"
+graded_by: opus-review-executor
+content_hash: 10ed0c424a3c6fa87e3c754c95d3468ff0598d2b513f11dd1e48c781d79c3ee8
 categories:
   purpose:
     score: 100
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 83
+    score: 92
   consistency:
     score: 100
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -81,14 +81,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -103,38 +103,59 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 1
+  major: 0
+  minor: 4
   note: 0
 findings:
   - id: F001
-    severity: major
+    severity: minor
     rule: vp-arc-conciseness
-    line: 153
-    anchor: "- 全体概要と異なるグループ名・区分名・領域 ID・データストア名を使う、または PDCA の値をグループ・区分の列に入れる。"
-    message: 禁止事項では、名称・区分とPDCAの規定を本文24・53・87行および完成判定135・138・144行に重ね、Orchestratorを図に複製しない規定も108・141・155行で三度述べています。これらは新しい判断情報を加えていないため、禁止事項の該当部分を「ファイル命名・ID規則」「プロセス領域」「概念データフロー」への参照にまとめ、詳細な制約と完成判定を維持してください。
-    message_ja: 禁止事項では、名称・区分とPDCAの規定を本文24・53・87行および完成判定135・138・144行に重ね、Orchestratorを図に複製しない規定も108・141・155行で三度述べています。これらは新しい判断情報を加えていないため、禁止事項の該当部分を「ファイル命名・ID規則」「プロセス領域」「概念データフロー」への参照にまとめ、詳細な制約と完成判定を維持してください。
-  - id: F002
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 105
-    anchor: >-
-      - 正常系を上から下へ追えるようにします。記法ルールに従い、D2 は `shape: sequence_diagram`、Mermaid は `sequenceDiagram`
-      で描き、開始の出来事を一番左、終了の出来事を一番右の縦の線にします。
+    line: 41
+    anchor: 「引き渡し」「例外時の戻り先」の章は設けません。図を分ける場合は「概念データフロー」に `5.1.`、`5.2.` の節を設け、例外時の戻りも同章内の図で示します。
     message: >-
-      本文はD2に `shape: sequence_diagram` を必須としていますが、宣言された `cdfd-uc-template.md` の正常系・戻りの両コードは `direction: down`
-      のままで、シーケンス図の指定がありません。戻りも包含する記法ルールが禁止する `source ＜- target` を使っています。雛形から作る成果物が必須記法に違反するため、両コードを本規定と包含記法に同期してください。
+      前回指摘の禁止事項の重複は各章への参照に整理され解消したため minor
+      に下げるが、「引き渡し」「例外時の戻り先」の章を設けない規定（本文41・140・154行）、共用領域の内部を1か所だけで描く規定（57・117・136・152行）、図を正本として表の順序を合わせる規定（10・78・84・139行）は同じ判断を3か所以上で言い直しているため、本文要件と禁止事項の該当箇所を記述ガイドの各節への参照にまとめ、完成判定の確認項目だけを残してください。
     message_ja: >-
-      本文はD2に `shape: sequence_diagram` を必須としていますが、宣言された `cdfd-uc-template.md` の正常系・戻りの両コードは `direction: down`
-      のままで、シーケンス図の指定がありません。戻りも包含する記法ルールが禁止する `source ＜- target` を使っています。雛形から作る成果物が必須記法に違反するため、両コードを本規定と包含記法に同期してください。
-  - id: F003
+      前回指摘の禁止事項の重複は各章への参照に整理され解消したため minor
+      に下げるが、「引き渡し」「例外時の戻り先」の章を設けない規定（本文41・140・154行）、共用領域の内部を1か所だけで描く規定（57・117・136・152行）、図を正本として表の順序を合わせる規定（10・78・84・139行）は同じ判断を3か所以上で言い直しているため、本文要件と禁止事項の該当箇所を記述ガイドの各節への参照にまとめ、完成判定の確認項目だけを残してください。
+  - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
     line: 71
     anchor: "- 対象はケース ID、参加単位、開始イベント、終了時の成果、必要な組織・システム境界を 1 行（1 文）で示します。"
     message: 適用範囲の対象・対象外をそれぞれ「1行（1文）」に限定していますが、宣言されたsampleの対象は2文、対象外は3文です。完成例が内容規則に適合するよう、sampleを各1文へそろえるか、本規定の文数制約を見直して両者を一致させてください。
     message_ja: 適用範囲の対象・対象外をそれぞれ「1行（1文）」に限定していますが、宣言されたsampleの対象は2文、対象外は3文です。完成例が内容規則に適合するよう、sampleを各1文へそろえるか、本規定の文数制約を見直して両者を一致させてください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 105
+    anchor: >-
+      - 正常系を上から下へ追えるようにします。記法ルールに従い、D2 は `shape: sequence_diagram`、Mermaid は `sequenceDiagram`
+      で描き、開始の出来事を一番左、終了の出来事を一番右の縦の線にします。
+    message: >-
+      `cdfd-uc-lanes-sample.md` は `rulebook: specdojo:cdfd-uc-rulebook` を宣言しながら、図を `direction: down`・`grid-rows`
+      の通常図と番号付きラベルで描いており、本行の `shape: sequence_diagram` 必須と含んでいる `cdfd-d2-sequence-rulebook` の禁止事項（sequence_diagram
+      以外で描く・手順の番号を付ける）に反するため、比較版を rulebook の適用外と分かる位置づけ（rulebook 宣言の除外や比較用である旨の扱い）にするか、帯の形を採るかの判断を rulebook
+      側で未決として扱い、型の間の適合関係を一致させてください。
+    message_ja: >-
+      `cdfd-uc-lanes-sample.md` は `rulebook: specdojo:cdfd-uc-rulebook` を宣言しながら、図を `direction: down`・`grid-rows`
+      の通常図と番号付きラベルで描いており、本行の `shape: sequence_diagram` 必須と含んでいる `cdfd-d2-sequence-rulebook` の禁止事項（sequence_diagram
+      以外で描く・手順の番号を付ける）に反するため、比較版を rulebook の適用外と分かる位置づけ（rulebook 宣言の除外や比較用である旨の扱い）にするか、帯の形を採るかの判断を rulebook
+      側で未決として扱い、型の間の適合関係を一致させてください。
+  - id: F004
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 127
+    anchor: "- 各論点は本文中の `_UNDECIDED_` と対応させ、論点と、影響するケース・参加単位を示します。解決済みの論点や論点のない空表は残しません。"
+    message: >-
+      本行は未決事項に論点と影響するケース・参加単位を示すと定め、本文39・126行では論点を「判断者」と呼んでいますが、template の未決事項の表は「決定者」「決定時期」の列を持ち呼称と項目がずれているため、rulebook
+      に決定者（判断者）・決定時期の扱いを明記するか、template の列名を「判断者」にそろえて用語を統一してください。
+    message_ja: >-
+      本行は未決事項に論点と影響するケース・参加単位を示すと定め、本文39・126行では論点を「判断者」と呼んでいますが、template の未決事項の表は「決定者」「決定時期」の列を持ち呼称と項目がずれているため、rulebook
+      に決定者（判断者）・決定時期の扱いを明記するか、template の列名を「判断者」にそろえて用語を統一してください。
 size_metrics:
-  characters: 7109
+  characters: 7114
+  previous_characters: 7109
+  growth_ratio: 1
   operations_characters: 200
   operations_ratio: 0.03

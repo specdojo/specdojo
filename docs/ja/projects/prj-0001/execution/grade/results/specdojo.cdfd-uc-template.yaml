@@ -3,12 +3,12 @@ version: 1
 document: specdojo:cdfd-uc-template
 path: docs/ja/specdojo/templates/cdfd-uc-template.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
 score: 95
-graded_at: "2026-10-21T20:14:38.530Z"
-graded_by: flash-high-executor
-content_hash: 015b67b0a02213bdf92c43c5bbd1b25c22e9b2d093f877ca9bdd373164bbdb4b
+graded_at: "2026-11-30T14:58:11.079Z"
+graded_by: opus-review-executor
+content_hash: 5ed5415ae66b6f429e47c9b5b4e3eda449ddb6433ca4bbbaabbeac6317ce7f6c
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 100
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -109,23 +109,38 @@ finding_counts:
 findings:
   - id: F001
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 114
-    anchor: <!-- 引き渡し ID は正常順序に沿った H-01 形式にする。隣接する全グループ間の引き渡しを一行ずつ追加し、情報、引き渡し条件、戻す条件を空欄にしない。 -->
+    rule: vp-arc-conciseness
+    line: 60
+    anchor: >-
+      <!-- シーケンス図で描く（specdojo:cdfd-d2-sequence-rulebook、Mermaid を宣言した場合は specdojo:cdfd-mermaid-sequence-rulebook の
+      sequenceDiagram へ置き換える）。先頭に shape: sequence_diagram を書き direction
+      は書かない。縦の線は、開始の出来事（一番左）、参加単位（正常系の通過順）、外部主体、データストア・物理保管、終了の出来事（一番右）の順に宣言し、受け渡しを起こる順に上から書く。順序は矢印の上下の並びだけが示すため、手順の番号は付けず、戻りも
+      a <- b ではなく渡す側から受け取る側へ -> で書き、配置制御用の線、groups、spans は使わない。classes には使う縦の線の class と material_flow
+      だけを定義し、area・lane・凡例は置かない。イベントは一ノード一出来事の短い文にし、長ければ原文を保って改行する。系統の入口は全体概要の表と同じ文言にし、複数の出来事は分ける。引き渡し条件のイベント・引き渡し
+      ID・Orchestrator は置かない。実際の色は全体概要の凡例に合わせる。 -->
     message: >-
-      rulebook は戻しが発生しない引き渡しに根拠を記載することを許容する一方、本テンプレートは戻す条件を空欄不可とし全 ID
-      の戻り先確認を求めるだけなので、該当なしを表す値と理由の記載方法、および「例外時の戻り先」表へ記載するか除外するかを定めてください。
+      概念データフローの記入指示コメントは `specdojo:cdfd-d2-sequence-rulebook` の「本文構成（標準テンプレ）」「受け渡しの矢印」（縦の線の宣言順・番号なし・`＜-` 不使用・配置制御線や
+      groups・spans 不使用・classes の範囲）をほぼ全文再掲して一文が長大になっているため、テンプレート固有の置き換え指示（ノード・ラベルの差し替え、未使用要素の削除）に絞り、記法の規定は包含 rulebook
+      への参照に置き換えてください。また本文14行の「deprecated の文書は参照しない」は rulebook の「共通の運用」で正本へ委ねる事項のため削除してください。
     message_ja: >-
-      rulebook は戻しが発生しない引き渡しに根拠を記載することを許容する一方、本テンプレートは戻す条件を空欄不可とし全 ID
-      の戻り先確認を求めるだけなので、該当なしを表す値と理由の記載方法、および「例外時の戻り先」表へ記載するか除外するかを定めてください。
+      概念データフローの記入指示コメントは `specdojo:cdfd-d2-sequence-rulebook` の「本文構成（標準テンプレ）」「受け渡しの矢印」（縦の線の宣言順・番号なし・`＜-` 不使用・配置制御線や
+      groups・spans 不使用・classes の範囲）をほぼ全文再掲して一文が長大になっているため、テンプレート固有の置き換え指示（ノード・ラベルの差し替え、未使用要素の削除）に絞り、記法の規定は包含 rulebook
+      への参照に置き換えてください。また本文14行の「deprecated の文書は参照しない」は rulebook の「共通の運用」で正本へ委ねる事項のため削除してください。
   - id: F002
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 104
-    anchor: "_TODO_: 全体概要の「凡例（本プロダクト共通）」への参照、`-->` / `==>` のうち使用した線種、グループ内部を省略したこと、図に置いたデータストアと選定理由を書く。"
+    rule: vp-qe-omissions-consistency
+    line: 20
+    anchor: >-
+      <!-- rulebook
+      の「描き方の選択」に従い、全体概要と同じグループ・区分ごとに節を置く。各節には役割表だけを置き、主要入力・主要出力の箇条書きは置かない。以下はグループ代表ノードの例。領域単位の場合は「含む領域」を「プロセス領域」にし、P-xx
+      領域名を書く。PDCA は必要な場合だけ独立した列で追加し、グループ・区分の列に入れない。 -->
     message: >-
-      ノード形状の意味を全体概要の共通凡例への参照に留める記入指示は、包含される `specdojo:cdfd-mermaid-rulebook`
-      の各図直後に使用したノード形状の意味を直接記述する要件と一致しないため、包含規則との優先関係を明示するか記載要件を統一してください。
+      rulebook の「プロセス領域」は条件付きの計画連携・補完だけを担う参加単位を主経路と区別し、順序欄に「計画連携時」「補完時」などの参加場面を示すことを求めているが、本テンプレートの章冒頭 TODO
+      と記入指示コメントは正常系の通過順のみを扱い、順序欄の雛形も数値だけのため、条件付きの参加単位を順序欄と章冒頭でどう書くかの記入指示を追加してください。
     message_ja: >-
-      ノード形状の意味を全体概要の共通凡例への参照に留める記入指示は、包含される `specdojo:cdfd-mermaid-rulebook`
-      の各図直後に使用したノード形状の意味を直接記述する要件と一致しないため、包含規則との優先関係を明示するか記載要件を統一してください。
+      rulebook の「プロセス領域」は条件付きの計画連携・補完だけを担う参加単位を主経路と区別し、順序欄に「計画連携時」「補完時」などの参加場面を示すことを求めているが、本テンプレートの章冒頭 TODO
+      と記入指示コメントは正常系の通過順のみを扱い、順序欄の雛形も数値だけのため、条件付きの参加単位を順序欄と章冒頭でどう書くかの記入指示を追加してください。
+size_metrics:
+  characters: 4529
+  operations_characters: 130
+  operations_ratio: 0.03

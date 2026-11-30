@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-config-change-evaluation
+path: docs/ja/product/010-business-specs/030-business-model/bps-config-change-evaluation.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 91
+graded_at: "2026-11-30T17:25:59.578Z"
+graded_by: opus-review-executor
+content_hash: f5f1048440fc2172ec8bd15d557f23491589c1a13f809a0e76b943ccafe76fac
+source_hashes:
+  catalog-entry: 3f6e87be17dbadd1f3d4b6cbd3790dc472f0ddfad07e821e1919cf3fc23e3adf
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 75
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 1
+  minor: 6
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 52
+    anchor: >-
+      | `S-01`      | `P-12-01`     | ARC  | 変更要求、止まった実行の申し送り、現在の稼働構成               |
+      変更対象を、リポジトリ層（依存と版、プロジェクト登録・パス、実行既定値、agent 名簿・権限、agent の定義と入口指示）、プロジェクト層（人間のメンバー、ロール、レビュー観点）、Kata
+      の配置と版のどれに当たるかに分ける                             |
+      変更対象ごとに層が記録されている                                                    | `E-01` |
+    message: >-
+      S-01 のリポジトリ層の列挙（依存と版、プロジェクト登録・パス、実行既定値、agent 名簿・権限、agent の定義と入口指示）に、cdfd-overview
+      の稼働構成の定義にある「索引規則」（`.specdojo/index-config.yaml`）が含まれていません。索引規則の変更要求を分類できないため、CDFD の定義に合わせて追加してください。
+    message_ja: >-
+      S-01 のリポジトリ層の列挙（依存と版、プロジェクト登録・パス、実行既定値、agent 名簿・権限、agent の定義と入口指示）に、cdfd-overview
+      の稼働構成の定義にある「索引規則」（`.specdojo/index-config.yaml`）が含まれていません。索引規則の変更要求を分類できないため、CDFD の定義に合わせて追加してください。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 75
+    anchor: 変更が不要と判断されることは例外としない。`S-02` の正常な終了先とする。
+    message: 「変更が不要と判断されることは例外としない」は、57行目の S-02 の分岐の説明と出力表の「変更不要の判断」の行で既に示されている判断の言い直しです。どちらか一か所にまとめてください。
+    message_ja: 「変更が不要と判断されることは例外としない」は、57行目の S-02 の分岐の説明と出力表の「変更不要の判断」の行で既に示されている判断の言い直しです。どちらか一か所にまとめてください。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 17
+    anchor: >-
+      _ASSUMPTION_: `P-12` の個別プロセス ID は CDFD に一覧がないため、成果物カタログ `dct-business-model-bps.yaml` の概要の範囲指定（本書と構成案作成・承認は
+      `P-12-01`、設定変更・検証は `P-12-02`）に従い、`P-12-01` を変更の評価と承認、`P-12-02` を反映と検証と置いた。
+    message: P-12-01・P-12-02 の仮置きを述べた _ASSUMPTION_ の段落は、未決事項の表の1行目（91行目）とほぼ同じ内容です。本文側の段落を削り、未決事項の表だけに残してください。
+    message_ja: P-12-01・P-12-02 の仮置きを述べた _ASSUMPTION_ の段落は、未決事項の表の1行目（91行目）とほぼ同じ内容です。本文側の段落を削り、未決事項の表だけに残してください。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 構成変更・変更要件評価"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,160 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,160 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 85
+    anchor: >-
+      | 対象を特定できない（`E-01`）         | 「設定を直す」とだけ書かれた要求が出た                            |
+      評価結果が確定せず、特定に要る情報の依頼が残る                                                          | 登録簿の個票           |
+    message: >-
+      検証・受入観点に、主要例外 E-02（agent の提案で止まった実行の記録がなく、再開の位置を確認できない）の行がありません。入力条件、期待する成果（評価結果を確定せず、実行記録の所在の確認が PM
+      に残る）、確認できる記録を1行追加してください。
+    message_ja: >-
+      検証・受入観点に、主要例外 E-02（agent の提案で止まった実行の記録がなく、再開の位置を確認できない）の行がありません。入力条件、期待する成果（評価結果を確定せず、実行記録の所在の確認が PM
+      に残る）、確認できる記録を1行追加してください。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 19
+    anchor: "### 1.1. 復元の根拠"
+    message: >-
+      「1.1. 復元の根拠」は bps-template の見出し構成にも rulebook の本文要件にもない小節で、作成時の照合の経緯を本文に残しています。根拠は based_on
+      や関連文書への参照で示し、経緯は登録簿の個票へ移してください。
+    message_ja: >-
+      「1.1. 復元の根拠」は bps-template の見出し構成にも rulebook の本文要件にもない小節で、作成時の照合の経緯を本文に残しています。根拠は based_on
+      や関連文書への参照で示し、経緯は登録簿の個票へ移してください。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-config-validity
+    line: 17
+    anchor: >-
+      _ASSUMPTION_: `P-12` の個別プロセス ID は CDFD に一覧がないため、成果物カタログ `dct-business-model-bps.yaml` の概要の範囲指定（本書と構成案作成・承認は
+      `P-12-01`、設定変更・検証は `P-12-02`）に従い、`P-12-01` を変更の評価と承認、`P-12-02` を反映と検証と置いた。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-config-change-evaluation-grade-criteria
+size_metrics:
+  characters: 5151
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.35
+  operations_characters: 1160
+  operations_ratio: 0.23

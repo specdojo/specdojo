@@ -3,12 +3,12 @@ version: 1
 document: specdojo:cdfd-recipe
 path: docs/ja/specdojo/recipes/cdfd-recipe.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-11-23T21:54:53.630Z"
-graded_by: sonnet-review-executor
-content_hash: 79d3c26d0cf518d9ef18ca54045ca5a40bc86254802d862cf90a7c1a38ed6940
+score: 91
+graded_at: "2026-11-30T14:53:26.458Z"
+graded_by: opus-review-executor
+content_hash: 4f51b17bd646a251b321031e58fab71d7d0f7115fd98c2ea20e0617a56fa0cb9
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -104,24 +104,31 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-dev-testability
-    line: 145
-    anchor: "- Frontmatter の `id` が `cdfd-<group>`、`type` が `flow` で、`based_on` に全体概要など直接の根拠とした文書だけを挙げている。"
-    message: >-
-      仕上げチェックに Frontmatter の `npm run lint:fm` と、採用記法に応じた図の `npm run lint:mermaid` または `npm run lint:d2` が終了コード 0
-      になる確認を加えると、rulebook の機械検証手順と対応します。
-    message_ja: >-
-      仕上げチェックに Frontmatter の `npm run lint:fm` と、採用記法に応じた図の `npm run lint:mermaid` または `npm run lint:d2` が終了コード 0
-      になる確認を加えると、rulebook の機械検証手順と対応します。
+    rule: vp-arc-conciseness
+    line: 50
+    anchor: "- 上位の業務目的を書きたくなったら、全体概要への参照に置き換える。"
+    message: 目的の章のコツ「上位の業務目的を書きたくなったら、全体概要への参照に置き換える」は「このレシピの使い方」（本文10行目）の「上位の目的…は写さず参照に置き換える」と同じ主張の繰り返しのため、一方へまとめると冗長さが解消します。
+    message_ja: 目的の章のコツ「上位の業務目的を書きたくなったら、全体概要への参照に置き換える」は「このレシピの使い方」（本文10行目）の「上位の目的…は写さず参照に置き換える」と同じ主張の繰り返しのため、一方へまとめると冗長さが解消します。
   - id: F002
     severity: minor
+    rule: vp-dev-testability
+    line: 152
+    anchor: "- Frontmatter の `id` が `cdfd-<group>`、`type` が `flow` で、`based_on` に全体概要など直接の根拠とした文書だけを挙げている。"
+    message: >-
+      仕上げチェックに Frontmatter の `npm run lint:fm` と、採用記法に応じた図の `npm run lint:mermaid` または `npm run lint:d2` が終了コード 0
+      になる確認を加えると、rulebook の機械検証手順と対応します。
+    message_ja: >-
+      仕上げチェックに Frontmatter の `npm run lint:fm` と、採用記法に応じた図の `npm run lint:mermaid` または `npm run lint:d2` が終了コード 0
+      になる確認を加えると、rulebook の機械検証手順と対応します。
+  - id: F003
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 145
+    line: 152
     anchor: "- Frontmatter の `id` が `cdfd-<group>`、`type` が `flow` で、`based_on` に全体概要など直接の根拠とした文書だけを挙げている。"
     message: >-
       前回の指摘の主要部分（`id`・`type`・責任分担の参照）は仕上げチェックに反映済みですが、`status` と `rulebook` の確認、表・図・入出力表の ID と名称の一致、データストアの名称・区分の照合が
@@ -129,14 +136,14 @@ findings:
     message_ja: >-
       前回の指摘の主要部分（`id`・`type`・責任分担の参照）は仕上げチェックに反映済みですが、`status` と `rulebook` の確認、表・図・入出力表の ID と名称の一致、データストアの名称・区分の照合が
       rulebook の完成判定にあるのに仕上げチェックにありません。
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 143
+    line: 150
     anchor: "## 8. 仕上げチェック"
     message: rulebook の任意章「未決事項」（`_UNDECIDED_:` 始まり、影響先は ID、決定者は Role code）の扱いが、レシピの各章の書き方と仕上げチェックにありません。
     message_ja: rulebook の任意章「未決事項」（`_UNDECIDED_:` 始まり、影響先は ID、決定者は Role code）の扱いが、レシピの各章の書き方と仕上げチェックにありません。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
     line: 16
@@ -145,3 +152,14 @@ findings:
       ---------------------------- |
     message: プロセス ID `P-＜nn＞-＜nn＞` と例外 ID `E-＜nn＞-＜nn＞` の形式は rulebook の規則ですが、レシピは ID を使う旨を述べるだけで形式に触れていません。
     message_ja: プロセス ID `P-＜nn＞-＜nn＞` と例外 ID `E-＜nn＞-＜nn＞` の形式は rulebook の規則ですが、レシピは ID を使う旨を述べるだけで形式に触れていません。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 90
+    anchor: "### 4.5. 概念データフロー"
+    message: 概念データフローの章が、全体概要の凡例で宣言された Mermaid または D2 を選び未宣言時は Mermaid とする rulebook・template の規則に触れておらず、作成者が記法を選ぶ手がかりがありません。
+    message_ja: 概念データフローの章が、全体概要の凡例で宣言された Mermaid または D2 を選び未宣言時は Mermaid とする rulebook・template の規則に触れておらず、作成者が記法を選ぶ手がかりがありません。
+size_metrics:
+  characters: 4256
+  operations_characters: 0
+  operations_ratio: 0

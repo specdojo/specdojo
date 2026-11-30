@@ -5,15 +5,15 @@ path: docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 81
-graded_at: "2026-11-29T13:49:21.257Z"
-graded_by: sol-review-executor
-content_hash: 14462b1488b416abb52d26048a8e1bfc021bcc2cd91416c4fd68c18d51376046
+score: 83
+graded_at: "2026-11-30T15:05:02.953Z"
+graded_by: opus-review-executor
+content_hash: 50d2dfce31921fcac9c7c436def209e111c3fff15893a6c636c57577503761af
 categories:
   purpose:
     score: 88
   operations:
-    score: 88
+    score: 94
   planning:
     score: 75
   business:
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 58
+    score: 67
   consistency:
     score: 75
 viewpoints:
@@ -72,8 +72,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-testability:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -93,8 +93,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -103,8 +103,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 12
+  major: 2
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -158,8 +158,12 @@ findings:
     rule: vp-arc-conciseness
     line: 71
     anchor: "- プロセスは角丸長方形、外部主体は四角、イベントは六角形、データストアは円柱で表します。現物の保管先を図へ置く場合は物理保管としてスタジアム形を使い、プロセス、外部主体、データストアの代替にはしません。"
-    message: 定義した「詳細 CDFD」は本文で一度も使われていない。ノード形状の割当（67 行）は「全体方針」の対応表の繰り返しで、図の分け方の括弧書き（118 行）は包含元の再掲にあたる。削除するか参照に置き換えても判断情報は失われない。
-    message_ja: 定義した「詳細 CDFD」は本文で一度も使われていない。ノード形状の割当（67 行）は「全体方針」の対応表の繰り返しで、図の分け方の括弧書き（118 行）は包含元の再掲にあたる。削除するか参照に置き換えても判断情報は失われない。
+    message: >-
+      前回指摘した未使用の「詳細
+      CDFD」定義は削除済みだが、71行のプロセス・外部主体・イベント・データストア・物理保管の形状割当は「全体方針」の対応表（17〜28行）の繰り返しのままである。物理保管を代替に使わないという制約だけを残し、形状の列挙は対応表への参照に置き換えても判断情報は失われない。
+    message_ja: >-
+      前回指摘した未使用の「詳細
+      CDFD」定義は削除済みだが、71行のプロセス・外部主体・イベント・データストア・物理保管の形状割当は「全体方針」の対応表（17〜28行）の繰り返しのままである。物理保管を代替に使わないという制約だけを残し、形状の列挙は対応表への参照に置き換えても判断情報は失われない。
   - id: F006
     severity: minor
     rule: vp-arc-conciseness
@@ -179,7 +183,9 @@ findings:
     line: 15
     anchor: >-
       - **共通の運用**: 役割は適用先のメンバー定義に、`status`・承認・改訂と廃止・未決事項の引き継ぎは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
-      に従います。コードブロックは `npm run lint:mermaid` が終了コード 0 になることで確かめ、業務の受入確認に含めません。
+      に従います。コードブロックの構文は、リポジトリ全体の Mermaid コードブロックを対象に `npm run lint:mermaid` が終了コード 0
+      になることで確かめ、業務の受入確認に含めません。失敗した場合は出力に示されたファイルと行のコードブロックを直して再実行します。描画（SVG 生成）の確認は文書サイトのビルド（`npm run
+      docs:build`）をオーケストレーターが流し、描画に失敗した図は同じ手順で直します。
     message: >-
       General change management now comes from the metadata standard, so this drops from the previous major. When this
       notation changes, the rulebook still needs to say what to check for parity with `specdojo:cdfd-d2-rulebook`, for
@@ -189,14 +195,20 @@ findings:
       notation changes, the rulebook still needs to say what to check for parity with `specdojo:cdfd-d2-rulebook`, for
       Mermaid diagrams in existing CDFDs, and for generated SVG.
   - id: F008
-    severity: major
+    severity: minor
     rule: vp-dev-testability
     line: 15
     anchor: >-
       - **共通の運用**: 役割は適用先のメンバー定義に、`status`・承認・改訂と廃止・未決事項の引き継ぎは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
-      に従います。コードブロックは `npm run lint:mermaid` が終了コード 0 になることで確かめ、業務の受入確認に含めません。
-    message: Mermaid コードブロックについて `docs:build:mermaid` 等の検証コマンド、対象ファイル、期待する終了状態、構文・描画エラー時の対応を完成判定として明示する必要がある。
-    message_ja: Mermaid コードブロックについて `docs:build:mermaid` 等の検証コマンド、対象ファイル、期待する終了状態、構文・描画エラー時の対応を完成判定として明示する必要がある。
+      に従います。コードブロックの構文は、リポジトリ全体の Mermaid コードブロックを対象に `npm run lint:mermaid` が終了コード 0
+      になることで確かめ、業務の受入確認に含めません。失敗した場合は出力に示されたファイルと行のコードブロックを直して再実行します。描画（SVG 生成）の確認は文書サイトのビルド（`npm run
+      docs:build`）をオーケストレーターが流し、描画に失敗した図は同じ手順で直します。
+    message: >-
+      構文検証のコマンド・対象・期待終了コード・失敗時対応は明示されたため前回の major から下げるが、描画確認はオーケストレーターの `npm run docs:build`
+      任せで、作成者が変更時に個別に描画を確かめる手段（`npm run docs:build:mermaid` 等）と描画失敗の検出箇所が示されていない。
+    message_ja: >-
+      構文検証のコマンド・対象・期待終了コード・失敗時対応は明示されたため前回の major から下げるが、描画確認はオーケストレーターの `npm run docs:build`
+      任せで、作成者が変更時に個別に描画を確かめる手段（`npm run docs:build:mermaid` 等）と描画失敗の検出箇所が示されていない。
   - id: F009
     severity: minor
     rule: vp-qe-verifiability
@@ -227,6 +239,19 @@ findings:
     message: 他グループの委譲先代表ノードを個別プロセスと同じ図に置く場合の形状・表示ラベルが定義されていない。代表ノードと個別プロセスを読み分ける方法、および同じ角丸形状を認める場合の例外条件を明示する必要がある。
     message_ja: 他グループの委譲先代表ノードを個別プロセスと同じ図に置く場合の形状・表示ラベルが定義されていない。代表ノードと個別プロセスを読み分ける方法、および同じ角丸形状を認める場合の例外条件を明示する必要がある。
   - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 47
+    anchor: >-
+      成果物の `rulebook` は図種別を定める主 CDFD rulebook とし、本記法を重複記載しません。記法単独では適用しません。プロセスグループ別なら `rulebook:
+      specdojo:cdfd-rulebook` とします。
+    message: >-
+      成果物の `rulebook` の指定例がプロセスグループ別（`specdojo:cdfd-rulebook`）だけで、本書を包含するもう一方の全体概要 CDFD
+      で指定する値（`specdojo:cdfd-overview-rulebook`）が示されておらず、適用先の片方の指定が抜けている。
+    message_ja: >-
+      成果物の `rulebook` の指定例がプロセスグループ別（`specdojo:cdfd-rulebook`）だけで、本書を包含するもう一方の全体概要 CDFD
+      で指定する値（`specdojo:cdfd-overview-rulebook`）が示されておらず、適用先の片方の指定が抜けている。
+  - id: F013
     severity: major
     rule: vp-qe-kata-conformance
     line: 5
@@ -241,7 +266,7 @@ findings:
     message_ja: >-
       `specdojo:cdfd-overview-rulebook` と `specdojo:cdfd-rulebook` が `ready` で本 rulebook を `includes` している一方、本 rulebook
       は `draft` のため、完成判定と承認を満たして状態を整合させるか、包含元の状態を見直す必要がある。
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-qe-kata-conformance
     line: 59
@@ -255,7 +280,7 @@ findings:
     message_ja: >-
       本書はイベントを「全体概要では描かない」と一律に禁止するが、包含元 `specdojo:cdfd-overview-rulebook`
       の「概念データフロー（概要）」は、系統の関係を描く方式で系統の入口を図示できるとしている。この方式の例外と表現方法を定義するか、包含元とイベントの可否を統一する必要がある。
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-ops-release-readiness
     line: 5
@@ -272,22 +297,9 @@ findings:
       The promotion condition and approver come from the metadata standard, so this drops from the previous major. The
       rulebook should state the open issues that keep it `draft` and the release checks (static validation and Mermaid
       render check) needed to match the `ready` parents.
-  - id: F015
-    severity: minor
-    rule: vp-ops-operability
-    line: 15
-    anchor: >-
-      - **共通の運用**: 役割は適用先のメンバー定義に、`status`・承認・改訂と廃止・未決事項の引き継ぎは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
-      に従います。コードブロックは `npm run lint:mermaid` が終了コード 0 になることで確かめ、業務の受入確認に含めません。
-    message: >-
-      The metadata standard now covers update and downstream follow-up, so this drops from the previous major. To keep
-      the parents running, the rulebook still needs to say how to regenerate Mermaid output and where to look and whom
-      to ask when rendering fails.
-    message_ja: >-
-      The metadata standard now covers update and downstream follow-up, so this drops from the previous major. To keep
-      the parents running, the rulebook still needs to say how to regenerate Mermaid output and where to look and whom
-      to ask when rendering fails.
 size_metrics:
-  characters: 8519
+  characters: 8663
+  previous_characters: 8519
+  growth_ratio: 1.02
   operations_characters: 0
   operations_ratio: 0

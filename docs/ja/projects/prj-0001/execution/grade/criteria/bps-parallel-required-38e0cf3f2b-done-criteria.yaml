@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: bps-parallel-required-grade-criteria
+document: bps-parallel-required
+path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md
+graded_at: "2026-11-30T18:04:58.327Z"
+graded_by: sol-review-executor
+content_hash: ce35546265f7e6438eab9a2692a63c5e32964a29273521482cb145c8e912c948
+summary:
+  satisfied: 2
+  unsatisfied: 3
+  total: 5
+criteria:
+  - id: DC-001
+    text: トリガー・前提・入力・処理・出力が業務観点で正確に記述されていること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: unsatisfied
+    reason: 枠不足で着手を繰り延べる場合の予約処理がなく、予約回収条件と実行主体上限の適用範囲にも不正確さが残る。
+  - id: DC-002
+    text: プロセスのスコープと業務的妥当性を承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-purpose-alignment
+    status: satisfied
+  - id: DC-003
+    text: システム設計・機能設計の入力として参照できること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: unsatisfied
+    reason: registerの指名実行に上限を適用するかが一意でなく、安全な予約回収条件も不足している。
+  - id: DC-004
+    text: テストシナリオ設計・受入条件との対応が確認できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: satisfied
+  - id: DC-005
+    text: 実装設計（サービス・ユースケース）の基礎として参照できること
+    roles:
+      - DEV
+    viewpoint: vp-dev-implementation-readiness
+    status: unsatisfied
+    reason: 予約後の繰延経路で保持・解放・再取得の条件がなく、実装設計に必要な予約の扱いを確定できない。

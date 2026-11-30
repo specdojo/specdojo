@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-reporting-monitoring-detection
+path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 96
+graded_at: "2026-11-30T17:35:59.762Z"
+graded_by: opus-review-executor
+content_hash: 802f57c343b76257c2b8977189158692e105ff77a20e4b4e6c5dbae2bd211f97
+source_hashes:
+  catalog-entry: d7e50aa99859e1b95502045566acf1bff69d1b47dbf989907639eb8da4620028
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 88
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 94
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 4
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 71
+    anchor: >-
+      | `E-02`  | `S-02`、`S-03` | 古い派生表示、参照中の更新、正本との不一致がある | その集計を確認済みとして扱うこと   | PM   | 正本の更新担当へ確認し、必要な再生成・再集計を依頼する |
+      同じ範囲と参照時点を確認して `S-02`。未解消なら不一致記録を報告確定へ渡す |
+    message: "`E-02` の検出条件と受入観点の「古い派生表示」「古い評価しかない」は、比べる基準（正本の更新時点・評価対象の現在内容など）が書かれておらず、第三者が pass / fail を判定しにくいので、比べる対象を明記する。"
+    message_ja: "`E-02` の検出条件と受入観点の「古い派生表示」「古い評価しかない」は、比べる基準（正本の更新時点・評価対象の現在内容など）が書かれておらず、第三者が pass / fail を判定しにくいので、比べる対象を明記する。"
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 55
+    anchor: >-
+      対応候補がなくても `S-04` へ進み、確認できた範囲の「該当なし」と入力未取得を区別する。生成物の出力成功だけでは `S-03` を完了としない。現行 dashboard は取得失敗を空の表示にする箇所があり、grade
+      の集計も現在内容との一致を保証しない（第 10 章）。
+    message: >-
+      「現行 dashboard は取得失敗を空の表示にする」や第 10 章の `src/dashboard/dashboard.ts`・`src/exec/watch-scan.ts` などは実装の詳細で、rulebook
+      の禁止事項（実装クラスなどを記載しない）と業務観点の方針に抵触するおそれがあるため、業務上の制約として言い換えるか、実装の根拠は個票やシステム設計側へ移す。
+    message_ja: >-
+      「現行 dashboard は取得失敗を空の表示にする」や第 10 章の `src/dashboard/dashboard.ts`・`src/exec/watch-scan.ts` などは実装の詳細で、rulebook
+      の禁止事項（実装クラスなどを記載しない）と業務観点の方針に抵触するおそれがあるため、業務上の制約として言い換えるか、実装の根拠は個票やシステム設計側へ移す。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 8
+    anchor: "- プロセス領域: schedule 系の進捗可視化報告（`P-09`）。対象はカタログ上の `P-09-01`・`P-09-02`（個別 ID の留保は第 9 章）。"
+    message: 「第 9 章」「第 10 章」のように章番号だけで参照しており、章タイトルで参照する規約に反し、章を足すと参照が古くなるため、「未決事項」「復元の根拠」のように章タイトルで参照する。
+    message_ja: 「第 9 章」「第 10 章」のように章番号だけで参照しており、章タイトルで参照する規約に反し、章を足すと参照が古くなるため、「未決事項」「復元の根拠」のように章タイトルで参照する。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 51
+    anchor: >-
+      | `S-02`      | `P-09-02`     | runner | 計画、実行、登録簿、評価の記録 | 進捗、待機・中断、人の対応が要る事項、評価の状況を集計する                       |
+      生成時点と根拠をたどれる集計を PM が参照できる               | `E-01`、`E-02` |
+    message: >-
+      処理表の担当に Role code の `PM` と実行主体の `runner` が混在し、対象者には `Orchestrator` と書かれていて担当の表記基準が統一されていないため、Role code
+      か実行主体のどちらに揃えるかを決めて統一する。
+    message_ja: >-
+      処理表の担当に Role code の `PM` と実行主体の `runner` が混在し、対象者には `Orchestrator` と書かれていて担当の表記基準が統一されていないため、Role code
+      か実行主体のどちらに揃えるかを決めて統一する。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-reporting-monitoring-detection-grade-criteria
+size_metrics:
+  characters: 5003
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.31
+  operations_characters: 960
+  operations_ratio: 0.19

@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-routine-register-schedule-cycle
+path: docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 88
+graded_at: "2026-11-30T15:41:56.753Z"
+graded_by: opus-review-executor
+content_hash: 46a1be51585d716bc25f38b0e98136d8180bb3ebf8ef2771f6fb0299e713b395
+source_hashes:
+  catalog-entry: 84f72ce3bb72c2b569c6164ebeab0609c4d33ea4af0e70427a1acf739cf4905f
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 63
+  architecture:
+    score: 100
+  usability:
+    score: 88
+  implementation:
+    score: 100
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 6
+  note: 0
+findings:
+  - id: F001
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 47
+    anchor: >-
+      | `S-01`      | `P-14-01`     | runner | 判定時刻または指定 ID、定期実行定義、実行状態            |
+      有効な定義について、経過時間の定義は前回の実行からの経過で、暦上の予定時刻の定義は処理済みの予定時刻と取りこぼしの扱いで、起動する実行機会を選ぶ。無効の定義は一括判定から外す。`T-02`
+      は指定した定義を一回選ぶ                                                                                                              
+      | 起動する実行機会（定義と予定時刻）が確定し、委譲の前に開始と予定時刻が実行状態に記録されている。対象 0 件なら終える | `E-01` |
+    message: >-
+      処理の表の CDFD プロセス列が P-14-01〜P-14-04 を使っていますが、cdfd-overview（§3.7 と「Orchestrator による PDCA の調整」）は P-14 を分割しておらず、子プロセス
+      ID はカタログ dct-business-model-bps.yaml の overview にしかありません。CDFD に子プロセスを追加してから対応させるか、CDFD に合わせて P-14
+      で対応させてください。どちらもできない間は、差異を未決事項に挙げてください。
+    message_ja: >-
+      処理の表の CDFD プロセス列が P-14-01〜P-14-04 を使っていますが、cdfd-overview（§3.7 と「Orchestrator による PDCA の調整」）は P-14 を分割しておらず、子プロセス
+      ID はカタログ dct-business-model-bps.yaml の overview にしかありません。CDFD に子プロセスを追加してから対応させるか、CDFD に合わせて P-14
+      で対応させてください。どちらもできない間は、差異を未決事項に挙げてください。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 94
+    anchor: >-
+      | _UNDECIDED_:
+      定期実行定義の集まり全体の重複起動に、見送りの方針を適用するか。現行は進行中の判定があると今回の判定を始めず、実行状態も更新しない                                                                                                                                                             
+      | 前提条件                   | 現行の動きのまま、今回の判定を始めない扱いとする                                                   |
+    message: >-
+      未決事項の最終行の「現行は進行中の判定があると今回の判定を始めず、実行状態も更新しない」は、前提条件の 2 つ目（29
+      行）と同じ判断の言い直しです。論点の欄は「見送りの方針を全体の重複起動に適用するか」だけにして、現行の動きは前提条件への参照に置き換えられます。
+    message_ja: >-
+      未決事項の最終行の「現行は進行中の判定があると今回の判定を始めず、実行状態も更新しない」は、前提条件の 2 つ目（29
+      行）と同じ判断の言い直しです。論点の欄は「見送りの方針を全体の重複起動に適用するか」だけにして、現行の動きは前提条件への参照に置き換えられます。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 定期起点の PDCA 運転"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.55 倍（5,929 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.55 倍（5,929 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 定期起点の PDCA 運転"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,492 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,492 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 70
+    anchor: >-
+      | `E-02`  | `S-02`       | 同じプロジェクトの実行が進行中で、流し直し待ちの見送りが上限の回数を超えた                                 |
+      当該実行機会                | runner |
+      その機会を済んだ回として扱い、上限到達を理由に記録する                                                           | 次の予定時刻から通常どおり判定する。取りこぼした回は
+      PM が `S-05` で扱いを決める                         |
+    message: >-
+      E-02 の「上限の回数」と E-01 の「暦上の予定時刻の一致が上限を超える」は、値も正本（定期実行定義、STSD、guide など）の参照もありません。上限の正本を示すか、BPS
+      で決めるなら業務上の根拠と値を記してください。
+    message_ja: >-
+      E-02 の「上限の回数」と E-01 の「暦上の予定時刻の一致が上限を超える」は、値も正本（定期実行定義、STSD、guide など）の参照もありません。上限の正本を示すか、BPS
+      で決めるなら業務上の根拠と値を記してください。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 47
+    anchor: >-
+      | `S-01`      | `P-14-01`     | runner | 判定時刻または指定 ID、定期実行定義、実行状態            |
+      有効な定義について、経過時間の定義は前回の実行からの経過で、暦上の予定時刻の定義は処理済みの予定時刻と取りこぼしの扱いで、起動する実行機会を選ぶ。無効の定義は一括判定から外す。`T-02`
+      は指定した定義を一回選ぶ                                                                                                              
+      | 起動する実行機会（定義と予定時刻）が確定し、委譲の前に開始と予定時刻が実行状態に記録されている。対象 0 件なら終える | `E-01` |
+    message: >-
+      CDFD に定義のない P-14-01〜P-14-04 を処理の表で使っており、rulebook の禁止事項（CDFD のプロセス ID を BPS だけで追加しない）と 6.4 の「CDFD の個別プロセス ID
+      がある場合は各ステップに対応付けます」に整合しません。先に CDFD を更新するか、P-14 で対応させてください。
+    message_ja: >-
+      CDFD に定義のない P-14-01〜P-14-04 を処理の表で使っており、rulebook の禁止事項（CDFD のプロセス ID を BPS だけで追加しない）と 6.4 の「CDFD の個別プロセス ID
+      がある場合は各ステップに対応付けます」に整合しません。先に CDFD を更新するか、P-14 で対応させてください。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 50
+    anchor: >-
+      | `S-04`      | `P-14-04`     | runner | 要求ごとの結果の通知、見送りの理由                       |
+      要求ごとの結果を失敗・部分成功・スキップ・成功の優先順で集約し、実行機会の結果と理由、関連する Run を実行状態と実行履歴へ記録する。順に並べた要求は要求ごとの結果も残す。Run
+      を伴わない失敗は理由を伏せ字にしてリポジトリへ残す                                                                                              
+      | 実行機会ごとに結果・理由・関連 Run を実行状態と実行履歴で確認できる                                                 | `E-04` |
+    message: 「実行状態」「実行履歴」「実行記録」の関係（実行記録の中に実行状態と実行履歴があるのか、など）が定義されていません。入力の表の正本は実行記録なのに、S-04・出力・受入観点では「実行状態と実行履歴」と書いています。どちらが何を保つかを一か所で示してください。
+    message_ja: 「実行状態」「実行履歴」「実行記録」の関係（実行記録の中に実行状態と実行履歴があるのか、など）が定義されていません。入力の表の正本は実行記録なのに、S-04・出力・受入観点では「実行状態と実行履歴」と書いています。どちらが何を保つかを一か所で示してください。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-config-validity
+    line: 91
+    anchor: >-
+      | _ASSUMPTION_: 定期実行の時期の到来（`bes-routine-due`、未作成）を「PDCA の各サイクルが到来した」の一部とみなした。[[bes-index\|業務イベント一覧]]
+      の仮置きの対応に従う                                                                                                                                      
+      | トリガー `T-01`            | 仮置きの対応のまま起点とする。`bes-routine-due` の作成で対応を否定した場合は `T-01` の出来事を直す |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-routine-register-schedule-cycle-grade-criteria
+size_metrics:
+  characters: 5929
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.55
+  operations_characters: 1492
+  operations_ratio: 0.25

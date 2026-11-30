@@ -3,12 +3,12 @@ version: 1
 document: specdojo:cdfd-overview-template
 path: docs/ja/specdojo/templates/cdfd-overview-template.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 99
-graded_at: "2026-11-23T20:18:11.912Z"
-graded_by: sonnet-review-executor
-content_hash: 9dc99963b70087203ed772aabc96d026d074ce16e5587eae646815b70d946bf6
+score: 92
+graded_at: "2026-11-30T14:55:47.714Z"
+graded_by: opus-review-executor
+content_hash: 12f63a4e14a0bf75656ca5c363f42fe825a805272229e470ec755ec692f6bdb5
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -75,17 +75,17 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,7 +101,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -113,3 +113,55 @@ findings:
       にし、概念段階では列ごと削除する。保管先を共有・包含する行は、セルに論理境界と共有相手を注記する（例: 「〇〇ノートの△△欄（□□と媒体を共有）」）。 -->
     message: 保管先の共有・包含に関する記入指示が、4章冒頭の記入指示と列説明のコメントで重複しています。物理保管の例外の説明も3か所に分かれています。どちらか一方を正本として残し、もう一方は参照に置き換えても判断情報を失いません。
     message_ja: 保管先の共有・包含に関する記入指示が、4章冒頭の記入指示と列説明のコメントで重複しています。物理保管の例外の説明も3か所に分かれています。どちらか一方を正本として残し、もう一方は参照に置き換えても判断情報を失いません。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 292
+    anchor: ノード形状・線種そのものの記法は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] に従う。本章は、その記法に基づき _TARGET_NAME_ が実際に採用する色・絵文字の割り当てを固定する。
+    message: >-
+      「ノード形状・線種そのものの記法は D2 記法ルールに従う」という文は、同じ章の冒頭（line 163）で D2
+      記法ルールを採用すると宣言した内容の言い直しです。末尾の文は「本章が色・絵文字の割り当てを固定する」という部分だけに絞れます。
+    message_ja: >-
+      「ノード形状・線種そのものの記法は D2 記法ルールに従う」という文は、同じ章の冒頭（line 163）で D2
+      記法ルールを採用すると宣言した内容の言い直しです。末尾の文は「本章が色・絵文字の割り当てを固定する」という部分だけに絞れます。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 285
+    anchor: "| 業務のまとまり | コンテナ（`area` class。二つ以上の代表ノードと主に読み書きするデータストアを囲む） | 薄いグレー（`#fafafa` / `#9e9e9e`） | — |"
+    message: >-
+      凡例表の「業務のまとまり」の行は、囲む対象を「二つ以上の代表ノードと主に読み書きするデータストア」としており、物理保管が入っていません。rulebook の概念データフローの記述ガイド、5章のコメント、sample
+      の凡例表は物理保管も囲みに含めているため、「データストア・物理保管」に揃える必要があります。
+    message_ja: >-
+      凡例表の「業務のまとまり」の行は、囲む対象を「二つ以上の代表ノードと主に読み書きするデータストア」としており、物理保管が入っていません。rulebook の概念データフローの記述ガイド、5章のコメント、sample
+      の凡例表は物理保管も囲みに含めているため、「データストア・物理保管」に揃える必要があります。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 163
+    anchor: >-
+      図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用し、`direction: down`
+      で縦に配置する。矢印は情報または実行要求の受け渡しであり、実行順や毎回の通過を意味しない。更新の線は更新前の参照を含む。`->`（戻りは `<-`）の通常線は情報、`material_flow` class
+      の太線は物の流れを表す。配置制御用の非表示の線は受け渡しを表さない。業務のまとまりの囲みと担当のレーンの見た目、データストアの置き場所（どのコンテナにも入れない）、手順の番号が順序を表すこと（プロセスグループ別 CDFD
+      のみ）、シーケンス図の上からの並びが順序を表すこと（ユースケース別 CDFD のみ）を、次の見本と表で定める。
+    message: >-
+      凡例冒頭は、データストアの置き場所（どのコンテナにも入れない）とユースケース別 CDFD の順序（シーケンス図の上からの並び）を「次の見本と表で定める」としていますが、どちらも見本と表に載っていません。recipe
+      の凡例のコツと sample の凡例本文に合わせ、記入欄を設けるか、表に行を追加する必要があります。
+    message_ja: >-
+      凡例冒頭は、データストアの置き場所（どのコンテナにも入れない）とユースケース別 CDFD の順序（シーケンス図の上からの並び）を「次の見本と表で定める」としていますが、どちらも見本と表に載っていません。recipe
+      の凡例のコツと sample の凡例本文に合わせ、記入欄を設けるか、表に行を追加する必要があります。
+  - id: F005
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 64
+    anchor: "_TODO_: 採用する構成方式（今の方式、または系統の関係を描く方式）と、この章で示す関係を 1〜2 文で書く。"
+    message: >-
+      構成方式の記入指示は、「今の方式」という rulebook で定義されていない呼び名を使っています（3章・5章・6章のコメントも同じ）。rulebook の用語定義と sample
+      の「プロセスグループ方式」に揃えないと、作成者が成果物に未定義の方式名を書き写します。
+    message_ja: >-
+      構成方式の記入指示は、「今の方式」という rulebook で定義されていない呼び名を使っています（3章・5章・6章のコメントも同じ）。rulebook の用語定義と sample
+      の「プロセスグループ方式」に揃えないと、作成者が成果物に未定義の方式名を書き写します。
+size_metrics:
+  characters: 7946
+  operations_characters: 47
+  operations_ratio: 0.01

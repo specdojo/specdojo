@@ -5,10 +5,10 @@ path: docs/ja/specdojo/philosophy/specdojo-philosophy.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-11-29T14:30:46.845Z"
+score: 94
+graded_at: "2026-11-30T15:08:30.899Z"
 graded_by: opus-review-executor
-content_hash: 70ca9a3a5218691d8be3760ea5e198dec12b9dac82028bb4a40e9977e9b55274
+content_hash: 5a20a67bd2516d9ec40e72924265f369b5e733cf6a2a5040699a45783b4a34bb
 source_hashes:
   catalog-entry: e8beee0cf87b0198b0fa2a6463816c08db27f8f4aa43cb182abb63881a076a25
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -30,7 +30,7 @@ categories:
   architecture:
     score: 92
   usability:
-    score: 88
+    score: 94
   implementation:
     score: 100
   quality:
@@ -100,8 +100,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -120,13 +120,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 137
+    line: 136
     anchor: >-
       | Ryu  | 流   | 型の整備状況と目的に応じて、型をどこまで基準にして進めるか | `approach`: fully-guided / recipe-guided / freeform と、retrofit /
       bootstrap / maintenance 系 / finalize 系 |
@@ -146,7 +146,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 120
+    line: 119
     anchor: >-
       - **Kata・Waza・Ryu（型・技・流）**: 成果物の作り方を Kata（実践の型: rulebook / recipe / sample / template）として整え、Waza（遂行の技: `specdojo`
       CLI）で計画・実行・検証し、Ryu（流: `approach`）で型の整備状況と目的に応じた進め方を選ぶ。
@@ -161,7 +161,7 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-single-responsibility
-    line: 190
+    line: 189
     anchor: "## 5. ドキュメントの設計と運用の原則"
     message: >-
       5 章「ドキュメントの設計と運用の原則」（5.1〜5.9）は単独で参照・更新できる別の主題で、1〜4 章とは対象読者・利用時点が異なる。境界候補は 5 章全体である。分けると 3 章・4 章からの参照と、supersedes
@@ -174,20 +174,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 5
-    anchor: >-
-      本書は、SpecDojo が解く中心の課題である理解の負債とその答え、SpecDojo が実践する分野 Continuous Specification
-      Engineering（CSpE）の定義を示します。あわせて、基本方針（Docs as Code / Kata・Waza・Ryu / Human & AI
-      Readability）と、道場のメタファーとしての三者の関係、それらを構造化ドキュメントへ適用する設計・運用の原則を示します。理解の負債と CSpE の定義は本書を正本とします。実行・エージェント固有の方針は各 guide
-      を正本とします。
-    message: philosophy の記述標準の「構成の原則」は、英語名の直下の目的・概要を 1〜3 文としている。しかし 5〜6 行目は 6 文ある。正本の所在の説明を導入ブロックへ移すなどして、3 文以内に収める。
-    message_ja: philosophy の記述標準の「構成の原則」は、英語名の直下の目的・概要を 1〜3 文としている。しかし 5〜6 行目は 6 文ある。正本の所在の説明を導入ブロックへ移すなどして、3 文以内に収める。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 253
+    line: 252
     anchor: "- ディレクトリは文書の責務やライフサイクルに基づいて分け、ファイル名は文書種別や対象を推測しやすい名前にします。入口となる文書には `*-index.md` を用い、個別文書には対象を表す語を含めます。"
     message: >-
       「入口となる文書には `*-index.md` を用い」は命名パターンの規約である。philosophy の記述標準の「禁止事項」は、命名パターンを philosophy
@@ -197,10 +184,10 @@ findings:
       で定義しないとしている。id-and-file-naming-standard の参照に置き換える。
     cause:
       type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 285
+    line: 284
     anchor: 次の数値は見直しを始めるための推奨目安であり、一律の合格条件ではありません。
     message: >-
       5.6 の目安の表（段落 2〜4 文、箇条書き 1 群 3〜7 項目）は、目安と断っていてもしきい値の値である。philosophy の記述標準の「禁止事項」（しきい値を新規に定義しない）に抵触するおそれがある。値は
@@ -210,27 +197,26 @@ findings:
       standard へ移し、本文からは参照にする。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 190
-    anchor: "## 5. ドキュメントの設計と運用の原則"
-    message: 5 章の設計・運用の原則には「典型的な誤り」がない。philosophy の記述標準は、原則を取り違えた場合に起きることを必須の役割としている。1 章と 4 章には表がある。5 章にも原則ごとの典型的な誤りを補う。
-    message_ja: 5 章の設計・運用の原則には「典型的な誤り」がない。philosophy の記述標準は、原則を取り違えた場合に起きることを必須の役割としている。1 章と 4 章には表がある。5 章にも原則ごとの典型的な誤りを補う。
-    cause:
-      type: document
-  - id: F008
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 192
+    line: 19
     anchor: >-
-      SpecDojo のドキュメントは、単なる文章ではなく、プロジェクトを定義・管理・実行・検証するための構造化された情報資産として設計します。以下の 5.1 以降は、`基本方針`
-      を実務へ落とすための設計判断と、判断に迷った場合に従う運用基準を一体で示した原則です。各原則がどの基本方針に対応するかは次のとおりです（括弧内は対応する広く知られた原則名）。
-    message: 192 行目の「以下の 5.1 以降は」と 206 行目の「`5.3`・`5.7`・`5.9` は」は章を番号で参照している。Markdown 記述ルール（章への参照は章タイトルで書く）に反するため、章タイトルでの参照に改める。
-    message_ja: 192 行目の「以下の 5.1 以降は」と 206 行目の「`5.3`・`5.7`・`5.9` は」は章を番号で参照している。Markdown 記述ルール（章への参照は章タイトルで書く）に反するため、章タイトルでの参照に改める。
+      - 文書の分類と配置は [ドキュメント構成ガイド](../guides/docs-structure-guide.md)、メタデータの規定は
+      [ドキュメントメタ情報標準](../standards/document-metadata-standard.md) を参照してください。
+    message: >-
+      導入ブロックの「次に読む文書」は 5
+      件（docs-structure-guide、document-metadata-standard、kata-guide、waza-guide、ryu-guide）を挙げているが、philosophy
+      の記述標準の「導入ブロック」はこの philosophy の直後に進む文書を 2〜3 件とし、網羅的な一覧を置かないとしている。直後に進む 2〜3 件へ絞り、残りは本文の該当章からの参照にする。
+    message_ja: >-
+      導入ブロックの「次に読む文書」は 5
+      件（docs-structure-guide、document-metadata-standard、kata-guide、waza-guide、ryu-guide）を挙げているが、philosophy
+      の記述標準の「導入ブロック」はこの philosophy の直後に進む文書を 2〜3 件とし、網羅的な一覧を置かないとしている。直後に進む 2〜3 件へ絞り、残りは本文の該当章からの参照にする。
     cause:
       type: document
 size_metrics:
-  characters: 13332
+  characters: 14174
+  previous_characters: 13332
+  growth_ratio: 1.06
   operations_characters: 0
   operations_ratio: 0

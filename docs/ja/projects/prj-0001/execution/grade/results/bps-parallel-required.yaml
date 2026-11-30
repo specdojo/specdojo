@@ -1,0 +1,324 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-parallel-required
+path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 74
+graded_at: "2026-11-30T18:04:58.327Z"
+graded_by: sol-review-executor
+content_hash: ce35546265f7e6438eab9a2692a63c5e32964a29273521482cb145c8e912c948
+source_hashes:
+  catalog-entry: 2e9e37e1f87eda05b064ad55bd226ec6fa9c0115b44046c8647b5866d249da11
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bps-planning-schedule-event-update: 1e4aa47bc079e3e15b02a556029b90e58b1be98eb6be6df8b201b8ee37daae6b
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 88
+  planning:
+    score: 100
+  business:
+    score: 83
+  consistency:
+    score: 38
+  architecture:
+    score: 83
+  usability:
+    score: 94
+  implementation:
+    score: 75
+  quality:
+    score: 56
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 2
+    score: 50
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 1
+    score: 25
+  vp-arc-technical-constraints:
+    level: 2
+    score: 50
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 3
+    score: 75
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 2
+    score: 50
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 2
+    score: 50
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 10
+  minor: 4
+  note: 0
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 53
+    anchor: >-
+      | `S-06`      | `P-07-01`     | runner              | 並行して着手する対象、同時実行の上限                       |
+      実行主体の種類ごとに、同時に動いている数が上限に達していないかを確かめる。自動の選択では、担当中の実行主体を候補の後ろへ回し、上限に達した種類の候補を外して別の種類の候補へ繰り上げる。すべての候補が上限に達していれば、着手を記録せず作業場所も用意せずに当該タスクを次の機会へ繰り延べる。登録項目の隔離した実行では、作業の段と記録の段ごとに空きを待つ。名前で指名した実行主体には上限を当てはめない。着手の記録は
+      [[bps-task-selection-preparation\|実行受入]] に従い 1 件ずつ順に行う |
+      並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残っている | -              |
+    message: S-05で変更範囲を予約した後、S-06で全候補が上限に達しているため着手を繰り延べる経路に、予約の扱いがない。56行と64行では統合まで予約を保持するとしているため、着手せず統合も起きない対象の予約が後続を妨げ得る。枠確認を予約前に行うか、繰延時の予約解放・保持期限・再判定条件を定める必要がある。
+    message_ja: S-05で変更範囲を予約した後、S-06で全候補が上限に達しているため着手を繰り延べる経路に、予約の扱いがない。56行と64行では統合まで予約を保持するとしているため、着手せず統合も起きない対象の予約が後続を妨げ得る。枠確認を予約前に行うか、繰延時の予約解放・保持期限・再判定条件を定める必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 51
+    anchor: >-
+      | `S-04`      | `P-07-01`     | runner              | 推定した変更範囲、予約済みの変更範囲、先行タスクの現在状態 |
+      予約済みの範囲と重なるか（同じファイル、または一方のディレクトリが他方を含む）を確かめる。先行タスクが終わっているか、作業場所も実行も残っていない予約は、古い予約として外してから判定する                                                                                                                                                                                                                                                                                                   
+      | 対象ごとに、重なる先行タスクの有無と、外した古い予約が確定している                                                                 |
+      `E-02`         |
+    message: >-
+      本書S-04は「作業場所も実行も残っていない予約」を状態の限定なく回収するが、docs/ja/specdojo/guides/exec-operation-guide.mdの「1.4.2.
+      変更範囲が重なる項目の順番待ち」は、未着手項目の回収をregisterのopen／scheduleのtodoかつworktree・予約lock不在に限定し、waiting・doing・blockedや確認不能の場合を除外している。回収条件を参照先とそろえ、未統合障害の予約を誤って外さないようにする必要がある。
+    message_ja: >-
+      本書S-04は「作業場所も実行も残っていない予約」を状態の限定なく回収するが、docs/ja/specdojo/guides/exec-operation-guide.mdの「1.4.2.
+      変更範囲が重なる項目の順番待ち」は、未着手項目の回収をregisterのopen／scheduleのtodoかつworktree・予約lock不在に限定し、waiting・doing・blockedや確認不能の場合を除外している。回収条件を参照先とそろえ、未統合障害の予約を誤って外さないようにする必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 53
+    anchor: >-
+      | `S-06`      | `P-07-01`     | runner              | 並行して着手する対象、同時実行の上限                       |
+      実行主体の種類ごとに、同時に動いている数が上限に達していないかを確かめる。自動の選択では、担当中の実行主体を候補の後ろへ回し、上限に達した種類の候補を外して別の種類の候補へ繰り上げる。すべての候補が上限に達していれば、着手を記録せず作業場所も用意せずに当該タスクを次の機会へ繰り延べる。登録項目の隔離した実行では、作業の段と記録の段ごとに空きを待つ。名前で指名した実行主体には上限を当てはめない。着手の記録は
+      [[bps-task-selection-preparation\|実行受入]] に従い 1 件ずつ順に行う |
+      並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残っている | -              |
+    message: >-
+      本書S-06の「名前で指名した実行主体には上限を当てはめない」は、docs/ja/specdojo/guides/exec-config-guide.mdの自動選択・同時実行上限の説明と一致しない。同ガイドはregisterのworktree
+      executor/reporter pipelineに各stageの上限を適用し、その他のScheduleの明示指定等を適用外としている。指名の有無だけで除外せず、実行系統と方式による適用範囲を明記する必要がある。
+    message_ja: >-
+      本書S-06の「名前で指名した実行主体には上限を当てはめない」は、docs/ja/specdojo/guides/exec-config-guide.mdの自動選択・同時実行上限の説明と一致しない。同ガイドはregisterのworktree
+      executor/reporter pipelineに各stageの上限を適用し、その他のScheduleの明示指定等を適用外としている。指名の有無だけで除外せず、実行系統と方式による適用範囲を明記する必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 53
+    anchor: >-
+      | `S-06`      | `P-07-01`     | runner              | 並行して着手する対象、同時実行の上限                       |
+      実行主体の種類ごとに、同時に動いている数が上限に達していないかを確かめる。自動の選択では、担当中の実行主体を候補の後ろへ回し、上限に達した種類の候補を外して別の種類の候補へ繰り上げる。すべての候補が上限に達していれば、着手を記録せず作業場所も用意せずに当該タスクを次の機会へ繰り延べる。登録項目の隔離した実行では、作業の段と記録の段ごとに空きを待つ。名前で指名した実行主体には上限を当てはめない。着手の記録は
+      [[bps-task-selection-preparation\|実行受入]] に従い 1 件ずつ順に行う |
+      並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残っている | -              |
+    message: S-06は「登録項目の隔離した実行では、作業の段と記録の段ごとに空きを待つ」と「名前で指名した実行主体には上限を当てはめない」を併記しており、指名されたregister実行にどちらを適用するか不明である。registerの隔離pipelineでは指名時も枠を待つことを明示し、適用外となるSchedule等の経路を分ける必要がある。
+    message_ja: S-06は「登録項目の隔離した実行では、作業の段と記録の段ごとに空きを待つ」と「名前で指名した実行主体には上限を当てはめない」を併記しており、指名されたregister実行にどちらを適用するか不明である。registerの隔離pipelineでは指名時も枠を待つことを明示し、適用外となるSchedule等の経路を分ける必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 55
+    anchor: "- `S-02` の照合は 1 件ずつ [[bps-task-selection-preparation|実行受入]] の `S-01`〜`S-05` に従う。本書は照合の規則を変えない。"
+    message: S-02の単件照合への委譲は49行の処理表と55行の補足で二重に説明されている。55行にある参照範囲「S-01〜S-05」を49行へまとめて補足を削除すれば、判断情報を保持したまま説明を短くできる。
+    message_ja: S-02の単件照合への委譲は49行の処理表と55行の補足で二重に説明されている。55行にある参照範囲「S-01〜S-05」を49行へまとめて補足を削除すれば、判断情報を保持したまま説明を短くできる。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 並行実行受入"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.92 倍（7,351 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.92 倍（7,351 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 並行実行受入"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,817 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,817 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F008
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 53
+    anchor: >-
+      | `S-06`      | `P-07-01`     | runner              | 並行して着手する対象、同時実行の上限                       |
+      実行主体の種類ごとに、同時に動いている数が上限に達していないかを確かめる。自動の選択では、担当中の実行主体を候補の後ろへ回し、上限に達した種類の候補を外して別の種類の候補へ繰り上げる。すべての候補が上限に達していれば、着手を記録せず作業場所も用意せずに当該タスクを次の機会へ繰り延べる。登録項目の隔離した実行では、作業の段と記録の段ごとに空きを待つ。名前で指名した実行主体には上限を当てはめない。着手の記録は
+      [[bps-task-selection-preparation\|実行受入]] に従い 1 件ずつ順に行う |
+      並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残っている | -              |
+    message: 枠不足で繰り延べた対象について、S-05で取得済みの予約を誰がいつ解放するか、再選択時に再取得するかが定義されていない。56行の統合時解放だけではこの経路を実装できないため、繰延終了時の予約状態と次回受入への引渡し条件を明記する必要がある。
+    message_ja: 枠不足で繰り延べた対象について、S-05で取得済みの予約を誰がいつ解放するか、再選択時に再取得するかが定義されていない。56行の統合時解放だけではこの経路を実装できないため、繰延終了時の予約状態と次回受入への引渡し条件を明記する必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-dev-testability
+    line: 82
+    anchor: >-
+      | 重なるタスクの順番待ち   | 同じ文書を変える 2 件を同時に指示する                                        | 1 件だけが着手へ進み、もう 1
+      件は作業場所を用意せず、先行タスクと重なった範囲を持つ順番待ちの記録が残る | 順番待ちの記録               |
+    message: 重なる対象を待たせる検証はあるが、56行と65行が定める「先行成果の統合後に再判定して着手する」経路の期待結果がない。先行の統合後に予約が解放され、統合後の内容を起点として後続を一度だけ着手させる受入ケースを追加する必要がある。
+    message_ja: 重なる対象を待たせる検証はあるが、56行と65行が定める「先行成果の統合後に再判定して着手する」経路の期待結果がない。先行の統合後に予約が解放され、統合後の内容を起点として後続を一度だけ着手させる受入ケースを追加する必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 53
+    anchor: >-
+      | `S-06`      | `P-07-01`     | runner              | 並行して着手する対象、同時実行の上限                       |
+      実行主体の種類ごとに、同時に動いている数が上限に達していないかを確かめる。自動の選択では、担当中の実行主体を候補の後ろへ回し、上限に達した種類の候補を外して別の種類の候補へ繰り上げる。すべての候補が上限に達していれば、着手を記録せず作業場所も用意せずに当該タスクを次の機会へ繰り延べる。登録項目の隔離した実行では、作業の段と記録の段ごとに空きを待つ。名前で指名した実行主体には上限を当てはめない。着手の記録は
+      [[bps-task-selection-preparation\|実行受入]] に従い 1 件ずつ順に行う |
+      並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残っている | -              |
+    message: DC-001・DC-003・DC-005の充足には、registerの指名実行に対する上限適用を一意にし、枠不足で着手しない対象の予約処理を確定する必要がある。現状は制約と終了時の予約状態を設計者が補完しなければならず、正確な業務処理と実装設計の入力として未充足である。
+    message_ja: DC-001・DC-003・DC-005の充足には、registerの指名実行に対する上限適用を一意にし、枠不足で着手しない対象の予約処理を確定する必要がある。現状は制約と終了時の予約状態を設計者が補完しなければならず、正確な業務処理と実装設計の入力として未充足である。
+    cause:
+      type: document
+  - id: F011
+    severity: major
+    rule: vp-qe-verifiability
+    line: 85
+    anchor: >-
+      | 古い予約の回収           | 終わった先行タスクの予約だけが残っている状態で、重なる対象を指示する         |
+      古い予約が外れ、対象は待たずに着手へ進む                                                                | 予約した変更範囲             |
+    message: 「終わった先行タスクの予約だけが残っている」では、タスクの終端状態、実行プロセスの終了、統合完了のどれを意味するか判定できない。回収可能な状態とworktree・予約lockの条件を指定し、waiting・blocked・状態確認不能など回収してはいけない条件の期待結果も定める必要がある。
+    message_ja: 「終わった先行タスクの予約だけが残っている」では、タスクの終端状態、実行プロセスの終了、統合完了のどれを意味するか判定できない。回収可能な状態とworktree・予約lockの条件を指定し、waiting・blocked・状態確認不能など回収してはいけない条件の期待結果も定める必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 56
+    anchor: >-
+      - `S-05`
+      の予約は、作業主体の終了や変更の確定では外れず、先行タスクの成果の統合（[[bps-parallel-sync-integration|並行成果の検証・統合]]）で外れる。待たせた対象は、統合の後の統合先の内容から作業場所を用意する（[[bps-parallel-isolation-work|分離と作業]]）。
+    message: 「予約は…先行タスクの成果の統合で外れる」という規則に対し、51行と85行は統合を条件としない古い予約の回収を認めているが、どの状態を例外として回収できるかが定まっていない。統合による通常解放と、未着手・終端項目の古い予約の回収を区別し、73行の未統合障害を回収対象から除外する優先関係を明記する必要がある。
+    message_ja: 「予約は…先行タスクの成果の統合で外れる」という規則に対し、51行と85行は統合を条件としない古い予約の回収を認めているが、どの状態を例外として回収できるかが定まっていない。統合による通常解放と、未着手・終端項目の古い予約の回収を区別し、73行の未統合障害を回収対象から除外する優先関係を明記する必要がある。
+    cause:
+      type: document
+  - id: F013
+    severity: major
+    rule: vp-ops-operability
+    line: 51
+    anchor: >-
+      | `S-04`      | `P-07-01`     | runner              | 推定した変更範囲、予約済みの変更範囲、先行タスクの現在状態 |
+      予約済みの範囲と重なるか（同じファイル、または一方のディレクトリが他方を含む）を確かめる。先行タスクが終わっているか、作業場所も実行も残っていない予約は、古い予約として外してから判定する                                                                                                                                                                                                                                                                                                   
+      | 対象ごとに、重なる先行タスクの有無と、外した古い予約が確定している                                                                 |
+      `E-02`         |
+    message: 作業場所と実行が残っていないことだけで予約を外すと、未統合の障害や状態確認不能の予約まで回収できる読み方になる。exec-operation-guide.mdの1.4.2に従い、回収可能な項目状態、予約lock不在、確認不能時の非回収を条件化し、条件を満たさない予約はE-02の再開・再実行へ導く必要がある。
+    message_ja: 作業場所と実行が残っていないことだけで予約を外すと、未統合の障害や状態確認不能の予約まで回収できる読み方になる。exec-operation-guide.mdの1.4.2に従い、回収可能な項目状態、予約lock不在、確認不能時の非回収を条件化し、条件を満たさない予約はE-02の再開・再実行へ導く必要がある。
+    cause:
+      type: document
+  - id: F014
+    severity: major
+    rule: vp-qe-config-validity
+    line: 95
+    anchor: >-
+      | _ASSUMPTION_: CDFD プロセス `P-07-01`
+      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
+      `overview` に従った。既存の [[bps-task-selection-preparation\|実行受入]]
+      と同じ扱いである                                                   | 処理                 | `P-07-01` として対応付ける。全体概要または詳細
+      CDFD が個別プロセスを定めたら、ID と名称を照合して直す                        |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+level_corrections:
+  - viewpoint: vp-arc-cross-document-consistency
+    original_level: 2
+    corrected_level: 1
+done_criteria:
+  satisfied: 2
+  total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-003:
+      - ARC
+    DC-005:
+      - DEV
+  detail_ref: bps-parallel-required-grade-criteria
+size_metrics:
+  characters: 7351
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.92
+  operations_characters: 1817
+  operations_ratio: 0.25
