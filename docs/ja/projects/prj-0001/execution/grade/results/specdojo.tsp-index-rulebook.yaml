@@ -3,17 +3,17 @@ version: 1
 document: specdojo:tsp-index-rulebook
 path: docs/ja/specdojo/rulebooks/tsp-index-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-11-23T01:52:48.454Z"
+score: 96
+graded_at: "2026-11-30T00:48:15.331Z"
 graded_by: opus-review-executor
-content_hash: 2098420b284a9272440821b038d9e280bbcdd9652c42862e2ab9d685dc0db762
+content_hash: d43e5a39ec355de319cdd604581ecefc746386ff61cf59af083930cd1d220cb7
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -90,8 +90,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -101,13 +101,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 3
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 189
+    line: 195
     anchor: "- **良い例**: 「`_UNDECIDED_`: ピーク時の同時会計数。決まるまで総合テストの性能条件は日次売上1,000取引で仮置きする（入口／出口条件に影響）。」"
     message: >-
       記述ガイド「メモ / 将来課題」の良い例は、ピーク時の「同時会計数」を論点に「日次売上1,000取引」で仮置きしている。共通サンプル文脈の sample
@@ -118,7 +118,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-ux-language-consistency
-    line: 177
+    line: 183
     anchor: "- **良い例**: 「Critical: 会計確定ができず回避手段がない。総合テストの出口では 0 件。既知不具合を残す場合は PM が例外承認し、課題管理簿へ引き継ぐ。」"
     message: >-
       記述ガイド「不具合管理方針」の良い例は、既知不具合の引き継ぎ先を「課題管理簿」としている。全体方針は「登録簿」、sample
@@ -126,3 +126,20 @@ findings:
     message_ja: >-
       記述ガイド「不具合管理方針」の良い例は、既知不具合の引き継ぎ先を「課題管理簿」としている。全体方針は「登録簿」、sample
       は「課題ログ」で、名称が揃っていない。全体方針の「登録簿」に統一する。あわせて判定軸の「Pass/Fail基準」を、ほかの箇所と同じ「pass / fail」の表記に揃える。
+  - id: F003
+    severity: minor
+    rule: vp-ops-operability
+    line: 14
+    anchor: >-
+      - **追従対象**: BAC・SAC・NFR を改訂したときは、TSP の出口条件と環境の前提を見直します。TSP を改訂したときは、`<level>c-index` とテストコードへ反映し、`<level>c-<term>`
+      を再生成します。
+    message: >-
+      追従対象で「TSP を改訂したときは…`＜level＞c-＜term＞`
+      を再生成します」としているが、再生成の手順・コマンドまたはそれを定める文書への参照がなく、改訂後の再生成をどう行うかを本文から辿れない。再生成の入口（コマンドまたは参照先の文書）を示す。
+    message_ja: >-
+      追従対象で「TSP を改訂したときは…`＜level＞c-＜term＞`
+      を再生成します」としているが、再生成の手順・コマンドまたはそれを定める文書への参照がなく、改訂後の再生成をどう行うかを本文から辿れない。再生成の入口（コマンドまたは参照先の文書）を示す。
+size_metrics:
+  characters: 6819
+  operations_characters: 0
+  operations_ratio: 0
