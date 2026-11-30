@@ -30,19 +30,19 @@ function headingTitle(body: string, node: HeadingNode): string {
 function findInputSection(content: string) {
   const prefix = content.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/)?.[0] ?? "";
   const body = content.slice(prefix.length);
-  if (!/^##\s+(?:\d+\.\s*)?入力(?:\s|$)/m.test(body)) return undefined;
+  if (!/^##\s+(?:\d+\.\s*)?(?:入力|Inputs?)(?:\s|$)/im.test(body)) return undefined;
   const nodes = unified().use(remarkParse).parse(body).children;
   const index = nodes.findIndex(
     (node) =>
       isHeadingNode(node) &&
       node.depth === 2 &&
-      /^(?:\d+\.\s*)?入力$/.test(headingTitle(body, node)),
+      /^(?:\d+\.\s*)?(?:入力|Inputs?)$/i.test(headingTitle(body, node)),
   );
   if (index < 0) return undefined;
   const heading = nodes[index];
   if (!isHeadingNode(heading)) return undefined;
   const title = headingTitle(body, heading);
-  const isNumbered = /^\d+\.\s*入力$/.test(title);
+  const isNumbered = /^\d+\.\s*(?:入力|Inputs?)$/i.test(title);
   const next = nodes.slice(index + 1).findIndex((node) => isHeadingNode(node) && node.depth <= 2);
   const endIndex = next < 0 ? nodes.length : index + 1 + next;
   return {

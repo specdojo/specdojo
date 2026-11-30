@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   declaredIncludes,
   declaredKata,
+  kataDirsForKinds,
   resolveDeliverableSchemaRef,
   resolveIncludedRulebooks,
   resolveKataRefs,
@@ -15,6 +16,17 @@ import { validateRulebookKata } from "../../../src/catalog/build.js";
 // specdojoRootDir() は cwd から上方探索するため、temp ルートへ chdir して
 // docs/ja/specdojo/* を温度差なく解決できるようにする。
 const SPECDOJO = "docs/ja/specdojo";
+
+describe("kataDirsForKinds", () => {
+  it("includes both the ja and en kata directories", () => {
+    expect(kataDirsForKinds(["rulebook", "template"])).toEqual([
+      "docs/ja/specdojo/rulebooks",
+      "docs/ja/specdojo/templates",
+      "docs/en/specdojo/rulebooks",
+      "docs/en/specdojo/templates",
+    ]);
+  });
+});
 
 describe("kata", () => {
   let root: string;

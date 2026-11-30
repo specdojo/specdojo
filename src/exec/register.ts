@@ -1,3 +1,4 @@
+import { TICKET_HEADING, ticketHeadingRegex } from "../register/ticket-headings.js";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { collectDocIndexEntries } from "../docs/doc-index.js";
@@ -429,7 +430,9 @@ function registerCompletionConditions(item: PjrItem, ticketPath: string | null):
     const content = readFileSync(ticketPath, "utf8");
     const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
     const lines = body.split(/\r?\n/);
-    const heading = lines.findIndex((line) => /^##\s+(?:\d+\.\s*)?完了条件\s*$/.test(line));
+    const heading = lines.findIndex((line) =>
+      ticketHeadingRegex(TICKET_HEADING.completion).test(line),
+    );
     if (heading >= 0) {
       const endOffset = lines.slice(heading + 1).findIndex((line) => /^##\s+/.test(line));
       const end = endOffset >= 0 ? heading + 1 + endOffset : lines.length;
