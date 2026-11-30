@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_8b313eed76f746f6b18636ffdcae3793
+- v: 1
+  id: reg_049ed80914b34ab9a0de86241a58bb56
+  ts: "2026-11-30T15:09:11Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と対応結果を完了条件に照らし、型の grade（opus、2026-12-01）を流した。cdfd-mermaid-rulebook は 81→83 で needs-work のまま。残る major 2 件は、draft の本書を ready の 2 冊が取り込む状態の食い違いで、ready への確定は人が行うため手直しでは直らない。ready にするかは indie の判断に回す
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: CDFD の rulebook 3 冊と全体概要の sample を、grade の指摘の major と明らかな誤りで直した。cdfd-d2-rulebook 82→91、cdfd-uc-rulebook 93→95、cdfd-overview-sample 94→99 で pass になった
+  previous_event_id: reg_b93cbf1e0b9040078738845bed3dc9e2

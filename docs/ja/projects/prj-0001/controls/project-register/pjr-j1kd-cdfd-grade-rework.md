@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-j1kd-cdfd-grade-rework
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-30T14:25:24Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-30T15:09:11Z"
+  conclusion: CDFD の rulebook 3 冊と全体概要の sample を、grade の指摘の major と明らかな誤りで直した。cdfd-d2-rulebook 82→91、cdfd-uc-rulebook 93→95、cdfd-overview-sample 94→99 で pass になった
   derived_from:
     - PJR-756E
 ---
