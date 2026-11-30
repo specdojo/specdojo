@@ -15,7 +15,7 @@ CLI Command Reference
 
 **対象範囲**
 
-- `specdojo` CLI の主要コマンド（init / config / kata / catalog / deliverable / schedule / register / exec / agent / orchestrator / grade / index / watch / build / where / routine / git / update）
+- `specdojo` CLI の主要コマンド（init / config / kata / catalog / deliverable / schedule / register / exec / agent / orchestrator / grade / index / watch / build / where / routine / git / update / test-docs）
 
 **ここで引けるもの**
 
@@ -1737,7 +1737,85 @@ npx specdojo@<版> update
 - tarball から入れると、`package.json` には版の範囲ではなく tarball のパスが記録されます。
 - `git commit` と `git push` はしません。終わりに変わったファイルの一覧を示すので、確かめてから commit してください。
 
-## 19. 関連ガイド
+## 19. test-docs
+
+`test-docs generate` は、テストのレポート（JUnit XML・Playwright の JSON レポーター）と、テストコードの tag・annotation から、テストの対象別の文書（`<level>-<term>`。例: `atc-cash-sale`）とトレースの表（`trc-requirements-to-tests`）を生成します。生成する文書の章と列は、各段の rulebook（`atc-rulebook` など）と `trc-requirements-to-tests-rulebook` に従います。
+
+```bash
+npx specdojo test-docs generate --config test-docs.yaml
+npx specdojo test-docs generate --config test-docs.yaml --check
+npx specdojo test-docs generate --config test-docs.yaml --fail-on unknown-id
+```
+
+| オプション          | 用途                                                                                               |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| `--config <path>`   | 生成の設定（YAML）。設定の中のパスは、現在のディレクトリからの相対パスで書く                       |
+| `--check`           | 書き込まず、生成した結果が既存の文書と違えば `outdated` と示して終了コード 1 にする（CI での確認） |
+| `--fail-on <kinds>` | 終了コード 1 にする検査の種別をカンマで並べる。既定は `unknown-id,untested`、`none` で止めない     |
+
+設定は次の形で書きます。`catalogs` は段（`level`）ごとに 1 つ置きます。
+
+```yaml
+requirements:
+  - path: docs/ja/projects/prj-0001/bac-cash-sale.md
+  - path: docs/ja/projects/prj-0001/prj-success-criteria-and-acceptance-criteria.md
+    items: [SC-01, AC-01, AC-02]
+catalogs:
+  - level: atc
+    index: docs/ja/projects/prj-0001/atc-index.md
+    out_dir: docs/ja/projects/prj-0001/atc
+    based_on: [tsp-index, atc-index]
+    reports:
+      - path: reports/at/results.json
+        format: playwright
+        path_prefix: tests/acceptance/
+    context:
+      リリース候補版: "`v1.0.0-rc2`"
+    targets:
+      - term: cash-sale
+        title: 店頭の現金販売
+  - level: utc
+    index: docs/ja/projects/prj-0001/utc-index.md
+    out_dir: docs/ja/projects/prj-0001/utc
+    reports:
+      - path: reports/unit/junit.xml
+        format: junit
+trace:
+  out: docs/ja/projects/prj-0001/trc-requirements-to-tests.md
+  levels: [atc, stc]
+```
+
+| 項目                                  | 内容                                                                                                                                                            |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `requirements[].path`                 | 要求文書。見出しの先頭と表の先頭列にある項目 ID（既定の形は `BAC-01` のような英大文字 2 字以上・ハイフン・数字）を母集団にする                                  |
+| `requirements[].item_pattern`         | 項目 ID の形（正規表現）。既定の形で拾えない、または拾いすぎる文書で指定する                                                                                    |
+| `requirements[].items`                | 母集団に入れる項目 ID。ほかの項目は存在する要求として扱い、母集団には入れない（母集団外）                                                                       |
+| `requirements[].population`           | `false` にすると文書の全項目を母集団外にする                                                                                                                    |
+| `requirements[].id`                   | tag に書く要求文書 ID。省くと frontmatter の `id` の名前空間を除いた部分（`specdojo:bac-sample` なら `bac-sample`）                                             |
+| `catalogs[].index`                    | カタログ概要（`<level>-index`）。`テストコードの場所` の列を持つ対象の表から、term・概要・確かめる要求項目・根拠仕様を読む                                      |
+| `catalogs[].targets`                  | 対象の表の行の上書き（`title`・`id`・`requirements`・`test_paths`）と、表にない対象の追加                                                                       |
+| `catalogs[].reports`                  | レポート。`format` は `playwright` か `junit`。`path_prefix` はレポートのファイルパスの前に足す（Playwright の `testDir` からの相対パスをリポジトリ相対にする） |
+| `catalogs[].traceable`                | 要求の項目単位で結ぶ段か。既定は `atc`・`stc` だけ `true`（要求・優先度の列と要求の検査を出す）                                                                 |
+| `catalogs[].context`・`trace.context` | 「生成の前提」に足す行（版・実施期間・受入確認記録など）                                                                                                        |
+| `trace`                               | トレースの表の出力先。`levels` を省くと `traceable` の段を走査する                                                                                              |
+
+- tag は `@req:<要求文書ID>:<項目ID>`、優先度は `@p0`・`@p1`・`@p2` と書きます。Playwright は tag と annotation（`type: "req"` の説明に `<要求文書ID>:<項目ID>`）を読みます。JUnit XML は、テスト名に埋め込んだ tag と、`<property name="tags">`・`<property name="req">` を読みます。テスト名の describe との区切りは `›`（Playwright）と `>`（Vitest）です。
+- テストは、対象の表の `テストコードの場所` の下にあるファイルの記載順に並べ、同じ観点（最上位の describe）の行を続けます。レポートに結果のないテスト（`playwright test --list --reporter=json` のレポートなど）は `未実行` にします。複数のレポートを並べると、同じテストは後のレポートの結果で埋めます。
+- 手で書く部分は前の版の文書から引き継ぎます。対象別の文書は「自動化しないテストのケース」の章を、トレースの表は「目的と適用範囲」「ギャップと対応方針」「変更履歴と更新ルール」の章を残します。自動化しないケースの表の `case_id`・要求・優先度・結果の列は、サマリの件数、`relations.verifies`、トレースの表に数えます。生成した章を手で直すと、次の生成で消えます。
+- frontmatter の `status` は前の版の値を残し、新しく作る文書は `draft` にします。出力は prettier で整形します。
+
+検査の種別は次のとおりです。生成した文書のサマリにも、該当するテストと要求項目を示します。
+
+| 種別                 | 検出するもの                                                                               | 既定で止める |
+| -------------------- | ------------------------------------------------------------------------------------------ | ------------ |
+| `unknown-id`         | 要求文書に存在しない ID を指す tag・自動化しないケース・対象の表の要求項目                 | ○            |
+| `untested`           | 母集団の要求項目のうち、どの段にもテストも自動化しないケースもないもの（テストの無い要求） | ○            |
+| `out-of-population`  | 存在するが母集団外の要求を指す tag                                                         | -            |
+| `unassigned-in-term` | 対象の表でその term に割り当てていない要求を指す tag（`traceable` の段だけ）               | -            |
+| `missing-in-term`    | その term に割り当てた要求項目で、有効なテストも自動化しないケースもないもの               | -            |
+| `unmapped-test`      | どの対象の `テストコードの場所` にも入らないテスト                                         | -            |
+
+## 20. 関連ガイド
 
 | 詳細                     | 参照先                                                                      |
 | ------------------------ | --------------------------------------------------------------------------- |
