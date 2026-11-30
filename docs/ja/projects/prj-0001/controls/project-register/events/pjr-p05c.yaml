@@ -67,3 +67,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_efd11ac6b9d24fabb07368fc9bd3c36f
+- v: 1
+  id: reg_7cdd0c63c1294f76ae482ac76735ff94
+  ts: "2026-11-30T11:41:56Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレン…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレン…"
+  previous_event_id: reg_286dd7f37c3c445db2ca9c1f19701d94

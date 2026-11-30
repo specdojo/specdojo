@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-30T11:14:51Z"
   due_on: "2026-12-10"
+  block_reason: "executor reported incomplete: ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレン…"
   derived_from:
     - PJR-8AT2
 ---
