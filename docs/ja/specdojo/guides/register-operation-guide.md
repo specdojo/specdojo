@@ -317,6 +317,15 @@ schedule の claim・complete なども、`execution_path/exec/events/` のイ�
 
 専用ブランチは develop へ一方向に取り込みます。develop（や feature）の作業の前に `specdojo register branch-merge --project <project-id>` を実行してください。register、exec-events の順に 1 本ずつ merge し、途中で止まったときは後のブランチを取り込みません。`exec run --register --worktree` は worktree を作る前に自動で取り込みます。取り込みの merge の commit は、通常の PR で develop へ入ります。develop では個票・イベントと exec のイベントを直接変えないでください。`specdojo register branch-guard --project <project-id> --staged` を pre-commit の hook に、`--range <base>..<head>` を pre-push の hook や CI に置くと、直接の変更を止められます。`init --lefthook`・`config scaffold --lefthook` が配る pre-commit の `register-branch-guard` は、`sync`（または `register_sync`）を使う project ごとに `--staged` を流します。
 
+専用ブランチは develop を取り込まないため、develop で変えた workflow や設定のファイルが古いまま残ります。develop の変更を専用ブランチへ届けるときは、リモートの develop を更新した後に次を実行します。
+
+```sh
+specdojo register branch-refresh --project prj-0001 --dry-run
+specdojo register branch-refresh --project prj-0001
+```
+
+`register branch-refresh` は、専用ブランチのロックの中で手元の記帳を先に公開し、リモートの develop を `--no-ff` で merge して push します。`--sync <種類>` の扱いは `register branch-push` と同じです。取り込んだ merge と develop の commit は `register branch-check` と pre-push の検査で許します。専用ブランチの上で範囲の外のファイルを変える commit と、merge で範囲の外を develop と違う内容にした commit は今までどおり止まります。専用ブランチへ develop を手で merge しないでください。リモートにない commit が入ると検査で止まり、取り込みの merge は後の同期の `pull --rebase` で平らになります。取り込みの後に `register branch-merge` で develop へ戻すと、記帳の差だけが入ります。
+
 `specdojo init` が配る pre-commit の入口（`tools/specdojo-pre-commit.mjs`）は、markdownlint や prettier などの道具を、今の作業ツリーの `node_modules` から探します。専用 worktree のように `node_modules` が無いときは、主の作業ツリー（`git rev-parse --git-common-dir` の親）の `node_modules` を使います。そのため専用 worktree で `npm ci` を流す必要はありません。検査するファイルは今の作業ツリーのままで、どちらにも `node_modules` が無いときは、飛ばしたことを 1 行で出力して飛ばします。
 
 専用ブランチへの push は `specdojo register branch-check --project <project-id> --commit <sha> --base <push 前の sha> --remote-ref refs/heads/<sync-branch>` で検査します。そのブランチの範囲の外のファイルを含む commit（たとえば exec-events のブランチに載った個票）と、register のブランチでは個票とイベントの形の違反を止め、どのファイルのどこが違うかと直し方を出します。`init --lefthook`・`config scaffold --lefthook` が配る pre-push の入口（`tools/specdojo-pre-push.mjs`）が、専用ブランチへの push のときだけ自動で流します。CI でも同じコマンドを流せます。別の project から `external_projects` で起票した commit も、同じブランチへ入るため同じ検査を通ります。
@@ -762,4 +771,4 @@ PR 承認が必要な決定範囲（憲章の PO 留保事項）、branch 保護
 5. 新しい設定で `specdojo register branch-push --project <project-id> --dry-run` を流し、2 本とも「already on」になることを確かめます。古いブランチの専用 worktree（Git 共通ディレクトリの `specdojo/register/<識別子>/worktree`）は `git worktree remove` で外します。
 6. 古いブランチ `project/<project-id>/register` は、ほかの利用者が新しい設定に揃うまで残します。揃ったら手元とリモートから消します。CI の push の検査は、新旧のブランチ名の両方を対象にしておきます。
 
-移し替えの後に、古い設定のままの利用者が古いブランチへ記帳した場合は、その commit を範囲ごとに新しいブランチへ移します。個票・イベントの commit は `sync/register` の専用 worktree で、exec のイベントの commit は `sync/exec-events` の専用 worktree で `git cherry-pick` し、`specdojo register branch-push --project <project-id> --sync <種類>` で公開します。両方の範囲を含む commit は範囲ごとに分けてから移します。新しいブランチへ develop を merge しないでください。範囲の外の commit が入り、検査で止まります。
+移し替えの後に、古い設定のままの利用者が古いブランチへ記帳した場合は、その commit を範囲ごとに新しいブランチへ移します。個票・イベントの commit は `sync/register` の専用 worktree で、exec のイベントの commit は `sync/exec-events` の専用 worktree で `git cherry-pick` し、`specdojo register branch-push --project <project-id> --sync <種類>` で公開します。両方の範囲を含む commit は範囲ごとに分けてから移します。新しいブランチへ develop を手で merge しないでください。develop の取り込みは `register branch-refresh` で行います。
