@@ -71,3 +71,22 @@
       from: medium
       to: low
   previous_event_id: reg_10db813a70314b9abbcd6f088180a19c
+- v: 1
+  id: reg_0f8fb591ed674c699199c3a0b90893e1
+  ts: "2026-11-30T12:52:45Z"
+  action: reject
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: rejected
+  reason: PJR-P05C の測定が済んだため
+  changes:
+    - field: status
+      from: open
+      to: rejected
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: PJR-P05C の測定が済んだため
+  previous_event_id: reg_b7db9d170a6e40f8ac3d65b2271dfb9e

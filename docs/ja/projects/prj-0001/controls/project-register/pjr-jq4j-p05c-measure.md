@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-jq4j-p05c-measure
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: rejected
   priority: low
   registered_at: "2026-11-30T12:52:08Z"
+  completed_at: "2026-11-30T12:52:45Z"
+  conclusion: PJR-P05C の測定が済んだため
 ---
 
 # PJR-JQ4J PJR-P05C の測定用の項目
