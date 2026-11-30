@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v1yb-stale-translations-fix
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-30T12:39:39Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T15:29:46Z"
+  conclusion: 英語版の civic-tech-starter-guide と pjr-rulebook を正本の今の内容で訳し直し、docs/en/index.md に translated_from を足した
   derived_from:
     - PJR-HTYM
 ---
