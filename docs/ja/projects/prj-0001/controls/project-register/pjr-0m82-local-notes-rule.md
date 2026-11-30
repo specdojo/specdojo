@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-11-28T08:33:41Z"
+  completed_at: "2026-11-30T12:42:49Z"
+  conclusion: 個人のメモは git の管理外の /local に置き、文書・個票・完了条件から参照しない。共有する価値が出たら note か文書へ移す
 ---
 
 # PJR-0M82 個人のメモは git の管理外の /local に置く
