@@ -284,3 +284,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_8cb96588378a4944b9557f45c1c2d11d
+- v: 1
+  id: reg_54a70b28503f402f98a693dfd289174e
+  ts: "2026-11-30T15:26:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 5 回目の後の型の grade（opus、2026-12-01）で rulebook が pass 96。sample は 4 回目の後に pass 96
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "trc-requirements-to-tests の型を、自動化したテストはテストコードの @req: tag、自動化しないテストはケースの表の要求列から生成するビューに改め、生成の手順を specdojo test-docs generate の手順にした"
+      to: "trc-requirements-to-tests の型を、テストコードの @req: tag と自動化しないケースの要求列から生成するビューに改めた。5 回目で、項目 ID のない要求の検出を要求文書の側の決まりとレビューに任せる形に直した"
+  previous_event_id: reg_c0bab9d7460948c387e4bdd5eff229f3

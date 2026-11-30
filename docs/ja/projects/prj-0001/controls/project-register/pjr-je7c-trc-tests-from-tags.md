@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-29T23:01:00Z"
   due_on: "2026-12-31"
-  conclusion: "trc-requirements-to-tests の型を、自動化したテストはテストコードの @req: tag、自動化しないテストはケースの表の要求列から生成するビューに改め、生成の手順を specdojo test-docs generate の手順にした"
+  completed_at: "2026-11-30T15:26:40Z"
+  conclusion: "trc-requirements-to-tests の型を、テストコードの @req: tag と自動化しないケースの要求列から生成するビューに改めた。5 回目で、項目 ID のない要求の検出を要求文書の側の決まりとレビューに任せる形に直した"
   derived_from:
     - PJR-N8ZH
 ---
