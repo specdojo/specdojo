@@ -37,7 +37,7 @@ pre-commit:
     # 比較して通り、整形後の SSOT との差分が commit へ入る」順序事故が起きるからである。
     # 生成は冪等で、prettier が整形しない .toml 側のずれもここで吸収する。
     orchestrator-sync:
-      glob: "{.agents/specdojo-orchestrator.agent.md,.claude/agents/specdojo-orchestrator.md,.github/agents/specdojo-orchestrator.md,.codex/agents/specdojo-orchestrator.toml,.opencode/agents/gemma-orchestrator.md,.opencode/agents/qwen-orchestrator.md,templates/*/agents/specdojo-orchestrator.*,.agents/skills/specdojo-exec-in-session/SKILL.md,.claude/skills/specdojo-exec-in-session/SKILL.md,templates/agent-skills/**,templates/claude/skills/**}"
+      glob: "{.agents/specdojo-orchestrator.agent.md,.claude/agents/specdojo-orchestrator.md,.github/agents/specdojo-orchestrator.md,.codex/agents/specdojo-orchestrator.toml,.opencode/agents/gemma-orchestrator.md,.opencode/agents/qwen-orchestrator.md,templates/*/agents/specdojo-orchestrator.*,.agents/skills/**,.claude/skills/**,templates/agent-skills/**,templates/claude/skills/**}"
       run: npm run orchestrator:sync
       stage_fixed: true
 
@@ -57,6 +57,9 @@ pre-commit:
     # 入力変更でビルドが壊れていないことの確認も兼ねる。
     register-build:
       glob: "docs/**/project-register/*.md"
+      # 専用ブランチでは CLI が commit の前に作り直しを済ませている（PJR-25TB）。
+      skip:
+        - ref: project/*/sync/*
       run: npx tsx src/specdojo.ts register build
 
     catalog-build:
@@ -65,6 +68,9 @@ pre-commit:
 
     catalog-validate:
       glob: "docs/ja/projects/**"
+      # 専用ブランチでは CLI が commit の前に個票とイベントを検証している（PJR-25TB）。
+      skip:
+        - ref: project/*/sync/*
       run: node --import tsx tools/catalog-validate-if-configured.mjs
 
     exec-refresh:
@@ -79,6 +85,9 @@ pre-commit:
     index-build:
       glob: "docs/**"
       # doc-index.json も gitignore 済みの生成物。再生成のみ行い commit に含めない。
+      # 専用ブランチは索引を使わない（PJR-25TB）。
+      skip:
+        - ref: project/*/sync/*
       run: npx tsx src/specdojo.ts index build
 
 commit-msg:

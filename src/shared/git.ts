@@ -697,8 +697,18 @@ export function repoRelative(repoRoot: string, path: string): string {
   return value.split(sep).join("/");
 }
 
-export function worktreeStatusPaths(repoRoot: string): string[] {
-  const output = gitOutput(repoRoot, ["status", "--porcelain=v1", "-z", "--untracked-files=all"]);
+/**
+ * Paths with uncommitted changes, including untracked files. Without `pathspecs` the whole
+ * worktree is scanned; with them only those repo-relative paths are inspected (literally, so
+ * glob characters in file names are not expanded). An empty `pathspecs` list scans nothing.
+ */
+export function worktreeStatusPaths(repoRoot: string, pathspecs?: readonly string[]): string[] {
+  if (pathspecs && pathspecs.length === 0) return [];
+  const args = ["status", "--porcelain=v1", "-z", "--untracked-files=all"];
+  const output = gitOutput(
+    repoRoot,
+    pathspecs ? ["--literal-pathspecs", ...args, "--", ...pathspecs] : args,
+  );
   const records = output.split("\0").filter(Boolean);
   const paths: string[] = [];
   for (let index = 0; index < records.length; index++) {

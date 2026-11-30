@@ -5,10 +5,10 @@ path: docs/ja/specdojo/samples/etc-index-sample.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-11-26T10:51:17.685Z"
+score: 93
+graded_at: "2026-11-30T00:55:02.639Z"
 graded_by: opus-review-executor
-content_hash: 35fc642d18eab9f0eca6d15d1fdc2aef6795e2b6abc7f955608e8aa3681517f8
+content_hash: bae2cb8f1a82d1d559021298db28e01e6d56030b25749083c7db99899605c80e
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 100
   quality:
@@ -84,8 +84,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,7 +101,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -116,7 +116,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-pm-control-reporting
-    line: 130
+    line: 129
     anchor: >-
       | _ASSUMPTION_: 保管サービスの応答待ち30秒・再送2回   |
       境界条件の値と合格基準が変わる                                                                                                                                           
@@ -126,7 +126,7 @@ findings:
   - id: F003
     severity: minor
     rule: vp-pm-control-reporting
-    line: 128
+    line: 127
     anchor: >-
       | _UNDECIDED_: 検証用領域の障害が続くときの判定       |
       実接続の観点が未実施のまま出口条件を判定できない                                                                                                                         
@@ -136,7 +136,7 @@ findings:
   - id: F004
     severity: minor
     rule: vp-pm-control-reporting
-    line: 129
+    line: 128
     anchor: >-
       | _UNDECIDED_: `receipt-print` の応答待ちと自動再試行 | [[specdojo:ifx-cmd-sample\|レシート印刷コマンド連携仕様]]
       の上限30秒・送信前ビジー時の自動再試行（最大3回）と、本書の応答待ち10秒・自動再送なしで境界値と期待値が食い違う | 本書の値で期待値を立て、連携仕様と値をそろえた時点で本書と `etc-receipt-print`
@@ -164,6 +164,13 @@ findings:
       で扱うという判断を、第2章本文と第3章の対象外の表で二重に説明しているため、第2章では外部の定義だけを述べて除外の詳細は第3章の表に寄せてください。
   - id: F006
     severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: 手で書く正本は本書と、`etc-<term>` の自動化しないテストのケースだけとする。ケースの正本はテストコード、実行結果の正本は継続的インテグレーション（CI）で保存するテストのレポートとする。
+    message: 第1章冒頭の段落の「個別のケースはテストコードに置き、対象別カタログは対象の表とテストコード・テストのレポートから生成する」と、同章最終段落の「ケースの正本はテストコード、実行結果の正本はテストのレポート」が同じ正本の関係を言い直しているため、正本の区分は最終段落の1か所にまとめ、冒頭の段落では本書の扱う範囲だけを述べてください。
+    message_ja: 第1章冒頭の段落の「個別のケースはテストコードに置き、対象別カタログは対象の表とテストコード・テストのレポートから生成する」と、同章最終段落の「ケースの正本はテストコード、実行結果の正本はテストのレポート」が同じ正本の関係を言い直しているため、正本の区分は最終段落の1か所にまとめ、冒頭の段落では本書の扱う範囲だけを述べてください。
+  - id: F007
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 94
     anchor: >-
@@ -176,7 +183,22 @@ findings:
     message_ja: >-
       「タイムアウト・再送」の行は `receipt-print` の応答待ち10秒・自動再送なしを確定値のように書いていますが、`ifx-cmd-sample`
       は上限30秒・送信前ビジー時の自動再試行を定めており第9章で未決としているため、この行に仮置きであることと「メモ / 将来課題」の該当論点への参照を示してください。
+  - id: F008
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 37
+    anchor: >-
+      | 業務記録 DB からの取得・復元先への回復（`PATH-04`・`PATH-07`） | 同じ環境で運用する内部経路である                          |
+      IT（`itc-backup-restore`）、ST（復元の代表シナリオ） | なし。ET はコピーの転送・読取契約と回復処理への引渡しまでを扱う    |
+    message: >-
+      第3章の表で代替を「IT（`itc-backup-restore`）、ST（復元の代表シナリオ）」と略語で書いていますが、本書では IT・ST
+      を定義しておらず同じ表の別の行や本文は「総合テスト」「内部結合テスト」と書いているため、表記を「内部結合テスト」「総合テスト」にそろえてください。
+    message_ja: >-
+      第3章の表で代替を「IT（`itc-backup-restore`）、ST（復元の代表シナリオ）」と略語で書いていますが、本書では IT・ST
+      を定義しておらず同じ表の別の行や本文は「総合テスト」「内部結合テスト」と書いているため、表記を「内部結合テスト」「総合テスト」にそろえてください。
 size_metrics:
-  characters: 5923
+  characters: 6054
+  previous_characters: 5923
+  growth_ratio: 1.02
   operations_characters: 0
   operations_ratio: 0

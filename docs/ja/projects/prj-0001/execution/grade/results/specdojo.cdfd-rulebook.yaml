@@ -3,12 +3,12 @@ version: 1
 document: specdojo:cdfd-rulebook
 path: docs/ja/specdojo/rulebooks/cdfd-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
 score: 97
-graded_at: "2026-11-23T21:54:28.541Z"
-graded_by: sonnet-review-executor
-content_hash: 826cbdef8985c1f6d1db299ee50e6a7600e02f1109c6e2049b134948ac7160e6
+graded_at: "2026-11-29T13:55:07.646Z"
+graded_by: sol-review-executor
+content_hash: 610505c5116ccffe447c870e142bb6f51f9c705c914363f846e7881a8fc13a42
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 4
   note: 0
 findings:
   - id: F001
@@ -135,6 +135,17 @@ findings:
       化するか、未確定な記法依存として各成果物の状態と適用条件を整合させてください。
   - id: F003
     severity: minor
+    rule: vp-qe-kata-conformance
+    line: 106
+    anchor: "- 領域ごと、または業務の性質が近いプロセスごとに分けます。条件付き・選択プロセスは、起動時と非起動でも正常完了する経路をたどれるようにします。"
+    message: >-
+      `cdfd-template` は一図のプロセスノードが15個を超える場合の分割を必須としていますが、本 rulebook にはその条件がなく、両記法 rulebook
+      もノード数の目安を包含元に委ねています。15個という境界と分割の必須性を本 rulebook に定義するか、template 側を推奨に改め、適用条件を統一してください。
+    message_ja: >-
+      `cdfd-template` は一図のプロセスノードが15個を超える場合の分割を必須としていますが、本 rulebook にはその条件がなく、両記法 rulebook
+      もノード数の目安を包含元に委ねています。15個という境界と分割の必須性を本 rulebook に定義するか、template 側を推奨に改め、適用条件を統一してください。
+  - id: F004
+    severity: minor
     rule: vp-ops-release-readiness
     line: 102
     anchor: >-
@@ -146,3 +157,7 @@ findings:
     message_ja: >-
       本rulebookは`status: ready`ですが、適用必須の`specdojo:cdfd-mermaid-rulebook`が`status:
       draft`であるため、依存先のready化または未確定依存を許容する明示的なリリース判断を行ってください。
+size_metrics:
+  characters: 5482
+  operations_characters: 235
+  operations_ratio: 0.04

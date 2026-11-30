@@ -1,0 +1,23 @@
+PJR-VYS5 の修正を 3 本のガイドに入れ、個票を更新しました。`npm run lint:md` や `npm run validate:history-links` などの検査は実行していません。親の runner の検証に任せます。
+
+QS-1 の根拠は、`src/commands/init.ts` の 293 行と 353 行で確かめました。他の項目は PJR-ECY2 の記載を前提にし、`--help` やコマンドリファレンスでは確かめ直していません。洗い出しと今の実装が食い違う点は見つかっていません。
+
+- **`use-case-guide`**:
+  - `schedule build` を `build --only schedule --track <track>` に直しました（本文とコマンド例）。
+  - 「準備」という参照先を、実在する見出し「導入とオーケストレーターの起動」「管理対象リポジトリと Git flow の設定」に直しました。
+  - decision の完了に `register close --status decided --conclusion` を示しました。
+- **`orchestrator-operation-guide`**:
+  - 状態遷移を実在の状態に直し、登録簿運用ガイドへ誘導しました。
+  - 個票の命名を `pjr-<id>-<topic>.md`、一覧を `generated/pjr-index.md` に直しました。
+  - 夜間・見張りの説明先を「次に読む文書」に足しました。
+- **`quick-start-guide`**:
+  - `init` の対話例に `Kata language (ja / en) [ja]:` と `Set up Slidev for kata? [y/N]:` を足し、`--kata-locale`・`--slidev` も案内しました。
+  - `note` の完了時の状態を `done`（`conclusion` を残す）に直しました。
+
+追加したリンクはすべて wikilink で、`CHANGELOG.md` は変えていません。個票の対応結果には「CHANGELOG に書く事項」の小節を作り、「なし」と書きました。
+
+個票の入力にある完了条件の 1 行目が途中で切れていました。末尾に「直す」と読める続きはありましたが、条件の全文は読めていません。UC-1〜3・OG-1〜3・QS-1・QS-2 の 8 項目を直す指示として進めました。UC-4・QS-4・OG-4・OG-5 は対象外で、触れていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"UC-1..3, OG-1..3, QS-1, QS-2 を 3 ガイドと個票で修正した。","handoff":["個票の完了条件の 1 行目が途中で切れていたため、UC-1・UC-2・UC-3・OG-1・OG-2・OG-3・QS-1・QS-2 を直す指示と解釈して進めた。","UC-4・QS-4・OG-4・OG-5 は対象外で未着手。","CHANGELOG に書く事項: なし。","orchestrator-operation-guide の既存の Markdown リンクは変えていない。"],"validations":[{"command":"npm run lint:md","status":"not_run","summary":"親 runner が実行する"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴ファイルの Markdown リンクは追加していない","reason":"変更した個票に Markdown リンクを書いていない。親 runner の結果を正とする"}]}
+</specdojo_executor_evidence>

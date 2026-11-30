@@ -1,0 +1,21 @@
+`grade list` で `--kata` と `--kind` が絞り込みに効くようにしました。`tests/src/grade` の 206 件、`npm run typecheck`、`npm run lint:ts` は通りました。親の検証と `lint:md` は私の側では走らせていません。
+
+**変更内容**
+- `discoverGradeTargets`（`src/grade/target-discovery.ts`）が `kata` と `kind` を受け取るようにしました。型名の解決、`--kind` の絞り込み、`--kind`・`--kata` が kata 専用であることの検査、`--path` との併用禁止の検査をここに集めました。
+- `grade list` は `--kata` に加えて、新しく足した `--kind` を渡します。`--changed-only` などと組み合わせても絞り込まれます。
+- `grade run --kata` は、解決した文書を同じ `discoverGradeTargets` の結果で絞ります。同じ指定なら `grade list` と同じ文書が選ばれます。
+- `--kind` の絞り込みは、明示した `--path` にも掛かります。既存の `run.test.ts` がこの動作を前提にしていたためです。
+- `tests/src/grade/discovery-kata.test.ts` を追加しました。`--kata` と `--kind` の絞り込み、不明な型名、`--path` との併用、deliverable への指定が対象です。
+- 個票の「対応結果」に、解決内容、確認結果、再発防止策、「CHANGELOG に書く事項」を書きました。区分は Fixed です。`CHANGELOG.md` は変えていません。
+
+**挙動の変化**
+`grade run --kata` は、以前は `--changed-only` などの絞り込みを無視していました。今回から効きます。
+
+**申し送り**
+- `grade plan` と `grade validate` などは `--kata` を `discoverGradeTargets` に渡していません。今回の対象外とし、個票にも書きました。
+- 個票の「3. 影響範囲」の表は `_TODO_` のままです。今回は変更していません。
+- `--kata` を `--changed-only` と組み合わせた実際の件数は、実リポジトリでは確かめていません。単体テストだけです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"grade list に --kata と --kind を渡し、discoverGradeTargets に型名解決と kind の絞り込みを集約した。grade run --kata も同じ選定結果で絞る。単体テストを追加した。","handoff":["grade plan と grade validate などは --kata を discoverGradeTargets に渡していない。今回の対象外としたので、必要なら別項目で扱う。","grade run --kata は従来 --changed-only などを無視していたが、今回から効く。挙動変更として CHANGELOG の案を個票の対応結果に書いた。","個票の「3. 影響範囲」の表は _TODO_ のまま。今回は変更していない。","実リポジトリでの grade list --kata cdfd --changed-only の件数は未確認。単体テストのみで確かめた。"],"validations":[{"command":"npx vitest run tests/src/grade","status":"passed","summary":"11 ファイル 206 件が通過"},{"command":"npm run typecheck","status":"passed","summary":"エラーなし"},{"command":"npm run lint:ts","status":"passed","summary":"error 0 件、warning 46 件。いずれも既存の行数超過の警告"}]}
+</specdojo_executor_evidence>

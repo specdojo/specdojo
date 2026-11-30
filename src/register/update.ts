@@ -1,5 +1,5 @@
 import { setRegisterInput } from "./input.js";
-import { replaceTicketSection } from "./section.js";
+import { replaceTicketSections } from "./section.js";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { atomicWriteFile, prepareRegisterEventFile, type TicketStatus } from "./core.js";
@@ -55,17 +55,15 @@ export function loadItemForUpdate(
 
 type TerminalRegisterCommand = "close" | "reject" | "defer";
 
-// note は未対応項目ではなく、open のまま更新し続ける記録である。終端操作による書き込みを
-// 始める前に共通ガードを通し、対応・回答・判断が必要な場合は別項目の起票へ誘導する。
+// 使い終わった note は close で done にする。reject / defer は書き込み前に拒否する。
 export function assertTerminalOperationAllowed(
   item: PjrItem,
   command: TerminalRegisterCommand,
 ): void {
-  if (item.type !== "note") return;
+  if (item.type !== "note" || command === "close") return;
   throw new Error(
-    `Cannot ${command} ${item.id}: item type "note" is non-terminal and must remain open. ` +
-      `Create a todo, question, decision, or another appropriate item type when action, ` +
-      `an answer, or a decision is required.`,
+    `Cannot ${command} ${item.id}: item type "note" does not use rejected or deferred. ` +
+      `Use "register close" to mark a no-longer-needed note as "done".`,
   );
 }
 
@@ -81,7 +79,7 @@ export function applyItemUpdate(opts: {
   title?: string;
   description?: string;
   inputs?: string[];
-  section?: { name: string; content: string };
+  sections?: readonly { name: string; content: string }[];
   fieldUpdates?: RegisterItemFieldUpdates;
   eventAction: RegisterEventAction;
   eventActor: string;
@@ -95,6 +93,7 @@ export function applyItemUpdate(opts: {
   assertStatusAllowedForType(opts.updated.type, opts.updated.status, opts.updated.id);
 
   const label = opts.action ?? `→ ${opts.updated.status}`;
+  const sections = opts.sections ?? [];
   const updates: RegisterItemFieldUpdates = {
     ...registerItemFieldsFromItem(opts.updated),
     // block_reason は waiting の現在値にだけ属する。waiting 以外への遷移や、
@@ -104,13 +103,9 @@ export function applyItemUpdate(opts: {
   };
 
   if (opts.dryRun) {
-    if (opts.section !== undefined) {
+    if (sections.length > 0) {
       // 通常実行と同じく、個票に無い章の名前はエラーにする（書き込みはしない）。
-      replaceTicketSection(
-        readFileSync(ticketPath, "utf8"),
-        opts.section.name,
-        opts.section.content,
-      );
+      replaceTicketSections(readFileSync(ticketPath, "utf8"), sections);
     }
     const lines = [`Would update ${ticketPath} (${opts.updated.id} ${label}):`];
     if (opts.title !== undefined) lines.push(`  title: ${opts.title}`);
@@ -118,8 +113,8 @@ export function applyItemUpdate(opts: {
     if (opts.inputs !== undefined) {
       lines.push(`  input: ${opts.inputs.length ? JSON.stringify(opts.inputs) : "-"}`);
     }
-    if (opts.section !== undefined) {
-      lines.push(`  section: ${opts.section.name}`);
+    for (const section of sections) {
+      lines.push(`  section: ${section.name}`);
     }
     lines.push(formatRegisterItemFields(updates));
     process.stdout.write(`${lines.join("\n")}\n`);
@@ -128,12 +123,8 @@ export function applyItemUpdate(opts: {
 
   const beforeContent = readFileSync(ticketPath, "utf8");
   let content = beforeContent;
-  let sectionChanged = false;
-  if (opts.section !== undefined) {
-    const sectionResult = replaceTicketSection(content, opts.section.name, opts.section.content);
-    content = sectionResult.content;
-    sectionChanged = sectionResult.changed;
-  }
+  const sectionResult = replaceTicketSections(content, sections);
+  content = sectionResult.content;
   if (opts.title !== undefined) content = setRegisterItemTitle(content, opts.title);
   if (opts.description !== undefined) {
     content = setRegisterItemDescription(content, opts.description);
@@ -141,8 +132,12 @@ export function applyItemUpdate(opts: {
   if (opts.inputs !== undefined) content = setRegisterInput(content, opts.inputs);
   content = applyRegisterItemFields(content, updates);
   const extraChanges =
-    opts.section !== undefined && sectionChanged
-      ? [{ field: "section" as const, from: "", to: opts.section.name }]
+    sectionResult.changedNames.length > 0
+      ? sectionResult.changedNames.map((name) => ({
+          field: "section" as const,
+          from: "",
+          to: name,
+        }))
       : undefined;
   const event = buildRegisterEvent({
     beforeContent,

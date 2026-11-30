@@ -3,12 +3,12 @@ version: 1
 document: specdojo:utc-rulebook
 path: docs/ja/specdojo/rulebooks/utc-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 94
-graded_at: "2026-11-23T01:53:38.261Z"
+score: 95
+graded_at: "2026-11-30T01:35:21.384Z"
 graded_by: opus-review-executor
-content_hash: 729a105fdaf8c50f341080f16c6de415b9938b484abb5d3329c22b90adbd5587
+content_hash: 5c00f2b51150ea7436ff72f98a4adedcd46f4c4c1e63a39ea13c4433c1f03ecf
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 92
   consistency:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,14 +60,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -104,61 +104,81 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 7
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-dependency-risk
-    line: 15
-    anchor: >-
-      - _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。sample は「本文要件」の見出し構成へ未整合であり、後続の sample
-      の見直しで揃える。いずれも ready 化前に解消する。
+    line: 14
+    anchor: "- _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。ready 化前に解消する。"
     message: "`recipe` の要否判断には `template`（PJR-WYTX）のような登録簿項目や判断のタイミングが示されておらず、ready 化の前提となる依存を追跡できないため、PJR への起票先か判断予定を明記すべきである。"
     message_ja: "`recipe` の要否判断には `template`（PJR-WYTX）のような登録簿項目や判断のタイミングが示されておらず、ready 化の前提となる依存を追跡できないため、PJR への起票先か判断予定を明記すべきである。"
   - id: F002
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 15
-    anchor: >-
-      - _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。sample は「本文要件」の見出し構成へ未整合であり、後続の sample
-      の見直しで揃える。いずれも ready 化前に解消する。
+    rule: vp-pm-dependency-risk
+    line: 14
+    anchor: "- _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。ready 化前に解消する。"
     message: >-
-      `_UNDECIDED_` に「sample は本文要件の見出し構成へ未整合」と残っているが、現在の `specdojo:utc-sample` は本文要件の章構成・観点見出しに整合しており記述が事実と矛盾するため、sample
-      に関する記述を削除して残る未決事項だけにすべきである。
+      「template は PJR-WYTX で扱う」としているが PJR-WYTX は 2026-11-29 に done で閉じており template は `undecided` のまま残っているため、template
+      の要否判断を追う現行の登録簿項目または判断予定へ書き換えるべきである。
     message_ja: >-
-      `_UNDECIDED_` に「sample は本文要件の見出し構成へ未整合」と残っているが、現在の `specdojo:utc-sample` は本文要件の章構成・観点見出しに整合しており記述が事実と矛盾するため、sample
-      に関する記述を削除して残る未決事項だけにすべきである。
+      「template は PJR-WYTX で扱う」としているが PJR-WYTX は 2026-11-29 に done で閉じており template は `undecided` のまま残っているため、template
+      の要否判断を追う現行の登録簿項目または判断予定へ書き換えるべきである。
   - id: F003
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 90
-    anchor: "- 良い例: 「在庫が不足する明細があれば `OutOfStockError` を返し、売上を確定しない」。悪い例: 「在庫を適切に扱う」（観測点がなく観点へ分解できない）。"
+    rule: vp-arc-conciseness
+    line: 120
+    anchor: "- **悪い例**: 自動化したテストのケースを表に書き写す（テストコードと二重管理になる）。"
     message: >-
-      記述例の `OutOfStockError` は具体クラス名であり、rulebook-authoring-standard の禁止事項「具体クラス名を書かない」に抵触し、sample のエラー種別 `out-of-stock`
-      とも表記が揃わないため、エラー種別など実装非依存の表現に置き換えるべきである（本文 134 行目の例も同様）。
+      「自動化しないテストのケース」の悪い例「自動化したテストのケースを表に書き写す」は全体方針（9・10 行目）と禁止事項（130
+      行目）の言い直しで判断情報を加えないため、自動化しない理由が当たらない例など、この章固有の判断を示す例に替えるか削るべきである。
     message_ja: >-
-      記述例の `OutOfStockError` は具体クラス名であり、rulebook-authoring-standard の禁止事項「具体クラス名を書かない」に抵触し、sample のエラー種別 `out-of-stock`
-      とも表記が揃わないため、エラー種別など実装非依存の表現に置き換えるべきである（本文 134 行目の例も同様）。
+      「自動化しないテストのケース」の悪い例「自動化したテストのケースを表に書き写す」は全体方針（9・10 行目）と禁止事項（130
+      行目）の言い直しで判断情報を加えないため、自動化しない理由が当たらない例など、この章固有の判断を示す例に替えるか削るべきである。
   - id: F004
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 117
-    anchor: "- 観点・ケース表の `トレース` 列は仕様IDを直書きせず `TR-02` / `TR-01,TR-03` のように記載する。根拠の追加時は先にトレース表へ行を追加する。"
+    rule: vp-arc-conciseness
+    line: 100
+    anchor: 1. テストを実行して JUnit XML のレポートを出力する（Vitest は `--reporter=junit`）。
     message: >-
-      ケース表の `トレース` 列を `TR-xx` で記載するという本書の規定が、`utc-index-rulebook` の「ケース表の共通カラム」の `トレース` 列定義（req/spec/ac/issue
-      等のID）と食い違っており、共通方針の上書きにあたるため、`utc-index-rulebook` 側の列定義を `trace_key` 参照に揃えるか、本書に例外の根拠を示すべきである。
+      生成の手順の「JUnit XML のレポートを出力する（Vitest は `—reporter=junit`）」は `utc-index`
+      の「テストコードの共通規則」のレポートの行の再掲であるため、手順には参照だけを残して正本への重複を避けるべきである。
     message_ja: >-
-      ケース表の `トレース` 列を `TR-xx` で記載するという本書の規定が、`utc-index-rulebook` の「ケース表の共通カラム」の `トレース` 列定義（req/spec/ac/issue
-      等のID）と食い違っており、共通方針の上書きにあたるため、`utc-index-rulebook` 側の列定義を `trace_key` 参照に揃えるか、本書に例外の根拠を示すべきである。
+      生成の手順の「JUnit XML のレポートを出力する（Vitest は `—reporter=junit`）」は `utc-index`
+      の「テストコードの共通規則」のレポートの行の再掲であるため、手順には参照だけを残して正本への重複を避けるべきである。
   - id: F005
     severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 68
+    anchor: "| 4    | 実行結果のサマリ           | ○    | テストの一覧と自動化しないテストのケース     |"
+    message: 「実行結果のサマリ」の集計の形式（区分＝自動化したテスト／自動化しないテストのケース、結果の列と合計）が定められておらず手作業でも生成コマンドでも出力がぶれるため、テストの一覧と同様に列の定義を本文要件に追加すべきである。
+    message_ja: 「実行結果のサマリ」の集計の形式（区分＝自動化したテスト／自動化しないテストのケース、結果の列と合計）が定められておらず手作業でも生成コマンドでも出力がぶれるため、テストの一覧と同様に列の定義を本文要件に追加すべきである。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 98
+    anchor: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。"
+    message: >-
+      生成の手順は `specdojo test-docs generate` による生成を前提とし同コマンドはコマンドリファレンスに存在するが、`specdojo:utc-sample`
+      の「生成の前提」は「生成のコマンドは未実装」と書いており Kata 間で矛盾するため、sample の生成の手段をコマンド生成（または手作業を選んだ理由）に揃えるべきである。
+    message_ja: >-
+      生成の手順は `specdojo test-docs generate` による生成を前提とし同コマンドはコマンドリファレンスに存在するが、`specdojo:utc-sample`
+      の「生成の前提」は「生成のコマンドは未実装」と書いており Kata 間で矛盾するため、sample の生成の手段をコマンド生成（または手作業を選んだ理由）に揃えるべきである。
+  - id: F007
+    severity: minor
     rule: vp-ops-release-readiness
-    line: 1
-    anchor: "# 単体テストカタログ 対象別 作成ルール"
+    line: 14
+    anchor: "- _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。ready 化前に解消する。"
     message: >-
       `specdojo:utc-sample` の整合は解消したが、`recipe`・`template` が `undecided` のままのため、ready 化前に `recipe`・`template` の要否判断（完全
       ID・`not-needed` のいずれか）を済ませる必要がある。
     message_ja: >-
       `specdojo:utc-sample` の整合は解消したが、`recipe`・`template` が `undecided` のままのため、ready 化前に `recipe`・`template` の要否判断（完全
       ID・`not-needed` のいずれか）を済ませる必要がある。
+size_metrics:
+  characters: 4393
+  previous_characters: 4339
+  growth_ratio: 1.01
+  operations_characters: 0
+  operations_ratio: 0

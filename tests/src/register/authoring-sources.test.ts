@@ -27,6 +27,19 @@ function resolvePaths(root: string, source: string): string[] {
 }
 
 describe("resolveAuthoringSources path expansion", () => {
+  it("未配置のプロダクトを参照すると名前と設定・解決先を示して止まる", () => {
+    const root = fixture([]);
+    expect(() =>
+      resolveAuthoringSources({
+        repoRoot: root,
+        project: { repos: [{ name: "app1", path: "missing-app1" }] },
+        sources: ["app1:docs/*.md"],
+      }),
+    ).toThrow(
+      `Product repository "app1" (repos[].path "missing-app1", resolved to ${join(root, "missing-app1")}) does not exist`,
+    );
+  });
+
   it("ディレクトリはファイルだけを / 区切りで並べ、ドット・.git・node_modules を含めない", () => {
     const root = fixture([
       "lessons/b.md",

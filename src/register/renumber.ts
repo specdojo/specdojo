@@ -33,7 +33,7 @@ import {
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { escapeRegExp } from "../shared/text.js";
 import { loadItemForUpdate } from "./update.js";
-import { replaceTicketSection } from "./section.js";
+import { replaceTicketSections } from "./section.js";
 import { findRegisterItem, loadRegisterItems, writeDerivedViews } from "./views.js";
 
 // ================================
@@ -243,7 +243,7 @@ export function retopicPjrItem(opts: {
   title?: string;
   description?: string;
   inputs?: string[];
-  section?: { name: string; content: string };
+  sections?: readonly { name: string; content: string }[];
   actor?: string;
   reason?: string;
 }): void {
@@ -251,16 +251,8 @@ export function retopicPjrItem(opts: {
   const ticketWrite = plan.writes.find((write) => write.path === plan.ticketRename.to);
   if (!ticketWrite) throw new Error(`Retopiced ticket content not found: ${plan.ticketRename.to}`);
 
-  let sectionChanged = false;
-  if (opts.section !== undefined) {
-    const sectionResult = replaceTicketSection(
-      ticketWrite.content,
-      opts.section.name,
-      opts.section.content,
-    );
-    ticketWrite.content = sectionResult.content;
-    sectionChanged = sectionResult.changed;
-  }
+  const sectionResult = replaceTicketSections(ticketWrite.content, opts.sections ?? []);
+  ticketWrite.content = sectionResult.content;
   if (opts.title !== undefined)
     ticketWrite.content = setRegisterItemTitle(ticketWrite.content, opts.title);
   if (opts.description !== undefined) {
@@ -285,9 +277,11 @@ export function retopicPjrItem(opts: {
   const beforeContent = readFileSync(plan.ticketRename.from, "utf8");
   const extraChanges = [
     { field: "id" as const, from: plan.fromDocId, to: plan.toDocId },
-    ...(opts.section !== undefined && sectionChanged
-      ? [{ field: "section" as const, from: "", to: opts.section.name }]
-      : []),
+    ...sectionResult.changedNames.map((name) => ({
+      field: "section" as const,
+      from: "",
+      to: name,
+    })),
   ];
   const event = buildRegisterEvent({
     beforeContent,

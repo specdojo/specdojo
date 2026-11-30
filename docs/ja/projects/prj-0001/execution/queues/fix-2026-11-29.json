@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "queue_id": "fix-2026-11-29",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-29T00:39:14.300Z",
+  "updated_at": "2026-11-29T01:00:04.277Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-FB3D",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-29T00:39:43.165Z",
+      "completed_at": "2026-11-29T00:49:35.974Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 2,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-8TPF",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-29T00:49:35.977Z",
+      "completed_at": "2026-11-29T01:00:04.275Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}

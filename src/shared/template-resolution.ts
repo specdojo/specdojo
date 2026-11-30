@@ -2,12 +2,46 @@ import { existsSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import { specdojoPackageRootDir } from "./package-paths.js";
 import { specdojoRootDir } from "./specdojo-config.js";
+import { DEFAULT_KATA_LOCALE, readKataLocale, type KataLocale } from "./kata-locale.js";
 
 const SPECDOJO_TEMPLATES_RELATIVE_DIR = "docs/ja/specdojo/templates";
 
 export type SpecdojoResolutionRoots = {
   repositoryRoot?: string;
   packageRoot?: string;
+  /** Overrides `kata_locale` read from the repository config. */
+  kataLocale?: KataLocale;
+};
+
+// 言語の variant を持つ kata の置き場所。exec-template・defaults・schema は CLI の版と
+// 対応する参照固定の資源のため、kata_locale では切り替えない。
+const LOCALIZED_KATA_DIRS = ["rulebooks", "standards", "recipes", "samples", "templates"];
+const DEFAULT_LOCALE_PREFIX = `docs/${DEFAULT_KATA_LOCALE}/specdojo/`;
+
+export function resolveKataLocale(roots: SpecdojoResolutionRoots = {}): KataLocale {
+  return roots.kataLocale ?? readKataLocale(roots.repositoryRoot ?? specdojoRootDir());
+}
+
+// 既定の言語の kata パスを、指定の言語の variant のパスへ置き換える。対象外のパスや
+// 既定の言語では undefined を返す。
+export function kataLocaleVariantPath(
+  relativePath: string,
+  locale: KataLocale,
+): string | undefined {
+  if (locale === DEFAULT_KATA_LOCALE) return undefined;
+  const normalized = relativePath.replaceAll("\\", "/").replace(/^\.\//, "");
+  if (!normalized.startsWith(DEFAULT_LOCALE_PREFIX)) return undefined;
+  const rest = normalized.slice(DEFAULT_LOCALE_PREFIX.length);
+  const directory = rest.split("/")[0];
+  if (!LOCALIZED_KATA_DIRS.includes(directory)) return undefined;
+  return `docs/${locale}/specdojo/${rest}`;
+}
+
+export type ResolvedSpecdojoResource = {
+  path: string;
+  locale: KataLocale;
+  /** True when the selected locale had no variant and the default locale was used. */
+  fallback: boolean;
 };
 
 // kata と schema は同じ規則で解決する。呼び出し側ごとに fallback の実装を持つと、
@@ -46,15 +80,41 @@ export function specdojoResourceCandidates(
   };
 }
 
+// 解決順は「利用リポジトリ（指定の言語 → ja）→ package 同梱（指定の言語 → ja）」とする。
+// eject した利用リポジトリの kata が同梱より優先される順を保ったまま、各置き場所の中で
+// 指定の言語の variant を先に探す。
+export function resolveSpecdojoResourceIfExists(
+  relativePath: string,
+  roots: SpecdojoResolutionRoots = {},
+): ResolvedSpecdojoResource | undefined {
+  const { repositoryPath, bundledPath } = specdojoResourceCandidates(relativePath, roots);
+  const locale = resolveKataLocale(roots);
+  const variantPath = kataLocaleVariantPath(normalizedResourcePath(relativePath), locale);
+  const variant = variantPath ? variantCandidates(variantPath, roots) : undefined;
+  const candidates: ResolvedSpecdojoResource[] = [
+    ...(variant ? [{ path: variant.repositoryPath, locale, fallback: false }] : []),
+    { path: repositoryPath, locale: DEFAULT_KATA_LOCALE, fallback: variant !== undefined },
+    ...(variant ? [{ path: variant.bundledPath, locale, fallback: false }] : []),
+    { path: bundledPath, locale: DEFAULT_KATA_LOCALE, fallback: variant !== undefined },
+  ];
+  return candidates.find((candidate) => existsSync(candidate.path));
+}
+
+function variantCandidates(
+  variantPath: string,
+  roots: SpecdojoResolutionRoots,
+): { repositoryPath: string; bundledPath: string } {
+  return {
+    repositoryPath: resolve(roots.repositoryRoot ?? specdojoRootDir(), variantPath),
+    bundledPath: resolve(roots.packageRoot ?? specdojoPackageRootDir(), variantPath),
+  };
+}
+
 export function resolveSpecdojoPathIfExists(
   relativePath: string,
   roots: SpecdojoResolutionRoots = {},
 ): string | undefined {
-  const { repositoryPath, bundledPath } = specdojoResourceCandidates(relativePath, roots);
-
-  if (existsSync(repositoryPath)) return repositoryPath;
-  if (existsSync(bundledPath)) return bundledPath;
-  return undefined;
+  return resolveSpecdojoResourceIfExists(relativePath, roots)?.path;
 }
 
 // ディレクトリを列挙する処理向け。両方が存在する場合も repository を先に返し、

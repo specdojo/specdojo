@@ -9,7 +9,7 @@ specdojo:
 
 Plan and Result Lifecycle Guide
 
-`exec plan` / `exec run` / `exec claim` が扱う plan と result の生成、命名、再実行、アーカイブを説明します。exec の実行手順は [exec運用ガイド](exec-operation-guide.md) を参照します。
+`exec plan` / `exec run` / `exec claim` が扱う plan と result の生成、命名、再実行、アーカイブを説明します。exec の実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照します。
 
 **対象読者**
 
@@ -21,7 +21,7 @@ Plan and Result Lifecycle Guide
 
 **次に読む文書**
 
-- 実行手順は [exec運用ガイド](exec-operation-guide.md)、plan が参照する資料の使い分けは [実践の進め方ガイド](ryu-guide.md) を参照してください。
+- 実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]]、plan が参照する資料の使い分けは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 ## 1. planとresultの基本
 
@@ -52,10 +52,11 @@ execution/
     evidence.json
     pipeline-state.json
     executor.log
-    reporter.log
+    reporter-attempt-<n>.stdout.log
+    reporter-attempt-<n>.stderr.log
 ```
 
-ログは実行した段に応じて保存し、親検証・統合のログも同じディレクトリに置きます。human の実行は result のみです。完了しても保存先は変わりません。共通規約の版は `execution/conventions/`、成果物ごとの評価結果は `execution/grade/results/`、job の状態管理 JSON は `execution/jobs/runs/` に残します。
+ログは実行した段に応じて保存し、親検証・統合のログも同じディレクトリに置きます。reporter のログは失敗した形式試行ごとの `reporter-attempt-<n>.stdout.log`・`reporter-attempt-<n>.stderr.log` だけで、成功した reporter のログは残しません。human の実行は result のみです。完了しても保存先は変わりません。共通規約の版は `execution/conventions/`、成果物ごとの評価結果は `execution/grade/results/`、job の状態管理 JSON は `execution/jobs/runs/` に残します。
 
 ### 1.3. 配置の検査
 
@@ -110,8 +111,8 @@ state と evidence は元も残し、ログは退避先へ移します。退避�
 旧配置（`exec/plans/`・`exec/results/`・`exec/evidence/`）の記録は CLI の通常の探索では使いません。移行コマンド `exec migrate-records` は 0.10.0 で削除しました。現在は新形式の実行記録配置（`execution/runs/`）が標準形式であり、通常の運用や検査を通すために旧記録の移行は不要です。旧記録を使う場合は、`git mv` で `runs/` へ手で移してください。移さない場合の制約は次のとおりです。
 
 - `exec run --register ... --resume` と schedule の executor 再開は、`runs/` 内の checkpoint を候補にするため旧 `exec/evidence/` の run を発見しません。schedule の通常実行・統合再開も、plan・result の通常の探索では旧配置を参照しません。保存済みイベントや checkpoint の明示的なパス参照を読む経路はありますが、旧配置を自動探索する互換機能ではありません。
-- `dashboard build` の実行記録一覧と plan・result 件数には、旧配置の記録が含まれません。`exec archive` や task ID からの plan・result の取得も `runs/` のみを探索します。
-- `register build` は個票とイベントから派生ビューを作り、旧記録の探索やリンクの移行はしません。個票にある既存リンクは元ファイルが残れば利用できますが、検査の成功によって補完・更新されることはありません。
+- `specdojo build --only dashboard` の実行記録一覧と plan・result 件数には、旧配置の記録が含まれません。`exec archive` や task ID からの plan・result の取得も `runs/` のみを探索します。
+- `specdojo build --only register` は個票とイベントから派生ビューを作り、旧記録の探索やリンクの移行はしません。個票にある既存リンクは元ファイルが残れば利用できますが、検査の成功によって補完・更新されることはありません。
 
 ### 2.4. deliverable指定の解決
 
@@ -160,7 +161,7 @@ plan の構造と生成規則は schema・本ガイド・各テンプレート�
 
 保存する plan では、末尾に展開済みの共通規約を `` `共通規約 sha256:<内容のハッシュ>` `<リポジトリルートからのパス>` `` の形で記録します。パスは `docs/ja/projects/<project-id>/execution/conventions/<SHA-256>.txt` などで、Markdown リンクにはしません。規約本体は `<execution_path>/conventions/<SHA-256>.txt` に版ごとに一度だけ保存し、整形で内容が変わらないようプレーンテキストで保持します。版は mode・schema の解決後の本文（末尾の改行を含む）から計算します。規約本文の資源への参照はリポジトリ相対とし、別 checkout の同梱資源は package 内の相対パスにするため、端末の絶対パスで版が変わりません。agent と reporter へ渡す前に保存した版を復元するため、テンプレートの更新後や再開時も当時の規約が届きます。`exec run --plan` と `agent run --plan` も同じ読み取りを使います。参照先が欠けている場合やハッシュが一致しない場合は、版とパスを示すエラーで停止します。規約を埋め込んだ既存 plan と、末尾に `[共通規約 sha256:<内容のハッシュ>](<plan からの相対パス>)` を持つ旧形式もそのまま読めます。復元するのは末尾の独立した段落の参照だけで、個票から転記した本文やコードブロックの例は読み取りません。plan に指示を追記するときは、この参照より前に置いてください。別 checkout で使うときは規約ファイルも同じルート相対パスに引き継ぎます。旧形式の plan を移す場合は、plan からの相対参照を維持してください。
 
-`execution: human` のタスクに `exec plan` を実行するとエラーになります。human の確定手順は [Human Finalize 実行レシピ](../recipes/exec-human-finalize-recipe.md)、共通規約は [Human Finalize 実行標準](../standards/exec-human-finalize-standard.md)を正本とし、human result から参照します。
+`execution: human` のタスクに `exec plan` を実行するとエラーになります。human の確定手順は [[specdojo:exec-human-finalize-recipe|Human Finalize 実行レシピ]]、共通規約は [[specdojo:exec-human-finalize-standard|Human Finalize 実行標準]]を正本とし、human result から参照します。
 
 `approach` が指定されていれば `xep-fully-guided-template.md`、`xep-condense-template.md`、`xep-recipe-guided-template.md`、`xep-freeform-template.md`、`xep-retrofit-template.md`、`xep-rulebook-maintenance-template.md` のような approach 別テンプレートを優先します。該当テンプレートが存在しない場合は標準テンプレートにフォールバックします。
 
@@ -170,9 +171,9 @@ register のカタログなしの成果物 plan は、個票の `target_path`・
 
 `draft`・`fully-guided`・`recipe-guided` の edit plan にも `evidence_refs` を読み取り専用で展開します。未指定・カタログなしでは「なし」と示し、生成を拒否しません。これらの plan の `depends_on` は、既存文書を wikilink、未作成文書をインラインコードと「未作成」で表示します。未作成の依存の内容は推測せず _TODO_ / _ASSUMPTION_ として残し、存在しないことだけを理由に実行を止めません。`condense` など他 approach と review の plan は従来のままです。
 
-実践の型の扱いは [実践の進め方ガイド](ryu-guide.md) を参照します。
+実践の型の扱いは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照します。
 
-### condense の記録
+#### 3.2.1. condense の記録
 
 `condense` は既存の 1 文書を対象とする edit で、標準フローでは磨き込みの後・review の前に置きます。plan は `xep-condense-template.md`、result は `xer-condense-template.md` を使います。判定基準は [[specdojo:pm-review-viewpoints]] の `vp-arc-conciseness` とし、判断に要る背景・制約・例外・完了条件と意味を維持します。
 
@@ -195,12 +196,15 @@ Kata の手入れ plan は成果物ごとの最新の完了済み `condense` res
 result は実行記録です。agent では plan と対になり、human では作業指示も兼ねます。`claim` または `exec run` が scaffold 生成します。
 result テンプレートも plan と同じ `docs/ja/specdojo/exec-templates/` 配下に置きます。
 
-| 条件                                          | 代表テンプレート                           |
-| --------------------------------------------- | ------------------------------------------ |
-| `mode: edit`                                  | `xer-template.md`                          |
-| `mode: review`                                | `xrr-template.md`                          |
-| `mode: edit` + `approach: finalize`           | `xer-human-finalize-template.md`           |
-| `mode: edit` + `approach: bootstrap-finalize` | `xer-human-bootstrap-finalize-template.md` |
+| 条件                                                  | 代表テンプレート                           |
+| ----------------------------------------------------- | ------------------------------------------ |
+| `mode: edit`                                          | `xer-template.md`                          |
+| `mode: review`                                        | `xrr-template.md`                          |
+| `mode: edit` + `approach: finalize`                   | `xer-human-finalize-template.md`           |
+| `mode: edit` + `approach: bootstrap-finalize`         | `xer-human-bootstrap-finalize-template.md` |
+| `mode: edit` + `approach: condense`                   | `xer-condense-template.md`                 |
+| `mode: edit` + `approach: cross-deliverable-dedup`    | `xer-cross-deliverable-dedup-template.md`  |
+| `mode: edit` + `execution: human` + `approach: draft` | `xer-human-draft-template.md`              |
 
 result の `status` は、個々の実行試行がどの状態にあるかを表します。
 
@@ -225,7 +229,7 @@ worktree を再利用する `exec resume` では、再開直前の worktree resu
 
 ## 4. アーカイブと再実行
 
-完了済み plan の扱いと、完了済み task をやり直すときの手順を示します。
+完了済み plan の扱いと、完了済み task をやり直したときの記録を示します。
 
 ### 4.1. アーカイブ
 
@@ -239,20 +243,6 @@ specdojo exec archive --project <project-id> --task <task-id>
 
 ### 4.2. 再実行
 
-完了済み task をやり直す場合は、新しい run の plan / result を生成してカレントリポジトリで実行します。
+完了済み task をやり直すと、次の `exec plan` / `exec run` は新しい run の plan / result を作ります。`reopen` は過去 run の plan / result を変更せず、過去の完了状態は保存した記録と `complete` / `reopen` event で追跡します。同じ run の続きは `exec resume` で再開します。
 
-```bash
-specdojo exec run --project <project-id> --task <task-id>
-```
-
-状態イベントは追加されません。完了判定を取り消して Schedule の進捗へ再度反映したい場合は、`reopen`、`claim`、`run`、`complete` を明示的に実行します。
-
-```bash
-specdojo exec reopen --project <project-id> --task <task-id> --by <human-actor> --msg "completion criteria unmet"
-specdojo exec refresh --project <project-id>
-specdojo exec claim --project <project-id> --task <task-id> --by <actor> --msg "rerun"
-specdojo exec run --project <project-id> --task <task-id>
-specdojo exec complete --project <project-id> --task <task-id> --by <actor> --msg "rerun done"
-```
-
-`reopen` は過去 run の plan / result を変更しません。次の `exec plan` / `exec run` は新しい run を作り、過去の完了状態は保存した記録と `complete` / `reopen` event で追跡します。同じ run の続きは `exec resume` で再開します。
+軽量の再実行と、`reopen` で完了判定を取り消してから `claim`・`run`・`complete` をやり直す手順、`reopen` の条件は [[specdojo:exec-operation-guide|exec運用ガイド]] の「完了済みタスクをtodoに戻す」「完了済みタスクの再実行」を正本とします。

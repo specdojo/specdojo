@@ -3,31 +3,31 @@ version: 1
 document: specdojo:tsp-index-sample
 path: docs/ja/specdojo/samples/tsp-index-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-11-23T02:04:48.356Z"
+score: 96
+graded_at: "2026-11-30T01:04:58.844Z"
 graded_by: opus-review-executor
-content_hash: 5ae1079728e1879136addb7f95ffbeb1ef41c4df3c5838abfe0dbdecaca3c19e
+content_hash: 25477ab8721111669d7c0e1a49b12b440b849b645ae36764b7893607686b558c
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
     score: 92
   consistency:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -42,8 +42,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -75,8 +75,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -84,8 +84,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -106,41 +106,42 @@ finding_counts:
 findings:
   - id: F001
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 19
-    anchor: >-
-      | 外部結合テスト | 自システム外の製品・サービスとの境界で契約どおり動くこと             | `receipt-print`
-      コマンド連携、復元用保管サービス（`PATH-04`〜`PATH-07`。保全の取得・転送と復元の読取・回復） | DEV・QE。店舗プリンタの検証機と保管サービスの検証用領域を使う                  |
-      業務シナリオの網羅、プリンタ・保管サービス自体の可用性                                            |
+    rule: vp-pm-dependency-risk
+    line: 44
+    anchor: "- 記録の保全・復元と、応答欠落時の照合待ちの識別"
     message: >-
-      外部結合テストの範囲に `PATH-04`〜`PATH-07` を入れているが、ifd-sample では `PATH-04`・`PATH-07` は保全・復元処理と業務記録 DB
-      の間の経路で、目的の「自システム外の製品・サービスとの境界」と合わず、utc-index-sample の外部結合テスト（`PATH-05`・`PATH-06`）ともずれるため、`PATH-04`・`PATH-07`
-      は内部結合テストで扱うか、外部結合テストで続けて確認する理由を書く必要がある。
+      スコープに「記録の保全・復元」を含めているが、ifd-sample が `kinuya:pjr-i004` で未決とする保全・復元の成立条件（独立性・保管期間・復元先）への依存が「メモ /
+      将来課題」に書かれておらず、決定前に復元の結合・総合テストの合格基準が変わりうることを追えないため、影響する章と決まるまでの扱いを `kinuya:pjr-i004` への引き継ぎとして追記する必要がある。
     message_ja: >-
-      外部結合テストの範囲に `PATH-04`〜`PATH-07` を入れているが、ifd-sample では `PATH-04`・`PATH-07` は保全・復元処理と業務記録 DB
-      の間の経路で、目的の「自システム外の製品・サービスとの境界」と合わず、utc-index-sample の外部結合テスト（`PATH-05`・`PATH-06`）ともずれるため、`PATH-04`・`PATH-07`
-      は内部結合テストで扱うか、外部結合テストで続けて確認する理由を書く必要がある。
+      スコープに「記録の保全・復元」を含めているが、ifd-sample が `kinuya:pjr-i004` で未決とする保全・復元の成立条件（独立性・保管期間・復元先）への依存が「メモ /
+      将来課題」に書かれておらず、決定前に復元の結合・総合テストの合格基準が変わりうることを追えないため、影響する章と決まるまでの扱いを `kinuya:pjr-i004` への引き継ぎとして追記する必要がある。
   - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 53
-    anchor: "| 開発環境 | 単体テスト、内部結合テスト | 印刷と保管サービスはスタブ（外部I/F は原則スタブ）。内部結合テストでは記録サービスと DB を検証用に実接続し、単体テストではモックにする |"
+    line: 34
+    anchor: >-
+      | 分類     | 正常・境界・例外・状態に加え、店番交代時の引継ぎを「引継ぎ」として追加する。引継ぎは総合テストと受入テストで担保する                                     | 境界:
+      在庫と同数の購入（BAC-01 の C-02）。例外: 在庫超過（BAC-02）。引継ぎ: 未確定の購入メモ |
     message: >-
-      開発環境では印刷をスタブとしているが、utc-index-sample は単体テストで `receipt-print`
-      を送信回数と内容を検証するモックとしており食い違うため、単体テストでは印刷要求の呼び出しをモックで検証すること（rulebook の既定から外れる理由）を書き分ける必要がある。
+      追加分類「引継ぎ」について分類名と担保するレベル（総合・受入）は書かれているが、rulebook
+      の観点/条件設計の共通原則が求める採用理由（例：店主不在の店番で未確定の購入を引き継げないと記録が欠けるため）がないため、採用理由を1文で追記する必要がある。
     message_ja: >-
-      開発環境では印刷をスタブとしているが、utc-index-sample は単体テストで `receipt-print`
-      を送信回数と内容を検証するモックとしており食い違うため、単体テストでは印刷要求の呼び出しをモックで検証すること（rulebook の既定から外れる理由）を書き分ける必要がある。
+      追加分類「引継ぎ」について分類名と担保するレベル（総合・受入）は書かれているが、rulebook
+      の観点/条件設計の共通原則が求める採用理由（例：店主不在の店番で未確定の購入を引き継げないと記録が欠けるため）がないため、採用理由を1文で追記する必要がある。
   - id: F003
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 94
+    rule: vp-ux-language-consistency
+    line: 34
     anchor: >-
-      | _ASSUMPTION_: 会計確定の応答時間と処理量 | 入口／出口条件（総合テスト）       | NFR が未整備のため、放課後ピーク1時間60取引の負荷で会計確定の応答 95% が2秒以内を仮置き基準とする |
-      `kinuya:pjr-i006` |
+      | 分類     | 正常・境界・例外・状態に加え、店番交代時の引継ぎを「引継ぎ」として追加する。引継ぎは総合テストと受入テストで担保する                                     | 境界:
+      在庫と同数の購入（BAC-01 の C-02）。例外: 在庫超過（BAC-02）。引継ぎ: 未確定の購入メモ |
     message: >-
-      総合テストの性能の仮置き基準（放課後ピーク1時間60取引・応答95%が2秒以内）について「NFR が未整備のため」としか書かれておらず、rulebook
-      が求める「代わりの合格基準を採る根拠」（取引数や2秒の出所、例えば店頭の実績や会計待ちの許容など）がないため、数値の根拠を1文で追記する必要がある。
+      「引継ぎ」「引継ぎメモ」（本文 line 34・41・104）と「引き継ぎ先」（本文 line 123）で送り仮名が揺れ、関連する prj-success sample
+      の「引き継ぎメモ」とも異なるため、どちらか一方に表記を統一する必要がある。
     message_ja: >-
-      総合テストの性能の仮置き基準（放課後ピーク1時間60取引・応答95%が2秒以内）について「NFR が未整備のため」としか書かれておらず、rulebook
-      が求める「代わりの合格基準を採る根拠」（取引数や2秒の出所、例えば店頭の実績や会計待ちの許容など）がないため、数値の根拠を1文で追記する必要がある。
+      「引継ぎ」「引継ぎメモ」（本文 line 34・41・104）と「引き継ぎ先」（本文 line 123）で送り仮名が揺れ、関連する prj-success sample
+      の「引き継ぎメモ」とも異なるため、どちらか一方に表記を統一する必要がある。
+size_metrics:
+  characters: 6032
+  operations_characters: 0
+  operations_ratio: 0

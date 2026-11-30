@@ -1,0 +1,12 @@
+入門ガイドを、todo から先に読める順に直しました。`npm run -s lint:md` は通りました。`validate:history-links` と親の検証は runner の実行に任せ、私は流していません。
+
+- **用語の表:** epic を todo・decision・question・起票などの後ろ、項目の ID の後へ移しました。説明は「まとまった成果物を作るときに、いくつもの todo をひとまとめにする入れ物。最初は使わなくてよい」の趣旨にしました。
+- **基本の流れ・新しく作る場合・既存のシステムから始める場合:** 例の対話を、todo を 1 件起票して実行する形にしました。新しく作る場合は PJR-AB12（プロジェクト概要）、復元は PJR-JK12 の 1 件です。
+- **新しい 4.4「まとめて作るとき」:** epic と子の todo の例の対話を、ここへ移しました。
+- **変えていないもの:** 確定は人だけが行うこと、`_ASSUMPTION_` の付け方、復元の進め方、英語版（`docs/en/`）、`CHANGELOG.md` です。
+- **復元の epic の例の対話:** 4.3 から外し、4.4 の本文で「復元で複数の型を起こすときも epic と子の todo に分ける」と触れるだけにしました。epic の例の対話は 4.4 の 1 本にしてあります。
+- **個票:** 対応結果に 2 回目の実行の内容を追記しました。作業内容の表は前回のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"入門ガイドの用語の表で epic を後ろへ移し、例の対話を todo 1 件の形に直しました。epic と子の todo の例は 4.4「まとめて作るとき」へ移しました。個票の対応結果も更新しました。","handoff":["判断: epic は項目の ID の後ろ、`exec run` の前に置いた。復元の epic の例の対話は 4.3 から外し、4.4 の本文で触れるだけにした。epic の例の対話は 4.4 の 1 本だけにしてある。","`npm run validate:history-links` は個票を変更したため runner の実行に任せた。文面は indie が再確認する。","CHANGELOG に書く事項: なし。"],"validations":[{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"not_run","summary":"runner が実行する"}]}
+</specdojo_executor_evidence>

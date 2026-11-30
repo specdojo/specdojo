@@ -91,6 +91,20 @@ async function fixture(
 }
 
 describe("specdojo git CLI", () => {
+  it("reports remote-write refusal before resolving the repository or project", async () => {
+    const root = mkdtempSync(join(tmpdir(), "specdojo-git-refusal-"));
+    try {
+      const wrapper = launch(root, ["--project", "p", "--", "-C", "missing", "push"]);
+      expect(await wrapper.result, wrapper.output()).toBe(1);
+      expect(wrapper.output()).toContain("refuses remote-writing command: push");
+      expect(wrapper.output()).toContain("PJR-D4RJ");
+      expect(wrapper.output()).not.toContain("No config found");
+      expect(wrapper.output()).not.toContain("cannot change to");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("queues behind the runner, holds through the entire hook, then lets runner integration proceed", async () => {
     await fixture(async (root, execution, children) => {
       git(root, ["add", "file.txt"]);
@@ -175,6 +189,32 @@ const timer = setInterval(() => {
       expect(await wrapper.result, wrapper.output()).toBe(0);
       expect(git(root, ["diff", "--cached", "--name-only"])).toBe("file.txt\n");
       expect(existsSync(slot)).toBe(false);
+    });
+  });
+
+  it("locks with the caller's config when -C points at a product repository without config", async () => {
+    await fixture(async (root, execution, children) => {
+      const product = mkdtempSync(join(tmpdir(), "specdojo-git-product-"));
+      try {
+        git(product, ["init"]);
+        writeFileSync(join(product, "product.txt"), "product\n");
+        const pool = execLifecyclePoolPath(execution);
+        const runner = await acquirePoolSlot(pool, 1, { actor: "runner" });
+        const wrapper = launch(root, ["--", "-C", product, "add", "product.txt"]);
+        children.push(wrapper.child);
+        try {
+          await until(() => wrapper.output().includes("Waiting for the exec-lifecycle lock"));
+          expect(git(product, ["diff", "--cached", "--name-only"])).toBe("");
+        } finally {
+          releaseLock(runner);
+        }
+        expect(await wrapper.result, wrapper.output()).toBe(0);
+        expect(wrapper.output()).not.toContain("No config found");
+        expect(git(product, ["diff", "--cached", "--name-only"])).toBe("product.txt\n");
+        expect(existsSync(join(pool, "slot-1"))).toBe(false);
+      } finally {
+        rmSync(product, { recursive: true, force: true });
+      }
     });
   });
 

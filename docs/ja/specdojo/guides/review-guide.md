@@ -23,7 +23,7 @@ review はタスクの成果を判定する作業です。成果物の品質は�
 
 **次に読む文書**
 
-- レビュー時の実践の型の使い方は [実践の進め方ガイド](ryu-guide.md)、plan・result の共通ライフサイクルは [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md) を参照してください。
+- レビュー時の実践の型の使い方は [[specdojo:ryu-guide|実践の進め方ガイド]]、plan・result の共通ライフサイクルは [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 最初に review を実行する場合は、`レビューの位置づけ`、`review plan と review result`、`完了と確定` を読めば実施できます。grade が評価する観点の定義は `grade が評価する観点`、改善指示の転記判断は `レビュー結果の記録`、手動で agent へ依頼する場合の文面は `Agent への指示テンプレート` を参照してください。
 
@@ -146,7 +146,7 @@ review では次を入力として扱います。確認に用いる文書は rev
 
 ### 2.3. 要求・要件・仕様の評価
 
-要求、要件、仕様のヌケモレや間違いは、成果物単体だけでは検出しにくいものです。観点は隣接成果物との対応を確認します。各概念（要求 / 要件 / 仕様 / 設計 / 実装）の定義と、Why → What → How のトレース欠落・粒度混在などの典型的な失敗は [要求から実装までの考え方](../philosophy/needs-to-implementation-philosophy.md) を正本とし、評価観点の土台にします。
+要求、要件、仕様のヌケモレや間違いは、成果物単体だけでは検出しにくいものです。観点は隣接成果物との対応を確認します。各概念（要求 / 要件 / 仕様 / 設計 / 実装）の定義と、Why → What → How のトレース欠落・粒度混在などの典型的な失敗は [[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]] を正本とし、評価観点の土台にします。
 
 | 対象 | 主な確認                                                                         |
 | ---- | -------------------------------------------------------------------------------- |
@@ -186,7 +186,7 @@ grade は継続監視の最新スナップショット、review result は完成
 
 #### 2.4.1. 成果物 grade と review result の責務境界
 
-成果物の現在品質と変更後の再評価は `grade --target deliverable` を正とします。成果物カタログの `done_criteria` は grade plan に取り込まれ、score とは独立して条件ごとの充足を判定します。充足数・総数・未充足条件の担当 Role code・詳細参照は grade result サイドカーに置き、条件文と不足理由は成果物ごとの grade 詳細ファイルに記録します。
+成果物の現在品質と変更後の再評価は `grade run --target deliverable`（対象を選ぶだけなら `grade list --target deliverable`）を正とします。成果物カタログの `done_criteria` は grade plan に取り込まれ、score とは独立して条件ごとの充足を判定します。充足数・総数・未充足条件の担当 Role code・詳細参照は grade result サイドカーに置き、条件文と不足理由は成果物ごとの grade 詳細ファイルに記録します。
 
 評価が現在内容に対するものかは、保存された `content_hash` と現在の成果物ファイル全体のハッシュが一致するかで判断します。不一致の grade と、実行後に成果物が変更された review result は、どちらも現在品質の根拠には使いません。`grade list --target deliverable --changed-only` と定期 routine は、この不一致を再評価対象として検出します。成果物カタログやメンバー定義など他の文書と突き合わせる観点は、観点定義の `comparison_sources` で突き合わせ先を宣言します。突き合わせ先の hash がサイドカーの `source_hashes` と異なる grade も、本文が変わっていなくても現在品質の根拠に使わず、`--changed-only` で再評価対象になります。
 
@@ -194,7 +194,7 @@ review result は特定時点に誰が何を確認し、どの合意を行った
 
 `vp-arc-single-responsibility` は、異なる主題を一つの文書へ同居させている状態を検出します。章を独立して参照・更新できるか、対象読者と利用時点が異なるか、別々の sample・recipe・template に対応するかを組み合わせて判断します。長さや対応する実践の型の数だけでは fail にしません。複数主題の案内自体を責務とする index、catalog、overview は `document_kinds.exclude` で対象外にし、判定文へ例外を混在させません。同じ主張の反復や正本の過剰な再掲は `vp-arc-conciseness` で扱います。
 
-`vp-arc-conciseness` は、共通の正本にある運用の記述の再掲と、同じ判断の複数の章での言い直しを冗長として扱います。判断情報を失わずに削れる量が本文の約 2 割以上なら major にできます。`grade apply` は LLM を使わずに次の大きさの指標を測り、grade result の `size_metrics` に記録します。文字数は本文の空白・表の区切り行・finding コメントを除いて数えます。
+`vp-arc-conciseness` は、共通の正本にある運用の記述の再掲と、同じ判断の複数の章での言い直しを冗長として扱います。判断情報を失わずに削れる量が本文の約 2 割以上なら major にできます。評価結果を grade result へ反映する段（`grade run` が単段の評価の後に行う。隠しコマンドの `grade apply` も同じ処理を使う）は、LLM を使わずに次の大きさの指標を測り、grade result の `size_metrics` に記録します。文字数は本文の空白・表の区切り行・finding コメントを除いて数えます。
 
 - 宣言された sample に対する文字数の比（成果物だけ。rulebook が宣言する sample と比べる）。
 - 前回の grade の時点からの増え方（前回の結果に `size_metrics` がある場合だけ）。
@@ -293,7 +293,7 @@ review plan は Frontmatter と本文セクションで構成します。
 
 ```yaml
 specdojo:
-  id: <project-id>:xrp-<task-id>
+  id: <project-id>:xrp-<run-id>
   type: exec-plan
   rulebook: none
   task_id: <task-id>
@@ -303,7 +303,11 @@ specdojo:
   project_id: <project_id>
   owner: <Role code>
   on_critical_path: true | false
+  targets:
+    - <doc-id>
 ```
+
+id の `<run-id>` は `<slug>-<UTC>-<rand>` の run ID を小文字にしたものです（[[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] の「run ID」）。review result の id も同じ run ID から作ります。
 
 | セクション             | 内容                                                                                       |
 | ---------------------- | ------------------------------------------------------------------------------------------ |
@@ -329,7 +333,7 @@ npx specdojo exec run --project <project-id> --plan <execution_path>/runs/schedu
   --executor-by <executor-nickname> --reporter-by <reporter-nickname>
 ```
 
-review で `approach` に応じて何を確かめるかは、plan の `進め方` と [実践の進め方ガイド](ryu-guide.md) に従います。
+review で `approach` に応じて何を確かめるかは、plan の `進め方` と [[specdojo:ryu-guide|実践の進め方ガイド]] に従います。
 
 実行時の原則
 
@@ -346,7 +350,7 @@ review result は `<execution_path>/runs/schedule/<task-id>/<run-id>/result.md`�
 
 ```yaml
 specdojo:
-  id: <project-id>:xrr-<task-id>
+  id: <project-id>:xrr-<run-id>
   type: exec-result
   task_id: <task-id>
   mode: review
@@ -356,6 +360,8 @@ specdojo:
   started_at: <ISO8601>
   completed_at: <ISO8601>
   agent: <member nickname>
+  targets:
+    - <doc-id>
 ```
 
 | セクション            | 内容                                                                  |

@@ -9,7 +9,7 @@ specdojo:
 
 Schedule Execution Operation Guide
 
-Schedule（`sch-track-*.yaml`）から生成したタスクを、自動実行または手動実行する手順を説明します。3つの実行経路（schedule / register / routine）の比較と選び方は [exec運用ガイド](exec-operation-guide.md) を、Schedule自体の設計は [Schedule設計ガイド](schedule-design-guide.md) を参照します。
+Schedule（`sch-track-*.yaml`）から生成したタスクを、自動実行または手動実行する手順を説明します。3つの実行経路（schedule / register / routine）の比較と選び方は [[specdojo:exec-operation-guide|exec運用ガイド]] を、Schedule自体の設計は [[specdojo:schedule-design-guide|Schedule設計ガイド]] を参照します。
 
 **対象読者**
 
@@ -21,8 +21,8 @@ Schedule（`sch-track-*.yaml`）から生成したタスクを、自動実行ま
 
 **次に読む文書**
 
-- 実行経路の選び方は [exec運用ガイド](exec-operation-guide.md)、register 実行は [登録簿運用ガイド](register-operation-guide.md)、時刻条件による起動は [routine運用ガイド](routine-operation-guide.md) を参照してください。
-- エージェント設定は [exec設定ガイド](exec-config-guide.md)、worktree隔離の段階操作は [exec worktree運用ガイド](exec-worktree-guide.md) を参照してください。
+- 実行経路の選び方は [[specdojo:exec-operation-guide|exec運用ガイド]]、register 実行は [[specdojo:register-operation-guide|登録簿運用ガイド]]、時刻条件による起動は [[specdojo:routine-operation-guide|routine運用ガイド]] を参照してください。
+- エージェント設定は [[specdojo:exec-config-guide|exec設定ガイド]]、worktree隔離の段階操作は [[specdojo:exec-worktree-guide|exec worktree運用ガイド]] を参照してください。
 
 ## 1. 自動実行
 
@@ -110,12 +110,12 @@ git worktree add ../specdojo-edit -b <edit-branch>
 | ------------------------------- | ----------------------------------------------------------------------------------------- |
 | `exec/events/*.json`            | `by` が `.specdojo/agent-members.yaml` の agent（runner が書いたイベント）                |
 | `runs/schedule/<task-id>/` 配下 | 上のイベントの task の plan・result・evidence・pipeline-state・ログ（退避した試行を含む） |
-| `plan-conventions/` 配下        | 上の run の記録を 1 件以上含む場合                                                        |
+| `conventions/` 配下             | 上の run の記録を 1 件以上含む場合                                                        |
 
 - 対象は root の未 commit のファイルだけで、前の run で残った runner の記録も次の run の終わりに拾います。
 - commit した後に `plan.md`・`result.md`・`evidence.json` がそろわない run（setup や executor の起動前に止まり plan だけを残した run など）は記帳せず、作業ツリーに残してディレクトリと次の操作を標準エラーに出力します。commit すると `exec validate --records-only` が欠落で失敗するためです。run を再開して記録をそろえるか、executor の起動前に止まった run ならディレクトリを消します。result.md を外して再試行するときも、HEAD に result.md がない run は丸ごと外します。
 - 人が `exec claim`・`complete`・`block`・`release` などで書いたイベント（`by` が agent でないもの）と、human タスクの run の記録は、従来どおり記帳する人が commit します。
-- commit は統合と同じ scheduler lock で直列化し、index.lock の競合は解放を待って再試行します（待ち時間は [exec 設定ガイド](exec-config-guide.md) の `run.git_index_lock_wait_seconds`）。pre-commit hook（整形・markdownlint・実行記録の認証情報検査）は通常どおり実行し、result.md の記法違反で拒否された場合は result.md を外して再試行します。
+- commit は統合と同じ scheduler lock で直列化し、index.lock の競合は解放を待って再試行します（待ち時間は [[specdojo:exec-config-guide|exec 設定ガイド]] の `run.git_index_lock_wait_seconds`）。pre-commit hook（整形・markdownlint・実行記録の認証情報検査）は通常どおり実行し、result.md の記法違反で拒否された場合は result.md を外して再試行します。
 - それでも commit できない場合、run の終了コードは変えず、残ったファイルと次の操作を標準エラーに出力します。原因を直して commit するか、次の `exec run` / `exec resume` で記帳をやり直します。
 - 保持した worktree を後で統合するとき、記帳済みの plan / result と exec branch 側で更新した同じファイルが競合した場合は、その task の run の記録に限って exec branch 側（最新の記録）で解決します。
 
@@ -165,7 +165,7 @@ specdojo exec refresh --project <project-id>
 
 `exec complete` は `--task` を省略できます。`--by` で指定した actor の `doing` タスクが1件だけの場合は、そのタスクを完了対象として解決します。対象が0件の場合はエラー、複数件の場合は曖昧性を避けるため `--task <task-id>` の指定を要求します。
 
-worktree 隔離を人が段階確認しながら実行する場合は [exec worktree運用ガイド](exec-worktree-guide.md) を参照します。
+worktree 隔離を人が段階確認しながら実行する場合は [[specdojo:exec-worktree-guide|exec worktree運用ガイド]] を参照します。
 
 ### 2.2. planを確認してから実行する
 
@@ -188,4 +188,4 @@ schedule に無い成果物を catalog から直接 plan 化する場合は `--d
 specdojo exec plan --project <project-id> --deliverable <local_id>
 ```
 
-plan / result の命名、再実行、アーカイブは [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md) を参照します。
+plan / result の命名、再実行、アーカイブは [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照します。

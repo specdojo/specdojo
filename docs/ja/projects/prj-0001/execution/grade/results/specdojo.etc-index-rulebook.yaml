@@ -5,10 +5,10 @@ path: docs/ja/specdojo/rulebooks/etc-index-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-11-26T10:49:50.045Z"
+score: 89
+graded_at: "2026-11-30T00:38:50.624Z"
 graded_by: opus-review-executor
-content_hash: c2bbdfbdc9c087ab8a0ea42ab92ff4c69a820d0880a327e2f8d8102942a5f1fb
+content_hash: ddfac0f2edb2580c217ef52e04ad4c88d99548a21bbe8484cdf6a169de739b08
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
     score: 88
   quality:
-    score: 92
+    score: 83
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -101,13 +101,26 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: >-
+      - `etc-index` は考え方・共通方針・対象の表を手で書く。ケースの正本はテストコード、実行結果の正本はテストのレポートとし、`etc-<term>`
+      はそこから生成するビューとする。手で書くケースは自動化しないテストだけとする。
+    message: >-
+      正本の分担（ケースの正本はテストコード、`etc-＜term＞` は生成するビュー）を導入（本文8行）と全体方針（本文15行）で二度述べているため、導入は生成元の rulebook
+      への参照だけに絞り、方針の記述は全体方針の1か所にまとめるべきである。
+    message_ja: >-
+      正本の分担（ケースの正本はテストコード、`etc-＜term＞` は生成するビュー）を導入（本文8行）と全体方針（本文15行）で二度述べているため、導入は生成元の rulebook
+      への参照だけに絞り、方針の記述は全体方針の1か所にまとめるべきである。
+  - id: F002
+    severity: minor
     rule: vp-dev-change-impact
-    line: 46
+    line: 50
     anchor: "- `<term>` は用語集（GL）の論理名キー（英小文字 kebab-case）とし、日本語の表示名は本文の H1 に記載する。"
     message: >-
       `＜term＞` を用語集（GL）の論理名キーとする規定が、適用先 `dct-test-specs-template.yaml` の `etc-_TARGET_.md` の
@@ -115,18 +128,29 @@ findings:
     message_ja: >-
       `＜term＞` を用語集（GL）の論理名キーとする規定が、適用先 `dct-test-specs-template.yaml` の `etc-_TARGET_.md` の
       note（「対象外部システム・I/F名の略称（kebab-case）」）と食い違っており、対象別ファイルの命名根拠が作成者ごとにぶれるため、どちらかに揃えるか両者の関係を明記すべきである。
-  - id: F002
+  - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 136
+    anchor: "- タイムアウト・リトライ・冪等性：規定値を明文化し、境界（上限・回数）と、冪等キー・重複送信・部分失敗からの再実行を観測可能にする。"
+    message: >-
+      6.7 は良い例で数値の上限を示すだけで、合格基準を数値か状態で書き観測点を必ず含めるという規定がなく（sample
+      の「外部結合テスト共通の境界/依存/環境の扱い」にはある）、合否を判定できない基準を防げないため、規定として明記すべきである。
+    message_ja: >-
+      6.7 は良い例で数値の上限を示すだけで、合格基準を数値か状態で書き観測点を必ず含めるという規定がなく（sample
+      の「外部結合テスト共通の境界/依存/環境の扱い」にはある）、合否を判定できない基準を防げないため、規定として明記すべきである。
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 16
-    anchor: "- `tsp-index` の方針を根拠に、分割基準・観点と条件の立て方・外部依存境界・合格基準・証跡を定義する。"
+    anchor: "- `tsp-index` の方針を根拠に、分割基準・観点と条件の立て方・外部依存境界・合格基準・テストコードの共通規則を定義する。"
     message: >-
       全体方針と推奨 Frontmatter 項目では etc-index
       に共通の合格基準を定めるとしているが、本文構成（標準テンプレ）と記述ガイドに合格基準を書く章・記述規約がなく置き場所が作成者ごとにぶれるため、該当章（例：外部結合テスト共通の境界/依存/環境の扱い）に合格基準の書き方を明記すべきである。
     message_ja: >-
       全体方針と推奨 Frontmatter 項目では etc-index
       に共通の合格基準を定めるとしているが、本文構成（標準テンプレ）と記述ガイドに合格基準を書く章・記述規約がなく置き場所が作成者ごとにぶれるため、該当章（例：外部結合テスト共通の境界/依存/環境の扱い）に合格基準の書き方を明記すべきである。
-  - id: F003
+  - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
     line: 1
@@ -137,10 +161,10 @@ findings:
     message_ja: >-
       Frontmatter の `recipe` と `template` が `undecided` のままで `target_format` も宣言されておらず、kata
       の組（rulebook・recipe・sample・template）の対応と対象形式が決まっていないため、作成するか、宣言を補うべきである。
-  - id: F004
+  - id: F006
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 46
+    line: 50
     anchor: "- `<term>` は用語集（GL）の論理名キー（英小文字 kebab-case）とし、日本語の表示名は本文の H1 に記載する。"
     message: >-
       適用先 `dct-test-specs-template.yaml` は対象別の `_TARGET_` を「対象外部システム・I/F名の略称」とし、rulebook は `＜term＞`
@@ -148,7 +172,20 @@ findings:
     message_ja: >-
       適用先 `dct-test-specs-template.yaml` は対象別の `_TARGET_` を「対象外部システム・I/F名の略称」とし、rulebook は `＜term＞`
       を用語集（GL）の論理名キーとしているため、rulebook と適用先の命名規則が矛盾しており、どちらを正とするかを揃えるべきである。
-  - id: F005
+  - id: F007
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 95
+    anchor: >-
+      - 括った結果は「`<term>`」「外部 I/F・経路」「根拠仕様」「テストコードの場所」「失敗モードの性質」「運用責任」の列の対象の表で示し、`etc-<term>` はこの表の行ごとに生成する。根拠仕様には外部 I/F
+      の連携仕様など term が確かめる文書の ID を書き、テストごとに要求の ID を付けない。テストコードの場所は term の間で重ねない。
+    message: >-
+      対象の表の列を rulebook は6列（`＜term＞`・外部 I/F・経路・根拠仕様・テストコードの場所・失敗モードの性質・運用責任）と定めるが、sample は「表示名」列を加えており、対象別 H1
+      の表示名をどこから取るかが rulebook と sample で食い違うため、列定義に表示名を加えるか sample から外すべきである。
+    message_ja: >-
+      対象の表の列を rulebook は6列（`＜term＞`・外部 I/F・経路・根拠仕様・テストコードの場所・失敗モードの性質・運用責任）と定めるが、sample は「表示名」列を加えており、対象別 H1
+      の表示名をどこから取るかが rulebook と sample で食い違うため、列定義に表示名を加えるか sample から外すべきである。
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 1
@@ -160,6 +197,8 @@ findings:
       rulebook の呼び名「外部結合テストカタログ 概要／対象別」が、適用先 `dct-test-specs-template.yaml` の
       name「外部結合テスト（全体構成）」「外部結合テスト（対象別）」と一致しておらず、同じ成果物が別名で並び誤読されるため、dct 側と呼び名を揃えるか対応を明記すべきである。
 size_metrics:
-  characters: 6014
+  characters: 6299
+  previous_characters: 6014
+  growth_ratio: 1.05
   operations_characters: 0
   operations_ratio: 0

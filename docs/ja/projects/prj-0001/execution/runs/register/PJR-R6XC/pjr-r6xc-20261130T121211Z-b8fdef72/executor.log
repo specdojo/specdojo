@@ -1,0 +1,27 @@
+2 回目の指摘 2 点を直しました。変更したファイルは markdownlint のエラーが 0 件で、`validate:history-links` もすべて valid です。mermaid を含むほかの検査は、このあと親 runner が実行します。
+
+**SpecDojo Unit の定義と図**
+- 概念は残し、定義し直しました。新しい定義は「1 つのプロジェクトリポジトリ（1 つの `docs/` ルート）にまとめる、プロジェクトドキュメントと型の管理境界」です。Unit とプロダクトは 1 対 1 ではなく、各 project が `repos` で変更するプロダクトリポジトリを宣言する、と書きました。
+- 図は、`app1-specdojo` の prj-0001・prj-0002 が `app1` を、prj-0003 が `app1-lp` を管理する形に描き直しました。
+- 残した理由: ID 標準は以前から「1 つの `docs/` ルートを Unit とする」と定め、ID の一意性と CLI の実行単位に使っています。食い違っていたのは「1 つのプロダクト文脈」という補足だけでした。別の言い方に替えると、関連する標準と英語版の用語もまとめて変える必要があり、英語版を変えない完了条件と両立しません。
+- 定義の正本 `docs-structure-guide` も同じ形に直しました。「1 つのリポジトリで複数プロダクトを扱うときはプロダクトごとに Unit を分ける」という記述は今の使い方と合わないため削りました。
+- `id-and-file-naming-standard` は、Unit の説明と、プロダクト文書に namespace を付けない理由を書き替えました。ID の規則そのものは変えていません。
+- `directory-layout-reference` と `git-branching-standard` は新しい定義と食い違わないため、変えていません。
+
+**プロジェクトの基本的な流れ**
+- 「登録簿の項目を 1 件ずつ回す」（起票 → `exec run --register` → 確かめて close）と、「epic・カタログ・strategy・schedule で一気に作る」の 2 系統に書き分けました。いつどちらを使うかの表と、2 つの図を入れています。
+- つながりは次の 3 点を本文と図に書きました。
+  - 範囲が決まったら epic を起票する。
+  - epic の計画は子 todo として登録簿の流れで実行する。
+  - schedule の途中で出た計画外の対応は登録簿へ起票する。
+- 「遂行を支える機能」と「目的別の次の読み物」の文も、register を立ち上げ時だけの道具として扱っていて 2 系統と食い違うため直しました。導入の順番は「登録簿の todo を 1 件実行して close する」から始める形にしています。
+
+個票は、作業内容の表に 5 行目を足し、対応結果に「2 回目の実行で直したこと」と Unit を残した理由を書きました。CHANGELOG に書く行の文案も更新しています。英語版・README・`CHANGELOG.md`・philosophy の 2 文書は変えていません。
+
+残っていることは 2 つです。
+- 文面を indie が確かめる作業（作業内容 4）は人の確認なので、開いたままです。
+- 英語版（`docs/en/`）の同じ章は日本語版と食い違ったままです。追従は別の項目で扱う必要があります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の指摘 2 点を直した。全体概要ガイドの SpecDojo Unit を、複数の project を置き各 project が repos でプロダクトリポジトリを宣言するプロジェクトリポジトリの管理境界として定義し直し、図も描き直した。docs-structure-guide と id-and-file-naming-standard の Unit の記述も同じ形に直した。基本的な流れは、登録簿の項目を回す流れと schedule で一気に作る流れの 2 系統に書き分けた。個票の作業内容と対応結果も更新した。","handoff":["SpecDojo Unit は概念を残し、1 つのプロジェクトリポジトリ（1 つの `docs/` ルート）にまとめるプロジェクトドキュメントと型の管理境界として定義し直した。理由: ID 標準は以前から Unit を 1 つの `docs/` ルートと定め、ID の一意性と CLI の実行単位に使っている。食い違っていたのは「1 つのプロダクト文脈」という補足だけだった。別の言い方に替えると、関連する標準と英語版の用語もまとめて変える必要があり、英語版を変えない完了条件と両立しない。","`docs-structure-guide` の「1 つのリポジトリで複数プロダクトを扱う場合はプロダクトごとに Unit を分ける」という記述は今の使い方と合わないため削った。`id-and-file-naming-standard` では、プロダクト文書に namespace を付けない理由を「`docs/ja/product/` が 1 つのプロダクトに対応するため」に置き換えた。ID の規則そのものは変えていない。","`directory-layout-reference` と `git-branching-standard` は新しい定義と食い違わないため変えていない。","全体概要ガイドの「遂行を支える機能」と「目的別の次の読み物」の文も、2 系統の流れと食い違うため直した（register を日々の作業まで使う、導入は todo を 1 件回すことから始める）。","CHANGELOG に書く行の文案を 2 回目の内容で更新した（個票の対応結果の「CHANGELOG に書く事項」）。区分は Changed。","残課題: 文面を indie が確かめる作業（作業内容 4）が開いたまま。英語版 `docs/en/` の同じ章は日本語版と食い違ったままで、追従は別の項目で扱う。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/guides/specdojo-overview-guide.md docs/ja/specdojo/guides/docs-structure-guide.md docs/ja/specdojo/standards/id-and-file-naming-standard.md docs/ja/projects/prj-0001/controls/project-register/pjr-r6xc-overview-guide-refresh-against-philosophy.md","status":"passed","summary":"4 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/specdojo-overview-guide.md docs/ja/specdojo/guides/docs-structure-guide.md docs/ja/specdojo/standards/id-and-file-naming-standard.md docs/ja/projects/prj-0001/controls/project-register/pjr-r6xc-overview-guide-refresh-against-philosophy.md","status":"passed","summary":"4 ファイルで 0 件"},{"command":"npm run validate:history-links","status":"passed","summary":"すべて valid（変更した個票を含む）"}]}
+</specdojo_executor_evidence>

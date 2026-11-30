@@ -5,7 +5,8 @@ import {
   mergeRegisterBranch,
   type RegisterBranchMergeOutcome,
 } from "../shared/register-merge.js";
-import { pushSyncBranchesForProject } from "./branch-push.js";
+import { pushSyncBranchesForProject, type RegisterBranchPushOutcome } from "./branch-push.js";
+import { refreshSyncBranchesForProject } from "./branch-refresh.js";
 import type { RegisterCommandDependencies } from "./command-types.js";
 import { checkRegisterPush, formatRegisterPushReport } from "./push-check.js";
 
@@ -146,17 +147,52 @@ export function registerBranchCommands(
     try {
       const kind = parseSyncKind(opts.sync);
       const paths = resolveRegisterPaths(opts);
-      const outcomes = await pushSyncBranchesForProject(
-        paths.projectId,
-        paths.registerDateTimeZone,
-        { dryRun: Boolean(opts.dryRun), sync: kind },
+      printOutcomes(
+        await pushSyncBranchesForProject(paths.projectId, paths.registerDateTimeZone, {
+          dryRun: Boolean(opts.dryRun),
+          sync: kind,
+        }),
       );
-      process.stdout.write(`${outcomes.flatMap((outcome) => outcome.lines).join("\n")}\n`);
-      if (outcomes.some((outcome) => outcome.wouldStop)) process.exitCode = 1;
     } catch (error) {
       printCommandError(error);
     }
   });
+
+  const refreshCmd = reg
+    .command("branch-refresh")
+    .description(
+      "Take the remote integration branch in to the sync branches with --no-ff and push them, after publishing their bookkeeping",
+    );
+  addProjectOption(refreshCmd);
+  refreshCmd.allowExcessArguments(false);
+  refreshCmd.option(
+    "--dry-run",
+    "Show the bookkeeping to push and whether the integration branch would be taken in",
+    false,
+  );
+  refreshCmd.option(
+    "--sync <kind>",
+    `Only this sync branch (${SYNC_BRANCH_KINDS.join(" | ")}); default: every sync branch in that order`,
+  );
+  refreshCmd.action(async (opts: { project?: string; dryRun?: boolean; sync?: string }) => {
+    try {
+      const kind = parseSyncKind(opts.sync);
+      const paths = resolveRegisterPaths(opts);
+      printOutcomes(
+        await refreshSyncBranchesForProject(paths.projectId, paths.registerDateTimeZone, {
+          dryRun: Boolean(opts.dryRun),
+          sync: kind,
+        }),
+      );
+    } catch (error) {
+      printCommandError(error);
+    }
+  });
+}
+
+function printOutcomes(outcomes: readonly RegisterBranchPushOutcome[]): void {
+  process.stdout.write(`${outcomes.flatMap((outcome) => outcome.lines).join("\n")}\n`);
+  if (outcomes.some((outcome) => outcome.wouldStop)) process.exitCode = 1;
 }
 
 type RegisterMergeStatus = RegisterBranchMergeOutcome["status"];

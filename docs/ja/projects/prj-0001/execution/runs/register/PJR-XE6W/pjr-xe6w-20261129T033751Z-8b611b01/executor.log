@@ -1,0 +1,35 @@
+対象の 11 本を今の CLI・コード・ほかの文書と照らし、直す点を個票の対応結果にガイドごとの表で書きました。ガイドとほかの文書は変えていません。変えたのは個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-xe6w-guides-audit-exec.md` だけです。`npm run validate:history-links` は通りました。`lint:md` と残りの検査は、この後に親 runner が流します。
+
+**主な結果**
+- 直す点は約 45 件です。job-sequence-guide には直す点がなく、ほかの 10 本で見つかりました。修正の todo に分ける案は 6 件で、個票の「修正の todo に分ける案」の小節に書きました。
+- 実装とずれていた主な点:
+  - exec-config-guide は親検証の許可 ID を「9 つ」と書いていますが、実際は 14 個です。同じガイドの別の一覧（11 個）とも食い違っています。
+  - plan-result-lifecycle-guide にある `reporter.log` は作られません。
+  - schedule-operation-guide の `plan-conventions/` は、実際には `conventions/` です。
+  - routine-operation-guide に古い点が多くあります。cron の雛形が実物（毎時）と違い、Kata 評価の時刻が同じガイドの中で 5 時と 6 時に分かれています。評価者の既定、script と `results.tsv` を前提にした説明も今の Job 定義と違います。routine の kind を `job` だけと書いていますが、`specdojo` も受け付けます。
+  - review-guide の plan・result の id の例が `xrp-<task-id>` ですが、実際は run ID から作られます。
+- schedule-design-guide と track-design-guide は、`catalog_status` を Timeline で示すと書いています。今は epic の状態から決まり、Timeline は非推奨です。
+- exec-operation-guide に、本文にない章「2. 実行の列の組み方」への参照があります。その章は prj-0001 の運用メモにだけあります。
+- 存在しない id を指す wikilink はありませんでした。存在しないオプションも見つかりませんでした。
+
+**決めたこと**
+- `--help` に「Internal compatibility entry」と出るコマンド（`register build`・`dashboard build`）は、動きますが今の入口ではないので、直す点に数えました。
+- 番号のない見出しや番号の重複は古い記述ではありませんが、同じ todo で直せるので表に入れました。
+- 段落ごとの細かい振る舞い（ロックの待ち方、計測項目など）はコードで確かめきれていません。古いとは判定せず「未確認」としました。
+
+**ガイドの外で気づいたこと**
+- sample の `job-sequence.yaml` は、登録簿の項目の状態にない `closed` を使っているように見えます。直すかどうかは別の項目で決める必要があります。
+
+作業内容の表は 1〜3 を `done` にしました。4（修正の todo を起票して indie に見せる）は orchestrator の作業なので `open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"対象の 11 本を今の CLI（`--help` と隠しコマンド）、`src/` のコード、prj-0001 の routines・jobs・devcontainer と照らした。直す点（約 45 件）、ガイドどうしの食い違いと重複、修正の todo に分ける案（6 件）、判断した点、「CHANGELOG に書く事項: なし」を個票の対応結果に書いた。ガイドとほかの文書は変えていない。変更したのは個票 pjr-xe6w-guides-audit-exec.md だけ。","handoff":["判断: `--help` に Internal compatibility entry と出る隠しコマンド（`register build`・`dashboard build`）は今の入口ではないため直す点に数えた。互換と出ない隠しコマンド（`exec trial`・`exec slots`・`exec scheduler`・`agent`）は数えなかった。","判断: 番号のない見出しと番号の重複（plan-result-lifecycle-guide、routine-operation-guide）は古い記述ではないが、同じ todo で直せるため表に入れた。","判断: 2026-09 時点の件数などの計測値は根拠として残す意図もありうるため、直し方を「削るか注記する」の 2 案で書いた。","未確認: 段落ごとの細かい振る舞い（ロックの待ち方、計測項目、統合の競合の解き方など）はコードと全件を照らしていない。`grade apply` が今も大きさの指標を測る入口かも未確認（review-guide 表 No 3）。","ガイドの外の気づき: docs/ja/specdojo/samples/job-sequence.yaml の register 段の `succeeded: [review, closed]` の `closed` は、登録簿の項目の状態にない値に見える。sample を直すかは別の項目で判断する。","prj-0001 の routine 定義はすべて `enabled: false` で、routine-operation-guide の「毎日1時・5時」などの記述と合わない。無効にしてある意図は未確認。","次のアクション: orchestrator が個票の「修正の todo に分ける案」から修正の todo を起票し、indie に見せる（作業内容 No 4 は open のまま）。","CLI は npx specdojo が解決する CLI（0.10.0、main checkout の dist）の `--help` で確かめた。作業用のスクリプトと出力は tmp/xe6w/ に置いた（commit 対象外）。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"exit 0。変更した個票を含む履歴ファイルに違反なし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-xe6w-guides-audit-exec.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xe6w-guides-audit-exec.md","status":"passed","summary":"0 issues"}]}
+</specdojo_executor_evidence>
+
+最初に流したヘルプ書き出しのスクリプト（`tmp/xe6w/dump-help.mjs`）が、裏で動く時間の上限に達して止められました。原因は、存在しないコマンドの `--help` がルートのヘルプを返し、スクリプトがそれを無限にたどったことです。
+
+調査の結果には響いていません。同じ書き出しは、たどる前にコマンドの存在を確かめる `tmp/xe6w/dump-help2.mjs` に書き直して、取り直してあります。必要なものはそろっているので、止まったスクリプトは流し直しません。個票の内容と検証の結果は前の報告のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"対象の 11 本を今の CLI（`--help` と隠しコマンド）、`src/` のコード、prj-0001 の routines・jobs・devcontainer と照らした。直す点（約 45 件）、ガイドどうしの食い違いと重複、修正の todo に分ける案（6 件）、判断した点、「CHANGELOG に書く事項: なし」を個票の対応結果に書いた。ガイドとほかの文書は変えていない。変更したのは個票 pjr-xe6w-guides-audit-exec.md だけ。最初のヘルプ書き出しのスクリプトは無限にたどったため、裏で動く時間の上限で止められた。書き直した dump-help2.mjs で取り直したので結果に影響はない。","handoff":["判断: `--help` に Internal compatibility entry と出る隠しコマンド（`register build`・`dashboard build`）は今の入口ではないため直す点に数えた。互換と出ない隠しコマンド（`exec trial`・`exec slots`・`exec scheduler`・`agent`）は数えなかった。","判断: 番号のない見出しと番号の重複（plan-result-lifecycle-guide、routine-operation-guide）は古い記述ではないが、同じ todo で直せるため表に入れた。","判断: 2026-09 時点の件数などの計測値は根拠として残す意図もありうるため、直し方を「削るか注記する」の 2 案で書いた。","未確認: 段落ごとの細かい振る舞い（ロックの待ち方、計測項目、統合の競合の解き方など）はコードと全件を照らしていない。`grade apply` が今も大きさの指標を測る入口かも未確認（review-guide 表 No 3）。","ガイドの外の気づき: docs/ja/specdojo/samples/job-sequence.yaml の register 段の `succeeded: [review, closed]` の `closed` は、登録簿の項目の状態にない値に見える。sample を直すかは別の項目で判断する。","prj-0001 の routine 定義はすべて `enabled: false` で、routine-operation-guide の「毎日1時・5時」などの記述と合わない。無効にしてある意図は未確認。","次のアクション: orchestrator が個票の「修正の todo に分ける案」から修正の todo を起票し、indie に見せる（作業内容 No 4 は open のまま）。","CLI は npx specdojo が解決する CLI（0.10.0、main checkout の dist）の `--help` で確かめた。作業用のスクリプトと出力は tmp/xe6w/ に置いた（commit 対象外）。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"exit 0。変更した個票を含む履歴ファイルに違反なし"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-xe6w-guides-audit-exec.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xe6w-guides-audit-exec.md","status":"passed","summary":"0 issues"}]}
+</specdojo_executor_evidence>

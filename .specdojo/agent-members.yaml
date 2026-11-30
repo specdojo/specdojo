@@ -38,7 +38,7 @@ members:
   #
 
   - nickname: qwen-executor
-    disabled: false
+    disabled: true
     priority: 1
     display_name: Qwen Executor
     email: null
@@ -63,7 +63,7 @@ members:
       OpenCode CLI と Ollama の Qwen を使用する pipeline executor（edit）。権限は
       .opencode/agents/opencode-executor.md で定義。
   - nickname: qwen-review-executor
-    disabled: false
+    disabled: true
     priority: 1
     display_name: Qwen Review Executor
     email: null
@@ -87,7 +87,7 @@ members:
       OpenCode CLI と Ollama の Qwen を使用する pipeline executor（review）。権限は
       .opencode/agents/opencode-review-executor.md で定義。
   - nickname: qwen-reporter
-    disabled: false
+    disabled: true
     priority: 2
     display_name: Qwen Reporter
     email: null

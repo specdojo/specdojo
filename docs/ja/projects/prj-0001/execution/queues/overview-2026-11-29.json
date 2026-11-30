@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "queue_id": "overview-2026-11-29",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-28T23:25:30.808Z",
+  "updated_at": "2026-11-28T23:31:44.893Z",
+  "state": "cancelled",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "stop",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-6V26",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-28T23:26:07.349Z",
+      "completed_at": "2026-11-28T23:31:44.891Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 2,
+      "on_failure": "stop",
+      "status": "pending",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-R6XC",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ]
+    }
+  ],
+  "reason": "prj-0002 の PW1Y の CSpE の章を取り込んでから R6XC を流すため（indie、2026-11-29）"
+}

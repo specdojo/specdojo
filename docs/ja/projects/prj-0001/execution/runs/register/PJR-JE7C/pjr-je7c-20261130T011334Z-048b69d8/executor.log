@@ -1,0 +1,21 @@
+rulebook と sample を直し、個票の対応結果を更新しました。`npm run -s lint:md` は出力なしで通りました。`npm run validate:history-links` は、最後の出力を見る限り valid でした。
+
+- **rulebook**:
+  - 対応の正本は、自動化したテストではテストコードの tag、自動化しないテストではケースの表の「要求」列としました。禁止事項、生成の手順、充足状況の判定もこれに合わせて直しました。
+  - `未着手` の定義は「どの段にもテストがない」に、`一部充足` の定義は「対応テストが 1 件以上あるが割り当てた段のいずれかにない、または有効でない」にしました。段の割り当てのない要求は `未着手` とし、ギャップに書く決まりを足しました。項目 ID のない項目は「ギャップと対応方針」へ記録します。
+  - 生成の手順は `specdojo test-docs generate` を使う形に直しました。`_UNDECIDED_` は残っていません。
+- **sample**:
+  - BAC-01 と AC-01 の総合テストを、ともに `fixme` の `一部充足` にそろえました。
+  - 確かめる段は `stc-index-sample` の割り当てに合わせ、BAC-02・BAC-03・AC-02・AC-05 を受入・総合にしました。
+  - サマリは充足 3、一部充足 2、未着手 6 で、合計 11 件です。
+  - SC-07 は専用の行に分けました。総合テストのパスは `tests/system/cash-sale/` などの置き場に合わせました。単体などの参照先は要求→仕様のサンプルにしました。
+  - 生成の手順は `specdojo test-docs generate`（`--check` で確認）に置き換えました。
+- **個票**:
+  - 対応結果に 2 回目の内容を追記し、PJR-RJV2 の確認から「生成コマンド未実装」の点を外しました。
+  - 関連ドキュメントの `_TODO_` を消しました。
+
+型の grade は agent を起動するため流していません。`npm run -s lint:md` と `npm run validate:history-links` 以外の検証は親 runner に任せました。保護された設定と `CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"rulebook・sample を grade の指摘に沿って直し、個票の対応結果を更新した。型の grade はオーケストレーターが統合後に流す。","handoff":["型の grade（opus）は agent を起動するため executor では流していない。統合後にオーケストレーターが流す。","決めた内容: 正本は「自動化したテストは tag、自動化しないテストはケースの表の要求列」とした。SC-07 は自動化しないケースが未作成のため `未着手` の別の行とした。","atc・stc の rulebook と sample の「トレース」の表と `trace_key` の記述は PJR-0GMT で改訂する。","CHANGELOG に書く事項は個票の対応結果の「CHANGELOG に書く事項」の小節（区分 Changed）に記載済み。"],"validations":[{"command":"npm run -s lint:md","status":"passed","summary":"エラー出力なし"},{"command":"npm run validate:history-links","status":"passed","summary":"最後の出力は valid"}]}
+</specdojo_executor_evidence>

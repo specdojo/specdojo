@@ -3,12 +3,12 @@ version: 1
 document: specdojo:atc-index-sample
 path: docs/ja/specdojo/samples/atc-index-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-11-23T01:56:24.675Z"
+score: 95
+graded_at: "2026-11-30T00:52:47.586Z"
 graded_by: opus-review-executor
-content_hash: 07a6d4f02a81bcad76149b00016881148ba484ec07770a469599c188cd83580e
+content_hash: 0e2548ea3c932a1249f6cd96669f7fab0ebaed6dcf5f38d67e30f57da591cf57
 categories:
   purpose:
     score: 100
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 92
+    score: 100
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -78,14 +78,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -101,33 +101,56 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 75
-    anchor: "| 運用可能性       | 迷った操作を引継ぎメモと取引番号から店主代表が後で確認できる       | `取引照合の保証`   | `atc-cash-sale`、`atc-sale-hold` |"
+    rule: vp-arc-conciseness
+    line: 124
+    anchor: "- tag: 対象の表の「確かめる要求項目」から `@req:` tag を、「合格基準」から優先度の tag を付ける。"
     message: >-
-      受入観点の立て方の表で `取引照合の保証` の「主に立てる term」に `atc-cash-sale`・`atc-sale-hold` の2つを並べており、分配方針の「同じ観点を複数の term
-      で主担当にしない」と食い違って読める。主担当を1つに絞って他方は従担当とするか、分配表に `取引照合の保証` の行を足して主担当と従担当を明示する必要がある。
+      テストコードの共通規則の「tag」の項目は、本文32行（優先度は tag に書く）・47行（`@req:` tag は対象の表の範囲に限る）と同じ規則の言い直しで、rulebook
+      のテストコード規則表の再掲でもあるため、本システム固有の差分がなければ削るか「対象の表」「合格基準」への参照1文にまとめる必要がある。
     message_ja: >-
-      受入観点の立て方の表で `取引照合の保証` の「主に立てる term」に `atc-cash-sale`・`atc-sale-hold` の2つを並べており、分配方針の「同じ観点を複数の term
-      で主担当にしない」と食い違って読める。主担当を1つに絞って他方は従担当とするか、分配表に `取引照合の保証` の行を足して主担当と従担当を明示する必要がある。
+      テストコードの共通規則の「tag」の項目は、本文32行（優先度は tag に書く）・47行（`@req:` tag は対象の表の範囲に限る）と同じ規則の言い直しで、rulebook
+      のテストコード規則表の再掲でもあるため、本システム固有の差分がなければ削るか「対象の表」「合格基準」への参照1文にまとめる必要がある。
   - id: F002
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 100
-    anchor: >-
-      | 主要操作の自力完了 / 説明なしの代表シナリオ | SC-01・AC-03。行き詰まりは受入不可に直結する     | `atc-cash-sale`          | `atc-stock-credit-check`
-      | 測定記録は両 term とも同じ項目で残す          |
-    message: 分配表の観点名「主要操作の自力完了」が、rulebook と本書の受入観点の立て方で定めた「名詞＋成立/保証/整合」の命名規則に従っていないため、`主要操作の自力完了の成立` などに直し、規則と完成例を一致させる必要がある。
-    message_ja: 分配表の観点名「主要操作の自力完了」が、rulebook と本書の受入観点の立て方で定めた「名詞＋成立/保証/整合」の命名規則に従っていないため、`主要操作の自力完了の成立` などに直し、規則と完成例を一致させる必要がある。
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 駄菓子屋きぬや 販売管理システム 受入テストカタログ 概要"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 29%（1,886 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 29%（1,886 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F003
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 18
-    anchor: "| 家族利用者代表      | 店主代表とともにケースを操作し、迷った点・質問を申告する        |"
-    message: 列見出しを「関係者（Role code）」としているのに家族利用者代表の行だけ Role code がないため、共通サンプル文脈の定義（`PO` 業務助言）に合わせて書き足し、ほかの行と表記を揃える必要がある。
-    message_ja: 列見出しを「関係者（Role code）」としているのに家族利用者代表の行だけ Role code がないため、共通サンプル文脈の定義（`PO` 業務助言）に合わせて書き足し、ほかの行と表記を揃える必要がある。
+    rule: vp-qe-omissions-consistency
+    line: 77
+    anchor: "| AT で扱う非機能  | 顧客検索から残高表示までが両代表のすべての試行で1分以内（SC-09）   | `残高確認の成立`   | `atc-stock-credit-check` |"
+    message: >-
+      受入観点の立て方で `残高確認の成立`（SC-09）を立てているのに、分配表に行がなく、自動化する範囲・しない範囲のどちらにも挙がっていないため、分配表に主担当 `atc-stock-credit-check`
+      の行を足し、両代表の試行時間の記録として自動化しない範囲に含めるかを明示する必要がある。
+    message_ja: >-
+      受入観点の立て方で `残高確認の成立`（SC-09）を立てているのに、分配表に行がなく、自動化する範囲・しない範囲のどちらにも挙がっていないため、分配表に主担当 `atc-stock-credit-check`
+      の行を足し、両代表の試行時間の記録として自動化しない範囲に含めるかを明示する必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 102
+    anchor: >-
+      | `主要操作の自力完了の成立` / 説明なしの代表シナリオ   | SC-01・AC-03。行き詰まりは受入不可に直結する                          | `atc-cash-sale`         
+      | `atc-stock-credit-check` | 測定記録は両 term とも同じ項目で残す                        |
+    message: >-
+      `主要操作の自力完了の成立` の従担当 `atc-stock-credit-check` で「測定記録は両 term とも同じ項目で残す」としているが、同 term の確かめる要求項目に SC-01・AC-03
+      がなく、本文47行の「要求列はこの範囲に限る」と食い違うため、対象の表へ SC-01・AC-03 を加えるか、従担当側の記録には要求を付けず主担当を参照すると備考に書く必要がある。
+    message_ja: >-
+      `主要操作の自力完了の成立` の従担当 `atc-stock-credit-check` で「測定記録は両 term とも同じ項目で残す」としているが、同 term の確かめる要求項目に SC-01・AC-03
+      がなく、本文47行の「要求列はこの範囲に限る」と食い違うため、対象の表へ SC-01・AC-03 を加えるか、従担当側の記録には要求を付けず主担当を参照すると備考に書く必要がある。
+size_metrics:
+  characters: 6611
+  operations_characters: 1886
+  operations_ratio: 0.29
