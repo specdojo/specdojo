@@ -106,3 +106,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_d420789c9b374fd1ba24ac4daaf98abd
+- v: 1
+  id: reg_46b436d8bfa343debffcdd09ba63bfa8
+  ts: "2026-11-30T01:19:25Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_3e61ed5cb66046538bab3c1544f3e562
