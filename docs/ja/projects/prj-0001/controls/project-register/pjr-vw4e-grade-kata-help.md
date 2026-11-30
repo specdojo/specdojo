@@ -29,7 +29,10 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `grade list`・`grade run` などの `--kata` の説明（`--help` とコマンドリファレンス）を、指定するのは kata の名前（rulebook の接頭辞。例: `cdfd`）で、完全に一致するものだけを選ぶことが分かる書き方に直す。途中までの文字列での前方一致はしないことも書く。
+- 知らない名前を渡したときのエラー（`Unknown kata`）に、近い名前の候補を出すかは executor が決め、出す場合は単体テストで確かめる。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
