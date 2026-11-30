@@ -20,6 +20,7 @@ import type { ValidateFunction } from "ajv";
 import type { AgentStageRole, Proficiency, SchedulerStrategy, TaskMode } from "./agent-types.js";
 import { runProviderScaffold, specdojoPackageRootDir } from "./provider-scaffold.js";
 import { runWorkspaceScaffold } from "./workspace-scaffold.js";
+import { runGithubActionsScaffold } from "./github-actions-scaffold.js";
 import { runLefthookScaffold } from "./lefthook-scaffold.js";
 import { ensureMarkdownlintConfig } from "./markdownlint-config.js";
 import { runSlidevScaffold, SLIDEV_KATA_PATTERNS } from "./slidev-scaffold.js";
@@ -1426,14 +1427,26 @@ export function registerConfigCommands(program: Command): void {
 
   cfg
     .command("scaffold")
-    .description("Scaffold provider settings, a VS Code multi-root workspace, Git hooks, or Slidev")
+    .description(
+      "Scaffold provider settings, a VS Code multi-root workspace, Git hooks, a GitHub Actions workflow, or Slidev",
+    )
     .option("--provider <name>", "Provider template to copy (claude|codex|copilot|opencode)")
     .option(
       "--workspace",
       "Generate VS Code multi-root workspace (<project-id>.code-workspace) from repos config",
       false,
     )
-    .option("--lefthook", "Generate pre-commit hooks for SpecDojo repositories", false)
+    .option("--lefthook", "Generate pre-commit and pre-push hooks for SpecDojo repositories", false)
+    .option(
+      "--protect-main",
+      "With --lefthook, also reject pushes to refs/heads/main in the pre-push hook",
+      false,
+    )
+    .option(
+      "--github-actions",
+      "Generate a GitHub Actions workflow for the credential scan and run record layout check",
+      false,
+    )
     .option("--slidev", "Set up Slidev and formatting for kata", false)
     .option(
       "--project <id>",
@@ -1448,10 +1461,19 @@ export function registerConfigCommands(program: Command): void {
     )
     .action(async (opts) => {
       try {
-        if (!opts.provider && !opts.workspace && !opts.lefthook && !opts.slidev) {
+        if (
+          !opts.provider &&
+          !opts.workspace &&
+          !opts.lefthook &&
+          !opts.githubActions &&
+          !opts.slidev
+        ) {
           throw new Error(
-            "Specify --provider <name>, --workspace, --lefthook, or --slidev to scaffold.",
+            "Specify --provider <name>, --workspace, --lefthook, --github-actions, or --slidev to scaffold.",
           );
+        }
+        if (opts.protectMain && !opts.lefthook) {
+          throw new Error("--protect-main requires --lefthook");
         }
         if (opts.global && !opts.provider) {
           throw new Error("--global requires --provider <name>");
@@ -1483,6 +1505,20 @@ export function registerConfigCommands(program: Command): void {
             repoRoot: specdojoRootDir(),
             config,
             slidevKataPatterns: opts.slidev ? SLIDEV_KATA_PATTERNS : [],
+            protectMain: !!opts.protectMain,
+            force: !!opts.force,
+            dryRun: !!opts.dryRun,
+          });
+        }
+        if (opts.githubActions) {
+          const { configPath, config } = loadConfig();
+          if (!config) {
+            throw new Error(`No config found: ${configPath}. Run specdojo config init first.`);
+          }
+          await runGithubActionsScaffold({
+            packageRoot: specdojoPackageRootDir(),
+            repoRoot: specdojoRootDir(),
+            config,
             force: !!opts.force,
             dryRun: !!opts.dryRun,
           });
