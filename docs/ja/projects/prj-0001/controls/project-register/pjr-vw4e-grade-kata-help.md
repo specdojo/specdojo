@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vw4e-grade-kata-help
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-30T13:43:22Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-30T15:57:28Z"
+  conclusion: grade の --kata の説明を、kata の名前と完全に一致するものだけを選び、前方一致はしないと分かる書き方に直した
   derived_from:
     - PJR-6AAE
 ---

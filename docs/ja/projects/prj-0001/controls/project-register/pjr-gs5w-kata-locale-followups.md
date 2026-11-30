@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gs5w-kata-locale-followups
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-30T12:38:29Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-30T15:57:11Z"
+  conclusion: 個票の英語の見出し・列名でも、章と作業内容の表を探す処理が働くようにし、maintenance 系の commit の許可範囲に docs/en の型の置き場を足した
   derived_from:
     - PJR-HTYM
 ---
