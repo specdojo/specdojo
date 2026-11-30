@@ -32,7 +32,7 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 
 | No  | 作業                        | 担当 | 状態 | メモ                                |
 | --- | --------------------------- | ---- | ---- | ----------------------------------- |
-| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-NTWB の統合後の再実行を記録した |
+| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-6AAE の統合後の再実行を記録した |
 
 ## 4. 対応結果
 
@@ -140,8 +140,9 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-11-29 00:42 | PJR-3R7V | sonnet-executor        |
 | 2026-11-29 10:04 | PJR-8TPF | sonnet-executor        |
 | 2026-11-29 20:48 | PJR-NTWB | sonnet-executor        |
+| 2026-11-30 10:11 | PJR-6AAE | sonnet-executor        |
 
-今回の確認対象は、対象一覧のうち最も新しく統合された PJR-NTWB とした（統合 merge commit `6fee890245`、2026-11-29 20:24 JST）。この worktree の HEAD に含まれることを `git log --merges` で確認した。executor の nickname は `sonnet-executor` とした。
+今回の確認対象は、対象一覧のうち最も新しく統合された PJR-6AAE とした（統合 merge commit `a46ba61a04`、2026-11-30 10:06 JST）。この worktree の HEAD に含まれることを `git log --merges` で確認した。executor の nickname は `sonnet-executor` とした。
 
 申し送り: executor が変更した成果物は本個票のみ。親 runner の検証（lint-ts・lint-fm・lint-md・lint-mermaid・lint-d2・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。
 
