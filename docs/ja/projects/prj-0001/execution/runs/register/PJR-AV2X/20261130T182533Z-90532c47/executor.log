@@ -1,0 +1,35 @@
+grade（run-id `bps-a-2026-12-01`）で出た 4 件の BPS の major を、ガイドと runner のコードに照らして直しました。直した後の文書は、まだ grade に掛けていません（No 7 として `open` のまま残し、統合の後にオーケストレーターが流します）。手元で流した検証は prettier と markdownlint（0 件）、`npm run -s validate:history-links`（通過）です。`lint:md`・`lint:mermaid` などは親 runner が流します。
+
+直した点:
+
+- **`bps-parallel-required`**
+  - 枠が足りずに着手を繰り延べた対象は、その時点で runner が予約を取り消し、次の機会に予約を取り直すと書きました（コードの動きに合わせました）。
+  - 古い予約を回収できるのは、終わった項目と、作業場所も lock もない未着手の項目だけにしました。待機・実行中・停止中・lock が残る・状態を確かめられない予約は外しません。
+  - 同時実行の上限は、register の隔離した実行では名前で指名しても当て、それ以外の指名と schedule の再開には当てない、の 1 つに定めました。
+- **`bps-parallel-isolation-work`**
+  - E-02 の再開を 2 つに分けました。確定待ちが重なる場合と、重なりはないのに hook などで記録の確定が失敗した場合（原因を直して再実行し、同じ作業場所で確定をやり直す）です。
+  - E-01 の受入の条件を、新しい実行（予約を外す）と再実行（前回の未統合の予約を残す）に分けました。
+- **`bps-parallel-sync-integration`**
+  - 状態を追跡しない実行では、実行中の状態と着手の主体の確認を省くと、前提条件・S-03・E-02 でそろえました。
+  - 統合先の変更を取り込んで再開するときは、成果検証からやり直すと書きました。
+  - E-04 の後に、到達点（転送・公開・成果の統合・取り込み）ごとの再開の表を置きました。
+- **`bps-parallel-main-promotion`**
+  - T-01〜T-03 ごとの終了の条件をそろえました。
+  - S-06 の完了条件を、確かめるだけの要求と削除する要求に分けました。
+  - 記録を確定できないとき（必須の記録の不足・commit の失敗）の扱いを E-04 として足し、受入観点にも加えました。
+
+迷った点は次のように決め、個票と handoff に書きました。
+
+- 名前で指名した実行主体への上限は、ガイドの書き方だけでは読み分けにくい箇所でした。register の実行は指名の有無によらず枠を取るというコードの動きから、指名しても当てると決めました。
+- 重なりのない記録の確定が失敗したときの再開は、ガイドに専用の手順がありません。作業場所は起点が同じなら使い直されるため、同じ指示の再実行で確定をやり直すと書きました。
+
+直さなかった指摘:
+
+- 未解決の `_ASSUMPTION_` が残るという指摘（`vp-qe-config-validity`）は、ticket の指示どおり直していません。CDFD のプロセス ID が決まっておらず、人が決めるためです。
+- minor・info は直していません。main-promotion の F007（記録の不足の検証）は、E-04 の受入観点を足したことで結果的に扱っています。
+
+変更したファイルは 4 件の BPS（`docs/ja/product/010-business-specs/030-business-model/` 配下）と個票です。個票は作業内容の No 5 を `done` にし、No 6・No 7 を足して、対応結果に「2 回目の実行」の小節を加えました。`pipeline-state.json` も変わっていますが、私は触っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"grade（`bps-a-2026-12-01`）の major を、exec・worktree・schedule・register の各ガイドと runner のコードに照らして、4 件の BPS（`bps-parallel-required`・`bps-parallel-isolation-work`・`bps-parallel-sync-integration`・`bps-parallel-main-promotion`）で直した。個票の作業内容（No 5 を done、No 6 done、No 7 open）と対応結果の「2 回目の実行」の小節を更新した。status は draft のまま。成果物カタログ・sf-index・bes-index・CHANGELOG・保護された設定と grade の結果の YAML は変えていない。","handoff":["直した後の型の grade（個票の作業内容 No 7）は agent を起動するため executor では流していない。統合の後にオーケストレーターが流す。","判断: 名前で指名した実行主体への同時実行の上限は、register の隔離した実行では指名しても段ごとに当て、それ以外の指名（schedule の段の agent・`--by` など）と schedule の再開には当てないと定めた。根拠は exec-config-guide の provider の上限の節と `src/exec/run/register-mode.ts`（`providerConcurrencyGate` を指名の有無によらず使う）。","判断: 枠が足りずに繰り延べた対象の予約は、その時点で runner が取り消し、次の機会に `S-03` から取り直すと書いた。根拠は `src/exec/run/schedule-mode.ts`（deferred のとき `cancelPreparation`）。","判断: 重なりのない記録の確定の失敗（`bps-parallel-isolation-work` の `E-02`）の再開は、ガイドに専用の手順がない。作業場所の再利用（起点が一致すれば使い直す）から、原因を直して同じ指示を再実行し `S-03` をやり直すと書いた。","判断: 成果の統合の後に止まった場合（`bps-parallel-sync-integration` の `E-04`）は、予約を外し、再開では統合を繰り返さず残りの処理だけを行うと書いた。根拠は `src/exec/run/register-worktree.ts`（merge 済みなら `onScopeIntegrated` を呼び、再開は後片付けだけ）。","直さなかった指摘: `vp-qe-config-validity`（未解決の `_ASSUMPTION_`）は CDFD のプロセス ID の未決のため残した（人が決める）。minor・info（`vp-arc-conciseness` 全般、required F009、isolation-work F011、sync-integration F008）は ticket の指示（major と明らかな誤りだけを直す）により直していない。main-promotion F007 は `E-04` の受入観点を足したことで併せて扱った。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-parallel-*.md docs/ja/projects/prj-0001/controls/project-register/pjr-av2x-bps-parallel.md","status":"passed","summary":"変更した 5 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-parallel-*.md docs/ja/projects/prj-0001/controls/project-register/pjr-av2x-bps-parallel.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"全件 valid、終了コード 0"}]}
+</specdojo_executor_evidence>
