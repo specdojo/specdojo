@@ -1,0 +1,20 @@
+CDFD の 4 件について、major と明らかな誤りを直しました。`lint:md`・`lint:d2`・`lint:mermaid` と型の grade は流していません。前の 3 つは親 runner が流す検証です。grade は agent を起動するため、統合後にオーケストレーターが流します。prettier は変更した 5 ファイルに通しました。
+
+- **`cdfd-d2-rulebook`**
+  - major の F014 は、代表ノードの並び順を「包含元または共通凡例が定めた場合に従う」条件付きへ改めて直しました。
+  - minor のうち、`material_flow` class の定義と適用例の追加と、検証手順（対象・失敗時・描画確認）の追記も行いました。
+- **`cdfd-mermaid-rulebook`**
+  - major の F008 は、`npm run lint:mermaid` の対象・失敗時の対応・描画確認を明記して直しました。
+  - major の F003 と F012 は直していません。これは `draft` の共通部品を `ready` の包含元が `includes` している食い違いで、`ready` への昇格は人間だけが行えるためです。
+- **`cdfd-uc-rulebook`**
+  - major の F001 は、禁止事項の重複を、規定のある章への参照にまとめて直しました。
+  - F002 は直していません。`cdfd-uc-template` は現在 `shape: sequence_diagram` と `->` で書かれていて、指摘の状態ではないためです。
+- **`cdfd-overview-sample`**
+  - major の F002 は、顧客台帳から「連絡先」を削除して直しました。
+  - minor の F003（図直後の凡例参照と線種の注記）と F004（導入文の一文化）も直しました。
+
+個票の対応結果には、文書ごとの表（直した指摘と直さなかった指摘の理由）と、「CHANGELOG に書く事項」の小節を書きました。作業内容の表は、型の grade の行だけ `open` で、理由もメモに書いてあります。`CHANGELOG.md` と保護された設定は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"CDFD 4 件の major と明らかな誤りを手直しし、個票の対応結果に文書ごとの表と CHANGELOG 案を記載した。","handoff":["cdfd-mermaid-rulebook の F003・F012（draft の共通部品を ready の包含元が includes している食い違い）は未対応。ready への昇格は人間のみが行うため、昇格するか包含元を見直すかは indie の判断。","cdfd-uc-rulebook の F002 は cdfd-uc-template が既に sequence_diagram と -> に更新済み（PJR-FBMR 反映）のため、変更せず解消済みとして記録した。","型の grade は統合後にオーケストレーターが流す。pass でなければ同じ項目の次の回として直す（2 回まで）。","直さなかった minor（cdfd-d2-rulebook F003・F004・F007・F008・F010〜F013、cdfd-mermaid-rulebook の minor 12 件、cdfd-uc-rulebook F003、cdfd-overview-sample F001）は範囲外として個票に記録した。形状の重複（mermaid F010・F011）は PJR-JH69 の結果待ち。","CHANGELOG に書く事項（区分 Changed）は個票の対応結果の小節に文案を記載した。"],"validations":[{"command":"npx prettier --write (変更した 5 ファイル)","status":"passed","summary":"個票のみ整形され、他 4 ファイルは変更なし"},{"command":"npm run lint:md","status":"not_run","summary":"親 runner が実行する allowlist 検証のため executor では流さない"},{"command":"npm run lint:d2","status":"not_run","summary":"親 runner が実行する allowlist 検証のため executor では流さない"},{"command":"npm run lint:mermaid","status":"not_run","summary":"親 runner が実行する allowlist 検証のため executor では流さない"}]}
+</specdojo_executor_evidence>
