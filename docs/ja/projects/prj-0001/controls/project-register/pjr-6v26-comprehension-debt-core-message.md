@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-27T23:37:41Z"
   due_on: "2026-12-31"
-  completed_at: "2026-11-30T11:38:07Z"
   conclusion: 理解の負債を中心の課題とし、CSpE の定義の正本を specdojo-philosophy の分野の章にそろえ、概要・ガイド・philosophy の記述と頭書きを見直した
   derived_from:
     - PJR-Y5RD
