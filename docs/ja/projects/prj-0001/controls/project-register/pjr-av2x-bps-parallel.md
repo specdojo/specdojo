@@ -41,14 +41,65 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                                                                      | 担当               | 状態 | メモ                                                                                                                                  |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 既存の P-07 の BPS 4 件、cdfd-overview、bes-index、sf-index、exec・worktree・schedule・register・ブランチの各ガイドを読み、並行実行に固有の動きを洗い出す | BA                 | done | 1 件ずつの流れは既存の `bps-task-*` を正本とし、並行に固有の判断（枠・変更範囲の予約・順番・同期・後片付け）だけを新しい 4 件に置いた |
+| 2   | `bps-parallel-required`・`bps-parallel-isolation-work`・`bps-parallel-sync-integration`・`bps-parallel-main-promotion` を bps-rulebook に従って作る       | BA                 | done | 置き場は `docs/ja/product/010-business-specs/030-business-model/`。`status: draft`                                                    |
+| 3   | 既存の BPS・sf-index・bes-index との食い違いを洗い出す                                                                                                    | BA                 | done | 「食い違い（PJR-AK5V の照合の材料）」に記載。カタログ・sf-index・bes-index は変えていない                                             |
+| 4   | `npm run validate:history-links` と、親の検証（`lint:md`・`lint:mermaid` など）を通す                                                                     | BA                 | done | executor は対象ファイルの prettier・markdownlint と `validate:history-links` を流した。`lint:md`・`lint:mermaid` は親 runner が流す   |
+| 5   | 型の grade を流す                                                                                                                                         | オーケストレーター | open | agent を起動するため executor では流さない。統合の後にオーケストレーターが流す                                                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容と成果物
+
+業務プロセス領域 `P-07` のうち、複数のタスクを同時に進めるときの流れを、今の SpecDojo の動きから 4 件の BPS に復元した。
+
+| 成果物                                                    | CDFD プロセス        | 扱う流れ                                                                                                         |
+| --------------------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [[bps-parallel-required\|並行実行受入]]                   | `P-07-01`            | 実行の枠・合流の可否、1 件ずつの照合、変更範囲の推定・予約・順番待ち、実行主体の同時実行の上限                   |
+| [[bps-parallel-isolation-work\|分離と作業]]               | `P-07-02`            | タスクごとの作業場所と作業用の枝の用意、実行の記録の確定、作業場所の中だけでの作業、1 件の失敗の閉じ込め         |
+| [[bps-parallel-sync-integration\|並行成果の検証・統合]]   | `P-07-03`・`P-07-04` | 検査の枠、終わった順の 1 件ずつの統合、登録簿の同期先への転送と取り込み、予約の解放                              |
+| [[bps-parallel-main-promotion\|並行成果の記録・後片付け]] | `P-07-05`            | タスクごとの状態の記録、実行全体の記録のまとまり、作業場所と枝の片付け・保持、枠の解放、作業場所のない枝の確かめ |
+
+成果物カタログ、sf-index、bes-index、既存の BPS、`CHANGELOG.md`、保護された設定は変えていない。
+
+### 5.2. executor の判断
+
+- 個別プロセス ID（`P-07-01`〜`P-07-05`）は現行の cdfd-overview に定義がないため、成果物カタログの `overview` に従った。既存の `bps-task-*` と同じ扱いで、各文書の未決事項に `_ASSUMPTION_` として残した。
+- 1 件ずつの照合・遂行・検証・統合・記録の規則は既存の `bps-task-*` を正本として参照し、新しい 4 件には並行に固有の判断だけを置いた（規則の重複を避けるため）。
+- `bps-parallel-required` は、カタログの `overview` の「worktree隔離の要否を確定する」ではなく、隔離を前提条件とした。現行の並行（`--parallel`・`--join`）は worktree 実行だけで許され、in-place では使えないため。
+- 作業場所の用意（worktree・枝・依存・生成物・checkpoint）は 1 件の隔離実行でも同じ処理だが、既存の 1 件ずつの BPS に詳細がないため `bps-parallel-isolation-work` を用意の正本とした（同書の未決事項）。
+- 文書 ID の「sync」は、登録簿の専用ブランチへの転送・取り込みと、再開時の統合先の取り込みと読んだ（`bps-parallel-sync-integration` の未決事項）。
+- `bps-parallel-main-promotion` はカタログの名称・`overview`（記録・後片付け）に従い、develop から main への昇格は扱わなかった（同書の未決事項）。
+- `based_on` はカタログの `depends_on` の推移閉包のうち直接の根拠にした `bes-index` と前段の `bps-parallel-*` に限った。`bps-task-*` は閉包の外のため、本文の wikilink でだけ参照した。
+
+### 5.3. 食い違い（PJR-AK5V の照合の材料）
+
+作る文書の側で合わせられないため直していない。
+
+- 成果物カタログ: `bps-parallel-main-promotion` の ID は main への昇格を示すが、名称と `overview` は記録・後片付けを挙げる。develop から main への昇格（`branch-workflow-guide` の「project developをmainへ統合する」）はどの BPS にも置かれていない。
+- 成果物カタログ: `bps-parallel-required` の `overview`「worktree隔離の要否を確定する」は、隔離を前提とする現行の並行と合わない。隔離の要否の判断は `bps-task-selection-preparation` の `S-05` にある。
+- 成果物カタログ: `bps-parallel-sync-integration` の `overview` は登録簿の専用ブランチへの同期に触れていない。
+- sf-index: `SF-EXEC-01` の業務プロセス仕様列と照合表の代表の BPS は `bps-parallel-required` だけを挙げる。worktree の隔離・統合・後片付けは `bps-parallel-isolation-work`・`bps-parallel-sync-integration`・`bps-parallel-main-promotion` が扱う。照合表の「BPS 本文との照合」も `未（Q-01）` のまま。
+- sf-index: 照合表で `SF-EXEC-02`（成果物評価）の代表の BPS が `bps-task-selection-preparation` になっている。本文の機能一覧は `bps-deliverable-evaluation` を挙げており、照合表と一致しない。
+- sf-task-execution: 関連 BPS の表が `bps-task-*` と `bps-parallel-*` を「未作成」としているが、いずれも作成済みになった。
+- 既存の BPS: `bps-task-selection-preparation`・`bps-task-edit`・`bps-task-judgment-integration` と `bes-task-ready-selected` は `bps-parallel-*` をバッククォートで仮置きしている。作成済みになったので wikilink へ置き換えられる。範囲の境界（予約・順番待ち・統合の順番・後片付けを `bps-parallel-*` に置く）は新しい 4 件と一致する。
+- bes-index: P-07 の起点イベント `bes-task-execution-requested` と、並列の詳細化 `bes-task-ready-selected` をそのまま使った。ID・発生元に食い違いはない。
+
+### 5.4. CHANGELOG に書く事項
+
+- なし（製品の業務仕様の文書を追加しただけで、CLI・設定・挙動は変えていない）。
+
+### 5.5. 残課題
+
+- 型の grade（作業内容の No 5）は、統合の後にオーケストレーターが流す。
+- 各文書の `_ASSUMPTION_`・`_UNDECIDED_`、および「食い違い」の各項目は PJR-AK5V の照合で扱う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 成果物: [[bps-parallel-required]]、[[bps-parallel-isolation-work]]、[[bps-parallel-sync-integration]]、[[bps-parallel-main-promotion]]
+- 境界を合わせた既存の BPS: [[bps-task-selection-preparation]]、[[bps-task-edit]]、[[bps-task-verification]]、[[bps-task-judgment-integration]]
+- 照合先: [[cdfd-overview]]、[[bes-index]]、[[bes-task-ready-selected]]、[[sf-index]]、[[sf-task-execution]]
+- 根拠: [[specdojo:exec-operation-guide]]、[[specdojo:exec-worktree-guide]]、[[specdojo:schedule-operation-guide]]、[[specdojo:register-operation-guide]]、[[specdojo:branch-workflow-guide]]、[[specdojo:exec-config-guide]]
+- 追跡先: [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps]]
