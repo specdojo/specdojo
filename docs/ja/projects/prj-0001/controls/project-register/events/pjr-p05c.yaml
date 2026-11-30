@@ -99,3 +99,16 @@
       from: "executor reported incomplete: ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレン…"
       to: "-"
   previous_event_id: reg_7cdd0c63c1294f76ae482ac76735ff94
+- v: 1
+  id: reg_418cf22772064103b926148383be413b
+  ts: "2026-11-30T11:49:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_0c80a95db8d6441dbfc6abde8ad8b9a9
