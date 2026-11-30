@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-AV2X",
   "run_id": "pjr-av2x-20261130T182533Z-90532c47",
-  "updated_at": "2026-11-30T18:31:17.875Z",
+  "updated_at": "2026-11-30T18:31:35.808Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-30T18:31:17.875Z",
-      "completed_at": null,
+      "completed_at": "2026-11-30T18:31:35.808Z",
       "artifact_ref": null
     }
   },
