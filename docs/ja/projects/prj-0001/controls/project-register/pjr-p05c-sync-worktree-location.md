@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-p05c-sync-worktree-location
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-30T11:14:51Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-30T12:53:30Z"
+  conclusion: ローカル設定の sync_worktree_root で専用 worktree の置き場を変えられるようにした。prj-0001 の本物の環境で、記帳 1 件が 33〜42 秒から 7.5〜9.7 秒（初回は worktree の作成を含め 14.2 秒）になった
   derived_from:
     - PJR-8AT2
 ---
