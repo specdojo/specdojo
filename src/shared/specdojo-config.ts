@@ -413,6 +413,8 @@ export type ConfigLoadResult = {
   localConfigPath?: string;
   /** Values that came from the local config, in application order. */
   localOverrides?: LocalConfigOverride[];
+  /** Absolute directory of the sync branches' dedicated worktrees, from the local config. */
+  syncWorktreeRoot?: string;
 };
 
 export function specdojoRootDir(startDir: string = process.cwd()): string {
@@ -1305,6 +1307,7 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
         config: effective,
         localConfigPath: local.path,
         localOverrides: applied.overrides,
+        ...(applied.syncWorktreeRoot ? { syncWorktreeRoot: applied.syncWorktreeRoot } : {}),
       }
     : { configPath, config: parsed };
 }

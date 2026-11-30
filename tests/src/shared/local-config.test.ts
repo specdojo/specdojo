@@ -299,6 +299,34 @@ describe("localConfigEnvironment", () => {
   });
 });
 
+describe("loadConfig with a local sync_worktree_root", () => {
+  it("returns the absolute root without recording a repository override", () => {
+    const fast = join(parent, "fast");
+    writeLocal(root, { version: 1, sync_worktree_root: fast });
+
+    const result = loadConfig(root);
+
+    expect(result.syncWorktreeRoot).toBe(fast);
+    expect(result.localOverrides).toEqual([]);
+  });
+
+  it.each([["relative/sync"], [""], [42]])("rejects %j as the root", (value) => {
+    const localPath = writeLocal(root, { version: 1, sync_worktree_root: value });
+
+    expect(() => loadConfig(root)).toThrow(localPath);
+    expect(() => loadConfig(root)).toThrow(/sync_worktree_root must be an absolute directory path/);
+  });
+
+  it("is shown by config show as a local value", () => {
+    const fast = join(parent, "fast");
+    writeLocal(root, { version: 1, sync_worktree_root: fast });
+
+    const output = formatConfigShow(loadConfig(root));
+
+    expect(output).toContain(`local-override: sync_worktree_root = ${fast} (local)\n`);
+  });
+});
+
 describe("formatConfigShow", () => {
   it("marks repositories that come from the local config", () => {
     const localPath = writeLocal(root, {
