@@ -48,7 +48,9 @@ utc・itc・etc・stc・atc と tsp-index の rulebook と sample を、対象�
 | 2   | 概要（`<level>c-index`）の rulebook 5 本と tsp-index の rulebook を改める | ARC  | done | 対象の表とテストコードの共通規則を加え、「ケース表の共通カラム」を置き換えた         |
 | 3   | 単体テストに画面の部品のテストを含め、除外の表を直す                      | ARC  | done | `utc-index-rulebook`・`utc-index-sample`・`tsp-index` の rulebook と sample に反映   |
 | 4   | 対象別と概要の sample 10 本と tsp-index の sample を改める                | ARC  | done | 対象別は生成したビューの例、概要は対象の表とテストコードの書き方の例にした           |
-| 5   | 型の grade                                                                | ARC  | open | agent を起動するため executor では流さない。統合後にオーケストレーターが opus で流す |
+| 5   | 型の grade                                                                | ARC  | done | 1 回目の統合後にオーケストレーターが opus で流し、22 件すべて pass                   |
+| 6   | 対象別の rulebook 5 本の「生成の手順」をコマンドの手順に置き換える        | ARC  | done | 2 回目。`specdojo test-docs generate` の手順に改め、`_UNDECIDED_` を除いた           |
+| 7   | 2 回目の型の grade                                                        | ARC  | open | agent を起動するため executor では流さない。統合後にオーケストレーターが opus で流す |
 
 ## 5. 対応結果
 
@@ -60,6 +62,7 @@ utc・itc・etc・stc・atc と tsp-index の rulebook と sample を、対象�
 - `tsp-index-rulebook`: SSOT の分担、位置づけの図、単体テストの範囲、自動化・回帰方針の要件（道具・レポートの形式・手動に残す範囲）を改めた。
 - sample 11 本を上の形式に合わせて改めた。対象別の sample は生成したビューの例とし、検査の例（`todo`・`fixme`・存在しない ID・`未実施`）を含めた。
 - 生成の手順は PJR-32BZ のコマンドが未実装のため、各対象別の rulebook に手作業の手順を書き、コマンドの名前・入力の指定・出力先が決まっていないことを理由に `_UNDECIDED_` で残した。
+- 2 回目（2026-11-30）: 対象別の rulebook 5 本の「生成の手順」を、`specdojo test-docs generate` を使う手順（レポートの出力、設定の YAML の `catalogs`・`requirements`・`context`、生成の実行、サマリの確認、CI の `--check`）に置き換え、生成のコマンドが未実装という `_UNDECIDED_` を除いた。設定の項目と検査の種別はコマンドリファレンスの `test-docs` を正本として参照し、再掲しない。ほかの記述は変えていない。
 
 ### 5.2. 決めた内容と理由
 
@@ -70,6 +73,8 @@ utc・itc・etc・stc・atc と tsp-index の rulebook と sample を、対象�
 - 総合・受入の優先度は tag（`@p0`〜`@p2`）で持つことにした。`stc-index`・`atc-index` の合格基準が優先度で集計するため。単体・内部結合・外部結合は品質ゲートが失敗 0 件のため、優先度を持たない。
 - 総合・受入の自動化しないケースは「要求」列に tag と同じ書式で要求の ID を書くことにした。手動のケースにはテストコードがなく、要求との対応を他に置く場所がないため。
 - `stc-index-sample` の確かめる要求項目は、TSP の総合テストの出口条件（BAC-01〜BAC-03 と AC-05・AC-02）と改訂前の根拠の列に合わせた。
+- 2 回目: `specdojo test-docs generate` は etc の「テストの一覧」の「外部 ID」列を出さず、「実行運用メモ」の章を引き継がない（`src/test-docs/render.ts` が引き継ぐのは「自動化しないテストのケース」だけ）。`etc-rulebook` の列と章は「ほかの記述は変えない」に従って残し、生成の後に手で補う手順と、その間は etc の段を CI の `--check` から外すことを `_UNDECIDED_` で書いた。
+- 2 回目: 「生成の前提」の「生成の手段（手作業かコマンドか）」は、trc の rulebook が手作業の生成を認めているため変えていない。
 
 ### 5.3. CHANGELOG に書く事項
 
@@ -78,8 +83,8 @@ utc・itc・etc・stc・atc と tsp-index の rulebook と sample を、対象�
 
 ### 5.4. 残課題
 
-- 型の grade（opus）をオーケストレーターが統合後に流す。
-- 生成のコマンド（PJR-32BZ）の実装後、各対象別の rulebook の `_UNDECIDED_` と「生成の手順」をコマンドの手順に置き換える。
+- 2 回目の型の grade（opus）をオーケストレーターが統合後に流す。
+- `specdojo test-docs generate` で etc の「外部 ID」列（annotation）と「実行運用メモ」の章の引き継ぎに対応するか、`etc-rulebook` の列と章を見直すかを決める項目を起こすことを提案する。
 - `test-document-scope-standard` は対象別カタログを「ケースの SSOT」「`trace_key` の一次情報」とし、`*c-index` に「ケース表の共通カラム」を置く記述が残る。本項目の対象外のため変えていない。改訂を別の項目に分けることを提案する。
 - `trc-requirements-to-tests-sample` の「確かめる段の割り当て」（BAC-01 と AC-01 だけ受入・総合、ほかは受入だけ）が、`stc-index-sample` の対象の表（BAC-02・BAC-03・AC-02・AC-05 も総合）と食い違う。改訂前の `stc-index-sample` の根拠の列とも食い違っていた。また SC-01・AC-03 を自動化した受入テストで確かめる例になっており、本項目で自動化しないケースとした `atc-sample` と食い違う。trc の sample の見直しで揃えることを提案する。
 - `trc-requirements-to-tests-rulebook` の生成の手順はテストコードの `@req:` tag だけを集める。総合・受入の自動化しないケースの「要求」列も生成元に含めるよう、trc の rulebook と PJR-32BZ の生成のコマンドに加えることを提案する。
