@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8at2-register-speed-lock-batch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T23:04:03Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-30T01:15:04Z"
+  conclusion: 同期のロックを専用ブランチごとに分け、状態遷移の --id を複数にして 1 回の commit と push でまとめて記帳できるようにし、一覧の作り直しを commit の前の 1 回にまとめた
   derived_from:
     - PJR-4EFH
 ---
