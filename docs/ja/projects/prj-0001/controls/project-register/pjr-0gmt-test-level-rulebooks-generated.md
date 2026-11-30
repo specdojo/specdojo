@@ -38,6 +38,7 @@ utc・itc・etc・stc・atc と tsp-index の rulebook と sample を、対象�
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-11-30）: 型の grade（opus）で改訂した 22 件はすべて pass だった。PJR-32BZ で `specdojo test-docs generate` を作ったため、各段の対象別の rulebook（utc・itc・etc・stc・atc）に残る「生成の手順」の手作業の手順と、生成のコマンドが未実装という `_UNDECIDED_` を、コマンドを使う手順（設定の YAML、レポートの形式、出力先、`--check` などはコマンドリファレンスの記述に合わせる）に置き換える。ほかの記述は変えない。直した後に、型の grade はオーケストレーターが opus の評価者で流す。
 
 ## 4. 作業内容
 
