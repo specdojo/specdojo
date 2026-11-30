@@ -56,6 +56,7 @@ specdojo:
 | 6   | `bps-task-judgment-integration`（`P-07-04`・`P-07-05`）を作る                                                                                                                                         | BA                 | done | `status: draft`                                                                                                                         |
 | 7   | `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通す                                                                                                                 | BA                 | done | executor は対象ファイルの markdownlint・remark と `validate:history-links` を流した。`lint:md`・`lint:mermaid` の全体は親 runner が流す |
 | 8   | 型の grade を流す                                                                                                                                                                                     | オーケストレーター | open | agent を起動するため executor では流さない。統合の後にオーケストレーターが流す                                                          |
+| 9   | 2 回目: `bps-task-verification` の運用・検証の章を 30% 未満に縮める（grade の major）                                                                                                                 | BA                 | done | 30% から 27% にした（対応結果の「2 回目の実行」）                                                                                       |
 
 ## 5. 対応結果
 
@@ -94,12 +95,21 @@ specdojo:
 8. bes-index との ID の食い違いはない。`P-07` の起点イベント `bes-task-execution-requested` と、その詳細化の `bes-task-ready-selected` を `bps-task-selection-preparation` のトリガーに使った。`bes-task-ready-selected` が適用を schedule 系に限るため、範囲指示（`T-02`）は schedule 系だけに当てはめた。
 9. sf-index の `SF-ROUT-02`（ジョブの実行、`P-07`）の注記は、ジョブ定義に従う実行を `bps-task-edit` に属するとしている。`bps-task-edit` はこの注記どおり job 系の分岐を持つ。食い違いはない。
 
-### 5.4. 残課題
+### 5.4. 2 回目の実行（grade の手直し）
+
+grade（run-id `bps-b-2026-12-01`）の結果の YAML を読み、major だけを直した。
+
+- `bps-task-verification` の F003（大きさの指標、運用・検証の章が 30%）: 「検証・受入観点」の入力条件・期待する業務成果を、主語の繰り返しや例外の表との言い直しを削って縮め、「未決事項」の論点と当面の扱いを、根拠のファイルを残したまま縮めた。grade と同じ数え方で、運用・検証の章は 1,467 字（本文 4,967 字の 30%）から 1,276 字（同 4,776 字の 27%）になった。minor の上限 20% はまだ超えるが、残りは rulebook が求める受入観点の行と未決事項であり、指示の範囲（30% を下回る）で止めた。
+- F008（CDFD のプロセス ID の `_ASSUMPTION_`）: 詳細の CDFD が無いことによる未決のため、指示どおり解かずに残した（人が決める）。ほかの 3 件の同じ major も変えていない。
+- 直さなかった minor: F001・F002（同じ判断の言い直し）、F004（再開で保存済みの結果を再利用する経路の受入の行がない）、F005（適用外の理由の記録先が出力と受入で一致しない）、F006（`E-02` の検出条件が読み取りにくい）、F007（「owner ロール」と「task owner」の呼び分け）。指示が major と明らかな誤りだけを直すとしているため。F005 と F007 は意味に関わるため、次に手直しするときの候補とする。
+- `bps-task-selection-preparation`・`bps-task-edit`・`bps-task-judgment-integration` は変えていない。
+
+### 5.5. 残課題
 
 - 型の grade（作業内容の 8 行目）は統合の後にオーケストレーターが流す。
 - 上の食い違い 1〜7 は PJR-AK5V の照合で扱う。
 
-### 5.5. CHANGELOG に書く事項
+### 5.6. CHANGELOG に書く事項
 
 - なし（製品の文書の追加のため）。
 
