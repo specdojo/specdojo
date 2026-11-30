@@ -15,7 +15,7 @@ CLI Command Reference
 
 **対象範囲**
 
-- `specdojo` CLI の主要コマンド（init / config / kata / catalog / deliverable / schedule / register / exec / agent / orchestrator / grade / index / watch / build / where / routine / git / update / test-docs）
+- `specdojo` CLI の主要コマンド（init / config / kata / catalog / deliverable / schedule / register / exec / agent / orchestrator / grade / index / watch / build / where / routine / git / update / test-docs / trace）
 
 **ここで引けるもの**
 
@@ -1819,7 +1819,59 @@ trace:
 | `missing-in-term`    | その term に割り当てた要求項目で、有効なテストも自動化しないケースもないもの               | -            |
 | `unmapped-test`      | どの対象の `テストコードの場所` にも入らないテスト                                         | -            |
 
-## 20. 関連ガイド
+## 20. trace
+
+`trace specs` は、仕様の文書の frontmatter の `relations.satisfies` と、本文に書いた要求の項目 ID（`@req:<要求文書ID>:<項目ID>`）から、要求→仕様のトレース（`trc-requirements-to-specs`）を生成します。生成する文書の章と列、対応の書き方は `trc-requirements-to-specs-rulebook` に従います。
+
+```bash
+npx specdojo trace specs --config trc-requirements-to-specs.yaml
+npx specdojo trace specs --config trc-requirements-to-specs.yaml --check
+```
+
+| オプション          | 用途                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------- |
+| `--config <path>`   | 生成の設定（YAML）。設定の中のパスは、現在のディレクトリからの相対パスで書く                      |
+| `--check`           | 書き込まず、生成した結果が既存の文書と違えば `outdated` と示して終了コード 1 にする               |
+| `--fail-on <kinds>` | 終了コード 1 にする検査の種別をカンマで並べる。既定は `unknown-id,unsatisfied`、`none` で止めない |
+
+設定は次の形で書きます。`requirements` の項目は `test-docs generate` の設定と同じです（`path`・`item_pattern`・`items`・`population`・`id`）。
+
+```yaml
+requirements:
+  - path: docs/ja/specs/req-2026-r1.md
+    items: [REQ-001, REQ-002, REQ-003, REQ-004]
+specs:
+  - path: docs/ja/specs/sales/
+    id_pattern: "^(sf|bes|ifx)-"
+  - docs/ja/specs/common/bes-audit-log.md
+out: docs/ja/specs/trace/trc-requirements-to-specs.md
+context:
+  生成元の版: "`main` の `7c41e9d`"
+```
+
+| 項目                 | 内容                                                                                                       |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `specs[]`            | 仕様の文書のファイル、またはその下の `*.md` を再帰的に読むディレクトリ。`specdojo.id` のない文書は読まない |
+| `specs[].id_pattern` | 仕様とする文書の id（名前空間を除いた部分）の正規表現                                                      |
+| `out`                | 出力先。要求文書と出力先は仕様の抽出から除く                                                               |
+| `id`・`title`        | 出力する文書の id と H1。既定は `trc-requirements-to-specs` と `トレーサビリティ（要求→仕様）`             |
+| `based_on`           | frontmatter の `based_on` に足す ID。母集団の要求文書と、対応した仕様は自動で入る                          |
+| `context`            | 「トレース対象の前提」に足す行（生成元の版など）                                                           |
+
+- 項目に数えるのは、要求文書を `relations.satisfies` で宣言し、本文に `@req:` を書いた組です。項目 ID が ID 参照の形に合う要求文書では、`relations.satisfies` に項目 ID を直接書いた仕様もその項目に数えます。
+- 「目的と適用範囲」「ギャップと対応方針」「変更履歴と更新ルール」の章は前の版から引き継ぎ、frontmatter の `status` も前の版の値を残します。出力は prettier で整形します。
+- 充足状況は、対応仕様がすべて `ready` で、本文に `_UNDECIDED_`・`_TODO_` が残っていなければ `充足` です。
+
+| 種別                  | 検出するもの                                                          | 既定で止める |
+| --------------------- | --------------------------------------------------------------------- | ------------ |
+| `unknown-id`          | 存在しない要求文書・項目を指す `relations.satisfies` と本文の `@req:` | ○            |
+| `unsatisfied`         | 対応する仕様が 1 件もない母集団の要求項目（仕様の無い要求）           | ○            |
+| `out-of-population`   | 存在するが母集団外の要求項目を指す仕様                                | -            |
+| `undeclared-relation` | 本文の `@req:` の要求文書が `relations.satisfies` にない（数えない）  | -            |
+| `document-only`       | 要求文書を宣言したが、本文にその文書の項目 ID を書いていない仕様      | -            |
+| `unmapped-spec`       | どの母集団の要求項目にも対応しない仕様                                | -            |
+
+## 21. 関連ガイド
 
 | 詳細                     | 参照先                                                                      |
 | ------------------------ | --------------------------------------------------------------------------- |

@@ -59,7 +59,7 @@ function requirementRefs(values: string[], context: string): RequirementRef[] {
   });
 }
 
-function readRequirementSource(value: unknown, context: string): RequirementSource {
+export function readRequirementSource(value: unknown, context: string): RequirementSource {
   if (!isRecord(value)) fail(context, "must be a mapping");
   const population = value.population ?? true;
   if (typeof population !== "boolean") fail(`${context}.population`, "must be a boolean");
