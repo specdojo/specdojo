@@ -41,14 +41,46 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                             | 担当               | 状態 | メモ                                                                           |
+| --- | ------------------------------------------------ | ------------------ | ---- | ------------------------------------------------------------------------------ |
+| 1   | 初期化のコード・ガイドから P-01 の流れを復元する | BA（executor）     | done | `src/commands/init.ts` ほかと Quick Start ガイドを照合した                     |
+| 2   | `bps-init-required` を作る                       | BA（executor）     | done | 既定の導入条件での初期化と Kata の配置                                         |
+| 3   | `bps-init-optional` を作る                       | BA（executor）     | done | provider の組・委譲・カタログ・実行環境・検査・既存構成の保護                  |
+| 4   | sf-index・bes-index・CDFD・既存 BPS との照合     | BA（executor）     | done | 食い違いは対応結果に記録した                                                   |
+| 5   | 型の grade                                       | オーケストレーター | open | agent を起動するため executor では流さない。統合の後にオーケストレーターが流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 成果物カタログ `dct-business-model-bps` の `base_path` と `path` に従い、[[bps-init-required|初期セットアップ・必須プロセス]] と [[bps-init-optional|初期セットアップ・条件付きプロセス]] を `draft` で作った。
+- 中身は 2026-12-01 時点の `src/commands/init.ts`・`src/shared/provider-scaffold.ts`・`src/shared/specdojo-gitignore.ts`・`src/devcontainer/scaffold.ts`・`templates/init-*.yaml` と、Quick Start ガイド・型の構成ガイドから復元した。読み取れない点は各 BPS の未決事項に `_ASSUMPTION_` / `_UNDECIDED_` と根拠のファイルで示した。
+
+### 5.2. 決めた点と理由
+
+- 必須と条件付きの境界: 既定の導入条件（登録簿あり・provider 1 つ・委譲なし・カタログなし・Dev Container なし・Git hook なし）で進む流れを必須、それ以外の選択と既存構成の保護・事前確認を条件付きとした。カタログの `overview`（条件付きは provider 選択や既存構成の保護）に合わせるため。
+- 処理の CDFD プロセス列は `P-01` とした。CDFD に個別番号がないため（P-02 の BPS と同じ扱い）。
+- 主担当は ARC、ID・名称の決定は PO とした（`_ASSUMPTION_`）。CDFD の主な担当（PO、ARC）と bes-index の主体に拠る。初期化は実施者のロールを記録しない。
+- 「Kata の配置」は、同梱 Kata をコピーせず言語を記録して参照すること、および provider 雛形（agent 定義・権限設定・skill・起動入口）を置くこととした。型の構成ガイドの「同梱を既定で参照し、必要な文書だけ eject する」に拠る。eject と版の更新は `P-12` に委ねた。
+
+### 5.3. 照合で見つけた食い違い（PJR-AK5V の材料）
+
+- カタログは両 BPS を `P-01-01`〜`P-01-03` とするが、`cdfd-overview` には領域 `P-01` しかない（各 BPS の `U-01`）。
+- sf-index の `SF-SETUP-01` は CLI 列に `kata` を挙げるが、初期化は `kata` コマンドを使わず同梱 Kata を参照するだけである。`kata` の eject・install を `SF-SETUP-01`（`P-01`）と `SF-SETUP-02`（`P-12`）のどちらに置くかは照合時に決める。BPS 側では `P-12` に委ねた。
+- bes-index の `bes-project-launched` の発生条件「稼働構成にまだ登録されていない」に対し、稼働構成が既にあるリポジトリでは初期化が別のプロジェクトを登録しない。2 件目のプロジェクト追加の流れがどの領域に属するかが未定（`bps-init-required` の `U-02`）。
+- 初期化の後から Git hook・CI を足す構成の配布（`config scaffold`）を `P-01` と `P-12` のどちらとするかが未定（`bps-init-optional` の `U-03`）。
+- 既存 BPS（`bps-task-completion`・`bps-deliverable-evaluation`）とは扱う領域が重ならず、ID の食い違いはない。sf-index の `SF-SETUP-01` の代表 BPS・テスト対象と、CDFD の領域名・主な担当とは一致した。
+
+### 5.4. CHANGELOG に書く事項
+
+- なし（プロジェクトの製品仕様文書の追加で、SpecDojo の利用者向けの変更を含まないため）。
+
+### 5.5. 残課題
+
+- 型の grade は統合の後にオーケストレーターが流す。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 成果物: [[bps-init-required|初期セットアップ・必須プロセス]]、[[bps-init-optional|初期セットアップ・条件付きプロセス]]
+- 根拠: [[cdfd-overview|概念データフロー図（全体概要）]]、[[bes-index|業務イベント一覧]]、[[sf-index|システム化機能一覧]]、[[specdojo:quick-start-guide|Quick Start ガイド]]
+- 追跡先: [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]
