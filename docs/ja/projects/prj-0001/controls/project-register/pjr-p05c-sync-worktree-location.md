@@ -30,7 +30,15 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 登録簿の専用 worktree の置き場（今は Git 共通ディレクトリの `specdojo/sync/<種類>/<識別子>/worktree`）を、設定で変えられるようにする。設定のキーの名前と置き場（共有の設定かローカル設定か）は executor が決め、理由を書く。既定は今の置き場のままとする。
+- 置き場を変えたときに、既存の専用 worktree を移す手順（または作り直す手順）を決め、コマンドかガイドの手順で示す。古い置き場の worktree を残したまま新しい置き場を使って、ブランチの checkout が重ならないようにする。
+- 置き場を変えても、ロック・同期・`register branch-merge`・`register branch-push`・配る pre-commit の入口（主の作業ツリーの道具を使う）が動くことを、単体テストまたは統合テストで確かめる。
+- 本物の環境（Dev Container で、リポジトリがホストの bind mount の上にある）で、置き場をコンテナの中の速い場所にしたときの `register update --commit` の 1 件の時間を、置き場を変える前と後で測り、個票の対応結果に書く。前は 2026-11-30 に 1 件 33〜42 秒だった。
+- 設定リファレンスと登録簿運用ガイドの記述を直す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。prj-0001 の設定で置き場を変える案は、個票の対応結果と報告の `handoff` に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
