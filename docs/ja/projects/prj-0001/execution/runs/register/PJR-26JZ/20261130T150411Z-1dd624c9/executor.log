@@ -1,0 +1,24 @@
+P-13 の BPS を 2 件作り、個票も更新しました。markdownlint は指摘 0 件、`npm run validate:history-links` も通りました。lint・mermaid などの残りの検査は親 runner に任せます。型の grade は agent を起動するため流しておらず、個票の作業内容の表で `open` のまま残しています。
+
+**作ったもの**（どちらも `status: draft`、置き場はカタログの `base_path` と `path` のとおり）
+
+- `bps-deprecation-process.md`（非推奨化）: `bes-document-retired` を起点に、BA が影響を洗い出し、PO が経路 A／B を選んで承認し、editor が旧文書を `deprecated` にして参照の追従を起票するまでを書きました。経路 B のときは新旧の対応も確かめます。根拠はメタ情報標準と ID・ファイル命名標準です。
+- `bps-deprecation-storage.md`（保管）: `deprecated` の確認、保管先と同じ名前の文書がないかの確認、`path` だけの書き換えと履歴を保った移動、保管後に現行文書の探索と評価から外れることの確認までを書きました。例外は `deliverable trash` の実装（`src/deliverable/trash.ts`）が止まる条件から復元しました。
+
+**個票**: 作業内容の表、対応結果（根拠・食い違い・迷った点と決めた内容・CHANGELOG に書く事項は「なし」）、関連ドキュメントを埋めました。
+
+**照合で見つけた食い違い**: 作った文書の側では直せないため、BPS 内に `_ASSUMPTION_`／`_UNDECIDED_` で示し、個票にも書いて PJR-AK5V の材料にしました。
+
+1. CDFD に P-13 の個別プロセス一覧がありません。カタログの概要に合わせて `P-13-01`〜`P-13-03` を仮に置きました。
+2. CDFD と標準の保管先は `docs/ja/product/trash/` ですが、prj-0001 の実際の保管先は `archive/ja/product/trash/` です（PJR-XD12）。
+3. 担当が CDFD（PM・ARC）とメタ情報標準（PO・BA）で違います。
+4. STSD に、後継のない廃止に当たる `deprecated` への遷移がありません。
+5. 保管の要求に当たる業務イベントが bes-index にありません。
+6. sf-index の `SF-DEPR-01` は照合の行で `bps-deprecation-process` だけを挙げていますが、保管への移動に当たるのは `bps-deprecation-storage` です。また実装は `deprecated` でない文書も警告だけで移します（`Q-03` に関係）。
+7. 経路選択の BR（`br-deprecation-route-selection`）がまだありません。
+
+成果物カタログ、sf-index、bes-index、`CHANGELOG.md`、保護された設定は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"P-13 の BPS 2件（`bps-deprecation-process`・`bps-deprecation-storage`）を今の SpecDojo の動きから復元して draft で作り、個票の作業内容・対応結果・関連ドキュメントを更新した。照合で見つけた食い違い7件は個票と handoff に書いた。","handoff":["個別プロセス ID: CDFD に P-13 の個別プロセス一覧がないため、カタログの概要の範囲指定に合わせて `P-13-01` 非推奨化判断・経路選択、`P-13-02` 非推奨化の反映、`P-13-03` 保管と仮に置いた（`_ASSUMPTION_`）。旧 CDFD `archive/ja/product/trash/cdfd-deprecation.md` は4つに分けていたが、カタログと合う3つを採った。PJR-AK5V で CDFD 側の定義を確認すること。","保管先の食い違い: CDFD の保管庫と ID・ファイル命名標準は `docs/ja/product/trash/` と `<project-id>/trash/` だけを挙げるが、prj-0001 の実際の保管先は `archive/ja/product/trash/`（docs-structure-guide、PJR-XD12）。BPS は CDFD・標準の保管先で書き、`archive/` への移動を対象外とした（`_UNDECIDED_`）。","担当の食い違い: CDFD の P-13 は PM・ARC、メタ情報標準は承認を PO・影響分析を BA とする。非推奨化は PO・BA、保管は PM・ARC とした。","STSD の `deprecated` への遷移（`T-03`・`T-04`）は文書置換だけで、BES の「継続利用しない判断」（後継なし）に当たる遷移がない（`_UNDECIDED_`）。","保管の要求に当たる業務イベントが bes-index にない。CDFD の Orchestrator の図の「廃棄要求」を起点とした。","sf-index の `SF-DEPR-01` は照合の行で `bps-deprecation-process` だけを挙げるが、保管への移動に当たるのは `bps-deprecation-storage`。`Q-03` について、実装に status や `supersedes` を検査する処理はなく、`deliverable trash` は deprecated でない文書も警告だけで移す。BPS は業務として止める（`E-03`）と書いた。","`br-deprecation-route-selection` は未作成のため、ID をバッククォートで仮置きした。","型の grade は executor では流していない。統合の後にオーケストレーターが流すこと。個票の作業内容の表 No.5 は open のまま。","CHANGELOG に書く事項: なし。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md docs/ja/projects/prj-0001/controls/project-register/pjr-26jz-bps-deprecation.md","status":"passed","summary":"3ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md docs/ja/projects/prj-0001/controls/project-register/pjr-26jz-bps-deprecation.md","status":"passed","summary":"0 issues in 3 files"},{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含め、違反は検出されなかった"}]}
+</specdojo_executor_evidence>
