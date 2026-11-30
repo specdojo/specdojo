@@ -75,7 +75,7 @@ specdojo:
 管理対象の判断確定を受けて成果物定義・完了条件・根拠参照をカタログへ残し、検証済みのカタログを計画展開へ渡す流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -113,12 +113,12 @@ classes: {
   }
 }
 
-start: "⚡ 何を成果物として管理するかの\n判断が確定した" {class: event}
-catalog_def: "📅 P-03 成果物カタログ定義" {class: process}
-planning: "📅 P-04 スケジュール計画展開" {class: process}
-kata: "📐 Kata / kata" {class: store_master}
-catalog: "📚 成果物カタログ / catalog" {class: store_master}
-register: "📒 登録簿 / register" {class: store_transaction}
+start: "⚡ 何を成果物として管理するかの\n判断が確定した" { class: event }
+catalog_def: "📅 P-03 成果物カタログ定義" { class: process }
+planning: "📅 P-04 スケジュール計画展開" { class: process }
+kata: "📐 Kata / kata" { class: store_master }
+catalog: "📚 成果物カタログ / catalog" { class: store_master }
+register: "📒 登録簿 / register" { class: store_transaction }
 
 start -> catalog_def: "管理対象の判断"
 kata -> catalog_def: "定義の型"
@@ -134,7 +134,7 @@ catalog_def -> planning: "検証済み成果物カタログ"
 成果物カタログと Kata grade・作成要件に合うスケジュール戦略を整え、タスク・担当・依存・マイルストーンと実行計画を展開する流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -172,21 +172,21 @@ classes: {
   }
 }
 
-planning: "📅 P-04 スケジュール計画展開" {class: process}
-config: "🧩 稼働構成" {class: store_master}
-kata: "📐 Kata / kata" {class: store_master}
-catalog: "📚 成果物カタログ / catalog" {class: store_master}
-strategy: "🧭 スケジュール戦略" {class: store_master}
-register: "📒 登録簿 / register" {class: store_transaction}
-schedule: "📅 Schedule（track）" {class: store_transaction}
-plan: "📋 実行計画 / plan" {class: store_transaction}
+planning: "📅 P-04 スケジュール計画展開" { class: process }
+config: "🧩 稼働構成" { class: store_master }
+kata: "📐 Kata / kata" { class: store_master }
+catalog: "📚 成果物カタログ / catalog" { class: store_master }
+strategy: "🧭 スケジュール戦略" { class: store_master }
+register: "📒 登録簿 / register" { class: store_transaction }
+schedule: "📅 Schedule（track）" { class: store_transaction }
+plan: "📋 実行計画 / plan" { class: store_transaction }
 
 catalog -> planning: "定義の正本"
 kata -> planning: "Kata grade・作成要件"
 config -> planning: "メンバー・ロール"
 register -> planning: "epic・track の対応"
 strategy -> planning: "生成戦略"
-strategy <- planning: "整合済みの戦略"
+planning -> strategy: "整合済みの戦略"
 planning -> schedule: "タスク・担当・依存・マイルストーン"
 planning -> plan: "対象・手順・完了条件"
 ```
@@ -198,7 +198,7 @@ planning -> plan: "対象・手順・完了条件"
 展開された Schedule と実行計画に基づき、実行サイクルが成果物を作成・更新し、editor から独立した評価の結果と実行記録を残すまでの流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -236,16 +236,15 @@ classes: {
   }
 }
 
-exec_start: "⚡ 実行指示された" {class: event}
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" {class: process}
-
-config: "🧩 稼働構成" {class: store_master}
-kata: "📐 Kata / kata" {class: store_master}
-schedule: "📅 Schedule（track）" {class: store_transaction}
-plan: "📋 実行計画 / plan" {class: store_transaction}
-deliverable: "📄 成果物 / deliverable" {class: store_transaction}
-record: "🧾 実行記録" {class: store_transaction}
-grade: "🧪 評価結果" {class: store_transaction}
+exec_start: "⚡ 実行指示された" { class: event }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+config: "🧩 稼働構成" { class: store_master }
+kata: "📐 Kata / kata" { class: store_master }
+schedule: "📅 Schedule（track）" { class: store_transaction }
+plan: "📋 実行計画 / plan" { class: store_transaction }
+deliverable: "📄 成果物 / deliverable" { class: store_transaction }
+record: "🧾 実行記録" { class: store_transaction }
+grade: "🧪 評価結果" { class: store_transaction }
 
 exec_start -> exec_cycle: "実行開始条件"
 config -> exec_cycle: "実行権限・ロール"
@@ -265,7 +264,7 @@ exec_cycle -> grade: "grade・finding・評価不能理由"
 最新の評価と完了条件・ゲート基準・判断事項を照合し、人間の確定に基づく完了記録と成果物の完成確定を残すまでの流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -303,16 +302,15 @@ classes: {
   }
 }
 
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" {class: process}
-finish: "⚡ 完了判断と完了記録を\n確認できた" {class: event}
-
-catalog: "📚 成果物カタログ / catalog" {class: store_master}
-strategy: "🧭 スケジュール戦略" {class: store_master}
-report: "📊 進捗報告" {class: store_transaction}
-grade: "🧪 評価結果" {class: store_transaction}
-deliverable: "📄 成果物 / deliverable" {class: store_transaction}
-record: "🧾 実行記録" {class: store_transaction}
-register: "📒 登録簿 / register" {class: store_transaction}
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+catalog: "📚 成果物カタログ / catalog" { class: store_master }
+strategy: "🧭 スケジュール戦略" { class: store_master }
+report: "📊 進捗報告" { class: store_transaction }
+grade: "🧪 評価結果" { class: store_transaction }
+deliverable: "📄 成果物 / deliverable" { class: store_transaction }
+record: "🧾 実行記録" { class: store_transaction }
+register: "📒 登録簿 / register" { class: store_transaction }
+finish: "⚡ 完了判断と完了記録を\n確認できた" { class: event }
 
 catalog -> exec_cycle: "完了条件・根拠参照"
 strategy -> exec_cycle: "ゲート・マイルストーン基準"
@@ -331,7 +329,7 @@ exec_cycle -> finish: "完了成立"
 定期的な報告時期に、計画と実行記録・評価結果を照合して進捗報告を提供し、関係者が参照できるようにするまでの流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -369,17 +367,16 @@ classes: {
   }
 }
 
-report_time: "⚡ 定期的な報告時期が\n到来した" {class: event}
-reporting: "📅 P-09 進捗可視化報告" {class: process}
-reported: "⚡ 要求された進捗報告を\n関係者が参照できた" {class: event}
-
-catalog: "📚 成果物カタログ / catalog" {class: store_master}
-strategy: "🧭 スケジュール戦略" {class: store_master}
-schedule: "📅 Schedule（track）" {class: store_transaction}
-register: "📒 登録簿 / register" {class: store_transaction}
-record: "🧾 実行記録" {class: store_transaction}
-grade: "🧪 評価結果" {class: store_transaction}
-report: "📊 進捗報告" {class: store_transaction}
+report_time: "⚡ 定期的な報告時期が\n到来した" { class: event }
+reporting: "📅 P-09 進捗可視化報告" { class: process }
+catalog: "📚 成果物カタログ / catalog" { class: store_master }
+strategy: "🧭 スケジュール戦略" { class: store_master }
+schedule: "📅 Schedule（track）" { class: store_transaction }
+register: "📒 登録簿 / register" { class: store_transaction }
+record: "🧾 実行記録" { class: store_transaction }
+grade: "🧪 評価結果" { class: store_transaction }
+report: "📊 進捗報告" { class: store_transaction }
+reported: "⚡ 要求された進捗報告を\n関係者が参照できた" { class: event }
 
 report_time -> reporting: "報告契機"
 catalog -> reporting: "報告対象の定義"
@@ -399,7 +396,7 @@ reporting -> reported: "報告提供完了"
 派生成果物の生成要求に応じて、正本と整合する派生ビュー・索引を生成し、関係者が閲覧できるようにするまでの流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -437,16 +434,15 @@ classes: {
   }
 }
 
-generate_request: "⚡ 派生成果物の生成が\n要求された" {class: event}
-publishing: "📅 P-10 派生生成閲覧提供" {class: process}
-published: "⚡ 正本と整合する派生情報を\n関係者が閲覧できた" {class: event}
-
-catalog: "📚 成果物カタログ / catalog" {class: store_master}
-schedule: "📅 Schedule（track）" {class: store_transaction}
-register: "📒 登録簿 / register" {class: store_transaction}
-record: "🧾 実行記録" {class: store_transaction}
-deliverable: "📄 成果物 / deliverable" {class: store_transaction}
-derived: "🗂️ 派生ビュー・索引" {class: store_transaction}
+generate_request: "⚡ 派生成果物の生成が\n要求された" { class: event }
+publishing: "📅 P-10 派生生成閲覧提供" { class: process }
+catalog: "📚 成果物カタログ / catalog" { class: store_master }
+schedule: "📅 Schedule（track）" { class: store_transaction }
+register: "📒 登録簿 / register" { class: store_transaction }
+record: "🧾 実行記録" { class: store_transaction }
+deliverable: "📄 成果物 / deliverable" { class: store_transaction }
+derived: "🗂️ 派生ビュー・索引" { class: store_transaction }
+published: "⚡ 正本と整合する派生情報を\n関係者が閲覧できた" { class: event }
 
 generate_request -> publishing: "生成契機"
 catalog -> publishing: "生成対象の定義"
@@ -465,7 +461,7 @@ publishing -> published: "閲覧提供完了"
 計画展開時の定義不整合、評価・完了照合で特定できない完了条件や不足する根拠参照、依存・期間・担当の不整合や完了条件未充足に伴う再計画要求を、P-03・P-04 へ戻して補完・再展開した成果を再提示する流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -503,18 +499,17 @@ classes: {
   }
 }
 
-catalog_def: "📅 P-03 成果物カタログ定義" {class: process}
-planning: "📅 P-04 スケジュール計画展開" {class: process}
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" {class: process}
+catalog_def: "📅 P-03 成果物カタログ定義" { class: process }
+planning: "📅 P-04 スケジュール計画展開" { class: process }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+catalog: "📚 成果物カタログ / catalog" { class: store_master }
 
-catalog: "📚 成果物カタログ / catalog" {class: store_master}
-
-catalog_def <- planning: "定義の不足・不整合"
+planning -> catalog_def: "定義の不足・不整合"
 catalog_def -> planning: "補完・修正済みの成果物カタログ"
-catalog_def <- exec_cycle: "不足する評価条件・根拠参照・特定できない完了条件"
+exec_cycle -> catalog_def: "不足する評価条件・根拠参照・特定できない完了条件"
 catalog_def -> catalog: "補完した完了条件・根拠参照"
 catalog -> exec_cycle: "補完した完了条件・根拠参照"
-planning <- exec_cycle: "再計画要求（依存・期間・担当の不整合・完了条件未充足）"
+exec_cycle -> planning: "再計画要求（依存・期間・担当の不整合・完了条件未充足）"
 planning -> exec_cycle: "再展開されたタスク・実行計画"
 ```
 
@@ -525,7 +520,7 @@ planning -> exec_cycle: "再展開されたタスク・実行計画"
 完了判断に用いる判断事項の不足を P-09 へ戻し、補完した判断事項を進捗報告を通して実行サイクルへ再提示する流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -563,12 +558,11 @@ classes: {
   }
 }
 
-reporting: "📅 P-09 進捗可視化報告" {class: process}
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" {class: process}
+reporting: "📅 P-09 進捗可視化報告" { class: process }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+report: "📊 進捗報告" { class: store_transaction }
 
-report: "📊 進捗報告" {class: store_transaction}
-
-reporting <- exec_cycle: "判断事項の不足・報告対象と時点"
+exec_cycle -> reporting: "判断事項の不足・報告対象と時点"
 reporting -> report: "補完した判断事項"
 report -> exec_cycle: "補完した判断事項"
 ```

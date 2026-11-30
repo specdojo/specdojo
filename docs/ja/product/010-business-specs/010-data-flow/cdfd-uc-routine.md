@@ -72,7 +72,7 @@ specdojo:
 定型的な手順から Job を定義し、その Job を対象に周期・条件を持つ定期実行の定義を残す流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -128,7 +128,7 @@ routine_def -> routine: "周期・条件・対象 Job・取りこぼしの扱い
 サイクル到来を受けて実行サイクルが定期実行と Job の定義、前回までの記録、要求先の対象から job run の実行計画を具体化する流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -193,7 +193,7 @@ exec_cycle -> exec_plan: "job run の実行計画"
 実行サイクルが register 系・schedule 系へ要求して結果を受け取り、成果物、評価結果、判断記録と job run の結果を記録する流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -226,16 +226,16 @@ classes: {
 exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
 register_sys: "📒 register 系\nP-02" { class: process }
 schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" { class: process }
-run_recorded: "⚡ job run の結果が\n記録された" { class: event }
 deliverables: "📄 成果物 / deliverable" { class: store_transaction }
 grade: "🧪 評価結果" { class: store_transaction }
 exec_log: "🧾 実行記録" { class: store_transaction }
 register: "📒 登録簿 / register" { class: store_transaction }
+run_recorded: "⚡ job run の結果が\n記録された" { class: event }
 
 exec_cycle -> register_sys: "登録項目の実行要求"
 exec_cycle -> schedule_sys: "タスクの実行・再開・評価要求"
-exec_cycle <- register_sys: "対応結果・利用制限の理由"
-exec_cycle <- schedule_sys: "タスク結果・利用制限の理由"
+register_sys -> exec_cycle: "対応結果・利用制限の理由"
+schedule_sys -> exec_cycle: "タスク結果・利用制限の理由"
 exec_cycle -> deliverables: "作成・更新した成果物"
 exec_cycle -> grade: "grade・finding・評価不能の理由"
 exec_cycle -> register: "登録項目の判断記録"
@@ -250,7 +250,7 @@ register 系・schedule 系は要求先の境界だけを描き、その内部�
 定義の不足は実行サイクルから P-06・P-05 へ返し、補った定義を再び渡す流れを示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -268,13 +268,10 @@ job_def: "⏰ P-06 ジョブ定義" { class: process }
 routine_def: "⏰ P-05 定期実行定義" { class: process }
 exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
 
-job_def <- exec_cycle: "不足した入力・成功条件・権限"
+exec_cycle -> job_def: "不足した入力・成功条件・権限"
 job_def -> exec_cycle: "補った Job の定義"
-routine_def <- exec_cycle: "参照できない対象 Job・不正な周期・条件"
+exec_cycle -> routine_def: "参照できない対象 Job・不正な周期・条件"
 routine_def -> exec_cycle: "補った定期実行の定義"
-
-# 配置制御用（受け渡しではない）
-job_def -> routine_def: {style.opacity: 0}
 ```
 
 定義の不備は推測で補正せず定義の担当へ返す。register 系・schedule 系から返る利用制限の理由は前の図に示し、評価できない範囲や未充足の完了条件による実行サイクル内部の戻り、データストアと内部の再試行、Orchestrator による再開の調整は省略する。
