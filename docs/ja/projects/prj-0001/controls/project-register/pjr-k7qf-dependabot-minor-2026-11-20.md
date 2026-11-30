@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-k7qf-dependabot-minor-2026-11-20
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: rejected
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-20T14:15:54Z"
+  completed_at: "2026-11-30T13:51:06Z"
+  conclusion: 2026-11-20 の Dependabot の minor・patch は古くなったため、今の PR（#35・#37・#38・#39・#44・#47）の取り込みに置き換える
   derived_from:
     - PJR-P318
 ---
