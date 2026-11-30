@@ -45,3 +45,16 @@
       from: medium
       to: low
   previous_event_id: reg_f33149d4f00e4d31b0c3bd67e415d8c7
+- v: 1
+  id: reg_10db813a70314b9abbcd6f088180a19c
+  ts: "2026-11-30T12:52:29Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: priority
+      from: low
+      to: medium
+  previous_event_id: reg_98dce49b8d4445a69601b8313ee01610
