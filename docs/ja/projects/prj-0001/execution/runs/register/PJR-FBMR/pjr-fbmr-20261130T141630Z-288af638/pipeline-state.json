@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-FBMR",
   "run_id": "pjr-fbmr-20261130T141630Z-288af638",
-  "updated_at": "2026-11-30T14:20:09.000Z",
+  "updated_at": "2026-11-30T14:24:52.257Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-30T14:20:09.000Z",
-      "completed_at": null,
+      "completed_at": "2026-11-30T14:24:52.257Z",
       "artifact_ref": null
     }
   },
