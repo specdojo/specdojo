@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-756E"]'
+- v: 1
+  id: reg_2e40e9abb70e43cbb573ee4171c34556
+  ts: "2026-11-30T14:25:41Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_31d87be09c954d618aee89270c89c649
