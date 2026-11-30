@@ -42,3 +42,22 @@
       from: ""
       to: "-"
   legacy_commit: 53ba454ab5e41af45bd85e68b555973a9977c4fc
+- v: 1
+  id: reg_a71150e798904a9590f47ab4a1bd75ea
+  ts: "2026-11-30T14:24:20Z"
+  action: reject
+  actor: indie
+  from_status: open
+  to_status: rejected
+  reason: indie の判断（2026-11-30）。連携すると正本と状態の同期の決まりと保守がずっと要る一方、別管理でも問題にならない
+  changes:
+    - field: status
+      from: open
+      to: rejected
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 登録簿と GitHub Issues・Projects は連携しない。Issue は外からの報告の窓口、登録簿は判断と作業の正本として別に管理し、Issue からの報告は URL を --input に書いて登録簿に起票する
+  previous_event_id: reg_960be3a44661d9524002545cc04aa733
