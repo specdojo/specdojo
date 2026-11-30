@@ -67,3 +67,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_afe4c0fb63674bc69733f2e60208c6c6
+- v: 1
+  id: reg_831d5ae20b3246ee9c39d2884ec7280e
+  ts: "2026-11-30T14:37:00Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_eaaa02e8d72a4f05b3397ad6ced2147f
