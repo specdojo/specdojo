@@ -38,6 +38,15 @@ specdojo:
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作る（製品の文書の追加のため、多くは「なし」）。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-01）: 統合の後の grade（run-id `bps-a-2026-12-01`、sol-review-executor）で `bps-parallel-required` 74、`bps-parallel-isolation-work` 79、`bps-parallel-main-promotion` 78、`bps-parallel-sync-integration` 79 の needs-work になった。次の major を、今の runner の動き（exec の運用ガイド・設定ガイドとコード）に照らして直す。
+  - `bps-parallel-required`: 枠が足りず着手を繰り延べた対象の予約を、誰がいつ外すかを書く。古い予約を回収できる状態（項目の状態・worktree・予約の lock）を、exec の運用ガイドに合わせて限定する。名前で指名した実行主体に同時実行の上限を当てるかを、exec の設定ガイドに合わせて 1 つに定める。
+  - `bps-parallel-isolation-work`: E-02 で、重複が無いのに記録の確定（hook など）が失敗した場合の再開の条件を足す。E-01 の受入の条件を、新しい実行（予約を外す）と再実行（前回の未統合の予約を残す）に分ける。
+  - `bps-parallel-main-promotion`: S-06 の完了条件を、確かめるだけの要求と削除する要求で分ける。S-02 で記録を確定できないとき（必須の記録の不足・commit の失敗）の扱いを、schedule の運用ガイドの実行記録の記帳の決まりに合わせて書く。T-01〜T-03 ごとの終了の条件をそろえる。
+  - `bps-parallel-sync-integration`: 状態を追跡しない実行で、実行中の状態と着手の主体の確認を省くことを、入力の表と S-03・E-02 でそろえる。統合先の変更を取り込んで再開するときは成果検証へ戻ることを書く。E-04 の再開を、到達した点（転送・公開・成果の統合・取り込み）ごとに分ける。
+  - 直すのは grade の major と明らかな誤りだけとする。minor・info は直さなくてよい。直さなかった指摘と理由を個票の対応結果に書く。
+  - CDFD のプロセス ID（`P-07-01` などの枝番）の `_ASSUMPTION_` は、詳細の CDFD が無いことによる未決のため解かずに残す（人が決める）。
+  - grade の指摘を確かめるときは、grade の結果の YAML（文書の id と同じ名前）を読む。結果の YAML は変えない。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
 
 ## 4. 作業内容
 

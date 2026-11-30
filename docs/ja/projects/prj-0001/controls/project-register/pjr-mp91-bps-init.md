@@ -38,6 +38,15 @@ specdojo:
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作る（製品の文書の追加のため、多くは「なし」）。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-01）: 統合の後の grade（run-id `bps-a-2026-12-01`、sol-review-executor）で `bps-init-required` が 80、`bps-init-optional` が 79 の needs-work になった。次の major を直す。
+  - `bps-init-optional`: E-04 に「停止する」と「続ける」が並んでいる。カタログを確定できない失敗（停止）と、配置を続けられる警告（継続と合流先）を分け、完了条件と期待結果をそろえる。
+  - `bps-init-optional`: 出力の確定条件と期待結果が、既存の構成を保護する方針（以前からある未選択の provider の構成や既存の雛形が残る）と両立していない。新しく配置するものと、既存のまま残るものを分けて判定できる条件にする。
+  - `bps-init-optional` と `bps-init-required`: 途中で止まった後の再実施で、稼働構成が残っている状態から再開できる前提と再開の位置を、両方の文書で食い違わないように書く。
+  - `bps-init-required`: 条件付きのプロセスへ分かれたとき、共通のプロジェクト登録・名簿の作成と provider の配置のどこを必須の側で行うかと、合流の条件を書く。E-04 に対応する受入の行を足す。既存の `.gitignore` への不足分の追記を不合格にしない確認の条件にする。
+  - 直すのは grade の major と明らかな誤りだけとする。minor・info は直さなくてよい。直さなかった指摘と理由を個票の対応結果に書く。
+  - CDFD のプロセス ID（`P-07-01` などの枝番）の `_ASSUMPTION_` は、詳細の CDFD が無いことによる未決のため解かずに残す（人が決める）。
+  - grade の指摘を確かめるときは、grade の結果の YAML（文書の id と同じ名前）を読む。結果の YAML は変えない。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
 
 ## 4. 作業内容
 
