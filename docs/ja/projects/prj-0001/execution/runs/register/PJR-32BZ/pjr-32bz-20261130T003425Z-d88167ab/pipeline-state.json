@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-32BZ",
   "run_id": "pjr-32bz-20261130T003425Z-d88167ab",
-  "updated_at": "2026-11-30T00:54:33.289Z",
+  "updated_at": "2026-11-30T00:55:48.087Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-11-30T00:54:33.289Z",
-      "completed_at": null,
+      "completed_at": "2026-11-30T00:55:48.087Z",
       "artifact_ref": null
     }
   },
