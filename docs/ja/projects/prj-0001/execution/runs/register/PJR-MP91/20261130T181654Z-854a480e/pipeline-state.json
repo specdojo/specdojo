@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-MP91",
   "run_id": "pjr-mp91-20261130T181654Z-854a480e",
-  "updated_at": "2026-11-30T18:24:34.193Z",
+  "updated_at": "2026-11-30T18:24:51.950Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
       "started_at": "2026-11-30T18:24:34.193Z",
-      "completed_at": null,
+      "completed_at": "2026-11-30T18:24:51.950Z",
       "artifact_ref": null
     }
   },
