@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-k7qm-pjr8at2-measure
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: rejected
   priority: low
   registered_at: "2026-11-30T00:58:31Z"
+  completed_at: "2026-11-30T00:59:54Z"
+  conclusion: PJR-8AT2 の測定が済んだため
 ---
 
 # PJR-K7QM PJR-8AT2 の測定用の項目
