@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9937-trc-specs-generated
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-30T12:40:49Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T15:57:20Z"
+  conclusion: "仕様の文書の relations.satisfies と本文の @req: tag から、要求→仕様のトレースを生成し、存在しない要求を指す仕様と仕様の無い要求を検出するコマンドを足した"
   derived_from:
     - PJR-RJV2
 ---
