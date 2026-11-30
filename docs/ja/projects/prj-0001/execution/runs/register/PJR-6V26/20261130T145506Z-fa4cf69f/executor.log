@@ -1,0 +1,36 @@
+5 回目の実行で `specdojo-philosophy` の直しが終わり、完了条件にある grade の指摘 3 件（F004・F007・F008）を直しました。ほかの 5 件は記録だけにし、直していません。
+
+**`specdojo-philosophy` の変更（`docs/ja/specdojo/philosophy/specdojo-philosophy.md`）**
+- **F004（頭書きの概要が 6 文）:** 英語名の直下の段落を 3 文にまとめ、標準の「1〜3 文」に収めました。
+  1. 課題と定義の文に、理解の負債と CSpE の定義の正本であることをつなげた。
+  2. 方針と原則の文はそのまま残した。
+  3. 「規範ではなく設計理由と判断原則を扱う」ことと、guide・standard を正本とする宣言を 1 文にした。
+  - 正本の宣言と定義の中身は変えていません。
+- **F007（設計・運用の原則に「典型的な誤り」がない）:** 章 `ドキュメントの設計と運用の原則` の末尾に小節 `典型的な誤り` を足しました。9 つの原則ごとに、誤り・起きること・判断の基準を 1 行ずつ書いた表です。判断の基準は各節の記述から引き、新しいしきい値や命名の規約は足していません。
+- **F008（章を番号で参照）:**
+  - 「以下の 5.1 以降は」を「本章の各節は」に直しました。
+  - 「`5.3`・`5.7`・`5.9` は」を「横断（全方針）の 3 つの原則は」に直しました。
+  - 原則と基本方針の対応表の各行からも章番号を外し、題名だけにしました。3 回目に章を繰り下げたとき、この番号も直す必要があったためです。
+
+**個票の変更（`pjr-6v26-comprehension-debt-core-message.md`）**
+- 作業内容の表に 2 行足しました。No 11「grade の明らかな誤りを直す」は `done` です。No 12「直した後の grade」は、オーケストレーターが流すため理由を書いて `open` のまま残しています。
+- 対応結果に小節 `5 回目の実施内容` を足しました。直した 3 件の内容、決めたこと、記録だけにした指摘を書いています。
+- CHANGELOG に書く事項の文案を、5 回目の変更を含めて書き直しました。残課題には、記録だけにした 5 件の扱いを足しました。
+
+**検査結果**
+- `npm run validate:history-links` は通りました。
+- 変更した 2 ファイルは、prettier と markdownlint のどちらも問題 0 件でした。
+- `npm run lint:md` などは親の runner が流すため、ここでは実行していません。
+
+**残っていること**
+- 直した後の grade は、オーケストレーターが流してください。
+- 記録だけにした 5 件は、扱いを indie に決めてもらう必要があります。
+  - F001: 4.1 の Ryu の行にある `approach` の列挙が、ryu-guide より少ない。
+  - F002: Kata・Waza・Ryu の役割を 3 か所で言い直している。
+  - F003: 設計・運用の原則の章を別文書へ分けるか。
+  - F005: `*-index.md` の命名パターンを philosophy に書いている。
+  - F006: 簡潔さの節にある目安の数値が、しきい値に当たるおそれがある。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"specdojo-philosophy の grade 指摘 F004（頭書きを 3 文に）・F007（設計・運用の原則に典型的な誤りの小節を追加）・F008（章番号参照を題名・列の値での参照に変更、対応表の章番号を除去）を直し、個票の作業内容・対応結果・CHANGELOG 文案・残課題を更新した。","handoff":["直した後の specdojo-philosophy の grade はオーケストレーターが流す（個票の作業内容 No 12 を open のまま残した）。","grade の指摘 F001（Ryu の approach 列挙が ryu-guide より少ない）・F002（Kata・Waza・Ryu の役割を 3 か所で言い直し）・F003（設計・運用の原則の章を別文書へ分けるか）・F005（`*-index.md` の命名を philosophy に書いている）・F006（簡潔さの節の目安の数値）は完了条件どおり記録だけにした。扱いは indie が決める。","決めたこと: F008 は「`5.3`・`5.7`・`5.9` は」を対応表の列の値で指す「横断（全方針）の 3 つの原則は」に言い換え、対応表の各行の章番号（`5.1.` など）も外した。章の繰り下げで番号が古くなるのを防ぐため。","決めたこと: 典型的な誤りは 1 章・4 章と同じく章内の小節（5.10）として置き、`原則` の列を足して 9 原則との対応を示した。","CHANGELOG に書く事項（区分 Changed）の文案を 5 回目の変更を含めて個票の対応結果に書き直した。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含む履歴ファイルに Markdown リンクの違反なし"},{"command":"npx prettier --check docs/ja/specdojo/philosophy/specdojo-philosophy.md docs/ja/projects/prj-0001/controls/project-register/pjr-6v26-comprehension-debt-core-message.md","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/philosophy/specdojo-philosophy.md docs/ja/projects/prj-0001/controls/project-register/pjr-6v26-comprehension-debt-core-message.md","status":"passed","summary":"0 issues in 2 files"}]}
+</specdojo_executor_evidence>
