@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-je7c-trc-tests-from-tags
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-29T23:01:00Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T01:54:12Z"
+  conclusion: "trc-requirements-to-tests の型を、自動化したテストはテストコードの @req: tag、自動化しないテストはケースの表の要求列から生成するビューに改め、生成の手順を specdojo test-docs generate の手順にした"
   derived_from:
     - PJR-N8ZH
 ---
