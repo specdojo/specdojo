@@ -41,14 +41,51 @@ utc・itc・etc・stc・atc と tsp-index の rulebook と sample を、対象�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                      | 担当 | 状態 | メモ                                                                                 |
+| --- | ------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------ |
+| 1   | 対象別（`<level>c-<term>`）の rulebook 5 本を生成のビューに改める         | ARC  | done | utc・itc・etc・stc・atc の rulebook を全面改訂                                       |
+| 2   | 概要（`<level>c-index`）の rulebook 5 本と tsp-index の rulebook を改める | ARC  | done | 対象の表とテストコードの共通規則を加え、「ケース表の共通カラム」を置き換えた         |
+| 3   | 単体テストに画面の部品のテストを含め、除外の表を直す                      | ARC  | done | `utc-index-rulebook`・`utc-index-sample`・`tsp-index` の rulebook と sample に反映   |
+| 4   | 対象別と概要の sample 10 本と tsp-index の sample を改める                | ARC  | done | 対象別は生成したビューの例、概要は対象の表とテストコードの書き方の例にした           |
+| 5   | 型の grade                                                                | ARC  | open | agent を起動するため executor では流さない。統合後にオーケストレーターが opus で流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 対象別の rulebook（`utc-rulebook`・`itc-rulebook`・`etc-rulebook`・`stc-rulebook`・`atc-rulebook`）を、概要の対象の表・テストコード・テストのレポートから生成するビューの形式に改めた。章は「概要」「生成の前提」「テストの一覧」「実行結果のサマリ」「自動化しないテストのケース」（etc は任意の「実行運用メモ」を加える）とし、手で書くのは自動化しないテストのケース（と etc の実行運用メモ）だけにした。「トレース」の表・`trace_key`・自動化したテストの `case_id`・`perspective_key` をやめた。
+- 概要の rulebook（`utc-index-rulebook`・`itc-index-rulebook`・`etc-index-rulebook`・`stc-index-rulebook`・`atc-index-rulebook`）は、「ケース表の共通カラム」を「テストコードの共通規則」（観点＝最上位の `describe`、テスト名＝条件と期待値、状態の指定、レポートの形式、自動化しない理由、どの term にも属さないテストの検査）に置き換え、分割基準の章に対象の表（根拠仕様またはテストで確かめる要求項目、テストコードの場所）を加えた。stc・atc は対象の表の「確かめる要求項目」を段の割り当てとし、`@req:` tag と優先度の tag（`@p0`〜`@p2`）を規則にした。
+- 単体テスト: `utc-index-rulebook` に、1 つの画面の部品を描画し API・状態管理・ルーターを差し替えるテストを含めた。term を部品ごとに切らない決まり（悪い例の `utc-checkout-button`）は残した。除外の表の「UI操作・画面遷移・DOM操作」を「ページをまたぐ遷移・見た目の回帰」に直し、依存の扱いに部品の API・状態管理・ルーターを加えた。
+- `tsp-index-rulebook`: SSOT の分担、位置づけの図、単体テストの範囲、自動化・回帰方針の要件（道具・レポートの形式・手動に残す範囲）を改めた。
+- sample 11 本を上の形式に合わせて改めた。対象別の sample は生成したビューの例とし、検査の例（`todo`・`fixme`・存在しない ID・`未実施`）を含めた。
+- 生成の手順は PJR-32BZ のコマンドが未実装のため、各対象別の rulebook に手作業の手順を書き、コマンドの名前・入力の指定・出力先が決まっていないことを理由に `_UNDECIDED_` で残した。
+
+### 5.2. 決めた内容と理由
+
+- 対象別の文書の手で書く範囲は「自動化しないテストのケース」だけにした（etc は実行運用メモも残す）。PJR-N8ZH の決定どおりで、責務・対象外・境界は概要の対象の表と分配表、テストコードに移した。
+- 根拠仕様（単体・内部結合・外部結合）と確かめる要求項目（総合・受入）は概要の対象の表に書き、対象別の文書へ写す形にした。「人が決めるのはどの要求をどの段で確かめるかだけで、カタログ概要に書く」という PJR-N8ZH の案に合わせた。
+- 観点は最上位の `describe`、条件と期待値はテスト名で表すことにした。生成元のレポート（JUnit XML・Playwright JSON）にどちらも含まれ、プロダクトの言語に依存しないため。
+- 自動化しないテストのケースだけ `case_id`（`<level>-<term>-manual-<nnn>`）を残した。実施記録・受入確認記録から参照するため。自動化したテストはパスとテスト名で識別する。
+- 総合・受入の優先度は tag（`@p0`〜`@p2`）で持つことにした。`stc-index`・`atc-index` の合格基準が優先度で集計するため。単体・内部結合・外部結合は品質ゲートが失敗 0 件のため、優先度を持たない。
+- 総合・受入の自動化しないケースは「要求」列に tag と同じ書式で要求の ID を書くことにした。手動のケースにはテストコードがなく、要求との対応を他に置く場所がないため。
+- `stc-index-sample` の確かめる要求項目は、TSP の総合テストの出口条件（BAC-01〜BAC-03 と AC-05・AC-02）と改訂前の根拠の列に合わせた。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: テストの段（utc・itc・etc・stc・atc）の対象別カタログを、テストコードとテストのレポート（JUnit XML・Playwright JSON）から生成するビューに改めた。手で書くのは自動化しないテストのケースだけとし、「トレース」の表・`trace_key`・ケース表の共通カラムをやめ、カタログ概要に対象の表とテストコードの共通規則を加えた。単体テストに画面の部品のテストを含めた。
+
+### 5.4. 残課題
+
+- 型の grade（opus）をオーケストレーターが統合後に流す。
+- 生成のコマンド（PJR-32BZ）の実装後、各対象別の rulebook の `_UNDECIDED_` と「生成の手順」をコマンドの手順に置き換える。
+- `test-document-scope-standard` は対象別カタログを「ケースの SSOT」「`trace_key` の一次情報」とし、`*c-index` に「ケース表の共通カラム」を置く記述が残る。本項目の対象外のため変えていない。改訂を別の項目に分けることを提案する。
+- `trc-requirements-to-tests-sample` の「確かめる段の割り当て」（BAC-01 と AC-01 だけ受入・総合、ほかは受入だけ）が、`stc-index-sample` の対象の表（BAC-02・BAC-03・AC-02・AC-05 も総合）と食い違う。改訂前の `stc-index-sample` の根拠の列とも食い違っていた。また SC-01・AC-03 を自動化した受入テストで確かめる例になっており、本項目で自動化しないケースとした `atc-sample` と食い違う。trc の sample の見直しで揃えることを提案する。
+- `trc-requirements-to-tests-rulebook` の生成の手順はテストコードの `@req:` tag だけを集める。総合・受入の自動化しないケースの「要求」列も生成元に含めるよう、trc の rulebook と PJR-32BZ の生成のコマンドに加えることを提案する。
+- `dct-test-specs.yaml` の目録の記述（対象別カタログの説明）は本項目で変えていない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 根拠: [[prj-0001:pjr-n8zh-test-docs-generated-from-code]]
+- 影響先: [[specdojo:utc-rulebook]]、[[specdojo:utc-index-rulebook]]、[[specdojo:itc-rulebook]]、[[specdojo:itc-index-rulebook]]、[[specdojo:etc-rulebook]]、[[specdojo:etc-index-rulebook]]、[[specdojo:stc-rulebook]]、[[specdojo:stc-index-rulebook]]、[[specdojo:atc-rulebook]]、[[specdojo:atc-index-rulebook]]、[[specdojo:tsp-index-rulebook]]
+- 追跡先: [[prj-0001:pjr-32bz-test-docs-generator]]、[[prj-0001:pjr-je7c-trc-tests-from-tags]]、[[specdojo:test-document-scope-standard]]、[[specdojo:trc-requirements-to-tests-sample]]
