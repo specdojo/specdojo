@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-11-28T15:47:51Z"
+  completed_at: "2026-11-30T12:43:57Z"
+  conclusion: "1: CDFD の template と recipe をそろえる（PJR-FBMR）。2: レーンの形は描き比べて確かめる（PJR-JH69）。3: 入門ガイドの理解の負債の定義を正本に合わせる（PJR-AQJE の次の回）。4: 個票の英語の見出しと docs/en の範囲は起票し（PJR-GS5W）、init の既定の言語と案内の言語は見送る。5: 古い翻訳を直す（PJR-V1YB）。4EFH・0FBB の担当と期限は決定済み"
   derived_from:
     - PJR-756E
     - PJR-6V26
