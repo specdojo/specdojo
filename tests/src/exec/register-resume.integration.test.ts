@@ -561,7 +561,8 @@ describe("exec run --register --worktree --resume", () => {
         stdout.length = 0;
         await runExec([...args, "--resume"]);
         expect(process.exitCode ?? 0).toBe(0);
-        expect(stdout.join("")).toContain(`Resuming preparation of run ${runId}`);
+        // The directory drops the item ID; the run ID keeps it (PJR-ZXC8).
+        expect(stdout.join("")).toContain(`Resuming preparation of run pjr-cd34-${runId}`);
         expect(stdout.join("")).not.toContain("before integrate resume");
         expect(readdirSync(runsDir).sort()).toEqual([previousRun, runId].sort());
         expect(readFileSync(join(runsDir, previousRun, "pipeline-state.json"), "utf8")).toBe(
@@ -575,7 +576,7 @@ describe("exec run --register --worktree --resume", () => {
         const evidence = JSON.parse(
           readFileSync(join(runsDir, runId, "evidence.json"), "utf8"),
         ) as ExecEvidence;
-        expect(evidence.run_id).toBe(runId);
+        expect(evidence.run_id).toBe(`pjr-cd34-${runId}`);
         expect(evidence.validations).toContainEqual(
           expect.objectContaining({
             source: "runner",

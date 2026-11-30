@@ -872,9 +872,7 @@ describe("exec run (in-place, default)", () => {
       expect(readFileSync(join(repo, "agent-ran.txt"), "utf8")).toContain("Content is complete");
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
-      expect(planFiles[0]).toMatch(
-        /\/runs\/schedule\/doc\/doc-\d{8}T\d{6}Z-[0-9a-f]{8}\/plan\.md$/,
-      );
+      expect(planFiles[0]).toMatch(/\/runs\/schedule\/doc\/\d{8}T\d{6}Z-[0-9a-f]{8}\/plan\.md$/);
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
@@ -1133,9 +1131,7 @@ describe("exec plan (command naming)", () => {
 
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
-      expect(planFiles[0]).toMatch(
-        /\/runs\/schedule\/doc\/doc-\d{8}T\d{6}Z-[0-9a-f]{8}\/plan\.md$/,
-      );
+      expect(planFiles[0]).toMatch(/\/runs\/schedule\/doc\/\d{8}T\d{6}Z-[0-9a-f]{8}\/plan\.md$/);
       expect(process.exitCode).toBe(0);
     } finally {
       process.chdir(originalCwd);

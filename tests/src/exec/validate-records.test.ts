@@ -97,6 +97,17 @@ describe("run record layout audit", () => {
     },
   );
 
+  it("accepts both the short run directory and the legacy one that repeats the item ID", () => {
+    const f = fixture();
+    const item = join(f.executionPath, "runs", "register", "PJR-AB12");
+    for (const run of ["20261130T134900Z-6fa94ebb", "pjr-ab12-20261129T010203Z-aabbccdd"]) {
+      f.write(join(item, run, "plan.md"));
+      f.write(join(item, run, "result.md"));
+      f.write(join(item, run, "parent-validation-metrics.jsonl"));
+    }
+    expect(f.check()).toEqual([]);
+  });
+
   it("accepts legacy trees without requiring evidence or pairs", () => {
     const f = fixture();
     for (const path of [

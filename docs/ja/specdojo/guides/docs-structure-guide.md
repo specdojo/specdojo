@@ -235,7 +235,7 @@ flowchart TB
 | 実行イベント        | claim / complete / block などの実行履歴を表す                        | `execution/exec/events/`                                 |
 | 実行生成物          | Ready、状態スナップショット、クリティカルパスなどを表す              | `execution/generated/`                                   |
 
-実行記録は次の配置で保持します。出どころは `register`・`schedule`・`job` です。項目 ID と run ID の決め方は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+実行記録は次の配置で保持します。出どころは `register`・`schedule`・`job` です。`<run ID>` の段は項目 ID を繰り返さない `<UTC>-<rand>` で、リポジトリの根から 200 文字以内を目安にします。項目 ID と run ID の決め方、長さの目安と旧名のディレクトリの移し方は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ```text
 execution/

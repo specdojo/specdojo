@@ -102,11 +102,38 @@ review は元の項目の下の別 run とします。plan と result の文書 
 
 新しい plan の生成では `<slug>-<UTC>-<rand>` のユニークな run ID を採番します。`<rand>` は4バイト（16進8桁）で、同一プロセス内で重複した場合は連番を加えます。job の attempt など、呼び出し側が run ID を指定する場合も同じ配置モジュールを通します。
 
+run のディレクトリ名（配置の `<run ID>` の段）は、run ID から先頭の項目 ID を除いた `<UTC>-<rand>` です（例: `runs/register/PJR-ZXC8/20261130T134900Z-6fa94ebb/`）。項目 ID は親のディレクトリが持つため繰り返しません。項目 ID で始まらない run ID（`<UTC>-<rand>` の形でないものを含む）は、そのままディレクトリ名にします。plan の文書 ID と state・evidence の `run_id` は項目 ID を含む run ID のままで、ディレクトリから run ID を戻すときは項目 ID を補います（register は小文字の `pjr-xxxx-`）。
+
+置き場の長さの目安は、リポジトリの根から 200 文字以内です。Windows の既定の上限（260 文字）から、clone 先のディレクトリ（`C:\Users\<name>\src\<repo>\` など）の分として 60 文字を残します。run の中のファイル名（`parent-validation-attempt-<n>-<検証>.attempt-<n>.log`・`parent-validation-metrics.jsonl` など、最長 60 文字前後）は変えません。項目 ID の繰り返しを除くだけで目安に収まり、ファイル名を変えると runner・watch・evidence の `log_refs` と既存の記録をすべて合わせる必要があるためです。
+
+ディレクトリ名を短くする前に作られた、項目 ID を繰り返す run のディレクトリ（`<項目 ID>-<UTC>-<rand>/`）もそのまま読めます。同じ run ID の短いディレクトリがなく、旧名のディレクトリがあれば、再開・統合・検査とも旧名のディレクトリを使います。
+
 plan と result のファイル名はそれぞれ `plan.md` と `result.md` です。同じ task の新しい実行は別 run に保存します。同一 run の再開では保存先を維持し、executor をやり直す前の state・evidence・ログを `*.attempt-N.*` に退避します。
 
 state と evidence は元も残し、ログは退避先へ移します。退避した evidence の `log_refs` も退避先を指します。引き継ぐ evidence が参照するログは元の名前でも保持します。reporter からの再開では executor の試行を退避せず、evidence とログをそのまま使います。
 
 ### 2.3. 既存記録の移行
+
+項目 ID を繰り返す run のディレクトリは、`exec shorten-run-dirs` で短い名前へ移せます。移さなくても CLI は読めますが、パスが長いままだと Windows で clone できないことがあります。まず `--dry-run` で、移す run の件数・飛ばす run・書き換える記録の件数と、runs 配下の最長のパスが何文字から何文字に縮むかを確かめます。
+
+```bash
+specdojo exec shorten-run-dirs --project <project-id> --dry-run
+specdojo exec shorten-run-dirs --project <project-id>
+git add -A docs/ja/projects/<project-id>/execution
+```
+
+```text
+[dry-run] run directories: 1928 moved, 2 skipped; reference files updated: 7792
+files under runs/: 17160; over 200 characters: 492 -> 0
+longest path: 263 -> 195 characters
+```
+
+- 移すのは作業ツリーの rename だけで、Git の index は変えません。stage と commit は利用者が行います。
+- execution 配下の `*.json`・`*.jsonl`・`*.md`・`*.yaml`・`*.yml` にある `runs/<出どころ>/<項目 ID>/<run>` の参照を新しい名前へ書き換えます。ログ（`*.log`）の本文と、execution の外（個票など）の記述は変えません。
+- 作業中の exec worktree が残っている項目の run と、移し先が既にある run は飛ばし、`skipped:` に理由を出します。run の実行中には流さず、worktree を片付けてから流し直します。
+- 2 回目以降は移すものがなく、何も書き換えません。
+
+項目 ID を繰り返す配置より前の旧配置の扱いは次のとおりです。
 
 旧配置（`exec/plans/`・`exec/results/`・`exec/evidence/`）の記録は CLI の通常の探索では使いません。移行コマンド `exec migrate-records` は 0.10.0 で削除しました。現在は新形式の実行記録配置（`execution/runs/`）が標準形式であり、通常の運用や検査を通すために旧記録の移行は不要です。旧記録を使う場合は、`git mv` で `runs/` へ手で移してください。移さない場合の制約は次のとおりです。
 

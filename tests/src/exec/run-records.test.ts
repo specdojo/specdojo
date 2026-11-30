@@ -13,7 +13,10 @@ import {
   listRunRecords,
   recordIdentity,
   recordRef,
+  recordStem,
   resumeStatePaths,
+  runDirectoryName,
+  runRecordLocation,
   runRecordPaths,
   snapshotRunAttempt,
   taskEvidencePaths,
@@ -375,4 +378,79 @@ describe("RunRecordIndex", () => {
       expect(findRunRecord(execution, "result", "T-TEST", index)).toBe(newer.result);
     },
   );
+});
+
+describe("short run directories (PJR-ZXC8)", () => {
+  const stem = "pjr-ab12-20261130T134900Z-6fa94ebb";
+
+  it.each([
+    ["PJR-AB12", stem, "20261130T134900Z-6fa94ebb"],
+    ["T-TEST-doc-010", "T-TEST-doc-010-20261130T134900Z-6fa94ebb-2", "20261130T134900Z-6fa94ebb-2"],
+    ["PJR-AB12", "20261103T130253379Z-7595f210", "20261103T130253379Z-7595f210"],
+    ["T-TEST-doc-010", "T-TEST-doc-010", "T-TEST-doc-010"],
+    ["PJR-AB12", "PJR-AB12-post-review", "PJR-AB12-post-review"],
+  ])("names the run of %s / %s as %s", (item, run, expected) => {
+    expect(runDirectoryName(item, run)).toBe(expected);
+  });
+
+  it("writes a new run below the item without repeating the item ID", () => {
+    const executionPath = join(fixture(), "execution");
+
+    const records = taskRecordPaths(executionPath, "PJR-AB12", stem);
+
+    expect(records.directory).toBe(
+      join(executionPath, "runs", "register", "PJR-AB12", "20261130T134900Z-6fa94ebb"),
+    );
+    expect(recordStem(records.plan)).toBe(stem);
+    expect(taskRecordPaths(executionPath, "PJR-AB12", recordStem(records.plan)).plan).toBe(
+      records.plan,
+    );
+  });
+
+  it("restores the schedule task ID as the stem of a short schedule run", () => {
+    const executionPath = join(fixture(), "execution");
+    const run = "T-TEST-doc-010-20261130T134900Z-6fa94ebb";
+
+    const records = taskRecordPaths(executionPath, "T-TEST-doc-010", run);
+
+    expect(records.directory.endsWith(join("T-TEST-doc-010", "20261130T134900Z-6fa94ebb"))).toBe(
+      true,
+    );
+    expect(recordStem(records.result)).toBe(run);
+  });
+
+  it("keeps an existing legacy run directory for the same run ID", () => {
+    const executionPath = join(fixture(), "execution");
+    const legacy = join(executionPath, "runs", "register", "PJR-AB12", stem);
+    write(join(legacy, "plan.md"), "---\nspecdojo:\n  task_id: PJR-AB12\n---\n");
+
+    const records = taskRecordPaths(executionPath, "PJR-AB12", stem);
+
+    expect(records.directory).toBe(legacy);
+    expect(recordStem(records.plan)).toBe(stem);
+  });
+
+  it("finds records by stem or run ID in short and legacy directories", () => {
+    const executionPath = join(fixture(), "execution");
+    const item = join(executionPath, "runs", "register", "PJR-AB12");
+    const short = join(item, "20261130T134900Z-6fa94ebb", "plan.md");
+    const legacy = join(item, "pjr-ab12-20261129T010203Z-aabbccdd", "plan.md");
+    write(short, "---\nspecdojo:\n  task_id: PJR-AB12\n---\n");
+    write(legacy, "---\nspecdojo:\n  task_id: PJR-AB12\n---\n");
+
+    expect(findRunRecord(executionPath, "plan", stem)).toBe(short);
+    expect(findRunRecord(executionPath, "plan", "20261130T134900Z-6fa94ebb")).toBe(short);
+    expect(findRunRecord(executionPath, "plan", "pjr-ab12-20261129T010203Z-aabbccdd")).toBe(legacy);
+    expect(new RunRecordIndex(executionPath).find("plan", stem)).toBe(short);
+  });
+
+  it("accepts short and legacy run directories as record locations", () => {
+    const executionPath = join(fixture(), "execution");
+    const item = join(executionPath, "runs", "register", "PJR-AB12");
+
+    expect(runRecordLocation(executionPath, join(item, "20261130T134900Z-6fa94ebb"))).toBeDefined();
+    expect(runRecordLocation(executionPath, join(item, stem))).toBeDefined();
+    expect(runRecordLocation(executionPath, join(item, "bad name"))).toBeUndefined();
+    expect(runRecordLocation(executionPath, join(item, "run", "nested"))).toBeUndefined();
+  });
 });
