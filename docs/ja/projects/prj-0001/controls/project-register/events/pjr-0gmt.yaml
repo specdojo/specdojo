@@ -132,3 +132,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_46b436d8bfa343debffcdd09ba63bfa8
+- v: 1
+  id: reg_fcffefa19ac84273a9824ef2b54898ce
+  ts: "2026-11-30T01:38:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と対応結果を完了条件に照らした。1 回目の 22 件と 2 回目の 5 件の型の grade（opus、2026-11-30）がすべて pass。生成のコマンドが未実装という _UNDECIDED_ は外れ、残る _UNDECIDED_ は以前からの recipe・template の要否と、etc の生成の対象の範囲（外部 ID 列と実行運用メモ）である
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: テストの段（utc・itc・etc・stc・atc）の rulebook と sample と tsp-index を、対象別の文書をテストコードとレポートから生成する方針に改め、生成の手順を specdojo test-docs generate の手順にした
+  previous_event_id: reg_f5578d9bc91842c1a579b5afaec14e97
