@@ -47,6 +47,12 @@ specdojo:
   - CDFD のプロセス ID（`P-07-01` などの枝番）の `_ASSUMPTION_` は、詳細の CDFD が無いことによる未決のため解かずに残す（人が決める）。
   - grade の指摘を確かめるときは、grade の結果の YAML（文書の id と同じ名前）を読む。結果の YAML は変えない。
   - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
+- 3 回目の実行（2026-12-01）: 2 回目の後の grade（run-id `bps-a2-2026-12-01`、sol-review-executor）で `bps-parallel-required` 94・`bps-parallel-main-promotion` 91 になり、`bps-parallel-isolation-work` 84・`bps-parallel-sync-integration` 81 が残った。この 2 件だけを直す。
+  - `bps-parallel-isolation-work`: 未決事項の当面の扱い（用意の失敗では予約を外す）を、E-01 の再実行の場合（前回の未統合の予約を残す）と食い違わないように直す。運用・検証の章が本文の 31% あるため、共通の正本の再掲を参照に置き換えて 30% を下回るように縮める。
+  - `bps-parallel-sync-integration`: S-02 で統合できないタスクも結果の記述を通し、実施内容と検証の結果を確定してから後片付けへ渡すように、S-02 の出力・完了条件と分岐を直す（後に続く `bps-parallel-main-promotion` の S-02 は残したタスクの計画と結果を記録へまとめる）。
+  - 直すのは major だけとし、2 回目までに直した点を崩さない。これを最後の手直しとし、残った指摘は個票の対応結果に書いて止める。
+  - CDFD のプロセス ID の `_ASSUMPTION_` は解かずに残す。grade の結果の YAML（文書の id と同じ名前）を読んで指摘を確かめ、結果の YAML は変えない。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
 
 ## 4. 作業内容
 
