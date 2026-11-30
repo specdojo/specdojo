@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-7HJC",
   "run_id": "pjr-7hjc-20261130T162943Z-86633032",
-  "updated_at": "2026-11-30T16:38:30.227Z",
+  "updated_at": "2026-11-30T16:38:48.196Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
       "started_at": "2026-11-30T16:38:30.227Z",
-      "completed_at": null,
+      "completed_at": "2026-11-30T16:38:48.196Z",
       "artifact_ref": null
     }
   },
