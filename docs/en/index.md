@@ -1,3 +1,10 @@
+---
+specdojo:
+  translated_from:
+    locale: ja
+    commit: 2e517bd24d2a925f17febf0b11b95c8cea8cfc4a
+---
+
 # SpecDojo Documentation (English)
 
 SpecDojo is an open-source toolkit that aims to make civic tech sustainable by reducing comprehension debt. Its kata provide patterns for reconstructing specifications and requirements from existing code and records, distinguishing evidence from assumptions, confirming them with people, and recording decisions.
