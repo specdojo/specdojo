@@ -106,3 +106,29 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_6fb32b8421eb47c9bf30f0dd2d24c75a
+- v: 1
+  id: reg_3d839cc48a11447798cc98f44066f8ac
+  ts: "2026-11-30T12:19:48Z"
+  action: start
+  actor: sonnet-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_a4a6a811aad64555a490d7f7ac2501de
+- v: 1
+  id: reg_b5012fa3b87643f9bfa27b71bb4a9429
+  ts: "2026-11-30T12:23:35Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3d839cc48a11447798cc98f44066f8ac
