@@ -38,6 +38,13 @@ specdojo:
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作る（製品の文書の追加のため、多くは「なし」）。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-01）: 統合の後の grade（run-id `bps-a-2026-12-01`、sol-review-executor）で `bps-derived-document-wide` 81、`bps-derived-project-scoped` 91、`bps-derived-standalone` 97 の needs-work になった。次の major を直す。
+  - `bps-derived-document-wide`: 表示対象の YAML がゼロ件のときに飛ばすのは表示のページの生成だけとし、索引が求められていれば S-03 へ進む分岐を書く（コマンドリファレンスと `build` の動きでは、YAML の件数で索引を省かない）。完了条件と期待結果もそろえる。
+  - `bps-derived-project-scoped`: 未設定の区分を一括生成から外す判断が 3 か所で書かれているのを、1 か所を正本にして他は参照にする。運用・検証の章が本文の 30% を超えているため、共通の正本の再掲を参照に置き換えて縮める。
+  - 直すのは grade の major と明らかな誤りだけとする。minor・info は直さなくてよい。直さなかった指摘と理由を個票の対応結果に書く。
+  - CDFD のプロセス ID（`P-07-01` などの枝番）の `_ASSUMPTION_` は、詳細の CDFD が無いことによる未決のため解かずに残す（人が決める）。
+  - grade の指摘を確かめるときは、grade の結果の YAML（文書の id と同じ名前）を読む。結果の YAML は変えない。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
 
 ## 4. 作業内容
 
