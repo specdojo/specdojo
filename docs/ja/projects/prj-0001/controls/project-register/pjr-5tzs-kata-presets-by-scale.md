@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: medium
   owner: DEV
   registered_at: "2026-10-08T03:45:46Z"
   due_on: null
@@ -22,7 +23,12 @@ specdojo:
 
 ## 2. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 106 種の rulebook から選ぶ負担を減らすため、規模や用途別に 3〜5 種類から始める kata の組の案を作る。少なくとも、小さな組（例: 入門の型の組）・中くらいの組・大きな組の 3 つと、それぞれの対象（チームの人数、扱う成果物、新しく作るか復元か）を表で示す。
+- 各組の kata の名前と、その組を選ぶ目安、次の組へ広げる目安を書く。シビックテック入門ガイドの「入門の型の組」と食い違わないようにする。
+- 案は個票の対応結果に書き、文書（ガイドや目録）は変えない。どの組を採るかは indie が決める。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・lockfile・`lefthook.yml`・`.github/workflows/` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 3. 作業内容
 

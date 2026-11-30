@@ -30,7 +30,12 @@ TypeScript 7・vitest 5・@types/node 26・markdown-it 15・actions/checkout と
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- Dependabot の major の更新のうち、vitest 5、`@types/node` 26、markdown-it 15（docs-site）、GitHub Actions の `actions/checkout`・`actions/setup-node` 7 を、1 つずつ worktree で試し、上げてよいかを評価する。TypeScript 7 は、7.0 に安定した API がなく typescript-eslint が対応していないため評価から外し、6 系のままにする（indie の判断、2026-11-30）。
+- 試すときは worktree の中だけで `package.json` と lockfile を変えて `npm ci`・`npm run check` 相当の検査を流し、壊れる箇所と直し方を調べる。worktree の `package.json`・lockfile・workflow の変更は commit しない（保護された設定のため）。
+- 更新ごとに、上げてよいか・直す箇所・リスクを表にした評価の報告を個票の対応結果に書く。上げる場合の `package.json` と workflow の変更の全文の案も書く。反映は indie の承認のもとオーケストレーターが行う。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・lockfile・`lefthook.yml`・`.github/workflows/` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
