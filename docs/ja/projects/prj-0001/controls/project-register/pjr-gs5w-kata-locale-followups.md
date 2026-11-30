@@ -29,7 +29,14 @@ PJR-3R7V の残課題のうち、個票の英語の見出しへの対応と、ma
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-3R7V の後続として、登録簿の個票の英語の見出しへの対応（個票の章を見出しで探す処理が英語の見出しでも働くこと、exec plan の文言）を行う。対象の箇所を洗い出し、個票の対応結果に書く。
+- maintenance 系の approach の commit の許可範囲（`kataDirsForKinds` など）に `docs/en` の型の置き場を足す。
+- `init` の既定の言語を LANG に合わせることと、CLI・オーケストレーターの案内の言語を切り替えることは、この項目では行わない（英語の利用者が出てくるまで見送る、indie の判断 2026-11-30）。
+- 単体テストまたは統合テストで、英語の見出しの個票の扱いと、`docs/en` の型の maintenance の commit を確かめる。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
