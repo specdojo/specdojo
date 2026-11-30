@@ -48,14 +48,16 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                   | 担当               | 状態 | メモ                                                                            |
-| --- | ------------------------------------------------------ | ------------------ | ---- | ------------------------------------------------------------------------------- |
-| 1   | カタログ・BPS の型・関連設計・実装・実行記録を照合する | BA                 | done | カタログの配置、現行 CDFD の P-10、BES・SF の ID と既存 BPS の境界を確認        |
-| 2   | P-10 の BPS 3 文書を作る                               | BA                 | done | 起点・前提・入出力・処理・例外・受入観点・未決事項を記載。すべて `draft`        |
-| 3   | 判断と照合材料を記録する                               | BA                 | done | 第 5 章に復元根拠、境界の判断、PJR-AK5V へ渡す差分を記載                        |
-| 4   | 整形と executor 担当の検査を行う                       | BA                 | done | 整形・カタログ検証・履歴リンク検査・登録簿表示の生成が成功。結果は第 5.4 節     |
-| 5   | 親の検証を行う                                         | runner             | open | pipeline 指定の lint・schema・test などは executor 終了後に親 runner が実行する |
-| 6   | 統合後に型の grade を行う                              | オーケストレーター | open | agent 起動を伴うため executor では実施しない。統合後にオーケストレーターが行う  |
+| No  | 作業                                                    | 担当               | 状態 | メモ                                                                                         |
+| --- | ------------------------------------------------------- | ------------------ | ---- | -------------------------------------------------------------------------------------------- |
+| 1   | カタログ・BPS の型・関連設計・実装・実行記録を照合する  | BA                 | done | カタログの配置、現行 CDFD の P-10、BES・SF の ID と既存 BPS の境界を確認                     |
+| 2   | P-10 の BPS 3 文書を作る                                | BA                 | done | 起点・前提・入出力・処理・例外・受入観点・未決事項を記載。すべて `draft`                     |
+| 3   | 判断と照合材料を記録する                                | BA                 | done | 第 5 章に復元根拠、境界の判断、PJR-AK5V へ渡す差分を記載                                     |
+| 4   | 整形と executor 担当の検査を行う                        | BA                 | done | 整形・カタログ検証・履歴リンク検査・登録簿表示の生成が成功。結果は第 5.4 節                  |
+| 5   | 親の検証を行う                                          | runner             | open | 2 回目も pipeline 指定の lint・schema・test などは executor 終了後に親 runner が実行する     |
+| 6   | 統合後に型の grade を行う                               | オーケストレーター | open | 初回 grade 済み。手直し後の再評価は agent 起動を伴うため executor では実施せず、統合後に行う |
+| 7   | 2 回目の grade 指摘を確認し、major と明らかな誤りを直す | BA                 | done | YAML ゼロ件時の索引生成、重複と運用記述を修正。留保・見送りは第 5.6 節                       |
+| 8   | 2 回目の整形と executor 担当の検査を行う                | BA                 | done | 整形・カタログ検証・履歴リンク検査・登録簿表示の生成が成功。第 5.7 節に記録                  |
 
 ## 5. 対応結果
 
@@ -101,6 +103,46 @@ specdojo:
 ### 5.5. CHANGELOG に書く事項
 
 なし。製品の業務仕様文書の追加であり、CLI の挙動変更はない。
+
+### 5.6. 2 回目の対応（2026-12-01）
+
+3 文書の grade 結果 YAML を読み、個票に追記された範囲で次を対応した。結果 YAML は変更していない。
+
+| 文書                         | 指摘 ID・観点                                                                                                                                                                                   | 対応                                                                                                                                                                                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `bps-derived-document-wide`  | F001・F002・F004・F006・F008（`vp-ba-requirements-completeness`・`vp-arc-cross-document-consistency`・`vp-dev-implementation-readiness`・`vp-qe-done-criteria`・`vp-qe-omissions-consistency`） | 第 5 章で YAML ゼロ件時に省略するのを `S-02` に限定し、索引要求は `S-03` の保存後に結果を返すと明記。第 6 章の確定条件と第 8 章の期待結果も対応させた                                                                    |
+| `bps-derived-document-wide`  | F007（`vp-qe-verifiability`、minor）                                                                                                                                                            | F006・F008 と同じ受入行の修正で解消。ページだけの要求と、Markdown だけでも索引を要求する場合を分け、索引と ID 検索の確認記録を記載した                                                                                   |
+| `bps-derived-project-scoped` | F001・F002（`vp-arc-conciseness`）                                                                                                                                                              | 未設定区分の除外判断を第 3 章へ集約し、トリガーと受入表は参照、`E-01` の正常な除外の説明は削除。第 8・9 章は本文・例外表と重なる説明を縮め、共通の状態管理・未決事項の引継ぎはドキュメントメタ情報標準を参照する形にした |
+| `bps-derived-project-scoped` | F004（`vp-qe-omissions-consistency`、minor）                                                                                                                                                    | 明らかな本文内の矛盾として修正。一括生成の失敗をすべて `E-03` とする文を、原因別に第 7 章の例外を適用する記述に置き換えた。検査不適合は `E-02` のまま                                                                    |
+| 3 文書                       | document-wide F009・project-scoped F005・standalone F003（`vp-qe-config-validity`、major）                                                                                                      | 指示どおり CDFD の個別 ID の仮定を残した。詳細 CDFD がないため executor は確定できない。人が定義した後に ARC が照合する                                                                                                  |
+| `bps-derived-document-wide`  | F003（`vp-arc-conciseness`、note）、F005（`vp-dev-testability`、minor）                                                                                                                         | 見送り。今回の major 修正に必要な範囲を超える運用記述の圧縮と runner の追加受入ケースは増やさない。次回の扱いはオーケストレーターが判断する                                                                              |
+| `bps-derived-project-scoped` | F003（`vp-dev-testability`、minor）                                                                                                                                                             | 見送り。鮮度判定の追加受入ケースは今回の major 修正の範囲外。次回の扱いはオーケストレーターが判断する                                                                                                                    |
+| `bps-derived-standalone`     | F001・F002（`vp-arc-conciseness`、minor）                                                                                                                                                       | 見送り。残す仮定以外に major はなく、本文は変更していない。次回の扱いはオーケストレーターが判断する                                                                                                                      |
+
+executor の判断と根拠:
+
+- YAML 表示と索引を別の生成区分として扱う。[[specdojo:command-reference|CLI コマンドリファレンス]] 第 10・11 章と `src/commands/build.ts` の適用判定・実行順では、YAML の生成件数で索引を省略しないため。前提不足・失敗の停止条件は維持した。
+- project 構成依存 BPS の受入表は入力条件・成果・確認記録を残し、既存ステップ・例外への参照で重複を削った。未決事項は仮定のラベル、根拠、影響範囲、照合条件を残し、3 BPS に共通することを 1 回だけ記載した。実行記録の照合根拠は第 5.1 節に残している。
+- 共通レビュー観点の `vp-arc-conciseness` と同じ `src/grade/size-metrics.ts` の API で計測した。対象は frontmatter を除く本文で、空白・表の区切り行・finding コメントを除く。運用・検証は `pm-review-viewpoints.yaml` の見出し語に従い、第 8・9 章を数える。agent は起動していない。
+
+| 文書                         | 本文文字数（前 → 後） | 運用・検証文字数（前 → 後） | 比率（前 → 後） |
+| ---------------------------- | --------------------- | --------------------------- | --------------- |
+| `bps-derived-project-scoped` | 5,005 → 4,650         | 1,577 → 1,237               | 32% → 27%       |
+| `bps-derived-document-wide`  | 4,707 → 4,991         | 1,304 → 1,461               | 28% → 29%       |
+| `bps-derived-standalone`     | 4,610 → 4,610         | 1,229 → 1,229               | 27% → 27%       |
+
+project 構成依存 BPS は major の上限 30% を下回った。文書全体対象 BPS の増分は索引要求を維持する分岐と受入条件の明確化に必要な記述で、こちらも 30% 未満。sample 比は順に 1.22・1.31・1.21 で minor の上限 1.5 未満である。
+
+引継ぎ: 親 runner が指定された検証を行い、統合後にオーケストレーターが 3 文書を再 grade する。CDFD の仮定に関する major が残るため、grade の pass は主張しない。PJR-AK5V への照合材料と CHANGELOG に書く事項は第 5.3・5.5 節のとおり。保護された設定の変更案はない。result の記入は reporter・runner に委ねる。
+
+### 5.7. 2 回目の検証
+
+- `npx --no-install prettier --write` で変更した BPS 2 文書と本個票を整形した。
+- `node --import tsx tools/catalog-validate-if-configured.mjs` は終了コード 0。BPS カタログも検証成功。未作成文書・既存の根拠参照・未対応 sample についての変更外の警告は残る。
+- `npm run validate:history-links` は終了コード 0。
+- `node --import tsx src/specdojo.ts register build --project prj-0001` は終了コード 0。個票・関連参照・イベントの検証と Git 管理外の派生表示の生成が成功した。
+- `git diff --check` は成功。3 BPS の `status: draft` と個票の `item_status: review` を維持し、成果物カタログ・SF・BES・grade の結果 YAML・保護された設定・CHANGELOG・result は編集していない。
+- Markdown・frontmatter・Mermaid などの lint、schema・test は親 runner の指定検証に委ね、重複実行していない。変更は Markdown のみで、`validate:schema:file` は非適用。再 grade は agent 起動を伴うため統合後に行う。
 
 ## 6. 関連ドキュメント
 
