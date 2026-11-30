@@ -724,7 +724,8 @@ describe("loadRegisterResumeCandidates / findResumableRegisterRun", () => {
               kind: "resumable",
               target: {
                 stage: "prepare",
-                runId,
+                // The short run directory gets its item ID back, as the runner does (PJR-ZXC8).
+                runId: `${TASK_ID.toLowerCase()}-${runId}`,
                 state: { stages: { executor: { status: "pending" } } },
               },
             },

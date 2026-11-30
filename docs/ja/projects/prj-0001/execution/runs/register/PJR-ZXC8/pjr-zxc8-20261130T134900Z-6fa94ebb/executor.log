@@ -1,0 +1,48 @@
+新しい run の記録は `runs/<種類>/<項目 ID>/<UTC>-<rand>/` に置かれるようになり、タスクの ID を繰り返さなくなりました。ただし prj-0001 にある既存の記録はまだ移していないので、Windows で clone できない状態はその移し替えを commit するまで続きます。
+
+**変えたこと**
+- **置き場**: run ID 自体（例: `pjr-zxc8-20261130T134900Z-6fa94ebb`）は変えず、ディレクトリ名から先頭の項目 ID だけを除きました。plan の文書 ID と state・evidence の `run_id` は今までと同じです。ディレクトリ名から run ID を戻すときは項目 ID を補います。
+- **既存の記録**: 2 つ用意しました。
+  - 旧い名前のディレクトリもそのまま読めます。走っている run や残っている worktree の記録が読めなくならないようにするためです。再開の処理と見張りの「最新の run」の判定も、新旧の名前が混ざっても動くように合わせました。
+  - 旧い名前のディレクトリを移すコマンド `specdojo exec shorten-run-dirs [--dry-run]` を足しました。移すのは作業ツリー上だけで、stage と commit は人が行います。記録の中のパスも書き換えますが、ログ本文と execution の外の記述は書き換えません。作業中の worktree がある項目の run と、移し先が既にある run は飛ばします。
+- **長さの目安**: リポジトリの根から 200 文字以内としました（260 文字から clone 先のディレクトリ分として 60 文字を残す）。
+- **長いファイル名**（`parent-validation-metrics.jsonl` など）は短くしていません。項目 ID の繰り返しを除くだけで目安に収まり、名前を変えると読む側と既存の記録をすべて直す必要があるためです。
+
+**prj-0001 の最長のパス**
+- 今の最長 263 文字は、新しい置き場で 185 文字になります。
+- 今日の `--dry-run` の結果は次のとおりです。17,160 件のうち 200 文字を超えるものは 492 件から 0 件に減ります。表示上の最長が 195 文字なのは、worktree が残っていて飛ばした 2 件（この run と `T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060`）のためです。worktree を片付けてから流せば 185 文字になります。
+
+```text
+[dry-run] run directories: 1928 moved, 2 skipped; reference files updated: 7792
+files under runs/: 17160; over 200 characters: 492 -> 0
+longest path: 263 -> 195 characters
+```
+
+**検証**
+- `tsc`（tests 側）・ESLint・prettier は通りました。
+- 単体テストは影響する範囲を流して通りました。統合テストは exec 系 28 ファイルと、commands・job・register など 18 ファイルを個別に流して通りました。
+- 個票と変えたガイドの markdownlint、`npm run validate:history-links` も通りました。
+- 全件の `npm run test:unit` / `test:integration` などは親 runner の結果を正とします。
+- 既存のテストのうち、旧い置き場を前提にした期待値を 5 か所直しました。そのうち resume の 2 か所は、表示と evidence の `run_id` が項目 ID 付きの run ID になる点を期待値に反映しています。
+
+**残っていること**
+- prj-0001 の既存の記録の移し替えです（個票の作業内容 No 5、`open`）。sandbox から Git の index に書けず、走っている run の worktree もあるため、私は流していません。手順は次のとおりで、個票にも書きました。
+  1. run が走っていないことを確かめ、残っている exec worktree を片付ける。
+  2. `specdojo exec shorten-run-dirs --project prj-0001 --dry-run` で件数と最長のパスを確かめる。
+  3. `specdojo exec shorten-run-dirs --project prj-0001` で移し、`git add -A docs/ja/projects/prj-0001/execution` で stage して commit する。
+  4. `exec validate --records-only` と、もう一度 `--dry-run` を流し、移すものが 0 件であることを確かめる。
+- job の run（`runs/job/JBR-…/JBR-…/`）は run ID と項目 ID が同じなので、名前が重なったまま残ります。ID が短く目安に収まるので今回は変えていません。
+- 長さの目安は `exec validate --records-only` の検査に入れていません。移し替え前の prj-0001 だと 492 件が引っかかり、pre-push と CI が止まるためです。移し替えの後に入れるかどうかは決める必要があります。
+- `CHANGELOG.md` は変えていません。区分ごとの行の文案と利用者向けの「移行の注意」は個票に書きました。保護された設定も変えていません。
+
+ガイド 2 件・ディレクトリ構成リファレンス・コマンドリファレンスは直しました。個票の作業内容と対応結果も書きました。
+
+変更したファイル:
+- 実装: `src/shared/run-records.ts`、`src/exec/shorten-run-dirs.ts`（新規）、`src/exec/register-resume.ts`、`src/exec/watch-scan.ts`、`src/exec/commands.ts`
+- テスト: `tests/src/exec/shorten-run-dirs.test.ts`（新規）、`tests/src/exec/run-records.test.ts`、`tests/src/exec/validate-records.test.ts`、`tests/src/exec/register-resume.test.ts`、`tests/src/exec/register-resume.integration.test.ts`、`tests/src/exec/run/inplace.test.ts`、`tests/src/exec/worktree-ops.integration.test.ts`
+- 文書: `docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`、`docs/ja/specdojo/guides/docs-structure-guide.md`、`docs/ja/specdojo/references/directory-layout-reference.md`、`docs/ja/specdojo/references/command-reference.md`
+- 個票: `docs/ja/projects/prj-0001/controls/project-register/pjr-zxc8-run-record-short-paths.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"New runs are now stored at runs/<origin>/<item>/<UTC>-<rand>/ and no longer repeat the item ID. Run IDs and plan doc ids are unchanged. Old directory names are still read. Added `exec shorten-run-dirs [--dry-run]` to move existing records. On prj-0001 the longest path goes from 263 to 185 characters; the dry-run moves 1,928 directories and the count over 200 characters drops from 492 to 0. The prj-0001 records have not been moved yet. Updated the guides, the references and the ticket.","handoff":["Migrating the existing prj-0001 records (ticket work item No 5, still open): the executor cannot write the Git index from the sandbox, and run worktrees are still active, so it did not run the move. After runs finish and worktrees are cleaned up: run `specdojo exec shorten-run-dirs --project prj-0001 --dry-run` to check, then run it without `--dry-run`, stage with `git add -A docs/ja/projects/prj-0001/execution`, commit, and confirm with `exec validate --records-only` and a second `--dry-run` that shows 0 moves.","Decision: `run_id` and plan doc ids keep the item ID (for example `pjr-zxc8-<UTC>-<rand>`); only the directory name drops it. When a run ID is rebuilt from a short directory, the item ID is added back (lowercase for register). As a result, the run ID in resume messages and in evidence `run_id` includes the item ID. Two resume expectations in the integration tests were updated to match.","Decision: long file names inside a run (`parent-validation-metrics.jsonl`, `parent-validation-attempt-<n>-<check>.attempt-<n>.log`) are not shortened. Removing the repeated item ID already fits the 200-character budget, and renaming the files would require changing every reader and all existing records.","Decision: the path-length budget is at most 200 characters from the repository root (260 minus 60 for the clone destination). It is not added to `exec validate --records-only`, because before the migration it would stop pre-push and CI. Decide separately whether to add it after the migration.","Not changed: job runs (`runs/job/JBR-.../JBR-.../`) use the same value for run ID and item ID, so the name is still repeated. The ID is short and fits the budget.","CHANGELOG.md is not changed. The draft lines and the migration note are in the ticket section \"CHANGELOG に書く事項\". No protected configuration was changed."],"validations":[{"command":"npx tsc -p tsconfig.test.json --noEmit","status":"passed","summary":"No type errors in tests or src"},{"command":"npx eslint src/shared/run-records.ts src/exec/shorten-run-dirs.ts src/exec/register-resume.ts src/exec/watch-scan.ts tests/src/exec/shorten-run-dirs.test.ts tests/src/exec/run-records.test.ts","status":"passed","summary":"No findings on the changed TS files"},{"command":"npx vitest run --project unit tests/src/exec tests/src/shared tests/src/job tests/src/dashboard tests/src/commands","status":"passed","summary":"All passed after updating the old-layout expectations in inplace.test.ts and register-resume.test.ts (2829 tests at the last full run)"},{"command":"npx vitest run --project integration tests/src/exec","status":"passed","summary":"28 files, 371 tests passed (after fixing worktree-ops / register-resume expectations)"},{"command":"npx vitest run --project integration tests/src/commands tests/src/job tests/src/routine tests/src/register tests/src/dashboard tests/src/schedule tests/src/grade tests/src/review","status":"passed","summary":"18 files, 172 tests passed"},{"command":"npx tsx src/specdojo.ts exec shorten-run-dirs --project prj-0001 --dry-run","status":"passed","summary":"1928 moved, 2 skipped (retained worktrees), 7792 reference files; over-200 count 492 -> 0; longest 263 -> 195 (185 excluding the skipped runs)"},{"command":"npm run validate:history-links","status":"passed","summary":"Ticket history links valid"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-zxc8-run-record-short-paths.md docs/ja/specdojo/guides/plan-result-lifecycle-guide.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --check (changed files)","status":"passed","summary":"Changed files formatted with prettier --write"},{"command":"npm run check:src-imports","status":"passed","summary":"src runtime imports declared"}]}
+</specdojo_executor_evidence>

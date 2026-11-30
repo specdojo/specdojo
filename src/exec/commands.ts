@@ -76,6 +76,7 @@ import {
   registerSlotsCommand,
 } from "./run/run.js";
 import { readReadySnapshot } from "./schedule/ready.js";
+import { registerShortenRunDirsCommand } from "./shorten-run-dirs.js";
 import {
   buildScheduleIndex,
   computeCpm,
@@ -474,6 +475,8 @@ export function registerExecCommands(program: Command): void {
       printCommandError(error, false);
     }
   });
+
+  registerShortenRunDirsCommand(exec);
 
   const scmd = exec
     .command("scheduler", { hidden: true })

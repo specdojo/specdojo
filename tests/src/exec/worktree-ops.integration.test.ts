@@ -1843,7 +1843,8 @@ describe("exec worktree ops", () => {
     rmSync(join(worktree.path, "docs/stray.md"));
     expect(() => assertCommitScope(fixture.context, worktree, taskId)).not.toThrow();
     expect(commitWorktreeChanges({ context: fixture.context, worktree, taskId }).targets).toContain(
-      `execution/runs/register/${taskId}/${stem}/integrate.log`,
+      // The run directory drops the repeated item ID from the stem (PJR-ZXC8).
+      `execution/runs/register/${taskId}/20261106T160500Z-aabbccdd/integrate.log`,
     );
   });
 

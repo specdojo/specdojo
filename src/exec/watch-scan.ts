@@ -386,13 +386,19 @@ export function collectScheduleObservations(
   return observations;
 }
 
+function runOrderKey(name: string): string {
+  return name.match(/\d{8}T\d{6}/u)?.[0] ?? name;
+}
+
 function latestRegisterRunDir(executionPath: string, id: string): string | undefined {
   const directory = join(executionPath, "runs", "register", id);
   if (!existsSync(directory)) return undefined;
   const runs = readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .sort();
+    // Order by the run's UTC so short (`<UTC>-<rand>`) and legacy (`pjr-…-<UTC>-<rand>`)
+    // directories of one item compare by time, not by the repeated item ID (PJR-ZXC8).
+    .sort((a, b) => runOrderKey(a).localeCompare(runOrderKey(b)) || a.localeCompare(b));
   const last = runs[runs.length - 1];
   return last ? join(directory, last) : undefined;
 }
