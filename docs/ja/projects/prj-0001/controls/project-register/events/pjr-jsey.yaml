@@ -6060,3 +6060,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_adb2782547b94d339ed1da8e0dc898f7
+- v: 1
+  id: reg_d164fba2bc5941dca5c37e65d4120910
+  ts: "2026-11-30T01:14:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: Smoke passed（start=reg_adb2782547b94d339ed1da8e0dc898f7、review=reg_5c40e743a31b481bbd595b3d4f9878c6）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: XRR7・00EK・WVWZ・NTWB）"
+      to: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: 8AT2・M3G0・32BZ・6AAE）"
+  previous_event_id: reg_5c40e743a31b481bbd595b3d4f9878c6

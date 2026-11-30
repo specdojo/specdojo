@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   registered_at: "2026-11-29T23:09:06Z"
+  completed_at: "2026-11-30T01:16:50Z"
+  conclusion: grade list でも --kata と --kind が絞り込みに効くようにし、grade run と同じ選び方にした
 ---
 
 # PJR-6AAE grade list で --kata と --kind が絞り込みに効かない
