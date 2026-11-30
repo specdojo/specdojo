@@ -158,3 +158,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_a800c4a5a18046ad81c9f7866c4b6a4f
+- v: 1
+  id: reg_299a44ded9ff48aebb0f7a0de26bb10a
+  ts: "2026-11-30T19:26:08Z"
+  action: update
+  actor: SpecDojo
+  from_status: review
+  to_status: review
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_4cc73794af964bfd81472e0035428e31

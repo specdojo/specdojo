@@ -119,6 +119,12 @@ specdojo:
 - 直さなかった指摘: 条件付きの F003・F004・F005（minor。再開の説明の重複と文量の指標）は major だけを直す範囲から外した。形式の壊れた `package.json`（`scripts` が object でないなど）では、provider の起動入口の追加は終了コード 1 を残して続き、Git hook・Slidev は例外で止まる。これは grade の指摘になく、今回の範囲から外した（次に手直しするときの材料）。CDFD の枝番の `_ASSUMPTION_`（`U-01`）は残した。これで最後の手直しとする。
 - executor の検証: 変更した 2 文書の Prettier 整形、`npm run validate:history-links` が通った。`lint:md`・`lint:mermaid` などの親の検証は runner に委ねる。型の grade は統合の後にオーケストレーターが流す。
 
+### 5.9. 3 回目の後の grade と夜の手直しの打ち切り
+
+- 3 回目の後の grade（run-id `bps-a3-2026-12-01`）は codex の上限で sol-review-executor から opus-review-executor へ切り替わって流れた。`bps-init-optional` は needs-work 95 になった。
+- 残った major は 1 件である（F001、文書どうしの整合）。条件どうしの整合を確かめる場所と対話での扱いが `bps-init-required` と食い違う。`bps-init-required` は S-02 ですべての整合を書き込む前に確かめ、E-01 では対話で同じ質問を出し直す。本書は S-02 を形式の確かめに限り、S-01 と E-01 で整合を確かめ、対話で問い直すのは provider がない場合だけとしている。`init` のコードに合わせて、どちらか一方に寄せる必要がある。
+- 夜の手直しは 2 回までと決めているため、この指摘は直さずに記録して止めた（specdojo-orchestrator）。ほかの major は CDFD のプロセス ID の `_ASSUMPTION_` だけである。
+
 ## 6. 関連ドキュメント
 
 - 成果物: [[bps-init-required|初期セットアップ・必須プロセス]]、[[bps-init-optional|初期セットアップ・条件付きプロセス]]
