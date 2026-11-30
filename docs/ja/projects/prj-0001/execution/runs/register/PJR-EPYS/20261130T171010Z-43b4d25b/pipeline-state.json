@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-EPYS",
   "run_id": "pjr-epys-20261130T171010Z-43b4d25b",
-  "updated_at": "2026-11-30T17:20:52.274Z",
+  "updated_at": "2026-11-30T17:21:10.287Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
       "started_at": "2026-11-30T17:20:52.274Z",
-      "completed_at": null,
+      "completed_at": "2026-11-30T17:21:10.287Z",
       "artifact_ref": null
     }
   },
