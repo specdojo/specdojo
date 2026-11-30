@@ -2,12 +2,12 @@
 id: bps-init-required-grade-criteria
 document: bps-init-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
-graded_at: "2026-11-30T17:56:24.780Z"
+graded_at: "2026-11-30T18:55:46.696Z"
 graded_by: sol-review-executor
-content_hash: fe36a95545fbb3959851cfd61d9f421e7a2a8650ab93cbaf65dd8e259882a5df
+content_hash: 44b09b8a019762ffbfc1a2b113df1dbedf7c54affd59837911796376a85d6a09
 summary:
-  satisfied: 1
-  unsatisfied: 4
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -15,8 +15,7 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: 条件付き分岐で共通の必須構成を作成する経路と、選択によって変わる出力条件が確定していない。
+    status: satisfied
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -28,19 +27,16 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: 条件付き構成と必須構成の処理分担・実施順が不明確で、条件ごとの機能設計入力を確定できない。
+    status: satisfied
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: E-04 の停止・再実施に対応する受入観点がなく、既存除外規則への追記と「差分なし」の受入条件も整合しない。
+    status: satisfied
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: unsatisfied
-    reason: 条件付き入力に対して共通初期化をどこで実施するかが定まらず、分岐を含むサービス・ユースケースの処理経路を確定できない。
+    status: satisfied

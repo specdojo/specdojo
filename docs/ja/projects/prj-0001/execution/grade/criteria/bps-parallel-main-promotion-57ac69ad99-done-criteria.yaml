@@ -2,12 +2,12 @@
 id: bps-parallel-main-promotion-grade-criteria
 document: bps-parallel-main-promotion
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md
-graded_at: "2026-11-30T18:02:19.456Z"
+graded_at: "2026-11-30T19:01:18.045Z"
 graded_by: sol-review-executor
-content_hash: 7cd9cd7ae94caaaacb51432c8f57993aa97abe4f2479dbe50eea054e4ce049eb
+content_hash: bd8000689212130670425f1fe1661930151117c7417289400d2acbfb144b6372
 summary:
-  satisfied: 1
-  unsatisfied: 4
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 確認要求とS-06の完了条件が矛盾し、S-02の記録確定不能時の処理・出力も不足している。
+    reason: T-03で使用しない枠・予約の記録が無条件の必須入力とされ、トリガー別の前提・入力の適用範囲が一致していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -28,19 +28,16 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: 記録確定不能時の代替出力と後続処理、および確認・削除要求ごとの終了条件が不足し、設計へ渡す処理契約が確定していない。
+    status: satisfied
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: 確認要求の受入結果がS-06の完了条件と一致せず、記録不足・記帳失敗からの復旧シナリオも対応付けられていない。
+    status: satisfied
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: unsatisfied
-    reason: S-02失敗時の記録保持・通知・枠解放・再試行と、S-06の要求別完了条件が未定義で、ユースケース設計に必要な分岐が不足している。
+    status: satisfied

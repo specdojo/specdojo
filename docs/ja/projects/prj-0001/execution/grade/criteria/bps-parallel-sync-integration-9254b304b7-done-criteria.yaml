@@ -2,9 +2,9 @@
 id: bps-parallel-sync-integration-grade-criteria
 document: bps-parallel-sync-integration
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-integration.md
-graded_at: "2026-11-30T18:08:00.418Z"
+graded_at: "2026-11-30T19:06:45.377Z"
 graded_by: sol-review-executor
-content_hash: fa544db78cffeca38cc32387a217a4dbfd24cb8ae829650eb230e9fc296acc4e
+content_hash: 1bdbec4a0f59f276192b70b9a54aab199215b49644e0e330471ea63a53e0755a
 summary:
   satisfied: 1
   unsatisfied: 4
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 状態を追跡しない実行の統合条件が条件付き入力と一致せず、同期の部分確定時の処理・出力も確定していない。
+    reason: 統合不可の場合に結果を記述・確定する処理が抜け、失敗経路の処理と出力が接続していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -29,18 +29,18 @@ criteria:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: unsatisfied
-    reason: 成果統合後に同期取り込みだけが失敗した場合の確定境界と再開条件が不足している。
+    reason: 検証失敗から結果記述・後続記録への接続が欠け、機能設計で必要な失敗時の処理境界と引き渡しを確定できない。
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 検査失敗・時間超過と、同期の公開失敗・取り込み失敗からの再開について受入観点との対応が不足している。
+    reason: E-01の検査失敗・時間超過と、E-04の公開失敗・成果統合後の取り込み失敗について、停止から再開後の成果まで確認する受入対応が不足している。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
     status: unsatisfied
-    reason: 再開時に各処理の到達点を識別し、実施済み処理を省略して残りを完了する条件が不足している。
+    reason: 統合不可の場合の結果生成と後続への引き渡しが定まらず、失敗時のユースケースを一意に設計できない。

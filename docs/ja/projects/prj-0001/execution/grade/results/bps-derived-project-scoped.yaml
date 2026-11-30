@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 91
-graded_at: "2026-11-30T17:47:48.284Z"
+graded_at: "2026-11-30T18:50:29.571Z"
 graded_by: sol-review-executor
-content_hash: aad1e7489f5491d6a22626d2fd32d1bfefda0b1955a1cdb3dfde44b2c5cc4ebd
+content_hash: 7393d286fe666b0e56b04538a43be2465794d434fbae7b3303fa15c1dc32cec7
 source_hashes:
   catalog-entry: abb24ca18c40a38059cbd5d1f4bb736703ed81f61e581d4d4abdc1a6afe281db
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -27,15 +27,15 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 81
+    score: 100
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -71,8 +71,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 1
-    score: 25
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -86,14 +86,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -120,71 +120,83 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 2
-  note: 0
+  major: 2
+  minor: 3
+  note: 1
 findings:
   - id: F001
-    severity: major
-    rule: vp-arc-conciseness
-    line: 29
-    anchor: "- カタログ表示にはカタログの配置設定、登録簿表示には登録簿の配置設定がある。一括要求では未設定の区分を除外する。設定済みの正本が欠ける場合は除外せず `E-01`。"
-    message: 未設定区分を一括生成から除外する判断が21行、29行、69行で3回規定されている。第3章を正本としてトリガーから参照し、E-01の再開条件から正常な未設定区分の扱いを削除すれば、開始条件・異常条件・再開条件を保ったまま同一判断の反復を解消できる。
-    message_ja: 未設定区分を一括生成から除外する判断が21行、29行、69行で3回規定されている。第3章を正本としてトリガーから参照し、E-01の再開条件から正常な未設定区分の扱いを削除すれば、開始条件・異常条件・再開条件を保ったまま同一判断の反復を解消できる。
-    cause:
-      type: document
-  - id: F002
-    severity: major
+    severity: note
     rule: vp-arc-conciseness
     line: 1
     anchor: "# project 構成依存の派生生成"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 32%（1,577 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 27%（1,237 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 32%（1,577 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 27%（1,237 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-dev-testability
     line: 80
-    anchor: "| 変更なし・予定確認 | 鮮度判定で変更なし、または予定確認だけの要求        | 前者は既存表示を利用し、後者は書き込まず予定だけを返す | 鮮度判定の出力、生成前後の差分           |"
+    anchor: "| 変更なし・予定確認 | 鮮度判定で変更なし、または予定確認だけの要求 | 第 5 章の分岐どおり既存表示の利用または予定を返す | 判定結果、生成前後の差分       |"
     message: 鮮度判定の受入観点が「変更なし」に限られ、52行で定める入力変更、出力欠落、判定不能、依存する前段の再生成によって対象段を再生成する経路が確認項目にない。各条件で再生成され、成功後に表示と生成結果を確認できる受入行を追加する必要がある。
     message_ja: 鮮度判定の受入観点が「変更なし」に限られ、52行で定める入力変更、出力欠落、判定不能、依存する前段の再生成によって対象段を再生成する経路が確認項目にない。各条件で再生成され、成功後に表示と生成結果を確認できる受入行を追加する必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F003
     severity: minor
+    rule: vp-qe-done-criteria
+    line: 80
+    anchor: "| 変更なし・予定確認 | 鮮度判定で変更なし、または予定確認だけの要求 | 第 5 章の分岐どおり既存表示の利用または予定を返す | 判定結果、生成前後の差分       |"
+    message: 鮮度判定の再生成経路に対応する受入観点がなく、DC-004 の未充足も未決事項に記載されていない。受入条件を補うか、残る確認範囲を未充足として追跡できるように明示する必要がある。
+    message_ja: 鮮度判定の再生成経路に対応する受入観点がなく、DC-004 の未充足も未決事項に記載されていない。受入条件を補うか、残る確認範囲を未充足として追跡できるように明示する必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: major
     rule: vp-qe-omissions-consistency
-    line: 50
+    line: 89
     anchor: >-
-      一括要求は、実行情報更新、カタログ、登録簿、YAML 表示ページ、ダッシュボード、索引の順に適用可能な段を呼ぶ。実行情報の再計算は
-      [[prj-0001:bps-planning-schedule-event-update|スケジュール計画展開]]、進捗表示は
-      [[prj-0001:bps-reporting-monitoring-detection|報告対象確定・進捗集計]]
-      の責務である。指定区分だけの生成は、前提となる別区分の生成物を補完しない。どの段でも失敗したら一括要求の後続段を起動せず `E-03` とする。
-    message: 「どの段でも失敗したら…E-03」とする記述は、70行と82行で正本の検査不適合をE-02として後続段を止める定義と一致しない。一括要求の後続停止は共通方針として記し、検査不適合はE-02、生成・書き出し失敗はE-03という原因別の分類を維持する必要がある。
-    message_ja: 「どの段でも失敗したら…E-03」とする記述は、70行と82行で正本の検査不適合をE-02として後続段を止める定義と一致しない。一括要求の後続停止は共通方針として記し、検査不適合はE-02、生成・書き出し失敗はE-03という原因別の分類を維持する必要がある。
+      | _ASSUMPTION_: CDFD の個別 ID は未定義。[[prj-0001:dct-business-model-bps\|BPS カタログ]] の概要の `P-10-01〜03` を処理表へ仮対応した | 処理の
+      CDFD プロセス列 | 領域の分割を変えず、CDFD で定義された時点で照合する                               |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     cause:
       type: document
   - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 12
+    anchor: "- 終了点: 適用対象のビューと生成結果の所在を提供した時点、または失敗箇所と再開条件を要求元へ返した時点。"
+    message: 終了点がビューと生成結果の所在の提供、または失敗結果の返却に限られ、52行で定める予定確認だけの正常終了を含んでいない。第6章の条件付きの生成結果と対応するよう、実行予定を返した時点も終了点へ追加する必要がある。
+    message_ja: 終了点がビューと生成結果の所在の提供、または失敗結果の返却に限られ、52行で定める予定確認だけの正常終了を含んでいない。第6章の条件付きの生成結果と対応するよう、実行予定を返した時点も終了点へ追加する必要がある。
+    cause:
+      type: document
+  - id: F006
     severity: major
     rule: vp-qe-config-validity
     line: 89
     anchor: >-
-      | _ASSUMPTION_: 現行 CDFD に個別プロセス ID の一覧がない。カタログ
-      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` の概要から `P-10-01` を対象確定、`P-10-02`
-      を生成、`P-10-03` を閲覧提供へ対応付けた            | 処理の CDFD プロセス列。P-10 の 3 BPS 共通 | 領域の分割は変えず仮の対応として用いる。CDFD
-      で定義された時点で照合する                                         |
+      | _ASSUMPTION_: CDFD の個別 ID は未定義。[[prj-0001:dct-business-model-bps\|BPS カタログ]] の概要の `P-10-01〜03` を処理表へ仮対応した | 処理の
+      CDFD プロセス列 | 領域の分割を変えず、CDFD で定義された時点で照合する                               |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 5
+  satisfied: 3
   total: 5
+  unsatisfied:
+    DC-003:
+      - ARC
+    DC-004:
+      - QE
   detail_ref: bps-derived-project-scoped-grade-criteria
 size_metrics:
-  characters: 5005
+  characters: 4650
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.31
-  operations_characters: 1577
-  operations_ratio: 0.32
+  sample_ratio: 1.22
+  previous_characters: 5005
+  growth_ratio: 0.93
+  operations_characters: 1237
+  operations_ratio: 0.27

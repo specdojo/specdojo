@@ -5,16 +5,16 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-in
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 79
-graded_at: "2026-11-30T18:08:00.418Z"
+score: 81
+graded_at: "2026-11-30T19:06:45.377Z"
 graded_by: sol-review-executor
-content_hash: fa544db78cffeca38cc32387a217a4dbfd24cb8ae829650eb230e9fc296acc4e
+content_hash: 1bdbec4a0f59f276192b70b9a54aab199215b49644e0e330471ea63a53e0755a
 source_hashes:
   catalog-entry: 0a69d6bdfc55c5231ca5509a8dc89e36d01248f8125299e14d91d590f6d28a20
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
-  dependency:bps-parallel-isolation-work: 8e6fc16369bfb30f19da721cb687e9340011028e756556bdcf862776ba41e293
+  dependency:bps-parallel-isolation-work: 2b12cbe7ae1da80b74f7fb22136e790e3daf4c2218cfc35348d7176bbeb0dd5b
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
@@ -22,7 +22,7 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
@@ -30,13 +30,13 @@ categories:
   consistency:
     score: 50
   architecture:
-    score: 83
+    score: 100
   usability:
     score: 94
   implementation:
     score: 75
   quality:
-    score: 69
+    score: 63
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -69,8 +69,8 @@ viewpoints:
     level: 2
     score: 50
   vp-arc-technical-constraints:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -87,8 +87,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 1
+    score: 25
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -108,8 +108,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -121,48 +121,43 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 8
+  major: 7
   minor: 4
   note: 0
 findings:
   - id: F001
     severity: major
     rule: vp-ba-requirements-completeness
-    line: 39
+    line: 49
     anchor: >-
-      | タスクの現在状態と着手の主体 | 実行記録                                    | 統合の直前に、実行中であることと主体の一致を確かめる                       |
-      条件付き。状態を追跡する実行で必須       | 実行記録             |
-    message: 入力表はタスクの現在状態と着手の主体を「状態を追跡する実行で必須」とする一方、29行・S-03・E-02は全実行で実行中状態と主体一致を要求しているため、状態を追跡しない実行が統合できるか決まらない。状態を追跡する場合だけ確認する条件を付けるか、対象範囲を状態追跡する実行に限定する必要がある。
-    message_ja: 入力表はタスクの現在状態と着手の主体を「状態を追跡する実行で必須」とする一方、29行・S-03・E-02は全実行で実行中状態と主体一致を要求しているため、状態を追跡しない実行が統合できるか決まらない。状態を追跡する場合だけ確認する条件を付けるか、対象範囲を状態追跡する実行に限定する必要がある。
+      | `S-02`      | `P-07-04`     | PM（runner が支援）           | 統合可否、遂行報告と証跡                               |
+      統合可のタスクについて、[[bps-task-judgment-integration\|成果統合・実行結果記録]] の `S-01`〜`S-03`
+      に従い結果を記述し、統合してよい変更を確定して作業用の枝へまとめる。統合不可のタスクは統合せず [[bps-parallel-main-promotion\|並行成果の記録・後片付け]]
+      へ渡す                                                                |
+      統合してよい変更と当該の実行の記録だけが作業用の枝にまとまっている                                        | -              |
+    message: S-02は結果の記述を統合可のタスクに限定し、統合不可のタスクを直接「並行成果の記録・後片付け」へ渡しているため、検査に失敗した実行の実施内容・検証結果・停止理由を持つ結果が確定する経路がない。統合可否にかかわらず結果を記述し、その後に統合する経路と停止を記録する経路へ分ける必要がある。
+    message_ja: S-02は結果の記述を統合可のタスクに限定し、統合不可のタスクを直接「並行成果の記録・後片付け」へ渡しているため、検査に失敗した実行の実施内容・検証結果・停止理由を持つ結果が確定する経路がない。統合可否にかかわらず結果を記述し、その後に統合する経路と停止を記録する経路へ分ける必要がある。
     cause:
       type: document
   - id: F002
     severity: major
     rule: vp-arc-cross-document-consistency
-    line: 24
-    anchor: "`T-01` は同時に進むタスクごとに、作業が終わった順に起きる。ほかのタスクの作業の終了を待たない。`T-02` は検査と記述を繰り返さず `S-03` から再開する。"
+    line: 49
+    anchor: >-
+      | `S-02`      | `P-07-04`     | PM（runner が支援）           | 統合可否、遂行報告と証跡                               |
+      統合可のタスクについて、[[bps-task-judgment-integration\|成果統合・実行結果記録]] の `S-01`〜`S-03`
+      に従い結果を記述し、統合してよい変更を確定して作業用の枝へまとめる。統合不可のタスクは統合せず [[bps-parallel-main-promotion\|並行成果の記録・後片付け]]
+      へ渡す                                                                |
+      統合してよい変更と当該の実行の記録だけが作業用の枝にまとまっている                                        | -              |
     message: >-
-      本書はT-02で「検査と記述を繰り返さず」S-03へ進み、E-03では統合先の変更を作業場所へ取り込む再開も許すが、docs/ja/product/010-business-specs/030-business-model/bps-task-verification.mdの「5.
-      処理」は変更を取り込んだ場合に全検査の再実行を要求し、bps-task-judgment-integration.mdのE-03も影響範囲の再検証を要求している。変更を取り込む再開を成果検証へ戻す条件を明記し、検証済みの変更だけを統合する契約に合わせる必要がある。
+      本書S-02は統合不可のタスクを結果の記述を通さず後片付けへ渡すが、docs/ja/product/010-business-specs/030-business-model/bps-task-verification.mdの「5.
+      処理」は「統合不可の判定でも」証跡を成果統合・実行結果記録へ渡して結果を記述させると定め、bps-task-judgment-integration.mdのS-01も統合可否によらず結果を作る。本書でも結果の記述を共通経路に置き、両仕様の契約に合わせる必要がある。
     message_ja: >-
-      本書はT-02で「検査と記述を繰り返さず」S-03へ進み、E-03では統合先の変更を作業場所へ取り込む再開も許すが、docs/ja/product/010-business-specs/030-business-model/bps-task-verification.mdの「5.
-      処理」は変更を取り込んだ場合に全検査の再実行を要求し、bps-task-judgment-integration.mdのE-03も影響範囲の再検証を要求している。変更を取り込む再開を成果検証へ戻す条件を明記し、検証済みの変更だけを統合する契約に合わせる必要がある。
+      本書S-02は統合不可のタスクを結果の記述を通さず後片付けへ渡すが、docs/ja/product/010-business-specs/030-business-model/bps-task-verification.mdの「5.
+      処理」は「統合不可の判定でも」証跡を成果統合・実行結果記録へ渡して結果を記述させると定め、bps-task-judgment-integration.mdのS-01も統合可否によらず結果を作る。本書でも結果の記述を共通経路に置き、両仕様の契約に合わせる必要がある。
     cause:
       type: document
   - id: F003
-    severity: major
-    rule: vp-arc-technical-constraints
-    line: 76
-    anchor: >-
-      | `E-04`  | `S-04`、`S-05` | 登録簿の同期先への転送が競合した、同期先への公開が失敗した、または同期先の取り込みが止まった                                        
-      | 当該タスクの統合と後続の同期 | PM           |
-      元の個票の編集を作業場所に残して止める。同期先の記録や確定済みの記録は消さず、止まった場所と復旧の方法を示す。未解消の間は後続の同期を止める                                     |
-      同期先で競合を解消して公開した後に、`T-02` で `S-03` から再開する                                                                      |
-    message: S-05は成果を統合した後に同期先を取り込むため、取り込み失敗時には成果だけが統合済みとなり得るが、E-04は確定済み記録を保持し、12行の異常時終了条件は統合前への復元を要求している。成果統合済み・同期未完の状態について、保持する成果、復元する範囲、完了とみなさない出力を定義する必要がある。
-    message_ja: S-05は成果を統合した後に同期先を取り込むため、取り込み失敗時には成果だけが統合済みとなり得るが、E-04は確定済み記録を保持し、12行の異常時終了条件は統合前への復元を要求している。成果統合済み・同期未完の状態について、保持する成果、復元する範囲、完了とみなさない出力を定義する必要がある。
-    cause:
-      type: document
-  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 58
@@ -171,45 +166,46 @@ findings:
     message_ja: 58行後半の同期先から統合先への一方向取り込みはS-05に、15行末の単件検証・統合への委譲は13行に既に記載されている。58行は同期先が記録の種類ごとに分かれる点を残し、15行は現行動作の根拠を残して、重複する説明をまとめられる。
     cause:
       type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 並行成果の検証・統合"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.09 倍（7,994 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.09 倍（7,994 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 並行成果の検証・統合"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.83 倍（7,004 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,670 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.83 倍（7,004 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,670 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F006
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 並行成果の検証・統合"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 24%（1,670 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 24%（1,670 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F007
     severity: major
     rule: vp-dev-implementation-readiness
-    line: 76
+    line: 49
     anchor: >-
-      | `E-04`  | `S-04`、`S-05` | 登録簿の同期先への転送が競合した、同期先への公開が失敗した、または同期先の取り込みが止まった                                        
-      | 当該タスクの統合と後続の同期 | PM           |
-      元の個票の編集を作業場所に残して止める。同期先の記録や確定済みの記録は消さず、止まった場所と復旧の方法を示す。未解消の間は後続の同期を止める                                     |
-      同期先で競合を解消して公開した後に、`T-02` で `S-03` から再開する                                                                      |
-    message: E-04は転送競合、公開失敗、成果統合後の取り込み失敗を一律にT-02・S-03から再開させるが、再開入力に転送済み・公開済み・成果統合済み・取り込み済みの到達点と、それに応じてS-04・S-05を実施または省略する条件がない。既に確定した処理を識別して残りだけを完了できる再開条件を追加する必要がある。
-    message_ja: E-04は転送競合、公開失敗、成果統合後の取り込み失敗を一律にT-02・S-03から再開させるが、再開入力に転送済み・公開済み・成果統合済み・取り込み済みの到達点と、それに応じてS-04・S-05を実施または省略する条件がない。既に確定した処理を識別して残りだけを完了できる再開条件を追加する必要がある。
+      | `S-02`      | `P-07-04`     | PM（runner が支援）           | 統合可否、遂行報告と証跡                               |
+      統合可のタスクについて、[[bps-task-judgment-integration\|成果統合・実行結果記録]] の `S-01`〜`S-03`
+      に従い結果を記述し、統合してよい変更を確定して作業用の枝へまとめる。統合不可のタスクは統合せず [[bps-parallel-main-promotion\|並行成果の記録・後片付け]]
+      へ渡す                                                                |
+      統合してよい変更と当該の実行の記録だけが作業用の枝にまとまっている                                        | -              |
+    message: S-02の統合不可分岐では結果記述の呼び出しが省かれる一方、後続のbps-parallel-main-promotionのS-02は残したタスクの実行計画と結果を記録へまとめる。検証失敗時にも結果を生成する処理、後続へ渡す証跡・結果、記述に失敗した場合の停止先を、参照先の規則と対応付けて定める必要がある。
+    message_ja: S-02の統合不可分岐では結果記述の呼び出しが省かれる一方、後続のbps-parallel-main-promotionのS-02は残したタスクの実行計画と結果を記録へまとめる。検証失敗時にも結果を生成する処理、後続へ渡す証跡・結果、記述に失敗した場合の停止先を、参照先の規則と対応付けて定める必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-dev-testability
-    line: 89
+    line: 98
     anchor: >-
       | 同期先の競合（`E-04`）         | 同期先で同じ個票の同じ箇所が先に変わっている                     |
       個票の編集を作業場所に残して止まり、同期先の記録は消えない                         | 同期先の状態、停止の記録         |
@@ -217,48 +213,49 @@ findings:
     message_ja: 第8章にはE-01の検査失敗・時間超過に対応する受入行がなく、E-04も同期先の競合だけで、公開失敗や成果統合後の取り込み失敗からの復旧を確認できない。sampleが主要例外ごとに再開後の成果まで確認している粒度を参考に、停止範囲、保持内容、他タスクの継続、再開後の成果を確かめる行を追加する必要がある。
     cause:
       type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 98
+    anchor: >-
+      | 同期先の競合（`E-04`）         | 同期先で同じ個票の同じ箇所が先に変わっている                     |
+      個票の編集を作業場所に残して止まり、同期先の記録は消えない                         | 同期先の状態、停止の記録         |
+    message: 現在の本文では、DC-001に必要な状態追跡有無による正確な処理条件、DC-003・DC-005に必要な同期の部分確定後の設計条件、DC-004に必要な主要例外と再開経路の受入対応がそろっていない。該当する処理・例外・受入観点を補い、各条件を本文で確認できるようにする必要がある。
+    message_ja: 現在の本文では、DC-001に必要な状態追跡有無による正確な処理条件、DC-003・DC-005に必要な同期の部分確定後の設計条件、DC-004に必要な主要例外と再開経路の受入対応がそろっていない。該当する処理・例外・受入観点を補い、各条件を本文で確認できるようにする必要がある。
+    cause:
+      type: document
   - id: F009
     severity: major
     rule: vp-qe-done-criteria
-    line: 76
+    line: 49
     anchor: >-
-      | `E-04`  | `S-04`、`S-05` | 登録簿の同期先への転送が競合した、同期先への公開が失敗した、または同期先の取り込みが止まった                                        
-      | 当該タスクの統合と後続の同期 | PM           |
-      元の個票の編集を作業場所に残して止める。同期先の記録や確定済みの記録は消さず、止まった場所と復旧の方法を示す。未解消の間は後続の同期を止める                                     |
-      同期先で競合を解消して公開した後に、`T-02` で `S-03` から再開する                                                                      |
-    message: 現在の本文では、DC-001に必要な状態追跡有無による正確な処理条件、DC-003・DC-005に必要な同期の部分確定後の設計条件、DC-004に必要な主要例外と再開経路の受入対応がそろっていない。該当する処理・例外・受入観点を補い、各条件を本文で確認できるようにする必要がある。
-    message_ja: 現在の本文では、DC-001に必要な状態追跡有無による正確な処理条件、DC-003・DC-005に必要な同期の部分確定後の設計条件、DC-004に必要な主要例外と再開経路の受入対応がそろっていない。該当する処理・例外・受入観点を補い、各条件を本文で確認できるようにする必要がある。
+      | `S-02`      | `P-07-04`     | PM（runner が支援）           | 統合可否、遂行報告と証跡                               |
+      統合可のタスクについて、[[bps-task-judgment-integration\|成果統合・実行結果記録]] の `S-01`〜`S-03`
+      に従い結果を記述し、統合してよい変更を確定して作業用の枝へまとめる。統合不可のタスクは統合せず [[bps-parallel-main-promotion\|並行成果の記録・後片付け]]
+      へ渡す                                                                |
+      統合してよい変更と当該の実行の記録だけが作業用の枝にまとまっている                                        | -              |
+    message: 今回の本文では、統合不可のタスクが結果記述を通らないため、DC-001の処理・出力の正確性と、DC-003・DC-005の設計入力となる失敗経路の接続を確認できない。結果を記述してから統合可否で分岐する処理を明示し、後続が受け取る結果まで対応付ける必要がある。
+    message_ja: 今回の本文では、統合不可のタスクが結果記述を通らないため、DC-001の処理・出力の正確性と、DC-003・DC-005の設計入力となる失敗経路の接続を確認できない。結果を記述してから統合可否で分岐する処理を明示し、後続が受け取る結果まで対応付ける必要がある。
     cause:
       type: document
   - id: F010
     severity: major
     rule: vp-qe-omissions-consistency
-    line: 50
+    line: 49
     anchor: >-
-      | `S-03`      | `P-07-04`     | PM（runner が支援）           | 作業用の枝、タスクの現在状態と着手の主体、統合先の状態 |
-      統合の順番を取り、ほかのタスクの統合・状態の記録・記録の再生成が終わるまで待つ。順番を得たら、当該タスクが実行中で着手の主体と一致すること、統合先に確定待ちの変更や重なる未確定の変更がないこと、分岐の後に統合先で評価結果が変わっていないことを確かめる         
-      | 当該タスクが統合の順番を持ち、統合の条件がそろっている                                                    | `E-02`、`E-03` |
-    message: S-03とE-02は実行状態と着手主体の確認を無条件で要求するが、入力表39行ではその情報を状態追跡する実行だけの必須入力としている。入力が不要となる経路では確認を省略することと、その経路の完了条件を明示し、入力の必須性と処理条件を一致させる必要がある。
-    message_ja: S-03とE-02は実行状態と着手主体の確認を無条件で要求するが、入力表39行ではその情報を状態追跡する実行だけの必須入力としている。入力が不要となる経路では確認を省略することと、その経路の完了条件を明示し、入力の必須性と処理条件を一致させる必要がある。
+      | `S-02`      | `P-07-04`     | PM（runner が支援）           | 統合可否、遂行報告と証跡                               |
+      統合可のタスクについて、[[bps-task-judgment-integration\|成果統合・実行結果記録]] の `S-01`〜`S-03`
+      に従い結果を記述し、統合してよい変更を確定して作業用の枝へまとめる。統合不可のタスクは統合せず [[bps-parallel-main-promotion\|並行成果の記録・後片付け]]
+      へ渡す                                                                |
+      統合してよい変更と当該の実行の記録だけが作業用の枝にまとまっている                                        | -              |
+    message: S-02の出力・完了条件は統合可の場合だけを記述し、統合不可の場合は後片付けへの引き渡しだけを示しているため、失敗したタスクの結果を誰が確定して後続へ渡すかが欠落している。統合不可の分岐にも結果の確定条件と引き渡し先を示し、後続が必要とする結果が必ずそろうようにする必要がある。
+    message_ja: S-02の出力・完了条件は統合可の場合だけを記述し、統合不可の場合は後片付けへの引き渡しだけを示しているため、失敗したタスクの結果を誰が確定して後続へ渡すかが欠落している。統合不可の分岐にも結果の確定条件と引き渡し先を示し、後続が必要とする結果が必ずそろうようにする必要がある。
     cause:
       type: document
   - id: F011
     severity: major
-    rule: vp-ops-operability
-    line: 76
-    anchor: >-
-      | `E-04`  | `S-04`、`S-05` | 登録簿の同期先への転送が競合した、同期先への公開が失敗した、または同期先の取り込みが止まった                                        
-      | 当該タスクの統合と後続の同期 | PM           |
-      元の個票の編集を作業場所に残して止める。同期先の記録や確定済みの記録は消さず、止まった場所と復旧の方法を示す。未解消の間は後続の同期を止める                                     |
-      同期先で競合を解消して公開した後に、`T-02` で `S-03` から再開する                                                                      |
-    message: E-04は同期先で競合を解消して公開することを全ケースの再開条件にしているため、公開は成功済みで統合先への取り込みだけが失敗した場合に何を直して再開するか判断できない。転送・公開の失敗と取り込みの失敗を分け、各ケースの確認先、残す確定済み成果、復旧完了条件を示す必要がある。
-    message_ja: E-04は同期先で競合を解消して公開することを全ケースの再開条件にしているため、公開は成功済みで統合先への取り込みだけが失敗した場合に何を直して再開するか判断できない。転送・公開の失敗と取り込みの失敗を分け、各ケースの確認先、残す確定済み成果、復旧完了条件を示す必要がある。
-    cause:
-      type: document
-  - id: F012
-    severity: major
     rule: vp-qe-config-validity
-    line: 95
+    line: 104
     anchor: >-
       | _ASSUMPTION_: CDFD プロセス `P-07-03`・`P-07-04`
       は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
@@ -267,6 +264,10 @@ findings:
       が個別プロセスを定めたら、ID と名称を照合して直す                                      |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+level_corrections:
+  - viewpoint: vp-qe-done-criteria
+    original_level: 2
+    corrected_level: 1
 done_criteria:
   satisfied: 1
   total: 5
@@ -281,9 +282,11 @@ done_criteria:
       - DEV
   detail_ref: bps-parallel-sync-integration-grade-criteria
 size_metrics:
-  characters: 7004
+  characters: 7994
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.83
+  sample_ratio: 2.09
+  previous_characters: 7004
+  growth_ratio: 1.14
   operations_characters: 1670
-  operations_ratio: 0.24
+  operations_ratio: 0.21

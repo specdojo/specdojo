@@ -2,12 +2,12 @@
 id: bps-derived-document-wide-grade-criteria
 document: bps-derived-document-wide
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md
-graded_at: "2026-11-30T17:45:11.340Z"
+graded_at: "2026-11-30T18:48:08.389Z"
 graded_by: sol-review-executor
-content_hash: 9b61346d04a079da57b9f094db3c7e9c47e28ec70be7ea68da21db7cd136754a
+content_hash: d0440464206b1e9cd4504b24f684f7c2f38e05b0179178e181436a355e5ed049
 summary:
-  satisfied: 3
-  unsatisfied: 2
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -15,8 +15,7 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: YAML ゼロ件時に索引生成まで省略する読みになる分岐があり、要求区分に対応する処理を正確に確定できない。
+    status: satisfied
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -35,7 +34,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 索引を含む要求の YAML ゼロ件時、および T-02 のページ未生成・CLI 不在時について受入条件との対応が不足している。
+    reason: T-02 の変更・未追跡 YAML のページ未生成時と CLI 不在時について、期待成果・確認記録・親検証への引き渡しに対応する受入条件が不足している。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

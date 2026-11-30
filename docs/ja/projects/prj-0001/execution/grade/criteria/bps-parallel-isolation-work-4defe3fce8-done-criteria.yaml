@@ -2,12 +2,12 @@
 id: bps-parallel-isolation-work-grade-criteria
 document: bps-parallel-isolation-work
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md
-graded_at: "2026-11-30T17:59:29.487Z"
+graded_at: "2026-11-30T18:58:14.983Z"
 graded_by: sol-review-executor
-content_hash: 8e6fc16369bfb30f19da721cb687e9340011028e756556bdcf862776ba41e293
+content_hash: 2b12cbe7ae1da80b74f7fb22136e790e3daf4c2218cfc35348d7176bbeb0dd5b
 summary:
-  satisfied: 2
-  unsatisfied: 3
+  satisfied: 3
+  unsatisfied: 2
   total: 5
 criteria:
   - id: DC-001
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: E-02 に含まれる記録確定失敗について、確定待ちの重複がない場合の再開条件が不足している。
+    reason: 再実行の用意が失敗した場合の予約について、E-01 の保持と未決事項の一律解放が矛盾している。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -34,12 +34,11 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: E-01 の受入条件が再実行時の未統合予約の保持に対応せず、処置と期待結果が一致していない。
+    status: satisfied
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
     status: unsatisfied
-    reason: 記録確定失敗の原因解消から S-03 を再試行する条件がなく、例外ユースケースの実装設計に必要な復帰経路が欠けている。
+    reason: 再実行失敗時の予約を保持・解放のどちらで実装するか、本文全体で一意に定まっていない。

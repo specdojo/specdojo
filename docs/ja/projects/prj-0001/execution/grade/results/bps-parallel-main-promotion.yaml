@@ -5,16 +5,16 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-pr
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 78
-graded_at: "2026-11-30T18:02:19.456Z"
+score: 91
+graded_at: "2026-11-30T19:01:18.045Z"
 graded_by: sol-review-executor
-content_hash: 7cd9cd7ae94caaaacb51432c8f57993aa97abe4f2479dbe50eea054e4ce049eb
+content_hash: bd8000689212130670425f1fe1661930151117c7417289400d2acbfb144b6372
 source_hashes:
   catalog-entry: bbf3c4af03d471bc678253bb52ddb3d84ffdee69c9057736abc41b7a284f6546
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
-  dependency:bps-parallel-sync-integration: fa544db78cffeca38cc32387a217a4dbfd24cb8ae829650eb230e9fc296acc4e
+  dependency:bps-parallel-sync-integration: 1bdbec4a0f59f276192b70b9a54aab199215b49644e0e330471ea63a53e0755a
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
@@ -22,21 +22,21 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
-    score: 83
+    score: 92
   consistency:
-    score: 50
+    score: 88
   architecture:
     score: 100
   usability:
     score: 94
   implementation:
-    score: 75
+    score: 88
   quality:
-    score: 56
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,14 +60,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -87,14 +87,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -108,8 +108,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -121,39 +121,22 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 8
-  minor: 4
+  major: 1
+  minor: 8
   note: 0
 findings:
   - id: F001
-    severity: major
+    severity: minor
     rule: vp-ba-requirements-completeness
-    line: 52
+    line: 40
     anchor: >-
-      | `S-06`      | `P-07-05`     | runner（人の要求で起動）      | 作業場所と作業用の枝の一覧             |
-      作業場所のない作業用の枝を確かめ、統合先に統合済みの枝だけを削除する。統合されていない枝は常に残す。確かめるだけの要求では削除しない                                                                       
-      | 作業場所のない統合済みの枝がなく、未統合の枝は残っていて一覧で確認できる                       | `E-01` |
-    message: S-06は「確かめるだけの要求では削除しない」とする一方、完了条件を「作業場所のない統合済みの枝がなく」としているため、統合済みの枝が残る確認要求を完了できない。確認要求は枝と統合状態の一覧を得た時点、削除要求は統合済みの枝を削除した時点として完了条件を分ける必要がある。
-    message_ja: S-06は「確かめるだけの要求では削除しない」とする一方、完了条件を「作業場所のない統合済みの枝がなく」としているため、統合済みの枝が残る確認要求を完了できない。確認要求は枝と統合状態の一覧を得た時点、削除要求は統合済みの枝を削除した時点として完了条件を分ける必要がある。
+      | 予約した変更範囲と実行の枠 | 実行記録                                                | 解放する予約と枠、残す予約を決める                     |
+      ○                                        | 実行記録             |
+    message: T-03はS-06だけを行い、対象プロジェクトと作業場所・枝の一覧で確認できる要求だが、「予約した変更範囲と実行の枠」が全トリガーで必須になっている。過去の枠・予約の記録がなくても孤立した枝を確認できるよう、この入力の必須性を利用する処理に限定し、31行の前提条件の適用範囲も合わせる必要がある。
+    message_ja: T-03はS-06だけを行い、対象プロジェクトと作業場所・枝の一覧で確認できる要求だが、「予約した変更範囲と実行の枠」が全トリガーで必須になっている。過去の枠・予約の記録がなくても孤立した枝を確認できるよう、この入力の必須性を利用する処理に限定し、31行の前提条件の適用範囲も合わせる必要がある。
     cause:
       type: document
   - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 48
-    anchor: >-
-      | `S-02`      | `P-07-05`     | owner ロール（runner が支援） | 統合の後に書いた記録                   |
-      統合の後に書いた状態の変化（完了、中断、延期、再開）と、作業場所を残したタスクの実行計画と結果を、実行ごとに 1 件の記録のまとまりとして確定する。同期先を使うプロジェクトでは、状態の変化を同期先へ記録する |
-      成功・失敗・延期・再開のどれで終わっても、統合先の作業ツリーに未確定の実行の記録が残っていない | `E-02` |
-    message: >-
-      S-02は成功・失敗・延期・再開のすべてで未確定の実行記録が残らないことを要求するが、docs/ja/specdojo/guides/schedule-operation-guide.mdの「1.3.
-      実行記録の記帳」は、必須記録がそろわないrunやcommitできない場合に記録を作業ツリーへ残し、次の操作を示すと定めている。現行動作からの復元という位置づけに合わせ、記録確定不能時の例外と代替成果を追加する必要がある。
-    message_ja: >-
-      S-02は成功・失敗・延期・再開のすべてで未確定の実行記録が残らないことを要求するが、docs/ja/specdojo/guides/schedule-operation-guide.mdの「1.3.
-      実行記録の記帳」は、必須記録がそろわないrunやcommitできない場合に記録を作業ツリーへ残し、次の操作を示すと定めている。現行動作からの復元という位置づけに合わせ、記録確定不能時の例外と代替成果を追加する必要がある。
-    cause:
-      type: document
-  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 55
@@ -162,103 +145,76 @@ findings:
     message_ja: 55行の「枝を消せなかった場合も統合と完了を取り消さない」はE-01に、56行の「異常終了後は枠の生存確認が止まれば後続が引き取る」はE-03に記載済みである。両補足を例外表への参照にまとめるか削除すれば、判断情報を失わず重複を減らせる。
     cause:
       type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 並行成果の記録・後片付け"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.88 倍（7,183 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.88 倍（7,183 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 並行成果の記録・後片付け"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.7 倍（6,488 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 26%（1,869 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.7 倍（6,488 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 26%（1,869 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F005
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 並行成果の記録・後片付け"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 27%（1,748 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 27%（1,748 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F006
-    severity: major
     rule: vp-dev-implementation-readiness
-    line: 48
+    line: 40
     anchor: >-
-      | `S-02`      | `P-07-05`     | owner ロール（runner が支援） | 統合の後に書いた記録                   |
-      統合の後に書いた状態の変化（完了、中断、延期、再開）と、作業場所を残したタスクの実行計画と結果を、実行ごとに 1 件の記録のまとまりとして確定する。同期先を使うプロジェクトでは、状態の変化を同期先へ記録する |
-      成功・失敗・延期・再開のどれで終わっても、統合先の作業ツリーに未確定の実行の記録が残っていない | `E-02` |
-    message: S-02の例外は同期先への公開失敗だけで、必須記録の不足や統合先での記録確定失敗を扱っていない。未確定記録の保持先、通知内容、S-05の枠解放を続けるか、どこから再試行するかを定めないと、終了処理と復旧処理を実装設計へ落とせない。
-    message_ja: S-02の例外は同期先への公開失敗だけで、必須記録の不足や統合先での記録確定失敗を扱っていない。未確定記録の保持先、通知内容、S-05の枠解放を続けるか、どこから再試行するかを定めないと、終了処理と復旧処理を実装設計へ落とせない。
+      | 予約した変更範囲と実行の枠 | 実行記録                                                | 解放する予約と枠、残す予約を決める                     |
+      ○                                        | 実行記録             |
+    message: S-06が使用しない枠・予約の記録まで必須入力とされ、31行にもその記録を参照する前提があるため、T-03の開始検証に不要な依存を実装し得る。枠・予約の入力と参照可否の検証を、それらを使用するT-01・T-02の処理に限定する必要がある。
+    message_ja: S-06が使用しない枠・予約の記録まで必須入力とされ、31行にもその記録を参照する前提があるため、T-03の開始検証に不要な依存を実装し得る。枠・予約の入力と参照可否の検証を、それらを使用するT-01・T-02の処理に限定する必要がある。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-dev-testability
-    line: 81
+    line: 85
     anchor: >-
-      | 実行全体の記録のまとまり       | 並行した実行が、統合の後に完了と中断を書いて終わる       | 統合の後の状態の変化と実行の記録が 1 件のまとまりとして確定し、作業ツリーに未確定の記録が残らない |
-      統合先の履歴、作業ツリーの状態     |
+      | 記録の確定の失敗（`E-04`）     | 計画だけを残して止まった実行を含む並行した実行が終わる   | その実行の記録は確定されず作業ツリーに残り、残した場所と次の操作が示される。ほかの記録は確定し、枠は解放される |
+      統合先の履歴、作業ツリーの状態、警告 |
     message: 実行全体の記録について確定成功時だけを検証しており、必須記録が不足する場合や記帳に失敗する場合の保持内容・通知・再試行を確かめる行がない。記録確定不能時の例外を定めたうえで、その代替成果と復旧後の期待結果を受入観点へ追加する必要がある。
     message_ja: 実行全体の記録について確定成功時だけを検証しており、必須記録が不足する場合や記帳に失敗する場合の保持内容・通知・再試行を確かめる行がない。記録確定不能時の例外を定めたうえで、その代替成果と復旧後の期待結果を受入観点へ追加する必要がある。
     cause:
       type: document
-  - id: F008
-    severity: major
+  - id: F007
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 52
+    line: 40
     anchor: >-
-      | `S-06`      | `P-07-05`     | runner（人の要求で起動）      | 作業場所と作業用の枝の一覧             |
-      作業場所のない作業用の枝を確かめ、統合先に統合済みの枝だけを削除する。統合されていない枝は常に残す。確かめるだけの要求では削除しない                                                                       
-      | 作業場所のない統合済みの枝がなく、未統合の枝は残っていて一覧で確認できる                       | `E-01` |
-    message: 確認のみの要求でも削除済みを求めるS-06の完了条件と、S-02の記録確定不能時の代替経路の欠落により、DC-001・DC-003・DC-004・DC-005を満たしたと確認できない。要求別の完了条件と記録確定不能時の出力・再開条件を補い、対応する受入観点を整える必要がある。
-    message_ja: 確認のみの要求でも削除済みを求めるS-06の完了条件と、S-02の記録確定不能時の代替経路の欠落により、DC-001・DC-003・DC-004・DC-005を満たしたと確認できない。要求別の完了条件と記録確定不能時の出力・再開条件を補い、対応する受入観点を整える必要がある。
+      | 予約した変更範囲と実行の枠 | 実行記録                                                | 解放する予約と枠、残す予約を決める                     |
+      ○                                        | 実行記録             |
+    message: 確認だけを行うT-03にも枠・予約の記録を必須とする入力表は、T-03の受領情報とS-06の使用入力に一致せず、DC-001が求める前提・入力の正確性を満たし切れていない。トリガー別に必須性を限定して、入力表と開始前の確認条件を一致させる必要がある。
+    message_ja: 確認だけを行うT-03にも枠・予約の記録を必須とする入力表は、T-03の受領情報とS-06の使用入力に一致せず、DC-001が求める前提・入力の正確性を満たし切れていない。トリガー別に必須性を限定して、入力表と開始前の確認条件を一致させる必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 40
+    anchor: >-
+      | 予約した変更範囲と実行の枠 | 実行記録                                                | 解放する予約と枠、残す予約を決める                     |
+      ○                                        | 実行記録             |
+    message: 25行ではT-03の処理をS-06だけに限定している一方、入力表はS-06が使用しない枠・予約まで無条件に必須としている。トリガーごとの処理範囲と必須入力が一致するよう、40行と関連する31行の適用条件を明示する必要がある。
+    message_ja: 25行ではT-03の処理をS-06だけに限定している一方、入力表はS-06が使用しない枠・予約まで無条件に必須としている。トリガーごとの処理範囲と必須入力が一致するよう、40行と関連する31行の適用条件を明示する必要がある。
     cause:
       type: document
   - id: F009
     severity: major
-    rule: vp-qe-verifiability
-    line: 52
-    anchor: >-
-      | `S-06`      | `P-07-05`     | runner（人の要求で起動）      | 作業場所と作業用の枝の一覧             |
-      作業場所のない作業用の枝を確かめ、統合先に統合済みの枝だけを削除する。統合されていない枝は常に残す。確かめるだけの要求では削除しない                                                                       
-      | 作業場所のない統合済みの枝がなく、未統合の枝は残っていて一覧で確認できる                       | `E-01` |
-    message: >-
-      S-06の完了条件は統合済みの孤立した枝が存在しないことを求めるが、83行の受入観点は確認要求で何も消えないことを求めている。同じ入力に対して両条件を満たせないため、確認と削除それぞれのpass /
-      fail条件を一致させる必要がある。
-    message_ja: >-
-      S-06の完了条件は統合済みの孤立した枝が存在しないことを求めるが、83行の受入観点は確認要求で何も消えないことを求めている。同じ入力に対して両条件を満たせないため、確認と削除それぞれのpass /
-      fail条件を一致させる必要がある。
-    cause:
-      type: document
-  - id: F010
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 12
-    anchor: "- 終了点: タスクごとの実行状態と実行全体の記録が残り、統合済みの作業場所と枝が片付き、未統合の作業場所と枝が対で残り、実行の枠が解放された時点"
-    message: 終了点は常に実行全体の記録確定と枠解放を要求する一方、25行ではT-03がS-06だけを行うため、過去に残った枝を確認する要求の終了を判定できない。T-01・T-02・T-03それぞれについて適用する出力と終了条件を区別し、確認のみで枝を残す場合やE-01で警告を残す場合の終了も明示する必要がある。
-    message_ja: 終了点は常に実行全体の記録確定と枠解放を要求する一方、25行ではT-03がS-06だけを行うため、過去に残った枝を確認する要求の終了を判定できない。T-01・T-02・T-03それぞれについて適用する出力と終了条件を区別し、確認のみで枝を残す場合やE-01で警告を残す場合の終了も明示する必要がある。
-    cause:
-      type: document
-  - id: F011
-    severity: major
-    rule: vp-ops-operability
-    line: 73
-    anchor: >-
-      | `E-02`  | `S-02`         | 同期先を使うプロジェクトで、状態の変化を同期先へ公開できなかった     | 当該の記録の公開と後続の同期 | PM     |
-      公開済みの記録は取り消さず、公開できなかった記録を同期先の作業場所に残して止める。未解消の間は後続の同期を止める | 同期先の記録を公開した後に、止まった操作をやり直す                    |
-    message: E-02は同期先への公開失敗に限定され、同期を使わない実行を含むS-02の記帳失敗や記録不足からの復旧を定めていない。未確定記録を保持したことを誰にどう知らせ、記録の補完または確定失敗の解消後に何を再実行するかを追加する必要がある。
-    message_ja: E-02は同期先への公開失敗に限定され、同期を使わない実行を含むS-02の記帳失敗や記録不足からの復旧を定めていない。未確定記録を保持したことを誰にどう知らせ、記録の補完または確定失敗の解消後に何を再実行するかを追加する必要がある。
-    cause:
-      type: document
-  - id: F012
-    severity: major
     rule: vp-qe-config-validity
-    line: 92
+    line: 94
     anchor: >-
       | _ASSUMPTION_: CDFD プロセス `P-07-05`
       は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
@@ -268,22 +224,18 @@ findings:
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 1
+  satisfied: 4
   total: 5
   unsatisfied:
     DC-001:
       - BA
-    DC-003:
-      - ARC
-    DC-004:
-      - QE
-    DC-005:
-      - DEV
   detail_ref: bps-parallel-main-promotion-grade-criteria
 size_metrics:
-  characters: 6488
+  characters: 7183
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.7
-  operations_characters: 1748
-  operations_ratio: 0.27
+  sample_ratio: 1.88
+  previous_characters: 6488
+  growth_ratio: 1.11
+  operations_characters: 1869
+  operations_ratio: 0.26

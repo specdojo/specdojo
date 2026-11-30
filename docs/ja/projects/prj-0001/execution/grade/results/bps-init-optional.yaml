@@ -5,10 +5,10 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 79
-graded_at: "2026-11-30T17:53:11.820Z"
+score: 81
+graded_at: "2026-11-30T18:53:27.887Z"
 graded_by: sol-review-executor
-content_hash: ff84a898cbcd0ce8a06d7ad60b5d21a6ea61e4e96f2b467dcbffccc06e8d5929
+content_hash: b83f7073416656497ee588d1fc363e58d667c60f8562b2305514337f1ff2a74f
 source_hashes:
   catalog-entry: c7f336c700867842e8e25a8e5dbaa8b256b4b1e36c29faf442a96c1618bea90c
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -21,21 +21,21 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
-    score: 75
+    score: 83
   consistency:
     score: 50
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
-    score: 75
+    score: 50
   quality:
-    score: 56
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,8 +59,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 1
-    score: 25
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -71,8 +71,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -80,11 +80,11 @@ viewpoints:
     level: 2
     score: 50
   vp-dev-change-impact:
+    level: 2
+    score: 50
+  vp-dev-testability:
     level: 4
     score: 100
-  vp-dev-testability:
-    level: 3
-    score: 75
   vp-qe-done-criteria:
     level: 2
     score: 50
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -116,178 +116,188 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 9
-  minor: 1
+  major: 7
+  minor: 3
   note: 0
 findings:
   - id: F001
     severity: major
     rule: vp-ba-requirements-completeness
-    line: 66
+    line: 81
     anchor: >-
-      | provider ごとの雛形と起動入口 | 全参加者、AI Agent     | 選んだ provider の分だけ揃い、選ばない provider の分がない         | 稼働構成                
-      | オーケストレーターの起動         |
+      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
+      そのファイルの配置だけ               | ARC  |
+      上書きせず、スキップしたことを示す                                                                 | `S-08`
+      で既存の内容と導入条件の差を判断する                                                                            |
     message: >-
-      出力の確定条件を「選ばない provider の分がない」としているが、既存構成を保護する方針では、以前からある未選択 provider
-      の構成は残り得る。今回新たに配置する対象と既存構成を含む最終状態を区別し、既存構成を削除せずに満たせる受入条件へ修正する必要がある。
+      E-03 は配置先のファイルが既にあればファイル全体をスキップすると定義しているが、provider の起動入口や Git hook・Slidev の導入では、既存の package.json の項目を保持しながら不足する
+      scripts・依存を追加する。ファイル全体を保持する対象と既存項目を保持して不足項目を追加する対象を分け、利用者が期待できる変更内容を明示する必要がある。
     message_ja: >-
-      出力の確定条件を「選ばない provider の分がない」としているが、既存構成を保護する方針では、以前からある未選択 provider
-      の構成は残り得る。今回新たに配置する対象と既存構成を含む最終状態を区別し、既存構成を削除せずに満たせる受入条件へ修正する必要がある。
+      E-03 は配置先のファイルが既にあればファイル全体をスキップすると定義しているが、provider の起動入口や Git hook・Slidev の導入では、既存の package.json の項目を保持しながら不足する
+      scripts・依存を追加する。ファイル全体を保持する対象と既存項目を保持して不足項目を追加する対象を分け、利用者が期待できる変更内容を明示する必要がある。
     cause:
       type: document
   - id: F002
     severity: major
-    rule: vp-ba-requirements-completeness
-    line: 80
+    rule: vp-arc-cross-document-consistency
+    line: 81
     anchor: >-
-      | `E-04`  | `S-05`         | 規模別の雛形からカタログを作れない                                                            |
-      カタログ以降の配置         | ARC  | 理由を示して停止する。注意の対象は示して続ける                                           |
-      原因を除いて再実施する。カタログを作らずに進め、後から `P-03` で整えることも代替成果とする     |
+      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
+      そのファイルの配置だけ               | ARC  |
+      上書きせず、スキップしたことを示す                                                                 | `S-08`
+      で既存の内容と導入条件の差を判断する                                                                            |
     message: >-
-      E-04
-      は同じ検出条件に「理由を示して停止する」と「注意の対象は示して続ける」を併記しており、停止と継続を選ぶ条件が分からない。カタログを確定できない失敗と、配置を継続できる警告を分け、それぞれの後続処理と代替成果を定義する必要がある。
+      本文 E-03
+      の「配置先に同じファイルが既にある」場合は「そのファイルの配置だけ」を停止するという規則と、94行の「既存ファイルの差分なし」は、docs/ja/specdojo/references/command-reference.md
+      の147行にある既存 package.json への起動スクリプト追加、および149〜153・249〜252行にある不足依存・script の追加と一致しない。既存項目の維持とファイル全体の無変更を区別して整合させる必要がある。
     message_ja: >-
-      E-04
-      は同じ検出条件に「理由を示して停止する」と「注意の対象は示して続ける」を併記しており、停止と継続を選ぶ条件が分からない。カタログを確定できない失敗と、配置を継続できる警告を分け、それぞれの後続処理と代替成果を定義する必要がある。
+      本文 E-03
+      の「配置先に同じファイルが既にある」場合は「そのファイルの配置だけ」を停止するという規則と、94行の「既存ファイルの差分なし」は、docs/ja/specdojo/references/command-reference.md
+      の147行にある既存 package.json への起動スクリプト追加、および149〜153・249〜252行にある不足依存・script の追加と一致しない。既存項目の維持とファイル全体の無変更を区別して整合させる必要がある。
     cause:
       type: document
   - id: F003
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 78
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 62
     anchor: >-
-      | `E-02`  | `S-04`         | 選んだ provider の配布原本に通常の executor か reporter の定義がない                          |
-      委譲の構成以降             | ARC  | 理由を示して停止する。それまでに書いた構成は残る                                         | 原本を直すか provider
-      を選び直して再実施する。_ASSUMPTION_: 再実施で残りを補える（9章 `U-02`） |
+      再実施は失敗した配置へ直接戻らず、必須プロセスの `S-02`
+      から同じ導入条件を再入力し、共通構成を経て本書の順序をたどる。初期化は残った稼働構成から導入条件を復元せず、今回の入力から配置先を計算する（`src/commands/init.ts`）。既存ファイルは上書きしないため、未配置分の補完と既存ファイルの修復は区別する。
     message: >-
-      本文29行は必須プロセスの前提条件を要求し、参照先 docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
-      の3章は「対象のリポジトリに稼働構成がまだない」と定めているが、E-02 は書き込んだ構成を残して再実施するとしている。既存の稼働構成がある状態で再開できる例外条件と再開位置を、両文書で整合させる必要がある。
+      段落冒頭の「必須プロセスの S-02
+      から同じ導入条件を再入力」する説明は29行の再開条件と重複するため、3章への参照にまとめられる。今回の入力から配置先を計算することと既存ファイルを自動修復しないことは、この段落固有の情報として残す。
     message_ja: >-
-      本文29行は必須プロセスの前提条件を要求し、参照先 docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
-      の3章は「対象のリポジトリに稼働構成がまだない」と定めているが、E-02 は書き込んだ構成を残して再実施するとしている。既存の稼働構成がある状態で再開できる例外条件と再開位置を、両文書で整合させる必要がある。
+      段落冒頭の「必須プロセスの S-02
+      から同じ導入条件を再入力」する説明は29行の再開条件と重複するため、3章への参照にまとめられる。今回の入力から配置先を計算することと既存ファイルを自動修復しないことは、この段落固有の情報として残す。
     cause:
       type: document
   - id: F004
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 80
-    anchor: >-
-      | `E-04`  | `S-05`         | 規模別の雛形からカタログを作れない                                                            |
-      カタログ以降の配置         | ARC  | 理由を示して停止する。注意の対象は示して続ける                                           |
-      原因を除いて再実施する。カタログを作らずに進め、後から `P-03` で整えることも代替成果とする     |
-    message: E-04 に停止と継続の判定基準がなく、S-06 以降を実行する条件と S-08 へ到達できる条件を実装設計で確定できない。警告で続ける場合と失敗で中断する場合を分け、各経路で残る構成と次のステップを明示する必要がある。
-    message_ja: E-04 に停止と継続の判定基準がなく、S-06 以降を実行する条件と S-08 へ到達できる条件を実装設計で確定できない。警告で続ける場合と失敗で中断する場合を分け、各経路で残る構成と次のステップを明示する必要がある。
-    cause:
-      type: document
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 初期セットアップ・条件付きプロセス"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.69 倍（6,455 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.69 倍（6,455 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
     severity: minor
-    rule: vp-dev-testability
-    line: 84
-    anchor: >-
-      | 観点           | 入力条件                                                   |
-      期待する業務成果                                                                   | 確認可能な記録                        |
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 初期セットアップ・条件付きプロセス"
     message: >-
-      受入観点にカタログの正常配置、Dev Container・tmux・Git hook・CI・Slidev の選択反映、登録簿を作らない選択を直接確認する行がなく、E-02・E-04
-      の確認も停止理由の表示までにとどまる。対象となる出力と再開後の到達状態について、入力条件・期待結果・確認記録を対応付ける必要がある。
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,348 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      受入観点にカタログの正常配置、Dev Container・tmux・Git hook・CI・Slidev の選択反映、登録簿を作らない選択を直接確認する行がなく、E-02・E-04
-      の確認も停止理由の表示までにとどまる。対象となる出力と再開後の到達状態について、入力条件・期待結果・確認記録を対応付ける必要がある。
-    cause:
-      type: document
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,348 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F006
     severity: major
-    rule: vp-qe-done-criteria
-    line: 66
+    rule: vp-dev-implementation-readiness
+    line: 81
     anchor: >-
-      | provider ごとの雛形と起動入口 | 全参加者、AI Agent     | 選んだ provider の分だけ揃い、選ばない provider の分がない         | 稼働構成                
-      | オーケストレーターの起動         |
+      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
+      そのファイルの配置だけ               | ARC  |
+      上書きせず、スキップしたことを示す                                                                 | `S-08`
+      で既存の内容と導入条件の差を判断する                                                                            |
     message: >-
-      DC-001 が求める出力の正確性は既存構成保護と未選択 provider 不在の条件が両立しないため、DC-004 が求める受入条件との対応は条件付き構成と再開経路の確認不足のため、DC-005 が求める実装設計への接続は
-      E-04 の停止・継続条件が未確定のため満たされていない。各不足を本文で解消する必要がある。
+      E-03 を全配置に共通するファイル単位のスキップ規則として実装すると、既存 package.json への起動スクリプト・検査用 script・依存の追加が行われない。S-03 と S-07
+      について、ファイル単位でスキップする対象と項目単位で不足分を追加する対象、それぞれの完了条件を区別する必要がある。
     message_ja: >-
-      DC-001 が求める出力の正確性は既存構成保護と未選択 provider 不在の条件が両立しないため、DC-004 が求める受入条件との対応は条件付き構成と再開経路の確認不足のため、DC-005 が求める実装設計への接続は
-      E-04 の停止・継続条件が未確定のため満たされていない。各不足を本文で解消する必要がある。
+      E-03 を全配置に共通するファイル単位のスキップ規則として実装すると、既存 package.json への起動スクリプト・検査用 script・依存の追加が行われない。S-03 と S-07
+      について、ファイル単位でスキップする対象と項目単位で不足分を追加する対象、それぞれの完了条件を区別する必要がある。
     cause:
       type: document
   - id: F007
     severity: major
-    rule: vp-qe-verifiability
-    line: 86
+    rule: vp-dev-change-impact
+    line: 71
     anchor: >-
-      | provider の組  | 2 つの provider を選ぶ。別の実施では provider をなしにする | 選んだ provider の分だけ雛形と起動入口が揃う。なしでは雛形も案内もない             |
-      起動入口、初期化の次の手順の案内      |
+      | 実行環境・検査の構成          | 実施者、全参加者       | 今回選んだ環境・検査・構成の不足分が追加された。選択外も含む既存ファイルは保持し、導入条件との差は `S-08`
+      で判断済み                     | 稼働構成                 | 開発・commit・push                        |
     message: >-
-      provider をなしにした場合の期待結果を「雛形も案内もない」としているが、E-03
-      は既存の雛形を保持するため、既存雛形がある入力では保護に成功してもこの条件に不合格となる。新規配置がないこと、起動案内がないこと、既存内容が保持されることを分けて判定できる条件にする必要がある。
+      実行環境・検査の構成を「不足分が追加された」「既存ファイルは保持」とだけ記しており、Git hook・Slidev が既存 package.json に scripts・devDependencies
+      を追加する影響が分からない。provider の起動入口の追加も含め、既存値を維持して変更する構成と、ファイル全体を変更しない構成を識別する必要がある。
     message_ja: >-
-      provider をなしにした場合の期待結果を「雛形も案内もない」としているが、E-03
-      は既存の雛形を保持するため、既存雛形がある入力では保護に成功してもこの条件に不合格となる。新規配置がないこと、起動案内がないこと、既存内容が保持されることを分けて判定できる条件にする必要がある。
+      実行環境・検査の構成を「不足分が追加された」「既存ファイルは保持」とだけ記しており、Git hook・Slidev が既存 package.json に scripts・devDependencies
+      を追加する影響が分からない。provider の起動入口の追加も含め、既存値を維持して変更する構成と、ファイル全体を変更しない構成を識別する必要がある。
     cause:
       type: document
   - id: F008
     severity: major
-    rule: vp-qe-omissions-consistency
-    line: 80
+    rule: vp-qe-done-criteria
+    line: 81
     anchor: >-
-      | `E-04`  | `S-05`         | 規模別の雛形からカタログを作れない                                                            |
-      カタログ以降の配置         | ARC  | 理由を示して停止する。注意の対象は示して続ける                                           |
-      原因を除いて再実施する。カタログを作らずに進め、後から `P-03` で整えることも代替成果とする     |
+      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
+      そのファイルの配置だけ               | ARC  |
+      上書きせず、スキップしたことを示す                                                                 | `S-08`
+      で既存の内容と導入条件の差を判断する                                                                            |
     message: >-
-      E-04 の停止範囲は「カタログ以降の配置」とされる一方、処置には継続も含まれ、その場合の合流先がない。停止する例外と継続する経路を分離し、S-05
-      の完了条件および91行の「成功と扱わず」という期待結果との対応を揃える必要がある。
+      DC-001 は既存 package.json への項目追加をファイル全体のスキップ規則で表しているため、DC-003・DC-005 は保持と追加の処理単位を設計入力として確定できないため、DC-004
+      は94行のファイル差分なしという期待値が正常な項目追加を不合格にするため、満たされていない。対象別の保持・追加規則と対応する受入条件を定義する必要がある。
     message_ja: >-
-      E-04 の停止範囲は「カタログ以降の配置」とされる一方、処置には継続も含まれ、その場合の合流先がない。停止する例外と継続する経路を分離し、S-05
-      の完了条件および91行の「成功と扱わず」という期待結果との対応を揃える必要がある。
+      DC-001 は既存 package.json への項目追加をファイル全体のスキップ規則で表しているため、DC-003・DC-005 は保持と追加の処理単位を設計入力として確定できないため、DC-004
+      は94行のファイル差分なしという期待値が正常な項目追加を不合格にするため、満たされていない。対象別の保持・追加規則と対応する受入条件を定義する必要がある。
     cause:
       type: document
   - id: F009
     severity: major
-    rule: vp-ops-operability
-    line: 98
+    rule: vp-qe-verifiability
+    line: 94
     anchor: >-
-      | `U-02` _ASSUMPTION_: 途中で停止した後の再実施で残りを補えることは、既存ファイルのスキップ（`src/commands/init.ts`）から推した。途中の状態からの再実施を確かめた記録はない |
-      `E-02`、`E-04`       | 再実施を再開手段とする。確かめた記録ができたら仮定を外す                                                          |
+      | 既存構成の保護 | `E-03` の条件に当たる                                                      |
+      既存の内容が保たれ、差の有無が判断される                                                                                                                                     
+      | 既存ファイルの差分なし、`P-12` の要求                                |
     message: >-
-      再実施を再開手段としているが、途中停止後には稼働構成が残る一方、29行で継承する前提は稼働構成がない状態を要求している。元の導入条件を保持して未配置分を補う再開経路と、条件を変更する場合に P-12
-      へ渡す境界を明示する必要がある。
+      既存構成保護の確認記録を一律に「既存ファイルの差分なし」とすると、既存値を保ちながら package.json に不足する起動スクリプト・検査用
+      script・依存を追加した正常結果も不合格になる。ファイル全体を保持する対象は差分なし、項目を追加する対象は既存値の維持と許可した追加差分だけであることを、それぞれ判定する条件に改める必要がある。
     message_ja: >-
-      再実施を再開手段としているが、途中停止後には稼働構成が残る一方、29行で継承する前提は稼働構成がない状態を要求している。元の導入条件を保持して未配置分を補う再開経路と、条件を変更する場合に P-12
-      へ渡す境界を明示する必要がある。
+      既存構成保護の確認記録を一律に「既存ファイルの差分なし」とすると、既存値を保ちながら package.json に不足する起動スクリプト・検査用
+      script・依存を追加した正常結果も不合格になる。ファイル全体を保持する対象は差分なし、項目を追加する対象は既存値の維持と許可した追加差分だけであることを、それぞれ判定する条件に改める必要がある。
     cause:
       type: document
   - id: F010
     severity: major
-    rule: vp-qe-config-validity
-    line: 78
+    rule: vp-qe-omissions-consistency
+    line: 81
     anchor: >-
-      | `E-02`  | `S-04`         | 選んだ provider の配布原本に通常の executor か reporter の定義がない                          |
-      委譲の構成以降             | ARC  | 理由を示して停止する。それまでに書いた構成は残る                                         | 原本を直すか provider
-      を選び直して再実施する。_ASSUMPTION_: 再実施で残りを補える（9章 `U-02`） |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-level_corrections:
-  - viewpoint: vp-ba-requirements-completeness
-    original_level: 2
-    corrected_level: 1
+      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
+      そのファイルの配置だけ               | ARC  |
+      上書きせず、スキップしたことを示す                                                                 | `S-08`
+      で既存の内容と導入条件の差を判断する                                                                            |
+    message: >-
+      E-03 は S-03〜S-07 の既存ファイルをスキップする一方、68・71行は選択した起動入口や検査構成の不足分追加を求める。既存 package.json
+      に必要な項目だけが欠ける場合の処理が両方の規則を満たせないため、項目追加を許す対象を E-03 の適用範囲から分け、出力・受入条件との対応を揃える必要がある。
+    message_ja: >-
+      E-03 は S-03〜S-07 の既存ファイルをスキップする一方、68・71行は選択した起動入口や検査構成の不足分追加を求める。既存 package.json
+      に必要な項目だけが欠ける場合の処理が両方の規則を満たせないため、項目追加を許す対象を E-03 の適用範囲から分け、出力・受入条件との対応を揃える必要がある。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 2
+  satisfied: 1
   total: 5
   unsatisfied:
     DC-001:
       - BA
+    DC-003:
+      - ARC
     DC-004:
       - QE
     DC-005:
       - DEV
   detail_ref: bps-init-optional-grade-criteria
 size_metrics:
-  characters: 5168
+  characters: 6455
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.35
-  operations_characters: 971
-  operations_ratio: 0.19
+  sample_ratio: 1.69
+  previous_characters: 5168
+  growth_ratio: 1.25
+  operations_characters: 1348
+  operations_ratio: 0.21
