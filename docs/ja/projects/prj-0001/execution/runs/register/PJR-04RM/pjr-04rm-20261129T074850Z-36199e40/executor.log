@@ -1,0 +1,23 @@
+skill と運用メモはまだ変えていません。`.agents/` と `.claude/` は executor では書けない保護された設定なので、変更の全文の案を個票 `pjr-04rm-prj-0001-skill-release.md` の対応結果に書きました。反映は、indie の承認のもと、オーケストレーターが feature ブランチで行う必要があります。
+
+**個票に書いた案**
+- **skill の正本:** `.agents/skills/prj-0001-release/SKILL.md` の全文です。運用メモの「リリースの手順」1〜10 と「WSL の導入確認」を移しました。CHANGELOG・セキュリティ検査・文書サイトの決まりは、再掲せず運用メモを参照させています。
+- **Claude Code の入口:** `.claude/skills/prj-0001-release/SKILL.md` の全文です。正本を Read させるだけの、既存の skill と同じ形です。
+- **運用メモの置き換え:** 「リリースの手順」を呼び出しの一文にします。「文書サイトの 2 つの版」は残して `9.1.` に繰り上げ、「実行の列の組み方」にある「第 9 節」という章番号の参照も直します。
+
+`tools/validate-orchestrator-sync.mjs` は `specdojo-` で始まる skill だけを `templates/` へ写すので、`prj-0001-release` は配布されません。写す対象の一覧を足す作業も要りません。
+
+**決めた点（個票と `handoff` にも記載）**
+- **運用メモも今回は変えていません:** executor でも書けますが、skill が無いまま呼び出しの一文だけが develop に入ると、手順を引けなくなります。skill と同じ commit で反映する前提にしました。
+- **Claude Code の入口も案に入れました:** 完了条件は `.agents/skills/` だけを挙げていますが、Claude Code は `.claude/skills/` しか読まないためです。
+- **「文書サイトの 2 つの版」は運用メモに残します:** `site/next` への push はリリース以外でも行うためです。
+- **手順の意味は変えていません:** 足したのは、git 操作を `npx specdojo git` で流すこと、feature ブランチの push に `guarded-push --dry-run` を使うこと、起票・close のコマンド名の 3 点です。どれも本文と `CLAUDE.md` の決まりに合わせました。
+- **作業内容の 4（反映と同期の確認）は `open` のままです:** executor では行えないためです。
+
+CHANGELOG の小節には、区分「変更」で、リリースの手順を prj-0001 専用の skill に移したという文案を書きました。配布しないので利用者への影響はなく、リリースで集めるときに外してもかまいません。
+
+**検証:** 個票の prettier と markdownlint はエラー 0 件、`npm run validate:history-links` は全件 valid、`npm run lint:orchestrator-sync` は OK（12 targets）でした。ただしこの OK は案を反映する前の状態です。反映後の `npm run orchestrator:sync`・`npm run lint:orchestrator-sync`・`npm run -s lint:md` はまだ流していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`.agents/skills/prj-0001-release/SKILL.md`（正本）と `.claude/skills/prj-0001-release/SKILL.md`（入口）の全文の案、運用メモ「リリースの手順」の置き換えの案、決めた点と CHANGELOG の文案を個票の対応結果に書いた。保護された設定は変えておらず、運用メモの反映も skill と同じ feature ブランチで行う前提で残した（作業内容の 4 は open）。","handoff":["反映はオーケストレーターが indie の承認のもと、skill `specdojo-exec-in-session` の手順で feature ブランチで行う。作るのは個票の「skill の正本の案」にある `.agents/skills/prj-0001-release/SKILL.md` と、「Claude Code の入口の案」にある `.claude/skills/prj-0001-release/SKILL.md`。","運用メモ `pm-orchestrator-playbook.md` は executor でも書けるが、今回は変えていない。skill が無いまま呼び出しの一文だけが develop に入るのを避けるためで、skill と同じ commit で反映する。内容は個票の「運用メモの置き換えの案」のとおり。「リリースの手順」を呼び出しの一文にし、「WSL の導入確認」を消し、「文書サイトの 2 つの版」を `9.1.` に繰り上げ、「実行の列の組み方」の「（第 9 節）」を「（skill `prj-0001-release`）」に直す。","決めた点: Claude Code は `.claude/skills/` しか読まないため、完了条件にない入口も作る案にした。「文書サイトの 2 つの版」は `site/next` への push をリリース以外でも行うため、運用メモに残す。","`.agents/specdojo-orchestrator.agent.md`（配布する本文）からは `prj-0001-release` を呼ばない。`lint:orchestrator-sync` は配らない skill を本文から呼ぶと失敗にする。","反映後に `npm run orchestrator:sync` を流し、`templates/` に `prj-0001-release` が写されないことを確かめる。あわせて `npm run lint:orchestrator-sync` と `npm run -s lint:md` を通す。","CHANGELOG に書く事項: 区分は「変更」。文案は「prj-0001 のリリースの手順を、運用メモから prj-0001 専用の skill `prj-0001-release` に移した。配布しないため、利用者への影響はない。」。利用者に影響しないため、集めるときに外してもよい。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-04rm-prj-0001-skill-release.md","status":"passed","summary":"個票を整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-04rm-prj-0001-skill-release.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"全件 valid"},{"command":"npm run lint:orchestrator-sync","status":"passed","summary":"orchestrator body sync: OK (12 targets)。保護された設定は変えていないため、反映前の状態の確認"}]}
+</specdojo_executor_evidence>

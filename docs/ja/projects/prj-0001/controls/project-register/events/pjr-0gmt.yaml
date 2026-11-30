@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_5f43f890d88e49cdac59dfb8aabaf9d9
+  ts: "2026-11-29T22:58:56Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: テストの段の rulebook と sample を、対象別の文書を生成する方針に改める
+    - field: description
+      from: ""
+      to: utc・itc・etc・stc・atc と tsp-index の rulebook と sample を、対象別の文書はテストコードとレポートから生成し、手で書くのは自動化しないテストだけにする方針に改める。単体テストに画面の部品のテストを含める
+    - field: input
+      from: ""
+      to: '["PJR-N8ZH の決定（案 B、indie の承認 2026-11-30）から分けた後続の作業","担当 ARC・期限 2026-12-31 はオーケストレーターの推奨で、indie が承認した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-N8ZH"]'
+- v: 1
+  id: reg_1342a1f4e2ab4cfcaede1b027bda49ff
+  ts: "2026-11-29T23:00:10Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_5f43f890d88e49cdac59dfb8aabaf9d9
+- v: 1
+  id: reg_344e9d68d8f34870a930bc39cdd56ed3
+  ts: "2026-11-29T23:05:41Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_1342a1f4e2ab4cfcaede1b027bda49ff
+- v: 1
+  id: reg_2bf8a0de1449427ea53d32284311eb96
+  ts: "2026-11-30T00:13:39Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_344e9d68d8f34870a930bc39cdd56ed3
+- v: 1
+  id: reg_d420789c9b374fd1ba24ac4daaf98abd
+  ts: "2026-11-30T00:33:09Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2bf8a0de1449427ea53d32284311eb96
+- v: 1
+  id: reg_3e61ed5cb66046538bab3c1544f3e562
+  ts: "2026-11-30T01:11:09Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_d420789c9b374fd1ba24ac4daaf98abd
+- v: 1
+  id: reg_46b436d8bfa343debffcdd09ba63bfa8
+  ts: "2026-11-30T01:19:25Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_3e61ed5cb66046538bab3c1544f3e562
+- v: 1
+  id: reg_f5578d9bc91842c1a579b5afaec14e97
+  ts: "2026-11-30T01:25:20Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_46b436d8bfa343debffcdd09ba63bfa8
+- v: 1
+  id: reg_fcffefa19ac84273a9824ef2b54898ce
+  ts: "2026-11-30T01:38:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と対応結果を完了条件に照らした。1 回目の 22 件と 2 回目の 5 件の型の grade（opus、2026-11-30）がすべて pass。生成のコマンドが未実装という _UNDECIDED_ は外れ、残る _UNDECIDED_ は以前からの recipe・template の要否と、etc の生成の対象の範囲（外部 ID 列と実行運用メモ）である
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: テストの段（utc・itc・etc・stc・atc）の rulebook と sample と tsp-index を、対象別の文書をテストコードとレポートから生成する方針に改め、生成の手順を specdojo test-docs generate の手順にした
+  previous_event_id: reg_f5578d9bc91842c1a579b5afaec14e97

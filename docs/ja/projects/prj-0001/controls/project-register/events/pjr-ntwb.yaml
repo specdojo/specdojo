@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e8da07db8e124e0a8ba68926d5437cfd
+  ts: "2026-11-29T10:40:50Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 配る pre-commit の入口で、作業ツリーに node\_modules が無ければ主の作業ツリーの道具を使う
+    - field: description
+      from: ""
+      to: 登録簿の専用 worktree は node\_modules を持たないため、利用者は npm ci を流さないと記帳の commit の hook が止まる。配るフックが主の作業ツリーの node\_modules から道具を探すようにし、npm ci を要らなくする
+    - field: input
+      from: ""
+      to: '["利用者の報告（2026-11-29、indie 経由）: sync の worktree で npm ci を実行する必要があった。自動化したい","indie の選択（2026-11-29）: 案 B（symlink を作らず、フックが主の作業ツリーの `node_modules` から道具を探す）。担当 DEV・期限 2026-11-30 は indie の指定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-M1SQ"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-M1SQ"]'
+- v: 1
+  id: reg_37bcbdb193374579a5b9355179b016cb
+  ts: "2026-11-29T10:41:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e8da07db8e124e0a8ba68926d5437cfd
+- v: 1
+  id: reg_536c99c9dfd0434093a09bf912d58007
+  ts: "2026-11-29T11:15:56Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_37bcbdb193374579a5b9355179b016cb
+- v: 1
+  id: reg_d63798974fe6493ebb51dafd4d4ec2f8
+  ts: "2026-11-29T11:23:04Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_536c99c9dfd0434093a09bf912d58007
+- v: 1
+  id: reg_db256e76ee5d4f8ea5265f89f5cf0de7
+  ts: "2026-11-29T11:59:58Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-29）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。フックの実際の動きは v0.11.0 のリリース手順 7（空のリポジトリへの導入）でも確かめる
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 配る pre-commit の入口が、作業ツリーに node_modules が無ければ主の作業ツリーの道具を使うようにした
+  previous_event_id: reg_d63798974fe6493ebb51dafd4d4ec2f8

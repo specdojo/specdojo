@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-xc5p-coderdojo-handoff-v0-4-6
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-10-25T04:25:17Z"
+  completed_at: "2026-11-29T13:18:22Z"
+  conclusion: 0.4.6 の時点の coderdojo-lessons への申し送りで、0.11.0 を公開した今は古くなった
 ---
 
 # PJR-XC5P coderdojo-lessons への申し送り：v0.4.6 で直った項目と移行の手順

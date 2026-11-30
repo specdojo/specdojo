@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_22775aed1b2749de9172114a9910d55f
+  ts: "2026-11-27T23:35:05Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 日本語版より古くなった翻訳を見つける検査を足す
+    - field: description
+      from: ""
+      to: 日本語版（正本）が書き換えられても、英語版などの翻訳が古くなったことを知らせる仕組みがない。翻訳の frontmatter の `specdojo.translated_from.commit` と正本の git の履歴を比べ、古くなった翻訳を一覧にする検査を足す（段 1）。直しの起票（段 2）は、この項目の後に決める。
+    - field: input
+      from: ""
+      to: '["翻訳の variant は frontmatter の `specdojo.translated_from` に正本の言語と、訳した時点の正本の commit を書く（ID 標準の「翻訳元の版」）。差分は git log で手で追うしかない","翻訳が古くなったことを見つける検査も、直しを起票する仕組みもない（2026-11-28 の確認）","段 1（見つける検査）をこの項目で作り、段 2（直しの todo の自動起票）は後で決める。人の確かめなしに翻訳を自動で書き換えない（利用者の決定、2026-11-28）","担当 DEV・期限 2026-12-31 は indie の指示（2026-11-28）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-28"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-F4MG"]'
+- v: 1
+  id: reg_b7c35740801749f2a0f1e71ba55b728e
+  ts: "2026-11-28T14:25:44Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_22775aed1b2749de9172114a9910d55f
+- v: 1
+  id: reg_2f56c67e4e084065a4f87f5a83089a20
+  ts: "2026-11-28T15:06:12Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_b7c35740801749f2a0f1e71ba55b728e
+- v: 1
+  id: reg_c3cdb073a67d4d8e9ccb40c555b6b98f
+  ts: "2026-11-28T15:14:33Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2f56c67e4e084065a4f87f5a83089a20
+- v: 1
+  id: reg_6e357d0aa8d44bc089102bdb17eb1c7a
+  ts: "2026-11-29T21:20:16Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: v0.11.0 に入り、check:release が通っている。見つかった古い翻訳 3 件を直すかは PJR-HTYM で決める
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: index stale-translations で、正本より古くなった翻訳を一覧にできるようにした
+  previous_event_id: reg_c3cdb073a67d4d8e9ccb40c555b6b98f

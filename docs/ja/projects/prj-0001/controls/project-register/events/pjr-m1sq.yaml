@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_01abcbea43f54cc9b83fc626c38461a4
+  ts: "2026-11-29T10:30:51Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 配る pre-commit の入口で、登録簿の専用ブランチの commit では重い検査を飛ばす
+    - field: description
+      from: ""
+      to: PJR-25TB はこのリポジトリの lefthook.yml だけを直したため、利用者に配る specdojo-pre-commit.mjs でも専用ブランチの commit では register-build と catalog-validate を飛ばし、利用者の記帳を速くする
+    - field: input
+      from: ""
+      to: '["オーケストレーターの確認（2026-11-29）: templates/lefthook/tools/specdojo-pre-commit.mjs には専用ブランチで飛ばす仕組みがなく、利用者の記帳では register-build・catalog-validate が毎回流れる","indie の指示（2026-11-29）: 今回の版に入れ、すぐに流す。担当 DEV・期限 2026-11-30 はオーケストレーターの案で、indie が進めるよう指示した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-11-30"
+    - field: derived_from
+      from: ""
+      to: '["PJR-25TB"]'
+- v: 1
+  id: reg_0c0fa8ef70074d1c9355516176153c52
+  ts: "2026-11-29T10:31:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_01abcbea43f54cc9b83fc626c38461a4
+- v: 1
+  id: reg_b5376182302744d0b4e99167fe99dd4d
+  ts: "2026-11-29T10:33:08Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0c0fa8ef70074d1c9355516176153c52
+- v: 1
+  id: reg_c8a661f9dfd54b27a7d52deb922b280b
+  ts: "2026-11-29T10:38:43Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b5376182302744d0b4e99167fe99dd4d
+- v: 1
+  id: reg_abfd9855d91b4a6088afbfd8a5de3d5b
+  ts: "2026-11-29T11:03:48Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（702ea0486b）と対応結果を完了条件と照らして確かめた。判定は設定の専用ブランチ名で行い、判定できないときは流す。統合テストと親の検証が通っている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 配る pre-commit の入口が、設定の専用ブランチへの commit では register-build と catalog-validate を飛ばすようにした
+  previous_event_id: reg_c8a661f9dfd54b27a7d52deb922b280b

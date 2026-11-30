@@ -1,0 +1,17 @@
+4 回目の作業として、`specdojo-philosophy` の頭書きで長くなっていた最初の一文を 2 文に分けました。`npx prettier --write`、`npx markdownlint-cli2`（指摘 0 件）、`npm run validate:history-links`（違反なし）は通りました。親の検証はこれからです。
+
+- **1 文目（課題と定義）:** 「本書は、SpecDojo が解く中心の課題である理解の負債とその答え、SpecDojo が実践する分野 Continuous Specification Engineering（CSpE）の定義を示します。」
+- **2 文目（方針と原則）:** 「あわせて、基本方針（Docs as Code / Kata・Waza・Ryu / Human & AI Readability）と、道場のメタファーとしての三者の関係、それらを構造化ドキュメントへ適用する設計・運用の原則を示します。」
+- **Kata・Waza・Ryu の重複:** 1 文の中で 2 回並べないよう、名前は基本方針の括弧だけに残し、メタファーの側は「三者の関係」としました。直前の括弧を受けるので、指す先は分かります。
+- **変えていないところ:** 正本の宣言と「規範ではなく設計理由と判断原則を扱う」という文は文言をそのまま残しました。頭書きのほかの部分とほかの章も変えていません。
+
+個票 `pjr-6v26-comprehension-debt-core-message.md` も更新しました。
+- 作業内容の表に 10 行目（done）を足しました。
+- 対応結果に「4 回目の実施内容」の小節を足し、後ろの小節の番号を 1 つずつ繰り下げました。
+- 「CHANGELOG に書く事項」の文案に 4 回目の変更を加えました。
+
+`git status` には `pipeline-state.json` の変更も出ていますが、私は編集していないので、runner が書いたものと見ています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"4 回目: specdojo-philosophy の頭書きの最初の一文を、課題と定義の文と方針と原則の文の 2 文に分けた。正本の宣言と規範ではない旨の文は残した。個票の作業内容・対応結果・CHANGELOG の文案を更新した。","handoff":["4 回目で決めたこと: Kata・Waza・Ryu を 1 文の中で 2 回並べないため、名前は基本方針の括弧の中だけに残し、道場のメタファーの関係は「三者の関係」と書いた。主語を明示するため 1 文目を「本書は、」で始めた。","CHANGELOG に書く事項（区分 Changed）の文案に、「SpecDojo の考え方」の頭書きを課題と定義の文と方針と原則の文に分けたことを足した（個票の「CHANGELOG に書く事項」の小節）。","残課題（前の回から変わらない）: シビックテック入門ガイドの定義の文を直すかは indie が決める。英語版は翻訳の古さの検査で追う。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-6v26-comprehension-debt-core-message.md docs/ja/specdojo/philosophy/specdojo-philosophy.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし（valid 以外の出力なし）"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-6v26-comprehension-debt-core-message.md docs/ja/specdojo/philosophy/specdojo-philosophy.md","status":"passed","summary":"個票を整形した。philosophy は変更なし"}]}
+</specdojo_executor_evidence>

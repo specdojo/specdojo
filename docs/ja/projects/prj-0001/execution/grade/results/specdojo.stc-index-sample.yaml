@@ -3,12 +3,12 @@ version: 1
 document: specdojo:stc-index-sample
 path: docs/ja/specdojo/samples/stc-index-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-11-23T02:03:42.714Z"
+score: 93
+graded_at: "2026-11-30T01:00:23.157Z"
 graded_by: opus-review-executor
-content_hash: e0bfdbcd335b16cd755410e9a1257d141166e857db6cf8f8606d10f188b10b4e
+content_hash: b4114782ce0521c1191ad369ede9cd0dbff501e196d19d8fb5c58d5984921ffc
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 83
+    score: 92
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -101,13 +101,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-control-reporting
-    line: 132
+    line: 178
     anchor: >-
       | _ASSUMPTION_: 会計確定の応答基準  | 対象外の例外、共通合格基準の P0      | TSP の仮置き（60取引/時で応答の95%が2秒以内）で判定する | NFR
       確定後に基準値を置き換え、`会計確定応答` の期待値を更新する |
@@ -119,56 +119,41 @@ findings:
       の引継ぎ先がありません。担当列か見直し方針列に引継ぎ先の PJR を記載し、決定記録への転記先を追えるようにする必要があります。
   - id: F002
     severity: minor
-    rule: vp-qe-verifiability
-    line: 98
+    rule: vp-arc-conciseness
+    line: 148
     anchor: >-
-      | P0     | 記録の欠落・誤り、販売の誤確定につながるケース | 全件 Pass。1件でも Fail なら ST
-      を完了しない                                                 |
-    message: >-
-      P0 の対象を「記録の欠落・誤り、販売の誤確定につながるケース」とだけ定義していますが、132行目のメモと対象別の `stc-sample` は `会計確定応答`（性能）を P0 として扱っています。性能ケースが P0
-      に当たるかを優先度の定義から判定できないため、P0 の対象に「TSP 出口条件の性能基準」を加えるなどして明記する必要があります。
-    message_ja: >-
-      P0 の対象を「記録の欠落・誤り、販売の誤確定につながるケース」とだけ定義していますが、132行目のメモと対象別の `stc-sample` は `会計確定応答`（性能）を P0 として扱っています。性能ケースが P0
-      に当たるかを優先度の定義から判定できないため、P0 の対象に「TSP 出口条件の性能基準」を加えるなどして明記する必要があります。
+      - テスト名:
+      業務操作の粒度で条件と期待値を書き、観測点の値を出す。商品Aを2個・60円で会計確定する場合は「販売記録が1件（数量2・60円）でき、在庫が5個から3個になる」のように書き、「正常に処理される」とだけ書かない。画面のタップ順はテストコードに書く。
+    message: 「画面のタップ順はテストコードに書く」は「境界・環境の共通方針」の画面操作の行（124行目）と重複しているため、テストコードの共通規則のテスト名の項からは削り、期待値の書き方だけを残す必要があります。
+    message_ja: 「画面のタップ順はテストコードに書く」は「境界・環境の共通方針」の画面操作の行（124行目）と重複しているため、テストコードの共通規則のテスト名の項からは削り、期待値の書き方だけを残す必要があります。
   - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 26
+    line: 107
     anchor: >-
-      | `stc-record-recovery` | 応答欠落・保存失敗の検知→照合待ちの識別→記録の復元→業務再開 | TSP のスコープ（記録の保全・復元） |
-      実施者が店主代表で、運用手順と観測点（保管サービスの記録）が販売と異なるため運用境界で分ける |
+      | `日次締め完了` / 性能試行で作ったその日の全記録     | TSP 出口条件の SAC-PERF-04                          | `stc-daily-close`     |
+      なし            | SAC の暫定基準と測定回数に従う                                     |
     message: >-
-      `stc-record-recovery` を分ける理由に「実施者が店主代表」とありますが、92行目の責任欄は「実施と証跡の照合は QE」としており矛盾します。記録の復元の操作者が店主代表で、照合と判定が QE
-      であるなら、分割理由と責任欄の役割分担をその内容に揃える必要があります。
+      分配表には観点の系統表で立てた `未確定停止`（主担当 `stc-sale-hold`、BAC-02・BAC-03 で P0）と `照合待ち識別`（主担当
+      `stc-record-recovery`）の行がなく、「採用した観点/条件ごとに主担当を割り当てる」方針と食い違うため、両観点の代表条件を分配表に加える必要があります。
     message_ja: >-
-      `stc-record-recovery` を分ける理由に「実施者が店主代表」とありますが、92行目の責任欄は「実施と証跡の照合は QE」としており矛盾します。記録の復元の操作者が店主代表で、照合と判定が QE
-      であるなら、分割理由と責任欄の役割分担をその内容に揃える必要があります。
+      分配表には観点の系統表で立てた `未確定停止`（主担当 `stc-sale-hold`、BAC-02・BAC-03 で P0）と `照合待ち識別`（主担当
+      `stc-record-recovery`）の行がなく、「採用した観点/条件ごとに主担当を割り当てる」方針と食い違うため、両観点の代表条件を分配表に加える必要があります。
   - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 76
+    line: 141
     anchor: >-
-      | `会計維持` / 印刷の用紙切れ       | 会計を取り消すと現金と記録がずれる                  | `stc-cash-sale`       | なし            |
-      確定済みの会計を取り消さず、警告だけを出す     |
+      優先度は、テストの tag（`@p0`・`@p1`・`@p2`）と自動化しないケースの優先度の列に書き、生成した `stc-<term>` の優先度ごとの件数で判定する。性能は SAC
+      の仮置き・暫定基準で出口判定に用いる。[[specdojo:nfr-performance-sample|性能要件]] の会計確定の P99 と商品検索の応答時間は値の記録のみとし、値の大小で合否を決めない。商品検索の測定は
+      `stc-cash-sale` が担当する。優先度別の基準に加え、不具合の重大度と収束基準は TSP に従う。
     message: >-
-      分配表と観点の系統表は用紙切れを観点 `会計維持` に割り当てていますが、対象別の `stc-sample` の 6.2 節は同じケース（`perspective_key: print-failure`）を観点 `未確定停止`
-      のままにしています。概要と対象別で観点名が食い違うため、`stc-sample` 側を `会計維持` に揃える必要があります。
+      「商品検索の測定は `stc-cash-sale` が担当する」としていますが、分配表・観点の系統表に商品検索の観点がなく、`stc-cash-sale` から生成した `stc-sample`
+      のテスト一覧にも該当テストがないため、分配表に記録のみの観点として行を加えて `stc-sample` に対応テストを置くか、担当の記述を削る必要があります。
     message_ja: >-
-      分配表と観点の系統表は用紙切れを観点 `会計維持` に割り当てていますが、対象別の `stc-sample` の 6.2 節は同じケース（`perspective_key: print-failure`）を観点 `未確定停止`
-      のままにしています。概要と対象別で観点名が食い違うため、`stc-sample` 側を `会計維持` に揃える必要があります。
-  - id: F005
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 123
-    anchor: >-
-      | `st-cash-sale-flow-success-010`  | 入力: 商品A 2個 / 状態: 在庫5個         | 商品Aを2個登録し、60円で会計を確定する |
-      販売記録が1件（数量2・60円）でき、在庫が5個から3個になる            | 販売記録、在庫記録       | `kinuya-st`、プリンタ検証機 | TR-01    | P0     | automated
-      | `kinuya-ci-st` の run、取引番号    |
-    message: >-
-      対象別カタログでの記入例として示す `st-cash-sale-flow-success-010` のトレースは `TR-01`、`st-cash-sale-print-failure-010` は `TR-02`
-      ですが、対象別の `stc-sample` の同じ case_id はそれぞれ `TR-01,TR-02`、`TR-02,TR-03` です。同じ case_id で概要と対象別のトレースが食い違うため、記入例のトレース列を
-      `stc-sample` に揃える必要があります。
-    message_ja: >-
-      対象別カタログでの記入例として示す `st-cash-sale-flow-success-010` のトレースは `TR-01`、`st-cash-sale-print-failure-010` は `TR-02`
-      ですが、対象別の `stc-sample` の同じ case_id はそれぞれ `TR-01,TR-02`、`TR-02,TR-03` です。同じ case_id で概要と対象別のトレースが食い違うため、記入例のトレース列を
-      `stc-sample` に揃える必要があります。
+      「商品検索の測定は `stc-cash-sale` が担当する」としていますが、分配表・観点の系統表に商品検索の観点がなく、`stc-cash-sale` から生成した `stc-sample`
+      のテスト一覧にも該当テストがないため、分配表に記録のみの観点として行を加えて `stc-sample` に対応テストを置くか、担当の記述を削る必要があります。
+size_metrics:
+  characters: 7743
+  operations_characters: 0
+  operations_ratio: 0

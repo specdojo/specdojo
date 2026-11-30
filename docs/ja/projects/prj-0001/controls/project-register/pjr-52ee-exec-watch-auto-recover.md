@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-52ee-exec-watch-auto-recover
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: hard
   owner: sol-executor
   registered_at: "2026-11-13T14:08:16Z"
+  completed_at: "2026-11-29T22:30:31Z"
+  conclusion: 実行を見張り、失敗の種類に応じて再開か停止かを決める仕組みは、子の 4 件（40EE・3M4M・YNQG・T4E0）で入った
   commit_type: feat
   commit_scope: exec
 ---
@@ -53,9 +55,11 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                     | 担当         | 状態 | メモ                                                                                       |
+| --- | ------------------------------------------------------------------------ | ------------ | ---- | ------------------------------------------------------------------------------------------ |
+| 1   | 子の todo 4 件（PJR-40EE・PJR-3M4M・PJR-YNQG・PJR-T4E0）の完了を確かめる | sol-executor | done | 4 件とも `item_status: done`                                                               |
+| 2   | 完了条件ごとに、移した先の子で満たされたことを照らし合わせる             | sol-executor | done | 対応結果の「子の完了の確認」に記載                                                         |
+| 3   | 子の CHANGELOG に書く事項が CHANGELOG.md に入っていることを確かめる      | sol-executor | done | PJR-40EE・PJR-3M4M・PJR-YNQG・PJR-T4E0 の記載があることを確認。CHANGELOG.md は変えていない |
 
 ## 5. 対応結果
 
@@ -77,6 +81,31 @@ specdojo:
 
 順序は PJR-40EE → PJR-3M4M → PJR-YNQG、PJR-T4E0 は PJR-40EE の後に流す。
 
+### 5.1. 子の完了の確認
+
+2026-11-29 に、4 件の子がすべて done であることを確かめた。この項目では成果物・実装を変えていない。
+
+- 見つける・分ける・朝報告と記録: PJR-40EE の `orchestrator watch-scan` と routine `rtn-exec-watch-scan`。朝報告 `execution/reports/watch-scan/` は 2026-11-28 まで毎日書かれており、routine が本番で動いている。
+- 種類ごとの手当てと回数の上限: PJR-3M4M の exec-defaults `watch.remedies`（`max_attempts`・`attempt_window`）。
+- 判断が要るものの診断の案: PJR-YNQG（既定は無効）。
+- 共存（対象外の見分け、停止と再開、lock の間の扱い、event、worktree を消さない、統合テスト）と `exec watch`: PJR-T4E0。
+- 夜の実例の回帰テスト: `tests/` 配下の `watch-scan-classify.test.ts`・`watch-remedy.test.ts`・`watch-coexist.integration.test.ts` ほか。
+- 設計・ガイド・CLI リファレンス: 下の関連ドキュメント。CHANGELOG.md には 4 件の子の事項が入っている。
+
+### 5.2. 迷った点と決めたこと
+
+- 子の作業内容に残る `open` の行（統合後の `exec smoke` と routine 1 回の実行）: 子は done で close 済みであり、朝報告が毎日出ていることから本番の routine で確かめられたと判断した。親の close を止める理由にしない。
+- 保護された設定の案（PJR-3M4M の `watch.remedies` の prj-0001 への適用、PJR-T4E0 の `--if-busy skip`、PJR-40EE の cron 間隔）は、子の申し送りのとおり人の判断に残す。この項目では扱わない。
+
+### 5.3. CHANGELOG に書く事項
+
+- なし（利用者に影響する変更は子の 4 件で記載済み）。
+
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]（「止まった実行を見張る」「止まった実行に手当てを打つ」「立ち上げたままのオーケストレーターと共存する」）
+- [[specdojo:exec-config-guide|exec設定ガイド]]（「見張りの手当て」）
+- [[specdojo:routine-operation-guide|routine運用ガイド]]
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
+- [[sysd-job-execution|Job実行設計]]（「止まった実行の見張り」）
+- 子の項目: PJR-40EE・PJR-3M4M・PJR-YNQG・PJR-T4E0

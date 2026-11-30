@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "queue_id": "day-2026-11-30-grade4",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-30T01:51:49.972Z",
+  "updated_at": "2026-11-30T01:53:29.753Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "grade",
+      "argv": [
+        "grade",
+        "run",
+        "--project",
+        "prj-0001",
+        "--target",
+        "kata",
+        "--run-id",
+        "trc-rulebook-4-2026-11-30",
+        "--by",
+        "opus-review-executor",
+        "--fallback-by",
+        "sonnet-review-executor",
+        "--path",
+        "docs/ja/specdojo/rulebooks/trc-requirements-to-tests-rulebook.md"
+      ],
+      "started_at": "2026-11-30T01:51:50.334Z",
+      "completed_at": "2026-11-30T01:53:29.750Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}

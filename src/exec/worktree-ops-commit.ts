@@ -561,10 +561,14 @@ export function partitionCommitTargets(
   const candidates = changes.filter((path) =>
     isCommitTargetPath(path, executionRel, resultRel, allowedPlanRel, runPrefixes),
   );
-  // Do not silently discard run records via the exclusion filter: report them using
-  // the same stdout/integrate.log warning as other changes outside the commit scope.
+  // Do not silently discard run records or legacy exec/plans|results records via the
+  // exclusion filter: report them using the same stdout/integrate.log warning as other
+  // changes outside the commit scope. The current task's own plan keeps its existing
+  // handling (allowEditedPlan or the runs/ rule), so it is not reported here.
   const excludedRecords = changes.filter(
-    (path) => isRunRecordPath(path) && !candidates.includes(path),
+    (path) =>
+      !candidates.includes(path) &&
+      (isRunRecordPath(path) || (isPlanOrResultRecord(path) && path !== planRel)),
   );
   const { scope, unresolvedTargets } = resolveCommitScope(context, worktree, taskId, options);
   if (!scope) {

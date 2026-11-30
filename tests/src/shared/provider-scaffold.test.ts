@@ -53,6 +53,13 @@ const CLAUDE_REMOTE_WRITE_DENIES = [
   "Bash(/usr/local/bin/gh *)",
 ];
 
+// The guarded push entry is for the interactive orchestrator only (PJR-GDMB).
+const CLAUDE_GUARDED_PUSH_DENIES = [
+  "Bash(specdojo guarded-push*)",
+  "Bash(npx specdojo guarded-push*)",
+  "Bash(./node_modules/.bin/specdojo guarded-push*)",
+];
+
 const CLAUDE_ORCHESTRATOR_READ_ALLOWS = [
   "Bash(gh pr list:*)",
   "Bash(gh pr view:*)",
@@ -87,6 +94,15 @@ afterEach(() => {
   process.exitCode = undefined;
 });
 
+// 配る skill（templates/agent-skills/ の下の specdojo- で始まるディレクトリ）。パスの順に並ぶ。
+const DISTRIBUTED_SKILLS = [
+  "specdojo-close-check",
+  "specdojo-criteria-writing",
+  "specdojo-exec-in-session",
+  "specdojo-exec-recover",
+  "specdojo-onboarding",
+];
+
 describe("specdojoPackageRootDir", () => {
   it("resolves the directory that contains package.json", () => {
     const root = specdojoPackageRootDir();
@@ -110,6 +126,7 @@ describe("specdojoPackageRootDir", () => {
       "Bash(git add *)",
       "Bash(git commit *)",
       ...CLAUDE_REMOTE_WRITE_DENIES,
+      ...CLAUDE_GUARDED_PUSH_DENIES,
     ]);
   });
 
@@ -127,6 +144,7 @@ describe("specdojoPackageRootDir", () => {
       ...[...PROTECTED_EXACT_PATHS].map((protectedPath) => `Edit(./${protectedPath})`),
       ...CLAUDE_EDIT_GIT_REMOVE_DENIES,
       ...CLAUDE_REMOTE_WRITE_DENIES,
+      ...CLAUDE_GUARDED_PUSH_DENIES,
     ]);
   });
 
@@ -350,7 +368,7 @@ describe("buildProviderScaffoldPlan", () => {
 
       expect(plan.provider).toBe("opencode");
       expect(plan.entries.map((entry) => entry.destinationRelPath)).toEqual([
-        ".agents/skills/specdojo-exec-in-session/SKILL.md",
+        ...DISTRIBUTED_SKILLS.map((name) => `.agents/skills/${name}/SKILL.md`),
         ".opencode/agents/opencode-executor.md",
         ".opencode/agents/opencode-reporter.md",
         ".opencode/agents/opencode-review-executor.md",
@@ -382,12 +400,14 @@ describe("buildProviderScaffoldPlan", () => {
 describe("buildProviderScaffoldPlan skill distribution", () => {
   const SKILL_CANONICAL = ".agents/skills/specdojo-exec-in-session/SKILL.md";
   const CLAUDE_SKILL_WRAPPER = ".claude/skills/specdojo-exec-in-session/SKILL.md";
+  const SKILL_CANONICALS = DISTRIBUTED_SKILLS.map((name) => `.agents/skills/${name}/SKILL.md`);
+  const CLAUDE_SKILL_WRAPPERS = DISTRIBUTED_SKILLS.map((name) => `.claude/skills/${name}/SKILL.md`);
 
   it.each([
-    ["claude", [SKILL_CANONICAL, CLAUDE_SKILL_WRAPPER]],
-    ["codex", [SKILL_CANONICAL]],
-    ["opencode", [SKILL_CANONICAL]],
-    ["copilot", [SKILL_CANONICAL]],
+    ["claude", [...SKILL_CANONICALS, ...CLAUDE_SKILL_WRAPPERS]],
+    ["codex", SKILL_CANONICALS],
+    ["opencode", SKILL_CANONICALS],
+    ["copilot", SKILL_CANONICALS],
   ])("places the skill files that %s reads", async (provider, expected) => {
     const dir = await mkdtemp(path.join(tmpdir(), "specdojo-test-"));
     try {

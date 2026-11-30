@@ -1,0 +1,51 @@
+`register branch-refresh` は追加済みです。このコマンドで、develop を登録簿の専用ブランチへ取り込めます。取り込み・push の検査で許す/止める場合・`branch-merge` で develop へ戻したときの往復は、新しく足した統合テスト 10 件ですべて通りました。ただし、prj-0001 で実際に取り込み、記帳の push で CI が動かなくなることを確かめる作業はまだです。これは統合と `dist` の作り直しの後にオーケストレーターが行う作業なので、個票の作業内容では `open` のまま残し、理由をメモに書きました。
+
+**コマンドの形**
+- `register branch-push` に指定を足さず、新しいサブコマンドにしました。`branch-push` は「記帳の commit だけを push する」コマンドなので、develop の commit を載せる取り込みを混ぜると、`--dry-run` の表示や止まる条件が読みにくくなるためです。
+- `--sync <kind>` と `--dry-run` の扱い、register → exec-events の順に 1 本ずつ処理して止まったら先へ進まない点は、`branch-push` と同じです。
+
+**取り込みの流れ**（すべて専用ブランチのロックの中で行います）
+1. 手元の未公開の記帳を先に push します。
+2. リモートの develop を取得し、リモート追跡の ref も更新します。
+3. 専用ブランチがまだ develop を含んでいなければ `--no-ff` で merge し、`branch-check` と同じ検査を流してから push します。
+4. 検査で違反が出たときや push が拒まれたときは、merge を `git reset --keep` で手元から外して止まります。push を拒まれたときに `pull --rebase` で再試行しないのは、merge が平らになって develop の commit が作り直されてしまうためです。
+
+**検査の許し方**（`src/register/push-check.ts`）
+- リモートの develop にすでにある commit は調べません。
+- 2 つ目の親がリモートの develop にある merge は、その親との差で調べます。merge で登録簿の外のファイルを develop と違う内容にした場合は違反になります。
+- develop に無い commit の merge と、専用ブランチの上で登録簿の外を変える commit は、今までどおり止めます。
+- pre-push と CI はこの関数を通るので、hook や workflow は変えていません。pre-commit の `register-branch-guard` は専用ブランチの上では違反を出さず、`git merge` は pre-commit を起動しないため、こちらも変更は要りませんでした。
+
+**注意点**
+- `branch-refresh` の後に `register branch-merge` で develop へ戻すときは、手元の develop がリモートの develop に追いついている必要があります。古いままだと develop の変更が差に出て、`branch-merge` が止まります。ガイドにも「リモートの develop を更新した後」と書きました。
+- `register branch-guard --range` は専用ブランチから辿れる commit を飛ばすので、取り込んだ develop の commit も調べません。これらはリモートの develop に入るときに検査を通っている前提としました。今のところ `--range` を流す hook はありません。
+
+**個票に書いたこと**
+- 作業内容の表と対応結果を書きました。
+- オーケストレーターが統合の後に行う確認手順（6 段）を書きました。
+- 「CHANGELOG に書く事項」の小節に、区分 Added と行の文案を書きました。
+- 保護された設定・`CHANGELOG.md`・workflow は変えていません。
+
+**手元で流した検査**
+- 新しい統合テスト 10 件：通過
+- `tests/src/register/` と `tests/templates/lefthook` の既存テスト（118 件）、`branch-push.test.ts`・`check-register-push.test.ts`：通過
+- `tsc -b --noEmit`：通過
+- 変更ファイルの eslint：エラー 0
+- prettier・markdownlint-cli2：問題なし
+- `npm run validate:history-links`：個票は valid
+
+`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` などの正式な結果は親の runner の検証に任せます。
+
+変更したファイル：
+- `src/register/branch-refresh.ts`（新規）
+- `src/register/branch-push.ts`
+- `src/register/branch-commands.ts`
+- `src/register/push-check.ts`
+- `tests/src/register/register-branch-refresh.integration.test.ts`（新規）
+- `docs/ja/specdojo/guides/register-operation-guide.md`
+- `docs/ja/specdojo/references/command-reference.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-qj33-sync-branch-refresh-from-develop.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Added `specdojo register branch-refresh`. Under the sync-branch lock it publishes local bookkeeping, then merges the remote develop into the sync branch with --no-ff, checks and pushes it. `register branch-check` (used by pre-push and CI) now allows commits already on the remote develop and merges whose second parent is on it, judging such merges by their diff from that parent. Direct out-of-scope commits and merges of commits not on develop are still stopped. 10 new integration tests cover intake, allowance, stop cases and the `branch-merge` round trip. The register guide, command reference and ticket are updated.","handoff":["Command shape: new subcommand `register branch-refresh [--sync <kind>] [--dry-run]` rather than an option on `register branch-push`, because branch-push promises to push bookkeeping commits only. `--sync` handling, branch order and stop behaviour are shared with branch-push through `forEachSyncBranch`.","The orchestrator verification in prj-0001 is still open (ticket work row 5). After integration and rebuilding `dist`: (1) confirm local develop equals origin develop; (2) `npx specdojo register branch-refresh --project prj-0001 --dry-run` shows `Would take in` for both branches with exit 0; (3) with user approval, run `npx specdojo register branch-refresh --project prj-0001`; (4) `git diff --stat origin/project/prj-0001/develop origin/project/prj-0001/sync/register -- .github/` is empty, and the same for sync/exec-events; (5) after the next bookkeeping push, `gh run list --branch project/prj-0001/sync/register --limit 5` shows no new push-triggered run; (6) after `register branch-merge`, `git diff --name-only HEAD^1 HEAD` lists only register and event paths.","Decision: intake is allowed based on the local remote-tracking ref `refs/remotes/<remote>/<integration_branch>`. branch-refresh updates it by fetch and CI has it through fetch-depth 0. If the ref is stale at pre-push, the intake is rejected, which is the safe side.","Remaining weakness: `register branch-guard --range` skips commits reachable from a sync ref, so it also skips develop commits taken in by branch-refresh. These are assumed to have passed develop's checks already. No hook currently runs `--range`.","`register branch-merge` after the intake shows only bookkeeping only if local develop contains the remote develop. The guide says to update develop first.","CHANGELOG (not edited), category Added: `register branch-refresh` を追加。リモートの統合ブランチを登録簿の専用ブランチ（`sync` の register・exec-events、互換の `register_sync`）へ `--no-ff` で取り込んで push し、develop で変えた workflow や設定を専用ブランチへ届けます。`register branch-check` と pre-push の検査は、この取り込みの merge と統合ブランチの commit を許します（PJR-QJ33）。","Protected configuration (.specdojo/, lefthook.yml, package.json, workflows) was not changed; no change is proposed."],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/register/register-branch-refresh.integration.test.ts","status":"passed","summary":"10 new integration tests passed (intake, publish before intake, no-op, dry-run, missing branch, check allow, direct-commit stop, non-develop merge stop, evil merge stop, branch-merge round trip)"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/register/ tests/templates/lefthook","status":"passed","summary":"11 files, 118 tests passed (regression check of existing register branch tests)"},{"command":"npx tsc -b --noEmit","status":"passed","summary":"No type errors"},{"command":"npx eslint src/register tests/src/register/register-branch-refresh.integration.test.ts","status":"passed","summary":"0 errors; 5 max-lines-per-function warnings, all in files this task did not change"},{"command":"npx prettier --check src/register/*.ts tests/src/register/register-branch-refresh.integration.test.ts","status":"passed","summary":"Files formatted with prettier --write; no remaining style issues"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/register-operation-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-qj33-sync-branch-refresh-from-develop.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"The changed ticket pjr-qj33 is valid"}]}
+</specdojo_executor_evidence>

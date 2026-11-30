@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "queue_id": "night-2026-11-29-grade",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-29T13:41:33.928Z",
+  "updated_at": "2026-11-29T14:01:00.430Z",
+  "state": "completed_with_failures",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "failed",
+      "kind": "grade",
+      "argv": [
+        "grade",
+        "run",
+        "--project",
+        "prj-0001",
+        "--target",
+        "kata",
+        "--run-id",
+        "cdfd-kata-2026-11-29",
+        "--path",
+        "docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md",
+        "--path",
+        "docs/ja/specdojo/rulebooks/cdfd-d2-sequence-rulebook.md",
+        "--path",
+        "docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md",
+        "--path",
+        "docs/ja/specdojo/rulebooks/cdfd-mermaid-sequence-rulebook.md",
+        "--path",
+        "docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md",
+        "--path",
+        "docs/ja/specdojo/rulebooks/cdfd-rulebook.md",
+        "--path",
+        "docs/ja/specdojo/rulebooks/cdfd-uc-rulebook.md",
+        "--path",
+        "docs/ja/specdojo/samples/cdfd-overview-sample.md",
+        "--path",
+        "docs/ja/specdojo/samples/cdfd-sample.md",
+        "--path",
+        "docs/ja/specdojo/samples/cdfd-uc-sample.md"
+      ],
+      "started_at": "2026-11-29T13:41:34.304Z",
+      "completed_at": "2026-11-29T14:01:00.426Z",
+      "exit_code": 75,
+      "summary": "exit code 75"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_d59c88c019fa435482ca7a17c691b446
+  ts: "2026-11-30T12:37:22Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CDFD の担当のレーンを、囲みの形と帯の形で描き比べる
+    - field: description
+      from: ""
+      to: PJR-756E でレーンを帯（grid）にせず囲みにした判断を、indie が 2 つの形を見比べて確かめる
+    - field: input
+      from: ""
+      to: '["indie の指示（2026-11-30、HTYM の 2）: レーンも確認したいので別途 todo を起票する。担当 BA・期限 2026-12-10"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-HTYM"]'
+- v: 1
+  id: reg_b2f51a78e319495ea4c80330d0c19409
+  ts: "2026-11-30T12:37:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_d59c88c019fa435482ca7a17c691b446

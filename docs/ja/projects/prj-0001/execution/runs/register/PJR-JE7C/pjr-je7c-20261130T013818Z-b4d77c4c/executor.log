@@ -1,0 +1,13 @@
+rulebook（`trc-requirements-to-tests-rulebook.md`）だけを、3 回目の範囲で直しました。sample は変えていません。rulebook の markdownlint はエラー 0 件でした。`npm run validate:history-links` の出力は末尾 3 行しか見ておらず、いずれも `valid` でした。終了コードは確認していません。
+
+- **書式**: 自動化しないケースの「要求」列は `@req:<要求文書ID>:<項目ID>`（`@req:` は省略可）にそろえました。空白区切りは使わないと明記し、禁止事項にも足しました。`要求ID` 列の表示は `<要求文書ID> <項目ID>` のままです。
+- **作成者が書く章**: コマンドが前の版から引き継ぐ 3 章（目的と適用範囲・ギャップと対応方針・変更履歴と更新ルール）にそろえました。範囲と抽出条件は生成の設定に書くと明記しています。
+- **生成の確認**: `specdojo test-docs generate --check` で生成元との差が無いことを確かめる手順を足しました。差があるときは本書を直さず生成し直します。この手順は書いただけで、コマンドは実行していません。
+- **定義と表記**: 判定表の `未着手` を手順 3 の定義に合わせました。導入文と良い例には、自動化しないケースの「要求」列を生成元として足しました。
+- **個票**: 対応結果に 3 回目の実施内容を足しました。F001（同じ判断の言い直しの集約）は範囲外なので、記録だけにしてあります。
+
+型の grade は agent を起動するため流していません。統合後にオーケストレーターが opus で流してください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 回目の指摘（rulebook のみ）を反映し、個票の対応結果を更新した。sample は変更なし。型の grade は未実行（オーケストレーターが統合後に opus で流す）。","handoff":["型の grade（opus）は executor では流していない。統合後にオーケストレーターが流す。","F001（同じ判断の言い直しを 1 か所にまとめる指摘）は 3 回目の範囲外のため記録のみ。","`specdojo test-docs generate --check` の確認手順は rulebook に書いただけで、executor では実行していない。","CHANGELOG に書く事項は個票の対応結果 5.4 のとおり（変更なし）。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/rulebooks/trc-requirements-to-tests-rulebook.md","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/rulebooks/trc-requirements-to-tests-rulebook.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"出力の末尾 3 行はすべて valid"}]}
+</specdojo_executor_evidence>

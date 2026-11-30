@@ -3,12 +3,12 @@ version: 1
 document: specdojo:atc-sample
 path: docs/ja/specdojo/samples/atc-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
 score: 97
-graded_at: "2026-11-23T01:55:35.095Z"
+graded_at: "2026-11-30T00:53:52.493Z"
 graded_by: opus-review-executor
-content_hash: 8868d59b69e763661ea0b0e6f504bfe156c4137d2b516cc57627e068ff76068b
+content_hash: 25c51c997967c7ba5db57a854981bf6178adabb5ea9198f319dae4ae651d061b
 categories:
   purpose:
     score: 100
@@ -104,20 +104,28 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 2
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 5
-    anchor: >-
-      店主不在の店番で、家族利用者代表が商品Aを登録して会計を確定し、レシートと販売一覧・在庫一覧で結果を確かめるまでを受け入れるかの判断に使う。確定前の取消と確定後の取引の照合もこのカタログ（`atc-cash-sale`）で扱う。店番の交代は
-      `atc-sale-hold` の引継ぎ経路だけで確かめる。ローカル ID は `atc-cash-sale` とし、粒度は [[specdojo:atc-index-sample|受入テストカタログ 概要]]
-      の分割基準（商品の登録→会計確定→レシートの受け渡し）に従う。
+    line: 18
+    anchor: "| 実施期間       | 2026-07-06〜2026-07-08、店舗端末（受入用の店舗データ領域 `kinuya-at`） |"
+    message: rulebook の本文要件は「生成の前提」に「実施期間と CI run」を書くよう求めているが、実施期間の行に CI run（実行の識別子）がないため、追記するか、手作業で CI run がない場合はその旨を書く必要がある。
+    message_ja: rulebook の本文要件は「生成の前提」に「実施期間と CI run」を書くよう求めているが、実施期間の行に CI run（実行の識別子）がないため、追記するか、手作業で CI run がない場合はその旨を書く必要がある。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 44
+    anchor: "- `failed`・`flaky`・`未実行`・`skip`・`fixme`・観点のないテスト・優先度の `未設定`・存在しない要求の ID・`判定保留`: なし。"
     message: >-
-      概要で引用する atc-index の分割基準が「商品の登録→会計確定→レシートの受け渡し」となっており、atc-index
-      の「商品の登録→金額の提示→会計確定→レシートの受け渡し」から「金額の提示」が抜けているため、正本どおりに揃えるか参照だけにする必要がある。
+      rulebook の生成の手順の検査項目「`atc-index` で本 term に割り当てていない要求を指す
+      tag」が「なし」の列挙に含まれておらず、検査した項目をすべて名指しする判断基準を満たすには、この項目も明記する必要がある。
     message_ja: >-
-      概要で引用する atc-index の分割基準が「商品の登録→会計確定→レシートの受け渡し」となっており、atc-index
-      の「商品の登録→金額の提示→会計確定→レシートの受け渡し」から「金額の提示」が抜けているため、正本どおりに揃えるか参照だけにする必要がある。
+      rulebook の生成の手順の検査項目「`atc-index` で本 term に割り当てていない要求を指す
+      tag」が「なし」の列挙に含まれておらず、検査した項目をすべて名指しする判断基準を満たすには、この項目も明記する必要がある。
+size_metrics:
+  characters: 2392
+  operations_characters: 0
+  operations_ratio: 0

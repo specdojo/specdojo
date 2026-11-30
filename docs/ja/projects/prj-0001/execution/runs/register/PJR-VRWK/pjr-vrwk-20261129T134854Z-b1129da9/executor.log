@@ -1,0 +1,14 @@
+再開の指示に含まれる山括弧の語は、plan に書く前にインラインコードで囲むようにしました。`--resume-note` の文が `lint-fm-changed` で親の検証を落とすことはなくなります。
+
+追加したテスト 2 件を含む `resume-notes.test.ts` の 14 件、`npm run typecheck`、`npm run lint:ts` は通りました。`lint:ts` は 45 件の警告だけで、エラーはありません。
+
+- **直し方:** `src/exec/run/resume-notes.ts` に `escapeAnglePlaceholders` を追加し、`resumeNotesSection` で適用しました。`reporter-attempt-<n>` のように山括弧が連結した語は、全体を 1 つのコードで囲みます。この単位は lint の検出（`remark-no-unescaped-angle-placeholder`）に合わせました。すでにコードの書式で書かれた部分は先に切り出して除外するので、二重には囲みません。
+- **テスト:** `tests/src/exec/run/resume-notes.test.ts` に 2 件追加しました。1 件は、囲むことと二重に囲まないことの確認です。もう 1 件は、plan のコード外に山括弧が残らないことの確認です。
+- **ドキュメント:** `docs/ja/specdojo/references/command-reference.md` の `--resume-note` に、自動で囲む旨を追記しました。
+- **個票:** 作業内容の表と対応結果を更新し、「CHANGELOG に書く事項」の小節（区分は Fixed）に文案を入れました。`CHANGELOG.md` は変えていません。
+
+保護された設定の変更は不要で、`handoff` に書く事項もありません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`--resume-note` の山括弧プレースホルダを plan に書く前にインラインコードで囲む処理（`escapeAnglePlaceholders`）を追加した。単体テスト、リファレンス、個票も更新した。","handoff":[],"validations":[{"command":"npx vitest run tests/src/exec/run/resume-notes.test.ts","status":"passed","summary":"14 件パス"},{"command":"npx prettier --check <changed files>","status":"passed","summary":"整形済み"},{"command":"npm run typecheck","status":"passed","summary":"エラーなし"},{"command":"npm run lint:ts","status":"passed","summary":"エラー 0 件、警告 45 件"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4c423c2825354b31955a8cae21ec39cc
+  ts: "2026-11-28T22:13:16Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: README と package.json の紹介文を Continuous Specification Engineering の位置付けに合わせる
+    - field: description
+      from: ""
+      to: README 冒頭と package.json の description を、specdojo-philosophy の分野の定義（Continuous Specification Engineering）に合わせて直す。prj-0002 の PJR-P8G7 から移した
+    - field: input
+      from: ""
+      to: '["prj-0002 の PJR-P8G7 から移した。specdojo 本体の修正は prj-0001 の責務にすると indie が決めた（2026-11-29）。prj-0001 の同期ブランチの設定は prj-0002 を知らないため --from で指せず、ここに書く。","正本は specdojo-philosophy の「分野: Continuous Specification Engineering」の章（定義の文・近い概念との関係・略称の扱い）。2026-11-29 の時点で、この章は prj-0002 の develop（commit 58d39fc6e3、prj-0002 の PJR-PW1Y）にだけあり、prj-0001 の develop にはない。章が prj-0001 に入るまで着手しない。","README 冒頭の「SpecDojo は、Spec道（仕様道）の道場です。」を「SpecDojo は、Continuous Specification Engineering（愛称 Spec道）を実践する道場です。」の趣旨に直し、続く文の「仕様駆動開発のツールに対しては、その上流で…」は残す。定義の文と関係の表は再掲せず、正本の章を参照する一文を置く。参照の表示名は正本の H1 の「SpecDojo の考え方」に合わせる。","略称は CSpE（正本の「略称の扱い」）。使う場合は初出を「Continuous Specification Engineering（CSpE）」とする。CSE などの別の略称を書かない。","package.json は保護された設定のため、executor は変えない。prj-0002 の P8G7 で作った description の案: A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI."]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_aab0606d1da64fb0ba0ec0429e4c1f50
+  ts: "2026-11-28T23:34:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_4c423c2825354b31955a8cae21ec39cc
+- v: 1
+  id: reg_57b193b33f20488a848f328ffc8ba6aa
+  ts: "2026-11-28T23:34:48Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_aab0606d1da64fb0ba0ec0429e4c1f50
+- v: 1
+  id: reg_2107c5d06936419291b56fe4e0fbd19a
+  ts: "2026-11-28T23:44:14Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_57b193b33f20488a848f328ffc8ba6aa
+- v: 1
+  id: reg_7221f67ced5e42c48bca8b821db83005
+  ts: "2026-11-28T23:47:04Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2107c5d06936419291b56fe4e0fbd19a
+- v: 1
+  id: reg_159f922955524a54867461221cc2959c
+  ts: "2026-11-29T21:22:26Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: package.json の description をオーケストレーターが反映し（def5fc55eb）、v0.11.0 で公開した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: README と package.json の紹介文を CSpE の位置付けに合わせた
+  previous_event_id: reg_7221f67ced5e42c48bca8b821db83005

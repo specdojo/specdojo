@@ -8,9 +8,11 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: generated-list-kata
-  item_status: open
+  item_status: done
   priority: low
   registered_at: "2026-11-16T13:46:50Z"
+  completed_at: "2026-11-29T22:35:23Z"
+  conclusion: 登録簿と計画から生成する一覧の型の epic の子の項目は終わった
 ---
 
 # PJR-CPA8 登録簿と計画から生成する一覧の型を整える

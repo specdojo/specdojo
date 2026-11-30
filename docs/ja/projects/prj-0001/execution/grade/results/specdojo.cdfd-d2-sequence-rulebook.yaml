@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:cdfd-d2-sequence-rulebook
+path: docs/ja/specdojo/rulebooks/cdfd-d2-sequence-rulebook.md
+target: kata
+rubric: grade-rubric-v3
+verdict: pass
+score: 93
+graded_at: "2026-11-29T13:46:35.327Z"
+graded_by: sol-review-executor
+content_hash: 5b42ad29b80935edffec0d44c39dcea444f5bdfb764e54f6e24767c23fd9cf02
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  architecture:
+    score: 100
+  usability:
+    score: 92
+  implementation:
+    score: 88
+  quality:
+    score: 92
+  consistency:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 4
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 92
+    anchor: "- 物の流れを使わない場合は「`->` は情報・実行要求の流れ。本図は物の流れを対象外とする」と記述します。"
+    message: 91行の凡例の配置方針と92行の物の流れを使わない場合の定型文は、90行で参照する D2 記法ルール「凡例と可読性」に既に定義されています。この節にはシーケンス図固有の順序の説明を残し、共通事項は参照へまとめてください。
+    message_ja: 91行の凡例の配置方針と92行の物の流れを使わない場合の定型文は、90行で参照する D2 記法ルール「凡例と可読性」に既に定義されています。この節にはシーケンス図固有の順序の説明を残し、共通事項は参照へまとめてください。
+  - id: F002
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 17
+    anchor: "- **開始・終了の出来事**: 通常の流れの入口と出口の出来事です。「〜を下回った」「〜を記録した」のように発生を判断できる短い文にし、長ければ原文を保って `\\n` で改行します。"
+    message: >-
+      改行の指示がバックスラッシュ2個の `\\n` になっていますが、コード例と参照先の D2 記法ルールはバックスラッシュ1個の `\n` を使用しています。記載をそのまま適用しても意図する改行になるよう、指示を `\n`
+      に統一してください。
+    message_ja: >-
+      改行の指示がバックスラッシュ2個の `\\n` になっていますが、コード例と参照先の D2 記法ルールはバックスラッシュ1個の `\n` を使用しています。記載をそのまま適用しても意図する改行になるよう、指示を `\n`
+      に統一してください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 55
+    anchor: "- 最初の矢印は開始の出来事から最初の参加単位への「起動条件」、最後の矢印は最後の参加単位から終了の出来事への成果とします。"
+    message: 最初と最後の矢印を開始・終了の出来事へ接続する規定が無条件になっており、31行で出来事の再掲を不要とする分割図との関係が不明確です。開始の出来事を描く図と終了の出来事を描く図にそれぞれ適用すると明記し、中間の分割図にも両イベントが必要だと読める余地をなくしてください。
+    message_ja: 最初と最後の矢印を開始・終了の出来事へ接続する規定が無条件になっており、31行で出来事の再掲を不要とする分割図との関係が不明確です。開始の出来事を描く図と終了の出来事を描く図にそれぞれ適用すると明記し、中間の分割図にも両イベントが必要だと読める余地をなくしてください。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 36
+    anchor: "| 2    | `classes` 定義         | ○        | 使う縦の線の大分類と `material_flow`。コンテナの class（`area`・`lane`）と凡例は置かない |"
+    message: >-
+      classes 定義の必須内容として `material_flow` を挙げていますが、掲載した D2
+      コード例にはその定義がありません。物の流れを使う場合だけ必須と明記するか、常時必須とするならコード例にも定義を追加し、規定と例を一致させてください。
+    message_ja: >-
+      classes 定義の必須内容として `material_flow` を挙げていますが、掲載した D2
+      コード例にはその定義がありません。物の流れを使う場合だけ必須と明記するか、常時必須とするならコード例にも定義を追加し、規定と例を一致させてください。
+size_metrics:
+  characters: 3344
+  operations_characters: 0
+  operations_ratio: 0

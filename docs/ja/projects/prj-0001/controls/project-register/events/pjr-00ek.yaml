@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8e18536e984d4ecebd8b912919c4c34b
+  ts: "2026-11-29T05:31:05Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 記帳の commit で git の status を取り直す回数を減らす
+    - field: description
+      from: ""
+      to: register の記帳の --commit で、作業ツリーの全体の走査（status）の回数を減らす
+    - field: input
+      from: ""
+      to: '["indie の承認（2026-11-29）: PJR-4EFH の結果から、オーケストレーターがまとめた修正・実装の todo の 1 つとして起票した","担当は種類から入れた。期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-4EFH"]'
+- v: 1
+  id: reg_0bd7e9b391c64a61970e0d62f9f06b14
+  ts: "2026-11-29T05:31:44Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8e18536e984d4ecebd8b912919c4c34b
+- v: 1
+  id: reg_81c17620d7fa4c5682c38b4c4d59b287
+  ts: "2026-11-29T05:50:32Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: due
+      from: _TODO_
+      to: "2026-12-31"
+  previous_event_id: reg_0bd7e9b391c64a61970e0d62f9f06b14
+- v: 1
+  id: reg_d4b37a2ba54145c58a53e006190eb88c
+  ts: "2026-11-29T06:16:32Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_81c17620d7fa4c5682c38b4c4d59b287
+- v: 1
+  id: reg_fc0cd9f7a7334f26813bf44e85f41fd4
+  ts: "2026-11-29T06:26:09Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d4b37a2ba54145c58a53e006190eb88c
+- v: 1
+  id: reg_74b77532e67f44bea49f5efe70a22297
+  ts: "2026-11-29T08:11:48Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_fc0cd9f7a7334f26813bf44e85f41fd4
+- v: 1
+  id: reg_706b27a620104ddd99e3b43167b31489
+  ts: "2026-11-29T11:58:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-29）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。対象のパスに絞った status でも未 commit の変更を見落とさないことは統合テストで確かめている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: register の --commit の全体の git status を 1 件 5 回から 2 回に減らした
+  previous_event_id: reg_74b77532e67f44bea49f5efe70a22297

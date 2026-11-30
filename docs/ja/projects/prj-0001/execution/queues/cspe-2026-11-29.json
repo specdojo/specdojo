@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "queue_id": "cspe-2026-11-29",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-28T23:35:54.909Z",
+  "updated_at": "2026-11-28T23:58:08.297Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "stop",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-6V26",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-28T23:36:22.209Z",
+      "completed_at": "2026-11-28T23:43:44.803Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 2,
+      "on_failure": "stop",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-3FPD",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-28T23:43:44.805Z",
+      "completed_at": "2026-11-28T23:48:17.616Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 3,
+      "on_failure": "stop",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-R6XC",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-28T23:48:17.619Z",
+      "completed_at": "2026-11-28T23:58:08.294Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}

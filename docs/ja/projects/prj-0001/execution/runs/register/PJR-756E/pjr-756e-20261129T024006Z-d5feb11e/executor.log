@@ -1,0 +1,47 @@
+4 回目の分は終えました。全体概要と `cdfd-sample` の 2 図とも、凡例を図の上の端へ移し、700 px に縮めても文字が読める大きさにしました。ただし画像を目で見る確認はできていません。sandbox に SVG を画像にする道具がないため、確認は文書サイトで indie にお願いします。
+
+**凡例の置き方を変えた理由**
+D2 の凡例（`d2-legend`）に `near: top-center` を書いても位置は変わらず、図の大きさも 1887 × 3924 のままでした。そこで、凡例用のコンテナを `near: top-center` で図の上の端に置く方法にしました。
+
+**直したもの**
+- **`cdfd-overview-sample`**:
+  - 凡例に担当のレーンを足しました。載せたのは、業務のまとまり・担当のレーン・情報・実行要求の流れ・物の流れです。
+  - 凡例の章の文も合わせました。
+- **`cdfd-sample`**: P-01 と P-02 の凡例を同じ形に替えました。
+- **凡例の見た目**:
+  - 囲みの見本は、図の中と同じ class のノードにしました。
+  - 凡例の地は白、枠は濃いグレーにしました。ほぼ白の業務のまとまり（`#fafafa`）の見本も、灰色の枠で見分けられます。
+  - 文字の大きさは、凡例を除く図の幅 × 12 ÷ 700 以上にしました（全体概要 32、P-01 20、P-02 44）。
+- **`cdfd-d2-rulebook`**:
+  - 「凡例と可読性」に、置き場所、載せるもの（全体概要だけ両方の囲みを載せる例外）、見本と地の色、文字の大きさの目安を書き、例の図も直しました。
+  - 本文構成の表と、スタイルの決まりの例外も直しました。
+- **個票**:
+  - 作業内容に 13〜15 を足し、対応結果に「4 回目の見直し」の節を書きました。
+  - 残課題を足し、CHANGELOG の文案を 4 回目の変更まで含めて書き直しました。
+
+**確かめた結果**
+変更前（HEAD）と変更後の 3 図を、文書サイトと同じ `renderD2`（d2 v0.9.0、ELK）で描いて比べました。
+
+| 図 | 本体の一致 | 図の幅 | 700 px での凡例の文字（変更前） |
+| --- | --- | --- | --- |
+| 全体概要 | 49 要素すべて | 1887 → 1665 | 13.5 px（5.9 px） |
+| P-01 | 18 要素すべて | 1230 → 972 | 14.4 px（9.1 px） |
+| P-02 | 46 要素すべて | 2714 → 2456 | 12.5 px（4.1 px） |
+
+凡例は本体の上に入り、本体のノード・囲み・線の位置は変わっていません。囲みの分け方と位置、`cdfd-uc-sample`、業務の中身も変えていません。
+
+**ほかに決めたこと・残っていること**
+- **`area` の色は変えていません**: 変えない決まりの `cdfd-mermaid-rulebook` が、この色を D2 とそろえているためです。まだ見分けにくければ塗りを濃くしますが、そのときは `cdfd-mermaid-rulebook` も合わせて直す必要があります。
+- **`cdfd-mermaid-rulebook` との名前の食い違い**: 同書は「D2 の図の中の凡例（`d2-legend`）」と書いており、今回の変更と名前が合わなくなりました。同書を直す別の todo で直してください。
+- **親の検証**: 作業内容の 4・9・12・15 は、親 runner の結果待ちで `open` のままです。
+
+`pipeline-state.json` の差分は runner のもので、私は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"4 回目: 全体概要と cdfd-sample の図の中の凡例を `d2-legend` から `near: top-center` の凡例のコンテナに替え、図の上の端に出した。全体概要には担当のレーンを足した。700 px に縮めた凡例の文字は 12.5〜14.4 px（変更前は 4.1〜9.1 px）。描いた SVG を変更前（HEAD）と比べ、凡例以外のノード・囲み・線の位置がすべて一致することを確かめた。cdfd-d2-rulebook の凡例の置き方・本文構成・スタイルの例外と、全体概要の sample の凡例の文を直し、個票に 4 回目の作業内容・対応結果・残課題・CHANGELOG の文案を書いた。","handoff":["4 回目の決定: `d2-legend` に `near: top-center` を書いても位置が変わらなかった（図の大きさが 1887 × 3924 のまま）。そのため `classes` の直後に凡例のコンテナ（`legend: \"凡例\"`、`near: top-center`、白の塗り / 濃いグレーの枠）を置いた。`near` のコンテナは ELK の配置から外れ、本体の位置は変わらない（3 図とも変更前の SVG と一致）。",
+"凡例の文字の大きさは、凡例を除く図の幅 × 12 ÷ 700 以上を目安にした（全体概要 32、P-01 20、P-02 44）。`cdfd-d2-rulebook` に目安として書いた。",
+"`area` の色（`#fafafa`）は変えていない。変えない決まりの `cdfd-mermaid-rulebook` が D2 と色をそろえているため。代わりに凡例の地を白・枠を濃いグレーにし、見本が灰色の枠で見分けられるようにした。なお見分けにくければ、`area` の塗りを `cdfd-mermaid-rulebook` と合わせて濃くする todo が要る。",
+"`cdfd-mermaid-rulebook` は「D2 の図の中の凡例（`d2-legend`）」と書いており、今回の変更と名前が食い違う。この todo では変えない決まりのため、別の todo で直す。",
+"画像を目で見る確認はしていない（sandbox に SVG を画像にする道具がない）。indie が文書サイトで凡例の見つけやすさと読みやすさを確かめる（作業内容 5）。",
+"作業内容 4・9・12・15（親の検証）は、親 runner の結果で確かめる。"],"validations":[{"command":"node tools/lint-d2.mjs docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md docs/ja/specdojo/samples/cdfd-overview-sample.md docs/ja/specdojo/samples/cdfd-sample.md","status":"passed","summary":"d2 0.9.0: 3 文書 12 図がすべて通った"},{"command":"npx prettier --check docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md docs/ja/specdojo/samples/cdfd-overview-sample.md docs/ja/specdojo/samples/cdfd-sample.md docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md","status":"passed","summary":"--write で 2 ファイルを整形した後、4 ファイルとも整形済みになった"},{"command":"npm run validate:history-links","status":"passed","summary":"終了コード 0。違反なし（変更した個票を含む）"}]}
+</specdojo_executor_evidence>

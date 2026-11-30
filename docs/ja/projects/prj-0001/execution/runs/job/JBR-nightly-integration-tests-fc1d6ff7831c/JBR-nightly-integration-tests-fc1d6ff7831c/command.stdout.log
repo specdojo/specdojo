@@ -1,0 +1,1 @@
+{"steps":[{"id":"integration-tests","status":"succeeded","reason":"command exited 0","started_at":"2026-11-26T19:00:33.368Z","completed_at":"2026-11-26T19:03:13.388Z","exit_code":0,"evidence_ref":"docs/ja/projects/prj-0001/execution/runs/job/JBR-nightly-integration-tests-fc1d6ff7831c/JBR-nightly-integration-tests-fc1d6ff7831c/evidence.step-attempt-1-integration-tests.json"}]}

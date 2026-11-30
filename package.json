@@ -1,7 +1,7 @@
 {
   "name": "specdojo",
-  "version": "0.9.2",
-  "description": "A dojo for Spec-Dō, the way of specification: decide with a register, write specs and designs with kata, and keep sharpening them with AI.",
+  "version": "0.11.0",
+  "description": "A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.",
   "license": "MIT",
   "author": "naoji3x",
   "private": false,
@@ -20,6 +20,7 @@
     "templates",
     ".github/agents/specdojo-orchestrator.md",
     "README.md",
+    "README.ja.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
@@ -109,7 +110,7 @@
     "validate:schema:glossary": "node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
     "validate:catalog": "tsx src/specdojo.ts catalog validate",
     "validate:history-links": "node packages/docs-lint/bin/specdojo-docs-lint.js history-links",
-    "check": "npm run typecheck && npm run lint:ts && npm run check:src-imports && npm run lint:md && npm run lint:fm && npm run lint:mermaid && npm run lint:d2 && npm run validate:schema && npm run validate:catalog && npm run validate:history-links && npm test",
+    "check": "npm run typecheck && npm --prefix packages/docs-site run typecheck && npm run lint:ts && npm run check:src-imports && npm run lint:md && npm run lint:fm && npm run lint:mermaid && npm run lint:d2 && npm run validate:schema && npm run validate:catalog && npm run validate:history-links && npm test",
     "check:fast": "node tools/run-checks-parallel.mjs --test",
     "check:release": "node tools/run-checks-parallel.mjs --test --max-workers 4",
     "check:src-imports": "node tools/check-src-imports-in-dependencies.mjs",

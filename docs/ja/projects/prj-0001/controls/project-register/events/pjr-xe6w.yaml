@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_287cb420bf00431389f9595920a0bcfc
+  ts: "2026-11-29T03:02:38Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: ガイドの古い記述を洗い出す（実行と計画）
+    - field: description
+      from: ""
+      to: 実行と計画 のガイドを今の CLI・リファレンス・運用ガイドと照らし、直す点を個票の対応結果に表で書く（調査だけで、ガイドは変えない）
+    - field: input
+      from: ""
+      to: '["indie の指摘（2026-11-29）: specdojo の各種ガイドの一部の記述が古くなっている。直す点を洗い出して todo にまとめてほしい","対象のガイド（docs/ja/specdojo/guides/ の下）: exec-operation-guide・exec-config-guide・exec-worktree-guide・plan-result-lifecycle-guide・schedule-design-guide・schedule-operation-guide・track-design-guide・timeline-design-guide・job-sequence-guide・routine-operation-guide・review-guide","「実践の型」の言い方は PJR-SV58 で決めるため、この調査では拾わない。specdojo-overview-guide は PJR-R6XC で見直したため対象外","担当・期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_bb084b72dce84e6fa0f70c63b2f1166a
+  ts: "2026-11-29T03:03:25Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_287cb420bf00431389f9595920a0bcfc
+- v: 1
+  id: reg_cb0b3036835c4894820a1c219a870d68
+  ts: "2026-11-29T03:04:33Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_bb084b72dce84e6fa0f70c63b2f1166a
+- v: 1
+  id: reg_acdf65cee06a4898908b7c1fd01b3b63
+  ts: "2026-11-29T03:38:10Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_cb0b3036835c4894820a1c219a870d68
+- v: 1
+  id: reg_454804ada3314209bc2984f379c4bf79
+  ts: "2026-11-29T04:02:05Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_acdf65cee06a4898908b7c1fd01b3b63
+- v: 1
+  id: reg_709220378a144b11816ca676dbaa4b1a
+  ts: "2026-11-29T21:23:39Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた todo（XFCT・A2N6・3BZV）は 2026-11-30 に確かめて close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 実行と計画のガイドの古い記述を洗い出し、直す todo に分けた
+  previous_event_id: reg_454804ada3314209bc2984f379c4bf79

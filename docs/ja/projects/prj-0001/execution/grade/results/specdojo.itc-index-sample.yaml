@@ -3,15 +3,15 @@ version: 1
 document: specdojo:itc-index-sample
 path: docs/ja/specdojo/samples/itc-index-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 90
-graded_at: "2026-11-23T02:01:39.453Z"
+score: 91
+graded_at: "2026-11-30T00:57:53.792Z"
 graded_by: opus-review-executor
-content_hash: 5fcafb9001ca810790cb837ad3ee112344cba003efe603b7837509e9156d6803
+content_hash: 5871ecb48db9b79729f6a278cae7a5b49de8350c7e5e7b2c1d9b2823e0bee016
 categories:
   purpose:
-    score: 88
+    score: 100
   operations:
     score: 100
   planning:
@@ -23,15 +23,15 @@ categories:
   usability:
     score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 92
   consistency:
     score: 75
 viewpoints:
   vp-po-purpose-alignment:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -63,8 +63,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -72,14 +72,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -101,71 +101,99 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 7
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-po-purpose-alignment
-    line: 7
+    rule: vp-pm-control-reporting
+    line: 162
     anchor: >-
-      適用対象は、[[specdojo:ifd-sample|インフラ構成図]] の店頭操作端末・販売・在庫・つけ記録サービス・業務記録 DB を結ぶ `PATH-01`〜`PATH-03`
-      である（[[specdojo:tsp-index-sample|テスト戦略・方針]]
-      の内部結合テストの範囲に合わせる）。保全の取得（`PATH-04`）と復元の回復（`PATH-07`）は外部結合テストの範囲とし、本書では扱わない。内部結合テストで防ぐ業務リスクは次の2つで、いずれも店主代表が記録を信用できなくなり、店主不在の店番を任せられなくなる。
+      | _ASSUMPTION_: 分離レベル `READ COMMITTED` と同時確定 | 在庫行のロック競合の条件と期待値が変わる               | `kinuya-record-schema`
+      の確定までは仮置きとし、確定後に条件を見直す                   | PM へ決定事項として報告                                   |
     message: >-
-      tsp-index-sample は応答欠落時の照合待ちの判定（`PATH-02`
-      の遅延・無応答）を内部結合テストで確認すると定めていますが、本書の観点の型と分配表にこれに当たる観点・主担当がありません。`itc-sales-checkout`
-      の「依存障害時の挙動」に応答欠落時の照合待ちを加え、分配表にも主担当を置いてください。
+      _ASSUMPTION_ の「分離レベル `READ COMMITTED` と同時確定」は `kinuya-record-schema` の確定までの仮置きなのに、報告先が「PM
+      へ決定事項として報告」になっています。仮置きの前提としてリスクか課題に分類し、確定したときに決定記録へ移す流れに書き直してください。
     message_ja: >-
-      tsp-index-sample は応答欠落時の照合待ちの判定（`PATH-02`
-      の遅延・無応答）を内部結合テストで確認すると定めていますが、本書の観点の型と分配表にこれに当たる観点・主担当がありません。`itc-sales-checkout`
-      の「依存障害時の挙動」に応答欠落時の照合待ちを加え、分配表にも主担当を置いてください。
+      _ASSUMPTION_ の「分離レベル `READ COMMITTED` と同時確定」は `kinuya-record-schema` の確定までの仮置きなのに、報告先が「PM
+      へ決定事項として報告」になっています。仮置きの前提としてリスクか課題に分類し、確定したときに決定記録へ移す流れに書き直してください。
   - id: F002
     severity: minor
-    rule: vp-pm-control-reporting
-    line: 140
+    rule: vp-arc-technical-constraints
+    line: 112
     anchor: >-
-      | _UNDECIDED_: 通信不能時の販売継続                    | 未確定取引の照合の観点が増える                       | 対象外とし、`itc-sales-checkout`
-      に保留後の再送の観点を追加しない      | PM へリスクとして報告   |
+      | 業務記録 DB                | 本番と同じ製品・バージョンのコンテナ DB へ実接続する                      |
+      なし                                                                                                                              
+      |
     message: >-
-      「通信不能時の販売継続」は ifd-sample で既に `kinuya:pjr-i003` へ引き継がれていますが、本書は「PM へリスクとして報告」とだけ書き、既存の個票を参照していません。報告先に
-      `kinuya:pjr-i003` を書き、二重登録を避けてください。
+      条件の環境に「DB の更新拒否」があり、分配表でも「確定失敗時のロールバック／DB の更新拒否」を主担当に置いていますが、業務記録 DB の行は「実接続・例外なし」だけです。実 DB
+      で更新拒否を決定的に起こす手段（制約違反データの投入、権限を絞った接続など）を例外と条件の欄に書いてください。
     message_ja: >-
-      「通信不能時の販売継続」は ifd-sample で既に `kinuya:pjr-i003` へ引き継がれていますが、本書は「PM へリスクとして報告」とだけ書き、既存の個票を参照していません。報告先に
-      `kinuya:pjr-i003` を書き、二重登録を避けてください。
+      条件の環境に「DB の更新拒否」があり、分配表でも「確定失敗時のロールバック／DB の更新拒否」を主担当に置いていますが、業務記録 DB の行は「実接続・例外なし」だけです。実 DB
+      で更新拒否を決定的に起こす手段（制約違反データの投入、権限を絞った接続など）を例外と条件の欄に書いてください。
   - id: F003
     severity: minor
-    rule: vp-arc-technical-constraints
-    line: 101
-    anchor: "| 取引番号の採番             | 実装の採番を使い、期待値には件数と差分だけを書く                          | 再送の条件に限り、テストから同じ取引番号を指定する |"
-    message: 依存の表に、tsp が IT で求める `PATH-02` の遅延・無応答を再現する手段（遅延・無応答を返すスタブなど）がありません。応答欠落時の照合待ちを決定的に再現するための依存の扱いを1行加えてください。
-    message_ja: 依存の表に、tsp が IT で求める `PATH-02` の遅延・無応答を再現する手段（遅延・無応答を返すスタブなど）がありません。応答欠落時の照合待ちを決定的に再現するための依存の扱いを1行加えてください。
+    rule: vp-arc-conciseness
+    line: 63
+    anchor: 例外を適用するテストは、置き換えた Stub と応答の種類をテスト名に出す。
+    message: >-
+      対象外の表の「例外（IT で扱う条件）」はすべて「なし」なので、「例外を適用するテストは、置き換えた Stub と応答の種類をテスト名に出す」の適用先がありません。Stub
+      への置き換えは例外ではなく原則なので、この文を削るか、依存の表（内部結合テスト共通の境界/依存の扱い）の規則へ移してください。
+    message_ja: >-
+      対象外の表の「例外（IT で扱う条件）」はすべて「なし」なので、「例外を適用するテストは、置き換えた Stub と応答の種類をテスト名に出す」の適用先がありません。Stub
+      への置き換えは例外ではなく原則なので、この文を削るか、依存の表（内部結合テスト共通の境界/依存の扱い）の規則へ移してください。
   - id: F004
     severity: minor
-    rule: vp-arc-conciseness
-    line: 38
-    anchor: "- 保全の取得（`PATH-04`）と復元の回復（`PATH-07`）は tsp の定めで外部結合テストの範囲のため、term にしない。"
+    rule: vp-dev-implementation-readiness
+    line: 132
+    anchor: >-
+      | 並列実行   | CI のジョブごとに DB スキーマを `it_<CI run 番号>`
+      で分け、相互干渉を避ける                                                                                                                                            
+      |
     message: >-
-      「保全の取得（`PATH-04`）と復元の回復（`PATH-07`）は…term
-      にしない」は、目的と適用対象の段落、および対象外の表の内容を繰り返しています。この箇条を削るか、「対象外・除外理由（共通）」への参照に置き換えてください。
+      並列実行で「CI のジョブごとに DB スキーマを `it_＜CI run 番号＞` で分け」るとしていますが、同じ CI run の複数ジョブは run
+      番号が同じなのでスキーマ名が重なります。ジョブ識別子を含めるなど、ジョブごとに一意になる命名に直してください。
     message_ja: >-
-      「保全の取得（`PATH-04`）と復元の回復（`PATH-07`）は…term
-      にしない」は、目的と適用対象の段落、および対象外の表の内容を繰り返しています。この箇条を削るか、「対象外・除外理由（共通）」への参照に置き換えてください。
+      並列実行で「CI のジョブごとに DB スキーマを `it_＜CI run 番号＞` で分け」るとしていますが、同じ CI run の複数ジョブは run
+      番号が同じなのでスキーマ名が重なります。ジョブ識別子を含めるなど、ジョブごとに一意になる命名に直してください。
   - id: F005
     severity: minor
-    rule: vp-qe-verifiability
-    line: 123
-    anchor: "- `優先度`: 二重計上・記録の欠落・在庫の誤更新につながるものを P0、つけ残高の照会を P1、通知内容を P2 とする。"
-    message: 優先度の基準にある「通知内容を P2」の「通知」が、本書の IT 範囲のどれに当たるか分かりません。P0〜P2 のいずれにも当たらないケースの扱いも決まっていないため、判定できる基準に書き直してください。
-    message_ja: 優先度の基準にある「通知内容を P2」の「通知」が、本書の IT 範囲のどれに当たるか分かりません。P0〜P2 のいずれにも当たらないケースの扱いも決まっていないため、判定できる基準に書き直してください。
+    rule: vp-qe-omissions-consistency
+    line: 144
+    anchor: "- 自動化しないテスト: 検証用コンテナ DB の停止・接続断は CI の他のテストを巻き込むため自動化せず、`itc-sales-checkout` の「自動化しないテストのケース」に書く。"
+    message: >-
+      DB の停止・接続断のテストは自動化せず `itc-sales-checkout` の「自動化しないテストのケース」に書くとしていますが、観点の表では `itc-credit-balance` にも「DB
+      停止時の照会拒否」があります。この主担当の term には自動化しないケースの置き場がないので、term ごとに置き場を決めるか、自動化の可否を書き分けてください。
+    message_ja: >-
+      DB の停止・接続断のテストは自動化せず `itc-sales-checkout` の「自動化しないテストのケース」に書くとしていますが、観点の表では `itc-credit-balance` にも「DB
+      停止時の照会拒否」があります。この主担当の term には自動化しないケースの置き場がないので、term ごとに置き場を決めるか、自動化の可否を書き分けてください。
   - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 40
-    anchor: "- 1 term の観点が 15 以上、ケース表が 50 行以上の場合は分割を検討する。"
+    line: 22
+    anchor: >-
+      | 非機能テスト   | 放課後ピーク1時間60取引の応答時間                                                        | IT
+      では応答時間を合否にしない                                           |
     message: >-
-      分割基準が観点数と行数だけになっており、rulebook の「依存境界・環境要件が混在する場合は分割候補」と「1〜2
-      ケースしかない単位は原則統合する」が抜けています。本システムでの扱いを加えるか、適用しない理由を書いてください。
+      テストレベルの表で ST の責務に「性能」があり、同時に非機能テストの責務も「応答時間」になっています。対象外の表の代替も「非機能テスト（ST の性能測定）」と書かれ、性能の責務が ST
+      と非機能テストのどちらにあるか判定できないので、どちらか一方にそろえてください。
     message_ja: >-
-      分割基準が観点数と行数だけになっており、rulebook の「依存境界・環境要件が混在する場合は分割候補」と「1〜2
-      ケースしかない単位は原則統合する」が抜けています。本システムでの扱いを加えるか、適用しない理由を書いてください。
+      テストレベルの表で ST の責務に「性能」があり、同時に非機能テストの責務も「応答時間」になっています。対象外の表の代替も「非機能テスト（ST の性能測定）」と書かれ、性能の責務が ST
+      と非機能テストのどちらにあるか判定できないので、どちらか一方にそろえてください。
+  - id: F007
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 165
+    anchor: >-
+      | 生成のコマンドの導入                                 | 手作業の生成では、検査の漏れや表の写し間違いが残りうる | PJR-32BZ の実装までは rulebook
+      の「生成の手順」で生成し、生成の前提に手作業と書く     | PM へ課題として報告                                       |
+    message: >-
+      「PJR-32BZ の実装までは rulebook の「生成の手順」で生成し」とありますが、itc-index-rulebook に「生成の手順」の節はありません。rulebook
+      に実在する節を参照するか、生成の手順をどこで定めるかを書き直してください。
+    message_ja: >-
+      「PJR-32BZ の実装までは rulebook の「生成の手順」で生成し」とありますが、itc-index-rulebook に「生成の手順」の節はありません。rulebook
+      に実在する節を参照するか、生成の手順をどこで定めるかを書き直してください。
+size_metrics:
+  characters: 7159
+  operations_characters: 0
+  operations_ratio: 0

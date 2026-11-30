@@ -1,0 +1,11 @@
+README の日本語の冒頭を CSpE の位置付けに直しました。`package.json` の `description` は保護された設定のため変えていません。直す案は個票と `handoff` に書きました。
+
+- **README 11 行目**: 「SpecDojo は、Continuous Specification Engineering（CSpE、愛称 Spec道）を実践する道場です。」に置き換えました。続けて、文書サイトの URL で「SpecDojo の考え方」の「分野: Continuous Specification Engineering」の章を参照する一文を置いています。「仕様駆動開発のツールに対しては、その上流で…」の文は残しました。
+- **前提の確認**: 正本の章は、この worktree の `docs/ja/specdojo/philosophy/specdojo-philosophy.md` にあります。
+- **対象外**: 定義の文と関係の表は再掲していません。略称は CSpE だけです。English overview は直す必要がないと判断して変えていません。`CHANGELOG.md` も変えていません。
+- **個票**: 作業内容の表の 1〜3 行目を `done` にしました。4 行目は indie の確認と反映が必要なので `open` のままです。対応結果には、`description` の案と「CHANGELOG に書く事項」を書きました。
+- **検証**: README と個票は prettier の検査を通りました。`lint:md` と親の検証は親 runner の担当で、私は実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"README の日本語冒頭を CSpE の位置付けに直し、正本の章への参照を置いた。個票の対応結果に package.json description の案と CHANGELOG の文案を記載した。package.json と CHANGELOG は未変更。","handoff":["package.json の description は保護設定のため未変更。現行は Spec-Dō 表記。次の案への置換を indie の承認のもとで反映する: A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.","CHANGELOG に書く事項（未反映）: 区分は Changed、文案は「README と package.json の紹介文を Continuous Specification Engineering（CSpE）の位置付けに合わせた」。","English overview は変更不要と判断した。","個票の作業内容 4（indie の確認と description の反映）は open のまま。"],"validations":[{"command":"npx prettier --check README.md","status":"passed","summary":"整形に問題なし"},{"command":"npm run lint:md","status":"not_run","summary":"親 runner の allowlist 検証として実行される"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_2656764ebfcc45029a49dabc493bf7b6
+  ts: "2026-11-28T00:21:36Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: kata の言語を選ぶ設定 kata\_locale を実装する
+    - field: description
+      from: ""
+      to: PJR-F4MG で決めた設計に沿って、kata（rulebook・recipe・sample・template など）の言語を選ぶ設定 `kata_locale` を実装する。英語版の kata は `docs/en/specdojo/` に日本語版と同じ id で置かれ、npm package にも入っているが、利用者が英語の kata を選ぶ経路がまだない。
+    - field: input
+      from: ""
+      to: '["設計は PJR-F4MG の対応結果「英語の kata の置き場所と言語の選び方」で決めた（設定のキー、init の質問、kata list での見え方、ja へのフォールバック）","英語版の kata は docs/en/specdojo/ に日本語版と同じ id で置き、npm package の files に含めた（c4ce5b53c1）","実装は v0.10.0 の後に入れる。担当 DEV・期限 2026-12-31 は indie の指示（2026-11-28）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-28"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-F4MG"]'
+- v: 1
+  id: reg_7d6a2963102c4d7884223fd942a1ea65
+  ts: "2026-11-28T14:24:39Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: difficulty
+      from: "-"
+      to: hard
+  previous_event_id: reg_2656764ebfcc45029a49dabc493bf7b6
+- v: 1
+  id: reg_99c21c52cb014b6b84f6667fd641f627
+  ts: "2026-11-28T15:16:18Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7d6a2963102c4d7884223fd942a1ea65
+- v: 1
+  id: reg_df7b345b2a4d483196ddd166cfc3015e
+  ts: "2026-11-28T15:29:56Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_99c21c52cb014b6b84f6667fd641f627
+- v: 1
+  id: reg_ffc4f4726f294210a7c81013ec91338e
+  ts: "2026-11-29T21:18:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: v0.11.0 に入り、npm から入れた 0.11.0 で kata list の LOCALE 列を確かめた。check:release が通っている。後続（個票の英語の見出し、maintenance 系の許可範囲への docs/en の追加、init の既定の言語）は PJR-HTYM で扱いを決める
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 設定の kata_locale で kata の言語を選べるようにした
+  previous_event_id: reg_df7b345b2a4d483196ddd166cfc3015e

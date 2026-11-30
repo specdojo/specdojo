@@ -1,0 +1,270 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f4c602f1504443a2af72d838d06c9161
+  ts: "2026-11-28T14:00:06Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CDFD の D2 の記法と 3 つの sample を、囲み・担当のレーン・時系列で描き直す
+    - field: description
+      from: ""
+      to: PJR-DM1N の決定に沿って cdfd-d2-rulebook に図の種類ごとの描き方を足し、cdfd-overview-sample・cdfd-sample・cdfd-uc-sample の図を描き直す
+    - field: input
+      from: ""
+      to: '["PJR-DM1N で、全体概要は業務のまとまりの囲み、プロセスグループ別は担当ごとのレーンと受け渡しの番号、ユースケース別は `sequence_diagram` で描くと決めた（indie、2026-11-28）","まず型の sample から直す。製品の CDFD は sample の形が決まってから PJR-T1D1 でそろえる（indie、2026-11-28）","担当 BA・期限 2026-12-31 は indie の指示（2026-11-28）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-28"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-PYS2","PJR-DM1N"]'
+- v: 1
+  id: reg_c57e81f6338a456e987b532bd38c5c73
+  ts: "2026-11-28T14:20:39Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: difficulty
+      from: "-"
+      to: hard
+  previous_event_id: reg_f4c602f1504443a2af72d838d06c9161
+- v: 1
+  id: reg_10548803f2b148a9a0f07617af469536
+  ts: "2026-11-28T14:21:33Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "関連ドキュメント" updated
+  changes:
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_c57e81f6338a456e987b532bd38c5c73
+- v: 1
+  id: reg_e661308580e44b1eb5ccf9cf3820b1eb
+  ts: "2026-11-28T14:34:55Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_10548803f2b148a9a0f07617af469536
+- v: 1
+  id: reg_799df5f8d722481e893d050db448038c
+  ts: "2026-11-28T14:50:56Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_e661308580e44b1eb5ccf9cf3820b1eb
+- v: 1
+  id: reg_84b73ec4a91242f788f1a8977b5e6423
+  ts: "2026-11-28T22:45:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_799df5f8d722481e893d050db448038c
+- v: 1
+  id: reg_3b366ccb757543f393b809fe6b0654cd
+  ts: "2026-11-28T22:48:18Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_84b73ec4a91242f788f1a8977b5e6423
+- v: 1
+  id: reg_2dafacb6c6a94d258313eca6d66fc31c
+  ts: "2026-11-28T23:08:05Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3b366ccb757543f393b809fe6b0654cd
+- v: 1
+  id: reg_2b26bda71e654d40a3180cae0a2ff660
+  ts: "2026-11-29T00:04:14Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_2dafacb6c6a94d258313eca6d66fc31c
+- v: 1
+  id: reg_9c7fab0eecdf4498b901c524d970cf20
+  ts: "2026-11-29T00:08:14Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_2b26bda71e654d40a3180cae0a2ff660
+- v: 1
+  id: reg_59a5b13eeeb042b587c7de004712899e
+  ts: "2026-11-29T00:14:14Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9c7fab0eecdf4498b901c524d970cf20
+- v: 1
+  id: reg_d6b847d6f65d4a24acafb07ff6e40c2d
+  ts: "2026-11-29T02:36:35Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_59a5b13eeeb042b587c7de004712899e
+- v: 1
+  id: reg_d55b1ec633d0472fb7b9d1c0bf5d4fe1
+  ts: "2026-11-29T02:40:19Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_d6b847d6f65d4a24acafb07ff6e40c2d
+- v: 1
+  id: reg_00d1d1be7a284abab7861e60a492c7a7
+  ts: "2026-11-29T02:48:08Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d55b1ec633d0472fb7b9d1c0bf5d4fe1
+- v: 1
+  id: reg_71cb0dfd56904d5287cf875a13761c39
+  ts: "2026-11-29T03:08:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_00d1d1be7a284abab7861e60a492c7a7
+- v: 1
+  id: reg_3483e7c37bda47038aedeced1134101d
+  ts: "2026-11-29T03:10:50Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_71cb0dfd56904d5287cf875a13761c39
+- v: 1
+  id: reg_d01cd78ead19497ba8cf927e3ed3b729
+  ts: "2026-11-29T03:18:49Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3483e7c37bda47038aedeced1134101d
+- v: 1
+  id: reg_c1dd49e7953541f5aa82922e20a40498
+  ts: "2026-11-30T11:36:08Z"
+  action: close
+  actor: indie
+  from_status: review
+  to_status: done
+  reason: indie が中身を確かめて OK とした（2026-11-30）。型の grade（2026-11-29）は cdfd-overview-sample が needs-work 94、cdfd-sample と cdfd-uc-sample が pass
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: CDFD の D2 の記法と 3 つの sample を、業務のまとまりの囲み・担当のレーン・受け渡しの手順番号で描き、凡例を全体概要の共通の凡例にまとめた
+  previous_event_id: reg_d01cd78ead19497ba8cf927e3ed3b729

@@ -9,7 +9,7 @@ specdojo:
 
 Exec Worktree Guide
 
-`specdojo exec worktree` による隔離実行の分割手順と安全条件を説明します。自動実行や通常の手動実行は [Schedule実行運用ガイド](schedule-operation-guide.md)、project `develop`・feature・exec のブランチ全体フローは [ブランチワークフローガイド](branch-workflow-guide.md) を参照します。ブランチ命名と統合方向の規範は [Git ブランチ運用標準](../standards/git-branching-standard.md) を正本とします。
+`specdojo exec worktree` による隔離実行の分割手順と安全条件を説明します。自動実行や通常の手動実行は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、project `develop`・feature・exec のブランチ全体フローは [[specdojo:branch-workflow-guide|ブランチワークフローガイド]] を参照します。ブランチ命名と統合方向の規範は [[specdojo:git-branching-standard|Git ブランチ運用標準]] を正本とします。
 
 **対象読者**
 
@@ -21,7 +21,7 @@ Exec Worktree Guide
 
 **次に読む文書**
 
-- ブランチ全体の運用は [ブランチワークフローガイド](branch-workflow-guide.md)、自動実行との使い分けは [Schedule実行運用ガイド](schedule-operation-guide.md) を参照してください。
+- ブランチ全体の運用は [[specdojo:branch-workflow-guide|ブランチワークフローガイド]]、自動実行との使い分けは [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]] を参照してください。
 
 ## 1. worktree分割コマンドの概要
 
@@ -204,15 +204,16 @@ specdojo exec worktree commit \
   --task <task-id>
 ```
 
-commit 対象から除外する主なパス:
+commit 対象から除外する主なパスは次のとおりです。この表を除外の一覧の正本とします。
 
-| 除外対象                          | 理由                                           |
-| --------------------------------- | ---------------------------------------------- |
-| `tmp/`                            | agent の作業用一時ファイルは commit に含めない |
-| `plan.md`                         | plan は実行入力であり agent の成果物ではない   |
-| 対象 run 以外の `execution/runs/` | 他タスク・他 run の記録を混ぜない              |
-| `exec/events/`                    | event は root 側の状態管理で扱う               |
-| `generated/`                      | 再生成物を task 成果物に混ぜない               |
+| 除外対象                          | 理由                                                          |
+| --------------------------------- | ------------------------------------------------------------- |
+| `tmp/`                            | agent の作業用一時ファイルは commit に含めない                |
+| `plan.md`                         | plan は実行入力であり agent の成果物ではない                  |
+| 対象 run 以外の `execution/runs/` | 他タスク・他 run の記録を混ぜない                             |
+| `exec/events/`                    | event は root 側の状態管理で扱う                              |
+| `generated/`                      | 再生成物を task 成果物に混ぜない                              |
+| `.specdojo/doc-index.json`        | root と worktree の双方で再生成するため、merge で衝突させない |
 
 対象 task の result は成果物変更と同じ commit に含めます。変更がない場合は commit を作成しません。
 
@@ -257,7 +258,7 @@ register 項目の統合で競合したのが項目自身の記帳ファイル�
 - 個票は exec branch 側を基準にし、統合先だけにあるイベントが変えた `type` / `priority` / `owner` / `due` をイベントから再構築します。同じフィールドを後から exec branch 側のイベントが変えている場合は、exec branch 側を残します。タイトル・説明（本文）、状態遷移に伴うフィールド、登録日時はイベントから元の値を復元できないため再構築しません。
 - plan・result・登録簿（`pjr-index.md`）は exec branch 側（再開後の最新の記帳）の内容で解決します。
 
-Schedule タスクの統合で、run の終わりの記帳 commit が先に統合先へ入れた plan・result・claim event と、exec branch 側の同じファイルが両側の追加として競合した場合も、その task の run の記録（`runs/schedule/<task-id>/` 配下）と checkpoint の複製に限って exec branch 側の内容で解決します（[Schedule実行運用ガイド](schedule-operation-guide.md) の「実行記録の記帳」を参照）。
+Schedule タスクの統合で、run の終わりの記帳 commit が先に統合先へ入れた plan・result・claim event と、exec branch 側の同じファイルが両側の追加として競合した場合も、その task の run の記録（`runs/schedule/<task-id>/` 配下）と checkpoint の複製に限って exec branch 側の内容で解決します（[[specdojo:schedule-operation-guide|Schedule実行運用ガイド]] の「実行記録の記帳」を参照）。
 
 上記以外の競合または commit hook の失敗で merge commit を作れなかった場合は、runner が `git merge --abort` を実行して統合先を開始前の状態へ戻します。Schedule タスクは `blocked`、register 項目は `waiting` へ遷移し、再開に使う exec branch と worktree は保持します。register の `wait` commit は abort 後に作るため、統合先へ `MERGE_HEAD` を残したまま部分 commit を試みません。block reason には hook の罫線や色を除いた失敗ステップ名、最初のエラー行、Vitest の末尾にある `FAIL`・`Test Files`・`Tests` の集計行を記録します。executor/reporter pipeline では checkpoint と統合段の commit / merge が失敗したときの stdout / stderr 全文と abort 結果を秘匿処理し、同じ run の `integrate.log` に保存します。
 

@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e58789bbd55f43ab90948ac87678d792
+  ts: "2026-11-29T03:11:51Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: オーケストレーターの本文から skill に切り出す機能を洗い出す
+    - field: description
+      from: ""
+      to: オーケストレーターの本文の肥大化を避けるため、onboarding やリリースの手順など skill に切り出す候補と基準、配り方、実装の todo の分け方をまとめる（調査だけ）
+    - field: input
+      from: ""
+      to: '["indie の提案（2026-11-29）: onboarding のときに、todo の起票の状況などから repos の設定を促し、specdojo.config.json を利用者に色々聞いて整えるようにしたい。agent.md に書くと肥大化するため、skill にしてオーケストレーターから呼び出したい","indie の提案（2026-11-29）: リリースの手順などもオーケストレーターの手順にしたい。skill に切り出したほうがよい機能を洗い出してほしい","2026-11-29 の時点で、オーケストレーターの本文（.agents/specdojo-orchestrator.agent.md）は 266 行。配っている skill は specdojo-exec-in-session の 1 つ","担当・期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_53f2050f11a04731ab4809d3a2ce2251
+  ts: "2026-11-29T03:13:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e58789bbd55f43ab90948ac87678d792
+- v: 1
+  id: reg_3321dcb2670d4975bc1b3e9e0413a15f
+  ts: "2026-11-29T03:14:28Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_53f2050f11a04731ab4809d3a2ce2251
+- v: 1
+  id: reg_c91edbd1115c41958dd7876fbd310de0
+  ts: "2026-11-29T03:29:17Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3321dcb2670d4975bc1b3e9e0413a15f
+- v: 1
+  id: reg_0adea131be1b464487760672ef2f6700
+  ts: "2026-11-29T03:35:57Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_c91edbd1115c41958dd7876fbd310de0
+- v: 1
+  id: reg_90d6047ff8bf4ba5872d39591d49589e
+  ts: "2026-11-29T03:50:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: fields updated
+  changes:
+    - field: input
+      from: '["indie の提案（2026-11-29）: onboarding のときに、todo の起票の状況などから repos の設定を促し、specdojo.config.json を利用者に色々聞いて整えるようにしたい。agent.md に書くと肥大化するため、skill にしてオーケストレーターから呼び出したい","indie の提案（2026-11-29）: リリースの手順などもオーケストレーターの手順にしたい。skill に切り出したほうがよい機能を洗い出してほしい","2026-11-29 の時点で、オーケストレーターの本文（.agents/specdojo-orchestrator.agent.md）は 266 行。配っている skill は specdojo-exec-in-session の 1 つ","担当・期限は未定"]'
+      to: '["indie の提案（2026-11-29）: onboarding のときに、todo の起票の状況などから repos の設定を促し、specdojo.config.json を利用者に色々聞いて整えるようにしたい。agent.md に書くと肥大化するため、skill にしてオーケストレーターから呼び出したい","indie の提案（2026-11-29）: リリースの手順などもオーケストレーターの手順にしたい。skill に切り出したほうがよい機能を洗い出してほしい","2026-11-29 の時点で、オーケストレーターの本文（.agents/specdojo-orchestrator.agent.md）は 266 行。配っている skill は specdojo-exec-in-session の 1 つ","担当・期限は未定","indie の追加（2026-11-29、調査の後）: onboarding では、プロダクトのリポジトリのブランチの流れ（git flow・GitHub flow など）も聞く。答えから `repos[].integration_branch` を決める（ブランチ運用ガイドの「GitHub flow と git flow での `integration_branch` の選び方」）。onboarding の skill の実装の todo の完了条件に入れる"]'
+  previous_event_id: reg_0adea131be1b464487760672ef2f6700
+- v: 1
+  id: reg_d8afc10c530e45d2a2cc9d7ac434ccd8
+  ts: "2026-11-29T21:24:50Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた todo（DRD0・VTQ2・HCYB・V83Z・04RM）は起票済みで、skill の案の反映は indie の承認のもとで行う
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: オーケストレーターの本文から skill に切り出す機能を洗い出し、todo に分けた
+  previous_event_id: reg_90d6047ff8bf4ba5872d39591d49589e

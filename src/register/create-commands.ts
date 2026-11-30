@@ -22,6 +22,7 @@ import {
   type RegisterItemFieldUpdates,
 } from "./item.js";
 import { resolveSpecdojoTemplatePath } from "../docs/template-resolution.js";
+import { REGISTER_TEMPLATE_ROOTS } from "./core.js";
 import type { RegisterAddFields, RegisterCommandDependencies } from "./command-types.js";
 import { validateRegisterApproachTargetsForProject } from "./approach.js";
 import { normalizeDependsOn, validateRegisterDependencies } from "./dependency.js";
@@ -290,7 +291,10 @@ export function registerCreateCommands(
         ...(opts.commitType !== undefined ? { commitType: opts.commitType } : {}),
         ...(commitScope !== undefined ? { commitScope } : {}),
       };
-      const templatePath = resolveSpecdojoTemplatePath(`pjr-${opts.type}-template.md`);
+      const templatePath = resolveSpecdojoTemplatePath(
+        `pjr-${opts.type}-template.md`,
+        REGISTER_TEMPLATE_ROOTS,
+      );
 
       const { assignedId: displayId, ticketFilename } = planRegisterItem({
         existingIds: loadRegisterItems(paths).map((view) => view.id),
@@ -466,11 +470,13 @@ export function registerUpdateCommand(
   );
   updateCmd.option(
     "--section <name>",
-    "Name of the ticket section to replace (without heading numbers, e.g., '完了条件')",
+    "Name of the ticket section to replace (without heading numbers, e.g., '完了条件'; repeatable, paired in order)",
+    collectTarget,
   );
   updateCmd.option(
     "--section-file <path>",
-    "Path to a markdown file containing the new section body",
+    "Path to a markdown file containing the new body of the paired --section (repeatable)",
+    collectTarget,
   );
   updateCmd.option("--by <actor>", "Actor recorded in the append-only register event");
   updateCmd.option("--reason <text>", "Reason recorded in the append-only register event");
@@ -558,25 +564,25 @@ export function registerUpdateCommand(
           `Invalid topic: "${topic}". Must use lowercase letters, numbers, and single hyphens`,
         );
       }
-      if ((opts.section !== undefined) !== (opts.sectionFile !== undefined)) {
-        throw new Error("--section and --section-file must be specified together");
+      // 組の数の不一致・空の値・同じ章の重複は、ファイルを読む前（記帳の前）に止める。
+      const sectionPairs = pairSectionOptions(opts.section, opts.sectionFile);
+      const seenSectionNames = new Set<string>();
+      for (const pair of sectionPairs) {
+        if (seenSectionNames.has(pair.name)) {
+          throw new Error(`--section "${pair.name}" must not be specified more than once`);
+        }
+        seenSectionNames.add(pair.name);
       }
-      const sectionName = opts.section?.trim();
-      if (opts.section !== undefined && sectionName === "") {
-        throw new Error("Section name must not be empty");
-      }
-      const sectionFilePath = opts.sectionFile?.trim();
-      if (opts.sectionFile !== undefined && sectionFilePath === "") {
-        throw new Error("Section file path must not be empty");
-      }
-      let sectionUpdate: { name: string; content: string } | undefined;
-      if (sectionName !== undefined && sectionFilePath !== undefined) {
-        const sectionContent = validateSectionFile(sectionFilePath, callerDirectory);
-        sectionUpdate = {
-          name: sectionName,
-          content: sectionContent,
-        };
-      }
+      const sectionUpdates = sectionPairs.map((pair) => ({
+        name: pair.name,
+        content: validateSectionFile(pair.file, callerDirectory),
+      }));
+      const sectionAction =
+        sectionUpdates.length === 0
+          ? undefined
+          : sectionUpdates.length === 1
+            ? `section "${sectionUpdates[0]?.name}" updated`
+            : `sections ${sectionUpdates.map((section) => `"${section.name}"`).join(", ")} updated`;
       const blockReason = opts.blockReason?.trim();
       if (blockReason !== undefined && blockReason === "") {
         throw new Error("Block reason must not be empty; use - to remove it");
@@ -837,7 +843,7 @@ export function registerUpdateCommand(
             : {}),
           ...(opts.title !== undefined ? { title: opts.title } : {}),
           ...(opts.description !== undefined ? { description: opts.description } : {}),
-          ...(sectionUpdate !== undefined ? { section: sectionUpdate } : {}),
+          ...(sectionUpdates.length > 0 ? { sections: sectionUpdates } : {}),
           actor: registerEventActor(opts),
           reason: opts.reason?.trim() || "",
         });
@@ -850,10 +856,10 @@ export function registerUpdateCommand(
         updated,
         ...(inputs !== undefined ? { inputs } : {}),
         dryRun: opts.dryRun,
-        action: sectionUpdate ? `section "${sectionUpdate.name}" updated` : "fields updated",
+        action: sectionAction ?? "fields updated",
         ...(opts.title !== undefined ? { title: opts.title } : {}),
         ...(opts.description !== undefined ? { description: opts.description } : {}),
-        ...(sectionUpdate !== undefined ? { section: sectionUpdate } : {}),
+        ...(sectionUpdates.length > 0 ? { sections: sectionUpdates } : {}),
         ...(blockReasonUpdates || autopilotUpdates || Object.keys(approachTargetUpdates).length > 0
           ? {
               fieldUpdates: {
@@ -865,9 +871,7 @@ export function registerUpdateCommand(
           : {}),
         eventAction: "update",
         eventActor: registerEventActor(opts),
-        eventReason:
-          opts.reason?.trim() ||
-          (sectionUpdate ? `section "${sectionUpdate.name}" updated` : "fields updated"),
+        eventReason: opts.reason?.trim() || (sectionAction ?? "fields updated"),
       });
       return { id: item.id, title: updated.title };
     });

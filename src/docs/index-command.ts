@@ -10,6 +10,7 @@ import {
   type DocIndexMissingMode,
   type DocIndexReplaceFormat,
 } from "./doc-index.js";
+import { checkTranslationStaleness, formatTranslationStaleness } from "./translation-staleness.js";
 
 function printCommandError(error: unknown): void {
   const message = error instanceof Error ? error.message : String(error);
@@ -112,6 +113,21 @@ export function registerIndexCommands(program: Command): void {
         } else {
           process.stdout.write(result.content);
         }
+      } catch (error) {
+        printCommandError(error);
+      }
+    });
+
+  idx
+    .command("stale-translations")
+    .description("List translations older than their source (translated_from.commit)")
+    .option("--strict", "Exit with code 1 when any translation is not fresh", false)
+    .action((opts: { strict: boolean }) => {
+      try {
+        loadEnv();
+        const rows = checkTranslationStaleness(specdojoRootDir());
+        process.stdout.write(formatTranslationStaleness(rows));
+        if (opts.strict && rows.some((row) => row.status !== "fresh")) process.exitCode = 1;
       } catch (error) {
         printCommandError(error);
       }

@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-26T22:26:24Z"
+  completed_at: "2026-11-29T13:20:33Z"
+  conclusion: register_sync を有効にした直後の確かめの記録で、sync への移し替えを済ませた今は古くなった
   derived_from:
     - PJR-VM2S
 ---

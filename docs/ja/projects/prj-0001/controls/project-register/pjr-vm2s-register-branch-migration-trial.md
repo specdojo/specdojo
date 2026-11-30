@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vm2s-register-branch-migration-trial
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-23T00:21:57Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-28T11:09:24Z"
+  conclusion: register の同期のブランチへ移る手順を書き、prj-0001 と別のプロジェクト（prj-0002）で試した。prj-0002 から prj-0001 への起票が新しい sync/register に届くことを確かめた
   derived_from:
     - PJR-2TX0
   depends_on:
@@ -136,6 +138,23 @@ prj-0001 と external_projects で起票している別のプロジェクトで�
 ### 5.6. CHANGELOG に書く事項
 
 - なし。この項目は手順と判断の条件を個票に書くもので、製品の挙動を変えない。切り替えを既定にした時点で、その項目が区分「Changed」に「register を専用ブランチで同期する運用を標準にした」旨を書く。
+
+### 5.7. prj-0001 での試し（オーケストレーター、2026-11-28）
+
+手順の後に PJR-VKY2 で同期のブランチを `project/prj-0001/sync/register` と `project/prj-0001/sync/exec-events` の 2 本に分けたため、prj-0001 では 2 本の形で移し替えた。
+
+| 段             | 行ったこと                                                                                               | 確かめたこと                                                                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 取り込み       | `register branch-merge`                                                                                  | 旧 `project/prj-0001/register` は develop に取り込み済みだった                                                                                 |
+| 設定の切り替え | `register_sync` を `sync` に書き換えて develop に merge（`8539d4d9a3`）し、利用者が develop を push した | 設定の読み込みと `register branch-push --dry-run` が通った                                                                                     |
+| ブランチの作成 | `register branch-push` で 2 本を develop の先端（`7865b1fe9a`）から作った                                | `--dry-run` で 2 本とも remote にあることを確かめた。旧 register の worktree を外し、旧ブランチは残した                                        |
+| 記帳           | `register ... --commit`、`exec run --register`、PJR-JSEY の smoke                                        | 記帳が `sync/register` に push され、`branch-merge` と run の前後の自動取り込みで develop に入った。コンテナの再起動の後も記帳が失われなかった |
+
+- schedule の claim・complete が `sync/exec-events` に入ることは、まだ確かめていない（PJR-VKY2 で確かめる）。
+- 別のプロジェクトからの試し（2026-11-28、indie の指示による案 A）: prj-0002（`external_projects` の相手、同じリポジトリの別の作業ツリー）の設定は旧 `register_sync` のままだったため、`feature/prj-0002/merge-prj-0001-develop` に prj-0001 の develop を取り込み（93526a0c0、衝突なし）、設定を `sync` に移した。その作業ツリーから `register add --project prj-0001 --commit` で note PJR-MYGE を起票し、`project/prj-0001/sync/register` に commit（12a9172db2）されて remote へ送られたこと、`register branch-check --commit 12a9172db2` が通ること、`register branch-merge` で develop に入ることを確かめた。試しの note は close した。
+- 試しで見つかった点: 作業ツリーを `worktrees/` の下に作ると、prj-0002 の `repos` の相対パス（`../specdojo-lp` など）が解決できず、設定の検査で commit の hook が止まった。また、prj-0002 の登録簿の一覧（git 管理外）がないと index-build の hook が止まった（PJR-MACP と同じ種類）。どちらも作業ツリーの準備の問題で、同期の仕組みの問題ではない。
+- prj-0002 の develop への取り込みは、利用者の確認を待つ。
+- schedule の claim・complete の `sync/exec-events` への記帳は、PJR-VKY2 で確かめる。
 
 ## 6. 関連ドキュメント
 

@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c121513ee201449bad1c021fb7882046
+  ts: "2026-11-29T22:57:02Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: テストのレポートとテストコードの tag から、テストの対象別の文書とトレースの表を生成するコマンドを作る
+    - field: description
+      from: ""
+      to: JUnit XML や Playwright の JSON レポーターとテストコードの tag から、テストの対象別の文書とトレースの表を生成し、テストの無い要求と存在しない ID を検出するコマンドを作る
+    - field: input
+      from: ""
+      to: '["PJR-N8ZH の決定（案 B、indie の承認 2026-11-30）から分けた後続の作業","担当 ARC・期限 2026-12-31 はオーケストレーターの推奨で、indie が承認した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-N8ZH"]'
+- v: 1
+  id: reg_ab10a5c9612b49cf801c3bc308004a17
+  ts: "2026-11-29T22:57:47Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c121513ee201449bad1c021fb7882046
+- v: 1
+  id: reg_2b4865f5da544a30bb78ea6f946cf2c8
+  ts: "2026-11-30T00:34:41Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ab10a5c9612b49cf801c3bc308004a17
+- v: 1
+  id: reg_5cfa0874729c40b9a4dc7768b63f6c62
+  ts: "2026-11-30T00:55:20Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2b4865f5da544a30bb78ea6f946cf2c8
+- v: 1
+  id: reg_6f39b36a32124985891ad84a8960bedd
+  ts: "2026-11-30T01:16:14Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-30）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。各段の rulebook の生成の手順の置き換えは PJR-0GMT・PJR-JE7C の 2 回目で行う
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: specdojo test-docs generate で、JUnit XML・Playwright の JSON とテストコードの tag から、テストの対象別の文書とトレースの表を生成できるようにした
+  previous_event_id: reg_5cfa0874729c40b9a4dc7768b63f6c62
