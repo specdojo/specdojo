@@ -39,7 +39,23 @@ export type LocalConfigOverride =
 export type LocalConfigApplication = {
   config: SpecDojoConfig;
   overrides: LocalConfigOverride[];
+  /** Absolute directory for the sync branches' dedicated worktrees (PJR-P05C), when set. */
+  syncWorktreeRoot?: string;
 };
+
+/**
+ * Local-only key that moves the dedicated worktrees of the sync branches (PJR-P05C). It is a
+ * property of one machine's file systems, so the shared config does not accept it.
+ */
+export const SYNC_WORKTREE_ROOT_KEY = "sync_worktree_root";
+
+const LOCAL_TOP_LEVEL_KEYS: readonly string[] = [
+  "version",
+  "projects",
+  "external_projects",
+  "references",
+  SYNC_WORKTREE_ROOT_KEY,
+];
 
 function readTextFileOrNull(path: string): string | null {
   try {
@@ -169,13 +185,18 @@ export function applyLocalConfig(
     return fail();
   }
   for (const key of Object.keys(local).sort()) {
-    if (!["version", "projects", "external_projects", "references"].includes(key)) {
-      errors.push(
-        `unknown key "${key}" (allowed: version, projects, external_projects, references)`,
-      );
+    if (!LOCAL_TOP_LEVEL_KEYS.includes(key)) {
+      errors.push(`unknown key "${key}" (allowed: ${LOCAL_TOP_LEVEL_KEYS.join(", ")})`);
     }
   }
   if (local.version !== 1) errors.push("version must be 1");
+  const syncWorktreeRoot = local[SYNC_WORKTREE_ROOT_KEY];
+  if (
+    syncWorktreeRoot !== undefined &&
+    (typeof syncWorktreeRoot !== "string" || !isAbsolute(syncWorktreeRoot.trim()))
+  ) {
+    errors.push(`${SYNC_WORKTREE_ROOT_KEY} must be an absolute directory path`);
+  }
   const localProjects = local.projects ?? {};
   if (!isRecord(localProjects)) errors.push("projects must be an object");
 
@@ -336,7 +357,9 @@ export function applyLocalConfig(
     ? { ...shared, projects, external_projects: mergedExternalProjects }
     : { ...shared, projects };
   if (local.references !== undefined) config.references = references;
-  return { config, overrides };
+  return typeof syncWorktreeRoot === "string"
+    ? { config, overrides, syncWorktreeRoot: resolve(syncWorktreeRoot.trim()) }
+    : { config, overrides };
 }
 
 /** Read the local config for `rootDir`, or null when the file does not exist. */
@@ -404,6 +427,9 @@ export function formatLocalConfigLines(result: ConfigLoadResult, projectId?: str
   return [
     `local-config: ${result.localConfigPath}`,
     ...overrides.map((override) => `local-override: ${formatLocalOverride(override)}`),
+    ...(result.syncWorktreeRoot
+      ? [`local-override: ${SYNC_WORKTREE_ROOT_KEY} = ${result.syncWorktreeRoot} (local)`]
+      : []),
   ];
 }
 

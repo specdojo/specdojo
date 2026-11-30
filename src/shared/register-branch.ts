@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import {
   acquirePoolSlotSync,
   CrossProcessMutex,
@@ -164,20 +164,44 @@ function branchStoragePaths(target: RegisterBranchTarget): {
   );
   const key = createHash("sha256").update(target.branch).digest("hex").slice(0, 16);
   // Legacy register_sync keeps its original place; sync branches live under specdojo/sync/<kind>.
-  const storage =
-    target.kind === "legacy"
-      ? join(commonDir, "specdojo", "register", key)
-      : join(commonDir, "specdojo", "sync", target.kind, key);
+  const branchPath =
+    target.kind === "legacy" ? join("register", key) : join("sync", target.kind, key);
+  const storage = join(commonDir, "specdojo", branchPath);
   // Each branch has its own lock, so a register write no longer waits for the exec-events writes
   // of a run's integration (PJR-8AT2). The repository-wide lock is kept only for the short steps
   // that share the main worktree's metadata across branches and projects: the fetch into its
   // FETCH_HEAD, branch creation and `git worktree add`.
+  // The locks stay in the common directory even when the worktree moves (PJR-P05C), so every
+  // process of the repository shares them whatever local config it reads.
   return {
     storage,
     pool: join(storage, "lock"),
     metadataPool: join(commonDir, "specdojo", "register", "lock"),
-    worktree: join(storage, "worktree"),
+    worktree: join(syncWorktreeBase(target.repoRoot, commonDir, branchPath) ?? storage, "worktree"),
   };
+}
+
+/**
+ * Where `sync_worktree_root` of the local config puts the branch's worktree, or undefined when
+ * it is not set. One root may serve several repositories, so each gets its own directory.
+ */
+function syncWorktreeBase(
+  repoRoot: string,
+  commonDir: string,
+  branchPath: string,
+): string | undefined {
+  const root = loadConfig(repoRoot).syncWorktreeRoot;
+  if (!root) return undefined;
+  const mainRoot = dirname(commonDir);
+  const fromMain = relative(mainRoot, root);
+  if (!fromMain || (!fromMain.startsWith("..") && !isAbsolute(fromMain))) {
+    throw new Error(
+      `sync_worktree_root (${root}) must be outside the main working tree ${mainRoot}; ` +
+        `fix .specdojo/specdojo.local.config.json.`,
+    );
+  }
+  const repository = createHash("sha256").update(commonDir).digest("hex").slice(0, 16);
+  return join(root, repository, branchPath);
 }
 
 type BranchStorage = { pool: string; metadataPool: string; worktree: string };

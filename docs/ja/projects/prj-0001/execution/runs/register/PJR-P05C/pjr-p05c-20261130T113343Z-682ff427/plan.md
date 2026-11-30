@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-11-30T11:44:43.359Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 実装・テスト・文書は前回で済んでいる。本物の環境（Dev Container の bind mount の上の prj-0001）での置き場を変えた前後の測定は、統合の後にオーケストレーターが行い、個票に書く。この回では作業内容の測定の行を open のまま残し、対応結果の測定の小節に、統合後にオーケストレーターが測ると書いて、完了として報告する。ほかは変えない。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

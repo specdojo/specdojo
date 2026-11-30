@@ -1,3 +1,4 @@
+import { existsSync, realpathSync } from "node:fs";
 import { gitOutput, gitResult, worktreeStatusPaths } from "../shared/git.js";
 import {
   branchPushCommand,
@@ -229,7 +230,19 @@ function initialBase(state: BranchState, dryRun: boolean): InitialBase {
   return { commit: fetched, label, remoteTip: fetched };
 }
 
+function isSamePath(left: string, right: string): boolean {
+  return existsSync(left) && existsSync(right) && realpathSync(left) === realpathSync(right);
+}
+
 function worktreeLine(state: BranchState, dryRun: boolean): string {
+  if (state.worktree && !isSamePath(state.worktree, state.fallback)) {
+    // The branch stays checked out in its existing worktree; it is never checked out twice.
+    // Moving it is left to the user once nothing is unpublished (PJR-P05C).
+    return (
+      `Worktree: ${state.worktree} (the configured place is ${state.fallback}; after this ` +
+      `command publishes cleanly, run git worktree remove ${state.worktree} to use it)`
+    );
+  }
   if (state.worktree) return `Worktree: ${state.worktree}`;
   return `Worktree: ${dryRun ? "would create" : "created"} ${state.fallback}`;
 }
