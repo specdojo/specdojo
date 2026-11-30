@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: BA
   registered_at: "2026-11-25T11:05:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T12:43:22Z"
+  conclusion: トレースの表は生成のビューにする。要求→テストは PJR-N8ZH・JE7C・32BZ で生成に変えた。要求→仕様は relations.satisfies から生成する（PJR-9937）
   derived_from:
     - PJR-0BGE
 ---

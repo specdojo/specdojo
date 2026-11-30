@@ -38,3 +38,22 @@
     - field: derived_from
       from: ""
       to: '["PJR-756E","PJR-6V26","PJR-3R7V"]'
+- v: 1
+  id: reg_d24c0f47e23e4d459ca80507d3b9dedb
+  ts: "2026-11-30T12:43:57Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: 2026-11-30 の対話で indie が決めた（2 は indie の指示、ほかは推奨）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: "1: CDFD の template と recipe をそろえる（PJR-FBMR）。2: レーンの形は描き比べて確かめる（PJR-JH69）。3: 入門ガイドの理解の負債の定義を正本に合わせる（PJR-AQJE の次の回）。4: 個票の英語の見出しと docs/en の範囲は起票し（PJR-GS5W）、init の既定の言語と案内の言語は見送る。5: 古い翻訳を直す（PJR-V1YB）。4EFH・0FBB の担当と期限は決定済み"
+  previous_event_id: reg_fb45f5c5b89a411697e5ba8bf52ac899
