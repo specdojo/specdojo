@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4efh-register-commit-slow-investigation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-28T14:35:56Z"
   due_on: "2026-12-07"
+  completed_at: "2026-11-30T12:29:02Z"
+  conclusion: 記帳 1 件が遅い原因（hook の作り直し、status の回数、bind mount の上のファイル操作、ロックの待ち）を調べ、案を 25TB・00EK・XRR7 で入れた
 ---
 
 # PJR-4EFH register の記帳の --commit が 1 件に 1 分前後かかる原因を調べる
