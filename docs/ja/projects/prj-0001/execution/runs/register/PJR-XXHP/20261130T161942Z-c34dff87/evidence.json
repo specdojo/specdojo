@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XXHP",
+  "run_id": "pjr-xxhp-20261130T161942Z-c34dff87",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T16:20:39.002Z",
+    "completed_at": "2026-11-30T16:28:25.695Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-edit.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-judgment-integration.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-edit.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-judgment-integration.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": ".../controls/project-register/pjr-xxhp-bps-task.md | 67 ++++++++++++++++++++--\n .../20261130T161942Z-c34dff87/pipeline-state.json  | 10 ++--\n 2 files changed, 67 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/product/010-business-specs/030-business-model/bps-task-*.md",
+      "status": "passed",
+      "summary": "新規 4 件の BPS で markdownlint のエラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md",
+      "status": "passed",
+      "summary": "更新した個票で markdownlint のエラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/ja/product/010-business-specs/030-business-model/bps-task-*.md\" --quiet --frail",
+      "status": "passed",
+      "summary": "新規 4 件の Frontmatter と参照の検査で exit 0"
+    },
+    {
+      "source": "executor",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md\" --quiet --frail",
+      "status": "passed",
+      "summary": "更新した個票の Frontmatter と参照の検査で exit 0"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "履歴蓄積ファイルに Markdown リンクの違反なし（exit 0）"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write (新規 4 件の BPS と個票)",
+      "status": "passed",
+      "summary": "表を整形した"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8352 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8352 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XXHP/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XXHP/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "P-07 の BPS 4 件（bps-task-selection-preparation・bps-task-edit・bps-task-verification・bps-task-judgment-integration）を bps-rulebook と template に従って status draft で作成し、今の動きから復元した内容と未決事項を記載した。個票の作業内容・対応結果（判断・食い違い・CHANGELOG 小節）・関連ドキュメントを更新した。型の grade は executor では流さず open で残した。",
+  "completion_status": "complete",
+  "handoff": [
+    "型の grade（個票の作業内容 8 行目）は agent を起動するため executor では流していない。統合の後にオーケストレーターが 4 件の BPS について流す。",
+    "判断: 個別プロセス ID（`P-07-01`〜`P-07-05`）は、現行の cdfd-overview に定義がないため、成果物カタログの `overview` と保管庫の旧 CDFD（`archive/ja/product/trash/cdfd-do.md`）に従った。既存 BPS の `P-08-01`・`P-11-01` と同じ扱いにした。",
+    "判断: 並行実行の BPS（`bps-parallel-*`、未作成）との境界は、本 4 件を 1 タスクの流れ（そのタスクの隔離した作業場所の統合・片付けを含む）とし、複数タスクの変更範囲の予約・順番待ち・統合の順番を `bps-parallel-*` に残した。",
+    "判断: 結果の記述（reporter）は `sf-task-execution` の対応表に合わせて `bps-task-judgment-integration` の `P-07-05` に置き、現行の動きに合わせて統合の前に配置した（同書の未決事項に記載）。",
+    "判断: 受入・検証の担当は旧 CDFD の担当（PM・owner ロール）とし、runner を支援とした。現行は runner の機械的な照合で、人の判断の記録はない（各文書の未決事項に記載）。",
+    "PJR-AK5V の材料（食い違い、作る文書の側では直していない）: (1) cdfd-overview に `P-07-01`〜`05` の定義がなく、旧 `cdfd-do` にだけある。(2) sf-index で `SF-EXEC-02`（`P-08`）の代表の BPS が `bps-task-selection-preparation` になっている。(3) `dct-business-model-br` で `br-review-verdict` の `depends_on` が `bps-task-verification` だが、レビューの判定は `P-11`（`bps-task-completion`）が扱う。(4) cdfd-overview のデータストアの保管先（`execution/exec/plans/`・`execution/exec/results/`）が今の配置（`execution/runs/<出どころ>/<項目 ID>/<run ID>/`）と合わない。(5) register 系の統合後レビューで自動 close する経路が、人が完了を判断するとする `bps-task-completion` と食い違う。(6) cdfd-overview では実行計画を `P-04` が作るが、今の runner は実行の開始時に作る。(7) `sf-task-execution` が本 4 件を「未作成」としている。bes-index とは食い違いなし。",
+    "CHANGELOG に書く事項: なし（製品の文書の追加のため）。個票の対応結果にも小節を作った。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XXHP/20261130T161942Z-c34dff87/executor.log",
+      "bytes": 8431,
+      "truncated": false
+    }
+  ]
+}
