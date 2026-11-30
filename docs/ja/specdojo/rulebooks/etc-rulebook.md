@@ -23,7 +23,7 @@ External Integration Test Catalog (ETC) Documentation Rules
 - **外部依存の扱い**: 実接続とスタブの分担・タイムアウト・秘密情報の扱いは `etc-index` に従う。対象別に変える場合は `etc-index` の対象の表を改訂し、本ビューで言い直さない。
 - **共通の運用**: 役割の割り当ては適用先のメンバー定義に、`status` の昇格と承認、改訂と廃止、未決事項の登録簿への引き継ぎは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従う。文書の整形・lint はリポジトリの検証で扱い、業務の検証に含めない。
 - _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。ready 化前に解消する。
-- _UNDECIDED_: 生成のコマンドは PJR-32BZ で実装する。コマンドの名前・入力の指定・出力先がまだ決まっていないため、「生成の手順」は手作業の手順で書く。実装した時点で、コマンドを使う手順へ置き換える。
+- _UNDECIDED_: `specdojo test-docs generate` は、「テストの一覧」の「外部 ID」列を出さず、「実行運用メモ」の章を引き継がない。コマンドが対応するまでは、生成した後に外部 ID をレポートの annotation から写し、実行運用メモを前の版から戻す。この手作業で `--check` が `outdated` になるため、その間は etc の段を CI の `--check` から外す。コマンドで扱うかを決めた時点で、この手作業をなくすか本書の列と章を見直す。
 
 ## 2. 位置づけ（他ドキュメントとの関係）
 
@@ -106,15 +106,13 @@ flowchart BT
 
 ### 5.3. 生成の手順
 
-1. `etc-index` の対象の表から term の行を取り、「概要」と `based_on` に写す。
-2. テストを実行してレポートを出力する（Vitest は JUnit XML、Playwright は JSON レポーター）。版・実行日・CI run・検証環境・レポートのパスを「生成の前提」に書く。
-3. 対象の表のテストコードの場所にあるテストを、最上位の `describe`・テスト名・状態とともに集め、レポートの結果と annotation の外部 ID を突き合わせて「テストの一覧」を作る。
-4. 前の版の「自動化しないテストのケース」と「実行運用メモ」を引き継ぐ。
-5. 次を検査し、「実行結果のサマリ」に件数と該当するテストを書く。
-   - `failed` のテスト、レポートにない `未実行` のテスト、`skip`・`fixme`・`todo` のテスト。
-   - 最上位の `describe` の外にあるテスト（観点のないテスト）。
-   - 自動化しないテストのケースのうち、結果が `未実施` のもの。
-6. 「実行結果のサマリ」の件数を表から数え、合計が「テストの一覧」と「自動化しないテストのケース」の行数と一致することを確かめる。
+`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。
+
+1. テストを実行してレポートを出力する（Vitest は `--reporter=junit` で JUnit XML、Playwright は JSON レポーター）。
+2. 生成の設定（YAML）の `catalogs` に `level: etc` の段を置く。`index` に `etc-index`、`out_dir` に出力先、`based_on` に `tsp-index`・`etc-index`、`reports` にレポートのパスと `format`（`junit` か `playwright`）を書く。Playwright のレポートは `path_prefix` でパスをリポジトリ相対にする。版・実行日・CI run・検証環境は `context` に書く。
+3. `npx specdojo test-docs generate --config <設定のパス>` を実行する。コマンドは対象の表の行を「概要」に、根拠仕様を `based_on` に写し、「テストの一覧」と「実行結果のサマリ」を生成し、前の版の「自動化しないテストのケース」を引き継ぐ。
+4. 「実行結果のサマリ」に名指しされた `failed`・`未実行`・`skip`・`fixme`・`todo` のテスト、観点のないテスト、`未実施` の自動化しないケースを確かめ、テストコードを直すか実施して再生成する。
+5. CI では `--check` を付けて実行し、コミットした文書が生成した結果と違えば（`outdated`）失敗させる。
 
 ## 6. 記述ガイド
 
