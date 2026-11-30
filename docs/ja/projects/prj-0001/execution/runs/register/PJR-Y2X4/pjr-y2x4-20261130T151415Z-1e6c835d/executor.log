@@ -1,0 +1,26 @@
+PJR-Y2X4 の個票の「対応結果」に、AC-01〜05 と証跡候補の対応表を書きました。受入条件を満たすかの判断はしていません。テストは実行していません。
+
+整形は `npx prettier --write`、リンク検査は `npm run validate:history-links` を実行し、どちらも通りました。
+
+個票で変えたのは次の 3 か所です。
+- 「影響範囲」の表を埋めました。
+- 「対応結果」に、AC ごとの証跡候補の表、CF-U02〜04 の整理、証跡なしと判断要の区分、「CHANGELOG に書く事項」の小節、迷った点を書きました。
+- 「関連ドキュメント」に wikilink を入れました。
+
+文書、保護された設定、`CHANGELOG.md` は変えていません。
+
+**証跡が見つからないもの**
+- AC-01: GitHub 側の保護設定（branch protection）の実体と、merge SHA から個票へ戻る転記の仕組みは、リポジトリ内に見つかりませんでした。
+- AC-04: 全体の並列枠に当たるキーと、同一 task への競合 claim を投入するテストが見つかりませんでした。
+- AC-05: 同時に期限が来た再開を、1 回だけ再開することを直接確かめるテストが見つかりませんでした。
+
+**証跡はあるが、満たすかの判断が要るもの**
+- AC-02: 競合時の保持と、resume が同じ試行を継続することを通すテストが未特定です。
+- AC-03: 書き込みの途中で失敗させて、部分適用がないことを確かめるテストがありません。
+- AC-04・AC-05: 上のテストの穴を許容するか、テストを足すかの判断が要ります。
+
+CF-U01（現行 CDFD との境界・用語の照合）は今回の入力に含まれないため、照合していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果に AC-01〜05 と証跡候補の対応表を書いた。証跡なしと判断要を分けて記録し、満たすかの判断はしていない。文書・保護設定・CHANGELOG は未変更。テストは実行していない。","handoff":["AC-01: GitHub の branch protection の実設定と、merge SHA から個票へ戻る転記の仕組みはリポジトリ内に証跡がない。人間（ARC、PO）が hosting で確認する必要がある。","AC-04: 全体の並列枠に当たるキーが見つからない。`--parallel` と `pipeline.parent_validation_concurrency` を候補としたが同一視していない。同一 task への競合 claim を投入するテストも未特定。ARC が全体枠の正本とテスト追加の要否を判断する。","AC-02・AC-03・AC-05: 競合時の保持と resume 継続、書き込み途中失敗での部分適用なし、同時 due の単一再開を直接確かめるテストが未特定。穴を許容するかテストを足すかを ARC と PO が判断する。","V-02〜05 の suite 全体の実行結果は未確認。親 runner の検証は変更ファイルに関係するテストだけを流すため、別に確かめる必要がある。","CF-U01（現行 CDFD との境界・用語の照合）は本タスクの入力に含まれず、照合していない。","CHANGELOG に書く事項: なし。テストを足した場合に限り、足した検証を書く（個票の 5.6 参照）。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-y2x4-sysd-critical-flows-conformance.md","status":"passed","summary":"個票を整形した。"},{"command":"npm run -s validate:history-links","status":"passed","summary":"個票を含む履歴ファイルのリンクは valid。"}]}
+</specdojo_executor_evidence>
