@@ -38,6 +38,10 @@ specdojo:
 - `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-11-30）: indie の確認で、次の 2 点が今の使い方と合っていないと指摘された。
+  - 「SpecDojo Unit と二種類の文書」: Unit を「1 つのプロダクトの文脈」とし、図もプロダクトリポジトリが 1 つの形だけになっている。実際は、1 つのプロジェクトリポジトリ（例: `app1-specdojo`）に複数の project を置き、各 project が `repos` でプロダクトリポジトリを宣言する。同じプロダクト（`app1`）を prj-0001 と prj-0002 から管理することも、prj-0003 を足して別のプロダクト（`app1-lp`）を管理することもある。この構成が分かる説明と図に書き直す。SpecDojo Unit という概念を残して定義し直すか、別の言い方に置き換えるかは executor が決め、理由を個票の対応結果に書く。定義の正本の `docs-structure-guide` の記述を同じ形に直し、`directory-layout-reference`・`git-branching-standard`・`id-and-file-naming-standard` の SpecDojo Unit の記述と食い違えば直す。
+  - 「プロジェクトの基本的な流れ」: 登録簿で一番使うのは todo なので、epic を起点にした一本の流れでは違和感がある。todo などの登録簿の項目を起票して `exec run --register` で 1 件ずつ実行し、確かめて close する流れと、成果物が確定してから epic・カタログ・strategy・schedule で一気に作る流れの 2 系統として書き、どちらをいつ使うか、2 つがどうつながるか（epic の子の todo、schedule のタスクなど）を示す。
+  - 英語版（`docs/en/`）は変えない。`npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。文面は再び indie が確かめる。
 
 ## 4. 作業内容
 
