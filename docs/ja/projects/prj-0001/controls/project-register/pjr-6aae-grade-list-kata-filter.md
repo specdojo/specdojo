@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: easy
   registered_at: "2026-11-29T23:09:06Z"
@@ -45,8 +45,27 @@ grade list が選び方の指定のうち --kata と --kind を渡しておら�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- `discoverGradeTargets`（`src/grade/target-discovery.ts`）が `kata` と `kind` を受け取り、型名の解決と種別の絞り込みを担う。`--kind` の値検証、`--kata`／`--kind` が kata 専用であること、`--path` との併用禁止の検査も同じ関数へ集約した。
+- `grade list` は `--kata` と、新設した `--kind` を渡す。`--changed-only` などの絞り込みとも組み合わせられる。
+- `grade run` は `--kata` で解決した文書を、同じ `discoverGradeTargets` の選定結果で絞る。同じ指定なら `grade list` と同じ文書が選ばれる。従来 `grade run --kata` は `--changed-only` などを無視していたが、これも効くようになった。
+- `--kind` の絞り込みも `discoverGradeTargets` へ移した。
+
+### 5.2. 確認結果
+
+- `tests/src/grade/discovery-kata.test.ts` を追加し、`--kata`・`--kind` の絞り込みと不正な組み合わせの拒否を確かめた。
+- `npx vitest run tests/src/grade` は 206 件が通過した。`npm run typecheck` と `npm run lint:ts` はエラーなし。
+
+### 5.3. 再発防止策
+
+- 選び方の指定の解決を `discoverGradeTargets` に一本化したため、コマンドごとの渡し漏れが起きにくい。ただし `grade plan`・`grade validate` などは `--kata` を渡しておらず、今回は対象外とした（申し送り）。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 行の文案: `grade list` の `--kata` が絞り込みに効かず全件が選ばれる問題を修正し、`--kind` を追加した。`grade run --kata` も `--changed-only` などの絞り込みに従う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- なし
