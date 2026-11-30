@@ -39,6 +39,13 @@ trc-requirements-to-tests の rulebook と sample を、テストコードの ta
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-11-30）: 型の grade（opus）で rulebook が needs-work（91）、sample が needs-work（85）だった。次の範囲で直す（「grade の指摘への手直しの範囲と止め方」の決まりに従い、範囲の外の minor は記録だけにする）。
+  - rulebook の major: 自動化しないテストのケースの「要求」列（atc・stc の rulebook が定め、PJR-32BZ の `specdojo test-docs generate` が数える）を、要求→テストの対応の生成元に含める。正本を「自動化したテストはテストコードの tag、自動化しないテストは手で書くケースの表の要求列」と定め直し、禁止事項と手順をそろえる。
+  - rulebook の minor のうち定義の食い違い: テストの無い要求と `未着手` の定義、段の割り当てのない要求の充足状況、項目 ID のない項目の記録先、列名と書式の表記（`要求ID`）をそろえる。
+  - sample の major: 同じテストの状態を全行で一致させる（BAC-01 と AC-01 の行の `fixme` と「有効」）。確かめる段の割り当てを `stc-index-sample` の割り当て（BAC-02・BAC-03・AC-05・AC-02 を総合でも確かめる）に合わせる。
+  - sample の minor のうち食い違い: SC-07 を別の行に分ける、総合テストのパスを `stc-index-sample` の置き場に合わせる、単体などの参照先を要求→仕様のビューにする。
+  - 手作業の生成の手順を、`specdojo test-docs generate`（コマンドリファレンスの記述）を使う手順に置き換え、`_UNDECIDED_` が残っていれば外す。
+  - 直した後に、型の grade はオーケストレーターが opus の評価者で流す。
 
 ## 4. 作業内容
 
