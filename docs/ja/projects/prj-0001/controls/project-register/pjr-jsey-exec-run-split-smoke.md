@@ -32,7 +32,7 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 
 | No  | 作業                        | 担当 | 状態 | メモ                                |
 | --- | --------------------------- | ---- | ---- | ----------------------------------- |
-| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-P05C の統合後の再実行を記録した |
+| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-VW4E の統合後の再実行を記録した |
 
 ## 4. 対応結果
 
@@ -142,8 +142,9 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-11-29 20:48 | PJR-NTWB | sonnet-executor        |
 | 2026-11-30 10:11 | PJR-6AAE | sonnet-executor        |
 | 2026-11-30 21:05 | PJR-P05C | sonnet-executor        |
+| 2026-12-01 00:55 | PJR-VW4E | sonnet-executor        |
 
-今回の確認対象は、対象一覧のうち最も新しく統合された PJR-P05C とした（統合 merge commit `808ea91642`、2026-11-30 20:50 JST）。この worktree の HEAD に含まれることを `git log --merges` で確認した。executor の nickname は `sonnet-executor` とした。
+今回の確認対象は、対象一覧のうち最も新しく統合された PJR-VW4E とした（exec commit `1d06800b22`、2026-12-01 00:24 JST）。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
 
 申し送り: executor が変更した成果物は本個票のみ。親 runner の検証（lint-ts・lint-fm・lint-md・lint-mermaid・lint-d2・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。
 
