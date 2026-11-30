@@ -54,3 +54,29 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_c121513ee201449bad1c021fb7882046
+- v: 1
+  id: reg_2b4865f5da544a30bb78ea6f946cf2c8
+  ts: "2026-11-30T00:34:41Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ab10a5c9612b49cf801c3bc308004a17
+- v: 1
+  id: reg_5cfa0874729c40b9a4dc7768b63f6c62
+  ts: "2026-11-30T00:55:20Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2b4865f5da544a30bb78ea6f946cf2c8
