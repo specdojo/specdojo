@@ -14,6 +14,7 @@ import {
 import { isAbsolute, join, posix, relative } from "node:path";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import { TICKET_EXCLUDED_PLAN_TITLES } from "../../register/ticket-headings.js";
 import { collectDocIndexEntries } from "../../docs/doc-index.js";
 import { authoredKataPath, authoringKind, isAuthoringApproach } from "../../kata/authoring.js";
 import type { Approach } from "../../shared/agent-types.js";
@@ -98,13 +99,17 @@ function scopeInputText(text: string): string {
       .replace(/^#+\s+(?:\d+(?:\.\d+)*\.\s*)?/, "")
       .trim();
     if (heading.depth === 2) {
-      if (/^(?:対応結果|関連ドキュメント|共通|変更範囲による実行待ち)/.test(title)) {
+      if (
+        new RegExp(`^(?:${TICKET_EXCLUDED_PLAN_TITLES}|共通|変更範囲による実行待ち)`, "i").test(
+          title,
+        )
+      ) {
         include = false;
         break;
       }
       include =
         !isPlan ||
-        /^(?:この.*行うこと|対象|個票の(?:入力|追加完了条件)|概要|入力|完了条件|完了の狙い|作業内容|制約|根拠となる成果物と編集対象|新しく作る実践の型)/.test(
+        /^(?:この.*行うこと|対象|個票の(?:入力|追加完了条件)|概要|Overview|入力|Inputs?|完了条件|Completion criteria|完了の狙い|作業内容|Work items|制約|根拠となる成果物と編集対象|新しく作る実践の型)/i.test(
           title,
         );
     } else if (isPlan && heading.depth === 3) {
