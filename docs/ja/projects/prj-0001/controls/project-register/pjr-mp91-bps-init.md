@@ -55,13 +55,13 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                             | 担当               | 状態 | メモ                                                                                    |
-| --- | ------------------------------------------------ | ------------------ | ---- | --------------------------------------------------------------------------------------- |
-| 1   | 初期化のコード・ガイドから P-01 の流れを復元する | BA（executor）     | done | 初回の照合に加え、2 回目は `init.ts`・`catalog/scaffold.ts` と grade の YAML を確認した |
-| 2   | `bps-init-required` を作る                       | BA（executor）     | done | 共通構成の実施順、条件付き経路との合流、再開条件、失敗と除外規則の受入条件を修正した    |
-| 3   | `bps-init-optional` を作る                       | BA（executor）     | done | 停止と警告での継続を分離し、新規配置と既存保持、同一条件での再開と受入条件を修正した    |
-| 4   | sf-index・bes-index・CDFD・既存 BPS との照合     | BA（executor）     | done | 食い違いは対応結果に記録した                                                            |
-| 5   | 型の grade                                       | オーケストレーター | open | agent を起動するため executor では流さない。統合の後にオーケストレーターが流す          |
+| No  | 作業                                             | 担当               | 状態 | メモ                                                                                           |
+| --- | ------------------------------------------------ | ------------------ | ---- | ---------------------------------------------------------------------------------------------- |
+| 1   | 初期化のコード・ガイドから P-01 の流れを復元する | BA（executor）     | done | 初回の照合に加え、2 回目は `init.ts`・`catalog/scaffold.ts` と grade の YAML を確認した        |
+| 2   | `bps-init-required` を作る                       | BA（executor）     | done | 共通構成の実施順、条件付き経路との合流、再開条件、失敗と除外規則の受入条件を修正した           |
+| 3   | `bps-init-optional` を作る                       | BA（executor）     | done | 2 回目に停止と継続・既存保持・再開を、3 回目に E-03 と `package.json` の項目追加の分離を直した |
+| 4   | sf-index・bes-index・CDFD・既存 BPS との照合     | BA（executor）     | done | 食い違いは対応結果に記録した                                                                   |
+| 5   | 型の grade                                       | オーケストレーター | open | agent を起動するため executor では流さない。統合の後にオーケストレーターが流す                 |
 
 ## 5. 対応結果
 
@@ -111,6 +111,13 @@ specdojo:
 - CDFD の枝番は詳細の CDFD がないため決めず、両 BPS の `U-01` を残した。主担当のロールの帰属に関する必須の `U-04` も、初期化が実施者のロールを記録しないため `_ASSUMPTION_` のままとした。F013・F010 が指す再開の仮定と分けて扱った。
 - `status` は両 BPS とも `draft`。成果物カタログ・sf-index・bes-index・保護された設定・CHANGELOG・個票の状態は変更していない。CHANGELOG に書く事項は引き続きなし。
 - `lint:md`・`lint:mermaid` など指定された親検証は runner に委ねる。型の grade は executor で起動せず、統合後にオーケストレーターが再実行する。
+
+### 5.8. 3 回目の修正と検証
+
+- 条件付きの F001・F002・F006・F007・F008・F009・F010（いずれも E-03 の適用範囲）: `src/shared/provider-scaffold.ts`・`src/shared/lefthook-scaffold.ts`・`src/shared/slidev-scaffold.ts` で、既存の `package.json` は同名の script・依存を変えずにスキップし、不足分だけ足し、`package.json` がなければ作らずに足す項目を案内することを確かめた。これに合わせ、`E-03` をファイルごと配る構成（agent 定義・権限設定・skill、Dev Container・tmux の手順、Git hook・文書検査・CI・Prettier の設定、カタログの雛形）に限り、既存の値を保って項目を足す `package.json` の扱いを新しい `E-06` に分けた。`S-03`・`S-07`・`S-08` の出力、6章の provider と実行環境・検査の行、8章の受入（`E-03` は対象ファイルの差分なし、`E-06` は許した追加の差分だけ）をそろえた。
+- 決めた点: 新しい例外は既存の `E-04`・`E-05` の番号を変えないよう `E-06` とした。必須の BPS は既存構成の扱いを条件付きの BPS に従うとしているため、今回は変えていない。
+- 直さなかった指摘: 条件付きの F003・F004・F005（minor。再開の説明の重複と文量の指標）は major だけを直す範囲から外した。形式の壊れた `package.json`（`scripts` が object でないなど）では、provider の起動入口の追加は終了コード 1 を残して続き、Git hook・Slidev は例外で止まる。これは grade の指摘になく、今回の範囲から外した（次に手直しするときの材料）。CDFD の枝番の `_ASSUMPTION_`（`U-01`）は残した。これで最後の手直しとする。
+- executor の検証: 変更した 2 文書の Prettier 整形、`npm run validate:history-links` が通った。`lint:md`・`lint:mermaid` などの親の検証は runner に委ねる。型の grade は統合の後にオーケストレーターが流す。
 
 ## 6. 関連ドキュメント
 
