@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-VW4E",
   "run_id": "pjr-vw4e-20261130T151847Z-585a1134",
-  "updated_at": "2026-11-30T15:23:49.503Z",
+  "updated_at": "2026-11-30T15:24:09.267Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-30T15:23:49.503Z",
-      "completed_at": null,
+      "completed_at": "2026-11-30T15:24:09.267Z",
       "artifact_ref": null
     }
   },
