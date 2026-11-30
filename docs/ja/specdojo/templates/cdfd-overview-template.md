@@ -82,12 +82,20 @@ _TODO_: 採用する構成方式（今の方式、または系統の関係を描
 
 <!-- 複数図の場合は、例えば「5.1. PDCA のプロセスとデータの関係」「5.2. プロセスを実行する設定・構成情報の流れ」「5.3. Orchestrator による PDCA の調整」のように業務の言葉で題を付け、各節に図と読み取れることを 1 文で置く。 -->
 
+<!-- 二つ以上の代表ノードを、主に読み書きするデータストア・物理保管とともに業務のまとまりのコンテナ（area class）で囲む場合は、章冒頭でまとまりの名前と、含むグループ・データストアを示す。囲まない場合は以下の例からコンテナと area class を外す。一つのグループは一つのまとまりにだけ入れ、どのまとまりにも入らないグループと外部主体、まとまりを問わず多くのグループが使う基準情報はコンテナの外に置く。配置制御用の線はまとまりをまたいで引かない。更新の線は `プロセス -> データストア` と書き、`a <- b` は上にあるノードへ戻る線だけに使う。 -->
+
 _TODO_: 図の題を業務の言葉で書く。
 
 ```d2
 direction: down
 
 classes: {
+  area: {
+    style: {
+      fill: "#fafafa"
+      stroke: "#9e9e9e"
+    }
+  }
   process: {
     shape: rectangle
     style: {
@@ -115,21 +123,28 @@ classes: {
   }
 }
 
-process_group: "_PROCESS_GROUP_NAME_\n_PROCESS_AREA_ID_〜_PROCESS_AREA_ID_" {
-  class: process
-}
 master_store: "_DATA_STORE_NAME_" {
   class: store_master
 }
-transaction_store: "_DATA_STORE_NAME_" {
-  class: store_transaction
+business_area: "_BUSINESS_AREA_NAME_" {
+  class: area
+  process_group: "_PROCESS_GROUP_NAME_\n_PROCESS_AREA_ID_〜_PROCESS_AREA_ID_" {
+    class: process
+  }
+  next_process_group: "_PROCESS_GROUP_NAME_\n_PROCESS_AREA_ID_〜_PROCESS_AREA_ID_" {
+    class: process
+  }
+  transaction_store: "_DATA_STORE_NAME_" {
+    class: store_transaction
+  }
 }
 
-master_store -> process_group: "_INPUT_LABEL_"
-process_group -> transaction_store: "_OUTPUT_LABEL_"
+master_store -> business_area.process_group: "_INPUT_LABEL_"
+business_area.process_group -> business_area.next_process_group: "_HANDOFF_LABEL_"
+business_area.next_process_group -> business_area.transaction_store: "_OUTPUT_LABEL_"
 ```
 
-_TODO_: この図から読み取れる業務上の関係を 1 文で書く。作図の約束は凡例にまとめる。対象範囲内の参加者から直接受け取る主要入力を図から省いた場合は、省いた入力を図の直後に列挙する。
+_TODO_: この図から読み取れる業務上の関係を 1 文で書く。作図の約束は凡例にまとめ、図の中に凡例を置かない。共通凡例の参照、使用線種、囲みの種類（囲む場合）、共有ノードを図の直後の注記へ書く。対象範囲内の参加者から直接受け取る主要入力を図から省いた場合は、省いた入力を図の直後に列挙する。
 
 ## 6. 詳細 CDFD 一覧
 
@@ -160,14 +175,28 @@ _TODO_: 今の方式では、複数グループを横断する順序と引き渡
 
 本プロダクトの全 CDFD が共通して参照するノード形状・色・絵文字の対応を示す。個々の CDFD は、以下の定義を再掲せず、本章への参照に留める。
 
-図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用し、`direction: down` で縦に配置する。矢印は情報または実行要求の受け渡しであり、実行順や毎回の通過を意味しない。更新の線は更新前の参照を含む。`->`（戻りは `<-`）の通常線は情報、`material_flow` class の太線は物の流れを表す。配置制御用の非表示の線は受け渡しを表さない。
+図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用し、`direction: down` で縦に配置する。矢印は情報または実行要求の受け渡しであり、実行順や毎回の通過を意味しない。更新の線は更新前の参照を含む。`->`（戻りは `<-`）の通常線は情報、`material_flow` class の太線は物の流れを表す。配置制御用の非表示の線は受け渡しを表さない。業務のまとまりの囲みと担当のレーンの見た目、データストアの置き場所（どのコンテナにも入れない）、手順の番号が順序を表すこと（プロセスグループ別 CDFD のみ）、シーケンス図の上からの並びが順序を表すこと（ユースケース別 CDFD のみ）を、次の見本と表で定める。
 
 _TODO_: 外部主体と起点イベントを図に置くか省くか、およびその理由を書く。複数の代表ノードは上から下へ読める順に並べ、戻りの線は `<-` で書く。並びを固定する非表示の線を使う場合は、直前に「配置制御用（受け渡しではない）」とコメントする。
+
+<!-- 囲みの見本は、図の中の囲みと同じ class（area・lane）を付けたノードにし、表示ラベルを囲みの種類名にする。凡例の図の幅は文書サイトの表示幅（およそ 700 px）に収める。囲みを使わない図しかない場合は、area・lane のうち使わない class と見本を外す。 -->
 
 ```d2
 direction: down
 
 classes: {
+  area: {
+    style: {
+      fill: "#fafafa"
+      stroke: "#9e9e9e"
+    }
+  }
+  lane: {
+    style: {
+      fill: "#f3eef8"
+      stroke: "#9575cd"
+    }
+  }
   process: {
     shape: rectangle
     style: {
@@ -225,6 +254,12 @@ classes: {
   }
 }
 
+area_node: "業務のまとまり" {
+  class: area
+}
+lane_node: "担当のレーン" {
+  class: lane
+}
 actor_node: "🧑 外部主体" {
   class: actor
 }
@@ -262,7 +297,9 @@ process_node -> physical_store_node: "物の流れ" {
 | データストア（トランザクションデータ） | 円柱（`shape: cylinder`） | 中間の緑（`#c8e6c9` / `#2e7d32`） | 保管物が伝わる絵文字（例: 📒） |
 | 物理保管 | 大角丸四角形（`style.border-radius: 20`） | 中間の緑（トランザクションデータと同じ） | 保管場所が伝わる絵文字（例: 🏬） |
 | 外部主体 | 四角形（`shape: rectangle`） | グレー（`#f5f7fa` / `#607d8b`） | 主体が伝わる絵文字（例: 👤） |
-| 情報の流れ | ラベル付き通常線 `->`（戻りは `<-`） | — | — |
+| 業務のまとまり | コンテナ（`area` class。二つ以上の代表ノードと主に読み書きするデータストアを囲む） | 薄いグレー（`#fafafa` / `#9e9e9e`） | — |
+| 担当のレーン | 一番外のコンテナ（`lane` class。プロセスグループ別 CDFD で担当ごとに作る） | 薄い紫（`#f3eef8` / `#9575cd`） | — |
+| 情報の流れ | ラベル付き通常線 `->`（戻りは `<-`）。プロセスグループ別 CDFD ではラベルの先頭に手順の番号 | — | — |
 | 物の流れ | ラベル付き太線 `->`（`material_flow` class） | — | — |
 
 データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。マスタ・構成データは、他のプロセスから参照される比較的安定した基準情報を指す。トランザクションデータは、業務活動に伴い都度更新される記録を指す。物理保管は現物の保管先であり、データストアのいずれの区分にも属さない。「データストア」のトランザクションデータ表への併記とトランザクションデータと同じ色の使用は、図に置くための例外であり、区分への所属を意味しない。
