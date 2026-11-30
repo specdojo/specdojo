@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_d6da19fe307c410f8a1108272f4eb9fa
+  ts: "2026-11-30T12:23:02Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 実行記録のパスを短くし、Windows でも clone できるようにする
+    - field: description
+      from: ""
+      to: run のディレクトリ名がタスクの ID を 2 回繰り返し、実行記録のパスが最長 263 文字になって Windows の既定の上限（260 文字）を超え、clone で展開できない。利用者のリポジトリでも同じことが起きるため、置き場を短くする
+    - field: input
+      from: ""
+      to: '["indie の報告（2026-11-30）: specdojo を Windows で clone すると、ファイル名が長くて展開できないものがいくつかあった","オーケストレーターの確認（2026-11-30）: 26,433 件のうち 230 文字を超えるパスが 96 件、240 文字を超えるものが 59 件、最長 263 文字。すべて docs/ja/projects/prj-0001/execution/runs/ の下で、runs/schedule/`<タスク ID>`/`<タスク ID>-<日時>-<識別子>`/ のようにタスクの ID を繰り返している","当面の回避は、Windows の長いパスの設定と core.longpaths、WSL2 への clone、sparse-checkout で runs を外すこと。担当 DEV・期限 2026-12-10 は indie の指定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-10"
