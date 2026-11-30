@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0gmt-test-level-rulebooks-generated
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T22:58:53Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T01:38:24Z"
+  conclusion: テストの段（utc・itc・etc・stc・atc）の rulebook と sample と tsp-index を、対象別の文書をテストコードとレポートから生成する方針に改め、生成の手順を specdojo test-docs generate の手順にした
   derived_from:
     - PJR-N8ZH
 ---
