@@ -29,7 +29,13 @@ PJR-4N4K の index stale-translations で見つかった、正本より古い英
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `specdojo index stale-translations` で見つかった古い翻訳を直す。`docs/en` の `civic-tech-starter-guide` と `pjr-rulebook` を正本の今の内容に合わせて訳し直し、`translated_from` を正本の今の commit にする。`docs/en/index.md` に `translated_from` を足す。
+- `civic-tech-starter-guide` は、日本語版の手直し（PJR-AQJE の todo を先にする流れと、理解の負債の定義の置き換え）が済んでから訳す。
+- 直した後に `specdojo index stale-translations --strict` が 3 件を出さないことを確かめる。
+- `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
