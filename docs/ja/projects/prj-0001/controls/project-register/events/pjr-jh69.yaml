@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-HTYM"]'
+- v: 1
+  id: reg_b2f51a78e319495ea4c80330d0c19409
+  ts: "2026-11-30T12:37:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_d59c88c019fa435482ca7a17c691b446
