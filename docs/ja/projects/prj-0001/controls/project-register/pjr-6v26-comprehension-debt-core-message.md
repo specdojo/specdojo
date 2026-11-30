@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-27T23:37:41Z"
   due_on: "2026-12-31"
-  completed_at: "2026-11-30T11:38:07Z"
   conclusion: 理解の負債を中心の課題とし、CSpE の定義の正本を specdojo-philosophy の分野の章にそろえ、概要・ガイド・philosophy の記述と頭書きを見直した
   derived_from:
     - PJR-Y5RD
@@ -247,6 +246,7 @@ SpecDojoは、作業を記録するだけでなく、成果物を継続的に育
   - 正本の宣言（理解の負債と CSpE の定義は本書、実行・エージェント固有の方針は各 guide、判定可能な規約は各 standard）と、規範ではなく設計理由と判断原則を扱うという文は、意味を変えずに残す。
   - 頭書きのほかの章は変えない。
   - `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。CHANGELOG に書く事項の文案は、4 回目の変更を含めて書き直す。
+- 5 回目の実行（2026-11-30）: 2026-11-29 の `specdojo-philosophy` の grade（opus、pass 93、指摘 8 件）の指摘のうち、明らかな誤りを直す（indie の承認、推奨どおり）。頭書きの概要を、philosophy の書き方の標準の「構成の原則」（英語名の直下の目的・概要は 1〜3 文）に収める。設計・運用の原則の章に、標準が必須とする「典型的な誤り」を足す。章を番号で参照している所（「以下の 5.1 以降は」など）を、章の題名での参照に直す。ほかの指摘は記録だけにする。正本の宣言と定義の中身は変えない。直した後の grade はオーケストレーターが流す。`npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
 
 ## 4. 作業内容
 
