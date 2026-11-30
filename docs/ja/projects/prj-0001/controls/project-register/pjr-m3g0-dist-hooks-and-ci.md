@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-m3g0-dist-hooks-and-ci
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-29T22:51:34Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-30T01:15:41Z"
+  conclusion: 配る lefthook に認証情報の検査・登録簿の専用ブランチの確かめ・pre-push の検査を足し、--protect-main と --github-actions で選んで生成できるようにした
 ---
 
 # PJR-M3G0 配る lefthook に認証情報と登録簿の検査と pre-push を足し、GitHub Actions の workflow を選んで生成できるようにする
