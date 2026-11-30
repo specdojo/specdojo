@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  conclusion: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: 8AT2・M3G0・32BZ・6AAE）"
+  completed_at: "2026-11-30T12:13:02Z"
+  conclusion: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: QJ33・P05C）"
   autopilot: approved
 ---
 
