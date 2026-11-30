@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b0b8-agy-session-permissions-multi-repo
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: rejected
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-02T12:57:11Z"
   due_on: "2026-11-30"
+  completed_at: "2026-11-30T12:30:09Z"
+  conclusion: 0.10.0 で Antigravity（agy）の provider を外したため、agy のセッション別の権限の設定への対応は不要になった。exec-defaults の antigravity の起動の雛形の案も反映する先がない
 ---
 
 # PJR-B0B8 agy のセッション別権限設定に対応し、マルチリポジトリの編集境界を見直す
