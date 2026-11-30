@@ -2,12 +2,12 @@
 id: cdfd-uc-schedule-grade-criteria
 document: cdfd-uc-schedule
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-schedule.md
-graded_at: "2026-11-10T16:14:16.374Z"
-graded_by: flash-high-executor
-content_hash: c64e6c8be92f091bbaf4b739d9aa32b42b83bb4e24e5eb3ed65e0309a2ef38b9
+graded_at: "2026-11-30T16:07:09.990Z"
+graded_by: sol-review-executor
+content_hash: d9543d6eaeb0b9621b5d069fcc6239eeebeeeb8ad062045abde5f059f5dd1e3d
 summary:
-  satisfied: 4
-  unsatisfied: 0
+  satisfied: 1
+  unsatisfied: 3
   total: 4
 criteria:
   - id: DC-001
@@ -15,19 +15,22 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: 入口から完了までの骨格はあるが、P-07・P-08・P-11 の個別領域間の流れを表と図で確認できない。
   - id: DC-002
     text: 各プロセス領域とデータストア（成果物カタログ、スケジュール戦略、Schedule、成果物など）の読み書き、およびレビューによる確定と grade による評価の責務分担が識別できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: satisfied
+    status: unsatisfied
+    reason: 共用領域内の個別の読み書き主体と、レビューによる確定・gradeによる評価の責務分担を確認できない。
   - id: DC-003
     text: 検証失敗、レビュー差し戻し、依存未解決などの分岐、引き渡し条件を満たさない場合の戻り先がプロセス領域単位で確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
-    status: satisfied
+    status: unsatisfied
+    reason: 検証失敗・レビュー差し戻し・依存未解決時の分岐と戻り先が領域単位で示されていない。
   - id: DC-004
     text: マイルストーン判定、ゲート通過、成果物の完成確定（status を ready に更新）を人間が担う境界が承認できること
     roles:
