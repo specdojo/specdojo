@@ -47,6 +47,11 @@ specdojo:
   - CDFD のプロセス ID（`P-07-01` などの枝番）の `_ASSUMPTION_` は、詳細の CDFD が無いことによる未決のため解かずに残す（人が決める）。
   - grade の指摘を確かめるときは、grade の結果の YAML（文書の id と同じ名前）を読む。結果の YAML は変えない。
   - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
+- 3 回目の実行（2026-12-01）: 2 回目の後の grade（run-id `bps-a2-2026-12-01`、sol-review-executor）で `bps-init-required` は 97 になり、`bps-init-optional` が 81 で残った。`bps-init-optional` だけを直す。
+  - E-03 は既にあるファイルをファイルごと飛ばすとしているが、provider の起動の入口・Git hook・Slidev の導入では、既存の `package.json` の値を保ったまま scripts と依存を足す。ファイルごと変えない構成と、既存の値を保って項目を足す構成を分け、S-03〜S-07 の出力と、既存の構成を守ったことの確認の記録（差分なしか、許した追加の差分だけか）をそれに合わせる。実際の動きは `init` のコードで確かめる。
+  - 直すのは major だけとし、2 回目までに直した点を崩さない。これを最後の手直しとし、残った指摘は個票の対応結果に書いて止める。
+  - CDFD のプロセス ID の `_ASSUMPTION_` は解かずに残す。grade の結果の YAML（文書の id と同じ名前）を読んで指摘を確かめ、結果の YAML は変えない。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
 
 ## 4. 作業内容
 
