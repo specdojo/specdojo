@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-GS5W",
   "run_id": "pjr-gs5w-20261130T142544Z-aefd5522",
-  "updated_at": "2026-11-30T14:36:48.336Z",
+  "updated_at": "2026-11-30T14:37:06.830Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
       "started_at": "2026-11-30T14:36:48.336Z",
-      "completed_at": null,
+      "completed_at": "2026-11-30T14:37:06.830Z",
       "artifact_ref": null
     }
   },
