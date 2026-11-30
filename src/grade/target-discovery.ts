@@ -1,6 +1,6 @@
 import { isGradeDocument, isYamlDocument } from "../shared/document-metadata.js";
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { buildScheduleIndex } from "../shared/schedule-index.js";
 import { listFilesRecursive } from "../shared/fs.js";
 import { gradeContentHash, gradeFindingCount, readGradeResultForDocument } from "./result.js";
@@ -30,9 +30,11 @@ import {
   loadDeliverableCatalog,
   loadViewpointsIfConfigured,
   relativePathFromRoot,
+  resolveKataBatchTargets,
   resolveProject,
   resolveSafeMarkdownPath,
   sourceHashesChanged,
+  type KataDocumentKind,
 } from "./targets.js";
 import type { ReviewViewpointsDoc } from "../review/types.js";
 import { getProjectExecutionPath, specdojoRootDir } from "../shared/specdojo-config.js";
@@ -42,10 +44,21 @@ export function discoverGradeTargets(
     target: GradeTarget;
     project?: string;
     paths?: string[];
+    /** Kata names or prefixes; with kind, selects only that kind of document. */
+    kata?: string[];
+    kind?: string;
   } & GradeTargetFilters,
   rootDir = specdojoRootDir(),
 ): string[] {
   validateGradeTargetFilters(opts);
+  const kind = opts.kind ?? "all";
+  if (!["all", "rulebook", "recipe", "sample", "template"].includes(kind))
+    throw new Error("Invalid --kind");
+  if (opts.target !== "kata" && opts.kind !== undefined)
+    throw new Error("--kind is only valid for kata");
+  const hasKata = (opts.kata?.length ?? 0) > 0;
+  if (opts.target !== "kata" && hasKata) throw new Error("--kata is only valid for kata");
+  if (opts.paths?.length && hasKata) throw new Error("Use either --path or --kata");
   let candidates: string[];
   if (opts.paths && opts.paths.length > 0) {
     candidates = opts.paths.map((path) => resolveSafeMarkdownPath(path, rootDir, opts.project));
@@ -61,6 +74,12 @@ export function discoverGradeTargets(
         `${relativePathFromRoot(trashed, rootDir)}: trashed documents cannot be graded`,
       );
     }
+  } else if (opts.kata && hasKata) {
+    candidates = resolveKataBatchTargets(
+      opts.kata,
+      rootDir,
+      opts.kind === undefined ? undefined : (kind as KataDocumentKind),
+    ).allDocuments.map((path) => resolve(rootDir, path));
   } else if (opts.target === "kata") {
     // 対象の列挙は利用リポジトリ限定。eject されていない kata は評価対象にしない。
     candidates = KATA_DIRS.flatMap((dir) =>
@@ -72,6 +91,10 @@ export function discoverGradeTargets(
     candidates = [...loadDeliverableCatalog(opts.project, rootDir).keys()];
   }
   const unique = [...new Set(candidates)]
+    .filter(
+      (path) =>
+        kind === "all" || relativePathFromRoot(path, rootDir).split("/").includes(`${kind}s`),
+    )
     .filter((path) => !isGeneratedGradeTarget(path, rootDir))
     .filter((path) => !isTrashedGradeTarget(path, rootDir))
     .filter((path) => {

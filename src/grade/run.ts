@@ -166,6 +166,15 @@ async function runGradeUnlocked(
     );
     documentsByKata = resolved.documentsByKata;
     for (const note of resolved.notes) process.stderr.write(`grade run: ${note}\n`);
+    // grade list と同じ選び方の指定（--changed-only など）で絞り込む。
+    const selected = new Set(
+      discoverGradeTargets({ ...opts, project: resolveProject(opts.project).id }),
+    );
+    for (const [name, docs] of documentsByKata) {
+      const kept = docs.filter((doc) => selected.has(resolve(specdojoRootDir(), doc)));
+      if (kept.length === 0) documentsByKata.delete(name);
+      else documentsByKata.set(name, kept);
+    }
   }
   const maxFailures = opts.maxStageFailures ?? 3;
   if (!Number.isSafeInteger(maxFailures) || maxFailures < 1)
@@ -232,8 +241,6 @@ async function runGradeUnlocked(
       paths = Array.from(new Set(flattened));
     } else {
       paths = discoverGradeTargets({ ...opts, project: projectId });
-      if (opts.target === "kata" && kind !== "all")
-        paths = paths.filter((path) => repoRelativePath(path).split("/").includes(`${kind}s`));
       if (opts.limit !== undefined) paths = paths.slice(0, opts.limit);
     }
     state = {
