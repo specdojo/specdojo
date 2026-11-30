@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-11-28T12:46:43Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T11:17:18Z"
+  conclusion: check:release の静的な検査と npm run check に docs-site の型検査を入れ、リリースの skill の手順に書いた
   derived_from:
     - PJR-VDHC
 ---
