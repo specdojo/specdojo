@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fbmr-cdfd-template-recipe-align
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-30T12:36:10Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-30T14:58:52Z"
+  conclusion: CDFD の template 3 つと recipe 3 つを、確定した rulebook の描き方（囲み・レーン・手順番号・シーケンス図の記法・共通の凡例）にそろえた
   derived_from:
     - PJR-HTYM
 ---
