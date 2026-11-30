@@ -1,0 +1,18 @@
+PJR-T1D1 が対象とした CDFD 文書のうち、実在した 3 つを書き直しました。個票が挙げた 8 つはありません。`npm run lint:d2`、`npm run -s lint:md`、prettier は通っています。
+
+- **対象の食い違い:** 個票は「プロセスグループ別 6、ユースケース別 2」としていました。実在する `cdfd-overview` 以外の文書は、ユースケース別の `cdfd-uc-register`・`cdfd-uc-routine`・`cdfd-uc-schedule` の 3 つだけでした。プロセスグループ別の文書は見つかりません。存在しない文書は作らず、実在する 3 つをすべて直して完了としました。
+- **直した内容:**
+  - 3 文書の D2 図 16 本を、`direction: down` の図から `shape: sequence_diagram` に変えました。
+  - 縦の線は、開始の出来事、参加単位、データストア、終了の出来事の順に並べ直しました。
+  - `<-` の戻りは渡す側から受け取る側への `->` に書き換えました。
+  - `cdfd-uc-routine` の配置制御用の透明な線（`style.opacity: 0`）と、その注記コメントは削除しました。
+  - 図の中身（参加単位・データストア・受け渡しのラベル）は変えていません。
+- **個票:** 作業内容の表と対応結果を更新しました。CHANGELOG に書く事項は、区分と文案を個票に書くだけにしています。
+- **未実施:** 型の grade は agent を起動するため流していません。個票の作業内容の表では `open` のままで、統合の後にオーケストレーターが opus の評価者で流します。
+- **変えていないもの:** 保護された設定、`CHANGELOG.md`、result は変更していません。
+
+`tmp/conv.py` と `tmp/ticket.py` は作業用スクリプトで、`tmp/` 配下のためコミット対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"実在する対象は cdfd-uc-register・cdfd-uc-routine・cdfd-uc-schedule の 3 文書だけだった（個票の想定は 8 文書）。3 文書の D2 図を shape: sequence_diagram の記法に書き直し、個票の作業内容と対応結果（CHANGELOG 案を含む）を更新した。","handoff":["個票は残りの CDFD を 8 つ（プロセスグループ別 6、ユースケース別 2）としていたが、実在する cdfd-overview 以外の文書はユースケース別 3 つのみ。プロセスグループ別の文書は存在しない。実在する 3 つをすべて直した。","cdfd-overview の「凡例（本プロダクト共通）」にシーケンス図の上からの並びが順序を表す旨の記載がない。rulebook は共通凡例への記載を求めるが、本タスクの対象外のため直していない。別項目での対応を提案する。","型の grade は executor では流していない。統合の後にオーケストレーターが opus の評価者で流す（個票の作業内容 No 4 は open）。","CHANGELOG.md は変えていない。案: 区分 Changed、「ユースケース別の概念データフロー図（cdfd-uc-register・cdfd-uc-routine・cdfd-uc-schedule）の図を、D2 のシーケンス図の記法に合わせて書き直した。」"],"validations":[{"command":"npm run lint:d2","status":"passed","summary":"43 図すべて通過"},{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし"},{"command":"npx prettier --check docs/ja/product/010-business-specs/010-data-flow/*.md","status":"passed","summary":"整形済み"},{"command":"npm run lint:mermaid","status":"not_applicable","reason":"変更した図は D2 のみで、Mermaid のコードブロックを変更していない。親 runner の検証としても実行される。"}]}
+</specdojo_executor_evidence>

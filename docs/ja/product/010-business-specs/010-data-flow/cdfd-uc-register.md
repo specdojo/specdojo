@@ -71,7 +71,7 @@ specdojo:
 未整理事項の発見または意思決定を受けて起票し、人間が承認した対象を実行サイクルへ渡して、対応内容と人間が確定した完了・決定の記録を登録簿へ残す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -109,12 +109,12 @@ classes: {
   }
 }
 
-register_def: "📒 P-02 登録簿定義" { class: process }
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
 start: "⚡ 未整理事項（タスク・問題・課題・\nメモなど）が発見された" { class: event }
 decision: "⚡ 意思決定した" { class: event }
-finish: "⚡ 完了記録が残った" { class: event }
+register_def: "📒 P-02 登録簿定義" { class: process }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
 register: "📒 登録簿 / register" { class: store_transaction }
+finish: "⚡ 完了記録が残った" { class: event }
 
 start -> register_def: "起票内容"
 decision -> register_def: "決定事項"
@@ -122,7 +122,7 @@ register_def -> register: "登録項目・承認判断・決定記録"
 register_def -> register: "保留・却下の理由（対応未開始）"
 register_def -> exec_cycle: "人間が承認した対応要求"
 register -> exec_cycle: "登録項目・承認の決定記録"
-register <- exec_cycle: "対応内容・人間が確定した完了・決定の記録"
+exec_cycle -> register: "対応内容・人間が確定した完了・決定の記録"
 exec_cycle -> finish: "完了記録の確認"
 ```
 
@@ -133,7 +133,7 @@ exec_cycle -> finish: "完了記録の確認"
 epic の計画展開が必要な場合は P-04 に決定記録を渡し、生成した track と実行計画を登録簿系と実行サイクルへ渡す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -181,7 +181,7 @@ exec_plan: "📋 実行計画 / plan" { class: store_transaction }
 register_def -> plan: "epic・決定記録（計画展開時）"
 register -> plan: "epic・決定記録"
 plan -> schedule: "track 計画（epic 対応）"
-register_def <- schedule: "track 計画（epic 対応）"
+schedule -> register_def: "track 計画（epic 対応）"
 plan -> exec_plan: "対象・手順・完了条件"
 schedule -> exec_cycle: "タスク・担当・依存（epic 対応）"
 exec_plan -> exec_cycle: "対象・手順・完了条件"
@@ -194,7 +194,7 @@ exec_plan -> exec_cycle: "対象・手順・完了条件"
 特定できない epic・決定、不足する対象情報、保留や却下の理由、未充足事項は P-02 へ、epic・track の不一致や計画不足は P-04 へ返し、補完・再承認した対応対象と実行計画を再提示する。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -238,11 +238,11 @@ exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-0
 register: "📒 登録簿 / register" { class: store_transaction }
 exec_plan: "📋 実行計画 / plan" { class: store_transaction }
 
-register_def <- plan: "特定できない epic・決定"
+plan -> register_def: "特定できない epic・決定"
 register_def -> plan: "補完した epic・決定記録"
-register_def <- exec_cycle: "不足項目・保留や却下の理由"
-register_def <- exec_cycle: "未充足事項・再計画要求"
-plan <- exec_cycle: "epic・track の不一致・計画の不足"
+exec_cycle -> register_def: "不足項目・保留や却下の理由"
+exec_cycle -> register_def: "未充足事項・再計画要求"
+exec_cycle -> plan: "epic・track の不一致・計画の不足"
 register_def -> register: "補完・再承認の決定記録"
 register_def -> exec_cycle: "修正・再承認済みの対応要求"
 plan -> exec_plan: "補完した対象・手順・完了条件"
@@ -256,7 +256,7 @@ exec_plan -> exec_cycle: "補完した実行計画"
 不足する評価条件・根拠参照と特定できない完了条件は P-03 へ、判断事項の不足は P-09 へ返し、補完した正本を実行サイクルへ再提示する。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
   process: {
@@ -300,10 +300,10 @@ exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-0
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 progress: "📊 進捗報告" { class: store_transaction }
 
-catalog_def <- exec_cycle: "不足する評価条件・根拠参照・特定できない完了条件"
+exec_cycle -> catalog_def: "不足する評価条件・根拠参照・特定できない完了条件"
 catalog_def -> catalog: "補完した完了条件・根拠参照"
 catalog -> exec_cycle: "完了条件・根拠参照"
-report <- exec_cycle: "判断事項の不足・報告対象と時点"
+exec_cycle -> report: "判断事項の不足・報告対象と時点"
 report -> progress: "補完した判断事項"
 progress -> exec_cycle: "判断事項（ある場合）"
 ```
