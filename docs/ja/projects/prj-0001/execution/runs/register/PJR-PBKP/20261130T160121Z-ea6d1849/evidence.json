@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-PBKP",
+  "run_id": "pjr-pbkp-20261130T160121Z-ea6d1849",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T16:02:26.815Z",
+    "completed_at": "2026-11-30T16:11:00.211Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-pbkp-bps-register.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-required.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-response.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-pbkp-bps-register.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-required.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-response.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": ".../project-register/pjr-pbkp-bps-register.md      | 42 +++++++++++++++++++---\n .../20261130T160121Z-ea6d1849/pipeline-state.json  | 10 +++---\n 2 files changed, 42 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-register-required.md docs/ja/product/010-business-specs/030-business-model/bps-register-response.md docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md docs/ja/projects/prj-0001/controls/project-register/pjr-pbkp-bps-register.md",
+      "status": "passed",
+      "summary": "変更4文書の整形が成功。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
+      "status": "passed",
+      "summary": "終了コード0。対象 BPS カタログは成功。対象外の既存文書に関する警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "履歴リンク検証が終了コード0で成功。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts register build --project prj-0001",
+      "status": "passed",
+      "summary": "登録簿の整合検査と派生ビュー再生成が成功。状態遷移なし。"
+    },
+    {
+      "source": "executor",
+      "command": "git diff --check",
+      "status": "passed",
+      "summary": "差分の空白エラーなし。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "個別 YAML schema 検査は非適用。",
+      "reason": "executor の変更は Markdown 4文書であり、YAML ファイルの変更がない。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo grade run --project prj-0001 --target deliverable --path docs/ja/product/010-business-specs/030-business-model/bps-register-required.md --path docs/ja/product/010-business-specs/030-business-model/bps-register-response.md --path docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md",
+      "status": "requires_human",
+      "summary": "agent を起動する検査のため、完了条件に従って統合後にオーケストレーターが実行する。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8342 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8342 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-PBKP/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-PBKP/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "bps-register-required・bps-register-response・bps-register-resume-audit を作成し、PJR-PBKP 個票の作業実績・対応結果・照合材料を更新した。executor 担当検査は成功。",
+  "completion_status": "complete",
+  "handoff": [
+    "統合後にオーケストレーターが3文書の型 grade を実行する。個票の作業行は理由を記載して open とした。指定された親検証と result の更新は runner・reporter が担当する。",
+    "カタログは3件を P-02-01 とするが、現行 CDFD は領域 P-02 までしか確認できない。BPS は P-02 を使用し、required の U-01 に `_UNDECIDED_` と根拠を記載した。PJR-AK5V で番号の対応を確定する。",
+    "SF-REG-01 に3文書を対応付け、対応・再開・監査は既存項目の後続処理として新しい BES イベント ID を設けなかった。sf-index が主要 BPS として挙げるのは required だけなので、残る2件の明示要否を PJR-AK5V で判断する。",
+    "既存 BPS・CDFD の人間による完了判断と、現行 runner の todo・issue 自動 close に差異がある。response の U-01 に `_UNDECIDED_` と根拠を記載し、P-02 は結果の引き渡しまでとした。PJR-AK5V で承認証跡と自動化の整合を確認する。",
+    "再開・監査・ID復旧はカタログの単位を保ち、追跡可能性の確認結果を共通成果とした。ID 重複時の移動対象は根拠から自動決定できないため、resume-audit の U-01 に未決として残し、対象を一意に選べるまで変更しない扱いとした。",
+    "CHANGELOG に書く事項は「なし」。成果物カタログ・sf-index・bes-index・既存 BPS・登録簿の状態・保護された設定は変更していない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-PBKP/20261130T160121Z-ea6d1849/executor.log",
+      "bytes": 3882,
+      "truncated": false
+    }
+  ]
+}
