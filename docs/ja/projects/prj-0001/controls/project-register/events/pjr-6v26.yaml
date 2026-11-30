@@ -278,3 +278,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_f4dfc0e2346b4041a93fb162d995440d
+- v: 1
+  id: reg_cfbe6cd1982b4a3cb5c7a59dd788eef7
+  ts: "2026-11-30T11:38:07Z"
+  action: close
+  actor: indie
+  from_status: review
+  to_status: done
+  reason: indie が中身を確かめて OK とした（2026-11-30）。4 回目で頭書きの一文を 2 文に分けた。philosophy の grade（2026-11-29、opus）は pass 93 で、頭書きの概要の文の数などの指摘は記録として残る
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 理解の負債を中心の課題とし、CSpE の定義の正本を specdojo-philosophy の分野の章にそろえ、概要・ガイド・philosophy の記述と頭書きを見直した
+  previous_event_id: reg_18b9e91c7c0243dc9ca8c317d154f4d1
