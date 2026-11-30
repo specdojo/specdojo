@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -42,14 +42,63 @@ run のディレクトリ名がタスクの ID を 2 回繰り返し、実行記
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                             | 担当 | 状態 | メモ                                                                                              |
+| --- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------------------- |
+| 1   | run のディレクトリ名を `<UTC>-<rand>` にし、旧名のディレクトリも読めるようにする                 | DEV  | done | `src/shared/run-records.ts`・`src/exec/register-resume.ts`・`src/exec/watch-scan.ts`              |
+| 2   | 旧名のディレクトリを移すコマンド `exec shorten-run-dirs`（`--dry-run`）を足す                    | DEV  | done | `src/exec/shorten-run-dirs.ts`・`src/exec/commands.ts`                                            |
+| 3   | 新しい置き場への書き出し・旧名の読み込み・移し替え・配置の検査を単体テストと統合テストで確かめる | DEV  | done | 既存のテストの期待値 4 件を新しい置き場へ合わせた                                                 |
+| 4   | ガイド 2 件・ディレクトリ構成リファレンス・コマンドリファレンスを直す                            | DEV  | done | 正本は plan/result ライフサイクルガイドの「run ID」「既存記録の移行」                             |
+| 5   | prj-0001 の既存の記録を `exec shorten-run-dirs` で移し、commit する                              | DEV  | open | executor は sandbox で Git の index に書けず、走っている run の worktree もあるため。申し送り参照 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 決めたこと
+
+- 新しい run の置き場は `runs/<出どころ>/<項目 ID>/<UTC>-<rand>/` とした。run ID（`pjr-zxc8-20261130T134900Z-6fa94ebb` など）は変えず、ディレクトリ名だけ先頭の項目 ID を除く。plan の文書 ID の一意性と、state・evidence の `run_id` をそのまま保つためである。ディレクトリから run ID を戻すときは項目 ID を補う（register は小文字）。識別子の長さ（UTC 16 文字＋乱数 8 桁）は、同じ項目の run を時刻の順に並べられ、衝突しにくいので変えない。
+- 項目 ID で始まらない run ID（`T-...` だけの run、`-post-review` など）はそのままの名前にする。除いてよいのは残りが `<UTC>-<rand>` の形のときだけで、ディレクトリ名と run ID が一対一に戻るためである。
+- run の中のファイル名（`parent-validation-attempt-<n>-<検証>.attempt-<n>.log`・`parent-validation-metrics.jsonl`）は短くしない。項目 ID の繰り返しを除くだけで目安に収まり、ファイル名を変えると runner・watch・evidence の `log_refs`・既存の記録をすべて合わせる必要があるためである。
+- 既にある記録は、古い置き場も読めるようにしたうえで、移し替えのコマンド `exec shorten-run-dirs` を用意した。読めるだけでは Windows で clone できないままで、移すだけでは走っている run と残っている worktree の記録が読めなくなるため、両方を用意した。同じ run ID の短いディレクトリがなく旧名のディレクトリがあれば、書き出し・再開・統合とも旧名のディレクトリを使う。
+- 置き場の長さの目安は、リポジトリの根からの最長のパスで 200 文字以内とした。260 文字から clone 先のディレクトリの分として 60 文字を残す。
+- 長さの目安は検査（`exec validate --records-only`）には入れない。移し替えの前の prj-0001 では 492 件が目安を超え、pre-push と CI が止まるためである。
+
+### 5.2. prj-0001 の最長のパス
+
+- 今の最長 263 文字（`runs/schedule/T-KATA-WAVE-6-PROJECT-prj-success-criteria-and-acceptance-criteria-sample-090/<同じ ID>-20261124T031220Z-fbb50408/parent-validation-metrics.jsonl`）は、新しい置き場で 185 文字になる。
+- 2026-11-30 の `--dry-run` の結果は次のとおり。17,160 件のうち目安の 200 文字を超えるものは 492 件から 0 件になる。最長が 195 文字なのは、worktree が残っていて飛ばした 2 件の run（`PJR-ZXC8` の今の run と `T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060`）のためで、worktree を片付けて流し直すと 185 文字になる。
+
+```text
+[dry-run] run directories: 1928 moved, 2 skipped; reference files updated: 7792
+files under runs/: 17160; over 200 characters: 492 -> 0
+longest path: 263 -> 195 characters
+```
+
+### 5.3. 移し替えの手順（prj-0001）
+
+1. `exec run`・`exec cycle`・予約の列が走っていないことを確かめ、残っている exec worktree を片付ける。
+2. `specdojo exec shorten-run-dirs --project prj-0001 --dry-run` で、移す件数・飛ばす run・最長のパスを確かめる。
+3. `specdojo exec shorten-run-dirs --project prj-0001` で移し、`git add -A docs/ja/projects/prj-0001/execution` で stage して commit する。
+4. `specdojo exec validate --project prj-0001 --records-only` と、もう一度 `--dry-run` を流し、移すものが 0 件であることを確かめる。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分「利用者から見て動きが変わる点」: 「実行記録の run のディレクトリ名から、繰り返していた項目 ID を除き、`runs/<出どころ>/<項目 ID>/<UTC>-<rand>/` にした。実行記録のパスが短くなり、Windows の既定のパスの長さの上限（260 文字）でも clone できる。run ID と plan の文書 ID は変わらない（PJR-ZXC8）。」
+- 区分「追加」: 「`specdojo exec shorten-run-dirs` を追加した。項目 ID を繰り返す既存の run のディレクトリを新しい名前へ移し、記録の中のパスを書き換える。`--dry-run` で移す件数と最長のパスの長さを示す（PJR-ZXC8）。」
+- 移行の注意: 「旧名の run のディレクトリはそのまま読めるので、移さなくても実行・再開・検査は動く。Windows で clone する場合や、パスの長さの上限に近い場合は、run が走っていないときに `specdojo exec shorten-run-dirs --project <project-id> --dry-run` で確かめてから移し、execution 配下を stage して commit する。ログの本文と、execution の外（個票など）に書かれた旧いパスは書き換えない。」
+
+### 5.5. 成果物
+
+- 実装: `src/shared/run-records.ts`・`src/exec/shorten-run-dirs.ts`・`src/exec/register-resume.ts`・`src/exec/watch-scan.ts`・`src/exec/commands.ts`
+- テスト: `tests/src/exec/run-records.test.ts`・`tests/src/exec/shorten-run-dirs.test.ts`・`tests/src/exec/validate-records.test.ts`・`tests/src/exec/register-resume.test.ts`・`tests/src/exec/run/inplace.test.ts`・`tests/src/exec/worktree-ops.integration.test.ts`・`tests/src/exec/register-resume.integration.test.ts`
+- 文書: [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]・[[specdojo:docs-structure-guide|ドキュメント構造ガイド]]・[[specdojo:directory-layout-reference|ディレクトリ構成リファレンス]]・[[specdojo:command-reference|コマンドリファレンス]]
+- 保護された設定は変えていない。
+
+### 5.6. 残課題
+
+- prj-0001 の既存の記録の移し替え（作業内容の No 5）。手順は「移し替えの手順（prj-0001）」のとおり。
+- job の run（`runs/job/JBR-.../JBR-.../`）は run ID と項目 ID が同じで、名前が繰り返されたまま残る。項目 ID が短く目安に収まるため、今回は変えていない。
+- 移し替えが済んだ後に、長さの目安を `exec validate --records-only` の検査へ入れるかは別に決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]: run のディレクトリ名・長さの目安・移し替えの正本。
+- [[specdojo:docs-structure-guide|ドキュメント構造ガイド]]・[[specdojo:directory-layout-reference|ディレクトリ構成リファレンス]]・[[specdojo:command-reference|コマンドリファレンス]]: 配置の木とコマンドの一覧。
