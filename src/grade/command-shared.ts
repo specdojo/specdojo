@@ -84,7 +84,7 @@ export function addGradeSelectionOptions(command: Command): Command {
     )
     .option(
       "--kata <name>",
-      "Grade this kata name or prefix (repeatable); rulebook and sample unless --kind is given",
+      "Grade the kata whose name (rulebook prefix, e.g. cdfd) matches exactly; no partial or prefix match (repeatable); rulebook and sample unless --kind is given",
       collectKataOption,
       [],
     )
