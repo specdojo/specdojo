@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: ARC
@@ -96,6 +96,10 @@ trc-requirements-to-tests の rulebook と sample を、テストコードの ta
   - 標準列「確かめる段」で、割り当てのない要求は `未割り当て` と書くと明記した。段の割り当てのない要求項目は、対応テストの有無で `未着手`・`一部充足` に分けると `analyze.ts` に合わせて書き直した。
   - サマリの「優先する要求項目と理由」の求めを、作成者が書く「ギャップと対応方針」へ移した。
   - F001（言い直しの集約）は範囲外のため記録のみ。型の grade はオーケストレーターが opus で流す。この回の後は needs-work の minor が残っても記録して止める。
+
+- 5 回目（rulebook のみ。sample は変えていない）:
+  - 生成の手順 1 を、項目 ID を持つ見出しと表の行だけを列挙するものに直した。項目 ID のない項目は検出せず、ID の付け忘れは要求文書の側の rulebook の決まりとレビューで見つけるものとし、本ビューには記録しないと明記した（indie の判断、案 B）。「ギャップと対応方針」への記録の記述は削除した。
+  - 型の grade はオーケストレーターが opus で流す。
 
 ### 5.2. 決めた内容と理由
 
