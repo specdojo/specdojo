@@ -8,7 +8,7 @@ specdojo:
     - prj-0001:pjr-index
   item_type: todo
   item_status: review
-  priority: medium
+  priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-30T11:14:51Z"
