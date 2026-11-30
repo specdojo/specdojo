@@ -125,3 +125,22 @@
       from: medium
       to: high
   previous_event_id: reg_418cf22772064103b926148383be413b
+- v: 1
+  id: reg_6361a0f2eef34719b1373d558a8e0821
+  ts: "2026-11-30T12:53:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-30）が通った。indie の承認のもと /home/node/.cache/specdojo-sync に移して測った。開発用のリポジトリでは hook が tsx を使うため、置き場の親に node_modules へのリンクを置いた。専用ブランチの lefthook.yml が古いと飛ばすはずの hook が流れて失敗するため、先に branch-refresh が要る
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: ローカル設定の sync_worktree_root で専用 worktree の置き場を変えられるようにした。prj-0001 の本物の環境で、記帳 1 件が 33〜42 秒から 7.5〜9.7 秒（初回は worktree の作成を含め 14.2 秒）になった
+  previous_event_id: reg_f08d880a7f134cf490cf355c12b55abf

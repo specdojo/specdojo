@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: done
+  item_status: open
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-29T23:01:00Z"
   due_on: "2026-12-31"
-  completed_at: "2026-11-30T01:54:12Z"
   conclusion: "trc-requirements-to-tests の型を、自動化したテストはテストコードの @req: tag、自動化しないテストはケースの表の要求列から生成するビューに改め、生成の手順を specdojo test-docs generate の手順にした"
   derived_from:
     - PJR-N8ZH
@@ -62,6 +61,7 @@ trc-requirements-to-tests の rulebook と sample を、テストコードの ta
   - 段の割り当てがない要求項目の判定を、判定表と `analyze.ts` に合わせ、テストの有無で `未着手` と `一部充足` に分けると書き直す。
   - 充足状況サマリに「優先する要求項目と理由」を求める記述を、作成者が書く「ギャップと対応方針」へ移す。
   - 言い直しの集約（F001）は範囲の外として記録だけにする。直した後の grade はオーケストレーターが opus の評価者で流し、この回の後は needs-work の minor が残っても記録して止める。
+- 5 回目の実行（2026-11-30）: `specdojo test-docs generate` は項目 ID を持つ見出しと表の行だけを拾い、項目 ID のない要求の項目を検出しない。rulebook の手順 1 の「項目 ID のない項目を要求文書の不備として記録する」を、ID の付け忘れは要求文書（BAC・SAC など）の側の rulebook の決まりとレビューで見つけるものとし、本ビューでは記録しない、と直す（indie の判断、案 B）。生成のコマンドがこの手順を行うとする記述（48 行目付近）も合わせる。ほかの記述は変えない。直した後の grade はオーケストレーターが opus の評価者で流し、pass でなければ記録して止める。
 
 ## 4. 作業内容
 
