@@ -29,7 +29,13 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 要求→仕様のトレース（`trc-requirements-to-specs`）を、仕様の文書の frontmatter の `relations.satisfies` と要求の文書から生成できるようにする。生成のコマンドは、PJR-32BZ の `specdojo test-docs generate` に足すか、別のコマンドにするかを executor が決め、理由を書く。
+- 要求項目の単位の対応の書き方（仕様の文書のどこに要求の項目 ID を書くか）を決め、`trc-requirements-to-specs` の rulebook と sample を生成のビューの形に改める。仕様の無い要求と、存在しない要求を指す仕様を検出する。
+- 単体テストまたは統合テストで、生成と検出を確かめる。型の grade は統合の後にオーケストレーターが opus の評価者で流す。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。変更が要る場合は、案を個票の対応結果と報告の `handoff` に書く。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
 ## 4. 作業内容
 
