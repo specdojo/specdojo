@@ -2,12 +2,12 @@
 id: bps-parallel-isolation-work-grade-criteria
 document: bps-parallel-isolation-work
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md
-graded_at: "2026-11-30T18:58:14.983Z"
-graded_by: sol-review-executor
-content_hash: 2b12cbe7ae1da80b74f7fb22136e790e3daf4c2218cfc35348d7176bbeb0dd5b
+graded_at: "2026-11-30T19:23:27.799Z"
+graded_by: opus-review-executor
+content_hash: e7c39cc8c78f7cf4b5a3c845263a8f7d9b5661435fd1d60c9ba7b15c322c9b82
 summary:
-  satisfied: 3
-  unsatisfied: 2
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -15,8 +15,7 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: 再実行の用意が失敗した場合の予約について、E-01 の保持と未決事項の一律解放が矛盾している。
+    status: satisfied
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -40,5 +39,4 @@ criteria:
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: unsatisfied
-    reason: 再実行失敗時の予約を保持・解放のどちらで実装するか、本文全体で一意に定まっていない。
+    status: satisfied

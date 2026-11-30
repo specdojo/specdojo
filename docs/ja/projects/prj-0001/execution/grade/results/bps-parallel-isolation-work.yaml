@@ -5,10 +5,10 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolati
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 84
-graded_at: "2026-11-30T18:58:14.983Z"
-graded_by: sol-review-executor
-content_hash: 2b12cbe7ae1da80b74f7fb22136e790e3daf4c2218cfc35348d7176bbeb0dd5b
+score: 96
+graded_at: "2026-11-30T19:23:27.799Z"
+graded_by: opus-review-executor
+content_hash: e7c39cc8c78f7cf4b5a3c845263a8f7d9b5661435fd1d60c9ba7b15c322c9b82
 source_hashes:
   catalog-entry: 316c9ec69b1a46fecd8622f6ee5091110765008c35cb803ba3248ff5053bc47a
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -22,21 +22,21 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
-    score: 83
+    score: 100
   consistency:
-    score: 75
+    score: 100
   architecture:
     score: 100
   usability:
-    score: 81
+    score: 88
   implementation:
-    score: 75
+    score: 100
   quality:
-    score: 75
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -72,14 +72,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -87,14 +87,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -108,8 +108,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -121,28 +121,11 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 7
-  minor: 3
+  major: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-ba-requirements-completeness
-    line: 96
-    anchor: >-
-      | _ASSUMPTION_:
-      依存と生成物の用意の失敗（`S-02`）を、予約を解放する「準備中の失敗」に含めた。ガイドは実行計画の生成などの準備中の失敗で予約を解放し、準備完了後の失敗で予約を残すと定めるが、作業場所の用意の失敗がどちらに当たるかを明記していない（`docs/ja/specdojo/guides/exec-operation-guide.md`
-      の「変更範囲が重なる項目の順番待ち」） | `E-01`               | 用意の失敗では予約を解放するものとする。実装の扱いを確かめ、残す場合は `E-01` の処置と
-      [[bps-parallel-required\|並行実行受入]] の `E-02` の対象に加える |
-    message: >-
-      未決事項の当面の扱いは「用意の失敗では予約を解放する」と一律に定める一方、70行の E-01
-      と84行の受入条件は再実行失敗時に前回の未統合予約を保持すると定めている。未統合成果を保護する要求を一意に判断できるよう、本行の解放対象を新しい実行に限定し、再実行時の保持を明記する必要がある。
-    message_ja: >-
-      未決事項の当面の扱いは「用意の失敗では予約を解放する」と一律に定める一方、70行の E-01
-      と84行の受入条件は再実行失敗時に前回の未統合予約を保持すると定めている。未統合成果を保護する要求を一意に判断できるよう、本行の解放対象を新しい実行に限定し、再実行時の保持を明記する必要がある。
-    cause:
-      type: document
-  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 55
@@ -151,88 +134,36 @@ findings:
     message_ja: S-04 は既に bps-task-edit に従うと定めているため、同文書にある結果記述・状態変更・変更確定の禁止を再掲する本行は削除するか S-04 の参照に集約できる。共通の担当境界を二重に維持せずに判断情報を保てる。
     cause:
       type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 分離と作業"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.68 倍（6,431 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.68 倍（6,431 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 分離と作業"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.74 倍（6,640 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,832 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.74 倍（6,640 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,832 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F004
-    severity: major
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 分離と作業"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 31%（2,041 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 31%（2,041 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F005
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 96
-    anchor: >-
-      | _ASSUMPTION_:
-      依存と生成物の用意の失敗（`S-02`）を、予約を解放する「準備中の失敗」に含めた。ガイドは実行計画の生成などの準備中の失敗で予約を解放し、準備完了後の失敗で予約を残すと定めるが、作業場所の用意の失敗がどちらに当たるかを明記していない（`docs/ja/specdojo/guides/exec-operation-guide.md`
-      の「変更範囲が重なる項目の順番待ち」） | `E-01`               | 用意の失敗では予約を解放するものとする。実装の扱いを確かめ、残す場合は `E-01` の処置と
-      [[bps-parallel-required\|並行実行受入]] の `E-02` の対象に加える |
-    message: >-
-      70行の E-01
-      は再実行の用意が失敗した場合に前回の未統合予約を残すが、本行は用意の失敗で予約を解放し、保持への変更は実装確認後に行うとしている。実装者が再実行失敗時にも予約を解放しないよう、当面の扱いを実行種別ごとの分岐へそろえる必要がある。
-    message_ja: >-
-      70行の E-01
-      は再実行の用意が失敗した場合に前回の未統合予約を残すが、本行は用意の失敗で予約を解放し、保持への変更は実装確認後に行うとしている。実装者が再実行失敗時にも予約を解放しないよう、当面の扱いを実行種別ごとの分岐へそろえる必要がある。
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 96
-    anchor: >-
-      | _ASSUMPTION_:
-      依存と生成物の用意の失敗（`S-02`）を、予約を解放する「準備中の失敗」に含めた。ガイドは実行計画の生成などの準備中の失敗で予約を解放し、準備完了後の失敗で予約を残すと定めるが、作業場所の用意の失敗がどちらに当たるかを明記していない（`docs/ja/specdojo/guides/exec-operation-guide.md`
-      の「変更範囲が重なる項目の順番待ち」） | `E-01`               | 用意の失敗では予約を解放するものとする。実装の扱いを確かめ、残す場合は `E-01` の処置と
-      [[bps-parallel-required\|並行実行受入]] の `E-02` の対象に加える |
-    message: >-
-      70行・84行が再実行失敗時に未統合予約を保持するのに対し、本行は準備失敗時の予約解放を一律の当面の扱いとしている。業務処置を一意に定められず、DC-001 の業務フローの正確性と DC-005
-      の実装ユースケースの基礎を満たさないため、実行種別ごとの解放・保持へ統一する必要がある。
-    message_ja: >-
-      70行・84行が再実行失敗時に未統合予約を保持するのに対し、本行は準備失敗時の予約解放を一律の当面の扱いとしている。業務処置を一意に定められず、DC-001 の業務フローの正確性と DC-005
-      の実装ユースケースの基礎を満たさないため、実行種別ごとの解放・保持へ統一する必要がある。
-    cause:
-      type: document
-  - id: F007
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 96
-    anchor: >-
-      | _ASSUMPTION_:
-      依存と生成物の用意の失敗（`S-02`）を、予約を解放する「準備中の失敗」に含めた。ガイドは実行計画の生成などの準備中の失敗で予約を解放し、準備完了後の失敗で予約を残すと定めるが、作業場所の用意の失敗がどちらに当たるかを明記していない（`docs/ja/specdojo/guides/exec-operation-guide.md`
-      の「変更範囲が重なる項目の順番待ち」） | `E-01`               | 用意の失敗では予約を解放するものとする。実装の扱いを確かめ、残す場合は `E-01` の処置と
-      [[bps-parallel-required\|並行実行受入]] の `E-02` の対象に加える |
-    message: >-
-      本行の「用意の失敗では予約を解放するものとする」と、70行の E-01
-      および84行の「再実行では前回の未統合予約を残す」が矛盾している。未決事項にも新しい実行と再実行の区別を反映し、保持への変更を将来の検討事項とする記述を現在の処置と整合させる必要がある。
-    message_ja: >-
-      本行の「用意の失敗では予約を解放するものとする」と、70行の E-01
-      および84行の「再実行では前回の未統合予約を残す」が矛盾している。未決事項にも新しい実行と再実行の区別を反映し、保持への変更を将来の検討事項とする記述を現在の処置と整合させる必要がある。
-    cause:
-      type: document
-  - id: F008
     severity: minor
     rule: vp-ux-user-flow
     line: 95
     anchor: >-
-      | _ASSUMPTION_: 作業場所の用意（`S-01`〜`S-03`）は 1 件の隔離実行でも同じ処理であり、[[bps-task-selection-preparation\|実行受入]] の
-      `S-05`（隔離方法の決定）と [[bps-task-edit\|タスク遂行]] の `S-01`（作業場所への引き渡し）の間にある。1
-      件の隔離実行も本書の用意に従うとみなした                                                          | 概要の対象外、`S-01` | 1 件ずつの BPS
-      は用意の詳細を持たないため、本書を作業場所の用意の正本とする。1 件ずつの BPS が用意を定めたら境界を合わせる                              |
+      | _ASSUMPTION_: 1 件の隔離実行も、[[bps-task-selection-preparation\|実行受入]] の `S-05` と [[bps-task-edit\|タスク遂行]] の `S-01`
+      の間に本書の用意（`S-01`〜`S-03`）を適用するとみなした                                                            | 概要の対象外、`S-01` |
+      用意の正本は本書とする。1 件ずつの BPS が用意を定めたら境界を合わせる                                                         |
     message: >-
       1 件の隔離実行にも S-01〜S-03 を適用するとしているが、トリガー表には並行実行の受入と順番待ち解除しかなく、T-01
       は変更範囲の予約も要求する。実行受入から来た単独タスクが必要な準備へ進めるよう、単独実行の入口と適用する前提・入力をトリガー付近に示す必要がある。
@@ -241,47 +172,27 @@ findings:
       は変更範囲の予約も要求する。実行受入から来た単独タスクが必要な準備へ進めるよう、単独実行の入口と適用する前提・入力をトリガー付近に示す必要がある。
     cause:
       type: document
-  - id: F009
-    severity: major
-    rule: vp-ops-operability
-    line: 96
-    anchor: >-
-      | _ASSUMPTION_:
-      依存と生成物の用意の失敗（`S-02`）を、予約を解放する「準備中の失敗」に含めた。ガイドは実行計画の生成などの準備中の失敗で予約を解放し、準備完了後の失敗で予約を残すと定めるが、作業場所の用意の失敗がどちらに当たるかを明記していない（`docs/ja/specdojo/guides/exec-operation-guide.md`
-      の「変更範囲が重なる項目の順番待ち」） | `E-01`               | 用意の失敗では予約を解放するものとする。実装の扱いを確かめ、残す場合は `E-01` の処置と
-      [[bps-parallel-required\|並行実行受入]] の `E-02` の対象に加える |
-    message: 再実行の準備失敗時、70行では前回の未統合予約を保持するが、本行の当面の扱いでは予約を解放するため、障害対応時の処置を一意に選べない。未統合成果と重なる後続タスクを誤って受け入れないよう、新しい実行は解放し、再実行は前回の未統合予約を保持する運用へ記述を統一する必要がある。
-    message_ja: 再実行の準備失敗時、70行では前回の未統合予約を保持するが、本行の当面の扱いでは予約を解放するため、障害対応時の処置を一意に選べない。未統合成果と重なる後続タスクを誤って受け入れないよう、新しい実行は解放し、再実行は前回の未統合予約を保持する運用へ記述を統一する必要がある。
-    cause:
-      type: document
-  - id: F010
+  - id: F005
     severity: major
     rule: vp-qe-config-validity
     line: 93
     anchor: >-
       | _ASSUMPTION_: CDFD プロセス `P-07-02`
       は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
-      `overview` に従った。既存の [[bps-task-edit\|タスク遂行]]
-      と同じ扱いである                                                                                          |
-      処理                 | `P-07-02` として対応付ける。全体概要または詳細 CDFD が個別プロセスを定めたら、ID
-      と名称を照合して直す                                                   |
+      `overview` に従った。既存の [[bps-task-edit\|タスク遂行]] と同じ扱いである | 処理                 | `P-07-02` として対応付ける。全体概要または詳細 CDFD
+      が個別プロセスを定めたら、ID と名称を照合して直す                         |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 3
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-001:
-      - BA
-    DC-005:
-      - DEV
   detail_ref: bps-parallel-isolation-work-grade-criteria
 size_metrics:
-  characters: 6640
+  characters: 6431
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.74
-  previous_characters: 6227
-  growth_ratio: 1.07
-  operations_characters: 2041
-  operations_ratio: 0.31
+  sample_ratio: 1.68
+  previous_characters: 6640
+  growth_ratio: 0.97
+  operations_characters: 1832
+  operations_ratio: 0.28

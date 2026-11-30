@@ -5,10 +5,10 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 81
-graded_at: "2026-11-30T18:53:27.887Z"
-graded_by: sol-review-executor
-content_hash: b83f7073416656497ee588d1fc363e58d667c60f8562b2305514337f1ff2a74f
+score: 95
+graded_at: "2026-11-30T19:22:23.048Z"
+graded_by: opus-review-executor
+content_hash: 7c3bc5efc6972cbc18dae245e4b9a10549b7963ca88ac66d1cb8b7763b3f9a40
 source_hashes:
   catalog-entry: c7f336c700867842e8e25a8e5dbaa8b256b4b1e36c29faf442a96c1618bea90c
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -25,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 83
+    score: 100
   consistency:
-    score: 50
+    score: 75
   architecture:
     score: 100
   usability:
     score: 94
   implementation:
-    score: 50
+    score: 100
   quality:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,8 +59,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -77,23 +77,23 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-dev-change-impact:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -120,47 +120,30 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 7
-  minor: 3
+  major: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: major
-    rule: vp-ba-requirements-completeness
-    line: 81
+    rule: vp-arc-cross-document-consistency
+    line: 79
     anchor: >-
-      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
-      そのファイルの配置だけ               | ARC  |
-      上書きせず、スキップしたことを示す                                                                 | `S-08`
-      で既存の内容と導入条件の差を判断する                                                                            |
+      | `E-01`  | `S-01`         | 委譲に provider がない、Dev Container なしでプリセットを指定、Git hook なしで main
+      保護を指定                                                                            | 流れ全体。何も書き込まない           | ARC 
+      | 委譲に provider がない場合だけ、対話では provider を問い直す。ほかは理由を示して停止する                             | 条件を直して必須プロセスの `S-02`
+      からやり直す                                                                         |
     message: >-
-      E-03 は配置先のファイルが既にあればファイル全体をスキップすると定義しているが、provider の起動入口や Git hook・Slidev の導入では、既存の package.json の項目を保持しながら不足する
-      scripts・依存を追加する。ファイル全体を保持する対象と既存項目を保持して不足項目を追加する対象を分け、利用者が期待できる変更内容を明示する必要がある。
+      条件どうしの整合を確かめる場所と、その扱いが bps-init-required と食い違っている。bps-init-required は S-02 で「値の形式と条件どうしの整合を、何も書き込む前にすべて確かめる」とし、同書
+      E-01 は不整合も含めて「対話では同じ質問を再提示する」と定める。本書は29行で必須側の S-02 を「形式の確かめ」に限り、S-01（51行）と E-01（79行）で整合を確かめ、対話で問い直すのは provider
+      がない場合だけとしている。整合チェックの責務をどちらか一方に置き、対話時の扱いを src/commands/init.ts に合わせて揃える必要がある。
     message_ja: >-
-      E-03 は配置先のファイルが既にあればファイル全体をスキップすると定義しているが、provider の起動入口や Git hook・Slidev の導入では、既存の package.json の項目を保持しながら不足する
-      scripts・依存を追加する。ファイル全体を保持する対象と既存項目を保持して不足項目を追加する対象を分け、利用者が期待できる変更内容を明示する必要がある。
+      条件どうしの整合を確かめる場所と、その扱いが bps-init-required と食い違っている。bps-init-required は S-02 で「値の形式と条件どうしの整合を、何も書き込む前にすべて確かめる」とし、同書
+      E-01 は不整合も含めて「対話では同じ質問を再提示する」と定める。本書は29行で必須側の S-02 を「形式の確かめ」に限り、S-01（51行）と E-01（79行）で整合を確かめ、対話で問い直すのは provider
+      がない場合だけとしている。整合チェックの責務をどちらか一方に置き、対話時の扱いを src/commands/init.ts に合わせて揃える必要がある。
     cause:
       type: document
   - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 81
-    anchor: >-
-      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
-      そのファイルの配置だけ               | ARC  |
-      上書きせず、スキップしたことを示す                                                                 | `S-08`
-      で既存の内容と導入条件の差を判断する                                                                            |
-    message: >-
-      本文 E-03
-      の「配置先に同じファイルが既にある」場合は「そのファイルの配置だけ」を停止するという規則と、94行の「既存ファイルの差分なし」は、docs/ja/specdojo/references/command-reference.md
-      の147行にある既存 package.json への起動スクリプト追加、および149〜153・249〜252行にある不足依存・script の追加と一致しない。既存項目の維持とファイル全体の無変更を区別して整合させる必要がある。
-    message_ja: >-
-      本文 E-03
-      の「配置先に同じファイルが既にある」場合は「そのファイルの配置だけ」を停止するという規則と、94行の「既存ファイルの差分なし」は、docs/ja/specdojo/references/command-reference.md
-      の147行にある既存 package.json への起動スクリプト追加、および149〜153・249〜252行にある不足依存・script の追加と一致しない。既存項目の維持とファイル全体の無変更を区別して整合させる必要がある。
-    cause:
-      type: document
-  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 62
@@ -175,16 +158,32 @@ findings:
       から同じ導入条件を再入力」する説明は29行の再開条件と重複するため、3章への参照にまとめられる。今回の入力から配置先を計算することと既存ファイルを自動修復しないことは、この段落固有の情報として残す。
     cause:
       type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 55
+    anchor: >-
+      | `S-05`      | `P-01`        | ARC  | カタログの規模                   |
+      作る場合、共通構成に登録したカタログの場所へ索引と規模別の雛形を置く。未解決の識別子を含む成果物は除外して警告を示す                                              |
+      索引と規模に応じた各領域の雛形が作成済みまたは既存保持となり、生成エラーがない。警告だけなら除外対象を示して `S-06` へ進む。作らない場合は後から整える案内を受ける | `E-03`、`E-04`、`E-05` |
+    message: >-
+      S-05 の完了条件にある「警告だけなら除外対象を示して S-06 へ進む」は、E-05（83行）の処置と再開条件に同じ判断があり、受入表99行でも言い直されている。S-05 は E-05 の参照にとどめ、継続の規則は E-05
+      にまとめられる。
+    message_ja: >-
+      S-05 の完了条件にある「警告だけなら除外対象を示して S-06 へ進む」は、E-05（83行）の処置と再開条件に同じ判断があり、受入表99行でも言い直されている。S-05 は E-05 の参照にとどめ、継続の規則は E-05
+      にまとめられる。
+    cause:
+      type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 初期セットアップ・条件付きプロセス"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.69 倍（6,455 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.89 倍（7,217 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.69 倍（6,455 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.89 倍（7,217 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
     severity: minor
@@ -192,112 +191,21 @@ findings:
     line: 1
     anchor: "# 初期セットアップ・条件付きプロセス"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 21%（1,348 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,520 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 21%（1,348 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,520 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F006
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 81
-    anchor: >-
-      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
-      そのファイルの配置だけ               | ARC  |
-      上書きせず、スキップしたことを示す                                                                 | `S-08`
-      で既存の内容と導入条件の差を判断する                                                                            |
-    message: >-
-      E-03 を全配置に共通するファイル単位のスキップ規則として実装すると、既存 package.json への起動スクリプト・検査用 script・依存の追加が行われない。S-03 と S-07
-      について、ファイル単位でスキップする対象と項目単位で不足分を追加する対象、それぞれの完了条件を区別する必要がある。
-    message_ja: >-
-      E-03 を全配置に共通するファイル単位のスキップ規則として実装すると、既存 package.json への起動スクリプト・検査用 script・依存の追加が行われない。S-03 と S-07
-      について、ファイル単位でスキップする対象と項目単位で不足分を追加する対象、それぞれの完了条件を区別する必要がある。
-    cause:
-      type: document
-  - id: F007
-    severity: major
-    rule: vp-dev-change-impact
-    line: 71
-    anchor: >-
-      | 実行環境・検査の構成          | 実施者、全参加者       | 今回選んだ環境・検査・構成の不足分が追加された。選択外も含む既存ファイルは保持し、導入条件との差は `S-08`
-      で判断済み                     | 稼働構成                 | 開発・commit・push                        |
-    message: >-
-      実行環境・検査の構成を「不足分が追加された」「既存ファイルは保持」とだけ記しており、Git hook・Slidev が既存 package.json に scripts・devDependencies
-      を追加する影響が分からない。provider の起動入口の追加も含め、既存値を維持して変更する構成と、ファイル全体を変更しない構成を識別する必要がある。
-    message_ja: >-
-      実行環境・検査の構成を「不足分が追加された」「既存ファイルは保持」とだけ記しており、Git hook・Slidev が既存 package.json に scripts・devDependencies
-      を追加する影響が分からない。provider の起動入口の追加も含め、既存値を維持して変更する構成と、ファイル全体を変更しない構成を識別する必要がある。
-    cause:
-      type: document
-  - id: F008
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 81
-    anchor: >-
-      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
-      そのファイルの配置だけ               | ARC  |
-      上書きせず、スキップしたことを示す                                                                 | `S-08`
-      で既存の内容と導入条件の差を判断する                                                                            |
-    message: >-
-      DC-001 は既存 package.json への項目追加をファイル全体のスキップ規則で表しているため、DC-003・DC-005 は保持と追加の処理単位を設計入力として確定できないため、DC-004
-      は94行のファイル差分なしという期待値が正常な項目追加を不合格にするため、満たされていない。対象別の保持・追加規則と対応する受入条件を定義する必要がある。
-    message_ja: >-
-      DC-001 は既存 package.json への項目追加をファイル全体のスキップ規則で表しているため、DC-003・DC-005 は保持と追加の処理単位を設計入力として確定できないため、DC-004
-      は94行のファイル差分なしという期待値が正常な項目追加を不合格にするため、満たされていない。対象別の保持・追加規則と対応する受入条件を定義する必要がある。
-    cause:
-      type: document
-  - id: F009
-    severity: major
-    rule: vp-qe-verifiability
-    line: 94
-    anchor: >-
-      | 既存構成の保護 | `E-03` の条件に当たる                                                      |
-      既存の内容が保たれ、差の有無が判断される                                                                                                                                     
-      | 既存ファイルの差分なし、`P-12` の要求                                |
-    message: >-
-      既存構成保護の確認記録を一律に「既存ファイルの差分なし」とすると、既存値を保ちながら package.json に不足する起動スクリプト・検査用
-      script・依存を追加した正常結果も不合格になる。ファイル全体を保持する対象は差分なし、項目を追加する対象は既存値の維持と許可した追加差分だけであることを、それぞれ判定する条件に改める必要がある。
-    message_ja: >-
-      既存構成保護の確認記録を一律に「既存ファイルの差分なし」とすると、既存値を保ちながら package.json に不足する起動スクリプト・検査用
-      script・依存を追加した正常結果も不合格になる。ファイル全体を保持する対象は差分なし、項目を追加する対象は既存値の維持と許可した追加差分だけであることを、それぞれ判定する条件に改める必要がある。
-    cause:
-      type: document
-  - id: F010
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 81
-    anchor: >-
-      | `E-03`  | `S-03`〜`S-07` | 配置先に同じファイルが既にある                                                                |
-      そのファイルの配置だけ               | ARC  |
-      上書きせず、スキップしたことを示す                                                                 | `S-08`
-      で既存の内容と導入条件の差を判断する                                                                            |
-    message: >-
-      E-03 は S-03〜S-07 の既存ファイルをスキップする一方、68・71行は選択した起動入口や検査構成の不足分追加を求める。既存 package.json
-      に必要な項目だけが欠ける場合の処理が両方の規則を満たせないため、項目追加を許す対象を E-03 の適用範囲から分け、出力・受入条件との対応を揃える必要がある。
-    message_ja: >-
-      E-03 は S-03〜S-07 の既存ファイルをスキップする一方、68・71行は選択した起動入口や検査構成の不足分追加を求める。既存 package.json
-      に必要な項目だけが欠ける場合の処理が両方の規則を満たせないため、項目追加を許す対象を E-03 の適用範囲から分け、出力・受入条件との対応を揃える必要がある。
-    cause:
-      type: document
 done_criteria:
-  satisfied: 1
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-001:
-      - BA
-    DC-003:
-      - ARC
-    DC-004:
-      - QE
-    DC-005:
-      - DEV
   detail_ref: bps-init-optional-grade-criteria
 size_metrics:
-  characters: 6455
+  characters: 7217
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.69
-  previous_characters: 5168
-  growth_ratio: 1.25
-  operations_characters: 1348
+  sample_ratio: 1.89
+  previous_characters: 6455
+  growth_ratio: 1.12
+  operations_characters: 1520
   operations_ratio: 0.21
