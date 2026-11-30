@@ -96,6 +96,8 @@ Set up Slidev for kata? [y/N]: n                    <- Enter（作らない）
 
 型（kata）の言語と Slidev は、`--kata-locale`・`--slidev` でも指定できます（`npx specdojo init --help`）。
 
+Git hook を作ると、commit の前に文書の整形・検査と実行記録の認証情報の検査を、push の前に実行記録の配置の検査を流します。main への push を拒む検査は `--protect-main` を付けたときだけ足します。GitHub Actions の workflow は質問せず、`--github-actions` を付けたときだけ作ります。後から足す場合は `npx specdojo config scaffold --lefthook` と `npx specdojo config scaffold --github-actions` を使います。詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] の `config scaffold` を参照してください。
+
 初期化が完了すると、選んだ provider のオーケストレーター起動スクリプトが案内されます。次のコマンドでオーケストレーターを起動します。
 
 ```bash

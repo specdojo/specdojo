@@ -53,15 +53,15 @@ specdojo where playbook --project prj-0001
 
 ## 2. init / config / project
 
-| コマンド          | 用途                                                                | 例                                        |
-| ----------------- | ------------------------------------------------------------------- | ----------------------------------------- |
-| `init`            | project から agent 実行までを質問式で初期設定する                   | `specdojo init`                           |
-| `config init`     | `specdojo.config.json` と `.gitignore` を個別に用意する             | `specdojo config init`                    |
-| `config show`     | 有効な `repos`、`references` と、ローカル設定に由来する値を表示する | `specdojo config show --project prj-0001` |
-| `config scaffold` | provider、VS Code ワークスペース、Git hook、Slidev を個別に配置する | `specdojo config scaffold --slidev`       |
-| `project list`    | 登録済み project を表示する                                         | `specdojo project list`                   |
-| `doctor`          | 使う環境のパターンに合わせて導入の前提を確かめる                    | `specdojo doctor --tmux`                  |
-| `project move`    | 別リポジトリへ移す前に、読むだけの点検をする                        | `specdojo project move prj-0002 --check`  |
+| コマンド          | 用途                                                                                            | 例                                        |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `init`            | project から agent 実行までを質問式で初期設定する                                               | `specdojo init`                           |
+| `config init`     | `specdojo.config.json` と `.gitignore` を個別に用意する                                         | `specdojo config init`                    |
+| `config show`     | 有効な `repos`、`references` と、ローカル設定に由来する値を表示する                             | `specdojo config show --project prj-0001` |
+| `config scaffold` | provider、VS Code ワークスペース、Git hook、GitHub Actions の workflow、Slidev を個別に配置する | `specdojo config scaffold --slidev`       |
+| `project list`    | 登録済み project を表示する                                                                     | `specdojo project list`                   |
+| `doctor`          | 使う環境のパターンに合わせて導入の前提を確かめる                                                | `specdojo doctor --tmux`                  |
+| `project move`    | 別リポジトリへ移す前に、読むだけの点検をする                                                    | `specdojo project move prj-0002 --check`  |
 
 `init` は対話できる端末で、project ID と名前、kata の言語（`Kata language (ja / en) [ja]:`）、register、人の nickname と表示名、複数指定可能な
 provider、exec、Dev Container、tmux、Git hook、Slidev の順に質問します。Dev Container を選んだ場合だけ、続けて `minimal` / `recommended` / `full` の preset を質問します（既定は `recommended`）。Git hook は既定では作りません。Slidev の質問は `full` を選んだ場合だけ既定が「はい」、それ以外は「いいえ」です。成果物カタログは対話では質問せず、`--catalog <size>` を
@@ -75,26 +75,28 @@ provider、exec、Dev Container、tmux、Git hook、Slidev の順に質問しま
 
 非対話環境では質問せず、次の主要オプションと既定値を使います。
 
-| オプション                     | 用途                                                                      | 既定値                                            |
-| ------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------- |
-| `--yes`                        | 質問せず既定値と指定済みオプションで実行する                              | -                                                 |
-| `--project <id>`               | project ID                                                                | `prj-0001`                                        |
-| `--name <name>`                | project の表示名                                                          | `My Project`                                      |
-| `--kata-locale <ja\|en>`       | 設定の `kata_locale` に書く kata の言語                                   | `ja`                                              |
-| `--no-register`                | register を作らない                                                       | register を作る                                   |
-| `--nickname <nickname>`        | 人の名簿に書く nickname                                                   | `owner`                                           |
-| `--display-name <name>`        | 人の名簿に書く表示名                                                      | `Project Owner`                                   |
-| `--provider <names>`           | provider をカンマ区切りで指定する                                         | `codex`                                           |
-| `--exec`                       | executor / reporter の名簿と起動設定を作る                                | 作らない                                          |
-| `--catalog <size>`             | `small` / `medium` / `large` の成果物カタログを作る（対話では質問しない） | 作らない                                          |
-| `--devcontainer`               | 選んだ provider の Dev Container を作る                                   | 作らない                                          |
-| `--lefthook`                   | commit 前の文書・SpecDojo 検査を行う Git hook を作る                      | 作らない                                          |
-| `--slidev`                     | Slidev 本体と kata 用の整形・検査設定を追加する                           | `full` の場合だけ追加                             |
-| `--no-slidev`                  | `full` を選んだ場合も Slidev の追加を解除する                             | -                                                 |
-| `--devcontainer-preset <name>` | Dev Container の preset（`minimal` / `recommended` / `full`）を選ぶ       | `recommended`                                     |
-| `--tmux` / `--no-tmux`         | tmux でセッションを保つ（Dev Container ならホストの本体スクリプトも作る） | `recommended` と `full` の Dev Container だけ使う |
-| `--workspace-name <name>`      | Dev Container 内で使う親ディレクトリ名                                    | ホスト側の親名                                    |
-| `--dry-run`                    | 作成・変更予定だけを表示する                                              | 書き込む                                          |
+| オプション                     | 用途                                                                       | 既定値                                            |
+| ------------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------- |
+| `--yes`                        | 質問せず既定値と指定済みオプションで実行する                               | -                                                 |
+| `--project <id>`               | project ID                                                                 | `prj-0001`                                        |
+| `--name <name>`                | project の表示名                                                           | `My Project`                                      |
+| `--kata-locale <ja\|en>`       | 設定の `kata_locale` に書く kata の言語                                    | `ja`                                              |
+| `--no-register`                | register を作らない                                                        | register を作る                                   |
+| `--nickname <nickname>`        | 人の名簿に書く nickname                                                    | `owner`                                           |
+| `--display-name <name>`        | 人の名簿に書く表示名                                                       | `Project Owner`                                   |
+| `--provider <names>`           | provider をカンマ区切りで指定する                                          | `codex`                                           |
+| `--exec`                       | executor / reporter の名簿と起動設定を作る                                 | 作らない                                          |
+| `--catalog <size>`             | `small` / `medium` / `large` の成果物カタログを作る（対話では質問しない）  | 作らない                                          |
+| `--devcontainer`               | 選んだ provider の Dev Container を作る                                    | 作らない                                          |
+| `--lefthook`                   | commit 前と push 前の文書・SpecDojo 検査を行う Git hook を作る             | 作らない                                          |
+| `--protect-main`               | Git hook の pre-push に main への push を拒む検査を足す（Git hook が要る） | 足さない                                          |
+| `--github-actions`             | GitHub Actions の workflow を作る（対話では質問しない）                    | 作らない                                          |
+| `--slidev`                     | Slidev 本体と kata 用の整形・検査設定を追加する                            | `full` の場合だけ追加                             |
+| `--no-slidev`                  | `full` を選んだ場合も Slidev の追加を解除する                              | -                                                 |
+| `--devcontainer-preset <name>` | Dev Container の preset（`minimal` / `recommended` / `full`）を選ぶ        | `recommended`                                     |
+| `--tmux` / `--no-tmux`         | tmux でセッションを保つ（Dev Container ならホストの本体スクリプトも作る）  | `recommended` と `full` の Dev Container だけ使う |
+| `--workspace-name <name>`      | Dev Container 内で使う親ディレクトリ名                                     | ホスト側の親名                                    |
+| `--dry-run`                    | 作成・変更予定だけを表示する                                               | 書き込む                                          |
 
 `--devcontainer-preset none` は後方互換のため受け付け、`minimal` と同じ構成として扱います。
 `init --yes --devcontainer --devcontainer-preset full` は Slidev も追加します。Dev Container の
@@ -202,12 +204,25 @@ overrides:
 
 `config scaffold --lefthook`（`init --lefthook` も同様）は、利用リポジトリに `lefthook.yml`、
 `.markdownlintrc`、`.markdownlint-cli2.yaml`、`.markdownlintignore`、
-依存なしで起動できる `tools/install-lefthook.mjs` と
-`tools/specdojo-pre-commit.mjs` を生成します。pre-commit では staged の Markdown と YAML だけを
+依存なしで起動できる `tools/install-lefthook.mjs`・`tools/specdojo-pre-commit.mjs`・
+`tools/specdojo-pre-push.mjs`・`tools/specdojo-evidence-scan.mjs` を生成します。pre-commit では staged の Markdown と YAML だけを
 Prettier で整形し、staged の Markdown だけを markdownlint で検査します。
 また、`.specdojo/specdojo.config.json` の `project_register_path` 配下に staged の変更がある project では
 `specdojo register build`、`catalog_path` 配下に変更がある project では `specdojo catalog validate` を
 実行します。ただし登録簿の専用ブランチ（`sync` の `branches`、互換の `register_sync` のブランチ。どちらも既定名を含む）への commit では、CLI が commit の前に検査を済ませているため、この 2 つを飛ばして 1 行の案内を出します。設定を読めない場合や detached HEAD では飛ばしません。`catalog_path` がない構成には catalog の command を生成せず、テストは hook に含めません。
+
+pre-commit では次の 2 つも流します。
+
+- `evidence-secret-scan`: 各 project の `base_path` と `execution_path`（既定 `execution`）の配下にある staged の実行記録から、認証情報（秘密鍵・トークン・URL の認証情報など）を探し、見つかれば commit を止めます。出力はファイル・行・種類だけで、値は出しません。SpecDojo の設定を読めない場合は何もしません。
+- `register-branch-guard`: `sync`（または `register_sync`）を使う project で、専用ブランチの外で個票と実行イベントを直接変える commit を止めます（`specdojo register branch-guard --staged`）。専用ブランチの上では通します。`sync` を使わない project では何もしません。
+
+pre-push では `tools/specdojo-pre-push.mjs` が、Git が渡す push の対象を読み、次を流します。削除の push は検査しません。
+
+- project ごとに、push する各 commit の実行記録の配置（`specdojo exec validate --records-only --commit <commit>`）。作業ツリーにしかない未 commit の run では失敗しません。
+- `sync`（または `register_sync`）を使う project で、その専用ブランチへの push だけ、範囲の外のファイルと個票の形（`specdojo register branch-check`）。
+- `--protect-main` を付けて生成したときだけ、`refs/heads/main` への push を拒みます。既定では入れません。後から足す場合は `config scaffold --lefthook --protect-main --force` で作り直すか、`lefthook.yml` の `specdojo-checks` の `run` に `--protect-main` を足します。
+
+hook の入口は Node 標準だけで動きます。今の作業ツリーに `node_modules` がなければ主の作業ツリーの道具を使い、specdojo の CLI が見つからない場合や設定を読めない場合は、1 行の案内を出して検査を飛ばします。
 
 ```bash
 specdojo config scaffold --lefthook --dry-run
@@ -215,10 +230,22 @@ specdojo config scaffold --lefthook
 npm install
 ```
 
+`config scaffold --github-actions` は、選んだ利用者にだけ `.github/workflows/specdojo-checks.yml` と、workflow が使う `tools/specdojo-evidence-scan.mjs` を生成します。`init --github-actions` も同じものを作ります。workflow は次の 2 つの job を持ちます。
+
+- `evidence-secret-scan`: 追跡中の実行記録を `node tools/specdojo-evidence-scan.mjs --tracked` で検査します。依存はインストールしません。
+- `run-record-layout`: `npm ci` の後、project ごとに `npx --no-install specdojo exec validate --project <id> --records-only` を流します。`package-lock.json` と devDependencies の `specdojo` が要ります。
+
+push のすべてのブランチ、pull request、手での起動で動きます。登録簿の専用ブランチ（`project/*/sync/**`、`project/*/register`、設定で名前を変えたブランチ）の push では動かさず、中身は統合ブランチへ取り込んだ push と pull request で確かめます。既にある workflow とスクリプトは `--force` なしでは上書きしません。`--dry-run` は書き込まず予定だけを表示します。
+
+```bash
+specdojo config scaffold --github-actions --dry-run
+specdojo config scaffold --github-actions
+```
+
 生成する markdownlint 設定は SpecDojo の文書向けに行長などの規則を調整し、ignore は Claude Code、
 GitHub Copilot、OpenCode の agent 定義を検査対象から外します。既存の markdownlint 設定と ignore は
 `--force` を付けても上書きしません。既存の `lefthook.yml` と `tools/` のファイルは `--force` なしでは
-上書きしません。必要な
+上書きしません。以前の版で生成した `lefthook.yml` を残した場合、pre-push と追加の検査は入りません。`--force` で作り直し、手で直していた箇所はその後に戻してください。必要な
 `lefthook`・`prettier`・`markdownlint-cli` の devDependencies と `prepare`・`pre-commit` npm script は、
 不足している項目を `package.json` の変更前に表示してから追加します。同名の script、dependencies、
 devDependencies は `--force` を指定しても保持します。`package.json` がない場合は必要な JSON を表示する

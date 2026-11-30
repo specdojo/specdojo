@@ -268,8 +268,26 @@ describe("config scaffold CLI command", () => {
       await runConfigCommand(["scaffold"]);
       expect(process.exitCode).toBe(1);
       expect(stderr.join("")).toContain(
-        "Specify --provider <name>, --workspace, --lefthook, or --slidev to scaffold.",
+        "Specify --provider <name>, --workspace, --lefthook, --github-actions, or --slidev to scaffold.",
       );
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects --protect-main without --lefthook", async () => {
+    const tempDir = mkdtempSync(join(tmpdir(), "ws-scaffold-cli-"));
+    const stderr: string[] = [];
+    vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
+      stderr.push(String(chunk));
+      return true;
+    });
+
+    try {
+      process.chdir(tempDir);
+      await runConfigCommand(["scaffold", "--github-actions", "--protect-main"]);
+      expect(process.exitCode).toBe(1);
+      expect(stderr.join("")).toContain("--protect-main requires --lefthook");
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
     }
