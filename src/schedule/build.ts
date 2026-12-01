@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { readYaml } from "../shared/fs.js";
+import { isCompactScheduleTaskId, shortenScheduleTaskId } from "../shared/schedule-task-id.js";
 import type { DctDoc, DctSection } from "../catalog/types.js";
 import type { AgentAssignment } from "../shared/agent-types.js";
 import { resolveAgentMember, type MemberRoster } from "../shared/specdojo-config.js";
@@ -269,11 +270,14 @@ function buildTaskId(
   cycle?: number,
   iteration?: number,
 ): string {
-  return `T-${track.toUpperCase()}-${localId}-${phaseSuffix}${taskIterationSuffix(cycle, iteration)}`;
+  return shortenScheduleTaskId(
+    track,
+    `T-${track.toUpperCase()}-${localId}-${phaseSuffix}${taskIterationSuffix(cycle, iteration)}`,
+  );
 }
 
 function buildCrossDeliverableTaskId(track: string, passId: string, phaseSuffix: string): string {
-  return `T-${track.toUpperCase()}-${passId}-${phaseSuffix}`;
+  return shortenScheduleTaskId(track, `T-${track.toUpperCase()}-${passId}-${phaseSuffix}`);
 }
 
 function topoSort(deliverables: DeliverableInfo[], crossDeps: CrossDomainDep[]): DeliverableInfo[] {
@@ -794,7 +798,11 @@ export function buildScheduleTrack(
   if (errors.length > 0)
     return { projectId, track, status, startDate, tasks: [], milestones: [], errors, warnings };
 
-  const tasks = [...taskMap.values()];
+  // Old tracks without explicit IDs still derive their original identities when read.
+  // Only newly generated compact tasks need an explicit ID in the track YAML.
+  const tasks = [...taskMap].map(([id, task]) =>
+    isCompactScheduleTaskId(id) ? { ...task, id } : task,
+  );
 
   // Build per-group milestones from group_milestones config
   for (const gm of strategy.group_milestones ?? []) {

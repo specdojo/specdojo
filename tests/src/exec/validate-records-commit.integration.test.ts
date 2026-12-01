@@ -36,6 +36,28 @@ afterEach(() => {
 });
 
 describe("validateRunRecordLayoutAtCommit", () => {
+  it("checks run and event path lengths relative to the committed tree", () => {
+    const f = fixture();
+    const run = runRecordPaths(
+      f.executionPath,
+      "schedule",
+      "T-LONG-" + "a".repeat(110),
+      "20261201T000000Z-aabbccdd",
+    );
+    f.write(run.plan);
+    f.write(run.result);
+    f.write(run.evidence);
+    f.write(join(f.executionPath, "exec/events", `20261201T000000Z_${"x".repeat(140)}.json`));
+    f.git("add", "-A");
+    f.git("commit", "-q", "-m", "long paths");
+
+    const issues = f.check();
+    expect(issues).toHaveLength(4);
+    expect(issues.every((issue) => issue.reason === "path-too-long")).toBe(true);
+    expect(issues.some((issue) => issue.path.startsWith("execution/exec/events/"))).toBe(true);
+    expect(issues.every((issue) => !issue.path.startsWith(f.root))).toBe(true);
+  });
+
   it("reports a committed run that has only plan.md", () => {
     const f = fixture();
     const run = runRecordPaths(f.executionPath, "schedule", "T-A-doc-010", "run-1");

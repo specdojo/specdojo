@@ -44,6 +44,58 @@ afterEach(() => {
 });
 
 describe("run record layout audit", () => {
+  it("accepts 160 characters and rejects 161 for runs and events, independently of checkout depth", () => {
+    const f = fixture();
+    const run = runRecordPaths(
+      f.executionPath,
+      "schedule",
+      "T-A-doc-010",
+      "20261201T000000Z-aabbccdd",
+    );
+    f.write(run.plan);
+    f.write(run.result);
+    f.write(run.evidence);
+    const prefix = relative(f.repoRoot, run.directory).length + 1;
+    f.write(join(run.directory, "x".repeat(160 - prefix)));
+    const longRun = join(run.directory, "y".repeat(161 - prefix));
+    f.write(longRun);
+    const events = join(f.executionPath, "exec", "events");
+    const eventPrefix = relative(f.repoRoot, events).length + 1;
+    f.write(join(events, "x".repeat(160 - eventPrefix)));
+    const longEvent = join(events, "y".repeat(161 - eventPrefix));
+    f.write(longEvent);
+    expect(f.check().map(({ path, reason }) => [path, reason])).toEqual([
+      [relative(f.repoRoot, longEvent), "path-too-long"],
+      [relative(f.repoRoot, longRun), "path-too-long"],
+    ]);
+  });
+
+  it("exempts dated historical paths and old result start times but enforces the cutoff", () => {
+    const f = fixture();
+    const writeRun = (name: string, startedAt?: string) => {
+      const run = runRecordPaths(f.executionPath, "schedule", "T-LONG-" + "a".repeat(110), name);
+      f.write(run.plan);
+      f.write(run.result, startedAt ? `---\nspecdojo:\n  started_at: "${startedAt}"\n---\n` : "{}");
+      return run;
+    };
+    writeRun("20261130T235959Z-aabbccdd");
+    writeRun("20261130T235959123Z-aabbccdd");
+    writeRun("old-human", "2026-11-30T23:59:59Z");
+    const oldUnquoted = writeRun("old-unquoted");
+    f.write(oldUnquoted.result, "---\nspecdojo:\n  started_at: 2026-11-30T23:59:59Z\n---\n");
+    f.write(join(f.executionPath, "exec/events", `20261130T235959Z_${"x".repeat(140)}.json`));
+    expect(f.check()).toEqual([]);
+    const fresh = writeRun("new-human", "2026-12-01T00:00:00.001Z");
+    expect(
+      f
+        .check()
+        .filter((issue) => issue.reason === "path-too-long")
+        .map((issue) => issue.path),
+    ).toEqual([relative(f.repoRoot, fresh.result)]);
+    f.write(fresh.result, "malformed metadata");
+    expect(f.check().some((issue) => issue.reason === "path-too-long")).toBe(true);
+  });
+
   it("accepts all origins, review/attempt logs and independent record trees without findings", () => {
     const f = fixture();
     for (const origin of ["register", "schedule", "job"] as const) {
@@ -299,6 +351,8 @@ describe("run record layout audit", () => {
       const paths = runRecordPaths(f.executionPath, "register", "PJR-TEST", "run-1");
       f.write(paths.plan);
       f.write(join(f.routinesPath, ".locks/routine-run.lock/owner.json"));
+      const longEvent = `execution/exec/events/20261201T000000Z_${"x".repeat(140)}.json`;
+      f.write(join(f.repoRoot, longEvent));
       process.chdir(f.repoRoot);
       let output = "";
       vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
@@ -311,6 +365,7 @@ describe("run record layout audit", () => {
         await program.parseAsync(["node", "specdojo", "exec", "validate", ...scope]);
       };
       await run(flags);
+      expect(output).toContain(`${longEvent}: [path-too-long]`);
       expect(process.exitCode).toBe(1);
       expect(output).toContain("execution/runs/register/PJR-TEST/run-1/result.md: [missing]");
       expect(output).toContain("custom-routines/.locks");
@@ -319,6 +374,7 @@ describe("run record layout audit", () => {
       );
 
       rmSync(join(f.routinesPath, ".locks"), { recursive: true });
+      rmSync(join(f.repoRoot, longEvent));
       output = "";
       await run(flags);
       expect(process.exitCode).toBe(flags.length ? 1 : 0);

@@ -24,6 +24,8 @@ import {
 import { readYaml } from "../shared/fs.js";
 import { resolveSpecdojoPath } from "../docs/template-resolution.js";
 import { generateStrategy, writeStrategyFile } from "./strategy-generate.js";
+import { buildScheduleIndex } from "../shared/schedule-index.js";
+import { shortenScheduleTaskId } from "../shared/schedule-task-id.js";
 
 type ResolvedScheduleContext = {
   schedulePath: string;
@@ -92,6 +94,7 @@ export function collectProjectMilestones(
   const warnings: string[] = [];
   const owners = new Map<string, string>();
   const prebuiltPath = prebuilt ? resolve(prebuilt.strategyPath) : undefined;
+  const existingTasks = prebuilt ? [...buildScheduleIndex(schedulePath).nodes.values()] : [];
   const strategyFiles = readdirSync(schedulePath)
     .filter((file) => /^sch-strategy-.+\.yaml$/.test(file))
     .sort();
@@ -119,7 +122,25 @@ export function collectProjectMilestones(
       continue;
     }
 
-    for (const milestone of result.milestones) {
+    // A single-track rebuild must not change references into other saved tracks. They can
+    // still use legacy long IDs until their own rebuild; the target track uses its new IDs.
+    const savedIds = new Map(
+      prebuiltPath !== resolve(strategyPath)
+        ? existingTasks
+            .filter(
+              (node) =>
+                node.kind === "task" &&
+                resolve(node.schedule_file) ===
+                  resolve(schedulePath, `sch-track-${result.track}.yaml`),
+            )
+            .map((node) => [shortenScheduleTaskId(result.track, node.id), node.id])
+        : [],
+    );
+    for (const generatedMilestone of result.milestones) {
+      const milestone = {
+        ...generatedMilestone,
+        depends_on: generatedMilestone.depends_on.map((id) => savedIds.get(id) ?? id),
+      };
       const previousOwner = owners.get(milestone.id);
       if (previousOwner) {
         errors.push(
