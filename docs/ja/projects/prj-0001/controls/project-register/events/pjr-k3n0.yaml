@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_1468b45138fd435091bcca6bbeab8ddf
+  ts: "2026-12-01T13:52:57Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 翻訳の古さの判定を、commit のハッシュから正本の中身のハッシュに置き換える
+    - field: description
+      from: ""
+      to: translated\_from.commit は履歴を移す・消すと判定できなくなる。翻訳した時点の正本の中身のハッシュと日付で古さを判定し、commit のハッシュに頼らないようにする。
+    - field: input
+      from: ""
+      to: '["なるべく git の commit のハッシュに頼らない設計にする（2026-12-01 の利用者の方針）。判定に commit のハッシュを使っているのは翻訳の古さの判定だけで、ほかの記録は参照が読めなくなるだけである（2026-12-01 の調べ）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
