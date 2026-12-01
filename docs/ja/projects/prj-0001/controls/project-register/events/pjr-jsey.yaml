@@ -6426,3 +6426,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_5b522b65ac0c455b867a1a5ec23423c1
+- v: 1
+  id: reg_955d39013fc8447ea2171d7f36d634f3
+  ts: "2026-12-01T17:07:33Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: SX7G と TTVM の統合の後の exec run --register の動きを確かめた（smoke passed）。
+      to: 3Z3D の統合の後の exec run --register の動きを確かめた（smoke passed）。
+  previous_event_id: reg_0f7329ef1771462fba428d6e04829d60
