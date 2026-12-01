@@ -2,8 +2,8 @@
 id: cdfd-routine-grade-criteria
 document: cdfd-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
-graded_at: "2026-12-01T19:57:14.048Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-01T20:15:20.512Z"
+graded_by: opus-review-executor
 content_hash: 34cc32556f523da049302f198b33ee1c59f3d7e8b73f14019bab1c6d18e25bcf
 summary:
   satisfied: 2
@@ -28,4 +28,4 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: busy の流し直し上限、重複起動の引継ぎ時間条件、試行中断・記録不一致時に次回判定を続ける復旧条件が確定しておらず、主要例外の再開可否を一意に判定できない。
+    reason: E-05-05 の流し直しの上限値と境界、E-05-04 の進行中の印を引き継ぐ時間閾値が未定義で、検出条件と再開条件を判定できない。

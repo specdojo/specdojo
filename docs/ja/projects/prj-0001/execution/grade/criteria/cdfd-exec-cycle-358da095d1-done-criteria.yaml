@@ -2,9 +2,9 @@
 id: cdfd-exec-cycle-grade-criteria
 document: cdfd-exec-cycle
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md
-graded_at: "2026-12-01T19:59:41.354Z"
+graded_at: "2026-12-01T20:13:49.642Z"
 graded_by: opus-review-executor
-content_hash: fdbbb6a3d79ab258678f12e474ec6dee13372b15f909b9f59def5fc880f6d168
+content_hash: 23ca6d6ce4524713e675ebe517c4f0e12891382d190c33055313fdeb3b4a6ef5
 summary:
   satisfied: 3
   unsatisfied: 1
@@ -17,8 +17,8 @@ criteria:
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
     reason: >-
-      成果物を更新しない登録項目は評価を経ずに完了照合へ進むとされるが、P-11-01 の起動条件が grade・finding を前提とし、全体概要 P-08
-      の登録項目の対応結果の評価も詳細化されていないため、同じプロセスで矛盾なく説明できていない。
+      登録項目を P-08 を経ず grade なしで P-11-01 へ進める経路が、全体概要の P-08 の業務目的（登録項目の対応結果の評価）と P-11 の起点イベント（最新の
+      grade・finding）と矛盾したままである。
   - id: DC-002
     text: 実行計画、Kata、稼働構成、成果物、登録簿、実行記録、評価結果への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致していること
     roles:
