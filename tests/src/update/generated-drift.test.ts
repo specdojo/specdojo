@@ -114,6 +114,53 @@ describe("collectGeneratedDriftCandidates", () => {
     expect(actual.candidates).toEqual([]);
   });
 
+  describe("lefthook hook entry files", () => {
+    const TOOL = "tools/specdojo-pre-commit.mjs";
+    const toolTemplate = (root: string) =>
+      path.join(root, "templates", "lefthook", "tools", "specdojo-pre-commit.mjs");
+
+    async function useLefthook(toolContent: string): Promise<void> {
+      await writeFiles(repoRoot, {
+        "lefthook.yml": renderLefthookConfig(config),
+        [TOOL]: toolContent,
+      });
+      const newTool = toolTemplate(newRoot);
+      await writeFile(
+        newTool,
+        `${await readFile(newTool, "utf8")}// new in this version\n`,
+        "utf8",
+      );
+    }
+
+    it("reports an outdated unedited hook entry as stale", async () => {
+      await useLefthook(await readFile(toolTemplate(oldRoot), "utf8"));
+
+      const actual = await collectGeneratedDriftCandidates({
+        repoRoot,
+        nextRoot: newRoot,
+        previousRoot: oldRoot,
+      });
+
+      expect(actual.candidates.map((c) => [c.entry.destinationRelPath, c.origin])).toEqual([
+        [TOOL, "stale"],
+      ]);
+    });
+
+    it("reports an edited hook entry as modified", async () => {
+      await useLefthook("// my edit\n");
+
+      const actual = await collectGeneratedDriftCandidates({
+        repoRoot,
+        nextRoot: newRoot,
+        previousRoot: oldRoot,
+      });
+
+      expect(actual.candidates.map((c) => [c.entry.destinationRelPath, c.origin])).toEqual([
+        [TOOL, "modified"],
+      ]);
+    });
+  });
+
   it("skips a generated file with the reason when the config is missing", async () => {
     await rm(path.join(repoRoot, ".specdojo"), { recursive: true });
     await writeFiles(repoRoot, { "lefthook.yml": "pre-commit:\n" });

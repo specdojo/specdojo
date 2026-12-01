@@ -1715,7 +1715,7 @@ CLI は人の承認を代行しません。オーケストレーターでは、[
 1. `node_modules` に入っている `specdojo` の版と、上げる先の版を比べて示す。同じ版か、上げる先が古いときは版の更新を飛ばし、手順 4 だけを行う。
 2. 上げる先の版のパッケージを一時ディレクトリへ取り出し、その `CHANGELOG.md` から、今の版より新しく上げる先の版までの節を古い順に示す。設定ファイル（`specdojo.config.json`・`exec-defaults.yaml`・`agent-members.yaml` など）に触れる行は、手で見直す点として別に示す。設定ファイルは書き換えない。
 3. lockfile（`pnpm-lock.yaml`・`yarn.lock`・`package-lock.json`）から package manager を決めて更新する。lockfile が無いときは npm を使う。`package.json` の版の指定の形（`^`・`~`・固定）は保つ。`@specdojo/docs-lint`・`@specdojo/docs-site` は、`package.json` にあるときだけ同じ回で npm の `latest` へ上げる。
-4. `config scaffold` で配ったファイル（skill・agent 定義・rules など）を、使っている provider の分だけ、上げる先の版の原本と比べる。あわせて、`init` と `config scaffold` が設定から生成して配る `lefthook.yml`・`.github/workflows/specdojo-checks.yml`・`.devcontainer/` 配下のファイル（`devcontainer.json`・`post-create.sh` など）も、利用リポジトリの設定から上げる先の版で生成し直して比べる。違うファイルと、新しい版で増えたファイルが手直しの候補になる。
+4. `config scaffold` で配ったファイル（skill・agent 定義・rules など）を、使っている provider の分だけ、上げる先の版の原本と比べる。あわせて、`init` と `config scaffold` が設定から生成して配る `lefthook.yml`・`.github/workflows/specdojo-checks.yml`・`.devcontainer/` 配下のファイル（`devcontainer.json`・`post-create.sh` など）と、lefthook と一緒に配る hook の入口のファイル（`tools/install-lefthook.mjs`・`tools/specdojo-pre-commit.mjs`・`tools/specdojo-pre-push.mjs`・`tools/specdojo-evidence-scan.mjs`）も、利用リポジトリの設定から上げる先の版で生成し直して（入口のファイルは原本を取り出して）比べる。違うファイルと、新しい版で増えたファイルが手直しの候補になる。
 
 ```bash
 npx specdojo update --dry-run

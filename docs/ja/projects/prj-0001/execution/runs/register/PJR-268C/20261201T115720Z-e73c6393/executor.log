@@ -1,0 +1,15 @@
+`specdojo update` が、hook の入口のファイル 4 本（`tools/install-lefthook.mjs`・`specdojo-pre-commit.mjs`・`specdojo-pre-push.mjs`・`specdojo-evidence-scan.mjs`）も `lefthook.yml` の配布物として比べるようになりました。1 回目の変更は崩していません。
+
+`tests/src/update` の 43 件、`npm run typecheck`、`npm run lint:ts`（警告のみ、エラーなし）は通りました。`npm run test:unit` の全件は流していません。
+
+- **比べ方:** `lefthook.yml` があるリポジトリで、前の版と上げる先の版のパッケージの `templates/lefthook/tools` を原本として読み、利用側の `tools/` のファイルと比べます。手で直していない・手で直した・無いの分け方は `lefthook.yml` と同じです。
+- **コード:** 変更は `src/update/generated-drift.ts` です。
+- **テスト:** `tests/src/update/generated-drift.test.ts` に 2 件足しました。古い版のまま（`stale`）と手で直した（`modified`）の場合が、一覧に出ることを確かめます。
+- **文書:** `command-reference.md` の `update` の章に入口のファイルを書き足しました。
+- **個票:** 作業内容の表に 6 行目を足し、対応結果に 2 回目の内容を書きました。
+
+保護された設定と `CHANGELOG.md` は変えていません。個票の対応結果の「CHANGELOG に書く事項」は 1 回目の文案のままです。入口のファイルを含める追記が要るかは確かめていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"hook の入口のファイル（tools/*.mjs 4 本）を lefthook の配布物として update の比較対象に追加し、単体テスト・command-reference・個票を更新した。tests/src/update、typecheck、lint:ts は通過。","handoff":["決めたこと: 入口のファイルは lefthook.yml が存在するリポジトリだけ比べ、原本は前の版・上げる先の版のパッケージの templates/lefthook/tools から読む。無いファイルは前の版にもあったなら利用者が消したものとして候補にしない。","CHANGELOG に書く事項（区分 Changed）は 1 回目の文案のまま。入口のファイルを含める追記の要否は未確認。","実機での 0.11 から 0.12 への更新確認は未実施。","npm run test:unit の全件はこの実行では流しておらず、親の検証に任せる。"],"validations":[{"command":"npx vitest run tests/src/update","status":"passed","summary":"5 files, 43 tests passed"},{"command":"npm run typecheck","status":"passed","summary":"no errors"},{"command":"npm run lint:ts","status":"passed","summary":"0 errors, 46 warnings (pre-existing max-lines etc.)"}]}
+</specdojo_executor_evidence>
