@@ -1,0 +1,20 @@
+入門ガイドの第5章を、epic から始める手順に書き直しました。ただし、空のリポジトリでの通しの確認は、この環境では流せませんでした。
+
+確認できたこと:
+- 手順に出てくる各コマンドの `--help` を確認し、旗（`register add`・`exec run`・`schedule build`・`schedule strategy generate`）が実在することを見ました。
+- `register add` の起票例と strategy 生成の手順は、`src/exec/plans-planning.ts` の計画手順に合わせました。
+- 対象の `.md` は prettier と markdownlint が通りました。`npm run validate:history-links` もエラーなく終わりました。`npm run -s lint:md` 全体は実行していません。残りの親検証は runner が実行します。
+
+確認できなかったこと:
+- `npm pack` した版を入れた空のリポジトリで通しで流す検証は、一時リポジトリの作成や init などの複数操作のコマンドが許可されず、できませんでした。
+- 子 todo の実行（agent の起動）と、ready のタスクが出るところまでは未確認です。個票の作業内容 3 は `open` のままにしてあり、人が空のリポジトリで確認する必要があります。
+
+主な変更点:
+- 日本語の `quick-start-guide.md` の第5章を、epic 起票、`catalog-planning` の子 todo、`strategy-planning` の子 todo、`schedule build`、`exec run --auto --track` の順（5.1〜5.5）に書き直しました。各段に対話例とコマンドを付けています。冒頭の概要も合わせて直しました。
+- 英語版には、第5章が古くなったことを示す注記を足しました。翻訳の直しは別の項目です。
+- 個票に作業内容と対応結果を書き、「CHANGELOG に書く事項」の小節も作りました。`CHANGELOG.md` と保護された設定は変えていません。
+- epic のない `schedule strategy generate` は「`approach_rules` に intent 宣言がない」と止まります。不足は分かりますが、次にすることが分からないため、案内メッセージの改善案を個票に書きました。CLI の直しは別の項目です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"入門ガイド第5章（ja）を epic 起点の正規手順（5.1〜5.5）へ書き直し、en に古くなった旨の注記を追加、個票の作業内容・対応結果（CHANGELOG 文案含む）を更新した。空のリポジトリでの通し実行は sandbox の制約で流せず、各コマンドの --help と実装の計画手順との一致の確認に留めた。","handoff":["空のリポジトリ（npm pack した版）での通し実行と、子 todo の agent 実行から ready タスクが出るところまでは未確認。個票の作業内容 3 は open のまま、人が確認する。","CLI の案内メッセージの改善案（epic 無しで schedule strategy generate が止まるときに、epic 起票と strategy-planning を案内する）は個票の対応結果に記載。CLI の直しは別の項目にする。","英語版は第5章の冒頭に古くなった旨の注記のみ。翻訳の直しは別の項目にする。","CHANGELOG に書く事項は個票の対応結果に記載（区分 Documentation）。CHANGELOG.md は変更していない。","判断: 人担当タスクの exec claim/complete は補足として残し、主手順は exec run --auto --track にした。例の domain 名は lp-spec、例の ID は置き換え前提の仮の ID。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/guides/quick-start-guide.md docs/en/specdojo/guides/quick-start-guide.md","status":"passed","summary":"整形済み、変更なし"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/quick-start-guide.md docs/en/specdojo/guides/quick-start-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-g434-quick-start-epic-flow.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"エラーなし"},{"command":"空のリポジトリでの通し実行","status":"requires_human","summary":"sandbox で一時リポジトリの作成・init・npm pack の導入が許可されず、通しで流せなかった。人が空のリポジトリで確認する。"}]}
+</specdojo_executor_evidence>

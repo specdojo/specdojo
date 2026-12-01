@@ -9,7 +9,7 @@ specdojo:
 
 Quick Start Guide
 
-SpecDojo の導入から始め、オーケストレーターとの対話を通して、管理対象リポジトリと Git flow の初期設定、register での起票・AI 実行、成果物カタログから schedule による成果物作成、routine の登録までを一貫したストーリーで体験します。
+SpecDojo の導入から始め、オーケストレーターとの対話を通して、管理対象リポジトリと Git flow の初期設定、register での起票・AI 実行、epic から始める schedule による成果物作成、routine の登録までを一貫したストーリーで体験します。
 
 本書では、共通の題材として Web サイトのプロダクトリポジトリ `../landing-page` を用います（※掲載している todo・issue・decision はガイド用の例であり、実プロジェクトの事実ではありません）。
 
@@ -31,7 +31,7 @@ SpecDojo の導入から始め、オーケストレーターとの対話を通�
 
 - プロジェクトリポジトリの導入と、管理対象リポジトリ（`../landing-page`）および Git flow ブランチルールの初期設定
 - register を使った機能追加（todo）、不具合調査（issue）、方針比較（decision）の起票と AI による隔離実行
-- 成果物カタログ（`dct-*.yaml`）の準備と、schedule による成果物の体系的作成
+- epic の起票から成果物カタログ（`dct-*.yaml`）・strategy の作成を経た、schedule による成果物の体系的作成
 - routine による定期実行の登録と cron / CI への組み込み
 
 **次に読む文書**
@@ -649,46 +649,50 @@ npx specdojo register close \
 
 </details>
 
-## 5. 発展: 成果物カタログからscheduleへ展開する
+## 5. 発展: epic から schedule へ展開する
 
-個別の todo / issue 管理から進み、LP の仕様書・設計書群（要件定義、画面設計、運用手順など）を体系的に計画し、依存関係に沿って段階的に作成する経路です。
+個別の todo / issue 管理から進み、LP の仕様書・設計書群（要件定義、画面設計、運用手順など）を体系的に計画し、依存関係に沿って段階的に作成する経路です。起点は epic で、成果物カタログも strategy も、epic の子 todo として登録簿の流れで作ります。epic を経ずに `schedule strategy generate` を流すと、範囲と `approach_rules` が決まらず止まります。
 
-### 5.1. 成果物カタログを作成する
+流れは次のとおりです。
+
+1. 5.1 で track と範囲を持つ epic を起票する。
+2. 5.2 で子 todo の `catalog-planning` が成果物カタログを作る。
+3. 5.3 で子 todo の `strategy-planning` が strategy（`approach_rules` を含む）を作る。
+4. 5.4 で `schedule build` により track を生成し、Ready タスクを確かめる。
+5. 5.5 で `exec run --auto --track` により Ready タスクを実行する。
+
+### 5.1. epic を起票する
 
 #### 前提
 
-- 仕様書・設計書群を体系的に管理したい。
-- `.specdojo/specdojo.config.json` に `catalog_path`（例: `010-deliverables-catalog`）が設定されていること。
+- `.specdojo/specdojo.config.json` の `projects.prj-0001` に `catalog_path`（例: `010-deliverables-catalog`）、`schedule_path`、`execution_path`、`roles_path`、`members_path` が設定されていること。
+- `pm-roles.yaml` に ROLE code `BA` があり、`pm-members.yaml` の担当者（nickname `owner`）の `roles` に `BA` が割り当てられていること。利用者の承認を得て割り当て、設定の変更を commit してから進めます。
 
 #### 具体的対話
 
 ```chat
-あなた: LP の仕様書や設計ドキュメントを体系的に揃えたいです。成果物カタログを作って進めるにはどうすればよいですか？
+あなた: LP の仕様書や設計ドキュメントを体系的に揃えたいです。何から始めればよいですか？
 
-オーケストレーター: 現在の設定を調べます。`catalog_path` が未設定のため、成果物カタログ（dct-*.yaml）の保存先 `010-deliverables-catalog` を提案します。Schedule / execution の出力先、名簿と role 対応、routine / Job の置き場所も次の段階に必要です。設定差分を確認してください。
-  以下のカタログ内容も確認させてください:
-  ・規模（size）: 最小限の基本構成が揃う small サイズで生成しますか？（後から成果物の追加や削除が可能です）
-  ・配置場所: .specdojo/specdojo.config.json の catalog_path（010-deliverables-catalog）に配置します。
-  まず small サイズのカタログ雛形を生成し、構文を検証してよろしいですか？
+オーケストレーター: まず track ごとに epic を起票します。epic は全体計画の正本で、範囲（domain）と期間を持ちます。確認事項です:
+  ・track 名: 立ち上げの launch でよろしいですか？
+  ・範囲（domain）: lp-spec の 1 つでよろしいですか？
+  ・予定開始日と期限: 未定なら省略できます。
+  設定（`catalog_path` など）が未設定の場合は、差分を示してから追加します。
 
-あなた: まず `catalog_path` が未設定なら追加し、`roles_path`・`schedule_path`・`execution_path`・`routines_path`・`jobs_path` と名簿・役割ファイルを準備します。差分と初期生成物を確認してから、small サイズのカタログを生成してください。
+あなた: track は launch、domain は lp-spec で、期限は 2026-12-31 です。設定の追加も進めてください。
 
-オーケストレーター: 成果物カタログの生成、検証、および成果物雛形の生成を実行しました。
-  ・dct-project-definition.yaml（プロジェクト定義カタログ）を作成しました。
-  ・カタログが参照する成果物ファイル（docs/ja/projects/prj-0001/010-deliverables/ 配下）を生成しました。
-  プロジェクトのスコープに合わせてカタログ内の成果物定義を調整できます。
+オーケストレーター: epic PJR-AB12 を起票しました。続けて、子 todo としてカタログ作成と strategy 作成を起票してよろしいですか？
 ```
 
 #### 得られる結果と確認先
 
-- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-project-definition.yaml` が作成されます。
-- `docs/ja/projects/prj-0001/010-deliverables/` 配下に成果物 Markdown 雛形が生成されます。
-- `docs/ja/projects/prj-0001/010-deliverables-catalog/generated/` にカタログ派生ビューが出力されます。
+- 登録簿に epic の項目と個票が追加されます。
+- `generated/pjr-epic-items.md` で epic と子項目を、`execution/generated/` の全体計画で epic の範囲を確かめられます。
 
 #### 折りたたんだコマンドと設定差分
 
 <details>
-<summary>カタログ操作と project 設定差分（クリックで展開）</summary>
+<summary>epic の起票コマンドと project 設定差分（クリックで展開）</summary>
 
 `projects.prj-0001` に追加する設定キーの例です。`base_path` からの相対パスで解決されます。
 
@@ -704,80 +708,128 @@ npx specdojo register close \
 }
 ```
 
-初期化後に `030-project-management/pm-members.yaml` と `pm-roles.yaml` を用意します。`pm-roles.yaml` に ROLE code `BA` があることを確認し、利用者の承認を得て `pm-members.yaml` の担当者（例: nickname が `owner` の人）の `roles` に `BA` を割り当てます。strategy の担当引数には ROLE code `BA`、実行時の `--by` には人の nickname（この例では `owner`）を指定します。実行設定を変更したらプロジェクトリポジトリへ commit してから exec を始めます。
-
 ```bash
-# 規模別テンプレートからカタログを生成
-npx specdojo catalog scaffold --project prj-0001 --size small
+# track と範囲（domain）を持つ epic を起票する
+npx specdojo register add --type epic --title "LP 仕様の整備" --topic lp-spec \
+  --track launch --domain lp-spec --due 2026-12-31
 
-# カタログの構造と依存関係を検証
-npx specdojo catalog validate --project prj-0001
-
-# カタログが指す成果物ファイル本体を生成
-npx specdojo deliverable scaffold --project prj-0001
-
-# カタログの Markdown 派生ビューをビルド
-npx specdojo build --only catalog --project prj-0001
+# 全体計画を更新して確認する
+npx specdojo build --only register
+npx specdojo build --only dashboard
 ```
+
+`PJR-AB12` は起票した epic の ID に置き換えます。
 
 </details>
 
-### 5.2. トラック戦略を作成する
+### 5.2. 成果物カタログを作成する
 
 #### 前提
 
-- カタログの成果物をどのようなフェーズ、担当ロール、所要日数で作成するかを定めるトラック戦略 `sch-strategy-<track>.yaml` を作成すること。
-- `members_path` の名簿（`030-project-management/pm-members.yaml`）と `roles_path` の役割（`030-project-management/pm-roles.yaml`）が準備されていること。
+- epic が起票されていること。
+- agent で実行する場合は `.specdojo/exec-defaults.yaml` などの実行設定が整っていること。
 
 #### 具体的対話
 
 ```chat
-あなた: カタログの成果物を作成するためのスケジュール戦略を作りたいです。
+あなた: epic の範囲のカタログを作ってください。
 
-オーケストレーター: トラック戦略（sch-strategy-launch.yaml）を生成します。確認事項です:
-  ・トラック名: 立ち上げトラックの launch でよろしいですか？
-  ・作成担当（default-owner）: pm-roles.yaml の ROLE code BA を指定しますか？
-  ・ゲート・マイルストーン担当: 同じく ROLE code BA に設定しますか？
-  ・担当者: pm-members.yaml の nickname が owner の人の roles に BA が割り当てられていることを確認します。
+オーケストレーター: epic PJR-AB12 の子 todo として、`catalog-planning`（対象 domain lp-spec）を起票し、`exec run --register` で実行します。実行の中で入力文書から成果物の判定計画を作り、`catalog scaffold --plan` でカタログ（dct-lp-spec.yaml）を生成し、`catalog validate` を通します。起票してよろしいですか？
 
-あなた: トラックは launch、作成・ゲート・マイルストーン担当のロールは BA でお願いします。担当者は owner で、roles に BA を割り当て済みです。
+あなた: はい、進めてください。
 
-オーケストレーター: sch-strategy-launch.yaml を生成しました。
-  生成したファイルとタスク定義を確認し、task ID・成果物パス・依存関係・owner・execution mode を実際の出力から読み取ります。
+オーケストレーター: 子 todo PJR-AB13 を実行しました。dct-lp-spec.yaml と判定計画を確認してください。問題なければ close します。
+```
+
+#### 得られる結果と確認先
+
+- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-lp-spec.yaml` が作成されます。
+- 子 todo は review になり、確認後に `register close` します。カタログ計画の todo がすべて `done` になると、その track が `catalog_status: primary` になります。
+
+#### 折りたたんだコマンドと設定差分
+
+<details>
+<summary>カタログ作成の子 todo のコマンド（クリックで展開）</summary>
+
+```bash
+# epic の子 todo としてカタログ計画を起票する
+npx specdojo register add --type todo --title "LP 仕様のカタログを作成する" \
+  --topic lp-spec-catalog --from PJR-AB12 \
+  --approach catalog-planning --target domain:lp-spec
+
+# agent で実行する（個票の完了条件が基準になる）
+npx specdojo exec run --register PJR-AB13
+
+# 確認後に close する
+npx specdojo register close --id PJR-AB13 --conclusion "カタログを作成し検証済み"
+```
+
+</details>
+
+### 5.3. strategy を作成する
+
+#### 前提
+
+- カタログ計画の子 todo が `done` であること。
+- 担当ロール `BA` が名簿で人に割り当てられていること。
+
+#### 具体的対話
+
+```chat
+あなた: カタログの成果物を作るための strategy を作りたいです。
+
+オーケストレーター: 子 todo として `strategy-planning`（対象 track launch）を起票します。実行の中で `sch-strategy-launch.yaml` に `scope.catalogs`・`include_kinds`・`approach_rules` を宣言し、主担当を決めてから `schedule strategy generate` を流します。確認事項です:
+  ・作成担当（default-owner）: ROLE code BA を指定しますか？
+  ・ゲート・マイルストーン担当: 同じく BA に設定しますか？
+
+あなた: 担当ロールはすべて BA でお願いします。
+
+オーケストレーター: 子 todo PJR-AB14 を実行しました。sch-strategy-launch.yaml の内容（task ID・成果物パス・依存・owner）を確認してください。
 ```
 
 #### 得られる結果と確認先
 
 - `docs/ja/projects/prj-0001/schedule/sch-strategy-launch.yaml` が生成されます。
+- 手順の途中で `schedule strategy generate` が `approach_rules` や `owner_rules` の不足で止まったときは、不足する成果物の `local_id` を `approach_rules` に宣言し、担当を `owner_rules` か `--default-owner` で補います。
 
 #### 折りたたんだコマンドと設定差分
 
 <details>
-<summary>トラック戦略生成コマンド（クリックで展開）</summary>
+<summary>strategy 作成の子 todo のコマンド（クリックで展開）</summary>
 
 ```bash
-npx specdojo schedule strategy generate \
-  --project prj-0001 \
-  --track launch \
-  --default-owner BA \
-  --gate-owner BA \
-  --milestone-owner BA
+# epic の子 todo として strategy 計画を起票する
+npx specdojo register add --type todo --title "launch の strategy を作成する" \
+  --topic launch-strategy --from PJR-AB12 --depends-on PJR-AB13 \
+  --approach strategy-planning --target track:launch
+
+# agent で実行する
+npx specdojo exec run --register PJR-AB14
+
+# 子 todo の中で流す strategy の生成（先に --dry-run で差分を確認する）
+npx specdojo schedule strategy generate --project prj-0001 --track launch \
+  --default-owner BA --gate-owner BA --milestone-owner BA --dry-run
+npx specdojo schedule strategy generate --project prj-0001 --track launch \
+  --default-owner BA --gate-owner BA --milestone-owner BA
+
+# 確認後に close する
+npx specdojo register close --id PJR-AB14 --conclusion "strategy を作成し検証済み"
 ```
 
 </details>
 
-### 5.3. Scheduleを生成する
+### 5.4. Schedule を生成する
 
 #### 前提
 
-- カタログとトラック戦略が存在すること。
+- カタログと strategy（`approach_rules` を含む）が存在すること。
 
 #### 具体的対話
 
 ```chat
 あなた: スケジュールを生成して、今すぐ着手できるタスクを確認したいです。
 
-オーケストレーター: track launch の内容と出力先（`schedule_path` の既定は docs/ja/projects/prj-0001/schedule）を確認しました。build --only schedule と exec refresh を実行してよろしいですか？
+オーケストレーター: track launch の strategy を確認しました。`schedule build` と `exec refresh` を実行してよろしいですか？
 
 あなた: はい、実行してください。
 
@@ -796,8 +848,8 @@ npx specdojo schedule strategy generate \
 <summary>スケジュールビルドの CLI コマンド（クリックで展開）</summary>
 
 ```bash
-# スケジュールのビルド
-npx specdojo build --only schedule --project prj-0001 --track launch --force
+# track の生成
+npx specdojo schedule build --project prj-0001 --track launch --force
 
 # Ready タスクと CPM の更新
 npx specdojo exec refresh --project prj-0001
@@ -805,54 +857,50 @@ npx specdojo exec refresh --project prj-0001
 
 </details>
 
-### 5.4. 1タスクを実行する
+### 5.5. Ready タスクを実行する
 
 #### 前提
 
-- `exec refresh` 後に実際の Ready タスクがあること。カタログ / schedule に登録した task ID と成果物の配置先を確認します。
+- `exec refresh` 後に実際の Ready タスクがあること。task ID と成果物の配置先は生成結果で確認します。
 
 #### 具体的対話
 
 ```chat
-あなた: 最初の Ready タスクを進めたいです。
+あなた: Ready のタスクを進めたいです。まず何が実行されるか確認させてください。
 
-オーケストレーター: Ready 一覧の task ID・成果物パス・owner・execution mode・入力要件を提示します。タスクの owner は ROLE code BA です。名簿で roles に BA を持つ人の nickname は owner と確認しました。内容を確認してください。
-  ・このタスクを --by owner で claim しますか？
+オーケストレーター: `exec run --auto --track launch --dry-run` で、選ばれるタスクの task ID・成果物パス・owner・execution mode を示します。内容を確認してください。
+  ・このまま実行してよろしいですか？
 
-あなた: はい、提示された情報を確認したので claim してください。
+あなた: はい、実行してください。
 
-オーケストレーター: claim を完了しました。表示された成果物ファイルと生成された result の場所を確認してください。
-  完了条件を満たしたら「完了にして」とお知らせください。
-
-あなた: 成果物の編集が終わりました。完了にしてください。
-
-オーケストレーター: 表示された task ID を完了として記録し、次の Ready タスクを更新しました。
+オーケストレーター: 実行しました。成果物ファイルと `result.md` の場所を示します。後続のタスクは `exec refresh` で Ready に繰り上がります。1 件だけ実行する場合は `--task <task-id>` を使います。
 ```
 
 #### 得られる結果と確認先
 
 - 成果物ファイルおよび `<execution_path>/runs/schedule/<task-id>/<run-id>/` の `result.md` が記録されます。
-- `exec refresh` により後続のタスクが Ready に繰り上がります。
+- 後続のタスクが Ready に繰り上がります。
 
 #### 折りたたんだコマンドと設定差分
 
-`<task-id>` は Ready 一覧に表示された実際の task ID、`<nickname>` は `pm-members.yaml` で担当ロール `BA` を持つ人の nickname（この例では `owner`）に、山括弧ごと置き換えて実行します。`BA` は strategy の担当引数に使う ROLE code であり、`--by owner` の `owner` は人の nickname です。
+`<task-id>` は Ready 一覧に表示された実際の task ID に、山括弧ごと置き換えて実行します。人が担当するタスクは、`exec claim` で着手し、成果物を編集してから `exec complete` で完了を記録します。`--by` には `pm-members.yaml` の nickname（この例では `owner`）を指定します。担当ロール `BA` は strategy の担当引数に使う ROLE code です。
 
 <details>
 <summary>タスク実行の CLI コマンド（クリックで展開）</summary>
 
 ```bash
-# 次のタスクを確認
-npx specdojo exec scheduler --project prj-0001 --by owner --dry-run
+# 実行されるタスクを確認
+npx specdojo exec run --project prj-0001 --auto --track launch --dry-run
 
-# タスクを claim
-npx specdojo exec claim --project prj-0001 --task <task-id> --by <nickname>
+# Ready 順に自動実行
+npx specdojo exec run --project prj-0001 --auto --track launch
 
-# 成果物と result を編集後、完了を記録
-npx specdojo exec complete --project prj-0001 --task <task-id> --by <nickname>
+# 1 件だけ実行する場合
+npx specdojo exec run --project prj-0001 --task <task-id>
 
-# Ready タスクを更新
-npx specdojo exec refresh --project prj-0001
+# 人が担当するタスクの着手と完了
+npx specdojo exec claim --project prj-0001 --task <task-id> --by owner
+npx specdojo exec complete --project prj-0001 --task <task-id> --by owner
 ```
 
 </details>
