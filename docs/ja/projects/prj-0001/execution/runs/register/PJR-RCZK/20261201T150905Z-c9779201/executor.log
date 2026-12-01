@@ -1,0 +1,14 @@
+`specdojo index history <doc-id>` を足しました。`typecheck` と `test:unit` は通り、`lint:ts` も error なしです。この数字は、オーケストレーターが別途走らせる統合テストと検証の前のものです。
+
+- **出力**: 文書ごとに commit の日付・短縮 hash・subject・commit の文の `Refs:` にある項目 ID を、新しい順に出します。名前を変えた commit には変更前のパスも出します。`--include-register`、`--limit`、`--json` も付けました。
+- **名前の変更**: 追跡は `git log --follow` です。
+- **記帳の commit の除外**: 既定では `start`・`review`・`close` などの状態遷移、`publish`、`chore(register)` の merge を、subject で判定して除きます。成果物を変える `exec(register PJR-XXXX): <項目名>` は除きません。
+- **生成物**: 履歴は都度 git から作り、保存しません。
+- **テスト**: `tests/src/docs/doc-history.integration.test.ts` に、記帳の除外、名前の変更の追跡、`Refs:` の抽出を確かめるテストを足しました。この統合テストは、手元でこのファイルだけ走らせて通っています。
+- **文書**: コマンドリファレンスの `index` 章を直し、`docs-editing-guide.md` に 6.5 を足しました。個票の作業内容と対応結果も記入し、CHANGELOG 用に区分 `Added` と文案を書きました。`CHANGELOG.md` と保護された設定は触っていません。
+
+文書サイトの各ページへの最終更新・履歴の表示は、既定でも任意でも組み込まないと決めました。ビルドごとに文書数だけ git を呼ぶ負荷があります。浅い clone の CI では履歴が欠けて表示が不正確になります。要望が出れば、`index history --json` を使った生成を別項目で検討します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"index history コマンド・統合テスト・リファレンス/ガイド更新・個票対応結果を完了。サイト表示は組み込まない判断。","handoff":["判断: 文書サイトの最終更新・履歴表示は組み込まない。理由はビルドごとの git 呼び出しの負荷と、浅い clone の CI で履歴が欠けること。要望が出たら index history --json を使った生成を別項目で検討する。","判断: 記帳の commit は subject の規則（start/review/close/reopen/block/unblock/cancel/note/smoke/publish/merge、chore(register)、exec(register):）で判定する。規則が変われば src/docs/doc-history.ts の正規表現を直す。","CHANGELOG に書く事項: 区分 Added。index history <doc-id> を追加。文書の変更の履歴を、名前の変更をたどり、登録簿の記帳の commit を除いて出す。","保護された設定の変更は不要だった。"],"validations":[{"command":"npm run typecheck","status":"passed","summary":"エラーなし"},{"command":"npm run lint:ts","status":"passed","summary":"error 0、既存の warning のみ"},{"command":"npm run test:unit","status":"passed","summary":"286 files, 4980 tests passed"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/docs/doc-history.integration.test.ts","status":"passed","summary":"4 tests passed"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-rczk-document-history-command.md","status":"passed","summary":"0 issues"}]}
+</specdojo_executor_evidence>
