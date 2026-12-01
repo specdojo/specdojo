@@ -47,3 +47,16 @@
     - field: commit_scope
       from: ""
       to: cdfd
+- v: 1
+  id: reg_108d3a4bc87242398c0ca4665725d5c1
+  ts: "2026-12-01T19:28:05Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_d986e7f220bc4e9c8cce10a71654a9f8
