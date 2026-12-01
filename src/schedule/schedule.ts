@@ -123,7 +123,7 @@ export function collectProjectMilestones(
     }
 
     // A single-track rebuild must not change references into other saved tracks. They can
-    // still use legacy long IDs until their own rebuild; the target track uses its new IDs.
+    // use their saved IDs; newly added combinations in the target track use its new IDs.
     const savedByKey = new Map(
       existingTasks
         .filter(

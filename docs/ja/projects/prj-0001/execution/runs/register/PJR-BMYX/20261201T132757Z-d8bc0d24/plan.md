@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-01T13:44:04.812Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証 test-unit が落ちた。tests/src/exec/schedule/validation.test.ts の findEditedGeneratedTracks の 4 件は、作り直した track の YAML に引き継いだ id を書き出したため、strategy から作り直した結果との比較で、手で直していない track まで直接編集と判定している。比較の側で、引き継いだ id（保存済みの id）を作り直しの結果に反映してから比べるなど、直接編集の検出の意味を保ったまま直す。tests/src/schedule/task-id.test.ts の uses compact IDs for cross-deliverable passes and preserves legacy pass metadata は、項目が 1 つ増えた（id）ために落ちている。どちらもテストを弱めず、意図した動きに合わせて実装かテストの期待値を直し、期待値を変えた場合は理由を個票の対応結果に書く。直した後に npm run test:unit と npm run lint:ts を流して通ることを確かめる。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

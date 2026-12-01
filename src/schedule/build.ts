@@ -875,22 +875,19 @@ export function buildScheduleTrack(
   try {
     for (const [legacyId, task] of taskMap) {
       const old = savedByKey.get(scheduleTaskKey(task));
-      // Reading old long/hash IDs remains supported; an explicit rebuild migrates them.
-      const reusable =
-        old?.id &&
-        old.id.length <= SCHEDULE_TASK_ID_LIMIT &&
-        !/^T-H[0-9a-f]{8}-[0-9a-f]{16}$/.test(old.id);
+      // Saved identities (including implicit legacy IDs) anchor execution history.
+      // Apply the length limit only to combinations that have never been saved.
       const id = !allocateIds
         ? legacyId
-        : reusable
-          ? old.id!
+        : old?.id
+          ? old.id
           : legacyId.length <= SCHEDULE_TASK_ID_LIMIT && !reserved.has(legacyId)
             ? legacyId
             : allocateScheduleTaskId(track, reserved);
       replacements.set(legacyId, id);
       retained.add(id);
       reserved.add(id);
-      tasks.push({ ...task, ...(id !== legacyId || task.id ? { id } : {}) });
+      tasks.push({ ...task, ...(old || id !== legacyId || task.id ? { id } : {}) });
     }
   } catch (error) {
     errors.push(error instanceof Error ? error.message : String(error));
