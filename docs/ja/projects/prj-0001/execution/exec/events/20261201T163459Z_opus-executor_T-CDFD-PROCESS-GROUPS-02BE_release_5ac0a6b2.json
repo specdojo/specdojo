@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "ts": "2026-12-01T16:34:59Z",
+  "type": "release",
+  "task_id": "T-CDFD-PROCESS-GROUPS-02BE",
+  "by": "opus-executor",
+  "msg": "rollback: checkpoint failed"
+}
