@@ -5,20 +5,20 @@ path: docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 88
-graded_at: "2026-12-01T19:12:25.835Z"
-graded_by: sol-review-executor
+score: 87
+graded_at: "2026-12-01T20:03:23.498Z"
+graded_by: opus-review-executor
 content_hash: 05c47392242bb0fa91a02c16ce271bd2f16bca10142e622c81af6a7ead144e43
 source_hashes:
   catalog-entry: de916e7738201caac55cbe963e418520e361f2a2f461aa25a1ce8b501e851a46
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdfd-deprecation: dbbf99f9397aef399b6f5e050a3a7c88d4b567bbf241fef524991851d87976d5
-  dependency:cdfd-exec-cycle: 8e82b26dc2bb42400a56337b550a520fd4ad702f436662493e50777ef69e4704
-  dependency:cdfd-project-config: e8d710d42659ac16179f608e45344f29a843f1caf81490eefd89f456c010c852
-  dependency:cdfd-register: c7d52980ab18628879899392f23c10a68242370ee373b324d8f8a716ecc1d715
+  dependency:cdfd-deprecation: 093027ba538b70b1a9d674844a5c3a2087a09044a73d975b1a89f84e8469c64e
+  dependency:cdfd-exec-cycle: fdbbb6a3d79ab258678f12e474ec6dee13372b15f909b9f59def5fc880f6d168
+  dependency:cdfd-project-config: 27dbeda3c9c0d0426d8fc00f2d89ff15c0216ebcb849dfd9916b9c63518bf91e
+  dependency:cdfd-register: 7e3d7dcd75887084280c839a7eba64588c48a8568a7806224c4f6fc6278ba13d
   dependency:cdfd-routine: 34cc32556f523da049302f198b33ee1c59f3d7e8b73f14019bab1c6d18e25bcf
-  dependency:cdfd-schedule: fdf359042a17b1466f08d73743783004468c6aea9f8c4383423a37dcd1fd422c
+  dependency:cdfd-schedule: 9209f81cecf3ed63345b03f6b1e3471c605ca3646ba9b02f87e5c244df77b735
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
@@ -36,7 +36,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 75
   quality:
@@ -106,8 +106,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -126,7 +126,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 4
-  minor: 2
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -162,6 +162,21 @@ findings:
     cause:
       type: document
   - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 200
+    anchor: >-
+      | [[cdfd-routine\|routine 系の CDFD]]                                             | 定期実行・Job の定義、定時の起動を受けた実行機会の判定と要求
+      | 定義要求、定時の起動（対象プロジェクト）                       | 定期実行の結果（成功・部分完了・スキップ・失敗）と理由が返った       |
+    message: >-
+      cdfd-routine の委譲表（265行）は cdfd-orchestrator へ「定時の起動の発行、停止・再開の調整、操作の要求を受けた監視」を委譲していますが、本書の routine
+      系への委譲行と主要例外には定期実行の停止・再開の調整と監視を受け取るプロセスがありません。受け持つプロセスを本書に定めるか、cdfd-routine の委譲事項を本書の範囲に合わせてください。
+    message_ja: >-
+      cdfd-routine の委譲表（265行）は cdfd-orchestrator へ「定時の起動の発行、停止・再開の調整、操作の要求を受けた監視」を委譲していますが、本書の routine
+      系への委譲行と主要例外には定期実行の停止・再開の調整と監視を受け取るプロセスがありません。受け持つプロセスを本書に定めるか、cdfd-routine の委譲事項を本書の範囲に合わせてください。
+    cause:
+      type: document
+  - id: F004
     severity: major
     rule: vp-dev-implementation-readiness
     line: 152
@@ -174,7 +189,7 @@ findings:
       では実行機会がない場合に何も記録しません。実行記録が生成されない要求でも結果と理由を受領して完了できるよう、要求先からの応答経路と実行記録参照の使い分けを図・入出力表に明記してください。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: major
     rule: vp-qe-omissions-consistency
     line: 170
@@ -189,7 +204,7 @@ findings:
       の主要入力には要求先の結果があり、198〜202行には委譲先ごとの戻す条件がありますが、図には要求先から結果を返す線がなく、入出力表の取得先も実行記録に限定されています。実行記録を作らない拒否・非起動も含めて完了条件を満たす受領経路を定め、図と入出力表を一致させてください。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 189
@@ -206,7 +221,39 @@ findings:
       が含まれていません。引き継ぎの受け取り・起票にも停止範囲と再開条件を適用できるよう、対象プロセスの対応を補ってください。
     cause:
       type: document
-  - id: F006
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 160
+    anchor: >-
+      凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。対話型の運転は
+      1・3〜12・14〜25（4〜5 は開いている引き継ぎがある場合だけ、14〜19 は決めた要求先の 1 本だけ）、自動運転は 2〜3・13・17・20 をたどり、17 は定時の起動として routine
+      系へ渡す。各グループが結果を自らのデータストアへ記録する流れと、例外時の中断・再開の流れは「主要例外とグループ外への委譲」に委ねて省略した。
+    message: >-
+      P-14-03
+      の完了条件は自動運転で「終了の結果として起動元へ返っている」としていますが、図には結果を起動元へ返す線がなく、注記の自動運転の経路（2〜3・13・17・20）も起動元への返却で終わっていません。自動運転で完了条件に到達する線と番号を図と注記に加えてください。
+    message_ja: >-
+      P-14-03
+      の完了条件は自動運転で「終了の結果として起動元へ返っている」としていますが、図には結果を起動元へ返す線がなく、注記の自動運転の経路（2〜3・13・17・20）も起動元への返却で終わっていません。自動運転で完了条件に到達する線と番号を図と注記に加えてください。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 203
+    anchor: >-
+      | [[cdfd-uc-register\|register 系の CDFD]]、`cdfd-uc-schedule`、`cdfd-uc-routine` |
+      系統ごとの横断順序と引き渡し条件（`C-01`〜`C-03`）           | 本書のプロセス ID・例外 ID                                     |
+      ユースケースが運転の調整を求めた                                     |
+    message: >-
+      委譲表で cdfd-register（198行）と cdfd-uc-register（203行）の表示名がともに「register 系の CDFD」となっており、グループ別 CDFD とユースケース別 CDFD
+      を読み分けられません。cdfd-uc-register の表示名をユースケース別であることが分かる名称にしてください。
+    message_ja: >-
+      委譲表で cdfd-register（198行）と cdfd-uc-register（203行）の表示名がともに「register 系の CDFD」となっており、グループ別 CDFD とユースケース別 CDFD
+      を読み分けられません。cdfd-uc-register の表示名をユースケース別であることが分かる名称にしてください。
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-ops-operability
     line: 189
@@ -232,5 +279,7 @@ size_metrics:
   sample: specdojo:cdfd-sample
   sample_characters: 8858
   sample_ratio: 1
+  previous_characters: 8890
+  growth_ratio: 1
   operations_characters: 605
   operations_ratio: 0.07

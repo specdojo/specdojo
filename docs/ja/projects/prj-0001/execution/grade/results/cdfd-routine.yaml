@@ -5,8 +5,8 @@ path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 79
-graded_at: "2026-12-01T19:06:28.758Z"
+score: 78
+graded_at: "2026-12-01T19:57:14.048Z"
 graded_by: sol-review-executor
 content_hash: 34cc32556f523da049302f198b33ee1c59f3d7e8b73f14019bab1c6d18e25bcf
 source_hashes:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 75
   quality:
-    score: 75
+    score: 69
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -89,8 +89,8 @@ viewpoints:
     level: 2
     score: 50
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 1
+    score: 25
   vp-qe-omissions-consistency:
     level: 2
     score: 50
@@ -120,7 +120,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 8
+  major: 9
   minor: 2
   note: 0
 findings:
@@ -241,6 +241,24 @@ findings:
       type: document
   - id: F008
     severity: major
+    rule: vp-qe-verifiability
+    line: 242
+    anchor: >-
+      | `E-05-04` | `P-05-02`                       |
+      別の定期実行の判定・要求が進行中である（重複起動）                                                                     | 今回の起動の試行開始と
+      `P-05-03`                 |
+      試行開始を記録せずに今回の起動を失敗とする。進行中の印が一定時間を超えて残る場合は、止まったものとみなして引き継ぐ                                                      |
+      先行の実行が終わった後の次の起動で、未記録の機会として再び判定する                                      |
+    message: >-
+      E-05-04 は進行中の印が「一定時間」を超えると引き継ぐが、時間の起算点・閾値・境界での動作を示していない。stsd-routine-run 第3.1節の1時間という現行規則と第6章 M-02
+      の引継ぎ未決を参照し、採用する時間条件と引継ぎを許す条件を明示して、先行処理が継続中の場合も期待結果を判定できるようにする。
+    message_ja: >-
+      E-05-04 は進行中の印が「一定時間」を超えると引き継ぐが、時間の起算点・閾値・境界での動作を示していない。stsd-routine-run 第3.1節の1時間という現行規則と第6章 M-02
+      の引継ぎ未決を参照し、採用する時間条件と引継ぎを許す条件を明示して、先行処理が継続中の場合も期待結果を判定できるようにする。
+    cause:
+      type: document
+  - id: F009
+    severity: major
     rule: vp-qe-omissions-consistency
     line: 240
     anchor: >-
@@ -257,7 +275,7 @@ findings:
       は全定義が無効なら要求せず終了するとしており、同じ入力に起動と非起動の両方が成立する。定時起動と人間の即時実行を区別し、表・図の非起動条件を一つの判断に揃える。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
     line: 229
@@ -270,7 +288,7 @@ findings:
       STSD の対応だけを示す。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: major
     rule: vp-ops-operability
     line: 245
@@ -299,5 +317,7 @@ size_metrics:
   sample: specdojo:cdfd-sample
   sample_characters: 8858
   sample_ratio: 0.98
+  previous_characters: 8694
+  growth_ratio: 1
   operations_characters: 401
   operations_ratio: 0.05

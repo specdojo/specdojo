@@ -2,12 +2,12 @@
 id: cdfd-register-grade-criteria
 document: cdfd-register
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md
-graded_at: "2026-12-01T18:49:27.932Z"
+graded_at: "2026-12-01T19:52:46.613Z"
 graded_by: sol-review-executor
-content_hash: c7d52980ab18628879899392f23c10a68242370ee373b324d8f8a716ecc1d715
+content_hash: 7e3d7dcd75887084280c839a7eba64588c48a8568a7806224c4f6fc6278ba13d
 summary:
-  satisfied: 2
-  unsatisfied: 2
+  satisfied: 3
+  unsatisfied: 1
   total: 4
 criteria:
   - id: DC-001
@@ -34,5 +34,4 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: 通信・権限・競合・push による同期失敗の検出条件と、未共有記録を保持して共有完了後に再開する条件が不足している。
+    status: satisfied

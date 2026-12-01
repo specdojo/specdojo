@@ -4,11 +4,11 @@ document: cdfd-register
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-01T18:49:27.932Z"
+verdict: pass
+score: 98
+graded_at: "2026-12-01T19:52:46.613Z"
 graded_by: sol-review-executor
-content_hash: c7d52980ab18628879899392f23c10a68242370ee373b324d8f8a716ecc1d715
+content_hash: 7e3d7dcd75887084280c839a7eba64588c48a8568a7806224c4f6fc6278ba13d
 source_hashes:
   catalog-entry: 3608e3ab9569d20d42daae270ce39f209e652feabe54cdf4c501a59b2dd0fec7
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -21,21 +21,21 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
-    score: 83
+    score: 100
   consistency:
-    score: 63
+    score: 100
   architecture:
     score: 100
   usability:
     score: 94
   implementation:
-    score: 88
+    score: 100
   quality:
-    score: 75
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,14 +59,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -77,8 +77,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -86,14 +86,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
-  vp-qe-verifiability:
-    level: 2
-    score: 50
-  vp-qe-omissions-consistency:
     level: 3
     score: 75
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -120,90 +120,41 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 5
-  minor: 4
+  major: 0
+  minor: 2
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-ba-requirements-completeness
-    line: 24
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 176
     anchor: >-
-      | `P-02-03`   | 対応方針決定         | 対応が要る項目について、どの経路で対応するか、待つなら何を待つかを決め、対応の漏れを防ぐ。    |
-      PM（対応対象の承認は人間）                           | `note`
-      以外の項目が起票された、実行サイクルから補完が必要な不足事項が返された、または終えた項目が活動中の状態へ再開された          |
-      対応方針と承認した対象への対応要求が実行サイクルへ出されている、または待機理由と再開条件が個票に記録されている。                                              |
-      条件付き（`note` と、対応せずに終える項目では起動せず、`P-02-01` の記録または `P-02-04` で完了する） |
+      | `E-02-04` | `P-02-03`、`P-02-04` | 状態変更の前提を満たさない（終えた項目への待機・終了・却下・延期、活動中の項目の再開、`note` の却下・延期、`note`
+      の結論なしの終了、個票の作業内容の表が終了の条件を満たさない、空の待機理由） | その項目の状態変更                                                                
+      |
+      個票・イベントを変更せず、拒否の理由を示す                                                                                                                                                                
+      |
+      先に再開する、結論・待機理由を補う、または作業内容の表を整えてから再実施する                                                                                                                                                
+      |
     message: >-
-      P-02-03 は「note 以外の項目が起票された」を起動条件とし、完了経路を実行サイクルへの対応要求または待機としているため、epic 自身も実行要求の対象になる。epic は track
-      の全体計画として扱い、具体作業は子項目へ渡す正常経路と、実行サイクルへ渡す対象条件を明記する必要がある。
+      E-02-04 は、終えた項目への状態変更、活動中の項目の再開、note の却下・延期・結論なしの終了など、stsd-register-entry の「5.1. 共通条件と審査・承認」「5.5.
+      現行制約との対応」にある条件を再掲している。条件の列挙を該当節への参照に置き換え、ここには停止範囲・拒否時の扱い・再開位置を残せば判断情報を失わず重複を減らせる。
     message_ja: >-
-      P-02-03 は「note 以外の項目が起票された」を起動条件とし、完了経路を実行サイクルへの対応要求または待機としているため、epic 自身も実行要求の対象になる。epic は track
-      の全体計画として扱い、具体作業は子項目へ渡す正常経路と、実行サイクルへ渡す対象条件を明記する必要がある。
+      E-02-04 は、終えた項目への状態変更、活動中の項目の再開、note の却下・延期・結論なしの終了など、stsd-register-entry の「5.1. 共通条件と審査・承認」「5.5.
+      現行制約との対応」にある条件を再掲している。条件の列挙を該当節への参照に置き換え、ここには停止範囲・拒否時の扱い・再開位置を残せば判断情報を失わず重複を減らせる。
     cause:
       type: document
   - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 24
-    anchor: >-
-      | `P-02-03`   | 対応方針決定         | 対応が要る項目について、どの経路で対応するか、待つなら何を待つかを決め、対応の漏れを防ぐ。    |
-      PM（対応対象の承認は人間）                           | `note`
-      以外の項目が起票された、実行サイクルから補完が必要な不足事項が返された、または終えた項目が活動中の状態へ再開された          |
-      対応方針と承認した対象への対応要求が実行サイクルへ出されている、または待機理由と再開条件が個票に記録されている。                                              |
-      条件付き（`note` と、対応せずに終える項目では起動せず、`P-02-01` の記録または `P-02-04` で完了する） |
-    message: >-
-      本書の P-02-03 は note 以外を起動対象として epic
-      自身への対応要求を除外していないが、docs/ja/product/010-business-specs/020-data-model/stsd-register-entry.md の「2. 適用範囲」は epic 自身を
-      exec run —register・夜間 queue の対象にせず、具体作業を子 todo で実施すると定めている。epic の非実行経路を明示して両文書の対象境界を一致させる必要がある。
-    message_ja: >-
-      本書の P-02-03 は note 以外を起動対象として epic
-      自身への対応要求を除外していないが、docs/ja/product/010-business-specs/020-data-model/stsd-register-entry.md の「2. 適用範囲」は epic 自身を
-      exec run —register・夜間 queue の対象にせず、具体作業を子 todo で実施すると定めている。epic の非実行経路を明示して両文書の対象境界を一致させる必要がある。
-    cause:
-      type: document
-  - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 173
-    anchor: >-
-      | `E-02-04` | `P-02-03`、`P-02-04` | 状態変更の前提を満たさない（終えた項目への待機・終了・却下・延期、活動中の項目の再開、`note` の却下・延期、`note`
-      の結論なしの終了、個票の作業内容の表が終了の条件を満たさない、空の待機理由） | その項目の状態変更                                     |
-      個票・イベントを変更せず、拒否の理由を示す                                           | 先に再開する、結論・待機理由を補う、または作業内容の表を整えてから再実施する          
-      |
-    message: >-
-      E-02-04 は、終えた項目への状態変更、活動中の項目の再開、note の却下・延期・結論なしの終了など、stsd-register-entry の「5.1. 共通条件と審査・承認」「5.5.
-      現行制約との対応」にある条件を再掲している。条件の列挙を該当節への参照に置き換え、ここには停止範囲・拒否時の扱い・再開位置を残せば判断情報を失わず重複を減らせる。
-    message_ja: >-
-      E-02-04 は、終えた項目への状態変更、活動中の項目の再開、note の却下・延期・結論なしの終了など、stsd-register-entry の「5.1. 共通条件と審査・承認」「5.5.
-      現行制約との対応」にある条件を再掲している。条件の列挙を該当節への参照に置き換え、ここには停止範囲・拒否時の扱い・再開位置を残せば判断情報を失わず重複を減らせる。
-    cause:
-      type: document
-  - id: F004
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 170
-    anchor: >-
-      | `E-02-01` | `P-02-01`            | ID の競合（指定した ID が登録簿に既にある）、または ID
-      の形式が合わない                                                                                                                       
-      | その項目の個票・イベントの書き込みと後続のプロセス     | 書き込まず、競合した ID を示す                                                       | 別の ID
-      を指定するか、ID を省いて自動採番で再起票する                                  |
-    message: >-
-      P-02-01 は既存個票の更新も扱うが、E-02-01 は「指定した ID が登録簿に既にある」だけで書き込みを拒否する条件になっている。新規起票の重複 ID と、更新対象自身を特定する既存 ID
-      を区別し、通常の更新を拒否しない適用条件を明記する必要がある。
-    message_ja: >-
-      P-02-01 は既存個票の更新も扱うが、E-02-01 は「指定した ID が登録簿に既にある」だけで書き込みを拒否する条件になっている。新規起票の重複 ID と、更新対象自身を特定する既存 ID
-      を区別し、通常の更新を拒否しない適用条件を明記する必要がある。
-    cause:
-      type: document
-  - id: F005
     severity: minor
     rule: vp-qe-done-criteria
-    line: 173
+    line: 176
     anchor: >-
       | `E-02-04` | `P-02-03`、`P-02-04` | 状態変更の前提を満たさない（終えた項目への待機・終了・却下・延期、活動中の項目の再開、`note` の却下・延期、`note`
-      の結論なしの終了、個票の作業内容の表が終了の条件を満たさない、空の待機理由） | その項目の状態変更                                     |
-      個票・イベントを変更せず、拒否の理由を示す                                           | 先に再開する、結論・待機理由を補う、または作業内容の表を整えてから再実施する          
+      の結論なしの終了、個票の作業内容の表が終了の条件を満たさない、空の待機理由） | その項目の状態変更                                                                
+      |
+      個票・イベントを変更せず、拒否の理由を示す                                                                                                                                                                
+      |
+      先に再開する、結論・待機理由を補う、または作業内容の表を整えてから再実施する                                                                                                                                                
       |
     message: >-
       DC-003 は状態の定義と遷移を STSD への参照に留めることを求めるが、E-02-04 は終端からの変更禁止、活動中からの再開禁止、note の終了条件などを本文で再規定している。遷移の許否条件は STSD
@@ -211,89 +162,21 @@ findings:
     message_ja: >-
       DC-003 は状態の定義と遷移を STSD への参照に留めることを求めるが、E-02-04 は終端からの変更禁止、活動中からの再開禁止、note の終了条件などを本文で再規定している。遷移の許否条件は STSD
       の該当節へ参照を集約する必要がある。
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 176
-    anchor: >-
-      | `E-02-07` | `P-02-01`〜`P-02-04` | 同期の失敗（確定が hook・メッセージの検査で拒否された、hook
-      の整形後も対象が残った、確定中に中断された）                                                                                       |
-      登録簿の確定と同期、その記録を前提とする後続の起動     | 記録は作業ツリーに残し、確定していない対象と原因を示す。中断では確定の準備を取り消す | 原因を直し、残った記録を確定・同期してから、対応要求や schedule
-      系への引き渡しを進める |
-    message: >-
-      DC-004 が求める同期失敗について、E-02-07 の検出条件は hook・メッセージ検査・確定中断に限られ、通信・権限・同期時の競合・push 失敗を判定できない。未共有の記録やローカル commit
-      を保持する扱いと、共有完了を確認して後続を再開する条件を追加する必要がある。
-    message_ja: >-
-      DC-004 が求める同期失敗について、E-02-07 の検出条件は hook・メッセージ検査・確定中断に限られ、通信・権限・同期時の競合・push 失敗を判定できない。未共有の記録やローカル commit
-      を保持する扱いと、共有完了を確認して後続を再開する条件を追加する必要がある。
-    cause:
-      type: document
-  - id: F007
-    severity: major
-    rule: vp-qe-verifiability
-    line: 176
-    anchor: >-
-      | `E-02-07` | `P-02-01`〜`P-02-04` | 同期の失敗（確定が hook・メッセージの検査で拒否された、hook
-      の整形後も対象が残った、確定中に中断された）                                                                                       |
-      登録簿の確定と同期、その記録を前提とする後続の起動     | 記録は作業ツリーに残し、確定していない対象と原因を示す。中断では確定の準備を取り消す | 原因を直し、残った記録を確定・同期してから、対応要求や schedule
-      系への引き渡しを進める |
-    message: >-
-      E-02-07
-      は同期失敗を扱うとしているが、列挙する検出条件は確定処理の失敗だけであり、「残った記録を確定・同期してから」という再開条件にも共有成功を確認する基準がない。確定済みで未共有の場合を含め、同期失敗の検出事実と共有先への反映を確認する
-      pass / fail 条件を明記する必要がある。
-    message_ja: >-
-      E-02-07
-      は同期失敗を扱うとしているが、列挙する検出条件は確定処理の失敗だけであり、「残った記録を確定・同期してから」という再開条件にも共有成功を確認する基準がない。確定済みで未共有の場合を含め、同期失敗の検出事実と共有先への反映を確認する
-      pass / fail 条件を明記する必要がある。
-    cause:
-      type: document
-  - id: F008
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 140
-    anchor: 'approver_lane.close_reopen -> pm_lane.response_plan: "19. 活動中へ再開した項目"'
-    message: >-
-      図の19番と143行の注記は活動中へ再開した項目を一律に P-02-03 へ渡すが、24行の必須性は note では P-02-03 を起動しないと定めている。19番を対応方針決定が必要な項目に限定し、note
-      は記録更新へ戻る経路を示す必要がある。
-    message_ja: >-
-      図の19番と143行の注記は活動中へ再開した項目を一律に P-02-03 へ渡すが、24行の必須性は note では P-02-03 を起動しないと定めている。19番を対応方針決定が必要な項目に限定し、note
-      は記録更新へ戻る経路を示す必要がある。
-    cause:
-      type: document
-  - id: F009
-    severity: major
-    rule: vp-ops-operability
-    line: 176
-    anchor: >-
-      | `E-02-07` | `P-02-01`〜`P-02-04` | 同期の失敗（確定が hook・メッセージの検査で拒否された、hook
-      の整形後も対象が残った、確定中に中断された）                                                                                       |
-      登録簿の確定と同期、その記録を前提とする後続の起動     | 記録は作業ツリーに残し、確定していない対象と原因を示す。中断では確定の準備を取り消す | 原因を直し、残った記録を確定・同期してから、対応要求や schedule
-      系への引き渡しを進める |
-    message: >-
-      共有時の例外が commit 前後の失敗に偏り、通信・権限・競合・push 失敗でローカル commit
-      が残った場合の復旧を扱っていない。docs/ja/specdojo/guides/register-operation-guide.md
-      の「専用ブランチへの同期」に対応する形で、記録を保持して再起票を避け、未共有分を同期した後に後続へ戻る経路を示す必要がある。
-    message_ja: >-
-      共有時の例外が commit 前後の失敗に偏り、通信・権限・競合・push 失敗でローカル commit
-      が残った場合の復旧を扱っていない。docs/ja/specdojo/guides/register-operation-guide.md
-      の「専用ブランチへの同期」に対応する形で、記録を保持して再起票を避け、未共有分を同期した後に後続へ戻る経路を示す必要がある。
     cause:
       type: document
 done_criteria:
-  satisfied: 2
+  satisfied: 3
   total: 4
   unsatisfied:
     DC-003:
       - ARC
-    DC-004:
-      - QE
   detail_ref: cdfd-register-grade-criteria
 size_metrics:
-  characters: 7274
+  characters: 8279
   sample: specdojo:cdfd-sample
   sample_characters: 8858
-  sample_ratio: 0.82
+  sample_ratio: 0.93
+  previous_characters: 7274
+  growth_ratio: 1.14
   operations_characters: 179
   operations_ratio: 0.02

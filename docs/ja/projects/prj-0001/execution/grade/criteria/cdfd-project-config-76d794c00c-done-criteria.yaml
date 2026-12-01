@@ -2,12 +2,12 @@
 id: cdfd-project-config-grade-criteria
 document: cdfd-project-config
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md
-graded_at: "2026-12-01T19:00:49.790Z"
-graded_by: sol-review-executor
-content_hash: e8d710d42659ac16179f608e45344f29a843f1caf81490eefd89f456c010c852
+graded_at: "2026-12-01T19:50:32.803Z"
+graded_by: opus-review-executor
+content_hash: 27dbeda3c9c0d0426d8fc00f2d89ff15c0216ebcb849dfd9916b9c63518bf91e
 summary:
-  satisfied: 3
-  unsatisfied: 1
+  satisfied: 4
+  unsatisfied: 0
   total: 4
 criteria:
   - id: DC-001
@@ -27,8 +27,7 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: E-01-04 の部分配置後の再実施指示が P-01-01 の稼働構成未作成条件と矛盾し、再開可否を一意に判定できない。
+    status: satisfied
   - id: DC-004
     text: 稼働構成の変更の承認が人間の判断として表され、承認境界が承認できること
     roles:

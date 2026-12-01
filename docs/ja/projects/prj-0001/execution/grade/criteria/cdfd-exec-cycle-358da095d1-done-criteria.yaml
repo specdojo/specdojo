@@ -2,12 +2,12 @@
 id: cdfd-exec-cycle-grade-criteria
 document: cdfd-exec-cycle
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md
-graded_at: "2026-12-01T18:42:22.894Z"
-graded_by: sol-review-executor
-content_hash: 8e82b26dc2bb42400a56337b550a520fd4ad702f436662493e50777ef69e4704
+graded_at: "2026-12-01T19:59:41.354Z"
+graded_by: opus-review-executor
+content_hash: fdbbb6a3d79ab258678f12e474ec6dee13372b15f909b9f59def5fc880f6d168
 summary:
-  satisfied: 2
-  unsatisfied: 2
+  satisfied: 3
+  unsatisfied: 1
   total: 4
 criteria:
   - id: DC-001
@@ -16,7 +16,9 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 成果物を更新しない直接実行の Job と登録項目の対応結果について、実行・評価・完了の共通プロセスを成立させる適用条件と入出力が不足している。
+    reason: >-
+      成果物を更新しない登録項目は評価を経ずに完了照合へ進むとされるが、P-11-01 の起動条件が grade・finding を前提とし、全体概要 P-08
+      の登録項目の対応結果の評価も詳細化されていないため、同じプロセスで矛盾なく説明できていない。
   - id: DC-002
     text: 実行計画、Kata、稼働構成、成果物、登録簿、実行記録、評価結果への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致していること
     roles:
@@ -28,8 +30,7 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: Job の busy、前提条件不成立、同一実行機会の処理済みを区別した検出条件・返却結果・再試行条件が不足している。
+    status: satisfied
   - id: DC-004
     text: 承認と完了の確定を AI Agent の自動処理として表していないこと
     roles:

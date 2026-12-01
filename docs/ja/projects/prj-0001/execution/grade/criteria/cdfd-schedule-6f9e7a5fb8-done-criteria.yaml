@@ -2,12 +2,12 @@
 id: cdfd-schedule-grade-criteria
 document: cdfd-schedule
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md
-graded_at: "2026-12-01T18:36:39.840Z"
-graded_by: sol-review-executor
-content_hash: fdf359042a17b1466f08d73743783004468c6aea9f8c4383423a37dcd1fd422c
+graded_at: "2026-12-01T19:54:34.651Z"
+graded_by: opus-review-executor
+content_hash: 9209f81cecf3ed63345b03f6b1e3471c605ca3646ba9b02f87e5c244df77b735
 summary:
-  satisfied: 2
-  unsatisfied: 1
+  satisfied: 3
+  unsatisfied: 0
   total: 3
 criteria:
   - id: DC-001
@@ -27,5 +27,4 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: 入力が変わらなくても生成済み出力が欠落した場合など、生成を省略せず再実行する主要条件と継続条件が不足している。
+    status: satisfied
