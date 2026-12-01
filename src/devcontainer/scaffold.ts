@@ -186,7 +186,23 @@ export function generateSshConfigSample(ports: number[]): string {
   return lines.join("\n");
 }
 
-export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptions): Promise<void> {
+export interface DevcontainerFiles {
+  devcontainer: Record<string, unknown>;
+  postCreateScript: string;
+  tmuxConfTemplate?: string;
+  emacsInitTemplate?: string;
+  vimrcTemplate?: string;
+  extensionsFile?: Record<string, unknown>;
+  specdojoTmuxScript: string;
+  sshConfigScript: string;
+}
+
+export type RenderDevcontainerOptions = Omit<RunDevcontainerScaffoldOptions, "force" | "dryRun">;
+
+/** 書き込まずに、devcontainer の scaffold が作るファイルの中身を組み立てる。 */
+export async function renderDevcontainerFiles(
+  opts: RenderDevcontainerOptions,
+): Promise<DevcontainerFiles> {
   const {
     packageRoot,
     repoRoot,
@@ -197,8 +213,6 @@ export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptio
     ollama,
     cron,
     tmux,
-    force,
-    dryRun,
   } = opts;
   if (preset !== undefined && !DEVCONTAINER_PRESETS.includes(preset as DevcontainerPreset)) {
     throw new Error(
@@ -211,17 +225,7 @@ export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptio
   const effectiveTmux = tmux || includesRecommended;
   const effectiveOllama = ollama || full;
   const effectiveCron = cron || full;
-  const devcontainerDir = path.join(repoRoot, ".devcontainer");
   const workspaceName = resolveWorkspaceName(repoRoot, workspaceNameOverride);
-
-  if (existsSync(devcontainerDir) && !force) {
-    if (dryRun) {
-      process.stdout.write(`[dry-run] skipped: .devcontainer/ already exists\n`);
-    } else {
-      process.stdout.write(`Skipped (already exists): .devcontainer/\n`);
-    }
-    return;
-  }
 
   const templateDir = path.join(packageRoot, "templates", "devcontainer");
   if (!existsSync(templateDir)) {
@@ -470,6 +474,40 @@ fi`);
 
   const publishedPorts = extractPublishedPorts(devcontainer);
   const sshConfigScript = generateSshConfigSample(publishedPorts);
+
+  return {
+    devcontainer,
+    postCreateScript,
+    tmuxConfTemplate,
+    emacsInitTemplate,
+    vimrcTemplate,
+    extensionsFile,
+    specdojoTmuxScript,
+    sshConfigScript,
+  };
+}
+
+export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptions): Promise<void> {
+  const { repoRoot, force, dryRun } = opts;
+  const devcontainerDir = path.join(repoRoot, ".devcontainer");
+  if (existsSync(devcontainerDir) && !force) {
+    if (dryRun) {
+      process.stdout.write(`[dry-run] skipped: .devcontainer/ already exists\n`);
+    } else {
+      process.stdout.write(`Skipped (already exists): .devcontainer/\n`);
+    }
+    return;
+  }
+  const {
+    postCreateScript,
+    devcontainer,
+    tmuxConfTemplate,
+    emacsInitTemplate,
+    vimrcTemplate,
+    extensionsFile,
+    specdojoTmuxScript,
+    sshConfigScript,
+  } = await renderDevcontainerFiles(opts);
 
   if (dryRun) {
     process.stdout.write(`[dry-run] would write: .devcontainer/devcontainer.json\n`);
