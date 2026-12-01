@@ -86,3 +86,19 @@
       from: "executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
       to: "-"
   previous_event_id: reg_ba863e2d8e2e4bc88ba152b85a2730b7
+- v: 1
+  id: reg_926e2b715cf94d4fb98b3c5f9ed74378
+  ts: "2026-12-01T12:31:02Z"
+  action: wait
+  actor: gemma26-reporter
+  from_status: in-progress
+  to_status: waiting
+  reason: "agent exited with non-zero code: executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "agent exited with non-zero code: executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+  previous_event_id: reg_ad92f6afb5134e7ea1c2a3562dda48e6
