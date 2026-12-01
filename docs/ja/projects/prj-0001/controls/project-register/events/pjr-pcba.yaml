@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_1479d81aa4cd46899631865c957beb51
+  ts: "2026-12-01T22:56:49Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 成果物リファレンスの表に、型（rulebook・sample・template・recipe）の列を生成する
+    - field: description
+      from: ""
+      to: deliverables-reference.md の表に ru・sa・te・re の型の列を足し、rulebook の frontmatter から生成して、どの型が整備されているかを一覧できるようにする
+    - field: input
+      from: ""
+      to: '["2026-12-02 に利用者から、どの型に sample・template・recipe が整備されているかを成果物リファレンスの表で一覧したいと要望があった","利用者が決めたこと（推奨案）は次のとおり。「型」の列を 1 つ足し、ru・sa・te・re の略語を文書へのリンクで並べる。無いものは —、not-needed は出さない。表の上に略語の凡例を置く。既存の「作成レシピ」の列は「型」の列にまとめて消す。列の中身は手で書かず、rulebook の frontmatter（sample・recipe・template）から生成し、古くなったら検査で分かるようにする","成果物リファレンスは手で書いた表で、rulebook へのリンクがある行は 87 行。rulebook は 115 件"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: commit_type
+      from: ""
+      to: feat
+    - field: commit_scope
+      from: ""
+      to: docs
