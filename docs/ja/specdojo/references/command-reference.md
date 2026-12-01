@@ -1371,10 +1371,9 @@ specdojo exec worktree prune --project prj-0001
 
 `index history <id>` は、doc id の文書について `git log --follow` で名前の変更をたどり、commit の日付・短縮 hash・subject・commit の文の `Refs:` にある登録簿の項目 ID（例 `PJR-TTVM`）を新しい順に出します。名前を変えた commit には変更前のパスも出します。登録簿の記帳の commit（`start`・`review`・`close` などの状態遷移、応答の公開、`chore(register)` の専用ブランチからの merge）は既定で除き、`--include-register` で含めます。`--limit <n>` で件数を絞り、`--json` で機械可読の出力にします。履歴は git から都度作り、生成物は保存しません。ID が索引に無ければ終了コード 1 です。
 
-`index stale-translations` は、翻訳の variant（`.specdojo/index-config.yaml` の `locales` のうち正本の `ja` を除く言語の `docs/<locale>/` 配下の Markdown）ごとに、frontmatter の `specdojo.translated_from.commit` より後に正本（`docs/<translated_from.locale>/` の同じパス。`locale` がなければ `ja`）を変えた commit があるかを調べ、古くなった翻訳を一覧にします。各行に翻訳のパス、正本のパス、`translated_from.commit`、その後に正本を変えた commit の数と最新の commit を出します。差分は `git log <translated_from.commit>.. -- <正本のパス>` で確かめます。次の翻訳は古い翻訳と区別して一覧に出します。
+`index stale-translations` は翻訳の `specdojo.translated_from.source_hash` と正本（`docs/<locale>/` の同じパス、`locale` の既定は `ja`）の現在のファイル全体の SHA-256 を比べます。翻訳時に `sha256sum <正本のパス>` で求めた値と翻訳日 `date`（引用符付き `YYYY-MM-DD`）を記録してください。frontmatter も含むため grade の `content_hash` と同じ範囲です。古い場合は `git log -p --since=<翻訳日> -- <正本のパス>` で変更を確認できます。未コミットの変更は `git diff -- <正本のパス>` でも確認してください。
 
-- `missing-translated-from`: `translated_from.commit` がない
-- `commit-not-found`: commit が git に見つからない
+- `missing-translated-from`: 有効な `source_hash` または `date` がない。旧形式の `commit` のみの場合も、翻訳内容を確認してから記録を更新する
 - `source-missing`: 正本のファイルがない
 
 既定では一覧を出すだけで終了コード 0 の警告です。`--strict` を付けると、新しい翻訳以外が 1 件でもあれば終了コード 1 にします。翻訳の自動書き換えや直しの起票は行いません。

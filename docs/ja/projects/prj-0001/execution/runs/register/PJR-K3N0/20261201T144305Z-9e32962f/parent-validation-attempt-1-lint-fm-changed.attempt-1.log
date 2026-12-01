@@ -1,0 +1,88 @@
+parent validation: lint-fm-changed
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.11.0 lint:fm:changed
+> node tools/lint-changed.mjs fm
+
+
+
+--- stderr ---
+[4m[31mdocs/ja/projects/prj-0001/controls/project-register/pjr-k3n0-translation-source-hash.md[39m[24m
+ [31merror[39m [1mCannot process file[22m
+  [1m[cause][22m:
+    Error: strict mode: required property "source_hash" is not defined at "file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/docs/specdojo/schemas/v1/common-frontmatter.schema.yaml#/properties/translated_from/anyOf/0" (strictRequired)
+    at checkStrictMode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/util.ts:211:28)
+    at Object.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/vocabularies/validation/required.ts:45:26)
+    at keywordCode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:532:9)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:265:9)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+    at CodeGen.block (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:700:20)
+    at iterateKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:262:7)
+    at groupKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:241:7)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:233:38)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+
+[4m[31mdocs/ja/specdojo/guides/docs-structure-guide.md[39m[24m
+ [31merror[39m [1mCannot process file[22m
+  [1m[cause][22m:
+    Error: strict mode: required property "source_hash" is not defined at "file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/docs/specdojo/schemas/v1/common-frontmatter.schema.yaml#/properties/translated_from/anyOf/0" (strictRequired)
+    at checkStrictMode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/util.ts:211:28)
+    at Object.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/vocabularies/validation/required.ts:45:26)
+    at keywordCode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:532:9)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:265:9)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+    at CodeGen.block (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:700:20)
+    at iterateKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:262:7)
+    at groupKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:241:7)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:233:38)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+
+[4m[31mdocs/ja/specdojo/references/command-reference.md[39m[24m
+ [31merror[39m [1mCannot process file[22m
+  [1m[cause][22m:
+    Error: strict mode: required property "source_hash" is not defined at "file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/docs/specdojo/schemas/v1/common-frontmatter.schema.yaml#/properties/translated_from/anyOf/0" (strictRequired)
+    at checkStrictMode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/util.ts:211:28)
+    at Object.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/vocabularies/validation/required.ts:45:26)
+    at keywordCode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:532:9)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:265:9)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+    at CodeGen.block (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:700:20)
+    at iterateKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:262:7)
+    at groupKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:241:7)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:233:38)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+
+[4m[31mdocs/ja/specdojo/standards/document-metadata-standard.md[39m[24m
+ [31merror[39m [1mCannot process file[22m
+  [1m[cause][22m:
+    Error: strict mode: required property "source_hash" is not defined at "file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/docs/specdojo/schemas/v1/common-frontmatter.schema.yaml#/properties/translated_from/anyOf/0" (strictRequired)
+    at checkStrictMode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/util.ts:211:28)
+    at Object.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/vocabularies/validation/required.ts:45:26)
+    at keywordCode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:532:9)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:265:9)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+    at CodeGen.block (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:700:20)
+    at iterateKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:262:7)
+    at groupKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:241:7)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:233:38)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+
+[4m[31mdocs/ja/specdojo/standards/id-and-file-naming-standard.md[39m[24m
+ [31merror[39m [1mCannot process file[22m
+  [1m[cause][22m:
+    Error: strict mode: required property "source_hash" is not defined at "file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/docs/specdojo/schemas/v1/common-frontmatter.schema.yaml#/properties/translated_from/anyOf/0" (strictRequired)
+    at checkStrictMode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/util.ts:211:28)
+    at Object.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/vocabularies/validation/required.ts:45:26)
+    at keywordCode (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:532:9)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:265:9)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+    at CodeGen.block (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:700:20)
+    at iterateKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:262:7)
+    at groupKeywords (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:241:7)
+    at <anonymous> (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/validate/index.ts:233:38)
+    at CodeGen.code (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-K3N0/packages/docs-lint/node_modules/ajv/lib/compile/codegen/index.ts:545:33)
+
+[31m✖[39m 5 errors

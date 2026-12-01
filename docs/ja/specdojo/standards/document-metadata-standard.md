@@ -397,3 +397,5 @@ specdojo:
 - `.vscode/settings.json` の `yaml.schemas` へ YAML データファイルの対応表を重複管理しない。VS Code の YAML 拡張は modeline を読み、CLI 検証も同じ宣言を読む。
 - schema 検証が不要な YAML には `# specdojo-schema: none reason=<reason>` を先頭コメントで明示する。template のように modeline は必要だが完成前プレースホルダにより検証対象外とする YAML には `# specdojo-schema: validate=false reason=template` を併記する。
 - スキーマの適用状況は、対象ファイルへ一時的に不正なキー（YAML データファイル・Frontmatter）や不足した章（Markdown 本文）を作り、エディタまたは検証コマンドがエラーを報告するかで確認できる。エラーが出ない場合は、意図したスキーマが適用されていない。
+
+翻訳の `specdojo.translated_from` は正本の `locale`、翻訳時の正本ファイル全体の SHA-256 `source_hash`、翻訳日 `date` を記録します。旧形式の `commit` は読み込めますが鮮度判定には使いません。運用は [[specdojo:command-reference|コマンドリファレンス]] を参照してください。
