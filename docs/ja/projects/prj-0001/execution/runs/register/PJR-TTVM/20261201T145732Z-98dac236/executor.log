@@ -1,0 +1,14 @@
+`register add` と `register update` に `--batch <file>` を足しました。複数の項目を 1 回の記帳と 1 件の commit にまとめて起票・更新できます。新しい統合テスト 9 件と `tests/src/register` の単体テスト 547 件は、手元の単独実行で通りました。`npm run typecheck` も通り、ESLint は既存の行数の警告のみです。その他の親の検証は未実施です。
+
+- **書式**: YAML の `items` に項目を並べます。キーは `depends_on` のような snake_case で、章は `sections`（章名: 本文）で指定します。schema（`src/register/batch.ts` 内）で検査し、不備は全件分まとめて報告して何も書きません。
+- **commit**: 既存の複数項目の記帳の仕組みに載せたので、commit は 1 件です。subject と `{id}` には全項目の ID がカンマ区切りで入ります。登録簿の専用ブランチを有効にした project でも、登録簿ブランチへの commit は 1 件でした（テストで確認）。
+- **検査失敗時**: `--commit` なしでも、書き込む前に全項目を dry-run で検査します。`--dry-run` は項目ごとに仮 ID と個票を表示します。
+- **`update`**: 同じ `id` の重複は拒否します。
+- **既存オプション**: `--type`・`--title`（add）と `--id`（update）は commander の必須指定から手動検査に変えました。エラー文言は `required option '--type <type>' not specified (or use --batch)` です。
+- **直したもの**: `command-reference.md`、`register-operation-guide.md`、個票の対応結果です。
+- **未実施**: 保護された設定（`.agents/` の skill とオーケストレーター本文）は変えていません。skill・本文の案は個票の作業内容 No 4 に `open` で残し、案は対応結果 5.3 に書きました。
+- **`CHANGELOG.md`**: 変えていません。区分と行の文案は個票の対応結果 5.4 にあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"register add/update に --batch <file> (YAML, ajv schema) を実装。1回の記帳・1 commit、検査失敗で無書き込み、sync 有効 project でも 1 commit。統合テスト9件と register 単体テスト547件が通過。docs と個票を更新。skill/orchestrator 本文は保護設定のため案のみ記載。","handoff":["保護設定の変更案（未適用）: .agents/skills/specdojo-onboarding/SKILL.md、.agents/skills/prj-0001-release/SKILL.md、orchestrator 本文（.agents/specdojo-orchestrator.agent.md と4環境ラッパー）の起票手順に『複数項目の起票・更新は --batch <file>（YAML items、sections で章指定）で1回の記帳・1 commit にまとめる』を追記する。個票の作業内容 No4 は open のまま。","決定: 書式は YAML・snake_case キー・schema は TS 内定義（docs/specdojo/schemas へは置かない）。同じ batch 内の別項目への depends_on/from は拒否（dry-run と実書き込みで結果が割れるため）。--batch と単体項目オプションの併用は拒否。外部 project への --batch は未対応。","CHANGELOG に書く事項: 区分 Added。『register add と register update に --batch <file> を追加した。複数の項目を 1 回の記帳と 1 件の commit で起票・更新でき、1 件でも検査に落ちた場合は何も書かない。』","単体指定の --type/--title (add) と --id (update) を commander の必須指定から手動検査に変更（エラー文言が変わる）。"],"validations":[{"command":"npx vitest run tests/src/register/batch.integration.test.ts --config vitest.integration.config.ts","status":"passed","summary":"9 tests passed"},{"command":"npx vitest run tests/src/register --config vitest.unit.config.ts","status":"passed","summary":"27 files, 547 tests passed"},{"command":"npx eslint src/register tests/src/register/batch.integration.test.ts","status":"passed","summary":"0 errors, existing max-lines warnings only"},{"command":"npx prettier --check docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/register-operation-guide.md","status":"passed","summary":"formatted"}]}
+</specdojo_executor_evidence>
