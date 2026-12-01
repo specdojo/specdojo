@@ -37,6 +37,7 @@ update は agent の定義と skill しか新しい版と比べないため、�
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-01）: 1 回目は `lefthook.yml` だけを比べ、lefthook と一緒に配る hook の入口のファイル（`LEFTHOOK_TOOL_FILES` の `install-lefthook.mjs`・`specdojo-pre-commit.mjs`・`specdojo-pre-push.mjs`・`specdojo-evidence-scan.mjs`、置き場は `tools/`）を比べていなかった。これらも lefthook の配布物として比べ、示し、書き換えを尋ねる。手で直していない・手で直した・無いの区別は `lefthook.yml` と同じにする。単体テストで、hook の入口のファイルが古い版のときに一覧に出ることを確かめる。1 回目の変更は崩さない。
 
 ## 4. 作業内容
 
