@@ -47,7 +47,7 @@ function markers(cause?: FindingCause, severity = "minor"): string {
   return `[VIEWPOINT vp-content]\nLEVEL: 3\nFINDING ${severity} line=3: Add a concrete example.\n${cause ? `CAUSE: ${JSON.stringify(cause)}\n` : ""}[END VIEWPOINT]\n`;
 }
 
-function apply(path: string, cause?: FindingCause, severity = "minor"): GradeResult {
+async function apply(path: string, cause?: FindingCause, severity = "minor"): Promise<GradeResult> {
   const viewpoints = loadViewpoints("test");
   const converted = buildGradeSubmissionFromAnalysis({
     executorOutput: markers(cause, severity),
@@ -56,7 +56,7 @@ function apply(path: string, cause?: FindingCause, severity = "minor"): GradeRes
     expectedPath: path,
   });
   expect(converted.issues).toEqual([]);
-  applyGradeSubmission({
+  await applyGradeSubmission({
     submission: converted.submission!,
     viewpoints,
     target: "deliverable",
@@ -96,9 +96,9 @@ describe("finding causes", () => {
     ...kinds.map((kind) => ({ type: "kata", kind, location: "## Questions, item 2" })),
   ] as Array<FindingCause | undefined>)(
     "round-trips and validates optional cause %j without changing scores",
-    (cause) => {
-      const legacy = apply("document.md");
-      const stored = apply("document.md", cause);
+    async (cause) => {
+      const legacy = await apply("document.md");
+      const stored = await apply("document.md", cause);
       expect(stored.findings[0].cause).toEqual(cause);
       expect(validateResult(stored), JSON.stringify(validateResult.errors)).toBe(true);
       expect(stored.score).toBe(legacy.score);
@@ -115,8 +115,8 @@ describe("finding causes", () => {
     { type: "kata", kind: "other", location: "heading" },
     { type: "kata", kind: "recipe", location: " " },
     { type: "kata", kind: "recipe", location: "heading", extra: true },
-  ])("rejects malformed cause %j in both schema and submissions", (cause) => {
-    const stored = apply("document.md");
+  ])("rejects malformed cause %j in both schema and submissions", async (cause) => {
+    const stored = await apply("document.md");
     const input = buildGradeSubmissionFromAnalysis({
       executorOutput: markers(),
       viewpoints: loadViewpoints("test"),
@@ -138,10 +138,10 @@ describe("finding causes", () => {
     ).toThrow();
   });
 
-  it("keeps carry-over matching and Japanese translation independent of the cause", () => {
-    apply("document.md", { type: "document" }, "major");
+  it("keeps carry-over matching and Japanese translation independent of the cause", async () => {
+    await apply("document.md", { type: "document" }, "major");
     const cause: FindingCause = { type: "kata", kind: "recipe", location: "## Questions" };
-    const stored = apply("document.md", cause);
+    const stored = await apply("document.md", cause);
     expect(stored.findings[0].severity).toBe("major");
     expect(stored.viewpoints["vp-content"].level).toBe(2);
     expect(gradeFindingTranslationInput(stored)).toEqual(["Add a concrete example."]);
@@ -211,18 +211,18 @@ describe("finding causes", () => {
         kind,
         location: "## Questions `depends_on` | [link](elsewhere.md)",
       };
-      apply("document.md", cause);
+      await apply("document.md", cause);
       write("other.md", document("other"));
-      apply("other.md", { type: "document" });
+      await apply("other.md", { type: "document" });
       write("legacy.md", document("legacy"));
-      apply("legacy.md");
+      await apply("legacy.md");
       write("stale.md", document("stale"));
-      apply("stale.md", cause);
+      await apply("stale.md", cause);
       write("stale.md", `${document("stale")}Changed after grade.\n`);
       write("unrelated.md", document("unrelated", "none"));
-      apply("unrelated.md", cause);
+      await apply("unrelated.md", cause);
       write("wrong-kind.md", document("wrong-kind"));
-      apply("wrong-kind.md", {
+      await apply("wrong-kind.md", {
         type: "kata",
         kind: kind === "recipe" ? "sample" : "recipe",
         location: "## Other",
@@ -262,7 +262,11 @@ describe("finding causes", () => {
   );
 
   it("uses only the canonical latest sidecar and keeps all fully-guided findings with their causes", async () => {
-    const stored = apply("document.md", { type: "kata", kind: "recipe", location: "## Questions" });
+    const stored = await apply("document.md", {
+      type: "kata",
+      kind: "recipe",
+      location: "## Questions",
+    });
     stored.findings.push({
       ...stored.findings[0],
       id: "F002",
@@ -271,7 +275,7 @@ describe("finding causes", () => {
       cause: { type: "document" },
     });
     stored.finding_counts.minor += 1;
-    writeGradeResult(
+    await writeGradeResult(
       gradeResultPathForDocument({ documentPath: "document.md", project: "test" }),
       stored,
     );

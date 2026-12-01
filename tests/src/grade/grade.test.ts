@@ -1,16 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { dump, load } from "js-yaml";
-import { format } from "prettier";
+import { format, resolveConfig } from "prettier";
 import {
   applyGradeSubmission,
   buildGradeSubmissionFromAnalysis,
   discoverGradeTargets,
   doneCriteriaDetailPath,
   gradeMarkdownContent,
+  renderDoneCriteriaDetail,
   gradeMarkdownDocument,
   matchesGradeTargetFilters,
   parseGradeExecutorAnalysis,
@@ -1994,7 +2003,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
     expect(withoutDefinitions).not.toContain("done_criteria");
   });
 
-  it("writes one overwritten detail file per deliverable next to the grade", () => {
+  it("writes one overwritten detail file per deliverable next to the grade", async () => {
     const directory = "logs/grade-apply-criteria-test";
     const documentPath = `${directory}/example-doc.md`;
     const criteriaDirectory = `${directory}/criteria`;
@@ -2016,7 +2025,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
       };
       const detailPath = doneCriteriaDetailPath(criteriaDirectory, documentPath);
 
-      const changed = applyGradeSubmission(options);
+      const changed = await applyGradeSubmission(options);
 
       expect(changed).toEqual([expect.stringMatching(/-done-criteria\.yaml$/), documentPath]);
       expect(detailPath).toMatch(/\/criteria\/example-doc-[0-9a-f]{10}-done-criteria\.yaml$/);
@@ -2033,14 +2042,45 @@ DC-002: unsatisfied: 承認時点の記載がない。
       );
 
       // 同じ結果を再適用しても履歴は増えず、成果物も詳細ファイルも変更なしになる。
-      expect(applyGradeSubmission(options)).toEqual([]);
+      expect(await applyGradeSubmission(options)).toEqual([]);
       expect(existsSync(detailPath)).toBe(true);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
   });
 
-  it("writes the latest result sidecar without changing the deliverable", () => {
+  it("renders a done-criteria detail whose reason contains double quotes in the form Prettier keeps", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "specdojo-grade-criteria-"));
+    try {
+      // commit hook と同じ設定で整えられるよう、リポジトリの .prettierrc を一時ディレクトリへ写す。
+      copyFileSync(join(process.cwd(), ".prettierrc.yaml"), join(directory, ".prettierrc.yaml"));
+      const detailPath = join(directory, "example-doc-done-criteria.yaml");
+      // `: ` を含むため js-yaml は二重引用符で書き、prettier は単引用符へ書き換える値。
+      const reason = 'report -> exec_lane.exec_cycle: "19. 判断事項" is undefined.';
+
+      const rendered = await renderDoneCriteriaDetail(
+        {
+          id: "prj-0001:example-doc-grade-criteria",
+          document: "prj-0001:example-doc",
+          path: "docs/example-doc.md",
+          graded_at: "2026-12-02T00:00:00.000Z",
+          graded_by: "codex-executor",
+          content_hash: "0".repeat(64),
+          summary: { satisfied: 0, unsatisfied: 1, total: 1 },
+          criteria: [{ ...doneCriteria[0], status: "unsatisfied", reason }],
+        },
+        detailPath,
+      );
+      const config = await resolveConfig(detailPath);
+
+      expect(await format(rendered, { ...(config ?? {}), filepath: detailPath })).toBe(rendered);
+      expect(rendered).toContain(`reason: '${reason}'`);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("writes the latest result sidecar without changing the deliverable", async () => {
     const directory = "logs/grade-apply-sidecar-test";
     const documentPath = `${directory}/example-doc.md`;
     const resultsDirectory = `${directory}/results`;
@@ -2049,7 +2089,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
     writeFileSync(documentPath, deliverableMarkdown, "utf8");
     try {
       const before = readFileSync(documentPath, "utf8");
-      const changed = applyGradeSubmission({
+      const changed = await applyGradeSubmission({
         submission: {
           rubric: "grade-rubric-v1",
           documents: [{ ...deliverableInput, path: documentPath }],
@@ -2078,7 +2118,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
     }
   });
 
-  it("carries severity by the canonical English message, not the Japanese display text", () => {
+  it("carries severity by the canonical English message, not the Japanese display text", async () => {
     const directory = "logs/grade-canonical-message-test";
     const documentPath = `${directory}/example-doc.md`;
     const resultsDirectory = `${directory}/results`;
@@ -2102,7 +2142,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
           },
         ],
       };
-      applyGradeSubmission({
+      await applyGradeSubmission({
         submission: base,
         viewpoints,
         target: "deliverable",
@@ -2117,7 +2157,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
         message_ja: "承認時点がありません。",
         line: 1,
       };
-      applyGradeSubmission({
+      await applyGradeSubmission({
         submission: repeated,
         viewpoints,
         target: "deliverable",

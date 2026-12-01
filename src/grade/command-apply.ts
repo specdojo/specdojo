@@ -82,7 +82,7 @@ export function registerGradeApplyCommands(grade: Command): void {
       "Comparison reference used during grading; recorded as a document id",
     )
     .option("--dry-run", "Validate and list updates without writing", false)
-    .action((options) => {
+    .action(async (options) => {
       try {
         const target = requireTarget(options.target);
         const viewpoints = loadViewpoints(options.project);
@@ -197,7 +197,7 @@ export function registerGradeApplyCommands(grade: Command): void {
         for (const document of submission.documents)
           if (!selected.has(repoRelativePath(resolve(specdojoRootDir(), document.path))))
             throw new Error(`${document.path}: not selected by the current grade filters`);
-        const changed = applyGradeSubmission({
+        const changed = await applyGradeSubmission({
           submission,
           viewpoints,
           target,
@@ -292,7 +292,7 @@ export function registerGradeApplyCommands(grade: Command): void {
       "--rejections-out <path>",
       "Write machine-readable rejected translation details as JSON",
     )
-    .action((options) => {
+    .action(async (options) => {
       try {
         const target = requireTarget(options.target);
         const selected = discoverGradeTargets({
@@ -354,7 +354,7 @@ export function registerGradeApplyCommands(grade: Command): void {
           `${JSON.stringify({ version: 1, rejections: localized.rejections }, null, 2)}\n`,
           "utf8",
         );
-        const changed = writeGradeResult(resultPath, localized.result);
+        const changed = await writeGradeResult(resultPath, localized.result);
         process.stdout.write(
           `${changed ? "updated" : "unchanged"}: ${repoRelativePath(resultPath)}\n`,
         );

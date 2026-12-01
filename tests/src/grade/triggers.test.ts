@@ -98,7 +98,7 @@ describe("grade triggers", () => {
     rmSync(rootDir, { recursive: true, force: true });
   });
 
-  function writeDeliverableResult(
+  async function writeDeliverableResult(
     localId: string,
     fields: {
       gradedAt?: number;
@@ -106,8 +106,8 @@ describe("grade triggers", () => {
       sourceHashes?: Record<string, string>;
       rubric?: string;
     },
-  ): void {
-    writeGradeResult(
+  ): Promise<void> {
+    await writeGradeResult(
       gradeResultPath(resolveGradeResultsDirectory("prj-0001", rootDir), `prj-0001:${localId}`),
       {
         version: 1,
@@ -137,8 +137,8 @@ describe("grade triggers", () => {
 
   const docAPath = () => join(rootDir, "docs/ja/projects/prj-0001/controls/doc-a.md");
 
-  it("selects a deliverable whose dependency content differs from the recorded hash", () => {
-    writeDeliverableResult("doc-a", { sourceHashes: { "dependency:doc-b": "0".repeat(64) } });
+  it("selects a deliverable whose dependency content differs from the recorded hash", async () => {
+    await writeDeliverableResult("doc-a", { sourceHashes: { "dependency:doc-b": "0".repeat(64) } });
 
     const targets = discoverGradeTargets(
       { target: "deliverable", project: "prj-0001", dependencyChanged: true },
@@ -148,8 +148,8 @@ describe("grade triggers", () => {
     expect(targets).toEqual([docAPath()]);
   });
 
-  it("selects a deliverable whose result predates dependency hash tracking", () => {
-    writeDeliverableResult("doc-a", {});
+  it("selects a deliverable whose result predates dependency hash tracking", async () => {
+    await writeDeliverableResult("doc-a", {});
 
     const targets = discoverGradeTargets(
       { target: "deliverable", project: "prj-0001", dependencyChanged: true },
@@ -159,12 +159,12 @@ describe("grade triggers", () => {
     expect(targets).toEqual([docAPath()]);
   });
 
-  it("does not select a deliverable when only the dependency was re-graded", () => {
-    writeDeliverableResult("doc-a", {
+  it("does not select a deliverable when only the dependency was re-graded", async () => {
+    await writeDeliverableResult("doc-a", {
       gradedAt: 1000,
       sourceHashes: { "dependency:doc-b": deliverableHash("doc-b") },
     });
-    writeDeliverableResult("doc-b", { gradedAt: 2000 });
+    await writeDeliverableResult("doc-b", { gradedAt: 2000 });
 
     const targets = discoverGradeTargets(
       { target: "deliverable", project: "prj-0001", dependencyChanged: true },
@@ -208,8 +208,8 @@ describe("grade triggers", () => {
     const catalogPath = () =>
       join(rootDir, "docs/ja/projects/prj-0001/010-deliverables-catalog/dct-test.yaml");
 
-    function recordGradeWithCurrentSources(): void {
-      writeDeliverableResult("doc-a", {
+    async function recordGradeWithCurrentSources(): Promise<void> {
+      await writeDeliverableResult("doc-a", {
         contentHash: deliverableHash("doc-a"),
         sourceHashes: resolveGradeSourceHashes(
           { path: docAPath(), target: "deliverable", project: "prj-0001" },
@@ -236,28 +236,28 @@ describe("grade triggers", () => {
       expect(hashes.members).toBe(gradeContentHash(readFileSync(membersPath(), "utf8")));
     });
 
-    it("does not select a deliverable whose content and sources are unchanged", () => {
-      recordGradeWithCurrentSources();
+    it("does not select a deliverable whose content and sources are unchanged", async () => {
+      await recordGradeWithCurrentSources();
 
       expect(changedOnlyTargets()).not.toContain(docAPath());
     });
 
-    it("selects a graded deliverable whose result has no source hashes", () => {
-      writeDeliverableResult("doc-a", { contentHash: deliverableHash("doc-a") });
+    it("selects a graded deliverable whose result has no source hashes", async () => {
+      await writeDeliverableResult("doc-a", { contentHash: deliverableHash("doc-a") });
 
       expect(changedOnlyTargets()).toContain(docAPath());
     });
 
-    it("selects an unchanged deliverable when a member definition changes", () => {
-      recordGradeWithCurrentSources();
+    it("selects an unchanged deliverable when a member definition changes", async () => {
+      await recordGradeWithCurrentSources();
 
       writeFileSync(membersPath(), "members:\n  - nickname: new-member\n");
 
       expect(changedOnlyTargets()).toContain(docAPath());
     });
 
-    it("selects an unchanged deliverable when a dependency changes", () => {
-      recordGradeWithCurrentSources();
+    it("selects an unchanged deliverable when a dependency changes", async () => {
+      await recordGradeWithCurrentSources();
 
       const dependency = join(rootDir, "docs/ja/projects/prj-0001/controls/doc-b.md");
       writeFileSync(dependency, `${readFileSync(dependency, "utf8")}changed\n`);
@@ -265,8 +265,8 @@ describe("grade triggers", () => {
       expect(changedOnlyTargets()).toContain(docAPath());
     });
 
-    it("selects a deliverable only when its own catalog entry changes", () => {
-      recordGradeWithCurrentSources();
+    it("selects a deliverable only when its own catalog entry changes", async () => {
+      await recordGradeWithCurrentSources();
 
       writeFileSync(
         catalogPath(),
@@ -317,18 +317,18 @@ describe("grade triggers", () => {
     const controlsPath = (localId: string) =>
       join(rootDir, `docs/ja/projects/prj-0001/controls/${localId}.md`);
 
-    it("selects results graded with an older rubric or without a rubric record", () => {
+    it("selects results graded with an older rubric or without a rubric record", async () => {
       writeViewpoints("grade-rubric-v2");
-      writeDeliverableResult("doc-a", { rubric: "grade-rubric-v2" });
-      writeDeliverableResult("doc-b", { rubric: "grade-rubric-v1" });
-      writeDeliverableResult("doc-c", { rubric: "" });
+      await writeDeliverableResult("doc-a", { rubric: "grade-rubric-v2" });
+      await writeDeliverableResult("doc-b", { rubric: "grade-rubric-v1" });
+      await writeDeliverableResult("doc-c", { rubric: "" });
 
       expect(rubricOutdatedTargets()).toEqual([controlsPath("doc-b"), controlsPath("doc-c")]);
     });
 
-    it("does not select documents without a stored grade", () => {
+    it("does not select documents without a stored grade", async () => {
       writeViewpoints("grade-rubric-v2");
-      writeDeliverableResult("doc-b", { rubric: "grade-rubric-v1" });
+      await writeDeliverableResult("doc-b", { rubric: "grade-rubric-v1" });
 
       expect(rubricOutdatedTargets()).toEqual([controlsPath("doc-b")]);
     });
@@ -370,8 +370,8 @@ describe("grade triggers", () => {
     });
   });
 
-  it("should detect kata rulebook updated", () => {
-    writeGradeResult(
+  it("should detect kata rulebook updated", async () => {
+    await writeGradeResult(
       gradeResultPath(resolveGradeResultsDirectory("prj-0001", rootDir), "specdojo:my-recipe"),
       {
         version: 1,
@@ -391,7 +391,7 @@ describe("grade triggers", () => {
       },
     );
 
-    writeGradeResult(
+    await writeGradeResult(
       gradeResultPath(resolveGradeResultsDirectory("prj-0001", rootDir), "specdojo:pjr-rulebook"),
       {
         version: 1,
@@ -423,7 +423,7 @@ describe("grade triggers", () => {
     expect(targets).toContain(join(rootDir, "docs/ja/specdojo/recipes/my-recipe.md"));
   });
 
-  it("should detect unreviewed documents", () => {
+  it("should detect unreviewed documents", async () => {
     const kataPath = join(rootDir, "docs/ja/specdojo/recipes/unreviewed-recipe.md");
     const deliverablePath = join(rootDir, "docs/ja/projects/prj-0001/controls/doc-c.md");
     const targets = discoverGradeTargets(
@@ -455,7 +455,7 @@ describe("grade triggers", () => {
       [deliverablePath, "prj-0001:doc-c", "deliverable"],
     ] as const) {
       const content = readFileSync(path, "utf8");
-      writeGradeResult(
+      await writeGradeResult(
         gradeResultPath(resolveGradeResultsDirectory("prj-0001", rootDir), document),
         {
           version: 1,
