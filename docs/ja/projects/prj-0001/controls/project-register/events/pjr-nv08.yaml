@@ -57,3 +57,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_e013d82fb32f4295baf77faf4c791f52
+- v: 1
+  id: reg_950b4da4f9194c4f8280fd67ce93ca77
+  ts: "2026-12-01T15:48:07Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: validate-schema"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: validate-schema"
+  previous_event_id: reg_eb92ad07f80d4fe5b0d3e8f486fc9dc8
