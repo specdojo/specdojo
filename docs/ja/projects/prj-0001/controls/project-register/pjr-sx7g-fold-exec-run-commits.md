@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sx7g-fold-exec-run-commits
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T13:57:43Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T16:12:36Z"
+  conclusion: 統合の直前に exec ブランチの途中の commit を 1 件に畳み、成功した 1 回の実行で develop に入る commit を約 10 件から 2〜3 件（first-parent では 1 件）にした。register の項目と schedule のタスクの worktree 実行が対象。
 ---
 
 # PJR-SX7G exec run --register の途中の記帳の commit を畳む

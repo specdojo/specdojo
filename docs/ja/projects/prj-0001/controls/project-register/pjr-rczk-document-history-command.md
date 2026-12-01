@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-rczk-document-history-command
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T13:53:10Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T16:12:55Z"
+  conclusion: doc id から文書の変更の履歴を出す index history を足した。記帳の commit は既定で除き、名前の変更をたどる。
 ---
 
 # PJR-RCZK 文書ごとの変更の履歴を出すコマンドを足す
