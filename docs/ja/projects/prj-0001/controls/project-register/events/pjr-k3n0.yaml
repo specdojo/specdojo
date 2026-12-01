@@ -83,3 +83,16 @@
       from: "parent validation failed: lint-fm-changed, test-docs, test-unit"
       to: "-"
   previous_event_id: reg_01b7811099484530b3efa51927d5cfbb
+- v: 1
+  id: reg_e6a9b18fdb024574954fe7bef81aa34b
+  ts: "2026-12-01T15:37:47Z"
+  action: review
+  actor: terra-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9b35ba96310941deac846f33de2c6b2a
