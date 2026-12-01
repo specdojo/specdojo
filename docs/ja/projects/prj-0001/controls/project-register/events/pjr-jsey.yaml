@@ -6506,3 +6506,19 @@
       from: 3Z3D の統合の後の exec run --register の動きを確かめた（smoke passed）。
       to: N4R1・XDTA の統合後の exec run --register が通った
   previous_event_id: reg_3675ceb88bc945c080124ff7e5fb493d
+- v: 1
+  id: reg_7c16a6f1b6254587bcab0a38031879f1
+  ts: "2026-12-01T23:38:22Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-PCBA・PJR-E338 の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-02"
+      to: "-"
+  previous_event_id: reg_f69f36b92d8a4d84b3e6405b8406e67d
