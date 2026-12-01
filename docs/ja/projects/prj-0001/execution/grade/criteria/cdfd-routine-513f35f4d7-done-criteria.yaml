@@ -2,9 +2,9 @@
 id: cdfd-routine-grade-criteria
 document: cdfd-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
-graded_at: "2026-12-01T20:15:20.512Z"
+graded_at: "2026-12-01T20:26:40.896Z"
 graded_by: opus-review-executor
-content_hash: 34cc32556f523da049302f198b33ee1c59f3d7e8b73f14019bab1c6d18e25bcf
+content_hash: 47f623c731d6cc7f29ed855ba4bf6be6f3a36d9926f5360808005c580a6989ae
 summary:
   satisfied: 2
   unsatisfied: 1
@@ -28,4 +28,4 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: E-05-05 の流し直しの上限値と境界、E-05-04 の進行中の印を引き継ぐ時間閾値が未定義で、検出条件と再開条件を判定できない。
+    reason: 重複起動（E-05-04）で進行中の印を引き継ぐ「一定時間」の閾値・正本参照がなく、重複として失敗にするか引き継ぐかを判定できない。

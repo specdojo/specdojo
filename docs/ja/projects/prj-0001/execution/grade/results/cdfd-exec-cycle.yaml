@@ -5,10 +5,10 @@ path: docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 87
-graded_at: "2026-12-01T19:59:41.354Z"
+score: 89
+graded_at: "2026-12-01T20:13:49.642Z"
 graded_by: opus-review-executor
-content_hash: fdbbb6a3d79ab258678f12e474ec6dee13372b15f909b9f59def5fc880f6d168
+content_hash: 23ca6d6ce4524713e675ebe517c4f0e12891382d190c33055313fdeb3b4a6ef5
 source_hashes:
   catalog-entry: 686cecd948ff715ceaceb4558910f01228d1d45ba0eadbb9ea15884ba0f6b9c6
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 88
   quality:
-    score: 75
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -116,12 +116,12 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 9
+  major: 2
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -129,23 +129,24 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 38
     anchor: >-
-      | `P-11-01`   | 完了照合 | 最新の grade・finding と完了条件・判断事項を照合し、完了を判断できる材料と所見をそろえる。 | PM（照合の実行は review の executor と runner
-      が支援） | 最新の grade・finding と完了要求がそろった | 照合時点の内容に対する verdict と完了条件の照合結果が実行記録にあり、保留の verdict
-      でないことを確認している。                             | 必須   |
+      | `P-11-01`   | 完了照合 | 対象の完了条件を成果または対応結果と照合し、完了を判断できる材料と所見をそろえる。     | PM（照合の実行は review の executor と runner が支援） |
+      完了要求と照合材料がそろった（Schedule task は最新の grade・finding、登録項目は result・個票の対応内容・統合差分・検証結果、レビュー対象の Job は job run の実行記録・出力） |
+      照合時点の内容に対する verdict と完了条件の照合結果が実行記録にあり、保留の verdict でない。登録項目と Job は grade の有無・鮮度を起動・判定条件にしない。 | 条件付き（Schedule
+      task・登録項目・レビュー対象の Job。それ以外の Job は job run の結果を要求元へ返して終える） |
     message: >-
-      3.4節は成果物を更新しない登録項目を評価せず完了照合へ進めるとするが、P-11-01 の起動条件は「最新の grade・finding と完了要求がそろった」で、grade のない登録項目では起動できず、全体概要の P-08
-      が評価対象とする「登録項目の対応結果」も P-08-01 の起動条件・入力にないため、登録項目の完了照合の起動条件と入力（result・個票の対応内容）を P-11-01 か P-08-01 に定める必要がある（前回の指摘の
-      Job 部分は解消したため、残る登録項目の経路だけを指摘する）。
+      本書は17行で全体概要を起点イベント・業務目的の正本とする一方、P-11-01 は登録項目と Job で grade を起動条件にせず、3.4節（48行）は登録項目を P-08 を経ずに完了照合へ進めるが、全体概要は P-11
+      の起点を「最新の grade・finding と完了要求がそろった」、P-08 の業務目的を「成果物や登録項目の対応結果」の評価としているため、全体概要の P-08・P-11
+      の記述を本書の経路に合わせて改訂するか、本書の登録項目の経路を全体概要に合わせる必要がある。
     message_ja: >-
-      3.4節は成果物を更新しない登録項目を評価せず完了照合へ進めるとするが、P-11-01 の起動条件は「最新の grade・finding と完了要求がそろった」で、grade のない登録項目では起動できず、全体概要の P-08
-      が評価対象とする「登録項目の対応結果」も P-08-01 の起動条件・入力にないため、登録項目の完了照合の起動条件と入力（result・個票の対応内容）を P-11-01 か P-08-01 に定める必要がある（前回の指摘の
-      Job 部分は解消したため、残る登録項目の経路だけを指摘する）。
+      本書は17行で全体概要を起点イベント・業務目的の正本とする一方、P-11-01 は登録項目と Job で grade を起動条件にせず、3.4節（48行）は登録項目を P-08 を経ずに完了照合へ進めるが、全体概要は P-11
+      の起点を「最新の grade・finding と完了要求がそろった」、P-08 の業務目的を「成果物や登録項目の対応結果」の評価としているため、全体概要の P-08・P-11
+      の記述を本書の経路に合わせて改訂するか、本書の登録項目の経路を全体概要に合わせる必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 423
+    line: 427
     anchor: >-
       | [[cdfd-routine\|routine 系（プロセスグループ別）]]                                                                         |
       Job の定義、定期実行の判定、Job の結果の次回判定への反映（job run の生成・再利用・状態・checkpoint は本グループが管理する） | job run
@@ -186,8 +187,8 @@ findings:
     rule: vp-arc-conciseness
     line: 50
     anchor: >-
-      | Job（直接実行）       | runner がコマンドを実行し、終了結果を evidence に残す。成果物を更新しなくても成功条件を満たせば正常終了 | 統合する変更がなければ作業完了記録だけ | 起動せず、job
-      run の結果を要求元へ返して終える                                                               |
+      | Job（直接実行）       | runner がコマンドを実行し、終了結果を evidence に残す。成果物を更新しなくても成功条件を満たせば正常終了 | 統合する変更がなければ作業完了記録だけ |
+      レビュー対象なら統合前に `P-11-01` で実行記録と出力を照合し、統合可否を記録する。成果物評価は Job の作業として評価要求を発行した場合だけ行う                   |
     message: >-
       3.4節の Job（直接実行）の行は P-07-02 の完了条件「Job では更新しない場合を含む」と P-07-04 の「統合する変更がなければ不要」を言い直し、E-07-09 の継続・再開条件（411行）も P-07-01
       の完了条件にある job run の再利用を再掲しているため、正本をプロセス表に一本化し、3.4節と例外表は参照にとどめて重複を削る必要がある。
@@ -214,10 +215,10 @@ findings:
     line: 1
     anchor: "# 概念データフロー図（プロセスグループ別）: 実行サイクル（実行・評価・完了）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.78 倍（15,736 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.85 倍（16,391 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.78 倍（15,736 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.85 倍（16,391 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F007
     severity: minor
@@ -237,24 +238,42 @@ findings:
     cause:
       type: document
   - id: F008
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 25
+    anchor: >-
+      | `P-07-04`   | 統合・作業完了記録 | 検証済みの成果を統合先へ取り込み、作業の完了を後続タスクの着手条件として記録する。                   | PM（自動実行は
+      runner）                                                              | 実行結果の検証が成功した |
+      成果が統合先に取り込まれ（統合する変更がなければ不要）、実行記録に作業完了が記録されている。Job では job run
+      の結果（成功・部分成功・失敗・処理不要）が記録され、ジョブ定義が定める結果（既定は成功・処理不要）のときだけ checkpoint が進んでいる。作業完了は成果物の受入承認を意味しない。 | 必須   |
+    message: >-
+      3.4節（49・50行）と5.3節の注記（365行）はレビュー対象の Job を統合前に P-11-01 で照合して統合可否を P-07-04 へ渡すとするが、P-07-04
+      の起動条件は「実行結果の検証が成功した」だけで完了照合の verdict を待つ条件がないため、レビュー対象の Job では統合可否の記録を起動条件に加える必要がある。
+    message_ja: >-
+      3.4節（49・50行）と5.3節の注記（365行）はレビュー対象の Job を統合前に P-11-01 で照合して統合可否を P-07-04 へ渡すとするが、P-07-04
+      の起動条件は「実行結果の検証が成功した」だけで完了照合の verdict を待つ条件がないため、レビュー対象の Job では統合可否の記録を起動条件に加える必要がある。
+    cause:
+      type: document
+  - id: F009
     severity: major
     rule: vp-qe-done-criteria
     line: 48
     anchor: >-
       | 登録項目              | owner ロールが対応内容と、必要に応じて成果物を更新する                                                  |
-      変更があれば取り込む                   | 成果物を更新した場合だけ評価要求を受けて評価し、完了照合を経て人間の完了確定（登録項目の完了・決定）で終える |
+      変更があれば取り込む                   | 成果物の更新の有無によらず `P-11-01` で対応結果を照合し、人間の完了確定（登録項目の完了・決定）で終える。成果物の評価要求がある場合は別途
+      `P-08-01` で評価する |
     message: >-
-      DC-001 は3系統のどの要求でも同じプロセスで説明できることを求めるが、成果物を更新しない登録項目は 3.4節で評価を経ずに完了照合へ進むとされる一方、P-11-01 の起動条件は grade・finding
-      を前提とし、全体概要 P-08 の「登録項目の対応結果」の評価も詳細化されておらず、_ASSUMPTION_ で先送りされているため、登録項目の評価または完了照合の起動条件を確定させる必要がある。
+      DC-001 は全体概要の P-07〜P-08・P-11 の起点イベント・業務目的を矛盾なく詳細化することを求めるが、登録項目を P-08 を経ず grade なしで P-11-01 へ進める本書の経路は、全体概要の
+      P-08（登録項目の対応結果を評価）と P-11 の起点（最新の grade・finding と完了要求）と食い違っているため、どちらかを改訂して一致させる必要がある。
     message_ja: >-
-      DC-001 は3系統のどの要求でも同じプロセスで説明できることを求めるが、成果物を更新しない登録項目は 3.4節で評価を経ずに完了照合へ進むとされる一方、P-11-01 の起動条件は grade・finding
-      を前提とし、全体概要 P-08 の「登録項目の対応結果」の評価も詳細化されておらず、_ASSUMPTION_ で先送りされているため、登録項目の評価または完了照合の起動条件を確定させる必要がある。
+      DC-001 は全体概要の P-07〜P-08・P-11 の起点イベント・業務目的を矛盾なく詳細化することを求めるが、登録項目を P-08 を経ず grade なしで P-11-01 へ進める本書の経路は、全体概要の
+      P-08（登録項目の対応結果を評価）と P-11 の起点（最新の grade・finding と完了要求）と食い違っているため、どちらかを改訂して一致させる必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 392
+    line: 396
     anchor: >-
       | タスクの実行（Schedule task・登録項目・Job） |
       `P-07-01`、`P-07-04`、`P-11-02`（差し戻し）、`E-07-01`〜`E-07-06`・`E-08-01`・`E-11-01`〜`E-11-02`（中断） |
@@ -267,7 +286,7 @@ findings:
       を中断の対応から外すか、状態を変えないことを明示する必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 41
@@ -280,10 +299,10 @@ findings:
       段落を同章に置いているため、対象別の経路をプロセス表の条件・必須性の列へ統合するか、rulebook が認める章構成の中で扱う必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
-    line: 412
+    line: 416
     anchor: >-
       | `E-08-01` | `P-08-01`、`P-11-01` |
       再試行後も評価が失敗した、または評価結果を読めない                                                                                                                                                        
@@ -298,15 +317,6 @@ findings:
       が同じ処理を指して混在しているため、例外表でもプロセス名「完了照合」に統一するか、review と完了照合の関係を明示する必要がある。
     cause:
       type: document
-  - id: F012
-    severity: major
-    rule: vp-qe-config-validity
-    line: 52
-    anchor: >-
-      _ASSUMPTION_: 成果物を更新しない登録項目の完了照合は、result と個票の対応内容を完了条件と照合する。Job のレビューの宣言は評価・完了照合の経路に当たるとみなした。どちらも
-      `stsd-task-execution` の確定時に確かめる。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
   satisfied: 3
   total: 4
@@ -315,11 +325,11 @@ done_criteria:
       - BA
   detail_ref: cdfd-exec-cycle-grade-criteria
 size_metrics:
-  characters: 15736
+  characters: 16391
   sample: specdojo:cdfd-sample
   sample_characters: 8858
-  sample_ratio: 1.78
-  previous_characters: 14061
-  growth_ratio: 1.12
+  sample_ratio: 1.85
+  previous_characters: 15736
+  growth_ratio: 1.04
   operations_characters: 221
   operations_ratio: 0.01
