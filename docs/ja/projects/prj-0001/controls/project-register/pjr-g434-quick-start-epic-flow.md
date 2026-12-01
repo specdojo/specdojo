@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -38,14 +38,46 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                             | 担当 | 状態 | メモ                                                 |
+| --- | ---------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------- |
+| 1   | 入門ガイド第5章を epic 起点の正規の手順（5.1〜5.5）へ書き直す    | DEV  | done | `quick-start-guide.md`（ja）                         |
+| 2   | 英語版の同じ節に、古くなったことを示す注記を足す                 | DEV  | done | 翻訳の直しは別の項目                                 |
+| 3   | 空のリポジトリで手順を通しで流して確かめる                       | DEV  | open | sandbox の制約で流せず。対応結果に確かめた範囲を記載 |
+| 4   | CLI の止まる点の案内を確かめ、直す案を書く                       | DEV  | done | 対応結果に記載（CLI の直しは別の項目）               |
+| 5   | `npm run -s lint:md`・`npm run validate:history-links`・親の検証 | DEV  | open | 親 runner が実行する                                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- ja の入門ガイドの第5章を、`epic` の起票（track と範囲）→ 子 todo の `catalog-planning` → 子 todo の `strategy-planning`（`approach_rules` を含む）→ `schedule build` → `exec run --auto --track` の順に書き直した。各段の対話の例とコマンドは、`register add`・`exec run`・`schedule strategy generate` の現行の `--help` と、`src/exec/plans-planning.ts` の計画手順に合わせた。
+- 旧版の `build --only schedule --track launch --force` は `schedule build --track launch --force` に、手動の claim / complete の流れは `exec run --auto --track` を主に直した（手動は人が担当するタスクの補足に残した）。
+- 英語版の第5章の冒頭に、古くなったことを示す注記を足した。
+- 冒頭の概要と「この文書で分かること」の記述を epic 起点に合わせた。
+
+### 5.2. 確かめた範囲
+
+- 空のリポジトリでの通し実行は、sandbox で複数操作のコマンド（一時リポジトリの作成と `init`・`npm pack` の導入）の実行が許可されず流せなかった。確かめたのは、各コマンドの `--help`（`register add` の `--type epic`・`--track`・`--domain`・`--from`・`--depends-on`・`--approach`・`--target`、`exec run` の `--register`・`--auto`・`--track`・`--task`、`schedule build`、`schedule strategy generate`）と、計画手順の実装との一致である。
+- 子 todo の実行（agent の起動）と ready のタスクが出るところまでは確かめていない。人が空のリポジトリで通しを確認する必要がある（作業内容 3）。
+- 例の ID（`PJR-AB12` など）は置き換え前提の仮の ID として書いた。
+
+### 5.3. CLI が止まる点の案内
+
+- epic のない `schedule strategy generate` は、`src/schedule/approach.ts` の検証で「`<local_id>: approach_rules に intent 宣言がない`」のように止まる。メッセージは不足を示すが、次にすることが分からない。
+- 直す案（別の項目にする）: 範囲が epic・既存 strategy・旧 timeline のどれからも解決できないときと、`approach_rules`・`owner_rules` が空のときに、「epic を起票し、`strategy-planning` の子 todo で `approach_rules` を宣言する」ことと、入門ガイドの該当節を案内する一文を足す。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Documentation
+- 文案: 入門ガイドの「epic から schedule へ展開する」節を、epic の起票からカタログ・strategy の子 todo、`schedule build`、`exec run --auto --track` までの正規の手順に書き直した（英語版は古くなった旨を注記）。
+
+### 5.5. 判断と申し送り
+
+- 判断: 人が担当するタスクの `exec claim` / `exec complete` は、補足として残した。主な手順は `exec run --auto --track` にした。
+- 判断: カタログの domain 名は例として `lp-spec` を使った。
+- 申し送り: 英語版の翻訳の直しと、CLI の案内メッセージの改善は別の項目にする。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:quick-start-guide]]
+- [[specdojo:specdojo-overview-guide]]
