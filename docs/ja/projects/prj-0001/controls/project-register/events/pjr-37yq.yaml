@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a889c0e1ba6242f8ad563410669ec6f5
+  ts: "2026-12-01T11:38:33Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: devcontainer の雛形に高速化を入れ、専用 worktree の既定の置き場を worktree\_base の下にする
+    - field: description
+      from: ""
+      to: 配る devcontainer は exec の worktree・node\_modules・登録簿の専用 worktree がすべて共有フォルダの上で遅い。worktree と node\_modules を named volume に置き、専用 worktree の既定の置き場を .git の下から worktree\_base の下へ移す。
+    - field: input
+      from: ""
+      to: '["prj-0001 の devcontainer では、exec の worktree と `node_modules` を named volume に置き（PJR-TATP）、専用 worktree を `sync_worktree_root` でコンテナの中に置いて、1 件の記帳が 33〜42 秒から 8〜10 秒になった（PJR-P05C）。配る雛形にはどちらも入っていない（2026-12-01 の確認）。","専用 worktree の既定の置き場は、exec の worktree と同じ `worktree_base`（既定 ../worktrees）の下にする（2026-12-01 の利用者の判断）。","v0.12.0 に入れる。PJR-268C（update が devcontainer の配布物も見る）の後に流す（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: depends_on
+      from: ""
+      to: '["PJR-268C"]'
