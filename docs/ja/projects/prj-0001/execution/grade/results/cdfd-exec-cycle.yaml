@@ -1,0 +1,265 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: cdfd-exec-cycle
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 85
+graded_at: "2026-12-01T18:42:22.894Z"
+graded_by: sol-review-executor
+content_hash: 8e82b26dc2bb42400a56337b550a520fd4ad702f436662493e50777ef69e4704
+source_hashes:
+  catalog-entry: 686cecd948ff715ceaceb4558910f01228d1d45ba0eadbb9ea15884ba0f6b9c6
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 88
+  planning:
+    score: 100
+  business:
+    score: 83
+  consistency:
+    score: 63
+  architecture:
+    score: 100
+  usability:
+    score: 100
+  implementation:
+    score: 75
+  quality:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 2
+    score: 50
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 2
+    score: 50
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 2
+    score: 50
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 6
+  minor: 1
+  note: 1
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 23
+    anchor: >-
+      | `P-07-02`   | 作業実施           | 実行計画に従って成果物または対応結果を作り、変更内容と自己検証の結果を残す。                         | 各タスクの owner
+      ロール（人、または AI Agent の executor）    | 着手が記録された         | 成果物または登録項目の対応内容が更新され、変更範囲・自己検証の結果・完了報告が実行記録の evidence にある。
+      | 必須   |
+    message: >-
+      3系統を共通プロセスで扱うと宣言している一方、P-07-02 の完了は成果物または登録項目の更新、P-07-04 の完了は成果の統合、P-08-01
+      の入力は成果物とカタログの完了条件に限定されており、成果物を更新しない直接実行の Job や登録項目の対応結果を評価して終える経路を説明できないため、対象別の適用条件・入力・正常終了条件を同じプロセス内に補う必要がある。
+    message_ja: >-
+      3系統を共通プロセスで扱うと宣言している一方、P-07-02 の完了は成果物または登録項目の更新、P-07-04 の完了は成果の統合、P-08-01
+      の入力は成果物とカタログの完了条件に限定されており、成果物を更新しない直接実行の Job や登録項目の対応結果を評価して終える経路を説明できないため、対象別の適用条件・入力・正常終了条件を同じプロセス内に補う必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 406
+    anchor: >-
+      | [[cdfd-routine\|routine 系（プロセスグループ別）]]                                                                         |
+      定期実行の判定、Job の定義と job run の状態の管理        | Job の実行記録、評価・完了の結果               |
+      次の機会の実行要求が発行された                           |
+    message: >-
+      本書8.2は「job run の状態の管理」を cdfd-routine へ委譲しているが、docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
+      の2章は job run の生成・checkpoint 更新を実行サイクルへ委ね、7章は状態を実行サイクルが変えると明記し、8.2も生成・重複防止・checkpoint
+      更新を本書へ委譲しているため、双方が相手を管理主体とする責務の循環を解消する必要がある。
+    message_ja: >-
+      本書8.2は「job run の状態の管理」を cdfd-routine へ委譲しているが、docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
+      の2章は job run の生成・checkpoint 更新を実行サイクルへ委ね、7章は状態を実行サイクルが変えると明記し、8.2も生成・重複防止・checkpoint
+      更新を本書へ委譲しているため、双方が相手を管理主体とする責務の循環を解消する必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 概念データフロー図（プロセスグループ別）: 実行サイクル（実行・評価・完了）"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.59 倍（14,061 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.59 倍（14,061 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F004
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 356
+    anchor: >-
+      | `P-07-01`   | 着手               | 実行要求、タスク・依存・担当、対象の登録項目、Job の手順・成功条件、作業要件、実行主体・権限、現在状態 | 実行計画との対応、Job
+      計画、着手記録                       | Schedule（track）、登録簿 / register、ジョブ定義 / job、スケジュール戦略、稼働構成、実行計画 / plan、実行記録 |
+    message: >-
+      P-07-01〜P-07-04 の主要入出力には、routine 側から渡される Job の入力・予定時刻・起動元・busy 時の扱いと、job run の識別・生成・checkpoint
+      更新・結果返却の対応がなく、担当も人または executor と reporter を前提としているため、runner が直接実行する Job を実装できるよう各情報を扱うプロセスと条件を補う必要がある。
+    message_ja: >-
+      P-07-01〜P-07-04 の主要入出力には、routine 側から渡される Job の入力・予定時刻・起動元・busy 時の扱いと、job run の識別・生成・checkpoint
+      更新・結果返却の対応がなく、担当も人または executor と reporter を前提としているため、runner が直接実行する Job を実装できるよう各情報を扱うプロセスと条件を補う必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 11
+    anchor: >-
+      - **対象**: 実行サイクルグループ（`P-07`・`P-08`・`P-11`）の「実行指示された」から人間が完了可否を確定して記録するまで。対象は Schedule task・登録項目・Job
+      のいずれの要求でも同じプロセスで扱い、システム境界は実行計画・成果物・実行記録・評価結果・登録簿の読み書きまでとする。
+    message: >-
+      対象に含めた Job について、直接実行・成果物更新なしの正常終了と、busy・前提条件不成立・同一実行の処理済みによる扱いが本文にないため、3系統の要求を共通プロセスで説明する DC-001
+      と、成果の採否・再開位置を変える主要例外を判定する DC-003 を満たすよう補完する必要がある。
+    message_ja: >-
+      対象に含めた Job について、直接実行・成果物更新なしの正常終了と、busy・前提条件不成立・同一実行の処理済みによる扱いが本文にないため、3系統の要求を共通プロセスで説明する DC-001
+      と、成果の採否・再開位置を変える主要例外を判定する DC-003 を満たすよう補完する必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-verifiability
+    line: 389
+    anchor: >-
+      | `E-07-01` | `P-07-01`            | 対象が計画にない、先行依存が未充足、ほかのアクターが着手中・中断中、完了・中止済み、またはタスクと実行者のロールが明示の許可なく一致しない | 着手記録と
+      `P-07-02` 以降                        | 着手を記録せず、拒否の理由を要求元へ返す                         |
+      依存の充足、担当の解放（人間の強制操作を含む）、またはロール不一致の明示の許可の後に実行指示をやり直す     |
+    message: >-
+      E-07-01 は着手不可を一括して拒否するだけで、Job が busy の場合、処理対象がない場合、同じ実行機会が処理済みの場合を区別せず、成功・スキップ等の返却結果と同じ機会を再試行する条件も定めていないため、routine
+      側が次回判定を行える検出条件・返却結果・再開条件を追加する必要がある。
+    message_ja: >-
+      E-07-01 は着手不可を一括して拒否するだけで、Job が busy の場合、処理対象がない場合、同じ実行機会が処理済みの場合を区別せず、成功・スキップ等の返却結果と同じ機会を再試行する条件も定めていないため、routine
+      側が次回判定を行える検出条件・返却結果・再開条件を追加する必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 379
+    anchor: >-
+      | タスクの実行（Schedule task・登録項目・Job） |
+      `P-07-01`、`P-07-04`、`P-11-02`（差し戻し）、`E-07-01`〜`E-07-06`・`E-08-01`・`E-11-01`〜`E-11-02`（中断） |
+      [[stsd-task-execution\|ステータス定義（タスク実行）]]   |
+    message: >-
+      状態遷移の参照は E-07-01 を実行の「中断」に含めているが、389行の例外表は着手を記録せず拒否すると定めているため、拒否された要求で既存タスクを中断させると誤読されないよう E-07-01
+      を中断の対応から外すか、状態を変えないことを明示する必要がある。
+    message_ja: >-
+      状態遷移の参照は E-07-01 を実行の「中断」に含めているが、389行の例外表は着手を記録せず拒否すると定めているため、拒否された要求で既存タスクを中断させると誤読されないよう E-07-01
+      を中断の対応から外すか、状態を変えないことを明示する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-ops-operability
+    line: 406
+    anchor: >-
+      | [[cdfd-routine\|routine 系（プロセスグループ別）]]                                                                         |
+      定期実行の判定、Job の定義と job run の状態の管理        | Job の実行記録、評価・完了の結果               |
+      次の機会の実行要求が発行された                           |
+    message: >-
+      routine への引き渡しは「Job の実行記録、評価・完了の結果」とするだけで、今回の機会を再試行する busy と処理済みにできるスキップの区別、部分完了の返却、checkpoint を進める条件、既存 job run
+      を再利用する条件がないため、重複実行や実行機会の取りこぼしを防げるよう運用上の受け渡しと再開方法を具体化する必要がある。
+    message_ja: >-
+      routine への引き渡しは「Job の実行記録、評価・完了の結果」とするだけで、今回の機会を再試行する busy と処理済みにできるスキップの区別、部分完了の返却、checkpoint を進める条件、既存 job run
+      を再利用する条件がないため、重複実行や実行機会の取りこぼしを防げるよう運用上の受け渡しと再開方法を具体化する必要がある。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 2
+  total: 4
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-003:
+      - QE
+  detail_ref: cdfd-exec-cycle-grade-criteria
+size_metrics:
+  characters: 14061
+  sample: specdojo:cdfd-sample
+  sample_characters: 8858
+  sample_ratio: 1.59
+  operations_characters: 221
+  operations_ratio: 0.02
