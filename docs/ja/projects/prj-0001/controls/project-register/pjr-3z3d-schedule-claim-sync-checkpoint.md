@@ -42,14 +42,48 @@ exec-events の専用 worktree がリポジトリの外にあると、schedule �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                               | 担当 | 状態 | メモ                                                                 |
+| --- | -------------------------------------------------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------- |
+| 1   | 原因の特定（claim のイベントのパスが checkpoint に入り、専用 worktree のパスで commit が失敗する） | DEV  | done | `schedule-prepare.ts` の通常実行と executor の再開の 2 か所          |
+| 2   | 専用ブランチの側のイベントを checkpoint から外す（`exec run`・`exec resume`・`exec worktree`）     | DEV  | done | `src/exec/events.ts` に判定を足し、4 ファイルの checkpoint で使う    |
+| 3   | 再開のときの claim のイベントの探し方を揃える                                                      | DEV  | done | `findClaimEventPath` は専用ブランチでは exec worktree の中を探さない |
+| 4   | 統合テスト（claim から統合まで、`exec resume --task` の再開）を足す                                | DEV  | done | 修正を外すと 2 件とも失敗し、修正の後は 2 件とも通ることを確かめた   |
+| 5   | `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` と親の検証                             | DEV  | open | 親の runner が実行する。executor の sandbox では実行しない           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- 原因: 専用ブランチ（`sync` の exec-events・互換の `register_sync`）を有効にすると、claim のイベントは専用 worktree に書かれる。`prepareSingleTask` はそのパスを checkpoint の対象に入れて exec ブランチへ commit しようとするため、専用 worktree がリポジトリの外にあると `Path is outside repository root` で止まり、claim が取り消されていた。
+- `src/exec/events.ts` に `eventsPublishedToSyncBranch` と `checkpointEventPaths` を足した。専用ブランチが有効な project では、イベントのパスを checkpoint に入れない。記帳は専用ブランチの側（`writeEventFile` の commit と push）に任せる。register の項目の実行と同じ考え方である。
+- `checkpointEventPaths` は次の 4 か所で使う。
+  - `src/exec/run/schedule-prepare.ts`: 通常の準備と executor の再開。
+  - `src/exec/run/lifecycle-commands.ts`: 統合の再開。
+  - `src/exec/worktree-command.ts`: `exec worktree` の prepare と merge。
+- `findClaimEventPath`: 専用ブランチの claim のイベントは exec worktree に入らないため、専用ブランチが有効なら exec worktree の中は探さず、最新の claim を返す。これまでは exec worktree の中を探しており、専用 worktree がリポジトリの外にあると `pathInsideWorktree` が例外を出していた。
+- 専用ブランチを使わない project は、判定が偽になり、これまでと同じパスを checkpoint に入れる。
+- `tests/src/exec/pipeline-e2e.integration.test.ts` に統合テストを 2 件足した。`sync` を有効にし、`sync_worktree_root` をリポジトリの外に置き、bare の remote を用意した project で次を確かめる。
+  - `exec run --task --worktree` が claim から統合まで進むこと。
+  - reporter の失敗で止まったタスクが `exec resume --task` で完了すること。
+  - どちらも、イベントが専用 worktree にだけあり、リポジトリの `execution/exec/events` に入らないこと。
+- 修正を一時的に外すと 2 件とも失敗し、戻すと 2 件とも通ることを確かめた。`--auto`・`--track` も同じ `prepareSingleTask` を通るため、テストは `--task` で代表させた。
+
+### 5.2. 決めた点
+
+- イベントを checkpoint から外す判定は、専用 worktree がリポジトリの外にあるかどうかではなく、専用ブランチが有効かどうかで決めた。理由: 専用 worktree がリポジトリの中（既定の `<worktree_base>/.sync/` がリポジトリの中にある場合など）にあっても、専用 worktree のファイルを exec ブランチへ commit するのは誤りであり、記帳は専用ブランチの経路が持つため。
+- 判定は `events.ts` に置き、`exec worktree` の prepare と merge・統合の再開にも当てた。理由: 個票の対象は `exec run` だが、同じ claim のパスを checkpoint に入れる経路は同じ理由で止まるため。
+- 保護された設定は変えていない。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 行の文案: 登録簿の専用ブランチ（`sync` の exec-events・`register_sync`）を有効にした project で、専用 worktree がリポジトリの外にあると schedule のタスクの準備が `Path is outside repository root` で止まり claim が取り消される不具合を直した。専用ブランチの側のイベントは exec ブランチの checkpoint に含めない（PJR-3Z3D）。
+
+### 5.4. 残課題
+
+- `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` と統合テストは親の runner が実行する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-0yzx-cdfd-process-groups]]: 不具合を見つけた epic。
+- [[prj-0001:pjr-vky2-register-sync-branch-split-impl]]: 専用ブランチ（register・exec-events）の分割の実装。
