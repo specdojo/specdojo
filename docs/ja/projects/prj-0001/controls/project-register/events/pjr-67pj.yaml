@@ -92,3 +92,32 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_46710384630a4ec797acdee4207456aa
+- v: 1
+  id: reg_8959d835036a47ea93ae080dfd16b8c4
+  ts: "2026-12-01T20:22:20Z"
+  action: start
+  actor: terra-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: 応答経路を修正したが、F001・F002 の責務の不一致と応答内容の実装確認が未解決。"
+      to: "-"
+  previous_event_id: reg_56d80b082f724c67910432664445e50b
+- v: 1
+  id: reg_5981f5c8a7a64cd28a47af6fbea7f3ea
+  ts: "2026-12-01T20:23:57Z"
+  action: review
+  actor: terra-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: terra-executor -> sonnet-executor at 2026-12-01T20:23:07.376Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_8959d835036a47ea93ae080dfd16b8c4
