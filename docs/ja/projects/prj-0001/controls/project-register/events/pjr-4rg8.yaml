@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_2a4a9995b0934f9283981eb8b6bee1a2
+  ts: "2026-12-01T15:07:12Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: Windows の Git Bash で動くようにする
+    - field: description
+      from: ""
+      to: Windows と Git Bash でも使えるように、.cmd の起動（EINVAL）、改行（.gitattributes）、cmd.exe で動く shell の書き方、update の symlink を直し、windows-latest の CI と案内を足す。
+    - field: input
+      from: ""
+      to: '["稼働環境は devcontainer・Linux・mac・Windows と WSL だが、WSL は導入の負担が大きいため、Windows と Git Bash で動かしたい（2026-12-02 の利用者の方針）。","コードの確認で、npm.cmd などを shell: false で起動する箇所、.gitattributes が無いこと、shell: true が Windows では cmd.exe になること、update の symlink が見つかった（2026-12-02 の調べ）。v0.12.0 に入れる（2026-12-02 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
