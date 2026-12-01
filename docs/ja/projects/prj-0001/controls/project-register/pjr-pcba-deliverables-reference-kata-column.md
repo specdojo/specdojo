@@ -41,6 +41,7 @@ deliverables-reference.md の表に ru・sa・te・re の型の列を足し、ru
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-02）: 1 回目の後、`index build`（と、それを含む `specdojo build`・worktree の準備）が、成果物リファレンス（`docs/ja/specdojo/references/deliverables-reference.md`）の無いリポジトリで ENOENT により止まる。利用者のリポジトリにはこの文書が無いため、導入した全員の `specdojo build` が止まる重大な不具合である。`tests/src/commands/build.integration.test.ts` の 3 件が落ちる。成果物リファレンスが無いときは、`index build` では何もせずに進み、`index kata-column` では無いことを示して終了コード 0 で終えるように直す（`--check` も同じ）。回帰の単体テストで、文書が無いリポジトリでの `index build` と `index kata-column [--check]` を確かめる。`build.integration.test.ts` が通ることを確かめる。今回の記録は個票の対応結果にも書く。
 
 ## 4. 作業内容
 
@@ -50,7 +51,30 @@ deliverables-reference.md の表に ru・sa・te・re の型の列を足し、ru
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- executor（sonnet）は記録を result にだけ書き、個票の対応結果を空のまま残した。オーケストレーターが result の記録をここへ移した（2026-12-02）。
+
+### 5.1. 実施内容
+
+- 成果物リファレンスの表に、rulebook の frontmatter から生成する「型」の列（ru・sa・te・re）を足し、「作成レシピ」の列を「型」の列にまとめた。表の前の説明に凡例を書いた。
+- 生成は `src/docs/deliverables-reference-kata.ts` に置き、`index build` の段で更新する。古さの検査は `specdojo index kata-column --check`（古いと終了コード 1）で行う。
+- 単体テスト `tests/src/docs/deliverables-reference-kata.test.ts` を足した。
+- 列幅を揃えた表のうち 1 つだけ `prettier-ignore` を持たなかったため、その表に足した。
+
+### 5.2. 確かめたこと（オーケストレーター）
+
+- 手で書いた 5 列（ドキュメント・英語名称・推奨ファイル名・目的・主な内容）は、133 行すべてで変わっていない。
+- `specdojo index kata-column --check` は統合の後に「Up to date」を返した。
+- 親の検証はすべて通った。この run で test-unit は関係するテストだけ（291 中 9 ファイル、2 秒）に絞られた（PJR-T1Q7 の効き目）。
+
+### 5.3. 決めたこと・申し送り
+
+- 英語版の成果物リファレンスは `docs/en` に無いため、対応は要らないと判断した。
+- `index kata-column --check` を `package.json` の script（案: `lint:kata-column`）や `lefthook.yml` に載せるかは、保護された設定のため人の判断に残した。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 追加
+- 文案: 成果物リファレンスの表に、rulebook の frontmatter から生成する「型」の列（ru・sa・te・re）を足しました。`specdojo index kata-column [--check]` を足し、`index build` で更新します。
 
 ## 6. 関連ドキュメント
 
