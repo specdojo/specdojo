@@ -1,0 +1,13 @@
+F001 と F002 は直さず、判断待ちとして残しました。ほかの対応は前回までに済んでいたので、今回は個票だけを整えました。lint は個票に対する `markdownlint-cli2` だけを流し、問題は 0 件でした。親 runner の検証はまだ流れていません。
+
+- **F001・F002**: 実行機会の判定の責務と、稼働構成への書き込みの責務は業務判断です。対象文書 `cdfd-orchestrator.md` の 9 章に、PM・ARC と ARC 担当の `_UNDECIDED_` として残してあります。前回までに入っていたものです。対象外の `cdfd-uc-routine` と全体概要は変えていません。
+- **F003・F004**: 要求先からの応答の線は前回までに図と表へ追加済みです。機会なしの理由の応答は `_ASSUMPTION_` のまま残っています。応答内容は実装との照合がまだです。
+- **個票の更新**:
+  - 作業内容の No.2 を `done` にしました。
+  - F001・F002 の行に、直さなかった理由と対象文書の 9 章に残したことを書きました。
+  - 6 章の `_TODO_` を、関連する 4 つの CDFD への `[[...]]` 参照に置き換えました。
+- **`CHANGELOG.md`**: 変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"対象 CDFD の F003・F004 は前回までに対応済み。F001・F002 は業務判断のため対象文書 9 章に `_UNDECIDED_` で残し、個票の作業内容・対応結果・関連ドキュメントを完了状態に整えた。","handoff":["F001: 実行機会の判定の責務は `cdfd-routine` と `cdfd-uc-routine` で相違する。PM・ARC が決める。決定後に `cdfd-uc-routine` の修正が要る。","F002: 全体概要の稼働構成への「承認済構成」の書き込みは `cdfd-project-config` の `P-12-04` と相違する。ARC が決める。決定後に全体概要の改訂が要る。","F003・F004: 機会なしの理由の応答は `_ASSUMPTION_` として残した。応答内容を実装と照合する必要がある。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-67pj-cdfd-orchestrator-rework.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-67pj-cdfd-orchestrator-rework.md","status":"passed","summary":"整形済み"}]}
+</specdojo_executor_evidence>
