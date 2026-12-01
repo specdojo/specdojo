@@ -6400,3 +6400,16 @@
       from: "2026-12-02"
       to: "-"
   previous_event_id: reg_5e8b84be9b2e4420ada81a02bc646e64
+- v: 1
+  id: reg_5b522b65ac0c455b867a1a5ec23423c1
+  ts: "2026-12-01T16:50:53Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_80b87abfe18f40bdbe59d68e9ccb0b02
