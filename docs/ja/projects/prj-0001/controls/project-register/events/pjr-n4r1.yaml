@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_218aa97e256a44e88ae14bb219b3b940
+  ts: "2026-12-01T21:37:33Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 親の検証の test-integration を短くする（関係するテストの選び方と遅いテストの調査）
+    - field: description
+      from: ""
+      to: related で 62 ファイル中 37 ファイルが選ばれ 140 秒かかる test-integration について、選ばれる理由と遅いテストを調べ、危険の小さい直しを入れる
+    - field: input
+      from: ""
+      to: '["2026-12-02 の実測で、コードを変えた run の test-integration は約 140 秒。related の選び方で 62 ファイル中 37 ファイル（3Z3D の run）が選ばれていた","共通のモジュールを多くのテストが import しているため、選び方が広くなっているとみられる（確かめていない）","2026-12-02 に利用者が推奨の案（B を調査の todo として流す）で進めることを決めた"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: commit_type
+      from: ""
+      to: perf
+    - field: commit_scope
+      from: ""
+      to: exec

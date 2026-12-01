@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0ff899aea308409db7297c2b334d2e58
+  ts: "2026-12-01T21:37:34Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: npm run docs:dev の起動を速くする
+    - field: description
+      from: ""
+      to: docs:dev の起動の段ごとの時間を測り、変わっていない図の SVG を作り直さないなど、遅い段を直す
+    - field: input
+      from: ""
+      to: '["npm run docs:dev は、生成物の再生成（docs:generate:fresh）の後に docs-site の dev を起動する。以前の調べでは、起動時の Mermaid の SVG の作り直しが主な待ち時間とみられた（2026-12-02 は測り直していない）","2026-12-02 に利用者が推奨の案（まず段ごとに測り、遅い段を直す）で進めることを決めた"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: commit_type
+      from: ""
+      to: perf
+    - field: commit_scope
+      from: ""
+      to: docs-site
