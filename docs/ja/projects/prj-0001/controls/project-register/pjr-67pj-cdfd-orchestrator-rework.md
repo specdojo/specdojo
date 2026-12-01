@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-01T19:24:05Z"
   due_on: "2026-12-10"
+  block_reason: "executor reported incomplete: 応答経路を修正したが、F001・F002 の責務の不一致と応答内容の実装確認が未解決。"
   derived_from:
     - PJR-0YZX
   commit_type: docs
