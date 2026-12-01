@@ -8,7 +8,7 @@ import {
   type RenderDevcontainerOptions,
 } from "../devcontainer/scaffold.js";
 import { renderGithubActionsWorkflow } from "../shared/github-actions-scaffold.js";
-import { renderLefthookConfig } from "../shared/lefthook-scaffold.js";
+import { LEFTHOOK_TOOL_FILES, renderLefthookConfig } from "../shared/lefthook-scaffold.js";
 import { loadConfig, type SpecDojoConfig } from "../shared/specdojo-config.js";
 import type { DriftCandidate, DriftOrigin } from "./scaffold-drift.js";
 
@@ -175,7 +175,15 @@ async function renderGroup(
   }
   const current = await readFile(path.join(context.repoRoot, LEFTHOOK_PATH), "utf8");
   const protectMain = current.includes("--protect-main");
-  return new Map([[LEFTHOOK_PATH, renderers.lefthook(context.config, { protectMain })]]);
+  const files: RenderedFiles = new Map([
+    [LEFTHOOK_PATH, renderers.lefthook(context.config, { protectMain })],
+  ]);
+  // hook の入口のファイルは、パッケージの templates/lefthook/tools をそのまま配る。
+  for (const filename of LEFTHOOK_TOOL_FILES) {
+    const source = path.join(packageRoot, "templates", "lefthook", "tools", filename);
+    if (existsSync(source)) files.set(`tools/${filename}`, await readFile(source, "utf8"));
+  }
+  return files;
 }
 
 /** グループの目印のファイルがあれば、その配布物を使っているとみなす。 */
