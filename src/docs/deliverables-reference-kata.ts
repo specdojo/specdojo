@@ -152,15 +152,19 @@ export function createFileKataLookup(
 export interface SyncResult {
   changed: boolean;
   path: string;
+  /** 成果物リファレンスが無いリポジトリでは真。何も生成せず変更なしとして扱う。 */
+  missing: boolean;
 }
 
-/** 成果物リファレンスの型の列を生成する。`write` が偽なら書かずに差分の有無だけ返す。 */
+/** 成果物リファレンスの型の列を生成する。`write` が偽なら書かずに差分の有無だけ返す。文書が無ければ何もしない。 */
 export function syncDeliverablesReference(
   repoRoot: string,
   entries: Record<string, string>,
   options: { write: boolean },
 ): SyncResult {
   const absolute = join(repoRoot, DELIVERABLES_REFERENCE_PATH);
+  if (!existsSync(absolute))
+    return { changed: false, path: DELIVERABLES_REFERENCE_PATH, missing: true };
   const current = readFileSync(absolute, "utf8");
   const next = generateDeliverablesReference(
     current,
@@ -169,5 +173,5 @@ export function syncDeliverablesReference(
   );
   const changed = next !== current;
   if (changed && options.write) writeFileSync(absolute, next, "utf8");
-  return { changed, path: DELIVERABLES_REFERENCE_PATH };
+  return { changed, path: DELIVERABLES_REFERENCE_PATH, missing: false };
 }

@@ -1,0 +1,11 @@
+成果物リファレンスが無いリポジトリで `index build` が ENOENT で止まる不具合は、直しました。確認できたのは、新しく足したテストを含む `tests/src/docs/deliverables-reference-kata.test.ts` の 8 件が通ったことだけです。`typecheck`・`lint:ts`・`build.integration.test.ts` は、この環境では実行していません。
+
+- **原因:** `syncDeliverablesReference` が成果物リファレンスの有無を確かめずに読んでいました。
+- **`src/docs/deliverables-reference-kata.ts`:** 文書が無ければ読まず書かず、`missing: true`・`changed: false` を返します。
+- **`src/docs/index-command.ts`:** `index build` は文書が無くても何も出さずに進みます。`index kata-column [--check]` は `Not found (skipped)` を出して終了コード 0 で終わります。
+- **テスト:** 一時ディレクトリで、書き込みあり・なしの両方が `missing: true` を返し、ファイルが作られないことを確かめるテストを足しました。
+- **個票:** 作業内容の表を `done` にし、2 回目の記録（原因・修正・テスト）を「対応結果」の 5.4 に書きました。CHANGELOG の小節は 5.5 に移しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"成果物リファレンスが無いリポジトリでも index build と index kata-column [--check] が止まらないように修正し、回帰テストと個票の記録を足した。","handoff":["2 回目の修正: syncDeliverablesReference は文書が無いと missing: true を返して何もしない。index build は何も出さずに進み、index kata-column [--check] は Not found (skipped) を出して終了コード 0 で終わる。","tests/src/commands/build.integration.test.ts の 3 件は executor の sandbox では実行していない。親の test-integration で確かめること。","index kata-column --check を package.json の script（案: lint:kata-column）や lefthook.yml に載せるかは、保護された設定のため人の判断に残す。","CHANGELOG.md は変えていない。文案は個票の対応結果 5.5 に書いた。"],"validations":[{"command":"npx vitest run tests/src/docs/deliverables-reference-kata.test.ts","status":"passed","summary":"8 件すべて通過（文書が無い場合の回帰テストを含む）"},{"command":"npx prettier --write tests/src/docs/deliverables-reference-kata.test.ts src/docs/deliverables-reference-kata.ts src/docs/index-command.ts","status":"passed","summary":"整形済み"},{"command":"npm run test:integration","status":"not_run","summary":"親 runner が実行する。build.integration.test.ts の確認は親の結果を正とする。"}]}
+</specdojo_executor_evidence>

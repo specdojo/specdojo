@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import {
   buildKataCell,
   generateDeliverablesReference,
+  syncDeliverablesReference,
   type KataDeclarations,
   type KataLookup,
 } from "../../../src/docs/deliverables-reference-kata.js";
@@ -103,5 +108,22 @@ describe("generateDeliverablesReference", () => {
     expect(actual.split("\n")[2]).toBe(
       "| [[specdojo:abc-rulebook\\|ABC]] | 目的 | [ru](../rulebooks/abc-rulebook.md) — — — |",
     );
+  });
+});
+
+describe("syncDeliverablesReference without the reference document", () => {
+  it("skips without writing or throwing when the document is absent", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "specdojo-test-"));
+
+    try {
+      const written = syncDeliverablesReference(dir, {}, { write: true });
+      const checked = syncDeliverablesReference(dir, {}, { write: false });
+
+      expect(written).toEqual({ changed: false, path: REFERENCE, missing: true });
+      expect(checked).toEqual({ changed: false, path: REFERENCE, missing: true });
+      expect(existsSync(path.join(dir, REFERENCE))).toBe(false);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
