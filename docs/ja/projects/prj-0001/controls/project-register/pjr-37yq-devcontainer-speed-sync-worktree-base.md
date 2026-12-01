@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T11:38:32Z"
   due_on: "2026-12-10"
-  block_reason: "executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
   depends_on:
     - PJR-268C
 ---
