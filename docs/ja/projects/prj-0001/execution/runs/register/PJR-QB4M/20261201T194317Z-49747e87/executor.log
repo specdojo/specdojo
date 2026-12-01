@@ -1,0 +1,14 @@
+`cdfd-deprecation.md` の major 4 件（F002・F004・F006・F007）を直しました。どれも「文書を保管庫へ移した後にカタログ更新が失敗した場合の扱いがない」という指摘です。`npm run -s lint:md` は通りました。親の検証と grade の再評価はまだ走らせていません。
+
+根拠は `src/deliverable/trash.ts` の `applyTrash` です。これは `git mv` の後にカタログを書き込み、書き込みに失敗しても移動を戻しません。
+
+- **`E-13-08`（F002・F006）**: 移動後のカタログ保存失敗を主要例外として追加しました。停止範囲は完了の扱いと同じ `local_id` の再移動指示です。通知内容は移動済みの文書の位置と未更新の `path` です。回復の受入条件は、`path` が実在する文書を指し、ほかの項目が変わっていないことです。
+- **`P-13-02` の完了条件（F004）**: 移動だけが済みカタログが未更新の状態は完了と扱わず、`E-13-08` に従う旨を足しました。復旧の責務は ARC です。
+- **`E-13-03`（F007）**: 移動済みでカタログだけが旧位置を指す場合は `E-13-08` に従う旨を足しました。
+- **未決事項**: 自動で戻すか、`path` の補完を担当に任せるかは、実装に決まりがないため `_UNDECIDED_` として追加しました（決定者は ARC・PO）。
+
+個票の作業内容と対応結果（指摘 ID・直した内容・確かめた根拠）も更新しました。minor の F001・F003・F005 は直していません。ほかのプロセスグループの CDFD、全体概要、`CHANGELOG.md` も変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-deprecation の major 4 件（F002・F004・F006・F007）を、例外 E-13-08 の追加、P-13-02 の完了条件、E-13-03 の再開条件、未決事項の追加で直した。個票の対応結果も更新した。","handoff":["`E-13-08` の失敗時に文書を自動で戻すか、`path` の補完を担当に任せるかは `_UNDECIDED_` として未決事項に残した（決定者は ARC・PO）。","minor の F001・F003・F005 は対象外のため直していない。","grade の再評価は executor が起動しないため、個票の作業内容 No.3 を `open` のまま残した。"],"validations":[{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし"},{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md","status":"passed","summary":"整形済み"}]}
+</specdojo_executor_evidence>
