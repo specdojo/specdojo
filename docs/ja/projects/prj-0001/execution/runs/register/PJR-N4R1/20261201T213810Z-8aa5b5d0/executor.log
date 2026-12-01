@@ -1,0 +1,39 @@
+PJR-N4R1 is complete. In the executor runs, test-integration for the 3Z3D change dropped from about 140 seconds to 79 seconds. The parent runner's numbers are authoritative; I ran only the integration test files directly with vitest, not the npm script.
+
+**Why it was slow:** the whole run waited on one file. vitest runs the tests inside a file one after another, and runs different files in parallel. `register-pipeline-e2e.integration.test.ts` has 57 tests that each run the full pipeline (2–8 seconds each), so that file alone took 137.5 of the 139.7 seconds. Choosing fewer tests could not have helped much.
+
+**Why so many tests are selected:** almost all of it comes from real runtime imports, so narrowing them would risk missing failures.
+- **Runner file (`src/exec/run/agent-pipeline.ts`, 23 of 62 tests):** 13 tests reach it by importing `run.ts`, which imports `register-core.ts`. The other 10 launch `src/specdojo.ts`, which pulls in the whole CLI.
+- **Shared file (`src/shared/time.ts`, 60 of 62 tests):** almost every test imports `git-environment.ts`, which imports `cross-process-lock.ts`, which imports `time.ts`.
+
+**What I changed:**
+- **Split the slow file:** `register-pipeline-e2e` is now one shared fixture (`register-pipeline-e2e-fixture.ts`) and 4 test files, each taking 35–48 seconds. The tests themselves, all 57 of them, are unchanged. All four files pass together in 42.5 seconds.
+- **Ignore type-only imports when choosing tests:** `src/exec/related-tests.ts` no longer counts `import type` / `export type` statements, because they disappear at runtime. The full typecheck still catches type changes. I updated the unit test and the guide (`exec-config-guide.md`). This only shaves a few files off some changes (for example 56 → 51 for `src/shared/specdojo-config.ts`). The speed-up comes from the split.
+
+**Before and after** (the split adds 3 test files, so totals go from 62 to 65):
+
+| Representative change | Before | After |
+|---|---|---|
+| 3Z3D change set | 37 files, 139.7 s | 36 files, 79.4 s |
+| Runner file | 23 files, at least 139.5 s | 26 files, 78.7 s |
+| `src/shared/frontmatter-namespace.ts` | 49 files, at least 139.5 s | 52 files, 80.5 s |
+
+The after runs all passed (408–562 tests each).
+
+**What I left out:**
+- **Splitting `pipeline-e2e` (about 78 s) and `register-resume` (about 58 s):** `pipeline-e2e` is now the slowest file, and splitting both would likely get under 60 seconds. They need more setup reworked than the first file did, so I'd suggest a separate todo.
+- **Running tests in parallel inside a file:** the tests change the working directory, environment variables and mocks, so they would interfere with each other.
+- **Not counting the CLI-launching tests as depending on the whole CLI:** that would narrow what gets checked.
+- **Sharing git repository setup:** the slow file already reuses its base repository.
+
+**Ticket:** the work table, the results with tables, decisions, and a proposed CHANGELOG line are filled in. No protected settings were changed.
+
+**Checks:**
+- `tsc -p tsconfig.test.json`, eslint and prettier on the changed files: clean.
+- `related-tests.test.ts`: 24 tests pass.
+- `npm run validate:history-links`: passed.
+- I didn't run the npm scripts `typecheck`, `lint:ts`, `test:unit` or `test:integration` myself; the parent runner runs them after this step.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-N4R1: found that test-integration wall time (~140 s) was dominated by one file (register-pipeline-e2e, 137.5 s, 57 sequential pipeline tests). Split it into a shared fixture plus 4 test files (tests unchanged, 57 pass) and made related-test selection ignore `import type` / `export type` statements (unit test and exec-config-guide updated). Executor measurements: 3Z3D change set 37 files/139.7 s -> 36 files/79.4 s; runner file 23/62 -> 26/65 at 78.7 s; shared file 49/62 -> 52/65 at 80.5 s. Ticket work table and response section filled in, including the CHANGELOG draft.","handoff":["Proposal: register a follow-up todo to split tests/src/exec/pipeline-e2e.integration.test.ts (~78 s, now the critical path) and tests/src/exec/register-resume.integration.test.ts (~58 s). The resume `describe` setup (`startReporterBlock` and its `afterEach`) must be shared across the split files. Expected wall time under ~60 s.","Decision: split only register-pipeline-e2e in this task (largest effect; the other two need describe-local setup handled). Kept the original `describe` names so test names still match past records.","Decision: put the shared fixture at tests/src/exec/register-pipeline-e2e-fixture.ts rather than tests/helpers/** (helpers changes force a full run in related selection), following the precedent tests/src/update/update-fixture.ts.","Decision: related selection still counts `import { type A, b }` statements that may carry values, and a default import named `type`. Only whole `import type` / `export type` statements are skipped; type changes remain covered by the full `typecheck` parent validation.","Seconds in the ticket's before/after table come from executor runs of vitest directly on the selected files (low load) and from the 3Z3D run metrics (before). Parent runner results are authoritative.","CHANGELOG draft (category 性能) is recorded in the ticket section 「CHANGELOG に書く事項」. CHANGELOG.md itself was not changed.","No protected configuration was changed and none is proposed."],"validations":[{"command":"npm run -s validate:history-links","status":"passed","summary":"All history files valid, including pjr-n4r1-parent-validation-integration-speed.md"},{"command":"node node_modules/typescript/bin/tsc -p tsconfig.test.json --noEmit","status":"passed","summary":"No type errors in src and tests"},{"command":"node node_modules/eslint/bin/eslint.js src/exec/related-tests.ts tests/src/exec/related-tests.test.ts tests/src/exec/register-pipeline-e2e*.ts","status":"passed","summary":"No lint errors in changed TypeScript files"},{"command":"node node_modules/prettier/bin/prettier.cjs --check src/exec/related-tests.ts tests/src/exec/related-tests.test.ts tests/src/exec/register-pipeline-e2e*.ts","status":"passed","summary":"Changed TypeScript files formatted; Markdown files formatted with --write"},{"command":"node node_modules/vitest/vitest.mjs run --config vitest.unit.config.ts tests/src/exec/related-tests.test.ts","status":"passed","summary":"24 tests passed, including the new type-only import case"},{"command":"node node_modules/vitest/vitest.mjs run --config vitest.integration.config.ts tests/src/exec/register-pipeline-e2e","status":"passed","summary":"4 split files, 57 tests passed in 42.45 s (was one file at 139.54 s)"},{"command":"node tmp/n4r1/run-selection.mjs (3Z3D / runner / shared related selections)","status":"passed","summary":"36 files 467 tests 79.4 s; 26 files 408 tests 78.7 s; 52 files 562 tests 80.5 s; all passed"}]}
+</specdojo_executor_evidence>
