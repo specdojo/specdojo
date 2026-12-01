@@ -6201,3 +6201,19 @@
       from: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: QJ33・P05C）"
       to: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: ZXC8・GS5W・9937・VW4E）"
   previous_event_id: reg_372fb9545ff44a049f8f7bf76fa9710a
+- v: 1
+  id: reg_d7c20584818846858f780f8584f2fe6a
+  ts: "2026-12-01T03:29:37Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-ZXC8 の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-01"
+      to: "-"
+  previous_event_id: reg_fbc923a5ca8344e2b22a0f33d0ed0d40
