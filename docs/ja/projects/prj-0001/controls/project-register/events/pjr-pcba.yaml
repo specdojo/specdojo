@@ -44,3 +44,16 @@
     - field: commit_scope
       from: ""
       to: docs
+- v: 1
+  id: reg_269b08da5f024c6d8c18a707892df914
+  ts: "2026-12-01T22:57:32Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1479d81aa4cd46899631865c957beb51
