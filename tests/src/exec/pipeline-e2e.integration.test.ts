@@ -2123,3 +2123,172 @@ describe("executor / reporter pipeline resume E2E (worktree)", PIPELINE_TEST_OPT
     expect(readResult(fixture, "T-TEST-doc-010")).toContain("status: in_progress");
   });
 });
+
+// PJR-3Z3D: exec-events の専用ブランチを有効にし、専用 worktree をリポジトリの外
+// （sync_worktree_root）に置いた project でも、schedule のタスクが claim から統合まで進み、
+// 止まったタスクを再開できる。claim などのイベントは専用ブランチの記帳に任せ、exec ブランチの
+// checkpoint へは入れない。
+describe(
+  "schedule tasks with the exec-events sync worktree outside the repository",
+  PIPELINE_TEST_OPTIONS,
+  () => {
+    const specdojoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+    const LOCAL_CONFIG = ".specdojo/specdojo.local.config.json";
+    const TASK = "T-TEST-doc-010";
+    let fixture: PipelineFixture | undefined;
+    let outside: string | undefined;
+
+    afterEach(async () => {
+      await settleInFlightRuns();
+      process.chdir(originalCwd);
+      if (outside) rmSync(outside, { recursive: true, force: true });
+      if (fixture) {
+        rmSync(fixture.repo, { recursive: true, force: true });
+        rmSync(fixture.parentValidationDir, { recursive: true, force: true });
+        rmSync(fixture.agentFixtureDir, { recursive: true, force: true });
+      }
+      outside = undefined;
+      fixture = undefined;
+    }, PIPELINE_TEST_TIMEOUT_MS);
+
+    function setupSyncRepository(): {
+      current: PipelineFixture;
+      syncRoot: string;
+      worktreeBase: string;
+    } {
+      const current = setupPipelineRepository();
+      fixture = current;
+      outside = mkdtempSync(join(tmpdir(), "specdojo-pipeline-e2e-sync-"));
+      const syncRoot = join(outside, "sync-root");
+      const worktreeBase = join(outside, "worktrees");
+      const remote = join(outside, "remote.git");
+      const configPath = join(current.repo, ".specdojo", "specdojo.config.json");
+      const config = JSON.parse(readFileSync(configPath, "utf8")) as {
+        projects: Record<string, Record<string, unknown>>;
+      };
+      config.projects.test = {
+        ...config.projects.test,
+        project_register_path: "register",
+        sync: { enabled: true },
+      };
+      writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`, "utf8");
+      writeFileSync(join(current.repo, ".gitignore"), `**/exec/.locks/\n${LOCAL_CONFIG}\n`, "utf8");
+      writeFileSync(
+        join(current.repo, LOCAL_CONFIG),
+        `${JSON.stringify({ version: 1, sync_worktree_root: syncRoot })}\n`,
+        "utf8",
+      );
+      git(current.repo, "add", "-A");
+      git(current.repo, "commit", "-m", "test: enable the sync branches");
+      git(outside, "init", "--bare", remote);
+      git(current.repo, "remote", "add", "origin", remote);
+      git(current.repo, "branch", "project/test/sync/register");
+      git(current.repo, "branch", "project/test/sync/exec-events");
+      git(
+        current.repo,
+        "push",
+        "origin",
+        "HEAD",
+        "project/test/sync/register",
+        "project/test/sync/exec-events",
+      );
+
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      vi.spyOn(spawnSelfModule, "selfRunArgs").mockImplementation((subArgs: string[]) => [
+        process.execPath,
+        [
+          join(specdojoRoot, "node_modules", ".bin", "tsx"),
+          join(specdojoRoot, "src", "specdojo.ts"),
+          ...subArgs,
+        ],
+      ]);
+      process.chdir(current.repo);
+      return { current, syncRoot, worktreeBase };
+    }
+
+    function syncedTaskEvents(current: PipelineFixture): Array<{ path: string; type: string }> {
+      clearProjectEnv();
+      return readAllEventFiles(join(current.repo, "schedule"))
+        .filter((item) => item.event.task_id === TASK)
+        .map((item) => ({ path: item.path, type: item.event.type }));
+    }
+
+    function runArgs(command: "run" | "resume", worktreeBase: string): string[] {
+      return [
+        command,
+        "--project",
+        "test",
+        "--task",
+        TASK,
+        ...(command === "run" ? ["--worktree"] : []),
+        "--worktree-base",
+        worktreeBase,
+      ];
+    }
+
+    function expectEventsOnlyOnSyncBranch(current: PipelineFixture, syncRoot: string): void {
+      const events = syncedTaskEvents(current);
+      expect(events.length).toBeGreaterThan(0);
+      for (const event of events) expect(event.path.startsWith(`${syncRoot}/`)).toBe(true);
+      // exec ブランチの統合は、リポジトリの側へイベントを持ち込まない。
+      expect(git(current.repo, "ls-files", "--", "execution/exec/events")).toBe("");
+    }
+
+    it("runs a task from claim through integration without checkpointing the synced claim", async () => {
+      const { current, syncRoot, worktreeBase } = setupSyncRepository();
+
+      await runExec(runArgs("run", worktreeBase));
+
+      expect(process.exitCode ?? 0).toBe(0);
+      expect(readInvocations(current.logPath).map((item) => item.role)).toEqual([
+        "executor",
+        "reporter",
+      ]);
+      expect(readFileSync(join(current.repo, "docs", "test", "doc.md"), "utf8")).toBe(
+        "# local-gemma-executor / gemma3-12b\n",
+      );
+      expect(readResult(current, TASK)).toContain("status: complete");
+      expect(
+        git(current.repo, "log", "-1", "--pretty=%s", lastIntegrationCommit(current.repo)),
+      ).toMatch(/^exec\(T-TEST-doc-010\): /);
+      expect(
+        syncedTaskEvents(current)
+          .map((event) => event.type)
+          .sort(),
+      ).toEqual(["claim", "complete"]);
+      expectEventsOnlyOnSyncBranch(current, syncRoot);
+    });
+
+    it("resumes a blocked task with exec resume --task and completes it", async () => {
+      const { current, syncRoot, worktreeBase } = setupSyncRepository();
+      setBehavior(current.behaviorPath, {
+        "local-gemma-reporter": { role: "reporter", kind: "fail" },
+      });
+
+      await runExec(runArgs("run", worktreeBase));
+
+      expect(process.exitCode).toBe(1);
+      expect(
+        syncedTaskEvents(current)
+          .map((event) => event.type)
+          .sort(),
+      ).toEqual(["block", "claim"]);
+
+      setBehavior(current.behaviorPath, {});
+      await runExec(runArgs("resume", worktreeBase));
+
+      expect(process.exitCode ?? 0).toBe(0);
+      const invocations = readInvocations(current.logPath);
+      expect(invocations.filter((item) => item.role === "executor")).toHaveLength(1);
+      expect(invocations.filter((item) => item.role === "reporter")).toHaveLength(2);
+      expect(readResult(current, TASK)).toContain("status: complete");
+      expect(
+        syncedTaskEvents(current)
+          .map((event) => event.type)
+          .sort(),
+      ).toEqual(["block", "claim", "complete", "unblock"]);
+      expectEventsOnlyOnSyncBranch(current, syncRoot);
+    });
+  },
+);
