@@ -1715,7 +1715,7 @@ CLI は人の承認を代行しません。オーケストレーターでは、[
 1. `node_modules` に入っている `specdojo` の版と、上げる先の版を比べて示す。同じ版か、上げる先が古いときは版の更新を飛ばし、手順 4 だけを行う。
 2. 上げる先の版のパッケージを一時ディレクトリへ取り出し、その `CHANGELOG.md` から、今の版より新しく上げる先の版までの節を古い順に示す。設定ファイル（`specdojo.config.json`・`exec-defaults.yaml`・`agent-members.yaml` など）に触れる行は、手で見直す点として別に示す。設定ファイルは書き換えない。
 3. lockfile（`pnpm-lock.yaml`・`yarn.lock`・`package-lock.json`）から package manager を決めて更新する。lockfile が無いときは npm を使う。`package.json` の版の指定の形（`^`・`~`・固定）は保つ。`@specdojo/docs-lint`・`@specdojo/docs-site` は、`package.json` にあるときだけ同じ回で npm の `latest` へ上げる。
-4. `config scaffold` で配ったファイル（skill・agent 定義・rules など）を、使っている provider の分だけ、上げる先の版の原本と比べる。違うファイルと、新しい版で増えたファイルが手直しの候補になる。
+4. `config scaffold` で配ったファイル（skill・agent 定義・rules など）を、使っている provider の分だけ、上げる先の版の原本と比べる。あわせて、`init` と `config scaffold` が設定から生成して配る `lefthook.yml`・`.github/workflows/specdojo-checks.yml`・`.devcontainer/` 配下のファイル（`devcontainer.json`・`post-create.sh` など）も、利用リポジトリの設定から上げる先の版で生成し直して比べる。違うファイルと、新しい版で増えたファイルが手直しの候補になる。
 
 ```bash
 npx specdojo update --dry-run
@@ -1731,15 +1731,18 @@ npx specdojo@latest update
 npx specdojo@<版> update
 ```
 
-| オプション         | 用途                                                                                |
-| ------------------ | ----------------------------------------------------------------------------------- |
-| `--to <spec>`      | 上げる先の版・範囲・tag、または tarball のパス。省くと npm の `latest`              |
-| `--dry-run`        | 何も書き換えず、実行するはずの更新のコマンドと手直しの候補を示す                    |
-| `--no-interactive` | 手直しを聞かず、候補と `config scaffold --provider <name> --force` の案内だけを出す |
+| オプション         | 用途                                                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `--to <spec>`      | 上げる先の版・範囲・tag、または tarball のパス。省くと npm の `latest`                                                 |
+| `--dry-run`        | 何も書き換えず、実行するはずの更新のコマンドと手直しの候補を示す                                                       |
+| `--no-interactive` | 手直しを聞かず、候補と、配布物ごとの上書きコマンド（`config scaffold --provider <name> --force` など）の案内だけを出す |
 
 - 手直しは候補ごとに、差分と関係する `CHANGELOG.md` の行を示し、`y`（適用する）・`n`（飛ばす）・`a`（残り全部に適用する）を聞きます。何も入力しないときは飛ばします。前の版の原本とも違うファイルは、手で直した可能性があることを示してから聞きます。
 - stdin が TTY でないときと `--no-interactive` のときは、何も書き換えず一覧だけを出します。全部を聞かずに適用するオプションはありません。
 - 前の版にもあったのに利用リポジトリに無いファイルは、利用者が消したものとして候補にしません。
+- `lefthook.yml`・workflow・`.devcontainer/` は、そのファイル（`.devcontainer/` は `devcontainer.json`）が利用リポジトリにあるときだけ比べます。原本のファイルが無く設定から生成するため、`.specdojo/specdojo.config.json` と既存のファイルから生成の条件（`lefthook.yml` の `--protect-main`、`.devcontainer/` の preset・provider・editor・tmux など）を読み取って、前の版と上げる先の版のそれぞれで生成し、今のファイルと比べます。前の版の生成結果のままなら「手で直していない」、違えば「手で直した」として分け、手で直したものは尋ねても既定では上書きしません。
+- 生成の条件を読み取れない配布物（設定ファイルが無い、`devcontainer.json` を読めないなど）は比べず、理由を付けて「比べなかった配布物」として示します。
+- `.vscode/extensions.json` は利用者の内容と混ぜて書くため、比べません。
 - tarball から入れると、`package.json` には版の範囲ではなく tarball のパスが記録されます。
 - `git commit` と `git push` はしません。終わりに変わったファイルの一覧を示すので、確かめてから commit してください。
 

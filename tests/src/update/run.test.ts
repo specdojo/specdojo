@@ -246,4 +246,22 @@ describe("runUpdate", () => {
       /exit code 1: npm install/u,
     );
   });
+
+  it("lists an old lefthook.yml and workflow in a dry run without rewriting them", async () => {
+    await writeFiles(repoRoot, {
+      ".specdojo/specdojo.config.json": '{"version":1,"projects":{}}\n',
+      "lefthook.yml": "# old lefthook\n",
+      ".github/workflows/specdojo-checks.yml": "# old workflow\n",
+    });
+    const deps = fakeDeps();
+
+    const outcome = await runUpdate({ repoRoot, dryRun: true, interactive: true }, deps);
+
+    const listed = outcome.candidates.map((candidate) => candidate.entry.destinationRelPath);
+    expect(listed).toEqual(
+      expect.arrayContaining(["lefthook.yml", ".github/workflows/specdojo-checks.yml"]),
+    );
+    expect(deps.output.join("")).toContain("config scaffold --lefthook --force");
+    expect(await repoFile("lefthook.yml")).toBe("# old lefthook\n");
+  });
 });

@@ -1,0 +1,24 @@
+`specdojo update` は、`lefthook.yml`・`.github/workflows/specdojo-checks.yml`・`.devcontainer/` 配下のファイルも新しい版と比べるようになりました。
+
+実行できた検証は `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` で、すべて通過しました（単体テストは 4961 件）。新しい `update --dry-run` のテストも含みます。`lint-md`・`lint-fm` は実行できていません。Markdown の整形後に走らせた lint はなく、親の検証に任せます。実機での 0.11 から 0.12 への更新も確かめていません。
+
+## 変更内容
+
+- **比較の仕組み:** これらは原本のファイルがなく設定から生成されるため、`.specdojo/specdojo.config.json` と既存ファイルから生成の条件を読み取ります。前の版と上げる先の版の両方で生成し、今のファイルと比べます。
+  - 生成の条件は、`lefthook.yml` の `--protect-main`、devcontainer の preset・provider・editor・tmux・cron・ollama・workspace 名です。
+  - 前の版の生成は、更新で `dist` が置き換わる前に済ませます。
+- **示し方:** 前の版の生成結果のままなら「手で直していない」、違えば「手で直した」として分けます。`--dry-run`・`--no-interactive`・非 TTY では一覧と上書きコマンドの案内だけを出します。設定ファイルがない、`devcontainer.json` を読めないなど条件が分からないものは、比べずに理由を付けて示します。
+- **コードの変更:** `src/update/generated-drift.ts` を新規に追加しました。`src/devcontainer/scaffold.ts` は描画を `renderDevcontainerFiles` に分けましたが、`devcontainer scaffold` の動きは変えていません。`src/update/run.ts` と `src/update/scaffold-drift.ts` でこの比較を組み込みました。
+- **テスト:** 変わっていない・手で直していない・手で直した・無い、設定なし、の各ケースを `generated-drift.test.ts` に追加しました。`run.test.ts` には、前の版の `lefthook.yml` と workflow を `update --dry-run` が一覧に出すテストを足しました。
+- **文書:** コマンドリファレンスの update の章と quick-start-guide を直しました。個票の作業内容・対応結果・「CHANGELOG に書く事項」も更新しました。`CHANGELOG.md` と保護された設定は変えていません。
+
+## 判断した点
+
+- 新しい版の生成は、取り出したパッケージの `dist` の関数を使います。動いている版が古くても、新しい版の生成結果で比べるためです。依存を引けるよう、一時の置き場へ利用リポジトリの `node_modules` を symlink しています。`dist` がない、または関数がない版は、動いている版の関数で描画します。
+- `.vscode/extensions.json` は利用者の内容と混ぜて書くため、比べません。
+- `lefthook.yml`・workflow・`devcontainer.json` が無いリポジトリは、その配布物を使っていないとみなします。新しく配るファイルの提案もしません。
+- 手で直したものは、尋ねずには上書きしません。`y` と答えたときだけ書き換えます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"specdojo update が lefthook.yml・GitHub workflow・.devcontainer 配下も新旧の版で生成して比べ、手で直していないものと直したものを分けて示すようにした。単体テスト・ガイド・コマンドリファレンス・個票を更新した。","handoff":["決めたこと: lefthook.yml・workflow・.devcontainer は設定と既存ファイルから生成条件（--protect-main、preset、provider、editor、tmux、cron、ollama、workspace 名）を読み取り、前の版（更新前に生成）と新しい版の両方で描画して比べる。条件が分からないものは理由付きで『比べなかった配布物』に示す。",".vscode/extensions.json は利用者の内容と混ぜて書くため比べない。目印のファイル（lefthook.yml・workflow・devcontainer.json）が無いリポジトリはその配布物を使っていないとみなし、提案しない。","新しい版の描画は取り出したパッケージの dist の関数を使い、依存解決のため一時の置き場へ利用リポジトリの node_modules を symlink する。dist や関数が無い版は動いている版の関数で描画する。","CHANGELOG に書く事項（個票 5.1 にも記載）: 区分 Changed。行の文案: specdojo update が、init と config scaffold で配った lefthook.yml・.github/workflows/specdojo-checks.yml・.devcontainer/ 配下のファイルも新しい版と比べ、手で直していないものと手で直したものを分けて示し、書き換えを尋ねるようにしました。","保護された設定と CHANGELOG.md は変更していない。実際の 0.11 から 0.12 への更新での実機確認は未実施。"],"validations":[{"command":"npm run typecheck","status":"passed","summary":"型エラーなし"},{"command":"npm run lint:ts","status":"passed","summary":"error 0 件（既存の warning のみ）"},{"command":"npm run test:unit","status":"passed","summary":"286 ファイル 4961 件すべて通過"}]}
+</specdojo_executor_evidence>

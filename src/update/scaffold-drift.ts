@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { copyFile, mkdir, readFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   buildProviderScaffoldPlan,
@@ -131,6 +131,11 @@ export async function collectDriftCandidates(opts: {
 
 export async function applyDriftCandidate(candidate: DriftCandidate): Promise<void> {
   await mkdir(path.dirname(candidate.entry.destinationPath), { recursive: true });
+  // 設定から生成して配るファイルは原本のファイルが無く、描画した中身を書く。
+  if (candidate.entry.sourcePath === "") {
+    await writeFile(candidate.entry.destinationPath, candidate.nextContent, "utf8");
+    return;
+  }
   await copyFile(candidate.entry.sourcePath, candidate.entry.destinationPath);
 }
 
