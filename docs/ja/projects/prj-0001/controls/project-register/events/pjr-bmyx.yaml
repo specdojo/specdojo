@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f1990438bf344e06adf56ba34f04a5a2
+  ts: "2026-12-01T03:21:50Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 長い schedule のタスク ID を短くし、パスの長さの目安を検査に入れる
+    - field: description
+      from: ""
+      to: Windows のパスの上限に、clone した作業ツリーと exec の worktree の両方で収まるように、長い schedule のタスク ID を短くし、パスの長さの目安を検査に入れる。導入のガイドに Windows の長いパスの設定を書く。
+    - field: input
+      from: ""
+      to: "[\"PJR-ZXC8 の移し替えの後も、exec の worktree（`<app>-workspace`/worktrees/ の下）では最長のパスが 268 文字前後になり、Windows の上限を超える（2026-12-01 の計算）。\",\"利用者の配置は C:\\\\Users\\\\`<name>`\\\\workspaces\\\\`<app>-workspace`\\\\`<app>` である（利用者の申告）。\",\"LongPathsEnabled は管理者の権限が要るため、管理者の権限が無い環境でも効く対策とする。UTC と rand を短くする案は、効果が小さく run ID の互換の手間が要るため採らない（2026-12-01 の会話）。\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-ZXC8"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-ZXC8"]'
