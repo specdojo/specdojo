@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8eafff9fc4204c679a13faf92c17b1cd
+  ts: "2026-12-01T13:57:45Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: exec run --register の途中の記帳の commit を畳む
+    - field: description
+      from: ""
+      to: 1 回の exec run --register で、start・wait・review・結果の公開・統合などの commit が約 10 件 develop に入る。途中の状態の commit を畳み、成功した実行で 2〜3 件にする。
+    - field: input
+      from: ""
+      to: '["直近 2,000 件の commit のうち約 1,960 件が記帳で、exec の実行の途中の commit が多い（2026-12-01 の調べ）。v0.12.0 に入れる（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
