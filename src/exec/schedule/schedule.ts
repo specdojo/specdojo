@@ -1,3 +1,4 @@
+import { scheduleTaskContext } from "../../shared/schedule-task-id.js";
 import { existsSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import {
@@ -235,7 +236,17 @@ export function validateAll(projectPath: string): ValidateResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
-  const schedule = buildScheduleIndex(projectPath);
+  let schedule: ScheduleIndex;
+  try {
+    schedule = buildScheduleIndex(projectPath);
+  } catch (error) {
+    return {
+      ok: false,
+      errors: [error instanceof Error ? error.message : String(error)],
+      warnings,
+      stats: { events: 0, event_files: 0, schedule_ids: 0, schedule_files: 0 },
+    };
+  }
   const scheduleIds = new Set<string>(Array.from(schedule.nodes.keys()));
 
   if (schedule.nodes.size === 0) {
@@ -326,17 +337,20 @@ export function writeCpmFiles(
 
   writeJson(join(genDir, "cpm.json"), cpm);
 
+  const schedule = buildScheduleIndex(projectPath);
   const rows = Object.values(cpm.nodes).sort((a, b) => a.es - b.es || a.id.localeCompare(b.id));
   const lines: string[] = [];
   lines.push(`# CPM`);
   lines.push("");
   lines.push(`- project_duration_days: \`${formatDays(cpm.project_duration_days)}\``);
   lines.push("");
-  lines.push(`| id | owner | kind | dur | ES | EF | LS | LF | slack | depends_on |`);
-  lines.push(`|---|---|---:|---:|---:|---:|---:|---:|---:|---|`);
+  lines.push(
+    `| id | artifact / phase | owner | kind | dur | ES | EF | LS | LF | slack | depends_on |`,
+  );
+  lines.push(`|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|`);
   for (const r of rows) {
     lines.push(
-      `| \`${r.id}\` | ${r.owner ?? "-"} | ${r.kind} | ${formatDays(r.duration_days)} | ${formatDays(r.es)} | ${formatDays(r.ef)} | ${formatDays(r.ls)} | ${formatDays(r.lf)} | ${formatDays(r.slack)} | ${r.depends_on.join(", ")} |`,
+      `| \`${r.id}\` | ${scheduleTaskContext(schedule.nodes.get(r.id)).replaceAll("|", "\\|")} | ${r.owner ?? "-"} | ${r.kind} | ${formatDays(r.duration_days)} | ${formatDays(r.es)} | ${formatDays(r.ef)} | ${formatDays(r.ls)} | ${formatDays(r.lf)} | ${formatDays(r.slack)} | ${r.depends_on.join(", ")} |`,
     );
   }
   lines.push("");
@@ -354,14 +368,13 @@ export function writeCpmFiles(
     for (const id of cpm.critical_path) {
       const n = cpm.nodes[id];
       cp.push(
-        `- \`${id}\`${n.name ? ` — ${n.name}` : ""} (ES=${formatDays(n.es)}, EF=${formatDays(n.ef)})`,
+        `- \`${id}\` (${scheduleTaskContext(schedule.nodes.get(id))})${n.name ? ` — ${n.name}` : ""} (ES=${formatDays(n.es)}, EF=${formatDays(n.ef)})`,
       );
     }
   }
   cp.push("");
   writeFileSync(join(genDir, "critical-path.md"), cp.join("\n"), "utf8");
 
-  const schedule = buildScheduleIndex(projectPath);
   const allTaskRows = rows.filter((row) => row.kind === "task");
   const tasksState = stateSnapshot?.tasks ?? {};
   const readyAll = computeReadyIds(schedule, {

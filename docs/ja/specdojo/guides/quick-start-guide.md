@@ -55,7 +55,7 @@ landing-page-workspace/
 
 Windows では clone 先と exec の worktree の配置を浅くし（例: `C:\ws\app`）、長いユーザー名・app 名も含めた絶対パスを確かめてください。実行記録の相対パスは160文字以内を目安に検査しますが、過去の長い記録は残ります。計算と除外条件は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
-Git for Windows の長いパスの扱いは、利用者の権限で `git config --global core.longpaths true` を設定できます（[Git for Windows FAQ](https://github.com/git-for-windows/git-for-windows.github.io/blob/main/content/faq.md)）。既存リポジトリを clone する前に設定してください。
+Git for Windows の長いパスの扱いは、利用者の権限で `git config --global core.longpaths true` を設定できます（[Git for Windows FAQ](https://github.com/git-for-windows/git-for-windows.github.io/blob/main/content/faq.md)）。既存リポジトリを clone する前に設定してください。古い実行記録の名前は変更しないため、それらを含む prj-0001 の exec worktree を Windows で作る場合にも、この設定が必要です。
 
 OS 側の設定は管理者の権限が必要です。レジストリ `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem` の `LongPathsEnabled`（DWORD）を `1` にするか、グループポリシーの「コンピューターの構成 → 管理用テンプレート → システム → ファイルシステム → Win32 の長いパスを有効にする」を有効にします。再起動が必要な場合があります。アプリ側も長いパスへの対応が必要なので、Git で取得できてもエディターや他の道具が開けない場合があります（[Microsoft のパス長の説明](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)）。管理者の権限がない場合は、浅い配置と ID の短縮を使ってください。
 

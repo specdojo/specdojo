@@ -1,13 +1,25 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { Command } from "commander";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildScheduleTrack } from "../../../src/schedule/build.js";
 import { buildTaskView } from "../../../src/exec/task-view.js";
 import { buildPhaseModeIndex, resolveApproach } from "../../../src/exec/strategy.js";
 import { extractLocalId, extractPhaseSuffix } from "../../../src/schedule/phase-sets.js";
 import { buildScheduleIndex } from "../../../src/shared/schedule-index.js";
-import { shortenScheduleTaskId, taskBelongsToTrack } from "../../../src/shared/schedule-task-id.js";
+import {
+  allocateScheduleTaskId,
+  scheduleTaskContext,
+  taskBelongsToTrack,
+} from "../../../src/shared/schedule-task-id.js";
+import { validateAll } from "../../../src/exec/schedule/schedule.js";
+import { registerExecCommands } from "../../../src/exec/exec.js";
+import {
+  createScheduleTrackDocument,
+  registerScheduleCommands,
+} from "../../../src/schedule/schedule.js";
+import { PJR_ID_ALPHABET } from "../../../src/register/item.js";
 import { dump } from "../../../src/shared/yaml.js";
 
 const track = "kata-wave-6-project";
@@ -15,30 +27,34 @@ const localId = "prj-success-criteria-and-acceptance-criteria-sample";
 const legacy = `T-${track.toUpperCase()}-${localId}-090`;
 
 describe("compact schedule task IDs", () => {
-  it("preserves short IDs and hashes the full identity deterministically at the boundary", () => {
-    const boundary = `T-A-${"x".repeat(20)}-090`;
-    expect(boundary).toHaveLength(28);
-    expect(shortenScheduleTaskId("a", boundary)).toBe(boundary);
-    expect(shortenScheduleTaskId("a", `${boundary}x`)).toMatch(/^T-H[0-9a-f]{8}-[0-9a-f]{16}$/);
-    const id = shortenScheduleTaskId(track, legacy);
-    expect(id).toHaveLength(28);
-    expect(shortenScheduleTaskId(track, legacy)).toBe(id);
-    for (const other of [
-      legacy.replace("090", "080"),
-      `${legacy}-C01-I02`,
-      `${legacy}-C02-I02`,
-      `${legacy}x`,
-    ]) {
-      expect(shortenScheduleTaskId(track, other)).not.toBe(id);
-    }
+  it("draws readable unique IDs, retries collisions, and rejects overlong tracks", () => {
+    const reserved = new Set(["T-LAUNCH-0000", "T-LAUNCH-ZZZZ"]);
+    const draws = ["0000", "ZZZZ", "AB9X"];
+    expect(allocateScheduleTaskId("launch", reserved, () => draws.shift()!)).toBe("T-LAUNCH-AB9X");
+    expect(reserved.has("T-LAUNCH-AB9X")).toBe(true);
+    expect(allocateScheduleTaskId("x".repeat(21), new Set())).toHaveLength(28);
+    expect(() => allocateScheduleTaskId("x".repeat(22), new Set())).toThrow("rename the track");
+    const id = allocateScheduleTaskId(track, new Set());
+    expect(id).toMatch(/^T-KATA-WAVE-6-PROJECT-[0-9A-HJKMNP-TV-Z]{4}$/);
+    expect([...id.slice(-4)].every((char) => PJR_ID_ALPHABET.includes(char))).toBe(true);
     expect(taskBelongsToTrack(id, track)).toBe(true);
     expect(taskBelongsToTrack(legacy, track)).toBe(true);
     expect(taskBelongsToTrack(id, "other")).toBe(false);
     expect(extractLocalId(id)).toBeUndefined();
     expect(extractPhaseSuffix(id)).toBeUndefined();
+    expect(
+      scheduleTaskContext({
+        local_id: localId,
+        phase_set: "first",
+        phase_id: "review",
+        phase_suffix: "090",
+        cycle: 2,
+        iteration: 3,
+      }),
+    ).toBe(`${localId} first/review/090 C2 I3`);
   });
 
-  it("builds compact tasks and dependencies, resolves metadata, and still reads saved legacy tracks", () => {
+  it("builds and rebuilds readable IDs, resolves metadata, rejects duplicates and reads legacy tracks", async () => {
     const root = mkdtempSync(join(tmpdir(), "specdojo-compact-task-"));
     try {
       writeFileSync(
@@ -84,7 +100,9 @@ describe("compact schedule task IDs", () => {
       const built = buildScheduleTrack(strategyPath, root);
       expect(built.errors).toEqual([]);
       expect(built.tasks).toHaveLength(2);
-      const id = shortenScheduleTaskId(track, legacy);
+      const id = built.tasks[1].id!;
+      expect(id).toMatch(/^T-KATA-WAVE-6-PROJECT-[0-9A-HJKMNP-TV-Z]{4}$/);
+      expect(new Set(built.tasks.map((task) => task.id)).size).toBe(2);
       expect(built.tasks[1]).toMatchObject({
         id,
         local_id: localId,
@@ -95,6 +113,74 @@ describe("compact schedule task IDs", () => {
       const doc = { kind: "track", track, tasks: built.tasks };
       writeFileSync(trackPath, dump(doc));
       expect(buildScheduleIndex(root).nodes.has(id)).toBe(true);
+      expect(buildScheduleTrack(strategyPath, root).tasks).toEqual(built.tasks);
+      // Exercise the real --force path: its YAML must persist the same assigned IDs.
+      mkdirSync(join(root, ".specdojo"));
+      writeFileSync(
+        join(root, ".specdojo", "specdojo.config.json"),
+        JSON.stringify({
+          version: 1,
+          current_project: "prj-test",
+          projects: {
+            "prj-test": {
+              schedule_path: ".",
+              execution_path: "execution",
+            },
+          },
+        }),
+      );
+      const cwd = process.cwd();
+      const exitCode = process.exitCode;
+      const keys = ["SPECDOJO_PROJECT", "SPECDOJO_SCHEDULE_PATH", "SPECDOJO_EXECUTION_PATH"];
+      const env = keys.map((key) => process.env[key]);
+      const output: string[] = [];
+      const stdout = vi.spyOn(process.stdout, "write").mockImplementation((chunk: unknown) => {
+        output.push(String(chunk));
+        return true;
+      });
+      try {
+        for (const key of keys) delete process.env[key];
+        process.chdir(root);
+        process.exitCode = undefined;
+        const program = new Command();
+        registerScheduleCommands(program);
+        await program.parseAsync(["schedule", "build", "--track", track, "--force"], {
+          from: "user",
+        });
+        expect(process.exitCode).not.toBe(1);
+        expect([...buildScheduleIndex(root).nodes.keys()]).toContain(id);
+        expect(buildScheduleTrack(strategyPath, root).tasks).toEqual(built.tasks);
+        const status = new Command();
+        registerExecCommands(status);
+        await status.parseAsync(["exec", "status", "--state", "todo"], { from: "user" });
+        expect(output.join(" ")).toContain(`${id} (${localId} review/review/090)`);
+      } finally {
+        stdout.mockRestore();
+        process.chdir(cwd);
+        process.exitCode = exitCode;
+        keys.forEach((key, i) => {
+          if (env[i] === undefined) delete process.env[key];
+          else process.env[key] = env[i];
+        });
+      }
+
+      // A removed combination retires its ID. Reintroducing it must draw a new ID.
+      const reducedStrategy = {
+        ...strategy,
+        phase_sets: { review: [strategy.phase_sets.review[0]] },
+      };
+      writeFileSync(strategyPath, dump(reducedStrategy));
+      const reduced = buildScheduleTrack(strategyPath, root);
+      expect(reduced.retiredTaskIds).toContain(id);
+      writeFileSync(trackPath, dump(createScheduleTrackDocument({ ...reduced })));
+      writeFileSync(strategyPath, dump(strategy));
+      const restored = buildScheduleTrack(strategyPath, root);
+      expect(restored.errors).toEqual([]);
+      expect(restored.tasks[0].id).toBe(built.tasks[0].id);
+      expect(restored.tasks[1].id).not.toBe(id);
+      expect(restored.retiredTaskIds).toContain(id);
+      // Keep the original track for the following metadata/read-compatibility checks.
+      writeFileSync(trackPath, dump(doc));
       // No ready snapshot: doing/blocked tasks must resolve without parsing their hashes.
       expect(buildTaskView(root, join(root, "execution"), id)).toMatchObject({
         local_id: localId,
@@ -109,6 +195,80 @@ describe("compact schedule task IDs", () => {
         }),
       );
       expect(buildScheduleIndex(root).nodes.has(legacy)).toBe(true);
+      writeFileSync(trackPath, dump({ ...doc, tasks: [built.tasks[0], built.tasks[0]] }));
+      expect(buildScheduleTrack(strategyPath, root).errors.join(" ")).toContain(
+        "Duplicate saved task ID",
+      );
+      expect(validateAll(root).errors.join(" ")).toContain("Duplicate task ID");
+      // A compact ID must not be inferred from a hash or depend on the order of generation.
+      writeFileSync(trackPath, dump(doc));
+      strategy.owner_rules[0].owner = "DEV";
+      writeFileSync(strategyPath, dump(strategy));
+      expect(buildScheduleTrack(strategyPath, root).tasks.map((task) => task.id)).toEqual(
+        built.tasks.map((task) => task.id),
+      );
+      const repeated = {
+        ...strategy,
+        default_phase_sets: {
+          cycles: 2,
+          sequence: [{ phase_set: "review", iterations: 2 }],
+        },
+      };
+      writeFileSync(strategyPath, dump(repeated));
+      const loop = buildScheduleTrack(strategyPath, root);
+      expect(loop.errors).toEqual([]);
+      expect(loop.tasks).toHaveLength(8);
+      expect(new Set(loop.tasks.map((task) => task.id)).size).toBe(8);
+      writeFileSync(trackPath, dump(createScheduleTrackDocument(loop)));
+      expect(buildScheduleTrack(strategyPath, root).tasks).toEqual(loop.tasks);
+      writeFileSync(strategyPath, dump({ ...strategy, track: "x".repeat(22) }));
+      expect(buildScheduleTrack(strategyPath, root).errors.join(" ")).toContain("rename the track");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps 28-character legacy IDs and shortens the next character", () => {
+    const root = mkdtempSync(join(tmpdir(), "specdojo-task-boundary-"));
+    try {
+      const localIds = ["x".repeat(20), "x".repeat(21)];
+      writeFileSync(
+        join(root, "catalog.yaml"),
+        dump({
+          groups: [
+            {
+              name: "docs",
+              deliverables: localIds.map((local_id) => ({
+                local_id,
+                kind: "work",
+                path: `${local_id}.md`,
+              })),
+            },
+          ],
+        }),
+      );
+      const path = join(root, "sch-strategy-a.yaml");
+      writeFileSync(
+        path,
+        dump({
+          id: "prj-test:sch-strategy-a",
+          track: "a",
+          scope: {
+            catalogs: [{ id: "prj-test:catalog", path: "/catalog.yaml" }],
+            include_kinds: ["work"],
+          },
+          phase_sets: {
+            first: [{ id: "draft", name: "Draft", task_suffix: "090", duration_days: 1 }],
+          },
+          default_phase_sets: ["first"],
+          owner_rules: [{ local_ids: localIds, owner: "DEV" }],
+        }),
+      );
+      const result = buildScheduleTrack(path, root);
+      expect(result.errors).toEqual([]);
+      expect(result.tasks[0].id).toBeUndefined();
+      expect(`T-A-${localIds[0]}-090`).toHaveLength(28);
+      expect(result.tasks[1].id).toMatch(/^T-A-[0-9A-HJKMNP-TV-Z]{4}$/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
@@ -177,13 +337,19 @@ describe("compact schedule task IDs", () => {
       const result = buildScheduleTrack(path, root);
       expect(result.errors).toEqual([]);
       const legacyPass = `T-${track.toUpperCase()}-${passId}-060`;
-      const id = shortenScheduleTaskId(track, legacyPass);
+      const id = result.tasks.find((task) => task.phase_id === passId)!.id!;
+      expect(id).toMatch(/^T-KATA-WAVE-6-PROJECT-[0-9A-HJKMNP-TV-Z]{4}$/);
       expect(result.tasks.find((task) => task.id === id)).toMatchObject({
         target_local_ids: localIds,
         depends_on: ["G-TEST-first"],
       });
       for (const task of result.tasks.filter((task) => task.phase_set === "refine"))
         expect(task.depends_on).toContain(id);
+      writeFileSync(
+        join(root, `sch-track-${track}.yaml`),
+        dump({ kind: "track", track, tasks: result.tasks }),
+      );
+      expect(buildScheduleTrack(path, root).tasks).toEqual(result.tasks);
       const index = buildPhaseModeIndex(root);
       for (const pass of [id, legacyPass])
         expect(resolveApproach(undefined, pass, index)).toBe("cross-deliverable-dedup");
