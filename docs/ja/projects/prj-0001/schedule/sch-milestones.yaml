@@ -711,3 +711,45 @@ milestones:
       - T-KATA-WAVE-3-trc-requirements-to-tests-sample-140
       - T-KATA-WAVE-3-imp-test-sample-140
     owner: PO
+  - id: G-CDFD-PROCESS-GROUPS-first-pass
+    name: 初回パス完了
+    artifact_name: データフロー
+    depends_on:
+      - T-CDFD-PROCESS-GROUPS-B7E5
+      - T-CDFD-PROCESS-GROUPS-R9M0
+      - T-CDFD-PROCESS-GROUPS-EFGT
+      - T-CDFD-PROCESS-GROUPS-ENNF
+      - T-CDFD-PROCESS-GROUPS-02BE
+      - T-CDFD-PROCESS-GROUPS-WAH2
+      - T-CDFD-PROCESS-GROUPS-FWF4
+    owner: BA
+  - id: G-CDFD-PROCESS-GROUPS-refine-pass
+    name: 磨き込み完了
+    artifact_name: データフロー
+    depends_on:
+      - T-CDFD-PROCESS-GROUPS-EJG1
+      - T-CDFD-PROCESS-GROUPS-Q0VQ
+      - T-CDFD-PROCESS-GROUPS-ZXXT
+      - T-CDFD-PROCESS-GROUPS-FH7N
+      - T-CDFD-PROCESS-GROUPS-6PQZ
+      - T-CDFD-PROCESS-GROUPS-6JS1
+      - T-CDFD-PROCESS-GROUPS-ATXE
+    owner: BA
+  - id: G-CDFD-PROCESS-GROUPS-review-pass
+    name: レビュー完了
+    artifact_name: データフロー
+    depends_on:
+      - T-CDFD-PROCESS-GROUPS-CHAX
+      - T-CDFD-PROCESS-GROUPS-A9D5
+      - T-CDFD-PROCESS-GROUPS-45EH
+      - T-CDFD-PROCESS-GROUPS-G70F
+      - T-CDFD-PROCESS-GROUPS-5ZHN
+      - T-CDFD-PROCESS-GROUPS-BFX4
+      - T-CDFD-PROCESS-GROUPS-VFFS
+    owner: BA
+  - id: M-CDFD-PROCESS-GROUPS-data-flow
+    name: ドメイン完了
+    artifact_name: データフロー
+    depends_on:
+      - T-CDFD-PROCESS-GROUPS-8YVF
+    owner: BA
