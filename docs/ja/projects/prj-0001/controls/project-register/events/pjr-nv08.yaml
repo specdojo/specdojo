@@ -102,3 +102,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_d59ea70ab1574ba8aa1591347d075db2
+- v: 1
+  id: reg_ef5d7239f72b47d2bd969121895c746d
+  ts: "2026-12-01T16:15:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: カタログの 7 項目と全体概要の詳細 CDFD 一覧を確かめ、2 回目で schema の行を直して親の検証（validate-schema を含む）が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: dct-data-flow に、全体概要の 7 つのプロセスグループに対応するプロセスグループ別の CDFD を 7 項目定めた。古いグループ分けの項目はアーカイブのまま残した。
+  previous_event_id: reg_ed122578a7b144e0a18cc555a14a1b87
