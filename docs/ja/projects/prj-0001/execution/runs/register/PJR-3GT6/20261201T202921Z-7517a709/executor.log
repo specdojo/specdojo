@@ -1,0 +1,25 @@
+2 回目の手直しで、再 grade の major のうち F008・F009 を `cdfd-routine` で直しました。F002・F003・F010 は完了条件の指示どおり直さず、理由を個票に書いています。再 grade はまだ起動していないので、指摘が解消したかは確認できていません。
+
+**F008・F009（`E-05-04` の時間の条件）**
+- 「一定時間」を、進行中の印を作った時刻から数えて 1 時間という条件に置き換え、`stsd-routine-run` 第 3.1 節を参照先にしました。
+- 1 時間以内（ちょうど 1 時間を含む）は、試行開始を記録せずにその回の起動を失敗とします。
+- 1 時間を超えた印は、先行の実行がまだ続いていても止まったものとみなし、取り直して起動を続けます。
+- 根拠は `src/routine/routine.ts` です。`ROUTINE_LOCK_STALE_MS` は 1 時間で、`acquireRoutineLock` は経過が 1 時間を「超える」ときだけ印を取り直します。印の中身は書き換えないので、経過は作った時刻から数えます。
+- 失敗とスキップのどちらで記録するかと、引き継いだときに処理が重なるのをどこまで許すかは決まっていません。STSD の `M-02` を参照して `_UNDECIDED_` とし、未決事項に 1 行足しました（決定者は PM・OPS・ARC・QE）。この行で再 grade の minor F001 も扱っています。
+
+**直さなかった指摘**
+- F002・F003: ほかの文書との責務の境界をどうするかは業務の判断が要り、相手の文書も今回の変更対象外です。
+- F010: 第 2 章冒頭の `_ASSUMPTION_`・`_UNDECIDED_` は F002 の決定待ちです。業務の判断なしに目印を外すと、事実をでっち上げることになります。
+
+**変えたファイル**
+- `docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md`: `E-05-04` の行と、未決事項の 1 行の追加だけです。プロセス ID・データ名、ほかの CDFD・全体概要・業務プロセス仕様・STSD・`CHANGELOG.md` は変えていません。
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-3gt6-cdfd-routine-rework.md`: 作業内容に 5 行目（done）を足し、対応結果に「2 回目の指摘ごとの対応」の表を足しました。
+
+**検証**
+- Prettier で 2 ファイルを整形しました。
+- `npm run validate:history-links` は通りました（違反なし）。
+- `npm run -s lint:md` などの検証は、終了後に runner が実行します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"再 grade の major のうち F008・F009 を直した。cdfd-routine の `E-05-04` に、進行中の印を作った時刻から 1 時間という閾値（STSD 第 3.1 節、実装の `ROUTINE_LOCK_STALE_MS`）、境界の動作（ちょうど 1 時間は失敗、超えたら取り直す）、先行の実行が続いていても引き継ぐことを書いた。`M-02` の未決は `_UNDECIDED_` として未決事項に足した。F002・F003・F010 は業務の判断待ちのため直さず、理由を個票に書いた。再 grade は起動しておらず、指摘の解消は未確認。","handoff":["F002・F003・F010（再 grade の major）は業務の判断が要るため直していない。F002 と F010 は実行機会の判定責務の境界（PM・ARC）、F003 は busy と対象なしを区別するか（BA・ARC・QE）の決定待ち。","STSD の `M-02`（重複起動を失敗とスキップのどちらで記録するか、1 時間を超えて引き継いだときに処理が重なるのをどこまで許すか）を cdfd-routine の未決事項に足した。決定者は PM・OPS・ARC・QE。","新たな grade は起動していない。F008・F009 が解消したかは再 grade で確かめる必要がある。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-3gt6-cdfd-routine-rework.md docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md","status":"passed","summary":"2 ファイルを整形した（cdfd-routine は変化なし）"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴ファイルのリンク記法の違反なし。変えた個票を含め、すべて valid"}]}
+</specdojo_executor_evidence>
