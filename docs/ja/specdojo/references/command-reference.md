@@ -1361,12 +1361,15 @@ specdojo exec worktree prune --project prj-0001
 
 `index` は frontmatter の `id` とファイルパスのインデックスを扱います。
 
-| コマンド                   | 用途                                              | 例                                                     |
-| -------------------------- | ------------------------------------------------- | ------------------------------------------------------ |
-| `build --only index`       | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                          |
-| `index lookup`             | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook` |
-| `index replace`            | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`     |
-| `index stale-translations` | 正本より古くなった翻訳を一覧にする                | `specdojo index stale-translations`                    |
+| コマンド                   | 用途                                              | 例                                                      |
+| -------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
+| `build --only index`       | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                           |
+| `index lookup`             | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook`  |
+| `index replace`            | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`      |
+| `index stale-translations` | 正本より古くなった翻訳を一覧にする                | `specdojo index stale-translations`                     |
+| `index history`            | doc id から文書の変更の履歴を出す                 | `specdojo index history specdojo:prj-overview-rulebook` |
+
+`index history <id>` は、doc id の文書について `git log --follow` で名前の変更をたどり、commit の日付・短縮 hash・subject・commit の文の `Refs:` にある登録簿の項目 ID（例 `PJR-TTVM`）を新しい順に出します。名前を変えた commit には変更前のパスも出します。登録簿の記帳の commit（`start`・`review`・`close` などの状態遷移、応答の公開、`chore(register)` の専用ブランチからの merge）は既定で除き、`--include-register` で含めます。`--limit <n>` で件数を絞り、`--json` で機械可読の出力にします。履歴は git から都度作り、生成物は保存しません。ID が索引に無ければ終了コード 1 です。
 
 `index stale-translations` は、翻訳の variant（`.specdojo/index-config.yaml` の `locales` のうち正本の `ja` を除く言語の `docs/<locale>/` 配下の Markdown）ごとに、frontmatter の `specdojo.translated_from.commit` より後に正本（`docs/<translated_from.locale>/` の同じパス。`locale` がなければ `ja`）を変えた commit があるかを調べ、古くなった翻訳を一覧にします。各行に翻訳のパス、正本のパス、`translated_from.commit`、その後に正本を変えた commit の数と最新の commit を出します。差分は `git log <translated_from.commit>.. -- <正本のパス>` で確かめます。次の翻訳は古い翻訳と区別して一覧に出します。
 

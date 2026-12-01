@@ -10,6 +10,7 @@ import {
   type DocIndexMissingMode,
   type DocIndexReplaceFormat,
 } from "./doc-index.js";
+import { collectDocHistory, formatDocHistory } from "./doc-history.js";
 import { checkTranslationStaleness, formatTranslationStaleness } from "./translation-staleness.js";
 
 function printCommandError(error: unknown): void {
@@ -113,6 +114,41 @@ export function registerIndexCommands(program: Command): void {
         } else {
           process.stdout.write(result.content);
         }
+      } catch (error) {
+        printCommandError(error);
+      }
+    });
+
+  idx
+    .command("history <id>")
+    .description("Show the change history of a document by ID (follows renames)")
+    .option("--index <path>", "Index file path", ".specdojo/doc-index.json")
+    .option("--include-register", "Include register bookkeeping commits", false)
+    .option("--limit <n>", "Maximum number of commits to show")
+    .option("--json", "Print JSON instead of text", false)
+    .action((id: string, opts) => {
+      try {
+        loadEnv();
+        const repoRoot = specdojoRootDir();
+        const docPath = lookupDocIndex(id, resolve(repoRoot, opts.index as string));
+        if (!docPath) {
+          process.stdout.write(`ID not found: ${id}\n`);
+          process.exitCode = 1;
+          return;
+        }
+        const limit = opts.limit === undefined ? undefined : Number(opts.limit);
+        if (limit !== undefined && (!Number.isInteger(limit) || limit < 1)) {
+          throw new Error("--limit must be a positive integer");
+        }
+        const entries = collectDocHistory(repoRoot, docPath.replace(/^\//, ""), {
+          includeRegister: Boolean(opts.includeRegister),
+          limit,
+        });
+        process.stdout.write(
+          opts.json
+            ? JSON.stringify({ id, path: docPath, history: entries }, null, 2) + "\n"
+            : formatDocHistory(id, docPath, entries),
+        );
       } catch (error) {
         printCommandError(error);
       }
