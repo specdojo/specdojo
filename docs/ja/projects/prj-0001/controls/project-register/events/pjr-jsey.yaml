@@ -6243,3 +6243,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_57d59047ea6943d9a034b37fcfd1d658
+- v: 1
+  id: reg_a12e5af75db84d0b8ff1ab16b408e2e5
+  ts: "2026-12-01T04:03:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: ZXC8・GS5W・9937・VW4E）"
+      to: ZXC8 の統合の後の exec run --register の動きを確かめた（smoke passed）。
+  previous_event_id: reg_c3bc551b62c0472386ebcfd68a725f59
