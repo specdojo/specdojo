@@ -57,7 +57,7 @@ cdfd-orchestrator の最新の grade（needs-work）の major の指摘を直す
 
 応答の仮定は `_ASSUMPTION_` として残した。後続で、実装との照合と F001・F002 の責務の決定、関連 CDFD の整合が必要。修正前の対象文書は `wc -c` で 27282 バイト、修正後は 28193 バイト。`CHANGELOG.md` への記載事項はなし。
 
-### 5.3. オーケストレーターの記録（2026-12-02）
+### 5.1. オーケストレーターの記録（2026-12-02）
 
 - 再開の後の再 grade（opus の評価者）は needs-work 85、major 3 件・minor 8 件だった。
 - 残る major の F002（実行機会の判定を routine 系と Orchestrator のどちらが担うか。ユースケース別の CDFD の routine と食い違う）と F003（Orchestrator が稼働構成へ書くか。全体概要の CDFD と食い違う）は、責務の境界の判断が要る。F011 は残した目印の指摘である。文書の中で直せる major が無いため、2 回目は流さずに止め、review のまま残す。
