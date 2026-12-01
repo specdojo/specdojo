@@ -2,12 +2,12 @@
 id: cdfd-routine-grade-criteria
 document: cdfd-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
-graded_at: "2026-12-01T20:26:40.896Z"
+graded_at: "2026-12-01T20:34:20.427Z"
 graded_by: opus-review-executor
-content_hash: 47f623c731d6cc7f29ed855ba4bf6be6f3a36d9926f5360808005c580a6989ae
+content_hash: faade32992361b05c32ccf8a1dc0131eb8198361c7b9e0688d9b750fb3bf7cd4
 summary:
-  satisfied: 2
-  unsatisfied: 1
+  satisfied: 3
+  unsatisfied: 0
   total: 3
 criteria:
   - id: DC-001
@@ -27,5 +27,4 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: 重複起動（E-05-04）で進行中の印を引き継ぐ「一定時間」の閾値・正本参照がなく、重複として失敗にするか引き継ぐかを判定できない。
+    status: satisfied

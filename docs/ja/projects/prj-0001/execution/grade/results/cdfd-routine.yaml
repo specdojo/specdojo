@@ -5,10 +5,10 @@ path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 84
-graded_at: "2026-12-01T20:26:40.896Z"
+score: 88
+graded_at: "2026-12-01T20:34:20.427Z"
 graded_by: opus-review-executor
-content_hash: 47f623c731d6cc7f29ed855ba4bf6be6f3a36d9926f5360808005c580a6989ae
+content_hash: faade32992361b05c32ccf8a1dc0131eb8198361c7b9e0688d9b750fb3bf7cd4
 source_hashes:
   catalog-entry: c0e5f9fa25a2f085f04761406d839daf136b3642e2cb913eb985f1fc32e354b3
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -23,19 +23,19 @@ categories:
   operations:
     score: 100
   planning:
-    score: 92
+    score: 100
   business:
     score: 100
   consistency:
     score: 63
   architecture:
-    score: 92
+    score: 100
   usability:
-    score: 94
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 63
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -50,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -68,8 +68,8 @@ viewpoints:
     level: 1
     score: 25
   vp-arc-technical-constraints:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -86,11 +86,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 4
     score: 100
@@ -101,8 +101,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -120,36 +120,18 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 5
+  major: 3
   minor: 5
   note: 0
 findings:
   - id: F001
-    severity: minor
-    rule: vp-pm-dependency-risk
-    line: 242
-    anchor: >-
-      | `E-05-04` | `P-05-02`                       |
-      別の定期実行の判定・要求が進行中である（重複起動）                                                                                                              
-      | 今回の起動の試行開始と `P-05-03`                                         |
-      試行開始を記録せずに今回の起動を失敗とする。進行中の印が一定時間を超えて残る場合は、止まったものとみなして引き継ぐ                                                      |
-      先行の実行が終わった後の次の起動で、未記録の機会として再び判定する                                                         |
-    message: >-
-      E-05-04 の重複起動の扱い（今回の起動を失敗とする、古い印を引き継ぐ）は stsd-routine-run 第6章 M-02 の未決（停止とスキップの選択、1時間超の lock
-      再取得の許容範囲）に依存するが、本書の未決事項・例外表にその依存がない。M-02 を後続の依存として未決事項に加え、決定者と時期を示す。
-    message_ja: >-
-      E-05-04 の重複起動の扱い（今回の起動を失敗とする、古い印を引き継ぐ）は stsd-routine-run 第6章 M-02 の未決（停止とスキップの選択、1時間超の lock
-      再取得の許容範囲）に依存するが、本書の未決事項・例外表にその依存がない。M-02 を後続の依存として未決事項に加え、決定者と時期を示す。
-    cause:
-      type: document
-  - id: F002
     severity: major
     rule: vp-arc-cross-document-consistency
     line: 266
     anchor: >-
       | _UNDECIDED_: 実行機会の判定（時期・取りこぼし・busy）の責務。routine 内に置く本書の暫定境界と、[[cdfd-uc-routine\|routine 系の横断 CDFD]] の第 2・3 章が
-      Orchestrator に委ねる境界は未整合                               | `P-05-02`、`E-05-03`〜`E-05-05`、`cdfd-orchestrator` |
-      PM・ARC          | 後続設計へ渡す前に境界を決定し、双方の本文・図・委譲を整合させる        |
+      Orchestrator に委ねる境界は未整合                                                |
+      `P-05-02`、`E-05-03`〜`E-05-05`、`cdfd-orchestrator` | PM・ARC          | 後続設計へ渡す前に境界を決定し、双方の本文・図・委譲を整合させる          |
     message: >-
       本書の P-05-02 と第5.2節は実行機会の判定を routine 系の責務とするが、docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
       の第2章・第3章は時期・取りこぼし・busy の判定を Orchestrator に委ねている。未決事項として認識されていても後続設計の責務が二通りになるため、採用する境界を決定して双方の本文・図・委譲を整合させる。
@@ -158,14 +140,14 @@ findings:
       の第2章・第3章は時期・取りこぼし・busy の判定を Orchestrator に委ねている。未決事項として認識されていても後続設計の責務が二通りになるため、採用する境界を決定して双方の本文・図・委譲を整合させる。
     cause:
       type: document
-  - id: F003
+  - id: F002
     severity: major
     rule: vp-arc-cross-document-consistency
     line: 243
     anchor: >-
       | `E-05-05` | `P-05-03`                       | 全段の集約結果がスキップで、少なくとも一段が別の実行の進行によるスキップ（実行サイクルの
       busy）だった                                                            | 流し直し待ちとする場合だけ、同じ定義の今回の起動で後に続く予定時刻の要求 |
-      下記の流し直し規則で、その回を済みにするか待ちにするかを決め、理由と結果を記録する                                                                                     
+      下記の流し直し規則で、その回を済みにするか待ちにするかを決め、理由と結果を記録する                                                                                                                                                                                                                                                                                                      
       | 待ちの場合は次の定時の起動で再判定し、済みの場合は次の機会を待つ                                                           |
     message: >-
       E-05-05 は busy
@@ -177,7 +159,7 @@ findings:
       skip 後も interval を待つとし、T-05 はスキップした機会を消化済みとする。次回起動の期待結果が相反するため、busy と対象なしの扱いを区別した同一の規則へ整合させる。
     cause:
       type: document
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 257
@@ -193,7 +175,7 @@ findings:
       cdfd-orchestrator 行と P-05-01 の起動条件には定義要求の受け口がない。定義要求を P-05-01・P-06-01 の起動条件または委譲表に加えて双方を揃える。
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 258
@@ -210,25 +192,7 @@ findings:
       P-14-01〜P-14-04 の起動条件・主要入力と委譲表には routine 系からの監視操作の要求を受ける入口がない。どちらかの記述に揃え、受け手のプロセスと返す結果を双方に示す。
     cause:
       type: document
-  - id: F006
-    severity: minor
-    rule: vp-arc-technical-constraints
-    line: 242
-    anchor: >-
-      | `E-05-04` | `P-05-02`                       |
-      別の定期実行の判定・要求が進行中である（重複起動）                                                                                                              
-      | 今回の起動の試行開始と `P-05-03`                                         |
-      試行開始を記録せずに今回の起動を失敗とする。進行中の印が一定時間を超えて残る場合は、止まったものとみなして引き継ぐ                                                      |
-      先行の実行が終わった後の次の起動で、未記録の機会として再び判定する                                                         |
-    message: >-
-      E-05-04・E-05-05 が依存する技術的な制約（進行中の印を古いとみなす時間、busy の流し直しの上限）が本文にも参照にもない。stsd-routine-run
-      第3.1節の1時間や実装の上限定数など、制約の正本を示す。
-    message_ja: >-
-      E-05-04・E-05-05 が依存する技術的な制約（進行中の印を古いとみなす時間、busy の流し直しの上限）が本文にも参照にもない。stsd-routine-run
-      第3.1節の1時間や実装の上限定数など、制約の正本を示す。
-    cause:
-      type: document
-  - id: F007
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 207
@@ -244,45 +208,41 @@ findings:
       の起動条件）を言い直している。注記は省略した経路の番号範囲と委ねた流れの説明だけにし、この2文を削っても判断情報は失われない。
     cause:
       type: document
-  - id: F008
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 242
-    anchor: >-
-      | `E-05-04` | `P-05-02`                       |
-      別の定期実行の判定・要求が進行中である（重複起動）                                                                                                              
-      | 今回の起動の試行開始と `P-05-03`                                         |
-      試行開始を記録せずに今回の起動を失敗とする。進行中の印が一定時間を超えて残る場合は、止まったものとみなして引き継ぐ                                                      |
-      先行の実行が終わった後の次の起動で、未記録の機会として再び判定する                                                         |
-    message: >-
-      DC-003 が要求する重複起動の検出条件と再開条件のうち、E-05-04
-      の「進行中の印が一定時間を超えて残る場合は…引き継ぐ」は閾値も正本参照もなく、重複として失敗にする場合と引き継ぐ場合を判定できない。閾値（stsd-routine-run
-      第3.1節の1時間など）を明示するか、未確定の間は未充足条件として未決事項に示す。
-    message_ja: >-
-      DC-003 が要求する重複起動の検出条件と再開条件のうち、E-05-04
-      の「進行中の印が一定時間を超えて残る場合は…引き継ぐ」は閾値も正本参照もなく、重複として失敗にする場合と引き継ぐ場合を判定できない。閾値（stsd-routine-run
-      第3.1節の1時間など）を明示するか、未確定の間は未充足条件として未決事項に示す。
-    cause:
-      type: document
-  - id: F009
-    severity: major
+  - id: F006
+    severity: minor
     rule: vp-qe-verifiability
-    line: 242
+    line: 241
     anchor: >-
-      | `E-05-04` | `P-05-02`                       |
-      別の定期実行の判定・要求が進行中である（重複起動）                                                                                                              
-      | 今回の起動の試行開始と `P-05-03`                                         |
-      試行開始を記録せずに今回の起動を失敗とする。進行中の印が一定時間を超えて残る場合は、止まったものとみなして引き継ぐ                                                      |
-      先行の実行が終わった後の次の起動で、未記録の機会として再び判定する                                                         |
+      | `E-05-03` | `P-05-02`                       |
+      暦の条件で、処理済みの予定時刻の後に複数の予定時刻が過ぎている（停止期間などによる取りこぼし）                                                                  
+      | 取りこぼしの扱いで流さないとした予定時刻の要求                           | 定義の取りこぼしの扱いに従い、流さない（起動時刻が予定時刻と一致する場合だけ流す）、最新の 1
+      回だけ流す、または遡れる範囲の全回を古い順に流すのいずれかで機会を確定する                                                                                                                                                                                                                 
+      | 流さなかった予定時刻は再び判定しない。補完が必要な場合は人間が即時実行を指示する                                           |
     message: >-
-      E-05-04 は進行中の印が「一定時間」を超えると引き継ぐが、時間の起算点・閾値・境界での動作を示していない。stsd-routine-run 第3.1節の1時間という現行規則と第6章 M-02
-      の引継ぎ未決を参照し、採用する時間条件と引継ぎを許す条件を明示して、先行処理が継続中の場合も期待結果を判定できるようにする。
+      E-05-03 の「遡れる範囲の全回を古い順に流す」は範囲が定義されず、stsd-routine-run
+      第3.1節の探索上限（最大366日、一致1000件超で実行前に異常終了）や処理済み時刻がない場合の直近1件の規則が示されていないため、長期停止後の期待結果を判定できない。上限と超過時の扱い（異常終了と次回判定）を明示するか正本を参照する。
     message_ja: >-
-      E-05-04 は進行中の印が「一定時間」を超えると引き継ぐが、時間の起算点・閾値・境界での動作を示していない。stsd-routine-run 第3.1節の1時間という現行規則と第6章 M-02
-      の引継ぎ未決を参照し、採用する時間条件と引継ぎを許す条件を明示して、先行処理が継続中の場合も期待結果を判定できるようにする。
+      E-05-03 の「遡れる範囲の全回を古い順に流す」は範囲が定義されず、stsd-routine-run
+      第3.1節の探索上限（最大366日、一致1000件超で実行前に異常終了）や処理済み時刻がない場合の直近1件の規則が示されていないため、長期停止後の期待結果を判定できない。上限と超過時の扱い（異常終了と次回判定）を明示するか正本を参照する。
     cause:
       type: document
-  - id: F010
+  - id: F007
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 269
+    anchor: >-
+      | _UNDECIDED_: `E-05-04` の重複起動の扱い（STSD の `M-02`）。現行は今回の起動を失敗とし、作成から 1 時間を超えた進行中の印を引き継ぐが、失敗とスキップのどちらで記録するかと、先行の実行が
+      1 時間を超えて続く場合の重複処理を許すかは未確定 | `P-05-02`、`P-05-03`、`E-05-04`                      | PM・OPS・ARC・QE | `M-01`
+      と合わせ、自動運転の復旧方針を確定する前に採用案と時間条件を決める |
+    message: >-
+      E-05-04 の行は M-02 の選択肢を「停止とスキップの選択」、未決事項の行は「失敗とスキップのどちらで記録するか」と書き分けており、STSD の
+      M-02（停止／スキップ）とも語が揃わない。現行の扱いを示す語（失敗として記録するのか、記録せず停止するのか）を一つに決めて両行と STSD に揃える。
+    message_ja: >-
+      E-05-04 の行は M-02 の選択肢を「停止とスキップの選択」、未決事項の行は「失敗とスキップのどちらで記録するか」と書き分けており、STSD の
+      M-02（停止／スキップ）とも語が揃わない。現行の扱いを示す語（失敗として記録するのか、記録せず停止するのか）を一つに決めて両行と STSD に揃える。
+    cause:
+      type: document
+  - id: F008
     severity: major
     rule: vp-qe-config-validity
     line: 16
@@ -296,18 +256,15 @@ level_corrections:
     original_level: 2
     corrected_level: 1
 done_criteria:
-  satisfied: 2
+  satisfied: 3
   total: 3
-  unsatisfied:
-    DC-003:
-      - QE
   detail_ref: cdfd-routine-grade-criteria
 size_metrics:
-  characters: 9977
+  characters: 10342
   sample: specdojo:cdfd-sample
   sample_characters: 8858
-  sample_ratio: 1.13
-  previous_characters: 8694
-  growth_ratio: 1.15
-  operations_characters: 837
-  operations_ratio: 0.08
+  sample_ratio: 1.17
+  previous_characters: 9977
+  growth_ratio: 1.04
+  operations_characters: 1052
+  operations_ratio: 0.1
