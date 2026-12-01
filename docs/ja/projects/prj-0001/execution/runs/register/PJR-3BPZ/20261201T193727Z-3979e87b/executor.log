@@ -1,0 +1,24 @@
+I fixed all six major findings from the 2026-12-01 grade of `cdfd-exec-cycle` (F001, F002, F004, F005, F006, F008). I also filled in the ticket's work table and results, with one row per finding. I did not fix the minor F007 or the size note F003, as the overnight rework rule allows. I didn't run a new grade; that is still to do.
+
+What changed in `cdfd-exec-cycle.md`:
+- **F001 / F005 (routes by request type):** a new section 3.4 shows how Schedule tasks, register items, and both kinds of Job run through the same processes. It also shows when a Job that changes no deliverables ends normally without grading or human sign-off. I added the matching wording to the completion conditions of `P-07-02` (work) and `P-07-04` (integrate and record completion).
+- **F004 (Job inputs and outputs):** `P-07-01` (start) now lists the Job's inputs, scheduled time, trigger source, busy handling and any existing job run. `P-07-04` now outputs the checkpoint and the job run result. The same names are on the diagram (flows 10, 11, 29 and 30), and the swimlane says the runner does the work for direct-execution Jobs.
+- **F006 (separate Job exceptions):** three new exceptions sit next to `E-07-01`:
+  - `E-07-07` busy: nothing is recorded, and the routine side retries the same occasion.
+  - `E-07-08` nothing to process: no job run is created.
+  - `E-07-09` same occasion already done: it isn't re-run, and the recorded result is returned.
+- **F002 / F008 (job run ownership loop):** the routine row in 8.2 now says this document manages job run creation, reuse, state and checkpoints. It also lists what is handed back to routine (the result plus whether a skip was busy or nothing-to-process) and when work comes back. Chapter 7 gains a job run row.
+
+I based these on the code in `src/job/job.ts`, `src/exec/run/job.ts` and `src/routine/routine.ts`, and on the job run status definition. Two points couldn't be confirmed and are marked `_ASSUMPTION_` in section 3.4 and in the ticket:
+- A register item that changes no deliverables is checked against its result and the ticket's response section.
+- A Job whose definition declares review goes through grading and the completion check.
+
+`cdfd-routine` is consistent with these changes and needs no edit. The additions make the document longer, so the size note F003 is worth looking at in the next round.
+
+**Checks:** `prettier --write` and markdownlint passed with 0 issues on both files. `npm run validate:history-links` printed nothing other than "valid" lines, but I didn't capture its exit code. The runner will run `npm run lint:md` and its other checks itself.
+
+**Still to do:** row 3 of the ticket (re-running the grade) is left `open`, because the executor can't start a grade.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Fixed the six major findings (F001, F002, F004, F005, F006, F008) in the cdfd-exec-cycle grade. Added 3.4 (routes by request type), Job inputs/outputs and job run / checkpoint (aligned between the diagram and the tables), E-07-07 to E-07-09, a job run row in chapter 7, and a rewritten routine row in 8.2. Recorded each finding's fix in the ticket.","handoff":["Re-grade cdfd-exec-cycle; the executor cannot start it (ticket work table row 3 is left open).","`_ASSUMPTION_`: a register item that changes no deliverables is checked against its result and the ticket's response section, and a Job whose definition declares review is assumed to go through grading and the completion check. Confirm both when `stsd-task-execution` is finalized.","F007 (minor) and F003 (size note) were not fixed. The document grew, so its size is worth reviewing in the next round."],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md docs/ja/projects/prj-0001/controls/project-register/pjr-3bpz-cdfd-exec-cycle-rework.md","status":"passed","summary":"Formatted both files"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md docs/ja/projects/prj-0001/controls/project-register/pjr-3bpz-cdfd-exec-cycle-rework.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npm run validate:history-links","status":"passed","summary":"No violations reported; only valid lines were printed"}]}
+</specdojo_executor_evidence>
