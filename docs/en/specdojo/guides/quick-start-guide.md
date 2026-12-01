@@ -642,6 +642,9 @@ npx specdojo register close \
 
 ## 5. Advanced: from a deliverables catalog to a schedule
 
+> [!WARNING]
+> This section is out of date. The Japanese guide now starts from an epic (epic, then child todos for `catalog-planning` and `strategy-planning`, then `schedule build`, then `exec run --auto --track`). Without an epic, `schedule strategy generate` stops on empty `approach_rules` and `owner_rules`. Follow the Japanese guide until the translation is updated.
+
 This path goes beyond managing individual todos and issues: you plan the landing page's specifications and design documents (requirements, screen design, operating procedures, and so on) as a whole, and create them step by step along their dependencies.
 
 ### 5.1. Creating a deliverables catalog
