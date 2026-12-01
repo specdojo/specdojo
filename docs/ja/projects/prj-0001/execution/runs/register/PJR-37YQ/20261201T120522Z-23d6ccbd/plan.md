@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-01T12:32:32.581Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 成果物は変えなくてよい。shellcheck は sandbox で流せないため、evidence の検証に not_run として挙げない。生成した post-create.sh への shellcheck と bash の構文検査は、統合テスト（scaffold.integration.test.ts）の結果として記録する。オーケストレーターが worktree で shellcheck templates/devcontainer/post-create.sh を流し、誤りが無いことを確かめている。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

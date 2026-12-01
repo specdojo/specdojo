@@ -1,0 +1,32 @@
+PJR-37YQ の作業はすべて終わりました。配る devcontainer に高速化を入れ、登録簿の専用 worktree の既定の置き場を `<worktree_base>/.sync/` に移しました。対象を絞った単体・統合テスト、型チェック、ESLint（エラー 0）、markdownlint、`validate:history-links` は通っています。`npm run typecheck`・`lint:ts`・`test:unit`・`test:integration` は、親の検証に任せるため流していません。
+
+**devcontainer の雛形**
+- `devcontainer.json` に、`worktree_base` と `node_modules` の named volume を足しました。volume の名前は、今の雛形と同じくリポジトリごとの接頭辞で分けています。
+- `post-create.sh` で、volume の持ち主をコンテナの利用者にそろえます。あわせて `gc.worktreePruneExpire never` を設定し、volume が空のときだけ `npm ci` を流します。
+- 計画との違い：volume の置き場は固定の `../worktrees` ではなく、設定の `worktree_base` から決めました。`init` は `worktree_base` を `../<repo-name>-worktrees` と書くため、固定すると exec の worktree が volume に乗りません。
+  - `init` は自分が書いた値を雛形に渡します。それ以外の場合は `.specdojo/specdojo.config.json` から読みます。
+  - 絶対パスなど親ディレクトリの外を指すときは、警告を出して volume を足しません。
+
+**専用 worktree の置き場**
+- 既定は `<worktree_base>/.sync/<リポジトリの識別子>/…` です。
+- `sync_worktree_root` を設定したとき、および checkout 済みの worktree を先に探す動きは変えていません。`.git` の下にある既存の worktree はそのまま使い続けます。
+- exec の片付けは exec ブランチの worktree だけを消すので、`.sync/` には届きません。名前がぶつからないよう、`.sync` という名前になる task ID も拒否するようにしました。
+- `worktree_base` の解決は `src/shared/worktree-base.ts` に移しました（`src/shared` から `src/exec` を import できない規則のため）。
+
+**テスト**
+- 既定の置き場、`run.worktree_base`、`.git` の下の既存 worktree、exec の worktree を撤去しても専用 worktree が消えないことを確かめるテストを足しました。生成した volume と `npm ci` のテストも足しています。
+- 既存の `register-pipeline-e2e` のテストが `/tmp/worktrees/.sync` に専用 worktree を残していたため、テスト用の一時ディレクトリへ向けるように直しました。
+
+**ドキュメントと個票**
+- 設定リファレンス、コマンドリファレンス、登録簿運用ガイド（移す手順）、常時稼働ホスト運用ガイドを直しました。
+- 個票には、作業内容の表、判断したこと、prj-0001 で既定の置き場へ移す案、CHANGELOG の文案（移行の注意を含む）を書きました。prj-0001 の `.devcontainer`、ローカル設定、保護された設定、`CHANGELOG.md` は変えていません。
+
+**未確認・残っていること**
+- 空のリポジトリで実際に `specdojo init --devcontainer` を流すこと、`post-create.sh` の shellcheck は、sandbox が一時ディレクトリの作成や shellcheck の起動を承認待ちにしたため流せていません。同じ経路は `init.test.ts` と統合テストで確かめています。
+- `/tmp/worktrees/.sync` に、修正前の自分のテスト実行が残した 3 件が残っています。sandbox が削除を拒否したため、手で消す必要があります。
+- ESLint の `renderDevcontainerFiles` の関数行数の警告は前からあり、この変更で 260 行台から 272 行に増えました。
+- 実際の Dev Container での確認（volume の持ち主、`npm ci`、記帳の速さ）はホストでの操作が要るため、まだしていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"配る devcontainer に worktree_base と node_modules の named volume（持ち主の調整・gc.worktreePruneExpire・空の volume への npm ci）を入れ、同期ブランチの専用 worktree の既定の置き場を <worktree_base>/.sync/ に移した。sync_worktree_root と既存の checkout 済み worktree の優先は保ち、.sync の task ID を拒否して exec の片付けから守る。テスト・ガイド・リファレンス・個票を更新した。","handoff":["判断: 雛形の worktree の volume は固定の ../worktrees ではなく設定の `worktree_base` から決めた。init は `worktree_base` を ../<repo>-worktrees と書くため、固定すると exec の worktree が volume に乗らない。init は書き込む値を渡し、それ以外は .specdojo/specdojo.config.json の current project から読み、無ければ ../worktrees。絶対パスや親ディレクトリの外は警告を出して volume を足さない。","判断: npm ci は package-lock.json があり node_modules の volume が空（.package-lock.json が無い）ときだけ流す（prj-0001 の prepare-workspace-volumes.sh と同じ）。作り直しでは volume が残るため、依存の更新は手で npm ci。","判断: 専用 worktree は <worktree_base>/.sync/<リポジトリの識別子>/<sync/種類 または register>/<識別子>/worktree（`sync_worktree_root` と同じ並び）。`worktreeNameFromTaskId` が .sync を拒否し、exec の worktree の撤去が .sync/ に届かないようにした。ロックは Git 共通ディレクトリの下のまま。","prj-0001 の案: `sync_worktree_root` を消せば専用 worktree は named volume（specdojo-worktrees）の上の ../worktrees/.sync/ に移り、コンテナの作り直しでも残る。登録簿運用ガイドの手順（register branch-push --dry-run → git worktree remove）で利用者がローカル設定を変え、移した後に 1 件の記帳の時間を測る。.devcontainer とローカル設定は変えていない。","CHANGELOG の文案（区分 Changed 2 行、動きが変わる点、移行の注意）は個票の「CHANGELOG に書く事項」に書いた。CHANGELOG.md は変えていない。","未確認: 空のリポジトリで実際に `specdojo init --devcontainer` を流すことは、sandbox が一時ディレクトリの作成を承認待ちにしたためできなかった（同じ経路は tests/src/commands/init.test.ts と tests/src/devcontainer/scaffold.integration.test.ts で確認）。shellcheck の直接実行も承認待ちだった（統合テストは shellcheck があれば流す）。","後始末が必要: 修正前の自分のテスト実行が /tmp/worktrees/.sync に 3 件（specdojo-register-pipeline-e2e-* の register_sync の worktree）を残した。sandbox が rm を拒否したため手で消す。原因の tests/src/exec/register-pipeline-e2e.integration.test.ts は `run.worktree_base` をテストの一時ディレクトリにして直し、再実行で新しい残りが無いことを確認した。","残課題: 実際の Dev Container での確認（volume の持ち主・npm ci・記帳の速さ）はホストの操作が要る。tools/e2e/ の E2E は volume と npm ci をまだ検査しないため、検査を足すかは別項目で決める。","ESLint の max-lines-per-function の警告（renderDevcontainerFiles、272 行）は前から有り、本変更で 260 行台から増えた。volume の組み立ては workspaceVolumeMounts へ分けた。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/devcontainer tests/src/commands/init.test.ts tests/src/update tests/src/exec/worktree.test.ts tests/src/shared tests/src/register","status":"passed","summary":"対象の単体テストがすべて成功（devcontainer・init・update・worktree・shared・register）"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/register tests/src/devcontainer tests/templates/lefthook/tools tests/src/exec/register-pipeline-e2e.integration.test.ts tests/src/exec/shorten-run-dirs.integration.test.ts","status":"passed","summary":"同期ブランチ・devcontainer・e2e の統合テストが成功。e2e の修正後に /tmp/worktrees への新しい残りが無いことも確認"},{"command":"npx tsc --noEmit -p tsconfig.test.json","status":"passed","summary":"型エラーなし"},{"command":"npx eslint src/devcontainer/scaffold.ts src/commands/init.ts src/shared src/exec/worktree.ts tests/src/devcontainer tests/src/commands/init.test.ts tests/src/register/sync-worktree-root.integration.test.ts tests/src/exec/worktree.test.ts tests/src/exec/register-pipeline-e2e.integration.test.ts","status":"passed","summary":"エラー 0。警告は前から有る max-lines-per-function（renderDevcontainerFiles）と max-lines（specdojo-config.ts）の 2 件"},{"command":"npx prettier --write (changed ts/md files)","status":"passed","summary":"変更した TypeScript と Markdown を整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-37yq-devcontainer-speed-sync-worktree-base.md docs/ja/specdojo/guides/remote-host-development-guide.md docs/ja/specdojo/guides/register-operation-guide.md docs/ja/specdojo/references/specdojo-config-reference.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"5 ファイルで 0 件"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし（すべて valid）"},{"command":"shellcheck templates/devcontainer/post-create.sh","status":"not_run","summary":"sandbox が承認を求めたため直接実行できなかった。bash の構文検査と shellcheck（ある場合）は scaffold.integration.test.ts が生成物に対して流し、成功した"}]}
+</specdojo_executor_evidence>

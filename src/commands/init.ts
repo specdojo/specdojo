@@ -784,7 +784,7 @@ export async function runInit(
   const config = buildConfig(answers, repoRoot);
   const dryRun = !!options.dryRun;
 
-  writeNewFile(
+  const wroteConfig = writeNewFile(
     repoRoot,
     ".specdojo/specdojo.config.json",
     `${JSON.stringify(config, null, 2)}\n`,
@@ -825,6 +825,11 @@ export async function runInit(
       packageRoot,
       repoRoot,
       workspaceName: options.workspaceName,
+      // The value written above, so --dry-run (which does not write the config) agrees. An
+      // existing config is kept, and the scaffold reads worktree_base from it.
+      ...(wroteConfig
+        ? { worktreeBase: config.projects[answers.projectId]?.run?.worktree_base }
+        : {}),
       preset: answers.devcontainerPreset,
       providers: answers.providers,
       editors: [],

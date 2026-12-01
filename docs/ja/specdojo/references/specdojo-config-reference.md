@@ -207,11 +207,11 @@ project の `integration_branch` は、`repos[].integration_branch` とは別の
 
 有効時は `integration_branch` よりこの同期先を優先します。`external_projects` 経由の起票も、相手の CLI と project の設定に従います。相手も v0.10.0 以上に更新してください。`--commit` のない register 操作は現在の worktree に書き、`--dry-run --commit` は同期しません。
 
-各ブランチは自分の範囲だけを変えます。register のブランチは `project_register_path`、exec-events のブランチは `execution_path/exec/events/` です。`exec run --register` の状態遷移と検証済みの個票編集は register のブランチへ同期し、exec の commit から個票・イベントを除きます。run の記録・成果物は従来の実行先に残ります。専用 worktree は既存のものを再利用し、無ければ Git 共通ディレクトリの `specdojo/sync/<種類>/<識別子>/worktree`（ローカル設定の `sync_worktree_root` があればその下。「同期ブランチの専用 worktree の置き場」を参照）に作成します。どのブランチへの同期も 1 つのロックで直列にします。設定とパスはブランチ上でも解決できる状態にしてください。schedule のイベント読み取りは exec-events のブランチを更新して参照するため、通信が必要です。初期ブランチの作成と push、競合の復旧は `specdojo register branch-push --project <project-id>`（1 本だけなら `--sync <種類>`）で行い、push の先はこの `remote` と `branches` のブランチだけです。手順、develop への取り込み、`register_sync` からの移し替えは [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
+各ブランチは自分の範囲だけを変えます。register のブランチは `project_register_path`、exec-events のブランチは `execution_path/exec/events/` です。`exec run --register` の状態遷移と検証済みの個票編集は register のブランチへ同期し、exec の commit から個票・イベントを除きます。run の記録・成果物は従来の実行先に残ります。専用 worktree は既存のものを再利用し、無ければ `<worktree_base>/.sync/` の下（ローカル設定の `sync_worktree_root` があればその下。「同期ブランチの専用 worktree の置き場」を参照）に作成します。どのブランチへの同期も 1 つのロックで直列にします。設定とパスはブランチ上でも解決できる状態にしてください。schedule のイベント読み取りは exec-events のブランチを更新して参照するため、通信が必要です。初期ブランチの作成と push、競合の復旧は `specdojo register branch-push --project <project-id>`（1 本だけなら `--sync <種類>`）で行い、push の先はこの `remote` と `branches` のブランチだけです。手順、develop への取り込み、`register_sync` からの移し替えは [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
 
 ### 4.2. `register_sync` のキー（互換）
 
-`projects.<project-id>.register_sync` は `sync` の前の形で、登録簿の記帳と schedule の実行イベントを 1 本の専用ブランチへ同期します。動作は `sync` と同じで、範囲が両方になる点と、専用 worktree の置き場が `specdojo/register/<識別子>/worktree` である点だけが違います。新しく有効にする project は `sync` を使ってください。`sync` と `register_sync` を同時に書くと設定の読み込みでエラーになります。
+`projects.<project-id>.register_sync` は `sync` の前の形で、登録簿の記帳と schedule の実行イベントを 1 本の専用ブランチへ同期します。動作は `sync` と同じで、範囲が両方になる点と、専用 worktree の置き場の `sync/<種類>/` が `register/` になる点だけが違います。新しく有効にする project は `sync` を使ってください。`sync` と `register_sync` を同時に書くと設定の読み込みでエラーになります。
 
 | キー      | 既定値                          | 役割                                                                                     |
 | --------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -223,14 +223,14 @@ project の `integration_branch` は、`repos[].integration_branch` とは別の
 
 `projects.<project-id>.run` に指定します。これらのパスは `base_path` の影響を受けず、リポジトリルート基準です。
 
-| キー                         | 既定値         | 役割・利用箇所                                                                                                               |
-| ---------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `exec_defaults`              | なし           | provider、権限、リトライなどを定義する exec defaults ファイルです。agent を起動する `exec run` が参照します。                |
-| `agent_config`               | なし           | `exec_defaults` の旧キーです。互換目的でのみ利用し、新しい設定では `exec_defaults` を使います。                              |
-| `parent_validations`         | `[]`           | この project だけで追加する親 runner の検証です。`exec_defaults` の `pipeline.parent_validations` の後ろへ指定順に加えます。 |
-| `parent_validations_exclude` | `[]`           | 共有の `pipeline.parent_validations` から除外する ID と実行先の組です。除外後に `parent_validations` を追記します。          |
-| `worktree_base`              | `../worktrees` | `exec run --worktree` / `--auto` と `exec trial` が作る worktree の親です。リポジトリ外を指定します。                        |
-| `register_date_timezone`     | `UTC`          | 登録簿の「登録日」「完了日」を日時から暦日へ変換する IANA タイムゾーン名です。例は `Asia/Tokyo` です。                       |
+| キー                         | 既定値         | 役割・利用箇所                                                                                                                                                          |
+| ---------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `exec_defaults`              | なし           | provider、権限、リトライなどを定義する exec defaults ファイルです。agent を起動する `exec run` が参照します。                                                           |
+| `agent_config`               | なし           | `exec_defaults` の旧キーです。互換目的でのみ利用し、新しい設定では `exec_defaults` を使います。                                                                         |
+| `parent_validations`         | `[]`           | この project だけで追加する親 runner の検証です。`exec_defaults` の `pipeline.parent_validations` の後ろへ指定順に加えます。                                            |
+| `parent_validations_exclude` | `[]`           | 共有の `pipeline.parent_validations` から除外する ID と実行先の組です。除外後に `parent_validations` を追記します。                                                     |
+| `worktree_base`              | `../worktrees` | `exec run --worktree` / `--auto` と `exec trial` が作る worktree の親です。リポジトリ外を指定します。同期ブランチの専用 worktree も既定でその下の `.sync/` に置きます。 |
+| `register_date_timezone`     | `UTC`          | 登録簿の「登録日」「完了日」を日時から暦日へ変換する IANA タイムゾーン名です。例は `Asia/Tokyo` です。                                                                  |
 
 `exec_defaults` のファイルには、provider ごとの `providers.<provider>.agent_timeout_seconds` で agent の CLI の 1 回の起動の時間の上限（秒）を書けます。未指定なら上限はありません。上限に達すると、runner は CLI のプロセスグループを SIGTERM、10 秒後に SIGKILL で止め、run を block にして理由にこのキーを残します。書き方と動きは [[specdojo:exec-config-guide|exec設定ガイド]] の「exec-defaults」を参照してください。
 
@@ -492,14 +492,18 @@ exec worktree の中で設定を読む場合（agent が worktree で `specdojo`
 
 ### 7.1. 同期ブランチの専用 worktree の置き場
 
-`sync_worktree_root` を設定すると、`sync`・`register_sync` の専用 worktree を、Git 共通ディレクトリの代わりに `<sync_worktree_root>/<リポジトリの識別子>/sync/<種類>/<識別子>/worktree`（`register_sync` では `<sync_worktree_root>/<リポジトリの識別子>/register/<識別子>/worktree`）に作ります。リポジトリの識別子は Git 共通ディレクトリのパスから作るので、同じディレクトリを複数のリポジトリで共有できます。省略すると今までどおり Git 共通ディレクトリの下に作ります。
+`sync`・`register_sync` の専用 worktree は、既定では project の `run.worktree_base` の下の `<worktree_base>/.sync/<リポジトリの識別子>/sync/<種類>/<識別子>/worktree`（`register_sync` では `<worktree_base>/.sync/<リポジトリの識別子>/register/<識別子>/worktree`）に作ります。ローカル設定の `sync_worktree_root` を設定すると、`<worktree_base>/.sync` の代わりに `<sync_worktree_root>` の下に作ります。リポジトリの識別子は Git 共通ディレクトリのパスから作るので、同じディレクトリを複数のリポジトリで共有できます。
+
+- exec の worktree は `<worktree_base>/<task-id>/` に作り、`.sync` という名前の task ID は受け付けません。exec の worktree の片付け（`exec worktree remove`・統合の後の撤去・`exec worktree prune`）は exec のブランチの worktree だけを消すため、`.sync/` の下の専用 worktree は消しません。
+- 既にブランチを checkout している worktree があれば、置き場が変わってもそれを使い続け、同じブランチを 2 か所で checkout しません。以前の既定の置き場（Git 共通ディレクトリの `specdojo/sync/<種類>/<識別子>/worktree`、`register_sync` では `specdojo/register/<識別子>/worktree`）の worktree も同じです。新しい置き場へ移す手順は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
+
+`sync_worktree_root` の扱いは次のとおりです。
 
 - ローカル設定だけで受け付けます。速い置き場はマシンのファイルシステムで決まり、共有の設定に書くと別の環境（CI・ほかの開発者）にも同じパスを強いるためです。
 - 絶対パスだけを受け付けます。主の作業ツリーの中は、主の作業ツリーに未追跡のファイルとして現れるためエラーにします。
 - ロックは置き場にかかわらず Git 共通ディレクトリの下に残します。ローカル設定の読み違いがあっても、同じリポジトリのプロセスは同じロックを取ります。
-- 既にブランチを checkout している worktree があれば、置き場が変わってもそれを使い続け、同じブランチを 2 か所で checkout しません。新しい置き場へ移す手順は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
 
-Dev Container でリポジトリがホストの bind mount の上にあるとき、コンテナの中のディレクトリ（例: `/home/node/.cache/specdojo-sync`）を指すと、専用 worktree での `git status` などのファイル走査が bind mount を通らなくなります。オブジェクトと worktree の管理情報は Git 共通ディレクトリに残ります。コンテナを作り直すと置き場は消えますが、次の同期がブランチから作り直します。
+`specdojo init --devcontainer` が配る Dev Container は `worktree_base` を named volume に置くため、既定の置き場のままで専用 worktree のファイル走査が bind mount を通りません。`worktree_base` を volume に置かない Dev Container でリポジトリがホストの bind mount の上にあるときは、コンテナの中のディレクトリ（例: `/home/node/.cache/specdojo-sync`）を `sync_worktree_root` に指すと、専用 worktree での `git status` などのファイル走査が bind mount を通らなくなります。オブジェクトと worktree の管理情報は Git 共通ディレクトリに残ります。コンテナを作り直すと置き場は消えますが、次の同期がブランチから作り直します。
 
 ```json
 {

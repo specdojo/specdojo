@@ -790,9 +790,13 @@ function execWorktreePath(root: string): string | null {
       .split("\n")
       .filter((line) => line.startsWith("worktree "))
       .map((line) => line.slice("worktree ".length))
-      // register_sync の専用 worktree（.git/specdojo/register/ 配下）は exec の worktree ではない。
+      // register_sync の専用 worktree（既定は <worktree_base>/.sync/ 配下、以前は
+      // .git/specdojo/register/ 配下）は exec の worktree ではない。
       .find(
-        (path) => path !== root && !path.startsWith(join(root, ".git", "specdojo", "register")),
+        (path) =>
+          path !== root &&
+          !path.startsWith(join(root, ".git", "specdojo", "register")) &&
+          !path.split(sep).includes(".sync"),
       ) ?? null
   );
 }
@@ -1031,7 +1035,15 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
           join(root, ".specdojo/specdojo.config.json"),
           JSON.stringify({
             ...CONFIG,
-            projects: { test: { ...CONFIG.projects.test, register_sync: { enabled: true } } },
+            projects: {
+              test: {
+                ...CONFIG.projects.test,
+                register_sync: { enabled: true },
+                // The register_sync worktree goes under <worktree_base>/.sync/; keep it in the
+                // test's temporary directory.
+                run: { ...CONFIG.projects.test.run, worktree_base: worktreeBase },
+              },
+            },
           }),
         );
         writeFileSync(
