@@ -160,3 +160,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ae519b4df0f54e4d92d9b9da74fc266f
+- v: 1
+  id: reg_c708d35141e74edb851c4ea7ea63e3e5
+  ts: "2026-12-01T23:43:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（自前の引用符の規則を消し prettier の API へ替えた）、親の検証の通過、統合後の exec smoke の成功、実際の grade の結果が prettier --check を通り値に引用符を含む anchor が単引用符で書かれたことを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: grade の結果と criteria を、js-yaml で書いた直後に prettier の API（formatWithPrettier）で整えるようにし、checkpoint の後に index と root の写しを commit の版へ揃えるようにした
+  previous_event_id: reg_5e7f836adcd04d0086bc5eeae4b5713b
