@@ -57,3 +57,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_0ff899aea308409db7297c2b334d2e58
+- v: 1
+  id: reg_d969c86b78304f46b09996b6176add26
+  ts: "2026-12-01T22:37:12Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-01T21:40:19.580Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2cf33e1b9781430b970a3fe0da179ade
