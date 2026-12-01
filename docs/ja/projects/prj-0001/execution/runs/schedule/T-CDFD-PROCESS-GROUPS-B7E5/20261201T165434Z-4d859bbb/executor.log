@@ -1,0 +1,26 @@
+`cdfd-project-config.md` を新しく作りました。判断は「新設」です（ファイルがまだなく、カタログに `path` と `done_criteria` がありました）。`status` は `draft` のままです。D2 の構文確認と markdownlint は手元では実行しておらず、このあと親 runner の `npm run lint:d2`・`npm run lint:md` で確かめます。
+
+**読んだ根拠**
+- 実装エビデンス 4 ファイル（`src/commands/init.ts`、`src/shared/specdojo-config.ts`、`src/exec/agent-config.ts`、`src/update/run.ts`）
+- 全体概要 `cdfd-overview` とプロジェクト概要
+- rulebook・テンプレート・lanes サンプル
+- 関連する業務プロセス文書（BPS）：`bps-init-*` と `bps-config-change-*`
+
+**文書の中身**
+- **プロセス**: `P-01` は 5 つ（導入条件確定、共通稼働構成初期化、agent 構成配置、カタログ雛形配置、初期構成確認・記録）です。`P-12` も 5 つ（変更要件評価、構成案作成、構成案承認、変更反映、反映検証・記録）です。
+- **承認の境界**: 構成案の承認は「承認の権限を持つ人間」のプロセス（`P-12-03`）にしました。権限と安全の境界を越える案は、承認しても通さない例外（`E-12-02`）として示しています。
+- **データストア**: 稼働構成、Kata / kata、成果物カタログ / catalog、登録簿 / register、実行記録の 5 つで、名称は全体概要と同じです。
+- **図**: D2 のレーン付きで 2 枚あり、条件付きプロセスの分岐を手順の番号で追えます。
+- **例外**: 既存設定の検出、雛形の不足、構成の検証失敗など 9 件で、それぞれ検出条件と再開条件を書きました。
+- **グループ外への委譲**: register 系、schedule 系、実行サイクル、Orchestrator の 4 件です。
+- **未決事項**: 2 件目のプロジェクト追加をどちらの領域で扱うか、承認者のロール、検証失敗時に反映を戻すか、の 3 件です。
+
+**実装・既存文書とのずれ（どれも直しておらず、引き継ぎに残しました）**
+- 全体概要の図には、初期化が成果物カタログと登録簿へ書く線がありません。実装（`init.ts`）は両方へ書き込むので、全体概要の図を直す候補です。
+- BPS は仮に `P-12-01`・`P-12-02` を置いていますが、本書の `P-12-01`〜`P-12-05` と合いません。`bps-init-required` の `U-01` も同じ扱いで、BPS 側の付け直しが要ります。
+- 開発環境の構成（Dev Container・tmux・Git hook・CI・Slidev）は、全体概要がデータストアから除いているため対象外にしました。
+- `update` コマンドは設定ファイルを書き換えず、Git の commit もしません。このため反映は人または対話型 Orchestrator が担う形にしています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md` を新設した（retrofit の判断は新設）。`P-01`（`P-01-01`〜`P-01-05`）と `P-12`（`P-12-01`〜`P-12-05`）のプロセス表、データストア 5 行、D2 のレーン図 2 枚、個別プロセス主要入出力、状態遷移の参照、主要例外 9 件、グループ外への委譲 4 件、未決事項 3 件を、実装エビデンス 4 ファイル・`cdfd-overview`・`bps-init-*`・`bps-config-change-*` と照合して書いた。status は draft のまま。Prettier で整形済み。D2 の構文と markdownlint は親 runner の検査で確かめる。","handoff":["実装エビデンスから確認した現在動作: `src/commands/init.ts` は導入条件を検証した後、`specdojo.config.json`・`pm-members.yaml`・登録簿の初期ビュー・provider 雛形・`agent-members.yaml`/`exec-defaults.yaml`（委譲時）・カタログの索引と雛形を既存ファイルを上書きせずに作る。dry-run では書き込まない。一時ディレクトリそのものでの実行は拒否する。`src/shared/specdojo-config.ts` は config・名簿のスキーマ、`agent_members_path` が `.specdojo/` 配下にあること、別名の循環、廃止した antigravity provider を検証する。`src/exec/agent-config.ts` は実行既定値と `parent_validations` の上書き・除外を検証する。`src/update/run.ts` は版の比較・CHANGELOG・依存の更新を行い、配布ファイルの差分を対話で一つずつ反映する。設定ファイルは書き換えず、git commit もしない。","乖離の候補（文書側）: `cdfd-overview` の 5.2 には `project_config -> catalog` の線がなく、5.1 には `project_config` から登録簿への初期ビューの線がない。実装（`init.ts` の `scaffoldCatalog`・`scaffoldRegister`）は両方へ書くため、全体概要の図に線を足す候補として残す。","乖離の候補（文書側）: `bps-config-change-*` は仮に `P-12-01`（評価・構成案・承認）・`P-12-02`（反映・検証）を置いているが、本書は `P-12-01` 変更要件評価、`P-12-02` 構成案作成、`P-12-03` 構成案承認、`P-12-04` 変更反映、`P-12-05` 反映検証・記録と定めた。`bps-init-required` の `U-01`（`P-01-01`〜`P-01-03`）も本書の `P-01-01`〜`P-01-05` に合わせて BPS の CDFD プロセス列を付け直す必要がある（PJR-AK5V の照合材料）。","範囲の判断: Dev Container・tmux・Git hook・CI・Slidev の構成は、全体概要がデータストアから除く開発環境そのものに当たるため、プロセスにせず適用範囲の対象外とした。プロセスとして扱うべきなら BA と ARC で判断してほしい。","未確認範囲: 列挙外の `src/shared/provider-scaffold.ts`・`src/update/scaffold-drift.ts`・`src/exec/handoff.ts`・`src/kata/command.ts` は読んでいない。申し送りの適用と Kata の eject の詳細は BPS の記述に頼った。","sandbox の権限により、D2 ブロックを tmp/ へ抜き出して `d2 validate` する確認は実行できなかった。親 runner の `npm run lint:d2` を正とする。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md","status":"passed","summary":"対象文書を整形した（エラーなし）"},{"command":"npm run validate:catalog","status":"not_applicable","summary":"カタログは変更していない","reason":"変更は `docs/ja/product/` 配下の成果物 1 件だけで、`docs/ja/projects/` 配下の成果物を変更していない"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴ファイルは変更していない","reason":"plan・result・個票などの履歴蓄積ファイルを変更していない"}]}
+</specdojo_executor_evidence>
