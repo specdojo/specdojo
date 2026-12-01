@@ -41,6 +41,7 @@ deliverables-reference.md の表に ru・sa・te・re の型の列を足し、ru
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-02）: 1 回目の後、`index build`（と、それを含む `specdojo build`・worktree の準備）が、成果物リファレンス（`docs/ja/specdojo/references/deliverables-reference.md`）の無いリポジトリで ENOENT により止まる。利用者のリポジトリにはこの文書が無いため、導入した全員の `specdojo build` が止まる重大な不具合である。`tests/src/commands/build.integration.test.ts` の 3 件が落ちる。成果物リファレンスが無いときは、`index build` では何もせずに進み、`index kata-column` では無いことを示して終了コード 0 で終えるように直す（`--check` も同じ）。回帰の単体テストで、文書が無いリポジトリでの `index build` と `index kata-column [--check]` を確かめる。`build.integration.test.ts` が通ることを確かめる。今回の記録は個票の対応結果にも書く。
 
 ## 4. 作業内容
 
