@@ -440,6 +440,40 @@ describe("pipeline state", () => {
     expect(validate(blocked), JSON.stringify(validate.errors)).toBe(true);
   });
 
+  it("reads an event's legacy state reference from the short run directory (PJR-ZXC8)", () => {
+    const { root, executionPath } = setup();
+    const taskId = "PJR-AB12";
+    const runId = "pjr-ab12-20261130T134900Z-6fa94ebb";
+    const location = pipelineStateLocation({
+      repoRoot: root,
+      worktreePath: root,
+      executionPath,
+      taskId,
+      runId,
+    });
+    const shortDirectory = dirname(location.ref);
+    expect(shortDirectory).toBe("execution/runs/register/PJR-AB12/20261130T134900Z-6fa94ebb");
+    const evidenceRef = `${shortDirectory}/evidence.json`;
+    const state = updatePipelineStage(
+      createPipelineState({ taskId, runId, updatedAt: "2026-11-30T13:49:00Z" }),
+      "executor",
+      { status: "failed", attempts: 1, artifact_ref: evidenceRef },
+      "2026-11-30T13:50:00Z",
+    );
+    writePipelineState(location.path, state);
+    writeFileSync(join(root, evidenceRef), `${JSON.stringify(evidence(taskId, runId))}\n`, "utf8");
+    const legacyRef = `execution/runs/register/PJR-AB12/${runId}/pipeline-state.json`;
+
+    const checkpoint = loadPipelineResumeCheckpoint({
+      worktreePath: root,
+      stateRef: legacyRef,
+      taskId,
+    });
+
+    expect(checkpoint?.statePath).toBe(location.path);
+    expect(checkpoint?.executorEvidence).toEqual(evidence(taskId, runId));
+  });
+
   it("rejects state references outside the worktree", () => {
     const { root } = setup();
     expect(

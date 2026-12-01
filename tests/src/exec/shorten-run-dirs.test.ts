@@ -8,7 +8,7 @@ import {
   planRunDirectoryShortening,
 } from "../../../src/exec/shorten-run-dirs.js";
 import { validateRunRecordLayout } from "../../../src/exec/validate-records.js";
-import { findRunRecord } from "../../../src/shared/run-records.js";
+import { findRunRecord, resolveRunRecordRef } from "../../../src/shared/run-records.js";
 
 const roots: string[] = [];
 afterEach(() => {
@@ -108,6 +108,48 @@ describe("applyRunDirectoryShortening", () => {
     );
     expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: f.executionPath })).toEqual(
       [],
+    );
+  });
+
+  it("keeps sync branch files unchanged and reads their legacy references through", () => {
+    const f = fixture();
+    const isEvent = (path: string) => path.startsWith("execution/exec/events/");
+
+    const plan = planRunDirectoryShortening(f.root, f.executionPath, undefined, {
+      keepReferences: isEvent,
+    });
+    applyRunDirectoryShortening(f.root, plan);
+
+    expect(plan.keptReferences).toEqual(["execution/exec/events/PJR-AB12.json"]);
+    expect(plan.updates.map((update) => update.path)).not.toContain(
+      "execution/exec/events/PJR-AB12.json",
+    );
+    expect(f.read("exec/events/PJR-AB12.json")).toContain(`${LEGACY}/result.md`);
+    expect(
+      resolveRunRecordRef(
+        join(f.executionPath, "runs", "register", "PJR-AB12", LEGACY, "result.md"),
+      ),
+    ).toBe(join(f.executionPath, "runs", "register", "PJR-AB12", SHORT, "result.md"));
+    expect(formatRunDirectoryShortening(plan, false)).toContain(
+      "sync branch files left unchanged (legacy references are read through): 1\n",
+    );
+  });
+
+  it("leaves an empty run directory in place and reports it", () => {
+    const f = fixture();
+    const empty = "pjr-ab12-20261201T000000Z-00000000";
+    mkdirSync(join(f.executionPath, "runs", "register", "PJR-AB12", empty), { recursive: true });
+
+    const plan = planRunDirectoryShortening(f.root, f.executionPath);
+    applyRunDirectoryShortening(f.root, plan);
+
+    expect(plan.emptyRuns).toEqual([`execution/runs/register/PJR-AB12/${empty}`]);
+    expect(plan.moves.map((move) => move.from)).toEqual([
+      `execution/runs/register/PJR-AB12/${LEGACY}`,
+    ]);
+    expect(existsSync(join(f.executionPath, "runs", "register", "PJR-AB12", empty))).toBe(true);
+    expect(formatRunDirectoryShortening(plan, true)).toContain(
+      "empty run directories left in place: 1\n",
     );
   });
 
