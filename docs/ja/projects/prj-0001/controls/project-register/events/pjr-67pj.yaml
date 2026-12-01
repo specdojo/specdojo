@@ -60,3 +60,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_8836430fc3b34fb5be955c87701fd5ef
+- v: 1
+  id: reg_46710384630a4ec797acdee4207456aa
+  ts: "2026-12-01T19:47:52Z"
+  action: wait
+  actor: terra-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 応答経路を修正したが、F001・F002 の責務の不一致と応答内容の実装確認が未解決。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 応答経路を修正したが、F001・F002 の責務の不一致と応答内容の実装確認が未解決。"
+  previous_event_id: reg_0acf8e32d22246acba5b36d42a6b39a2

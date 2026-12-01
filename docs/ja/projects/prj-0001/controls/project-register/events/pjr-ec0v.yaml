@@ -73,3 +73,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_108d3a4bc87242398c0ca4665725d5c1
+- v: 1
+  id: reg_7557147f90d84af181d8eb7be266f86c
+  ts: "2026-12-01T20:04:12Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分が対象の文書と実行記録だけであること、個票の対応結果の指摘ごとの表、再 grade の pass を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: major の指摘を直し、再 grade で pass（project-config 94・register 98・schedule 95・deprecation 96、残りは minor だけ）
+  previous_event_id: reg_db8099c8786042d4a9d32f2fd196131c
