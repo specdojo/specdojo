@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-NV08",
+  "run_id": "pjr-nv08-20261201T153852Z-84e98b11",
+  "updated_at": "2026-12-01T15:48:05.082Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T15:39:55.096Z",
+      "completed_at": "2026-12-01T15:46:26.352Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NV08/20261201T153852Z-84e98b11/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "gemma26-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-01T15:46:41.013Z",
+      "completed_at": "2026-12-01T15:48:05.082Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NV08/20261201T153852Z-84e98b11/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T15:39:15.235Z",
+      "completed_at": "2026-12-01T15:39:55.093Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NV08/20261201T153852Z-84e98b11/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NV08/20261201T153852Z-84e98b11/result.md"
+  }
+}

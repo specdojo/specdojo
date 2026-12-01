@@ -1,0 +1,56 @@
+`dct-data-flow` に、全体概要の 7 区分に 1 つずつ対応するプロセスグループ別 CDFD を定め、旧グループ分けの項目も整理しました。カタログ検証とリンク検査は通っています。
+
+**変更したファイル**
+- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml`（カタログ本体）
+- `docs/ja/projects/prj-0001/010-deliverables-catalog/plans/dct-plan-data-flow.yaml`（新規の判定計画。`catalog plan scaffold` で保存し、`catalog plan validate` は OK）
+- `docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-nv08-cdfd-process-groups-catalog.md`（個票）
+
+**新しい 7 項目**
+
+置き場はいずれもカタログの `base_path` 直下、rulebook は `specdojo:cdfd-rulebook` です。
+
+| `local_id` | プロセスグループ | 含む領域 |
+| --- | --- | --- |
+| `cdfd-project-config` | プロジェクト構成の構築・管理 | `P-01`・`P-12` |
+| `cdfd-register` | register 系 | `P-02` |
+| `cdfd-schedule` | schedule 系 | `P-03`〜`P-04`・`P-09`〜`P-10` |
+| `cdfd-routine` | routine 系 | `P-05`〜`P-06` |
+| `cdfd-exec-cycle` | 実行サイクル | `P-07`〜`P-08`・`P-11` |
+| `cdfd-deprecation` | 文書の廃棄 | `P-13` |
+| `cdfd-orchestrator` | Orchestrator | `P-14` |
+
+- **依存:** 6 項目は `cdfd-overview` に依存し、`cdfd-orchestrator` だけは他の 6 項目に依存させました（6 区分へ要求を出すため）。
+- **実装の根拠:** `evidence_refs` は参照先を読んで確かめました。`src/exec/exec.ts` と `src/grade/grade.ts` は re-export だけなので、転送先の本体（`src/exec/commands.ts`、`src/exec/run/agent-pipeline.ts`、`src/exec/events.ts`、`src/grade/core.ts` など）を指しています。
+- **`catalog scaffold --plan` は使っていません:** 予行（`--dry-run`）で試すと、全体概要・ユースケース別・アーカイブの項目と、項目ごとの完了条件がすべて消えることが分かりました。そのため `--force` で上書きせず、カタログは手で直しています。
+
+**旧グループ分けの項目の扱い**
+- **置き換え（3 件）:** `cdfd-routine`・`cdfd-deprecation`・`cdfd-orchestrator` は新しい区分と責務が同じなので、同じ `local_id` のまま新しい項目にしました。
+- **アーカイブのまま残す（14 件）:** 残りは中身を変えずに「旧グループ分け（アーカイブ）」群へまとめました。理由は 3 つです。
+  - 新しい 7 区分と 1 対 1 に対応しません。たとえば `cdfd-check` は実行サイクルと schedule 系にまたがります。
+  - 変えない対象の `cdfd-uc-register`・`cdfd-uc-deliverable` が、`depends_on` で `cdfd-plan`・`cdfd-do`・`cdfd-check`・`cdfd-action` を参照しています。
+  - 完了済みの strategy が `scope.local_ids` で参照しています。外すと `schedule build` が「カタログに無い」で失敗します。
+- 全体概要とユースケース別の項目のカタログの記述は変えていません。
+
+**全体概要の文書**
+
+「詳細 CDFD 一覧」を「プロセスグループ別 CDFD」と「ユースケース別 CDFD」の 2 表に分け、前者に 7 項目を載せました。7 文書はまだ無いので、ID はリンクにせずバッククォートで書いています。ユースケース別の表は変えていません。
+
+**個票**
+
+作業内容の表、対応結果（決めた点・旧項目の扱いと理由・残課題）、「CHANGELOG に書く事項」（なし）、関連ドキュメントを記入しました。登録簿と個票のステータスは変えていません。
+
+**検証**
+- `catalog validate` は exit 0 です。WARN は 2 種類だけです。
+  - 7 文書が未作成であることによる WARN。文書を作れば消えます。
+  - ユースケース別・アーカイブ項目の `evidence_refs` が re-export だけの `src/exec/exec.ts` を指している件。以前からあったもので、変えない条件に当たるため手を付けていません。
+- `validate:history-links`、変更した Markdown 2 件の markdownlint、変更した YAML 2 件のスキーマ検証はすべて通りました。
+- `lint:md` などの親の検証は runner が実行します。
+
+**残る注意点（`handoff` にも記載）**
+- 置き換えた 3 項目は、旧 track（`data-flow`・`data-flow-pdca`）の完了済みタスクと `local_id` を共有しています。そのため、ダッシュボードでは旧タスクのリンク先が新しい置き場になります。新しい track は接頭辞が違うので、タスク ID は衝突しません。
+- 次は子 todo の strategy-planning で track `cdfd-process-groups` の strategy を作り、7 項目を `scope.local_ids` に指定します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"dct-data-flow にプロセスグループ別 CDFD を 7 区分 1 項目ずつ定めた（cdfd-project-config・cdfd-register・cdfd-schedule・cdfd-routine・cdfd-exec-cycle・cdfd-deprecation・cdfd-orchestrator）。旧グループ分けの cdfd-routine・cdfd-deprecation・cdfd-orchestrator は同じ local_id で置き換え、残る 14 件は「旧グループ分け（アーカイブ）」群に中身を変えずに残した。全体概要の「詳細 CDFD 一覧」にプロセスグループ別の表を加え、判定計画 dct-plan-data-flow.yaml を保存・検証し、個票の作業内容・対応結果を記入した。","handoff":["決定: 旧グループ分けの 14 項目（cdfd-init・cdfd-register-operation・cdfd-register-lifecycle・cdfd-catalog-planning・cdfd-task-execution・cdfd-multi-project・cdfd-agent-config-operation・cdfd-derived-content・cdfd-reporting・cdfd-onboarding・cdfd-plan・cdfd-do・cdfd-check・cdfd-action）はカタログから外さず、「旧グループ分け（アーカイブ）」群に残した。理由は 3 つ。新しい 7 区分と 1 対 1 に対応しない。変えない対象の `cdfd-uc-register`・`cdfd-uc-deliverable` が `depends_on` で cdfd-plan・cdfd-do・cdfd-check・cdfd-action を参照している。完了済みの sch-strategy-data-flow・sch-strategy-data-flow-pdca が `scope.local_ids` で参照しており、外すと `schedule build` が失敗する。","決定: cdfd-routine・cdfd-deprecation・cdfd-orchestrator は責務が同じため同じ `local_id` で置き換えた。旧 track（data-flow・data-flow-pdca）の完了済みタスクと `local_id` を共有するため、ダッシュボードで旧タスクのリンク先が新しい置き場になる。新しい track は接頭辞が異なるのでタスク ID は衝突しない。","決定: `catalog scaffold --plan` は全体概要・ユースケース別・アーカイブの項目と個別の `done_criteria` を落とすため、`--force` で上書きせずカタログを手で更新した。判定計画は plans/dct-plan-data-flow.yaml に保存し、`catalog plan validate` を通した。","既存の課題: ユースケース別とアーカイブ項目の `evidence_refs` が re-export だけの src/exec/exec.ts を指しており、`catalog validate` が WARN を出す。ユースケース別は変えない条件のため本項目では直していない。必要なら別の項目で本体への参照へ直す。","次のアクション: 子 todo の strategy-planning で track cdfd-process-groups の strategy を作り、新しい 7 項目を `scope.local_ids` に指定する。7 文書が未作成であることによる `catalog validate` の WARN は文書の作成で消える。"],"validations":[{"command":"npx specdojo catalog plan validate --project prj-0001 --domain data-flow","status":"passed","summary":"OK: dct-plan-data-flow.yaml（pattern-b の template_local_id についての WARN のみ）"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"exit 0。OK: dct-data-flow.yaml・dct-index.yaml。WARN は未作成の 7 文書と、既存のユースケース別・アーカイブ項目の re-export 参照のみ"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0。pjr-nv08-cdfd-process-groups-catalog.md: valid"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-nv08-cdfd-process-groups-catalog.md docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/dct.schema.yaml --data docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml","status":"passed","summary":"valid"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/dct-plan.schema.yaml --data docs/ja/projects/prj-0001/010-deliverables-catalog/plans/dct-plan-data-flow.yaml","status":"passed","summary":"valid"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-nv08-cdfd-process-groups-catalog.md docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml docs/ja/projects/prj-0001/010-deliverables-catalog/plans/dct-plan-data-flow.yaml","status":"passed","summary":"変更した 4 ファイルを整形した（個票のみ書き換え、他は unchanged）"}]}
+</specdojo_executor_evidence>
