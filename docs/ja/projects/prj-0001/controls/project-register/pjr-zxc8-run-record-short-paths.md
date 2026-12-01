@@ -39,6 +39,15 @@ run のディレクトリ名がタスクの ID を 2 回繰り返し、実行記
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。置き場が変わる場合は、利用者向けの「移行の注意」の文案も書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-01）: prj-0001 で `exec shorten-run-dirs` を流したところ、run のディレクトリの移動と一緒に exec のイベント 362 件の中のパス（`evidence_ref`・`pipeline_state_ref` など）を書き換えた。prj-0001 は登録簿の専用ブランチ（`sync`・`register_sync`）を有効にしているため、develop での commit が `register-branch-guard` で止まり、移し替えを戻した。次を直す。
+  - 専用ブランチを有効にした project でも、移し替えを commit できるようにする。exec のイベントの扱いは executor が次のどちらかに決め、理由を個票の対応結果に書く。1 つ目は、イベントを書き換えず、古い置き場を指す参照を読むときに新しい置き場へ読み替える方法。イベントは追記だけの記録のため、この方法を推奨とする。2 つ目は、イベントの書き換えを専用ブランチの側で commit し、`register branch-merge` で統合先へ入れる方法。
+  - 専用ブランチを使わない project の動きは変えない。どちらの方法でも、移し替えの後に `exec validate --records-only` が通り、`exec run --register` の再開（`--resume`）と `exec status` が古い記録も新しい記録も読めることを確かめる。
+  - 移し替えの前に、変わるファイルのうち統合先で commit できないもの（専用ブランチだけで変えるファイル）があれば、`--dry-run` で件数を示す。
+  - 途中で止まった run の空のディレクトリ（ファイルの無いもの）は移さず、`--dry-run` と本番の出力で件数を示す。`exec validate --records-only` は空のディレクトリを記録の欠けとして誤りにするため、移し替えの検査の邪魔になる。
+  - git の管理外（`.gitignore` で除いた `post-integration.log` など）のファイルも run と一緒に移ることを、文書に書く。
+  - 単体テストまたは統合テストで、専用ブランチを有効にした project での移し替えと、その後の commit（`register-branch-guard` を通ること）を確かめる。
+  - 移し替えの手順を書いたガイドに、専用ブランチを有効にした project での手順を足す。
+  - prj-0001 の実際の移し替えは executor では流さない。統合の後にオーケストレーターが利用者の承認のもとで流す。
 
 ## 4. 作業内容
 
