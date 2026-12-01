@@ -41,3 +41,16 @@
     - field: depends_on
       from: ""
       to: '["PJR-268C"]'
+- v: 1
+  id: reg_87305d15feaf46c5a40eecdf46e68ec7
+  ts: "2026-12-01T12:05:34Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a889c0e1ba6242f8ad563410669ec6f5
