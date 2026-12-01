@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-10-31T14:16:17Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-01T14:27:19Z"
+  conclusion: ユースケース別の CDFD 3 件を記法に合わせて直した。grade の残る major（プロセスグループ別の詳細の CDFD が無い）は、epic PJR-0YZX（プロセスグループ別の CDFD を作る）で対応する。
   derived_from:
     - PJR-8TQJ
   depends_on:
