@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { format, resolveConfig } from "prettier";
 import { describe, expect, it } from "vitest";
 import { preserveStoredFindingSeverities } from "../../../src/grade/core.js";
 import {
@@ -55,6 +56,38 @@ describe("grade result sidecar", () => {
       const content = readFileSync(path, "utf8");
       expect(content).toContain("grade-result.schema.yaml");
       expect(parseGradeResult(content, path)).toEqual(result());
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("writes a finding whose anchor contains double quotes in the form Prettier keeps", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "specdojo-grade-result-"));
+    try {
+      const path = gradeResultPath(directory, "prj-0001:example");
+      const stored = result();
+      stored.verdict = "fail";
+      stored.finding_counts.minor = 1;
+      stored.findings = [
+        {
+          id: "f-1",
+          severity: "minor",
+          rule: "vp-qe-verifiability",
+          line: 12,
+          anchor: 'report -> exec_lane.exec_cycle: "19. 判断事項"',
+          message: 'The label "19. 判断事項" does not match the process list.',
+        },
+      ];
+
+      writeGradeResult(path, stored);
+      const content = readFileSync(path, "utf8");
+      // 一時ディレクトリには .prettierrc が無いため、リポジトリの設定を当てる。
+      const config = await resolveConfig(join(process.cwd(), "grade-result.yaml"));
+      const formatted = await format(content, { ...(config ?? {}), parser: "yaml" });
+
+      expect(formatted).toBe(content);
+      expect(content).toContain("anchor: 'report -> exec_lane.exec_cycle: \"19. 判断事項\"'");
+      expect(parseGradeResult(content, path)).toEqual(stored);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }

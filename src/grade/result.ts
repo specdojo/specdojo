@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, sep } from "node:path";
-import { dump } from "../shared/yaml.js";
+import { dumpPrettierStable } from "../shared/yaml.js";
 import { resolveSpecdojoPath } from "../docs/template-resolution.js";
 import type {
   StoredGradeTarget,
@@ -57,10 +57,9 @@ export function renderGradeResult(result: GradeResult, path: string): string {
   const schemaRef = relative(dirname(path), resolveSpecdojoPath(GRADE_RESULT_SCHEMA))
     .split(sep)
     .join("/");
-  return `# yaml-language-server: $schema=${schemaRef}\n${dump(result, {
+  return `# yaml-language-server: $schema=${schemaRef}\n${dumpPrettierStable(result, {
     lineWidth: 120,
     noRefs: true,
-    quoteStyle: "double",
   })}`;
 }
 

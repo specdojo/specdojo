@@ -434,6 +434,26 @@ describe("exec worktree ops", () => {
     }
   });
 
+  it("aligns the worktree index and the root copy with a checkpoint a hook reformatted (PJR-E338)", async () => {
+    const fixture = setupRepository();
+    const path = "execution/grade/results/doc.yaml";
+    writeFile(join(fixture.repo, path), 'anchor: "a: \\"b\\""\n');
+    // commit hook の prettier（stage_fixed）と同じく、作業ツリーを整えて stage し直す。
+    const hookPath = join(fixture.repo, ".git/hooks/pre-commit");
+    writeFile(
+      hookPath,
+      `#!/bin/sh\nprintf '%s\\n' "anchor: 'a: \\"b\\"'" > ${path}\ngit add ${path}\n`,
+    );
+    chmodSync(hookPath, 0o755);
+
+    const worktree = await prepare(fixture, "T-T-doc-010");
+
+    const committed = git(worktree.path, "show", `HEAD:${path}`);
+    expect(committed).toBe("anchor: 'a: \"b\"'");
+    expect(git(worktree.path, "status", "--porcelain", "--", path)).toBe("");
+    expect(readFileSync(join(fixture.repo, path), "utf8")).toBe(`${committed}\n`);
+  });
+
   it("carries grade result and criteria through checkpoint, update and merge", async () => {
     const fixture = setupRepository();
     const paths = ["execution/grade/results/doc.yaml", "execution/grade/criteria/doc.yaml"];

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { dump } from "../shared/yaml.js";
+import { dumpPrettierStable } from "../shared/yaml.js";
 import { extractJsonText } from "../shared/agent-response.js";
 import {
   CRITERION_ID_RE,
@@ -743,7 +743,7 @@ export function renderDoneCriteriaDetail(
   const schemaRef = relative(dirname(detailPath), resolveSpecdojoPath(DONE_CRITERIA_SCHEMA))
     .split(sep)
     .join("/");
-  return `# yaml-language-server: $schema=${schemaRef}\n${dump(detail, { lineWidth: 120, noRefs: true, quoteStyle: "double" })}`;
+  return `# yaml-language-server: $schema=${schemaRef}\n${dumpPrettierStable(detail, { lineWidth: 120, noRefs: true })}`;
 }
 
 export function applyGradeSubmission(opts: {
