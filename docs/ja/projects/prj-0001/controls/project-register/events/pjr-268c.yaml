@@ -77,3 +77,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_8f9ff91a631347f7bd61d4769d3b0e1e
+- v: 1
+  id: reg_3f390f19d6b34eb39b448b6ce152d3de
+  ts: "2026-12-01T11:57:32Z"
+  action: start
+  actor: sonnet-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_69543ba14a014e2390293eb3a3262d95
