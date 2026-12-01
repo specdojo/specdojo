@@ -108,3 +108,16 @@
       from: "executor reported incomplete: routine 系 CDFD と個票を修正し、major 8 件の対応・根拠を記録した。実行した検査は通過。F002・F003 の文書間整合には業務判断が必要なため未完了。"
       to: "-"
   previous_event_id: reg_a3dbaeee9bdc4bfaaca1bcd8e230f645
+- v: 1
+  id: reg_80e0df155b56401490e485afa5aab53b
+  ts: "2026-12-01T20:21:06Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-01T20:19:36.515Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_94a37cc5214c421ca0933497597df1f2
