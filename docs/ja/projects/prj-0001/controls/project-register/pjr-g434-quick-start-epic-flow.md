@@ -77,6 +77,15 @@ specdojo:
 - 判断: カタログの domain 名は例として `lp-spec` を使った。
 - 申し送り: 英語版の翻訳の直しと、CLI の案内メッセージの改善は別の項目にする。
 
+### 5.6. オーケストレーターの確かめ（2026-12-02）
+
+- 空のリポジトリに、`npm pack --ignore-scripts` で作った 0.11.0 の版（統合済みの dist）を `npm install` で入れ、書き直した第5章の手順を通した。agent の段（catalog-planning・strategy-planning）は、オーケストレーターが判定計画と strategy を手で書いて代わりに行った。
+- 通った段: `config init`、設定のキーの追加、`register scaffold`、epic の起票（`--track launch`）、子 todo の起票と `exec plan --register`、`catalog plan scaffold`・`catalog plan validate`・`catalog scaffold --plan`・`catalog validate`（`dct-index.yaml` を書いた後）。
+- 止まった点 1: ガイドの例の domain `lp-spec` には雛形が無く、catalog-planning の `exec plan` が「No catalog template found for domain 'lp-spec'」で止まる。例の domain を雛形のある domain（`glossary` など）にするか、domain は雛形の名前から選ぶと書く必要がある。
+- 止まった点 2: `schedule strategy generate` が「approach を導出できない（grade がない Kata: rulebook, sample）」で止まる。配った kata に grade の記録が無いためで、導入直後の利用者はこの段を越えられない。直し方の判断が要るため PJR-QQYH に起票した。
+- 気づいた点: 前提の `pm-roles.yaml`・`pm-members.yaml` の作り方（`title`・`rulebook` が必須）がガイドに無い。雛形（`kata eject` など）を案内するとよい。
+- 判定: 止まった点 2 が解けるまで、ready のタスクが出るところまでは確かめられない。review のまま残す。
+
 ## 6. 関連ドキュメント
 
 - [[specdojo:quick-start-guide]]
