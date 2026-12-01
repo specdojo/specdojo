@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "ts": "2026-12-01T17:26:41Z",
+  "type": "claim",
+  "task_id": "T-CDFD-PROCESS-GROUPS-FWF4",
+  "by": "opus-executor",
+  "msg": "auto-run",
+  "meta": {
+    "claim_owner": "",
+    "planned_owner": "BA",
+    "claim_run": {
+      "pid": 2135322,
+      "lock_token": "2135322-088584b36584c966"
+    }
+  }
+}
