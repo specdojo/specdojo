@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-R9M0",
+  "run_id": "T-CDFD-PROCESS-GROUPS-R9M0-20261201T171506Z-eaee0317",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T17:16:12.085Z",
+    "completed_at": "2026-12-01T17:19:42.116Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ""
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md",
+      "status": "passed",
+      "summary": "Formatted the new file"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "No history files changed",
+      "reason": "Only a product deliverable under docs/ja/product was changed; no plan, result or pjr ticket was edited"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: cdfd-register\n  type: flow\n  status: draft\n  rulebook: specdojo:cdfd-rulebook\n  based_on:\n    - cdfd-overview\n  supersedes: []\n---\n\n# 概念データフロー図（プロセスグループ別）: register 系\n\n本書は、\\[\\[cdfd-overview|概念データフロー図（全体概要）]] の「register 系」グループ（`P-02`）を詳細化した概念データフロー図である。\n\n## 1. 目的\n\n未整理事項や決定事項の起票から、epic と track の対応付け、対応要求、人間による終了・再開の判断までの内部フローと、実行サイクル・schedule 系への委譲境界を合意し、登録簿の設計と、記録が止まったときの受入確認の入力にするための文書である。\n\n\n… output omitted …\n）、決定記録 | track 計画が生成された（`P-02-04` の epic の終了判断）、または進捗報告の判断事項から起票が要る（`P-02-01`） |\n| `cdfd-project-config` | 登録簿の置き場と同期の設定 | 未設定の置き場・同期先 | 設定が反映された（`P-02-01` の再実施） |\n| `cdfd-orchestrator` | 登録要求の発行と、承認済み項目に基づく運転 | 承認済みの登録項目 | Orchestrator が登録要求を出した（`P-02-01`） |\n\n## 9. 未決事項\n\n| 論点 | 影響する領域・プロセス・例外・委譲 | 決定者 | 決定時期 |\n| - | - | - | - |\n| *UNDECIDED*: 終了・再開の承認者・証跡と `note` 以外の type 別の終了先を記録時に強制するか、人間の確認に委ねるか（STSD の `M-01` と同じ論点） | `P-02-04`、`E-02-04` | PM | `stsd-register-entry` の `M-01` の決定時 |"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8485 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8485 file(s), 52 diagram(s), 52 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nrulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-R9M0/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-R9M0/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "Created docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md as draft under the rulebook. Approach: new deliverable (the catalog defines path and `done_criteria`). P-02 is split into 4 processes (P-02-01 to P-02-04). The doc covers data store reads and writes, references to the STSD by T-ID, 7 main exceptions (ID conflict, missing fields, epic duplicate or cycle, refused transition, validation failure, pre-existing uncommitted changes, sync failure) and delegations to exec-cycle, schedule, project-config and orchestrator. Prettier and markdownlint passed on the file. The D2 diagram was not checked locally because running the D2 tool was not approved, so it is left to the parent runner's lint:d2.",
+  "completion_status": "complete",
+  "handoff": [
+    "Not in the code evidence: P-02-04 reading Schedule (track) when deciding epic closure is not in src/register/epic.ts. It is kept as intended spec from cdfd-overview and stsd-register-entry. Confirm in a later review whether the implementation should be changed.",
+    "Unchecked scope: field validation (core.ts validateFields), the work-table check before close (work-table.ts), view rebuilding (views.ts), push failure behaviour (shared/register-branch.ts), add/update options (create-commands.ts, update.ts) and actor recording are outside the declared evidence and were not checked.",
+    "QE follow-up candidate: after a commit failure (E-02-07) the records stay uncommitted in the working tree. A retry with --commit then looks likely to be refused as pre-existing uncommitted changes (E-02-06). Confirm the actual restart steps and update the restart condition.",
+    "Open question: whether to enforce approval and evidence at close is tracked in the open-questions section as the same issue as stsd-register-entry M-01."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-R9M0/20261201T171506Z-eaee0317/executor.log",
+      "bytes": 5766,
+      "truncated": false
+    }
+  ]
+}
