@@ -5,7 +5,6 @@ import { dirname, join, resolve } from "node:path";
 import { dump, load } from "../../../src/shared/yaml.js";
 import { describe, expect, it } from "vitest";
 import { buildScheduleTrack } from "../../../src/schedule/build.js";
-import { shortenScheduleTaskId } from "../../../src/shared/schedule-task-id.js";
 import {
   collectProjectMilestones,
   registerScheduleCommands,
@@ -104,18 +103,18 @@ describe("project milestone rebuild", () => {
           tasks: [{ local_id: `doc-${savedTrack}`, phase_suffix: "010", depends_on: [] }],
         }),
       );
+      const targetResult = buildScheduleTrack(targetPath, dir);
       const result = collectProjectMilestones(dir, dir, "prj-test", {
         strategyPath: targetPath,
-        result: buildScheduleTrack(targetPath, dir),
+        result: targetResult,
       });
       expect(result.errors).toEqual([]);
       expect(
         result.milestones.find((milestone) => milestone.id === "G-OTHER-first")?.depends_on,
       ).toEqual([legacyId]);
-      const targetLegacyId = `T-${targetTrack.toUpperCase()}-doc-${targetTrack}-010`;
       expect(
         result.milestones.find((milestone) => milestone.id === "G-FIRST-first")?.depends_on,
-      ).toEqual([shortenScheduleTaskId(targetTrack, targetLegacyId)]);
+      ).toEqual([targetResult.tasks[0].id]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

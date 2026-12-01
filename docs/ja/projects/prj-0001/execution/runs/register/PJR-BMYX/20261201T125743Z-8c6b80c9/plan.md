@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-01T13:17:14.449Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証が 2 つ落ちた。1 つ目は lint-ts で、src/shared/schedule-task-id.ts が ../register/item.js を import して no-restricted-imports に当たる（src/shared はほかの機能を import しない）。文字の組を src/shared に置くなど、import の向きを直す。2 つ目は test-unit で、tests/src/exec/exec.test.ts の exec strategy metadata resolution の 2 件（phase metadata carries mode, approach, capabilities, and proficiency と phase_overrides.execution takes precedence over phase execution）が落ちた。テストを弱めずに、実装の誤りを直す。直した後に npm run lint:ts と npm run test:unit を流して通ることを確かめる。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

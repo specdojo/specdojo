@@ -53,6 +53,12 @@ properties:
   notes:
     type: string
     description: "Optional file-level notes."
+  retired_task_ids:
+    type: array
+    uniqueItems: true
+    description: "Previously assigned IDs that must never be reused after rebuilding this track."
+    items:
+      $ref: "./sch-common.schema.yaml#/$defs/Id"
   tasks:
     type: array
     minItems: 1

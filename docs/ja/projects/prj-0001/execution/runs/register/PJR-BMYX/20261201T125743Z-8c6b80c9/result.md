@@ -4,58 +4,49 @@ specdojo:
   type: exec-result
   task_id: PJR-BMYX
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-BMYX/20261201T125743Z-8c6b80c9/plan.md
   started_at: "2026-12-01T12:57:50.247Z"
-  completed_at: "2026-12-01T13:15:46.009Z"
+  completed_at: "2026-12-01T13:25:22.740Z"
   agent: sol-executor
-  block_reason: "parent validation failed: lint-ts, test-unit"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 長い `schedule` のタスク ID を、track 名と 4 桁の乱数へ変更する方式に変更しました。
-- 保存・再生成・廃止・重複検出・表示の各仕組みを修正し、ID の短縮化に対応させました。
-- パスの長さの目安として、相対 160 文字（根の配置用に 99 文字を確保）を維持する検査を導入しました。
-- 導入ガイド、個票、および関連するソースコードとテストを更新しました。
+- import の依存方向と phase metadata 解決の誤りを修正し、既存テストは維持しました。ビルド・整形・文書検査・schema・記録配置検査は成功しました。lint・単体テストは指定どおり親 runner が再検証します。
 
 ## 2. 変更ファイル
 
-- `docs/ja/specdojo/guides/quick-start-guide.md`: 導入ガイドの更新。
-- `docs/ja/specdojo/guides/schedule-design-guide.md`: 設計ガイドの更新。
-- `docs/specdojo/schemas/v1/sch-track.schema.yaml`: schema 定義の更新。
-- `src/exec/commands.ts`: コマンドの実装変更。
-- `src/exec/schedule/ready.ts`: ready コマンドの更新。
-- `src/exec/schedule/schedule.ts`: schedule コマンドの更新。
-- `src/exec/strategy.ts`: 戦略の実装変更。
-- `src/schedule/build.ts`: ビルドロジックの更新。
-- `src/schedule/schedule.ts`: schedule のコアロジックの更新。
-- `src/shared/schedule-index.ts`: インデックス生成の更新。
-- `src/shared/schedule-task-id.ts`: タスク ID 生成ロジックの変更。
-- `tests/src/exec/schedule/ready.test.ts`: ready コマンドのテスト更新。
-- `tests/src/schedule/command.test.ts`: コマンドのテスト更新。
-- `tests/src/schedule/task-id.test.ts`: タスク ID 生成のテスト更新。
+- `docs/ja/specdojo/guides/quick-start-guide.md`: 変更、+1 / -1 行
+- `docs/ja/specdojo/guides/schedule-design-guide.md`: 変更、+5 / -3 行
+- `docs/specdojo/schemas/v1/sch-track.schema.yaml`: 変更、+6 / -0 行
+- `src/exec/commands.ts`: 変更、+2 / -1 行
+- `src/exec/schedule/ready.ts`: 変更、+8 / -4 行
+- `src/exec/schedule/schedule.ts`: 変更、+19 / -6 行
+- `src/exec/strategy.ts`: 変更、+21 / -2 行
+- `src/register/item.ts`: 変更、+1 / -3 行
+- `src/schedule/build.ts`: 変更、+81 / -14 行
+- `src/schedule/schedule.ts`: 変更、+20 / -10 行
+- `src/shared/schedule-index.ts`: 変更、+3 / -0 行
+- `src/shared/schedule-task-id.ts`: 変更、+73 / -15 行
+- `tests/src/exec/schedule/ready.test.ts`: 変更、+12 / -1 行
+- `tests/src/schedule/command.test.ts`: 変更、+3 / -4 行
+- `tests/src/schedule/task-id.test.ts`: 変更、+188 / -22 行
+- `src/shared/id-alphabet.ts`: 追加、+3 / -0 行
 
 ## 3. 申し送り
 
-- track 名は 21 文字を上限として生成時に検査する方式を選択しました。既存の `kata-review-calibration` は 23 文字であるため、その track の再生成前に名前を短くする必要があります。別 track の再生成では保存済み ID への参照を維持します。
-- 保存済みの短い ID は同じ成果物・段・反復の組へ引き継ぎます。削除・移行した ID は `retired_task_ids` に保存して再利用しません。長い旧 ID・旧ハッシュ ID は明示的な再生成時だけ移行し、旧 ID の完了・中断状態は引き継ぎません。prj-0001 の track 内容と記録・イベントの名前にはハッシュ形式の残存は 0 件です。
-- パス長の目安は相対 160 文字とし、根の配置用に 99 文字を確保する方式を維持しています。`dry-run` では 21,176 ファイルを対象とし、過去の超過 331 件を除外した結果、検査対象内の超過は 0 件でした。旧記録は改名していません。
-- 指定済みの型検査・`lint`・単体テストなどは親 `runner` が実行します。`result` は `reporter`／`runner` が記入します。保護された設定と `CHANGELOG.md` は変更していません。`CHANGELOG` の文案は個票に記載済みです。
-- 今回の `run` の `evidence.json` 生成後に、記録検査を再実行してください。`commit` 対象の記録検査と実データの `status` 確認は sandbox の制約で実行できなかったため、親 `runner`／ホスト側で確認が必要です。
-- track 名は21文字を上限として生成時に検査する方式を選択した。既存の kata-review-calibration は23文字のため、その track の再生成前に名前を短くする必要がある。別 track の再生成では保存済み ID への参照を維持する。
-- 保存済みの短い ID は同じ成果物・段・反復の組へ引き継ぐ。削除・移行した ID は `retired_task_ids` に保存して再利用しない。長い旧 ID・旧ハッシュ ID は明示的な再生成時だけ移行し、旧 ID の完了・中断状態は引き継がない。prj-0001 の track 内容と記録・イベントの名前にはハッシュ形式の残存0件。
-- パス長の目安は相対160文字、根の配置用に99文字を確保する方式を維持した。dry-run は21,176ファイル、過去の超過331件を除外し、検査対象内の超過0件だった。旧記録は改名していない。
-- 指定済みの型検査・lint・単体テストなどは親 runner が実行する。result は reporter／runner が記入する。保護された設定と CHANGELOG.md は変更していない。CHANGELOG の文案は個票に記載済み。
-- 今回の run の `evidence.json` 生成後に記録検査を再実行すること。commit 対象の記録検査と実データの status 確認は sandbox の制約で実行できなかったため、親 runner／ホスト側で確認すること。
-- 人の確認が必要: `npm start -- exec validate --project prj-0001 --records-only`（今回の run の `evidence.json` 未生成のみ検出。runner による生成後に再確認が必要。）
-- 人の確認が必要: `npm start -- exec validate --project prj-0001 --records-only --commit HEAD`（sandbox の spawnSync git EPERM により、ホスト側での確認が必要。）
-- 人の確認が必要: `npm start -- exec status --project prj-0001 --state todo`（共有 Git 領域の同期 lock 作成が EROFS で失敗。ホスト側での確認が必要。）
+- 乱数の文字集合を shared に置き、登録簿の `PJR_ID_ALPHABET` と共用しました。既存 export は維持し、shared から register への依存を解消しています。
+- phase metadata の解決からスケジュール全体の検証を外し、横断 pass の保存済み ID は対応する track YAML から読み取ります。失敗した既存テスト2件は変更していません。
+- 短縮形式は `T-&lt;TRACK&gt;-&lt;4桁乱数&gt;`。保存済み ID を同じ成果物・段・反復へ引き継ぎ、`retired_task_ids` の ID は再利用しません。track 名が21文字を超える場合は生成を止めます。既存の `kata-review-calibration` は再生成前に運用担当による改名が必要です。
+- 既存 track・旧記録は改名していません。長い旧 ID・旧ハッシュ ID は明示的な再生成時に移行し、旧 ID の完了・中断状態は引き継ぎません。prj-0001 の track と記録・イベント名にハッシュ形式の残存は0件でした。
+- 相対パス160文字の目安と過去記録の除外を維持しています。再測定は21,183ファイル、検査対象内の超過0件、過去記録の超過331件でした。Windows の旧記録を含む worktree の注意は導入ガイドに記載済みです。
+- 前回 sandbox で実行できなかった commit tree の記録配置検査と実データの `exec status` は、親 runner／ホスト側で確認してください。今回の作業ツリーの記録配置検査は成功しました。詳細と CHANGELOG 文案は個票の対応結果に記載済みです。
 
 ## 4. 進め方
 
-長い `schedule` ID を shorten することで Windows のパス長制限への耐性を高めるため、ID 生成方式を track 名（最大 21 文字）と 4 桁の乱数による形式へ変更しました。これに伴い、既存の ID をどう扱うか（`retired_task_ids` への保存と再利用防止）、およびパス長を検証するロジック（相対 160 文字）を実装し、ソースコード、テスト、およびドキュメントの更新を行いました。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。

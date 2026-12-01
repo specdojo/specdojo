@@ -96,7 +96,7 @@ scope:
   include_kinds: [work]
 ```
 
-同じ成果物を複数 strategy が選択しても構いません。生成 task ID は `T-<TRACK>-<local_id>-<suffix>` なので、各 track の作成・レビュー・完了状態は `exec refresh` と dashboard で別々に扱われます。成果物カタログを定義する track は `catalog_status: primary` の track です。`catalog_status` は登録簿から導き、track のドメインごとのカタログ計画（`approach: catalog-planning` の todo）がすべて `done` なら `primary` になります。旧 `tml-index.yaml` の値と食い違う場合は登録簿から導いた値を使い、警告を出します。別 track による再修正はその定義責任や所属ドメインを変更しません。`schedule strategy generate` は既存 strategy の catalog ごとの `local_ids` を維持し、選択外の成果物には rule やタスクを生成しません。
+同じ成果物を複数 strategy が選択しても構いません。生成 task ID は track ごとに分かれるため（短縮の規則は「タスクID」を参照）、各 track の作成・レビュー・完了状態は `exec refresh` と dashboard で別々に扱われます。成果物カタログを定義する track は `catalog_status: primary` の track です。`catalog_status` は登録簿から導き、track のドメインごとのカタログ計画（`approach: catalog-planning` の todo）がすべて `done` なら `primary` になります。旧 `tml-index.yaml` の値と食い違う場合は登録簿から導いた値を使い、警告を出します。別 track による再修正はその定義責任や所属ドメインを変更しません。`schedule strategy generate` は既存 strategy の catalog ごとの `local_ids` を維持し、選択外の成果物には rule やタスクを生成しません。
 
 計画成果物を Schedule に載せるプロジェクトでは、専用の `planning` ドメインと `planning` トラックを用います。人または agent が更新する計画入力は `kind: work`、track と milestones は `kind: generated` としてカタログへ登録します。ただし `sch-strategy-planning` 自身は `kind: control` とするか planning scope 外へ置き、strategy が自身の作成タスクを生成する循環を避けます。`dct-<domain>.yaml` 自身と `generated/` 配下の表示用生成物は Schedule 対象にしません。
 
@@ -212,9 +212,11 @@ default_phase_sets: [first-pass, finalize-pass]
 
 タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。基本形式が 28 文字以内の通常タスクは `id:` を省略し、自動導出します。
 
-28 文字を超える新規生成タスクは `T-H<track のハッシュ8桁>-<基本形式全体のハッシュ16桁>`（28 文字）に短縮し、`id:` を YAML に明記します。ハッシュは SHA-256 の先頭の16進数で、track は大文字にして計算します。基本形式全体には phase・cycle・iteration も含めるため、同じ入力なら同じ ID になり、段階や反復が違えば別 ID になります。`task_suffix` や track 名は変更せず、成果物と段階は `local_id`・`phase_suffix`・`phase_set`・`phase_id` から解決します。
+28 文字を超える新規生成タスクは `T-<TRACK>-<4桁の乱数>`（例: `T-KATA-WAVE-6-PROJECT-8CX4`）に短縮し、`id:` を YAML に明記します。乱数は登録簿の項目 ID と同じ文字集合（`0123456789ABCDEFGHJKMNPQRSTVWXYZ`）を使い、track 内の既存・廃止 ID と重なれば引き直します。短縮しても28文字に収まらない track 名（21文字超）は、生成前に短い名前へ変更してください。`task_suffix` は段のメタデータとして維持します。
 
-既存 track の明示 ID と、`id:` のない既存タスクの自動導出は従来どおりです。旧イベント・実行記録も元の ID で読めます。既存 track を `schedule build --force` で再生成すると、長いタスクは短い ID に変わり、旧 ID の完了状態や中断状態は引き継ぎません。進行中の track は完了・再開の扱いを決めてから再生成してください。記録のパス長の目安と過去の記録の除外は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+`schedule build --force` でも、成果物と段（`local_id`・`phase_suffix`・`phase_set`・`phase_id`・`cycle`・`iteration`）が同じなら保存済みの ID を引き継ぎます。横断 pass は `phase_id` で識別します。削除・移行した ID は track の `retired_task_ids` に残し、使い回しません。この履歴を手で消さないでください。track 内で ID が重複すると `schedule build` と `exec validate` はエラーになります。`exec status`、ready と CPM の一覧は、ID の横に成果物と段を表示します。
+
+既存 track の明示 ID と、`id:` のない既存タスクの自動導出、旧イベント・実行記録の読み取りは従来どおりです。長い旧 ID と旧ハッシュ ID は、明示的な再生成時に新形式へ移行し、その旧 ID の完了・中断状態は引き継ぎません。進行中の track は完了・再開の扱いを決めてから再生成してください。記録のパス長の目安と過去の記録の除外は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ```text
 # 基本形式（28文字を超える場合は短縮）

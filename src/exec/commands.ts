@@ -1,3 +1,4 @@
+import { scheduleTaskContext } from "../shared/schedule-task-id.js";
 import { type Command, Option } from "commander";
 import { existsSync } from "node:fs";
 import { join, resolve as pathResolve } from "node:path";
@@ -783,7 +784,7 @@ export function registerExecCommands(program: Command): void {
       process.stdout.write(`${filterState} tasks${byMsg}:\n\n`);
 
       const rows = entries.map(([taskId, cs]) => ({
-        taskId,
+        taskId: `${taskId} (${scheduleTaskContext(schedule.nodes.get(taskId))})`,
         name: schedule.nodes.get(taskId)?.name ?? "-",
         by: claimOwnerOf(cs) ?? "-",
         ts: cs.last_ts ?? "-",

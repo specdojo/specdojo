@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-BMYX",
+  "run_id": "pjr-bmyx-20261201T125743Z-8c6b80c9",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T12:58:53.650Z",
+    "completed_at": "2026-12-01T13:10:33.236Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-bmyx-shorten-task-id-path-limit.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/quick-start-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/schedule-design-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/specdojo/schemas/v1/sch-track.schema.yaml",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/commands.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/schedule/ready.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/schedule/schedule.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/strategy.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/schedule/build.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/schedule/schedule.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/schedule-index.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/schedule-task-id.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/schedule/ready.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/schedule/command.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/schedule/task-id.test.ts",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-bmyx-shorten-task-id-path-limit.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/quick-start-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/schedule-design-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/specdojo/schemas/v1/sch-track.schema.yaml",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/commands.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/schedule/ready.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/schedule/schedule.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/strategy.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/schedule/build.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/schedule/schedule.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/schedule-index.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/schedule-task-id.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/schedule/ready.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/schedule/command.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/schedule/task-id.test.ts",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 15,
+    "summary": ".../pjr-bmyx-shorten-task-id-path-limit.md         |  36 ++--\n .../20261201T125743Z-8c6b80c9/pipeline-state.json  |  10 +-\n docs/ja/specdojo/guides/quick-start-guide.md       |   2 +-\n docs/ja/specdojo/guides/schedule-design-guide.md   |   8 +-\n docs/specdojo/schemas/v1/sch-track.schema.yaml     |   6 +\n src/exec/commands.ts                               |   3 +-\n src/exec/schedule/ready.ts                         |  12 +-\n src/exec/schedule/schedule.ts                      |  25 ++-\n src/exec/strategy.ts                               |  16 +-\n src/schedule/build.ts                              |  95 ++++++++--\n src/schedule/schedule.ts                           |  30 ++-\n src/shared/schedule-index.ts                       |   3 +\n src/shared/schedule-task-id.ts                     |  86 +++++++--\n tests/src/exec/schedule/ready.test.ts              |  13 +-\n tests/src/schedule/command.test.ts                 |   7 +-\n tests/src/schedule/task-id.test.ts                 | 210 ++++++++++++++++++---\n 16 files changed, 457 insertions(+), 105 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "ソースのビルド成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check src/shared/schedule-task-id.ts src/shared/schedule-index.ts src/schedule/build.ts src/schedule/schedule.ts src/exec/strategy.ts src/exec/commands.ts src/exec/schedule/ready.ts src/exec/schedule/schedule.ts tests/src/schedule/task-id.test.ts tests/src/schedule/command.test.ts tests/src/exec/schedule/ready.test.ts docs/specdojo/schemas/v1/sch-track.schema.yaml docs/ja/specdojo/guides/quick-start-guide.md docs/ja/specdojo/guides/schedule-design-guide.md docs/ja/projects/prj-00…",
+      "status": "passed",
+      "summary": "変更ファイルの整形確認成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/specdojo/guides/quick-start-guide.md docs/ja/specdojo/guides/schedule-design-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-bmyx-shorten-task-id-path-limit.md",
+      "status": "passed",
+      "summary": "変更 Markdown の検査成功。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
+      "status": "passed",
+      "summary": "catalog 検査成功。既存の警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links -- docs/ja/projects/prj-0001/controls/project-register/pjr-bmyx-shorten-task-id-path-limit.md",
+      "status": "passed",
+      "summary": "更新した個票の履歴リンク検査成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- register build --project prj-0001",
+      "status": "passed",
+      "summary": "登録簿の派生表示の生成成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- schedule build --project prj-0001 --track kata-wave-6-project --dry-run",
+      "status": "passed",
+      "summary": "46タスクの ID は一意、最長26文字、ハッシュ形式0件。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/sch-track.schema.yaml --data /tmp/pjr-bmyx-track.yaml",
+      "status": "passed",
+      "summary": "dry-run の生成 track が新 schema に適合。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- exec shorten-run-dirs --project prj-0001 --dry-run",
+      "status": "passed",
+      "summary": "過去の超過331件を除外し、検査対象内の超過0件。"
+    },
+    {
+      "source": "executor",
+      "command": "git diff --check",
+      "status": "passed",
+      "summary": "差分の空白エラーなし。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- exec validate --project prj-0001 --records-only",
+      "status": "requires_human",
+      "summary": "今回の run の `evidence.json` 未生成のみ検出。runner による生成後に再確認が必要。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- exec validate --project prj-0001 --records-only --commit HEAD",
+      "status": "requires_human",
+      "summary": "sandbox の spawnSync git EPERM により、ホスト側での確認が必要。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- exec status --project prj-0001 --state todo",
+      "status": "requires_human",
+      "summary": "共有 Git 領域の同期 lock 作成が EROFS で失敗。ホスト側での確認が必要。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "failed",
+      "summary": "exit 1: > specdojo@0.11.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1128). Maximum allo\n… output omitted …\nes-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX/src/shared/schedule-task-id.ts\n  2:1  error  '../register/item.js' import is restricted from being used by a pattern. Modules under src/shared must not import other src features  no-restricted-imports\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX/src/shared/specdojo-config.ts\n  1276:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 47 problems (1 error, 46 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8430 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8430 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 9ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1542}\n\n Test Files  19 passed (19)\n      Tests  525 passed (525)\n   Start at  22:10:56\n   Duration  2.54s (transform 5.33s, setup 802ms, import 7.53s, tests 5.71s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/sch-track.schema.yaml): exit 0: > specdojo@0.11.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/devcontainer/scaffold.integration.test.ts\"}\nWritten: .devcontainer/devcontainer.json\nWritten: .devcontainer/post-create.sh\nWritten: .devcontainer/tmux.conf\nWritten: .devcontainer/remote-host/specdojo-tmux.sh.sample\nWritten: .devcontainer/remote-host/ssh-c\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/sch-track.schema.yaml"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "failed",
+      "summary": "exit 1: > specdojo@0.11.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BMYX\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (73 tests) 348ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":348}\n[\n… output omitted …\n\nError: /tmp/specdojo-exec-strategy-cRSfcp/sch-strategy-test.yaml: kind must be 'milestones' or 'track'\n ❯ buildScheduleIndex src/shared/schedule-index.ts:268:13\n    266|     }\n    267|     if (docKind !== \"milestones\" && docKind !== \"track\") {\n    268|       throw new Error(`${f}: kind must be 'milestones' or 'track'`);\n       |             ^\n    269|     }\n    270|\n ❯ buildPhaseModeIndex src/exec/strategy.ts:222:26\n ❯ tests/src/exec/exec.test.ts:241:21\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯"
+    }
+  ],
+  "final_message": "長い schedule ID を track 名と4桁乱数へ変更し、保存・再生成・廃止・重複検出・表示に対応した。160文字のパス長検査と旧記録の扱いを維持し、テスト・schema・導入ガイド・個票を更新した。",
+  "completion_status": "complete",
+  "handoff": [
+    "track 名は21文字を上限として生成時に検査する方式を選択した。既存の kata-review-calibration は23文字のため、その track の再生成前に名前を短くする必要がある。別 track の再生成では保存済み ID への参照を維持する。",
+    "保存済みの短い ID は同じ成果物・段・反復の組へ引き継ぐ。削除・移行した ID は `retired_task_ids` に保存して再利用しない。長い旧 ID・旧ハッシュ ID は明示的な再生成時だけ移行し、旧 ID の完了・中断状態は引き継がない。prj-0001 の track 内容と記録・イベントの名前にはハッシュ形式の残存0件。",
+    "パス長の目安は相対160文字、根の配置用に99文字を確保する方式を維持した。dry-run は21,176ファイル、過去の超過331件を除外し、検査対象内の超過0件だった。旧記録は改名していない。",
+    "指定済みの型検査・lint・単体テストなどは親 runner が実行する。result は reporter／runner が記入する。保護された設定と CHANGELOG.md は変更していない。CHANGELOG の文案は個票に記載済み。",
+    "今回の run の `evidence.json` 生成後に記録検査を再実行すること。commit 対象の記録検査と実データの status 確認は sandbox の制約で実行できなかったため、親 runner／ホスト側で確認すること。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T125743Z-8c6b80c9/executor.attempt-1.log",
+      "bytes": 4965,
+      "truncated": false
+    },
+    {
+      "kind": "parent-validation-output",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T125743Z-8c6b80c9/parent-validation-attempt-1-lint-ts.attempt-1.log",
+      "bytes": 9091,
+      "truncated": false
+    },
+    {
+      "kind": "parent-validation-output",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T125743Z-8c6b80c9/parent-validation-attempt-1-test-unit.attempt-1.log",
+      "bytes": 112941,
+      "truncated": false
+    }
+  ]
+}
