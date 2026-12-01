@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-A9D5",
+  "run_id": "T-CDFD-PROCESS-GROUPS-A9D5-20261201T184928Z-df93dc53",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-review-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T18:50:36.345Z",
+    "completed_at": "2026-12-01T18:52:50.187Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/execution/grade/results/cdfd-register.yaml",
+      "status": "MM"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ""
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md --changed-only",
+      "status": "passed",
+      "summary": "開始時・判定直前とも出力なし、終了コード0。内容変更による鮮度切れなし。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md --dependency-changed",
+      "status": "passed",
+      "summary": "開始時・判定直前とも出力なし、終了コード0。依存変更による鮮度切れなし。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md --incomplete",
+      "status": "passed",
+      "summary": "開始時・判定直前とも出力なし、終了コード0。評価パイプライン未完了なし。"
+    },
+    {
+      "source": "executor",
+      "command": "git diff --exit-code HEAD -- docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md src/register/register.ts src/register/transition-commands.ts src/register/epic.ts",
+      "status": "passed",
+      "summary": "出力なし、終了コード0。対象成果物と指定実装3ファイルに作業中の差分なし。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md\n\nlint:md:changed: no changed files"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\nlint:fm:changed: no changed files"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8524 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8524 file(s), 56 diagram(s), 56 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nrulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-A9D5/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-A9D5/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "レビュー作業を完了。受入 verdict は `incomplete`。最新 grade は `needs-work`、85点（blocker 0／major 5／minor 4／note 0）で、DC-003・DC-004 が未充足。成果物・実装・result は変更していません。確認できなかった範囲：宣言された3ファイルの委譲先の内部処理、実際の同期失敗と復旧、人間の承認運用。判断根拠と改善指示を reporter 向けに引き継ぎます。",
+  "completion_status": "complete",
+  "handoff": [
+    "評価結果の確認：validations に記載した grade list の3コマンドを開始時と判定直前に各1回実行し、すべて標準出力なし・終了コード0。サイドカーを読み取り、`verdict`: needs-work、`score`: 85、`finding_counts`: blocker 0／major 5／minor 4／note 0、`done_criteria`: satisfied 2／total 4、unsatisfied DC-003・DC-004 を確認した。評価結果は最新で、review 中の成果物変更は検出されなかった。",
+    "判断根拠：先行 edit は [[prj-0001:xer-t-cdfd-process-groups-r9m0-20261201t171506z-eaee0317]]、磨き込みは [[prj-0001:xer-t-cdfd-process-groups-q0vq-20261201t175749z-b2a43630]]、整理は [[prj-0001:xer-t-cdfd-process-groups-y365-20261201t183034z-2804d6a3]]。commit d469edb723 は対象成果物の新規作成、79b3a698a0 は E-02-03 の domain 重複範囲の明確化、95a1a0687e は入出力表前の導入文削除であることを差分で確認。変更ファイルは成果物と実行管理ファイルで、対象外の実装変更はなかった。各 evidence.json の親 runner 記録では、適用された Markdown・frontmatter・Mermaid・D2・schema 検査は passed。これらを今回は再実行していない。",
+    "approach に応じた確認：R9M0 の executor.log には3パスに対応する basename ごとの記録が存在する。その自己申告を結論には使わず、今回ソースと照合した。src/register/register.ts の planRegisterItem は新規 ID の重複を拒否し、rebuildRegisterViewsFromSnapshot は検証後にビュー生成を委譲する。runRegisterMutationLocally は記録・検証失敗時に対象を復元し、commitRegisterMutation は commit 失敗時に記録本文を残す。同期経路はローカル処理後に pushRegisterBranch を呼ぶ。[[cdfd-register]] の P-02-01、E-02-01・E-02-05・E-02-06、および E-02-07 の commit 失敗部分との対応を確認した。同期失敗全般の不足は既存 F006・F007・F009 として扱い、新規 finding は付けていない。",
+    "approach に応じた確認：src/register/transition-commands.ts は close・reject・defer・reopen・start・wait・review の登録と更新委譲を持ち、note の終了時の結論必須、再開時の完了日時解除、空文字の待機理由拒否を確認した。[[cdfd-register]] の P-02-03・P-02-04 と状態遷移参照に対応する。src/register/epic.ts は epic の track 必須・一意性、epic 内の domain 重複、開始日形式、epic 間の依存循環を検証し、P-02-02・E-02-02・E-02-03 に対応する。Q0VQ の domain に関する対応記録もソースと一致した。",
+    "乖離・未確認範囲：epic 終了時の Schedule 参照は、指定された実装内では確認できない。一方、[[cdfd-overview]] の track 計画の受け渡しと [[stsd-register-entry]] の人間による子項目・schedule 確認に根拠があるため、直ちに実装欠陥とは判定しない。修正対象候補は意思決定と実装であり、人の確認として実施する範囲と CLI が強制する範囲を確定する。承認・証跡の強制は同 STSD の M-01 に対応する未決事項。core.ts、create-commands.ts、update.ts、views.ts、work-table.ts、shared/register-branch.ts の内部は未確認で、必須入力検査全体、個票・イベントの書き込み詳細、push 失敗の保持と再送は確認不能として残す。実装から業務目的や将来方針を推測したとの grade finding はなかった。",
+    "未充足事項・改善指示：grade の既存 F003・F005 に従い、[[cdfd-register]] の E-02-04 の遷移許否条件を [[stsd-register-entry]] の該当節への参照へ集約する（DC-003）。F006・F007・F009 に従い、通信・権限・競合・push 失敗の検出、未共有記録とローカル commit の保持、共有先への反映確認後の再開を明確化する（DC-004）。修正対象候補はいずれも文書。残る F001・F002・F004・F008 も消去・再評価せず、epic の非実行経路、新規 ID と更新対象 ID の区別、note 再開経路の改善へ引き継ぐ。Q0VQ に残る Job 実行要求と補完要求の対応、および commit 失敗後に再起票せず復旧する具体手順は確認が必要。",
+    "decision：`verdict` は `incomplete`。grade 自体の needs-work を直接の理由とせず、grade が完了条件 DC-003・DC-004 を未充足と確定しているため、完了を妨げる。executor のレビュー作業は終了している。reporter は上記内容を review result の必須5セクションへ記録し、runner は文書修正と再評価へ進める。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-A9D5/20261201T184928Z-df93dc53/executor.log",
+      "bytes": 6585,
+      "truncated": false
+    }
+  ]
+}
