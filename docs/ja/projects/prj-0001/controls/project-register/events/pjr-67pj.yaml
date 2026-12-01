@@ -76,3 +76,19 @@
       from: "-"
       to: "executor reported incomplete: 応答経路を修正したが、F001・F002 の責務の不一致と応答内容の実装確認が未解決。"
   previous_event_id: reg_0acf8e32d22246acba5b36d42a6b39a2
+- v: 1
+  id: reg_56d80b082f724c67910432664445e50b
+  ts: "2026-12-01T20:18:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_46710384630a4ec797acdee4207456aa
