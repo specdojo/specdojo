@@ -38,6 +38,7 @@ import {
   type RoutineStateEntry,
   type RoutineStateFile,
 } from "./definition.js";
+import { spawnInvocation } from "../shared/platform-spawn.js";
 import { selfRunArgs } from "../shared/spawn-self.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { migrateRoutineStorage } from "./storage.js";
@@ -257,8 +258,9 @@ function resetRoutineSpawnMarkers(): void {
 
 function spawnSelf(args: string[]): RoutineExecutionResult {
   resetRoutineSpawnMarkers();
-  const [exe, fullArgs] = selfRunArgs(args);
-  const result = spawnSync(exe, fullArgs, {
+  const invocation = spawnInvocation(...selfRunArgs(args));
+  const result = spawnSync(invocation.command, invocation.args, {
+    ...invocation.options,
     encoding: "utf8",
     stdio: ["inherit", "pipe", "pipe"],
     maxBuffer: 128 * 1024 * 1024,

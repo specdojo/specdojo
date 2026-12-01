@@ -10,6 +10,7 @@ import {
   gitResult,
 } from "../shared/git.js";
 import { localConfigEnvironment } from "../shared/local-config.js";
+import { binShimName, npmExecutable, tsxCliPath } from "../shared/platform-spawn.js";
 import { SYNC_WORKTREE_DIRNAME } from "../shared/worktree-base.js";
 
 export { resolveWorktreeBase } from "../shared/worktree-base.js";
@@ -174,7 +175,7 @@ export const NPM_CI_ARGS: readonly string[] = [
 ];
 
 async function runNpmCi(packageDir: string): Promise<void> {
-  const command = process.platform === "win32" ? "npm.cmd" : "npm";
+  const command = npmExecutable();
   // PJR-T01P: lock から入れる依存は主の作業ツリーと同じになるため、cache にある tarball を
   // 再検証せずに使い（--prefer-offline）、準備に要らない audit と fund の問い合わせを省く。
   const result = await runWorktreeProcess(
@@ -262,16 +263,11 @@ export function worktreeBuildEnvironment(worktreePath: string): NodeJS.ProcessEn
 export function resolveWorktreeBuildCommand(worktreePath: string): WorktreeCommand | null {
   const root = resolve(worktreePath);
   const sourceEntry = join(root, "src", "specdojo.ts");
-  const localTsx = join(root, "node_modules", ".bin", "tsx");
+  const localTsx = tsxCliPath(root);
   if (existsSync(sourceEntry) && existsSync(localTsx)) {
     return { command: process.execPath, args: [localTsx, sourceEntry, "build"] };
   }
-  const installedCli = join(
-    root,
-    "node_modules",
-    ".bin",
-    process.platform === "win32" ? "specdojo.cmd" : "specdojo",
-  );
+  const installedCli = join(root, "node_modules", ".bin", binShimName("specdojo"));
   if (existsSync(installedCli)) return { command: installedCli, args: ["build"] };
   const builtEntry = join(root, "dist", "specdojo.js");
   if (existsSync(builtEntry)) return { command: process.execPath, args: [builtEntry, "build"] };

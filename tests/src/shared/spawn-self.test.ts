@@ -16,7 +16,13 @@ describe("selfRunArgs", () => {
   it("同じ compiled entry を呼ぶ shell command prefix を返す", () => {
     process.argv[1] = "/opt/app/dist/spec'dojo.js";
 
-    expect(selfRunCommand()).toBe(`'${process.execPath}' '/opt/app/dist/spec'\\''dojo.js'`);
+    expect(selfRunCommand("linux")).toBe(`'${process.execPath}' '/opt/app/dist/spec'\\''dojo.js'`);
+  });
+
+  it("Windows では job と routine の段を動かす cmd.exe 向けに二重引用符で囲む", () => {
+    process.argv[1] = 'C:\\app\\dist\\spec"dojo.js';
+
+    expect(selfRunCommand("win32")).toBe(`"${process.execPath}" "C:\\app\\dist\\spec""dojo.js"`);
   });
 
   it("コンパイル済み .js は node で直接再実行する", () => {
@@ -35,7 +41,7 @@ describe("selfRunArgs", () => {
     const [command, args] = selfRunArgs(["watch"]);
 
     expect(command).toBe(process.execPath);
-    expect(args[0]).toMatch(/node_modules[/\\]\.bin[/\\]tsx$/);
+    expect(args[0]).toMatch(/node_modules[/\\](?:\.bin[/\\]tsx|tsx[/\\]dist[/\\]cli\.mjs)$/);
     expect(args.slice(1)).toEqual(["/opt/app/src/specdojo.ts", "watch"]);
   });
 

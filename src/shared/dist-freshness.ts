@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import { npmExecutable, platformSpawn, platformSpawnOptions } from "./platform-spawn.js";
 
 /**
  * dist（bin の実体）と src の鮮度差を判定する。
@@ -157,9 +158,10 @@ export type EnsureFreshDistResult = {
 };
 
 function spawnNpmBuild(packageRoot: string): BuildRunResult {
-  const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
-  const result = spawnSync(npmCommand, ["run", "build"], {
+  const invocation = platformSpawn(npmExecutable(), ["run", "build"]);
+  const result = spawnSync(invocation.command, invocation.args, {
     cwd: packageRoot,
+    ...platformSpawnOptions(invocation),
     stdio: "inherit",
     shell: false,
   });

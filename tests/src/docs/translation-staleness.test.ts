@@ -50,4 +50,20 @@ describe("translation staleness", () => {
       { translation: "docs/fr/orphan.md", status: "source-missing" },
     ]);
   });
+
+  it("treats a CRLF checkout of the source as fresh against the LF hash", () => {
+    mkdirSync(join(repo, "docs/ja"), { recursive: true });
+    mkdirSync(join(repo, "docs/en"), { recursive: true });
+    const source = "---\ntitle: source\n---\nbody\n";
+    const hash = createHash("sha256").update(source).digest("hex");
+    writeFileSync(join(repo, "docs/ja/page.md"), source.replaceAll("\n", "\r\n"));
+    writeFileSync(
+      join(repo, "docs/en/page.md"),
+      `---\nspecdojo:\n  translated_from:\n    locale: ja\n    source_hash: "${hash}"\n    date: "2026-12-01"\n---\n`,
+    );
+
+    const rows = checkTranslationStaleness(repo, { locales: ["ja", "en"] });
+
+    expect(rows.map((row) => row.status)).toEqual(["fresh"]);
+  });
 });

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -340,6 +341,28 @@ describe("grade result sidecar", () => {
     expect(retryFailed.accepted).toBe(false);
     expect(retryFailed.result.findings[0].message_ja).toBe("Run `npm test`.");
     expect(retryFailed.result.findings[1].message_ja).toBe("文書を追加してください。");
+  });
+});
+
+describe("gradeContentHash", () => {
+  it("returns the same hash for LF, CRLF and CR line endings", () => {
+    const lf = gradeContentHash(markdown);
+
+    expect(gradeContentHash(markdown.replaceAll("\n", "\r\n"))).toBe(lf);
+    expect(gradeContentHash(markdown.replaceAll("\n", "\r"))).toBe(lf);
+  });
+
+  it("keeps the hash of LF content equal to the plain SHA-256 of the content", () => {
+    // 既存の grade result の content_hash は LF の中身の SHA-256 で記録されている。
+    expect(gradeContentHash(markdown)).toBe(createHash("sha256").update(markdown).digest("hex"));
+  });
+
+  it("validates a CRLF checkout against a result recorded from the LF content", () => {
+    const stored = result();
+
+    expect(
+      validateGradeResult(stored, markdown.replaceAll("\n", "\r\n"), "docs/example.md"),
+    ).toEqual([]);
   });
 });
 

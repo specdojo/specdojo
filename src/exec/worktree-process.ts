@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { performance } from "node:perf_hooks";
 import type { GitProcessOutcome } from "../shared/git.js";
+import { platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
 import { EventLoopStallTracker } from "./validation-exit-timing.js";
 
 /** Keep preparation and merge timings separate from parent-validation timings. */
@@ -50,8 +51,10 @@ export function runWorktreeProcess(
         const stdout: Buffer[] = [];
         const stderr: Buffer[] = [];
         let size = 0;
-        const child = spawn(command, args, {
+        const invocation = platformSpawn(command, args);
+        const child = spawn(invocation.command, invocation.args, {
           cwd: options.cwd,
+          ...platformSpawnOptions(invocation),
           env: options.env,
           stdio: options.stdio === "inherit" ? "inherit" : ["ignore", "pipe", "pipe"],
           shell: false,
