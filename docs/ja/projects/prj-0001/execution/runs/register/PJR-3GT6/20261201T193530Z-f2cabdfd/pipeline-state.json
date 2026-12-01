@@ -2,35 +2,60 @@
   "schema_version": 1,
   "task_id": "PJR-3GT6",
   "run_id": "pjr-3gt6-20261201T193530Z-f2cabdfd",
-  "updated_at": "2026-12-01T19:43:31.201Z",
+  "updated_at": "2026-12-01T20:21:12.925Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "sol-executor",
-      "attempts": 1,
-      "started_at": "2026-12-01T19:37:09.180Z",
-      "completed_at": "2026-12-01T19:43:31.201Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3GT6/20261201T193530Z-f2cabdfd/evidence.json"
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-01T20:19:33.756Z",
+      "completed_at": "2026-12-01T20:20:36.427Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3GT6/20261201T193530Z-f2cabdfd/evidence.json",
+      "rate_limit_events": [
+        {
+          "action": "fallback",
+          "trigger": "rate_limit",
+          "from_actor": "sol-executor",
+          "to_actor": "opus-executor",
+          "resumed_at": "2026-12-01T20:19:36.515Z"
+        }
+      ]
     },
     "reporter": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
       "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "started_at": "2026-12-01T20:20:55.083Z",
+      "completed_at": "2026-12-01T20:20:55.083Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3GT6/20261201T193530Z-f2cabdfd/result.md"
     },
     "prepare": {
       "status": "succeeded",
       "actor": "sol-executor",
+      "attempts": 2,
+      "started_at": "2026-12-01T20:19:00.169Z",
+      "completed_at": "2026-12-01T20:19:33.753Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-01T19:36:30.314Z",
-      "completed_at": "2026-12-01T19:37:09.178Z",
+      "started_at": "2026-12-01T20:20:55.092Z",
+      "completed_at": "2026-12-01T20:21:12.925Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3GT6/20261201T193530Z-f2cabdfd/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3GT6/20261201T193530Z-f2cabdfd/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-01T20:18:47.657Z",
+      "notes": [
+        "業務の判断が要り、実装や関連の文書で確かめられない指摘は、文書の該当箇所に _UNDECIDED_ を付けて残し、個票の対応結果の表に理由を書いたうえで、incomplete ではなく完了として報告してよい。直せる major は直す。前回の対応の記録は個票の対応結果にある。"
+      ]
+    }
+  ]
 }
