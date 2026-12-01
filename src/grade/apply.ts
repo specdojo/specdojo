@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { dumpPrettierStable } from "../shared/yaml.js";
+import { dump } from "../shared/yaml.js";
+import { formatWithPrettier } from "../shared/markdown-format.js";
 import { extractJsonText } from "../shared/agent-response.js";
 import {
   CRITERION_ID_RE,
@@ -736,17 +737,19 @@ function doneCriteriaDetailId(documentId: string | undefined, documentPath: stri
   return `grade-criteria-${hash}`;
 }
 
-export function renderDoneCriteriaDetail(
+export async function renderDoneCriteriaDetail(
   detail: GradeDoneCriteriaDetail,
   detailPath: string,
-): string {
+): Promise<string> {
   const schemaRef = relative(dirname(detailPath), resolveSpecdojoPath(DONE_CRITERIA_SCHEMA))
     .split(sep)
     .join("/");
-  return `# yaml-language-server: $schema=${schemaRef}\n${dumpPrettierStable(detail, { lineWidth: 120, noRefs: true })}`;
+  // grade の結果と同じく、commit hook の prettier と同じ中身で書く（PJR-E338）。
+  const rendered = `# yaml-language-server: $schema=${schemaRef}\n${dump(detail, { lineWidth: 120, noRefs: true, quoteStyle: "double" })}`;
+  return formatWithPrettier(rendered, detailPath);
 }
 
-export function applyGradeSubmission(opts: {
+export async function applyGradeSubmission(opts: {
   submission: GradeSubmission;
   viewpoints: ReviewViewpointsDoc;
   target: GradeTarget;
@@ -758,7 +761,7 @@ export function applyGradeSubmission(opts: {
   criteriaDirectory?: string;
   resultsDirectory?: string;
   project?: string;
-}): string[] {
+}): Promise<string[]> {
   const issues = validateGradeSubmission(opts.submission, opts.viewpoints, opts.target, {
     doneCriteriaByPath: opts.doneCriteriaByPath,
   });
@@ -907,7 +910,7 @@ export function applyGradeSubmission(opts: {
           summary: { satisfied, unsatisfied: criteria.length - satisfied, total: criteria.length },
           criteria,
         };
-        const rendered = renderDoneCriteriaDetail(detail, detailPath);
+        const rendered = await renderDoneCriteriaDetail(detail, detailPath);
         if (!existsSync(detailPath) || readFileSync(detailPath, "utf8") !== rendered) {
           changed.push(repoRelativePath(detailPath));
           if (!opts.dryRun) {
@@ -916,7 +919,7 @@ export function applyGradeSubmission(opts: {
           }
         }
       }
-      if (writeGradeResult(resultPath, result, opts.dryRun)) {
+      if (await writeGradeResult(resultPath, result, opts.dryRun)) {
         changed.push(repoRelativePath(resultPath));
       }
       continue;
@@ -945,7 +948,7 @@ export function applyGradeSubmission(opts: {
     // 詳細を先に永続化してから成果物へ detail_ref を書く。途中で詳細の書き込みに失敗しても、
     // 存在しない参照だけが成果物へ残る状態を避ける。
     if (graded.detail && detailPath) {
-      const rendered = renderDoneCriteriaDetail(graded.detail, detailPath);
+      const rendered = await renderDoneCriteriaDetail(graded.detail, detailPath);
       const detailRel = repoRelativePath(detailPath);
       if (!existsSync(detailPath) || readFileSync(detailPath, "utf8") !== rendered) {
         changed.push(detailRel);

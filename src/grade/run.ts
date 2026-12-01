@@ -473,7 +473,7 @@ async function runGradeUnlocked(
         );
       document.appliedAt = new Date().toISOString();
       writeState(statePath, state);
-      applyGradeSubmission({
+      await applyGradeSubmission({
         submission: converted.submission,
         viewpoints,
         target: opts.target,

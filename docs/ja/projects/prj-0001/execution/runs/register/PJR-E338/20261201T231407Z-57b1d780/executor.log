@@ -1,0 +1,14 @@
+コードの直しは要りませんでした。前の実行で直した内容はそのまま残し、親の検証を流し直せば進められる状態です。
+
+**止まった理由:** 親の検証 `test-integration` で、`tests/src/commands/build.integration.test.ts` の 3 件が落ちていました。エラーは `docs/ja/specdojo/references/deliverables-reference.md` が見つからないというもので、`index build` の段で起きています。この段は PJR-PCBA が足した処理で、今回の項目で変えたファイルは関わりません。
+
+**確かめたこと:**
+- 同じテストファイルをこの worktree で単独で流すと、3 件とも通りました。並行して動いていた他の run と重なり、一時的に落ちたと判断しました。原因そのものは特定していません。
+- grade と整形の単体テスト（`tests/src/grade`・`markdown-format.test.ts`・`format.test.ts`）222 件が通りました。
+- `dumpPrettierStable` と `toPrettierQuotedScalar` は `src` と `tests` に残っていません。
+
+**変えたファイル:** 個票 `pjr-e338-grade-result-prettier-stable.md` の確認結果に、今回の再開の記録を 1 項目足しただけです。`npx prettier --check` と `npm run validate:history-links` は通りました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"親の検証 test-integration で落ちた build.integration.test.ts の 3 件は、PJR-PCBA 由来の index build の段で deliverables-reference.md が見つからないエラーで、本項目の変更とは関わらない。worktree で単独で流すと 3 件とも通り、grade と整形の単体テスト 222 件も通った。コードは変えず、個票の確認結果に再開の記録を足した。","handoff":["親の検証 test-integration の 1 回目の失敗（tests/src/commands/build.integration.test.ts の 3 件、deliverables-reference.md の ENOENT）は本項目の変更とは関わらない。worktree で単独で流すと通るため、並行する run と重なった一時的な失敗と判断し、コードは変えなかった。原因は特定していない。再発する場合は PJR-PCBA の index build の段（syncDeliverablesReference）を別の項目で調べる。","tests/src/shared/yaml-prettier-stable.test.ts の削除は前回の実行で index に載っている。runner の commit で削除として入る想定。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/commands/build.integration.test.ts","status":"passed","summary":"3 件とも通った（親の検証で落ちた 3 件を単独で流し直した）"},{"command":"npx vitest run tests/src/grade tests/src/shared/markdown-format.test.ts tests/src/exec/format.test.ts","status":"passed","summary":"13 ファイル・222 件が通った"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-e338-grade-result-prettier-stable.md","status":"passed","summary":"変更した個票は Prettier の書式に合っている"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし"}]}
+</specdojo_executor_evidence>

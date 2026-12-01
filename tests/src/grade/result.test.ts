@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { format, resolveConfig } from "prettier";
@@ -47,12 +47,12 @@ function result(): GradeResult {
 }
 
 describe("grade result sidecar", () => {
-  it("writes one schema-tagged YAML file per document id", () => {
+  it("writes one schema-tagged YAML file per document id", async () => {
     const directory = mkdtempSync(join(tmpdir(), "specdojo-grade-result-"));
     try {
       const path = gradeResultPath(directory, "prj-0001:example");
-      expect(writeGradeResult(path, result())).toBe(true);
-      expect(writeGradeResult(path, result())).toBe(false);
+      expect(await writeGradeResult(path, result())).toBe(true);
+      expect(await writeGradeResult(path, result())).toBe(false);
       const content = readFileSync(path, "utf8");
       expect(content).toContain("grade-result.schema.yaml");
       expect(parseGradeResult(content, path)).toEqual(result());
@@ -79,11 +79,13 @@ describe("grade result sidecar", () => {
         },
       ];
 
-      writeGradeResult(path, stored);
+      // commit hook と同じ設定で整えられるよう、リポジトリの .prettierrc を一時ディレクトリへ写す。
+      copyFileSync(join(process.cwd(), ".prettierrc.yaml"), join(directory, ".prettierrc.yaml"));
+
+      await writeGradeResult(path, stored);
       const content = readFileSync(path, "utf8");
-      // 一時ディレクトリには .prettierrc が無いため、リポジトリの設定を当てる。
-      const config = await resolveConfig(join(process.cwd(), "grade-result.yaml"));
-      const formatted = await format(content, { ...(config ?? {}), parser: "yaml" });
+      const config = await resolveConfig(path);
+      const formatted = await format(content, { ...(config ?? {}), filepath: path });
 
       expect(formatted).toBe(content);
       expect(content).toContain("anchor: 'report -> exec_lane.exec_cycle: \"19. 判断事項\"'");

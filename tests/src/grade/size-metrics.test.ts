@@ -361,8 +361,8 @@ describe("grade apply records size metrics", () => {
       }),
     )!;
 
-  it("records the sample ratio and the growth since the previous grade, and lowers the verdict", () => {
-    apply([]);
+  it("records the sample ratio and the growth since the previous grade, and lowers the verdict", async () => {
+    await apply([]);
     const first = result();
     expect(first.size_metrics).toMatchObject({
       sample: "specdojo:demo-sample",
@@ -372,7 +372,9 @@ describe("grade apply records size metrics", () => {
     expect(first.size_metrics?.previous_characters).toBeUndefined();
 
     write(documentPath, deliverable(9));
-    apply([{ severity: "minor", message: "1 章の段落が同じ判断を言い直している。", line: 3 }]);
+    await apply([
+      { severity: "minor", message: "1 章の段落が同じ判断を言い直している。", line: 3 },
+    ]);
     const second = result();
 
     expect(second.size_metrics?.previous_characters).toBe(first.size_metrics?.characters);
@@ -392,9 +394,9 @@ describe("grade apply records size metrics", () => {
     expect(second.verdict).toBe("needs-work");
   });
 
-  it("shows the metrics in the grade plan and keeps metric findings out of the prior findings", () => {
+  it("shows the metrics in the grade plan and keeps metric findings out of the prior findings", async () => {
     write(documentPath, deliverable(9));
-    apply([]);
+    await apply([]);
     expect(result().findings.map((finding) => finding.severity)).toEqual(["note"]);
 
     const plan = renderGradePlan({
