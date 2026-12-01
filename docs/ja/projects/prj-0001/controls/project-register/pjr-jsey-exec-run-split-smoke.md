@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  conclusion: ZXC8 の統合の後の exec run --register の動きを確かめた（smoke passed）。
+  completed_at: "2026-12-01T14:08:40Z"
+  conclusion: 37YQ と BMYX の統合の後の exec run --register の動きを確かめた（smoke passed）。
   autopilot: approved
 ---
 

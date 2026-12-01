@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bmyx-shorten-task-id-path-limit
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T03:21:47Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T14:08:30Z"
+  conclusion: 長い schedule のタスク ID を `T-<TRACK>-<4 桁の乱数>` にし、割り当てを track の YAML に残して作り直しでも引き継ぐ。記録とイベントのパスの長さの目安（160 文字）を exec validate に入れ、2026-12-01 より前の記録は対象から外した。Windows での注意を導入のガイドに書いた。
   derived_from:
     - PJR-ZXC8
   depends_on:

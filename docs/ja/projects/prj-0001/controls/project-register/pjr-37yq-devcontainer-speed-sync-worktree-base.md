@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-37yq-devcontainer-speed-sync-worktree-base
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T11:38:32Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T14:08:20Z"
+  conclusion: 配る devcontainer で exec の worktree の置き場と node_modules を named volume に置き、登録簿の専用 worktree の既定の置き場を .git の下から worktree_base の下の .sync/ に移した。既存の .git の下の専用 worktree はそのまま使える。
   depends_on:
     - PJR-268C
 ---
