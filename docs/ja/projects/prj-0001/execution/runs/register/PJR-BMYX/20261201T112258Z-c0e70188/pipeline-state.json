@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-BMYX",
   "run_id": "pjr-bmyx-20261201T112258Z-c0e70188",
-  "updated_at": "2026-12-01T11:43:23.836Z",
+  "updated_at": "2026-12-01T11:43:45.255Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
       "started_at": "2026-12-01T11:43:23.836Z",
-      "completed_at": null,
+      "completed_at": "2026-12-01T11:43:45.255Z",
       "artifact_ref": null
     }
   },
