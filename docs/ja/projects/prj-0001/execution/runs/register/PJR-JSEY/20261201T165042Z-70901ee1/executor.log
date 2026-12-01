@@ -1,0 +1,12 @@
+個票 `pjr-jsey-exec-run-split-smoke.md` の「対応結果」の表に 1 行追記しました。変更したファイルは個票だけです。lint などの検証は、親 runner が実行する分に任せました。
+
+追記した内容は次のとおりです。
+- **追記した行:** 2026-12-02 01:52 JST、確認対象 PJR-3Z3D、agent は `sonnet-executor` です。
+- **確認対象の根拠:** PJR-3Z3D の exec commit は `86afc766ff` です（2026-12-02 01:49 JST）。`git log` で、対象一覧のうち最も新しい統合だと確認しました。
+- **併せて更新した箇所:** 作業内容の表のメモと、表の下の説明文の確認対象も PJR-3Z3D に書き換えました。説明文は従来 PJR-TTVM でした。
+
+`git diff --stat` には、個票のほかに `pipeline-state.json`（runner 管理のファイル）も出ましたが、私は変更していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果の表に PJR-3Z3D の確認行（2026-12-02 01:52 JST、sonnet-executor）を追記し、作業内容のメモと説明文も更新した。個票以外のファイルは変更していない。","handoff":["親 runner の検証（lint-ts・lint-fm・lint-md・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合は後続段で確認する。"],"validations":[{"command":"npm run lint:md","status":"not_applicable","reason":"親 runner が実行する検証のため executor では実行しない"}]}
+</specdojo_executor_evidence>
