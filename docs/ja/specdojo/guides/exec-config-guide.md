@@ -398,7 +398,7 @@ pipeline:
     - { id: test-docs, paths: ["docs/ja/specdojo/**", "docs/specdojo/**"] }
 ```
 
-`test-unit` と `test-integration` の要素に `related: true` を書くと、変更したファイルに関係するテストのファイルだけを流します（PJR-9X52）。書かなければ今までどおり全件を流します。親 runner は `tests/` 配下の各テストから相対 import と、テストが子プロセスで起動するファイル（`src/specdojo.ts` など。`dist/<name>.js` は `src/<name>.ts` とみなす）を辿り、変更したファイルに依存するテストのファイルを固定の npm script の `--` の後ろへ渡します。見逃しを避けるため、次の場合は全件を流します。
+`test-unit` と `test-integration` の要素に `related: true` を書くと、変更したファイルに関係するテストのファイルだけを流します（PJR-9X52）。書かなければ今までどおり全件を流します。親 runner は `tests/` 配下の各テストから相対 import（実行時に消える `import type` / `export type` の文は除きます。型の変化は `typecheck` が全件で確かめます。PJR-N4R1）と、テストが子プロセスで起動するファイル（`src/specdojo.ts` など。`dist/<name>.js` は `src/<name>.ts` とみなす）を辿り、変更したファイルに依存するテストのファイルを固定の npm script の `--` の後ろへ渡します。見逃しを避けるため、次の場合は全件を流します。
 
 - 変更一覧が無い、または evidence の上限で切れた場合。
 - 関係するテストが 1 つも見つからない場合。

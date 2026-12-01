@@ -86,11 +86,17 @@ const IMPORT_PATTERNS = [
 const LAUNCHED_PATH_PATTERN =
   /["'`/\s]((?:src|tools|packages|scripts|dist)\/[A-Za-z0-9_./-]+\.(?:ts|mts|js|mjs|cjs))\b/g;
 
-/** Repository-relative import specifiers of a file (relative specifiers only). */
+// PJR-N4R1: `import type` / `export type` の文は実行時に消え、読み込み先のモジュールを評価しない。
+// 型の変化は親の検証の typecheck が全件で確かめるため、依存として数えない。
+// `import { type A, b }` のように値を含みうる文は、従来どおり数える。
+const TYPE_ONLY_STATEMENT = /^(?:import|export)\s+type\s+(?!from\b)/;
+
+/** Repository-relative import specifiers of a file (relative specifiers only, type-only excluded). */
 export function relativeImportSpecifiers(text: string): string[] {
   const specifiers = new Set<string>();
   for (const pattern of IMPORT_PATTERNS) {
     for (const match of text.matchAll(pattern)) {
+      if (TYPE_ONLY_STATEMENT.test(match[0])) continue;
       if (match[1].startsWith("./") || match[1].startsWith("../")) specifiers.add(match[1]);
     }
   }
