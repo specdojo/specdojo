@@ -121,3 +121,29 @@
       from: in-progress
       to: review
   previous_event_id: reg_8959d835036a47ea93ae080dfd16b8c4
+- v: 1
+  id: reg_0f176ee1a9aa48a3bda2a80c865739ce
+  ts: "2026-12-01T20:29:54Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_5981f5c8a7a64cd28a47af6fbea7f3ea
+- v: 1
+  id: reg_4a7f1277bad542aa9f3d3efbb93dc7f2
+  ts: "2026-12-01T20:30:10Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_0f176ee1a9aa48a3bda2a80c865739ce
