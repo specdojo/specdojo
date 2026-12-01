@@ -1113,6 +1113,18 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
             .every((path) => path.startsWith(`${REGISTER_REL}/`)),
         ).toBe(true);
         if (mode === "--worktree") {
+          // PJR-SX7G: develop で作る commit は、畳んだ 1 件・merge commit・登録簿の取り込みの
+          // merge commit の 3 件。遷移と応答の公開は登録簿の専用ブランチにだけ積まれ、取り込みで
+          // まとめて入る。止まった実行の再開では、止まったときの wait の 1 件が加わる。
+          const remoteHead = git(remote, "rev-parse", branch);
+          expect(
+            git(root, "log", "--format=%s", `${base}..HEAD`, "--not", remoteHead).split("\n"),
+          ).toEqual([
+            `chore(register): merge ${branch} into ${git(root, "branch", "--show-current")}`,
+            "exec(register PJR-AB12): pipeline test item",
+            "exec(register PJR-AB12): pipeline test item",
+            ...(retryReporter ? ["exec(register PJR-AB12): wait"] : []),
+          ]);
           const integration = git(
             root,
             "log",
@@ -1974,6 +1986,7 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
         const firstParentBefore = Number(
           git(root, "rev-list", "--first-parent", "--count", "HEAD"),
         );
+        const commitsBefore = Number(git(root, "rev-list", "--count", "HEAD"));
 
         await runExec([
           "run",
@@ -1992,6 +2005,12 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
 
         const ticket = readFileSync(join(root, REGISTER_REL, "pjr-ab12-pipeline-test.md"), "utf8");
         expect(ticket).toContain("item_status: review");
+        // PJR-SX7G: start・成果物・review の commit は畳んだ 1 件になり、merge commit と合わせて 2 件。
+        expect(Number(git(root, "rev-list", "--count", "HEAD"))).toBe(commitsBefore + 2);
+        const folded = git(root, "log", "-1", "--format=%B", "HEAD^2");
+        expect(folded.split("\n")[0]).toBe("exec(register PJR-AB12): pipeline test item");
+        expect(folded).toContain("Folded-Exec-Commits: exec(register PJR-AB12): start");
+        expect(folded).toContain("Folded-Exec-Commits: exec(register PJR-AB12): review");
 
         const resultFiles = listRunRecords(join(root, EXECUTION_REL), "result");
         expect(resultFiles).toHaveLength(1);
