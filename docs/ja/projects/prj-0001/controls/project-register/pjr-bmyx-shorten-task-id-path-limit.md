@@ -43,6 +43,15 @@ Windows のパスの上限に、clone した作業ツリーと exec の worktree
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-01）: 1 回目は長いタスク ID をハッシュの形（`T-H<8 桁>-<16 桁>`）にしたが、人が読めないため、利用者と次のように決め直した。1 回目のパスの長さの目安と検査、古い記録の扱い、Windows の案内は崩さない。
+  - 長いタスク ID は `T-<TRACK>-<4 桁の乱数>` にする。乱数の文字の組は登録簿の項目 ID（`PJR_ID_ALPHABET`）と同じにし、track の中で一意にする。振るときに既にある ID と重なれば引き直す。ハッシュの形は使わない。
+  - 割り当ては track の YAML の `id` に残す。`schedule build`（`--force` を含む）で作り直しても、同じ成果物と段（phase・cycle・iteration を含む）の組には同じ ID を引き継ぐ。消えた組の ID は使い回さない。
+  - track の中で ID が重なっていれば、`schedule build` と `exec validate` で誤りにする。
+  - track の名前が長く、`T-<TRACK>-<4 桁>` でもタスク ID の上限を超える場合の扱い（strategy に短い名前を書けるようにする、または検査で止める）を executor が決め、理由を個票の対応結果に書く。
+  - `exec status` と schedule の一覧（生成する Markdown を含む）で、タスク ID の横に成果物の `local_id` と段を出す。
+  - 1 回目にハッシュの形で作った track やタスクが prj-0001 に残っていないかを確かめ、残っていれば扱いを個票の対応結果に書く。
+  - 古い記録の名前は変えない。古い記録を含む worktree を Windows で作るには `git config --global core.longpaths true` が要ることを、導入のガイドに書く。
+  - 単体テストで、ID の形・一意・作り直しでの引き継ぎ・重なりの検出・表示を確かめる。
 
 ## 4. 作業内容
 
