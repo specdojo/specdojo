@@ -64,7 +64,9 @@ export function registerIndexCommands(program: Command): void {
         const repoRoot = specdojoRootDir();
         const entries = collectDocIndexEntries(resolve(repoRoot, opts.root), repoRoot);
         const result = syncDeliverablesReference(repoRoot, entries, { write: !opts.check });
-        if (opts.check && result.changed) {
+        if (result.missing) {
+          process.stdout.write(`Not found (skipped): ${result.path}\n`);
+        } else if (opts.check && result.changed) {
           process.stdout.write(
             `Stale: ${DELIVERABLES_REFERENCE_PATH} (run \`specdojo index kata-column\`)\n`,
           );
