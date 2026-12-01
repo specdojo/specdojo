@@ -45,9 +45,10 @@ deliverables-reference.md の表に ru・sa・te・re の型の列を足し、ru
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                             | 担当 | 状態 | メモ                                                           |
+| --- | ------------------------------------------------ | ---- | ---- | -------------------------------------------------------------- |
+| 1   | 成果物リファレンスに型の列を生成する（1 回目）   | DEV  | done | `index build` に組み込み、`index kata-column [--check]` を追加 |
+| 2   | 文書が無いリポジトリでの ENOENT を直す（2 回目） | DEV  | done | 文書が無ければ何もせず進む。回帰テストを追加                   |
 
 ## 5. 対応結果
 
@@ -71,7 +72,14 @@ deliverables-reference.md の表に ru・sa・te・re の型の列を足し、ru
 - 英語版の成果物リファレンスは `docs/en` に無いため、対応は要らないと判断した。
 - `index kata-column --check` を `package.json` の script（案: `lint:kata-column`）や `lefthook.yml` に載せるかは、保護された設定のため人の判断に残した。
 
-### 5.4. CHANGELOG に書く事項
+### 5.4. 2 回目の実行（2026-12-02）
+
+- 原因は `syncDeliverablesReference` が成果物リファレンスを無条件に読んでいたこと。文書が無いと ENOENT で `index build`（と `specdojo build`）が止まっていた。
+- `syncDeliverablesReference` は文書が無いとき、読まず書かずに `missing: true`・`changed: false` を返すようにした。`index build` は何も出力せず進み、`index kata-column [--check]` は `Not found (skipped)` を出して終了コード 0 で終える。
+- 回帰の単体テストを `tests/src/docs/deliverables-reference-kata.test.ts` に足した（一時ディレクトリで文書が無い場合に書き込みあり・なしとも `missing: true` で、ファイルが作られないこと）。
+- `build.integration.test.ts` は親の `test-integration` で確かめる（executor の sandbox では実行しない）。
+
+### 5.5. CHANGELOG に書く事項
 
 - 区分: 追加
 - 文案: 成果物リファレンスの表に、rulebook の frontmatter から生成する「型」の列（ru・sa・te・re）を足しました。`specdojo index kata-column [--check]` を足し、`index build` で更新します。
