@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-nv08-cdfd-process-groups-catalog
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-01T14:26:47Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T16:15:20Z"
+  conclusion: dct-data-flow に、全体概要の 7 つのプロセスグループに対応するプロセスグループ別の CDFD を 7 項目定めた。古いグループ分けの項目はアーカイブのまま残した。
   derived_from:
     - PJR-0YZX
   approach: catalog-planning
