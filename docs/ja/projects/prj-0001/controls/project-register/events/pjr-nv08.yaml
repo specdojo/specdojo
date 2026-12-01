@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e013d82fb32f4295baf77faf4c791f52
+  ts: "2026-12-01T14:26:50Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD をカタログに定める
+    - field: description
+      from: ""
+      to: dct-data-flow に、全体概要の 7 つのプロセスグループに対応するプロセスグループ別の CDFD を定め、古いグループ分けのアーカイブの項目を整理する。
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: approach
+      from: ""
+      to: catalog-planning
+    - field: targets
+      from: ""
+      to: '["domain:data-flow"]'
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'

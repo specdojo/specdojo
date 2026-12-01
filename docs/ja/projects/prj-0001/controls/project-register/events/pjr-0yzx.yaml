@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f74b05e85e064283ac7a3bcc23378962
+  ts: "2026-12-01T14:26:38Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD を作る
+    - field: description
+      from: ""
+      to: 全体概要の CDFD の 7 つのプロセスグループについて、プロセスグループ別の CDFD を schedule で作る。BPS の CDFD のプロセス ID の仮定を解く土台にする。
+    - field: input
+      from: ""
+      to: '["T1D1 の grade で、実行サイクルなどの内部の受け渡しを示すプロセスグループ別の詳細の CDFD がどこにも無いと指摘された（2026-12-01）。","プロセスグループ別の CDFD を epic の track で作り、正規の手順（epic → カタログ → strategy → schedule）を本物の環境で確かめる。push はこの track で確かめてから行う（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: epic
+    - field: track
+      from: ""
+      to: cdfd-process-groups
+    - field: domains
+      from: ""
+      to: '["data-flow"]'
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-T1D1"]'

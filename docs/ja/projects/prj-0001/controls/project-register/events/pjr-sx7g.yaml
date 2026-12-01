@@ -54,3 +54,16 @@
       from: '["直近 2,000 件の commit のうち約 1,960 件が記帳で、exec の実行の途中の commit が多い（2026-12-01 の調べ）。v0.12.0 に入れる（2026-12-01 の利用者の判断）。"]'
       to: '["直近 2,000 件の commit のうち約 1,960 件が記帳で、exec の実行の途中の commit が多い（2026-12-01 の調べ）。v0.12.0 に入れる（2026-12-01 の利用者の判断）。","CDFD の残りを epic の track で流す前に、schedule のタスクの実行も対象に含めて流す（2026-12-01 の利用者の判断）。"]'
   previous_event_id: reg_8eafff9fc4204c679a13faf92c17b1cd
+- v: 1
+  id: reg_8f5801312c3a4d3aac00c7b7f4e6883d
+  ts: "2026-12-01T14:20:29Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ccf42fa1da45437ab56cd3d389acb325

@@ -125,3 +125,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ab8db137f0824be984f1ca420dfcabb6
+- v: 1
+  id: reg_4fd4cada29b849a2adb2cdc22624b6ff
+  ts: "2026-12-01T14:27:19Z"
+  action: close
+  actor: indie
+  from_status: review
+  to_status: done
+  reason: プロセスグループ別の CDFD を epic で作り、T1D1 はそれに引き継ぐと利用者が判断したため（2026-12-01）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: ユースケース別の CDFD 3 件を記法に合わせて直した。grade の残る major（プロセスグループ別の詳細の CDFD が無い）は、epic PJR-0YZX（プロセスグループ別の CDFD を作る）で対応する。
+  previous_event_id: reg_a656cc91d08a4de99d7dc7c942cfebf9
