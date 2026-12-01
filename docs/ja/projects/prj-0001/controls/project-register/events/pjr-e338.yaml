@@ -99,3 +99,19 @@
       from: review
       to: in-progress
   previous_event_id: reg_3ae217e2e06d431a890efb9467c136e2
+- v: 1
+  id: reg_51051422b36f44cf9ab6c9a8e0cc97d7
+  ts: "2026-12-01T23:24:13Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_aff234ca07e84667aceb8b18d639d195
