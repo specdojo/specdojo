@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-ECY2",
+  "run_id": "pjr-ecy2-20261129T032031Z-be9654c3",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-29T03:22:26.109Z",
+    "completed_at": "2026-11-29T03:26:11.087Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ecy2-guides-audit-intro.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ecy2-guides-audit-intro.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ".../pjr-ecy2-guides-audit-intro.md                 | 135 ++++++++++++++++++++-\n .../pipeline-state.json                            |  10 +-\n 2 files changed, 134 insertions(+), 11 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "親 runner の検証（lint-md）として実行されるため、executor では実行しない。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_run",
+      "summary": "個票は履歴蓄積ファイルで、wikilink と inline code だけを使い、Markdown リンクは書いていない。この executor 環境ではコマンドを実行していない。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-ecy2-guides-audit-intro\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  difficulty: medium\n  registered_at: \"2026-11-29T02:59:24Z\"\n---\n\n# PJR-ECY2 ガイドの古い記述を洗い出す（入門と考え方）\n\n## 1. 概要\n\n入門と考え方 のガイドを今の CLI・リファレンス・運用ガイドと照らし、直す点を個票の対応結果に表で書く（調査だけで、ガイドは変えない）\n\n## 2. 入力\n\n- indie \n… output omitted …\n）の対象と重なるため、直し方を決めずに「未確認」とした。\n- `lint:md`・`validate:history-links` と親の検証は、親 runner が実行するため、この個票では実行結果を書いていない。\n\n## 6. 関連ドキュメント\n\n- `specdojo:quick-start-guide`\n- `specdojo:civic-tech-starter-guide`\n- `specdojo:kata-guide`\n- `specdojo:waza-guide`\n- `specdojo:ryu-guide`\n- `specdojo:practice-system-composition-guide`\n- `specdojo:use-case-guide`\n- `specdojo:orchestrator-operation-guide`\n- `specdojo:command-reference`\n- `specdojo:specdojo-config-reference`\n- `specdojo:register-operation-guide`"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8110 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8110 file(s), 38 diagram(s), 38 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ECY2/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ECY2/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "対象 8 本のガイドを今の CLI・リファレンス・運用ガイドと照らし、個票の対応結果にガイドごとの調査表、修正 todo の分け方の案、CHANGELOG に書く事項（なし）を記載した。ガイドとほかの文書は変更していない。",
+  "completion_status": "complete",
+  "handoff": [
+    "判断: ryu-guide の `catalog-planning`・`strategy-planning` の欠落は、ほかのガイドに説明があるため、実装の欠落ではなく説明の不足として扱った。",
+    "判断: kata の旧配置を「0.4.4 のあいだ」読むという記述は、旧配置を今も読むかを実装で確かめられなかったため、古いと判定せず「未確認」とした（KG-2・PC-2）。対応する 4 文書で重複しているため、確認後にまとめて直す。",
+    "判断: waza-guide の「講評 = `review`」（WG-3）は用語の決定（PJR-SV58）と重なるため、直し方を決めず「未確認」とした。",
+    "未確認: `exec scheduler` が `npx specdojo exec --help` の一覧に出ない理由（QS-4）。CLI 側の意図を確認する。",
+    "未確認: orchestrator-operation-guide の Codex 拡張と `agy` の説明（OG-4・OG-5）。公式文書または agy を使える環境で再確認する。",
+    "次の作業: orchestrator が個票 5.3 の案 A〜H から修正の todo を起票し、indie に見せる（作業内容の No.4）。",
+    "ディレクトリレイアウトリファレンスも `execution/runs/<origin>/` を描いていない。ガイドの修正の案 D に含めた。",
+    "作業内容の表の No.3（`lint:md`・`validate:history-links` と親の検証）は、親 runner が実行するため `open` のままにしている。No.4 は orchestrator の作業のため `open` のままにしている。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ECY2/20261129T032031Z-be9654c3/executor.log",
+      "bytes": 4661,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-HCYB",
+  "run_id": "pjr-hcyb-20261129T071655Z-df4a49da",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-29T07:18:30.183Z",
+    "completed_at": "2026-11-29T07:21:40.939Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-hcyb-orchestrator-skill-exec-recover-close-check.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-hcyb-orchestrator-skill-exec-recover-close-check.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "...-orchestrator-skill-exec-recover-close-check.md | 182 ++++++++++++++++++++-\n .../pipeline-state.json                            |  10 +-\n 2 files changed, 182 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "exit 0。変えた個票を含めて valid"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-hcyb-orchestrator-skill-exec-recover-close-check.md",
+      "status": "passed",
+      "summary": "最初は整形の違反が出たため、--write で直して通した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-hcyb-orchestrator-skill-exec-recover-close-check.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:orchestrator-sync",
+      "status": "passed",
+      "summary": "orchestrator body sync: OK (12 targets)。保護された設定は変えていないため、今の状態を確かめただけ"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-hcyb-orchestrator-skill-exec-recover-close-check\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  difficulty: hard\n  owner: ARC\n  registered_at: \"2026-11-29T05:35:04Z\"\n  due_on: \"2026-12-31\"\n  derived_from:\n    - PJR-R2J1\n---\n\n# PJR-HCYB run が止まったときと close の前の skill を作\n… output omitted …\ninit`・`config scaffold` で `.agents/skills/` と `.claude/skills/` へ配ります。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-r2j1-orchestrator-skills-extraction|PJR-R2J1 オーケストレーターの本文から skill に切り出す機能を洗い出す]]: 実装の todo の分け方の元\n- \\[\\[prj-0001:pjr-drd0-orchestrator-skills-foundation|PJR-DRD0 オーケストレーターの skill を足す仕組みを整える]]: 本文の冒頭の文の案と、skill の写しの検査\n- \\[\\[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]: skill の写しと呼び出しの一文の決まり\n- \\[\\[prj-0001:pm-orchestrator-playbook|prj-0001 のオーケストレーター運用メモ]]: 本文の節の名前で参照している先"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8165 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8165 file(s), 38 diagram(s), 38 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HCYB/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HCYB/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "PJR-HCYB の個票の対応結果に、skill `specdojo-exec-recover` と `specdojo-close-check` の正本・Claude Code の入口の全文の案、本文の「止まったときの対処」「close の前の確かめ方」の置き換えの案、配る skill を挙げた文書の文案、CHANGELOG に書く事項を書いた。保護された設定は変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "反映の手順: 個票の対応結果の 5.1〜5.3 の全文の案（`.agents/skills/specdojo-exec-recover/SKILL.md`、`.claude/skills/specdojo-exec-recover/SKILL.md`、`.agents/skills/specdojo-close-check/SKILL.md`、`.claude/skills/specdojo-close-check/SKILL.md`、本文の正本 `.agents/specdojo-orchestrator.agent.md` の 2 つの節）を、indie の承認のもと feature ブランチで skill `specdojo-exec-in-session` の手順で反映する。その後 `npm run orchestrator:sync` と `npm run lint:orchestrator-sync` を通す。作業内容の 4 は担当をオーケストレーターにして `open` のまま残した。",
+    "反映の順番: PJR-DRD0 の本文の冒頭の文の案（本文が名前とパスを挙げた skill は読む）の後に反映するか、同じ feature ブランチで反映する。今の冒頭の文（同じ名前の `SKILL.md` を別に探して読まない）のままだと、新しい 2 つの呼び出しと食い違う。",
+    "作業内容の 5: `exec-config-guide` と `command-reference` で配る skill を挙げた文の文案を、個票の対応結果の 5.4 に書いた。反映の前に直すと配っていない skill を書くことになるため、4 と同じ feature ブランチで直す。",
+    "決めた点: 本文の 2 つの節の見出しは残し、中身を呼び出しの一文と要点の 1 行に置き換える。運用メモとその rulebook・template・sample が節の名前で参照しているため。運用メモの「止まったときの再開の使い分け」と「executor の報告に頼らないこと」の参照先は直していない。skill を直接指すように直すのは反映の後に行う。",
+    "決めた点: skill の中身は本文の今の記述を言い換えずに移し、足したのは入口の手順（原因の読み方、承認、close のコマンド）だけにした。本文の「タスク実行」の waiting の案内の 1 段落は、置き換えの対象の外のため残した。skill の `##` には、既存の skill に合わせて番号を付けていない。",
+    "CHANGELOG に書く事項（個票の 5.6）: 区分は Changed。行の文案: 配るオーケストレーターの本文から、run が止まったときの対処と close の前の確かめ方を skill `specdojo-exec-recover`・`specdojo-close-check` に切り出しました。本文には呼び出しの一文と守る要点だけを残し、2 つの skill は `init`・`config scaffold` で `.agents/skills/` と `.claude/skills/` へ配ります。",
+    "個票の完了条件の 33〜35 行目は文字が壊れている（`一�` など）。executor は完了条件を変えないため、そのままにした。オーケストレーターが統合先の版を確かめて直すかを決める。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HCYB/20261129T071655Z-df4a49da/executor.log",
+      "bytes": 6639,
+      "truncated": false
+    }
+  ]
+}

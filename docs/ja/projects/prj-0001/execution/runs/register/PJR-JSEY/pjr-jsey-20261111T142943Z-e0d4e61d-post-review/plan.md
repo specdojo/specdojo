@@ -22,9 +22,9 @@ specdojo:
 ## 2. 確認対象
 
 - 登録項目: `docs/ja/projects/prj-0001/controls/project-register/pjr-jsey-exec-run-split-smoke.md`
-- edit plan: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/pjr-jsey-20261111T142943Z-e0d4e61d/plan.md`
-- edit result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/pjr-jsey-20261111T142943Z-e0d4e61d/result.md`
-- executor evidence: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/pjr-jsey-20261111T142943Z-e0d4e61d/evidence.json`
+- edit plan: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/20261111T142943Z-e0d4e61d/plan.md`
+- edit result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/20261111T142943Z-e0d4e61d/result.md`
+- executor evidence: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/20261111T142943Z-e0d4e61d/evidence.json`
 - 統合前 commit: `6022b589561d7fb7aa473ba3c23f06be16bb9f1f`
 - 統合後 commit: `5fb90f58492ebb6ff02dd52cc1aa2a8d587b141b`
 - review result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/pjr-jsey-20261111T142943Z-e0d4e61d-post-review/result.md`
@@ -41,7 +41,7 @@ specdojo:
 
 1. 登録項目の概要と完了条件、edit plan、edit result を読む。
 2. `git diff --stat 6022b589561d7fb7aa473ba3c23f06be16bb9f1f..5fb90f58492ebb6ff02dd52cc1aa2a8d587b141b` と `git diff --name-status 6022b589561d7fb7aa473ba3c23f06be16bb9f1f..5fb90f58492ebb6ff02dd52cc1aa2a8d587b141b` を実行し、必要に応じて同じ範囲の差分本文を読む。
-3. executor evidence がある場合は、変更一覧、検証結果、block 理由、申し送りを確認する。`docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/pjr-jsey-20261111T142943Z-e0d4e61d/evidence.json` が `-` の場合は、edit result と差分から確認できる範囲を判断根拠に明記する。
+3. executor evidence がある場合は、変更一覧、検証結果、block 理由、申し送りを確認する。`docs/ja/projects/prj-0001/execution/runs/register/PJR-JSEY/20261111T142943Z-e0d4e61d/evidence.json` が `-` の場合は、edit result と差分から確認できる範囲を判断根拠に明記する。
 4. 個票の各完了条件について、満たした根拠または未充足事項を具体的に記録する。
 5. result の「評価結果の確認」には、この review では grade を使わず、edit の検証結果を確認したことを書く。
 

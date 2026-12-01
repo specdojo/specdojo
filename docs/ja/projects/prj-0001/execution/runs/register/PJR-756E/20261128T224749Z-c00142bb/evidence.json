@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-756E",
+  "run_id": "pjr-756e-20261128T224749Z-c00142bb",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-28T22:50:14.030Z",
+    "completed_at": "2026-11-28T23:06:52.193Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-overview-sample.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-sample.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-overview-sample.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-sample.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": ".../pjr-756e-cdfd-d2-layout-samples.md             |  72 +++++++++++---\n .../pipeline-state.json                            |  10 +-\n docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md     |  54 +++++-----\n .../specdojo/rulebooks/cdfd-overview-rulebook.md   |   2 +-\n docs/ja/specdojo/samples/cdfd-overview-sample.md   | 110 ++++++++++-----------\n docs/ja/specdojo/samples/cdfd-sample.md            |  60 +++--------\n 6 files changed, 156 insertions(+), 152 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "node tools/lint-d2.mjs docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md docs/ja/specdojo/samples/cdfd-overview-sample.md docs/ja/specdojo/samples/cdfd-sample.md docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md",
+      "status": "passed",
+      "summary": "4 files, 11 diagrams, 11 passed, 0 error (d2 0.9.0)"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md docs/ja/specdojo/samples/cdfd-overview-sample.md docs/ja/specdojo/samples/cdfd-sample.md docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md",
+      "status": "passed",
+      "summary": "Formatted; rulebooks and samples unchanged, ticket table realigned"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "All history files including pjr-756e ticket reported valid"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8069 file(s), 91 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 67 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8069 file(s), 38 diagram(s), 38 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-756E\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 7ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\",\"duration_ms\":7}\n[parent-val\n… output omitted …\nts/src/exec/plans.test.ts\",\"duration_ms\":1680}\n\n Test Files  19 passed (19)\n      Tests  512 passed (512)\n   Start at  08:07:04\n   Duration  2.52s (transform 6.05s, setup 732ms, import 8.49s, tests 5.53s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-756E/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-756E/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "PJR-756E 2 回目: cdfd-overview-sample と cdfd-sample の図の配置を見直して矢印の混み合いを減らし、cdfd-d2-rulebook・cdfd-overview-rulebook を新しい配置の決まりに合わせた。全体概要の交差 25→2、P-02 6→1、P-01 は 0 のまま総延長を短縮。線がノードや囲みを横切る箇所はどの図も 0。cdfd-uc-sample と業務の中身は変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "全体概要: まとまりの分け方と名前は変えず、データストア・物理保管を主に使うまとまりへ入れた（商品台帳は五つのうち四つのグループが使うため外）。まとまりをまたぐ配置制御用の線を外し、更新の線を `プロセス -> データストア` と書いた。理由と前後の数値は個票の対応結果「2 回目の見直し」に書いた。",
+    "プロセスグループ別: 「記録・保管」（`store_area`）の囲みをやめ、データストアと物理保管をどのコンテナにも入れずに一番外へ置いた。レーンの並びを固定する配置制御用の線も外した。片方だけでは P-02 の交差が 5〜6 のまま、両方で 1 になったため、両方を rulebook の決まりにした。",
+    "確かめ方: 文書サイトと同じ renderD2（d2 v0.9.0、ELK）で SVG を作り、`tmp/` の一時スクリプトで、線がノード・囲みを横切る箇所、線どうしの交差、線の総延長を数えた。sandbox に SVG を画像にする道具がないため、画像の目視確認はしていない。文書サイトでの indie の確認（作業内容 5）が残る。",
+    "`cdfd-d2-rulebook` の「エッジ」に、製品の全体概要の代表ノードを Orchestrator から順に並べる記述と、配置制御用の線の例が残る。PJR-T1D1 で、まとまりをまたがない並べ方と合わせて見直す。",
+    "CHANGELOG に書く事項の文案は、2 回目の変更を含めて個票の「CHANGELOG に書く事項」に書き直した（区分: 型と文書）。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-756E/20261128T224749Z-c00142bb/executor.log",
+      "bytes": 6961,
+      "truncated": false
+    }
+  ]
+}

@@ -237,8 +237,8 @@ specdojo:
 >     **根拠**
 >
 >     - [列の記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/wave3-pilot-tsp-index-2026-11-21.json)では、第1・2段は成功、第3段 `T-KATA-WAVE-3-tsp-index-sample-080` は exit code 1 で失敗し、列は `stopped` です。
->     - 当初の[統合ログ](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-3-tsp-index-sample-080/T-KATA-WAVE-3-tsp-index-sample-080-20261121T084251Z-0d4bbfda/integrate.log)は、sample 文書が commit 対象外と判定され、統合が止まったことを示しています。
->     - その後、[unblock イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/exec/events/20261121T094509Z_opus-executor_T-KATA-WAVE-3-tsp-index-sample-080_unblock_9f54fc2a.json)、[統合成功の状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-3-tsp-index-sample-080/T-KATA-WAVE-3-tsp-index-sample-080-20261121T084251Z-0d4bbfda/pipeline-state.json)、[complete イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/exec/events/20261121T094644Z_opus-executor_T-KATA-WAVE-3-tsp-index-sample-080_complete_2f80efe7.json)が残っています。
+>     - 当初の[統合ログ](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-3-tsp-index-sample-080/20261121T084251Z-0d4bbfda/integrate.log)は、sample 文書が commit 対象外と判定され、統合が止まったことを示しています。
+>     - その後、[unblock イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/exec/events/20261121T094509Z_opus-executor_T-KATA-WAVE-3-tsp-index-sample-080_unblock_9f54fc2a.json)、[統合成功の状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-3-tsp-index-sample-080/20261121T084251Z-0d4bbfda/pipeline-state.json)、[complete イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/exec/events/20261121T094644Z_opus-executor_T-KATA-WAVE-3-tsp-index-sample-080_complete_2f80efe7.json)が残っています。
 >
 >     **次の手の案：** 担当者が列の運用上の扱いと後続作業の要否を確認したうえで、この古い停止済みの列を終了扱いにする案が妥当です。タスク完了後も列の記録は更新されていないため、列の停止表示だけを根拠にタスクを再実行しないよう注意が必要です。
 >
@@ -264,7 +264,7 @@ specdojo:
 
 >     **診断：PJR-V681 は review のまま、人の判断と上流資料の照合を待っています。現時点で close を勧める根拠は不足しています。**
 >
->     - [イベント記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-v681.yaml)では、2026-11-16 14:26 UTC の `review` が最後です。実行の統合は成功していますが、[実行結果](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-V681/pjr-v681-20261116T140834Z-702028e0/result.md)も業務承認と相関項目の正本照合を未解消としています。
+>     - [イベント記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-v681.yaml)では、2026-11-16 14:26 UTC の `review` が最後です。実行の統合は成功していますが、[実行結果](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-V681/20261116T140834Z-702028e0/result.md)も業務承認と相関項目の正本照合を未解消としています。
 >     - [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-v681-bes-task-ready-selected-refine-grade.md)の完了条件には grade の pass があり、作業表も再 grade を人の判断待ちとしています。個票に記載された 11 月 16 日の結果は needs-work・87 点です。
 >     - さらに新しい [grade の結果](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/grade/results/bes-task-ready-selected.yaml)は 11 月 22 日の needs-work・84 点で、major 6 件、完了条件 5 件中 0 件です。自動選択の発生境界、適用範囲の承認、並列要求の相関項目が主な未解決事項です。個票の 87 点は最新結果ではありません。
 >     - PJR-V681 の記録には独立した `post-review` の結果を確認できませんでした。最新 grade はその代わりに判断材料となりますが、grade 時点の内容が現行文書と完全に一致するかは、今回確認できていません。
@@ -280,8 +280,8 @@ specdojo:
 >     **根拠:**
 >
 >     - [列の記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/release-0-10-removals-2026-11-21.json)は、第1段の PJR-GV43 が終了コード 1 で失敗し、第2段の PJR-N6FQ が `pending` のまま `stopped` と記録しています。
->     - 初回の[統合テストログ](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-GV43/pjr-gv43-20261121T113556Z-f4c85a8d/parent-validation-attempt-1-test-integration.attempt-1.log)では、削除した `where` の別名を前提とするテストなど13件が失敗しています。
->     - その後の[実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-GV43/pjr-gv43-20261121T113556Z-f4c85a8d/pipeline-state.json)にはテスト修正の再開指示と統合成功があり、[PJR-GV43 のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-gv43.yaml)には同日 `done` への close が記録されています。
+>     - 初回の[統合テストログ](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-GV43/20261121T113556Z-f4c85a8d/parent-validation-attempt-1-test-integration.attempt-1.log)では、削除した `where` の別名を前提とするテストなど13件が失敗しています。
+>     - その後の[実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-GV43/20261121T113556Z-f4c85a8d/pipeline-state.json)にはテスト修正の再開指示と統合成功があり、[PJR-GV43 のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-gv43.yaml)には同日 `done` への close が記録されています。
 >     - [PJR-N6FQ の個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-n6fq-remove-antigravity-0-10.md)も `done` です。ただし、列の第2段として完了したという記録ではありません。
 >
 >     **次の手の案:** 両項目が完了済みであることを踏まえ、この古い列は続行せず、取消しを候補とする。実施前に、必要なら登録簿の最新状態と、この列に別途継続すべき目的が残っていないかを人が確認する。

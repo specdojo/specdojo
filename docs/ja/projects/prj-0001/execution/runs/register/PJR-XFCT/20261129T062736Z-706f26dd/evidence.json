@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XFCT",
+  "run_id": "pjr-xfct-20261129T062736Z-706f26dd",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-29T07:24:41.851Z",
+    "completed_at": "2026-11-29T07:25:57.653Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xfct-guides-fix-exec-schedule.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/exec-config-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/exec-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/plan-result-lifecycle-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/review-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/schedule-design-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/schedule-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/timeline-design-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/track-design-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/run-records.test.ts",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xfct-guides-fix-exec-schedule.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/run-records.test.ts",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 11,
+    "summary": ".../pjr-xfct-guides-fix-exec-schedule.md           | 58 ++++++++++++++++++++--\n .../pipeline-state.json                            | 38 +++++++-------\n .../pjr-xfct-20261129T062736Z-706f26dd/plan.md     |  6 +++\n docs/ja/specdojo/guides/docs-structure-guide.md    |  3 +-\n docs/ja/specdojo/guides/exec-config-guide.md       | 32 ++++++------\n docs/ja/specdojo/guides/exec-operation-guide.md    | 16 +++---\n .../specdojo/guides/plan-result-lifecycle-guide.md | 26 ++++++----\n docs/ja/specdojo/guides/review-guide.md            | 14 ++++--\n docs/ja/specdojo/guides/schedule-design-guide.md   | 22 ++++----\n .../ja/specdojo/guides/schedule-operation-guide.md |  2 +-\n docs/ja/specdojo/guides/timeline-design-guide.md   | 10 ++--\n docs/ja/specdojo/guides/track-design-guide.md      |  2 +-\n tests/src/exec/run-records.test.ts                 |  3 +-\n 13 files changed, 149 insertions(+), 83 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "変更した個票を含め、違反はなかった"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/specdojo/guides/docs-structure-guide.md tests/src/exec/run-records.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-xfct-guides-fix-exec-schedule.md",
+      "status": "passed",
+      "summary": "3 ファイルとも整形済み"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.docs.config.ts tests/src/exec/run-records.test.ts",
+      "status": "passed",
+      "summary": "19 件すべて通った。test:docs の全体は親 runner が流す"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1122). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT/src/shared/specdojo-config.ts\n  1272:1  warning  File has too many lines (1211). Maximum allowed is 1000  max-lines\n\n✖ 45 problems (0 errors, 45 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md\n> node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm\n> node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/**/*.{md,mdx}\" --quiet --frail"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8191 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8191 file(s), 38 diagram(s), 38 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 7ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\",\"duration_ms\":7}\n[parent-val\n… output omitted …\nter-plan-escape.test.ts\",\"duration_ms\":1543}\n\n Test Files  19 passed (19)\n      Tests  512 passed (512)\n   Start at  18:59:44\n   Duration  3.07s (transform 12.55s, setup 1.00s, import 14.70s, tests 5.79s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (change set is unknown or truncated): exit 0: > specdojo@0.10.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/commands/where.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/commands/build.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-val\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "change set is unknown or truncated"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/grade-per-document.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/catalogless-target.test.ts\"}\n ✓ tests/src/register/catalogless-target.test.ts (27 tests) 3057ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/regis\n… output omitted …\ne dashboard build.\n[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed\n[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed\nWARN: external_projects.customer.path \"external-project\" does not exist (project_id \"remote\", resolved to /tmp/specdojo-orchestrator-external-2lWRPT/external-project). Operations using this external project will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build."
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-xfct-guides-fix-exec-schedule.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xfct-guides-fix-exec-schedule.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/exec-config-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/exec-config-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/exec-operation-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/exec-operation-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/plan-result-lifecycle-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/plan-result-lifecycle-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/review-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/review-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/schedule-design-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/schedule-design-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/schedule-operation-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/schedule-operation-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/timeline-design-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/timeline-design-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/track-design-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/track-design-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/exec/run-records.test.ts",
+      "status": "changed",
+      "path": "tests/src/exec/run-records.test.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "親の検証 test-docs が落ちていた run-records.test.ts の期待値を、実装が書く reporter-attempt-<n>.stdout.log・stderr.log に直した。同じテストが照合する docs-structure-guide の配置の木に残っていた reporter.log も同じ名前に直した。対象のテストファイルは 19 件すべて通った。前の試行のガイドの直しは維持している。",
+  "completion_status": "complete",
+  "handoff": [
+    "再開での対応: tests/src/exec/run-records.test.ts の期待値を `reporter-attempt-<n>.stdout.log`・`reporter-attempt-<n>.stderr.log` に直した（オーケストレーターの判断、2026-11-29）。",
+    "同じテストが `docs-structure-guide` の配置の木も照合するため、そちらに残っていた `reporter.log` も同じ名前に直した。plan の対象の 7 本のガイドの外の変更である。",
+    "`src/exec/trailing-records.ts` のコメントに `plan-conventions/` が残っている（対象の文書の外のため直していない）。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/executor.log",
+      "bytes": 4505,
+      "truncated": false
+    },
+    {
+      "kind": "parent-validation-output",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/parent-validation-attempt-1-lint-fm-changed.log",
+      "bytes": 1471,
+      "truncated": false
+    }
+  ]
+}

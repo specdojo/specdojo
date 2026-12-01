@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-25TB",
+  "run_id": "pjr-25tb-20261129T063632Z-7ddca1e6",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-29T06:38:11.026Z",
+    "completed_at": "2026-11-29T06:39:08.701Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-25tb-register-branch-skip-heavy-hooks.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-25tb-register-branch-skip-heavy-hooks.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ".../pjr-25tb-register-branch-skip-heavy-hooks.md   | 98 ++++++++++++++++++++--\n .../pipeline-state.json                            | 10 +--\n 2 files changed, 98 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-25tb-register-branch-skip-heavy-hooks.md",
+      "status": "passed",
+      "summary": "個票を整形した"
+    },
+    {
+      "source": "executor",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-25tb-register-branch-skip-heavy-hooks.md",
+      "status": "passed",
+      "summary": "指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "出力の末尾 5 行はすべて valid だった。先頭側は確認していない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "TypeScript を変えていない。親の runner が実行する検査でもある"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "TypeScript を変えていない。親の runner が実行する検査でもある"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "コードとテストを変えていない。親の runner が実行する検査でもある"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-25tb-register-branch-skip-heavy-hooks\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  difficulty: medium\n  owner: DEV\n  registered_at: \"2026-11-29T05:28:19Z\"\n  due_on: \"2026-12-31\"\n  derived_from:\n    - PJR-4EFH\n---\n\n# PJR-25TB 登録簿の専用ブランチの commit で、全体を作り直す hook を飛ばす\n\n\n… output omitted …\n 11〜16 s 短くなる（見込み）。差が小さければ `GIT_TRACE2_PERF` から hook の時間を見る。\n- develop の commit では 3 つが今までどおり流れる。\n\n### 5.5. CHANGELOG に書く事項\n\n- 区分: Changed\n- 行の文案: 登録簿の専用ブランチ（`project/*/sync/*`）の commit で、`index-build`・`register-build`・`catalog-validate` の hook を飛ばし、記帳 1 件の時間を減らした。\n\n### 5.6. 残課題\n\n- `lefthook.yml` への反映は、indie の承認のもと、オーケストレーターが行う。\n\n## 6. 関連ドキュメント\n\n- \\[\\[specdojo:register-operation-guide|登録簿運用ガイド]]: 専用ブランチと `--commit` の運用。\n- \\[\\[specdojo:git-branching-standard|Git ブランチ運用標準]]: 専用ブランチの位置づけ。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8153 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8153 file(s), 38 diagram(s), 38 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-25TB/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-25TB/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "個票の対応結果に、lefthook.yml の変更案の全文、飛ばす条件と検査が抜けない理由、反映後の測り直しの手順、CHANGELOG の文案を書いた。lefthook.yml などの保護された設定とコードは変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "lefthook.yml の変更案: register-build・catalog-validate・index-build の 3 つに `skip: - ref: project/*/sync/*` を足す。全文は個票の対応結果「変更案の全文」にある。反映は indie の承認のもとオーケストレーターが行う。",
+    "反映前に確かめること: 使っている lefthook の版が skip の ref の glob に対応していること。専用ブランチの worktree が detached HEAD でなくブランチを checkout していること（detached だと ref が一致しない）。",
+    "決めたこと: 飛ばす条件はブランチ名 project/*/sync/*。個票とイベントだけの commit を見分ける条件は、lefthook の skip に staged の内容を見る条件が無く、glob で外すと develop の commit まで飛ぶため採らなかった。飛ばすのは 3 つだけで、markdown・evidence-secret-scan・commit-msg は 1 秒未満なので残す。",
+    "残る危険: CLI を通さず専用ブランチで手で commit した場合は catalog の検査が抜ける。統合時の develop 側の hook が拾うので許容した。",
+    "CHANGELOG に書く事項: 区分は Changed。専用ブランチ（project/*/sync/*）の commit で index-build・register-build・catalog-validate の hook を飛ばし、記帳 1 件の時間を減らした。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-25TB/20261129T063632Z-7ddca1e6/executor.log",
+      "bytes": 4877,
+      "truncated": false
+    }
+  ]
+}

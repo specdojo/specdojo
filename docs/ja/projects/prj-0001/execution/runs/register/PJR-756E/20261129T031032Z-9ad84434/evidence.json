@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-756E",
+  "run_id": "pjr-756e-20261129T031032Z-9ad84434",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-29T03:13:12.128Z",
+    "completed_at": "2026-11-29T03:17:09.119Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-d2-sequence-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-overview-sample.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-sample.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-d2-sequence-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/rulebooks/cdfd-rulebook.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-overview-sample.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-sample.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 7,
+    "summary": ".../pjr-756e-cdfd-d2-layout-samples.md             | 68 +++++++++++-------\n .../pipeline-state.json                            | 10 +--\n docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md     | 82 +++++-----------------\n .../rulebooks/cdfd-d2-sequence-rulebook.md         |  2 +-\n .../specdojo/rulebooks/cdfd-overview-rulebook.md   |  2 +-\n docs/ja/specdojo/rulebooks/cdfd-rulebook.md        |  4 +-\n docs/ja/specdojo/samples/cdfd-overview-sample.md   | 68 +++++++-----------\n docs/ja/specdojo/samples/cdfd-sample.md            | 54 --------------\n 8 files changed, 95 insertions(+), 195 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "node tools/lint-d2.mjs",
+      "status": "passed",
+      "summary": "38 diagrams passed, 0 error (d2 0.9.0)"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check (changed md files)",
+      "status": "passed",
+      "summary": "変更した 7 つの Markdown がすべて Prettier の書式に合っている"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 (changed md files)",
+      "status": "passed",
+      "summary": "7 files, 0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "個票を含む履歴ファイルに違反なし"
+    },
+    {
+      "source": "executor",
+      "command": "node tmp/756e/render.mjs + tmp/756e/cmp.py (renderD2 before/after comparison)",
+      "status": "passed",
+      "summary": "凡例の図は 928 × 933、文字 16 px（700 px で約 12.1 px）。本体 3 図のラベル座標は HEAD と一致（ずれ 0）"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8107 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8107 file(s), 38 diagram(s), 38 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-756E\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/dct-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/dct-schema.test.ts (5 tests) 7ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/dct-schema.test.ts\",\"duration_ms\":7}\n[parent-validation:test-file] {\"event\":\"start\",\"\n… output omitted …\ns/src/exec/plans.test.ts\",\"duration_ms\":1755}\n\n Test Files  19 passed (19)\n      Tests  512 passed (512)\n   Start at  12:17:20\n   Duration  2.87s (transform 9.34s, setup 761ms, import 12.21s, tests 5.85s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.10.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.10.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-756E/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-756E/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.10.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "5 回目: 全体概要と cdfd-sample の 3 図から図の中の凡例を外した。共通の凡例の図に、業務のまとまりと担当のレーンの見本を図の中と同じ class で足した。cdfd-d2-rulebook・cdfd-d2-sequence-rulebook・主の rulebook 2 つの凡例の決まりを直し、個票の対応結果・作業内容・残課題・CHANGELOG の文案を更新した。凡例の図は幅 928 px で、700 px に縮めると文字はおよそ 12.1 px になる。本体の図のラベル座標は変更前と一致した。",
+  "completion_status": "complete",
+  "handoff": [
+    "5 回目: 共通の凡例の図に囲みの見本を足すと、ELK が見本を一段目の右に置いて図の幅が 928 → 1138 px に広がった（700 px に縮めると文字 9.8 px）。そこで透明度 0 の配置制御用の線 2 本（コメント付き）で、囲みの見本をデータストアの下の段に置いた。幅 928 px、縮めた文字はおよそ 12.1 px。",
+    "cdfd-mermaid-rulebook の「凡例と可読性」は「D2 が図の中の凡例（`d2-legend`）に載せる囲みの種類と使用線種を図直後の注記に書く」としており、5 回目の D2 の決まりと食い違う。この todo では変えない決まりのため、cdfd-mermaid-rulebook を直す todo で、Mermaid でも共通の凡例へまとめるかを決める。それまでの間、cdfd-rulebook・cdfd-overview-rulebook には Mermaid の注記の例外だけを残した。",
+    "作業内容 4・9・12・15・18（親の検証）と 5（indie が文書サイトで 3 つの図と共通の凡例の図を確かめる）は未了。",
+    "template（cdfd-overview-template・cdfd-template）には、レーンの背景色と共通の凡例の囲みの見本の骨組みがない。template をそろえる別の todo で合わせる。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-756E/20261129T031032Z-9ad84434/executor.log",
+      "bytes": 5832,
+      "truncated": false
+    }
+  ]
+}
