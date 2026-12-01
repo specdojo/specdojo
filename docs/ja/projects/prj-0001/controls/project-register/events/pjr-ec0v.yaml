@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_d986e7f220bc4e9c8cce10a71654a9f8
+  ts: "2026-12-01T19:23:55Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD（register 系）の grade の major を直す
+    - field: description
+      from: ""
+      to: cdfd-register の最新の grade（needs-work）の major の指摘を直す手直しの 1 回目
+    - field: input
+      from: ""
+      to: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+    - field: commit_type
+      from: ""
+      to: docs
+    - field: commit_scope
+      from: ""
+      to: cdfd
