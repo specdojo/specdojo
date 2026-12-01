@@ -44,3 +44,16 @@
     - field: commit_scope
       from: ""
       to: docs-site
+- v: 1
+  id: reg_2cf33e1b9781430b970a3fe0da179ade
+  ts: "2026-12-01T21:39:28Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0ff899aea308409db7297c2b334d2e58
