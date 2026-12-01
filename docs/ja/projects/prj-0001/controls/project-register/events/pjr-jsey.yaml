@@ -6304,3 +6304,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_2f7feb9dd7c14b808801de217584bd44
+- v: 1
+  id: reg_888c67cd97dd4a1dad8d9b4827b61a30
+  ts: "2026-12-01T14:08:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: ZXC8 の統合の後の exec run --register の動きを確かめた（smoke passed）。
+      to: 37YQ と BMYX の統合の後の exec run --register の動きを確かめた（smoke passed）。
+  previous_event_id: reg_ae4aff96675945fba92757071f480b61
