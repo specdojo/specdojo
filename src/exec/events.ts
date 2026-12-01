@@ -292,6 +292,24 @@ export function readAllEventFiles(projectPath: string): { path: string; event: E
   return readEventFilesFromDirectory(eventsDirForProject(projectPath));
 }
 
+/** True when the project's events are written to a sync branch worktree, not under the repo root. */
+export function eventsPublishedToSyncBranch(projectPath: string): boolean {
+  return !!execEventsBranchForSchedule(projectPath);
+}
+
+/**
+ * Event paths that belong in an exec checkpoint. An event published through a sync branch
+ * (`sync` exec-events or `register_sync`) lives in the sync worktree, often outside the repo
+ * root, and is recorded by the sync branch itself, so the exec branch never commits it (PJR-3Z3D).
+ */
+export function checkpointEventPaths(
+  projectPath: string,
+  eventPaths: readonly (string | null | undefined)[],
+): string[] {
+  if (eventsPublishedToSyncBranch(projectPath)) return [];
+  return eventPaths.filter((path): path is string => !!path);
+}
+
 function readEventFilesFromDirectory(dir: string): { path: string; event: ExecEventV1 }[] {
   const files = listFilesRecursive(dir).filter((p) => extname(p).toLowerCase() === ".json");
 

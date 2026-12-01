@@ -1,0 +1,29 @@
+PJR-3Z3D の不具合を直しました。専用ブランチを有効にした project でも、schedule のタスクが claim から統合まで進みます。新しい統合テスト 2 件は、修正を外すと 2 件とも失敗し、戻すと 2 件とも通ることを確かめました。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` と統合テストの全件は、指示どおりこの中では流しておらず、このあと親の runner が実行します。
+
+**原因:** 専用ブランチが有効だと、claim のイベントは専用 worktree に書かれます。`prepareSingleTask` はそのパスも exec ブランチへの checkpoint の commit 対象に入れていました。専用 worktree がリポジトリの外にあると、`Path is outside repository root` で止まり、claim が取り消されていました。
+
+**修正:**
+- `src/exec/events.ts` に `eventsPublishedToSyncBranch` と `checkpointEventPaths` を足しました。専用ブランチが有効なら、イベントのパスを checkpoint に入れず、記帳は専用ブランチの側に任せます。register の項目の実行と同じ考え方です。
+- この判定を、claim のイベントを checkpoint に入れていた 4 ファイルすべてに当てました。
+  - `schedule-prepare.ts`: 通常の準備と executor の再開。
+  - `lifecycle-commands.ts`: 統合の再開。
+  - `worktree-command.ts`: `exec worktree` の prepare と merge。
+- `findClaimEventPath` は、専用ブランチが有効なら exec worktree の中を探さず、最新の claim を返します。再開のときに、リポジトリの外のパスで例外が出ていたのもこれで直ります。
+- 専用ブランチを使わない project では判定が偽になり、動きは変わりません。
+
+**テスト:** `tests/src/exec/pipeline-e2e.integration.test.ts` に 2 件足しました。`sync` を有効にし、専用 worktree をリポジトリの外に置いた project で次を確かめます。
+- `exec run --task --worktree` が claim から統合まで進むこと。
+- 止まったタスクが `exec resume --task` で完了すること。
+- どちらでも、イベントが専用 worktree にだけあり、リポジトリには入らないこと。
+
+`--auto`・`--track` も同じ準備の処理を通るため、テストは `--task` だけで代表させました。
+
+**自分で決めた点:**
+- イベントを外すかどうかは、専用 worktree の置き場所ではなく、専用ブランチが有効かどうかで決めました。リポジトリの中に置いた場合でも、専用 worktree のファイルを exec ブランチへ commit するのは誤りだからです。
+- 個票の対象は `exec run` ですが、`exec worktree` と統合の再開も同じ理由で止まるため、合わせて直しました。
+
+個票には、作業内容の表・対応結果・CHANGELOG の文案（区分 Fixed）・関連ドキュメントを書きました。表の 5 行目（親の検証）は、runner が実行するため `open` のままです。保護された設定と `CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"専用ブランチ（`sync` の exec-events・`register_sync`）を有効にした project で、専用 worktree のイベントのパスを schedule の checkpoint に含めないようにした。claim のイベントの探し方も揃えた（`src/exec/events.ts`・`src/exec/run/schedule-prepare.ts`・`src/exec/run/lifecycle-commands.ts`・`src/exec/worktree-command.ts`）。`tests/src/exec/pipeline-e2e.integration.test.ts` に、専用 worktree がリポジトリの外にある project で claim から統合までと `exec resume --task` を確かめる統合テストを 2 件足した。修正を外すと 2 件とも失敗し、修正の後は 2 件とも通る。個票の作業内容・対応結果（CHANGELOG の文案を含む）・関連ドキュメントを更新した。","handoff":["決めた点: イベントを checkpoint から外す判定は、専用 worktree の置き場所ではなく、専用ブランチが有効かどうか（`execEventsBranchForSchedule`）で決めた。専用 worktree がリポジトリの中にあっても、そのファイルを exec ブランチへ commit するのは誤りで、記帳は専用ブランチの経路が持つため。","決めた点: 同じ claim のパスを checkpoint に入れる `exec worktree` の prepare と merge、統合の再開（`prepareScheduleIntegrationResume`）にも同じ判定を当てた。同じ理由で止まるため。","CHANGELOG に書く事項（区分 Fixed）: 登録簿の専用ブランチ（`sync` の exec-events・`register_sync`）を有効にした project で、専用 worktree がリポジトリの外にあると schedule のタスクの準備が `Path is outside repository root` で止まり claim が取り消される不具合を直した。専用ブランチの側のイベントは exec ブランチの checkpoint に含めない（PJR-3Z3D）。","個票の作業内容の 5 行目（`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` と親の検証）は、親の runner が実行するため `open` のまま残した。","保護された設定は変えていない。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/pipeline-e2e.integration.test.ts -t \"sync worktree outside\"","status":"passed","summary":"新しく足した統合テスト 2 件が通った。修正を一時的に外すと 2 件とも失敗することも確かめた。"},{"command":"npx eslint src/exec/events.ts src/exec/run/schedule-prepare.ts src/exec/run/lifecycle-commands.ts src/exec/worktree-command.ts tests/src/exec/pipeline-e2e.integration.test.ts","status":"passed","summary":"エラーは 0 件。警告は、前からある `max-lines-per-function` の 2 件だけ。"},{"command":"npx prettier --write (changed .ts and .md files)","status":"passed","summary":"変更した TypeScript ファイルと個票を整形した。"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-3z3d-schedule-claim-sync-checkpoint.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0。違反はない。"}]}
+</specdojo_executor_evidence>
