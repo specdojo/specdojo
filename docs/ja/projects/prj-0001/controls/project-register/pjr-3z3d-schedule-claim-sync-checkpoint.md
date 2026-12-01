@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3z3d-schedule-claim-sync-checkpoint
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T16:38:53Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T17:07:22Z"
+  conclusion: 専用ブランチを有効にした project では、schedule のタスクの checkpoint に claim のイベントを含めず、専用ブランチの記帳に任せるようにした。再開のときの claim のイベントの探し方も揃えた。
   derived_from:
     - PJR-0YZX
   commit_type: fix

@@ -70,3 +70,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_a729c9da4324473ead5c49b959bffca6
+- v: 1
+  id: reg_ba596ff5a4d5459594a0144eb73012f1
+  ts: "2026-12-01T17:07:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と統合テストを確かめ、exec smoke が通り、prj-0001 の CDFD の track で schedule のタスクが claim から統合まで進んだことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 専用ブランチを有効にした project では、schedule のタスクの checkpoint に claim のイベントを含めず、専用ブランチの記帳に任せるようにした。再開のときの claim のイベントの探し方も揃えた。
+  previous_event_id: reg_86801b9c92bd4df8b28641f89076cae6
