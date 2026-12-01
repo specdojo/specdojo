@@ -1,0 +1,11 @@
+PJR-JSEY の個票だけを更新し、対応結果の表に 1 行追記しました。親 runner の検証と統合は、まだ確認していません。
+
+- **追記した行:** `2026-12-01 23:00` / `PJR-BMYX` / `sonnet-executor`。
+- **確認対象:** 対象一覧のうち最も新しく統合された項目は PJR-BMYX です。exec commit は `abbfbd2b61`（22:52 JST）で、この worktree の HEAD に含まれます。直前の PJR-37YQ は 21:37 JST でした。
+- **個票の他の記述:** 本文の確認対象（PJR-VW4E → PJR-BMYX）と、作業内容表のメモも PJR-BMYX に合わせました。
+- **検証:** 個票への `prettier --check` は通りました。
+- **個票以外の変更:** `git diff` には `pipeline-state.json` も出ています。これは runner が管理するファイルで、私は編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果に PJR-BMYX の確認行（2026-12-01 23:00 JST, sonnet-executor）を追記し、本文とメモを更新した。変更は個票のみ。","handoff":["確認対象は最も新しく統合された PJR-BMYX（exec commit `abbfbd2b61`、22:52 JST）とした。","親 runner の検証、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-jsey-exec-run-split-smoke.md","status":"passed","summary":"Prettier 整形済み"}]}
+</specdojo_executor_evidence>
