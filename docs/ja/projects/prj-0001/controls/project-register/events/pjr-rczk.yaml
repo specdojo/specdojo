@@ -64,3 +64,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_86f09f3a44804c9893092d946536dca2
+- v: 1
+  id: reg_9dea2113c65f4e709c12b0495ac86ee2
+  ts: "2026-12-01T16:12:55Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分を確かめ、index history specdojo:specdojo-philosophy で履歴が出ることを確かめ、親の検証が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: doc id から文書の変更の履歴を出す index history を足した。記帳の commit は既定で除き、名前の変更をたどる。
+  previous_event_id: reg_885b9901a61f4c789882fb62c5d2f0d6
