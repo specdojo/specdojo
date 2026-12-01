@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xdta-docs-dev-startup-speed
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T21:37:33Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T22:41:51Z"
+  conclusion: docs:dev の前段の再生成が external_projects のある設定で毎回全段を作り直していたのを直した。変更が無い起動は約 31 秒から約 9 秒になった
   commit_type: perf
   commit_scope: docs-site
 ---
