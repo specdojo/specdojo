@@ -1,0 +1,40 @@
+概念データフロー図（文書の廃棄）`cdfd-deprecation.md` を新しく作りました（判断は「新設」）。`status` は `draft` のままです。整形と markdownlint（エラー 0 件）は通りましたが、図・frontmatter・カタログの検査は後で親 runner が実行するため、まだ結果は出ていません。
+
+**作ったファイル:** `docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md`
+
+**実装で確かめた現在の動作**
+- `src/deliverable/deliverable.ts`: `deliverable trash --local-id` は移動の計画を表示します。`--dry-run` ならそこで終わり、そうでなければ実際に移動します。状態が `deprecated` でなくても、警告を出すだけで移動を続けます。
+- `src/deliverable/trash.ts`: カタログ（`dct-*.yaml`）から対象を `local_id` で探します。移動先は `docs/ja/product/trash/` または `docs/ja/projects/<project-id>/trash/` で、ファイル名だけで置きます。
+- 次の場合は、ファイルを動かす前に止まります。
+  - 対象が見つからない
+  - 対象外の場所にある
+  - 文書がない
+  - 移動先に同じ名前のファイルがある
+  - カタログの `path` を書き換えられない、または書き換え後の確認が合わない
+- 移動は `git mv` で行い、カタログはその項目の `path` だけを書き換えます。`local_id` は変わりません。
+
+**文書に書いた内容**
+- **プロセス:** 2 つに分けました。
+  - `P-13-01` 非推奨化の判断: 人間が判断します。必須です。
+  - `P-13-02` 保管庫への移動: 条件付きで、移動を指示しなければ `P-13-01` の完了で正常に終わります。
+- **データストア:**
+  - 成果物カタログ: 参照・更新します。`local_id` を保つので、Schedule のタスク ID との対応が残ることも書きました。
+  - 稼働構成: 参照のみです。
+  - 成果物: 参照・更新します。
+  - 保管庫: 更新します。
+- **図:** D2 の図 1 枚と注記、入出力表を置きました。状態遷移は [[stsd-deliverable]] に対応させています（変えるのは `P-13-01` だけです）。
+- **例外:** `E-13-01`〜`E-13-07` の 7 件です。移動先が既にある場合と、対象が見つからない場合の停止条件もここに入っています。
+- **委譲先と対象外:** 他の概念データフロー図 4 つへの委譲を書きました。恒久的な削除と復元は、適用範囲で対象外と明記しています。
+
+**実装と仕様の食い違い**
+- 状態が `deprecated` でない文書も、警告だけで移動されます。全体概要は人間の判断を前提にしています。止めるべきかは決まっていないため、未決事項に書き、文書には実装どおりの動作を残しました。
+- 後を継ぐ文書がない廃止は全体概要の起点に含まれますが、ステータス定義（成果物）の遷移には定めがありません。これも未決事項にしました。
+
+**確かめていないこと**
+- `git mv` の後にカタログの書き込みが失敗した場合の扱いです。実装にロールバックの処理は見当たりませんでした。
+- サイドバーの設定（`sidebar-config.ts`）が移動に追従するかです。調べた実装の範囲外です。
+- 非推奨化を記録する作業（状態、`supersedes`、移行先への案内）を行う実装は、調べた範囲にありませんでした。命名標準の手順を、意図された仕様として書いています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-deprecation.md を新設し、P-13 を P-13-01 非推奨化の判断（必須・人間の判断）と P-13-02 保管庫への移動（条件付き）の 2 プロセスで詳細化した。データストアの読み書き、D2 図、入出力表、STSD の対応、主要例外 E-13-01〜E-13-07、委譲、未決事項 2 件を記載した。実装の調査対象は src/deliverable/deliverable.ts と src/deliverable/trash.ts。","handoff":["乖離（`PO`・`ARC` が判断）: `deliverable trash` は `specdojo.status` が `deprecated` でなくても警告だけで移動する。一方、全体概要は人間の非推奨化判断を前提にしている。止める仕様に変えるかを決め、変える場合は実装を直す別タスクにする。成果物には未決事項として記録した。","未決（`PO`・`PM`）: 後継文書を伴わない廃止は全体概要の起点に含まれるが、`stsd-deliverable` の遷移には定めがない。成果物の未決事項に記録した。","未確認範囲: applyTrash で git mv が成功した後にカタログの書き込みが失敗した場合の扱い（ロールバック処理は見当たらない）。","未確認範囲: 移動後のサイドバー設定（`PRODUCT_FILE_MENU` など）の追従は、調べた実装の範囲外。","未確認範囲: 非推奨化の記録（`status` を `deprecated` にする、新文書の `supersedes`、移行先への案内）を担う実装は調べた範囲にない。id-and-file-naming-standard の 9.2・9.3 を、意図された仕様として反映した。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md","status":"passed","summary":"作成した 1 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md","status":"passed","summary":"0 issues"}]}
+</specdojo_executor_evidence>
