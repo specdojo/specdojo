@@ -1,0 +1,27 @@
+`cdfd-project-config` に対する grade の major 6 件（F001・F003〜F007）を直しました。6 件とも原因は同じ 1 つの矛盾で、文書の 2 か所の修正で解消しました。親の検証は runner が流すため、まだ結果は出ていません。
+
+**原因:** 導入条件を確定する `P-01-01` の起動条件が「リポジトリに稼働構成がまだない」場合に限られていました。一方で例外 `E-01-04` は「書き込めた構成を残して `P-01-01` から再実施する」としていて、配置の途中で失敗したときに再実施できるのかが決まっていませんでした。
+
+**直した内容（`cdfd-project-config.md`）:**
+- **`P-01-01` の起動条件:** 「`E-01-04` で止まった初期化を再実施する（残る構成はその初期化が書き込んだ分だけ）」を加え、新規の開始と途中からの再開を分けました。
+- **`E-01-04` の再開条件:** 「残った構成が導入条件と食い違えば、`P-01-05` で差を `P-12-01` の変更要求とする」を加えました。既存の例外 `E-01-03` の扱いに合わせています。
+
+**根拠:** 実装の `src/commands/init.ts` は、既存のファイルを上書きせずに `Skipped (already exists)` を出して処理を続けます。そのため、構成が残っていても再実施できることを実装で確かめています。
+
+**変えなかったもの:**
+- minor の F002 は、完了条件で対象外のため直していません。
+- 図のプロセス ID とデータの名前は変えていないので、表との食い違いはありません。
+- ほかのプロセスグループの CDFD、全体概要の CDFD、業務プロセス仕様、`CHANGELOG.md` は変えていません。直す必要がある点も見つかりませんでした。
+
+**個票の更新（`pjr-hy19-cdfd-project-config-rework.md`）:** 作業内容の表を 2 行とも `done` にしました。対応結果には、指摘ごとに直した内容と根拠を表で書きました。関連ドキュメントも記入しています。
+
+**検証:**
+- 2 ファイルとも Prettier で整形し、markdownlint は 0 件でした。
+- `npm run -s validate:history-links` は、valid 以外の結果が出ませんでした。
+- `npm run -s lint:md` は sandbox では流していません。親の runner が流します。
+
+残っている作業は、再 grade で解消を確かめることだけです（runner・オーケストレーターが行います）。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-project-config の grade の major 6 件（F001・F003〜F007）は、すべて P-01-01 の起動条件と E-01-04 の再開条件の矛盾が原因だったため、2 か所を直して解消した。P-01-01 の起動条件に E-01-04 からの再実施を加え、E-01-04 の再開条件に導入条件と食い違う場合の変更管理（P-12-01）への切り替えを加えた。根拠は src/commands/init.ts が既存ファイルをスキップして処理を続けること。minor の F002 は対象外のため直していない。個票の作業内容・対応結果・関連ドキュメントを更新した。","handoff":["major の F001・F003〜F007 は、`P-01-01` の起動条件と `E-01-04` の再開条件を直して解消した。指摘ごとの内容と根拠は個票の対応結果の表にある。","minor の F002（`E-12-04` の検出条件を経路ごとに分ける）は、完了条件で対象外のため直していない。","次のアクション: `cdfd-project-config` を再 grade して、major が解消したかを確かめる。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-hy19-cdfd-project-config-rework.md docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md","status":"passed","summary":"変更した 2 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-hy19-cdfd-project-config-rework.md docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"valid 以外の結果は出なかった（個票を含む）"}]}
+</specdojo_executor_evidence>
