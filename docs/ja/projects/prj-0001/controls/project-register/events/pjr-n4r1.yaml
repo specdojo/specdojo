@@ -70,3 +70,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b7206d7280554688bae089ee61b74901
+- v: 1
+  id: reg_c09c1c88a54a4e2e90a27f2cb8a97358
+  ts: "2026-12-01T22:41:43Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（related-tests.ts の 8 行、テストの分割で件数 30 か所・57 件が同じ）、個票の対応結果、親の検証の evidence、統合後の exec smoke の成功を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 関係するテストの選び方で型だけの import を数えないようにし、最も遅い統合テストのファイルを 4 つに分けた。代表の変更で test-integration は約 140 秒から約 80 秒になった
+  previous_event_id: reg_b04e1b14fc0f42949b816a98ac1c8718

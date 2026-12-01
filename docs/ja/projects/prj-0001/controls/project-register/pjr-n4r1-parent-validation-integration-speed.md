@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-n4r1-parent-validation-integration-speed
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T21:37:31Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T22:41:43Z"
+  conclusion: 関係するテストの選び方で型だけの import を数えないようにし、最も遅い統合テストのファイルを 4 つに分けた。代表の変更で test-integration は約 140 秒から約 80 秒になった
   commit_type: perf
   commit_scope: exec
 ---

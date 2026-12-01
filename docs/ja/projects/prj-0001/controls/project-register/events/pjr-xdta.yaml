@@ -70,3 +70,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_2cf33e1b9781430b970a3fe0da179ade
+- v: 1
+  id: reg_82f5829ffd714cb8af555382a7079f03
+  ts: "2026-12-01T22:41:51Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（build-freshness.ts の判定から external_projects を外す）、個票の対応結果の段ごとの計測、親の検証、統合後の exec smoke の成功を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: docs:dev の前段の再生成が external_projects のある設定で毎回全段を作り直していたのを直した。変更が無い起動は約 31 秒から約 9 秒になった
+  previous_event_id: reg_d969c86b78304f46b09996b6176add26

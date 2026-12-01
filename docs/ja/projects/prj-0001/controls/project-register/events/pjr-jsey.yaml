@@ -6487,3 +6487,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_71263e3d1076448cabe0b88186d2a3c6
+- v: 1
+  id: reg_f69f36b92d8a4d84b3e6405b8406e67d
+  ts: "2026-12-01T22:42:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（対象 N4R1・XDTA）が統合まで成功した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: 3Z3D の統合の後の exec run --register の動きを確かめた（smoke passed）。
+      to: N4R1・XDTA の統合後の exec run --register が通った
+  previous_event_id: reg_3675ceb88bc945c080124ff7e5fb493d
