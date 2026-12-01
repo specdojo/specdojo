@@ -47,3 +47,16 @@
     - field: commit_scope
       from: ""
       to: cdfd
+- v: 1
+  id: reg_0acf8e32d22246acba5b36d42a6b39a2
+  ts: "2026-12-01T19:45:21Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_8836430fc3b34fb5be955c87701fd5ef
