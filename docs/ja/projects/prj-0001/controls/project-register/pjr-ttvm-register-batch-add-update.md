@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ttvm-register-batch-add-update
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T13:57:33Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T16:12:46Z"
+  conclusion: register add と register update に --batch を足し、複数の項目を 1 回の記帳と 1 件の commit にまとめられるようにした。
 ---
 
 # PJR-TTVM register add と update で、複数の項目を 1 回の commit で記帳する
