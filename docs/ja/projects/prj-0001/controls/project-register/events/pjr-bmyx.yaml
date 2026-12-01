@@ -109,3 +109,19 @@
       from: review
       to: in-progress
   previous_event_id: reg_960aa3487aad4234945de3be82b582e0
+- v: 1
+  id: reg_e3126ee83f0e423298f4928606f6507d
+  ts: "2026-12-01T13:15:48Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-ts, test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-ts, test-unit"
+  previous_event_id: reg_309034ebc2d74eddadb1b015041346d0
