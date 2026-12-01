@@ -6384,3 +6384,19 @@
       from: 37YQ と BMYX の統合の後の exec run --register の動きを確かめた（smoke passed）。
       to: SX7G と TTVM の統合の後の exec run --register の動きを確かめた（smoke passed）。
   previous_event_id: reg_a55604db6b314e0e9bfdcb900bce0a7a
+- v: 1
+  id: reg_80b87abfe18f40bdbe59d68e9ccb0b02
+  ts: "2026-12-01T16:50:18Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-3Z3D の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-02"
+      to: "-"
+  previous_event_id: reg_5e8b84be9b2e4420ada81a02bc646e64
