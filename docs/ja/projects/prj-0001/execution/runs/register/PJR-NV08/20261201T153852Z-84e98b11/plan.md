@@ -100,4 +100,10 @@ dct-data-flow に、全体概要の 7 つのプロセスグループに対応す
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作る（製品の文書の計画のため、多くは「なし」）。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
 
+## 再開の指示（2026-12-01T16:12:34.587Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証 validate-schema が落ちた。新しく作った docs/ja/projects/prj-0001/010-deliverables-catalog/plans/dct-plan-data-flow.yaml の先頭に yaml-language-server の $schema の行が無い。ほかの YAML と同じ形で、docs/specdojo/schemas/v1/dct-plan.schema.yaml を指す相対パスの $schema の行を先頭に足し、npm run validate:schema が通ることを確かめる。ほかの成果物は変えなくてよい。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`
