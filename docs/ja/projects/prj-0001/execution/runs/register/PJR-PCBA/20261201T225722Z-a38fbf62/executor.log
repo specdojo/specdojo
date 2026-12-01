@@ -1,0 +1,13 @@
+`specdojo index kata-column` を追加し、成果物リファレンスの表に「型」列を生成しました。`npm run typecheck`、`npm run lint:ts`、`npm run -s lint:md` は通り、新しい単体テスト 7 件も通りました。`npm run test:unit` の全件と親の検証は実行していません。
+
+- **生成処理**: `src/docs/deliverables-reference-kata.ts` を新設しました。`ru`・`sa`・`te`・`re` を、rulebook の frontmatter の `sample`・`template`・`recipe` から作ります。実在する文書だけをリンクにし、未宣言・未整備は `—` にします。`not-needed` は出さず、rulebook が無い行は `—` です。
+- **組み込み先**: `specdojo index build` の中で更新します。doc id の解決に使う走査をすでに持ち、`specdojo build` の既定で必ず流れるためです。
+- **古さの検査**: `specdojo index kata-column --check` が、生成結果と現状が違うと終了コード 1 で終わります。
+- **リファレンスの表**: rulebook へのリンクがある 87 行すべてに「型」列が入りました。wikilink で rulebook を参照する 2 行も、doc id から解決しています。「作成レシピ」列は消し、前置きの文に凡例（ru＝rulebook、sa＝sample、te＝template、re＝recipe）を書きました。手で書いた列の文言は変えていません。
+- **整形の決定**: 列幅を揃えた表が 1 つだけ `prettier-ignore` を持たず、生成のたびに prettier とずれるため、その表に `<!-- prettier-ignore -->` を足しました。
+- **英語版**: 英語版の成果物リファレンスは存在しないため、対応していません。
+- **個票**: 作業内容の表と対応結果を更新し、「CHANGELOG に書く事項」の小節も書きました。`CHANGELOG.md` と保護された設定は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"成果物リファレンスの表に、rulebook の frontmatter から生成する「型」列（ru・sa・te・re）を追加した。生成は index build に組み込み、古さの検査は index kata-column --check で行う。単体テスト 7 件と typecheck・lint:ts・lint:md は通過した。","handoff":["`index kata-column --check` を `package.json` の script（案: `lint:kata-column`）や `lefthook.yml` に載せるかは、保護された設定のため人間の判断に残した。","英語版の成果物リファレンスは `docs/en` に存在しないため対応不要と判断した。","列幅を揃えた整形表が 1 つだけ `prettier-ignore` を持たなかったため、その表に `<!-- prettier-ignore -->` を足した。","CHANGELOG に書く事項: 区分 Added。成果物リファレンスの表に、rulebook の frontmatter から生成する「型」列（ru・sa・te・re）を追加。`specdojo index kata-column [--check]` を追加し、`index build` で更新する。"],"validations":[{"command":"npm run typecheck","status":"passed","summary":"型エラーなし"},{"command":"npm run lint:ts","status":"passed","summary":"エラー 0 件（警告は既存のもの）"},{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/docs/deliverables-reference-kata.test.ts","status":"passed","summary":"7 件通過"},{"command":"npx tsx src/specdojo.ts index kata-column --check","status":"passed","summary":"成果物リファレンスは生成結果と一致"}]}
+</specdojo_executor_evidence>

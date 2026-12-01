@@ -5,12 +5,17 @@ import { loadEnv, specdojoRootDir } from "../shared/specdojo-config.js";
 import {
   assertControlGeneratedIndexes,
   buildDocIndex,
+  collectDocIndexEntries,
   lookupDocIndex,
   replaceDocIndexRefs,
   type DocIndexMissingMode,
   type DocIndexReplaceFormat,
 } from "./doc-index.js";
 import { collectDocHistory, formatDocHistory } from "./doc-history.js";
+import {
+  DELIVERABLES_REFERENCE_PATH,
+  syncDeliverablesReference,
+} from "./deliverables-reference-kata.js";
 import { checkTranslationStaleness, formatTranslationStaleness } from "./translation-staleness.js";
 
 function printCommandError(error: unknown): void {
@@ -36,6 +41,39 @@ export function registerIndexCommands(program: Command): void {
         assertControlGeneratedIndexes(rootDir);
         const { count } = buildDocIndex(rootDir, outputPath, repoRoot);
         process.stdout.write(`Built index: ${count} entries → ${opts.output}\n`);
+        // 成果物リファレンスの「型」列は rulebook の frontmatter から生成するため、index の段で更新する。
+        const reference = syncDeliverablesReference(
+          repoRoot,
+          collectDocIndexEntries(rootDir, repoRoot),
+          { write: true },
+        );
+        if (reference.changed) process.stdout.write(`Updated ${reference.path}\n`);
+      } catch (error) {
+        printCommandError(error);
+      }
+    });
+
+  idx
+    .command("kata-column")
+    .description("Generate the kata column of the deliverables reference from rulebook frontmatter")
+    .option("--check", "Exit with code 1 when the column is stale instead of writing", false)
+    .option("--root <path>", "Root directory to scan", "docs")
+    .action((opts: { check: boolean; root: string }) => {
+      try {
+        loadEnv();
+        const repoRoot = specdojoRootDir();
+        const entries = collectDocIndexEntries(resolve(repoRoot, opts.root), repoRoot);
+        const result = syncDeliverablesReference(repoRoot, entries, { write: !opts.check });
+        if (opts.check && result.changed) {
+          process.stdout.write(
+            `Stale: ${DELIVERABLES_REFERENCE_PATH} (run \`specdojo index kata-column\`)\n`,
+          );
+          process.exitCode = 1;
+        } else {
+          process.stdout.write(
+            result.changed ? `Updated ${result.path}\n` : `Up to date: ${result.path}\n`,
+          );
+        }
       } catch (error) {
         printCommandError(error);
       }
