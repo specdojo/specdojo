@@ -25,6 +25,7 @@ import {
   commitWorktreeChanges,
   deliverableStatus,
   discardStaleExecWorktree,
+  FOLDED_COMMITS_TRAILER,
   isExecBranchMergedIntoCurrent,
   mergeWorktreeIntoCurrent,
   listOrphanedExecBranches,
@@ -878,6 +879,98 @@ describe("exec worktree ops", () => {
     expect(readFileSync(join(wt2.path, "docs", "shared.md"), "utf8")).toBe(
       "produced by task 010\n",
     );
+  });
+
+  it("folds the exec branch into one commit so the merge adds only two commits (PJR-SX7G)", async () => {
+    const fixture = setupRepository();
+    const taskId = "T-T-doc-010";
+    const worktree = await prepare(fixture, taskId);
+    writeFile(join(worktree.path, "docs", "a.md"), "v1 from task 010\n");
+    commitWorktreeChanges({ context: fixture.context, worktree, taskId, message: "exec(T): work" });
+    writeFile(
+      taskRecordPaths(join(worktree.path, "execution"), taskId).result,
+      `# Result ${taskId}\n\nstatus: complete\n`,
+    );
+    commitWorktreeChanges({
+      context: fixture.context,
+      worktree,
+      taskId,
+      message: "exec(T): state",
+    });
+    const before = Number(git(fixture.repo, "rev-list", "--count", "HEAD"));
+    const tipTree = git(fixture.repo, "rev-parse", `${worktree.branch}^{tree}`);
+
+    await mergeWorktreeIntoCurrent({
+      context: fixture.context,
+      worktree,
+      taskId,
+      message: "exec(T): merge task",
+      foldMessage: "exec(T): task",
+      releaseRootPaths: [
+        taskRecordPaths(fixture.executionPath, taskId).plan,
+        taskRecordPaths(fixture.executionPath, taskId).result,
+        join(
+          fixture.executionPath,
+          "exec",
+          "events",
+          `20260613T000000Z_agent_${taskId}_claim.json`,
+        ),
+      ],
+    });
+
+    expect(Number(git(fixture.repo, "rev-list", "--count", "HEAD"))).toBe(before + 2);
+    expect(git(fixture.repo, "rev-parse", "HEAD^2")).toBe(
+      git(fixture.repo, "rev-parse", worktree.branch),
+    );
+    expect(git(fixture.repo, "rev-parse", "HEAD^2^{tree}")).toBe(tipTree);
+    expect(git(fixture.repo, "rev-parse", "HEAD^2^")).toBe(
+      git(fixture.repo, "rev-parse", "HEAD^1"),
+    );
+    expect(git(fixture.repo, "log", "-1", "--format=%B", "HEAD^2").split("\n")).toEqual([
+      "exec(T): task",
+      "",
+      `${FOLDED_COMMITS_TRAILER}: exec(${taskId}): prepare execution`,
+      `${FOLDED_COMMITS_TRAILER}: exec(T): work`,
+      `${FOLDED_COMMITS_TRAILER}: exec(T): state`,
+    ]);
+    expect(git(worktree.path, "status", "--porcelain")).toBe("");
+    expect(isExecBranchMergedIntoCurrent({ context: fixture.context, worktree })).toBe(true);
+    expect(readFileSync(join(fixture.repo, "docs", "a.md"), "utf8")).toBe("v1 from task 010\n");
+  });
+
+  it("puts the exec branch back to its unfolded tip when the folded merge conflicts", async () => {
+    const fixture = setupRepository();
+    const taskId = "T-T-doc-010";
+    const worktree = await prepare(fixture, taskId);
+    writeFile(join(fixture.repo, "docs", "conflict.md"), "root version\n");
+    git(fixture.repo, "add", "docs/conflict.md");
+    git(fixture.repo, "commit", "-m", "root edits conflict.md");
+    writeFile(join(worktree.path, "docs", "conflict.md"), "branch version\n");
+    commitWorktreeChanges({ context: fixture.context, worktree, taskId });
+    const tip = git(fixture.repo, "rev-parse", worktree.branch);
+
+    await expect(
+      mergeWorktreeIntoCurrent({
+        context: fixture.context,
+        worktree,
+        taskId,
+        message: "exec(T): merge task",
+        foldMessage: "exec(T): task",
+        releaseRootPaths: [
+          taskRecordPaths(fixture.executionPath, taskId).plan,
+          taskRecordPaths(fixture.executionPath, taskId).result,
+          join(
+            fixture.executionPath,
+            "exec",
+            "events",
+            `20260613T000000Z_agent_${taskId}_claim.json`,
+          ),
+        ],
+      }),
+    ).rejects.toThrow(/git merge failed/);
+
+    expect(git(fixture.repo, "rev-parse", worktree.branch)).toBe(tip);
+    expect(git(worktree.path, "status", "--porcelain")).toBe("");
   });
 
   it("aborts a conflicting merge so the tree is not left mid-merge", async () => {

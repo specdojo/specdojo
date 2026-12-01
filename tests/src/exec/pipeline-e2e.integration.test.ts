@@ -1243,12 +1243,13 @@ describe("executor / reporter pipeline resume E2E (worktree)", PIPELINE_TEST_OPT
         priorWork + "# completed after resume\n",
       );
       expect(readFileSync(join(current.repo, planRef), "utf8")).toBe(editedPlan);
+      // PJR-SX7G: exec ブランチの commit は統合の直前に 1 件へ畳まれる。直した plan はその 1 件に入る。
       const commitLog = git(
         current.repo,
         "show",
         "--name-only",
         "--format=",
-        `${lastIntegrationCommit(current.repo)}^2~1`,
+        `${lastIntegrationCommit(current.repo)}^2`,
       );
       expect(commitLog).toContain(planRef);
       expect(readResult(current, taskId)).toContain("status: complete");
@@ -1295,6 +1296,14 @@ describe("executor / reporter pipeline resume E2E (worktree)", PIPELINE_TEST_OPT
       const priorArtifact = readFileSync(join(worktree, artifactRef), "utf8");
       const priorWork = priorArtifact + "\nPreserve this manual change across executor switch.\n\n";
       writeFileSync(join(worktree, artifactRef), priorWork, "utf8");
+      const preparedPlan = readFileSync(
+        recordPathForRead(
+          join(worktree, relative(current.repo, current.executionPath)),
+          "plan",
+          taskId,
+        ),
+        "utf8",
+      );
       const eventsBefore = readTaskEvents(current, taskId);
       const args = [
         "resume",
@@ -1350,14 +1359,12 @@ describe("executor / reporter pipeline resume E2E (worktree)", PIPELINE_TEST_OPT
         current.repo,
         recordPathForRead(current.executionPath, "plan", taskId),
       );
-      const logWithoutEditedPlan = git(
-        current.repo,
-        "show",
-        "--name-only",
-        "--format=",
-        `${lastIntegrationCommit(current.repo)}^2~1`,
+      // PJR-SX7G: exec ブランチの commit は 1 件へ畳まれるため、統合した plan が prepare の内容の
+      // ままであることで、executor の切り替えが plan を変えていないことを確かめる。
+      // git() は出力の前後の空白を落とすため、比べる側も揃える。
+      expect(git(current.repo, "show", `${lastIntegrationCommit(current.repo)}^2:${planRef}`)).toBe(
+        preparedPlan.trim(),
       );
-      expect(logWithoutEditedPlan).not.toContain(planRef);
 
       const taskEvents = readTaskEvents(current, taskId);
       expect(taskEvents.filter((event) => event.type === "unblock")).toHaveLength(0);
@@ -1580,6 +1587,8 @@ describe("executor / reporter pipeline resume E2E (worktree)", PIPELINE_TEST_OPT
     expect(String(blockEvent?.meta?.pipeline_state_ref)).toContain("pipeline-state.json");
     expect(String(blockEvent?.meta?.evidence_ref)).toContain("evidence.json");
 
+    const commitsAfterFailure = Number(git(fixture.repo, "rev-list", "--count", "HEAD"));
+
     // 2回目: reporter を復旧させて再開する。executor は再実行されない。
     setBehavior(fixture.behaviorPath, {});
     await runExec([
@@ -1607,6 +1616,12 @@ describe("executor / reporter pipeline resume E2E (worktree)", PIPELINE_TEST_OPT
     // 統合の後に書いた complete も記帳 commit に入る。
     expect(git(fixture.repo, "log", "-1", "--pretty=%s")).toBe(TRAILING_RECORDS_COMMIT_SUBJECT);
     expect(uncommittedExecutionRecords(fixture.repo)).toEqual([]);
+    // PJR-SX7G: prepare・成果物・統合段の state の commit は畳んだ 1 件になる。再開で増えるのは
+    // 畳んだ 1 件・merge commit・記帳 commit の 3 件。
+    expect(Number(git(fixture.repo, "rev-list", "--count", "HEAD"))).toBe(commitsAfterFailure + 3);
+    expect(git(fixture.repo, "log", "-1", "--format=%B", `${integration}^2`)).toContain(
+      "Folded-Exec-Commits: exec(T-TEST-doc-010): prepare execution",
+    );
 
     const result = readResult(fixture, "T-TEST-doc-010");
     expect(result).toContain("status: complete");

@@ -589,6 +589,9 @@ async function integrateRegisterWorktreeRun(
               worktree,
               taskId: stem,
               message: mergeMessage,
+              // start の checkpoint・成果物・review の commit を 1 件に畳み、統合先に入る commit を
+              // 畳んだ 1 件と merge commit の 2 件にする（PJR-SX7G）。
+              foldMessage: subject,
               releaseRootPaths: [...bookkeepingPaths],
               // waiting を複数回経た項目では、wait 時の同期後も統合先と exec branch の双方で
               // 記帳ファイルが変わる。項目自身の記帳ファイルだけの競合は exec branch 側で解決する。

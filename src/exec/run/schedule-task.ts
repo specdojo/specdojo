@@ -863,6 +863,8 @@ export async function runPreparedTask(
                   worktree: prepared.worktree,
                   taskId: prepared.task.id,
                   message: mergeMessage,
+                  // prepare の checkpoint・成果物・統合段の state の commit を 1 件に畳む（PJR-SX7G）。
+                  foldMessage: mergeMessage,
                   releaseRootPaths: prepared.checkpointPaths,
                   // 失敗・延期の後の記帳 commit が root の作業コピーを先に統合ブランチへ入れている
                   // 場合、同じ run の記録は両側の追加として競合する。exec branch 側を最新とする。
