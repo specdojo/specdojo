@@ -118,3 +118,16 @@
       from: "agent exited with non-zero code: executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
       to: "-"
   previous_event_id: reg_926e2b715cf94d4fb98b3c5f9ed74378
+- v: 1
+  id: reg_1e0e8e105bcf471eb49316cd405827bd
+  ts: "2026-12-01T12:37:15Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_91a38fec78fc4bab8f495c6597d33980
