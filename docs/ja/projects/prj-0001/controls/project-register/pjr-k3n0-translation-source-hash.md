@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T13:52:55Z"
   due_on: "2026-12-10"
-  block_reason: "parent validation failed: lint-fm-changed, test-docs, test-unit"
 ---
 
 # PJR-K3N0 翻訳の古さの判定を、commit のハッシュから正本の中身のハッシュに置き換える
@@ -41,14 +40,26 @@ translated_from.commit は履歴を移す・消すと判定できなくなる。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                               | 担当 | 状態 | メモ                              |
+| --- | ---------------------------------- | ---- | ---- | --------------------------------- |
+| 1   | 鮮度判定と単体テスト               | DEV  | done | 正本全体の SHA-256 と翻訳日を使用 |
+| 2   | schema・標準・運用の更新           | DEV  | done | 旧形式を受理し判定不能として表示  |
+| 3   | 他の commit 記録の追跡可能性の調査 | DEV  | done | 下記に不足と改善案を記録          |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- grade の `content_hash` と同じファイル全体をハッシュ化する。frontmatter の変更も翻訳に影響し得て、既存の算出範囲と一致するため。作業中の未コミット変更も比較する。
+- 旧 `commit` のみの翻訳は読み込むが鮮度不明とする。自動移行道具は設けず、prj-0001 の翻訳 67 件にも書き足さない。現在の正本のハッシュを無条件に記録すると未反映の変更を見逃すため、翻訳内容を確認・更新した際に記録する。
+- 登録簿イベントの `legacy_commit` はイベントの `ts` と項目別ファイルから日付・ID をたどれるが、旧 commit の差分自体は履歴が失われると復元できない。必要なら移行時に変更内容の要約を保存する案がある。
+- プロダクト統合の記録は result の表に項目の trace key、記録日、commit があり、関連 commit に `Refs:` を付ける。ただし履歴消失後に commit の内容は復元できない。必要なら統合時の変更概要を別途保存する案がある。
+- exec 比較の `base_commit` は比較記録の `created_at` と `task_id` から日時・対象をたどれるが、基準の正確な内容は commit が失われると再現できない。必要なら基準の内容ハッシュやスナップショットを保存する案がある。これらの案は本件では実装しない。
+- 保護された設定の変更は不要。
+- 旧 integration test は Git 履歴を使う判定が不要になったため削除し、中身が同じ・異なる・旧形式の場合と正本欠落、ロケール選択、案内の検証を `tests/src/docs/translation-staleness.test.ts` に移した。
+
+### CHANGELOG に書く事項
+
+- Changed: 翻訳の鮮度判定を正本の SHA-256 に変更し、旧形式は確認が必要な翻訳として表示する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]]
