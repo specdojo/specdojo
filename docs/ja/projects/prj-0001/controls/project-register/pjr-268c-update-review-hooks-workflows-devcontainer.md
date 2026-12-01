@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -40,14 +40,37 @@ update は agent の定義と skill しか新しい版と比べないため、�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                | 担当 | 状態 | メモ                                                                       |
+| --- | ----------------------------------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------- |
+| 1   | `devcontainer scaffold` の描画を `renderDevcontainerFiles` に分け、書き込みと分ける | DEV  | done | `src/devcontainer/scaffold.ts`                                             |
+| 2   | `lefthook.yml`・workflow・`.devcontainer/` を新旧の版で生成して比べる処理を追加     | DEV  | done | `src/update/generated-drift.ts`、`src/update/run.ts`                       |
+| 3   | 単体テスト（4 つの場合と dry-run の一覧）を追加                                     | DEV  | done | `tests/src/update/generated-drift.test.ts`、`tests/src/update/run.test.ts` |
+| 4   | ガイドとコマンドリファレンスを直す                                                  | DEV  | done | quick-start-guide、command-reference の update の章                        |
+| 5   | `npm run typecheck`・`lint:ts`・`test:unit` を実行                                  | DEV  | done | すべて通過                                                                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+`specdojo update` が、provider の配布物に加えて `lefthook.yml`・`.github/workflows/specdojo-checks.yml`・`.devcontainer/` 配下（`devcontainer.json`・`post-create.sh`・`tmux.conf`・`emacs/init.el`・`vim/vimrc`・`remote-host/*.sample`）を比べるようにした。
+
+- 原本が無く設定から生成されるため、`.specdojo/specdojo.config.json` と既存ファイルから条件（`--protect-main`、devcontainer の preset・provider・editor・tmux・cron・ollama・workspace 名）を読み取り、前の版と上げる先の版の両方で生成して比べる。前の版の生成は、更新で dist が置き換わる前に済ませる。
+- 前の版の生成結果のままなら手で直していないもの、違えば手で直したものとして示す。`--dry-run`・`--no-interactive`・非 TTY は一覧と上書きコマンドの案内だけを出す。設定ファイルが無い、`devcontainer.json` を読めないなど条件が分からないものは比べず、理由付きで「比べなかった配布物」に示す。
+- 新しい版の描画は、取り出したパッケージの `dist` の関数を使う（動いている版が古くても新しい生成結果で比べるため）。依存を引けるよう、一時の置き場へ利用リポジトリの `node_modules` を symlink する。`dist` が無い、または関数が無い版は、動いている版の関数で描画する。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Changed
+- 行の文案: `specdojo update` が、`init` と `config scaffold` で配った `lefthook.yml`・`.github/workflows/specdojo-checks.yml`・`.devcontainer/` 配下のファイルも新しい版と比べ、手で直していないものと手で直したものを分けて示し、書き換えを尋ねるようにしました。
+
+### 5.2. 決めたこと
+
+- `.vscode/extensions.json` は利用者の内容と混ぜて書くため比べない。
+- `lefthook.yml`・workflow・`devcontainer.json` が無いリポジトリは、その配布物を使っていないとみなして比べない（新しく配るファイルの提案もしない）。
+- 保護された設定と `CHANGELOG.md` は変更していない。
+
+### 5.3. 残課題
+
+- 実際の 0.11 から 0.12 への更新での実機確認は未実施。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]

@@ -38,3 +38,29 @@
     - field: due
       from: ""
       to: "2026-12-10"
+- v: 1
+  id: reg_7755b9d829284f26a38e023b618cd2b9
+  ts: "2026-12-01T11:45:48Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f01a7caa85084e16ba619154c7d22b48
+- v: 1
+  id: reg_8f9ff91a631347f7bd61d4769d3b0e1e
+  ts: "2026-12-01T11:55:30Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7755b9d829284f26a38e023b618cd2b9
