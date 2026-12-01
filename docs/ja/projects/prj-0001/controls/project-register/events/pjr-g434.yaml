@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_3104be699c554be39797918d3b2be3fd
+  ts: "2026-12-01T14:25:57Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 入門ガイドの schedule への展開を、epic から始める正規の手順に直す
+    - field: description
+      from: ""
+      to: 入門ガイドの成果物カタログから schedule へ展開する節が、epic を経ない古い流れのままで、空のリポジトリでは strategy を作れない。epic から始める正規の手順に書き直す。
+    - field: input
+      from: ""
+      to: '["空のリポジトリで入門ガイドの手順を流すと、schedule strategy generate が `approach_rules`・`owner_rules` の空で止まった（2026-12-01 の確認）。正規の手順は epic から始める（2026-12-01 の利用者の指摘）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
