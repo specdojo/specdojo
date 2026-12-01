@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-k3n0-translation-source-hash
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T13:52:55Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T16:13:04Z"
+  conclusion: 翻訳の古さの判定を、translated_from の正本の中身のハッシュと日付で行うようにし、commit のハッシュに頼らないようにした。古い commit だけの翻訳も読める。
 ---
 
 # PJR-K3N0 翻訳の古さの判定を、commit のハッシュから正本の中身のハッシュに置き換える
