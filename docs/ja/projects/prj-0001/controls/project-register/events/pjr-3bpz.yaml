@@ -47,3 +47,29 @@
     - field: commit_scope
       from: ""
       to: cdfd
+- v: 1
+  id: reg_6aed239e56e941c1accd168bd4b7a233
+  ts: "2026-12-01T19:37:46Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_620d307269c24160b0333b57f001002c
+- v: 1
+  id: reg_ffaf25cd013f430b934608021cd86480
+  ts: "2026-12-01T19:42:25Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_6aed239e56e941c1accd168bd4b7a233
