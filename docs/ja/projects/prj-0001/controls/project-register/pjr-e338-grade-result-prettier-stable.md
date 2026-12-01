@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T22:57:44Z"
   due_on: "2026-12-10"
-  block_reason: "parent validation failed: test-integration"
   derived_from:
     - PJR-G09A
   commit_type: fix
@@ -73,6 +72,7 @@ specdojo:
 - `formatWithPrettier` の YAML の整形・`.prettierignore` の扱い・失敗時の対象パスを `tests/src/shared/markdown-format.test.ts` で確かめた。
 - `tests/src/grade`・`tests/src/shared/markdown-format.test.ts`・`tests/src/exec/format.test.ts` の 222 件が通ることを手元の vitest で確かめた。型（`tsc`）と変更したファイルの ESLint はエラーなし（`max-lines-per-function` の警告 3 件は既存の大きな関数）。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` は親の検証で通す。
 - prj-0001 の既存の grade の結果と criteria 567 件を新しい書き出しで書き直して比べた。563 件は同じだった。4 件（`bes-task-ready-selected`・`prj-0001.pm-communication-plan`・`prj-0001.prj-issues-and-approach`・`tsd-omlx-opencode` の結果）は長い素の scalar の折り返しの位置が変わるが、整える前の js-yaml の出力とすでに同じであり、prettier（`proseWrap: preserve`）は折り返しを変えない。今の js-yaml とは別の折り返しで以前に書かれた差であり、hook の前後で中身が変わる問題ではない。再 grade で書き直されたときに一度だけ差分になる。
+- 2 回目の再開（2026-12-02）: 親の検証 `test-integration` で `tests/src/commands/build.integration.test.ts` の 3 件が `docs/ja/specdojo/references/deliverables-reference.md` の ENOENT で落ちていた。この worktree で同じファイルを単独で流すと 3 件とも通った。落ちたのは PJR-PCBA が足した成果物リファレンスの型の列の生成（`index build` の段）で、本項目が変えたファイルは関わらない。並行して動いていた他の run と重なって一時的に落ちたと判断し、コードは変えずに親の検証を流し直す。grade と整形の単体テスト 222 件も通ることを確かめた。
 - schedule の review の段の checkpoint の後に主の作業ツリーへ未 commit の版が残らないことは、1 回目の `alignCheckpointWithCommit` と統合テストで確かめた。2 回目は書き出しが hook と同じ中身になるため、grade の結果はそもそも hook で変わらない。
 - 保護された設定・`package.json`・`CHANGELOG.md` は変えていない。依存は足していない（prettier は既存の依存）。
 
