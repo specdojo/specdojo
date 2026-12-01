@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-e338-grade-result-prettier-stable
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T22:57:44Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T23:43:22Z"
+  conclusion: grade の結果と criteria を、js-yaml で書いた直後に prettier の API（formatWithPrettier）で整えるようにし、checkpoint の後に index と root の写しを commit の版へ揃えるようにした
   derived_from:
     - PJR-G09A
   commit_type: fix

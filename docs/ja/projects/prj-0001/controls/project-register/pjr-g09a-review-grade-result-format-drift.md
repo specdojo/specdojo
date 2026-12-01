@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T19:31:43Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T23:43:30Z"
+  conclusion: PJR-E338 で直した（grade の結果を prettier の API で整え、checkpoint の後に未 commit の版を残さない）
   derived_from:
     - PJR-0YZX
 ---

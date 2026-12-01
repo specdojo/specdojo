@@ -122,3 +122,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_a045948fcd284a89bfbbae99202b6ee7
+- v: 1
+  id: reg_92322d4915ef4668b48fc187006a0eec
+  ts: "2026-12-01T23:43:13Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 手で書いた 5 列が 133 行すべてで変わらないこと、--check が Up to date を返すこと、build.integration.test.ts の通過、空のリポジトリでの index build・build の成功、統合後の exec smoke の成功を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 成果物リファレンスの表に rulebook の frontmatter から生成する型の列（ru・sa・te・re）を足し、index build で更新し index kata-column --check で古さを検査する。成果物リファレンスの無いリポジトリでは飛ばす
+  previous_event_id: reg_b255b596f79649c7ba3f34f85bededb2

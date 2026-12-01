@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  conclusion: N4R1・XDTA の統合後の exec run --register が通った
+  completed_at: "2026-12-01T23:43:39Z"
+  conclusion: PCBA・E338 の統合後の exec run --register が通った
   autopilot: approved
 ---
 

@@ -6548,3 +6548,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_7834e7d33ea349f0be89deed257c3fac
+- v: 1
+  id: reg_23b54ecc4951403f9adb5b077aa39dc2
+  ts: "2026-12-01T23:43:39Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（対象 PCBA・E338）が統合まで成功した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: N4R1・XDTA の統合後の exec run --register が通った
+      to: PCBA・E338 の統合後の exec run --register が通った
+  previous_event_id: reg_87dea6bf73a949a9980df479e3659723
