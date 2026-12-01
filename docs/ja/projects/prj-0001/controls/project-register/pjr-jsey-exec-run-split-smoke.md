@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
@@ -143,6 +143,7 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-11-30 10:11 | PJR-6AAE | sonnet-executor        |
 | 2026-11-30 21:05 | PJR-P05C | sonnet-executor        |
 | 2026-12-01 00:55 | PJR-VW4E | sonnet-executor        |
+| 2026-12-01 12:30 | PJR-VW4E | sonnet-executor        |
 
 今回の確認対象は、対象一覧のうち最も新しく統合された PJR-VW4E とした（exec commit `1d06800b22`、2026-12-01 00:24 JST）。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
 

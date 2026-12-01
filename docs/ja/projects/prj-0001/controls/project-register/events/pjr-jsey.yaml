@@ -6217,3 +6217,29 @@
       from: "2026-12-01"
       to: "-"
   previous_event_id: reg_fbc923a5ca8344e2b22a0f33d0ed0d40
+- v: 1
+  id: reg_57d59047ea6943d9a034b37fcfd1d658
+  ts: "2026-12-01T03:30:26Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_d7c20584818846858f780f8584f2fe6a
+- v: 1
+  id: reg_c3bc551b62c0472386ebcfd68a725f59
+  ts: "2026-12-01T03:31:59Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_57d59047ea6943d9a034b37fcfd1d658
