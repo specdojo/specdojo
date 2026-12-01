@@ -44,42 +44,52 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                       | 担当 | 状態 | メモ                                                                   |
-| --- | -------------------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------- |
-| 1   | grade の結果と done_criteria の YAML を prettier と同じ引用符で書き出す    | DEV  | done | `src/shared/yaml.ts` の `dumpPrettierStable`                           |
-| 2   | checkpoint の commit の後に worktree の index と root の写しを揃える       | DEV  | done | `src/exec/worktree-ops-lifecycle.ts` の `alignCheckpointWithCommit`    |
-| 3   | 回帰のテストを足す                                                         | DEV  | done | 単体 2 ファイル・統合 1 件。統合は修正を外すと `MM` の状態で失敗する   |
-| 4   | 既存の grade の結果と done_criteria が新しい書き出しで変わらないか確かめる | DEV  | done | results 435 件・criteria 132 件を書き直して prettier に通し、差分 0 件 |
+| No  | 作業                                                                         | 担当 | 状態 | メモ                                                                                             |
+| --- | ---------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------ |
+| 1   | grade の結果と done_criteria の YAML を prettier と同じ引用符で書き出す      | DEV  | done | 1 回目。`dumpPrettierStable` を足した（2 回目で消した）                                          |
+| 2   | checkpoint の commit の後に worktree の index と root の写しを揃える         | DEV  | done | 1 回目。`src/exec/worktree-ops-lifecycle.ts` の `alignCheckpointWithCommit`。2 回目も残す        |
+| 3   | 回帰のテストを足す                                                           | DEV  | done | 1 回目。統合のテスト 1 件は 2 回目も残す                                                         |
+| 4   | prettier の API で整える処理を YAML にも使えるように広げる                   | DEV  | done | 2 回目。`src/shared/markdown-format.ts` の `formatWithPrettier`                                  |
+| 5   | grade の結果と criteria を書く直前にその処理で整え、自前の引用符の規則を消す | DEV  | done | 2 回目。`dumpPrettierStable`・`toPrettierQuotedScalar` とそのテストを消した                      |
+| 6   | 非同期になった書き出しの呼び出し元とテストを直す                             | DEV  | done | 2 回目。範囲は対応結果の実施内容に書いた                                                         |
+| 7   | 回帰のテストを prettier の API の方式に合わせて足し直す                      | DEV  | done | 2 回目。`tests/src/shared/markdown-format.test.ts`・`result.test.ts`・`grade.test.ts`            |
+| 8   | 既存の grade の結果と criteria が新しい書き出しで変わらないか確かめる        | DEV  | done | 2 回目。567 件のうち 4 件が変わる。原因は prettier でなく js-yaml の折り返し（確認結果に書いた） |
 
 ## 5. 対応結果
 
 ### 5.1. 実施内容
 
-- 書き出しの設定を合わせる方を選んだ。prettier の API は非同期で、`writeGradeResult` と `renderDoneCriteriaDetail` は同期の関数として多くの呼び出し元（grade の apply・translate・テスト）から使われており、書いた後に整える方式では呼び出し元を全部非同期へ変える必要があるため。
-- `dumpPrettierStable` を足した。js-yaml で二重引用符の書式で書き出した後、prettier の YAML（`singleQuote: false`）と同じ規則で引用符を選び直す。値に `"` を含み、`\"` 以外の escape が無い scalar だけを単引用符へ変え、中の `'` は `''` にする。ブロック scalar（`|-`・`>-`）の本文は書き換えない。規則は prettier 3.10.1 の YAML の printer から確かめた。
-- grade の結果（`src/grade/result.ts`）と done_criteria（`src/grade/apply.ts`）の書き出しをこの関数へ替えた。
-- schedule の review の段の確認: checkpoint はパスを指定した `git commit -- <paths>` で行う。hook の prettier（`stage_fixed`）が整えた版は commit と作業ツリーに入るが、worktree の index と root の写しには整える前の版が残る。これが G09A の `uncommitted=1` の原因だった。grade の結果は上の修正で hook が変えなくなったが、ほかの checkpoint のファイルを hook が整えた場合にも残らないよう、commit の後に worktree の index を HEAD へ戻し、root の写しを commit の版へ置き換える処理を足した。exec resume の `refreshWorktreeCheckpoint` も同じ commit の処理を通るため、同じく揃う。root の写しを merge まで未 commit で置くのは既存の設計（`releaseRootWorkingCopies` が merge の直前に外す）であり、写しの中身が commit と同じになるため統合は止まらない。
+2 回目（2026-12-02）は、利用者の決定により、prettier の引用符の規則を自前で真似る方式から prettier の API で整える方式へ替えた。
+
+- `src/shared/markdown-format.ts` に `formatWithPrettier(source, filePath)` を足した。`resolveConfig` で `.prettierrc` を、`getFileInfo` で最寄りの `.prettierignore` を見て、commit hook の prettier と同じ設定で文字列を整えて返す。parser は `filePath` の拡張子で決まるため YAML にも Markdown にも使える。ignore の対象は整えず末尾改行だけを揃える。`formatMarkdownFile` もこの処理を使うように書き換えた（振る舞いは同じ）。
+- grade の結果（`renderGradeResult`、`src/grade/result.ts`）と done_criteria（`renderDoneCriteriaDetail`、`src/grade/apply.ts`）は、js-yaml で書いた直後にこの処理で整える。書き込みの前の「中身が同じなら書かない」の比較も整えた後の文字列で行うため、同じ結果の再適用で差分が出ない。stage と checkpoint は書き込みの後なので、その前に整え終わる。
+- 自前の引用符の規則（`src/shared/yaml.ts` の `dumpPrettierStable`・`toPrettierQuotedScalar` と付随の関数）と、そのテスト `tests/src/shared/yaml-prettier-stable.test.ts` を消した。
+- 非同期へ変えた範囲: `renderGradeResult`・`writeGradeResult`・`renderDoneCriteriaDetail`・`applyGradeSubmission` を `async` にし、呼び出し元の `src/grade/run.ts`（もとから async の関数の中）と `src/grade/command-apply.ts` の `grade apply` と翻訳の適用の 2 つの `action` を `async` にした（CLI は `parseAsync` で起動しているため、そのまま待たれる）。テストは `tests/src/grade/` の 6 ファイルで呼び出しに `await` を足した。src の呼び出し元はこの 2 ファイルだけで、範囲は小さく収まった。
+- 1 回目の `alignCheckpointWithCommit`（checkpoint の後に worktree の index と root の写しを commit の版へ揃える）とその統合テストは残した。
 
 ### 5.2. 確認結果
 
-- 値に `"` を含む finding の grade の結果が prettier で整えても変わらないことを、`tests/src/grade/result.test.ts` と `tests/src/shared/yaml-prettier-stable.test.ts` で確かめた。
-- hook が checkpoint のファイルを整えた後に、worktree の index・作業ツリー・root の写しが commit と同じになることを、`tests/src/exec/worktree-ops.integration.test.ts` で確かめた。修正を外すと G09A と同じ `MM` の状態で失敗する。
-- prj-0001 の既存の grade の結果 435 件（前は 11 件が prettier の前後で変わった）と done_criteria 132 件で、新しい書き出しが prettier の前後で変わらないことを確かめた。
-- 保護された設定・`CHANGELOG.md` は変えていない。
+- 値に `"` を含む anchor の grade の結果が、prettier で整えても変わらず、単引用符で書かれることを `tests/src/grade/result.test.ts` で確かめた。done_criteria の `reason` について同じことを `tests/src/grade/grade.test.ts` で確かめた。どちらも一時ディレクトリへリポジトリの `.prettierrc.yaml` を写し、hook と同じ設定で整えて比べる。
+- `formatWithPrettier` の YAML の整形・`.prettierignore` の扱い・失敗時の対象パスを `tests/src/shared/markdown-format.test.ts` で確かめた。
+- `tests/src/grade`・`tests/src/shared/markdown-format.test.ts`・`tests/src/exec/format.test.ts` の 222 件が通ることを手元の vitest で確かめた。型（`tsc`）と変更したファイルの ESLint はエラーなし（`max-lines-per-function` の警告 3 件は既存の大きな関数）。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` は親の検証で通す。
+- prj-0001 の既存の grade の結果と criteria 567 件を新しい書き出しで書き直して比べた。563 件は同じだった。4 件（`bes-task-ready-selected`・`prj-0001.pm-communication-plan`・`prj-0001.prj-issues-and-approach`・`tsd-omlx-opencode` の結果）は長い素の scalar の折り返しの位置が変わるが、整える前の js-yaml の出力とすでに同じであり、prettier（`proseWrap: preserve`）は折り返しを変えない。今の js-yaml とは別の折り返しで以前に書かれた差であり、hook の前後で中身が変わる問題ではない。再 grade で書き直されたときに一度だけ差分になる。
+- schedule の review の段の checkpoint の後に主の作業ツリーへ未 commit の版が残らないことは、1 回目の `alignCheckpointWithCommit` と統合テストで確かめた。2 回目は書き出しが hook と同じ中身になるため、grade の結果はそもそも hook で変わらない。
+- 保護された設定・`package.json`・`CHANGELOG.md` は変えていない。依存は足していない（prettier は既存の依存）。
 
 ### 5.3. 迷った点と決めたこと
 
-- prettier を呼ぶ方式ではなく、書き出しの規則を合わせる方式にした。理由は実施内容のとおり。prettier の YAML の引用符の規則が将来変わった場合は、`tests/src/shared/yaml-prettier-stable.test.ts` の prettier を使う検査で気付ける。
-- 完了条件にない checkpoint の index と root の写しを揃える処理も足した。grade の結果以外のファイルでも同じ止まり方が起きうるため、G09A の対応方針の「checkpoint の後に主の作業ツリーに未 commit の版を残さない」を一般の形で満たすことにした。
+- 整える処理の置き場所は、新しいファイルを作らず `src/shared/markdown-format.ts` を広げた。完了条件の指示どおりで、Markdown と YAML が同じ設定解決と ignore の扱いを使えるため。ファイル名は Markdown のままにした（改名すると `src/exec/format.ts` などの import が広く変わるため、範囲を増やさない）。
+- 比べる版は整えた後の文字列にした。書いた後にファイルを整え直す方式だと、「中身が同じなら書かない」の判定が毎回変更ありになり、`grade apply` の `updated` 表示と再適用の冪等性が崩れるため。
 
 ### 5.4. CHANGELOG に書く事項
 
 - 区分: 不具合修正
-- 文案: `grade` の結果と done_criteria の YAML を prettier と同じ引用符で書くようにしました。値に `"` を含む finding があると、commit hook の前後で書式が変わり、schedule の review の統合が非対象の変更（`uncommitted=1`）で止まっていました。あわせて、hook が checkpoint のファイルを整えた場合も、task の worktree の index と主の作業ツリーの写しを commit の版へ揃えます（PJR-E338・PJR-G09A）。
+- 文案: `grade` の結果と done_criteria の YAML を、書き出しの直後に commit hook と同じ prettier の設定で整えるようにしました。値に `"` を含む finding があると、hook の前後で書式が変わり、schedule の review の統合が非対象の変更（`uncommitted=1`）で止まっていました。あわせて、hook が checkpoint のファイルを整えた場合も、task の worktree の index と主の作業ツリーの写しを commit の版へ揃えます（PJR-E338・PJR-G09A）。
 
 ### 5.5. 残課題
 
 - PJR-G09A の課題の個票の対応結果と状態は、本項目の確認の後にオーケストレーターが更新する。
+- `tests/src/shared/yaml-prettier-stable.test.ts` の削除は executor が `git rm` で index に載せた（sandbox で unstage できなかった）。runner の commit で削除として入る想定。
 
 ## 6. 関連ドキュメント
 
