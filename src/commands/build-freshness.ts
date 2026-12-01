@@ -160,14 +160,13 @@ function projectDirectories(project: SpecDojoProjectConfig): string[] {
 }
 
 /**
- * 段の入力を repo の外まで辿る設定（別リポジトリの登録簿・プロダクトリポジトリ）や、repo の外を
- * 指すパスがあると、入力の一覧を作れない。そのときは理由を返し、全段を作り直させる。
+ * 段の入力を repo の外まで辿る設定（プロダクトリポジトリ）や、repo の外を指すパスがあると、
+ * 入力の一覧を作れない。そのときは理由を返し、全段を作り直させる。
+ * `external_projects` は数えない。既定の段は別リポジトリの project を読まず（読むのは登録簿へ
+ * 書く操作と orchestrator だけ）、宣言そのものは共通の鍵の `.specdojo/` に含まれる（PJR-XDTA）。
  */
 export function undeterminableReason(config: SpecDojoConfig | null): string | undefined {
   if (!config) return "no specdojo.config.json";
-  if (Object.keys(config.external_projects ?? {}).length > 0) {
-    return "external_projects are configured";
-  }
   for (const [id, project] of projectEntries(config)) {
     if ((project.repos ?? []).length > 0) return `project ${id} declares repos`;
     for (const directory of projectDirectories(project)) {

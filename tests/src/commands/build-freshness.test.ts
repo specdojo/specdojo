@@ -225,6 +225,20 @@ describe("planFreshSteps", () => {
     expect(decisions.every((decision) => decision.key === null)).toBe(true);
     expect(decisions[0]?.reason).toBe("cannot determine inputs (project prj-0001 declares repos)");
   });
+
+  it("skips unchanged steps even when external_projects are configured", () => {
+    const config: SpecDojoConfig = {
+      ...CONFIG,
+      external_projects: { "prj-0002": { path: "../specdojo-prj-0002", project_id: "prj-0002" } },
+    };
+    const ctx = context({ config });
+    const state = record(plan(null, ctx), ctx);
+
+    const decisions = plan(state, ctx);
+
+    expect(rebuiltLabels(decisions)).toEqual([]);
+    expect(decisions.every((decision) => decision.key !== null)).toBe(true);
+  });
 });
 
 describe("freshness state", () => {
