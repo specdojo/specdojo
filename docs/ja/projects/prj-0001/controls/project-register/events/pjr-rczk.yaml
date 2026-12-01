@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_511f7a826d024299b7ac6e7eea2e80d2
+  ts: "2026-12-01T13:53:11Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 文書ごとの変更の履歴を出すコマンドを足す
+    - field: description
+      from: ""
+      to: 記帳の commit に埋もれる文書の改変の履歴を、doc id から取り出せるようにする。commit の文の Refs から登録簿の項目へたどれるようにし、文書サイトでの表示も検討する。
+    - field: input
+      from: ""
+      to: '["プロジェクトドキュメントをプロジェクトリポジトリへ分けると prj-overview などの改変の履歴が記帳に埋もれるため、文書ごとの履歴を出すコマンドで解く（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
