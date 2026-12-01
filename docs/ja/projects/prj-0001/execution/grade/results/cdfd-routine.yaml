@@ -1,0 +1,303 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: cdfd-routine
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 79
+graded_at: "2026-12-01T19:06:28.758Z"
+graded_by: sol-review-executor
+content_hash: 34cc32556f523da049302f198b33ee1c59f3d7e8b73f14019bab1c6d18e25bcf
+source_hashes:
+  catalog-entry: c0e5f9fa25a2f085f04761406d839daf136b3642e2cb913eb985f1fc32e354b3
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 88
+  planning:
+    score: 100
+  business:
+    score: 83
+  consistency:
+    score: 38
+  architecture:
+    score: 100
+  usability:
+    score: 88
+  implementation:
+    score: 75
+  quality:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 2
+    score: 50
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 1
+    score: 25
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 2
+    score: 50
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 2
+    score: 50
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 8
+  minor: 2
+  note: 0
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 240
+    anchor: >-
+      | `E-05-02` | `P-05-02`                       |
+      実行する機会がない（周期が未経過、暦の条件に一致する時刻がない、または全定義が無効）                                   |
+      `P-05-03`                                        |
+      何も要求・記録せず正常に終える                                                                                                                                         
+      | 次の定時の起動で判定する                                                                                |
+    message: >-
+      P-05-02 は人間が指定した無効な定義も即時実行の対象とする一方、E-05-02
+      は「全定義が無効」を実行機会なしの条件として無条件に列挙している。全定義が無効な場合の即時実行を誤って抑止しないよう、この非起動条件を定時の起動に限定するか、即時実行を優先する条件を明記する。
+    message_ja: >-
+      P-05-02 は人間が指定した無効な定義も即時実行の対象とする一方、E-05-02
+      は「全定義が無効」を実行機会なしの条件として無条件に列挙している。全定義が無効な場合の即時実行を誤って抑止しないよう、この非起動条件を定時の起動に限定するか、即時実行を優先する条件を明記する。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 262
+    anchor: >-
+      | _UNDECIDED_: 実行機会の判定（時期・取りこぼし・busy）を routine 系と Orchestrator のどちらの責務とするか。本書は routine 系に置き、`cdfd-uc-routine` は
+      Orchestrator に委ねている            | `P-05-02`、`E-05-03`〜`E-05-05`、`cdfd-orchestrator` | PM・ARC  | `cdfd-orchestrator`
+      の作成時   |
+    message: >-
+      本書の P-05-02 と第5.2節は実行機会の判定を routine 系の責務とするが、docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
+      の第2章・第3章は時期・取りこぼし・busy の判定を Orchestrator に委ねている。未決事項として認識されていても後続設計の責務が二通りになるため、採用する境界を決定して双方の本文・図・委譲を整合させる。
+    message_ja: >-
+      本書の P-05-02 と第5.2節は実行機会の判定を routine 系の責務とするが、docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
+      の第2章・第3章は時期・取りこぼし・busy の判定を Orchestrator に委ねている。未決事項として認識されていても後続設計の責務が二通りになるため、採用する境界を決定して双方の本文・図・委譲を整合させる。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 243
+    anchor: >-
+      | `E-05-05` | `P-05-03`                       | 要求した Job が、別の実行が進行中のためにスキップされた（実行サイクルの
+      busy）                                         | 同じ定義の、今回の起動で後に続く予定時刻の要求   |
+      その回を済みとせず、流し直し待ちの回数を増やして理由を記録する。取りこぼしの扱いが「流さない」の暦の条件と、回数が上限を超えた回は済みとし、上限到達を理由に残す        |
+      次の定時の起動で、周期の条件は経過を待たずに、暦の条件は同じ予定時刻から流し直す                        |
+    message: >-
+      E-05-05 は busy
+      の回を済みにせず、周期の経過を待たず同じ予定時刻から流し直すと定めるが、docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md の第3.1節は
+      skip 後も interval を待つとし、T-05 はスキップした機会を消化済みとする。次回起動の期待結果が相反するため、busy と対象なしの扱いを区別した同一の規則へ整合させる。
+    message_ja: >-
+      E-05-05 は busy
+      の回を済みにせず、周期の経過を待たず同じ予定時刻から流し直すと定めるが、docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md の第3.1節は
+      skip 後も interval を待つとし、T-05 はスキップした機会を消化済みとする。次回起動の期待結果が相反するため、busy と対象なしの扱いを区別した同一の規則へ整合させる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 229
+    anchor: "| 定期処理の実行結果 | `P-05-02`（実行中）、`P-05-03`（成功・部分完了・スキップ・失敗） | [[stsd-routine-run\\|ステータス定義（定期処理の実行結果）]] |"
+    message: >-
+      状態遷移の参照表にある「実行中」「成功・部分完了・スキップ・失敗」の列挙は、プロセスの完了条件と参照先 STSD にある状態情報の再掲である。この表は状態を変えるプロセス ID と STSD
+      の対応だけにしても判断情報を失わないため、括弧内の状態名を省く。
+    message_ja: >-
+      状態遷移の参照表にある「実行中」「成功・部分完了・スキップ・失敗」の列挙は、プロセスの完了条件と参照先 STSD にある状態情報の再掲である。この表は状態を変えるプロセス ID と STSD
+      の対応だけにしても判断情報を失わないため、括弧内の状態名を省く。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 254
+    anchor: >-
+      | `cdfd-orchestrator`                                          | 定時の起動の発行、停止・再開の調整、操作の要求を受けた監視              |
+      実行結果と理由、流し直し待ちの回数                                         | 次の定時の起動が発行された                                     |
+    message: >-
+      第5.2節は Orchestrator を含む要求先から「操作の結果」を受け取って P-05-03 を完了する流れを示すが、委譲表の Orchestrator
+      行は引き渡す情報が実行結果・理由・待ち回数だけで、戻す条件も次の定時の起動になっている。起動元としての調整と監視操作の委譲を分け、監視操作の要求内容と当該操作の結果を返す条件を定める。
+    message_ja: >-
+      第5.2節は Orchestrator を含む要求先から「操作の結果」を受け取って P-05-03 を完了する流れを示すが、委譲表の Orchestrator
+      行は引き渡す情報が実行結果・理由・待ち回数だけで、戻す条件も次の定時の起動になっている。起動元としての調整と監視操作の委譲を分け、監視操作の要求内容と当該操作の結果を返す条件を定める。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 243
+    anchor: >-
+      | `E-05-05` | `P-05-03`                       | 要求した Job が、別の実行が進行中のためにスキップされた（実行サイクルの
+      busy）                                         | 同じ定義の、今回の起動で後に続く予定時刻の要求   |
+      その回を済みとせず、流し直し待ちの回数を増やして理由を記録する。取りこぼしの扱いが「流さない」の暦の条件と、回数が上限を超えた回は済みとし、上限到達を理由に残す        |
+      次の定時の起動で、周期の条件は経過を待たずに、暦の条件は同じ予定時刻から流し直す                        |
+    message: >-
+      DC-003 が要求する次回判定を変える主要例外の判定可能性について、E-05-05
+      は流し直しの上限値またはその正本参照を示していないため、再試行を続ける回と済みにする回を判定できない。上限と境界条件を確定し、未確定の間は未充足条件として明示する。
+    message_ja: >-
+      DC-003 が要求する次回判定を変える主要例外の判定可能性について、E-05-05
+      は流し直しの上限値またはその正本参照を示していないため、再試行を続ける回と済みにする回を判定できない。上限と境界条件を確定し、未確定の間は未充足条件として明示する。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-verifiability
+    line: 243
+    anchor: >-
+      | `E-05-05` | `P-05-03`                       | 要求した Job が、別の実行が進行中のためにスキップされた（実行サイクルの
+      busy）                                         | 同じ定義の、今回の起動で後に続く予定時刻の要求   |
+      その回を済みとせず、流し直し待ちの回数を増やして理由を記録する。取りこぼしの扱いが「流さない」の暦の条件と、回数が上限を超えた回は済みとし、上限到達を理由に残す        |
+      次の定時の起動で、周期の条件は経過を待たずに、暦の条件は同じ予定時刻から流し直す                        |
+    message: >-
+      E-05-05 の「回数が上限を超えた回」と「上限到達」は終了境界の表現が揃わず、上限値の定義先もない。採用する値または正本への参照、何を一回と数えるか、上限ちょうどと上限超過時の期待動作を明示し、境界値で pass /
+      fail を判定できるようにする。
+    message_ja: >-
+      E-05-05 の「回数が上限を超えた回」と「上限到達」は終了境界の表現が揃わず、上限値の定義先もない。採用する値または正本への参照、何を一回と数えるか、上限ちょうどと上限超過時の期待動作を明示し、境界値で pass /
+      fail を判定できるようにする。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 240
+    anchor: >-
+      | `E-05-02` | `P-05-02`                       |
+      実行する機会がない（周期が未経過、暦の条件に一致する時刻がない、または全定義が無効）                                   |
+      `P-05-03`                                        |
+      何も要求・記録せず正常に終える                                                                                                                                         
+      | 次の定時の起動で判定する                                                                                |
+    message: >-
+      第3章の P-05-02 は無効な定義の即時実行を認めるが、E-05-02
+      は全定義が無効なら要求せず終了するとしており、同じ入力に起動と非起動の両方が成立する。定時起動と人間の即時実行を区別し、表・図の非起動条件を一つの判断に揃える。
+    message_ja: >-
+      第3章の P-05-02 は無効な定義の即時実行を認めるが、E-05-02
+      は全定義が無効なら要求せず終了するとしており、同じ入力に起動と非起動の両方が成立する。定時起動と人間の即時実行を区別し、表・図の非起動条件を一つの判断に揃える。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 229
+    anchor: "| 定期処理の実行結果 | `P-05-02`（実行中）、`P-05-03`（成功・部分完了・スキップ・失敗） | [[stsd-routine-run\\|ステータス定義（定期処理の実行結果）]] |"
+    message: >-
+      P-05-02 に併記した「実行中」は、参照先 stsd-routine-run が running の状態名として定める「試行中」と一致しない。別状態と誤解させないよう正本の名称に揃えるか、状態名の併記を省いてプロセスと
+      STSD の対応だけを示す。
+    message_ja: >-
+      P-05-02 に併記した「実行中」は、参照先 stsd-routine-run が running の状態名として定める「試行中」と一致しない。別状態と誤解させないよう正本の名称に揃えるか、状態名の併記を省いてプロセスと
+      STSD の対応だけを示す。
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-ops-operability
+    line: 245
+    anchor: >-
+      | `E-05-07` | `P-05-03`                       | 段の要求が失敗した、または部分完了で返った（AI Agent
+      の利用制限による実行サイクルの中断を含む）                        | なし（後続の段は前段の結果にかかわらず要求する） | 段別の結果と理由を記録して集約し、その回を済みにする。job run
+      のない失敗は失敗記録に残す                                                                                |
+      次の機会、人間の即時実行の指示、または中断した job run の再開（`cdfd-exec-cycle` の `E-07-02`）で続ける |
+    message: >-
+      E-05-07 は段の要求が結果を返した場合を扱う一方、試行開始の記録後に中断して結果が確定しない場合や、結果更新後に履歴記録だけが失敗した場合の停止範囲・確認担当・再開条件がない。参照先 stsd-routine-run
+      の第3.2節・M-01 にある復旧未決を本書の例外または未決事項へ接続し、次回判定を続けてよい条件を明示する。
+    message_ja: >-
+      E-05-07 は段の要求が結果を返した場合を扱う一方、試行開始の記録後に中断して結果が確定しない場合や、結果更新後に履歴記録だけが失敗した場合の停止範囲・確認担当・再開条件がない。参照先 stsd-routine-run
+      の第3.2節・M-01 にある復旧未決を本書の例外または未決事項へ接続し、次回判定を続けてよい条件を明示する。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 2
+  total: 3
+  unsatisfied:
+    DC-003:
+      - QE
+  detail_ref: cdfd-routine-grade-criteria
+size_metrics:
+  characters: 8694
+  sample: specdojo:cdfd-sample
+  sample_characters: 8858
+  sample_ratio: 0.98
+  operations_characters: 401
+  operations_ratio: 0.05
