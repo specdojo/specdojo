@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T13:52:55Z"
   due_on: "2026-12-10"
-  block_reason: "parent validation failed: lint-fm-changed, test-docs, test-unit"
 ---
 
 # PJR-K3N0 翻訳の古さの判定を、commit のハッシュから正本の中身のハッシュに置き換える
