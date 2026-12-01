@@ -39,6 +39,7 @@ specdojo:
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-02）: 1 回目は prettier の引用符の規則を自前で真似る `dumpPrettierStable` を足したが、利用者の決定により、prettier の API で整える方式に替える。`src/shared/markdown-format.ts` の prettier の API（`format`・`resolveConfig`・`getFileInfo` と `.prettierignore` の扱い）を使う処理を YAML にも使えるように広げ、grade の結果と criteria を書いた直後（stage と checkpoint の前）にその処理で整える。自前の引用符の規則（`dumpPrettierStable` と `toPrettierQuotedScalar`）は消す。1 回目の checkpoint の index と root の写しを揃える直し（`alignCheckpointWithCommit`）は残してよい。prettier の API が非同期のため、呼び出し側を非同期に変える範囲が大きくなる場合は、どこまで変えたかと理由を個票の対応結果に書く。依存（`package.json`）は足さない。
 
 ## 4. 作業内容
 
