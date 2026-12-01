@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from
 import { extname, join, relative, resolve, sep } from "node:path";
 import type { Command } from "commander";
 import { RUN_ORIGINS, runDirectoryName, runRecordsDirectory } from "../shared/run-records.js";
+import { isInSyncScope, resolveSyncBranchTargets } from "../shared/register-branch.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { addProjectOptions, resolveProjectContext, resolveProjectId } from "./core.js";
 import { qualifyTaskId } from "./shared.js";
@@ -10,6 +11,10 @@ import { listRegisteredWorktrees, worktreeNameFromTaskId } from "./worktree.js";
 // 既存の run ディレクトリを、項目 ID を繰り返さない名前へ移す（PJR-ZXC8）。
 // `runs/<出どころ>/<項目 ID>/<項目 ID>-<UTC>-<rand>/` → `runs/<出どころ>/<項目 ID>/<UTC>-<rand>/`。
 // 移動は作業ツリーの rename で、Git の index は変えない。stage と commit は呼び出し側が行う。
+// rename なので、git の管理外のファイル（.gitignore で除いたログなど）も run と一緒に移る。
+// 専用ブランチ（sync・register_sync）を有効にした project では、専用ブランチの範囲のファイル
+// （exec のイベント）を書き換えない。イベントは追記だけの記録で統合先では commit できないため、
+// 古い置き場を指す参照は読む側（resolveRunRecordRef）で新しい置き場へ読み替える。
 
 /** Windows の既定の上限（MAX_PATH 260）から clone 先のディレクトリ分を引いた、リポジトリの根からの目安。 */
 export const RUN_RECORD_PATH_BUDGET = 200;
@@ -24,6 +29,10 @@ export type RunDirectoryShortening = {
   moves: RunDirectoryMove[];
   updates: { path: string; content: string }[];
   skipped: { path: string; reason: string }[];
+  /** Run directories without files (stopped runs); they are left in place. */
+  emptyRuns: string[];
+  /** Files on a sync branch that reference a moved run; left unchanged and read through. */
+  keptReferences: string[];
   files: number;
   longestBefore: LongestPath;
   longestAfter: LongestPath;
@@ -75,11 +84,17 @@ function retainedItems(repoRoot: string, projectId: string | undefined): (item: 
   };
 }
 
+export type RunDirectoryShorteningOptions = {
+  /** Repo-relative paths that must not be rewritten (files owned by a sync branch). */
+  keepReferences?: (path: string) => boolean;
+};
+
 /** Plan the moves and reference updates; nothing is written. */
 export function planRunDirectoryShortening(
   repoRoot: string,
   executionPath: string,
   projectId?: string,
+  options: RunDirectoryShorteningOptions = {},
 ): RunDirectoryShortening {
   const root = resolve(repoRoot);
   const execution = resolve(executionPath);
@@ -88,6 +103,7 @@ export function planRunDirectoryShortening(
   const isRetained = retainedItems(root, projectId);
   const moves: RunDirectoryMove[] = [];
   const skipped: RunDirectoryShortening["skipped"] = [];
+  const emptyRuns: string[] = [];
   const renamed = new Map<string, string>();
 
   for (const origin of RUN_ORIGINS) {
@@ -104,7 +120,9 @@ export function planRunDirectoryShortening(
         }
         if (target === name) continue;
         const from = join(itemDirectory, name);
-        if (retained) {
+        if (filesBelow(from).length === 0) {
+          emptyRuns.push(repoRef(from));
+        } else if (retained) {
           skipped.push({ path: repoRef(from), reason: "retained exec worktree" });
         } else if (
           names.includes(target) ||
@@ -122,6 +140,7 @@ export function planRunDirectoryShortening(
   // Path fields and prose in structured records point at run directories. Rewrite only the
   // exact `runs/<origin>/<item>/<run>` segment; log bodies stay as they were captured.
   const updates: RunDirectoryShortening["updates"] = [];
+  const keptReferences: string[] = [];
   if (renamed.size > 0) {
     for (const path of filesBelow(execution)) {
       if (!REFERENCE_EXTENSIONS.has(extname(path))) continue;
@@ -133,7 +152,9 @@ export function planRunDirectoryShortening(
           return target ? `runs/${origin}/${item}/${target}` : match;
         },
       );
-      if (content !== original) updates.push({ path: repoRef(path), content });
+      if (content === original) continue;
+      if (options.keepReferences?.(repoRef(path))) keptReferences.push(repoRef(path));
+      else updates.push({ path: repoRef(path), content });
     }
   }
 
@@ -147,6 +168,8 @@ export function planRunDirectoryShortening(
     moves,
     updates,
     skipped,
+    emptyRuns,
+    keptReferences,
     files: before.length,
     longestBefore: longest(before),
     longestAfter: longest(after),
@@ -173,6 +196,8 @@ export function formatRunDirectoryShortening(
   const lines = [
     `${dryRun ? "[dry-run] " : ""}run directories: ${plan.moves.length} moved, ${plan.skipped.length} skipped; reference files updated: ${plan.updates.length}`,
     `files under runs/: ${plan.files}; over ${RUN_RECORD_PATH_BUDGET} characters: ${plan.overBudgetBefore} -> ${plan.overBudgetAfter}`,
+    `empty run directories left in place: ${plan.emptyRuns.length}`,
+    `sync branch files left unchanged (legacy references are read through): ${plan.keptReferences.length}`,
     `longest path: ${plan.longestBefore.length} -> ${plan.longestAfter.length} characters`,
     `  ${plan.longestAfter.path}`,
     ...plan.skipped.map((entry) => `skipped: ${entry.path} (${entry.reason})`),
@@ -192,7 +217,11 @@ export function registerShortenRunDirsCommand(exec: Command): void {
     try {
       const { executionPath } = resolveProjectContext(opts);
       const root = specdojoRootDir();
-      const plan = planRunDirectoryShortening(root, executionPath, resolveProjectId(opts));
+      const projectId = resolveProjectId(opts);
+      const targets = projectId ? resolveSyncBranchTargets(projectId) : [];
+      const plan = planRunDirectoryShortening(root, executionPath, projectId, {
+        keepReferences: (path) => isInSyncScope(targets, path),
+      });
       if (!opts.dryRun) applyRunDirectoryShortening(root, plan);
       process.stdout.write(formatRunDirectoryShortening(plan, Boolean(opts.dryRun)));
     } catch (error) {

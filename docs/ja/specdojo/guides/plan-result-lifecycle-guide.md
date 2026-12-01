@@ -125,13 +125,28 @@ git add -A docs/ja/projects/<project-id>/execution
 ```text
 [dry-run] run directories: 1928 moved, 2 skipped; reference files updated: 7792
 files under runs/: 17160; over 200 characters: 492 -> 0
+empty run directories left in place: 0
+sync branch files left unchanged (legacy references are read through): 0
 longest path: 263 -> 195 characters
 ```
 
 - 移すのは作業ツリーの rename だけで、Git の index は変えません。stage と commit は利用者が行います。
+- rename なので、git の管理外のファイル（`.gitignore` で除いた `post-integration.log` など）も run と一緒に移ります。
 - execution 配下の `*.json`・`*.jsonl`・`*.md`・`*.yaml`・`*.yml` にある `runs/<出どころ>/<項目 ID>/<run>` の参照を新しい名前へ書き換えます。ログ（`*.log`）の本文と、execution の外（個票など）の記述は変えません。
 - 作業中の exec worktree が残っている項目の run と、移し先が既にある run は飛ばし、`skipped:` に理由を出します。run の実行中には流さず、worktree を片付けてから流し直します。
+- ファイルの無い run のディレクトリ（途中で止まった run の残り）は移さず、`empty run directories left in place:` に件数を出します。`exec validate --records-only` は空のディレクトリを記録の欠けとして誤りにするため、中身が無いことを確かめて消してから検査します。
 - 2 回目以降は移すものがなく、何も書き換えません。
+
+#### 2.3.1. 専用ブランチを有効にした project
+
+登録簿の専用ブランチ（`sync`・`register_sync`）を有効にした project では、専用ブランチの範囲のファイル（`execution/exec/events/` の exec のイベント）を書き換えません。イベントは追記だけの記録で、統合先で書き換えると `register-branch-guard` が commit を止めるためです。書き換えずに残したファイルの件数は `sync branch files left unchanged` に出ます。イベントに残る古い置き場の参照（`pipeline_state_ref`・`evidence_ref` など）は、読むときに新しい置き場へ読み替えます。そのため移し替えの後も、`exec run` の再開・`exec status`・`exec watch` は古い記録も新しい記録も読めます。
+
+手順は専用ブランチを使わない project と同じで、統合先（`project/<project-id>/develop` など）で流して commit します。
+
+1. `exec run`・`exec cycle`・予約の列が走っていないことを確かめ、残っている exec worktree を片付ける。
+2. `--dry-run` で、移す件数・飛ばす run・空の run・書き換えずに残す専用ブランチのファイルの件数を確かめる。
+3. 本番を流し、`git add -A docs/ja/projects/<project-id>/execution` で stage する。イベントは変わらないため stage されず、`register-branch-guard` を通って commit できる。
+4. `specdojo exec validate --project <project-id> --records-only` と、もう一度 `--dry-run` を流し、移すものが 0 件であることを確かめる。
 
 項目 ID を繰り返す配置より前の旧配置の扱いは次のとおりです。
 

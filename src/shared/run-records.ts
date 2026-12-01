@@ -73,6 +73,31 @@ export function isRunDirectoryOf(itemId: string, runId: string, directoryName: s
   }
 }
 
+const RUN_REF_IN_PATH =
+  /^(.*[\\/]runs[\\/](?:register|schedule|job)[\\/]([^\\/]+)[\\/])([^\\/]+)((?:[\\/].*)?)$/;
+
+/**
+ * Resolve a path recorded before `exec shorten-run-dirs` (PJR-ZXC8). Exec events are
+ * append-only and keep the legacy run directory (`<item>/<item>-<UTC>-<rand>/`); when that
+ * path is gone, the same file in the short directory is returned. Otherwise the path is
+ * returned unchanged.
+ */
+export function resolveRunRecordRef(path: string): string {
+  if (existsSync(path)) return path;
+  const match = RUN_REF_IN_PATH.exec(path);
+  if (!match) return path;
+  const [, itemDirectory = "", item = "", run = "", rest = ""] = match;
+  let short: string;
+  try {
+    short = runDirectoryName(item, run);
+  } catch {
+    return path;
+  }
+  if (short === run) return path;
+  const candidate = `${itemDirectory}${short}${rest}`;
+  return existsSync(candidate) ? candidate : path;
+}
+
 function recordPathsIn(directory: string) {
   return {
     directory,

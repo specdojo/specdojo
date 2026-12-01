@@ -1,0 +1,48 @@
+2 回目の実行で求められた直す点を入れました。専用ブランチを有効にした project でも、移し替えを `register-branch-guard` に止められずに commit できます。追加・変更したテストは通りました。prj-0001 の実際の移し替えは、完了条件どおり executor では流していません。
+
+**決めたこと:** exec のイベントは書き換えず、古い置き場を指す参照を読むときに新しい置き場へ読み替える方法（推奨の 1 つ目）にしました。イベントは追記だけの記録で、書き換えると専用ブランチと統合先の両方で commit を合わせる必要があるためです。
+
+**コードの変更:**
+- `src/shared/run-records.ts`: 読み替えの関数 `resolveRunRecordRef` を足しました。参照先が無く、短い名前のディレクトリに同じファイルがあれば、そちらを返します。
+- `src/exec/pipeline-state.ts`・`src/exec/watch-scan.ts`: 再開時の `pipeline_state_ref`・`artifact_ref` と、`exec watch` の `evidence_ref` をこの関数で読むようにしました。
+  - `exec status` はイベントの状態だけを読み、参照のパスを読まないので変えていません。
+  - register の `--resume` は run のディレクトリを走査して state を探すため、移した後もそのまま読めます。
+- `src/exec/shorten-run-dirs.ts`:
+  - 専用ブランチの範囲のファイル（exec のイベント）は書き換えません。書き換えずに残した件数を `sync branch files left unchanged` に出します。統合先で commit できないファイルは、これで 0 件になります。
+  - ファイルの無い run のディレクトリは移さず、`--dry-run` でも本番でも `empty run directories left in place` に件数を出します。
+  - 専用ブランチを使わない project は、これまでどおりイベントも書き換えます。
+
+**prj-0001 での `--dry-run`（修正後のソースで実行、書き込みなし）:**
+
+```text
+[dry-run] run directories: 1931 moved, 2 skipped; reference files updated: 7442
+empty run directories left in place: 0
+sync branch files left unchanged (legacy references are read through): 362
+longest path: 263 -> 195 characters
+```
+
+残すイベントは 362 件で、前回止まったときの件数と一致します。`npx specdojo` は古い `dist` を使うため、修正後の数字は `npx tsx src/specdojo.ts` で取りました。統合の後は build してから流してください。
+
+**テスト:**
+- 新しい統合テスト `tests/src/exec/shorten-run-dirs.integration.test.ts` で、専用ブランチを有効にした repo での次の点を確かめました。
+  - イベントは stage されず、`checkRegisterGuard` が違反 0 件を返し、commit が通る。
+  - `.gitignore` で除いたログも run と一緒に移る。
+  - その後 `validateRunRecordLayout` が通り、古い `pipeline_state_ref` から state を読める。
+- 単体テストを 3 件足しました（イベントを残して読み替える・空の run を残す・古い参照から再開する）。
+
+**文書と個票:**
+- plan/result ライフサイクルガイドに、専用ブランチを有効にした project の手順、空の run の扱い、git 管理外のファイルも一緒に移ることを足しました。
+- コマンドリファレンスの `exec shorten-run-dirs` の行も直しました。
+- 個票の作業内容に No 6〜9 を `done` で足しました。対応結果には、決めたこと・修正後の `--dry-run`・移し替えの手順・CHANGELOG と移行の注意の文案を書きました。No 5（prj-0001 の移し替え）はオーケストレーターが流すため `open` のままです。
+
+**残った問題:** 空の run のディレクトリがあると `exec validate --records-only` は誤りにします。コマンドは消さないので、中身を確かめて手で消す手順にしました。prj-0001 は今 0 件です。
+
+**確認:**
+- 変えたテストファイルの vitest（単体 2 ファイル・統合 1 ファイル）、`validate:history-links`、変えた文書 3 件の `markdownlint-cli2`、prettier はすべて通りました。
+- typecheck・lint・テスト全体は親 runner が流します。
+
+保護された設定と `CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の実行の直す点を実装した。専用ブランチを有効にした project では exec のイベントを書き換えず、古い置き場への参照を読むときに新しい置き場へ読み替える（resolveRunRecordRef）。空の run のディレクトリは移さず件数を示し、書き換えずに残す専用ブランチのファイルの件数を --dry-run に出す。専用ブランチ有効の repo で移し替えから commit までが register-branch-guard を通る統合テストと単体テスト 3 件を足し、ガイド・コマンドリファレンス・個票を更新した。prj-0001 の --dry-run（修正後）では 362 件のイベントを残し、空の run は 0 件。prj-0001 の実際の移し替えは流していない。","handoff":["prj-0001 の既存の記録の移し替え（個票の作業内容 No 5）は完了条件により executor では流していない。統合の後に、オーケストレーターが利用者の承認のもとで、個票の「移し替えの手順（prj-0001）」に従って流す。npx specdojo は古い dist を使うため、先に build してから流すこと。修正後のソースでの --dry-run は、1931 件移動・2 件スキップ（worktree が残る run）・参照の書き換え 7442 件・exec のイベント 362 件は書き換えない・空の run 0 件・最長のパス 263→195 文字。","決めたこと: exec のイベントは書き換えず、古い置き場を指す参照を読むときに新しい置き場へ読み替える方法（推奨の 1 つ目）にした。イベントは追記だけの記録で、書き換えると専用ブランチと統合先の両方で commit と register branch-merge を合わせる必要があるため。専用ブランチを使わない project では、これまでどおりイベントも書き換える。","空の run のディレクトリはコマンドでは消さず、件数だけを出す。exec validate --records-only は空のディレクトリを誤りにするため、ガイドには中身を確かめて手で消してから検査すると書いた。","CHANGELOG の文案（移行の注意に、専用ブランチ・git 管理外のファイル・空の run の扱いを追記した）は個票の「CHANGELOG に書く事項」にある。CHANGELOG.md は変えていない。"],"validations":[{"command":"npx vitest run tests/src/exec/shorten-run-dirs.test.ts tests/src/exec/pipeline-state.test.ts","status":"passed","summary":"16 tests passed"},{"command":"npx vitest run -c vitest.integration.config.ts tests/src/exec/shorten-run-dirs.integration.test.ts","status":"passed","summary":"1 test passed (sync-enabled migration commits through register-branch-guard)"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0, no violations"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-zxc8-run-record-short-paths.md docs/ja/specdojo/guides/plan-result-lifecycle-guide.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"0 issues in 3 files"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-zxc8-run-record-short-paths.md","status":"passed","summary":"changed md/ts files formatted with prettier --write; check passes"},{"command":"npx tsx src/specdojo.ts exec shorten-run-dirs --project prj-0001 --dry-run","status":"passed","summary":"1931 moved, 2 skipped, 7442 reference updates, 362 sync branch files left unchanged, 0 empty runs, longest 263 -> 195"}]}
+</specdojo_executor_evidence>

@@ -20,6 +20,7 @@ import { readRegisterEventsFromContent, registerEventFilePath } from "../registe
 import type { PjrItem } from "../register/item.js";
 import { buildEvent, foldEventsToState, readAllEventFiles, writeEventFile } from "./events.js";
 import { listQueueRecords, queueLockPath, type QueueRecord } from "./queue.js";
+import { resolveRunRecordRef } from "../shared/run-records.js";
 import { buildInitialStateFromStrategy } from "./schedule/initial.js";
 import type { ExecEventV1 } from "./types.js";
 import {
@@ -369,7 +370,9 @@ export function collectScheduleObservations(
         ...(block && !meta?.pipeline_stage && meta?.limit_deferred === undefined
           ? { manual: true }
           : {}),
-        logs: evidence ? readRunLogs(dirname(resolve(context.root, evidence)), context.root) : [],
+        logs: evidence
+          ? readRunLogs(dirname(resolveRunRecordRef(resolve(context.root, evidence))), context.root)
+          : [],
       });
     } else if (state.state === "doing" && !context.runLive && isStale(context, state.last_ts)) {
       observations.push({
