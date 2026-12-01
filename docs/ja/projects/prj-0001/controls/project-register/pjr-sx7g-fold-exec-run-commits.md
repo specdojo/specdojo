@@ -24,6 +24,7 @@ specdojo:
 ## 2. 入力
 
 - 直近 2,000 件の commit のうち約 1,960 件が記帳で、exec の実行の途中の commit が多い（2026-12-01 の調べ）。v0.12.0 に入れる（2026-12-01 の利用者の判断）。
+- CDFD の残りを epic の track で流す前に、schedule のタスクの実行も対象に含めて流す（2026-12-01 の利用者の判断）。
 
 ## 3. 完了条件
 
@@ -38,6 +39,8 @@ specdojo:
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。commit の数と形が変わるため、「利用者から見て動きが変わる点」の文案も書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- schedule のタスクの実行（`exec run --auto`・`--track`・`--task`、夜間の実行）も対象に入れる。1 件のタスクの成功した実行で develop の上に作る記帳の commit を、register の項目と同じ目安まで減らす。schedule の状態（claim・complete・block などのイベント）の扱いは、register の項目と揃える。
+- 統合テストで、schedule のタスクの成功した実行の commit の数と、止まったタスクの再開（`exec resume --task`）も確かめる。
 
 ## 4. 作業内容
 
