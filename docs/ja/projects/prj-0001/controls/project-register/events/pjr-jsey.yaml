@@ -6217,3 +6217,16 @@
       from: "2026-12-01"
       to: "-"
   previous_event_id: reg_fbc923a5ca8344e2b22a0f33d0ed0d40
+- v: 1
+  id: reg_57d59047ea6943d9a034b37fcfd1d658
+  ts: "2026-12-01T03:30:26Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_d7c20584818846858f780f8584f2fe6a
