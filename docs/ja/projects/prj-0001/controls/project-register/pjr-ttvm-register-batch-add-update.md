@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -41,14 +41,46 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                         | 担当 | 状態 | メモ                                                                               |
+| --- | ---------------------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------- |
+| 1   | `register add` / `update` に `--batch <file>`（YAML、schema 検査）を実装する | DEV  | done | `src/register/batch.ts`、`create-commands.ts`、`section.ts`                        |
+| 2   | 統合テスト（1 commit、検査失敗で無書き込み、update 複数、sync）を追加する    | DEV  | done | `tests/src/register/batch.integration.test.ts`（9 件、単独実行で通過）             |
+| 3   | コマンドリファレンスと登録簿の運用ガイドを直す                               | DEV  | done | `command-reference.md`、`register-operation-guide.md`                              |
+| 4   | オーケストレーターの skill・本文の案を書く                                   | DEV  | open | `.agents/` `.claude/` は保護された設定のため変更不可。案は対応結果の「保護設定」へ |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `register add --batch <file>` と `register update --batch <file>` を追加した。YAML の `items` を ajv の schema で検査し、不備は全件分まとめて報告して何も書かない。章は `sections`（章名: 本文）で指定する。
+- 書き込みは既存の複数項目の記帳（`runRegisterMutation` に配列）に載せたため、ロックと `register build` は 1 回、commit は 1 件になる。subject と `{id}` は全項目の ID をカンマ区切りで含む。sync 有効の project でも登録簿ブランチへの commit は 1 件（統合テストで確認）。
+- `--commit` なしでは、最初の項目を書く前に全項目を dry-run で検査する。`--dry-run` は項目ごとに仮 ID と個票を表示する。
+- 単体指定の `--type` / `--title`（add）と `--id`（update）は commander の必須指定から手動検査へ変えた。メッセージは `required option '--type <type>' not specified (or use --batch)`。
+
+### 5.2. 決めた内容と理由
+
+- 書式は YAML、キーは snake_case（`depends_on` など）。既存 CLI オプションと 1 対 1 に対応させ、未知のキーは schema で拒否する。
+- 同じ batch の別項目への `depends_on` / `from` は拒否する。dry-run では先の項目の個票が無く、dry-run と実書き込みで結果が割れるため。
+- `--batch` と単体の項目オプションの併用は拒否する。どちらが効くか曖昧になるため。
+- 外部 project（`external_projects`）への `--batch` は対象外。既存の外部委譲は項目の単体指定を前提とするため、未対応のまま。_ASSUMPTION_: 必要になったら別項目で扱う。
+- schema は TS 内の定義（`registerBatchSchema`）とし、`docs/specdojo/schemas/v1` へは置かない（schema 一覧の検査対象を増やさないため）。
+
+### 5.3. 保護設定（案）
+
+- `.agents/skills/specdojo-onboarding/SKILL.md` と `.agents/skills/prj-0001-release/SKILL.md`、および orchestrator 本文（`.agents/specdojo-orchestrator.agent.md` と 4 環境のラッパー）の起票手順に、次を足す案。保護のため未変更。
+  - 「複数の項目を起票・更新するときは、1 件ずつ `register add` / `update` を繰り返さず、`--batch <file>`（YAML の `items`）で 1 回の記帳と 1 件の commit にまとめる。書式は command-reference の `register add --batch`」。
+  - 完了条件を書く skill では、`sections: { 完了条件: | ... }` の例を 1 つ添える。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Added
+- 文案: `register add` と `register update` に `--batch <file>` を追加した。複数の項目を 1 回の記帳と 1 件の commit で起票・更新でき、1 件でも検査に落ちた場合は何も書かない。
+
+### 5.5. 検証
+
+- `npx vitest run tests/src/register/batch.integration.test.ts --config vitest.integration.config.ts`: 9 件通過。`tests/src/register` の単体テスト 547 件通過。`npm run typecheck` 通過。ESLint は既存の行数の警告のみ。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]]
+- [[specdojo:register-operation-guide|登録簿の運用ガイド]]
