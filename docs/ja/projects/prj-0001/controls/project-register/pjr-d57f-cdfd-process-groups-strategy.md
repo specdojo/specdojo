@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-d57f-cdfd-process-groups-strategy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-01T14:27:00Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T16:26:30Z"
+  conclusion: track cdfd-process-groups の strategy と track を作った。7 文書 × 5 段の 35 タスクで、タスク ID は `T-CDFD-PROCESS-GROUPS-<4 桁>` の形になった。
   derived_from:
     - PJR-0YZX
   depends_on:

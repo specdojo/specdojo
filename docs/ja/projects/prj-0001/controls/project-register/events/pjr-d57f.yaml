@@ -73,3 +73,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_bd8319fa77d74ce0b204d5138812eb9d
+- v: 1
+  id: reg_3cd3d812ffc940518310a688e67b7d68
+  ts: "2026-12-01T16:26:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 生成した track のタスク ID・成果物・段を確かめ、exec refresh で retrofit の 6 件が ready になり、親の検証が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: track cdfd-process-groups の strategy と track を作った。7 文書 × 5 段の 35 タスクで、タスク ID は `T-CDFD-PROCESS-GROUPS-<4 桁>` の形になった。
+  previous_event_id: reg_81fc8bd6971845d0af6c7ad3b84115d2
