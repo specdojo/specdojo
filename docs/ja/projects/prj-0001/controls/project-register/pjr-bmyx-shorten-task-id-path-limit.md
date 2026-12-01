@@ -46,14 +46,67 @@ Windows のパスの上限に、clone した作業ツリーと exec の worktree
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                           | 担当 | 状態 | メモ                                                                                                                                    |
+| --- | ---------------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 長い新規タスク ID の短縮と旧 ID の読み取り互換 | DEV  | done | 28文字を超える新規 ID をハッシュ化。依存・phase・横断 pass・再開・dashboard の解決を対応                                                |
+| 2   | パス長の目安と読み取り専用の件数確認           | DEV  | done | 160文字。実行記録とイベントの超過331件は過去の記録として除外、対象内の超過0件                                                           |
+| 3   | テスト追加・導入ガイド・sandbox 内の検査       | DEV  | done | 境界・旧記録・横断 pass・commit tree のテストを追加。build、整形、Markdown、catalog、履歴リンク検査を実施。親検証の実行は runner が担当 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. ID の決定と互換性
+
+新規生成時の基本形式が28文字を超えた場合だけ、`T-H<track の SHA-256 先頭8桁>-<基本形式全体の SHA-256 先頭16桁>`（28文字）にする。全体のハッシュには phase・cycle・iteration も含める。入力に挙がる ID は実測77文字で、`T-H5d6599f9-0384cc8701b5e796` になる。文字列の単純な切り詰めを避け、入力が同じなら同じ ID を得るため、この方式を採った。track の大文字化と `task_suffix` の意味は維持する。
+
+短縮 ID は track YAML の `id` に明記する。成果物と phase は既存の `local_id`・`phase_suffix`・`phase_set`・`phase_id` で解決し、横断 pass は旧 ID と新 ID の両方で strategy を引けるようにした。ready の一覧から外れたタスクの再開も schedule の明示メタデータを使う。
+
+1つの track を再生成するとき、共通 milestone から未再生成の別 track への依存は、保存済みの旧 ID を維持する。別 track の参照だけが先に新 ID へ変わって切れることを防ぐ。dashboard の成果物リンクと持ち込み plan の解決も、短縮 ID の文字列から成果物を推測せず明示メタデータを使う。
+
+既存 track の明示 ID と、ID のないタスクの旧形式の導出、既存イベント・実行記録はそのまま読む。今回、既存 track の再生成・記録の移動は行わない。進行中の状態を失わないことを優先したためである。既存 track を `schedule build --force` で再生成すると長い ID は変わり、旧 ID の完了・中断状態は引き継がない。再生成の前に利用者が進行中のタスクの扱いを決める必要がある。
+
+### 5.2. パス長の目安
+
+リポジトリの根からファイル名までの相対パスを160文字以内とし、Windows の終端を除く259文字から根の配置用に99文字を残す。例ではユーザー名10文字、app 名 `specdojo`（8文字）、project ID `prj-0001`（8文字）、タスク ID は最大28文字とする。
+
+| 配置                                                                       | 根の文字数（末尾の区切りを含む） | 160文字の相対パスを足した長さ |
+| -------------------------------------------------------------------------- | -------------------------------- | ----------------------------- |
+| `C:\Users\<name>\workspaces\specdojo-workspace\specdojo\`                  | 59                               | 219                           |
+| `C:\Users\<name>\workspaces\specdojo-workspace\worktrees\prj-0001-<task>\` | 98                               | 258                           |
+
+`exec validate` と `--records-only` の両方で `runs/` と `exec/events/` のファイルの超過を `[path-too-long]` のエラーにする。`--commit` の検査も同じ相対パスを使う。UTC・rand・ログのファイル名は変更しない。長いユーザー名・app 名・project ID、別の worktree 配置には一律の保証をせず、実際の根を99文字以内にするか、より浅い配置を使う。
+
+### 5.3. 既存記録の測定と扱い
+
+`npm start -- exec shorten-run-dirs --project prj-0001 --dry-run` による測定結果:
+
+| 対象            | ファイル数 | 160文字超過 | 検査対象に残る超過 |
+| --------------- | ---------- | ----------- | ------------------ |
+| 実行記録        | 17,220     | 248         | 0                  |
+| exec のイベント | 3,929      | 83          | 0                  |
+| 合計            | 21,149     | 331         | 0                  |
+
+実行記録の最長は195文字、イベントは188文字。2026-12-01 00:00:00 UTC より前の記録を、パス長の検査だけから除外する。run のディレクトリ名の日付（旧ミリ秒形式も含む）、イベントのファイル名の日付で判定し、日付のない human／job の run は result の `started_at` を使う。日付不明は除外しない。配置・欠落の検査は引き続き適用する。過去の参照と専用ブランチの追記専用イベントを維持するため、移し替えは採らない。
+
+除外は物理パスを縮めない。過去の195文字のファイルを既定例の worktree に置くと `98 + 195 = 293` 文字なので、古い記録を含む prj-0001 は根を64文字以内に浅くするか、長いパスに対応する環境が必要になる。旧 ID の長いタスクの worktree も別途配置を確かめること。dry-run では旧 run の移動候補1件が残存 worktree により skip されたが、この記録も上記の過去の記録に含まれるため、移動・削除しなかった。
+
+### 5.4. 検証と申し送り
+
+- `npm run build`、Prettier、変更 Markdown の markdownlint、`node --import tsx tools/catalog-validate-if-configured.mjs`、`npm run validate:history-links` を実行し成功した。catalog の既存の re-export・未作成成果物などの警告は対象外として残す。
+- 単体テストに28文字の境界、決定性、phase・反復による区別、旧 track の読み取り、メタデータ復元、横断 pass の依存と旧 ID 互換、160／161文字の境界、過去の日時の除外と境界日時・不明日時の検出を追加した。commit tree での検出は統合テストにも追加した。
+- 単一 track の再生成時に別の旧 track の milestone 参照を保つ回帰テストも追加した。`kata-wave-6-project` の dry-run は成功し、実データの生成関数の確認でも46タスクの明示 ID が最大28文字、共通 milestone 76件の依存先の欠落0件を確認した。`register build` も成功した。
+- `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` とその他の指定済み親検証は pipeline の指示に従い executor では実行せず、親 runner の結果で確認する。
+- 作業ツリーの `exec validate --records-only` は今回の run の `evidence.json` 未生成だけを報告した。これは runner が executor 終了後に作る記録なので、手で作成していない。`--records-only --commit HEAD` は sandbox の `spawnSync git EPERM` により検査できず、親 runner／ホスト側での確認へ申し送る。
+- result は reporter／runner が記入する。保護された設定と `CHANGELOG.md` は変更していない。
+
+### 5.5. CHANGELOG に書く事項
+
+- Changed: 長い schedule の新規タスク ID を最大28文字に短縮し、既存 ID の読み取りを維持した。
+- Added: exec の記録・イベントの相対パス160文字の検査と過去の記録の除外件数表示、Windows の浅い配置・長いパスの設定の案内を追加した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:schedule-design-guide|Schedule設計ガイド]]
+- [[specdojo:sch-rulebook|スケジュール作成ルール]]
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]
+- [[specdojo:quick-start-guide|Quick Start ガイド]]
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
