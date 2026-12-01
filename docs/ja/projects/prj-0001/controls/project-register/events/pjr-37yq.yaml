@@ -54,3 +54,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_a889c0e1ba6242f8ad563410669ec6f5
+- v: 1
+  id: reg_ba863e2d8e2e4bc88ba152b85a2730b7
+  ts: "2026-12-01T12:28:16Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+  previous_event_id: reg_87305d15feaf46c5a40eecdf46e68ec7
