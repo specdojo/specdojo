@@ -57,3 +57,29 @@
       from: "[\"PJR-ZXC8 の移し替えの後も、exec の worktree（`<app>-workspace`/worktrees/ の下）では最長のパスが 268 文字前後になり、Windows の上限を超える（2026-12-01 の計算）。\",\"利用者の配置は C:\\\\Users\\\\`<name>`\\\\workspaces\\\\`<app>-workspace`\\\\`<app>` である（利用者の申告）。\",\"LongPathsEnabled は管理者の権限が要るため、管理者の権限が無い環境でも効く対策とする。UTC と rand を短くする案は、効果が小さく run ID の互換の手間が要るため採らない（2026-12-01 の会話）。\"]"
       to: "[\"PJR-ZXC8 の移し替えの後も、exec の worktree（`<app>-workspace`/worktrees/ の下）では最長のパスが 268 文字前後になり、Windows の上限を超える（2026-12-01 の計算）。\",\"利用者の配置は `C:\\\\Users\\\\<name>\\\\workspaces\\\\<app>-workspace\\\\<app>` である（利用者の申告）。\",\"LongPathsEnabled は管理者の権限が要るため、管理者の権限が無い環境でも効く対策とする。UTC と rand を短くする案は、効果が小さく run ID の互換の手間が要るため採らない（2026-12-01 の会話）。\"]"
   previous_event_id: reg_f1990438bf344e06adf56ba34f04a5a2
+- v: 1
+  id: reg_802246b6cf4c4931b1d1a08badcca1e7
+  ts: "2026-12-01T11:23:13Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3e5eca8caa97418dbd83da0db5ef92f6
+- v: 1
+  id: reg_4b1ef4486e684d289077518597ce0e04
+  ts: "2026-12-01T11:43:38Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_802246b6cf4c4931b1d1a08badcca1e7
