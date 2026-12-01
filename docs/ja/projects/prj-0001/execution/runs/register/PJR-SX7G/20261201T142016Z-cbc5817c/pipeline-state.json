@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-SX7G",
   "run_id": "pjr-sx7g-20261201T142016Z-cbc5817c",
-  "updated_at": "2026-12-01T14:41:43.215Z",
+  "updated_at": "2026-12-01T14:42:04.769Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "running",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
       "started_at": "2026-12-01T14:41:43.215Z",
-      "completed_at": null,
+      "completed_at": "2026-12-01T14:42:04.769Z",
       "artifact_ref": null
     }
   },
