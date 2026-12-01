@@ -61,11 +61,11 @@ Windows のパスの上限に、clone した作業ツリーと exec の worktree
 
 ## 4. 作業内容
 
-| No  | 作業                                           | 担当 | 状態 | メモ                                                                                                                                       |
-| --- | ---------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | 長い新規タスク ID の短縮と旧 ID の読み取り互換 | DEV  | done | ハッシュ方式を track 名＋4桁乱数に変更。YAML の保存済み ID を再生成でも引き継ぎ、廃止 ID を再利用しない。重複を build／validate で検出     |
-| 2   | パス長の目安と読み取り専用の件数確認           | DEV  | done | 160文字の検査と旧記録の除外を維持。今回の dry-run でも過去の超過331件、対象内の超過0件                                                     |
-| 3   | テスト追加・導入ガイド・sandbox 内の検査       | DEV  | done | 乱数・衝突・再生成・反復・廃止・重複・表示のテストを追加。build、整形、Markdown、schema、catalog、履歴リンクを検査。親検証は runner が担当 |
+| No  | 作業                                           | 担当 | 状態 | メモ                                                                                                                                        |
+| --- | ---------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 長い新規タスク ID の短縮と旧 ID の読み取り互換 | DEV  | done | 3回目は明示 ID のない既存タスクも旧 ID を維持し、再生成 YAML に明記するよう修正。短縮は新しい組だけに適用する                               |
+| 2   | パス長の目安と読み取り専用の件数確認           | DEV  | done | 160文字の検査と旧記録の除外を維持。今回の dry-run でも過去の超過331件、対象内の超過0件                                                      |
+| 3   | テスト追加・導入ガイド・sandbox 内の検査       | DEV  | done | 旧 ID の維持・明記と直接編集の検出を修正し、回帰テストを追加。横断 pass の期待値変更の理由と検査結果は5.4節。指定済み親検証は runner が担当 |
 
 ## 5. 対応結果
 
@@ -73,11 +73,13 @@ Windows のパスの上限に、clone した作業ツリーと exec の worktree
 
 2回目の実行では、基本形式が28文字を超える新規 ID を `T-<TRACK>-<4桁の乱数>` に変更した。文字集合は shared の定数を登録簿の `PJR_ID_ALPHABET` と共用し、track の既存・廃止 ID と重なれば引き直す。ハッシュ形式は新規生成しない。対象例の track は19文字なので新形式は26文字になる。
 
-割り当てた ID は track YAML の `id` に保存する。再生成は `local_id`・`phase_suffix`・`phase_set`・`phase_id`・`cycle`・`iteration` の組で照合し、同じ組の保存済み短い ID を引き継ぐ。横断 pass は既存の `phase_id` で識別する。削除・移行した ID は同じ YAML の `retired_task_ids` に保存し、別の組にも、削除後に戻した組にも再利用しない。保存済み ID の重複を `schedule build` と `exec validate` でエラーにする。
+3回目の実行では、再生成時に長い旧 ID も維持するよう修正した。`local_id`・`phase_suffix`・`phase_set`・`phase_id`・`cycle`・`iteration` の組で照合し、既存タスクに `id` がなければ従来の規則で導出した ID を引き継ぐ。明示された長い旧 ID と旧ハッシュ ID も維持する。引き継いだ ID は長さによらず YAML の `id` に明記し、以後の再生成でも固定する。これは既存のイベント・実行記録と状態の対応を保つためである。乱数による短縮は、新しく追加する組の基本形式が28文字を超える場合だけに適用する。
 
-track 名が21文字を超えると `T-<TRACK>-<4桁>` でも28文字を超えるため、短い track 名への変更を求めて生成を止める。別名フィールドは導入せず、ID と track 名の対応をそのまま読めることを優先した。既存の `kata-review-calibration` は23文字であり、その track を再生成する前に運用担当が名前を短くする必要がある。別 track の単独再生成では、この未変更 track の ID を新規割り当てせず、共通 milestone の依存を保存済み ID に対応させる。
+横断 pass は既存の `phase_id` で識別する。削除した ID は同じ YAML の `retired_task_ids` に保存し、別の組にも、削除後に戻した組にも再利用しない。保存済み ID の重複を `schedule build` と `exec validate` でエラーにする。
 
-既存の長い ID・ハッシュ ID・ID のない旧 track、イベント、実行記録はそのまま読める。長い旧 ID とハッシュ ID は明示的な再生成時だけ新形式へ移行し、旧 ID の完了・中断状態は引き継がない。進行中の track は扱いを決めてから再生成する。今回は既存 track の再生成も旧記録の改名も行っていない。prj-0001 の全 track の内容と実行記録・イベントの名前を調べ、ハッシュ形式の残存は0件だった。
+track 名が21文字を超えると `T-<TRACK>-<4桁>` でも28文字を超えるため、新しい短縮 ID の割り当て時は短い track 名への変更を求めて生成を止める。別名フィールドは導入せず、ID と track 名の対応をそのまま読めることを優先した。既存の `kata-review-calibration` は23文字だが、既存の組だけの再生成は ID を維持でき、新しい組を追加するときに名前の見直しが必要になる。別 track の単独再生成では、この未変更 track の ID を新規割り当てせず、共通 milestone の依存を保存済み ID に対応させる。
+
+今回は既存 track の書き換えも旧記録の改名も行っていない。2回目の確認では、prj-0001 の全 track の内容と実行記録・イベントの名前にハッシュ形式の残存は0件だった。
 
 `exec status` と生成する ready／CPM／critical path の一覧に、ID とともに成果物と段・反復を表示する。通常タスクの実行モードなどは明示メタデータ、横断 pass は保存済み track の ID と `phase_id` から解決する。
 
@@ -94,13 +96,13 @@ track 名が21文字を超えると `T-<TRACK>-<4桁>` でも28文字を超え�
 
 ### 5.3. 既存記録の測定と扱い
 
-`npm start -- exec shorten-run-dirs --project prj-0001 --dry-run` による測定結果:
+`node dist/specdojo.js exec shorten-run-dirs --project prj-0001 --dry-run` による再開時の測定結果:
 
 | 対象            | ファイル数 | 160文字超過 | 検査対象に残る超過 |
 | --------------- | ---------- | ----------- | ------------------ |
-| 実行記録        | 17,254     | 248         | 0                  |
+| 実行記録        | 17,264     | 248         | 0                  |
 | exec のイベント | 3,929      | 83          | 0                  |
-| 合計            | 21,183     | 331         | 0                  |
+| 合計            | 21,193     | 331         | 0                  |
 
 実行記録の最長は195文字、イベントは188文字。2026-12-01 00:00:00 UTC より前の記録を、パス長の検査だけから除外する。run のディレクトリ名の日付（旧ミリ秒形式も含む）、イベントのファイル名の日付で判定し、日付のない human／job の run は result の `started_at` を使う。日付不明は除外しない。配置・欠落の検査は引き続き適用する。過去の参照と専用ブランチの追記専用イベントを維持するため、移し替えは採らない。
 
@@ -109,16 +111,18 @@ track 名が21文字を超えると `T-<TRACK>-<4桁>` でも28文字を超え�
 ### 5.4. 検証と申し送り
 
 - `npm run build`、変更ファイルの Prettier、変更 Markdown の markdownlint、`node --import tsx tools/catalog-validate-if-configured.mjs`、`npm run validate:history-links`、`register build` は成功した。catalog の既存の re-export・未作成成果物などの警告は対象外として残す。
-- `kata-wave-6-project` の `schedule build --dry-run` は成功し、46タスクすべての ID が一意で最長26文字、ハッシュ形式0件だった。出力した track は `validate:schema:file` で新 schema に適合した。既存 track は書き換えていない。
-- 単体テストに28文字の境界、乱数の文字集合・一意・衝突時の引き直し、再生成（CLI の `--force` を含む）での引き継ぎ、phase／cycle／iteration の区別、廃止 ID の保存・再利用防止、build／validate での重複検出、旧 track の読み取り、横断 pass の実行メタデータ、status と生成 Markdown の表示を追加した。1回目の160／161文字の境界・旧日時除外・commit tree の検出テストは維持した。
+- 3回目の `node --import tsx src/specdojo.ts schedule build --project prj-0001 --track kata-wave-6-project --dry-run` は成功した。元の track から導出した既存46件の ID と出力を照合し、変更0件、46件すべてに明示 `id`、最長77文字を確認した。`--force --dry-run` も成功し、通常の dry-run と出力が完全一致した。既存 track は書き換えていない。
+- 3回目は明示 ID のない旧 track・明示された長い旧 ID・旧ハッシュ ID の維持、再生成 YAML への明記、組の追加時だけの短縮、cycle／iteration ごとの引き継ぎ、依存と milestone の対応、再保存後の安定性、CLI の `--force`、長い track 名で既存組を維持する回帰テストを追加した。2回目までの乱数・衝突・廃止・重複・表示、および160／161文字の境界・旧日時除外・commit tree の検出テストは維持した。
+- 親検証の失敗を受けた再開では、`findEditedGeneratedTracks` の比較で、保存済み YAML に `id` がない同じ組に限り、再生成側の従来規則で導いた `id` を省略して比較するよう修正した。旧 ID の明記だけを直接編集と誤判定せず、agent・依存・期間などの差は比較に残す。従来の4件のテストの期待値は維持し、明示された旧 ID・乱数 ID・旧ハッシュ ID での無変更／agent 編集、暗黙 ID での依存・期間の直接編集を確認する回帰テストを追加した。
+- 横断 pass のテスト `uses compact IDs for cross-deliverable passes and preserves legacy pass metadata` は、再生成後の通常タスクにも旧 ID が明記されるため、全タスクを比較する期待値にその ID を追加した。初回生成で短い通常タスクの `id` を省略する仕様と、再生成で保存する仕様の違いを表し、比較するフィールドは減らしていない。
 - `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` とその他の指定済み親検証は pipeline の指示に従い executor では実行せず、親 runner の結果で確認する。
-- 再開時の親検証の失敗2点を修正した。乱数の文字集合を `src/shared/id-alphabet.ts` に置き、登録簿側の既存 export を維持して shared から register への import を解消した。phase metadata の解決はスケジュール全体の検証を呼ばず、横断 pass の保存済み ID だけを対応する track YAML から読む。strategy 単独でも mode・approach・capabilities・proficiency と実行種別の上書きを解決できる。既存テストは弱めていない。修正後の lint・単体テストの合否は親 runner の再検証で確認する。
-- 再開後の作業ツリーの `exec validate --records-only` は成功した。前回は今回の run の `evidence.json` 未生成を報告したが、runner の生成後に解消している。前回の `--records-only --commit HEAD` は sandbox の `spawnSync git EPERM`、実データの `exec status` は共有 Git 領域への同期 lock 作成が読み取り専用（EROFS）で実行できなかったため、親 runner／ホスト側での確認へ申し送る。実データのパス長検査は上記 dry-run で対象内の超過0件を再確認した。
-- Windows で古い記録を含む worktree を作る場合の `git config --global core.longpaths true` の必要性を導入ガイドに追記した。result は reporter／runner が記入する。保護された設定と `CHANGELOG.md` は変更していない。
+- 再開時に `exec validate --project prj-0001 --records-only` を再実行し、記録の配置・パス長検査の成功を確認した（前回の不足だった `evidence.json` は runner が生成済み）。再開後の dry-run も既存46件の ID 変更0件・すべて明記、`--force` との完全一致、パス長エラー0件・過去の超過331件を確認した。commit tree 検査と実データの `exec status` は、Git の実行・共有同期 lock の書き込みが sandbox で制約されるため親 runner／ホスト側に申し送る。
+- Windows の案内、パス長の目安と旧記録の除外は維持した。result は reporter／runner が記入する。保護された設定と `CHANGELOG.md` は変更していない。
 
 ### 5.5. CHANGELOG に書く事項
 
 - Changed: 長い schedule の新規タスク ID を track 名と4桁乱数に短縮し、再生成時の ID 引き継ぎ・廃止 ID の再利用防止・ID と成果物／段の併記に対応した。
+- Fixed: 明示 ID のない既存 schedule を再生成しても旧タスク ID を維持して YAML に保存し、完了状態と実行記録の対応が切れないようにした。
 - Added: exec の記録・イベントの相対パス160文字の検査と過去の記録の除外件数表示、Windows の浅い配置・長いパスの設定の案内を追加した。
 
 ## 6. 関連ドキュメント
