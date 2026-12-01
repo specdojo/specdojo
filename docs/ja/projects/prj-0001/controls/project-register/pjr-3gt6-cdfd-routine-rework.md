@@ -102,6 +102,11 @@ cdfd-routine の最新の grade（needs-work）の major の指摘を直す手�
 
 なし（内部の業務仕様の手直し。`CHANGELOG.md` は変更していない）。
 
+### オーケストレーターの記録（2026-12-02）
+
+- 1 回目の再 grade は needs-work 84（major 5 件）、2 回目の後の再 grade（sol の評価者）は needs-work 88（major 3 件・minor 5 件）だった。引き継ぎの時間の条件（1 回目の F008・F009）は解けた。夜間の手直しの上限（2 回）に達したため、ここで止めて review のまま残す。
+- 残る major: F001（実行機会の判定を routine 系と Orchestrator のどちらが担うか。ユースケース別の CDFD の routine と食い違う）、F002（busy の回の再実行の規則が状態遷移の仕様 `stsd-routine-run` と食い違う）、F008（残した目印）。どれも業務の判断が要る。
+
 ## 6. 関連ドキュメント
 
 - [[cdfd-routine]]: 手直しの対象。
