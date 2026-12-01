@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-mr0n-split-pipeline-e2e-register-resume
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T22:57:47Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T23:15:59Z"
+  conclusion: pipeline-e2e と register-resume を共通の fixture と 8 つのファイルに分けた。テストの名前と件数は前後で同じ
   derived_from:
     - PJR-N4R1
   commit_type: test
