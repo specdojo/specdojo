@@ -210,13 +210,13 @@ default_phase_sets: [first-pass, finalize-pass]
 
 ### 2.4. タスクID
 
-タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。基本形式が 28 文字以内の通常タスクは `id:` を省略し、自動導出します。
+タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。新規の通常タスクで基本形式が 28 文字以内なら `id:` を省略し、自動導出します。
 
-28 文字を超える新規生成タスクは `T-<TRACK>-<4桁の乱数>`（例: `T-KATA-WAVE-6-PROJECT-8CX4`）に短縮し、`id:` を YAML に明記します。乱数は登録簿の項目 ID と同じ文字集合（`0123456789ABCDEFGHJKMNPQRSTVWXYZ`）を使い、track 内の既存・廃止 ID と重なれば引き直します。短縮しても28文字に収まらない track 名（21文字超）は、生成前に短い名前へ変更してください。`task_suffix` は段のメタデータとして維持します。
+28 文字を超える新規生成タスクは `T-<TRACK>-<4桁の乱数>`（例: `T-KATA-WAVE-6-PROJECT-8CX4`）に短縮し、`id:` を YAML に明記します。乱数は登録簿の項目 ID と同じ文字集合（`0123456789ABCDEFGHJKMNPQRSTVWXYZ`）を使い、track 内の既存・廃止 ID と重なれば引き直します。短縮しても28文字に収まらない track 名（21文字超）は、新しい組を追加する前に短い名前へ変更してください。`task_suffix` は段のメタデータとして維持します。
 
-`schedule build --force` でも、成果物と段（`local_id`・`phase_suffix`・`phase_set`・`phase_id`・`cycle`・`iteration`）が同じなら保存済みの ID を引き継ぎます。横断 pass は `phase_id` で識別します。削除・移行した ID は track の `retired_task_ids` に残し、使い回しません。この履歴を手で消さないでください。track 内で ID が重複すると `schedule build` と `exec validate` はエラーになります。`exec status`、ready と CPM の一覧は、ID の横に成果物と段を表示します。
+`schedule build --force` でも、成果物と段（`local_id`・`phase_suffix`・`phase_set`・`phase_id`・`cycle`・`iteration`）が同じなら保存済みの ID を引き継ぎます。既存タスクに `id:` がない場合は従来の規則で導出した ID を引き継ぎ、再生成する YAML に明記します。横断 pass は `phase_id` で識別します。削除した ID は track の `retired_task_ids` に残し、使い回しません。この履歴を手で消さないでください。track 内で ID が重複すると `schedule build` と `exec validate` はエラーになります。`exec status`、ready と CPM の一覧は、ID の横に成果物と段を表示します。
 
-既存 track の明示 ID と、`id:` のない既存タスクの自動導出、旧イベント・実行記録の読み取りは従来どおりです。長い旧 ID と旧ハッシュ ID は、明示的な再生成時に新形式へ移行し、その旧 ID の完了・中断状態は引き継ぎません。進行中の track は完了・再開の扱いを決めてから再生成してください。記録のパス長の目安と過去の記録の除外は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+長い旧 ID と旧ハッシュ ID も再生成時に維持し、旧イベント・実行記録と状態の対応を保ちます。短縮は新しく追加する組だけに適用します。記録のパス長の目安と過去の記録の除外は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ```text
 # 基本形式（28文字を超える場合は短縮）

@@ -1,4 +1,8 @@
-import { scheduleTaskContext } from "../../shared/schedule-task-id.js";
+import {
+  legacyScheduleTaskId,
+  scheduleTaskContext,
+  scheduleTaskKey,
+} from "../../shared/schedule-task-id.js";
 import { existsSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import {
@@ -124,8 +128,7 @@ function asRecordList(value: unknown): Record<string, unknown>[] {
   );
 }
 
-// Phase tasks carry no explicit id in the track; identify them the same way the schedule index
-// does (local_id + phase suffix), qualified by phase set and cycle so repeated phases stay apart.
+// Legacy phase tasks may omit id; qualify their metadata so repeated phases stay apart.
 function taskKey(task: Record<string, unknown>, index: number): string {
   if (typeof task.id === "string" && task.id) return task.id;
   if (typeof task.local_id !== "string" || !task.local_id) return `tasks[${index}]`;
@@ -198,7 +201,20 @@ export function findEditedGeneratedTracks(
     if (typeof actual !== "object" || actual === null || Array.isArray(actual)) continue;
     const actualDoc = actual as Record<string, unknown>;
 
-    const differences = diffTrackTasks(normalizeYamlValue(generated.tasks), actualDoc.tasks);
+    const savedByKey = new Map(
+      asRecordList(actualDoc.tasks).map((task) => [scheduleTaskKey(task), task]),
+    );
+    const expectedTasks = generated.tasks.map((task) => {
+      const saved = savedByKey.get(scheduleTaskKey(task));
+      // A rebuild now persists implicit legacy IDs. Their omission in the saved YAML is
+      // only a representation difference; retain all other fields for edit detection.
+      if (saved && saved.id === undefined && task.id === legacyScheduleTaskId(track, task)) {
+        const { id: _id, ...implicitTask } = task;
+        return implicitTask;
+      }
+      return task;
+    });
+    const differences = diffTrackTasks(normalizeYamlValue(expectedTasks), actualDoc.tasks);
     const expectedSettings =
       generated.startDate !== null ? { start_date: generated.startDate } : {};
     if (

@@ -10,6 +10,7 @@ import { extractLocalId, extractPhaseSuffix } from "../../../src/schedule/phase-
 import { buildScheduleIndex } from "../../../src/shared/schedule-index.js";
 import {
   allocateScheduleTaskId,
+  legacyScheduleTaskId,
   scheduleTaskContext,
   taskBelongsToTrack,
 } from "../../../src/shared/schedule-task-id.js";
@@ -154,6 +155,22 @@ describe("compact schedule task IDs", () => {
         registerExecCommands(status);
         await status.parseAsync(["exec", "status", "--state", "todo"], { from: "user" });
         expect(output.join(" ")).toContain(`${id} (${localId} review/review/090)`);
+
+        // --force must also persist the implicit IDs anchoring old execution history.
+        const legacyTasks = built.tasks.map(({ id: _id, ...task }) => ({
+          ...task,
+          depends_on: [],
+        }));
+        writeFileSync(trackPath, dump({ ...doc, tasks: legacyTasks }));
+        await program.parseAsync(["schedule", "build", "--track", track, "--force"], {
+          from: "user",
+        });
+        expect(process.exitCode).not.toBe(1);
+        expect(buildScheduleTrack(strategyPath, root).tasks.map((task) => task.id)).toEqual(
+          legacyTasks.map((task) => legacyScheduleTaskId(track, task)),
+        );
+        expect(buildScheduleIndex(root).nodes.has(legacy)).toBe(true);
+        writeFileSync(trackPath, dump(doc));
       } finally {
         stdout.mockRestore();
         process.chdir(cwd);
@@ -223,10 +240,111 @@ describe("compact schedule task IDs", () => {
       expect(buildScheduleTrack(strategyPath, root).tasks).toEqual(loop.tasks);
       writeFileSync(strategyPath, dump({ ...strategy, track: "x".repeat(22) }));
       expect(buildScheduleTrack(strategyPath, root).errors.join(" ")).toContain("rename the track");
+      // The track-name limit only applies when allocating a new compact ID.
+      const longTrack = buildScheduleTrack(strategyPath, root, undefined, false);
+      writeFileSync(
+        join(root, `sch-track-${longTrack.track}.yaml`),
+        dump(createScheduleTrackDocument(longTrack)),
+      );
+      const preserved = buildScheduleTrack(strategyPath, root);
+      expect(preserved.errors).toEqual([]);
+      expect(preserved.tasks.map((task) => task.id)).toEqual(
+        longTrack.tasks.map((task) => legacyScheduleTaskId(longTrack.track, task)),
+      );
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it.each(["implicit", "explicit", "hash"])(
+    "preserves %s saved IDs and allocates short IDs only for added combinations",
+    (form) => {
+      const root = mkdtempSync(join(tmpdir(), "specdojo-legacy-rebuild-"));
+      try {
+        writeFileSync(
+          join(root, "catalog.yaml"),
+          dump({
+            groups: [{ deliverables: [{ local_id: localId, kind: "work", path: "sample.md" }] }],
+          }),
+        );
+        const strategy = {
+          id: "prj-test:sch-strategy-test",
+          track,
+          scope: {
+            catalogs: [{ id: "prj-test:catalog", path: "/catalog.yaml" }],
+            include_kinds: ["work"],
+          },
+          phase_sets: {
+            review: [{ id: "review", name: "Review", task_suffix: "090", duration_days: 1 }],
+          },
+          default_phase_sets: {
+            cycles: 2,
+            sequence: [{ phase_set: "review", iterations: 2 }],
+          },
+          owner_rules: [{ local_ids: [localId], owner: "ARC" }],
+          group_milestones: [
+            {
+              catalog_id: "prj-test:catalog",
+              milestone: { id: "M-TEST-done", name: "Done", owner: "PM" },
+            },
+          ],
+        };
+        const path = join(root, `sch-strategy-${track}.yaml`);
+        const trackPath = join(root, `sch-track-${track}.yaml`);
+        writeFileSync(path, dump(strategy));
+        // Construct a pre-shortening track with distinct cycle/iteration identities.
+        const original = buildScheduleTrack(path, root, undefined, false);
+        expect(original.errors).toEqual([]);
+        expect(original.tasks).toHaveLength(4);
+        const ids = original.tasks.map((task, i) =>
+          form === "hash"
+            ? `T-H01234567-${String(i).padStart(16, "0")}`
+            : legacyScheduleTaskId(track, task),
+        );
+        const oldTasks = original.tasks.map((task, i) => ({
+          ...task,
+          ...(form === "implicit" ? {} : { id: ids[i] }),
+          depends_on: i === 0 ? [] : [ids[i - 1]],
+        }));
+        writeFileSync(trackPath, dump({ kind: "track", track, tasks: oldTasks }));
+
+        const rebuilt = buildScheduleTrack(path, root);
+        expect(rebuilt.errors).toEqual([]);
+        expect(rebuilt.tasks.map((task) => task.id)).toEqual(ids);
+        expect(rebuilt.tasks.map((task) => task.depends_on)).toEqual(
+          oldTasks.map((task) => task.depends_on),
+        );
+        expect(rebuilt.milestones[0].depends_on).toEqual([ids.at(-1)]);
+        expect(rebuilt.retiredTaskIds).toEqual([]);
+
+        // Add one phase, yielding one new combination for each cycle/iteration pair.
+        strategy.phase_sets.review.push({
+          id: "finalize",
+          name: "Finalize",
+          task_suffix: "100",
+          duration_days: 1,
+        });
+        writeFileSync(path, dump(strategy));
+        const extended = buildScheduleTrack(path, root);
+        expect(extended.errors).toEqual([]);
+        expect(
+          extended.tasks.filter((task) => task.phase_suffix === "090").map((task) => task.id),
+        ).toEqual(ids);
+        const added = extended.tasks.filter((task) => task.phase_suffix === "100");
+        expect(added).toHaveLength(4);
+        for (const task of added) {
+          expect(task.id).toMatch(/^T-KATA-WAVE-6-PROJECT-[0-9A-HJKMNP-TV-Z]{4}$/);
+          expect(ids).not.toContain(task.id);
+        }
+        expect(new Set(extended.tasks.map((task) => task.id)).size).toBe(8);
+        expect(extended.retiredTaskIds).toEqual([]);
+        writeFileSync(trackPath, dump(createScheduleTrackDocument(extended)));
+        expect(buildScheduleTrack(path, root).tasks).toEqual(extended.tasks);
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    },
+  );
 
   it("keeps 28-character legacy IDs and shortens the next character", () => {
     const root = mkdtempSync(join(tmpdir(), "specdojo-task-boundary-"));
@@ -349,7 +467,13 @@ describe("compact schedule task IDs", () => {
         join(root, `sch-track-${track}.yaml`),
         dump({ kind: "track", track, tasks: result.tasks }),
       );
-      expect(buildScheduleTrack(path, root).tasks).toEqual(result.tasks);
+      // Rebuilds persist IDs even for the short phase tasks that initially omitted id.
+      expect(buildScheduleTrack(path, root).tasks).toEqual(
+        result.tasks.map((task) => ({
+          ...task,
+          id: task.id ?? legacyScheduleTaskId(track, task),
+        })),
+      );
       const index = buildPhaseModeIndex(root);
       for (const pass of [id, legacyPass])
         expect(resolveApproach(undefined, pass, index)).toBe("cross-deliverable-dedup");
