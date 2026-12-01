@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T22:56:47Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T23:43:13Z"
+  conclusion: 成果物リファレンスの表に rulebook の frontmatter から生成する型の列（ru・sa・te・re）を足し、index build で更新し index kata-column --check で古さを検査する。成果物リファレンスの無いリポジトリでは飛ばす
   commit_type: feat
   commit_scope: docs
 ---
