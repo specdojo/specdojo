@@ -131,3 +131,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_91a38fec78fc4bab8f495c6597d33980
+- v: 1
+  id: reg_5a4f28cbe1ae43709488f14e7854056b
+  ts: "2026-12-01T14:08:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と関係するテスト（単体 189 件・統合 76 件）を確かめ、空のリポジトリで init --devcontainer の生成物（volume・post-create の構文検査と shellcheck）を確かめ、exec smoke と check:release（5594 件）が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: 配る devcontainer で exec の worktree の置き場と node_modules を named volume に置き、登録簿の専用 worktree の既定の置き場を .git の下から worktree_base の下の .sync/ に移した。既存の .git の下の専用 worktree はそのまま使える。
+  previous_event_id: reg_1e0e8e105bcf471eb49316cd405827bd
