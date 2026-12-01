@@ -38,3 +38,16 @@
     - field: due
       from: ""
       to: "2026-12-10"
+- v: 1
+  id: reg_b091d54d958e4f3582d8cb314665e238
+  ts: "2026-12-01T14:43:19Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1468b45138fd435091bcca6bbeab8ddf
