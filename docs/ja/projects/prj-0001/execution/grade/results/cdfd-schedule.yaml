@@ -1,0 +1,263 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: cdfd-schedule
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 83
+graded_at: "2026-12-01T18:36:39.840Z"
+graded_by: sol-review-executor
+content_hash: fdf359042a17b1466f08d73743783004468c6aea9f8c4383423a37dcd1fd422c
+source_hashes:
+  catalog-entry: 1ae934d2603899582fdfce5bfa1ad37f4420772219d3c61ca10e35cf0cf0a06d
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 88
+  planning:
+    score: 100
+  business:
+    score: 83
+  consistency:
+    score: 50
+  architecture:
+    score: 100
+  usability:
+    score: 100
+  implementation:
+    score: 75
+  quality:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 2
+    score: 50
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 2
+    score: 50
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 2
+    score: 50
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 2
+    score: 50
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 7
+  minor: 0
+  note: 1
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 364
+    anchor: >-
+      凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。生成要求の場合は 1〜4、報告時期の場合は 5 を通って 6〜16 へ合流し、生成要求の場合だけ 17〜20
+      へ進む。前回成功時の入力の記録（`P-10-01` が入力の変化を判断する根拠）は、全体概要のデータストアに含まれない開発環境側の記録のため省略した。
+    message: >-
+      生成要求は必ず P-09 の集約・報告を経て P-10-02 へ進む説明になっており、P-10-01
+      が選んだ段だけを生成する場合や全段が更新不要の場合の正常完了を確認できない。選択対象に応じた起動・非起動と、選択された出力だけで完了を判定する条件を示す必要がある。
+    message_ja: >-
+      生成要求は必ず P-09 の集約・報告を経て P-10-02 へ進む説明になっており、P-10-01
+      が選んだ段だけを生成する場合や全段が更新不要の場合の正常完了を確認できない。選択対象に応じた起動・非起動と、選択された出力だけで完了を判定する条件を示す必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 410
+    anchor: >-
+      | `E-04-01` | `P-04-01`                       | strategy と Kata grade の不整合（戦略が使う Kata に grade がない、または grade
+      が合格でない）                                                                         | 該当する成果物の進め方の確定と、その成果物の `P-04-02`
+      | 進め方を未決として理由を示す                                                                         | 実行サイクルで Kata の grade
+      が記録された、または型を直した後に `P-04-01` から再実施する               |
+    message: >-
+      E-04-01 は Kata grade が不合格なら進め方を未決として展開を止めるが、src/schedule/approach.ts の resolveRecommendedApproach は
+      author-deliverable で必要な grade が揃っていれば不合格の組合せでも recipe-guided または freeform を導出する。未評価と評価済みの利用不可を区別し、intent
+      ごとの停止・継続条件について本文と実装の不一致を解消する必要がある。
+    message_ja: >-
+      E-04-01 は Kata grade が不合格なら進め方を未決として展開を止めるが、src/schedule/approach.ts の resolveRecommendedApproach は
+      author-deliverable で必要な grade が揃っていれば不合格の組合せでも recipe-guided または freeform を導出する。未評価と評価済みの利用不可を区別し、intent
+      ごとの停止・継続条件について本文と実装の不一致を解消する必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 概念データフロー図（プロセスグループ別）: schedule 系"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.67 倍（14,795 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.67 倍（14,795 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F004
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 345
+    anchor: 'arc_lane.target_select -> pm_lane.status_collect: "4. 実行する段"'
+    message: >-
+      P-10-01 の選択結果は P-09-01 にしか渡らず、P-10-02 は P-09-02
+      の生成済み報告を入力としているため、閲覧ページや索引だけを生成する要求を実装する経路が決まらない。選択結果を各対象プロセスへ渡す関係と、選択されない前段を実行せず進める条件を定義する必要がある。
+    message_ja: >-
+      P-10-01 の選択結果は P-09-01 にしか渡らず、P-10-02 は P-09-02
+      の生成済み報告を入力としているため、閲覧ページや索引だけを生成する要求を実装する経路が決まらない。選択結果を各対象プロセスへ渡す関係と、選択されない前段を実行せず進める条件を定義する必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 417
+    anchor: >-
+      | `E-10-02` | `P-10-01`                       |
+      古い生成物（入力が前回成功時から変わった、または前回の記録がない・読めない）                                                                                         
+      | なし（入力が変わっていない段だけを省く）               |
+      その段を作り直しの対象にし、理由を示す                                                               |
+      作り直しが成功した段は次回、入力が変わるまで省く                                                       |
+    message: >-
+      DC-003 が求める後続の起動を変える主要例外について、E-10-02
+      は入力変更と前回記録の欠落・読取不能しか扱わず、入力が同じでも生成済み出力が欠落した場合を判定できない。出力欠落時の再生成対象と継続条件を追加する必要がある。
+    message_ja: >-
+      DC-003 が求める後続の起動を変える主要例外について、E-10-02
+      は入力変更と前回記録の欠落・読取不能しか扱わず、入力が同じでも生成済み出力が欠落した場合を判定できない。出力欠落時の再生成対象と継続条件を追加する必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-verifiability
+    line: 417
+    anchor: >-
+      | `E-10-02` | `P-10-01`                       |
+      古い生成物（入力が前回成功時から変わった、または前回の記録がない・読めない）                                                                                         
+      | なし（入力が変わっていない段だけを省く）               |
+      その段を作り直しの対象にし、理由を示す                                                               |
+      作り直しが成功した段は次回、入力が変わるまで省く                                                       |
+    message: >-
+      「入力が変わっていない段だけを省く」では、入力と成功記録が変わらず出力ファイルだけが失われた場合も省略可能になる。src/commands/build-freshness.ts の planFreshSteps
+      が再生成する「記録済み出力なし」「出力欠落」「依存する前段の再生成」を含め、省略可否を pass / fail で判定できる条件にする必要がある。
+    message_ja: >-
+      「入力が変わっていない段だけを省く」では、入力と成功記録が変わらず出力ファイルだけが失われた場合も省略可能になる。src/commands/build-freshness.ts の planFreshSteps
+      が再生成する「記録済み出力なし」「出力欠落」「依存する前段の再生成」を含め、省略可否を pass / fail で判定できる条件にする必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 364
+    anchor: >-
+      凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。生成要求の場合は 1〜4、報告時期の場合は 5 を通って 6〜16 へ合流し、生成要求の場合だけ 17〜20
+      へ進む。前回成功時の入力の記録（`P-10-01` が入力の変化を判断する根拠）は、全体概要のデータストアに含まれない開発環境側の記録のため省略した。
+    message: >-
+      本文37行は生成要求で集約の段が選ばれた場合に P-09-01 を起動するとする一方、5.3節の図と注記はすべての生成要求を P-09-01・P-09-02
+      に通している。選択条件と図の経路を一致させ、集約・報告を選ばない生成要求の扱いを明示する必要がある。
+    message_ja: >-
+      本文37行は生成要求で集約の段が選ばれた場合に P-09-01 を起動するとする一方、5.3節の図と注記はすべての生成要求を P-09-01・P-09-02
+      に通している。選択条件と図の経路を一致させ、集約・報告を選ばない生成要求の扱いを明示する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-ops-operability
+    line: 417
+    anchor: >-
+      | `E-10-02` | `P-10-01`                       |
+      古い生成物（入力が前回成功時から変わった、または前回の記録がない・読めない）                                                                                         
+      | なし（入力が変わっていない段だけを省く）               |
+      その段を作り直しの対象にし、理由を示す                                                               |
+      作り直しが成功した段は次回、入力が変わるまで省く                                                       |
+    message: 入力が変わらず生成物だけが削除された場合の扱いがなく、E-10-02 の省略条件に従うと閲覧ページや索引が欠けたままになる。出力の存在確認、欠落した段の再生成、依存する後続段の再判定と復旧完了条件を示す必要がある。
+    message_ja: 入力が変わらず生成物だけが削除された場合の扱いがなく、E-10-02 の省略条件に従うと閲覧ページや索引が欠けたままになる。出力の存在確認、欠落した段の再生成、依存する後続段の再判定と復旧完了条件を示す必要がある。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 2
+  total: 3
+  unsatisfied:
+    DC-003:
+      - QE
+  detail_ref: cdfd-schedule-grade-criteria
+size_metrics:
+  characters: 14795
+  sample: specdojo:cdfd-sample
+  sample_characters: 8858
+  sample_ratio: 1.67
+  operations_characters: 217
+  operations_ratio: 0.01
