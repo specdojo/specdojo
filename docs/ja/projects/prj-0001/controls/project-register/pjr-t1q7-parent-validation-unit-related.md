@@ -45,7 +45,33 @@ exec-defaults.yaml の parent_validations で test-unit に related を付け、
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 反映（2026-12-02）
+
+- `feature/prj-0001/parent-validation-speed` で `.specdojo/exec-defaults.yaml` を変え（commit f9517a1d3c）、develop へ `--no-ff` で取り込んだ。test-unit に `related: true`、lint-mermaid・lint-d2 に `paths`（`docs/**/*.md`・lint の道具・`packages/docs-site/**`）を付けた。
+
+### 5.2. 効き目の確かめ
+
+- test-unit: PJR-PCBA の run で「291 中 9 ファイル」に絞られ、47 秒から 2 秒になった。PJR-MR0N の run（テストのファイルだけを変えた）では、関係する単体テストが無く 46 秒の全件に戻った（判定できないときは全件という既定の動き）。
+- lint-mermaid・lint-d2: 効いていない。register の run は必ず自分の個票（`docs/ja/projects/<project-id>/controls/project-register/` の Markdown）を変えるため、`docs/**/*.md` に当たり、コードだけの run でも流れる（MR0N の run で 11 秒・3 秒）。
+
+### 5.3. 直す案（利用者の承認待ち）
+
+lint-mermaid・lint-d2 の `paths` の `docs/**/*.md` を、図を含む文書の置き場に絞る。
+
+```yaml
+paths:
+  [
+    "docs/*/specdojo/**/*.md",
+    "docs/*/product/**/*.md",
+    "docs/*/sample-gcs-product/**/*.md",
+    "docs/*/projects/*/0*/**/*.md",
+    "tools/lint-mermaid.mjs",
+    "tools/glob-markdown-files.mjs",
+    "packages/docs-site/**",
+  ]
+```
+
+- 登録簿・実行の記録（`controls/`・`execution/` など）を外し、プロジェクトの成果物（`010-` などの番号の付いた置き場）は残す。
 
 ## 6. 関連ドキュメント
 
