@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qb4m-cdfd-deprecation-rework
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-01T19:24:03Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T20:04:14Z"
+  conclusion: major の指摘を直し、再 grade で pass（project-config 94・register 98・schedule 95・deprecation 96、残りは minor だけ）
   derived_from:
     - PJR-0YZX
   commit_type: docs
