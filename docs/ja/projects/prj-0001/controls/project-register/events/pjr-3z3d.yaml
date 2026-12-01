@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e4e592e0e69e4764b518b9acb162c8d6
+  ts: "2026-12-01T16:38:55Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 専用ブランチを有効にした project で schedule のタスクが始まらない不具合を直す
+    - field: description
+      from: ""
+      to: exec-events の専用 worktree がリポジトリの外にあると、schedule のタスクの準備の checkpoint が claim のイベントのパスで Path is outside repository root になり、claim が取り消される。
+    - field: input
+      from: ""
+      to: '["CDFD の track（epic PJR-0YZX）を流して見つかった（2026-12-02）。v0.12.0 に入れる不具合の修正として夜のうちに直す（2026-12-01 の利用者の判断の範囲）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+    - field: commit_type
+      from: ""
+      to: fix
