@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: cdfd-routine-grade-criteria
+document: cdfd-routine
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
+graded_at: "2026-12-01T19:06:28.758Z"
+graded_by: sol-review-executor
+content_hash: 34cc32556f523da049302f198b33ee1c59f3d7e8b73f14019bab1c6d18e25bcf
+summary:
+  satisfied: 2
+  unsatisfied: 1
+  total: 3
+criteria:
+  - id: DC-001
+    text: 全体概要の P-05〜P-06 の起点イベント・業務目的が「プロセス領域」章で領域ごとに矛盾なく詳細化され、定期実行の定義から register 系・schedule 系への要求までがプロセス単位で確認できること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: satisfied
+  - id: DC-002
+    text: 定期実行定義、ジョブ定義、実行記録への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致し、実行サイクルへの実行要求がグループ外委譲として示されていること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: satisfied
+  - id: DC-003
+    text: 対象なし、取りこぼし、重複起動、利用制限など、次回の判定を変える主要例外の検出条件と再開条件が判定できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: unsatisfied
+    reason: busy 時の流し直し上限の値・定義先と打ち切り境界が明示されず、次回も同じ機会を再試行するかを判定できない。
