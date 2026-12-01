@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-FWF4",
+  "run_id": "T-CDFD-PROCESS-GROUPS-FWF4-20261201T172637Z-752c7f06",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T17:27:33.639Z",
+    "completed_at": "2026-12-01T17:31:09.356Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ""
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md",
+      "status": "passed",
+      "summary": "対象ファイルを整形した（表の列幅をそろえた）"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "履歴ファイルは変更していない",
+      "reason": "変更は docs/ja/product 配下の成果物だけで、plan・result・個票は変更していない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "カタログ・docs/ja/projects 配下の成果物は変更していない",
+      "reason": "変更は docs/ja/product 配下だけで、docs/ja/projects/ 配下の成果物は変更していない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: cdfd-orchestrator\n  type: flow\n  status: draft\n  rulebook: specdojo:cdfd-rulebook\n  based_on:\n    - cdfd-overview\n  supersedes: []\n---\n\n# 概念データフロー図（プロセスグループ別）: Orchestrator\n\n本書は、\\[\\[cdfd-overview|概念データフロー図（全体概要）]] の Orchestrator グループ（`P-14`）を詳細化した文書である。\n\n## 1. 目的\n\nプロジェクトの開始や PDCA の各サイクルの到来から、運転の範囲を確定し、6 つのプロセスグループのどこへ何を要求するかを決めて結果を受け取り、次の運転へ引き継ぐまでの内部フローと、サイクルの継続を変える主要例外、委譲境界を合意し、後続のシステム設計と検証\n… output omitted …\nは定時の起動の発行に限るが、`cdfd-uc-routine` は Orchestrator に委ねている | `P-14-03`、`E-14-03`、`cdfd-routine` の `P-05-02` | PM・ARC | 本書の確定時 |\n| *UNDECIDED*: 全体概要の「Orchestrator による PDCA の調整」の図が示す稼働構成への「承認済構成」の書き込みを本グループの責務とするか。本書は `cdfd-project-config` の `P-12-04`（担当: 人・対話型 Orchestrator）に従い、稼働構成を参照だけとした | データストアの稼働構成、`cdfd-project-config` の `P-12-04` | ARC | 全体概要の改訂時 |\n| *UNDECIDED*: 定時の起動を発行する主体（外部のスケジューラか、夜間の運転を担う Orchestrator か）と、その起動周期・停止・再開の定め方 | `P-14-01`、`P-14-03`、`E-14-05` | PM・OPS | 自動運転の構成の確定時 |"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8494 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8494 file(s), 56 diagram(s), 56 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nrulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-FWF4/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-FWF4/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "cdfd-orchestrator.md を新設した（判断: 新設）。P-14 を 4 プロセス（P-14-01〜04）に分け、対話型の運転と自動運転は同じ P-14-03 で要求を出すと示した。データストアは稼働構成・Kata の参照、登録簿の参照・更新、実行記録の参照で、6 グループへの要求は図と委譲表でグループ外の受け渡しとして示した。主要例外 E-14-01〜05 にはロック競合・要求先の失敗・承認待ちを含め、検出条件と再開条件を書いた。evidence 3 件は全部読んだ。routine.ts の要否判定は cdfd-routine に合わせて routine 系の責務のままにした。D2 の図は手元でコンパイルできておらず、構文の確認は親 runner の lint:d2 による。",
+  "completion_status": "complete",
+  "handoff": [
+    "乖離: 全体概要（cdfd-overview）の「Orchestrator による PDCA の調整」の図には orchestrator -> config「承認済構成」の線がある。一方 cdfd-project-config では、反映は P-12-04（担当: 人・対話型 Orchestrator）が行う。本書は稼働構成を参照だけとし、未決事項に載せた。全体概要の図を直すか、P-14 の責務とするかは ARC が判断する。",
+    "乖離: 実装（.claude/agents/specdojo-orchestrator.md）ではオーケストレーターが Kata（agent 向けの skill）を読む。全体概要の図 5.3 には Kata の参照の線がない。本書のデータストアには Kata（参照）を入れた。全体概要へ線を足すかどうかは後続の review で確かめる。",
+    "未決（引き継ぎ）: cdfd-routine の未決事項にある、実行機会の判定（時期・取りこぼし・busy）を routine 系と Orchestrator のどちらの責務とするかを本書で決めず、cdfd-routine に合わせて routine 系に置いた。決定時期は「本書の確定時」で、決定者は PM・ARC。カタログでは src/routine/routine.ts の evidence の目的が「自動運転での定期実行の due 判定と起動」となっており、決定に応じてカタログの evidence_refs の目的も見直す候補になる。",
+    "未確認範囲: orchestrator.ts から登録される night-orchestrator.ts・orchestrator-handoff.ts・watch-scan.ts・nightly-integration-tests.ts は evidence_refs の外にあり、読んでいない。定時の起動を出す外部スケジューラの設定も確認していない。自動運転の起動元と停止・再開の定め方は未決事項に載せた。",
+    "未確認範囲: D2 の図は手元でコンパイルできていない（tmp を使う複合コマンドが承認制限で実行できなかった）。図の構文は親 runner の npm run lint:d2 の結果を正とする。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-FWF4/20261201T172637Z-752c7f06/executor.log",
+      "bytes": 6991,
+      "truncated": false
+    }
+  ]
+}
