@@ -4,10 +4,11 @@ import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { readSpecdojoNamespace } from "../shared/frontmatter-namespace.js";
 import { gitEnvironment } from "../shared/git-environment.js";
 import { runRecordLocation, runRecordsDirectory } from "../shared/run-records.js";
+import { auditRecordPathBudget, RUN_RECORD_PATH_BUDGET } from "./record-path-budget.js";
 
 export type RecordLayoutIssue = {
   path: string;
-  reason: "misplaced" | "missing" | "lock-not-ignored" | "git-check-failed";
+  reason: "misplaced" | "missing" | "lock-not-ignored" | "git-check-failed" | "path-too-long";
   message: string;
 };
 
@@ -79,6 +80,13 @@ export function validateRunRecordLayout(options: {
 }): RecordLayoutIssue[] {
   const { executionPath, repoRoot, routinesPath } = options;
   const issues: RecordLayoutIssue[] = [];
+  for (const path of auditRecordPathBudget(repoRoot, executionPath).over) {
+    issues.push({
+      path,
+      reason: "path-too-long",
+      message: `record path is ${path.length} characters; maximum is ${RUN_RECORD_PATH_BUDGET} relative to the repository root (99 reserved for Windows clone/worktree placement)`,
+    });
+  }
   const locks = new Set<string>();
   const report = (path: string, reason: RecordLayoutIssue["reason"], message: string) => {
     issues.push({ path: relative(repoRoot, path).replaceAll("\\", "/"), reason, message });

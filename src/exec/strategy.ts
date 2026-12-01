@@ -1,4 +1,5 @@
 import { listFilesRecursive, readYaml } from "./shared.js";
+import { shortenScheduleTaskId, taskBelongsToTrack } from "../shared/schedule-task-id.js";
 import { isProficiency } from "../shared/agent-types.js";
 import type {
   AgentAssignment,
@@ -168,7 +169,7 @@ function asAgentAssignment(value: unknown): AgentAssignment | undefined {
 }
 
 function taskTrack(taskId: string, index: PhaseModeIndex): string | undefined {
-  return index.tracks.find((track) => taskId.startsWith(`T-${track.toUpperCase()}-`));
+  return index.tracks.find((track) => taskBelongsToTrack(taskId, track));
 }
 
 function phaseKey(track: string, phaseSet: string, suffix: string): string {
@@ -366,21 +367,24 @@ export function buildPhaseModeIndex(schedulePath: string): PhaseModeIndex {
     if (strategy.track && Array.isArray(strategy.cross_deliverable_passes)) {
       for (const pass of strategy.cross_deliverable_passes) {
         if (!pass?.id || !pass.task_suffix) continue;
-        const taskId = `T-${strategy.track.toUpperCase()}-${pass.id}-${pass.task_suffix}`;
-        taskIdToMode.set(taskId, isTaskMode(pass.mode) ? pass.mode : defaultMode);
-        taskIdToExecution.set(taskId, isExecution(pass.execution) ? pass.execution : "agent");
-        if (isApproach(pass.approach)) taskIdToApproach.set(taskId, pass.approach);
-        const capabilities = asCapabilityList(pass.capabilities);
-        if (capabilities !== undefined) taskIdToCapabilities.set(taskId, capabilities);
-        if (isProficiency(pass.proficiency)) {
-          taskIdToProficiency.set(taskId, pass.proficiency);
+        const legacyId = `T-${strategy.track.toUpperCase()}-${pass.id}-${pass.task_suffix}`;
+        // Both previously saved tracks and newly built tracks resolve the same metadata.
+        for (const taskId of new Set([legacyId, shortenScheduleTaskId(strategy.track, legacyId)])) {
+          taskIdToMode.set(taskId, isTaskMode(pass.mode) ? pass.mode : defaultMode);
+          taskIdToExecution.set(taskId, isExecution(pass.execution) ? pass.execution : "agent");
+          if (isApproach(pass.approach)) taskIdToApproach.set(taskId, pass.approach);
+          const capabilities = asCapabilityList(pass.capabilities);
+          if (capabilities !== undefined) taskIdToCapabilities.set(taskId, capabilities);
+          if (isProficiency(pass.proficiency)) {
+            taskIdToProficiency.set(taskId, pass.proficiency);
+          }
+          const agentPipeline = asAgentPipeline(pass.agent_pipeline);
+          if (agentPipeline !== undefined) {
+            taskIdToAgentPipeline.set(taskId, agentPipeline);
+          }
+          const agent = asAgentAssignment(pass.agent);
+          if (agent !== undefined) taskIdToAgent.set(taskId, agent);
         }
-        const agentPipeline = asAgentPipeline(pass.agent_pipeline);
-        if (agentPipeline !== undefined) {
-          taskIdToAgentPipeline.set(taskId, agentPipeline);
-        }
-        const agent = asAgentAssignment(pass.agent);
-        if (agent !== undefined) taskIdToAgent.set(taskId, agent);
       }
     }
   }

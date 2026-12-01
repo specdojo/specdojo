@@ -7,6 +7,8 @@ import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { addProjectOptions, resolveProjectContext, resolveProjectId } from "./core.js";
 import { qualifyTaskId } from "./shared.js";
 import { listRegisteredWorktrees, worktreeNameFromTaskId } from "./worktree.js";
+import { auditRecordPathBudget, RUN_RECORD_PATH_BUDGET } from "./record-path-budget.js";
+export { RUN_RECORD_PATH_BUDGET } from "./record-path-budget.js";
 
 // 既存の run ディレクトリを、項目 ID を繰り返さない名前へ移す（PJR-ZXC8）。
 // `runs/<出どころ>/<項目 ID>/<項目 ID>-<UTC>-<rand>/` → `runs/<出どころ>/<項目 ID>/<UTC>-<rand>/`。
@@ -15,9 +17,6 @@ import { listRegisteredWorktrees, worktreeNameFromTaskId } from "./worktree.js";
 // 専用ブランチ（sync・register_sync）を有効にした project では、専用ブランチの範囲のファイル
 // （exec のイベント）を書き換えない。イベントは追記だけの記録で統合先では commit できないため、
 // 古い置き場を指す参照は読む側（resolveRunRecordRef）で新しい置き場へ読み替える。
-
-/** Windows の既定の上限（MAX_PATH 260）から clone 先のディレクトリ分を引いた、リポジトリの根からの目安。 */
-export const RUN_RECORD_PATH_BUDGET = 200;
 
 const REFERENCE_EXTENSIONS = new Set([".json", ".jsonl", ".md", ".yaml", ".yml"]);
 const RUN_REFERENCE =
@@ -38,6 +37,7 @@ export type RunDirectoryShortening = {
   longestAfter: LongestPath;
   overBudgetBefore: number;
   overBudgetAfter: number;
+  recordPathBudget: ReturnType<typeof auditRecordPathBudget>;
 };
 
 const posix = (path: string) => path.split(sep).join("/");
@@ -175,6 +175,7 @@ export function planRunDirectoryShortening(
     longestAfter: longest(after),
     overBudgetBefore: before.filter((path) => path.length > RUN_RECORD_PATH_BUDGET).length,
     overBudgetAfter: after.filter((path) => path.length > RUN_RECORD_PATH_BUDGET).length,
+    recordPathBudget: auditRecordPathBudget(root, execution),
   };
 }
 
@@ -196,6 +197,7 @@ export function formatRunDirectoryShortening(
   const lines = [
     `${dryRun ? "[dry-run] " : ""}run directories: ${plan.moves.length} moved, ${plan.skipped.length} skipped; reference files updated: ${plan.updates.length}`,
     `files under runs/: ${plan.files}; over ${RUN_RECORD_PATH_BUDGET} characters: ${plan.overBudgetBefore} -> ${plan.overBudgetAfter}`,
+    `runs/ and exec/events/ path budget (before moves): ${plan.recordPathBudget.files} files; ${plan.recordPathBudget.over.length} errors; ${plan.recordPathBudget.historicalOver.length} historical over-budget files excluded`,
     `empty run directories left in place: ${plan.emptyRuns.length}`,
     `sync branch files left unchanged (legacy references are read through): ${plan.keptReferences.length}`,
     `longest path: ${plan.longestBefore.length} -> ${plan.longestAfter.length} characters`,

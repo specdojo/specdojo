@@ -210,9 +210,14 @@ default_phase_sets: [first-pass, finalize-pass]
 
 ### 2.4. タスクID
 
-タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。`id:` フィールドは `sch-track` の YAML に書かず、自動導出します。
+タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。基本形式が 28 文字以内の通常タスクは `id:` を省略し、自動導出します。
+
+28 文字を超える新規生成タスクは `T-H<track のハッシュ8桁>-<基本形式全体のハッシュ16桁>`（28 文字）に短縮し、`id:` を YAML に明記します。ハッシュは SHA-256 の先頭の16進数で、track は大文字にして計算します。基本形式全体には phase・cycle・iteration も含めるため、同じ入力なら同じ ID になり、段階や反復が違えば別 ID になります。`task_suffix` や track 名は変更せず、成果物と段階は `local_id`・`phase_suffix`・`phase_set`・`phase_id` から解決します。
+
+既存 track の明示 ID と、`id:` のない既存タスクの自動導出は従来どおりです。旧イベント・実行記録も元の ID で読めます。既存 track を `schedule build --force` で再生成すると、長いタスクは短い ID に変わり、旧 ID の完了状態や中断状態は引き継ぎません。進行中の track は完了・再開の扱いを決めてから再生成してください。記録のパス長の目安と過去の記録の除外は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ```text
+# 基本形式（28文字を超える場合は短縮）
 # 反復なし
 T-LAUNCH-prj-overview-010
 

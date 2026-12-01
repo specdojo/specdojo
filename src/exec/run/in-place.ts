@@ -4,6 +4,7 @@ import { AGENT_ROLE_ENV } from "../../shared/agent-role.js";
 import { existsSync, readFileSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { extractLocalId } from "../../schedule/phase-sets.js";
+import { isCompactScheduleTaskId } from "../../shared/schedule-task-id.js";
 import {
   resolveAgentMember,
   specdojoRootDir,
@@ -342,8 +343,10 @@ export async function runInPlaceMode(opts: RunOpts): Promise<void> {
         id: identity.taskId,
         // Derive the catalog local_id so a review result can resolve done_criteria. A scheduled
         // task id (T-<track>-<local_id>-NNN) yields the local_id; a deliverable plan's task_id is
-        // already the local_id (slug).
-        local_id: extractLocalId(identity.taskId) ?? identity.taskId,
+        // already the local_id (slug). Compact IDs use the first declared target instead.
+        local_id: isCompactScheduleTaskId(identity.taskId)
+          ? identity.targets?.[0]?.split(":").at(-1)
+          : (extractLocalId(identity.taskId) ?? identity.taskId),
         mode: identity.mode,
         approach: identity.approach,
         schedule_file: "",

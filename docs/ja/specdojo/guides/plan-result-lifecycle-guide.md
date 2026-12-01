@@ -104,7 +104,11 @@ review は元の項目の下の別 run とします。plan と result の文書 
 
 run のディレクトリ名（配置の `<run ID>` の段）は、run ID から先頭の項目 ID を除いた `<UTC>-<rand>` です（例: `runs/register/PJR-ZXC8/20261130T134900Z-6fa94ebb/`）。項目 ID は親のディレクトリが持つため繰り返しません。項目 ID で始まらない run ID（`<UTC>-<rand>` の形でないものを含む）は、そのままディレクトリ名にします。plan の文書 ID と state・evidence の `run_id` は項目 ID を含む run ID のままで、ディレクトリから run ID を戻すときは項目 ID を補います（register は小文字の `pjr-xxxx-`）。
 
-置き場の長さの目安は、リポジトリの根から 200 文字以内です。Windows の既定の上限（260 文字）から、clone 先のディレクトリ（`C:\Users\<name>\src\<repo>\` など）の分として 60 文字を残します。run の中のファイル名（`parent-validation-attempt-<n>-<検証>.attempt-<n>.log`・`parent-validation-metrics.jsonl` など、最長 60 文字前後）は変えません。項目 ID の繰り返しを除くだけで目安に収まり、ファイル名を変えると runner・watch・evidence の `log_refs` と既存の記録をすべて合わせる必要があるためです。
+置き場の長さの目安は、リポジトリの根から **160 文字以内**です。Windows の終端を除く 259 文字から、clone 先と exec の worktree の根の分として 99 文字を残します。例えばユーザー名が10文字、app 名が `specdojo`（8文字）、project が `prj-0001`、タスク ID が最大28文字なら、`C:\Users\<name>\workspaces\specdojo-workspace\specdojo\` は59文字、`C:\Users\<name>\workspaces\specdojo-workspace\worktrees\prj-0001-<task>\` は98文字で、最長でも `98 + 160 = 258` 文字です。より長い名前・深い配置・複数リポジトリの worktree を使う場合は、実際の根の長さに合わせて clone 先と worktree の配置を浅くしてください。run ID の UTC・rand とログのファイル名は維持します。
+
+`exec validate` と `exec validate --records-only` は `runs/` と `exec/events/` のファイルについてこの目安を検査し、超過を `[path-too-long]` と終了コード 1 で報告します。`--commit <rev>` でも同じ相対パスを検査します。長い schedule の新規 ID は [[specdojo:schedule-design-guide|Schedule設計ガイド]] の規則で短縮します。
+
+2026-12-01 00:00:00 UTC より前の記録は、ID と参照を保つためパス長の検査から除きます。run はディレクトリ名の日付（旧ミリ秒形式を含む）、イベントはファイル名の先頭の日付で判定します。日付のない human／job などの run は `result.md` の `started_at` を使います。日時が不明なら除外しません。この例外はパス長だけに適用し、配置や欠落の検査は続けます。`exec shorten-run-dirs --dry-run` は実行記録とイベントの合計、超過エラー数、除外した過去の超過件数も表示します。過去の長いパスは残るため、Windows で扱う際は [[specdojo:quick-start-guide|Quick Start ガイド]] の長いパスの設定も確認してください。
 
 ディレクトリ名を短くする前に作られた、項目 ID を繰り返す run のディレクトリ（`<項目 ID>-<UTC>-<rand>/`）もそのまま読めます。同じ run ID の短いディレクトリがなく、旧名のディレクトリがあれば、再開・統合・検査とも旧名のディレクトリを使います。
 
