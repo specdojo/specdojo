@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -39,14 +39,38 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                    | 担当 | 状態 | メモ                                    |
+| --- | ------------------------------------------------------- | ---- | ---- | --------------------------------------- |
+| 1   | `index history` を実装する（`src/docs/doc-history.ts`） | DEV  | done | `git log --follow` で名前の変更をたどる |
+| 2   | 統合テストを足す                                        | DEV  | done | 記帳の除外・名前の変更・`Refs:` を検証  |
+| 3   | コマンドリファレンスと文書編集ガイドを直す              | DEV  | done | 文書編集ガイドに 6.5 を追加             |
+| 4   | 文書サイトでの表示を判断する                            | DEV  | done | 組み込まない（対応結果に理由）          |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `specdojo index history <doc-id>` を追加した。commit の日付・短縮 hash・subject・`Refs:` の項目 ID を新しい順に出し、名前を変えた commit は変更前のパスも出す。`--include-register`・`--limit`・`--json` を持つ。
+- 登録簿の記帳の commit は subject で判定して既定で除く。対象は `start`・`review`・`close` などの状態遷移、`publish`、`chore(register)` の merge、`exec(register):` 。成果物を変える `exec(register PJR-XXXX): <項目名>` は除かない。
+- 履歴は git から都度作り、生成物は保存しない。
+- テスト: `tests/src/docs/doc-history.integration.test.ts`。記帳の除外、名前の変更、`Refs:` 抽出を確認した。
+- 文書: コマンドリファレンスの `index` 章と `docs-editing-guide` の 6.5 を更新した。
+
+### 5.2. 文書サイトの表示の判断
+
+既定でも任意でも組み込まない。理由は、ビルドごとに文書数だけ git を呼ぶ負荷があること、浅い clone の CI では履歴が欠けて表示が不正確になること、コマンドで目的を満たせることである。要望が出た段階で、`index history --json` を使った生成（git 管理外）を別項目で検討する。
+
+### 5.3. CHANGELOG に書く事項
+
+- 区分: Added
+- 文案: `specdojo index history <doc-id>` を追加。文書の変更の履歴を、名前の変更をたどり、登録簿の記帳の commit を除いて出す。
+
+### 5.4. 残課題
+
+- 記帳の commit の判定は subject の規則に依存する。規則が変われば `doc-history.ts` の正規表現を直す。
+- 保護された設定の変更は不要だった。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `docs/ja/specdojo/references/command-reference.md`
+- `docs/ja/specdojo/guides/docs-editing-guide.md`
