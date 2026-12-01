@@ -44,3 +44,16 @@
     - field: commit_scope
       from: ""
       to: exec
+- v: 1
+  id: reg_b7206d7280554688bae089ee61b74901
+  ts: "2026-12-01T21:38:23Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_218aa97e256a44e88ae14bb219b3b940
