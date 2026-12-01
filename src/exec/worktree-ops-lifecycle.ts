@@ -386,6 +386,43 @@ async function checkpointAndEnsureProjectWorktree(
   return ensureProjectWorktree();
 }
 
+// パスを指定した commit では、hook（prettier の stage_fixed など）が整えた版は commit と作業
+// ツリーへ入るが、worktree の index には整える前の版が残る。root の写しも整える前のままになり、
+// 統合が非対象の変更で止まる（PJR-G09A）。commit の後に index と root の写しを commit の版へ
+// 揃え、checkpoint の対象に未 commit の差分を残さない（PJR-E338）。
+function alignCheckpointWithCommit(
+  repoRoot: string,
+  worktreePath: string,
+  paths: readonly string[],
+  failureLogPath?: string,
+): void {
+  const stagedArgs = ["diff", "--cached", "--quiet", "--", ...paths];
+  const staged = gitResult(worktreePath, stagedArgs);
+  assertCheckpointInspection(stagedArgs, staged, failureLogPath);
+  if (staged.status === 1) {
+    const resetArgs = ["reset", "-q", "HEAD", "--", ...paths];
+    const reset = gitResult(worktreePath, resetArgs);
+    if (reset.status !== 0) {
+      appendGitResultFailureLog(failureLogPath, "git reset checkpoint index", reset);
+      throw new Error(
+        `Failed to align the checkpoint index with the commit: ${formatGitResultFailure(resetArgs, reset)}`,
+      );
+    }
+  }
+  for (const path of paths) {
+    const committedFile = resolve(worktreePath, path);
+    const rootFile = resolve(repoRoot, path);
+    if (!existsSync(committedFile) || !existsSync(rootFile)) continue;
+    const diffArgs = ["diff", "--quiet", "HEAD", "--", path];
+    const diff = gitResult(worktreePath, diffArgs);
+    assertCheckpointInspection(diffArgs, diff, failureLogPath);
+    // worktree の作業ツリーが commit と同じ版のときだけ、root の写しをその版へ置き換える。
+    if (diff.status !== 0) continue;
+    const committedContent = readFileSync(committedFile);
+    if (!readFileSync(rootFile).equals(committedContent)) copyFileSync(committedFile, rootFile);
+  }
+}
+
 // Copy root-side checkpoint files into the worktree and commit them on the exec branch.
 async function commitCheckpointPaths(
   repoRoot: string,
@@ -407,7 +444,10 @@ async function commitCheckpointPaths(
       "--",
       ...paths,
     ]);
-    if (committed.status === 0) return;
+    if (committed.status === 0) {
+      alignCheckpointWithCommit(repoRoot, worktreePath, paths, params.failureLogPath);
+      return;
+    }
     // hook（lefthook 等）の生出力には ANSI エスケープや制御文字が含まれうる。この detail は
     // register 経路で pjr-index の結論列・result の理由欄へ伝播するため、ここで除去して
     // 表示崩れを防ぐ（register 側の sanitize と二重だが、非 register の呼び出し元も守る）。
