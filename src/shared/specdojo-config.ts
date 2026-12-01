@@ -30,6 +30,7 @@ import {
   gitignorePatternsForLayouts,
   type ProjectGitignoreLayout,
 } from "./specdojo-gitignore.js";
+import { ensureGitattributes, formatGitattributesReport } from "./specdojo-gitattributes.js";
 import {
   applyLocalConfig,
   formatConfigShow,
@@ -1345,6 +1346,8 @@ function writeGitignoreForConfig(config: SpecDojoConfig, dryRun: boolean): void 
     dryRun,
   });
   process.stdout.write(formatGitignoreReport(result, dryRun));
+  const attributes = ensureGitattributes(specdojoRootDir(), { dryRun });
+  process.stdout.write(formatGitattributesReport(attributes, dryRun));
 }
 
 export function registerConfigCommands(program: Command): void {
@@ -1356,11 +1359,11 @@ export function registerConfigCommands(program: Command): void {
     .command("init")
     .description(
       "Create .specdojo/specdojo.config.json template (does not overwrite existing) " +
-        "and initialize .gitignore and markdownlint settings",
+        "and initialize .gitignore, .gitattributes and markdownlint settings",
     )
     .option(
       "--dry-run",
-      "Show the planned config, .gitignore and markdownlint settings without writing",
+      "Show the planned config, .gitignore, .gitattributes and markdownlint settings without writing",
       false,
     )
     .action((opts: { dryRun?: boolean }) => {

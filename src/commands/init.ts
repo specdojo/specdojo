@@ -26,6 +26,10 @@ import {
   formatGitignoreReport,
   gitignorePatternsForLayouts,
 } from "../shared/specdojo-gitignore.js";
+import {
+  ensureGitattributes,
+  formatGitattributesReport,
+} from "../shared/specdojo-gitattributes.js";
 import { specdojoPackageRootDir } from "../shared/package-paths.js";
 import {
   DEFAULT_KATA_LOCALE,
@@ -796,6 +800,9 @@ export async function runInit(
     { dryRun },
   );
   process.stdout.write(formatGitignoreReport(gitignore, dryRun));
+  process.stdout.write(
+    formatGitattributesReport(ensureGitattributes(repoRoot, { dryRun }), dryRun),
+  );
   writeNewFile(
     repoRoot,
     join(

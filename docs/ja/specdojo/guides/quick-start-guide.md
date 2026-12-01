@@ -169,7 +169,7 @@ landing-page-specdojo/
 
 ### 1.2. 使う環境のパターン
 
-`init` では、Dev Container を使うかと、tmux でセッションを保つかを選びます。組み合わせは次の 6 つです。最初に `npx specdojo doctor` で前提（Node.js・Git の名前とメール・agent の CLI、パターンに応じて Docker・Dev Container CLI・tmux）を確かめ、足りないものは表示される入れ方で入れます。
+`init` では、Dev Container を使うかと、tmux でセッションを保つかを選びます。組み合わせは次の 7 つです。最初に `npx specdojo doctor` で前提（Node.js・Git の名前とメール・agent の CLI、パターンに応じて Docker・Dev Container CLI・tmux）を確かめ、足りないものは表示される入れ方で入れます。
 
 | パターン              | `init` の答え・オプション                            | 前提の確かめ                                | 作られるもの・入り方                                                                                                                                           |
 | --------------------- | ---------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -179,6 +179,7 @@ landing-page-specdojo/
 | macOS ＋ tmux         | `--tmux`                                             | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
 | WSL                   | 既定                                                 | `npx specdojo doctor`                       | WSL の端末でそのまま使う                                                                                                                                       |
 | WSL ＋ tmux           | `--tmux`                                             | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
+| Windows ＋ Git Bash   | `--no-tmux`                                          | `npx specdojo doctor`                       | Git Bash の端末でそのまま使う。手順と注意は「Windows と Git Bash で使う」                                                                                      |
 
 どのパターンでも、最初の 10 分の目標は「最初の todo を起票し、agent に 1 件流す」ことです。
 
@@ -192,6 +193,23 @@ npm run orch:opus                   # オーケストレーターに「最初の
 - tmux のパターンでは、端末を閉じたり接続が切れたりしても、セッションの中で流したオーケストレーターや `exec run` が続きます。入り直すときは同じスクリプトを流します。
 - WSL では、作業ツリーを Windows 側（`/mnt/c` の下）ではなく Linux 側のホーム（例: `~/src`）に置きます。`/mnt/c` の下は遅く、ファイルの権限で詰まりやすいためです。`doctor` はこれを警告します。Dev Container を使う場合は、Docker Desktop の WSL 連携を有効にします。
 - macOS で tmux を入れるには `brew install tmux`、WSL・Linux では `sudo apt install tmux` を使います。
+
+### 1.3. Windows と Git Bash で使う
+
+WSL を入れずに、Git for Windows に付く Git Bash で使えます。Node.js は Windows 版（22.13 以上）を入れ、Git Bash から `node` と `npm` が引けることを確かめます。
+
+```bash
+git config --global core.longpaths true   # clone の前に 1 回だけ
+git config --global core.autocrlf false   # 改行は .gitattributes に任せる
+npx specdojo doctor
+npx specdojo init --yes --no-tmux         # tmux は Git Bash に無いため使わない
+```
+
+- `init`（と `config init`）は、作業ツリーの改行を LF にそろえる `.gitattributes` を置きます（`*.cmd`・`*.bat`・`*.ps1` だけ CRLF）。すでに CRLF で checkout したファイルがある場合は、表示に従って `git add --renormalize .` を 1 回流して commit します。
+- 長いパスに備えて、clone 先と worktree の置き場は浅くします（「ワークスペースの準備と導入」を参照）。
+- SpecDojo が `npm`・`specdojo`・`markdownlint` などの `.cmd` を起動するときは、Windows では `cmd.exe` を介します。改行を含む引数は `cmd.exe` で渡せないため、複数行の本文は `register add --section-file` などでファイルから渡します。
+- agent の `command_template`、job と routine の段は、Windows では `cmd.exe` で動きます。配っている claude・codex・opencode の `command_template` はそのまま動きますが、copilot の `command_template` は `"$(cat)"` と一重引用符に頼るため、Windows では使えません。段の書き方の注意は [[specdojo:job-sequence-guide|ジョブシーケンスガイド]] を参照してください。
+- Claude Code と codex の sandbox の効き方は、Windows では Linux・macOS と違います。agent に任せる前に、実機で `npx specdojo exec run --register <id>` を 1 件流し、agent が作業ツリーの外へ書けないことと、検証が通ることを確かめます。
 
 ## 2. 管理対象リポジトリと Git flow の設定
 

@@ -1,6 +1,7 @@
 import { spawnSync, type SpawnSyncReturns } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { binShimName, platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
 import {
   isProjectSyncEnabled,
   loadConfig,
@@ -157,12 +158,7 @@ function versionAtLeast(version: string, required: string): boolean {
 }
 
 function targetSpecdojoExecutable(repoRoot: string): { command: string; args: string[] } {
-  const executable = join(
-    repoRoot,
-    "node_modules",
-    ".bin",
-    process.platform === "win32" ? "specdojo.cmd" : "specdojo",
-  );
+  const executable = join(repoRoot, "node_modules", ".bin", binShimName("specdojo"));
   if (existsSync(executable)) return { command: executable, args: [] };
 
   const packagePath = join(repoRoot, "package.json");
@@ -214,11 +210,16 @@ export function delegateExternalRegisterAdd(
 
   const repoRoot = requireExternalProjectRoot(rootDir, alias, externalProject);
   const executable = targetSpecdojoExecutable(repoRoot);
-  const versionResult = run(executable.command, [...executable.args, "--version"], {
-    cwd: repoRoot,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "pipe"],
-  });
+  const runTarget = (args: readonly string[]): SpawnSyncReturns<string> => {
+    const invocation = platformSpawn(executable.command, [...executable.args, ...args]);
+    return run(invocation.command, invocation.args, {
+      cwd: repoRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+      ...platformSpawnOptions(invocation),
+    });
+  };
+  const versionResult = runTarget(["--version"]);
   if (versionResult.error) {
     throw new Error(
       `Failed to run SpecDojo in external project ${alias}: ${versionResult.error.message}`,
@@ -255,15 +256,7 @@ export function delegateExternalRegisterAdd(
     );
   }
 
-  const result = run(
-    executable.command,
-    [...executable.args, ...buildExternalRegisterAddArgs(alias, externalProject, opts)],
-    {
-      cwd: repoRoot,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    },
-  );
+  const result = runTarget(buildExternalRegisterAddArgs(alias, externalProject, opts));
   if (result.error) {
     throw new Error(`Failed to run SpecDojo in external project ${alias}: ${result.error.message}`);
   }

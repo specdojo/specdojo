@@ -67,8 +67,9 @@ function classify(
   ) {
     return { ...base, status: "missing-translated-from" };
   }
+  // Windows の CRLF の checkout でも、LF で記録したハッシュと比べられるよう改行をそろえる。
   const currentHash = createHash("sha256")
-    .update(readFileSync(join(repoRoot, source)))
+    .update(readFileSync(join(repoRoot, source), "utf8").replace(/\r\n?/g, "\n"))
     .digest("hex");
   return { ...base, status: sourceHash === currentHash ? "fresh" : "stale" };
 }

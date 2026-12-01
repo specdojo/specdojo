@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { directoryLinkType } from "../shared/platform-spawn.js";
 import {
   buildInstallCommands,
   COMPANION_PACKAGES,
@@ -359,9 +360,11 @@ export async function runUpdate(options: UpdateOptions, deps: UpdateDeps): Promi
       // 新しい版の dist が依存を引けるよう、利用リポジトリの node_modules を一時の置き場から見えるようにする。
       const repoModules = path.join(options.repoRoot, "node_modules");
       if (existsSync(repoModules)) {
-        await symlink(repoModules, path.join(temporaryDir, "node_modules"), "dir").catch(
-          () => undefined,
-        );
+        await symlink(
+          repoModules,
+          path.join(temporaryDir, "node_modules"),
+          directoryLinkType(),
+        ).catch(() => undefined);
       }
       const changelogPath = path.join(nextRoot, "CHANGELOG.md");
       if (existsSync(changelogPath)) {

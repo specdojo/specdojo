@@ -79,8 +79,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/**
+ * 中身のハッシュ。Windows の checkout（`core.autocrlf`）で CRLF になっても同じ値になるよう、
+ * 改行を LF にそろえてからハッシュする。LF の中身は以前と同じ値になる。
+ */
 export function gradeContentHash(content: string): string {
-  return createHash("sha256").update(content).digest("hex");
+  return createHash("sha256").update(normalizeLineEndings(content)).digest("hex");
+}
+
+/** CRLF と CR を LF にそろえる。 */
+export function normalizeLineEndings(content: string): string {
+  return content.replace(/\r\n?/g, "\n");
 }
 
 export function markdownDocumentId(content: string, path: string): string {
