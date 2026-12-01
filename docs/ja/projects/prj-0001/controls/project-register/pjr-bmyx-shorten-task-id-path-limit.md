@@ -28,7 +28,7 @@ Windows のパスの上限に、clone した作業ツリーと exec の worktree
 ## 2. 入力
 
 - PJR-ZXC8 の移し替えの後も、exec の worktree（`<app>-workspace`/worktrees/ の下）では最長のパスが 268 文字前後になり、Windows の上限を超える（2026-12-01 の計算）。
-- 利用者の配置は C:\Users\`<name>`\workspaces\`<app>-workspace`\`<app>` である（利用者の申告）。
+- 利用者の配置は `C:\Users\<name>\workspaces\<app>-workspace\<app>` である（利用者の申告）。
 - LongPathsEnabled は管理者の権限が要るため、管理者の権限が無い環境でも効く対策とする。UTC と rand を短くする案は、効果が小さく run ID の互換の手間が要るため採らない（2026-12-01 の会話）。
 
 ## 3. 完了条件
