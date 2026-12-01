@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-01T14:26:47Z"
   due_on: "2026-12-10"
-  block_reason: "parent validation failed: validate-schema"
   derived_from:
     - PJR-0YZX
   approach: catalog-planning
