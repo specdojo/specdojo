@@ -50,7 +50,30 @@ deliverables-reference.md の表に ru・sa・te・re の型の列を足し、ru
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- executor（sonnet）は記録を result にだけ書き、個票の対応結果を空のまま残した。オーケストレーターが result の記録をここへ移した（2026-12-02）。
+
+### 5.1. 実施内容
+
+- 成果物リファレンスの表に、rulebook の frontmatter から生成する「型」の列（ru・sa・te・re）を足し、「作成レシピ」の列を「型」の列にまとめた。表の前の説明に凡例を書いた。
+- 生成は `src/docs/deliverables-reference-kata.ts` に置き、`index build` の段で更新する。古さの検査は `specdojo index kata-column --check`（古いと終了コード 1）で行う。
+- 単体テスト `tests/src/docs/deliverables-reference-kata.test.ts` を足した。
+- 列幅を揃えた表のうち 1 つだけ `prettier-ignore` を持たなかったため、その表に足した。
+
+### 5.2. 確かめたこと（オーケストレーター）
+
+- 手で書いた 5 列（ドキュメント・英語名称・推奨ファイル名・目的・主な内容）は、133 行すべてで変わっていない。
+- `specdojo index kata-column --check` は統合の後に「Up to date」を返した。
+- 親の検証はすべて通った。この run で test-unit は関係するテストだけ（291 中 9 ファイル、2 秒）に絞られた（PJR-T1Q7 の効き目）。
+
+### 5.3. 決めたこと・申し送り
+
+- 英語版の成果物リファレンスは `docs/en` に無いため、対応は要らないと判断した。
+- `index kata-column --check` を `package.json` の script（案: `lint:kata-column`）や `lefthook.yml` に載せるかは、保護された設定のため人の判断に残した。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 追加
+- 文案: 成果物リファレンスの表に、rulebook の frontmatter から生成する「型」の列（ru・sa・te・re）を足しました。`specdojo index kata-column [--check]` を足し、`index build` で更新します。
 
 ## 6. 関連ドキュメント
 
