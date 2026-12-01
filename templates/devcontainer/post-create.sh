@@ -66,4 +66,30 @@ fi
 git config --global core.quotepath false
 git config --global core.autocrlf input
 
-npm install
+# Workspace volumes and dependencies.
+# devcontainer.json puts the exec worktrees (worktree_base, including the sync branch worktrees
+# under .sync/) and node_modules on named volumes, because the shared folder is slow. Docker
+# creates their mount points as root, so hand only the mount points (not their contents) to the
+# container user. WORKTREE_DIR is the target of the worktree volume in devcontainer.json; edit both
+# together when worktree_base is changed. It is empty when worktree_base is not on a volume.
+WORKTREE_DIR="__SPECDOJO_WORKTREE_DIR__"
+for dir in ${WORKTREE_DIR:+"$WORKTREE_DIR"} "${WORKSPACE_DIR}/node_modules"; do
+  sudo mkdir -p "$dir"
+  sudo chown "$(id -u):$(id -g)" "$dir"
+done
+
+# The worktrees on the volume are invisible from the host, which shares .git. Keep a git gc run on
+# the host from pruning their registrations.
+if git -C "$WORKSPACE_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+  git -C "$WORKSPACE_DIR" config --local gc.worktreePruneExpire never
+fi
+
+# Install the dependencies into an empty node_modules volume (the first creation, or after the
+# volume was removed). A rebuild keeps the volume, so run npm ci by hand to update dependencies.
+if [ -f "${WORKSPACE_DIR}/package-lock.json" ]; then
+  if [ ! -f "${WORKSPACE_DIR}/node_modules/.package-lock.json" ]; then
+    (cd "$WORKSPACE_DIR" && npm ci --no-audit --no-fund)
+  fi
+elif [ -f "${WORKSPACE_DIR}/package.json" ]; then
+  (cd "$WORKSPACE_DIR" && npm install --no-audit --no-fund)
+fi

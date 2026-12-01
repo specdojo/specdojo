@@ -18,6 +18,7 @@ import {
   SYNC_BRANCH_KINDS,
   type SyncBranchKind,
 } from "./specdojo-config.js";
+import { resolveWorktreeBase, SYNC_WORKTREE_DIRNAME } from "./worktree-base.js";
 
 /**
  * A dedicated branch that publishes bookkeeping. `kind` is `legacy` for `register_sync`, where
@@ -177,21 +178,30 @@ function branchStoragePaths(target: RegisterBranchTarget): {
     storage,
     pool: join(storage, "lock"),
     metadataPool: join(commonDir, "specdojo", "register", "lock"),
-    worktree: join(syncWorktreeBase(target.repoRoot, commonDir, branchPath) ?? storage, "worktree"),
+    worktree: join(syncWorktreeBase(target, commonDir, branchPath), "worktree"),
   };
 }
 
 /**
- * Where `sync_worktree_root` of the local config puts the branch's worktree, or undefined when
- * it is not set. One root may serve several repositories, so each gets its own directory.
+ * Where the branch's worktree goes: under `sync_worktree_root` of the local config when it is
+ * set, otherwise under `<worktree_base>/.sync/` of the project (PJR-37YQ). One root may serve
+ * several repositories, so each gets its own directory.
  */
 function syncWorktreeBase(
-  repoRoot: string,
+  target: RegisterBranchTarget,
   commonDir: string,
   branchPath: string,
-): string | undefined {
-  const root = loadConfig(repoRoot).syncWorktreeRoot;
-  if (!root) return undefined;
+): string {
+  const { config, syncWorktreeRoot: root } = loadConfig(target.repoRoot);
+  const repository = createHash("sha256").update(commonDir).digest("hex").slice(0, 16);
+  if (!root) {
+    const worktreeBase = resolveWorktreeBase(
+      target.repoRoot,
+      undefined,
+      config?.projects[target.projectId]?.run?.worktree_base,
+    );
+    return join(worktreeBase, SYNC_WORKTREE_DIRNAME, repository, branchPath);
+  }
   const mainRoot = dirname(commonDir);
   const fromMain = relative(mainRoot, root);
   if (!fromMain || (!fromMain.startsWith("..") && !isAbsolute(fromMain))) {
@@ -200,7 +210,6 @@ function syncWorktreeBase(
         `fix .specdojo/specdojo.local.config.json.`,
     );
   }
-  const repository = createHash("sha256").update(commonDir).digest("hex").slice(0, 16);
   return join(root, repository, branchPath);
 }
 

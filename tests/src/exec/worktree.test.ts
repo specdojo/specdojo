@@ -18,6 +18,8 @@ import {
   summarizeGitHookFailure,
   summarizeGitArguments,
   type TransientGitRetryNotice,
+  execWorktreePath,
+  worktreeNameFromTaskId,
 } from "../../../src/exec/worktree.js";
 import { sanitizeRegisterConclusion } from "../../../src/exec/register.js";
 import { MARKDOWN_HOOK_ERROR, MARKDOWN_HOOK_FAILURE } from "../../helpers/git-hook-output.js";
@@ -687,5 +689,18 @@ describe("formatWorktreeBuildFailure", () => {
     expect(actual).toContain("Worktree preparation failed: specdojo build exited with 1");
     expect(actual).toContain("/tmp/worktrees/prj-0001-PJR-E6QJ");
     expect(actual).toContain("not a task deliverable failure");
+  });
+});
+
+describe("worktreeNameFromTaskId", () => {
+  it("refuses the directory that holds the sync branch worktrees under worktree_base", () => {
+    expect(() => worktreeNameFromTaskId(".sync")).toThrow(
+      /\.sync is reserved for the sync branch worktrees/,
+    );
+    expect(() => execWorktreePath("/work/worktrees", ".sync")).toThrow(/reserved/);
+  });
+
+  it("keeps other dotted task names usable", () => {
+    expect(worktreeNameFromTaskId(".sync-2")).toBe(".sync-2");
   });
 });

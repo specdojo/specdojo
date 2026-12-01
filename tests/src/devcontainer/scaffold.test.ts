@@ -178,6 +178,164 @@ describe("runDevcontainerScaffold", () => {
     });
   });
 
+  it("puts the default worktree_base and node_modules on repository-prefixed named volumes", async () => {
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      providers: [],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+
+    const json = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+    expect(json.mounts).toEqual(
+      expect.arrayContaining([
+        "source=repo-specdojo-worktrees,target=/workspaces/app1-workspace/worktrees,type=volume",
+        "source=repo-specdojo-node-modules,target=/workspaces/app1-workspace/${localWorkspaceFolderBasename}/node_modules,type=volume",
+      ]),
+    );
+  });
+
+  it("mounts the configured worktree_base and passes its container path to post-create.sh", async () => {
+    readFileMock.mockImplementation(async (p) => {
+      const file = String(p);
+      if (file.endsWith("devcontainer.json")) {
+        return JSON.stringify({ features: {}, mounts: [], containerEnv: {} });
+      }
+      if (file.endsWith("post-create.sh")) return 'WORKTREE_DIR="__SPECDOJO_WORKTREE_DIR__"\n';
+      return "";
+    });
+
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      worktreeBase: "../repo-worktrees",
+      providers: [],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+
+    const json = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+    expect(json.mounts).toContain(
+      "source=repo-specdojo-worktrees,target=/workspaces/app1-workspace/repo-worktrees,type=volume",
+    );
+    expect(String(findWriteCall("post-create.sh")[1])).toBe(
+      'WORKTREE_DIR="/workspaces/app1-workspace/repo-worktrees"\n',
+    );
+  });
+
+  it.each(["/srv/worktrees", "../../outside"])(
+    "does not put worktree_base %s on a volume when it is outside the mounted workspace parent",
+    async (worktreeBase) => {
+      readFileMock.mockImplementation(async (p) => {
+        const file = String(p);
+        if (file.endsWith("devcontainer.json")) {
+          return JSON.stringify({ features: {}, mounts: [], containerEnv: {} });
+        }
+        if (file.endsWith("post-create.sh")) return 'WORKTREE_DIR="__SPECDOJO_WORKTREE_DIR__"\n';
+        return "";
+      });
+
+      await runDevcontainerScaffold({
+        packageRoot,
+        repoRoot,
+        worktreeBase,
+        providers: [],
+        editors: [],
+        ollama: false,
+        cron: false,
+        tmux: false,
+        force: false,
+        dryRun: false,
+      });
+
+      const json = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+      expect(json.mounts.some((mount: string) => mount.includes("-specdojo-worktrees,"))).toBe(
+        false,
+      );
+      expect(String(findWriteCall("post-create.sh")[1])).toBe('WORKTREE_DIR=""\n');
+      expect(stdoutWrite).toHaveBeenCalledWith(
+        expect.stringContaining(`Warning: worktree_base ${worktreeBase} is not under`),
+      );
+    },
+  );
+
+  it("reads worktree_base of the current project from the repository config", async () => {
+    existsSyncMock.mockImplementation((p) => {
+      const file = String(p);
+      if (file.endsWith(path.join(".specdojo", "specdojo.config.json"))) return true;
+      return file.includes("templates");
+    });
+    readFileMock.mockImplementation(async (p) => {
+      const file = String(p);
+      if (file.endsWith("specdojo.config.json")) {
+        return JSON.stringify({
+          current_project: "prj-0001",
+          projects: { "prj-0001": { run: { worktree_base: "../shared-worktrees" } } },
+        });
+      }
+      if (file.endsWith("devcontainer.json")) {
+        return JSON.stringify({ features: {}, mounts: [], containerEnv: {} });
+      }
+      return "";
+    });
+
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      providers: [],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+
+    const json = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+    expect(json.mounts).toContain(
+      "source=repo-specdojo-worktrees,target=/workspaces/app1-workspace/shared-worktrees,type=volume",
+    );
+  });
+
+  it("inserts provider installers before the workspace volume and dependency step", async () => {
+    readFileMock.mockImplementation(async (p) => {
+      const file = String(p);
+      if (file.endsWith("devcontainer.json")) {
+        return JSON.stringify({ features: {}, mounts: [], containerEnv: {} });
+      }
+      if (file.endsWith("post-create.sh")) {
+        return "git config --global core.autocrlf input\n\n# Workspace volumes and dependencies.\nnpm ci\n";
+      }
+      return "";
+    });
+
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      providers: ["claude"],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+
+    const script = String(findWriteCall("post-create.sh")[1]);
+    const installer = script.indexOf("https://claude.ai/install.sh");
+    expect(installer).toBeGreaterThan(script.indexOf("core.autocrlf"));
+    expect(installer).toBeLessThan(script.indexOf("# Workspace volumes and dependencies."));
+  });
+
   it.each([
     {
       name: "no preset",

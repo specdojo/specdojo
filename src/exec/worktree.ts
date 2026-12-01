@@ -1,6 +1,6 @@
 import { runWorktreeProcess } from "./worktree-process.js";
 import { existsSync, lstatSync, mkdirSync, rmSync, unlinkSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import {
   describeGitProcessFailure,
   formatGitCommandFailure,
@@ -10,6 +10,9 @@ import {
   gitResult,
 } from "../shared/git.js";
 import { localConfigEnvironment } from "../shared/local-config.js";
+import { SYNC_WORKTREE_DIRNAME } from "../shared/worktree-base.js";
+
+export { resolveWorktreeBase } from "../shared/worktree-base.js";
 
 export {
   appendGitFailureLog,
@@ -80,23 +83,13 @@ export function worktreeNameFromTaskId(value: string): string {
     .replace(/-+/g, "-")
     .replace(/^-+|-+$/g, "");
   if (!slug) throw new Error(`Task ID cannot be used as a worktree name: ${value}`);
+  // `<worktree_base>/.sync/` holds the dedicated worktrees of the sync branches (PJR-37YQ).
+  if (slug === SYNC_WORKTREE_DIRNAME) {
+    throw new Error(
+      `Task ID cannot be used as a worktree name: ${value} (${SYNC_WORKTREE_DIRNAME} is reserved for the sync branch worktrees)`,
+    );
+  }
   return slug;
-}
-
-export function resolveWorktreeBase(
-  repoRoot: string,
-  override: string | undefined,
-  configured: string | undefined,
-): string {
-  const value = override?.trim() || configured?.trim() || "../worktrees";
-  if (isAbsolute(value)) return resolve(value);
-  // An explicit CLI override remains relative to the invoking checkout. Persistent
-  // configuration and the default use the main checkout, also from a Job worktree.
-  if (override?.trim()) return resolve(repoRoot, value);
-  const listed = gitResult(repoRoot, ["worktree", "list", "--porcelain"]);
-  const mainPath =
-    listed.status === 0 ? String(listed.stdout ?? "").match(/^worktree (.+)$/m)?.[1] : undefined;
-  return resolve(mainPath ?? repoRoot, value);
 }
 
 export function listRegisteredWorktrees(repoRoot: string): RegisteredWorktree[] {
