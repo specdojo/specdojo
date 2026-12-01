@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-9H5K",
+  "run_id": "T-CDFD-PROCESS-GROUPS-9H5K-20261201T181908Z-8e543d7d",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T18:20:13.297Z",
+    "completed_at": "2026-12-01T18:20:51.665Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md | 6 ------\n 1 file changed, 6 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:md:changed",
+      "status": "not_run",
+      "summary": "parent runner executes this validation"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: cdfd-exec-cycle\n  type: flow\n  status: draft\n  rulebook: specdojo:cdfd-rulebook\n  based_on:\n    - cdfd-overview\n  supersedes: []\n---\n\n# 概念データフロー図（プロセスグループ別）: 実行サイクル（実行・評価・完了）\n\n本書は、\\[\\[cdfd-overview|概念データフロー図（全体概要）]] の実行サイクル（実行・評価・完了）グループ（`P-07`〜`P-08`・`P-11`）を詳細化した文書である。\n\n## 1. 目的\n\nregister・schedule・routine の 3 系統が共用する実行サイクルについて、タスクの着手から作業完了、評価、人間による完了の確定までの内部フローと、成果の採否と再開位置を変える主要例外、他グループへの委\n… output omitted …\nを指示した |\n| \\[\\[cdfd-uc-register\\|register 系の CDFD]]、\\[\\[cdfd-uc-schedule\\|schedule 系の CDFD]]、\\[\\[cdfd-uc-routine\\|routine 系の CDFD]] | 系統ごとの横断順序と引き渡し条件（`C-01`〜`C-03`） | 本書のプロセス ID・例外 ID と完了記録 | 各ユースケースが実行サイクルへの要求を発行した |\n\n## 9. 未決事項\n\n| 論点 | 影響する領域・プロセス・例外・委譲 | 決定者 | 決定時期 |\n| - | - | - | - |\n| *UNDECIDED*: `P-11-02` の人間の完了判断を実行記録の状態遷移としても記録するか。現在は保留以外の verdict で runner が review の作業完了を記録し、人間の判断は成果物の `ready` と登録項目の完了で表れる | `P-11-01`、`P-11-02`、`E-11-03` | PO・ARC | `stsd-task-execution` の確定時 |"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8514 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8514 file(s), 56 diagram(s), 56 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nrulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-9H5K/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-9H5K/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "condense_records": [
+    {
+      "location": "個別プロセス主要入出力 > タスク実行（P-07）の表の前の文「要求の受付から作業、検証、統合までを扱う。」",
+      "category": "repetition",
+      "action": "delete",
+      "reason": "節見出しと「プロセス領域」の P-07 の表が同じ範囲を示している。表の内容は変えていない",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "個別プロセス主要入出力 > 成果物評価（P-08）の表の前の文「成果物と Kata の評価を扱う。」",
+      "category": "repetition",
+      "action": "delete",
+      "reason": "節見出しと表の 2 行（成果物評価・Kata 評価）が同じ範囲を示している。表の内容は変えていない",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "個別プロセス主要入出力 > タスク完了（P-11）の表の前の文「完了照合と人間による完了の確定を扱う。」",
+      "category": "repetition",
+      "action": "delete",
+      "reason": "節見出しと「プロセス領域」の P-11 の表（主な担当 PO・人間の判断）が同じ範囲を示している。表の内容は変えていない",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "概念データフロー 5.1〜5.3 の図の後の注記（凡例の参照・線種・共有ノード）",
+      "category": "repetition",
+      "action": "retain",
+      "reason": "rulebook が図ごとに、凡例の参照先・線種・省略した流れとその理由・共有ノードを示すよう定めているため、図ごとの記載を残す",
+      "cause": {
+        "type": "kata",
+        "kind": "rulebook",
+        "location": "cdfd-rulebook「概念データフロー」の「図直後の注記は、記法ルールの「凡例と可読性」に従い…共有ノードを 1〜2 文で示します」"
+      }
+    },
+    {
+      "location": "プロセス領域の `P-07-04` 完了条件「作業完了は成果物の受入承認を意味しない」と `P-11-02` 完了条件「AI Agent はこの判断を行わない」",
+      "category": "table-prose",
+      "action": "retain",
+      "reason": "PO が承認と完了の確定を AI Agent の自動処理と区別するための制約で、判断に必要なため残す",
+      "cause": {
+        "type": "document"
+      }
+    }
+  ],
+  "final_message": "「個別プロセス主要入出力」6.1〜6.3 の冒頭で、見出しと「プロセス領域」の章を言い直していた文を 3 件削った。図の後の注記（rulebook が図ごとに求める）と、PO・下流の確認に要る `P-07-04`・`P-11-02` の制約は残し、意味と必須情報は保った。",
+  "completion_status": "complete",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-9H5K/20261201T181908Z-8e543d7d/executor.log",
+      "bytes": 4630,
+      "truncated": false
+    }
+  ]
+}
