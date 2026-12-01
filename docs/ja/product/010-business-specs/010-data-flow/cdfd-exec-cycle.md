@@ -20,7 +20,7 @@ register・schedule・routine の 3 系統が共用する実行サイクルに�
 ## 2. 適用範囲
 
 - **対象**: 実行サイクルグループ（`P-07`・`P-08`・`P-11`）の「実行指示された」から人間が完了可否を確定して記録するまで。対象は Schedule task・登録項目・Job のいずれの要求でも同じプロセスで扱い、システム境界は実行計画・成果物・実行記録・評価結果・登録簿の読み書きまでとする。
-- **対象外**: 要求を発行する各系統の内部（`cdfd-register`・`cdfd-schedule`・`cdfd-routine`）、稼働構成の変更（`cdfd-project-config`）、運転の調整（`cdfd-orchestrator`）、系統ごとの横断順序（ユースケース別 CDFD）、状態の定義と遷移（STSD）、コマンド・ファイル形式などの実装詳細。人間と AI Agent の責任分担は全体概要の「適用範囲」に従う。
+- **対象外**: 要求を発行する各系統の内部（[[cdfd-register|register 系（プロセスグループ別）]]・[[cdfd-schedule|schedule 系（プロセスグループ別）]]・[[cdfd-routine|routine 系（プロセスグループ別）]]）、稼働構成の変更（[[cdfd-project-config|プロジェクト構成の構築・管理（プロセスグループ別）]]）、運転の調整（[[cdfd-orchestrator|Orchestrator（プロセスグループ別）]]）、系統ごとの横断順序（ユースケース別 CDFD）、状態の定義と遷移（STSD）、コマンド・ファイル形式などの実装詳細。人間と AI Agent の責任分担は全体概要の「適用範囲」に従う。
 
 ## 3. プロセス領域
 
@@ -178,13 +178,14 @@ owner_lane.do_work -> exec_log: "19. evidence"
 owner_lane.do_work -> owner_lane.work_reported: "20. 完了報告"
 pm_lane.verify_result <- owner_lane.work_reported: "21. 起動条件"
 pm_lane.verify_result <- deliverables: "22. 変更内容"
-pm_lane.verify_result <- config: "23. 検証の範囲"
-pm_lane.verify_result -> exec_log: "24. 検証結果・result"
-pm_lane.verify_result -> pm_lane.verified: "25. 検証済みの成果"
-pm_lane.verified -> pm_lane.integrate: "26. 起動条件"
-pm_lane.integrate -> deliverables: "27. 統合済みの成果物"
-pm_lane.integrate -> exec_log: "28. 作業完了記録"
-requester_lane.requester <- pm_lane.integrate: "29. 対応・実行記録"
+pm_lane.verify_result <- exec_log: "23. evidence"
+pm_lane.verify_result <- config: "24. 検証の範囲"
+pm_lane.verify_result -> exec_log: "25. 検証結果・result"
+pm_lane.verify_result -> pm_lane.verified: "26. 検証済みの成果"
+pm_lane.verified -> pm_lane.integrate: "27. 起動条件"
+pm_lane.integrate -> deliverables: "28. 統合済みの成果物"
+pm_lane.integrate -> exec_log: "29. 作業完了記録"
+requester_lane.requester <- pm_lane.integrate: "30. 対応・実行記録"
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。3〜5 と 9 は対象の系統（Schedule task・登録項目・Job）に応じて参照・記録し、18 は登録項目の場合だけ記録する。要求元ノードは 3 系統と Orchestrator の代表ノードをまとめたもので、5.2 と共有する。例外時の中断の流れは「主要例外とグループ外への委譲」に委ねて省略した。
@@ -415,14 +416,14 @@ po_lane.confirm_completion -> requester_lane.requester: "13. 完了記録"
 
 ### 8.2. グループ外への委譲
 
-| 委譲先                                                                          | 委譲する事項                                             | 引き渡す情報                                   | 本グループへ戻す条件                                     |
-| ------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------- |
-| `cdfd-register`                                                                 | 登録項目の起票・補完と、対応・完了記録を受けた後の追跡   | 対応内容、完了・決定記録、補完が必要な不足事項 | 補完済みの登録項目で対応要求が再発行された               |
-| `cdfd-schedule`                                                                 | 対象タスク・実行計画・完了条件の作成と補完、進捗の可視化 | 実行記録、grade・finding、補完が必要な不足事項 | 補完済みの実行計画で実行指示または評価要求が再発行された |
-| `cdfd-routine`                                                                  | 定期実行の判定、Job の定義と job run の状態の管理        | Job の実行記録、評価・完了の結果               | 次の機会の実行要求が発行された                           |
-| `cdfd-project-config`                                                           | 保護対象（稼働構成）の変更の承認と適用                   | 保護対象の変更の提案、中断の理由               | 承認済みの変更が適用され、人間が再開を指示した           |
-| `cdfd-orchestrator`                                                             | 実行・再開・停止の指示と運転の調整                       | 実行状態、中断の理由、再開位置                 | 人間または runner が実行・再開を指示した                 |
-| [[cdfd-uc-register\|register 系の CDFD]]、`cdfd-uc-schedule`、`cdfd-uc-routine` | 系統ごとの横断順序と引き渡し条件（`C-01`〜`C-03`）       | 本書のプロセス ID・例外 ID と完了記録          | 各ユースケースが実行サイクルへの要求を発行した           |
+| 委譲先                                                                                                                     | 委譲する事項                                             | 引き渡す情報                                   | 本グループへ戻す条件                                     |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------- |
+| [[cdfd-register\|register 系（プロセスグループ別）]]                                                                       | 登録項目の起票・補完と、対応・完了記録を受けた後の追跡   | 対応内容、完了・決定記録、補完が必要な不足事項 | 補完済みの登録項目で対応要求が再発行された               |
+| [[cdfd-schedule\|schedule 系（プロセスグループ別）]]                                                                       | 対象タスク・実行計画・完了条件の作成と補完、進捗の可視化 | 実行記録、grade・finding、補完が必要な不足事項 | 補完済みの実行計画で実行指示または評価要求が再発行された |
+| [[cdfd-routine\|routine 系（プロセスグループ別）]]                                                                         | 定期実行の判定、Job の定義と job run の状態の管理        | Job の実行記録、評価・完了の結果               | 次の機会の実行要求が発行された                           |
+| [[cdfd-project-config\|プロジェクト構成の構築・管理（プロセスグループ別）]]                                                | 保護対象（稼働構成）の変更の承認と適用                   | 保護対象の変更の提案、中断の理由               | 承認済みの変更が適用され、人間が再開を指示した           |
+| [[cdfd-orchestrator\|Orchestrator（プロセスグループ別）]]                                                                  | 実行・再開・停止の指示と運転の調整                       | 実行状態、中断の理由、再開位置                 | 人間または runner が実行・再開を指示した                 |
+| [[cdfd-uc-register\|register 系の CDFD]]、[[cdfd-uc-schedule\|schedule 系の CDFD]]、[[cdfd-uc-routine\|routine 系の CDFD]] | 系統ごとの横断順序と引き渡し条件（`C-01`〜`C-03`）       | 本書のプロセス ID・例外 ID と完了記録          | 各ユースケースが実行サイクルへの要求を発行した           |
 
 ## 9. 未決事項
 
