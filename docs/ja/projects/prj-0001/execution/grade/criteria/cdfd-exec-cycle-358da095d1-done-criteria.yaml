@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: cdfd-exec-cycle-grade-criteria
+document: cdfd-exec-cycle
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md
+graded_at: "2026-12-01T18:42:22.894Z"
+graded_by: sol-review-executor
+content_hash: 8e82b26dc2bb42400a56337b550a520fd4ad702f436662493e50777ef69e4704
+summary:
+  satisfied: 2
+  unsatisfied: 2
+  total: 4
+criteria:
+  - id: DC-001
+    text: 全体概要の P-07〜P-08・P-11 の起点イベント・業務目的が「プロセス領域」章で領域ごとに矛盾なく詳細化され、3 系統のどの要求でも同じプロセスで説明できること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: unsatisfied
+    reason: 成果物を更新しない直接実行の Job と登録項目の対応結果について、実行・評価・完了の共通プロセスを成立させる適用条件と入出力が不足している。
+  - id: DC-002
+    text: 実行計画、Kata、稼働構成、成果物、登録簿、実行記録、評価結果への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致していること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: satisfied
+  - id: DC-003
+    text: 利用制限、保護対象の変更、検証失敗、統合失敗、評価の陳腐化など、成果の採否と再開位置を変える主要例外の検出条件と再開条件が判定できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: unsatisfied
+    reason: Job の busy、前提条件不成立、同一実行機会の処理済みを区別した検出条件・返却結果・再試行条件が不足している。
+  - id: DC-004
+    text: 承認と完了の確定を AI Agent の自動処理として表していないこと
+    roles:
+      - PO
+    viewpoint: vp-po-decision-readiness
+    status: satisfied
