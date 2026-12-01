@@ -47,3 +47,29 @@
     - field: depends_on
       from: ""
       to: '["PJR-NV08"]'
+- v: 1
+  id: reg_bd8319fa77d74ce0b204d5138812eb9d
+  ts: "2026-12-01T16:16:03Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_23967c0513834df9a7301bfeecfbb68f
+- v: 1
+  id: reg_81fc8bd6971845d0af6c7ad3b84115d2
+  ts: "2026-12-01T16:24:48Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_bd8319fa77d74ce0b204d5138812eb9d
