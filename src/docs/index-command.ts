@@ -156,7 +156,7 @@ export function registerIndexCommands(program: Command): void {
 
   idx
     .command("stale-translations")
-    .description("List translations older than their source (translated_from.commit)")
+    .description("List translations older than their source (translated_from.source_hash)")
     .option("--strict", "Exit with code 1 when any translation is not fresh", false)
     .action((opts: { strict: boolean }) => {
       try {

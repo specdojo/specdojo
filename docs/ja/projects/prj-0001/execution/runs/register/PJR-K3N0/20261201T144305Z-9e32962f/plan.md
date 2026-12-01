@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-01T15:32:17.695Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証 lint-fm-changed・test-docs・test-unit が落ちた。原因は docs/specdojo/schemas/v1/common-frontmatter.schema.yaml の translated_from で、anyOf の中の required: [source_hash] が properties に source_hash を定めずに書かれ、ajv の strict mode（strict required）で schema を読めないこと。translated_from の properties に source_hash（と日付）を定め、anyOf の各枝が定めたプロパティだけを required にするよう直す。直した後に npm run lint:fm:changed、npm run test:docs、npm run test:unit を流して通ることを確かめる。また tests/src/docs/translation-staleness.integration.test.ts を消しているが、古さの判定の検証が単体テストで置き換わっているかを確かめ、置き換わっていなければ中身のハッシュの方式でテストを書き直す。消した理由と置き換え先を個票の対応結果に書く。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`

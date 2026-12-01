@@ -4,44 +4,40 @@ specdojo:
   type: exec-result
   task_id: PJR-K3N0
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-K3N0/20261201T144305Z-9e32962f/plan.md
   started_at: "2026-12-01T14:43:10.820Z"
-  completed_at: "2026-12-01T14:52:27.503Z"
+  completed_at: "2026-12-01T15:37:34.107Z"
   agent: terra-executor
-  block_reason: "parent validation failed: lint-fm-changed, test-docs, test-unit"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- 翻訳の鮮度判定の仕組みを、Git の commit ハッシュ依存から、正本ファイル全体の SHA-256 ハッシュと翻訳日による判定へと変更しました。
-- これに伴い、関連する文書、JSON Schema、ソースコード、および単体テスト、個票を更新しました。
-- `lint-fm-changed` および `test-docs` において、Schema の変更に起因するバリデーションエラーが確認されましたが、これは Schema 自体の変更による影響です。
+- 鮮度判定、スキーマ、文書と単体テストを更新した。親検証は runner が実行する。
 
 ## 2. 変更ファイル
 
-- `docs/ja/specdojo/guides/docs-structure-guide.md`: 文書構造に関するガイドの更新。
-- `docs/ja/specdojo/references/command-reference.md`: コマンドリファレンスの更新。
-- `docs/ja/specdojo/standards/document-metadata-standard.md`: 文書メタデータの標準に関する記述の更新。
-- `docs/ja/specdojo/standards/id-and-file-naming-standard.md`: ID およびファイル命名規則に関する記述の更新。
-- `docs/specdojo/schemas/v1/common-frontmatter.schema.yaml`: 共通 frontmatter の JSON Schema を更新し、新しい判定基準（`source_hash` と `date`）に対応させました。
-- `src/docs/index-command.ts`: ドキュメントのインデックス生成に関するロジックの更新。
-- `src/docs/translation-staleness.ts`: 翻訳の古さを判定するコアロジックを、commit ハッシュからファイルハッシュと日付に基づく方式へ変更しました。
-- `tests/src/docs/translation-staleness.integration.test.ts`: 統合テストの削除（旧形式のテストを整理）。
-- `tests/src/docs/translation-staleness.test.ts`: 追加、+39 / -0 行
+- `docs/ja/specdojo/guides/docs-structure-guide.md`: 変更、+2 / -0 行
+- `docs/ja/specdojo/references/command-reference.md`: 変更、+2 / -3 行
+- `docs/ja/specdojo/standards/document-metadata-standard.md`: 変更、+2 / -0 行
+- `docs/ja/specdojo/standards/id-and-file-naming-standard.md`: 変更、+1 / -1 行
+- `docs/specdojo/schemas/v1/common-frontmatter.schema.yaml`: 変更、+17 / -2 行
+- `src/docs/index-command.ts`: 変更、+1 / -1 行
+- `src/docs/translation-staleness.ts`: 変更、+31 / -46 行
+- `tests/src/docs/translation-staleness.integration.test.ts`: 削除、+0 / -113 行
+- `tests/src/docs/translation-staleness.test.ts`: 追加、+54 / -0 行
 
 ## 3. 申し送り
 
-- ハッシュ対象は `grade` の `content_hash` と同じファイル全体とした。frontmatter の変更も翻訳に影響し得るため。
-- 他の commit 記録の追跡可能性と改善案、および CHANGELOG 文案を個票の対応結果に記録した。
-- 旧形式の翻訳 67 件は自動移行せず、内容を確認・更新した際に `source_hash` と `date` を記録する。
-- ハッシュ対象は grade の `content_hash` と同じファイル全体とした。frontmatter の変更も翻訳に影響し得るため。旧形式の翻訳 67 件は自動移行せず、内容を確認・更新した際に `source_hash` と `date` を記録する。
-- 適用外の検証: `npm run validate:schema:file`（成果物 YAML の変更ではなく JSON Schema 定義の変更である。親 runner の schema 検査に委ねる。）
+- grade の `content_hash` と範囲を揃え、正本ファイル全体を SHA-256 で比較する。frontmatter の変更も翻訳に影響し得るため。
+- 旧 commit のみの翻訳は鮮度不明とし、自動移行は設けず、既存の翻訳 67 件は翻訳内容の確認・更新時にハッシュを記録する。未反映の変更を見逃さないため。
+- 旧 integration test は Git 履歴による判定が不要になったため削除し、鮮度、旧形式、正本欠落、ロケール選択、案内の検証を tests/src/docs/translation-staleness.test.ts に移した。
+- 他の commit 記録は日付と項目 ID から追跡できる一方、履歴消失後の内容復元には限界がある。改善案を個票に記録した。
 
 ## 4. 進め方
 
-翻訳の古さを判定する際に、Git の履歴（commit ハッシュ）に依存すると、作業履歴の整理やブランチ切り替え時に判定ができなくなる懸念がありました。そのため、判定基準を「翻訳した時点の正本ファイルの内容（ハッシュ値）」と「翻訳日」の組み合わせに変更しました。これに伴い、`translated_from` フィールドのスキーマを拡張し、判定ロジックとテストコードを更新しました。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
