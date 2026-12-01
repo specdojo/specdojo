@@ -103,3 +103,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_3f390f19d6b34eb39b448b6ce152d3de
+- v: 1
+  id: reg_c087a73711bb4074ad2fe6b11eab66b7
+  ts: "2026-12-01T12:04:54Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回目の差分と update のテスト 43 件を確かめ、空のリポジトリで update --dry-run が手を加えた lefthook.yml と hook の入口を示すことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: update が、provider の配布物に加えて lefthook.yml と hook の入口（tools/ の 4 つ）、GitHub の workflow、devcontainer のファイルを新しい版の原本と比べ、示して書き換えを尋ねるようにした。
+  previous_event_id: reg_76b0beac7548441bab85a9c5d81d4755

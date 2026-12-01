@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-268c-update-review-hooks-workflows-devcontainer
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T11:35:43Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T12:04:54Z"
+  conclusion: update が、provider の配布物に加えて lefthook.yml と hook の入口（tools/ の 4 つ）、GitHub の workflow、devcontainer のファイルを新しい版の原本と比べ、示して書き換えを尋ねるようにした。
 ---
 
 # PJR-268C specdojo update が lefthook・workflow・devcontainer の配布物も見るようにする
