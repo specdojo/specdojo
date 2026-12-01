@@ -39,6 +39,8 @@ cdfd-exec-cycle の最新の grade（needs-work）の major の指摘を直す�
 - 作業を終える前に `npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。
 
+- 2 回目の実行（2026-12-02）: 1 回目の後の再 grade（grade の結果の `cdfd-exec-cycle`、needs-work 87）で残った severity が major の指摘 3 件を直す。1 回目と同じく minor は直さなくてよい。業務の判断が要り、実装や関連の文書で確かめられない点は、`_UNDECIDED_` を付けて残し、個票の対応結果に理由を書いたうえで完了として報告してよい。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                                                                                                                                                              | 担当 | 状態 | メモ                                                                   |
