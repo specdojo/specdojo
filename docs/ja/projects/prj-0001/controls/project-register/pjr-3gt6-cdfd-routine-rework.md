@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-01T19:23:58Z"
   due_on: "2026-12-10"
+  block_reason: "executor reported incomplete: routine 系 CDFD と個票を修正し、major 8 件の対応・根拠を記録した。実行した検査は通過。F002・F003 の文書間整合には業務判断が必要なため未完了。"
   derived_from:
     - PJR-0YZX
   commit_type: docs

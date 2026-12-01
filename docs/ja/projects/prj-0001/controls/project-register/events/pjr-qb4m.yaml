@@ -47,3 +47,16 @@
     - field: commit_scope
       from: ""
       to: cdfd
+- v: 1
+  id: reg_583f0c2e3b814fb5be7b5cd975967d7c
+  ts: "2026-12-01T19:43:28Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_2c34fa505a6d470d8da935ed76af1bfd
