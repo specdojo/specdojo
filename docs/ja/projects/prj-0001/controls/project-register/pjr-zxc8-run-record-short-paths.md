@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zxc8-run-record-short-paths
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-30T12:22:59Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-01T04:03:31Z"
+  conclusion: run のディレクトリ名から項目 ID の繰り返しを除き、移し替えのコマンド exec shorten-run-dirs を用意した。専用ブランチを有効にした project ではイベントを書き換えず読む側で読み替える。prj-0001 の 1932 件を移し、最長のパスは 263 文字から 195 文字になった。
 ---
 
 # PJR-ZXC8 実行記録のパスを短くし、Windows でも clone できるようにする

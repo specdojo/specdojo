@@ -116,3 +116,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_3cfc4c8d06384cde8e0e3988b79cc417
+- v: 1
+  id: reg_dabb5b29743e4dfea6ffc7293a6806d6
+  ts: "2026-12-01T04:03:31Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回目の実行の差分とテストを確かめ、exec smoke が通り、prj-0001 の移し替えを利用者の承認のもとで commit して検査が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: run のディレクトリ名から項目 ID の繰り返しを除き、移し替えのコマンド exec shorten-run-dirs を用意した。専用ブランチを有効にした project ではイベントを書き換えず読む側で読み替える。prj-0001 の 1932 件を移し、最長のパスは 263 文字から 195 文字になった。
+  previous_event_id: reg_1510deaf9c7d4032aa7638bd6523562a
