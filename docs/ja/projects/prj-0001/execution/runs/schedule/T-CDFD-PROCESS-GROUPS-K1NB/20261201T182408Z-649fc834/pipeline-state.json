@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-K1NB",
+  "run_id": "T-CDFD-PROCESS-GROUPS-K1NB-20261201T182408Z-649fc834",
+  "updated_at": "2026-12-01T18:29:36.720Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T18:25:32.467Z",
+      "completed_at": "2026-12-01T18:26:33.230Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-K1NB/20261201T182408Z-649fc834/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-01T18:26:59.312Z",
+      "completed_at": "2026-12-01T18:29:30.772Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-K1NB/20261201T182408Z-649fc834/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T18:29:32.784Z",
+      "completed_at": "2026-12-01T18:29:36.720Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-K1NB/20261201T182408Z-649fc834/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-K1NB/20261201T182408Z-649fc834/result.md"
+  }
+}
