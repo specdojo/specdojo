@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f01a7caa85084e16ba619154c7d22b48
+  ts: "2026-12-01T11:35:44Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: specdojo update が lefthook・workflow・devcontainer の配布物も見るようにする
+    - field: description
+      from: ""
+      to: update は agent の定義と skill しか新しい版と比べないため、配った lefthook.yml・GitHub の workflow・devcontainer のファイルの更新が既存の利用者に届かない。これらも比べて示し、書き換えを尋ねる。
+    - field: input
+      from: ""
+      to: '["v0.12.0 では M3G0 で配る lefthook.yml と workflow が変わる。今の update は CHANGELOG の該当行を示すだけで、既存の利用者に新しい検査が入らない（2026-12-01 の確認）。","v0.12.0 に入れる（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
