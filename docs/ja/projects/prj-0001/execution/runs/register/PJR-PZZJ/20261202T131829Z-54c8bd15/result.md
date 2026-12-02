@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-PZZJ
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-PZZJ/20261202T131829Z-54c8bd15/plan.md
   started_at: "2026-12-02T13:19:59.646Z"
-  completed_at: "2026-12-02T13:30:11.710Z"
+  completed_at: "2026-12-02T13:37:33.594Z"
   agent: opus-executor
-  block_reason: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
 ---
 
 # Edit Result

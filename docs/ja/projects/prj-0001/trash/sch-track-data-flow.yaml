@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../specdojo/schemas/v1/sch-track.schema.yaml
+# 廃棄: タスクはすべて終わったため trash/ へ移した（PJR-PZZJ、2026-12-02）。id は残す。
 kind: track
 id: prj-0001:sch-track-data-flow
 type: project
-status: ready
+status: deprecated
 title: スケジュールトラック（data-flow）
 rulebook: specdojo:sch-rulebook
 version: 1

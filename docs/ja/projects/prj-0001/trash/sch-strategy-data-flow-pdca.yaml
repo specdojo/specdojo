@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../specdojo/schemas/v1/sch-strategy.schema.yaml
+# 廃棄: タスクはすべて終わったため trash/ へ移した（PJR-PZZJ、2026-12-02）。id は残す。
 kind: strategy
 id: prj-0001:sch-strategy-data-flow-pdca
 type: project
-status: ready
+status: deprecated
 title: スケジュール戦略（data-flow-pdca）
 rulebook: specdojo:sch-rulebook
 track: data-flow-pdca

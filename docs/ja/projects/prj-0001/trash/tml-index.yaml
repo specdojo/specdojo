@@ -2,9 +2,10 @@
 # 非推奨: 全体計画は epic の depends_on・domains・着手と完了の記録・due_on から生成する。
 # 移行先は controls/project-register/ の epic、確認は dashboard build。
 # 本ファイルは互換用に保持する。削除は利用者が判断する（PJR-VYSC・PJR-JM29）。
+# 廃棄: 利用者の判断で trash/ へ移した（PJR-PZZJ、2026-12-02）。id は残す。
 id: prj-0001:tml-index
 type: project
-status: draft
+status: deprecated
 title: トラック順序計画
 rulebook: specdojo:tml-rulebook
 version: 1

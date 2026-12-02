@@ -1,0 +1,31 @@
+data-flow・data-flow-pdca の track と `tml-index.yaml` を `docs/ja/projects/prj-0001/trash/` へ移しました。2 種類の warning（track と strategy の食い違い、`tml-index.yaml` の非推奨）は出なくなりました。`exec validate`・`build`・`dashboard build`・`catalog validate` はすべて終了コード 0 です。ただ、移したタスクの過去イベントによる別の warning が 305 件出ます（後述）。
+
+**使っていないことの確認**
+- 未完了のタスクはありません。data-flow は 69 件すべて done、data-flow-pdca は done 33 件・cancelled 7 件でした。
+- routine・job・epic・ほかの track からの参照はありません。残っていた参照は次の 2 つで、どちらも下の対応で片付けました。
+  - `sch-milestones.yaml` の milestone 9 件
+  - `dct-planning.yaml` のカタログの項目 2 件
+
+**移したもの**
+- **strategy と track の 4 ファイル**: `status: deprecated` にし、先頭に廃棄の注記を入れて平らに移しました。カタログにある data-flow の 2 件は `specdojo deliverable trash` で移し、カタログの `path` だけを移動先に書き換えました。data-flow-pdca の 2 件はカタログに無いので `git mv` で移しました。
+- **milestone 9 件**: `sch-milestones.yaml` から外し、新しく作った `trash/sch-milestones-data-flow.yaml`（`status: deprecated`）に入れました。
+- **`tml-index.yaml`**: あるときと無いときで dashboard の出力 4 ファイルを比べました。違いは `dashboard.md` の `generated_at` だけだったので、`status: deprecated` にして `git mv` で移しました。trash 側にも同じ id のページが作られるため、過去の個票の `[[prj-0001:tml-index]]` はそのまま解決します。
+- 過去の個票・イベント・run と `CHANGELOG.md` は変えていません。
+
+**検証**
+- 対象の 2 track の `schedule build` は、strategy を移したので「Strategy file not found」で止まります。これは想定どおりです。代わりに、参照を持つ planning・data-flow-usage・data-flow-uc-rewrite を `--dry-run` で流し、エラーが無いことを確かめました。
+- 移した 6 ファイルと `sch-milestones.yaml` は schema 検査で valid です。
+- 履歴リンクの検査と、個票の markdownlint も通りました。
+- `npm run -s lint:md` などの検証は、この後に runner が流します。
+
+**判断が要る残課題**（個票の対応結果にも書きました）
+- 移したタスクの過去イベントが、「`sch-*.yaml` に無いタスクのイベント」の warning にまとめて出ます（305 件、123 タスク分）。docs:dev の生成の段でも出ます。消すには、trash の track の ID を既知の履歴として扱う仕組みが要ります。別の項目で扱うかを決めてください。
+- git 管理外の古い生成ページが `build` でも消えず、`schedule/generated/` と `timeline/generated/` のページは trash 側のページと文書 ID がぶつかります。この worktree では消しましたが、merge の後にメインのチェックアウトでも消す必要があります。対象は次のとおりです。
+  - `schedule/generated/` の 4 ページ
+  - `timeline/generated/tml-index.md`
+  - `execution/generated/` の gantt 4 ファイル
+- `docs/ja/product/040-system-design/sysd-index.md` の入力一覧にある `timeline/tml-index.yaml` は、互換の読み込みが残っているため変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"data-flow・data-flow-pdca の strategy と track（4 ファイル）と tml-index.yaml を status: deprecated にし、docs/ja/projects/prj-0001/trash/ へ git mv で移した（カタログにある 2 件は deliverable trash で移し、dct-planning.yaml の path を書き換えた）。milestone 9 件は trash/sch-milestones-data-flow.yaml へ移した。exec validate・build・dashboard build・catalog validate は終了コード 0 で、track と strategy の食い違いの warning と tml-index の非推奨の warning は出ない。tml-index が無くても dashboard の出力は generated_at のほか同じ。過去の個票は変えていない。","handoff":["移したタスクの過去イベントが、exec validate・build で「historical event(s) not found in current sch-*.yaml」の warning にまとめて出る（305 件、123 タスク分）。docs:dev の生成の段でも出る。trash の track の ID を既知の履歴として扱う仕組みを、別の項目で扱うかを利用者が決める。","git 管理外の古い生成ページ（schedule/generated/ の sch-strategy・sch-track の data-flow と data-flow-pdca の 4 ページ、timeline/generated/tml-index.md、execution/generated/ の gantt-chart-track-data-flow と gantt-chart-track-data-flow-pdca の md・svg）は build でも消えない。schedule/generated と timeline/generated のページは trash/generated のページと文書 ID がぶつかる。この worktree では消したので、merge の後にメインのチェックアウトでも消す。","docs/ja/product/040-system-design/sysd-index.md の入力の一覧にある timeline/tml-index.yaml は、互換の読み込みが残っているため変えていない。","CHANGELOG に書く事項: なし"],"validations":[{"command":"npx specdojo exec validate --project prj-0001","status":"passed","summary":"終了コード 0。track と strategy の食い違いと tml-index の非推奨の warning は出ない（過去イベント 305 件の warning は残る）"},{"command":"npx specdojo build","status":"passed","summary":"終了コード 0。食い違いと非推奨の warning は出ない"},{"command":"npx specdojo dashboard build --project prj-0001","status":"passed","summary":"tml-index があるときと無いときで、出力 4 ファイルは generated_at のほか同じ"},{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"終了コード 0"},{"command":"npx specdojo schedule build --project prj-0001 --track planning --dry-run","status":"passed","summary":"終了コード 0（data-flow-usage と data-flow-uc-rewrite も同じく 0。対象の data-flow は strategy を移したので Strategy file not found で止まる。想定どおり）"},{"command":"npm run validate:schema:file","status":"passed","summary":"trash の 6 ファイルと schedule/sch-milestones.yaml が valid"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-pzzj-retire-old-tracks-and-timeline.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write","status":"passed","summary":"個票と milestone の 2 ファイルを整形"}]}
+</specdojo_executor_evidence>
