@@ -935,15 +935,16 @@ describe("runDevcontainerScaffold", () => {
   });
 
   it("should preserve existing VS Code extension recommendations and add only missing ones", async () => {
+    // Windows では製品が `\\` 区切りのパスを渡すため、`/` に揃えてから照合する。
     existsSyncMock.mockImplementation((p) => {
-      const file = String(p);
+      const file = String(p).replaceAll("\\", "/");
       if (file.endsWith(".vscode/extensions.json")) return true;
       if (file.includes("/repo/.devcontainer")) return false;
       return file.includes("templates");
     });
     const originalReadFile = readFileMock.getMockImplementation();
     readFileMock.mockImplementation(async (p) => {
-      if (String(p).endsWith(".vscode/extensions.json")) {
+      if (String(p).replaceAll("\\", "/").endsWith(".vscode/extensions.json")) {
         return JSON.stringify({ recommendations: ["existing.extension", "mhutchie.git-graph"] });
       }
       return originalReadFile?.(p) ?? "";
