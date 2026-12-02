@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-02T21:59:13Z"
   due_on: "2026-12-10"
-  block_reason: "parent validation failed: test-integration"
 ---
 
 # PJR-2QBJ grade と run の統合を並べて流せるようにする（統合の commit を限り、grade の記録を枠の中で commit する）
