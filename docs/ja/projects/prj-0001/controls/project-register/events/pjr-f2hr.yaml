@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_630fb3e3eb6d42d8b01e39f02fc08751
+  ts: "2026-12-02T11:22:35Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 書き直し前の形が残った opd-sample を非推奨にする
+    - field: description
+      from: ""
+      to: opd-rulebook が分冊の sample を宣言するようになり、単冊の形の opd-sample は rulebook から宣言されないまま配布物に残っている。非推奨にし、カタログと型の schedule の参照を整理する
+    - field: input
+      from: ""
+      to: '["PJR-790V の対応結果の opd-sample の扱いの案を採る（2026-12-02 の利用者の判断）。rulebook に宣言し直す案は、分冊の sample と内容が重なるため採らない","参照しているもの: dct-kata.yaml の opd-sample の項目、型の schedule の kata-review-all の strategy と track"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-790V"]'
+- v: 1
+  id: reg_a13827cad5f443d4a3e345cc3d24d35c
+  ts: "2026-12-02T11:22:54Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_630fb3e3eb6d42d8b01e39f02fc08751
