@@ -9,6 +9,11 @@ import {
   supportsExternalRegister,
   type ExternalRegisterAddOptions,
 } from "../../../src/register/external-project.js";
+import {
+  binShimName,
+  platformSpawn,
+  platformSpawnOptions,
+} from "../../../src/shared/platform-spawn.js";
 
 const baseOptions: ExternalRegisterAddOptions = {
   project: "customer",
@@ -329,10 +334,19 @@ describe("delegateExternalRegisterAdd preconditions", () => {
     const run = successfulRun();
 
     expect(delegateExternalRegisterAdd(baseOptions, run)).toBe(true);
+    // On Windows the specdojo.cmd shim is started through cmd.exe.
+    const invocation = platformSpawn(join(target, "node_modules/.bin", binShimName("specdojo")), [
+      "--version",
+    ]);
     expect(run.mock.calls[0]).toEqual([
-      join(target, "node_modules/.bin", process.platform === "win32" ? "specdojo.cmd" : "specdojo"),
-      ["--version"],
-      { cwd: join(source, "../target"), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+      invocation.command,
+      invocation.args,
+      {
+        cwd: join(source, "../target"),
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+        ...platformSpawnOptions(invocation),
+      },
     ]);
   });
 

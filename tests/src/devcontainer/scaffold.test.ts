@@ -643,107 +643,112 @@ describe("runDevcontainerScaffold", () => {
     expect(writeFileMock).not.toHaveBeenCalled();
   });
 
-  it("should link tmux.conf to ~/.tmux.conf in post-create.sh only when missing or a symlink", async () => {
-    await runDevcontainerScaffold({
-      packageRoot,
-      repoRoot,
-      providers: [],
-      editors: [],
-      ollama: false,
-      cron: false,
-      tmux: true,
-      force: false,
-      dryRun: false,
-    });
+  // post-create.sh は Dev Container（Linux）の中で symlink を作り、偽の npm を実行ビットで PATH に置く。
+  // Windows の Git Bash では ln -s が既定でコピーになり、PATH の区切りも違うため外す。
+  it.skipIf(process.platform === "win32")(
+    "should link tmux.conf to ~/.tmux.conf in post-create.sh only when missing or a symlink",
+    async () => {
+      await runDevcontainerScaffold({
+        packageRoot,
+        repoRoot,
+        providers: [],
+        editors: [],
+        ollama: false,
+        cron: false,
+        tmux: true,
+        force: false,
+        dryRun: false,
+      });
 
-    const script = String(findWriteCall("post-create.sh")[1]);
-    const actualFs = await vi.importActual<typeof fs>("node:fs");
-    const temporaryRoot = actualFs.mkdtempSync(path.join(os.tmpdir(), "specdojo-tmux-home-"));
-    const fakeBin = path.join(temporaryRoot, "bin");
-    actualFs.mkdirSync(fakeBin);
-    actualFs.writeFileSync(path.join(fakeBin, "npm"), "#!/usr/bin/env bash\nexit 0\n", {
-      mode: 0o755,
-    });
+      const script = String(findWriteCall("post-create.sh")[1]);
+      const actualFs = await vi.importActual<typeof fs>("node:fs");
+      const temporaryRoot = actualFs.mkdtempSync(path.join(os.tmpdir(), "specdojo-tmux-home-"));
+      const fakeBin = path.join(temporaryRoot, "bin");
+      actualFs.mkdirSync(fakeBin);
+      actualFs.writeFileSync(path.join(fakeBin, "npm"), "#!/usr/bin/env bash\nexit 0\n", {
+        mode: 0o755,
+      });
 
-    const cases = [
-      {
-        name: "empty home",
-        prepare: (_home: string) => undefined,
-        hasBundledConf: true,
-        expectLinked: true,
-      },
-      {
-        name: "existing symlink",
-        prepare: (home: string) => {
-          const dummyTarget = path.join(home, "other-tmux.conf");
-          actualFs.writeFileSync(dummyTarget, "dummy");
-          actualFs.symlinkSync(dummyTarget, path.join(home, ".tmux.conf"));
+      const cases = [
+        {
+          name: "empty home",
+          prepare: (_home: string) => undefined,
+          hasBundledConf: true,
+          expectLinked: true,
         },
-        hasBundledConf: true,
-        expectLinked: true,
-      },
-      {
-        name: "existing regular file",
-        prepare: (home: string) => {
-          actualFs.writeFileSync(path.join(home, ".tmux.conf"), "user regular tmux config");
+        {
+          name: "existing symlink",
+          prepare: (home: string) => {
+            const dummyTarget = path.join(home, "other-tmux.conf");
+            actualFs.writeFileSync(dummyTarget, "dummy");
+            actualFs.symlinkSync(dummyTarget, path.join(home, ".tmux.conf"));
+          },
+          hasBundledConf: true,
+          expectLinked: true,
         },
-        hasBundledConf: true,
-        expectLinked: false,
-      },
-      {
-        name: "missing bundled tmux.conf",
-        prepare: (_home: string) => undefined,
-        hasBundledConf: false,
-        expectLinked: false,
-      },
-    ];
+        {
+          name: "existing regular file",
+          prepare: (home: string) => {
+            actualFs.writeFileSync(path.join(home, ".tmux.conf"), "user regular tmux config");
+          },
+          hasBundledConf: true,
+          expectLinked: false,
+        },
+        {
+          name: "missing bundled tmux.conf",
+          prepare: (_home: string) => undefined,
+          hasBundledConf: false,
+          expectLinked: false,
+        },
+      ];
 
-    try {
-      for (const testCase of cases) {
-        const home = path.join(temporaryRoot, testCase.name.replaceAll(" ", "-"));
-        const workspace = path.join(home, "workspace");
-        const devcontainerDir = path.join(workspace, ".devcontainer");
-        actualFs.mkdirSync(devcontainerDir, { recursive: true });
-        const bundledContent = "set -g mouse on\n";
-        if (testCase.hasBundledConf) {
-          actualFs.writeFileSync(path.join(devcontainerDir, "tmux.conf"), bundledContent);
-        }
-        testCase.prepare(home);
+      try {
+        for (const testCase of cases) {
+          const home = path.join(temporaryRoot, testCase.name.replaceAll(" ", "-"));
+          const workspace = path.join(home, "workspace");
+          const devcontainerDir = path.join(workspace, ".devcontainer");
+          actualFs.mkdirSync(devcontainerDir, { recursive: true });
+          const bundledContent = "set -g mouse on\n";
+          if (testCase.hasBundledConf) {
+            actualFs.writeFileSync(path.join(devcontainerDir, "tmux.conf"), bundledContent);
+          }
+          testCase.prepare(home);
 
-        const postCreatePath = path.join(devcontainerDir, "post-create.sh");
-        actualFs.writeFileSync(
-          postCreatePath,
-          `#!/usr/bin/env bash\nset -euo pipefail\n${script}`,
-          { mode: 0o755 },
-        );
-
-        const result = spawnSync("bash", [postCreatePath], {
-          cwd: workspace,
-          encoding: "utf8",
-          env: { ...process.env, HOME: home, PATH: `${fakeBin}:${process.env.PATH ?? ""}` },
-        });
-
-        expect(result.status, `${testCase.name}: ${result.stderr}`).toBe(0);
-        const targetPath = path.join(home, ".tmux.conf");
-        if (testCase.expectLinked) {
-          const lstat = actualFs.lstatSync(targetPath);
-          expect(lstat.isSymbolicLink(), `${testCase.name} should be a symbolic link`).toBe(true);
-          const linkTarget = actualFs.readlinkSync(targetPath);
-          expect(linkTarget).toBe(path.join(devcontainerDir, "tmux.conf"));
-        } else if (testCase.name === "existing regular file") {
-          const lstat = actualFs.lstatSync(targetPath);
-          expect(lstat.isSymbolicLink(), `${testCase.name} should not be a symbolic link`).toBe(
-            false,
+          const postCreatePath = path.join(devcontainerDir, "post-create.sh");
+          actualFs.writeFileSync(
+            postCreatePath,
+            `#!/usr/bin/env bash\nset -euo pipefail\n${script}`,
+            { mode: 0o755 },
           );
-          expect(actualFs.readFileSync(targetPath, "utf8")).toBe("user regular tmux config");
-        } else {
-          expect(actualFs.existsSync(targetPath)).toBe(false);
+
+          const result = spawnSync("bash", [postCreatePath], {
+            cwd: workspace,
+            encoding: "utf8",
+            env: { ...process.env, HOME: home, PATH: `${fakeBin}:${process.env.PATH ?? ""}` },
+          });
+
+          expect(result.status, `${testCase.name}: ${result.stderr}`).toBe(0);
+          const targetPath = path.join(home, ".tmux.conf");
+          if (testCase.expectLinked) {
+            const lstat = actualFs.lstatSync(targetPath);
+            expect(lstat.isSymbolicLink(), `${testCase.name} should be a symbolic link`).toBe(true);
+            const linkTarget = actualFs.readlinkSync(targetPath);
+            expect(linkTarget).toBe(path.join(devcontainerDir, "tmux.conf"));
+          } else if (testCase.name === "existing regular file") {
+            const lstat = actualFs.lstatSync(targetPath);
+            expect(lstat.isSymbolicLink(), `${testCase.name} should not be a symbolic link`).toBe(
+              false,
+            );
+            expect(actualFs.readFileSync(targetPath, "utf8")).toBe("user regular tmux config");
+          } else {
+            expect(actualFs.existsSync(targetPath)).toBe(false);
+          }
         }
+      } finally {
+        actualFs.rmSync(temporaryRoot, { recursive: true, force: true });
       }
-    } finally {
-      actualFs.rmSync(temporaryRoot, { recursive: true, force: true });
-    }
-  });
+    },
+  );
 
   it("should pass shellcheck on post-create.sh link handling when tmux is enabled", async () => {
     await runDevcontainerScaffold({

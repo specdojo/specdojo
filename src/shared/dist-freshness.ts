@@ -106,7 +106,8 @@ export function resolveInvokedCommand(argv: readonly string[]): string | undefin
 function toDisplayPath(packageRoot: string | undefined, filePath: string | undefined): string {
   if (!filePath) return "unknown";
   if (!packageRoot) return filePath;
-  return path.relative(packageRoot, filePath) || filePath;
+  // Show package-relative paths with `/` on every platform, as the messages name them.
+  return path.relative(packageRoot, filePath).replaceAll("\\", "/") || filePath;
 }
 
 function buildMessage(result: DistFreshnessResult, isBlocking: boolean): string {

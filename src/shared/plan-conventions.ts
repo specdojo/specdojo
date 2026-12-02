@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, linkSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { dirname, isAbsolute, join, parse, relative, resolve, sep } from "node:path";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { planConventionsPath } from "./run-records.js";
@@ -19,7 +19,12 @@ function repositoryRoot(baseDirectory: string): string {
     )
       return directory;
     const parent = dirname(directory);
-    if (parent === directory) return specdojoRootDir();
+    if (parent === directory) {
+      // A Windows plan outside any repository may sit on another drive than the SpecDojo root;
+      // no relative reference crosses drives, so anchor it at the plan's own drive root instead.
+      const root = specdojoRootDir();
+      return parse(root).root === parse(directory).root ? root : directory;
+    }
     directory = parent;
   }
 }

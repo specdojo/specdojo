@@ -474,7 +474,8 @@ export function defaultConfigPath(rootDir: string = specdojoRootDir()): string {
 function withBasePath(project: SpecDojoProjectConfig, relPath: string): string {
   const base = project.base_path?.trim();
   const rel = relPath.trim();
-  return base ? join(base, rel) : rel;
+  // Repo-root-relative paths use `/` on every platform, as in the config file itself.
+  return base ? posix.join(base, rel) : rel;
 }
 
 function withOptionalBasePath(

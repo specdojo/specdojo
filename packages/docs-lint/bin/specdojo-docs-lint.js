@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 
 import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const require = createRequire(import.meta.url);
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,13 +46,31 @@ function run(executable, args, env = process.env) {
   return result.status ?? 1;
 }
 
+// Run a dependency's CLI with this Node instead of through node_modules/.bin, whose Windows
+// shims (.cmd) cannot be spawned without a shell.
+function packageBin(packageName, binName) {
+  for (let directory = packageRoot; ; directory = path.dirname(directory)) {
+    const manifestPath = path.join(directory, "node_modules", packageName, "package.json");
+    if (existsSync(manifestPath)) {
+      const { bin } = JSON.parse(readFileSync(manifestPath, "utf8"));
+      const relativeBin = typeof bin === "string" ? bin : bin?.[binName];
+      if (!relativeBin) throw new Error(`${packageName} does not declare the ${binName} command`);
+      return path.join(path.dirname(manifestPath), relativeBin);
+    }
+    if (path.dirname(directory) === directory) {
+      throw new Error(`${packageName} is not installed (needed for ${binName})`);
+    }
+  }
+}
+
 const [command, ...args] = process.argv.slice(2);
 if (command === "--help" || command === "-h") {
   usage();
 } else if (commands.has(command)) {
   process.exitCode = run(process.execPath, [
     "--import",
-    require.resolve("tsx"),
+    // --import takes a URL; a Windows absolute path would be read as the scheme "c:".
+    pathToFileURL(require.resolve("tsx")).href,
     path.join(packageRoot, "src", commands.get(command)),
     ...args,
   ]);
@@ -68,7 +87,8 @@ if (command === "--help" || command === "-h") {
       args.unshift("--silently-ignore");
     }
   }
-  process.exitCode = run(command, args, env);
+  const packageName = command === "markdownlint" ? "markdownlint-cli" : "remark-cli";
+  process.exitCode = run(process.execPath, [packageBin(packageName, command), ...args], env);
 } else {
   usage();
   process.exitCode = 1;

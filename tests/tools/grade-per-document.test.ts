@@ -759,8 +759,9 @@ describe("grade per-document pipeline", () => {
       ),
     ).toHaveLength(1);
     const logsRoot = join(fixture.root, "logs/grade/runs/per-document/fixture-run/documents");
+    // readdirSync returns native separators.
     const commandLog = readdirSync(logsRoot, { recursive: true, encoding: "utf8" }).find((path) =>
-      path.endsWith("stage-1/commands.log"),
+      path.replaceAll("\\", "/").endsWith("stage-1/commands.log"),
     );
     expect(commandLog).toBeDefined();
     expect(readFileSync(join(logsRoot, commandLog!), "utf8")).toContain(
