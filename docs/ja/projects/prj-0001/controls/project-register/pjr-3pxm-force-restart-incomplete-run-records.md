@@ -30,7 +30,12 @@ specdojo:
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `exec run --register --force-restart` で前の run を捨てるとき、統合先に commit 済みの前の run の記録（plan・result・pipeline-state など）が、`exec validate --records-only` を通る形で残るようにする。直し方（前の run の記録を揃えて残す、捨てた run として印を付けて検査から外す、記録を外す commit を runner が作る、など）は executor が決め、理由を個票の対応結果に書く。過去の run の記録を勝手に消す直し方にする場合は、そのことを対応結果に明記する。
+- `--force-restart` の前に worktree にだけある記録（evidence.json・executor.log など）を失う場合は、何を失うかを実行の出力で知らせる。
+- 統合テストで、統合の段で止まった run を `--force-restart` で作り直した後に `exec validate --records-only` が通ることを確かめる。
+- exec 運用ガイドの `--force-restart` の説明を、振る舞いに合わせて直す。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
