@@ -215,3 +215,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_33b73ac09a6c4520916ebe7a1a39d896
+- v: 1
+  id: reg_1fa4cb4393334284b69abed1f74f71c1
+  ts: "2026-12-02T11:07:54Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 利用者の判断（推奨 B）で、未決の復旧の方針を question に分けて close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 利用者の判断 a・d に従い、実行機会の判定は routine 系が担い、busy で飛ばした回は 24 回まで流し直して 25 回目で打ち切ると、routine 系の CDFD・ユースケース別の CDFD・stsd-routine-run に書いた。再 grade は needs-work 92 で、残る major 2 件は復旧の方針の未決の目印への指摘のため PJR-SMMN へ引き継いだ
+  previous_event_id: reg_078c8e67e1aa4df88e573e3aa38ef56b

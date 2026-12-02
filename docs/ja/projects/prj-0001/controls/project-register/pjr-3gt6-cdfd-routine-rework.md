@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3gt6-cdfd-routine-rework
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-01T19:23:58Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T11:07:54Z"
+  conclusion: 利用者の判断 a・d に従い、実行機会の判定は routine 系が担い、busy で飛ばした回は 24 回まで流し直して 25 回目で打ち切ると、routine 系の CDFD・ユースケース別の CDFD・stsd-routine-run に書いた。再 grade は needs-work 92 で、残る major 2 件は復旧の方針の未決の目印への指摘のため PJR-SMMN へ引き継いだ
   derived_from:
     - PJR-0YZX
   commit_type: docs

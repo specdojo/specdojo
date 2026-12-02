@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c24f3cf086b8458e9bdefab06efc985b
+  ts: "2026-12-02T11:07:41Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 定期処理の試行が生きているか分からないときの復旧の方針を決める
+    - field: description
+      from: ""
+      to: routine の試行の生存が不明なとき（E-05-08、stsd-routine-run の M-01）に、再実行・結果の補正・履歴の補完をしてよいか、確認担当・証跡・承認の条件を決める
+    - field: input
+      from: ""
+      to: '["PJR-3GT6 の 3 回目の後の再 grade（needs-work 92）で残った major の F007・F008 は、routine 系の CDFD の未決事項の E-05-08 の行への指摘だった（2026-12-02）","現行の案は、確認担当を OPS とし、試行の生存・予定と開始の時刻・委譲先の通知・結果と履歴を照合するもの（routine 系の CDFD の `_ASSUMPTION_`）"]'
+    - field: type
+      from: ""
+      to: question
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: PM
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-3GT6"]'
