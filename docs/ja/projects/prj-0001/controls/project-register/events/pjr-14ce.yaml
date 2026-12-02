@@ -99,3 +99,19 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_d53b1c23dcba483aa57f61d6ae5d7090
+- v: 1
+  id: reg_febe6c6786ee433787f8539d16e3f75e
+  ts: "2026-12-02T22:08:19Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_a267f36069a94bbebac87195b976794c
