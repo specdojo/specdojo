@@ -80,3 +80,16 @@
       from: "-"
       to: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
   previous_event_id: reg_f9a193229af74f3eb882335f8dfb9bcb
+- v: 1
+  id: reg_740270e5a6d446cdb86dfdd87b5bbecb
+  ts: "2026-12-02T13:35:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: fields updated
+  changes:
+    - field: input
+      from: '["使っていなければ廃棄する（2026-12-02 の利用者の判断）。tml-index.yaml の先頭の「削除は利用者が判断する（PJR-VYSC・PJR-JM29）」の判断に当たる","data-flow と data-flow-pdca の track の最後のイベントは 2026-11-15。routine・job からは参照されていない（2026-12-02 のオーケストレーターの調べ）"]'
+      to: '["使っていなければ廃棄する（2026-12-02 の利用者の判断）。tml-index.yaml の先頭の「削除は利用者が判断する（PJR-VYSC・PJR-JM29）」の判断に当たる","data-flow と data-flow-pdca の track の最後のイベントは 2026-11-15。routine・job からは参照されていない（2026-12-02 のオーケストレーターの調べ）","廃棄した track・strategy・milestone と tml-index.yaml は、新しい置き場ではなく docs/ja/projects/prj-0001/trash/ に移す。id を残し、過去の個票のリンクは書き換えない（2026-12-02 の利用者の判断）"]'
+  previous_event_id: reg_6d06070fb1c648e383815df1d579196b

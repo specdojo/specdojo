@@ -24,6 +24,7 @@ docs:dev の warning で、data-flow・data-flow-pdca の track が strategy か
 
 - 使っていなければ廃棄する（2026-12-02 の利用者の判断）。tml-index.yaml の先頭の「削除は利用者が判断する（PJR-VYSC・PJR-JM29）」の判断に当たる
 - data-flow と data-flow-pdca の track の最後のイベントは 2026-11-15。routine・job からは参照されていない（2026-12-02 のオーケストレーターの調べ）
+- 廃棄した track・strategy・milestone と tml-index.yaml は、新しい置き場ではなく docs/ja/projects/prj-0001/trash/ に移す。id を残し、過去の個票のリンクは書き換えない（2026-12-02 の利用者の判断）
 
 ## 3. 完了条件
 
