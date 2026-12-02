@@ -138,3 +138,19 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_b91b4fcf3e38468ea25123983ae95a75
+- v: 1
+  id: reg_8d1d8b3cd2e044eaaf66b54513d14eb0
+  ts: "2026-12-02T10:52:13Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: 入門ガイド（ja）の第5章で、2回目の指摘3点を直した。例の domain を雛形のある `glossary` にして確かめ方を書き、`pm-roles.yaml`・`pm-members.yaml` の作り方を書き、strategy-planning の段に個票の `--input` で `--default-owner` を渡す手順を…"
+      to: "-"
+  previous_event_id: reg_671529c175b2432e92f8365114a91983
