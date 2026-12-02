@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-etz7-product-wikilink-unqualified
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-02T13:15:04Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T14:19:57Z"
+  conclusion: product の文書の project 付きの wikilink 109 件を project を付けない ID に直した。docs:dev の未解決は 94 件から 5 件になり、残る生成のページの 5 件と原因の共通の規約の直しは PJR-MGCB へ引き継いだ
 ---
 
 # PJR-ETZ7 product の文書の wikilink を project を付けない ID に直す
