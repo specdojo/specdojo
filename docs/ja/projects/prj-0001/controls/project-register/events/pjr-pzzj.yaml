@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_16d9e7dbbe574d14afa05941ead4b4ef
+  ts: "2026-12-02T13:15:32Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 使い終わった data-flow・data-flow-pdca の track と tml-index.yaml を廃棄する
+    - field: description
+      from: ""
+      to: docs:dev の warning で、data-flow・data-flow-pdca の track が strategy から作り直した結果と食い違い、tml-index.yaml が非推奨と出る。使っていないことを確かめてから廃棄する
+    - field: input
+      from: ""
+      to: '["使っていなければ廃棄する（2026-12-02 の利用者の判断）。tml-index.yaml の先頭の「削除は利用者が判断する（PJR-VYSC・PJR-JM29）」の判断に当たる","data-flow と data-flow-pdca の track の最後のイベントは 2026-11-15。routine・job からは参照されていない（2026-12-02 のオーケストレーターの調べ）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: _TODO_
