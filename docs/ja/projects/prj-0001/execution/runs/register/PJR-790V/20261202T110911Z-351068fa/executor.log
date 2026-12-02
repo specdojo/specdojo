@@ -1,0 +1,21 @@
+利用者のリポジトリでは、npm package にある sample のうち rulebook が宣言していないものについて `WARN:` を出さないようにしました。対象のテスト 107 件は通っています。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` はまだ流しておらず、親の runner に任せています。
+
+**変えたこと**
+- PJR-QQYH で `src/schedule/approach.ts` に入れた配布物の判定を、`src/shared/package-paths.ts` の共通の関数 `isBundledPackagePath` に移し、`approach.ts` もそれを使うようにしました。
+- `src/catalog/build.ts` の `validateRulebookKata` で、配布物の sample にはこの `WARN:` を出さないようにしました。
+- 利用者のリポジトリにある sample（eject したもの、project が書いたもの）は、これまでどおり WARN を出します。同じ名前の配布物の sample があっても、利用者のリポジトリ側が先に判定されます。
+- SpecDojo 自身のリポジトリでは package root と repository root が同じなので、これまでどおりすべての sample に WARN を出します。
+- 今 WARN が出ている 4 つの sample は、消しも宣言もしていません。
+
+**テスト**
+- `tests/src/kata/kata.test.ts` に完了条件の 3 つの場合（配布物の sample は出さない／利用者のリポジトリにある sample は出す／SpecDojo 自身のリポジトリは出す）を足しました。
+- `tests/src/shared/package-paths.test.ts` に、判定そのもののテストを 3 件足しました。
+
+**`opd-sample` の扱いの案**
+`opd-rulebook` は commit `f7f28d7b92`（T-KATA-SLIM-2）で運用ドメインごとの分冊に書き直され、宣言する sample も分冊のものに替わりました。`opd-sample.md` は書き直し前の単冊の章立てのまま残っています。そこで、ファイルと `dct-kata.yaml` の項目、それを参照する schedule の定義を別の項目で外す案を個票に書きました。
+
+個票 `pjr-790v-bundled-sample-warn.md` には、作業内容の表（4 行とも `done`）、対応結果、CHANGELOG の文案（区分 Fixed）、関連ドキュメントを書きました。`CHANGELOG.md` と result は変えていません。空のリポジトリでの確かめは sandbox では流していないので、統合の後にオーケストレーターが行う必要があります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"利用者のリポジトリでは、rulebook が宣言しない配布物の sample に WARN を出さないようにした。判定は src/shared/package-paths.ts の isBundledPackagePath に共通化し、build.ts と approach.ts の両方で使う。完了条件の 3 つの場合の単体テストを足し、個票の作業内容・対応結果（opd-sample の扱いの案、CHANGELOG の文案）を更新した。","handoff":["空のリポジトリでの確かめ（入門ガイドの第5章を通して、npm package の sample の WARN が出ないこと）は sandbox で流していない。統合の後にオーケストレーターが行う。","opd-sample の案: opd-rulebook は f7f28d7b92（T-KATA-SLIM-2）で分冊の形に書き直され、opd-sample は書き直し前の単冊の章立てのまま残っている。docs/ja/specdojo/samples/opd-sample.md、dct-kata.yaml の `opd-sample` の項目、それを参照する schedule の定義を、別の登録簿項目で外す。","CHANGELOG に書く事項（個票の対応結果に記載）: 区分 Fixed。文案「利用者のリポジトリで、rulebook が宣言しない npm package の sample について catalog validate・exec run・exec refresh のたびに WARN: を出していたのを止めた。利用者のリポジトリにある sample は、これまでどおり知らせる。」"],"validations":[{"command":"npx vitest run tests/src/kata/kata.test.ts tests/src/shared/package-paths.test.ts tests/src/schedule","status":"passed","summary":"7 files, 107 tests passed"},{"command":"npx prettier --write (changed files)","status":"passed","summary":"変更した ts と md を整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-790v-bundled-sample-warn.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"個票を含めて違反なし"}]}
+</specdojo_executor_evidence>
