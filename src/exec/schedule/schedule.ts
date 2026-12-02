@@ -248,7 +248,42 @@ export function findEditedGeneratedTrackWarnings(
   });
 }
 
-export function validateAll(projectPath: string): ValidateResult {
+const MAX_REPORTED_HISTORICAL_TASKS = 3;
+
+export const LIST_HISTORICAL_EVENTS_COMMAND = "specdojo exec validate --list-historical-events";
+
+/** An event whose task_id is not in the current sch-*.yaml; state building ignores it. */
+export interface UnscheduledEvent {
+  file: string;
+  taskId: string;
+}
+
+export interface ValidateAllOptions {
+  /** Report each ignored historical event on its own line instead of one summary line. */
+  listHistoricalEvents?: boolean;
+}
+
+function historicalEventWarning(event: UnscheduledEvent): string {
+  return (
+    `${event.file}: task_id ${event.taskId} not found in current sch-*.yaml; ` +
+    `the historical event will be ignored when building state`
+  );
+}
+
+export function summarizeHistoricalEventWarnings(events: UnscheduledEvent[]): string | null {
+  if (events.length === 0) return null;
+  const taskIds = Array.from(new Set(events.map((event) => event.taskId))).sort();
+  const shown = taskIds.slice(0, MAX_REPORTED_HISTORICAL_TASKS);
+  const rest = taskIds.length - shown.length;
+  return (
+    `${events.length} historical event(s) of ${taskIds.length} task(s) not found in current ` +
+    `sch-*.yaml will be ignored when building state ` +
+    `(e.g. ${shown.join(", ")}${rest > 0 ? `, +${rest} more` : ""}). ` +
+    `List all: ${LIST_HISTORICAL_EVENTS_COMMAND}`
+  );
+}
+
+export function validateAll(projectPath: string, options: ValidateAllOptions = {}): ValidateResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
@@ -289,6 +324,7 @@ export function validateAll(projectPath: string): ValidateResult {
 
   const files = listFilesRecursive(eventsDir).filter((p) => extname(p).toLowerCase() === ".json");
   let parsedEvents = 0;
+  const unscheduledEvents: UnscheduledEvent[] = [];
 
   for (const f of files) {
     let obj: unknown;
@@ -303,12 +339,14 @@ export function validateAll(projectPath: string): ValidateResult {
     if (isExecEventV1(obj, f)) {
       parsedEvents++;
       const ev = obj;
-      if (!scheduleIds.has(ev.task_id))
-        warnings.push(
-          `${f}: task_id ${ev.task_id} not found in current sch-*.yaml; ` +
-            `the historical event will be ignored when building state`,
-        );
+      if (!scheduleIds.has(ev.task_id)) unscheduledEvents.push({ file: f, taskId: ev.task_id });
     }
+  }
+  if (options.listHistoricalEvents) {
+    for (const event of unscheduledEvents) warnings.push(historicalEventWarning(event));
+  } else {
+    const summary = summarizeHistoricalEventWarnings(unscheduledEvents);
+    if (summary) warnings.push(summary);
   }
 
   return {

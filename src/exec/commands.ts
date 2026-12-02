@@ -246,6 +246,11 @@ export function registerExecCommands(program: Command): void {
       .conflicts("recordsOnly"),
   );
   vcmd.option(
+    "--list-historical-events",
+    "List each event whose task is not in the current sch-*.yaml, instead of one summary warning",
+    false,
+  );
+  vcmd.option(
     "--commit <rev>",
     "With --records-only, check the run records in the tree of <rev> instead of the working tree",
   );
@@ -277,7 +282,9 @@ export function registerExecCommands(program: Command): void {
         exitWithCode(layoutIssues.length === 0);
         return;
       }
-      const res = validateAll(schedulePath);
+      const res = validateAll(schedulePath, {
+        listHistoricalEvents: opts.listHistoricalEvents === true,
+      });
       for (const issue of layoutIssues) {
         const message = `${issue.path}: [${issue.reason}] ${issue.message}`;
         if (issue.reason !== "missing") res.errors.push(message);
