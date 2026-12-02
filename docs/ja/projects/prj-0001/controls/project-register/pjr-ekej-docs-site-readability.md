@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ekej-docs-site-readability
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T11:32:43Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T14:51:21Z"
+  conclusion: 右の目次を本文の上のドロップダウンにし、本文の幅を広げ、表のセルが細くなりすぎず横スクロールになるようにし、日本語のフォントと行間を整えた。docs:dev の画面の写しと docs-site の型検査で確かめた
 ---
 
 # PJR-EKEJ 文書サイトを読みやすくする（目次・本文の幅・表・字）
