@@ -160,3 +160,16 @@
       from: "integrate failed: git merge failed: fatal: You have not concluded your merge (MERGE_HEAD exists)."
       to: "-"
   previous_event_id: reg_564a1d0000cf4d28a37230f7539b35ac
+- v: 1
+  id: reg_d8b0ae4348ca4820a1ed59afad42fbf4
+  ts: "2026-12-02T22:22:09Z"
+  action: review
+  actor: gemma26-reporter
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5e517def517f4eb9914693d3b3ed2e91
