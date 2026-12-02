@@ -2,35 +2,52 @@
   "schema_version": 1,
   "task_id": "PJR-2QBJ",
   "run_id": "pjr-2qbj-20261202T224041Z-a03298c0",
-  "updated_at": "2026-12-02T22:47:42.996Z",
+  "updated_at": "2026-12-02T22:53:38.773Z",
   "stages": {
     "executor": {
       "status": "succeeded",
-      "actor": "sol-executor",
-      "attempts": 1,
-      "started_at": "2026-12-02T22:41:42.065Z",
-      "completed_at": "2026-12-02T22:44:35.723Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/evidence.json"
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-02T22:49:56.007Z",
+      "completed_at": "2026-12-02T22:51:43.423Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/evidence.json",
+      "rate_limit_events": [
+        {
+          "action": "fallback",
+          "trigger": "rate_limit",
+          "from_actor": "sol-executor",
+          "to_actor": "opus-executor",
+          "resumed_at": "2026-12-02T22:51:09.460Z"
+        }
+      ]
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-02T22:46:11.053Z",
-      "completed_at": "2026-12-02T22:47:42.996Z",
+      "attempts": 0,
+      "started_at": "2026-12-02T22:53:21.560Z",
+      "completed_at": "2026-12-02T22:53:21.560Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-02T22:41:02.782Z",
-      "completed_at": "2026-12-02T22:41:42.061Z",
+      "started_at": "2026-12-02T22:53:25.060Z",
+      "completed_at": "2026-12-02T22:53:38.773Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-02T22:49:55.992Z",
+      "notes": [
+        "親の検証の test-integration で、足した tests/src/grade/commit.integration.test.ts の 2 件（pre-commit と commit-msg の hook で拒まれた後に、結果と criteria と元の index が残るか）が AssertionError（expected [ …(3) ] to deeply equal [ Array(2) ]）で落ちた。失敗の出力は引き継いだ親の検証の結果にある。実装とテストの両方から原因を調べて直し、npm run test:integration の該当ファイルを通す。worktree の個票は統合先の版に戻してあり、これまでの記録は登録簿へ移した。個票は書き換えず、記録は handoff に書く。"
+      ]
+    }
+  ]
 }

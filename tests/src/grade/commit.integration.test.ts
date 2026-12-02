@@ -151,7 +151,7 @@ describe("grade run --commit", () => {
       await integration;
       if (changed) {
         await expect(grading).rejects.toThrow("grading context changed");
-        expect(git(root, "log", "-1", "--format=%s")).not.toBe("grade: record commit-test");
+        expect(git(root, "log", "-1", "--format=%s")).not.toBe("chore(grade): record commit-test");
       } else {
         await grading;
         const committed = git(
@@ -165,7 +165,7 @@ describe("grade run --commit", () => {
         expect(committed).toHaveLength(2);
         expect(committed.some((file) => file.startsWith("execution/grade/results/"))).toBe(true);
         expect(committed.some((file) => file.startsWith("execution/grade/criteria/"))).toBe(true);
-        expect(git(root, "log", "-1", "--format=%s")).toBe("grade: record commit-test");
+        expect(git(root, "log", "-1", "--format=%s")).toBe("chore(grade): record commit-test");
       }
       expect(git(root, "diff", "--cached", "--binary")).toBe(index);
       expect(readFileSync(join(root, "unrelated.txt"), "utf8")).toBe("working\n");
@@ -178,22 +178,62 @@ describe("grade run --commit", () => {
     expect(git(root, "rev-parse", "HEAD")).toBe(head);
     await runGrade(request, runtime);
     expect(executePlan).toHaveBeenCalledTimes(1);
-    expect(git(root, "log", "-1", "--format=%s")).toBe("grade: record commit-test");
+    expect(git(root, "log", "-1", "--format=%s")).toBe("chore(grade): record commit-test");
     const committed = git(root, "rev-parse", "HEAD");
     await runGrade(request, runtime);
     expect(git(root, "rev-parse", "HEAD")).toBe(committed);
   });
 
-  it("recovers both sidecars after a rejected commit without rerunning the grader", async () => {
-    const hook = join(root, ".git/hooks/pre-commit");
-    writeFileSync(hook, "#!/bin/sh\necho intentional-grade-failure >&2\nexit 1\n");
-    chmodSync(hook, 0o755);
-    await expect(runGrade(request, runtime)).rejects.toThrow("intentional-grade-failure");
-    rmSync(hook);
-    await runGrade(request, runtime);
-    expect(executePlan).toHaveBeenCalledTimes(1);
-    expect(
-      git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").split("\n"),
-    ).toHaveLength(2);
-  });
+  it.each(["pre-commit", "commit-msg"])(
+    "preserves both sidecars and the original index after %s rejects a commit, then resumes",
+    async (hookName) => {
+      writeFileSync(join(root, "unrelated.txt"), "staged\n");
+      git(root, "add", "unrelated.txt");
+      writeFileSync(join(root, "unrelated.txt"), "working\n");
+      const index = git(root, "diff", "--cached", "--binary");
+      const head = git(root, "rev-parse", "HEAD");
+      const hook = join(root, ".git/hooks", hookName);
+      writeFileSync(hook, "#!/bin/sh\necho intentional-grade-failure >&2\nexit 1\n");
+      chmodSync(hook, 0o755);
+      await expect(runGrade(request, runtime)).rejects.toThrow("intentional-grade-failure");
+      expect(git(root, "rev-parse", "HEAD")).toBe(head);
+      expect(git(root, "diff", "--cached", "--binary")).toBe(index);
+      expect(readFileSync(join(root, "unrelated.txt"), "utf8")).toBe("working\n");
+      const untracked = git(
+        root,
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "execution/grade",
+      ).split("\n");
+      expect(untracked).toEqual([
+        expect.stringMatching(/^execution\/grade\/criteria\/.*-done-criteria\.yaml$/),
+        expect.stringMatching(/^execution\/grade\/pipeline\/.*\.json$/),
+        expect.stringMatching(/^execution\/grade\/results\/.*\.yaml$/),
+      ]);
+      // A rejected commit also leaves retry state; only criteria and results are commit targets.
+      const pipeline = untracked[1]!;
+      expect(JSON.parse(readFileSync(join(root, pipeline), "utf8"))).toMatchObject({
+        document: GRADE_RUN_DOCUMENT,
+        last_run_id: request.runId,
+        stage_failed: 1,
+        consecutive_failures: 1,
+      });
+      const sidecars = [untracked[0]!, untracked[2]!];
+      const contents = sidecars.map((file) => readFileSync(join(root, file), "utf8"));
+      expect(contents[0]).toContain("Content verified");
+      expect(contents[1]).toContain("graded_by: grader");
+      rmSync(hook);
+      await runGrade(request, runtime);
+      expect(executePlan).toHaveBeenCalledTimes(1);
+      expect(
+        git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").split("\n"),
+      ).toEqual(sidecars);
+      expect(sidecars.map((file) => gitOutput(root, ["show", `HEAD:${file}`]))).toEqual(contents);
+      expect(existsSync(join(root, pipeline))).toBe(false);
+      expect(git(root, "ls-files", "--others", "--exclude-standard", "execution/grade")).toBe("");
+      expect(git(root, "diff", "--cached", "--binary")).toBe(index);
+      expect(readFileSync(join(root, "unrelated.txt"), "utf8")).toBe("working\n");
+    },
+  );
 });

@@ -21,7 +21,7 @@ export async function commitGradePaths(
   const result = await gitResultAsync(root, [
     "commit",
     "-m",
-    `grade: record ${runId}`,
+    `chore(grade): record ${runId}`,
     "--",
     ...literals,
   ]);
