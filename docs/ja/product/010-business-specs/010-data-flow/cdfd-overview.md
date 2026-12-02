@@ -32,7 +32,7 @@ Spec道の道場である SpecDojo でプロジェクトを進めるときの業
 | 領域 ID | PDCA | プロセス領域 | 業務目的 | 主な担当 | 起点イベント |
 | --- | --- | --- | --- | --- | --- |
 | `P-01` | Plan | プロジェクト初期セットアップ | プロジェクトの推進環境を整備する。 | PO、ARC | PO が新しいプロジェクトを立ち上げた |
-| `P-12` | Action | 稼働構成管理 | 人間の承認に基づき SpecDojo の稼働構成を変更管理する。 | ARC | 稼働構成の変更要求が発生した |
+| `P-12` | Action | 稼働構成管理 | 人間の承認に基づき SpecDojo の稼働構成を変更管理する。承認を受けた変更の書き込みは Orchestrator（`P-14`）が代行できる。 | ARC | 稼働構成の変更要求が発生した |
 
 ### 3.2. register 系（P-02）
 
@@ -422,7 +422,7 @@ orchestrator -> routine_sys: "定義要求"
 orchestrator -> exec_cycle: "実行要求"
 orchestrator -> deprecation: "廃棄要求"
 orchestrator <- config: "運転設定"
-orchestrator -> config: "承認済構成"
+orchestrator -> config: "承認済構成（P-12 の代行）"
 orchestrator <- register: "承認済項目"
 orchestrator -> register: "登録項目・決定"
 orchestrator <- exec_log: "実行状態"
@@ -436,7 +436,7 @@ schedule_sys -> exec_cycle: {style.opacity: 0}
 routine_sys -> exec_cycle -> deprecation: {style.opacity: 0}
 ```
 
-Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・実行記録を直接読み書きして PDCA を進める関係を示す。
+Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・実行記録を直接読み書きして PDCA を進める関係を示す。稼働構成への承認済構成の書き込みは、人の承認を条件に稼働構成管理（`P-12`）の作業を代行するものである。
 
 ## 6. 詳細 CDFD 一覧
 
