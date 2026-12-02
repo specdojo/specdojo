@@ -138,3 +138,48 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_386e0a61a016431ca42ba51aa6e34f7f
+- v: 1
+  id: reg_caf4bf8a7c14429fa5dce839a74d95f6
+  ts: "2026-12-02T22:40:53Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_c5e9b5e6d64f48d98b6a2fdb5e0a1fe5
+- v: 1
+  id: reg_2cecc69b34de48169e04f5c525e77737
+  ts: "2026-12-02T22:47:45Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_caf4bf8a7c14429fa5dce839a74d95f6
+- v: 1
+  id: reg_0f6648f4ab774559935baa01404fa24c
+  ts: "2026-12-02T22:48:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_2cecc69b34de48169e04f5c525e77737

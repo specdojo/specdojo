@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-02T21:59:13Z"
   due_on: "2026-12-10"
+  block_reason: "parent validation failed: test-integration"
 ---
 
 # PJR-2QBJ grade と run の統合を並べて流せるようにする（統合の commit を限り、grade の記録を枠の中で commit する）
@@ -41,12 +42,13 @@ grade は結果と criteria を主の作業ツリーに書くだけで commit �
 
 ## 4. 作業内容
 
-| No  | 作業                                   | 担当 | 状態 | メモ                                                                                          |
-| --- | -------------------------------------- | ---- | ---- | --------------------------------------------------------------------------------------------- |
-| 1   | 統合先の無関係な変更を保持する         | DEV  | done | project・product の merge で stage を一時保存・復元し、重なる変更は従来どおり拒否する         |
-| 2   | grade の記録 commit を追加する         | DEV  | done | `grade run --commit` の反映・commit を lifecycle 枠内で行い、今回書いたファイルだけを記録する |
-| 3   | 並行動作と再開の回帰テストを追加する   | DEV  | done | register の E2E、register・schedule 共通の統合、grade の待機・commit 失敗からの再開を追加     |
-| 4   | 利用ガイドと変更履歴の申し送りを整える | DEV  | done | exec 運用・worktree・コマンドリファレンスを更新し、下記に CHANGELOG の文案を残した            |
+| No  | 作業                                         | 担当 | 状態 | メモ                                                                                                                       |
+| --- | -------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 統合先の無関係な変更を保持する               | DEV  | done | project・product の merge で stage を一時保存・復元し、重なる変更は従来どおり拒否する                                      |
+| 2   | grade の記録 commit を追加する               | DEV  | done | `grade run --commit` の反映・commit を lifecycle 枠内で行い、今回書いたファイルだけを記録する                              |
+| 3   | 並行動作と再開の回帰テストを追加する         | DEV  | done | register の E2E、register・schedule 共通の統合、grade の待機・commit 失敗からの再開を追加                                  |
+| 4   | 利用ガイドと変更履歴の申し送りを整える       | DEV  | done | exec 運用・worktree・コマンドリファレンスを更新し、下記に CHANGELOG の文案を残した                                         |
+| 5   | grade の commit 件名と hook 拒否の検証を直す | DEV  | done | 件名を `chore(grade): record <run-id>` に変更し、commitlint 2 設定の単体テストと hook 拒否時の保持・再開の統合テストを追加 |
 
 ## 5. 対応結果
 
@@ -56,7 +58,9 @@ grade は結果と criteria を主の作業ツリーに書くだけで commit �
 
 回帰テストは `tests/src/exec/worktree-ops.integration.test.ts`、`task-repos.integration.test.ts`、`register-pipeline-e2e-runs.integration.test.ts` と `tests/src/grade/commit.integration.test.ts` に追加・更新した。未完了の grade を伴う register 統合、register・schedule 共通処理での stage・作業内容の保持、バイナリ・削除・部分 stage、merge 失敗時の復元、grade の lifecycle 待機・待機中の対象変更・既定動作・commit 再開を対象にする。
 
-検査: 変更ファイルの Prettier 整形、`git diff --check`、`npm run validate:history-links`、hook と同じ `node --import tsx tools/catalog-validate-if-configured.mjs` は成功した。カタログには変更外の文書欠落・再エクスポート参照に関する警告が残る。型検査・TypeScript lint・単体テスト・統合テスト・Markdown lint などの指定済み検査は、executor 終了後に親 runner が実行するため、ここでは重複実行しない。親の検証結果は result の evidence を正とする。
+2 回目の対応では、件名を `chore(grade): record <run-id>` に変更した。`tests/src/grade/commit.test.ts` は実際に commit 処理へ渡す件名を取り出し、`@commitlint/config-conventional` と本リポジトリの `commitlint.config.cjs` の両方で検査する。統合テストは `pre-commit` と `commit-msg` の拒否について、HEAD が進まないこと、結果・criteria の内容が残ること、無関係な部分 stage と作業内容が保持されること、再開で同じ結果だけを commit することを確認する。コマンドリファレンスにも件名と失敗時の扱いを追記した。これらの単体・統合テストは親 runner の検証で実行する。
+
+検査: 変更ファイルの Prettier 整形、`git diff --check`、`npm run validate:history-links`、hook と同じ `node --import tsx tools/catalog-validate-if-configured.mjs` は成功した。2 回目の対応では、新しい件名を commitlint CLI に渡す検査も標準設定・本リポジトリ設定の両方で成功した。カタログには変更外の文書欠落・再エクスポート参照に関する警告が残る。型検査・TypeScript lint・単体テスト・統合テスト・Markdown lint などの指定済み検査は、executor 終了後に親 runner が実行するため、ここでは重複実行しない。親の検証結果は result の evidence を正とする。
 
 申し送り: 運用メモに従い、統合後に本体で `npm run build` を実行し、新しいプロセスで `npm start -- exec smoke --project prj-0001 --register PJR-JSEY --targets PJR-2QBJ --executor-by claude-executor --reporter-by gemma26-reporter` を実行してから close を判断する。この executor では統合後の本体・実 agent の起動を扱えないため未実施。result は reporter・runner が記入する。
 
