@@ -1,0 +1,14 @@
+今の `sch-*.yaml` に無いタスクの古いイベントの warning を 1 行にまとめました。prj-0001 では、34 行並んでいた warning が `34 historical event(s) of 15 task(s) not found in current sch-*.yaml will be ignored when building state (e.g. <3 件>, +12 more). List all: specdojo exec validate --list-historical-events` の 1 行になります。`--list-historical-events` を付けると、これまでどおり 34 行がすべて出ることも確かめました。
+
+検証では、追加した単体テストを含む `tests/src/exec/schedule/` の単体テスト 105 件が通りました。変更したファイルの Prettier 検査も通り、`--schedule-only` 付きで実際の `exec validate` を動かして上の出力を確かめています。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`lint:md` は親 runner が実行するので、ここでは流していません。
+
+**変更内容**
+- **`src/exec/schedule/schedule.ts`**: 読み飛ばすイベントを集めてから、件数・タスクの数・例 3 件と一覧の出し方を 1 行で出すようにしました。0 件のときは出ません。読み飛ばす動きと、track・strategy の食い違いなどほかの warning は変えていません。
+- **`src/exec/commands.ts`**: `exec validate` に `--list-historical-events` を足し、1 件ずつの一覧を出せるようにしました。
+- **`tests/src/exec/schedule/historical-event-warning.test.ts`**(新規): まとめた 1 行の中身、一覧のオプション、0 件のときに出ないことを確かめるテストです。
+- **`docs/ja/specdojo/references/command-reference.md`**: `exec validate` の説明に、この挙動とオプションを一文足しました。
+- **個票**: 作業内容の表をすべて `done` にし、対応結果に実施内容と「CHANGELOG に書く事項」(区分 Changed と行の文案)を書きました。`CHANGELOG.md` 自体は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"今の sch-*.yaml に無いタスクの古いイベントの warning を、件数・タスクの数・例・一覧の出し方を示す 1 行にまとめた。一覧を出す exec validate --list-historical-events を追加し、単体テスト・コマンドリファレンス・個票を更新した。prj-0001 で 34 行が 1 行になることを確かめた。","handoff":["CHANGELOG に書く事項（個票の「CHANGELOG に書く事項」と同じ）: 区分 Changed。文案「今の `sch-*.yaml` に無いタスクの古いイベントの warning を、件数・タスクの数・例を示す 1 行にまとめた。1 件ずつの一覧は `specdojo exec validate --list-historical-events` で出す（PJR-93XP）。」"],"validations":[{"command":"npx vitest run tests/src/exec/schedule/","status":"passed","summary":"9 files / 105 tests passed, including the new historical-event-warning.test.ts"},{"command":"npx prettier --check tests/src/exec/schedule/historical-event-warning.test.ts src/exec/schedule/schedule.ts src/exec/commands.ts","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-93xp-historical-event-warning-summary.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npm run validate:history-links","status":"passed","summary":"no invalid history files reported"},{"command":"npx tsx src/specdojo.ts exec validate --project prj-0001 --schedule-only","status":"passed","summary":"34 per-event warnings reduced to one summary line; --list-historical-events prints 34 lines"}]}
+</specdojo_executor_evidence>
