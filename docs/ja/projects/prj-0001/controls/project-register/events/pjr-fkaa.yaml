@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_71fbdf244fdb478daff10112972459c1
+  ts: "2026-12-02T12:08:37Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: docs:dev が実行中の run のロックのファイルを写そうとして落ちる
+    - field: description
+      from: ""
+      to: docs:dev の監視が execution/exec/.locks の一時ファイルの変化を kata-staging の syncFile に渡し、写す前にファイルが消えると copyFileSync の ENOENT で開発サーバごと落ちる。syncFile に起動時と同じ複製の除外規則を当て、消えたファイルで落ちないようにする
+    - field: input
+      from: ""
+      to: '["2026-12-02 に利用者が npm run docs:dev でページを開くと、ENOENT: copyfile execution/exec/.locks/change-scopes/registry.lock/owner.json → .vitepress/kata-staging/... で落ちた（PJR-03EC の run の実行中）","v0.12.0 に入れる（2026-12-02 の利用者の判断。PJR-EKEJ の表示の確かめにも要る）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_8ce1e2460c094ae69afc05c513c8faa6
+  ts: "2026-12-02T12:08:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_71fbdf244fdb478daff10112972459c1
