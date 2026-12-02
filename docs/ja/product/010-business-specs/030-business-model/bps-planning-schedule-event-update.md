@@ -16,12 +16,12 @@ specdojo:
 ## 1. 概要
 
 - 業務目的: 成果物の定義を、誰がどの順序と基準で実行するかを判断できる計画へ展開する。
-- プロセス領域: schedule 系のスケジュール計画展開（`P-04`）。[[prj-0001:cdfd-overview|概念データフロー図（全体概要）]] と [[prj-0001:cdfd-uc-schedule|スケジュール計画から完了まで]] の計画展開を具体化する。
+- プロセス領域: schedule 系のスケジュール計画展開（`P-04`）。[[cdfd-overview|概念データフロー図（全体概要）]] と [[cdfd-uc-schedule|スケジュール計画から完了まで]] の計画展開を具体化する。
 - 対象者: PM が計画を整備し、runner が展開・生成を担い、task owner と Orchestrator が実行受入に利用する。
 - 主担当: PM
 - 開始点: BA から計画展開に使える成果物カタログと整備済み範囲を受領した時点。
 - 終了点: 整合済み戦略・Schedule と対象タスクに必要な実行計画を引き渡した時点、または不足情報と再開条件を記録して計画を保留した時点。
-- 対象外: 成果物の定義変更（[[prj-0001:bps-planning-catalog-strategy-update|成果物カタログ定義]]）、Kata の品質評価、実行主体の最終解決・着手・遂行、成果物評価、完了承認。評価と完了判断は [[prj-0001:bps-deliverable-evaluation|成果物評価]]・[[prj-0001:bps-task-completion|タスク完了]] に委ねる。
+- 対象外: 成果物の定義変更（[[bps-planning-catalog-strategy-update|成果物カタログ定義]]）、Kata の品質評価、実行主体の最終解決・着手・遂行、成果物評価、完了承認。評価と完了判断は [[bps-deliverable-evaluation|成果物評価]]・[[bps-task-completion|タスク完了]] に委ねる。
 
 ## 2. トリガー
 
@@ -29,7 +29,7 @@ specdojo:
 | ----------- | -------------------------------------------------- | ------------------------ | ---------------------------------------------- | ---------------------------- | --------------------------------------------- |
 | `T-01`      | `bes-catalog-prepared`：成果物カタログが整備された | BA が整備し、PM が受ける | 対象カタログ、整備された成果物の範囲、整備時点 | 展開対象の定義がそろっている | BA へ不足の補完を依頼し、計画展開を開始しない |
 
-成立条件は [[prj-0001:bes-index|業務イベント一覧]] を正本とする。計画の見直し時は、変更対象のカタログ定義が引き続き整っていることを再確認する。戦略の変更だけを理由に別の業務イベント ID を新設しない。
+成立条件は [[bes-index|業務イベント一覧]] を正本とする。計画の見直し時は、変更対象のカタログ定義が引き続き整っていることを再確認する。戦略の変更だけを理由に別の業務イベント ID を新設しない。
 
 ## 3. 前提条件
 
@@ -75,7 +75,7 @@ specdojo:
 | 対象タスクの実行計画 | task owner、runner           | agent 作業の対象・手順・完了条件・型の参照を追跡できる                 | 実行計画 / plan                                  | `P-07-01` の実行受入と遂行          |
 | 計画保留・補完要求   | PM、BA、QE                   | 不足・不整合の範囲と補完先、再開条件が残る                             | 登録簿 / register の対応結果、計画作業の実行記録 | 定義補完、評価、戦略見直し          |
 
-Schedule は計画の正本であり、タスクの実行状態は実行記録を正本とする。着手候補の更新や plan の生成は実行指示を意味せず、`bes-task-execution-requested` の成立は [[prj-0001:bes-index|業務イベント一覧]] に従う。plan の生成や展開の成功だけで、成果物の `status` を `ready` へ変更したり完了記録を作ったりしない。
+Schedule は計画の正本であり、タスクの実行状態は実行記録を正本とする。着手候補の更新や plan の生成は実行指示を意味せず、`bes-task-execution-requested` の成立は [[bes-index|業務イベント一覧]] に従う。plan の生成や展開の成功だけで、成果物の `status` を `ready` へ変更したり完了記録を作ったりしない。
 
 ## 7. 例外・代替経路
 
@@ -107,8 +107,8 @@ Schedule は計画の正本であり、タスクの実行状態は実行記録�
 
 ## 10. 復元の根拠
 
-- 領域・正本・イベント: [[prj-0001:cdfd-overview|CDFD 全体概要]]、[[prj-0001:cdfd-uc-schedule|schedule 系の横断フロー]]、[[prj-0001:bes-index|業務イベント一覧]]。
+- 領域・正本・イベント: [[cdfd-overview|CDFD 全体概要]]、[[cdfd-uc-schedule|schedule 系の横断フロー]]、[[bes-index|業務イベント一覧]]。
 - 戦略と展開: [[specdojo:schedule-design-guide|Schedule 設計ガイド]]、`src/schedule/strategy-generate.ts`・`src/schedule/approach.ts`・`src/schedule/build.ts`・`src/schedule/schedule.ts`。目的・型の事実・保存済み grade からの導出、担当解決、全体マイルストーンの検証を確認した。
 - plan の生成時点と例外: [[specdojo:schedule-operation-guide|Schedule 実行運用ガイド]]、`src/exec/plans-generation.ts`・`src/exec/run/schedule-prepare.ts`。必要時の生成、human タスクの扱い、書き込み前の検査を確認した。
 - 実績: [[prj-0001:pjr-stm9-business-specs-reps-strategy|PJR-STM9]] と [[prj-0001:xer-pjr-stm9-20261108t140157z-f0277a9b|その実行結果]] は、8 成果物を目的に応じた 40 タスクへ展開した例。件数と進め方は当該実績であり、全計画の固定条件にはしない。
-- 機能との対応: [[prj-0001:sf-index|システム化機能一覧]] の `SF-PLAN-02` が戦略から Schedule への展開を担い、必要時の plan 生成は `SF-EXEC-01` の実行準備と接続する。タスクの受入・実行・評価・完了判断へ責務を広げない。
+- 機能との対応: [[sf-index|システム化機能一覧]] の `SF-PLAN-02` が戦略から Schedule への展開を担い、必要時の plan 生成は `SF-EXEC-01` の実行準備と接続する。タスクの受入・実行・評価・完了判断へ責務を広げない。
