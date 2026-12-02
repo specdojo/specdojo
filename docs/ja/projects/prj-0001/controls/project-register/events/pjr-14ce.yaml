@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_d2447792f3a943a887f5320b0516a80f
+  ts: "2026-12-02T21:54:56Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: register の run が waiting の間も、ほかの commit の push が記録の検査で止まらないようにする
+    - field: description
+      from: ""
+      to: register の run が止まって waiting になると、runner は plan・result・pipeline-state を統合先へ commit するが、evidence.json は worktree にしか無い。push の前の exec validate --records-only がこれを欠けとみなし、ほかの項目の分も含めて push 全体が止まる
+    - field: input
+      from: ""
+      to: '["2026-12-03 に PJR-HFR7 の run が親の検証で止まって waiting の間、develop の先端の records-only の検査が PJR-HFR7 の run の evidence.json の欠けで失敗し、push できなかった。HFR7 の統合の後は通った","同じ形は 2026-12-02 の PJR-PZZJ でも起きた（統合の段で止まった run の記録）。--force-restart の場合は PJR-3PXM で直した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-03"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-3PXM"]'
