@@ -5,10 +5,10 @@ path: docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-11-30T15:03:38.666Z"
-graded_by: opus-review-executor
-content_hash: 188fbcfcef5dbe4be1326f60c424e536ad2e264850558d8f3b76b9140419ffe3
+score: 89
+graded_at: "2026-12-02T21:37:59.366Z"
+graded_by: sol-review-executor
+content_hash: 561c3e16f4cb03ec800751a47e91c2bab5a58f06dea11d42ace94ab52e8d4aca
 categories:
   purpose:
     score: 100
@@ -23,9 +23,9 @@ categories:
   usability:
     score: 92
   implementation:
-    score: 75
+    score: 88
   quality:
-    score: 92
+    score: 83
   consistency:
     score: 75
 viewpoints:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -81,8 +81,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 10
+  minor: 11
   note: 0
 findings:
   - id: F001
@@ -113,7 +113,7 @@ findings:
     line: 9
     anchor: >-
       - 配置エンジンは文書サイトと同じ ELK とします。`direction: down`（横長に適する全体概要は `direction: right`
-      も可）で描き、囲みと順序の表し方は「図の種類ごとの描き方」に従います。矢印は情報・物・実行要求の受け渡しを示し、業務の順序はプロセスグループ別の手順の番号だけが示します。
+      も可）で描き、囲みの表し方は「図の種類ごとの描き方」に従います。矢印は情報・物・実行要求の受け渡しを示し、実行順や毎回の通過を意味しません。
     message: >-
       配置エンジンを「文書サイトと同じ ELK を基本」とするが、D2 コード内で `vars.d2-config.layout-engine`
       等を指定するのか文書サイトのビルド設定に委ねるのかが書かれておらず、作図者が設定要否を判断できないため、指定方法または委譲先を明記する。
@@ -123,7 +123,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 70
+    line: 71
     anchor: >-
       - プロセスは角丸四角形、外部主体は四角形、イベントは六角形、データストアは円柱で表します。現物の保管先を図へ置く場合は物理保管として大角丸四角形（`style.border-radius:
       20`）を使い、プロセス、外部主体、データストアの代替にはしません。
@@ -132,58 +132,45 @@ findings:
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 64
-    anchor: >-
-      | 10   | 図直後の注記   | ○        | 共通凡例がある場合はその参照、ない場合は本 rulebook
-      の既定凡例に従う旨、使用線種、省略事項、共有ノード。プロセスグループ別で経路が分かれる場合は経路ごとの番号の範囲 |
+    line: 65
+    anchor: "| 9    | 図直後の注記   | ○        | 共通凡例がある場合はその参照、ない場合は本 rulebook の既定凡例に従う旨、使用線種、省略事項、共有ノード |"
     message: 第5章の表「図直後の注記」行と 6.5 の最初の項目（本文243行）が、共通凡例の参照・使用線種・省略事項・共有ノード・経路ごとの番号範囲を二重に列挙しているため、一方を正として他方は参照に置き換える。
     message_ja: 第5章の表「図直後の注記」行と 6.5 の最初の項目（本文243行）が、共通凡例の参照・使用線種・省略事項・共有ノード・経路ごとの番号範囲を二重に列挙しているため、一方を正として他方は参照に置き換える。
   - id: F004
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 340
-    anchor: "physical_store: {"
+    rule: vp-dev-change-impact
+    line: 5
+    anchor: >-
+      D2 で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別 CDFD
+      のシーケンス図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]] に従います。形状・絵文字・エッジラベル・凡例の考え方と「色と線の決まり」は、3 つの CDFD
+      に共通する正本として本書に置きます。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。
     message: >-
-      `material_flow` の定義と適用例は 6.4 に追加され解消したが、6.6 の色分け例では `physical_store` class
-      を定義するだけでどのノードにも適用しておらず、本書に物理保管ノードの使用例がないため、`physical_store` を適用したノードと物の流れを含む最小例を示す。
+      本書の形状・線種・class 名を変更した場合に追従が必要な `specdojo:cdfd-mermaid-rulebook`（記法選択の代替）と、D2 例を含む cdfd 系 template・sample
+      への影響が識別されていないため、記法変更時の追従対象を明記する。
     message_ja: >-
-      `material_flow` の定義と適用例は 6.4 に追加され解消したが、6.6 の色分け例では `physical_store` class
-      を定義するだけでどのノードにも適用しておらず、本書に物理保管ノードの使用例がないため、`physical_store` を適用したノードと物の流れを含む最小例を示す。
+      本書の形状・線種・class 名を変更した場合に追従が必要な `specdojo:cdfd-mermaid-rulebook`（記法選択の代替）と、D2 例を含む cdfd 系 template・sample
+      への影響が識別されていないため、記法変更時の追従対象を明記する。
   - id: F005
     severity: minor
     rule: vp-dev-change-impact
     line: 5
     anchor: >-
-      D2 で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要・プロセスグループ別 CDFD の主 rulebook の `includes` から適用します。ユースケース別 CDFD
-      のシーケンス図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]]
-      に従い、形状・色・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。
-    message: >-
-      本書の形状・線種・class 名を変更した場合に追従が必要な `specdojo:cdfd-mermaid-rulebook`（記法選択の代替）と、D2 例を含む cdfd 系 template・sample
-      への影響が識別されていないため、記法変更時の追従対象を明記する。
-    message_ja: >-
-      本書の形状・線種・class 名を変更した場合に追従が必要な `specdojo:cdfd-mermaid-rulebook`（記法選択の代替）と、D2 例を含む cdfd 系 template・sample
-      への影響が識別されていないため、記法変更時の追従対象を明記する。
-  - id: F006
-    severity: minor
-    rule: vp-dev-change-impact
-    line: 5
-    anchor: >-
-      D2 で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要・プロセスグループ別 CDFD の主 rulebook の `includes` から適用します。ユースケース別 CDFD
-      のシーケンス図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]]
-      に従い、形状・色・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。
+      D2 で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別 CDFD
+      のシーケンス図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]] に従います。形状・絵文字・エッジラベル・凡例の考え方と「色と線の決まり」は、3 つの CDFD
+      に共通する正本として本書に置きます。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。
     message: 本書を形状・色・絵文字・エッジラベル・凡例の共通の正とする `specdojo:cdfd-d2-sequence-rulebook` について、これらを変更した際の確認箇所を追従対象に明記する。
     message_ja: 本書を形状・色・絵文字・エッジラベル・凡例の共通の正とする `specdojo:cdfd-d2-sequence-rulebook` について、これらを変更した際の確認箇所を追従対象に明記する。
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-qe-verifiability
-    line: 248
-    anchor: "- 凡例の図は、文書サイトの表示の幅（およそ 700 px）に縮めても文字が読める幅に収めます。"
+    line: 205
+    anchor: "- ノードの表示ラベルは1行あたり全角20字（半角40字）程度を目安にし、超える場合は `\\n` で改行して2行程度に収めます。エッジラベルは改行に頼らず短い名詞句に収めます。"
     message: 表示ラベルの長さを「全角20字（半角40字）程度を目安」「2行程度」としており、超過時に違反か許容かを判定できないため、上限値または許容条件を判定可能な表現にする。
     message_ja: 表示ラベルの長さを「全角20字（半角40字）程度を目安」「2行程度」としており、超過時に違反か許容かを判定できないため、上限値または許容条件を判定可能な表現にする。
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 49
+    line: 51
     anchor: "## 5. 本文構成（標準テンプレ）"
     message: >-
       第 5 章の見出しが rulebook-authoring-standard の標準章名「本文要件」と異なる `本文構成（標準テンプレ）` のままであり、`template: not-needed`
@@ -191,34 +178,47 @@ findings:
     message_ja: >-
       第 5 章の見出しが rulebook-authoring-standard の標準章名「本文要件」と異なる `本文構成（標準テンプレ）` のままであり、`template: not-needed`
       系統として本文要件を担う章であることを章名で示すよう標準へ合わせる。
-  - id: F009
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 47
+    line: 62
     anchor: >-
-      成果物の `rulebook` は図種別を定める主 CDFD rulebook とし、本記法を重複記載しません。記法単独では適用しません。プロセスグループ別なら `rulebook:
-      specdojo:cdfd-rulebook` とします。
-    message: >-
-      成果物の `rulebook`
-      指定例がプロセスグループ別（`specdojo:cdfd-rulebook`）のみで、全体概要（`specdojo:cdfd-overview-rulebook`）・ユースケース別（`specdojo:cdfd-uc-rulebook`）の指定値が示されていないため、3
-      種別の対応を記載する。現在はユースケース別が分離されたため、その指定は分離先へ委ね、本書では全体概要とプロセスグループ別の2種別の対応を明記する。
-    message_ja: >-
-      成果物の `rulebook`
-      指定例がプロセスグループ別（`specdojo:cdfd-rulebook`）のみで、全体概要（`specdojo:cdfd-overview-rulebook`）・ユースケース別（`specdojo:cdfd-uc-rulebook`）の指定値が示されていないため、3
-      種別の対応を記載する。現在はユースケース別が分離されたため、その指定は分離先へ委ね、本書では全体概要とプロセスグループ別の2種別の対応を明記する。
-  - id: F010
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 61
-    anchor: >-
-      | 7    | データストア   | 条件付き |
-      読み書きする主要な情報の保管先                                                                                                                                      
+      | 6    | データストア   | 条件付き | 読み書きする主要な情報の保管先                                                                        
       |
     message: 第5章冒頭は全体概要・プロセスグループ別のデータストアを必須とする一方、構成表では「条件付き」とし、その条件を示していないため、図種別・分割図ごとの省略可否と適用条件を本文と表で一致させる。
     message_ja: 第5章冒頭は全体概要・プロセスグループ別のデータストアを必須とする一方、構成表では「条件付き」とし、その条件を示していないため、図種別・分割図ごとの省略可否と適用条件を本文と表で一致させる。
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 321
+    anchor: "| 独自形状、ノード単位・エッジ単位の `style` 指定、「色と線の決まり」にない色や class 名、グループの色と同じ色相をほかの大分類に使う | 3 つの CDFD の色と線の割り当てが食い違うため |"
+    message: >-
+      「エッジ」で配置制御用の線に `style.opacity: 0` を直接指定することを許可する一方、「色と線の決まり」と禁止事項はエッジ単位の `style`
+      指定を一律に禁じているため、配置制御用の透明線を例外として明記する。
+    message_ja: >-
+      「エッジ」で配置制御用の線に `style.opacity: 0` を直接指定することを許可する一方、「色と線の決まり」と禁止事項はエッジ単位の `style`
+      指定を一律に禁じているため、配置制御用の透明線を例外として明記する。
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 139
+    anchor: "禁止例（絵文字がノード ID に付いている、または表示ラベルに無い）:"
+    message: 絵文字を任意とする本文に対し、禁止例の説明が「または表示ラベルに無い」を禁止条件に含め、絵文字のない通常のラベルまで禁止と読めるため、ノード ID への絵文字使用を禁止する説明へ修正する。
+    message_ja: 絵文字を任意とする本文に対し、禁止例の説明が「または表示ラベルに無い」を禁止条件に含め、絵文字のない通常のラベルまで禁止と読めるため、ノード ID への絵文字使用を禁止する説明へ修正する。
+  - id: F011
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 120
+    anchor: 'goods_flow.purchasing -> goods_flow.sales: "入荷数量"'
+    message: >-
+      「図の種類ごとの描き方」の例では2本のエッジに class が付いておらず、本文構成表と「エッジ」が各エッジへ線の class を一つ付けるよう求める規定に反するため、対応する `flow_＜group＞`
+      の定義と適用を追加する。
+    message_ja: >-
+      「図の種類ごとの描き方」の例では2本のエッジに class が付いておらず、本文構成表と「エッジ」が各エッジへ線の class を一つ付けるよう求める規定に反するため、対応する `flow_＜group＞`
+      の定義と適用を追加する。
 size_metrics:
-  characters: 11310
-  previous_characters: 11200
-  growth_ratio: 1.01
+  characters: 10690
+  previous_characters: 11310
+  growth_ratio: 0.95
   operations_characters: 0
   operations_ratio: 0

@@ -4,11 +4,11 @@ document: specdojo:cdfd-uc-rulebook
 path: docs/ja/specdojo/rulebooks/cdfd-uc-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: pass
-score: 95
-graded_at: "2026-11-30T15:06:20.557Z"
-graded_by: opus-review-executor
-content_hash: 10ed0c424a3c6fa87e3c754c95d3468ff0598d2b513f11dd1e48c781d79c3ee8
+verdict: needs-work
+score: 94
+graded_at: "2026-12-02T21:34:13.762Z"
+graded_by: sol-review-executor
+content_hash: 86771bdebbf81fbd913cccec3bc1e6af7e8ecd2d64c3dc98fb0a78869d0f04bd
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 75
   implementation:
     score: 100
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -103,15 +103,17 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
+  major: 1
   minor: 4
   note: 0
 findings:
   - id: F001
-    severity: minor
+    severity: major
     rule: vp-arc-conciseness
-    line: 41
-    anchor: 「引き渡し」「例外時の戻り先」の章は設けません。図を分ける場合は「概念データフロー」に `5.1.`、`5.2.` の節を設け、例外時の戻りも同章内の図で示します。
+    line: 10
+    anchor: >-
+      -
+      開始から終了までの横断順序と受け渡しは「概念データフロー」の図だけを正本とします。「プロセス領域」は責務の正本であり、順序欄と章冒頭の通過順は図に一致させる対応表現です。不一致時は図を根拠に表・通過順を修正し、順序を変えるときは図を先に改訂します。「データストア」は全体概要の一覧の部分集合とします。
     message: >-
       前回指摘の禁止事項の重複は各章への参照に整理され解消したため minor
       に下げるが、「引き渡し」「例外時の戻り先」の章を設けない規定（本文41・140・154行）、共用領域の内部を1か所だけで描く規定（57・117・136・152行）、図を正本として表の順序を合わせる規定（10・78・84・139行）は同じ判断を3か所以上で言い直しているため、本文要件と禁止事項の該当箇所を記述ガイドの各節への参照にまとめ、完成判定の確認項目だけを残してください。
@@ -128,24 +130,32 @@ findings:
   - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 105
-    anchor: >-
-      - 正常系を上から下へ追えるようにします。記法ルールに従い、D2 は `shape: sequence_diagram`、Mermaid は `sequenceDiagram`
-      で描き、開始の出来事を一番左、終了の出来事を一番右の縦の線にします。
+    line: 110
+    anchor: "- 図の題は「欠品から売場補充まで」「起票から完了記録まで」のように業務の言葉で付けます。説明は、その図から読み取れる流れや関係を 1 文で書きます。凡例への参照は別の短い注記にし、凡例を再定義しません。"
     message: >-
-      `cdfd-uc-lanes-sample.md` は `rulebook: specdojo:cdfd-uc-rulebook` を宣言しながら、図を `direction: down`・`grid-rows`
-      の通常図と番号付きラベルで描いており、本行の `shape: sequence_diagram` 必須と含んでいる `cdfd-d2-sequence-rulebook` の禁止事項（sequence_diagram
-      以外で描く・手順の番号を付ける）に反するため、比較版を rulebook の適用外と分かる位置づけ（rulebook 宣言の除外や比較用である旨の扱い）にするか、帯の形を採るかの判断を rulebook
-      側で未決として扱い、型の間の適合関係を一致させてください。
+      各図の説明を1文と定めていますが、宣言された `cdfd-uc-sample.md` の「5.2.
+      例外時の戻り」の説明は2文です。完成例をそのまま規範として利用できるよう、sampleの説明を1文にまとめるか、本規定の文数制約を見直して一致させてください。
     message_ja: >-
-      `cdfd-uc-lanes-sample.md` は `rulebook: specdojo:cdfd-uc-rulebook` を宣言しながら、図を `direction: down`・`grid-rows`
-      の通常図と番号付きラベルで描いており、本行の `shape: sequence_diagram` 必須と含んでいる `cdfd-d2-sequence-rulebook` の禁止事項（sequence_diagram
-      以外で描く・手順の番号を付ける）に反するため、比較版を rulebook の適用外と分かる位置づけ（rulebook 宣言の除外や比較用である旨の扱い）にするか、帯の形を採るかの判断を rulebook
-      側で未決として扱い、型の間の適合関係を一致させてください。
+      各図の説明を1文と定めていますが、宣言された `cdfd-uc-sample.md` の「5.2.
+      例外時の戻り」の説明は2文です。完成例をそのまま規範として利用できるよう、sampleの説明を1文にまとめるか、本規定の文数制約を見直して一致させてください。
   - id: F004
     severity: minor
+    rule: vp-qe-kata-conformance
+    line: 104
+    anchor: >-
+      - **色と線の決まり**: 全体概要・プロセスグループ別・ユースケース別の 3 つの CDFD は同じ色と線を使います。D2 の正本は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]]
+      の「色と線の決まり」、Mermaid は [[specdojo:cdfd-mermaid-rulebook|Mermaid 記法ルール]]
+      の「見栄えを整える最小限スタイル」とし、どのプロセスグループにどの色を割り当てるかは全体概要の「凡例（本プロダクト共通）」に書きます。本書では色と線を再掲しません。
+    message: >-
+      3種類のCDFDに同じ色と線を要求し、Mermaidの配色を通常図用の「見栄えを整える最小限スタイル」へ委ねていますが、包含する `cdfd-mermaid-sequence-rulebook`
+      はシーケンス図に色を付けず、参加者と矢印の種類で区別すると定めています。Mermaidシーケンス図では同一配色を要求しない例外と、線種の対応を包含先に従うことを明記し、両規定を同時に適用できるようにしてください。
+    message_ja: >-
+      3種類のCDFDに同じ色と線を要求し、Mermaidの配色を通常図用の「見栄えを整える最小限スタイル」へ委ねていますが、包含する `cdfd-mermaid-sequence-rulebook`
+      はシーケンス図に色を付けず、参加者と矢印の種類で区別すると定めています。Mermaidシーケンス図では同一配色を要求しない例外と、線種の対応を包含先に従うことを明記し、両規定を同時に適用できるようにしてください。
+  - id: F005
+    severity: minor
     rule: vp-ux-language-consistency
-    line: 127
+    line: 128
     anchor: "- 各論点は本文中の `_UNDECIDED_` と対応させ、論点と、影響するケース・参加単位を示します。解決済みの論点や論点のない空表は残しません。"
     message: >-
       本行は未決事項に論点と影響するケース・参加単位を示すと定め、本文39・126行では論点を「判断者」と呼んでいますが、template の未決事項の表は「決定者」「決定時期」の列を持ち呼称と項目がずれているため、rulebook
@@ -154,8 +164,8 @@ findings:
       本行は未決事項に論点と影響するケース・参加単位を示すと定め、本文39・126行では論点を「判断者」と呼んでいますが、template の未決事項の表は「決定者」「決定時期」の列を持ち呼称と項目がずれているため、rulebook
       に決定者（判断者）・決定時期の扱いを明記するか、template の列名を「判断者」にそろえて用語を統一してください。
 size_metrics:
-  characters: 7114
-  previous_characters: 7109
-  growth_ratio: 1
+  characters: 7360
+  previous_characters: 7114
+  growth_ratio: 1.03
   operations_characters: 200
   operations_ratio: 0.03
