@@ -37,14 +37,27 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                             | 担当 | 状態 | メモ                                                                     |
+| --- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------ |
+| 1   | `validateAll` で読み飛ばすイベントを集め、件数・タスクの数・例 3 件と一覧の手段の 1 行にまとめる | DEV  | done | `src/exec/schedule/schedule.ts`。読み飛ばす動きは変えていない            |
+| 2   | `exec validate --list-historical-events` を追加し、1 件ずつの従来の行を出せるようにする          | DEV  | done | `src/exec/commands.ts`                                                   |
+| 3   | 単体テストを追加する                                                                             | DEV  | done | `tests/src/exec/schedule/historical-event-warning.test.ts`               |
+| 4   | コマンドリファレンスに挙動とオプションを書く                                                     | DEV  | done | `docs/ja/specdojo/references/command-reference.md`                       |
+| 5   | `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通す         | DEV  | done | pipeline では親 runner が実行する。executor は対象の単体テストを実行した |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `src/exec/schedule/schedule.ts` の `validateAll` は、今の `sch-*.yaml` に無いタスクのイベントを集め、`summarizeHistoricalEventWarnings` で 1 行の warning にまとめる。文面は `<件数> historical event(s) of <タスク数> task(s) not found in current sch-*.yaml will be ignored when building state (e.g. <例 3 件>, +<残り> more). List all: specdojo exec validate --list-historical-events`。0 件のときは出さない。状態を作るときの読み飛ばしと、track・strategy の食い違いなどほかの warning は変えていない。
+- `validateAll` に `listHistoricalEvents` の option を足し、`specdojo exec validate --list-historical-events` で従来の 1 件ずつの行を出す。
+- `tests/src/exec/schedule/historical-event-warning.test.ts` で、まとめた 1 行の中身（件数・タスクの数・例・一覧を見る手段）、一覧の option、0 件のときに出ないことを確かめた。
+- prj-0001 で `exec validate --schedule-only` を流し、34 行が `34 historical event(s) of 15 task(s) ...` の 1 行になり、`--list-historical-events` で 34 行が出ることを確かめた。
+- `docs/ja/specdojo/references/command-reference.md` の `exec validate` の説明に挙動とオプションを足した。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: 今の `sch-*.yaml` に無いタスクの古いイベントの warning を、件数・タスクの数・例を示す 1 行にまとめた。1 件ずつの一覧は `specdojo exec validate --list-historical-events` で出す（PJR-93XP）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]]
