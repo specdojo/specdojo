@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-790v-bundled-sample-warn
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T10:51:24Z"
+  completed_at: "2026-12-02T11:16:40Z"
+  conclusion: 利用者のリポジトリでは配布物の sample の WARN を出さないようにした（判定は isBundledPackagePath に共通化）。空のリポジトリで catalog validate・exec refresh の WARN が 0 件になり、SpecDojo 自身のリポジトリでは 4 件出ることを確かめた
   derived_from:
     - PJR-G434
 ---
