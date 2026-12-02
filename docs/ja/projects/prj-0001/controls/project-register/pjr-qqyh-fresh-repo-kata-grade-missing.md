@@ -42,11 +42,19 @@ specdojo:
 
 ## 4. 対応方針
 
-直し方の案（どれにするかは決める必要がある）:
+案 B を採る（2026-12-02 の利用者の判断）。配布物の kata（npm package から解決され、eject していないもの）は、project に grade の記録が無ければ usable とみなす。eject したものや project が書いたものは、これまでどおり grade を求める。
 
-- 案 A: 配布する kata の grade の結果（verdict だけでも）を package に同梱し、project に記録が無いときの既定として読む。
-- 案 B: 配布物の kata は、project の grade が無い場合に usable とみなす（利用者が eject して変えたものだけ grade を求める）。
-- 案 C: 入門ガイドに `grade run --target kata` の段を足し、CLI の案内にも出す（agent の実行と時間がかかる）。
+- 採らなかった案: 案 A は版のたびに grade を作り直して同梱する手間がかかる。案 C は導入の最初の一歩で agent の grade が要り、導入が重くなる。
+
+完了条件:
+
+- `src/schedule/approach.ts` の kata の利用可否の判定で、npm package から解決され、eject していない kata に project の grade の記録が無い場合は usable とする。project の grade の記録や frontmatter の grade があるときは、これまでどおりそれに従う。eject した kata と project が書いた kata の扱いは変えない。
+- 判定の理由（`schedule strategy generate` などが出す理由）で、配布物の kata を usable とみなしたことが分かるようにする。
+- 単体テストで、配布物の kata・eject した kata・grade の記録がある配布物の kata の 3 つの場合を確かめる。
+- 空のリポジトリ（`npm pack --ignore-scripts` した版を `npm install`）で、入門ガイドの epic の手順を `schedule strategy generate` まで流し、「grade がない Kata」で止まらないことを確かめ、流したコマンドと結果を個票の対応結果に書く。カタログの段の雛形と名簿の作り方の不足（PJR-G434 の 2 回目で直す）で止まる場合は、その段を手で補ってよく、補ったことを書く。
+- 振る舞いの変化を、型の運用を説明する文書（kata の扱いのガイドまたはコマンドリファレンスの該当の箇所）に短く書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 5. 対応結果
 
