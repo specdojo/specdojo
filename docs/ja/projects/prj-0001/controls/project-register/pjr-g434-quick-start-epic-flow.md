@@ -41,16 +41,23 @@ specdojo:
   - 前提の `pm-roles.yaml`・`pm-members.yaml` の作り方（`title`・`rulebook` が必須）が書かれていない。今の CLI で作る方法（雛形を出すコマンドなど）を実装と `--help` で確かめて書く。
   - `schedule strategy generate` が、主担当のロールを決められず止まる。`--default-owner` などで主担当を渡す方法を、strategy-planning の段の例に入れる。
   - 空のリポジトリでの通しは、executor の sandbox で流せなければ流さず、統合の後にオーケストレーターが行う。個票の対応結果には、直した点と、実装と `--help` で確かめた範囲を書く。
+- 3 回目の実行（2026-12-02）: オーケストレーターの 2 回目の確かめ（対応結果）で見つけた 2 点を、入門ガイドの第5章（ja）で直す。
+  - strategy-planning の段の `schedule strategy generate` の例を、`--dry-run` で差分を確かめてから `--force` で書く形にする（scope と `approach_rules` を先に書くため、`--force` が無いと書かれない）。
+  - 5.5 の前提に、名簿に agent が居ることと、その作り方（`init` の `--provider` など、今の CLI と `--help` で確かめたもの）を足す。
 
 ## 4. 作業内容
 
-| No  | 作業                                                             | 担当 | 状態 | メモ                                                 |
-| --- | ---------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------- |
-| 1   | 入門ガイド第5章を epic 起点の正規の手順（5.1〜5.5）へ書き直す    | DEV  | done | `quick-start-guide.md`（ja）                         |
-| 2   | 英語版の同じ節に、古くなったことを示す注記を足す                 | DEV  | done | 翻訳の直しは別の項目                                 |
-| 3   | 空のリポジトリで手順を通しで流して確かめる                       | DEV  | open | sandbox の制約で流せず。対応結果に確かめた範囲を記載 |
-| 4   | CLI の止まる点の案内を確かめ、直す案を書く                       | DEV  | done | 対応結果に記載（CLI の直しは別の項目）               |
-| 5   | `npm run -s lint:md`・`npm run validate:history-links`・親の検証 | DEV  | open | 親 runner が実行する                                 |
+| No  | 作業                                                             | 担当 | 状態 | メモ                                                      |
+| --- | ---------------------------------------------------------------- | ---- | ---- | --------------------------------------------------------- |
+| 1   | 入門ガイド第5章を epic 起点の正規の手順（5.1〜5.5）へ書き直す    | DEV  | done | `quick-start-guide.md`（ja）                              |
+| 2   | 英語版の同じ節に、古くなったことを示す注記を足す                 | DEV  | done | 翻訳の直しは別の項目                                      |
+| 3   | 空のリポジトリで手順を通しで流して確かめる                       | DEV  | done | 2 回目の後にオーケストレーターが行った（5.8）             |
+| 4   | CLI の止まる点の案内を確かめ、直す案を書く                       | DEV  | done | 対応結果に記載（CLI の直しは別の項目）                    |
+| 5   | `npm run -s lint:md`・`npm run validate:history-links`・親の検証 | DEV  | open | 親 runner が実行する                                      |
+| 6   | 2 回目: 例の domain を雛形のある `glossary` にし、確かめ方を書く | DEV  | done | `kata list`・`kata show` で確かめる方法を記載             |
+| 7   | 2 回目: `pm-roles.yaml`・`pm-members.yaml` の作り方を書く        | DEV  | done | `init` と `deliverable scaffold` の雛形から作る           |
+| 8   | 2 回目: strategy-planning の例で主担当を渡す方法を入れる         | DEV  | done | 個票の `--input` で `--default-owner` を渡す              |
+| 9   | 2 回目: 空のリポジトリでの通し                                   | DEV  | done | オーケストレーターが行った（5.8）。直す点 2 つを 3 回目へ |
 
 ## 5. 対応結果
 
@@ -80,7 +87,7 @@ specdojo:
 ### 5.5. 判断と申し送り
 
 - 判断: 人が担当するタスクの `exec claim` / `exec complete` は、補足として残した。主な手順は `exec run --auto --track` にした。
-- 判断: カタログの domain 名は例として `lp-spec` を使った。
+- 判断: カタログの domain 名は例として `lp-spec` を使った（2 回目の実行で、雛形のある `glossary` に替えた）。
 - 申し送り: 英語版の翻訳の直しと、CLI の案内メッセージの改善は別の項目にする。
 
 ### 5.6. オーケストレーターの確かめ（2026-12-02）
@@ -91,6 +98,28 @@ specdojo:
 - 止まった点 2: `schedule strategy generate` が「approach を導出できない（grade がない Kata: rulebook, sample）」で止まる。配った kata に grade の記録が無いためで、導入直後の利用者はこの段を越えられない。直し方の判断が要るため PJR-QQYH に起票した。
 - 気づいた点: 前提の `pm-roles.yaml`・`pm-members.yaml` の作り方（`title`・`rulebook` が必須）がガイドに無い。雛形（`kata eject` など）を案内するとよい。
 - 判定: 止まった点 2 が解けるまで、ready のタスクが出るところまでは確かめられない。review のまま残す。
+
+### 5.7. 2 回目の実行（2026-12-02）
+
+- 直した点（ja の第5章だけ）:
+  - 例の domain を `lp-spec` から `glossary` に替えた（epic・子 todo・カタログのファイル名・対話の例）。5.1 の前提に、domain は雛形のある domain から選ぶこと、雛形が無いと「No catalog template found for domain」で止まることを書いた。
+  - domain 名の確かめ方として、`kata list --kind template` と `kata show specdojo:dct-<name>-template` の `domain:` 項目を見る方法を書いた。domain 名はファイル名ではなく雛形の `domain` 項目で決まる（例: `dct-business-model-bes-template` の domain は `business-model`）。
+  - `pm-members.yaml` は `init` が作る（`roles` は空）こと、`pm-roles.yaml` は `deliverable scaffold --target --target-path --target-rulebook specdojo:pm-roles-rulebook` で雛形から作ることを書いた。雛形の `metadata_template` に `title`・`rulebook` が入る。
+  - strategy-planning の子 todo の起票例に、`--input` で `--default-owner BA --gate-owner BA --milestone-owner BA` を渡すことを足した。agent が流す `schedule strategy generate` は計画手順の上では `--track` だけで、主担当は個票から読ませる必要があるため。止まったときのメッセージ「主担当ロールを決定できない成果物がある」と補い方も書いた。
+- 実装と `--help` で確かめた範囲:
+  - `src/exec/plans-planning.ts`（雛形が無いと例外、strategy-planning の手順 3・4）、`src/catalog/plan.ts` の `loadTemplatesForDomain`（雛形の `domain` 項目で照合）、`src/commands/init.ts`（`pm-members.yaml` の作成）、`src/schedule/strategy-generate-scope.ts`（主担当が決まらないときのメッセージ）。
+  - `kata list --help`・`kata show --help`・`deliverable scaffold --help`・`register add --help`（`--input`）。`deliverable scaffold` の `pm-roles.yaml` の作成は `--dry-run` で `tmp/` 配下に作れる表示になることを確かめた。
+- 確かめていないこと: 空のリポジトリでの通しは executor では流さず、統合の後にオーケストレーターが行う（作業内容 9）。`pm-roles.yaml` の雛形の `based_on`（`pm-organization`）が未作成のときに検証で問題になるかは未確認。
+- CHANGELOG に書く事項の文案は「CHANGELOG に書く事項」のままでよい（2 回目の直しも同じ行に含まれる）。
+
+### 5.8. オーケストレーターの 2 回目の確かめ（2026-12-02）
+
+- 新しい空のリポジトリに、この項目の worktree で `npm run build` と `npm pack --ignore-scripts` で作った版（PJR-QQYH の統合を含む）を `npm install --save-dev` で入れ、書き直した第5章のコマンドを順に流した。agent の段（catalog-planning・strategy-planning）は、前回の判定計画と strategy の scope を手で書いて代わりに行った。
+- 通った段: `init --yes --no-tmux`、設定のキーの追加、`kata list --kind template` と `kata show specdojo:dct-glossary-template`（`domain: glossary`）、`deliverable scaffold` での `pm-roles.yaml` の作成、`pm-members.yaml` の owner への `BA` の割り当て、epic の起票（`--track launch --domain glossary`）、`build --only register`・`build --only dashboard`、子 todo の起票と `exec plan --register`（前回止まった catalog-planning の plan も作れた）、`catalog plan scaffold`・`catalog plan validate`・`catalog scaffold --plan`・`catalog validate`、strategy の子 todo（`--input` で主担当を渡す）と `exec plan --register`（plan の入力に主担当が載る）、`schedule strategy generate`（配布物の kata を usable とみなす `WARN:` が出て grade の段を越える）、`schedule build --track launch --force`（5 タスク・milestone 1 件）、`exec refresh`。
+- `exec run --auto --track launch --dry-run` で ready のタスク `T-LAUNCH-gl-lp-020`（草案作成）が出た。名簿に agent が居ないため「No agents found」で実行には進まない。
+- 見つけた点 1: strategy-planning の段は先に scope と `approach_rules` を書くため、ガイドの `schedule strategy generate`（`--force` なし）は「already exists; use --force to overwrite」で書かない。`--dry-run` で差分を確かめてから `--force` で書く例にする必要がある。
+- 見つけた点 2: 5.5 の前提に、名簿に agent が居ること（`init` の `--provider` などで作る）が書かれていない。`init --yes` だけでは agent が居らず、`exec run --auto` が実行に進まない。
+- 見つけた点 3（別の項目）: 配布物の sample のうち rulebook が宣言していないもの（`cdfd-uc-lanes-sample` など 4 件）の `WARN:` が、利用者のリポジトリの `catalog validate`・`exec run` でも出る。
 
 ## 6. 関連ドキュメント
 
