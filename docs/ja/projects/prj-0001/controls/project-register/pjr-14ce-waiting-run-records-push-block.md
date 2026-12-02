@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T21:54:53Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-02T22:48:38Z"
+  conclusion: register の run が waiting になったときの wait commit に evidence.json も含め、waiting の間もほかの commit の push が記録の検査で止まらないようにした。統合テストで確かめ、新しい runner で PJR-2QBJ の run が親の検証で waiting になったときに、develop の先端の records-only の検査が通ることを確かめた
   derived_from:
     - PJR-3PXM
 ---
