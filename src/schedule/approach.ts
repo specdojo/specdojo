@@ -2,7 +2,7 @@
 // sch-strategy-<track>.yaml; deliverable/Kata facts and stored grades are read on every run.
 
 import { existsSync, readFileSync } from "node:fs";
-import { isAbsolute, join, relative, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { load } from "../shared/yaml.js";
 import { collectResolvedDeliverables, type ResolvedDeliverable } from "../catalog/build.js";
 import { resolveBasePath } from "../catalog/paths.js";
@@ -13,7 +13,7 @@ import { validateGradedMarkdown } from "../grade/grade.js";
 import { readGradeResultForDocument, validateGradeResult } from "../grade/result.js";
 import { KATA_MISSING, loadRulebookRefs, resolveKataRefs, type KataRefs } from "../kata/kata.js";
 import type { Approach } from "../shared/agent-types.js";
-import { specdojoPackageRootDir } from "../shared/package-paths.js";
+import { isBundledPackagePath } from "../shared/package-paths.js";
 
 export type KataKindKey = keyof KataRefs;
 export const KATA_KINDS: readonly KataKindKey[] = ["rulebook", "recipe", "sample", "template"];
@@ -109,15 +109,6 @@ function readGrade(repoRoot: string, relPath: string, projectId: string): GradeF
   }
 }
 
-// 配布物の Kata は、利用リポジトリに同じパスの eject が無いときだけ package 側へ解決される。
-// SpecDojo 自身のリポジトリでは package root と repository root が一致するため、配布物とみなさない。
-function isBundledKataPath(repoRoot: string, path: string, packageRoot: string): boolean {
-  const resolvedPackageRoot = resolve(packageRoot);
-  if (resolvedPackageRoot === resolve(repoRoot)) return false;
-  const fromPackage = relative(resolvedPackageRoot, resolve(repoRoot, path));
-  return fromPackage !== "" && !fromPackage.startsWith("..") && !isAbsolute(fromPackage);
-}
-
 function kataFact(
   repoRoot: string,
   projectId: string,
@@ -142,7 +133,7 @@ function kataFact(
     declaration,
     exists,
     broken_reference: declaration === "declared" && !exists,
-    bundled: !!path && exists && isBundledKataPath(repoRoot, path, specdojoPackageRootDir()),
+    bundled: !!path && exists && isBundledPackagePath(repoRoot, path),
     ...(grade ? { grade } : {}),
   };
 }
