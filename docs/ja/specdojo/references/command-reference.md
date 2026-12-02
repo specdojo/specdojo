@@ -485,7 +485,7 @@ Schedule設計の詳細は [Schedule設計ガイド](../guides/schedule-design-g
 
 ### 4.1. schedule strategy（決定論的な strategy 生成）
 
-`schedule strategy generate` は、DCT、epic、strategy の `approach_rules`、Kata の保存済み grade、標準 strategy profile から `sch-strategy-<track>.yaml` を生成します。範囲は既存 strategy の scope、対象 track の epic の `domains`、互換用 `tml-index.yaml` の順に解決します。先に strategy へ scope と成果物別 intent を宣言してください。
+`schedule strategy generate` は、DCT、epic、strategy の `approach_rules`、Kata の保存済み grade、標準 strategy profile から `sch-strategy-<track>.yaml` を生成します。grade の記録が無い配布物の Kata（eject していないもの）は利用可能とみなし、`WARN:` に示します。範囲は既存 strategy の scope、対象 track の epic の `domains`、互換用 `tml-index.yaml` の順に解決します。先に strategy へ scope と成果物別 intent を宣言してください。
 
 ```bash
 specdojo schedule strategy generate \

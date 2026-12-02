@@ -2,35 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-QQYH",
   "run_id": "pjr-qqyh-20261202T102937Z-923f47a2",
-  "updated_at": "2026-12-02T10:34:49.536Z",
+  "updated_at": "2026-12-02T10:40:35.902Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "opus-executor",
-      "attempts": 1,
-      "started_at": "2026-12-02T10:30:39.681Z",
-      "completed_at": "2026-12-02T10:34:49.536Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QQYH/20261202T102937Z-923f47a2/evidence.json"
-    },
-    "reporter": {
-      "status": "pending",
-      "actor": "gemma26-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
-    },
-    "prepare": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-02T10:29:58.444Z",
-      "completed_at": "2026-12-02T10:30:39.679Z",
+      "started_at": "2026-12-02T10:38:22.403Z",
+      "completed_at": "2026-12-02T10:38:42.664Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QQYH/20261202T102937Z-923f47a2/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-02T10:40:17.137Z",
+      "completed_at": "2026-12-02T10:40:17.137Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QQYH/20261202T102937Z-923f47a2/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T10:40:21.577Z",
+      "completed_at": "2026-12-02T10:40:35.902Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QQYH/20261202T102937Z-923f47a2/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QQYH/20261202T102937Z-923f47a2/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-02T10:38:22.390Z",
+      "notes": [
+        "空のリポジトリでの通しの確かめは、オーケストレーターが行い、個票の対応結果に記録した（登録簿で記帳済み）。worktree の個票は統合先の版に戻してある。個票を書き換えず、残りの完了条件と検査（typecheck・lint:ts・test:unit・lint:md）を確かめて、完了として報告する。後片付けは済んでいる。"
+      ]
+    }
+  ]
 }
