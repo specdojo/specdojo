@@ -2,12 +2,12 @@
 id: cdfd-orchestrator-grade-criteria
 document: cdfd-orchestrator
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md
-graded_at: "2026-12-01T23:42:33.093Z"
-graded_by: opus-review-executor
-content_hash: 8384343e9153fe0134fb31b59eb23d4788acc706de0a309edd9e8b52fc9cdcca
+graded_at: "2026-12-02T10:54:03.268Z"
+graded_by: sol-review-executor
+content_hash: e7e0d6a35a1ab51096f49a4923b103442f001565bfd8669496a85b911f56d708
 summary:
-  satisfied: 3
-  unsatisfied: 0
+  satisfied: 2
+  unsatisfied: 1
   total: 3
 criteria:
   - id: DC-001
@@ -27,4 +27,5 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: E-14-03 の対象に直接記帳する P-14-01・P-14-04 が含まれず、引き継ぎの受け取り・起票時のロック競合へ停止・再開条件を適用できるか確定できない。

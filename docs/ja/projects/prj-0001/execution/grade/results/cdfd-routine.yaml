@@ -5,15 +5,15 @@ path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 88
-graded_at: "2026-12-01T20:34:20.427Z"
+score: 92
+graded_at: "2026-12-02T10:50:40.418Z"
 graded_by: opus-review-executor
-content_hash: faade32992361b05c32ccf8a1dc0131eb8198361c7b9e0688d9b750fb3bf7cd4
+content_hash: dde992816a012ab858049c63d52e3acef628417d401a77cfa583d0eee3da996a
 source_hashes:
   catalog-entry: c0e5f9fa25a2f085f04761406d839daf136b3642e2cb913eb985f1fc32e354b3
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  dependency:cdfd-overview: 4e88729c69c37482ed014e9007f1b36e717ca5db326f130a319e62a59210ff77
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
@@ -21,13 +21,13 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 63
+    score: 88
   architecture:
     score: 100
   usability:
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 1
-    score: 25
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -104,8 +104,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-operability:
     level: 4
     score: 100
@@ -120,46 +120,11 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 5
+  major: 2
+  minor: 6
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 266
-    anchor: >-
-      | _UNDECIDED_: 実行機会の判定（時期・取りこぼし・busy）の責務。routine 内に置く本書の暫定境界と、[[cdfd-uc-routine\|routine 系の横断 CDFD]] の第 2・3 章が
-      Orchestrator に委ねる境界は未整合                                                |
-      `P-05-02`、`E-05-03`〜`E-05-05`、`cdfd-orchestrator` | PM・ARC          | 後続設計へ渡す前に境界を決定し、双方の本文・図・委譲を整合させる          |
-    message: >-
-      本書の P-05-02 と第5.2節は実行機会の判定を routine 系の責務とするが、docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
-      の第2章・第3章は時期・取りこぼし・busy の判定を Orchestrator に委ねている。未決事項として認識されていても後続設計の責務が二通りになるため、採用する境界を決定して双方の本文・図・委譲を整合させる。
-    message_ja: >-
-      本書の P-05-02 と第5.2節は実行機会の判定を routine 系の責務とするが、docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
-      の第2章・第3章は時期・取りこぼし・busy の判定を Orchestrator に委ねている。未決事項として認識されていても後続設計の責務が二通りになるため、採用する境界を決定して双方の本文・図・委譲を整合させる。
-    cause:
-      type: document
-  - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 243
-    anchor: >-
-      | `E-05-05` | `P-05-03`                       | 全段の集約結果がスキップで、少なくとも一段が別の実行の進行によるスキップ（実行サイクルの
-      busy）だった                                                            | 流し直し待ちとする場合だけ、同じ定義の今回の起動で後に続く予定時刻の要求 |
-      下記の流し直し規則で、その回を済みにするか待ちにするかを決め、理由と結果を記録する                                                                                                                                                                                                                                                                                                      
-      | 待ちの場合は次の定時の起動で再判定し、済みの場合は次の機会を待つ                                                           |
-    message: >-
-      E-05-05 は busy
-      の回を済みにせず、周期の経過を待たず同じ予定時刻から流し直すと定めるが、docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md の第3.1節は
-      skip 後も interval を待つとし、T-05 はスキップした機会を消化済みとする。次回起動の期待結果が相反するため、busy と対象なしの扱いを区別した同一の規則へ整合させる。
-    message_ja: >-
-      E-05-05 は busy
-      の回を済みにせず、周期の経過を待たず同じ予定時刻から流し直すと定めるが、docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md の第3.1節は
-      skip 後も interval を待つとし、T-05 はスキップした機会を消化済みとする。次回起動の期待結果が相反するため、busy と対象なしの扱いを区別した同一の規則へ整合させる。
-    cause:
-      type: document
-  - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 257
@@ -175,7 +140,7 @@ findings:
       cdfd-orchestrator 行と P-05-01 の起動条件には定義要求の受け口がない。定義要求を P-05-01・P-06-01 の起動条件または委譲表に加えて双方を揃える。
     cause:
       type: document
-  - id: F004
+  - id: F002
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 258
@@ -192,7 +157,22 @@ findings:
       P-14-01〜P-14-04 の起動条件・主要入力と委譲表には routine 系からの監視操作の要求を受ける入口がない。どちらかの記述に揃え、受け手のプロセスと返す結果を双方に示す。
     cause:
       type: document
-  - id: F005
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 254
+    anchor: >-
+      | [[cdfd-exec-cycle\|実行サイクルの CDFD]]                     | Job の実行（job run の生成・重複の防止・checkpoint の更新）、評価、完了 |
+      Job、予定時刻、起動元が定期実行であること、入力、busy 時はスキップする指定 | job run の結果（成功・部分完了・失敗・スキップ）と理由が返った            |
+    message: >-
+      本書の委譲表は実行サイクルから戻る結果を「成功・部分完了・失敗・スキップ」とするが、docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md
+      の委譲表の routine 系行は「成功・部分成功・失敗・処理不要」と記し、結果の語が一致しない。stsd-routine-run の結果値（成功・部分完了・失敗・スキップ）に合わせて双方を揃える。
+    message_ja: >-
+      本書の委譲表は実行サイクルから戻る結果を「成功・部分完了・失敗・スキップ」とするが、docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md
+      の委譲表の routine 系行は「成功・部分成功・失敗・処理不要」と記し、結果の語が一致しない。stsd-routine-run の結果値（成功・部分完了・失敗・スキップ）に合わせて双方を揃える。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 207
@@ -208,7 +188,7 @@ findings:
       の起動条件）を言い直している。注記は省略した経路の番号範囲と委ねた流れの説明だけにし、この2文を削っても判断情報は失われない。
     cause:
       type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 241
@@ -226,13 +206,13 @@ findings:
       第3.1節の探索上限（最大366日、一致1000件超で実行前に異常終了）や処理済み時刻がない場合の直近1件の規則が示されていないため、長期停止後の期待結果を判定できない。上限と超過時の扱い（異常終了と次回判定）を明示するか正本を参照する。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-ux-language-consistency
-    line: 269
+    line: 267
     anchor: >-
       | _UNDECIDED_: `E-05-04` の重複起動の扱い（STSD の `M-02`）。現行は今回の起動を失敗とし、作成から 1 時間を超えた進行中の印を引き継ぐが、失敗とスキップのどちらで記録するかと、先行の実行が
-      1 時間を超えて続く場合の重複処理を許すかは未確定 | `P-05-02`、`P-05-03`、`E-05-04`                      | PM・OPS・ARC・QE | `M-01`
+      1 時間を超えて続く場合の重複処理を許すかは未確定 | `P-05-02`、`P-05-03`、`E-05-04`    | PM・OPS・ARC・QE | `M-01`
       と合わせ、自動運転の復旧方針を確定する前に採用案と時間条件を決める |
     message: >-
       E-05-04 の行は M-02 の選択肢を「停止とスキップの選択」、未決事項の行は「失敗とスキップのどちらで記録するか」と書き分けており、STSD の
@@ -242,29 +222,38 @@ findings:
       M-02（停止／スキップ）とも語が揃わない。現行の扱いを示す語（失敗として記録するのか、記録せず停止するのか）を一つに決めて両行と STSD に揃える。
     cause:
       type: document
+  - id: F007
+    severity: major
+    rule: vp-ops-release-readiness
+    line: 268
+    anchor: >-
+      | _UNDECIDED_: `E-05-08` の復旧判断（STSD の `M-01`）。_ASSUMPTION_: 確認担当は OPS
+      とし、試行の生存、予定・開始時刻、委譲先の通知、結果と履歴を照合する案。生存不明時の再実行・結果補正・履歴補完の可否と承認条件は未確定                  |
+      `P-05-02`、`P-05-03`、`E-05-08`    | PM・OPS・ARC・QE | 自動運転の復旧方針を確定する前に確認担当・証跡・再開条件を決める          |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
   - id: F008
     severity: major
     rule: vp-qe-config-validity
-    line: 16
+    line: 268
     anchor: >-
-      routine 系グループは全体概要の 2 領域を引き継ぐ。領域 ID、名称、業務目的、主な担当、起点イベントは全体概要、受け渡しは概念データフローを正本とし、本章では領域ごとのプロセスを定める。_ASSUMPTION_:
-      実装で判定と記録を担う routine を本書の内部とする責務分担は暫定である。_UNDECIDED_: 横断 CDFD との責務境界は「未決事項」で決める。
+      | _UNDECIDED_: `E-05-08` の復旧判断（STSD の `M-01`）。_ASSUMPTION_: 確認担当は OPS
+      とし、試行の生存、予定・開始時刻、委譲先の通知、結果と履歴を照合する案。生存不明時の再実行・結果補正・履歴補完の可否と承認条件は未確定                  |
+      `P-05-02`、`P-05-03`、`E-05-08`    | PM・OPS・ARC・QE | 自動運転の復旧方針を確定する前に確認担当・証跡・再開条件を決める          |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-level_corrections:
-  - viewpoint: vp-arc-cross-document-consistency
-    original_level: 2
-    corrected_level: 1
 done_criteria:
   satisfied: 3
   total: 3
   detail_ref: cdfd-routine-grade-criteria
 size_metrics:
-  characters: 10342
+  characters: 9903
   sample: specdojo:cdfd-sample
   sample_characters: 8858
-  sample_ratio: 1.17
-  previous_characters: 9977
-  growth_ratio: 1.04
-  operations_characters: 1052
-  operations_ratio: 0.1
+  sample_ratio: 1.12
+  previous_characters: 10342
+  growth_ratio: 0.96
+  operations_characters: 621
+  operations_ratio: 0.06
