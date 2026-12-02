@@ -38,3 +38,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-G434"]'
+- v: 1
+  id: reg_5c10e725d7244cc0b138de71fd5b111a
+  ts: "2026-12-02T10:27:13Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_a8f8c7809c8b4587b7913b3ea761beac
