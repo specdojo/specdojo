@@ -685,6 +685,8 @@ npx specdojo register close \
 
 - `.specdojo/specdojo.config.json` の `projects.prj-0001` に `catalog_path`（例: `010-deliverables-catalog`）、`schedule_path`、`execution_path`、`roles_path`、`members_path` が設定されていること。
 - `pm-roles.yaml` に ROLE code `BA` があり、`pm-members.yaml` の担当者（nickname `owner`）の `roles` に `BA` が割り当てられていること。利用者の承認を得て割り当て、設定の変更を commit してから進めます。
+  - `pm-members.yaml` は `init` が作ります（`roles` は空）。`pm-roles.yaml` は `deliverable scaffold` で雛形から作ります。どちらも `title`・`rulebook` が必須で、雛形から作れば入ります。
+- epic の範囲（domain）は、カタログの雛形がある domain から選びます。雛形の無い domain では、5.2 の `exec plan` が「No catalog template found for domain」で止まります。この例では `glossary`（用語集）を使います。
 
 #### 具体的対話
 
@@ -693,11 +695,11 @@ npx specdojo register close \
 
 オーケストレーター: まず track ごとに epic を起票します。epic は全体計画の正本で、範囲（domain）と期間を持ちます。確認事項です:
   ・track 名: 立ち上げの launch でよろしいですか？
-  ・範囲（domain）: lp-spec の 1 つでよろしいですか？
+  ・範囲（domain）: カタログの雛形がある domain から選びます。まず用語集の glossary の 1 つでよろしいですか？
   ・予定開始日と期限: 未定なら省略できます。
-  設定（`catalog_path` など）が未設定の場合は、差分を示してから追加します。
+  設定（`catalog_path` など）と pm-roles.yaml が未作成の場合は、差分を示してから追加します。
 
-あなた: track は launch、domain は lp-spec で、期限は 2026-12-31 です。設定の追加も進めてください。
+あなた: track は launch、domain は glossary で、期限は 2026-12-31 です。設定と名簿の準備も進めてください。
 
 オーケストレーター: epic PJR-AB12 を起票しました。続けて、子 todo としてカタログ作成と strategy 作成を起票してよろしいですか？
 ```
@@ -727,9 +729,19 @@ npx specdojo register close \
 ```
 
 ```bash
+# 雛形のある domain を確かめる（template の domain 項目が domain 名）
+npx specdojo kata list --kind template | grep dct-
+npx specdojo kata show specdojo:dct-glossary-template | grep '^domain:'
+
+# pm-roles.yaml を雛形から作る（pm-members.yaml は init が作成済み）
+npx specdojo deliverable scaffold --project prj-0001 --target prj-0001:pm-roles \
+  --target-path docs/ja/projects/prj-0001/030-project-management/pm-roles.yaml \
+  --target-rulebook specdojo:pm-roles-rulebook
+# 採用しないロールを pm-roles.yaml から削り、pm-members.yaml の owner の roles に BA を足す
+
 # track と範囲（domain）を持つ epic を起票する
-npx specdojo register add --type epic --title "LP 仕様の整備" --topic lp-spec \
-  --track launch --domain lp-spec --due 2026-12-31
+npx specdojo register add --type epic --title "用語集の整備" --topic launch-glossary \
+  --track launch --domain glossary --due 2026-12-31
 
 # 全体計画を更新して確認する
 npx specdojo build --only register
@@ -752,16 +764,16 @@ npx specdojo build --only dashboard
 ```chat
 あなた: epic の範囲のカタログを作ってください。
 
-オーケストレーター: epic PJR-AB12 の子 todo として、`catalog-planning`（対象 domain lp-spec）を起票し、`exec run --register` で実行します。実行の中で入力文書から成果物の判定計画を作り、`catalog scaffold --plan` でカタログ（dct-lp-spec.yaml）を生成し、`catalog validate` を通します。起票してよろしいですか？
+オーケストレーター: epic PJR-AB12 の子 todo として、`catalog-planning`（対象 domain glossary）を起票し、`exec run --register` で実行します。実行の中で入力文書から成果物の判定計画を作り、`catalog scaffold --plan` でカタログ（dct-glossary.yaml）を生成し、`dct-index.yaml` に登録して `catalog validate` を通します。起票してよろしいですか？
 
 あなた: はい、進めてください。
 
-オーケストレーター: 子 todo PJR-AB13 を実行しました。dct-lp-spec.yaml と判定計画を確認してください。問題なければ close します。
+オーケストレーター: 子 todo PJR-AB13 を実行しました。dct-glossary.yaml と判定計画を確認してください。問題なければ close します。
 ```
 
 #### 得られる結果と確認先
 
-- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-lp-spec.yaml` が作成されます。
+- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-glossary.yaml` が作成されます。
 - 子 todo は review になり、確認後に `register close` します。カタログ計画の todo がすべて `done` になると、その track が `catalog_status: primary` になります。
 
 #### 折りたたんだコマンドと設定差分
@@ -771,9 +783,9 @@ npx specdojo build --only dashboard
 
 ```bash
 # epic の子 todo としてカタログ計画を起票する
-npx specdojo register add --type todo --title "LP 仕様のカタログを作成する" \
-  --topic lp-spec-catalog --from PJR-AB12 \
-  --approach catalog-planning --target domain:lp-spec
+npx specdojo register add --type todo --title "用語集のカタログを作成する" \
+  --topic glossary-catalog --from PJR-AB12 \
+  --approach catalog-planning --target domain:glossary
 
 # agent で実行する（個票の完了条件が基準になる）
 npx specdojo exec run --register PJR-AB13
@@ -802,13 +814,15 @@ npx specdojo register close --id PJR-AB13 --conclusion "カタログを作成し
 
 あなた: 担当ロールはすべて BA でお願いします。
 
-オーケストレーター: 子 todo PJR-AB14 を実行しました。sch-strategy-launch.yaml の内容（task ID・成果物パス・依存・owner）を確認してください。
+オーケストレーター: 主担当は個票の入力に「--default-owner BA を渡す」と書いて起票します。書かないと、agent の流す `schedule strategy generate` が主担当のロールを決められず止まります。
+  子 todo PJR-AB14 を実行しました。sch-strategy-launch.yaml の内容（task ID・成果物パス・依存・owner）を確認してください。
 ```
 
 #### 得られる結果と確認先
 
 - `docs/ja/projects/prj-0001/schedule/sch-strategy-launch.yaml` が生成されます。
-- 手順の途中で `schedule strategy generate` が `approach_rules` や `owner_rules` の不足で止まったときは、不足する成果物の `local_id` を `approach_rules` に宣言し、担当を `owner_rules` か `--default-owner` で補います。
+- 先に `scope`・`approach_rules` を書いた `sch-strategy-launch.yaml` があるため、`--force` を付けない `schedule strategy generate` は「already exists; use --force to overwrite」で書きません。`--dry-run` で差分を確かめてから `--force` で書きます。
+- 手順の途中で `schedule strategy generate` が `approach_rules` の不足で止まったときは、不足する成果物の `local_id` を `approach_rules` に宣言します。「主担当ロールを決定できない成果物がある」で止まったときは、担当を `owner_rules` か `--owner <local_id>=<ROLE>`・`--default-owner <ROLE>` で補います。
 
 #### 折りたたんだコマンドと設定差分
 
@@ -819,16 +833,18 @@ npx specdojo register close --id PJR-AB13 --conclusion "カタログを作成し
 # epic の子 todo として strategy 計画を起票する
 npx specdojo register add --type todo --title "launch の strategy を作成する" \
   --topic launch-strategy --from PJR-AB12 --depends-on PJR-AB13 \
-  --approach strategy-planning --target track:launch
+  --approach strategy-planning --target track:launch \
+  --input "主担当は ROLE code BA。schedule strategy generate に --default-owner BA --gate-owner BA --milestone-owner BA を渡す"
 
 # agent で実行する
 npx specdojo exec run --register PJR-AB14
 
-# 子 todo の中で流す strategy の生成（先に --dry-run で差分を確認する）
+# 子 todo の中で流す strategy の生成
+# scope と approach_rules を先に書いた strategy があるため、--dry-run で差分を確かめてから --force で書く
 npx specdojo schedule strategy generate --project prj-0001 --track launch \
   --default-owner BA --gate-owner BA --milestone-owner BA --dry-run
 npx specdojo schedule strategy generate --project prj-0001 --track launch \
-  --default-owner BA --gate-owner BA --milestone-owner BA
+  --default-owner BA --gate-owner BA --milestone-owner BA --force
 
 # 確認後に close する
 npx specdojo register close --id PJR-AB14 --conclusion "strategy を作成し検証済み"
@@ -880,6 +896,8 @@ npx specdojo exec refresh --project prj-0001
 #### 前提
 
 - `exec refresh` 後に実際の Ready タスクがあること。task ID と成果物の配置先は生成結果で確認します。
+- agent の名簿（`.specdojo/agent-members.yaml`）に executor と reporter の agent が居ること。居ないと `exec run --auto` は「No agents found」で実行に進みません。名簿は `init` で `Delegate work to agents (exec)?` に `y` と答えたとき（`--yes` で流す場合は `--exec --provider claude` のように provider を渡したとき）に、選んだ provider の agent で作られます。`init --yes` だけでは作られません。
+- `init` を後から流し直すと、既にあるファイル（`.specdojo/specdojo.config.json` など）は「Skipped (already exists)」で書き換えません。先に `npx specdojo init --exec --provider claude --dry-run` で書かれるファイルを確かめます。オプションは `npx specdojo init --help` で確かめます。
 
 #### 具体的対話
 
