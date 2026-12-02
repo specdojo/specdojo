@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative, sep } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { archivePlan, loadPlan } from "../../../src/exec/plans-storage.js";
 import { readAgentPlan } from "../../../src/exec/agent-plan.js";
@@ -243,7 +243,7 @@ describe("stored plan conventions", () => {
     );
     const [version] = planConventionsFiles(ref, dirname(f.planPath));
     const encoded = relative(dirname(f.planPath), version)
-      .split("/")
+      .split(sep)
       .map((part) =>
         encodeURIComponent(part).replace(/[()]/g, (char) => `%${char.charCodeAt(0).toString(16)}`),
       )
@@ -266,7 +266,7 @@ describe("stored plan conventions", () => {
     const reference =
       format === "new"
         ? storePlanConventions(readFileSync(f.version, "utf8"), f.executionPath, f.planPath)
-        : `[共通規約 sha256:${hash}](${relative(dirname(f.planPath), f.version).split("/").map(encodeURIComponent).join("/")})`;
+        : `[共通規約 sha256:${hash}](${relative(dirname(f.planPath), f.version).split(sep).map(encodeURIComponent).join("/")})`;
     expect(expandPlanConventions(reference, dirname(f.planPath))).toBe(
       readFileSync(f.version, "utf8").trimEnd(),
     );

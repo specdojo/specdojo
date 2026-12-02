@@ -10,7 +10,7 @@ import {
 } from "node:fs";
 import { spawn, type ChildProcess } from "node:child_process";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { ensureDir, writeJson } from "./fs.js";
 import { randomHex } from "./random.js";
 import { nowUtcIsoSeconds } from "./time.js";
@@ -142,10 +142,13 @@ setInterval(heartbeat, intervalMs);
 function startHeartbeat(lockDir: string, token: string, intervalMs: number): ChildProcess {
   // A separate process keeps the heartbeat alive while the runner is inside spawnSync-based
   // validate / refresh / git operations. It exits when the owner PID or token disappears.
+  // The heartbeat outlives spawnSync calls and is killed asynchronously. On Windows a process
+  // whose cwd lies inside a directory keeps that directory busy (EBUSY), so the heartbeat runs
+  // from the Node install directory instead of the repository or worktree (PJR-03EC).
   const heartbeat = spawn(
     process.execPath,
-    ["-e", HEARTBEAT_SCRIPT, lockDir, token, String(intervalMs), String(process.pid)],
-    { detached: true, stdio: "ignore" },
+    ["-e", HEARTBEAT_SCRIPT, resolve(lockDir), token, String(intervalMs), String(process.pid)],
+    { cwd: dirname(process.execPath), detached: true, stdio: "ignore" },
   );
   heartbeat.unref();
   return heartbeat;

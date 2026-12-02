@@ -112,7 +112,7 @@ export function findDeliverableInfo(catalogPath: string, localId: string): Deliv
   // must be excluded; they share the dct- prefix but carry no catalog structure.
   const files = listFilesRecursive(catalogPath)
     .filter((f) => {
-      const name = f.split("/").pop() ?? "";
+      const name = basename(f);
       return /^dct-.+\.ya?ml$/i.test(name) && !isDctPlanFileName(name);
     })
     .sort();

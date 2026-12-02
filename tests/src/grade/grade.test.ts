@@ -1318,10 +1318,11 @@ LEVEL: 4
 
   it("resolves declared and reverse-linked Kata references", () => {
     const root = "tests/fixtures/grade/kata-references";
+    // The resolved paths are native; compare with `/` separators.
     const references = resolveGradeReferencePathsFromCatalog(
       `${root}/docs/ja/specdojo/samples/example-sample.md`,
       loadKataReferences(root),
-    );
+    ).map((reference) => reference.replaceAll("\\", "/"));
     expect(references).toEqual([
       `${root}/docs/ja/specdojo/rulebooks/example-rulebook.md`,
       `${root}/docs/ja/specdojo/templates/example-template.md`,
@@ -2109,7 +2110,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
       expect(readFileSync(documentPath, "utf8")).toBe(before);
       expect(changed).toEqual([
         expect.stringMatching(/-done-criteria\.yaml$/),
-        expect.stringMatching(/results\/prj-0001\.example-doc\.yaml$/),
+        expect.stringMatching(/results[\\/]prj-0001\.example-doc\.yaml$/),
       ]);
       const sidecar = readFileSync(join(resultsDirectory, "prj-0001.example-doc.yaml"), "utf8");
       expect(sidecar).toContain("findings: []");
