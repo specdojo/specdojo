@@ -93,3 +93,22 @@
       from: "-"
       to: "executor reported incomplete: `src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、…"
   previous_event_id: reg_6aadad959888433db98ef65ad5fee600
+- v: 1
+  id: reg_d07ec210d40b4fd3ab233c9de1959516
+  ts: "2026-12-02T10:37:07Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "影響範囲", "対応結果", "関連ドキュメント" updated
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応結果
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_54666553a83340fea456ba72af5caf45
