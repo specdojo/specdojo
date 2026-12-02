@@ -131,3 +131,32 @@
       from: ""
       to: 関連ドキュメント
   previous_event_id: reg_546ddf559a464dd9a57cf6889e046d1c
+- v: 1
+  id: reg_2e0b4884ef764915b4010bbb3893b604
+  ts: "2026-12-02T14:56:04Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-docs"
+      to: "-"
+  previous_event_id: reg_724af27046434e86911050dd131a0568
+- v: 1
+  id: reg_751e8c369c9948659bf9295ca1baeaa7
+  ts: "2026-12-02T15:00:54Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2e0b4884ef764915b4010bbb3893b604
