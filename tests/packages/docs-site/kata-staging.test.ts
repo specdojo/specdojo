@@ -138,6 +138,32 @@ describe("docs-site kata staging", () => {
     expect(isStagingSkippedFile("docs/ja/projects/p/execution/runs/a/b/c/plan.md")).toBe(true);
   });
 
+  it("syncFile は実行の記録の json を写さず、消えたファイルで落ちずに閲覧用ツリーからも消し、md は写す", () => {
+    root = mkdtempSync(join(tmpdir(), "specdojo-kata-staging-"));
+    mkdirSync(join(root, "docs"));
+    process.env.SPECDOJO_PACKAGE_ROOT = root;
+    const result = stageBundledKata(root);
+    const lock = "docs/ja/projects/p/execution/exec/.locks/change-scopes/registry.lock/owner.json";
+    const page = "docs/ja/projects/p/guide.md";
+    for (const relative of [lock, page]) {
+      mkdirSync(join(root, relative, ".."), { recursive: true });
+      writeFileSync(join(root, relative), "x");
+    }
+
+    result.syncFile(join(root, lock));
+    result.syncFile(join(root, page));
+    expect(existsSync(join(result.stagingRoot, lock))).toBe(false);
+    expect(readFileSync(join(result.stagingRoot, page), "utf8")).toBe("x");
+
+    const lockPath = join(root, lock);
+    const pagePath = join(root, page);
+    rmSync(lockPath);
+    expect(() => result.syncFile(lockPath)).not.toThrow();
+    rmSync(pagePath);
+    expect(() => result.syncFile(pagePath)).not.toThrow();
+    expect(existsSync(join(result.stagingRoot, page))).toBe(false);
+  });
+
   it("再起動では変更のないファイルを複製し直さず、変更・削除は反映する", () => {
     root = mkdtempSync(join(tmpdir(), "specdojo-kata-staging-"));
     mkdirSync(join(root, "docs"));

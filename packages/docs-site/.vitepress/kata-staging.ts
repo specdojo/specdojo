@@ -163,6 +163,22 @@ function copyIfChanged(source: string, destination: string): void {
   utimesSync(destination, sourceStat.atime, sourceStat.mtime);
 }
 
+function isMissingFileError(error: unknown): boolean {
+  return error instanceof Error && "code" in error && error.code === "ENOENT";
+}
+
+// 写せたら true、元のファイルが無ければ false を返す。ENOENT 以外のエラーはそのまま投げる。
+function copyUnlessMissing(source: string, destination: string): boolean {
+  try {
+    mkdirSync(path.dirname(destination), { recursive: true });
+    copyFileSync(source, destination);
+    return true;
+  } catch (error) {
+    if (isMissingFileError(error)) return false;
+    throw error;
+  }
+}
+
 // 期待する一覧に無いファイルと空ディレクトリを消す。
 function pruneStaging(directory: string, root: string, expected: Set<string>): boolean {
   let isEmpty = true;
@@ -247,13 +263,16 @@ export function stageBundledKata(
     const relativePath = path.relative(workspaceRoot, file);
     const withinDocs = path.relative(workspaceDocs, file);
     if (withinDocs === "" || withinDocs.startsWith("..") || path.isAbsolute(withinDocs)) return;
+    // 起動時の一括の複製と同じく、実行の記録やロックのファイルは閲覧用ツリーへ写さない。
+    if (isStagingSkippedFile(relativePath)) return;
     const destination = path.join(stagingRoot, relativePath);
-    const source = existsSync(file) ? file : bundledFiles.get(relativePath);
+    // 存在を確かめてから写す間にも消えうる（実行中の run の一時ファイルなど）ため、
+    // 写してみて ENOENT なら消えたものとして扱う。
+    if (copyUnlessMissing(file, destination)) return;
+    const bundled = bundledFiles.get(relativePath);
     const defaultPage = defaultPages.get(relativePath);
-    if (source) {
-      mkdirSync(path.dirname(destination), { recursive: true });
-      copyFileSync(source, destination);
-    } else if (defaultPage !== undefined) {
+    if (bundled && copyUnlessMissing(bundled, destination)) return;
+    if (defaultPage !== undefined) {
       // 利用側の index.md を消したときは、起動時に用意した入口のページへ戻す。
       mkdirSync(path.dirname(destination), { recursive: true });
       writeFileSync(destination, defaultPage, "utf8");
