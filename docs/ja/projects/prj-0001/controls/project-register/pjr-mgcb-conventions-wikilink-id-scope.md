@@ -39,14 +39,48 @@ plan の共通の規約の雛形が「id は project 修飾 doc id」とだけ�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                           | 担当 | 状態 | メモ                                                                  |
+| --- | ---------------------------------------------- | ---- | ---- | --------------------------------------------------------------------- |
+| 1   | 共通雛形と関連規範の ID 記法を統一             | ARC  | done | 参照先の `specdojo.id` を保持し、project・product・型を区別           |
+| 2   | 未解決リンクの生成元を調査・修正               | ARC  | done | YAML の 4 件を修正。登録簿由来の 1 ID は下記に記帳案を記録            |
+| 3   | 生成コードの補完処理を修正し、回帰テストを追加 | ARC  | done | IFX 一覧から project・authority を参照先へ補わない                    |
+| 4   | 整形・適用検査と申し送りの記録                 | ARC  | done | 親検証の対象は runner に委ね、個別 schema・履歴リンク・catalog を検査 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 規約の統一
+
+- `xp-common-conventions-template.md` は、参照先の frontmatter の `specdojo.id` をそのまま使う規則に変更した。`docs/ja/projects/<project-id>/` の project 修飾 ID、`docs/ja/product/` のローカル ID、`docs/ja/specdojo/` の `specdojo:` ID を例示した。英語版の共通雛形は存在しない。
+- [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に ID の使い分けを明記し、Template 記述標準、CDFD ユースケース雛形、BR・CCD Mermaid・運用メモ・進捗報告・課題ログの rulebook の一律 project 修飾の指示を揃えた。ID・ファイル命名標準の参照規則は既に product と project を区別しており、変更不要だった。
+- 保護された設定の調査: `.agents/`・`.claude/`・各 provider の agent 定義に同じ一律修飾の指示はなかった。`.github/instructions/markdown.instructions.md` の「履歴蓄積ファイルのリンク記法」は既に `id` を正とする wikilink を定めるが、使い分けの例はない。追記案は「`id` は参照先の `specdojo.id` をそのまま使う。project 文書は `prj-0001:prj-overview`、product 文書は `cdfd-overview`、型は `specdojo:cdfd-overview-rulebook` とし、product・型に project を付けない」。設定は編集せず、反映判断をオーケストレーターへ引き継ぐ。
+
+### 5.2. 5 件のリンクの生成元
+
+| 生成ページ              | 生成元                                                                                         | 対応                                                                                       |
+| ----------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `bdd-register-entry.md` | `docs/ja/product/010-business-specs/020-data-model/bdd-register-entry.yaml` のエンティティ説明 | `prj-0001:stsd-register-entry` を `stsd-register-entry` へ修正                             |
+| `ifx-index.md`          | `docs/ja/product/020-external-interface-specs/ifx-index.yaml` の `spec_ref` 3 件               | `ifx-cmd-ai-provider-cli`・`ifx-cmd-git-cli`・`ifx-cmd-github-cli` から `prj-0001:` を除去 |
+| `pjr-index.md`          | 個票の概要から導出する説明セル                                                                 | 下記の記帳案を引き継ぎ、一覧は直接編集しない                                               |
+
+- 各修正先の文書メタ情報が project を付けない ID であることを確認した。カタログの `cdfd-overview` も product の配置を指しており、カタログの変更は不要。
+- 登録簿の記帳案: `pjr-etz7-product-wikilink-unqualified.md` の概要の `[[prj-0001:cdfd-overview]]` を `[[cdfd-overview]]` へ変更する。同じ ID は `pjr-05gc-exec-plan-doc-id-qualification.md` の概要にもあるため、過去の誤出力を示す箇所は wikilink でなくインラインコードの `prj-0001:cdfd-overview` に置き換える。生成処理は `src/register/item.ts` の `descriptionFromBody` と `src/register/core.ts` の `formatTableRow` で概要をそのまま展開しており、project を付加していない。これら他項目の個票は変更せず、オーケストレーターが専用ブランチで記帳し、登録簿を再生成する。
+- `src/docs/yaml-pages.ts` の IFX 表示処理は一覧の namespace を未修飾の `spec_ref` へ補っていたため、入力 ID を保持するよう修正した。単体テストは product・project・型の各一覧から、ローカル ID・別 project の ID・`specdojo:` ID が一覧セルと詳細セルの両方で維持されるケースを追加した。既存のコメント表示テストの期待値も新規則に揃えた。
+
+### 5.3. 検証と統合後の確認
+
+- 変更ファイルの Prettier 整形と Markdown 検査、BDD・IFX の個別 schema、履歴リンク、catalog 検査、登録簿の再生成を実施し、すべて終了コード 0。catalog は既存の未作成文書・再エクスポート参照などの警告のみ。再生成した一覧でも `cdfd-overview` の誤参照が PJR-ETZ7・PJR-05GC の概要に由来することを確認した。
+- `lint:md`・`lint:ts`・`typecheck`・`test:unit` など、pipeline に指定された親検証は executor では重複実行しない。追加した単体テストの実行と最終合否は親 runner の検証結果を正とする。
+- 統合と上記の登録簿記帳後に、オーケストレーターが `docs:dev` で未解決件数と対象 5 ID の解決を確認する。生成ページ、既存 plan・result、共通規約の履歴スナップショットは直接変更していない。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: plan の共通規約で project・product・型の文書 ID を区別し、IFX 一覧の生成時に参照先へ誤った namespace を補わないよう修正。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]
+- [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]]
+- [[specdojo:template-authoring-standard|Template 記述標準]]
+- [[prj-0001:pjr-etz7-product-wikilink-unqualified|PJR-ETZ7]]
+- [[prj-0001:pjr-05gc-exec-plan-doc-id-qualification|PJR-05GC]]
