@@ -28,6 +28,8 @@ cdfd-routine の最新の grade（needs-work）の major の指摘を直す手�
 ## 2. 入力
 
 - 夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）
+- 2026-12-02 の判断 a: 実行機会の判定（予定の時刻・取りこぼし・busy）は routine 系が担う。実装に合わせ、ユースケース別の CDFD を直す（利用者の判断）
+- 2026-12-02 の判断 d: busy で飛ばした回は 24 回まで流し直し、25 回目で打ち切る。実装に合わせて状態遷移の仕様を直す（利用者の判断）
 
 ## 3. 完了条件
 
@@ -39,6 +41,7 @@ cdfd-routine の最新の grade（needs-work）の major の指摘を直す手�
 - 作業を終える前に `npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。
 - 2 回目の実行（2026-12-02）: 1 回目の後の再 grade（grade の結果の `cdfd-routine`、needs-work 84）の major のうち、F008・F009（`E-05-04` の進行中の印の引き継ぎの時間の条件）を直す。現行の規則（状態遷移の仕様 `stsd-routine-run` の 1 時間）を参照して時間の起算点・閾値・境界の動作を書き、まだ決まっていない点は `_UNDECIDED_` で残す。F002・F003（ほかの文書との責務の境界の食い違い）と F010 は、業務の判断が要るため直さず、個票の対応結果に理由を書く。
+- 3 回目の実行（2026-12-02）: 利用者の判断（入力の 2026-12-02 の判断 a・d）に従い、2 回目の後の再 grade で残った major の F001・F002・F008 を直す。`docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md` の実行機会の判定の責務と busy の次回判定の `_UNDECIDED_` を、判断に沿った記述へ置き換える。`docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md` の、実行機会の選択（時期・取りこぼし・busy の判定）を Orchestrator に委ねるとする記述を、routine 系が判定する記述へ直す。`docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md` の `T-05` とその説明を、busy によるスキップは 24 回まで同じ実行機会を消化せず流し直し、25 回目で消化する規則（`src/routine/routine.ts` の現行の動作）に合わせる。この 2 文書は、これらの論点の記述だけを変えてよい。ほかの `_UNDECIDED_`（保管先・重複起動・復旧判断）は残す。 この回に限り、上の「変えない」の条件の例外とする。
 
 ## 4. 作業内容
 

@@ -173,3 +173,19 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_9a92c078993c490081b7db7992c6cf4f
+- v: 1
+  id: reg_c9b340c70091444fadc8d713c4c9f6ad
+  ts: "2026-12-02T10:25:52Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: input
+      from: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）"]'
+      to: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）","2026-12-02 の判断 a: 実行機会の判定（予定の時刻・取りこぼし・busy）は routine 系が担う。実装に合わせ、ユースケース別の CDFD を直す（利用者の判断）","2026-12-02 の判断 d: busy で飛ばした回は 24 回まで流し直し、25 回目で打ち切る。実装に合わせて状態遷移の仕様を直す（利用者の判断）"]'
+  previous_event_id: reg_81b1f45cf36e465e88269c6d65a05087
