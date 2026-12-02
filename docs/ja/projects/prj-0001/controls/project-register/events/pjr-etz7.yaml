@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8267466fd52b474ba0a46a616d97100a
+  ts: "2026-12-02T13:15:06Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: product の文書の wikilink を project を付けない ID に直す
+    - field: description
+      from: ""
+      to: docs/ja/product の文書の ID は project を付けない形（cdfd-overview）だが、12-01 に作った BPS などが [[prj-0001:cdfd-overview]] の形でリンクしており、docs:dev で 94 件が解決できない。正しい ID に直し、原因を調べる
+    - field: input
+      from: ""
+      to: '["2026-12-02 の docs:dev の起動で、[external-links] unresolved wikilink が 94 件出た（多いのは prj-0001:cdfd-overview 10 件、prj-0001:bes-index 9 件、prj-0001:cdfd-uc-schedule 8 件）","v0.12.0 に入れる（2026-12-02 の利用者の判断）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
