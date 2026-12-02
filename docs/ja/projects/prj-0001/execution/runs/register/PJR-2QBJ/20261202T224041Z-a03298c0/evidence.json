@@ -4,18 +4,14 @@
   "run_id": "pjr-2qbj-20261202T224041Z-a03298c0",
   "stage": {
     "role": "executor",
-    "actor": "sol-executor",
+    "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-02T22:41:42.065Z",
-    "completed_at": "2026-12-02T22:44:35.598Z",
+    "started_at": "2026-12-02T22:49:56.007Z",
+    "completed_at": "2026-12-02T22:51:43.290Z",
     "exit_code": 0,
-    "attempts": 1
+    "attempts": 2
   },
   "changes": [
-    {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-2qbj-grade-run-concurrent-integration.md",
-      "status": "M"
-    },
     {
       "path": "docs/ja/specdojo/references/command-reference.md",
       "status": "M"
@@ -35,72 +31,39 @@
   ],
   "attempt_changes": [
     {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-2qbj-grade-run-concurrent-integration.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/references/command-reference.md",
-      "status": "M"
-    },
-    {
-      "path": "src/grade/commit.ts",
-      "status": "M"
-    },
-    {
       "path": "tests/src/grade/commit.integration.test.ts",
       "status": "M"
-    },
-    {
-      "path": "tests/src/grade/commit.test.ts",
-      "status": "??"
     }
   ],
   "diff_summary": {
-    "files_changed": 5,
-    "summary": ".../pjr-2qbj-grade-run-concurrent-integration.md   | 21 +++++---\n .../20261202T224041Z-a03298c0/pipeline-state.json  | 10 ++--\n docs/ja/specdojo/references/command-reference.md   |  4 +-\n src/grade/commit.ts                                |  2 +-\n tests/src/grade/commit.integration.test.ts         | 58 ++++++++++++++++------\n 5 files changed, 65 insertions(+), 30 deletions(-)"
+    "files_changed": 4,
+    "summary": ".../20261202T224041Z-a03298c0/pipeline-state.json  | 38 ++++++------\n .../PJR-2QBJ/20261202T224041Z-a03298c0/plan.md     |  6 ++\n docs/ja/specdojo/references/command-reference.md   |  4 +-\n src/grade/commit.ts                                |  2 +-\n tests/src/grade/commit.integration.test.ts         | 70 +++++++++++++++++-----\n 5 files changed, 84 insertions(+), 36 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx prettier --write src/grade/commit.ts tests/src/grade/commit.test.ts tests/src/grade/commit.integration.test.ts docs/ja/specdojo/references/command-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-2qbj-grade-run-concurrent-integration.md",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/grade/commit.integration.test.ts",
       "status": "passed",
-      "summary": "変更した全5ファイルを整形した。"
+      "summary": "5 tests passed"
     },
     {
       "source": "executor",
-      "command": "git diff --check",
+      "command": "npx vitest run tests/src/grade/commit.test.ts",
       "status": "passed",
-      "summary": "差分の空白エラーなし。"
+      "summary": "2 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check src/grade/commit.ts tests/src/grade/commit.integration.test.ts tests/src/grade/commit.test.ts docs/ja/specdojo/references/command-reference.md",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
-      "status": "passed",
-      "summary": "終了コード0。"
-    },
-    {
-      "source": "executor",
-      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
-      "status": "passed",
-      "summary": "終了コード0。変更外の文書欠落・再エクスポート参照に関する警告あり。"
-    },
-    {
-      "source": "executor",
-      "command": "printf '%s\\n' 'chore(grade): record 20261203t010203z-check' | node node_modules/@commitlint/cli/cli.js --config node_modules/@commitlint/config-conventional/lib/index.js",
-      "status": "passed",
-      "summary": "標準設定で新しい件名が通過した。"
-    },
-    {
-      "source": "executor",
-      "command": "printf '%s\\n' 'chore(grade): record 20261203t010203z-check' | node node_modules/@commitlint/cli/cli.js --config commitlint.config.cjs",
-      "status": "passed",
-      "summary": "本リポジトリ設定で新しい件名が通過した。"
-    },
-    {
-      "source": "executor",
-      "command": "npm start -- exec smoke --project prj-0001 --register PJR-JSEY --targets PJR-2QBJ --executor-by claude-executor --reporter-by gemma26-reporter",
-      "status": "requires_human",
-      "summary": "統合後の本体で build 後、新しいプロセスから実 agent を起動して確認する。"
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "今回の worktree の差分で、自分で変えた履歴ファイル（個票・plan・result）がない。個票は統合先の版に戻してあり、plan.md は runner が更新した"
     },
     {
       "id": "lint-ts",
@@ -158,14 +121,14 @@
       "source": "runner",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.11.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-2QBJ\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 6ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1541}\n\n Test Files  19 passed (19)\n      Tests  527 passed (527)\n   Start at  07:44:59\n   Duration  2.49s (transform 4.85s, setup 701ms, import 7.24s, tests 5.74s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+      "summary": "exit 0: > specdojo@0.11.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-2QBJ\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 7ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1633}\n\n Test Files  19 passed (19)\n      Tests  527 passed (527)\n   Start at  07:52:07\n   Duration  2.66s (transform 5.39s, setup 803ms, import 7.96s, tests 6.15s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
     },
     {
       "id": "test-integration",
       "source": "runner",
       "command": "npm run test:integration",
-      "status": "failed",
-      "summary": "related tests only (24 of 74 test files depend on the changed files): exit 1: > specdojo@0.11.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/src/commands/git.integration.test.ts tests/src/commands/guarded-push.integration.test.ts tests/src/commands/where.integration.test.ts tests/src/exec/cycle.integration.test.ts tests/src/exec/job-sequence.integration.test.ts tests/src/exec/pipeline-e2e-resume-integrate.integration.test.ts tests/src/exec/pipeline-e2e-resume-merged.integration.test.ts tests/src/exec/pipeline-e2e-resume-rejec\n… output omitted …\ne/example-rulebook-096994f17b45.json\",\n+   \"execution/grade/results/test.example-rulebook.yaml\",\n  ]\n\n ❯ tests/src/grade/commit.integration.test.ts:209:24\n    207|         \"execution/grade\",\n    208|       ).split(\"\\n\");\n    209|       expect(sidecars).toEqual([\n       |                        ^\n    210|         expect.stringMatching(/^execution\\/grade\\/criteria\\/.*-done-cr…\n    211|         expect.stringMatching(/^…",
+      "status": "passed",
+      "summary": "related tests only (24 of 74 test files depend on the changed files): exit 0: > specdojo@0.11.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/src/commands/git.integration.test.ts tests/src/commands/guarded-push.integration.test.ts tests/src/commands/where.integration.test.ts tests/src/exec/cycle.integration.test.ts tests/src/exec/job-sequence.integration.test.ts tests/src/exec/pipeline-e2e-resume-integrate.integration.test.ts tests/src/exec/pipeline-e2e-resume-merged.integration.test.ts tests/src/exec/pipeline-e2e-resume-rejec\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match f…",
       "test_selection": {
         "mode": "related",
         "reason": "24 of 74 test files depend on the changed files",
@@ -268,7 +231,7 @@
       "source": "runner",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "related tests only (21 of 295 test files depend on the changed files): exit 0: > specdojo@0.11.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/exec/draft-plan.test.ts tests/src/exec/plan-markdownlint.test.ts tests/src/exec/post-integration.test.ts tests/src/exec/related-tests.test.ts tests/src/exec/reporter.test.ts tests/src/exec/schedule/validation.test.ts tests/src/grade/commit.test.ts tests/src/grade/grade.test.ts tests/src/grade/run.test.ts te\n… output omitted …\nnknown format \"date\" ignored in schema at path \"./sch-common.schema.yaml#/$defs/Date\"\n\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-c1592D/target). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-registe…",
+      "summary": "related tests only (21 of 295 test files depend on the changed files): exit 0: > specdojo@0.11.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/exec/draft-plan.test.ts tests/src/exec/plan-markdownlint.test.ts tests/src/exec/post-integration.test.ts tests/src/exec/related-tests.test.ts tests/src/exec/reporter.test.ts tests/src/exec/schedule/validation.test.ts tests/src/grade/commit.test.ts tests/src/grade/grade.test.ts tests/src/grade/run.test.ts te\n… output omitted …\nnknown format \"date\" ignored in schema at path \"./sch-common.schema.yaml#/$defs/Date\"\n\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-mwF0Sy/target). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-registe…",
       "test_selection": {
         "mode": "related",
         "reason": "21 of 295 test files depend on the changed files",
@@ -574,23 +537,59 @@
       }
     }
   ],
-  "final_message": "grade の commit 件名を Conventional Commits 形式に修正し、標準・リポジトリ設定の commitlint を使う単体テストと、pre-commit・commit-msg 拒否後の結果・criteria・stage 保持および再開を検証する統合テストを追加した。コマンドリファレンスと個票を更新した。",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-2qbj-grade-run-concurrent-integration.md",
+      "status": "unchanged",
+      "reason": "再開の指示で、個票は統合先の版に戻して書き換えず、記録は handoff に書くと決められているため"
+    },
+    {
+      "target": "docs/ja/specdojo/references/command-reference.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "reason": ""
+    },
+    {
+      "target": "src/grade/commit.ts",
+      "status": "changed",
+      "path": "src/grade/commit.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/grade/commit.integration.test.ts",
+      "status": "changed",
+      "path": "tests/src/grade/commit.integration.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/grade/commit.test.ts",
+      "status": "changed",
+      "path": "tests/src/grade/commit.test.ts",
+      "reason": ""
+    }
+  ],
+  "rate_limit_events": [
+    {
+      "action": "fallback",
+      "trigger": "rate_limit",
+      "from_actor": "sol-executor",
+      "to_actor": "opus-executor",
+      "resumed_at": "2026-12-02T22:51:09.460Z"
+    }
+  ],
+  "final_message": "test-integration の失敗の原因はテストの期待値だった。hook が commit を拒むと、grade は設計どおり再試行 state（execution/grade/pipeline/*.json）を作業ツリーに残すが、前のテストは未追跡で残るファイルを criteria と結果の 2 つと決め打ちしていた。integration テストの期待値を criteria・pipeline state・結果の 3 つに直し、pipeline state の中身と、再開して commit されるのが criteria と結果の 2 つだけでそのとき pipeline state が消えることを確かめるようにした。tests/src/grade/commit.integration.test.ts は 5 件、tests/src/grade/commit.test.ts は 2 件とも通る。",
   "completion_status": "complete",
   "handoff": [
-    "追加した単体・統合テスト、型検査、TypeScript・Markdown lint などは親 runner の指定済み検証で実行する。result は reporter・runner が更新する。",
-    "個票の既存申し送りに従い、統合後に本体で npm run build を実行し、新しいプロセスで npm start -- exec smoke --project prj-0001 --register PJR-JSEY --targets PJR-2QBJ --executor-by claude-executor --reporter-by gemma26-reporter を実行してから close を判断する。"
+    "test-integration の失敗の原因: hook（pre-commit / commit-msg）が commit を拒むと、grade は設計どおり再試行 state の execution/grade/pipeline/<doc>.json を作業ツリーに残す。前のテストは、拒まれた後に未追跡で残るファイルを criteria と結果の 2 つと決め打ちしていたため、実際の 3 つと合わずに落ちた。実装は直さず、テストの期待値を直した。",
+    "テストの直し方: 拒まれた後に残る未追跡ファイルを criteria・pipeline state・結果の 3 つと期待するようにした。pipeline state の中身（document、`last_run_id`、`stage_failed`、`consecutive_failures`）を確かめ、同じ run ID で再開したときに commit されるのが criteria と結果の 2 つだけで、そのとき pipeline state が消えることも確かめる。",
+    "grade の commit の件名を `chore(grade): record <run-id>` にした（commitlint の標準設定に通る）。command-reference.md に、hook などで commit が失敗した場合の扱いと件名を書いた。",
+    "個票は統合先の版のままにし、書き換えていない（再開の指示に従った）。登録簿へ移した記録の後に、この handoff の内容を続けて書く必要がある。"
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/executor.log",
-      "bytes": 2784,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/parent-validation-attempt-1-test-integration.log",
-      "bytes": 321490,
+      "bytes": 5410,
       "truncated": false
     }
   ]
