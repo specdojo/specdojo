@@ -2,35 +2,51 @@
   "schema_version": 1,
   "task_id": "PJR-14CE",
   "run_id": "pjr-14ce-20261202T215543Z-a2c244df",
-  "updated_at": "2026-12-02T22:06:31.737Z",
+  "updated_at": "2026-12-02T22:17:20.976Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-02T21:56:44.871Z",
-      "completed_at": "2026-12-02T22:03:24.237Z",
+      "started_at": "2026-12-02T22:09:04.196Z",
+      "completed_at": "2026-12-02T22:13:38.473Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-14CE/20261202T215543Z-a2c244df/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-02T22:05:06.138Z",
-      "completed_at": "2026-12-02T22:06:31.737Z",
+      "attempts": 0,
+      "started_at": "2026-12-02T22:16:47.646Z",
+      "completed_at": "2026-12-02T22:16:47.646Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-14CE/20261202T215543Z-a2c244df/result.md"
     },
     "prepare": {
       "status": "succeeded",
       "actor": "sol-executor",
+      "attempts": 2,
+      "started_at": "2026-12-02T22:08:28.801Z",
+      "completed_at": "2026-12-02T22:09:04.192Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "failed",
+      "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-02T21:56:05.478Z",
-      "completed_at": "2026-12-02T21:56:44.868Z",
+      "started_at": "2026-12-02T22:16:47.659Z",
+      "completed_at": "2026-12-02T22:17:20.976Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-14CE/20261202T215543Z-a2c244df/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-14CE/20261202T215543Z-a2c244df/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-02T22:08:16.617Z",
+      "notes": [
+        "親の検証の test-integration で、足した tests/src/exec/register-wait-records.integration.test.ts の 2 件（parent validation failure と integration failure の後の waiting）が expected 1 to be +0 で落ちた。失敗の出力は引き継いだ親の検証の結果にある。CI と push の検査が waiting の間に通らない原因を実装とテストの両方から調べて直す。worktree の個票は統合先の版に戻してあり、これまでの記録は登録簿へ移した。個票は書き換えず、記録は handoff に書く。"
+      ]
+    }
+  ]
 }
