@@ -109,3 +109,19 @@
       from: "-"
       to: product の文書の project 付きの wikilink 109 件を project を付けない ID に直した。docs:dev の未解決は 94 件から 5 件になり、残る生成のページの 5 件と原因の共通の規約の直しは PJR-MGCB へ引き継いだ
   previous_event_id: reg_6cfdcf28992f41ae97e1e4f649f12008
+- v: 1
+  id: reg_bba2e14715314896986b9a04968ddb77
+  ts: "2026-12-02T21:17:33Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: section "概要" updated
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: description
+      from: docs/ja/product の文書の ID は project を付けない形（cdfd-overview）だが、12-01 に作った BPS などが [[prj-0001:cdfd-overview]] の形でリンクしており、docs:dev で 94 件が解決できない。正しい ID に直し、原因を調べる
+      to: docs/ja/product の文書の ID は project を付けない形（cdfd-overview）だが、12-01 に作った BPS などが `[[prj-0001:cdfd-overview]]` の形でリンクしており、docs:dev で 94 件が解決できない。正しい ID に直し、原因を調べる
+  previous_event_id: reg_48e13ee2c5e84d68b2a7504454fcb0b4

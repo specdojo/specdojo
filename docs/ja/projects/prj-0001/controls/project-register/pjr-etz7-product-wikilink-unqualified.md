@@ -21,7 +21,7 @@ specdojo:
 
 ## 1. 概要
 
-docs/ja/product の文書の ID は project を付けない形（cdfd-overview）だが、12-01 に作った BPS などが [[prj-0001:cdfd-overview]] の形でリンクしており、docs:dev で 94 件が解決できない。正しい ID に直し、原因を調べる
+docs/ja/product の文書の ID は project を付けない形（cdfd-overview）だが、12-01 に作った BPS などが `[[prj-0001:cdfd-overview]]` の形でリンクしており、docs:dev で 94 件が解決できない。正しい ID に直し、原因を調べる
 
 ## 2. 入力
 
