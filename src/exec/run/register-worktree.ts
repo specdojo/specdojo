@@ -53,7 +53,13 @@ import {
   traceKey,
 } from "../repo-trace.js";
 import { readResultFrontmatterSnapshot, scaffoldResult, updateResultStatus } from "../results.js";
-import { recordPathForRead, recordRef, runLogPath, taskRecordPaths } from "../run-records.js";
+import {
+  recordPathForRead,
+  recordRef,
+  runEvidencePath,
+  runLogPath,
+  taskRecordPaths,
+} from "../run-records.js";
 import { qualifyTaskId } from "../shared.js";
 import {
   configuredProductRepos,
@@ -227,10 +233,19 @@ async function integrateRegisterWorktreeRun(
         "post-integration.log",
       ),
     });
-  const bookkeepingPaths =
+  const suppliedBookkeepingPaths =
     typeof params.bookkeepingPaths === "function"
       ? params.bookkeepingPaths()
       : params.bookkeepingPaths;
+  // The wait commit must contain the saved executor evidence as well as plan/result/state.
+  // Keep these paths in the shared bookkeeping set for both wait synchronization and resume
+  // integration. Never manufacture evidence for a run that stopped before the executor.
+  const pipelineRecords = params.pipelineStatePath
+    ? [params.pipelineStatePath, runEvidencePath(params.pipelineStatePath)]
+        .filter((path) => existsSync(path))
+        .map((path) => resolve(repoRoot, repoRelativePath(worktree.path, path)))
+    : [];
+  const bookkeepingPaths = [...new Set([...suppliedBookkeepingPaths, ...pipelineRecords])];
   const worktreeRegisterPaths = registerPathsInsideWorktree(repoRoot, worktree.path, registerPaths);
   const worktreeTicketPath = ticketPath
     ? pathInsideWorktree(repoRoot, worktree.path, ticketPath)

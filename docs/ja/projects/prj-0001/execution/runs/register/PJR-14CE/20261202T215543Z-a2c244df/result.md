@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-14CE
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-14CE/20261202T215543Z-a2c244df/plan.md
   started_at: "2026-12-02T21:55:49.088Z"
-  completed_at: "2026-12-02T22:16:47.650Z"
+  completed_at: "2026-12-02T22:22:01.449Z"
   agent: sol-executor
-  block_reason: "integrate failed: git merge failed: fatal: You have not concluded your merge (MERGE_HEAD exists)."
 ---
 
 # Edit Result

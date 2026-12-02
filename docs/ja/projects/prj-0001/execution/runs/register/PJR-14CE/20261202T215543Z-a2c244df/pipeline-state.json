@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-14CE",
   "run_id": "pjr-14ce-20261202T215543Z-a2c244df",
-  "updated_at": "2026-12-02T22:17:20.976Z",
+  "updated_at": "2026-12-02T22:22:17.253Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "failed",
-      "actor": "sol-executor",
-      "attempts": 1,
-      "started_at": "2026-12-02T22:16:47.659Z",
-      "completed_at": "2026-12-02T22:17:20.976Z",
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 2,
+      "started_at": "2026-12-02T22:22:01.494Z",
+      "completed_at": "2026-12-02T22:22:17.253Z",
       "artifact_ref": null
     }
   },
