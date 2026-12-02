@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-f2hr-opd-sample-deprecate
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T11:22:33Z"
+  completed_at: "2026-12-02T11:28:55Z"
+  conclusion: opd-sample を id を変えず deprecated にし、H1 と移行先の案内に縮小して archive/ja/specdojo/trash/ へ移した。dct-kata.yaml の path を直した。catalog validate の opd-sample の WARN が消え、exec validate が通ることを確かめた
   derived_from:
     - PJR-790V
 ---
