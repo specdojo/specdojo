@@ -63,3 +63,29 @@
       from: 配布物の sample のうち rulebook が宣言しないもの（cdfd-uc-lanes-sample・cdfd-lanes-sample・cdfd-overview-lanes-sample・opd-sample）の WARN が、利用者のリポジトリの catalog validate・exec run・exec refresh でも出る
       to: rulebook が宣言しない sample を知らせる `WARN:`（`src/catalog/build.ts`）は、npm package の中の sample も対象にしている。そのため、利用者が直せない配布物の sample の WARN が、利用者のリポジトリの `catalog validate`・`exec run`・`exec refresh` のたびに出る。利用者のリポジトリでは、利用者のリポジトリにある sample（eject したものと project が書いたもの）だけを対象にする。
   previous_event_id: reg_691554f22ba04b97bf136459df686a80
+- v: 1
+  id: reg_48a380558e9a4f68809d130250294e89
+  ts: "2026-12-02T11:09:22Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_34c16bf33e364338b7345a4cba4b1ee4
+- v: 1
+  id: reg_0862e8746856466ca94616840d69aba8
+  ts: "2026-12-02T11:14:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_48a380558e9a4f68809d130250294e89
