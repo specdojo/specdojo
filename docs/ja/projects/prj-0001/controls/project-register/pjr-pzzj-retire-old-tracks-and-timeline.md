@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-pzzj-retire-old-tracks-and-timeline
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   registered_at: "2026-12-02T13:15:30Z"
+  completed_at: "2026-12-02T14:20:19Z"
+  conclusion: data-flow・data-flow-pdca の strategy・track・milestone と tml-index.yaml を deprecated にして docs/ja/projects/prj-0001/trash/ へ移した。過去の個票は変えていない。docs:dev で track と strategy の食い違いと tml-index の非推奨の warning が消えたことを確かめた
 ---
 
 # PJR-PZZJ 使い終わった data-flow・data-flow-pdca の track と tml-index.yaml を廃棄する
