@@ -156,6 +156,42 @@ function scopeChangeText(text: string): string {
   return parts.join("\n");
 }
 
+// Root `name.ext` words are reserved only when the file exists or the extension is one that
+// tasks commonly edit (source, documents, configuration, data, diagrams, scripts). Code words
+// such as `it.fails` or `vi.mock` share the shape but not these extensions.
+const KNOWN_ROOT_FILE_EXTENSIONS = new Set([
+  ...["ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs", "d2", "mmd", "puml"],
+  ...["md", "mdx", "txt", "rst", "adoc", "html", "htm", "css", "scss", "csv", "tsv"],
+  ...["json", "jsonc", "json5", "yaml", "yml", "toml", "ini", "cfg", "conf", "xml", "lock"],
+  ...["sh", "bash", "zsh", "ps1", "py", "rb", "go", "rs", "java", "kt", "c", "h", "cpp", "hpp"],
+  ...["cs", "swift", "php", "sql", "vue", "svelte", "svg", "png", "jpg", "jpeg", "gif", "pdf"],
+]);
+
+function isRootFileCandidate(value: string, repoRoot: string): boolean {
+  const extension = value.slice(value.lastIndexOf(".") + 1).toLowerCase();
+  return KNOWN_ROOT_FILE_EXTENSIONS.has(extension) || existsSync(join(repoRoot, value));
+}
+
+// Short names of local branches, remote-tracking branches (with and without the remote), and
+// tags. Returns undefined when Git cannot list refs so callers keep their previous behavior.
+export function listGitRefNames(repoRoot: string): ReadonlySet<string> | undefined {
+  const listed = spawnSync(
+    "git",
+    ["for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes", "refs/tags"],
+    { cwd: repoRoot, env: gitEnvironment(), encoding: "utf8", timeout: 10_000 },
+  );
+  if (listed.error || listed.status !== 0) return undefined;
+  const names = new Set<string>();
+  for (const ref of listed.stdout.split("\n").filter(Boolean)) {
+    const match = ref.match(/^refs\/(heads|remotes|tags)\/(.+)$/);
+    if (!match) continue;
+    names.add(match[2]!);
+    if (match[1] === "remotes" && match[2]!.includes("/"))
+      names.add(match[2]!.slice(match[2]!.indexOf("/") + 1));
+  }
+  return names;
+}
+
 export function inferChangeScope(params: {
   targets?: readonly string[];
   targetPath?: string;
@@ -166,6 +202,8 @@ export function inferChangeScope(params: {
   catalogPath?: string;
   schedulePath?: string;
   documentPaths?: Record<string, string>;
+  // Git boundary for ref lookup; defaults to listing the repository's refs.
+  gitRefNames?: (repoRoot: string) => ReadonlySet<string> | undefined;
 }): ChangeScope {
   const paths = new Set<string>();
   const broadPaths = new Set<string>();
@@ -262,13 +300,20 @@ export function inferChangeScope(params: {
     }
     add(path);
   };
+  // Branch and tag names in backticks are not edit declarations. Look refs up once, lazily.
+  let refNames: ReadonlySet<string> | undefined | null = null;
+  const isGitRefName = (value: string) => {
+    if (refNames === null) refNames = (params.gitRefNames ?? listGitRefNames)(params.repoRoot);
+    return refNames?.has(value) ?? false;
+  };
   for (const match of body.matchAll(/`([^`\n]+)`/g)) {
     const value = match[1]!.replace(/#.*$|:\d+(?::\d+)?$/g, "");
-    if (
-      /^(?:[\w-]+:)?\.?\/?[\w@.-]+\/[\w@.*?{}[\]/-]*$/.test(value) ||
-      /^[\w.-]+\.[a-z0-9]+$/i.test(value)
-    )
-      addTextPath(value);
+    const isSlashPath = /^(?:[\w-]+:)?\.?\/?[\w@.-]+\/[\w@.*?{}[\]/-]*$/.test(value);
+    const isRootFile =
+      !isSlashPath &&
+      /^[\w.-]+\.[a-z0-9]+$/i.test(value) &&
+      isRootFileCandidate(value, params.repoRoot);
+    if ((isSlashPath || isRootFile) && !isGitRefName(value)) addTextPath(value);
   }
   for (const match of body.matchAll(/(?:^|[\s`（(・])((?:[\w-]+:)?[\w@.-]+\/[\w@.*?{}[\]/-]*)/gm)) {
     const value = match[1]!;
