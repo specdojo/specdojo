@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e5bfd8097dc54b31b8c702e9355f21ff
+  ts: "2026-12-02T21:59:15Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: grade と run の統合を並べて流せるようにする（統合の commit を限り、grade の記録を枠の中で commit する）
+    - field: description
+      from: ""
+      to: grade は結果と criteria を主の作業ツリーに書くだけで commit せず、run の統合は同じ作業ツリーで merge と commit をするため、並べて流すと grade の書きかけが統合の commit に混ざる。統合の commit を exec のブランチの変更に限り、grade の記録は lifecycle の枠の中で commit できるようにする
+    - field: input
+      from: ""
+      to: '["2026-12-02 に PJR-G434 の統合の commit（58cd4b1cfc）へ、同時に流れていた CDFD の grade が書いた criteria の 2 ファイル（cdfd-exec-cycle-358da095d1-done-criteria.yaml・cdfd-routine-513f35f4d7-done-criteria.yaml）が入った","進め方は案 A＋B（統合の commit を exec のブランチの変更に限る、grade に記録の commit を足して lifecycle の枠の中で行う）。v0.12.0 に入れる（2026-12-03 の利用者の判断）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-03"
+    - field: due
+      from: ""
+      to: "2026-12-10"
