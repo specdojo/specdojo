@@ -39,9 +39,11 @@ exec-defaults.yaml の parent_validations で test-unit に related を付け、
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                            | 担当                  | 状態 | メモ                          |
+| --- | --------------------------------------------------------------- | --------------------- | ---- | ----------------------------- |
+| 1   | 親の検証の時間と変更の種類を調べ、`paths`・`related` の案を作る | specdojo-orchestrator | done | 対応結果の 5.1・5.2           |
+| 2   | test-unit の `related` と図の lint の `paths` を反映する        | specdojo-orchestrator | done | f9517a1d3c・b811faf8f2        |
+| 3   | 実際の run で効き目を確かめる                                   | specdojo-orchestrator | done | PJR-PCBA の run・smoke の run |
 
 ## 5. 対応結果
 
