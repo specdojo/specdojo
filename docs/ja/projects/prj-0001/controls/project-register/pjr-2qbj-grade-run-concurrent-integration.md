@@ -28,7 +28,12 @@ grade は結果と criteria を主の作業ツリーに書くだけで commit �
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 統合（register の run と schedule の run の両方）で統合先の作業ツリーに作る commit に、exec のブランチから来た変更と runner が自分で書く記録だけが入るようにする。統合の前から統合先の作業ツリーにある、関係のない変更（stage 済みのものと未 stage のものの両方）は commit に入れず、そのまま作業ツリーに残す。統合の前と後で、関係のない変更の中身が変わらないことを保つ。
+- `grade run` に、書いた結果と criteria を commit するオプション（名前は実装で決める）を足す。commit は登録簿の記帳と同じ lifecycle の枠を取ってから行い、run の統合と取り合わないようにする。commit に入れるのは、その grade が書いたファイルだけにする。オプションを付けない場合の動きは変えない。
+- 統合テストで、主の作業ツリーに grade の書きかけ（未 commit の結果・criteria）がある状態で register の run を統合しても、統合の commit にそのファイルが入らず、作業ツリーに残ることを確かめる。grade の commit のオプションが、統合と同時に流れても枠を待って commit することを確かめる。
+- exec 運用ガイドと grade のガイド（またはコマンドリファレンス）の該当の説明を、振る舞いに合わせて直す。run の最中に grade を流さないという運用の注意があれば、直した振る舞いに合わせて書き換える。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
