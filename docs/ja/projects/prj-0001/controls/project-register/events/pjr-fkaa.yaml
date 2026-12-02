@@ -80,3 +80,19 @@
       from: "-"
       to: "parent validation failed: typecheck"
   previous_event_id: reg_09b90f4c001e4bf2b41a023b57b76a3a
+- v: 1
+  id: reg_781f199dcf06485d85e768bc906f0fed
+  ts: "2026-12-02T12:18:12Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: typecheck"
+      to: "-"
+  previous_event_id: reg_3fff30888ff447cfb538b64b92b5267f
