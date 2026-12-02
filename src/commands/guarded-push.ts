@@ -11,6 +11,7 @@ export type GuardedPushOptions = {
   project: string;
   branch?: string;
   remote?: string;
+  expect?: string;
   dryRun?: boolean;
   cwd?: string;
 };
@@ -157,6 +158,11 @@ export async function runGuardedPush(options: GuardedPushOptions): Promise<numbe
     throw new Error("guarded-push requires a named remote, not a URL or Git options");
   }
   if (options.branch !== undefined) assertBranch(options.project, options.branch);
+  if (options.expect !== undefined && !COMMIT_ID.test(options.expect)) {
+    throw new Error(
+      "guarded-push --expect requires a full lowercase commit SHA (40 or 64 hex digits)",
+    );
+  }
   const root = git(options.cwd ?? process.cwd(), ["rev-parse", "--show-toplevel"]);
   const executionPath = gitExecutionPath(root, options.project);
   const mutex = new CrossProcessMutex(
@@ -173,6 +179,15 @@ export async function runGuardedPush(options: GuardedPushOptions): Promise<numbe
     const ref = `refs/heads/${branch}`;
     git(root, ["check-ref-format", ref]);
     const tip = git(root, ["rev-parse", "--verify", `${ref}^{commit}`]);
+    if (options.expect !== undefined && options.expect !== tip) {
+      const count =
+        missingCommits(root, [options.expect]).length === 0
+          ? git(root, ["rev-list", "--count", `${options.expect}...${tip}`, "--"])
+          : "unavailable (expected commit is not present locally)";
+      throw new Error(
+        `guarded-push tip mismatch\nExpected: ${options.expect}\nActual: ${tip}\nCommits between (symmetric difference): ${count}`,
+      );
+    }
     const endpoint = pushEndpoint(root, remote);
     const advertisement = git(root, ["ls-remote", "--refs", "--heads", "--", endpoint, ref]);
     const entries = advertisement ? advertisement.split(/\r?\n/u) : [];
@@ -207,7 +222,7 @@ export async function runGuardedPush(options: GuardedPushOptions): Promise<numbe
       `Branch: ${branch}\nRemote: ${remote}\nRange: ${range}\nCommits: ${count}\n`,
     );
     if (options.dryRun) {
-      process.stdout.write("Dry run: nothing pushed\n");
+      process.stdout.write(`Tip: ${tip}\nDry run: nothing pushed\n`);
       return 0;
     }
     // Pin the checked commit and destination. Using the resolved URL avoids remote.*.push /
@@ -238,6 +253,7 @@ export function registerGuardedPushCommand(program: Command): void {
     .requiredOption("--project <id>", "Project whose branch scope and lifecycle lock are used")
     .option("--branch <branch>", "Local and remote branch (defaults to current branch)")
     .option("--remote <name>", "Configured remote with exactly one push URL", "origin")
+    .option("--expect <sha>", "Refuse to push unless the local tip equals this full commit SHA")
     .option("--dry-run", "Check and display the range without pushing")
     .action(async (options: GuardedPushOptions) => {
       try {
