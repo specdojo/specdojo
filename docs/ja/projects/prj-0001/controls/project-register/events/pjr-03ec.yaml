@@ -60,3 +60,16 @@
       from: windows-latest と Git Bash の CI で単体テスト 292 ファイル中 49 ファイルが落ちた。子プロセスの終了コードが null、--target-path が区切りの \ を受け付けない、パスの比較の違いなど。製品の不具合は直し、POSIX の挙動に頼るテストは理由を付けて Windows で外す
       to: windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、commit 4dd90bf7bd）で、`npm run test:unit` が 292 ファイル中 49 ファイル落ちた。製品の不具合は直し、POSIX の挙動に頼るテストは Windows でも通る書き方に直すか、理由を付けて Windows で外す。
   previous_event_id: reg_e5ac7f26d8194782a92d11bbe121ebcb
+- v: 1
+  id: reg_b0da212259a74bf48a0bc19d1e7e18bc
+  ts: "2026-12-02T11:23:37Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_2a18b83f6eb447d78f80b8983526f7a8
