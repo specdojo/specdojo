@@ -64,3 +64,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_1bdceb70e9c2485b9fb45feaa47f152e
+- v: 1
+  id: reg_5b5a1bf104d64b46b2f7546b598b5a14
+  ts: "2026-12-02T11:41:47Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: fields updated
+  changes:
+    - field: input
+      from: '["git の履歴の汚れのほとんどは prj-0001 の記帳と実行記録の commit である（直近 2,000 件のうち約 1,960 件、2026-12-01 の調べ）。","置き場は全体概要ガイドの考え方どおり、プロジェクトドキュメントをすべてプロジェクトリポジトリへ移す案とする。移す時機は普及の目標の v0.20.0 の前（2026-12-01 の利用者の判断）。"]'
+      to: '["git の履歴の汚れのほとんどは prj-0001 の記帳と実行記録の commit である（直近 2,000 件のうち約 1,960 件、2026-12-01 の調べ）。","置き場は全体概要ガイドの考え方どおり、プロジェクトドキュメントをすべてプロジェクトリポジトリへ移す案とする。移す時機は普及の目標の v0.20.0 の前（2026-12-01 の利用者の判断）。","v0.12.0 には入れず後回しにする（2026-12-02 の利用者の判断）"]'
+  previous_event_id: reg_522d0808e2c946939ebf6aadb1762077
