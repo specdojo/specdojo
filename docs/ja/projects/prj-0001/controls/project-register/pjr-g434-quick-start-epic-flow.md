@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-g434-quick-start-epic-flow
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T14:25:55Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T10:56:45Z"
+  conclusion: 入門ガイドの第5章を epic から始める正規の手順に直した。空のリポジトリで、名簿と雛形の準備から epic・カタログ・strategy・schedule build を経て ready のタスクが出るまでを確かめた
 ---
 
 # PJR-G434 入門ガイドの schedule への展開を、epic から始める正規の手順に直す
