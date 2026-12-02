@@ -114,6 +114,7 @@ import {
   type RegisterRunContext,
 } from "./register-core.js";
 import { runRegisterPostReview } from "./register-post-review.js";
+import { prepareRegisterForceRestart } from "./register-restart.js";
 import {
   commitRegisterStateAsync,
   rebuildRootRegisterViews,
@@ -806,6 +807,14 @@ export async function runSingleRegisterItemWorktree(
       };
     }
 
+    if (!preparation && opts.forceRestart) {
+      await prepareRegisterForceRestart({
+        repoRoot,
+        executionPath,
+        taskId: item.id,
+        worktreePath: findExecWorktree(repoRoot, worktreeTaskId)?.path,
+      });
+    }
     const discarded = preparation
       ? null
       : discardStaleExecWorktree({ context: wtContext, worktreeTaskId, products });

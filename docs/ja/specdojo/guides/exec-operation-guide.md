@@ -663,6 +663,8 @@ specdojo exec run --project <project-id> --register <PJR-ID> --worktree --resume
 
 再開可能な run が残っている項目を `--resume` なしで再実行しようとした場合は、worktree を破棄する手前で中断します（未統合の成果を失わないための保護）。破棄したうえで最初からやり直す場合は `--force-restart` を明示します。
 
+`--force-restart` は、統合先で必須記録が欠けている同じ項目の旧 run を、worktree の破棄前に `exec(register <PJR-ID>): discard incomplete run records` の commit で外します。wait commit に plan・result・pipeline-state だけが入っていた場合も、再作成後の `exec validate --records-only` を妨げません。揃っている過去 run は保持し、外した記録の以前の版は Git 履歴に残ります。対象記録に統合先の未 commit 変更がある場合や、削除の commit が失敗した場合は、worktree を破棄せずに停止します。worktree にだけある evidence・ログなど、破棄する実行記録のパスは破棄前に警告へ列挙します。必要な調査・退避は先に行ってください。
+
 ```bash
 # executor の成果ごと破棄して、plan 生成からやり直す
 specdojo exec run --project <project-id> --register <PJR-ID> --worktree --force-restart \
