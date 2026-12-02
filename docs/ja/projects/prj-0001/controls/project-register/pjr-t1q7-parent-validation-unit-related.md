@@ -77,7 +77,7 @@ paths:
 
 - 利用者の承認を受け、`feature/prj-0001/mermaid-paths` で上の案のとおり `paths` を変え（commit b811faf8f2）、develop へ `--no-ff` で取り込んだ（d2bfb39edf）。
 - runner の判定の関数 `matchesParentValidationPaths` で、登録簿の個票と実行の記録が当たらず、specdojo・product・番号の付いた置き場の文書が当たることを確かめた。
-- 残る確かめ: 次の register の run（コードだけを変えるもの）で、lint-mermaid・lint-d2 が `skipped by change type` と記録されること。確かめてから close する。
+- 確かめ（2026-12-02）: smoke の run（PJR-JSEY、個票だけを変える）で、lint-mermaid・lint-d2 が `skipped by change type` と記録された。直す前の同じ run では 11 秒・3 秒流れていた。
 
 ## 6. 関連ドキュメント
 
