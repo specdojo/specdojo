@@ -52,7 +52,7 @@ Orchestrator Playbook Documentation Rulebook
 
 - 配置は `docs/ja/projects/<project-id>/030-project-management/pm-orchestrator-playbook.md` を推奨します。1 プロジェクトに 1 つとし、分割しません。
 - ID は `<project-id>:pm-orchestrator-playbook` とします。
-- 登録簿項目は項目 ID（例: `PJR-XXXX`）で、文書は project 修飾 doc id の wikilink で参照します。agent は実行主体の nickname、責務は Role code で書きます。
+- 登録簿項目は項目 ID（例: `PJR-XXXX`）で、文書は参照先の `specdojo.id` をそのまま使った wikilink で参照します。ID の使い分けは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従います。agent は実行主体の nickname、責務は Role code で書きます。
 
 ## 4. 推奨 Frontmatter 項目
 

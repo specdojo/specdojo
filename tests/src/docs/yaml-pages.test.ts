@@ -429,7 +429,7 @@ describe("renderYamlPage", () => {
     const visible = page.split("<details>")[0];
 
     expect(visible).toContain(
-      "| 1 | [一つ目 \\| 照会](#ifx-1) | 本部 | 連携元 → 連携先 | API | JSON | [[prj-0001:ifx-api-first]] | [2 件](#ifx-1) `_UNDECIDED_` |",
+      "| 1 | [一つ目 \\| 照会](#ifx-1) | 本部 | 連携元 → 連携先 | API | JSON | [[ifx-api-first]] | [2 件](#ifx-1) `_UNDECIDED_` |",
     );
     expect(visible).toContain(
       "| 2 | [二つ目](#ifx-2) | 印字機 | 連携先 → 連携元 | コマンド | TBD | 未整備（TBD） | - |",
@@ -442,6 +442,26 @@ describe("renderYamlPage", () => {
     );
     expect(visible).not.toContain("yaml-language-server");
   });
+
+  it.each(["ifx-index", "prj-0001:ifx-index", "specdojo:ifx-index-sample"])(
+    "preserves product, project and kata reference IDs in %s",
+    (id) => {
+      const refs = ["ifx-cmd-product", "prj-0002:ifx-cmd-project", "specdojo:ifx-cmd-sample"];
+      const content = dump({
+        id,
+        type: "api",
+        status: "draft",
+        interfaces: refs.map((spec_ref) => ({ name: spec_ref, spec_ref })),
+      });
+      const page = renderYamlPage("docs/ja/ifx-index.yaml", content);
+      const visible = page.split("<details>")[0];
+
+      for (const ref of refs) {
+        // 一覧のセルと連携ごとの詳細の両方で、参照先の namespace を保持する。
+        expect(visible.split(`[[${ref}]]`)).toHaveLength(3);
+      }
+    },
+  );
 
   it("keeps the ifx-index template in its original code block", () => {
     const path = "docs/ja/specdojo/templates/ifx-index-template.yaml";
