@@ -30,7 +30,13 @@ register の run が止まって waiting になると、runner は plan・result
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- register の run が waiting の間（親の検証や統合の段で止まった状態）に統合先へ commit された run の記録が、push の前の `exec validate --records-only` で、ほかの commit の push を止めないようにする。直し方（waiting の間は evidence.json も揃えて commit する、止まった run の記録を未完了の印付きで検査から外す、など）は executor が決め、理由を個票の対応結果に書く。
+- 再開して統合したときに、run の記録が最終的に揃う（`--records-only` が通る）ことは変えない。統合の後の記録の揃いの検査を弱めない。
+- 統合テストで、親の検証で止まった run が waiting の間に統合先の先端で `--records-only` が通ることと、再開して統合した後も通ることを確かめる。
+- CI の Check execution record layout と、push の前の hook（`protect-main`）の振る舞いが同じになることを確かめる。`.github/workflows/` や `lefthook.yml` を変える必要がある場合は変えず、案を個票の対応結果に書く。
+- exec 運用ガイドの該当の説明を、振る舞いに合わせて直す。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
