@@ -103,3 +103,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_310b8e2df6ab4e3aaa164107841ca644
+- v: 1
+  id: reg_821848e9fcf34f82b7a2018242b22d87
+  ts: "2026-12-02T14:51:21Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 表示の確かめと利用者の承認で close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 右の目次を本文の上のドロップダウンにし、本文の幅を広げ、表のセルが細くなりすぎず横スクロールになるようにし、日本語のフォントと行間を整えた。docs:dev の画面の写しと docs-site の型検査で確かめた
+  previous_event_id: reg_25e3fffc542540a188c2fa9bd321242c

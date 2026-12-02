@@ -112,3 +112,22 @@
       from: "-"
       to: "parent validation failed: test-docs"
   previous_event_id: reg_e13d677dc3b941799f730a13a3f3ed48
+- v: 1
+  id: reg_724af27046434e86911050dd131a0568
+  ts: "2026-12-02T14:54:11Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果", "関連ドキュメント" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_546ddf559a464dd9a57cf6889e046d1c
