@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xcxw-scope-ignore-branch-and-code-words
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T11:53:28Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T12:27:39Z"
+  conclusion: バッククォートの中の git の ref の名前と、実在せず既知の拡張子でもないルートの 名前.拡張子 を範囲から外した。inferChangeScope で it.fails・vi.mock・既存のブランチ名が外れ、本物のパスが残ることを確かめ、新しい版の runner の PJR-FKAA の run で範囲の推定と順番待ちが正しく働くことを確かめた
 ---
 
 # PJR-XCXW 変更範囲の推定がブランチ名やコードの語をパスと読まないようにする
