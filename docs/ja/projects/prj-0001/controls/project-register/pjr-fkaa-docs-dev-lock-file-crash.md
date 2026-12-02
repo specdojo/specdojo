@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fkaa-docs-dev-lock-file-crash
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T12:08:35Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T12:27:29Z"
+  conclusion: syncFile に起動時と同じ複製の除外規則を当て、写す間に消えたファイルは消えたものとして扱うようにした。docs:dev を起動し、実行の記録のロックのファイルを 20 回作っては消してもサーバが落ちず、4 つのページが開けることを確かめた
 ---
 
 # PJR-FKAA docs:dev が実行中の run のロックのファイルを写そうとして落ちる
