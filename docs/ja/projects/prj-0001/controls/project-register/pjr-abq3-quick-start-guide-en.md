@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-abq3-quick-start-guide-en
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T11:40:47Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T11:54:18Z"
+  conclusion: 英語の入門ガイドの全体を今の日本語版に合わせて訳し直し、translated_from を source_hash と date の形にした。章と節の番号・コードブロックの数が日本語版と一致し、stale-translations に出ないことを確かめた
   derived_from:
     - PJR-G434
 ---

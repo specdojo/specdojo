@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ae616f43920a47a4a5173bb1648ef56e
+- v: 1
+  id: reg_dcbc24aa230e47928f3da3d90796fa04
+  ts: "2026-12-02T11:54:18Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・構成の突き合わせ・stale-translations で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 英語の入門ガイドの全体を今の日本語版に合わせて訳し直し、translated_from を source_hash と date の形にした。章と節の番号・コードブロックの数が日本語版と一致し、stale-translations に出ないことを確かめた
+  previous_event_id: reg_a251b54422d54782923b8bb4e2fd881c
