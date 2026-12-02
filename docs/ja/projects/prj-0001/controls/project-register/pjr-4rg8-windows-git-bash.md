@@ -134,7 +134,7 @@ Owner が Windows と Git Bash の実機で次を確かめる。
 
 ### 5.6. 残課題
 
-- CI ジョブ（「CI ジョブの案」）は、保護された設定を変えられる人が足す。
+- CI ジョブ（「CI ジョブの案」）は、2026-12-02 に利用者の承認を受けてオーケストレーターが案のとおり `.github/workflows/onboarding.yml` に足した（feature/prj-0001/windows-ci、commit 248c207274）。develop の push の後に、Windows のジョブの結果を確かめる。
 - 実機の Windows での確認（「実機の Windows で確かめる」）は Owner が行う。
 - 配布の `docs/ja/specdojo/samples/job-sequence.yaml` は、`|` のブロックで 2 行の段（resume・auto-track）を持ち、Windows の cmd.exe では 1 行目しか動かない。`>-` と `&&` に書き換える項目を別に起票する。
 - 英語版の Quick Start ガイド（`docs/en/specdojo/guides/quick-start-guide.md`）は、日本語版の変更で翻訳が古くなる。翻訳の更新は別に行う。
