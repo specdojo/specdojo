@@ -80,3 +80,19 @@
       from: "-"
       to: "parent validation failed: lint-ts"
   previous_event_id: reg_9577170f9545458db6ee44420c5356a9
+- v: 1
+  id: reg_7237d7b22dbb49a39caf66842258f96d
+  ts: "2026-12-02T22:17:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_bcc61d19531b422280d4210df1779dd2
