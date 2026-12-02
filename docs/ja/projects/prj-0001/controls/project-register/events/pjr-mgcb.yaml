@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_461ae8a44ce34c75a451bab51585d547
+- v: 1
+  id: reg_6e7ac30ac818405fa4c8981635dda89d
+  ts: "2026-12-02T21:23:17Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・docs:dev の起動で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: plan の共通の規約の雛形と関連の規範で、wikilink の ID を参照先の specdojo.id のまま書く決まりにし、project・product・型の例を書き分けた。生成のコードの誤った namespace の補いを直し、登録簿の 2 件を記帳で直した。docs:dev の未解決の wikilink は 0 件になった。保護された設定（markdown.instructions.md）への追記の案は個票に残した
+  previous_event_id: reg_55e75e4f68104568a94002e90d7761ae
