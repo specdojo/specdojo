@@ -9,6 +9,9 @@ import { validateRunRecordLayout } from "../../../src/exec/validate-records.js";
 import { gitEnvironment } from "../../../src/shared/git-environment.js";
 import { runRecordPaths } from "../../../src/shared/run-records.js";
 
+const slashRelative = (from: string, to: string): string =>
+  relative(from, to).replaceAll("\\", "/");
+
 const roots: string[] = [];
 const originalCwd = process.cwd();
 const envKeys = ["SPECDOJO_PROJECT", "SPECDOJO_SCHEDULE_PATH", "SPECDOJO_EXECUTION_PATH"];
@@ -65,8 +68,9 @@ describe("run record layout audit", () => {
     const longEvent = join(events, "y".repeat(161 - eventPrefix));
     f.write(longEvent);
     expect(f.check().map(({ path, reason }) => [path, reason])).toEqual([
-      [relative(f.repoRoot, longEvent), "path-too-long"],
-      [relative(f.repoRoot, longRun), "path-too-long"],
+      // Issues report repository-relative paths with `/` separators.
+      [slashRelative(f.repoRoot, longEvent), "path-too-long"],
+      [slashRelative(f.repoRoot, longRun), "path-too-long"],
     ]);
   });
 
@@ -91,7 +95,7 @@ describe("run record layout audit", () => {
         .check()
         .filter((issue) => issue.reason === "path-too-long")
         .map((issue) => issue.path),
-    ).toEqual([relative(f.repoRoot, fresh.result)]);
+    ).toEqual([slashRelative(f.repoRoot, fresh.result)]);
     f.write(fresh.result, "malformed metadata");
     expect(f.check().some((issue) => issue.reason === "path-too-long")).toBe(true);
   });
@@ -193,7 +197,7 @@ describe("run record layout audit", () => {
     ).toEqual(
       ["evidence.json", "plan.md", "result.md"]
         .filter((name) => !files.includes(name))
-        .map((name) => relative(f.repoRoot, join(paths.directory, name))),
+        .map((name) => slashRelative(f.repoRoot, join(paths.directory, name))),
     );
   });
 
@@ -213,7 +217,9 @@ describe("run record layout audit", () => {
     f.write(join(dirname(paths.directory), "only-plan", "plan.md"));
     f.write(join(dirname(paths.directory), "only-result", "result.md"));
     expect(
-      f.check().filter((issue) => issue.path.startsWith(relative(f.repoRoot, paths.directory))),
+      f
+        .check()
+        .filter((issue) => issue.path.startsWith(slashRelative(f.repoRoot, paths.directory))),
     ).toHaveLength(2);
   });
 
@@ -223,7 +229,7 @@ describe("run record layout audit", () => {
     f.write(paths.plan);
     expect(f.check()).toEqual(
       [paths.evidence, paths.result].map((path) => ({
-        path: relative(f.repoRoot, path),
+        path: slashRelative(f.repoRoot, path),
         reason: "missing",
         message: "required run record is missing or not a regular file",
       })),
@@ -267,16 +273,20 @@ describe("run record layout audit", () => {
       );
   });
 
-  it("does not accept a directory or symlink in place of a required record", () => {
-    const f = fixture();
-    const paths = runRecordPaths(f.executionPath, "register", "PJR-TEST", "run-1");
-    mkdirSync(paths.plan, { recursive: true });
-    f.write(join(f.repoRoot, "outside.json"));
-    symlinkSync(join(f.repoRoot, "outside.json"), paths.evidence);
-    f.write(paths.result);
-    expect(f.check().filter((issue) => issue.reason === "missing")).toHaveLength(2);
-    expect(f.check().filter((issue) => issue.reason === "misplaced")).toHaveLength(2);
-  });
+  // Creating a symbolic link needs administrator rights or developer mode on Windows.
+  it.skipIf(process.platform === "win32")(
+    "does not accept a directory or symlink in place of a required record",
+    () => {
+      const f = fixture();
+      const paths = runRecordPaths(f.executionPath, "register", "PJR-TEST", "run-1");
+      mkdirSync(paths.plan, { recursive: true });
+      f.write(join(f.repoRoot, "outside.json"));
+      symlinkSync(join(f.repoRoot, "outside.json"), paths.evidence);
+      f.write(paths.result);
+      expect(f.check().filter((issue) => issue.reason === "missing")).toHaveLength(2);
+      expect(f.check().filter((issue) => issue.reason === "misplaced")).toHaveLength(2);
+    },
+  );
 
   it("detects unignored and tracked locks, accepts ignored locks, and catches negated rules", () => {
     const f = fixture();
@@ -314,7 +324,7 @@ describe("run record layout audit", () => {
     for (const lock of locks)
       expect(f.check()).toContainEqual(
         expect.objectContaining({
-          path: relative(f.repoRoot, join(lock, "owner.json")),
+          path: slashRelative(f.repoRoot, join(lock, "owner.json")),
           reason: "lock-not-ignored",
         }),
       );

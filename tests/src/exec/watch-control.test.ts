@@ -100,7 +100,14 @@ describe("findTargetProcess", () => {
 
   it("finds a process working in the target's worktree", () => {
     const actual = findTargetProcess(
-      [{ pid: 12, argv: ["npx", "vitest"], cwd: "/work/worktrees/prj-0001-PJR-QTZ7/tests" }],
+      [
+        {
+          pid: 12,
+          argv: ["npx", "vitest"],
+          // The process cwd uses the native separator.
+          cwd: path.join("/work", "worktrees", "prj-0001-PJR-QTZ7", "tests"),
+        },
+      ],
       "PJR-QTZ7",
     );
 

@@ -48,17 +48,24 @@ function metadata(path: string): Record<string, unknown> {
 
 // Resolve the nearest existing ancestor as well, so symlink parents cannot escape the repository.
 export function validateDeliverablePath(root: string, value: string): string {
-  if (!value.trim() || isAbsolute(value) || /^[a-z]:/i.test(value) || value.includes("\\")) {
+  // `\` is the separator on Windows, but an ordinary file name character on POSIX.
+  const candidate = process.platform === "win32" ? value.replaceAll("\\", "/") : value;
+  if (
+    !candidate.trim() ||
+    isAbsolute(candidate) ||
+    /^[a-z]:/i.test(candidate) ||
+    candidate.includes("\\")
+  ) {
     throw new Error(`--target-path must be a repository-relative path: ${value}`);
   }
-  const absolute = resolve(root, value);
+  const absolute = resolve(root, candidate);
   const path = relative(root, absolute).replaceAll("\\", "/");
   if (!path || path === ".." || path.startsWith("../")) {
     throw new Error(`--target-path points outside the repository: ${value}`);
   }
   let ancestor = absolute;
   while (!existsSync(ancestor)) ancestor = dirname(ancestor);
-  const physical = relative(realpathSync(root), realpathSync(ancestor));
+  const physical = relative(realpathSync(root), realpathSync(ancestor)).replaceAll("\\", "/");
   if (physical === ".." || physical.startsWith("../") || isAbsolute(physical)) {
     throw new Error(`--target-path points outside the repository through a symlink: ${value}`);
   }
@@ -76,7 +83,9 @@ export function validateDeliverableTargetPath(
 ): string {
   const entries = docIndexEntries ?? collectDocIndexEntries(resolve(repoRoot, "docs"), repoRoot);
   const indexed = entries[targetId]?.replace(/:\d+$/, "");
-  const indexedPath = indexed ? relative(repoRoot, resolve(repoRoot, indexed)) : undefined;
+  const indexedPath = indexed
+    ? relative(repoRoot, resolve(repoRoot, indexed)).replaceAll("\\", "/")
+    : undefined;
   if (!targetPath && !indexedPath) {
     throw new Error(
       `Target ${targetId} is not indexed; specify --target-path and --target-rulebook (catalog_path is not configured)`,

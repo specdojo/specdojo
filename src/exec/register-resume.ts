@@ -580,5 +580,11 @@ export function resolveRegisterResumeArtifacts(input: {
 
   const records = taskRecordPaths(executionRel, input.taskId, input.state.run_id);
   if (!existsSync(join(input.worktreePath, records.result))) return null;
-  return { planRef: records.plan, resultRef: records.result, stem: input.state.run_id };
+  // Refs are repository-relative with `/` separators, like the ones stored in the state.
+  const toRef = (path: string): string => path.split(sep).join("/");
+  return {
+    planRef: toRef(records.plan),
+    resultRef: toRef(records.result),
+    stem: input.state.run_id,
+  };
 }

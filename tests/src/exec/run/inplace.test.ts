@@ -381,83 +381,87 @@ describe("exec run (in-place, default)", () => {
     }
   });
 
-  it("executes a command Job in the runner and records separate stream evidence", async () => {
-    const { repo, executionPath } = setupRepository();
-    writeFileSync(
-      join(repo, "jobs", "job-command.yaml"),
-      [
-        "id: job-command",
-        "name: Command",
-        "task:",
-        "  mode: command",
-        "  command: |",
-        "    printf 'command stdout\\n'",
-        "    printf 'api_key=super-secret-value\\n'",
-        "    printf 'command stderr\\n' >&2",
-        "    printf 'done\\n' > command-artifact.txt",
-        "  paths: [command-artifact.txt]",
-        "run:",
-        '  idempotency_key: "{{job_id}}"',
-        "",
-      ].join("\n"),
-      "utf8",
-    );
-    vi.spyOn(execWorktree, "gitOutput").mockImplementation((_repoRoot, args) =>
-      args[0] === "status" ? "?? command-artifact.txt\0" : " command-artifact.txt | 1 +\n",
-    );
-    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
-    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
-    try {
-      process.chdir(repo);
-      await runExec(["run", "--project", "test", "--job", "job-command"]);
+  // The command uses POSIX sh syntax (printf, >&2, >); on Windows job steps run in cmd.exe.
+  it.skipIf(process.platform === "win32")(
+    "executes a command Job in the runner and records separate stream evidence",
+    async () => {
+      const { repo, executionPath } = setupRepository();
+      writeFileSync(
+        join(repo, "jobs", "job-command.yaml"),
+        [
+          "id: job-command",
+          "name: Command",
+          "task:",
+          "  mode: command",
+          "  command: |",
+          "    printf 'command stdout\\n'",
+          "    printf 'api_key=super-secret-value\\n'",
+          "    printf 'command stderr\\n' >&2",
+          "    printf 'done\\n' > command-artifact.txt",
+          "  paths: [command-artifact.txt]",
+          "run:",
+          '  idempotency_key: "{{job_id}}"',
+          "",
+        ].join("\n"),
+        "utf8",
+      );
+      vi.spyOn(execWorktree, "gitOutput").mockImplementation((_repoRoot, args) =>
+        args[0] === "status" ? "?? command-artifact.txt\0" : " command-artifact.txt | 1 +\n",
+      );
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      try {
+        process.chdir(repo);
+        await runExec(["run", "--project", "test", "--job", "job-command"]);
 
-      expect(readFileSync(join(repo, "command-artifact.txt"), "utf8")).toBe("done\n");
-      const runs = readdirSync(join(executionPath, "jobs", "runs"));
-      const run = JSON.parse(
-        readFileSync(join(executionPath, "jobs", "runs", runs[0]), "utf8"),
-      ) as {
-        state: string;
-        task: { mode: string; command: string };
-        attempts: Array<{ exit_code: number; evidence_ref: string }>;
-      };
-      expect(run.state).toBe("succeeded");
-      expect(run.task).toMatchObject({ mode: "command" });
-      expect(run.attempts[0].exit_code).toBe(0);
-      const evidence = JSON.parse(
-        readFileSync(join(repo, run.attempts[0].evidence_ref), "utf8"),
-      ) as {
-        command: {
-          value: string;
-          exit_code: number;
-          stdout_ref: string;
-          stderr_ref: string;
-          stdout: string;
-          stderr: string;
+        expect(readFileSync(join(repo, "command-artifact.txt"), "utf8")).toBe("done\n");
+        const runs = readdirSync(join(executionPath, "jobs", "runs"));
+        const run = JSON.parse(
+          readFileSync(join(executionPath, "jobs", "runs", runs[0]), "utf8"),
+        ) as {
+          state: string;
+          task: { mode: string; command: string };
+          attempts: Array<{ exit_code: number; evidence_ref: string }>;
         };
-        log_refs: Array<{ kind: string }>;
-      };
-      expect(evidence.command.value).toContain("command-artifact.txt");
-      expect(evidence.command.exit_code).toBe(0);
-      expect(evidence.command.stdout).toContain("command stdout");
-      expect(evidence.command.stdout).toContain("api_key=[REDACTED]");
-      expect(evidence.command.stdout).not.toContain("super-secret-value");
-      expect(evidence.command.stderr).toContain("command stderr");
-      expect(readFileSync(join(repo, evidence.command.stdout_ref), "utf8")).toContain(
-        "command stdout",
-      );
-      expect(readFileSync(join(repo, evidence.command.stderr_ref), "utf8")).toContain(
-        "command stderr",
-      );
-      expect(evidence.log_refs.map((ref) => ref.kind)).toEqual([
-        "command-stdout",
-        "command-stderr",
-      ]);
-      expect(process.exitCode).toBeUndefined();
-    } finally {
-      process.chdir(originalCwd);
-      rmSync(repo, { recursive: true, force: true });
-    }
-  });
+        expect(run.state).toBe("succeeded");
+        expect(run.task).toMatchObject({ mode: "command" });
+        expect(run.attempts[0].exit_code).toBe(0);
+        const evidence = JSON.parse(
+          readFileSync(join(repo, run.attempts[0].evidence_ref), "utf8"),
+        ) as {
+          command: {
+            value: string;
+            exit_code: number;
+            stdout_ref: string;
+            stderr_ref: string;
+            stdout: string;
+            stderr: string;
+          };
+          log_refs: Array<{ kind: string }>;
+        };
+        expect(evidence.command.value).toContain("command-artifact.txt");
+        expect(evidence.command.exit_code).toBe(0);
+        expect(evidence.command.stdout).toContain("command stdout");
+        expect(evidence.command.stdout).toContain("api_key=[REDACTED]");
+        expect(evidence.command.stdout).not.toContain("super-secret-value");
+        expect(evidence.command.stderr).toContain("command stderr");
+        expect(readFileSync(join(repo, evidence.command.stdout_ref), "utf8")).toContain(
+          "command stdout",
+        );
+        expect(readFileSync(join(repo, evidence.command.stderr_ref), "utf8")).toContain(
+          "command stderr",
+        );
+        expect(evidence.log_refs.map((ref) => ref.kind)).toEqual([
+          "command-stdout",
+          "command-stderr",
+        ]);
+        expect(process.exitCode).toBeUndefined();
+      } finally {
+        process.chdir(originalCwd);
+        rmSync(repo, { recursive: true, force: true });
+      }
+    },
+  );
 
   it("fails directly on a non-zero command without starting the analysis reporter", async () => {
     const { repo, executionPath } = setupRepository();

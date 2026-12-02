@@ -158,7 +158,10 @@ describe("grade target filters", () => {
   };
 
   it("discovers artifact templates but excludes internal exec templates from kata", () => {
-    const targets = discoverGradeTargets({ target: "kata" });
+    // Compare with `/` separators; the discovered paths are native.
+    const targets = discoverGradeTargets({ target: "kata" }).map((target) =>
+      target.replaceAll("\\", "/"),
+    );
 
     expect(targets).toContainEqual(expect.stringContaining("/templates/prj-overview-template.md"));
     expect(targets).not.toContainEqual(expect.stringContaining("/exec-templates/"));

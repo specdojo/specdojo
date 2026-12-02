@@ -170,7 +170,8 @@ describe("stored plan conventions", () => {
     rmSync(f.root, { recursive: true, force: true });
     expect(readPlanFile(target.planPath)).toBe(f.full);
     expect(taskRecordPrefixes(target.executionPath, "T-TEST")).toContain(
-      `${planConventionsDirectory(target.executionPath)}/`,
+      // The prefixes use `/` separators on every platform.
+      `${planConventionsDirectory(target.executionPath).replaceAll("\\", "/")}/`,
     );
   });
 

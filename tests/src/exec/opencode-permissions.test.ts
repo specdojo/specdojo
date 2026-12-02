@@ -5,6 +5,7 @@ import {
   opencodeExtraRootConfig,
   opencodeExternalDirectoryPattern,
 } from "../../../src/exec/opencode-permissions.js";
+import { resolvedSlashPath } from "../../helpers/platform-path.js";
 
 describe("opencodeAgentNameFromCommand", () => {
   it("reads --agent <name>, --agent=<name>, and a quoted name", () => {
@@ -26,7 +27,9 @@ describe("opencodeAgentNameFromCommand", () => {
 
 describe("opencode permission patterns", () => {
   it("uses the absolute path for external_directory", () => {
-    expect(opencodeExternalDirectoryPattern("/work/task/app1")).toBe("/work/task/app1/**");
+    expect(opencodeExternalDirectoryPattern("/work/task/app1")).toBe(
+      `${resolvedSlashPath("/work/task/app1")}/**`,
+    );
   });
 
   it("uses the path relative to the working directory for edit", () => {

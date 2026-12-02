@@ -123,7 +123,8 @@ export function checkSrcImportsInDependencies(options = {}) {
   return listTypeScriptFiles(sourceRoot).flatMap((filePath) =>
     findRuntimeImportViolations(
       readFileSync(filePath, "utf8"),
-      path.relative(repositoryRoot, filePath),
+      // Report `/`-separated repository paths on every platform.
+      path.relative(repositoryRoot, filePath).replaceAll("\\", "/"),
       allowedPackages,
     ),
   );

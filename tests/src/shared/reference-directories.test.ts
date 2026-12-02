@@ -7,6 +7,7 @@ import { resolveProductRepos } from "../../../src/exec/task-repos.js";
 import { formatConfigShow, LOCAL_CONFIG_ENV } from "../../../src/shared/local-config.js";
 import { resolveReferences } from "../../../src/shared/reference-directories.js";
 import { loadConfig } from "../../../src/shared/specdojo-config.js";
+import { claudeRulePath } from "../../../src/exec/task-repos.js";
 
 let parent: string;
 let root: string;
@@ -204,7 +205,7 @@ describe("read-only reference directories", () => {
       "--add-dir",
       join(parent, "alternate"),
       "--disallowedTools",
-      `Edit(/${join(parent, "alternate")}/**)`,
+      `Edit(/${claudeRulePath(join(parent, "alternate"))}/**)`,
     ]);
   });
 });
