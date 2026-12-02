@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-02T14:15:10Z"
   due_on: "2026-12-10"
+  block_reason: "parent validation failed: test-docs"
   derived_from:
     - PJR-JH69
 ---

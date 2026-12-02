@@ -77,3 +77,35 @@
       from: in-progress
       to: review
   previous_event_id: reg_c0fd2ae5f4ac4469b053d3acc4f66b4f
+- v: 1
+  id: reg_6cfdcf28992f41ae97e1e4f649f12008
+  ts: "2026-12-02T14:19:46Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_5639d50b7de04662b4384484369d6dd1
+- v: 1
+  id: reg_48e13ee2c5e84d68b2a7504454fcb0b4
+  ts: "2026-12-02T14:19:57Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と docs:dev の起動で確かめ、利用者の承認で close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: product の文書の project 付きの wikilink 109 件を project を付けない ID に直した。docs:dev の未解決は 94 件から 5 件になり、残る生成のページの 5 件と原因の共通の規約の直しは PJR-MGCB へ引き継いだ
+  previous_event_id: reg_6cfdcf28992f41ae97e1e4f649f12008
