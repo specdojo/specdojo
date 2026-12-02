@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qqyh-fresh-repo-kata-grade-missing
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T19:30:54Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T10:41:42Z"
+  conclusion: 案 B を実装した。配布物の kata は grade の記録が無ければ usable とみなし、WARN に示す。空のリポジトリで schedule strategy generate が grade の段を越え、schedule build まで通ることを確かめた
   derived_from:
     - PJR-G434
 ---

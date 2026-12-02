@@ -141,3 +141,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_579f180af5da43ca960d176776359344
+- v: 1
+  id: reg_b10393bacb7240adba22a4ff75df6ed9
+  ts: "2026-12-02T10:41:42Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を差分・個票・親の検証・空のリポジトリで確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 案 B を実装した。配布物の kata は grade の記録が無ければ usable とみなし、WARN に示す。空のリポジトリで schedule strategy generate が grade の段を越え、schedule build まで通ることを確かめた
+  previous_event_id: reg_53769a7cd18a4f70b67513059bdb7ff4
