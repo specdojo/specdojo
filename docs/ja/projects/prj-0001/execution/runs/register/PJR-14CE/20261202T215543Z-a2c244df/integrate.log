@@ -1,0 +1,17 @@
+=== 2026-12-02T22:17:20.930Z git merge --no-ff -m exec(register PJR-14CE): register の run が waiting の間も、ほかの commit の push が記録の検査で止まらないようにする
+
+Transition: start → review
+Executor: sol-executor
+Reporter: gemma26-reporter
+Refs: prj-0001:PJR-14CE exec/prj-0001-PJR-14CE ===
+exit: 128
+--- stdout ---
+
+--- stderr ---
+fatal: You have not concluded your merge (MERGE_HEAD exists).
+Please, commit your changes before you merge.
+
+--- merge --abort ---
+exit: 0
+
+

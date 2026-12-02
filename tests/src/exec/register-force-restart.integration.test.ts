@@ -4,6 +4,7 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -63,7 +64,11 @@ describe("register force restart run records", () => {
         );
         expect(state.stages.reporter.status).toBe("succeeded");
         expect(state.stages.integrate.status).toBe("failed");
-        expect(existsSync(join(root, oldRef, "evidence.json"))).toBe(false);
+        // Emulate a wait commit written by versions predating PJR-14CE, which omitted evidence.
+        expect(existsSync(join(root, oldRef, "evidence.json"))).toBe(true);
+        rmSync(join(root, oldRef, "evidence.json"));
+        git(root, "add", "-u", oldRef);
+        git(root, "commit", "-m", "emulate legacy incomplete wait records");
         expect(existsSync(join(worktree, oldRef, "evidence.json"))).toBe(true);
         expect(existsSync(join(worktree, oldRef, "executor.log"))).toBe(true);
         const waitHead = git(root, "rev-parse", "HEAD");

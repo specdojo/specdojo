@@ -548,6 +548,8 @@ SpecDojo package 自身の `src/`・`tools/`・`package.json`・lock file を変
 
 ### 2.8. register実行の再開
 
+親検証や統合で止まって `waiting` になった run は、保存済みの `evidence.json` も plan・result・`pipeline-state.json` とともに統合先の wait commit に含めます。これにより、waiting の間もほかの commit の push が記録不足で止まりません。CI と push hook は同じ `exec validate --records-only` の条件で記録の配置と揃いを検査し、統合後も必須記録の欠落をエラーにします。この検査の合格は run の完了を意味せず、再開する段は state と evidence で判断します。
+
 複数の register 項目を worktree で並列実行するときは、`--executor-by` に `PJR-ID=nickname` をカンマ区切りで渡すと、項目ごとに executor を固定できます。従来の `--executor-by <nickname>` は引き続き全項目への共通指定です。項目別指定は起動対象をすべて指定する必要があり、起動対象外の ID や指定漏れがあると、状態遷移や worktree 作成の前にエラーになります。`--dry-run` では各項目について解決した executor とコマンドを確認できます。
 
 ```bash

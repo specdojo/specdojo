@@ -223,7 +223,7 @@ export function copyRepoPaths(
   }
 }
 
-// 失敗時に root へ戻すのは runner が生成・更新した plan / result だけに限定する。個票と
+// 失敗時に root へ戻すのは runner が生成・更新した plan / result / state / evidence に限定する。個票と
 // event は agent が編集した未検証の本文を含みうるため、root に残してある checkpoint 版を
 // wait 遷移の入力にする。派生ビューは遷移後に root で再生成する。
 export function registerFailureArtifactPaths(repoRoot: string, paths: readonly string[]): string[] {
@@ -342,7 +342,7 @@ export function rebuildRootRegisterViews(projectId: string, itemId: string): voi
   }
 }
 
-// register worktree 実行の失敗確定。worktree 側の plan / blocked result だけを root へ写し、
+// register worktree 実行の失敗確定。worktree 側の plan / blocked result / state / evidence を root へ写し、
 // 個票・event は root に残る検証済み checkpoint 版を基準に waiting へ遷移する。統合ブランチには
 // `exec(register X): wait` commit 1件だけを作り、未検証の個票本文は exec branch に保持する。
 // worktree が無い（checkpoint 前の失敗）場合は root の実行管理ファイルをそのまま commit する。
@@ -355,7 +355,7 @@ export function registerWaitSummary(params: {
   reason: string;
   reasonMaxLength?: number;
   actor: string;
-  // root 側の絶対パス。worktree がある場合は plan / result だけを root へ写してから遷移する。
+  // root 側の絶対パス。worktree がある場合は runner の実行記録を root へ写してから遷移する。
   bookkeepingPaths: readonly string[];
   worktree?: ExecWorktree;
 }): RegisterItemSummary {
