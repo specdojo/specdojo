@@ -189,3 +189,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_f06d7d77483142daa9b5ee8468d66973
+- v: 1
+  id: reg_6b21c7a35434468baa82e9e2aac6c32c
+  ts: "2026-12-02T10:55:18Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と再 grade の結果で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 利用者の判断 a・c に従い、実行機会の判定は routine 系が担い、Orchestrator は承認を受けた稼働構成の書き込みを P-12 の代行として行うと、Orchestrator の CDFD と全体概要に書いた。再 grade は pass 91（major 0）
+  previous_event_id: reg_ecfad1676f1c4462aef81ee2f66a00c5
