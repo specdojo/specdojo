@@ -124,6 +124,7 @@ windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、
 | 3   | POSIX に頼るテストを直すか、理由を付けて Windows で外す       | DEV                | done | 下記の表                                                                                 |
 | 4   | CI の環境の 3 件の変更の案を書く                              | DEV                | done | 下記 B。`.github/workflows/` は変えていない                                              |
 | 5   | Windows の CI で通ることを確かめる                            | オーケストレーター | open | executor では Windows を流せない。統合と push の後に windows-git-bash のジョブで確かめる |
+| 6   | 2 回目: 残った 20 ファイルを分類して直す                      | DEV                | done | 下記「2 回目の対応結果」                                                                 |
 
 ## 5. 対応結果
 
@@ -189,11 +190,42 @@ CI のログは読めないため、概要の表の最初のエラーとコー�
 - D（`--target-path`）: Windows に限り `\` を区切りとして受け付ける。POSIX では `\` がファイル名の文字なので、これまでどおり拒む。索引から得た対象のパスと、symlink の検査の相対パスも `/` に揃えた。
 - `limit` の修正で、`(Asia/Tokyo)` のように IANA の名前の付いた解除時刻は、Linux でも host のタイムゾーンによらず、その名前の時差で読むようになる。host が JST なら、これまでと同じ結果になる。
 
-### 5.2. CHANGELOG に書く事項
+### 5.2. 2 回目の対応結果
+
+1 回目と同じく、完了条件に書かれた最初のエラーとコードから原因を推定した。Linux では、対象の 20 ファイルのうち除外した 3 件を除く 17 件と、lock を使う周辺のテストを含む 47 ファイルが通ることを確かめた。Windows で通ったかは確かめていない。
+
+| テストのファイル                                      | 原因                                                                                                                                                                         | 分類                       | 直した内容                                                                                           |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `tests/packages/docs-site/chat.test.ts`               | `packages/docs-site` の依存（`@vue/compiler-dom`）が CI で入っていない。依存を静的に import するため、テストの中では外せない                                                 | CI の環境                  | `vitest.unit.config.ts` で、docs-site の依存の無い Windows に限り除外する。CI の変更の案は 5.1 の B  |
+| `tests/packages/docs-site/gen-mermaid-svg.test.ts`    | `@mermaid-js/mermaid-cli` が CI で入っていない                                                                                                                               | CI の環境                  | 同上                                                                                                 |
+| `tests/src/catalog/plan-command.test.ts`              | `deriveProjectId` がカタログのパスを `/projects/` の `/` 区切りでだけ照合し、Windows で `project_id` を得られず `catalog plan scaffold` が止まる                             | 製品の不具合               | `src/catalog/scaffold.ts` で、Windows に限り `\` を `/` に揃えてから照合する                         |
+| `tests/src/devcontainer/scaffold.test.ts`             | mock の `existsSync`・`readFile` が `.vscode/extensions.json` を `/` 区切りで照合し、製品の渡す `\` 区切りのパスに当たらない                                                 | テストの書き方             | mock の中で `/` に揃えてから照合する                                                                 |
+| `tests/src/exec/deliverable.test.ts`                  | `findDeliverableInfo` がカタログのファイル名を `split("/")` で切り出し、Windows では `dct-*.yaml` を 1 件も拾わない。成果物の情報が `_MISSING_` になり `depends_on` も出ない | 製品の不具合               | `src/exec/plans-core.ts` で `basename()` を使う                                                      |
+| `tests/src/exec/draft-plan.test.ts`                   | 同上（rulebook の参照が出ない）                                                                                                                                              | 製品の不具合               | 同上                                                                                                 |
+| `tests/src/exec/plan-conventions.test.ts`             | テストが native の相対パスを `split("/")` で分けて encode し、`\` が `%5C` になった                                                                                          | テストの書き方             | `split(sep)` にする                                                                                  |
+| `tests/src/exec/plan-implementation-evidence.test.ts` | `findDeliverableInfo` と同じ                                                                                                                                                 | 製品の不具合               | 同上（`plans-core.ts`）                                                                              |
+| `tests/src/exec/plans-generated-kata.test.ts`         | `findDeliverableInfo` と同じ                                                                                                                                                 | 製品の不具合               | 同上                                                                                                 |
+| `tests/src/exec/plans.test.ts`                        | `findDeliverableInfo` と同じ（`path` が `_MISSING_`）                                                                                                                        | 製品の不具合               | 同上                                                                                                 |
+| `tests/src/exec/review-kata.test.ts`                  | `findDeliverableInfo` と同じ。成果物が見つからず、型の参照が `_MISSING_` になった（1 回目の C の 1 件）                                                                      | 製品の不具合               | 同上                                                                                                 |
+| `tests/src/exec/run/inplace.test.ts`                  | command Job の手順と前提条件が POSIX の sh の構文（`printf`・`touch`・`>&2`・複数行の `exit`）。Windows の job の手順は `cmd.exe` で動く                                     | Windows では意味の無いもの | 該当する 4 つの `it` を `it.skipIf` で外し、理由をコメントに書く                                     |
+| `tests/src/exec/run/register-scope.test.ts`           | `EBUSY`。lock の heartbeat の子プロセスが一時ディレクトリを cwd にして起動し、kill の完了前に削除していた                                                                    | 製品の不具合               | `src/shared/cross-process-lock.ts` で heartbeat を Node の導入先のディレクトリから起動する（下記 E） |
+| `tests/src/exec/run/track-filter.test.ts`             | 同上（1 回目の C の 1 件）                                                                                                                                                   | 製品の不具合               | 同上（E）                                                                                            |
+| `tests/src/grade/grade.test.ts`                       | 型の参照のパスと、更新したファイルのパスが native の区切りで返るのを、`/` の期待値と照合していた                                                                             | テストの書き方             | 参照のパスを `/` に揃え、正規表現を `[\\/]` にする                                                   |
+| `tests/src/grade/run.test.ts`                         | `register-scope` と同じ（`EBUSY`）                                                                                                                                           | 製品の不具合               | 同上（E）                                                                                            |
+| `tests/src/job/noop.test.ts`                          | git の status の代わりに、テストが native の相対パスを渡していた（製品は `/` 区切りで照合する）                                                                              | テストの書き方             | 渡すパスを `/` に揃える                                                                              |
+| `tests/src/project/playbook.test.ts`                  | 1 回目に設定のパスを `/` 区切りに直したが、期待値が `join()`（`\`）のままだった                                                                                              | テストの書き方             | 期待値を `/` 区切りの文字列にする                                                                    |
+| `tests/tools/grade-per-document.test.ts`              | `readdirSync` の native のパスを `/` の正規表現で照合していた（1 回目に直したのと別の箇所）                                                                                  | テストの書き方             | `/` に揃えてから照合する                                                                             |
+| `tests/tools/lint-mermaid.test.ts`                    | `@mermaid-js/mermaid-cli` が CI で入っていない                                                                                                                               | CI の環境                  | `chat.test.ts` と同じく除外する                                                                      |
+
+- E（lock の heartbeat）: heartbeat の子プロセスは cwd を指定せずに起動し、実行中のリポジトリか worktree を cwd にしていた。Windows では、プロセスの cwd にあるディレクトリは消せない（`EBUSY`）。lock を手放すときの kill は非同期のため、すぐ後の削除と重なる。利用者の環境でも、worktree の削除などを妨げうる。heartbeat を `dirname(process.execPath)` から起動し、lock のディレクトリは絶対パスで渡すようにした。POSIX では cwd がディレクトリの削除を妨げないため、動きは変わらない。
+- docs-site の 3 件の除外は、`process.platform === "win32"` で `packages/docs-site/node_modules` が無いときだけ効く。5.1 の B の案で CI が依存を入れれば、Windows でも流れる。
+
+### 5.3. CHANGELOG に書く事項
 
 区分: 不具合修正
 
 - Windows で、`specdojo-docs-lint` の `yaml-schema`・`history-links` などの検査と、`markdownlint`・`remark` が起動しない不具合を直しました。`register add` の `--target-path` が区切りの `\` を受け付けない不具合、設定のパス（`base_path` との結合）が `\` 区切りで返る不具合、一時ディレクトリなど別のドライブにある plan の規約の参照が検証で落ちる不具合も直しました。Claude へ渡す追加のディレクトリの編集の許可は、Claude が照合する `//c/...` の形で渡すようにしました（PJR-03EC）。
+- Windows で、成果物カタログのファイル名を読み違えて plan の成果物の情報（`path`・rulebook の参照・`depends_on`）が `_MISSING_` になる不具合と、`catalog plan scaffold` が `project_id` を得られずに止まる不具合を直しました。lock の heartbeat がリポジトリを cwd にして起動し、Windows で一時ディレクトリや worktree の削除を妨げる不具合も直しました（PJR-03EC）。
 - agent の利用上限の通知にある `resets 2:20am (Asia/Tokyo)` のような IANA のタイムゾーン名を読み、host のタイムゾーンによらず解除時刻を求めるようにしました（PJR-03EC）。
 
 ## 6. 関連ドキュメント
