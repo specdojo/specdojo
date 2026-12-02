@@ -147,7 +147,7 @@ Conceptual Data Flow Diagram Overview Documentation Rulebook
 - 系統の関係を描く方式では、データの図の間で区分の位置をそろえ、線のない区分はその図から省きます。各区分はいずれかの図に必ず出し、配置制御の非表示線は受け渡しに数えません。
 - 同方式の Orchestrator はデータの図に置かず、指示の別図に描きます。ストアへの線は直接の読み書きだけとし、CLI 経由の読み書きはデータの図の該当区分から描きます。
 - 形状・線種・色・絵文字は、凡例で選択した [[specdojo:cdfd-mermaid-rulebook|Mermaid 記法ルール]] または [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] に従います。記法の宣言がなければ Mermaid を使います。
-- **色と線の決まり**: 全体概要・プロセスグループ別・ユースケース別の 3 つの CDFD は同じ色と線を使います。D2 の正本は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] の「色と線の決まり」、Mermaid は [[specdojo:cdfd-mermaid-rulebook|Mermaid 記法ルール]] の「見栄えを整える最小限スタイル」とし、どのプロセスグループにどの色を割り当てるかは全体概要の「凡例（本プロダクト共通）」に書きます。本書では色と線を再掲しません。
+- **色と線の決まり**: D2 では 3 種類の CDFD に [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] の「色と線の決まり」を共通適用し、グループへの配色は全体概要の「凡例（本プロダクト共通）」に置きます。同じ配色・太さ・点線を求めるのは D2 に限ります。Mermaid は受け渡しの意味をそろえ、外観は各記法ルールを優先します。全体概要は [[specdojo:cdfd-mermaid-rulebook|Mermaid 記法ルール]] の「エッジ」「見栄えを整える最小限スタイル」、詳細 2 種類は [[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]] の「受け渡しの矢印」「見栄えを整える最小限スタイル」に従い、シーケンス図には色を付けません。
 
 ### 6.7. 詳細 CDFD 一覧
 
