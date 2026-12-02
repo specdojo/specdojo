@@ -64,3 +64,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_339360a9588e4ceca2978af5c988799e
+- v: 1
+  id: reg_6d06070fb1c648e383815df1d579196b
+  ts: "2026-12-02T13:30:20Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
+  previous_event_id: reg_f9a193229af74f3eb882335f8dfb9bcb
