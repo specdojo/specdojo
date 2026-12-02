@@ -365,7 +365,7 @@ sch-track task
 
 ### 3.5. intent 宣言と approach の決定論的導出
 
-phase や owner rule に書く `approach` は、タスクの目的と実践の型が使える状態かどうかで決まります。目的は strategy の `approach_rules`、利用可能性は Kata に保存された grade を正本とし、strategy 生成時に facts を収集して都度導出します。
+phase や owner rule に書く `approach` は、タスクの目的と実践の型が使える状態かどうかで決まります。目的は strategy の `approach_rules`、利用可能性は Kata に保存された grade（配布物の Kata の例外は後述）を正本とし、strategy 生成時に facts を収集して都度導出します。
 
 | 段階     | 正本・担当                             | 出力                                                         |
 | -------- | -------------------------------------- | ------------------------------------------------------------ |
@@ -376,7 +376,7 @@ phase や owner rule に書く `approach` は、タスクの目的と実践の�
 | 構造生成 | コード（`schedule strategy generate`） | scope・profile・owner・gate・依存・milestone を持つ strategy |
 
 - `TaskIntent` 8 種は `author-deliverable`、`draft-with-context`、`bootstrap-kata-set`、`reflect-implementation`、`deduplicate-across-deliverables`、`improve-kata`、`confirm-deliverable`、`confirm-with-kata-set` です。同じ track や owner rule 内でも成果物ごとに別の rule へ分けられます。
-- `author-deliverable` は grade が `pass` の Kata を利用可能とし、`fully-guided` / `recipe-guided` / `freeform` を導出します。他の intent は目的別の `bootstrap` / `retrofit` / 横断整理 / maintenance / finalize 系へ一意に写像します。
+- `author-deliverable` は grade が `pass` の Kata を利用可能とし、`fully-guided` / `recipe-guided` / `freeform` を導出します。npm package から解決された配布物の Kata（eject していないもの）は、project の grade の記録も frontmatter の grade も無ければ利用可能とみなし、そのことを `WARN:` の理由に示します。eject した Kata と project が書いた Kata は grade を必要とします。他の intent は目的別の `bootstrap` / `retrofit` / 横断整理 / maintenance / finalize 系へ一意に写像します。
 - `bootstrap` は `bootstrap_scope`（作成条件から必要と判断し、一式で初期整備する実践の型）と理由の記載が必要です。`not-needed` またはすべて利用可能な型を対象にできません。`retrofit` は解決済みの `evidence_refs` が 1 件以上必要です。
 - intent の欠落・重複、必要な grade や追加パラメータの欠落、参照切れがある場合は暫定 approach を使わず生成を停止します。
 - 標準 profile は `bootstrap`、`retrofit`、`draft`、`fully-guided`、`recipe-guided`、`freeform`、4種の maintenance、横断整理、`finalize` / `bootstrap-finalize` を、固定の phase ID・suffix・duration・execution・mode・agent pipeline へ写像します。`not-needed` の型に対応する maintenance は生成せず、成果物ごとに異なる profile は `owner_rules[].phase_sets` で分けます。
