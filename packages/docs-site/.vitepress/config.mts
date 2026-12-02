@@ -1008,6 +1008,9 @@ export default defineConfigWithTheme<SpecDojoThemeConfig>({
     // 開発中の版の帯とリリースの版へのリンクに使う（theme/index.ts の NextChannelBanner）。
     specdojoChannel: siteChannel.channel,
     specdojoStableUrl: siteChannel.stableUrl,
+    // 右の目次（aside）を既定で出さず、本文の上の「On this page」のドロップダウン（local nav）に任せる（PJR-EKEJ）。
+    // 1280px 以上でも local nav を出す規則は theme/custom.css。frontmatter の aside はこの既定より優先される。
+    aside: false,
     // ビルド時に生成したインデックスでブラウザ内検索を行う（外部サービス不要）
     search: {
       provider: "local",
