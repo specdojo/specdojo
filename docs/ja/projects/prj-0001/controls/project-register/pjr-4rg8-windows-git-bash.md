@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4rg8-windows-git-bash
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T15:07:10Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T12:01:01Z"
+  conclusion: Windows と Git Bash で導入できるようにした。windows-latest の CI ジョブで導入・init・起票・実行記録の検査まで通った。単体テストの残りは PJR-03EC で直す。実機の Windows での確認は任意として残す
 ---
 
 # PJR-4RG8 Windows の Git Bash で動くようにする

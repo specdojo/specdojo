@@ -90,3 +90,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_717e0da0d53943a8b577091181a25f28
+- v: 1
+  id: reg_c961920398f54efc9544ea599988ff96
+  ts: "2026-12-02T12:01:01Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: CI の結果と利用者の判断で close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: Windows と Git Bash で導入できるようにした。windows-latest の CI ジョブで導入・init・起票・実行記録の検査まで通った。単体テストの残りは PJR-03EC で直す。実機の Windows での確認は任意として残す
+  previous_event_id: reg_52da4ab06bc34c9c94de025cafaddbc0
