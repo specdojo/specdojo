@@ -28,7 +28,12 @@ docs:dev の監視が execution/exec/.locks の一時ファイルの変化を ka
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `packages/docs-site/.vitepress/kata-staging.ts` の `syncFile` に、起動時の一括の複製と同じ除外の規則（`isStagingSkippedFile`）を当て、実行の記録やロックのファイル（`execution/` の下の `.json`・`.log` など）は閲覧用のツリーへ写さない。
+- `syncFile` で、写す前や写す間に元のファイルが消えた（`ENOENT`）ときは落ちずに、消えたものとして閲覧用のツリーからも消す。`ENOENT` 以外のエラーは握りつぶさない。
+- mermaid と d2 の監視から呼ばれる経路の両方で、上の扱いが効くようにする。
+- 単体テストで、実行の記録の `.json` を写さないこと、写す前に消えたファイルで落ちず閲覧用のツリーからも消えること、ふつうの `.md` は今までどおり写すことを確かめる。
+- 作業を終える前に `npm --prefix packages/docs-site run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。`docs:dev` での確かめは、統合の後にオーケストレーターが行う。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
