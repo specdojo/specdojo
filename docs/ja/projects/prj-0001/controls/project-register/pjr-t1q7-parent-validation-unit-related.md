@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-01T21:37:29Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T10:21:34Z"
+  conclusion: test-unit は related で絞り込み（47 秒→2 秒）、図の lint は図のある置き場だけに絞った。smoke の run で図の lint が飛ばされることを確かめた
   commit_type: chore
   commit_scope: exec
 ---
@@ -39,9 +41,11 @@ exec-defaults.yaml の parent_validations で test-unit に related を付け、
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                            | 担当                  | 状態 | メモ                          |
+| --- | --------------------------------------------------------------- | --------------------- | ---- | ----------------------------- |
+| 1   | 親の検証の時間と変更の種類を調べ、`paths`・`related` の案を作る | specdojo-orchestrator | done | 対応結果の 5.1・5.2           |
+| 2   | test-unit の `related` と図の lint の `paths` を反映する        | specdojo-orchestrator | done | f9517a1d3c・b811faf8f2        |
+| 3   | 実際の run で効き目を確かめる                                   | specdojo-orchestrator | done | PJR-PCBA の run・smoke の run |
 
 ## 5. 対応結果
 
