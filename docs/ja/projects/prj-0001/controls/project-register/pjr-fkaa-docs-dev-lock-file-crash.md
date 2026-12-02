@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T12:08:35Z"
   due_on: "2026-12-10"
+  block_reason: "parent validation failed: typecheck"
 ---
 
 # PJR-FKAA docs:dev が実行中の run のロックのファイルを写そうとして落ちる

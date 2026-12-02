@@ -64,3 +64,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_8ce1e2460c094ae69afc05c513c8faa6
+- v: 1
+  id: reg_3fff30888ff447cfb538b64b92b5267f
+  ts: "2026-12-02T12:17:00Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: typecheck"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: typecheck"
+  previous_event_id: reg_09b90f4c001e4bf2b41a023b57b76a3a
