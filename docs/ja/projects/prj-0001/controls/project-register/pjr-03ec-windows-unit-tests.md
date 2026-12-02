@@ -93,6 +93,27 @@ windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、
 - executor の環境では Windows で流せないため、Windows で通ったとは報告しない。確かめは、統合と push の後にオーケストレーターが CI の Windows のジョブで行う。
 - 全部を直しきれない場合は、製品の不具合を先に直し、残りのファイルと理由を対応結果に書いて完了として報告してよい。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 2 回目の実行（2026-12-02）: 1 回目の後の CI（push 636e48077e、Actions の run 46875382545）で、Windows の単体テストは 49 ファイルから 20 ファイル（80 件）の失敗に減った。次の 20 ファイルを 1 回目と同じ分け方で直し、対応結果に 2 回目の表を足す。docs-site の依存が入っていない 3 ファイル（`chat.test.ts`・`gen-mermaid-svg.test.ts`・`lint-mermaid.test.ts`）は、CI の環境として Windows で外すか、CI の変更の案を書く。各ファイルの最初のエラー:
+  - `tests/packages/docs-site/chat.test.ts`: Error: Cannot find module '@vue/compiler-dom'
+  - `tests/packages/docs-site/gen-mermaid-svg.test.ts`: Error: Cannot find module '@mermaid-js/mermaid-cli'
+  - `tests/src/catalog/plan-command.test.ts`: AssertionError: expected false to be true // Object.is equality
+  - `tests/src/devcontainer/scaffold.test.ts`: AssertionError: expected 'mhutchie.git-graph' to be 'existing.extension' // Object.is equality
+  - `tests/src/exec/deliverable.test.ts`: AssertionError: expected '---\nspecdojo:\n id: prj-test:xep-de…' to contain '- 'depends_on':\n - [[base-doc]]'
+  - `tests/src/exec/draft-plan.test.ts`: AssertionError: expected '---\nspecdojo:\n id: test:xep-t-test…' to contain 'docs/ja/specdojo/rulebooks/prj-overvi…'
+  - `tests/src/exec/plan-conventions.test.ts`: Error: Invalid plan conventions reference: ..%5C..%5C..%5C..%5C..%5Cexecution%20with%20space%20%28copy%29%5Cconventions%5Ce0a2214421bb23a2239380f3dc9365f420b6b1
+  - `tests/src/exec/plan-implementation-evidence.test.ts`: AssertionError: expected '---\nspecdojo:\n id: test:xep-t-test…' to contain ''src/exec/plans-generation.ts'（implem…'
+  - `tests/src/exec/plans-generated-kata.test.ts`: AssertionError: expected '---\nspecdojo:\n id: test:xep-t-test…' to contain '- 'path': 'docs/ja/specdojo/rulebooks…'
+  - `tests/src/exec/plans.test.ts`: AssertionError: expected '---\nspecdojo:\n id: test:xep-t-test…' to contain ''path': 'docs/test/overview.md''
+  - `tests/src/exec/review-kata.test.ts`: AssertionError: expected [ [ '', 'kata' ], [ '', 'kata' ] ] to deeply equal [ [ 'docs/overview.md', …(1) ], …(2) ]
+  - `tests/src/exec/run/inplace.test.ts`: AssertionError: expected true to be false // Object.is equality
+  - `tests/src/exec/run/register-scope.test.ts`: Error: EBUSY: resource busy or locked, rmdir 'C:\Users\RUNNER~1\AppData\Local\Temp\specdojo-register-scope-czKP8L'
+  - `tests/src/exec/run/track-filter.test.ts`: Error: EBUSY: resource busy or locked, rmdir 'C:\Users\RUNNER~1\AppData\Local\Temp\specdojo-auto-track-feL74q'
+  - `tests/src/grade/grade.test.ts`: AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+  - `tests/src/grade/run.test.ts`: Error: EBUSY: resource busy or locked, rmdir 'C:\Users\RUNNER~1\AppData\Local\Temp\specdojo-grade-run-UKLgsc'
+  - `tests/src/job/noop.test.ts`: AssertionError: expected true to be false // Object.is equality
+  - `tests/src/project/playbook.test.ts`: AssertionError: expected 'docs/p/030-project-management/pm-orch…' to be 'docs\p\030-project-management\pm-orch…' // Object.is equality
+  - `tests/tools/grade-per-document.test.ts`: AssertionError: expected [ …(23) ] to deep equally contain StringMatching{…}
+  - `tests/tools/lint-mermaid.test.ts`: Error: Cannot find module '@mermaid-js/mermaid-cli'
 
 ## 4. 作業内容
 
