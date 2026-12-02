@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T21:54:53Z"
   due_on: "2026-12-31"
-  block_reason: "integrate failed: git merge failed: fatal: You have not concluded your merge (MERGE_HEAD exists)."
   derived_from:
     - PJR-3PXM
 ---
