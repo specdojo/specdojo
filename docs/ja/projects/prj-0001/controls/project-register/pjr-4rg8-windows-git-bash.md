@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4rg8-windows-git-bash
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T15:07:10Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T12:01:01Z"
+  conclusion: Windows と Git Bash で導入できるようにした。windows-latest の CI ジョブで導入・init・起票・実行記録の検査まで通った。単体テストの残りは PJR-03EC で直す。実機の Windows での確認は任意として残す
 ---
 
 # PJR-4RG8 Windows の Git Bash で動くようにする
@@ -44,18 +46,18 @@ Windows と Git Bash でも使えるように、.cmd の起動（EINVAL）、改
 
 ## 4. 作業内容
 
-| No  | 作業                                                                           | 担当  | 状態 | メモ                                                                                     |
-| --- | ------------------------------------------------------------------------------ | ----- | ---- | ---------------------------------------------------------------------------------------- |
-| 1   | `.cmd` の起動を `src/shared/platform-spawn.ts` にまとめ、全箇所をそろえる      | DEV   | done | cmd.exe を介す方式。対象の箇所は「対応結果」                                             |
-| 2   | `.gitattributes` をリポジトリと `init`・`config init` の雛形に足す             | DEV   | done | `config scaffold` には足さない（理由は「決めたこと」）                                   |
-| 3   | `content_hash` と翻訳の正本のハッシュの前に改行をそろえる                      | DEV   | done | LF の中身のハッシュは変わらない                                                          |
-| 4   | `command_template`・job と routine の段の Windows での扱いを決め、ガイドに書く | DEV   | done | copilot は Windows で使えないと案内。job の段の cmd.exe 起動の引用符の崩れも直した       |
-| 5   | `update` の一時の置き場の link を Windows では junction にする                 | DEV   | done | `directoryLinkType()`                                                                    |
-| 6   | `windows-latest` の CI ジョブ                                                  | DEV   | open | `.github/workflows/` が保護された設定のため変えられない。案は「CI ジョブの案」           |
-| 7   | 入門ガイドと導入の手順に Windows と Git Bash の手順と注意を書く                | DEV   | done | Quick Start ガイド・README.ja.md・README.md                                              |
-| 8   | 単体テスト（`process.platform` の差し替え、改行の違うハッシュ）                | DEV   | done | 関連する単体テストを手元で流して通った                                                   |
-| 9   | 実機の Windows での確認（sandbox の効き方、`exec run --register` を 1 回）     | Owner | open | 実機と agent の利用枠が要るため executor は流せない。手順は「実機の Windows で確かめる」 |
-| 10  | `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` と親の検証         | DEV   | open | pipeline では親の runner が流す。結果は result の検証の欄で確かめる                      |
+| No  | 作業                                                                           | 担当  | 状態 | メモ                                                                                                           |
+| --- | ------------------------------------------------------------------------------ | ----- | ---- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | `.cmd` の起動を `src/shared/platform-spawn.ts` にまとめ、全箇所をそろえる      | DEV   | done | cmd.exe を介す方式。対象の箇所は「対応結果」                                                                   |
+| 2   | `.gitattributes` をリポジトリと `init`・`config init` の雛形に足す             | DEV   | done | `config scaffold` には足さない（理由は「決めたこと」）                                                         |
+| 3   | `content_hash` と翻訳の正本のハッシュの前に改行をそろえる                      | DEV   | done | LF の中身のハッシュは変わらない                                                                                |
+| 4   | `command_template`・job と routine の段の Windows での扱いを決め、ガイドに書く | DEV   | done | copilot は Windows で使えないと案内。job の段の cmd.exe 起動の引用符の崩れも直した                             |
+| 5   | `update` の一時の置き場の link を Windows では junction にする                 | DEV   | done | `directoryLinkType()`                                                                                          |
+| 6   | `windows-latest` の CI ジョブ                                                  | DEV   | done | オーケストレーターが承認のもとで足し（248c207274・0fab81ab93）、push 636e48077e の CI で導入の確かめまで通った |
+| 7   | 入門ガイドと導入の手順に Windows と Git Bash の手順と注意を書く                | DEV   | done | Quick Start ガイド・README.ja.md・README.md                                                                    |
+| 8   | 単体テスト（`process.platform` の差し替え、改行の違うハッシュ）                | DEV   | done | 関連する単体テストを手元で流して通った                                                                         |
+| 9   | 実機の Windows での確認（sandbox の効き方、`exec run --register` を 1 回）     | Owner | done | 任意とし、close では求めない（2026-12-02 の利用者の判断）。手順は「実機の Windows で確かめる」                 |
+| 10  | `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` と親の検証         | DEV   | done | 親の検証は通った。Windows の単体テストの残りは PJR-03EC で扱う                                                 |
 
 ## 5. 対応結果
 
