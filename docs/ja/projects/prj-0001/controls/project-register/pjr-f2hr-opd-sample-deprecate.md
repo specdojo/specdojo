@@ -38,14 +38,28 @@ opd-rulebook が分冊の sample を宣言するようになり、単冊の形�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                     | 担当 | 状態 | メモ                                                                                  |
+| --- | -------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------- |
+| 1   | opd-sample を `status: deprecated` にして archive へ移す | DEV  | done | `archive/ja/specdojo/trash/opd-sample.md`                                             |
+| 2   | dct-kata.yaml の `opd-sample` の `path` を移動先へ直す   | DEV  | done | `catalog validate` は error なし                                                      |
+| 3   | 型の schedule の確認                                     | DEV  | done | strategy と track は未変更。`exec validate` は参照で失敗しない                        |
+| 4   | 検証の起動                                               | DEV  | done | `lint:md`・`catalog validate`・`exec validate` を通した。親の検証は runner が実行する |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `docs/ja/specdojo/samples/opd-sample.md` を、`id` を変えず `status: deprecated` にして H1 と移行先の案内だけへ縮小し、`archive/ja/specdojo/trash/opd-sample.md` へ移した。
+- 置き場の理由: `deliverable trash` は `docs/ja/product/**` と `docs/ja/projects/<project-id>/**` だけを扱い、kata（`docs/ja/specdojo/**`）には trash の決まりが無い。docs-structure-guide が旧文書を `docs/` の外の `archive/` に置くと定めているため、`archive/ja/product/trash/` に倣って `archive/ja/specdojo/trash/` とした。
+- dct-kata.yaml の `opd-sample` は `local_id` を維持し、`path` を `/archive/ja/specdojo/trash/opd-sample.md` に直した。
+- 型の schedule の kata-review-all は書き換えていない。
+- SpecDojo 自身のリポジトリの `catalog validate` で、`opd-sample` の「no rulebook declares it」の WARN が出なくなった。
+- 残課題: なし。`deliverable trash` が kata の配置に対応していないため、必要なら別の項目で扱う。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Deprecated
+- 文案: 単冊の形の `opd-sample` を非推奨にし、`docs/ja/specdojo/samples/` から外した。運用方針・設計の sample は分冊の `opd-index-sample` などを参照する。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `specdojo:opd-sample`
+- `specdojo:opd-rulebook`
