@@ -54,7 +54,7 @@ exec-defaults.yaml の parent_validations で test-unit に related を付け、
 - test-unit: PJR-PCBA の run で「291 中 9 ファイル」に絞られ、47 秒から 2 秒になった。PJR-MR0N の run（テストのファイルだけを変えた）では、関係する単体テストが無く 46 秒の全件に戻った（判定できないときは全件という既定の動き）。
 - lint-mermaid・lint-d2: 効いていない。register の run は必ず自分の個票（`docs/ja/projects/<project-id>/controls/project-register/` の Markdown）を変えるため、`docs/**/*.md` に当たり、コードだけの run でも流れる（MR0N の run で 11 秒・3 秒）。
 
-### 5.3. 直す案（利用者の承認待ち）
+### 5.3. 直す案（2026-12-02 に承認）
 
 lint-mermaid・lint-d2 の `paths` の `docs/**/*.md` を、図を含む文書の置き場に絞る。
 
@@ -72,6 +72,12 @@ paths:
 ```
 
 - 登録簿・実行の記録（`controls/`・`execution/` など）を外し、プロジェクトの成果物（`010-` などの番号の付いた置き場）は残す。
+
+### 5.4. 2 回目の反映（2026-12-02）
+
+- 利用者の承認を受け、`feature/prj-0001/mermaid-paths` で上の案のとおり `paths` を変え（commit b811faf8f2）、develop へ `--no-ff` で取り込んだ（d2bfb39edf）。
+- runner の判定の関数 `matchesParentValidationPaths` で、登録簿の個票と実行の記録が当たらず、specdojo・product・番号の付いた置き場の文書が当たることを確かめた。
+- 残る確かめ: 次の register の run（コードだけを変えるもの）で、lint-mermaid・lint-d2 が `skipped by change type` と記録されること。確かめてから close する。
 
 ## 6. 関連ドキュメント
 
