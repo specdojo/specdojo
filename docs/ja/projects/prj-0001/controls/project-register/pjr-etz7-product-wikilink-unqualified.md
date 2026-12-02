@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: BA
@@ -37,14 +37,34 @@ docs/ja/product の文書の ID は project を付けない形（cdfd-overview�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                          | 担当 | 状態 | メモ                                  |
+| --- | ------------------------------------------------------------- | ---- | ---- | ------------------------------------- |
+| 1   | product の `prj-0001:` 付き wikilink を project なしへ直す    | BA   | done | 17 文書・109 件                       |
+| 2   | 直後も解決しない参照と、原因・再発防止案の整理                | BA   | done | 下記の対応結果に記載                  |
+| 3   | `docs:dev` での未解決件数の確認（統合後にオーケストレーター） | BA   | open | executor は実行しないため open のまま |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 直した件数
+
+- 対象は `docs/ja/product/`（`generated/` を除く）の `[[prj-0001:<id>]]` 186 件。うち `<id>` が product の文書に当たる 109 件（17 文書）を `[[<id>]]`・`[[<id>|表示名]]` に直した。表中の `\|` は保った。
+- 直した後も `prj-0001:` 付きで残る 77 件は、project の文書（`docs/ja/projects/prj-0001/` 下）への参照であり、変更していない。
+- 直す前の product 側の未解決は 109 件（`generated/` を除く本文）。直した後は 0 件。`docs:dev` 全体の件数確認は統合後にオーケストレーターが行う。
+
+### 5.2. 直した後も解決しない参照
+
+- `prj-0001:cdfd-reporting`（`cdsd-sharing.md`）: 該当する product の文書（`cdfd-reporting`）がまだ存在しない。捏造せず残した。`sld-specdojo.md` はバッククォートの仮置きで解決対象外。
+- 上記以外の残り 76 件は project の文書への参照で、解決先は project 側にある（個別の存在確認は `docs:dev` で行う）。
+
+### 5.3. 原因と再発防止案
+
+- 原因: `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md` が「`id` は project 修飾 doc id」と書き、plan の共通規約に注入されるため、executor が product の文書にも `prj-0001:` を付けた。product の文書の ID は project を付けない。
+- 案: 共通規約に「project の文書は `prj-0001:<id>`、product の文書は `<id>`（project を付けない）」と区別を書く。あわせて、bps の rulebook・sample・recipe に同じ区別を足し、unresolved wikilink を exec 後の検査に入れる。型や規約の直しは本項目では行わない。
+
+### 5.4. CHANGELOG に書く事項
+
+- なし（利用者向けの変更ではない）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `xp-common-conventions-template`（原因の記載元）
