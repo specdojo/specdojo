@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-67pj-cdfd-orchestrator-rework
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: BA
   registered_at: "2026-12-01T19:24:05Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T10:55:17Z"
+  conclusion: 利用者の判断 a・c に従い、実行機会の判定は routine 系が担い、Orchestrator は承認を受けた稼働構成の書き込みを P-12 の代行として行うと、Orchestrator の CDFD と全体概要に書いた。再 grade は pass 91（major 0）
   derived_from:
     - PJR-0YZX
   commit_type: docs

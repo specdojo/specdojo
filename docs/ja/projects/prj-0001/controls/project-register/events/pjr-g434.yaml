@@ -167,3 +167,35 @@
       from: in-progress
       to: review
   previous_event_id: reg_8d1d8b3cd2e044eaaf66b54513d14eb0
+- v: 1
+  id: reg_33db53f01d804c539f35f27ecbeca6a1
+  ts: "2026-12-02T10:56:36Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_1768ebeaed7945938ebb988d2f18d765
+- v: 1
+  id: reg_b5d2fbf2ee064ef880f9b4082c736e71
+  ts: "2026-12-02T10:56:45Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・空のリポジトリでの通しで確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 入門ガイドの第5章を epic から始める正規の手順に直した。空のリポジトリで、名簿と雛形の準備から epic・カタログ・strategy・schedule build を経て ready のタスクが出るまでを確かめた
+  previous_event_id: reg_33db53f01d804c539f35f27ecbeca6a1

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-g434-quick-start-epic-flow
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T14:25:55Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T10:56:45Z"
+  conclusion: 入門ガイドの第5章を epic から始める正規の手順に直した。空のリポジトリで、名簿と雛形の準備から epic・カタログ・strategy・schedule build を経て ready のタスクが出るまでを確かめた
 ---
 
 # PJR-G434 入門ガイドの schedule への展開を、epic から始める正規の手順に直す
@@ -46,17 +48,18 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                             | 担当 | 状態 | メモ                                                      |
-| --- | ---------------------------------------------------------------- | ---- | ---- | --------------------------------------------------------- |
-| 1   | 入門ガイド第5章を epic 起点の正規の手順（5.1〜5.5）へ書き直す    | DEV  | done | `quick-start-guide.md`（ja）                              |
-| 2   | 英語版の同じ節に、古くなったことを示す注記を足す                 | DEV  | done | 翻訳の直しは別の項目                                      |
-| 3   | 空のリポジトリで手順を通しで流して確かめる                       | DEV  | done | 2 回目の後にオーケストレーターが行った（5.8）             |
-| 4   | CLI の止まる点の案内を確かめ、直す案を書く                       | DEV  | done | 対応結果に記載（CLI の直しは別の項目）                    |
-| 5   | `npm run -s lint:md`・`npm run validate:history-links`・親の検証 | DEV  | open | 親 runner が実行する                                      |
-| 6   | 2 回目: 例の domain を雛形のある `glossary` にし、確かめ方を書く | DEV  | done | `kata list`・`kata show` で確かめる方法を記載             |
-| 7   | 2 回目: `pm-roles.yaml`・`pm-members.yaml` の作り方を書く        | DEV  | done | `init` と `deliverable scaffold` の雛形から作る           |
-| 8   | 2 回目: strategy-planning の例で主担当を渡す方法を入れる         | DEV  | done | 個票の `--input` で `--default-owner` を渡す              |
-| 9   | 2 回目: 空のリポジトリでの通し                                   | DEV  | done | オーケストレーターが行った（5.8）。直す点 2 つを 3 回目へ |
+| No  | 作業                                                             | 担当 | 状態 | メモ                                                                      |
+| --- | ---------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------- |
+| 1   | 入門ガイド第5章を epic 起点の正規の手順（5.1〜5.5）へ書き直す    | DEV  | done | `quick-start-guide.md`（ja）                                              |
+| 2   | 英語版の同じ節に、古くなったことを示す注記を足す                 | DEV  | done | 翻訳の直しは別の項目                                                      |
+| 3   | 空のリポジトリで手順を通しで流して確かめる                       | DEV  | done | 2 回目の後にオーケストレーターが行った（5.8）                             |
+| 4   | CLI の止まる点の案内を確かめ、直す案を書く                       | DEV  | done | 対応結果に記載（CLI の直しは別の項目）                                    |
+| 5   | `npm run -s lint:md`・`npm run validate:history-links`・親の検証 | DEV  | done | 親の検証が通り、validate:history-links はオーケストレーターが流して通った |
+| 6   | 2 回目: 例の domain を雛形のある `glossary` にし、確かめ方を書く | DEV  | done | `kata list`・`kata show` で確かめる方法を記載                             |
+| 7   | 2 回目: `pm-roles.yaml`・`pm-members.yaml` の作り方を書く        | DEV  | done | `init` と `deliverable scaffold` の雛形から作る                           |
+| 8   | 2 回目: strategy-planning の例で主担当を渡す方法を入れる         | DEV  | done | 個票の `--input` で `--default-owner` を渡す                              |
+| 9   | 2 回目: 空のリポジトリでの通し                                   | DEV  | done | オーケストレーターが行った（5.8）。直す点 2 つを 3 回目へ                 |
+| 10  | 3 回目: strategy の生成の `--force` と、agent の名簿の前提を書く | DEV  | done | 再開の指示で直した                                                        |
 
 ## 5. 対応結果
 
