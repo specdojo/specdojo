@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-01T21:37:29Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T10:21:34Z"
+  conclusion: test-unit は related で絞り込み（47 秒→2 秒）、図の lint は図のある置き場だけに絞った。smoke の run で図の lint が飛ばされることを確かめた
   commit_type: chore
   commit_scope: exec
 ---

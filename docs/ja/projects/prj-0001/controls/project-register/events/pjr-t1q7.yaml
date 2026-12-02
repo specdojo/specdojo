@@ -96,3 +96,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_cf1a25358ff44f719c9d29e703b5e44a
+- v: 1
+  id: reg_73ab1a9501ca4453bf042c53b99939cf
+  ts: "2026-12-02T10:21:34Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: 反映と効き目を実際の run で確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: test-unit は related で絞り込み（47 秒→2 秒）、図の lint は図のある置き場だけに絞った。smoke の run で図の lint が飛ばされることを確かめた
+  previous_event_id: reg_7393f086c99c465c90229c908a1d5216
