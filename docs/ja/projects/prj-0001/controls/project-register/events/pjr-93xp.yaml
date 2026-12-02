@@ -77,3 +77,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_36b0db166db64371bed79b82a10bffdc
+- v: 1
+  id: reg_bbafa70e822d42d2abe499b07ef34ad2
+  ts: "2026-12-02T14:20:08Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と docs:dev の起動で確かめ、利用者の承認で close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 今の schedule に無いタスクの古いイベントの warning を、件数・タスクの数・例と一覧を見るコマンドの 1 行にまとめた。docs:dev で 1 行になることを確かめた
+  previous_event_id: reg_2727cc6886b1414ca9f69758ce73cdf8

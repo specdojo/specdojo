@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-93xp-historical-event-warning-summary
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T13:15:16Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T14:20:08Z"
+  conclusion: 今の schedule に無いタスクの古いイベントの warning を、件数・タスクの数・例と一覧を見るコマンドの 1 行にまとめた。docs:dev で 1 行になることを確かめた
 ---
 
 # PJR-93XP 今の schedule に無いタスクの古いイベントの warning を件数の 1 行にまとめる
