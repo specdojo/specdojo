@@ -103,3 +103,38 @@
       from: review
       to: in-progress
   previous_event_id: reg_9e52fa2a2bbe4908a2f2829a3916dcea
+- v: 1
+  id: reg_b91b4fcf3e38468ea25123983ae95a75
+  ts: "2026-12-02T10:47:53Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 入門ガイド（ja）の第5章で、2回目の指摘3点を直した。例の domain を雛形のある `glossary` にして確かめ方を書き、`pm-roles.yaml`・`pm-members.yaml` の作り方を書き、strategy-planning の段に個票の `--input` で `--default-owner` を渡す手順を…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 入門ガイド（ja）の第5章で、2回目の指摘3点を直した。例の domain を雛形のある `glossary` にして確かめ方を書き、`pm-roles.yaml`・`pm-members.yaml` の作り方を書き、strategy-planning の段に個票の `--input` で `--default-owner` を渡す手順を…"
+  previous_event_id: reg_e50202912045460b84a1099eeb388faf
+- v: 1
+  id: reg_671529c175b2432e92f8365114a91983
+  ts: "2026-12-02T10:50:46Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "完了条件", "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_b91b4fcf3e38468ea25123983ae95a75
