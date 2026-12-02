@@ -768,12 +768,30 @@ describe("exec worktree ops", () => {
     for (const path of releaseRootPaths) expect(existsSync(path)).toBe(true);
   });
 
-  it.each([false, true])(
-    "unrelated staged block event stops integration with recovery instructions (dry-run: %s)",
-    async (dryRun) => {
+  it.each([
+    { origin: "register", dryRun: false },
+    { origin: "schedule", dryRun: false },
+    { origin: "register", dryRun: true },
+  ] as const)(
+    "preserves staged work and unfinished grade during $origin integration (dry-run: $dryRun)",
+    async ({ origin, dryRun }) => {
       const fixture = setupRepository();
+      writeFileSync(join(fixture.repo, "binary.dat"), Buffer.from([0, 1, 2]));
+      writeFile(join(fixture.repo, "deleted.txt"), "delete only in index\n");
+      git(fixture.repo, "add", "binary.dat", "deleted.txt");
+      git(fixture.repo, "commit", "-m", "unrelated tracked fixtures");
       const taskId = "T-T-doc-010";
-      const worktree = await prepare(fixture, taskId);
+      const worktree = await prepare(
+        fixture,
+        taskId,
+        taskId,
+        planWithIdentity(taskId, { mode: "review", origin }),
+      );
+      const gradePaths = [
+        "execution/grade/results/unfinished.yaml",
+        "execution/grade/criteria/unfinished.yaml",
+      ];
+      for (const path of gradePaths) writeFile(join(fixture.repo, path), "unfinished: true\n");
       const event = "execution/exec/events/other-task-block.json";
       writeFile(join(fixture.repo, event), '{"type":"block"}\n');
       git(fixture.repo, "add", event);
@@ -781,6 +799,10 @@ describe("exec worktree ops", () => {
       writeFile(join(fixture.repo, "README.md"), "staged\n");
       git(fixture.repo, "add", "README.md");
       writeFile(join(fixture.repo, "README.md"), "unstaged\n");
+      writeFileSync(join(fixture.repo, "binary.dat"), Buffer.from([0, 3, 4]));
+      git(fixture.repo, "add", "binary.dat");
+      writeFileSync(join(fixture.repo, "binary.dat"), Buffer.from([0, 5, 6]));
+      git(fixture.repo, "rm", "--cached", "deleted.txt");
       const index = git(fixture.repo, "diff", "--cached", "--binary");
       const status = git(fixture.repo, "status", "--porcelain");
       const head = git(fixture.repo, "rev-parse", "HEAD");
@@ -795,12 +817,7 @@ describe("exec worktree ops", () => {
         taskId,
         releasePaths: releaseRootPaths,
       });
-      expect(
-        blockers.some(
-          ({ message }) =>
-            message.includes(event) && message.includes("git restore --staged -- <path>"),
-        ),
-      ).toBe(true);
+      expect(blockers).toEqual([]);
       await expect(
         mergeWorktreeIntoCurrent({
           context: fixture.context,
@@ -809,16 +826,24 @@ describe("exec worktree ops", () => {
           releaseRootPaths,
           dryRun,
         }),
-      ).rejects.toThrow(/Staged changes.*other-task-block\.json.*git restore --staged/);
-      expect(git(fixture.repo, "rev-parse", "HEAD")).toBe(head);
-      expect(git(fixture.repo, "status", "--porcelain")).toBe(status);
+      ).resolves.toBeUndefined();
+      if (dryRun) {
+        expect(git(fixture.repo, "rev-parse", "HEAD")).toBe(head);
+        expect(git(fixture.repo, "status", "--porcelain")).toBe(status);
+      }
       expect(git(fixture.repo, "diff", "--cached", "--binary")).toBe(index);
       expect(gitResult(fixture.repo, ["rev-parse", "--verify", "MERGE_HEAD"]).status).not.toBe(0);
 
-      git(fixture.repo, "restore", "--staged", "--", event, "README.md");
-      await mergeIntoRoot(fixture, worktree, taskId);
+      for (const path of gradePaths) {
+        expect(gitResult(fixture.repo, ["show", `HEAD:${path}`]).status).not.toBe(0);
+        expect(readFileSync(join(fixture.repo, path), "utf8")).toBe("unfinished: true\n");
+      }
       expect(readFileSync(join(fixture.repo, event), "utf8")).toBe('{"type":"block"}\n');
       expect(readFileSync(join(fixture.repo, "README.md"), "utf8")).toBe("unstaged\n");
+      expect(readFileSync(join(fixture.repo, "binary.dat"))).toEqual(Buffer.from([0, 5, 6]));
+      expect(readFileSync(join(fixture.repo, "deleted.txt"), "utf8")).toBe(
+        "delete only in index\n",
+      );
     },
   );
 
@@ -968,6 +993,10 @@ describe("exec worktree ops", () => {
     writeFile(join(worktree.path, "docs", "conflict.md"), "branch version\n");
     commitWorktreeChanges({ context: fixture.context, worktree, taskId });
     const tip = git(fixture.repo, "rev-parse", worktree.branch);
+    writeFile(join(fixture.repo, "README.md"), "staged during failed merge\n");
+    git(fixture.repo, "add", "README.md");
+    writeFile(join(fixture.repo, "README.md"), "working during failed merge\n");
+    const stagedBefore = git(fixture.repo, "diff", "--cached", "--binary");
 
     await expect(
       mergeWorktreeIntoCurrent({
@@ -990,6 +1019,10 @@ describe("exec worktree ops", () => {
     ).rejects.toThrow(/git merge failed/);
 
     expect(git(fixture.repo, "rev-parse", worktree.branch)).toBe(tip);
+    expect(git(fixture.repo, "diff", "--cached", "--binary")).toBe(stagedBefore);
+    expect(readFileSync(join(fixture.repo, "README.md"), "utf8")).toBe(
+      "working during failed merge\n",
+    );
     expect(git(worktree.path, "status", "--porcelain")).toBe("");
   });
 

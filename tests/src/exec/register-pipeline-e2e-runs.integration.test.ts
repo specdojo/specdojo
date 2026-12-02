@@ -1,4 +1,12 @@
-import { chmodSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { reserveProductBranch } from "../../../src/exec/product-branch-records.js";
@@ -455,7 +463,7 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
   );
 
   it(
-    "runs the same pipeline in --worktree mode and merges the result back",
+    "merges the register pipeline while preserving unfinished root grades and staged work",
     { timeout: 60_000 },
     async () => {
       await withRepo(async ({ root, worktreeBase }) => {
@@ -465,6 +473,29 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
           git(root, "rev-list", "--first-parent", "--count", "HEAD"),
         );
         const commitsBefore = Number(git(root, "rev-list", "--count", "HEAD"));
+        const gradePaths = ["results/unfinished.yaml", "criteria/unfinished.yaml"].map(
+          (path) => `${EXECUTION_REL}/grade/${path}`,
+        );
+        for (const directory of ["results", "criteria"]) {
+          mkdirSync(join(root, EXECUTION_REL, "grade", directory), { recursive: true });
+        }
+        // Simulate grade output arriving after the runner's checkpoint, while its executor runs.
+        writeFileSync(
+          join(root, "fake-agent.mjs"),
+          FAKE_PIPELINE_AGENT_SCRIPT.replace(
+            'if (role === "executor") {',
+            `if (role === "executor") {
+            for (const path of ${JSON.stringify(gradePaths.map((path) => join(root, path)))}) {
+              writeFileSync(path, "unfinished: true\\n");
+            }
+            writeFileSync(${JSON.stringify(join(root, "unrelated.txt"))}, "staged work\\n");
+            execFileSync("git", ["-C", ${JSON.stringify(root)}, "add", "--", "unrelated.txt"]);
+          `,
+          ),
+        );
+        // Keep the fixture edit out of the runner's deliverables and commit-count assertions.
+        git(root, "add", "fake-agent.mjs");
+        git(root, "commit", "-m", "simulate concurrent grade");
 
         await runExec([
           "run",
@@ -484,7 +515,7 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
         const ticket = readFileSync(join(root, REGISTER_REL, "pjr-ab12-pipeline-test.md"), "utf8");
         expect(ticket).toContain("item_status: review");
         // PJR-SX7G: start・成果物・review の commit は畳んだ 1 件になり、merge commit と合わせて 2 件。
-        expect(Number(git(root, "rev-list", "--count", "HEAD"))).toBe(commitsBefore + 2);
+        expect(Number(git(root, "rev-list", "--count", "HEAD"))).toBe(commitsBefore + 3);
         const folded = git(root, "log", "-1", "--format=%B", "HEAD^2");
         expect(folded.split("\n")[0]).toBe("exec(register PJR-AB12): pipeline test item");
         expect(folded).toContain("Folded-Exec-Commits: exec(register PJR-AB12): start");
@@ -505,8 +536,15 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
         const worktrees = git(root, "worktree", "list", "--porcelain");
         expect(worktrees).not.toContain("PJR-AB12");
         expect(Number(git(root, "rev-list", "--first-parent", "--count", "HEAD"))).toBe(
-          firstParentBefore + 1,
+          firstParentBefore + 2,
         );
+        for (const path of [...gradePaths, "unrelated.txt"]) {
+          expect(readFileSync(join(root, path), "utf8")).toBe(
+            path === "unrelated.txt" ? "staged work\n" : "unfinished: true\n",
+          );
+          expect(git(root, "ls-tree", "HEAD", "--", path)).toBe("");
+        }
+        expect(git(root, "diff", "--cached", "--name-only")).toBe("unrelated.txt");
         expect(git(root, "log", "-1", "--pretty=%s")).toBe(
           "exec(register PJR-AB12): pipeline test item",
         );

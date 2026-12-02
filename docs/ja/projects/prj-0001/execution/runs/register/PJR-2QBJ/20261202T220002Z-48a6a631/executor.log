@@ -1,0 +1,3 @@
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"tests/src/exec/task-repos.integration.test.ts の未使用 import mergeProductIntoTarget を削除しました。Prettier と差分検査は成功しました。","handoff":["再開時の修正は未使用 import の削除のみ。個票・result は編集していません。","npm run lint:ts を含む指定済み検査は pipeline の指示に従い親 runner に委ねています。修正後の合否を確認してください。","統合後の本体 build と実 agent による exec smoke は、前回の申し送りどおり統合先で確認してください。"],"validations":[{"command":"npx --no-install prettier --write tests/src/exec/task-repos.integration.test.ts","status":"passed","summary":"整形済みであることを確認。"},{"command":"git diff --check","status":"passed","summary":"差分の空白エラーなし。"}]}
+</specdojo_executor_evidence>

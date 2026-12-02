@@ -42,7 +42,6 @@ import { gitOutput, gitResult, type ExecWorktree } from "../../../src/exec/workt
 import {
   commitProductWorktrees,
   integrateTaskRepositories,
-  mergeProductIntoTarget,
   productMergeBlockers,
   projectMergeBlockers,
   syncTaskWorktreesWithIntegrationTargets,
@@ -678,7 +677,7 @@ describe("multi-repository task worktrees", () => {
   });
 
   it.each(["project", "product"])(
-    "rejects unrelated staged changes in the %s before merging any repository",
+    "preserves unrelated staged changes in the %s while integrating repositories",
     async (target) => {
       const fixture = setup();
       const worktree = await prepare(fixture);
@@ -687,19 +686,10 @@ describe("multi-repository task worktrees", () => {
       const checkout = target === "project" ? fixture.repo : app1.repoRoot;
       writeFile(join(checkout, "unrelated.txt"), "keep staged\n");
       git(checkout, "add", "unrelated.txt");
-      const roots = [fixture.repo, ...fixture.products.map((product) => product.repoRoot)];
-      const heads = roots.map((root) => git(root, "rev-parse", "HEAD"));
       const index = git(checkout, "diff", "--cached", "--binary");
 
-      await expect(integrateFixture(fixture, worktree)).rejects.toThrow(
-        /Staged changes.*unrelated\.txt.*git restore --staged/,
-      );
-      if (target === "product") {
-        await expect(mergeProductIntoTarget({ product: app1, message: "merge" })).rejects.toThrow(
-          /Staged changes/,
-        );
-      }
-      expect(roots.map((root) => git(root, "rev-parse", "HEAD"))).toEqual(heads);
+      await integrateFixture(fixture, worktree);
+      expect(gitResult(checkout, ["show", "HEAD:unrelated.txt"]).status).not.toBe(0);
       expect(git(checkout, "diff", "--cached", "--binary")).toBe(index);
       expect(readFileSync(join(checkout, "unrelated.txt"), "utf8")).toBe("keep staged\n");
     },

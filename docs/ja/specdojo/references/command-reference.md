@@ -1173,6 +1173,12 @@ specdojo grade validate --target kata --project prj-0001
 
 `--if-busy fail|wait` は同一 project の grade が実行中の場合の動作を指定します。省略時と `fail` は即時エラー、`wait` は既存 run の lock 解放を待って実行します。待機方針は同じ run ID の再開条件に含めません。Schedule の review 前の grade は `wait` を指定します。
 
+`--commit` は、文書ごとに今回書いた結果と criteria だけを commit します。評価 agent の実行後に登録簿の記帳・run の統合と同じ project の lifecycle 枠を取り、取得待ちの間に評価対象が変わっていないことを確認してから反映・commit・hook の完了まで保持します。別の stage 済み変更は commit に含めません。省略時は従来どおり作業ツリーへの反映だけです。同じ run ID の再開時にも追加でき、未 commit の結果を評価し直さず記録します。commit が失敗した場合も同じ run ID で再開できます。生成された plan・応答・再試行 state はこの commit に含めません。`--dry-run` との併用では commit も行いません。
+
+```bash
+specdojo grade run --target deliverable --project prj-0001 --path <document.md> --run-id quality-check --commit
+```
+
 ネイティブ経路は `--stages 1` と機械 reporter を扱います。`--reference` と `--embed-documents` は plan に反映し、`--kind` は kata の `rulebook` / `recipe` / `sample` / `template` / `all`（既定）を選びます。失敗した文書と理由は run 記録に残し、終了コード 1 を返します。`--max-stage-failures`（既定 3）に達するまでは未完了段を再開できます。`grade run` は翻訳の段を持ちません。finding は日本語の正本で書かれるため通常は翻訳が要らず、旧結果の英語の正本が再掲された場合だけ、必要に応じて `translation-plan` / `localize` で表示用の `message_ja` を作ります。開発用シェルの実験的な 3 段構成は CLI の対象外です。
 
 宣言済み `project.repos` 配下の Markdown は、プロジェクトリポジトリから `../product/docs/document.md` のように指定できます。宣言外のリポジトリや symlink による範囲外への参照は拒否します。
