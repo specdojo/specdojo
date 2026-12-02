@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
@@ -30,9 +30,9 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 
 ## 3. 作業内容
 
-| No  | 作業                        | 担当 | 状態 | メモ                                |
-| --- | --------------------------- | ---- | ---- | ----------------------------------- |
-| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-E338 の統合後の再実行を記録した |
+| No  | 作業                        | 担当 | 状態 | メモ                                             |
+| --- | --------------------------- | ---- | ---- | ------------------------------------------------ |
+| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-E338 の統合後の再実行（19:19 JST）を記録した |
 
 ## 4. 対応結果
 
@@ -149,8 +149,9 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-12-02 01:52 | PJR-3Z3D | sonnet-executor        |
 | 2026-12-02 07:41 | PJR-XDTA | sonnet-executor        |
 | 2026-12-02 08:40 | PJR-E338 | sonnet-executor        |
+| 2026-12-02 19:19 | PJR-E338 | sonnet-executor        |
 
-今回の確認対象は、対象一覧のうち最も新しく統合された PJR-E338 とした（exec commit `78ab3115dd`、2026-12-02 08:37 JST）。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
+今回の確認対象は、対象一覧のうち最も新しく統合された PJR-E338 とした（exec commit `78ab3115dd`、2026-12-02 08:37 JST）。その後の統合（図の lint の paths、check の型の列の検査）は対象一覧の項目ではない。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
 
 申し送り: executor が変更した成果物は本個票のみ。親 runner の検証（lint-ts・lint-fm・lint-md・lint-mermaid・lint-d2・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。
 
