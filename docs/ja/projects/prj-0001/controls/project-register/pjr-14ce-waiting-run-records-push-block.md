@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T21:54:53Z"
   due_on: "2026-12-31"
+  block_reason: "parent validation failed: test-integration"
   derived_from:
     - PJR-3PXM
 ---
@@ -40,13 +41,34 @@ register の run が止まって waiting になると、runner は plan・result
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                         | 担当   | 状態 | メモ                                                                                          |
+| --- | ---------------------------- | ------ | ---- | --------------------------------------------------------------------------------------------- |
+| 1   | waiting 時の記録保存を修正   | DEV    | done | 通常実行・再開に共通の記帳対象へ保存済み state と evidence を追加                             |
+| 2   | 統合テストと旧記録の回帰確認 | DEV    | done | 親検証失敗・統合失敗、別 commit の追加、再開後の揃いと欠落の検出をテストへ追加                |
+| 3   | 運用ガイドと整形を更新       | DEV    | done | wait commit の evidence 保存、配置検査と完了判定の違いを追記                                  |
+| 4   | 親の静的検査・テストを実行   | runner | open | pipeline の指定により executor 内では実行しない。終了後に親 runner が設定済みの検査を実行する |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容と判断
+
+- `src/exec/run/register-worktree.ts` の通常実行・再開に共通する統合処理で、保存済みの `pipeline-state.json` と同じ run の `evidence.json` を記帳対象へ加えた。waiting 時は既存の複製・commit・exec branch 同期へ渡し、再開後の統合でも同じ集合を扱う。
+- evidence を揃えて保存する方式を採用した。親検証の失敗や統合失敗の根拠を統合先から確認でき、配置検査に waiting 専用の除外条件を追加する必要がないため。executor 起動前など evidence がまだない run には仮の evidence を作らない。
+- `validate-records.ts` と commit tree の検査条件は変更していない。統合後に plan・result・evidence が欠けた run を許容する条件も増やしていない。
+- `tests/src/exec/register-wait-records.integration.test.ts` を追加した。親検証と統合の各失敗について、waiting 時と別 commit の追加後、同じ run の再開・統合後に、CI のコマンドと push hook の記録検査入口がともに成功することを確認する。親検証の失敗・再検証成功が evidence に保存されることと、統合後に evidence を削除した場合は両方の検査が失敗することも確認する。
+- `tests/src/exec/register-force-restart.integration.test.ts` は、修正前の不完全な wait commit を明示的に再現する形へ更新した。既存の不完全な記録を `--force-restart` で外す回帰確認を維持する。
+- [[specdojo:exec-operation-guide|exec運用ガイド]] に waiting 時の保存と検査の意味を追記した。CI と hook は共通の `exec validate --records-only` を使い続けるため、`.github/workflows/` と `lefthook.yml` の変更案はない。
+
+### 検証と申し送り
+
+- Prettier の変更ファイル検査、履歴リンク検査、catalog 検査、本体 build は合格した。catalog の未作成文書・再 export 参照に関する警告は残るが、今回の変更対象外であり終了コードは 0。実行コマンドと結果は executor evidence に記録する。
+- `npm run typecheck`、`npm run lint:ts`、`npm run test:unit`、`npm run lint:md` と追加した統合テストを含む `npm run test:integration` は、pipeline の親検証へ委ねる。executor 内では同じ検査を重複実行しない。親検証の合格確認は runner の evidence を正とする。
+- 既に commit された不完全な旧 run の移行は行わない。旧 run は従来どおり再開して記録を揃えるか、[[prj-0001:pjr-3pxm-force-restart-incomplete-run-records|PJR-3PXM の対応]] による `--force-restart` の整理を使う。
+
+### CHANGELOG に書く事項
+
+- 区分: Fixed
+- 行の文案: register の worktree 実行が親検証や統合で waiting になった際、保存済み evidence も wait commit に含め、ほかの変更の push が実行記録の欠落検査で止まる問題を修正。
 
 ## 6. 関連ドキュメント
 

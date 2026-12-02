@@ -67,3 +67,35 @@
       from: open
       to: in-progress
   previous_event_id: reg_df719d556a954023811195801b816eb5
+- v: 1
+  id: reg_d53b1c23dcba483aa57f61d6ae5d7090
+  ts: "2026-12-02T22:06:34Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_41cea72c923e4b01ad56e7cf317a7067
+- v: 1
+  id: reg_a267f36069a94bbebac87195b976794c
+  ts: "2026-12-02T22:07:36Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_d53b1c23dcba483aa57f61d6ae5d7090
