@@ -96,3 +96,16 @@
       from: "parent validation failed: typecheck"
       to: "-"
   previous_event_id: reg_3fff30888ff447cfb538b64b92b5267f
+- v: 1
+  id: reg_2f4a8098f2714742b6f6b5fa599bb464
+  ts: "2026-12-02T12:21:20Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_781f199dcf06485d85e768bc906f0fed
