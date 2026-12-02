@@ -89,3 +89,33 @@ jobs:
           if [ "$TMUX" = true ]; then
             devcontainer exec --workspace-folder "$project" bash -lc               'npx specdojo doctor --devcontainer --tmux && tmux new-session -d -s onboarding && tmux has-session -t onboarding && tmux kill-session -t onboarding'
           fi
+  # Windows では Git Bash（shell: bash）で導入と記帳を確かめる（PJR-4RG8）。
+  # POSIX の挙動に頼る単体テストが落ちたら、外すか直す項目を起票する。
+  windows-git-bash:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run test:unit
+      - name: Pack current source
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Initialize a clean project
+        run: |
+          mkdir -p "$RUNNER_TEMP/onboarding/project"
+          cd "$RUNNER_TEMP/onboarding/project"
+          git init
+          git config --local user.name 'CI'
+          git config --local user.email 'ci@example.invalid'
+          npm init -y
+          npm install --save-dev "$RUNNER_TEMP"/specdojo-*.tgz
+          npx specdojo init --yes --no-tmux
+          npx specdojo register add --project prj-0001 --type todo --title 'CI onboarding'
+          find docs -name 'pjr-*.md' -exec grep -l 'CI onboarding' {} + | grep -q .
+          npx specdojo exec validate --project prj-0001 --records-only
