@@ -96,3 +96,19 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_bcc61d19531b422280d4210df1779dd2
+- v: 1
+  id: reg_b7db5bd4061a46aaa6e4d7634d22be34
+  ts: "2026-12-02T22:19:12Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: lint-ts"
+      to: "-"
+  previous_event_id: reg_7237d7b22dbb49a39caf66842258f96d
