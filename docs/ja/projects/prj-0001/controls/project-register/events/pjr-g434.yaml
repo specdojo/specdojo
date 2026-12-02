@@ -77,3 +77,16 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_d4ed1a27172c489b9e7c4c709bef4ece
+- v: 1
+  id: reg_9e52fa2a2bbe4908a2f2829a3916dcea
+  ts: "2026-12-02T10:42:28Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_613184cdc00c4ef49d8afd7ec5ca41a9

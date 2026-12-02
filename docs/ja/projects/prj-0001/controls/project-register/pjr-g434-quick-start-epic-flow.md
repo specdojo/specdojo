@@ -35,6 +35,11 @@ specdojo:
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-02）: オーケストレーターが空のリポジトリで手順を通したときに止まった点を、入門ガイドの第5章（ja）で直す。PJR-QQYH で配布物の kata の grade の段は直った（統合済み）。
+  - 例の domain `lp-spec` には雛形が無く、catalog-planning の `exec plan` が「No catalog template found for domain」で止まる。例を雛形のある domain（`glossary` など）にし、使える domain の名前を確かめる方法（今の CLI で出せるもの）を書く。
+  - 前提の `pm-roles.yaml`・`pm-members.yaml` の作り方（`title`・`rulebook` が必須）が書かれていない。今の CLI で作る方法（雛形を出すコマンドなど）を実装と `--help` で確かめて書く。
+  - `schedule strategy generate` が、主担当のロールを決められず止まる。`--default-owner` などで主担当を渡す方法を、strategy-planning の段の例に入れる。
+  - 空のリポジトリでの通しは、executor の sandbox で流せなければ流さず、統合の後にオーケストレーターが行う。個票の対応結果には、直した点と、実装と `--help` で確かめた範囲を書く。
 
 ## 4. 作業内容
 
