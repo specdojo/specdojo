@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T14:25:55Z"
   due_on: "2026-12-10"
+  block_reason: "executor reported incomplete: 入門ガイド（ja）の第5章で、2回目の指摘3点を直した。例の domain を雛形のある `glossary` にして確かめ方を書き、`pm-roles.yaml`・`pm-members.yaml` の作り方を書き、strategy-planning の段に個票の `--input` で `--default-owner` を渡す手順を…"
 ---
 
 # PJR-G434 入門ガイドの schedule への展開を、epic から始める正規の手順に直す
