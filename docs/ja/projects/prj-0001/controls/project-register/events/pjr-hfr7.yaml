@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_de031df955c74be8a69430710453d027
+  ts: "2026-12-02T14:15:12Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CDFD の図の色と形を揃える（全体概要の色分け、プロセスグループ別のシーケンス図）
+    - field: description
+      from: ""
+      to: 全体概要の CDFD は囲みの形のままグループの色・線の色・物の流れ・見直しの点線で色分けし、プロセスグループ別の CDFD はユースケース別と同じ形のシーケンス図にして、3 つの図の色を揃える。縦のレーンの比較版は消す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-02）: 全体概要は今の囲みの形のまま色分けする（オーケストレーターの試作 ov2 の形）。プロセスグループ別はユースケース別と同じ形のシーケンス図にし、色は全体概要と同じにする（試作 p02u の形）。ユースケース別は今のシーケンス図のまま色を揃える。縦のレーン（JH69 の 2 回目）は採らない","試作の色: プロセスはグループごとに色を変える（仕入 #fff3e0 と #ef6c00、販売 #e3f2fd と #1565c0、在庫 #f3e5f5 と #7b1fa2、顧客 #e0f7fa と #00838f、締め #fce4ec と #c2185b。塗りと線）。情報の線は出たグループの線の色で太さ 2、データストアから読む線は #78909c の細線、物の流れは #6d4c41 の太さ 4、見直しの線は締めの色の点線、起点のイベントの線は #f9a825 の点線","試作のシーケンス図の形: 縦の線はプロセス（見出しに担当を書き添える）・参加者・委譲先のグループ・データストア。起点のイベントは次のプロセスへの点線の名前（⚡ 付き）にする。D2 のシーケンス図は span の名前を出さないため、プロセスは縦の線の見出しで表す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-JH69"]'
+- v: 1
+  id: reg_bb47ca4ab2824c3b859d6fb0ab77faf3
+  ts: "2026-12-02T14:15:37Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_de031df955c74be8a69430710453d027
+- v: 1
+  id: reg_689b4a8407ed460880a1ca076efad25b
+  ts: "2026-12-02T14:15:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_bb47ca4ab2824c3b859d6fb0ab77faf3
+- v: 1
+  id: reg_b664c1f3c739431c91064779c44d94de
+  ts: "2026-12-02T14:18:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: owner
+      from: _TODO_
+      to: BA
+    - field: due
+      from: _TODO_
+      to: "2026-12-10"
+  previous_event_id: reg_689b4a8407ed460880a1ca076efad25b
