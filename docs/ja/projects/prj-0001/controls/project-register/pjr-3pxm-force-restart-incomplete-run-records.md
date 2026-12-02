@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -39,14 +39,32 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                           | 担当 | 状態 | メモ                                                                                        |
+| --- | ------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------------- |
+| 1   | 再作成前の旧記録の整理と警告   | DEV  | done | 同じ項目の不完全な旧 run を専用 commit で外し、失う記録を破棄前に列挙する                   |
+| 2   | 統合テストの追加               | DEV  | done | 統合失敗からの再作成、完全な過去 run の保持、dry-run、ローカル編集・hook 失敗時の保全を追加 |
+| 3   | 運用ガイドとリリース事項の記録 | DEV  | done | ガイドへ削除・履歴保持・警告・失敗時の扱いを記載。CHANGELOG は未変更                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容と判断
+
+- `src/exec/run/register-restart.ts` に、ライフサイクルのロック内で再作成前の旧記録を整理する処理を追加し、`register-worktree.ts` の worktree 破棄直前から呼び出す。
+- 統合先の HEAD にある同じ項目の run を `exec validate --records-only` と共通の必須記録判定で調べ、不完全な run の追跡済み記録を `exec(register <PJR-ID>): discard incomplete run records` の commit で外す方式にした。worktree の evidence を検証なしで統合先へ転記せず、検査の例外も増やさないためである。**過去の不完全な run の記録を現在のツリーから自動で削除する変更であり、以前の版は Git 履歴に残す。** 完全な過去 run と他項目の記録は対象外とする。
+- worktree にだけある evidence・ログなどの実行記録と、統合先から外す記録を破棄前に警告へ列挙する。統合先の対象記録に未 commit 変更があれば停止し、削除の commit が失敗した場合は対象を復元して worktree を保持する。
+- `tests/src/exec/register-force-restart.integration.test.ts` に、統合失敗で wait commit が残った run を再作成し、`exec validate --records-only` が成功する回帰テストを追加した。完全な履歴の保持、dry-run の無変更、ローカル編集と commit hook 失敗時の保全も検査する。
+- [[specdojo:exec-operation-guide|exec 運用ガイド]] の `--force-restart` の説明を更新した。
+
+### 検証と申し送り
+
+executor で変更ファイルの Prettier 整形と検査、`catalog validate --project prj-0001`、`npm run validate:history-links`、`register build --project prj-0001`、`git diff --check` が成功した。catalog 検証には既存の参照先などの警告があるが、エラーはない。commit hook の機密検査も成功した（stage 済みファイルは 0 件）。型検査、TypeScript lint、Markdown lint、単体テスト、統合テストなどの親検証は、この pipeline の指示に従い executor 内では重複実行せず runner に委ねる。追加した統合テストの実行結果と、完了条件で求める親検証の成功は runner の evidence で確認する。
+
+### CHANGELOG に書く事項
+
+- 区分: Fixed
+- 行の文案: `exec run --register --force-restart` で統合失敗後の run を再作成するとき、不完全な旧実行記録を専用 commit で外し、破棄する evidence・ログを事前に知らせるようにした。旧 run の evidence 欠落が `exec validate --records-only` と push を妨げる問題を修正。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:exec-operation-guide|exec 運用ガイド]]
+- [[specdojo:exec-worktree-guide|exec worktree 運用ガイド]]
