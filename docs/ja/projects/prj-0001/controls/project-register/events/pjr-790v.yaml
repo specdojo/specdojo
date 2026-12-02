@@ -41,3 +41,25 @@
     - field: derived_from
       from: ""
       to: '["PJR-G434"]'
+- v: 1
+  id: reg_34c16bf33e364338b7345a4cba4b1ee4
+  ts: "2026-12-02T11:08:41Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sections "概要", "完了条件", "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: description
+      from: 配布物の sample のうち rulebook が宣言しないもの（cdfd-uc-lanes-sample・cdfd-lanes-sample・cdfd-overview-lanes-sample・opd-sample）の WARN が、利用者のリポジトリの catalog validate・exec run・exec refresh でも出る
+      to: rulebook が宣言しない sample を知らせる `WARN:`（`src/catalog/build.ts`）は、npm package の中の sample も対象にしている。そのため、利用者が直せない配布物の sample の WARN が、利用者のリポジトリの `catalog validate`・`exec run`・`exec refresh` のたびに出る。利用者のリポジトリでは、利用者のリポジトリにある sample（eject したものと project が書いたもの）だけを対象にする。
+  previous_event_id: reg_691554f22ba04b97bf136459df686a80
