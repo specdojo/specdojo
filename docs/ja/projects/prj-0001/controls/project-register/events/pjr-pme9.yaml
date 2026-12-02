@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e1fb1bb4232e477bb55f12e9b8dd4b9c
+  ts: "2026-12-02T11:56:45Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: guarded-push に送ってよい先端を指定するオプションを足す
+    - field: description
+      from: ""
+      to: guarded-push は実行した時点の先端を送るため、dry-run と承認の後に run の統合が commit されると、承認していない commit まで送る。送ってよい先端を指定し、違えば送らずに止まるオプションを足す
+    - field: input
+      from: ""
+      to: '["2026-12-02 に、承認した範囲（4dd90bf7bd..074699828c の 43 件）を確かめた直後に EKEJ・ABQ3 の統合が develop に commit され、guarded-push が 636e48077e まで 54 件を送った（確かめる前の 11 件を含む）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
