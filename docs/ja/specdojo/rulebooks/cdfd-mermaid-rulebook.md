@@ -16,7 +16,7 @@ specdojo:
 
 Conceptual Data Flow Diagram Notation Rulebook for Mermaid
 
-Mermaid で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別 CDFD のシーケンス図は [[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]] に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の種類ごとの描き方と色は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] と同じ意味にそろえ、Mermaid で表せない部分だけを本書で決めます。
+Mermaid で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別 CDFD のシーケンス図は [[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]] に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の構造と受け渡しの意味は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] とそろえます。色と線の外観は本書の「エッジ」「見栄えを整える最小限スタイル」に従い、シーケンス図では Mermaid シーケンス図記法ルールの同名のスタイル節と「受け渡しの矢印」を優先します。
 
 ## 1. 全体方針
 
