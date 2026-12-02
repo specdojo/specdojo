@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-mgcb-conventions-wikilink-id-scope
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-02T13:52:32Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T21:23:17Z"
+  conclusion: plan の共通の規約の雛形と関連の規範で、wikilink の ID を参照先の specdojo.id のまま書く決まりにし、project・product・型の例を書き分けた。生成のコードの誤った namespace の補いを直し、登録簿の 2 件を記帳で直した。docs:dev の未解決の wikilink は 0 件になった。保護された設定（markdown.instructions.md）への追記の案は個票に残した
   derived_from:
     - PJR-ETZ7
 ---

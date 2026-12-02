@@ -40,6 +40,11 @@ specdojo:
 - 型の変更のため、rulebook と sample の組を grade する段はこの項目では流さず、grade が要ることを個票の対応結果に書く（オーケストレーターが統合の後に流す）。
 - 作業を終える前に `npm run -s lint:md`・`npm run lint:d2`・`npm run validate:schema` を通し、親の検証を通す。
 - 保護された設定は変えない。`CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 2 回目の実行（2026-12-03）: 統合の後の型の grade（`cdfd-rulebook` needs-work 87、`cdfd-uc-rulebook` needs-work 94、`cdfd-mermaid-rulebook` needs-work 83）の major を直す。minor は直さなくてよい。
+  - `cdfd-rulebook` の F007: 3 種類の CDFD に同じ色と線を求める決まりと、併せて適用する mermaid のシーケンス図の書き方の rulebook（色を付けない・矢印の書き方が違う）の食い違いを解く。mermaid でも同じ色と線の意味を表せるように書き方の rulebook を揃えるか、色と線の決まりは D2 の書き方に限ると明記するかを決め、理由を個票の対応結果に書く。
+  - `cdfd-rulebook` の F002 と `cdfd-uc-rulebook` の F001: 同じ判断・規定の繰り返しを、1 か所にまとめて参照に置き換える。判断に要る条件と例外は残し、長さだけでは削らない。
+  - `cdfd-mermaid-rulebook` の F003・F012（draft の rulebook を ready の rulebook が併せて適用している）: 状態を ready にするかは人の確定の判断のため、変えない。ready にする案と、そのために満たすべき点を個票の対応結果に書く。
+  - 直した後に、直した型の文書を grade し直すのはオーケストレーターが行う。
 
 ## 4. 作業内容
 

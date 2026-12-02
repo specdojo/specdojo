@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b8d40509b13a493eabaec23021ed5daf
+- v: 1
+  id: reg_e4496851c41f4a168d68f6d4503d3abf
+  ts: "2026-12-02T21:23:27Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・統合テスト・実際の exec run で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: --force-restart で前の run を捨てるとき、統合先に残る前の run の記録が records-only の検査を通る形になるようにし、失う記録を出力で知らせるようにした。統合テストで確かめ、新しい runner での PJR-MGCB の run が通ることを確かめた
+  previous_event_id: reg_f00ec1a0d4954272b93f1d78bd4d0ff1

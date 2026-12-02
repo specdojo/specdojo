@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3pxm-force-restart-incomplete-run-records
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T14:38:52Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T21:23:27Z"
+  conclusion: --force-restart で前の run を捨てるとき、統合先に残る前の run の記録が records-only の検査を通る形になるようにし、失う記録を出力で知らせるようにした。統合テストで確かめ、新しい runner での PJR-MGCB の run が通ることを確かめた
   derived_from:
     - PJR-PZZJ
 ---
