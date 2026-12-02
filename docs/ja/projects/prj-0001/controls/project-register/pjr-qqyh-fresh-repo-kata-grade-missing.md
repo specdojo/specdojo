@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-01T19:30:54Z"
   due_on: "2026-12-10"
-  block_reason: "executor reported incomplete: `src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、…"
   derived_from:
     - PJR-G434
 ---

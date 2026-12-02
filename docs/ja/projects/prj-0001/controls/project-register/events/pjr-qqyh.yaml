@@ -112,3 +112,32 @@
       from: ""
       to: 関連ドキュメント
   previous_event_id: reg_54666553a83340fea456ba72af5caf45
+- v: 1
+  id: reg_579f180af5da43ca960d176776359344
+  ts: "2026-12-02T10:38:06Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: `src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、…"
+      to: "-"
+  previous_event_id: reg_d07ec210d40b4fd3ab233c9de1959516
+- v: 1
+  id: reg_53769a7cd18a4f70b67513059bdb7ff4
+  ts: "2026-12-02T10:40:29Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_579f180af5da43ca960d176776359344
