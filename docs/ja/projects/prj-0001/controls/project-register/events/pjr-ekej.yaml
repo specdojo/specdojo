@@ -51,3 +51,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_2ac538c9a44549e88774341d1bf12908
+- v: 1
+  id: reg_df2280deda2d4c4db3a6d78c789debb0
+  ts: "2026-12-02T11:41:33Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: input
+      from: '["利用者の要望（2026-12-02）: On this Page はドロップダウンで開く、本文の横幅を広くする、表の幅が非常に狭くなる場合はある程度以上で横スクロールにする、フォントや行間で読みやすくする","進め方は 4 つをまとめて 1 件にする案 A（2026-12-02 の利用者の判断）。Web フォントは外から読み込まず、端末のフォントを使う"]'
+      to: '["利用者の要望（2026-12-02）: On this Page はドロップダウンで開く、本文の横幅を広くする、表の幅が非常に狭くなる場合はある程度以上で横スクロールにする、フォントや行間で読みやすくする","進め方は 4 つをまとめて 1 件にする案 A（2026-12-02 の利用者の判断）。Web フォントは外から読み込まず、端末のフォントを使う","v0.12.0 に入れる（2026-12-02 の利用者の判断）"]'
+  previous_event_id: reg_d442be65592d4ddebd623f5ef809855b

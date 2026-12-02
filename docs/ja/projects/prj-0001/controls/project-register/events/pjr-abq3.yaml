@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_7a4870a8f57642ea87d66b4b458ca8aa
+  ts: "2026-12-02T11:40:50Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 英語の入門ガイドを今の日本語版に合わせて翻訳する
+    - field: description
+      from: ""
+      to: PJR-G434 で日本語の入門ガイドの第5章を epic から始める手順に書き直し、英語版には古くなった旨の注記だけを入れた。英語版の全体を今の日本語版に合わせて訳し直し、v0.12.0 に入れる
+    - field: input
+      from: ""
+      to: '["英語の入門ガイドは翻訳して v0.12.0 に入れる（2026-12-02 の利用者の判断）","英語版の `translated_from` は旧形式の commit（482fcc65ea）だけで、`source_hash` と date が無い"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-G434"]'
+- v: 1
+  id: reg_788fcc3cce004f699734c28babf94664
+  ts: "2026-12-02T11:41:13Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_7a4870a8f57642ea87d66b4b458ca8aa

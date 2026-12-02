@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -96,14 +96,85 @@ windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                          | 担当               | 状態 | メモ                                                                                     |
+| --- | ------------------------------------------------------------- | ------------------ | ---- | ---------------------------------------------------------------------------------------- |
+| 1   | 49 ファイルの最初のエラーから原因を調べて分類する             | DEV                | done | 46 件は分類して修正。3 件は未特定                                                        |
+| 2   | 製品の不具合を `src/`・`packages/docs-lint/`・`tools/` で直す | DEV                | done | 下記の表と A・D                                                                          |
+| 3   | POSIX に頼るテストを直すか、理由を付けて Windows で外す       | DEV                | done | 下記の表                                                                                 |
+| 4   | CI の環境の 3 件の変更の案を書く                              | DEV                | done | 下記 B。`.github/workflows/` は変えていない                                              |
+| 5   | Windows の CI で通ることを確かめる                            | オーケストレーター | open | executor では Windows を流せない。統合と push の後に windows-git-bash のジョブで確かめる |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+CI のログは読めないため、概要の表の最初のエラーとコードから原因を推定した。最初のエラーの後ろに別の失敗が隠れているファイルもありうる。Linux では、変更したテストを流して通ることを確かめた。Windows で通ったかは確かめていない。
+
+| テストのファイル                                             | 原因                                                                                                                                  | 分類                                       | 直した内容                                                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `tests/packages/docs-lint/history-links.test.ts`             | docs-lint の入口が `--import` に tsx の Windows の絶対パスを渡し、`c:` を URL の scheme と読まれて子が起動しない                      | 製品の不具合                               | `packages/docs-lint/bin/specdojo-docs-lint.js` で file URL にして渡す                     |
+| `tests/packages/docs-lint/rulebook-schema-enums.test.ts`     | 製品は `/` 区切りを返すが、期待値を `join()`（`\`）で組んでいた                                                                       | テストの書き方                             | 期待値を `/` に揃える                                                                     |
+| `tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts` | `remark`・`markdownlint` を `node_modules/.bin` の shim のまま shell なしで起動し、Windows の `.cmd` が起動できない                   | 製品の不具合                               | パッケージの `bin` の JS を `process.execPath` で起動する                                 |
+| `tests/packages/docs-lint/yaml-deliverable-type.test.ts`     | history-links と同じ（tsx の `--import`）                                                                                             | 製品の不具合                               | 同上                                                                                      |
+| `tests/packages/docs-site/chat.test.ts`                      | `packages/docs-site` の依存（`@vue/compiler-dom`）が CI で入っていない                                                                | CI の環境                                  | テストは変えない。CI の変更の案（下記 B）                                                 |
+| `tests/packages/docs-site/gen-mermaid-svg.test.ts`           | `@mermaid-js/mermaid-cli` が CI で入っていない                                                                                        | CI の環境                                  | 同上                                                                                      |
+| `tests/src/catalog/plan-command.test.ts`                     | `catalog plan scaffold` が plan を作らない。最初のエラーだけでは原因を絞れなかった                                                    | 未特定                                     | 未対応（下記 C）                                                                          |
+| `tests/src/commands/build-command.test.ts`                   | mock の `selfRunArgs` が shim 名 `specdojo` を返し、Windows では `cmd.exe` で包まれる                                                 | テストの書き方                             | mock を shim でない実行ファイル名にする                                                   |
+| `tests/src/commands/orchestrator.test.ts`                    | 期待値が POSIX の絶対パス。製品側も Claude の `Edit(...)` 規則を Windows の生のパスで組んでいた                                       | 製品の不具合・テストの書き方               | `claudeRulePath` を足し `Edit(//d/...)` の形にする。期待値を `resolve()` で組む           |
+| `tests/src/devcontainer/host-script-docker.test.ts`          | 偽の docker を実行ビットと shebang で PATH に置き `/bin/sh` で起動する                                                                | Windows では意味の無いもの                 | `describe.skipIf` で外し、理由をコメントに書く                                            |
+| `tests/src/devcontainer/host-script.test.ts`                 | 実行ビット（`0o111`）の確認と、偽のコマンドで host script を流すテスト                                                                | Windows では意味の無いもの                 | 実行ビットの確認を Windows で飛ばし、script の振る舞いの `describe` を外す                |
+| `tests/src/devcontainer/scaffold.test.ts`                    | post-create.sh の symlink の確認（Dev Container の中の処理）                                                                          | Windows では意味の無いもの                 | その `it` を外す                                                                          |
+| `tests/src/docs/template-resolution.test.ts`                 | Windows のパスを `RegExp` に入れ、`\` が escape として読まれた                                                                        | テストの書き方                             | 文字列の部分一致で確かめる                                                                |
+| `tests/src/exec/agent-config-allow-commands.test.ts`         | 期待値が POSIX の絶対パス（製品は `resolve()` して `D:/...` を返す）                                                                  | テストの書き方                             | `tests/helpers/platform-path.ts` の `resolvedSlashPath` で期待値を組む                    |
+| `tests/src/exec/deliverable.test.ts`                         | native のパスを `/` の正規表現で照合していた                                                                                          | テストの書き方                             | `/` に直してから照合する                                                                  |
+| `tests/src/exec/draft-plan.test.ts`                          | ドライブをまたぐ plan の規約の参照（下記 A）                                                                                          | 製品の不具合                               | `src/shared/plan-conventions.ts` を直す                                                   |
+| `tests/src/exec/limit.test.ts`                               | `resets 2:20am (Asia/Tokyo)` の IANA のタイムゾーン名を読めず、ローカルの時差で代用していた。JST の手元では通り、UTC の CI で落ちる   | 製品の不具合                               | `src/exec/limit.ts` で IANA 名を `Intl` で時差にする（`TZ=UTC` で再現と解消を確認）       |
+| `tests/src/exec/opencode-permissions.test.ts`                | 期待値が POSIX の絶対パス                                                                                                             | テストの書き方                             | `resolvedSlashPath` で期待値を組む                                                        |
+| `tests/src/exec/plan-conventions.test.ts`                    | `taskRecordPrefixes` は `/` を返すが、期待値が native だった                                                                          | テストの書き方                             | 期待値を `/` に揃える                                                                     |
+| `tests/src/exec/plan-implementation-evidence.test.ts`        | ドライブをまたぐ plan の規約の参照（下記 A）                                                                                          | 製品の不具合                               | 同上（A）                                                                                 |
+| `tests/src/exec/plans-generated-kata.test.ts`                | ドライブをまたぐ plan の規約の参照（下記 A）                                                                                          | 製品の不具合                               | 同上（A）                                                                                 |
+| `tests/src/exec/plans.test.ts`                               | ドライブをまたぐ plan の規約の参照（下記 A）                                                                                          | 製品の不具合                               | 同上（A）                                                                                 |
+| `tests/src/exec/register-plan-escape.test.ts`                | ドライブをまたぐ plan の規約の参照（下記 A）                                                                                          | 製品の不具合                               | 同上（A）                                                                                 |
+| `tests/src/exec/register-resume.test.ts`                     | artifacts の無い run から復元した plan・result の ref が `\` 区切りになる                                                             | 製品の不具合                               | `src/exec/register-resume.ts` で ref を `/` 区切りにする                                  |
+| `tests/src/exec/review-kata.test.ts`                         | 型の参照（rulebook・sample）が `_MISSING_` に解決され、成果物の評価も呼ばれない。経路が深く特定できなかった                           | 未特定                                     | 未対応（下記 C）                                                                          |
+| `tests/src/exec/run/inplace.test.ts`                         | command Job の手順が POSIX の sh の構文。Windows の job の手順は `cmd.exe` で動く                                                     | Windows では意味の無いもの                 | その `it` を外す                                                                          |
+| `tests/src/exec/run/track-filter.test.ts`                    | `EBUSY`。`afterEach` は先に `chdir` で戻っており、開いたままのファイルか子プロセスが残っているとみられるが、特定できなかった          | 未特定                                     | 未対応（下記 C）                                                                          |
+| `tests/src/exec/scaffold-viewpoints.test.ts`                 | `scaffoldViewpoints` が出力先のディレクトリを `/` だけで切り出し、Windows では作らない                                                | 製品の不具合                               | `src/review/plan.ts` で `dirname()` を使う                                                |
+| `tests/src/exec/task-repos.test.ts`                          | 期待値が POSIX の絶対パス。製品の Claude の `Edit(...)` 規則も Windows の形でなかった                                                 | 製品の不具合・テストの書き方               | `claudeRulePath` を足す。期待値を `resolve()` で組み、`claudeRulePath` の単体テストを足す |
+| `tests/src/exec/validate-records.test.ts`                    | 製品は `/` 区切りを報告するが、期待値が native だった。symlink の作成も含む                                                           | テストの書き方・Windows では意味の無いもの | 期待値を `/` に揃え、symlink のテストを外す                                               |
+| `tests/src/exec/validation-metrics.test.ts`                  | 親の検証の reporter（`tests/helpers/parent-validation-reporter.ts`）が native の区切りで報告していた                                  | テストの書き方                             | reporter で `/` に揃える                                                                  |
+| `tests/src/exec/watch-control.test.ts`                       | プロセスの cwd を POSIX のパスで与えていたが、製品は native の区切りで分ける                                                          | テストの書き方                             | `path.join()` で cwd を組む                                                               |
+| `tests/src/exec/worktree.test.ts`                            | fixture が POSIX の `node_modules/.bin/tsx`・`specdojo` を置いていた（製品は Windows では `tsx/dist/cli.mjs`・`specdojo.cmd` を見る） | テストの書き方                             | `tsxCliPath`・`binShimName` で fixture と期待値を組む                                     |
+| `tests/src/grade/grade.test.ts`                              | native のパスを `/` を含む文字列で照合していた                                                                                        | テストの書き方                             | `/` に直してから照合する                                                                  |
+| `tests/src/init/environment.test.ts`                         | 実行ビットの確認                                                                                                                      | Windows では意味の無いもの                 | Windows では飛ばす                                                                        |
+| `tests/src/job/job.test.ts`                                  | 手順が POSIX の sh の構文。Windows の job の手順は `cmd.exe` で動く                                                                   | Windows では意味の無いもの                 | `describe.skipIf` で外す                                                                  |
+| `tests/src/job/noop.test.ts`                                 | ドライブをまたぐ plan の規約の参照（下記 A）                                                                                          | 製品の不具合                               | 同上（A）                                                                                 |
+| `tests/src/register/approach.test.ts`                        | 索引から得た対象のパスが `\` 区切りになり、`--target-path` の検査で落ちた                                                             | 製品の不具合                               | `src/register/deliverable-target.ts` を直す（下記 D）                                     |
+| `tests/src/register/catalogless-target.test.ts`              | `--target-path` が `\` を区切りとして受け付けない。symlink の作成も含む                                                               | 製品の不具合・Windows では意味の無いもの   | D の修正。`docs\outside.md` を拒む例を POSIX だけにし、symlink のテストを外す             |
+| `tests/src/register/external-project.test.ts`                | 製品は Windows で `specdojo.cmd` を `cmd.exe` で起動するが、期待値は shim を直接起動していた                                          | テストの書き方                             | 期待値を `platformSpawn` で組む                                                           |
+| `tests/src/review/plan.test.ts`                              | scaffold-viewpoints と同じ                                                                                                            | 製品の不具合                               | 同上                                                                                      |
+| `tests/src/shared/dist-freshness.test.ts`                    | 中断の案内のパスが `\` 区切りになる                                                                                                   | 製品の不具合                               | `src/shared/dist-freshness.ts` で表示を `/` にする                                        |
+| `tests/src/shared/reference-directories.test.ts`             | Claude の `Edit(...)` 規則が Windows の生のパスだった                                                                                 | 製品の不具合・テストの書き方               | `claudeRulePath` で期待値を組む                                                           |
+| `tests/src/shared/specdojo-config-command.test.ts`           | 一時ディレクトリへ `chdir` したまま `finally` で消していた（`EBUSY`）                                                                 | テストの書き方                             | `finally` で先に元のディレクトリへ戻す                                                    |
+| `tests/src/shared/specdojo-config.test.ts`                   | `base_path` との結合に `join()` を使い、設定のパスが `\` で返る                                                                       | 製品の不具合                               | `src/shared/specdojo-config.ts` で `posix.join()` にする                                  |
+| `tests/src/shared/workspace-scaffold.test.ts`                | specdojo-config-command と同じ（`EBUSY`）                                                                                             | テストの書き方                             | 同上                                                                                      |
+| `tests/tools/check-src-imports-in-dependencies.test.ts`      | 違反の報告のパスが `\` 区切りになる                                                                                                   | 製品の不具合                               | `tools/check-src-imports-in-dependencies.mjs` で `/` にする                               |
+| `tests/tools/grade-per-document.test.ts`                     | `readdirSync` の native のパスを `/` で照合していた                                                                                   | テストの書き方                             | `/` に直してから照合する                                                                  |
+| `tests/tools/lint-mermaid.test.ts`                           | `@mermaid-js/mermaid-cli` が CI で入っていない                                                                                        | CI の環境                                  | CI の変更の案（下記 B）                                                                   |
+
+### 5.1. 補足
+
+- A（plan の規約の参照）: CI ではリポジトリが `D:`、一時ディレクトリが `C:` にある。リポジトリの印（`.git`・`.specdojo/specdojo.config.json`）の無い一時ディレクトリの plan は、起点が SpecDojo の root（`D:`）になる。ドライブをまたぐと相対パスにできず、絶対パスの参照になって検証で落ちていた。印が見つからず、SpecDojo の root が別のドライブにあるときは、plan のドライブの直下を起点にした。POSIX では root が常に `/` なので、動きは変わらない。
+- B（CI の変更の案）: `.github/workflows/onboarding.yml` の `windows-git-bash` ジョブで、`npm ci` の後に `npm --prefix packages/docs-site ci` を足す。`deploy.yml` と同じ手順。Chromium の download が重ければ、その段に `PUPPETEER_SKIP_DOWNLOAD: "true"` を付けて、3 件が通るかを確かめる。
+- C（未特定の 3 件）: `tests/src/catalog/plan-command.test.ts`・`tests/src/exec/review-kata.test.ts`・`tests/src/exec/run/track-filter.test.ts` は、上の修正（`base_path` の結合・`--target-path`・パスの区切り）で直る可能性がある。次の Windows の CI のログで、残っていれば失敗の全文から別の項目で調べる。
+- D（`--target-path`）: Windows に限り `\` を区切りとして受け付ける。POSIX では `\` がファイル名の文字なので、これまでどおり拒む。索引から得た対象のパスと、symlink の検査の相対パスも `/` に揃えた。
+- `limit` の修正で、`(Asia/Tokyo)` のように IANA の名前の付いた解除時刻は、Linux でも host のタイムゾーンによらず、その名前の時差で読むようになる。host が JST なら、これまでと同じ結果になる。
+
+### 5.2. CHANGELOG に書く事項
+
+区分: 不具合修正
+
+- Windows で、`specdojo-docs-lint` の `yaml-schema`・`history-links` などの検査と、`markdownlint`・`remark` が起動しない不具合を直しました。`register add` の `--target-path` が区切りの `\` を受け付けない不具合、設定のパス（`base_path` との結合）が `\` 区切りで返る不具合、一時ディレクトリなど別のドライブにある plan の規約の参照が検証で落ちる不具合も直しました。Claude へ渡す追加のディレクトリの編集の許可は、Claude が照合する `//c/...` の形で渡すようにしました（PJR-03EC）。
+- agent の利用上限の通知にある `resets 2:20am (Asia/Tokyo)` のような IANA のタイムゾーン名を読み、host のタイムゾーンによらず解除時刻を求めるようにしました（PJR-03EC）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-4rg8-windows-git-bash]]: Windows と Git Bash の CI を足した派生元。
