@@ -199,3 +199,16 @@
       from: "parent validation failed: test-integration"
       to: "-"
   previous_event_id: reg_0f6648f4ab774559935baa01404fa24c
+- v: 1
+  id: reg_f3ca3aeb3d6340ceae97c647cc9df8a7
+  ts: "2026-12-02T22:53:32Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-02T22:51:09.460Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_465fb6be46d447bc9b8c6495d9a2fa40
