@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-790V"]'
+- v: 1
+  id: reg_a13827cad5f443d4a3e345cc3d24d35c
+  ts: "2026-12-02T11:22:54Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_630fb3e3eb6d42d8b01e39f02fc08751

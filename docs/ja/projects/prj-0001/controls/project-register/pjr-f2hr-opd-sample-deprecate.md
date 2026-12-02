@@ -29,7 +29,12 @@ opd-rulebook が分冊の sample を宣言するようになり、単冊の形�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `docs/ja/specdojo/samples/opd-sample.md` を、ID とファイル名の標準の非推奨化の規則（id は変えず、`status: deprecated` にして trash へ移す）に従って非推奨にする。kata に trash の置き場の決まりが無い場合は、標準と `deliverable trash` の実装を確かめて置き場を決め、理由を個票の対応結果に書く。
+- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-kata.yaml` の `opd-sample` の項目を、カタログの非推奨の扱いに合わせて直す。`catalog validate` を通す。
+- 型の schedule の kata-review-all は終わった track のため、strategy と track は書き換えない。`exec validate` が非推奨にした sample の参照で失敗する場合だけ、最小の直しを行い、理由を対応結果に書く。
+- `npm run -s lint:md`・`specdojo catalog validate`・`specdojo exec validate` を通し、親の検証を通す。
+- SpecDojo 自身のリポジトリの `catalog validate` で、`opd-sample` の「no rulebook declares it」の WARN が出なくなることを確かめる。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
