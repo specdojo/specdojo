@@ -10,7 +10,7 @@ import {
 import { displayIdFromRegisterEventFilename, REGISTER_EVENTS_DIRNAME } from "../register/events.js";
 import { displayIdFromTicketFilename } from "../register/item.js";
 import { isGradeCheckpointPath } from "./grade-checkpoint.js";
-import { stagedMergeBlocker } from "../shared/git.js";
+import { suspendStagedChanges } from "./merge-staged-changes.js";
 import {
   appendGitFailureLog,
   gitOutput,
@@ -347,6 +347,7 @@ export async function mergeWorktreeIntoCurrent(params: {
   let lockDir = "";
   let released: RootWorkingCopy[] = [];
   let merged = false;
+  let restoreStaged: (() => void) | undefined;
   let fold: { folded: string; previousTip: string } | null = null;
   let releasePaths = (params.releaseRootPaths ?? []).map((path) =>
     repoRelative(context.repoRoot, path),
@@ -360,8 +361,6 @@ export async function mergeWorktreeIntoCurrent(params: {
         lockStaleMs: DEFAULT_LOCK_STALE_MS,
       });
     }
-    const stagedBlocker = stagedMergeBlocker(context.repoRoot);
-    if (stagedBlocker) throw new Error(stagedBlocker);
     if (!params.dryRun) {
       // Canonical grades may have been refreshed in the root after branching. Release only
       // the checkpoint copies; refuse to discard a newer root-side evaluation.
@@ -456,6 +455,7 @@ export async function mergeWorktreeIntoCurrent(params: {
     if (params.foldMessage && !params.ffOnly) {
       fold = foldBeforeMerge(context.repoRoot, worktree.branch, compareBase, params.foldMessage);
     }
+    restoreStaged = suspendStagedChanges(context.repoRoot);
     const mergeArgs = params.ffOnly
       ? ["merge", "--ff-only", worktree.branch]
       : params.message
@@ -528,10 +528,14 @@ export async function mergeWorktreeIntoCurrent(params: {
       throw new Error(`git merge failed: ${summary}`);
     }
   } finally {
-    if (merged) await runBuildIfStaleAfterMerge(context.repoRoot);
-    if (!merged && fold) restoreFoldedExecBranch(context.repoRoot, worktree.branch, fold);
-    if (!merged && released.length > 0) restoreRootWorkingCopies(context.repoRoot, released);
-    if (lockDir) releaseSchedulerLock(lockDir);
+    try {
+      restoreStaged?.();
+    } finally {
+      if (merged) await runBuildIfStaleAfterMerge(context.repoRoot);
+      if (!merged && fold) restoreFoldedExecBranch(context.repoRoot, worktree.branch, fold);
+      if (!merged && released.length > 0) restoreRootWorkingCopies(context.repoRoot, released);
+      if (lockDir) releaseSchedulerLock(lockDir);
+    }
   }
 }
 

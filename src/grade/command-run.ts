@@ -25,6 +25,11 @@ export function registerGradeRunCommand(grade: Command, runtime?: GradeAgentRunt
     .option("--work-dir <directory>", "Repository-relative run state directory")
     .option("--isolate-pipeline-state", "Keep retry state inside this run directory")
     .option("--if-busy <policy>", "Project grade lock policy: fail or wait")
+    .option(
+      "--commit",
+      "Commit each document's result and criteria under the lifecycle lock",
+      false,
+    )
     .option("--reference <path>", "Comparison reference document")
     .option(
       "--reference-per-kind",
