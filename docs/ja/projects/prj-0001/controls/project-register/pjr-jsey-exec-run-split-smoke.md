@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  conclusion: PCBA・E338 の統合後の exec run --register が通った
+  completed_at: "2026-12-02T10:20:46Z"
+  conclusion: PJR-PCBA と T1Q7 の反映の後の smoke が通った
   autopilot: approved
 ---
 

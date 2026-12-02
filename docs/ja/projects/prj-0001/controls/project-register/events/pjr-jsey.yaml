@@ -6609,3 +6609,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_fd30ba16d0d6476c9fabe2658072a7ed
+- v: 1
+  id: reg_eae194c9d9f84b9cb383118176c6b2c0
+  ts: "2026-12-02T10:20:46Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: smoke の確かめが通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: PCBA・E338 の統合後の exec run --register が通った
+      to: PJR-PCBA と T1Q7 の反映の後の smoke が通った
+  previous_event_id: reg_ea2ded5a1d414163bfbdfee85ddfb96a
