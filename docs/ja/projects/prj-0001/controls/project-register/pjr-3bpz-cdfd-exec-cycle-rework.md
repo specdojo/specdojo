@@ -28,6 +28,7 @@ cdfd-exec-cycle の最新の grade（needs-work）の major の指摘を直す�
 ## 2. 入力
 
 - 夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）
+- 2026-12-02 の判断 b: 登録項目は評価（P-08）を経ずに完了（P-11）へ進んでよい。全体概要にこの経路を足す（利用者の判断）
 
 ## 3. 完了条件
 
@@ -40,6 +41,7 @@ cdfd-exec-cycle の最新の grade（needs-work）の major の指摘を直す�
 - `CHANGELOG.md` は変えない。
 
 - 2 回目の実行（2026-12-02）: 1 回目の後の再 grade（grade の結果の `cdfd-exec-cycle`、needs-work 87）で残った severity が major の指摘 3 件を直す。1 回目と同じく minor は直さなくてよい。業務の判断が要り、実装や関連の文書で確かめられない点は、`_UNDECIDED_` を付けて残し、個票の対応結果に理由を書いたうえで完了として報告してよい。
+- 3 回目の実行（2026-12-02）: 利用者の判断（入力の 2026-12-02 の判断 b）に従い、2 回目の後の再 grade で残った major の F001・F009（登録項目が `P-08` を経ずに `P-11` へ進む経路）を直す。`docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md` の該当の `_UNDECIDED_` を判断に沿った記述へ置き換え、`docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md` の実行サイクルの表と図に、登録項目は評価（`P-08`）を経ずに完了（`P-11`）へ進む経路があることを足す。全体概要は、この経路の記述だけを変えてよい。この論点に関係しない `_UNDECIDED_` は残す。 この回に限り、上の「変えない」の条件の例外とする。
 
 ## 4. 作業内容
 

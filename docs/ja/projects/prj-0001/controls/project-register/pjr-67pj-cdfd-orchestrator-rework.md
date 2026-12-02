@@ -28,6 +28,8 @@ cdfd-orchestrator の最新の grade（needs-work）の major の指摘を直す
 ## 2. 入力
 
 - 夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）
+- 2026-12-02 の判断 a: 実行機会の判定（予定の時刻・取りこぼし・busy）は routine 系が担う。実装に合わせ、ユースケース別の CDFD を直す（利用者の判断）
+- 2026-12-02 の判断 c: Orchestrator は人の承認を条件に稼働構成へ書いてよい。P-12 の作業の代行として全体概要に足す（利用者の判断）
 
 ## 3. 完了条件
 
@@ -38,6 +40,7 @@ cdfd-orchestrator の最新の grade（needs-work）の major の指摘を直す
 - ほかのプロセスグループの CDFD、全体概要の CDFD、業務プロセス仕様は変えない。直す必要がある点を見つけたら、個票の対応結果に書く。
 - 作業を終える前に `npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。
+- 2 回目の実行（2026-12-02）: 利用者の判断（入力の 2026-12-02 の判断 a・c）に従い、再 grade で残った major の F002・F003・F011 を直す。`docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md` の実行機会の判定の責務と稼働構成への書き込みの `_UNDECIDED_` を、判断に沿った記述へ置き換える。実行機会の判定は routine 系が担い、Orchestrator は起動・停止・再開の調整を担う。Orchestrator は人の承認を受けた稼働構成の変更を、稼働構成管理（`P-12`）の作業として代わりに書き込める。`docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md` の `P-12` の説明と「Orchestrator による PDCA の調整」の図に、この代行を足す。全体概要は、この点の記述だけを変えてよい。routine 系のユースケース別の CDFD は別の項目（PJR-3GT6）で直すため変えない。定時の起動を発行する主体の `_UNDECIDED_` は残す。 この回に限り、上の「変えない」の条件の例外とする。
 
 ## 4. 作業内容
 
