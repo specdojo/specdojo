@@ -29,11 +29,12 @@ docs:dev の warning で、data-flow・data-flow-pdca の track が strategy か
 ## 3. 完了条件
 
 - `data-flow`・`data-flow-pdca` の track（`docs/ja/projects/prj-0001/schedule/` の strategy と track）が使われていないことを確かめる。確かめるのは、終わっていないタスクが無いこと、ほかの track・strategy・epic・routine・job から参照されていないこと。結果を個票の対応結果に書く。
-- 使われていなければ、schedule の rulebook とガイドにある廃棄・非推奨の決まりに従って廃棄する。決まりが無ければ、`status: deprecated` にして置き場を決め、決めた内容と理由を対応結果に書く。過去の実行記録（イベント・run）は消さない。
-- `docs/ja/projects/prj-0001/timeline/tml-index.yaml` は、`dashboard build` が今も読んでいるため、無くしたときに dashboard の出力（全体計画の表示など）が変わらないかを確かめる。変わらなければ廃棄し、変わる場合は廃棄せずに、何が変わるかと移行に要ることを対応結果に書く。
+- 使われていなければ、schedule の rulebook とガイドにある廃棄・非推奨の決まりに従って廃棄する。廃棄する strategy・track・milestone の定義は、`status: deprecated` にして、ID とファイル名の標準の trash の決まりどおり `docs/ja/projects/prj-0001/trash/` に連番を付けずに平らに `git mv` で置く（2026-12-02 の利用者の判断）。新しい置き場は作らない。過去の実行記録（イベント・run）は消さない。
+- `docs/ja/projects/prj-0001/timeline/tml-index.yaml` は、`dashboard build` が今も読んでいるため、無くしたときに dashboard の出力（全体計画の表示など）が変わらないかを確かめる。変わらなければ、消さずに `status: deprecated` にして同じ trash へ移し、変わる場合は廃棄せずに、何が変わるかと移行に要ることを対応結果に書く。
 - 廃棄の後に、`specdojo exec validate`・`specdojo schedule build`（対象の track）・`specdojo dashboard build` が通り、docs:dev の起動で出ていた track と strategy の食い違いの warning と、`tml-index.yaml` の非推奨の warning が出なくなることを確かめる。
 - 作業を終える前に `npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。利用者向けの変更ではないため、「CHANGELOG に書く事項」は「なし」と書く。
+- 登録簿の過去の個票（`pjr-*.md`）は、リンクの書き換えも含めて一切変えない。trash へ移しても id は残るため、過去の個票のリンクは解決する。
 
 ## 4. 作業内容
 
