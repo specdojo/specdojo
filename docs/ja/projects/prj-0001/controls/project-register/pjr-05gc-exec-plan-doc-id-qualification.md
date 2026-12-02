@@ -20,7 +20,7 @@ specdojo:
 
 ## 1. 概要
 
-src/exec-plans.ts は depends_on と targets の doc id を常に `<project-id>`:`<local_id>` で組み立てるが、id-and-file-naming-standard ではプロダクト文書（docs/ja/product/）はローカル ID、プロジェクト文書は `<project-id>`:`<local-id>` である。product 配下の 17 文書はすべて修飾なしのため、cdfd-action など product 成果物の plan では depends_on の `prj-0001:cdfd-overview` が索引で解決できず executor にパスが渡らない。plan frontmatter の targets も作成される文書の ID と食い違う。旧 cdfd 10 件だけが標準に反して修飾付きだったため表面化していなかった。カタログの解決済みパスから frontmatter の id を読むか、配置で修飾の有無を決めて解決する。
+src/exec-plans.ts は depends_on と targets の doc id を常に `<project-id>`:`<local_id>` で組み立てるが、id-and-file-naming-standard ではプロダクト文書（docs/ja/product/）はローカル ID、プロジェクト文書は `<project-id>`:`<local-id>` である。product 配下の 17 文書はすべて修飾なしのため、cdfd-action など product 成果物の plan では depends_on の [[prj-0001:cdfd-overview]] が索引で解決できず executor にパスが渡らない。plan frontmatter の targets も作成される文書の ID と食い違う。旧 cdfd 10 件だけが標準に反して修飾付きだったため表面化していなかった。カタログの解決済みパスから frontmatter の id を読むか、配置で修飾の有無を決めて解決する。
 
 ### 1.1. 観測
 
@@ -31,7 +31,7 @@ Task: T-DATA-FLOW-PDCA-cdfd-action-010 — cdfd-overview と Kata に基づく�
 Unresolved ID reference(s): prj-0001:cdfd-overview
 ```
 
-生成した plan の「対象成果物」節は `depends_on` を `prj-0001:cdfd-overview` として列挙するが、
+生成した plan の「対象成果物」節は `depends_on` を `[[prj-0001:cdfd-overview]]` として列挙するが、
 [[cdfd-overview]] の ID は `cdfd-overview` であり、doc-index に `prj-0001:cdfd-overview` は無い。
 
 ### 1.2. 原因
