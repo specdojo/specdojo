@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -37,14 +37,27 @@ docs:dev の監視が execution/exec/.locks の一時ファイルの変化を ka
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                | 担当 | 状態 | メモ                                                                             |
+| --- | ----------------------------------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------- |
+| 1   | `syncFile` に `isStagingSkippedFile` を当て、実行の記録・ロックのファイルを写さない | DEV  | done | `packages/docs-site/.vitepress/kata-staging.ts`                                  |
+| 2   | `syncFile` で写すときの `ENOENT` を消えたものとして扱い、それ以外のエラーは投げ直す | DEV  | done | `copyUnlessMissing` を追加                                                       |
+| 3   | 単体テストを追加する                                                                | DEV  | done | `tests/packages/docs-site/kata-staging.test.ts`                                  |
+| 4   | 型検査・単体テストを通す                                                            | DEV  | done | 1 回目の型検査の失敗（テストのクロージャ内の `root`）を直した。検証は親の runner |
+| 5   | `docs:dev` での確かめ                                                               | 人   | open | 統合の後にオーケストレーターが行う（完了条件のとおり）                           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `packages/docs-site/.vitepress/kata-staging.ts` の `syncFile` の先頭で `isStagingSkippedFile` を判定し、起動時の一括の複製と同じく `execution/` の下の `.json`・`.log`・plan・result などを閲覧用のツリーへ写さないようにした。
+- 存在を確かめてから写す作りをやめ、`copyUnlessMissing` で写してみて `ENOENT` なら消えたものとして扱うようにした。消えたときは同梱文書、入口のページの順に戻し、どちらも無ければ閲覧用のツリーから消す。`ENOENT` 以外のエラーは投げ直す。
+- mermaid と d2 の監視は、どちらも `config.mts` から同じ `kataStaging.syncFile` を呼ぶため、両方の経路で上の扱いが効く。
+- 単体テストに、ロックの `owner.json` を写さないこと、消えたファイルで落ちず閲覧用のツリーからも消えること、ふつうの `.md` を写すことを足した。
+- 残課題: `docs:dev` での確かめは、統合の後にオーケストレーターが行う。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `docs:dev` の実行中に、実行中の run のロックなど一時ファイルが写す前に消えると、開発サーバが `ENOENT` で落ちる問題を直した。実行の記録やロックのファイルは、起動時と同じく閲覧用のツリーへ写さない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 関連する登録簿の項目: PJR-03EC（不具合を観測した run）、PJR-EKEJ（表示の確かめにこの修正を要する）。
