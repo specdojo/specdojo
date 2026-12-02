@@ -38,3 +38,16 @@
     - field: due
       from: ""
       to: "2026-12-10"
+- v: 1
+  id: reg_6844e821d3c4458d957b346a4cd9b454
+  ts: "2026-12-02T11:53:50Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_b8b99b47b1f54536a058a68d2cca424c
