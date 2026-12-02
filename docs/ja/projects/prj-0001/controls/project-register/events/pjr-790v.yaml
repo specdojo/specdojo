@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_691554f22ba04b97bf136459df686a80
+  ts: "2026-12-02T10:51:26Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: rulebook が宣言しない配布物の sample の WARN を利用者のリポジトリで出さない
+    - field: description
+      from: ""
+      to: 配布物の sample のうち rulebook が宣言しないもの（cdfd-uc-lanes-sample・cdfd-lanes-sample・cdfd-overview-lanes-sample・opd-sample）の WARN が、利用者のリポジトリの catalog validate・exec run・exec refresh でも出る
+    - field: input
+      from: ""
+      to: '["2026-12-02 に空のリポジトリで入門ガイドの第5章を通したとき、npm package の sample の WARN が利用者の操作のたびに出た（PJR-G434 の確かめ）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-G434"]'
