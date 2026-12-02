@@ -34,6 +34,10 @@ grade は結果と criteria を主の作業ツリーに書くだけで commit �
 - exec 運用ガイドと grade のガイド（またはコマンドリファレンス）の該当の説明を、振る舞いに合わせて直す。run の最中に grade を流さないという運用の注意があれば、直した振る舞いに合わせて書き換える。
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 2 回目の実行（2026-12-03）: 統合の後にオーケストレーターが `grade run --commit` を使うと、commit のメッセージ `grade: record <run-id>` が、このリポジトリの commitlint（conventional commit の type に `grade` が無い）で拒まれ、5 件とも commit に失敗した。統合テストの一時リポジトリには commitlint が無いため見つからなかった。
+  - commit のメッセージを conventional commit の形（例: `chore(grade): <run-id> の記録`）にし、commitlint の既定の決まり（`@commitlint/config-conventional`）と、このリポジトリの `commitlint.config` の両方で通る形にする。利用者のリポジトリで commitlint を使う場合にも通る形であることを、ガイドかコマンドリファレンスに書く。
+  - commit の hook で失敗したときに、書いた結果と criteria が作業ツリーに残り、stage が元に戻ることを確かめる統合テストを足す（今回は残っていた）。
+  - メッセージの形を確かめる単体テストを足す。
 
 ## 4. 作業内容
 
