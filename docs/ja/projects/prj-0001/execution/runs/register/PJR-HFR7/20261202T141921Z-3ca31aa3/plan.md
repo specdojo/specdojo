@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-02T14:56:00.357Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の test-docs で tests/src/exec/plans.test.ts の 687 行目が落ちた。cdfd の rulebook の併せて適用する rulebook（includes）を変えたためと思われる。シーケンス図に替えたことに合わせて、テストの期待値を直すか、includes の宣言を見直すかを決め、理由を報告の handoff に書く。npm run test:docs を通す。worktree の個票は統合先の版に戻してあり、これまでの記録は登録簿へ移した。個票は書き換えず、記録は handoff に書く。
+
 `共通規約 sha256:e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e` `docs/ja/projects/prj-0001/execution/conventions/e7dd6ff2a0dec2f12ed4ffc905cd185aca2d6f9c3922c56a249c88cb45b2a14e.txt`
