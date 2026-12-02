@@ -30,7 +30,12 @@ PJR-G434 で日本語の入門ガイドの第5章を epic から始める手順�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `docs/en/specdojo/guides/quick-start-guide.md` を、今の日本語版（入門ガイド）の全体に合わせて訳し直す。章と節の構成・番号、コマンド、設定の例、対話の例（`chat` のコードブロック）を日本語版と揃える。第5章の古くなった旨の注記は消す。
+- 英語版の frontmatter の `specdojo.translated_from` を、`locale: ja`、日本語版のファイル全体の SHA-256 の `source_hash`、翻訳日の `date`（引用符付き `YYYY-MM-DD`）に直し、旧形式の `commit` は消す。
+- 英語の言い回しは、ほかの英語のガイドの用語にそろえる。日本語版に誤りや分かりにくい点を見つけたら、日本語版は変えず、個票の対応結果に書く。
+- 訳し終えた後に `specdojo index stale-translations` で、入門ガイドが古い翻訳に出ないことを確かめる。
+- 作業を終える前に `npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
