@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3bpz-cdfd-exec-cycle-rework
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-12-01T19:24:01Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T10:52:22Z"
+  conclusion: 利用者の判断 b に従い、登録項目は P-08 を経ずに P-11 へ進む経路を実行サイクルの CDFD と全体概要に書いた。再 grade は pass 93（major 0）
   derived_from:
     - PJR-0YZX
   commit_type: docs
