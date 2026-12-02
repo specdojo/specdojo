@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pme9-guarded-push-expect-tip
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-02T11:56:43Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-02T21:05:56Z"
+  conclusion: guarded-push に --expect を足し、dry-run が先端の sha を出し、確かめた sha をそのまま送るようにした。2026-12-03 の push（636e48077e..68efc49e2e）で --expect を付けて送れることを確かめた
 ---
 
 # PJR-PME9 guarded-push に送ってよい先端を指定するオプションを足す
