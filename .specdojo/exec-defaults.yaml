@@ -36,10 +36,14 @@ pipeline:
       parallel: true
     # Mermaid の構文エラーは docs:build まで分からないため、統合前に検出する（PJR-B5TY）。
     # 図の lint は、文書・lint の道具・docs-site の図の処理を変えた run だけで流す（PJR-T1Q7）。
+    # 登録簿・実行の記録（controls/・execution/）は図を持たず、register の run が必ず変えるため外す。
     - id: lint-mermaid # npm run lint:mermaid
       paths:
         [
-          "docs/**/*.md",
+          "docs/*/specdojo/**/*.md",
+          "docs/*/product/**/*.md",
+          "docs/*/sample-gcs-product/**/*.md",
+          "docs/*/projects/*/0*/**/*.md",
           "tools/lint-mermaid.mjs",
           "tools/glob-markdown-files.mjs",
           "packages/docs-site/**",
@@ -48,7 +52,10 @@ pipeline:
     - id: lint-d2 # npm run lint:d2
       paths:
         [
-          "docs/**/*.md",
+          "docs/*/specdojo/**/*.md",
+          "docs/*/product/**/*.md",
+          "docs/*/sample-gcs-product/**/*.md",
+          "docs/*/projects/*/0*/**/*.md",
           "tools/lint-d2.mjs",
           "tools/glob-markdown-files.mjs",
           "packages/docs-site/**",
