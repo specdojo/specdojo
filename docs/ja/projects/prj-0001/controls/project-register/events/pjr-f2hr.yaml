@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_0f66068ee0c5487fbf690529ca9ebd44
+- v: 1
+  id: reg_231266f3e2df4a8788918a4d9fcf9ca7
+  ts: "2026-12-02T11:28:55Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・標準の非推奨化の規則・検査で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: opd-sample を id を変えず deprecated にし、H1 と移行先の案内に縮小して archive/ja/specdojo/trash/ へ移した。dct-kata.yaml の path を直した。catalog validate の opd-sample の WARN が消え、exec validate が通ることを確かめた
+  previous_event_id: reg_13b7388ad4e94b24ab7542592bafc1b4
