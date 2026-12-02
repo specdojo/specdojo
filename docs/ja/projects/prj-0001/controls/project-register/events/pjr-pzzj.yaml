@@ -106,3 +106,32 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_740270e5a6d446cdb86dfdd87b5bbecb
+- v: 1
+  id: reg_1efd2a1b513945a4a1cea18b4071484a
+  ts: "2026-12-02T13:37:47Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
+      to: "-"
+  previous_event_id: reg_05b35f4391424a9f83cee8a656d5b35c
+- v: 1
+  id: reg_65162ddc1b6849f898564c3283c241f8
+  ts: "2026-12-02T13:45:38Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_1efd2a1b513945a4a1cea18b4071484a
