@@ -7,11 +7,10 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   registered_at: "2026-12-02T13:15:30Z"
-  block_reason: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
 ---
 
 # PJR-PZZJ 使い終わった data-flow・data-flow-pdca の track と tml-index.yaml を廃棄する
