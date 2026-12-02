@@ -94,14 +94,24 @@ classes: {
     style: {
       fill: "#fafafa"
       stroke: "#9e9e9e"
+      font-color: "#000000"
     }
   }
-  process: {
+  process_GROUP: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_NEXT_GROUP: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
@@ -121,6 +131,24 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_GROUP: {
+    style: {
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_NEXT_GROUP: {
+    style: {
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
 }
 
 master_store: "_DATA_STORE_NAME_" {
@@ -129,19 +157,19 @@ master_store: "_DATA_STORE_NAME_" {
 business_area: "_BUSINESS_AREA_NAME_" {
   class: area
   process_group: "_PROCESS_GROUP_NAME_\n_PROCESS_AREA_ID_〜_PROCESS_AREA_ID_" {
-    class: process
+    class: process_GROUP
   }
   next_process_group: "_PROCESS_GROUP_NAME_\n_PROCESS_AREA_ID_〜_PROCESS_AREA_ID_" {
-    class: process
+    class: process_NEXT_GROUP
   }
   transaction_store: "_DATA_STORE_NAME_" {
     class: store_transaction
   }
 }
 
-master_store -> business_area.process_group: "_INPUT_LABEL_"
-business_area.process_group -> business_area.next_process_group: "_HANDOFF_LABEL_"
-business_area.next_process_group -> business_area.transaction_store: "_OUTPUT_LABEL_"
+master_store -> business_area.process_group: "_INPUT_LABEL_" { class: read_flow }
+business_area.process_group -> business_area.next_process_group: "_HANDOFF_LABEL_" { class: flow_GROUP }
+business_area.next_process_group -> business_area.transaction_store: "_OUTPUT_LABEL_" { class: flow_NEXT_GROUP }
 ```
 
 _TODO_: この図から読み取れる業務上の関係を 1 文で書く。作図の約束は凡例にまとめ、図の中に凡例を置かない。共通凡例の参照、使用線種、囲みの種類（囲む場合）、共有ノードを図の直後の注記へ書く。対象範囲内の参加者から直接受け取る主要入力を図から省いた場合は、省いた入力を図の直後に列挙する。
@@ -175,11 +203,11 @@ _TODO_: 今の方式では、複数グループを横断する順序と引き渡
 
 本プロダクトの全 CDFD が共通して参照するノード形状・色・絵文字の対応を示す。個々の CDFD は、以下の定義を再掲せず、本章への参照に留める。
 
-図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用し、`direction: down` で縦に配置する。矢印は情報または実行要求の受け渡しであり、実行順や毎回の通過を意味しない。更新の線は更新前の参照を含む。`->`（戻りは `<-`）の通常線は情報、`material_flow` class の太線は物の流れを表す。配置制御用の非表示の線は受け渡しを表さない。業務のまとまりの囲みと担当のレーンの見た目、データストアの置き場所（どのコンテナにも入れない）、手順の番号が順序を表すこと（プロセスグループ別 CDFD のみ）、シーケンス図の上からの並びが順序を表すこと（ユースケース別 CDFD のみ）を、次の見本と表で定める。
+図の記法には D2（[[specdojo:cdfd-d2-rulebook|D2 記法ルール]]）を採用する。全体概要は `direction: down` で縦に配置し、プロセスグループ別 CDFD とユースケース別 CDFD は `sequence_diagram` で描く。色と線は D2 記法ルールの「色と線の決まり」に従い、本章はプロセスグループへの色の割り当てと絵文字を固定する。矢印は情報または実行要求の受け渡しであり、全体概要では実行順や毎回の通過を意味しない。更新の線は更新前の参照を含む。配置制御用の非表示の線は受け渡しを表さない。業務のまとまりの囲みの見た目、データストアの置き場所、シーケンス図の上からの並びが順序を表すこと、プロセスグループ別 CDFD の手順の番号と ⚡ 付きの点線が起点イベントを表すことを、次の見本と表で定める。
 
-_TODO_: 外部主体と起点イベントを図に置くか省くか、およびその理由を書く。複数の代表ノードは上から下へ読める順に並べ、戻りの線は `<-` で書く。並びを固定する非表示の線を使う場合は、直前に「配置制御用（受け渡しではない）」とコメントする。
+_TODO_: 外部主体と起点イベントを全体概要の図に置くか省くか、およびその理由を書く。複数の代表ノードは上から下へ読める順に並べ、戻りの線は `<-` で書く。並びを固定する非表示の線を使う場合は、直前に「配置制御用（受け渡しではない）」とコメントする。
 
-<!-- 囲みの見本は、図の中の囲みと同じ class（area・lane）を付けたノードにし、表示ラベルを囲みの種類名にする。凡例の図の幅は文書サイトの表示幅（およそ 700 px）に収める。囲みを使わない図しかない場合は、area・lane のうち使わない class と見本を外す。 -->
+<!-- 囲みの見本は、図の中の囲みと同じ area class を付けたノードにし、表示ラベルを「業務のまとまり」にする。凡例の図の幅は文書サイトの表示幅（およそ 700 px）に収める。囲みを使わない場合は area class と見本を外す。process_GROUP・process_NEXT_GROUP・flow_GROUP の GROUP は、凡例の見本に使うグループのスラッグに置き換え、見直しの線は見直しを出すグループの色にする。 -->
 
 ```d2
 direction: down
@@ -189,28 +217,32 @@ classes: {
     style: {
       fill: "#fafafa"
       stroke: "#9e9e9e"
+      font-color: "#000000"
     }
   }
-  lane: {
+  process_GROUP: {
+    shape: rectangle
     style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
     }
   }
-  process: {
+  process_NEXT_GROUP: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
   event: {
     shape: hexagon
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      fill: "#fffde7"
+      stroke: "#f9a825"
       font-color: "#000000"
     }
   }
@@ -247,27 +279,57 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_GROUP: {
+    style: {
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_actor: {
+    style: {
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
   material_flow: {
     style: {
-      stroke-width: 3
+      stroke: "#6d4c41"
+      stroke-width: 4
+    }
+  }
+  review_flow: {
+    style: {
+      stroke: "#1565c0"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  event_flow: {
+    style: {
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
     }
   }
 }
 
-area_node: "業務のまとまり" {
-  class: area
-}
-lane_node: "担当のレーン" {
-  class: lane
-}
 actor_node: "🧑 外部主体" {
   class: actor
 }
 event_node: "⚡ 起点イベント" {
   class: event
 }
-process_node: "⚙️ プロセス／プロセスグループ／区分" {
-  class: process
+process_node: "⚙️ プロセス（_GROUP_NAME_ の色）" {
+  class: process_GROUP
+}
+review_node: "⚙️ プロセス（_NEXT_GROUP_NAME_ の色）" {
+  class: process_NEXT_GROUP
 }
 master_store: "🗄️ マスタ・構成データ" {
   class: store_master
@@ -278,33 +340,39 @@ transaction_store: "🗄️ トランザクションデータ" {
 physical_store_node: "🏬 物理保管" {
   class: physical_store
 }
-
-actor_node -> process_node: "情報の流れ"
-event_node -> process_node: "起動条件"
-process_node -> master_store: "参照・更新"
-process_node -> transaction_store: "更新"
-process_node -> physical_store_node: "物の流れ" {
-  class: material_flow
+area_node: "業務のまとまり" {
+  class: area
 }
+
+actor_node -> process_node: "外部主体の情報" { class: flow_actor }
+event_node -> process_node: "起点のイベント" { class: event_flow }
+process_node -> transaction_store: "情報（出たグループの色）" { class: flow_GROUP }
+process_node -> physical_store_node: "物の流れ" { class: material_flow }
+transaction_store -> review_node: "データストアから読む" { class: read_flow }
+review_node -> master_store: "見直し" { class: review_flow }
+# 配置制御用（受け渡しではない）。囲みの見本を一番下の段に置き、図の幅を抑える
+physical_store_node -> area_node: {style.opacity: 0}
 ```
 
 <!-- prettier-ignore -->
-| 概念 | 形状 | 色 | 絵文字例 |
+| 概念 | 形状・線 | class と色（塗り / 線） | 絵文字例 |
 | --- | --- | --- | --- |
-| プロセス／プロセスグループ／区分 | 角丸四角形（`style.border-radius: 8`） | 青（`#e3f2fd` / `#1e88e5`） | 業務内容が伝わる絵文字（例: ⚙️） |
-| 起点イベント | 六角形（`shape: hexagon`） | 橙（`#fff3e0` / `#fb8c00`） | 出来事が伝わる絵文字（例: 🚦） |
-| データストア（マスタ・構成データ） | 円柱（`shape: cylinder`） | 薄い緑（`#e8f5e9` / `#43a047`） | 保管物が伝わる絵文字（例: 📐） |
-| データストア（トランザクションデータ） | 円柱（`shape: cylinder`） | 中間の緑（`#c8e6c9` / `#2e7d32`） | 保管物が伝わる絵文字（例: 📒） |
-| 物理保管 | 大角丸四角形（`style.border-radius: 20`） | 中間の緑（トランザクションデータと同じ） | 保管場所が伝わる絵文字（例: 🏬） |
-| 外部主体 | 四角形（`shape: rectangle`） | グレー（`#f5f7fa` / `#607d8b`） | 主体が伝わる絵文字（例: 👤） |
-| 業務のまとまり | コンテナ（`area` class。二つ以上の代表ノードと主に読み書きするデータストアを囲む） | 薄いグレー（`#fafafa` / `#9e9e9e`） | — |
-| 担当のレーン | 一番外のコンテナ（`lane` class。プロセスグループ別 CDFD で担当ごとに作る） | 薄い紫（`#f3eef8` / `#9575cd`） | — |
-| 情報の流れ | ラベル付き通常線 `->`（戻りは `<-`）。プロセスグループ別 CDFD ではラベルの先頭に手順の番号 | — | — |
-| 物の流れ | ラベル付き太線 `->`（`material_flow` class） | — | — |
+| プロセス（_GROUP_NAME_） | 角丸四角形（`style.border-radius: 8`） | `process_<group>`、_COLOR_NAME_（`_FILL_` / `_STROKE_`） | 業務内容が伝わる絵文字（例: ⚙️） |
+| 起点イベント（ユースケース別の開始・終了） | 六角形（`shape: hexagon`） | `event`、黄（`#fffde7` / `#f9a825`） | ⚡ |
+| データストア（マスタ・構成データ） | 円柱（`shape: cylinder`） | `store_master`、薄い緑（`#e8f5e9` / `#43a047`） | 保管物が伝わる絵文字（例: 📐） |
+| データストア（トランザクションデータ） | 円柱（`shape: cylinder`） | `store_transaction`、中間の緑（`#c8e6c9` / `#2e7d32`） | 保管物が伝わる絵文字（例: 📒） |
+| 物理保管 | 大角丸四角形（`style.border-radius: 20`） | `physical_store`、中間の緑（トランザクションデータと同じ） | 保管場所が伝わる絵文字（例: 🏬） |
+| 外部主体 | 四角形（`shape: rectangle`） | `actor`、グレー（`#f5f7fa` / `#607d8b`） | 主体が伝わる絵文字（例: 👤） |
+| 業務のまとまり（全体概要） | コンテナ。二つ以上の代表ノードと主に読み書きするデータストアを囲む | `area`、薄いグレー（`#fafafa` / `#9e9e9e`） | — |
+| 情報の流れ | ラベル付きの線（太さ 2）。全体概要の戻りは `<-` | 出たグループの `flow_<group>`、外部主体からは `flow_actor`（`#607d8b`） | — |
+| データストアから読む線 | ラベル付きの細線（太さ 1） | `read_flow`（`#78909c`） | — |
+| 物の流れ | ラベル付きの太線（太さ 4） | `material_flow`（`#6d4c41`） | — |
+| 見直し | 基準情報を見直す点線（太さ 2） | `review_flow`、見直しを出すグループの線の色 | — |
+| 起点イベントの線 | プロセスグループ別で起動するプロセスへの点線（太さ 2）。名前の先頭に番号と ⚡ | `event_flow`（`#f9a825`） | ⚡ |
+
+<!-- プロセスの行はプロセスグループごとに 1 行ずつ追加し、色は D2 記法ルールの「色と線の決まり」の表の順に割り当てる。 -->
 
 データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。マスタ・構成データは、他のプロセスから参照される比較的安定した基準情報を指す。トランザクションデータは、業務活動に伴い都度更新される記録を指す。物理保管は現物の保管先であり、データストアのいずれの区分にも属さない。「データストア」のトランザクションデータ表への併記とトランザクションデータと同じ色の使用は、図に置くための例外であり、区分への所属を意味しない。
-
-ノード形状・線種そのものの記法は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] に従う。本章は、その記法に基づき _TARGET_NAME_ が実際に採用する色・絵文字の割り当てを固定する。
 
 <!-- 未決事項がある場合のみ、以下の章を追加する。ない場合は章ごと削除する。本文中の未確定箇所には _UNDECIDED_ を付け、表の論点と対応させる。決定者・決定時期・解消の進み具合は登録簿の個票で追い、表に列を足さない。
 

@@ -2,35 +2,51 @@
   "schema_version": 1,
   "task_id": "PJR-HFR7",
   "run_id": "pjr-hfr7-20261202T141921Z-3ca31aa3",
-  "updated_at": "2026-12-02T14:38:36.754Z",
+  "updated_at": "2026-12-02T15:01:05.148Z",
   "stages": {
     "executor": {
       "status": "succeeded",
-      "actor": "opus-executor",
+      "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-02T14:20:34.747Z",
-      "completed_at": "2026-12-02T14:36:54.011Z",
+      "started_at": "2026-12-02T14:57:06.233Z",
+      "completed_at": "2026-12-02T14:58:19.005Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261202T141921Z-3ca31aa3/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-02T14:37:13.565Z",
-      "completed_at": "2026-12-02T14:38:36.754Z",
+      "attempts": 0,
+      "started_at": "2026-12-02T15:00:46.538Z",
+      "completed_at": "2026-12-02T15:00:46.538Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261202T141921Z-3ca31aa3/result.md"
     },
     "prepare": {
       "status": "succeeded",
-      "actor": "opus-executor",
+      "actor": "sol-executor",
+      "attempts": 2,
+      "started_at": "2026-12-02T14:56:16.634Z",
+      "completed_at": "2026-12-02T14:57:06.226Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-02T14:19:47.408Z",
-      "completed_at": "2026-12-02T14:20:34.740Z",
+      "started_at": "2026-12-02T15:00:46.553Z",
+      "completed_at": "2026-12-02T15:01:05.148Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261202T141921Z-3ca31aa3/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261202T141921Z-3ca31aa3/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-02T14:56:00.357Z",
+      "notes": [
+        "親の検証の test-docs で tests/src/exec/plans.test.ts の 687 行目が落ちた。cdfd の rulebook の併せて適用する rulebook（includes）を変えたためと思われる。シーケンス図に替えたことに合わせて、テストの期待値を直すか、includes の宣言を見直すかを決め、理由を報告の handoff に書く。npm run test:docs を通す。worktree の個票は統合先の版に戻してあり、これまでの記録は登録簿へ移した。個票は書き換えず、記録は handoff に書く。"
+      ]
+    }
+  ]
 }
