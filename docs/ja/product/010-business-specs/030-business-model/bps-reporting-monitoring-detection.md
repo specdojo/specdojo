@@ -20,9 +20,9 @@ specdojo:
 - 主担当: PM
 - 開始点: 報告周期の到来、または対象と時点を指定した報告・判断材料の補完要求を受領した時点。
 - 終了点: 進捗集計と確認を要する事項を報告確定へ渡した時点、または入力不足と再開条件を記録した時点。
-- 対象外: 集計後の報告確定は [[prj-0001:bps-reporting-consistency-delegation|進捗報告確定]]、対応・会議情報の追加は [[prj-0001:bps-reporting-conditional|条件付き報告]] に委ねる。計画変更、実行の再開、品質評価、タスク完了承認、汎用の派生生成（`P-10`）は行わない。
+- 対象外: 集計後の報告確定は [[bps-reporting-consistency-delegation|進捗報告確定]]、対応・会議情報の追加は [[bps-reporting-conditional|条件付き報告]] に委ねる。計画変更、実行の再開、品質評価、タスク完了承認、汎用の派生生成（`P-10`）は行わない。
 
-領域・主要入出力・データストア名は [[prj-0001:cdfd-overview|CDFD 全体概要]]、領域間の引き渡しは [[prj-0001:cdfd-uc-schedule|スケジュール計画から完了まで]] に従う。
+領域・主要入出力・データストア名は [[cdfd-overview|CDFD 全体概要]]、領域間の引き渡しは [[cdfd-uc-schedule|スケジュール計画から完了まで]] に従う。
 
 ## 2. トリガー
 
@@ -31,7 +31,7 @@ specdojo:
 | `T-01`      | `bes-report-due`：定期的な報告時期が到来した                               | 時間の経過（報告周期の定め） | 報告周期、対象期間、到来時点                       | 対象の周期が定められ、その時刻に達している | 周期未設定・未到来なら非起動   |
 | `T-02`      | 節目・状態変化に伴う報告要求、または完了判断からの判断事項補完要求を受けた | PM、実行サイクル             | 対象プロジェクト、範囲、報告時点、不足する判断事項 | 対象と時点を指定した要求を確認できる       | 要求元へ指定を求め、開始しない |
 
-`T-01` のイベント ID は [[prj-0001:bes-index|業務イベント一覧]] を正本とする。`T-02` は現行のコミュニケーション計画と CDFD の補完経路に基づく要求であり、`bes-report-due` と同じイベントとは数えない。BES 一覧との起点の差は第 9 章に残す。
+`T-01` のイベント ID は [[bes-index|業務イベント一覧]] を正本とする。`T-02` は現行のコミュニケーション計画と CDFD の補完経路に基づく要求であり、`bes-report-due` と同じイベントとは数えない。BES 一覧との起点の差は第 9 章に残す。
 
 ## 3. 前提条件
 
@@ -51,7 +51,7 @@ specdojo:
 | grade・finding       | 評価結果                                            | 品質の事実と確認が必要な評価を示す     | 条件付き。評価対象がある場合に参照。未評価は未評価と記す     | 評価結果                                                      |
 | 停滞の検知・対応記録 | 見張り、夜間実行の報告                              | 理由・根拠・次にすることを抽出する     | 条件付き。該当の監視を含める場合。未実施・取得不能は区別する | 実行記録、見張りの記録                                        |
 
-状態の意味は [[prj-0001:stsd-task-execution|タスク実行状態]]・[[prj-0001:stsd-register-entry|登録項目の状態]] を、正本と派生物の区別は [[prj-0001:cdsd-execution|実行のデータストア]]・[[prj-0001:cdsd-sharing|活用と共有のデータストア]] を参照する。Schedule の定義自体を実行状態の保存先としない。
+状態の意味は [[stsd-task-execution|タスク実行状態]]・[[stsd-register-entry|登録項目の状態]] を、正本と派生物の区別は [[cdsd-execution|実行のデータストア]]・[[cdsd-sharing|活用と共有のデータストア]] を参照する。Schedule の定義自体を実行状態の保存先としない。
 
 ## 5. 処理
 
@@ -71,7 +71,7 @@ specdojo:
 | 進捗集計・判断事項の候補 | PM                 | 対象・時点、進捗の根拠、人の対応事項、確認範囲が分かる | 進捗報告（元の事実は入力の各正本）              | 報告確定、必要なら条件付き報告 |
 | 入力不足・不一致の記録   | PM、正本の更新担当 | 影響範囲、理由、必要な補完、再開条件が分かる           | 報告の確認記録、追跡が必要なら登録簿 / register | 入力補完後の再集計             |
 
-集計の grade は [[prj-0001:bps-deliverable-evaluation|成果物評価]] の事実を参照するだけとし、タスクの完了可否は [[prj-0001:bps-task-completion|タスク完了]] に残す。集計やガントチャートから完了状態を逆に更新しない。
+集計の grade は [[bps-deliverable-evaluation|成果物評価]] の事実を参照するだけとし、タスクの完了可否は [[bps-task-completion|タスク完了]] に残す。集計やガントチャートから完了状態を逆に更新しない。
 
 ## 7. 例外・代替経路
 
@@ -102,5 +102,5 @@ specdojo:
 
 - 集計表示: `src/dashboard/dashboard.ts` の対象解決、人の対応事項、Schedule・登録簿・grade の集計と生成処理、`src/dashboard/dashboard-timeline.ts`。[[specdojo:command-reference|CLI コマンドリファレンス]] の dashboard / timeline / build。表示は派生物であり、正本間の完全な整合検査ではない。
 - 停滞検知: [[specdojo:register-operation-guide|登録簿運用ガイド]] の「止まった実行を見張る」、`src/exec/watch-scan.ts`・`src/exec/watch-scan-classify.ts`。[[prj-0001:watch-scan-report-20261128|2026-11-28 の朝報告]] では対象・理由・根拠・次にすることが確認できる。検知と実際の再開は別の処理である。
-- 期間報告: [[prj-0001:bds-progress-report|週次進捗報告の帳票仕様]]、`docs/ja/projects/prj-0001/jobs/job-weekly-report.yaml`・`routines/rtn-weekly-report.yaml`。帳票仕様の要求と、有効化済みの運用実績を区別する。
-- 機能との対応: [[prj-0001:sf-index|システム化機能一覧]] の `SF-VIEW-01` に対応する集計。見張りは同機能の dashboard / timeline という入口だけでは表されないため、その対応範囲は個票から PJR-AK5V へ渡す。
+- 期間報告: [[bds-progress-report|週次進捗報告の帳票仕様]]、`docs/ja/projects/prj-0001/jobs/job-weekly-report.yaml`・`routines/rtn-weekly-report.yaml`。帳票仕様の要求と、有効化済みの運用実績を区別する。
+- 機能との対応: [[sf-index|システム化機能一覧]] の `SF-VIEW-01` に対応する集計。見張りは同機能の dashboard / timeline という入口だけでは表されないため、その対応範囲は個票から PJR-AK5V へ渡す。
