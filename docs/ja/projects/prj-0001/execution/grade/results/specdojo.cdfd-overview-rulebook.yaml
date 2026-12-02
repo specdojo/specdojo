@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 97
-graded_at: "2026-12-02T21:29:45.406Z"
+graded_at: "2026-12-02T22:32:50.950Z"
 graded_by: sol-review-executor
-content_hash: fafd4753bf0887e7a64b461545c2953f02599e48cf443246d4167d1e24b08fe6
+content_hash: dc72a2d8c3108970a0815b8fb7b1200b31d3bf663a89207bfb67975a4b04e892
 categories:
   purpose:
     score: 100
@@ -160,8 +160,8 @@ findings:
       参照先の cdfd-uc-rulebook の「描き方の選択」は共用領域の内部を全体概要または詳細文書の一か所で描くと定めているが、本書10・84・124・172行は内部処理・内部領域・例外分岐を詳細 CDFD
       へ委ねているため、共用領域の内部を置ける文書を両 rulebook で統一し、全体概要の粒度に相反する指示を残さない必要がある。
 size_metrics:
-  characters: 7523
-  previous_characters: 7212
-  growth_ratio: 1.04
+  characters: 7640
+  previous_characters: 7523
+  growth_ratio: 1.02
   operations_characters: 151
   operations_ratio: 0.02

@@ -5,10 +5,10 @@ path: docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 83
-graded_at: "2026-12-02T21:42:37.698Z"
+score: 81
+graded_at: "2026-12-02T22:38:49.305Z"
 graded_by: sol-review-executor
-content_hash: 2a5a8bff377f9062162a61e36ffc51d950d9f3436cabdbfaf0b432014f720f04
+content_hash: d45cceb18caa20c852ed09c923c0e0951d31877d91496f899e0a7edb78987040
 categories:
   purpose:
     score: 88
@@ -21,9 +21,9 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
-    score: 88
+    score: 75
   quality:
     score: 67
   consistency:
@@ -60,14 +60,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -103,8 +103,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 11
+  major: 3
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -114,8 +114,9 @@ findings:
     anchor: >-
       Mermaid で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別
       CDFD のシーケンス図は [[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]]
-      に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の種類ごとの描き方と色は
-      [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] と同じ意味にそろえ、Mermaid で表せない部分だけを本書で決めます。
+      に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の構造と受け渡しの意味は
+      [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] とそろえます。色と線の外観は本書の「エッジ」「見栄えを整える最小限スタイル」に従い、シーケンス図では Mermaid
+      シーケンス図記法ルールの同名のスタイル節と「受け渡しの矢印」を優先します。
     message: >-
       Approval and status now come from the metadata standard, so this drops from the previous major. The rulebook still
       does not say why it stays `draft` or what is still open, so the PO cannot decide what must be fixed before
@@ -138,8 +139,9 @@ findings:
     anchor: >-
       Mermaid で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別
       CDFD のシーケンス図は [[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]]
-      に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の種類ごとの描き方と色は
-      [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] と同じ意味にそろえ、Mermaid で表せない部分だけを本書で決めます。
+      に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の構造と受け渡しの意味は
+      [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] とそろえます。色と線の外観は本書の「エッジ」「見栄えを整える最小限スタイル」に従い、シーケンス図では Mermaid
+      シーケンス図記法ルールの同名のスタイル節と「受け渡しの矢印」を優先します。
     message: >-
       `draft` の共通部品を `ready` の二つの主 CDFD rulebook が `includes` しているため、依存先の確定性、変更時の影響範囲、互換性確認をそろえてから上位文書の ready
       状態を維持する必要がある。
@@ -187,6 +189,24 @@ findings:
       79行で D2 の「図の種類ごとの描き方」を意味の正本として参照しているが、88〜90行と110〜114行で所属条件、保管先の配置、担当への割り当てを再掲している。共通の意味規則は参照へまとめ、Mermaid 固有の
       subgraph・class・宣言順と構文例を残せば判断情報を維持できる。
   - id: F008
+    severity: major
+    rule: vp-arc-conciseness
+    line: 13
+    anchor: "- 情報の流れ・物の流れ・見直しは線種で区別し、すべてのエッジへ内容を表す名詞形のラベルを付けます。"
+    message: >-
+      エッジのラベル義務を13行・61行・116行・176行で、subgraph
+      の用途制限を71行・77行・179行で繰り返している。同じ判断を3か所以上で言い直しているため、規則を一か所に集約し、構成表と禁止事項は参照へ置き換える必要がある。構文例、例外条件、制約の理由は残せる。
+    message_ja: >-
+      エッジのラベル義務を13行・61行・116行・176行で、subgraph
+      の用途制限を71行・77行・179行で繰り返している。同じ判断を3か所以上で言い直しているため、規則を一か所に集約し、構成表と禁止事項は参照へ置き換える必要がある。構文例、例外条件、制約の理由は残せる。
+  - id: F009
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 50
+    anchor: コードは次表の順を基本とします。全体概要はグループ代表・データストア・情報の流れを必須とします。外部主体・物理保管は存在する場合だけ置き、全図に直後の注記を付けます。
+    message: 作図時に必要なデータストアを本文は必須、表59行は条件付きとし、外部主体も本文の存在条件と表58行の任意指定が一致しない。作成者がノードの追加・省略を判断できるよう、掲載条件と非該当時の注記方法を統一する必要がある。
+    message_ja: 作図時に必要なデータストアを本文は必須、表59行は条件付きとし、外部主体も本文の存在条件と表58行の任意指定が一致しない。作成者がノードの追加・省略を判断できるよう、掲載条件と非該当時の注記方法を統一する必要がある。
+  - id: F010
     severity: minor
     rule: vp-dev-change-impact
     line: 15
@@ -203,7 +223,7 @@ findings:
       General change management now comes from the metadata standard, so this drops from the previous major. When this
       notation changes, the rulebook still needs to say what to check for parity with `specdojo:cdfd-d2-rulebook`, for
       Mermaid diagrams in existing CDFDs, and for generated SVG.
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-dev-testability
     line: 15
@@ -218,44 +238,46 @@ findings:
     message_ja: >-
       構文検証のコマンド・対象・期待終了コード・失敗時対応は明示されたため前回の major から下げるが、描画確認はオーケストレーターの `npm run docs:build`
       任せで、作成者が変更時に個別に描画を確かめる手段（`npm run docs:build:mermaid` 等）と描画失敗の検出箇所が示されていない。
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-verifiability
     line: 48
     anchor: "## 5. 本文構成（標準テンプレ）"
     message: 必須ノード、全エッジのラベル、線種、図直後の注記、ID 一意性、禁止事項、包含元との整合、構文・描画成功を網羅する完成判定を追加する必要がある。
     message_ja: 必須ノード、全エッジのラベル、線種、図直後の注記、ID 一意性、禁止事項、包含元との整合、構文・描画成功を網羅する完成判定を追加する必要がある。
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 50
     anchor: コードは次表の順を基本とします。全体概要はグループ代表・データストア・情報の流れを必須とします。外部主体・物理保管は存在する場合だけ置き、全図に直後の注記を付けます。
     message: 50行はデータストアを必須とする一方、59行の表は条件付きとしている。外部主体も50行の存在条件と58行の任意指定で掲載要否が揺れるため、本文と表を同じ条件にそろえ、非該当・省略時の扱いを明示する必要がある。
     message_ja: 50行はデータストアを必須とする一方、59行の表は条件付きとしている。外部主体も50行の存在条件と58行の任意指定で掲載要否が揺れるため、本文と表を同じ条件にそろえ、非該当・省略時の扱いを明示する必要がある。
-  - id: F012
+  - id: F014
     severity: major
     rule: vp-qe-kata-conformance
     line: 5
     anchor: >-
       Mermaid で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別
       CDFD のシーケンス図は [[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]]
-      に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の種類ごとの描き方と色は
-      [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] と同じ意味にそろえ、Mermaid で表せない部分だけを本書で決めます。
+      に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の構造と受け渡しの意味は
+      [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] とそろえます。色と線の外観は本書の「エッジ」「見栄えを整える最小限スタイル」に従い、シーケンス図では Mermaid
+      シーケンス図記法ルールの同名のスタイル節と「受け渡しの矢印」を優先します。
     message: >-
       `specdojo:cdfd-overview-rulebook` と `specdojo:cdfd-rulebook` が `ready` で本 rulebook を `includes` している一方、本 rulebook
       は `draft` のため、完成判定と承認を満たして状態を整合させるか、包含元の状態を見直す必要がある。
     message_ja: >-
       `specdojo:cdfd-overview-rulebook` と `specdojo:cdfd-rulebook` が `ready` で本 rulebook を `includes` している一方、本 rulebook
       は `draft` のため、完成判定と承認を満たして状態を整合させるか、包含元の状態を見直す必要がある。
-  - id: F013
+  - id: F015
     severity: minor
     rule: vp-ops-release-readiness
     line: 5
     anchor: >-
       Mermaid で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別
       CDFD のシーケンス図は [[specdojo:cdfd-mermaid-sequence-rulebook|Mermaid シーケンス図記法ルール]]
-      に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の種類ごとの描き方と色は
-      [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] と同じ意味にそろえ、Mermaid で表せない部分だけを本書で決めます。
+      に従い、概念の区別・絵文字・エッジラベル・凡例の考え方は本書を共通の正とします。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。図の構造と受け渡しの意味は
+      [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] とそろえます。色と線の外観は本書の「エッジ」「見栄えを整える最小限スタイル」に従い、シーケンス図では Mermaid
+      シーケンス図記法ルールの同名のスタイル節と「受け渡しの矢印」を優先します。
     message: >-
       The promotion condition and approver come from the metadata standard, so this drops from the previous major. The
       rulebook should state the open issues that keep it `draft` and the release checks (static validation and Mermaid
@@ -265,8 +287,8 @@ findings:
       rulebook should state the open issues that keep it `draft` and the release checks (static validation and Mermaid
       render check) needed to match the `ready` parents.
 size_metrics:
-  characters: 6907
-  previous_characters: 8663
-  growth_ratio: 0.8
+  characters: 6966
+  previous_characters: 6907
+  growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

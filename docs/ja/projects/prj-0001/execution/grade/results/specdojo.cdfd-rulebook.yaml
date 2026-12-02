@@ -4,11 +4,11 @@ document: specdojo:cdfd-rulebook
 path: docs/ja/specdojo/rulebooks/cdfd-rulebook.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 87
-graded_at: "2026-12-02T21:25:37.984Z"
+verdict: pass
+score: 92
+graded_at: "2026-12-02T22:27:47.468Z"
 graded_by: sol-review-executor
-content_hash: f5c8bef675ba2290cba65ca60f32eadffc5e49d171e1e71cfa1b22cfdbc9e3f3
+content_hash: f5130726b2e3c6028a1de6907ed71317f0bb000dc2797804969fe08ac632acfb
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 100
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 83
   consistency:
     score: 75
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,7 +103,7 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
+  major: 0
   minor: 6
   note: 0
 findings:
@@ -121,13 +121,6 @@ findings:
       `status: ready` の本 rulebook が `status: draft` の `specdojo:cdfd-mermaid-rulebook` を `includes`
       しているにもかかわらず、記法変更の影響範囲と依存先確定までの扱いが示されていないため、依存リスクと解消条件を明記してください。
   - id: F002
-    severity: major
-    rule: vp-arc-conciseness
-    line: 148
-    anchor: "- 他グループの内部処理を展開する、内部の領域間受け渡しをグループ外委譲として扱う。"
-    message: 他グループの内部処理を描かない判断を12・106・148行、全所属領域を一文書で扱う判断を9・80・145行で繰り返しています。具体条件を記述ガイドに集約し、全体方針と禁止事項の重複部分を参照へ置き換えることで、判断情報を保ったまま反復を減らしてください。
-    message_ja: 他グループの内部処理を描かない判断を12・106・148行、全所属領域を一文書で扱う判断を9・80・145行で繰り返しています。具体条件を記述ガイドに集約し、全体方針と禁止事項の重複部分を参照へ置き換えることで、判断情報を保ったまま反復を減らしてください。
-  - id: F003
     severity: minor
     rule: vp-qe-verifiability
     line: 150
@@ -138,14 +131,14 @@ findings:
     message_ja: >-
       「同じ事実」の重複を一律に禁止すると、42・86・113行で要求するプロセス ID・名称の複数箇所への掲載も違反になります。照合用の
       ID・名称の再掲は許容し、重複を禁止する説明内容の範囲を明示して、完成判定で合否が分かれないようにしてください。
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 150
     anchor: "- プロセス表・入出力表・図直後注記・例外表の間で同じ事実を重複記載する。"
     message: 表・図でプロセス ID・名称を一致させる42・86行と、入出力表にも同じ列を要求する113行に対し、末尾では同じ事実の重複を例外なく禁止しています。必須の対応付け情報を重複禁止の対象から除外し、本文内の要求を整合させてください。
     message_ja: 表・図でプロセス ID・名称を一致させる42・86行と、入出力表にも同じ列を要求する113行に対し、末尾では同じ事実の重複を例外なく禁止しています。必須の対応付け情報を重複禁止の対象から除外し、本文内の要求を整合させてください。
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
     line: 102
@@ -158,7 +151,7 @@ findings:
     message_ja: >-
       `status: ready` の主 rulebook と ready の template・sample が `status: draft` の共通記法 rulebook に依存しているため、共通部品を ready
       化するか、未確定な記法依存として各成果物の状態と適用条件を整合させてください。
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-qe-kata-conformance
     line: 107
@@ -169,23 +162,7 @@ findings:
     message_ja: >-
       `cdfd-template` は一図のプロセスノードが15個を超える場合の分割を必須としていますが、本 rulebook にはその条件がなく、両記法 rulebook
       もノード数の目安を包含元に委ねています。15個という境界と分割の必須性を本 rulebook に定義するか、template 側を推奨に改め、適用条件を統一してください。
-  - id: F007
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 103
-    anchor: >-
-      - **色と線の決まり**: 全体概要・プロセスグループ別・ユースケース別の 3 つの CDFD は同じ色と線を使います。D2 の正本は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]]
-      の「色と線の決まり」、Mermaid は [[specdojo:cdfd-mermaid-rulebook|Mermaid 記法ルール]]
-      の「見栄えを整える最小限スタイル」とし、どのプロセスグループにどの色を割り当てるかは全体概要の「凡例（本プロダクト共通）」に書きます。本書では色と線を再掲しません。
-    message: >-
-      3種類の CDFD に同じ色と線を要求していますが、102行で適用する `specdojo:cdfd-mermaid-sequence-rulebook`
-      は「見栄えを整える最小限スタイル」で色を付けず、情報・物・イベントに全体概要とは異なる矢印記法を指定しています。Mermaid
-      シーケンス図の例外と適用優先順位を本書に明記し、色・線の外観と業務上の意味のどちらを統一する要件かを整合させてください。
-    message_ja: >-
-      3種類の CDFD に同じ色と線を要求していますが、102行で適用する `specdojo:cdfd-mermaid-sequence-rulebook`
-      は「見栄えを整える最小限スタイル」で色を付けず、情報・物・イベントに全体概要とは異なる矢印記法を指定しています。Mermaid
-      シーケンス図の例外と適用優先順位を本書に明記し、色・線の外観と業務上の意味のどちらを統一する要件かを整合させてください。
-  - id: F008
+  - id: F006
     severity: minor
     rule: vp-ops-release-readiness
     line: 102
@@ -199,8 +176,8 @@ findings:
       本rulebookは`status: ready`ですが、適用必須の`specdojo:cdfd-mermaid-rulebook`が`status:
       draft`であるため、依存先のready化または未確定依存を許容する明示的なリリース判断を行ってください。
 size_metrics:
-  characters: 5805
-  previous_characters: 5482
-  growth_ratio: 1.06
+  characters: 5962
+  previous_characters: 5805
+  growth_ratio: 1.03
   operations_characters: 235
   operations_ratio: 0.04

@@ -5,10 +5,10 @@ path: docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 89
-graded_at: "2026-12-02T21:37:59.366Z"
+score: 88
+graded_at: "2026-12-02T22:35:22.351Z"
 graded_by: sol-review-executor
-content_hash: 561c3e16f4cb03ec800751a47e91c2bab5a58f06dea11d42ace94ab52e8d4aca
+content_hash: e9398103d4ed6f847b2852771e49e2bb2e486deaf2b7e206d5dbba34446231af
 categories:
   purpose:
     score: 100
@@ -23,7 +23,7 @@ categories:
   usability:
     score: 92
   implementation:
-    score: 88
+    score: 75
   quality:
     score: 83
   consistency:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -138,36 +138,49 @@ findings:
     message_ja: 第5章の表「図直後の注記」行と 6.5 の最初の項目（本文243行）が、共通凡例の参照・使用線種・省略事項・共有ノード・経路ごとの番号範囲を二重に列挙しているため、一方を正として他方は参照に置き換える。
   - id: F004
     severity: minor
-    rule: vp-dev-change-impact
-    line: 5
+    rule: vp-dev-implementation-readiness
+    line: 233
     anchor: >-
-      D2 で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別 CDFD
-      のシーケンス図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]] に従います。形状・絵文字・エッジラベル・凡例の考え方と「色と線の決まり」は、3 つの CDFD
-      に共通する正本として本書に置きます。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。
+      | `review_flow`               | 見直しの線                             | 太さ 2 の点線（`stroke-dash: 5`）   | 見直しを出すグループの線の色
+      |
     message: >-
-      本書の形状・線種・class 名を変更した場合に追従が必要な `specdojo:cdfd-mermaid-rulebook`（記法選択の代替）と、D2 例を含む cdfd 系 template・sample
-      への影響が識別されていないため、記法変更時の追従対象を明記する。
+      見直し線は単一の `review_flow` class を使い、色は送出元グループの線色とする一方、各エッジの class は一つで個別の `style`
+      指定も禁止しているため、異なるグループから見直し線が出る図を規定どおりに書けない。グループ別の見直し class の命名・定義方法、または許容する色指定方法を明記する。
     message_ja: >-
-      本書の形状・線種・class 名を変更した場合に追従が必要な `specdojo:cdfd-mermaid-rulebook`（記法選択の代替）と、D2 例を含む cdfd 系 template・sample
-      への影響が識別されていないため、記法変更時の追従対象を明記する。
+      見直し線は単一の `review_flow` class を使い、色は送出元グループの線色とする一方、各エッジの class は一つで個別の `style`
+      指定も禁止しているため、異なるグループから見直し線が出る図を規定どおりに書けない。グループ別の見直し class の命名・定義方法、または許容する色指定方法を明記する。
   - id: F005
     severity: minor
     rule: vp-dev-change-impact
     line: 5
     anchor: >-
       D2 で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別 CDFD
-      のシーケンス図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]] に従います。形状・絵文字・エッジラベル・凡例の考え方と「色と線の決まり」は、3 つの CDFD
-      に共通する正本として本書に置きます。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。
+      のシーケンス図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]] に従います。形状・絵文字・エッジラベル・凡例の考え方と「色と線の決まり」は、D2 で描く 3 つの
+      CDFD に共通する正本として本書に置きます。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。
+    message: >-
+      本書の形状・線種・class 名を変更した場合に追従が必要な `specdojo:cdfd-mermaid-rulebook`（記法選択の代替）と、D2 例を含む cdfd 系 template・sample
+      への影響が識別されていないため、記法変更時の追従対象を明記する。
+    message_ja: >-
+      本書の形状・線種・class 名を変更した場合に追従が必要な `specdojo:cdfd-mermaid-rulebook`（記法選択の代替）と、D2 例を含む cdfd 系 template・sample
+      への影響が識別されていないため、記法変更時の追従対象を明記する。
+  - id: F006
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 5
+    anchor: >-
+      D2 で CDFD のプロセス・イベント・データストア・外部主体・受け渡しを表す記法ルールです。全体概要の主 rulebook の `includes` から適用します。プロセスグループ別 CDFD とユースケース別 CDFD
+      のシーケンス図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]] に従います。形状・絵文字・エッジラベル・凡例の考え方と「色と線の決まり」は、D2 で描く 3 つの
+      CDFD に共通する正本として本書に置きます。プロダクト固有の割り当ては全体概要の「凡例（本プロダクト共通）」、共通凡例がなければ本書の既定凡例を使います。
     message: 本書を形状・色・絵文字・エッジラベル・凡例の共通の正とする `specdojo:cdfd-d2-sequence-rulebook` について、これらを変更した際の確認箇所を追従対象に明記する。
     message_ja: 本書を形状・色・絵文字・エッジラベル・凡例の共通の正とする `specdojo:cdfd-d2-sequence-rulebook` について、これらを変更した際の確認箇所を追従対象に明記する。
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 205
     anchor: "- ノードの表示ラベルは1行あたり全角20字（半角40字）程度を目安にし、超える場合は `\\n` で改行して2行程度に収めます。エッジラベルは改行に頼らず短い名詞句に収めます。"
     message: 表示ラベルの長さを「全角20字（半角40字）程度を目安」「2行程度」としており、超過時に違反か許容かを判定できないため、上限値または許容条件を判定可能な表現にする。
     message_ja: 表示ラベルの長さを「全角20字（半角40字）程度を目安」「2行程度」としており、超過時に違反か許容かを判定できないため、上限値または許容条件を判定可能な表現にする。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 51
@@ -178,7 +191,7 @@ findings:
     message_ja: >-
       第 5 章の見出しが rulebook-authoring-standard の標準章名「本文要件」と異なる `本文構成（標準テンプレ）` のままであり、`template: not-needed`
       系統として本文要件を担う章であることを章名で示すよう標準へ合わせる。
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 62
@@ -187,7 +200,7 @@ findings:
       |
     message: 第5章冒頭は全体概要・プロセスグループ別のデータストアを必須とする一方、構成表では「条件付き」とし、その条件を示していないため、図種別・分割図ごとの省略可否と適用条件を本文と表で一致させる。
     message_ja: 第5章冒頭は全体概要・プロセスグループ別のデータストアを必須とする一方、構成表では「条件付き」とし、その条件を示していないため、図種別・分割図ごとの省略可否と適用条件を本文と表で一致させる。
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 321
@@ -198,14 +211,14 @@ findings:
     message_ja: >-
       「エッジ」で配置制御用の線に `style.opacity: 0` を直接指定することを許可する一方、「色と線の決まり」と禁止事項はエッジ単位の `style`
       指定を一律に禁じているため、配置制御用の透明線を例外として明記する。
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 139
     anchor: "禁止例（絵文字がノード ID に付いている、または表示ラベルに無い）:"
     message: 絵文字を任意とする本文に対し、禁止例の説明が「または表示ラベルに無い」を禁止条件に含め、絵文字のない通常のラベルまで禁止と読めるため、ノード ID への絵文字使用を禁止する説明へ修正する。
     message_ja: 絵文字を任意とする本文に対し、禁止例の説明が「または表示ラベルに無い」を禁止条件に含め、絵文字のない通常のラベルまで禁止と読めるため、ノード ID への絵文字使用を禁止する説明へ修正する。
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-qe-kata-conformance
     line: 120
@@ -217,8 +230,8 @@ findings:
       「図の種類ごとの描き方」の例では2本のエッジに class が付いておらず、本文構成表と「エッジ」が各エッジへ線の class を一つ付けるよう求める規定に反するため、対応する `flow_＜group＞`
       の定義と適用を追加する。
 size_metrics:
-  characters: 10690
-  previous_characters: 11310
-  growth_ratio: 0.95
+  characters: 10700
+  previous_characters: 10690
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0
