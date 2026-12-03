@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  difficulty: easy
   owner: DEV
   registered_at: "2026-12-03T13:41:14Z"
   due_on: "2026-12-31"
@@ -30,7 +31,11 @@ grade run --commit は grade の結果を commit するが、終わって消し�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `grade run --commit` が、grade を終えて消した途中の状態のファイル（grade の pipeline の json）が git に入っている場合に、その削除を同じ commit に含める。git に入っていない場合は今までどおり何もしない。
+- ほかの文書の途中の状態のファイルや、作業ツリーのほかの変更は commit に入れない（文書ごとに、その文書のファイルだけに限る）。
+- 単体テストまたは統合テストで、追跡されている途中の状態のファイルの削除が commit に入り、作業ツリーに削除が残らないことを確かめる。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
