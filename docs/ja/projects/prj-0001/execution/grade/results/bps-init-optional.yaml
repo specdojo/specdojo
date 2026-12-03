@@ -6,17 +6,17 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 95
-graded_at: "2026-11-30T19:22:23.048Z"
+graded_at: "2026-12-03T16:19:29.749Z"
 graded_by: opus-review-executor
 content_hash: 7c3bc5efc6972cbc18dae245e4b9a10549b7963ca88ac66d1cb8b7763b3f9a40
 source_hashes:
   catalog-entry: c7f336c700867842e8e25a8e5dbaa8b256b4b1e36c29faf442a96c1618bea90c
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 4
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -177,6 +177,22 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
+    line: 73
+    anchor: >-
+      | 既存構成との差                | ARC                    |
+      スキップした対象と、導入条件との差の有無が判断された                                                                                                                                                      
+      | 稼働構成                 | 差があれば `P-12` の変更要求              |
+    message: >-
+      出力表の「既存構成との差」の行は S-08（58行）の完了条件（差がないことの確認、または P-12 の変更要求として残すこと）を言い直しており、71行の確定条件の後半「導入条件との差は S-08
+      で判断済み」とも重なる。この行は S-08 の出力の参照にまとめ、同じ判断を3か所で言い直さないようにする。
+    message_ja: >-
+      出力表の「既存構成との差」の行は S-08（58行）の完了条件（差がないことの確認、または P-12 の変更要求として残すこと）を言い直しており、71行の確定条件の後半「導入条件との差は S-08
+      で判断済み」とも重なる。この行は S-08 の出力の参照にまとめ、同じ判断を3か所で言い直さないようにする。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
     line: 1
     anchor: "# 初期セットアップ・条件付きプロセス"
     message: >-
@@ -185,7 +201,7 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.89 倍（7,217 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -205,7 +221,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.89
-  previous_characters: 6455
-  growth_ratio: 1.12
+  previous_characters: 7217
+  growth_ratio: 1
   operations_characters: 1520
   operations_ratio: 0.21
