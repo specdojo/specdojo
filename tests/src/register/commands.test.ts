@@ -287,6 +287,20 @@ async function runRegister(args: string[]): Promise<void> {
   await program.parseAsync(["register", ...args], { from: "user" });
 }
 
+// 非推奨の警告はプロセスごとに 1 回なので、警告を確かめるテストはモジュールを読み直して数え直す。
+async function runRegisterFresh(args: string[]): Promise<void> {
+  vi.resetModules();
+  const fresh = await import("../../../src/register/register.js");
+  const program = new Command();
+  program.exitOverride();
+  fresh.registerRegisterCommands(program);
+  await program.parseAsync(["register", ...args], { from: "user" });
+}
+
+function stderrText(spy: { mock: { calls: unknown[][] } }): string {
+  return spy.mock.calls.map((call) => String(call[0])).join("");
+}
+
 describe("register CLI — 個票 frontmatter への読み書き", () => {
   afterEach(() => {
     vi.restoreAllMocks();
@@ -1252,12 +1266,13 @@ describe("register CLI — 個票 frontmatter への読み書き", () => {
     });
   });
 
-  it("add は --source と互換の追加 --target を sources に記録する", async () => {
+  it("add は --source と互換の追加 --target を sources に記録し、追加 --target に警告を出す", async () => {
     await withRepo(async ({ root, registerDir }) => {
       writeApproachTargets(root);
       vi.spyOn(process.stdout, "write").mockReturnValue(true);
+      const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
-      await runRegister([
+      await runRegisterFresh([
         "add",
         "--type",
         "todo",
@@ -1280,6 +1295,9 @@ describe("register CLI — 個票 frontmatter への読み書き", () => {
       const ticket = readFileSync(join(registerDir, "pjr-ab12-author-rulebook.md"), "utf8");
       expect(ticket).toContain("  targets:\n    - customer:payment-rulebook");
       expect(ticket).toContain("  sources:\n    - deliverable-doc\n    - docs/ja/product/*.md");
+      expect(stderrText(stderr)).toContain(
+        "WARN: register --target with *-authoring exemplars after the first target is deprecated. Pass the document once with --target and each exemplar with --source (e.g. `specdojo register add ... --target <doc-id> --source <exemplar>`).",
+      );
       expect(readEvents(registerDir, "PJR-AB12")[0].changes).toEqual(
         expect.arrayContaining([
           {
@@ -1999,12 +2017,36 @@ describe("register CLI — 個票 frontmatter への読み書き", () => {
         "utf8",
       );
       vi.spyOn(process.stdout, "write").mockReturnValue(true);
+      const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
-      await runRegister(["wait", "--id", "PJR-AB12", "--conclusion", "互換オプション"]);
+      await runRegisterFresh(["wait", "--id", "PJR-AB12", "--conclusion", "互換オプション"]);
 
       const waiting = readFileSync(ticketPath, "utf8");
       expect(waiting).toContain("block_reason: 互換オプション");
       expect(waiting).not.toContain("conclusion:");
+      expect(stderrText(stderr)).toContain(
+        'WARN: register wait --conclusion is deprecated. Use --reason instead (e.g. `specdojo register wait --id PJR-XXXX --reason "<text>"`).',
+      );
+    });
+  });
+
+  it("wait --reason と close --conclusion は正規の指定なので非推奨の警告を出さない", async () => {
+    await withRepo(async ({ registerDir }) => {
+      const ticketPath = join(registerDir, "pjr-ab12-topic.md");
+      writeFileSync(join(registerDir, "pjr-index.md"), buildIndex([]), "utf8");
+      writeFileSync(
+        ticketPath,
+        buildTicket("PJR-AB12", ["item_status: open", "priority: high"]),
+        "utf8",
+      );
+      vi.spyOn(process.stdout, "write").mockReturnValue(true);
+      const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+
+      await runRegisterFresh(["wait", "--id", "PJR-AB12", "--reason", "回答待ち"]);
+      await runRegisterFresh(["close", "--id", "PJR-AB12", "--conclusion", "人が完了を確認"]);
+
+      expect(readFileSync(ticketPath, "utf8")).toContain("item_status: done");
+      expect(stderrText(stderr)).not.toContain("deprecated");
     });
   });
 
@@ -2205,13 +2247,53 @@ describe("register CLI — 個票 frontmatter への読み書き", () => {
         "utf8",
       );
       vi.spyOn(process.stdout, "write").mockReturnValue(true);
+      const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
-      await runRegister(["update", "--id", "PJR-AB12", "--source", "docs/ja/product/*.md"]);
+      await runRegisterFresh(["update", "--id", "PJR-AB12", "--source", "docs/ja/product/*.md"]);
 
       const changed = readFileSync(ticketPath, "utf8");
       expect(changed).toContain("  targets:\n    - customer:payment-rulebook");
       expect(changed).not.toContain("    - deliverable-doc");
       expect(changed).toContain("  sources:\n    - docs/ja/product/*.md");
+      // 保存済みの旧手本の読取りと --source は正規の入力なので警告しない。
+      expect(stderrText(stderr)).not.toContain("deprecated");
+    });
+  });
+
+  it("update は追加 --target の手本を sources に移し、--source への移行を警告する", async () => {
+    await withRepo(async ({ root, registerDir }) => {
+      writeApproachTargets(root);
+      const ticketPath = join(registerDir, "pjr-ab12-topic.md");
+      writeFileSync(
+        ticketPath,
+        buildTicket("PJR-AB12", [
+          "item_status: open",
+          "priority: high",
+          "approach: rulebook-authoring",
+          "targets:",
+          "  - customer:payment-rulebook",
+        ]),
+        "utf8",
+      );
+      vi.spyOn(process.stdout, "write").mockReturnValue(true);
+      const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+
+      await runRegisterFresh([
+        "update",
+        "--id",
+        "PJR-AB12",
+        "--target",
+        "customer:payment-rulebook",
+        "--target",
+        "deliverable-doc",
+      ]);
+
+      const changed = readFileSync(ticketPath, "utf8");
+      expect(changed).toContain("  targets:\n    - customer:payment-rulebook");
+      expect(changed).toContain("  sources:\n    - deliverable-doc");
+      expect(stderrText(stderr)).toContain(
+        "Pass the document once with --target and each exemplar with --source (e.g. `specdojo register update ... --target <doc-id> --source <exemplar>`).",
+      );
     });
   });
 

@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-03T23:44:24.868Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証で 2 件落ちた。typecheck: tests/src/commands/deprecated-options.test.ts(29,63) の vi.spyOn の型引数に write を渡しているが、process.stderr の型の key に合わない（TS2344）。lint-ts: 同じファイルの 7 行と 11 行の import() の型の注釈が consistent-type-imports に当たる。既存のテストの書き方（import type と vi.spyOn(process.stderr, "write")）に合わせて直し、npm run typecheck・npm run lint:ts・npm run test:unit を通す
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

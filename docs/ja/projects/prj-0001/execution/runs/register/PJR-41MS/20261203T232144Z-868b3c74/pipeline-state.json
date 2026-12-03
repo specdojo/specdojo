@@ -2,44 +2,51 @@
   "schema_version": 1,
   "task_id": "PJR-41MS",
   "run_id": "pjr-41ms-20261203T232144Z-868b3c74",
-  "updated_at": "2026-12-03T23:32:37.841Z",
+  "updated_at": "2026-12-03T23:49:03.916Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "opus-executor",
-      "attempts": 2,
-      "started_at": "2026-12-03T23:22:53.001Z",
-      "completed_at": "2026-12-03T23:29:00.659Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-41MS/20261203T232144Z-868b3c74/evidence.json",
-      "rate_limit_events": [
-        {
-          "action": "fallback",
-          "trigger": "rate_limit",
-          "from_actor": "sol-executor",
-          "to_actor": "opus-executor",
-          "resumed_at": "2026-12-03T23:23:13.587Z"
-        }
-      ]
+      "attempts": 1,
+      "started_at": "2026-12-03T23:45:14.885Z",
+      "completed_at": "2026-12-03T23:46:44.933Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-41MS/20261203T232144Z-868b3c74/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-03T23:30:53.833Z",
-      "completed_at": "2026-12-03T23:32:37.841Z",
+      "attempts": 0,
+      "started_at": "2026-12-03T23:48:39.892Z",
+      "completed_at": "2026-12-03T23:48:39.892Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-41MS/20261203T232144Z-868b3c74/result.md"
     },
     "prepare": {
       "status": "succeeded",
-      "actor": "sol-executor",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-03T23:44:37.753Z",
+      "completed_at": "2026-12-03T23:45:14.882Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-03T23:22:13.758Z",
-      "completed_at": "2026-12-03T23:22:52.998Z",
+      "started_at": "2026-12-03T23:48:39.902Z",
+      "completed_at": "2026-12-03T23:49:03.916Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-41MS/20261203T232144Z-868b3c74/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-41MS/20261203T232144Z-868b3c74/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-03T23:44:24.868Z",
+      "notes": [
+        "親の検証で 2 件落ちた。typecheck: tests/src/commands/deprecated-options.test.ts(29,63) の vi.spyOn の型引数に write を渡しているが、process.stderr の型の key に合わない（TS2344）。lint-ts: 同じファイルの 7 行と 11 行の import() の型の注釈が consistent-type-imports に当たる。既存のテストの書き方（import type と vi.spyOn(process.stderr, \"write\")）に合わせて直し、npm run typecheck・npm run lint:ts・npm run test:unit を通す"
+      ]
+    }
+  ]
 }
