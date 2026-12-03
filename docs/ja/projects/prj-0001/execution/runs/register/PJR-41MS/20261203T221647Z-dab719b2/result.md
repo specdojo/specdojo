@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-41MS
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-41MS/20261203T221647Z-dab719b2/plan.md
   started_at: "2026-12-03T22:17:55.568Z"
-  completed_at: "2026-12-03T22:31:01.674Z"
+  completed_at: "2026-12-03T23:21:58.740Z"
   agent: sol-executor
-  block_reason: "parent validation failed: test-unit"
 ---
 
 # Edit Result
