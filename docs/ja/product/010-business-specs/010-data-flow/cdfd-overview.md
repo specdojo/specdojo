@@ -56,7 +56,7 @@ Spec道の道場である SpecDojo でプロジェクトを進めるときの業
 <!-- prettier-ignore -->
 | 領域 ID | PDCA | プロセス領域 | 業務目的 | 主な担当 | 起点イベント |
 | --- | --- | --- | --- | --- | --- |
-| `P-05` | Plan | 定期実行定義 | 定義された時期・条件に基づき、継続的な確認または実行を定義する。 | PM、OPS | 定期的に確認・実行する事項が判明した |
+| `P-05` | Plan | 定期実行定義 | 周期・条件と実行対象を定義し、起動ごとに実行機会を判定して要求し、結果を次回判定へ反映する。 | PM、OPS | 定期的に確認・実行する事項が判明した、定時の起動が発行された、または人間が即時実行を指示した |
 | `P-06` | Plan | ジョブ定義 | runner が直接実行する決定論的コマンド、または agent へ委譲する判断を定義する。 | PM（定義は全参加者） | 定型的に実行する処理の手順が定まった |
 
 ### 3.5. 実行サイクル（実行・評価・完了）（P-07〜P-08・P-11）
@@ -95,7 +95,7 @@ Spec道の道場である SpecDojo でプロジェクトを進めるときの業
 | Kata / kata | rulebook、recipe、template、sample、standard、schema、Kata grade・作成要件、plan・result テンプレート、既定レビュー観点、評価 rubric、provider 別の agent 定義・設定の雛形、agent 向けの記述ルールと skill。内容は product 側で保守し、プロジェクトでは配置とバージョン更新だけを行う | `docs/ja/specdojo/`、<br>`docs/specdojo/schemas/`、<br>`templates/<provider>/`、<br>`.github/instructions/`、<br>`.claude/rules/`、<br>`.claude/skills/`、<br>`.agents/skills/` |
 | 成果物カタログ / catalog | 成果物 ID、種別、依存、完了条件（`done_criteria`）、根拠参照（`evidence_refs`）。担当は持たず、スケジュール戦略の `owner_rules` から Schedule（track）へ展開する | `<project-id>/010-deliverables-catalog/dct-*.yaml` |
 | スケジュール戦略 | 既定値、トラックごとのタスク生成戦略（対象カタログ、approach、phase の作業要件、ゲート・マイルストーンの定義） | `<project-id>/schedule/sch-defaults.yaml`、<br>`<project-id>/schedule/sch-strategy-<track>.yaml` |
-| 定期実行定義 / routine | 周期・条件、対象ジョブ、次回判定に使う状態 | `<project-id>/routines/rtn-*.yaml` |
+| 定期実行定義 / routine | 周期・条件、取りこぼしの扱い、段ごとの対象（Job または操作）、有効・無効 | `<project-id>/routines/rtn-*.yaml` |
 | ジョブ定義 / job | 実行手順、runner 直接実行か agent 委譲か、成功条件 | `<project-id>/jobs/job-*.yaml` |
 
 ### 4.2. トランザクションデータ
@@ -103,15 +103,18 @@ Spec道の道場である SpecDojo でプロジェクトを進めるときの業
 <!-- prettier-ignore -->
 | データストア | 主な内容 | 主な保管先 |
 | --- | --- | --- |
+| 定期実行状態 | 試行開始・結果・処理済みの予定時刻・busy の流し直し待ち。routine 系が起動ごとに参照・更新する | リポジトリ外の端末ローカル状態領域の `routines/<定義ディレクトリの識別子>/routine-state.json` |
 | 登録簿 / register | 登録項目の個票、登録簿索引、状態遷移イベント。epic は register 側の作業のまとまりとして schedule 側の track とつながる | `<project-id>/controls/project-register/` |
 | Schedule（track） | epic とつながるトラックごとのタスク、担当、期間、依存と、タスクに依存するマイルストーン。スケジュール戦略と成果物カタログから `schedule build` で生成する計画の正本であり、タスクの状態は持たない。状態は実行記録を正本とする | `<project-id>/schedule/sch-track-<track>.yaml`、<br>`<project-id>/schedule/sch-milestones.yaml`、<br>`<project-id>/timeline/` |
 | 実行計画 / plan | plan。タスクごとの実施手順、対象文書、完了条件 | `<project-id>/execution/exec/plans/` |
-| 実行記録 | result、状態遷移イベント、evidence、trial、ジョブ実行記録、agent 実行ログ | `<project-id>/execution/exec/results/`、<br>`<project-id>/execution/exec/events/`、<br>`<project-id>/execution/exec/evidence/`、<br>`<project-id>/execution/exec/trials/`、<br>`<project-id>/execution/jobs/runs/`、<br>`logs/` |
+| 実行記録 | result、状態遷移イベント、evidence、trial、ジョブ実行記録、routine の実行履歴・失敗記録、agent 実行ログ | `<project-id>/execution/exec/results/`、<br>`<project-id>/execution/exec/events/`、<br>`<project-id>/execution/exec/evidence/`、<br>`<project-id>/execution/exec/trials/`、<br>`<project-id>/execution/jobs/runs/`、<br>`<project-id>/execution/routines/failures/`、<br>ローカル状態領域の `routines/<定義ディレクトリの識別子>/routine-runs.jsonl`、<br>`logs/` |
 | 成果物 / deliverable | プロジェクトで作成・更新する成果物本体。プロジェクト定義（概要、憲章、スコープ）や計画書も含む | `docs/ja/product/`（`trash/` を除く）、<br>`<project-id>/020-project-definition/`、<br>`<project-id>/030-project-management/`（稼働構成に属する YAML を除く） |
 | 保管庫（trash） / trash | 非推奨化して退避した文書 | `docs/ja/product/trash/`、<br>`<project-id>/trash/` |
 | 評価結果 | 完了条件の判定、grade、finding | `<project-id>/execution/grade/`、<br>成果物 Frontmatter の `grade`（成果物データストアとファイルを共有し、`grade` キーだけを評価結果の正本として埋め込む） |
 | 進捗報告 | ダッシュボード、クリティカルパス、ガントチャート、各種ログの生成ビュー | `<project-id>/execution/generated/`、<br>`<project-id>/controls/generated/` |
 | 派生ビュー・索引 | YAML の閲覧ページ、文書索引、サイトビルド出力（進捗報告に含まれる生成ビューを除く） | 各 `generated/<name>.md`、<br>`.specdojo/doc-index.json` |
+
+端末ローカル状態領域は Git の共通ディレクトリからリポジトリを識別し、同一端末の linked worktree 間で共有する。絶対パスの `XDG_STATE_HOME`、未設定時は `~/.local/state` の下の `specdojo/<リポジトリ識別子>/` に置く。定義は承認された変更で、状態と履歴は実行のたびに更新する。所在の確認と復旧上の制約は [[cdfd-routine|routine 系（プロセスグループ別）]] 第 4 章・第 8 章を参照する。
 
 ## 5. 概念データフロー（概要）
 
@@ -301,7 +304,16 @@ exec_cycle <- report: "判断事項" { class: read_flow }
 deliverables <- deprecation: "非推奨化文書" { class: flow_deprecation }
 deprecation -> trash: "保管文書" { class: flow_deprecation }
 
-routine_sys -> exec_cycle: "実行要求" { class: flow_routine }
+routine_state: "⏱️ 定期実行状態" { class: store_transaction }
+routine_sys -> exec_cycle: "Job の実行要求" { class: flow_routine }
+exec_cycle -> routine_sys: "Job の結果・理由" { class: flow_exec-cycle }
+routine_state -> routine_sys: "次回判定の状態" { class: read_flow }
+routine_sys -> routine_state: "試行開始・結果・次回判定の状態" { class: flow_routine }
+routine_sys -> exec_log: "実行履歴・失敗記録" { class: flow_routine }
+routine_sys -> register_sys: "操作の要求" { class: flow_routine }
+register_sys -> routine_sys: "操作の結果" { class: flow_register }
+routine_sys -> schedule_sys: "操作の要求" { class: flow_routine }
+schedule_sys -> routine_sys: "操作の結果" { class: flow_schedule }
 
 # 配置制御用（受け渡しではない）
 exec_cycle -> deprecation: {style.opacity: 0}
@@ -628,7 +640,7 @@ exec_log: "🧾 実行記録" {
 orchestrator -> project_config: "構成要求" { class: flow_orchestrator }
 orchestrator -> register_sys: "登録要求" { class: flow_orchestrator }
 orchestrator -> schedule_sys: "計画要求" { class: flow_orchestrator }
-orchestrator -> routine_sys: "定義要求" { class: flow_orchestrator }
+orchestrator -> routine_sys: "定義要求・定時の起動" { class: flow_orchestrator }
 orchestrator -> exec_cycle: "実行要求" { class: flow_orchestrator }
 orchestrator -> deprecation: "廃棄要求" { class: flow_orchestrator }
 orchestrator <- config: "運転設定" { class: read_flow }
@@ -657,22 +669,22 @@ Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・�
 <!-- prettier-ignore -->
 | プロセスグループ | 含む領域 | プロセスグループ別 CDFD |
 | --- | --- | --- |
-| プロジェクト構成の構築・管理 | `P-01`・`P-12` | `cdfd-project-config` |
-| register 系 | `P-02` | `cdfd-register` |
-| schedule 系 | `P-03`〜`P-04`・`P-09`〜`P-10` | `cdfd-schedule` |
-| routine 系 | `P-05`〜`P-06` | `cdfd-routine` |
-| 実行サイクル（実行・評価・完了） | `P-07`〜`P-08`・`P-11` | `cdfd-exec-cycle` |
-| 文書の廃棄（非推奨化・保管） | `P-13` | `cdfd-deprecation` |
-| Orchestrator | `P-14` | `cdfd-orchestrator` |
+| プロジェクト構成の構築・管理 | `P-01`・`P-12` | [[cdfd-project-config\|cdfd-project-config]] |
+| register 系 | `P-02` | [[cdfd-register\|cdfd-register]] |
+| schedule 系 | `P-03`〜`P-04`・`P-09`〜`P-10` | [[cdfd-schedule\|cdfd-schedule]] |
+| routine 系 | `P-05`〜`P-06` | [[cdfd-routine\|cdfd-routine]] |
+| 実行サイクル（実行・評価・完了） | `P-07`〜`P-08`・`P-11` | [[cdfd-exec-cycle\|cdfd-exec-cycle]] |
+| 文書の廃棄（非推奨化・保管） | `P-13` | [[cdfd-deprecation\|cdfd-deprecation]] |
+| Orchestrator | `P-14` | [[cdfd-orchestrator\|cdfd-orchestrator]] |
 
 ### 6.2. ユースケース別 CDFD
 
 <!-- prettier-ignore -->
 | ケース ID | ユースケース（系統名） | 業務目的 | 対象系統・領域 | ユースケース別 CDFD |
 | --- | --- | --- | --- | --- |
-| `C-01` | register 系（登録簿起票から完了まで） | 未整理事項の発見または意思決定を入口に、登録項目の起票、対応、評価、完了記録と epic・track の引き渡しを定める | 固有: `P-02`。実行サイクル: `P-07`・`P-08`・`P-11`。調整: `P-14` | [[cdfd-uc-register\|register 系の CDFD]] |
-| `C-02` | schedule 系（成果物の作成から完了まで） | 成果物として管理する対象の確定とカタログ整備を入口に、Kata grade・作成要件から track を展開し、実行、評価、完了、進捗・派生ビュー提供までを定める | 固有: `P-03`〜`P-04`・`P-09`〜`P-10`。実行サイクル: `P-07`・`P-08`・`P-11`。調整: `P-14` | `cdfd-uc-schedule` |
-| `C-03` | routine 系（定期実行と Job） | 定期的な確認・実行事項の判明または定型手順の確定を入口に、定期実行定義と Job を定義し、指定契機で両系統への要求と実行・評価・結果記録を行う | 固有: `P-05`〜`P-06`。実行サイクル: `P-07`・`P-08`・`P-11`。調整: `P-14` | `cdfd-uc-routine` |
+| `C-01` | register 系（登録簿起票から完了まで） | 未整理事項の発見または意思決定を入口に、登録項目の起票、対応、完了照合・完了記録と epic・track の引き渡しを定める | 固有: `P-02`。通常の対応: `P-07` → `P-11`。別途の成果物評価要求時のみ `P-08`。調整: `P-14` | [[cdfd-uc-register\|register 系の CDFD]] |
+| `C-02` | schedule 系（成果物の作成から完了まで） | 成果物として管理する対象の確定とカタログ整備を入口に、Kata grade・作成要件から track を展開し、実行、評価、完了、進捗・派生ビュー提供までを定める | 固有: `P-03`〜`P-04`・`P-09`〜`P-10`。実行サイクル: `P-07`・`P-08`・`P-11`。調整: `P-14` | [[cdfd-uc-schedule\|cdfd-uc-schedule]] |
+| `C-03` | routine 系（定期実行と Job） | 定期的な確認・実行事項の判明または定型手順の確定を入口に、定期実行定義と Job を定義し、指定契機で両系統への要求と実行・評価・結果記録を行う | 固有: `P-05`〜`P-06`。実行サイクル: `P-07`・`P-08`・`P-11`。調整: `P-14` | [[cdfd-uc-routine\|cdfd-uc-routine]] |
 
 ## 7. 凡例（本プロダクト共通）
 

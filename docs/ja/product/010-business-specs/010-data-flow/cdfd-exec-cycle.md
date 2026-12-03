@@ -90,7 +90,7 @@ Job は実行方式によらず、ジョブ定義がレビューを宣言した�
 
 ## 5. 概念データフロー
 
-領域ごとの起点・出力と、対象に応じて `P-07` の作業完了から `P-08` の評価または `P-11` の完了照合へ渡す情報を、領域ごとの三図に分けて示す。
+領域ごとの起点・出力と、対象に応じて `P-07` の作業完了から `P-08` の評価または `P-11` の完了照合へ渡す情報を、通常の受け渡しを領域ごとの三図に分け、検証失敗・差し戻しを第 5.4 節で示す。
 
 ### 5.1. タスク実行（P-07）
 
@@ -402,6 +402,82 @@ confirm_completion -> requester: "16. 完了記録" { class: flow_exec-cycle }
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。2〜5 は Schedule task の照合材料、6〜8 は登録項目・Job の照合材料（7 は登録項目だけ）で、3 は更新した成果物がある場合にも参照する。Job は 9 の統合可否の記録を `P-07-04` へ渡し、人間が完了確定する対象は 10〜16 へ進む（13 は成果物、14 は登録項目、差し戻しは 15〜16）。成果物・評価結果は 5.2 と、要求元・実行計画・実行記録・登録簿は 5.1 と共有する。
 
+### 5.4. 検証失敗・完了照合の差し戻し
+
+```d2
+shape: sequence_diagram
+
+classes: {
+  actor: {
+    shape: rectangle
+    style: {
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
+      font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  store_transaction: {
+    shape: cylinder
+    style: {
+      fill: "#c8e6c9"
+      stroke: "#2e7d32"
+      font-color: "#000000"
+    }
+  }
+  flow_actor: {
+    style: {
+      font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+}
+
+requester: "📨 要求元・計画の担当" { class: actor }
+do_work: "🛠️ 作業実施\nP-07-02" { class: process_exec-cycle }
+verify_result: "🔎 実行結果の検証\nP-07-03" { class: process_exec-cycle }
+evaluate: "🧪 成果物評価\nP-08-01" { class: process_exec-cycle }
+review_check: "✅ 完了照合\nP-11-01" { class: process_exec-cycle }
+confirm_completion: "🏁 完了確定\nP-11-02" { class: process_exec-cycle }
+exec_log: "🧾 実行記録" { class: store_transaction }
+
+verify_result -> exec_log: "失敗した検証・中断した段" { class: flow_exec-cycle }
+verify_result -> do_work: "成果物の不備（E-07-05）" { class: flow_exec-cycle }
+do_work -> verify_result: "修正した成果物・evidence" { class: flow_exec-cycle }
+verify_result -> review_check: "補完した result・検証結果（登録項目）" { class: flow_exec-cycle }
+review_check -> confirm_completion: "未充足の照合結果" { class: flow_exec-cycle }
+confirm_completion -> do_work: "人間が差し戻した未充足事項" { class: flow_exec-cycle }
+review_check -> requester: "不足する完了条件・計画・判断事項" { class: flow_exec-cycle }
+requester -> review_check: "補完した照合材料" { class: flow_actor }
+review_check -> evaluate: "評価不能・陳腐化時の再評価要求（Schedule task）" { class: flow_exec-cycle }
+evaluate -> review_check: "現在の成果物の grade・finding" { class: flow_exec-cycle }
+```
+
+result の形式だけの失敗は `P-07-03` の reporter から再開する。成果物を修正した場合は親の検証と統合を経て、Schedule task は `P-08` の再評価後、登録項目は grade を条件にせず `P-11` へ再提示する。別途の成果物評価要求は第 3.4 節に従う。差し戻しの可否・再開条件は第 8.1 節、補完を引き受ける各系統は第 8.2 節を参照する。
+
 ## 6. 個別プロセス主要入出力
 
 ### 6.1. タスク実行（P-07）
@@ -451,8 +527,8 @@ confirm_completion -> requester: "16. 完了記録" { class: flow_exec-cycle }
 | `E-07-07` | `P-07-01`            | Job の要求が busy 時のスキップを指定し、別の実行が進行中のため実行の排他を得られない（busy）                                                                                                               | 着手記録、job run の生成と `P-07-02` 以降        | 着手も job run も記録せず、busy によるスキップとして要求元へ返す                               | 要求元が同じ実行機会を流し直す（`cdfd-routine` の `E-05-05`）                                              |
 | `E-07-08` | `P-07-01`            | Job の前提条件が処理の対象なしと判定した                                                                                                                                                                   | job run の生成と `P-07-02` 以降                  | job run を生成せず、処理の対象なしのスキップとして要求元へ返す。job run の処理不要とは区別する | 次の実行機会で判定する                                                                                     |
 | `E-07-09` | `P-07-01`            | 同じ実行機会（識別規則が同じ）の job run が成功・部分成功・処理不要で記録済みである                                                                                                                        | `P-07-02` 以降                                   | 再実行せず、記録済みの結果を要求元へ返す                                                       | なし。失敗・実行中の job run は `P-07-01` で試行を追加して再利用する                                       |
-| `E-08-01` | `P-08-01`、`P-11-01` | 再試行後も評価が失敗した、または評価結果を読めない                                                                                                                                                         | `P-11-01` の照合の確定と `P-11-02`               | 非適合と区別して評価不能の理由を残し、review を中断する                                        | 評価をやり直して成功した後に review をやり直す                                                             |
-| `E-11-01` | `P-11-01`            | 評価結果が結び付く内容が、照合時点の成果物と一致しない（評価の陳腐化）                                                                                                                                     | `P-11-02`                                        | 保留の verdict として review を中断する                                                        | 成果物評価をやり直して成功した後に review をやり直す                                                       |
+| `E-08-01` | `P-08-01`、`P-11-01` | Schedule task の完了照合に必要な評価が再試行後も失敗した、または評価結果を読めない                                                                                                                         | `P-11-01` の照合の確定と `P-11-02`               | 非適合と区別して評価不能の理由を残し、review を中断する                                        | 評価をやり直して成功した後に review をやり直す                                                             |
+| `E-11-01` | `P-11-01`            | Schedule task の評価結果が結び付く内容が、照合時点の成果物と一致しない（評価の陳腐化）                                                                                                                     | `P-11-02`                                        | 保留の verdict として review を中断する                                                        | 成果物評価をやり直して成功した後に review をやり直す                                                       |
 | `E-11-02` | `P-11-01`            | 照合の途中で対象の成果物が変更された                                                                                                                                                                       | `P-11-02`                                        | 保留の verdict として review を中断する                                                        | 現在の内容に対して review をやり直す                                                                       |
 | `E-11-03` | `P-11-02`            | 差し戻しの実行者が人間でない、または後続タスクが着手中・中断中・完了である                                                                                                                                 | 差し戻し記録                                     | 差し戻しを記録しない                                                                           | 人間が後続タスクを先に差し戻すか着手を解放した後に、人間が差し戻す                                         |
 
