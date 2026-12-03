@@ -532,27 +532,33 @@ describe("applyProviderScaffoldPlan", () => {
 });
 
 describe("runProviderScaffold", () => {
-  it("rejects global mode for unsupported providers before writing repository files", async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), "specdojo-test-"));
-    try {
-      const packageRoot = path.join(dir, "pkg");
-      const repoRoot = path.join(dir, "repo");
-      await makeClaudeTemplateFixture(packageRoot);
+  it.each(["claude", "codex", "copilot", "opencode"])(
+    "rejects global mode for %s before writing repository files",
+    async (provider) => {
+      const dir = await mkdtemp(path.join(tmpdir(), "specdojo-test-"));
+      try {
+        const packageRoot = path.join(dir, "pkg");
+        const repoRoot = path.join(dir, "repo");
+        await makeClaudeTemplateFixture(packageRoot);
 
-      await expect(
-        runProviderScaffold("claude", {
-          packageRoot,
-          repoRoot,
-          force: false,
-          dryRun: false,
-          global: true,
-        }),
-      ).rejects.toThrow(/does not define global settings/);
-      expect(existsSync(path.join(repoRoot, ".claude"))).toBe(false);
-    } finally {
-      await rm(dir, { recursive: true, force: true });
-    }
-  });
+        await expect(
+          runProviderScaffold(provider, {
+            packageRoot,
+            repoRoot,
+            force: false,
+            dryRun: false,
+            global: true,
+          }),
+        ).rejects.toThrow(
+          "--global is not supported: user-level settings generation is not supported for any provider. " +
+            "To generate repository settings, run: specdojo config scaffold --provider <name> (without --global).",
+        );
+        expect(existsSync(repoRoot)).toBe(false);
+      } finally {
+        await rm(dir, { recursive: true, force: true });
+      }
+    },
+  );
 
   it("adds npm scripts for the provider when package.json exists", async () => {
     const dir = await mkdtemp(path.join(tmpdir(), "specdojo-test-"));
