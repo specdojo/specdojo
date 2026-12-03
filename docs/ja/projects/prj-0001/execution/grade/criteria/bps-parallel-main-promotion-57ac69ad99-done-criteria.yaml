@@ -2,12 +2,12 @@
 id: bps-parallel-main-promotion-grade-criteria
 document: bps-parallel-main-promotion
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md
-graded_at: "2026-11-30T19:01:18.045Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-03T16:24:48.013Z"
+graded_by: opus-review-executor
 content_hash: bd8000689212130670425f1fe1661930151117c7417289400d2acbfb144b6372
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 3
+  unsatisfied: 2
   total: 5
 criteria:
   - id: DC-001
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: T-03で使用しない枠・予約の記録が無条件の必須入力とされ、トリガー別の前提・入力の適用範囲が一致していない。
+    reason: 入力「予約した変更範囲と実行の枠」（40行）と31行の前提条件がT-03にも必須となっており、トリガーごとの入力・前提が正確に記述されていない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -40,4 +40,5 @@ criteria:
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: satisfied
+    status: unsatisfied
+    reason: S-06（T-03）が使わない枠・予約の記録を必須入力・前提としており、実装設計で不要な依存を生む。
