@@ -199,3 +199,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_9418eff41e2a43e1917cfd359bcaf878
+- v: 1
+  id: reg_ea86946a9da7408994c6b87913c005de
+  ts: "2026-12-03T13:14:30Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 3 回目の実行（mermaid の rulebook の F008）を完了条件に足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_32208a2a0065495c8f856fca6bcc38fb
