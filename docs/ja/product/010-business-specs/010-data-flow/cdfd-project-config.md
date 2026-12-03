@@ -70,29 +70,23 @@ specdojo:
 ### 5.1. プロジェクト初期セットアップ（P-01）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  actor: {
     shape: rectangle
     style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_project-config: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#ffebee"
+      stroke: "#c62828"
       font-color: "#000000"
     }
   }
@@ -112,91 +106,104 @@ classes: {
       font-color: "#000000"
     }
   }
-  actor: {
+  process_register: {
     shape: rectangle
     style: {
-      fill: "#f5f7fa"
-      stroke: "#607d8b"
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
       font-color: "#000000"
+    }
+  }
+  flow_actor: {
+    style: {
+      font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  flow_project-config: {
+    style: {
+      font-color: "#000000"
+      stroke: "#c62828"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
     }
   }
 }
 
-po_lane: "PO" {
-  class: lane
-  po: "🧑 PO" { class: actor }
-  project_launched: "⚡ PO が新しいプロジェクトを立ち上げた" { class: event }
-}
-arc_lane: "ARC" {
-  class: lane
-  condition_fix: "🧮 P-01-01 導入条件確定" { class: process }
-  condition_fixed: "⚡ 導入条件が確定した" { class: event }
-  common_init: "🧩 P-01-02 共通稼働構成初期化" { class: process }
-  agent_setup: "🤖 P-01-03 agent 構成配置" { class: process }
-  catalog_setup: "📚 P-01-04 カタログ雛形配置" { class: process }
-  setup_record: "📝 P-01-05 初期構成確認・記録" { class: process }
-  change_eval: "🔎 P-12-01 変更要件評価" { class: process }
-}
-register_lane: "register 系" {
-  class: lane
-  register_sys: "📒 register 系\nP-02" { class: process }
-}
+po: "🧑 PO" { class: actor }
+condition_fix: "🧮 導入条件確定\nP-01-01（ARC）" { class: process_project-config }
+common_init: "🧩 共通稼働構成初期化\nP-01-02（ARC）" { class: process_project-config }
+agent_setup: "🤖 agent 構成配置\nP-01-03（ARC）" { class: process_project-config }
+setup_record: "📝 初期構成確認・記録\nP-01-05（ARC）" { class: process_project-config }
+catalog_setup: "📚 カタログ雛形配置\nP-01-04（ARC）" { class: process_project-config }
+change_eval: "🔎 変更要件評価\nP-12-01（ARC）" { class: process_project-config }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 register: "📒 登録簿 / register" { class: store_transaction }
+register_sys: "📒 register 系\nP-02" { class: process_register }
 
-po_lane.po -> po_lane.project_launched: "1. 立ち上げ判断"
-po_lane.project_launched -> arc_lane.condition_fix: "2. 起動条件"
-po_lane.po -> arc_lane.condition_fix: "3. ID・名称・最初のメンバー"
-arc_lane.condition_fix -> arc_lane.condition_fixed: "4. 導入条件"
-arc_lane.condition_fixed -> arc_lane.common_init: "5. 起動条件"
-arc_lane.common_init <- kata: "6. 同梱 Kata の言語版"
-arc_lane.common_init -> config: "7. プロジェクト登録・名簿・Kata 言語"
-arc_lane.common_init -> register: "8. 初期ビュー"
-arc_lane.common_init -> arc_lane.agent_setup: "9. 共通構成（provider 選択時）"
-arc_lane.agent_setup <- kata: "10. provider 雛形"
-arc_lane.agent_setup -> config: "11. agent 定義・起動入口・agent 名簿・実行既定値"
-arc_lane.agent_setup -> kata: "12. 記述ルール・skill の配置"
-arc_lane.agent_setup -> arc_lane.setup_record: "13. 配置結果"
-arc_lane.common_init -> arc_lane.catalog_setup: "14. 共通構成（カタログ指定時）"
-arc_lane.catalog_setup <- kata: "15. カタログ雛形"
-arc_lane.catalog_setup -> catalog: "16. 索引・規模別の雛形"
-arc_lane.catalog_setup -> arc_lane.setup_record: "17. 配置結果"
-arc_lane.common_init -> arc_lane.setup_record: "18. 共通構成（条件付き配置なし）"
-arc_lane.setup_record <- config: "19. 既存構成"
-arc_lane.setup_record -> register_lane.register_sys: "20. 最初の起票の案内"
-arc_lane.setup_record -> arc_lane.change_eval: "21. 既存構成との差"
+po -> condition_fix: "1. 立ち上げ判断" { class: flow_actor }
+po -> condition_fix: "2. ⚡ PO が新しいプロジェクトを立ち上げた" { class: event_flow }
+po -> condition_fix: "3. ID・名称・最初のメンバー" { class: flow_actor }
+condition_fix -> common_init: "4. 導入条件" { class: flow_project-config }
+condition_fix -> common_init: "5. ⚡ 導入条件が確定した" { class: event_flow }
+kata -> common_init: "6. 同梱 Kata の言語版" { class: read_flow }
+common_init -> config: "7. プロジェクト登録・名簿・Kata 言語" { class: flow_project-config }
+common_init -> register: "8. 初期ビュー" { class: flow_project-config }
+common_init -> agent_setup: "9. 共通構成（provider 選択時）" { class: flow_project-config }
+kata -> agent_setup: "10. provider 雛形" { class: read_flow }
+agent_setup -> config: "11. agent 定義・起動入口・agent 名簿・実行既定値" { class: flow_project-config }
+agent_setup -> kata: "12. 記述ルール・skill の配置" { class: flow_project-config }
+agent_setup -> setup_record: "13. 配置結果" { class: flow_project-config }
+common_init -> catalog_setup: "14. 共通構成（カタログ指定時）" { class: flow_project-config }
+kata -> catalog_setup: "15. カタログ雛形" { class: read_flow }
+catalog_setup -> catalog: "16. 索引・規模別の雛形" { class: flow_project-config }
+catalog_setup -> setup_record: "17. 配置結果" { class: flow_project-config }
+common_init -> setup_record: "18. 共通構成（条件付き配置なし）" { class: flow_project-config }
+config -> setup_record: "19. 既存構成" { class: read_flow }
+setup_record -> register_sys: "20. 最初の起票の案内" { class: flow_project-config }
+setup_record -> change_eval: "21. 既存構成との差" { class: flow_project-config }
 ```
 
-凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。手順 1〜8 の後、provider 選択時は 9〜13、カタログ指定時は 14〜17、条件付き配置なしは 18 を通って 19 へ合流し、21 は差があるときだけ通る。`P-12-01` は「稼働構成管理（P-12）」の図と共有し、登録簿の初期ビュー（8）は登録簿ありの場合だけ置く。
+凡例は全体概要の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。手順 1〜8 の後、provider 選択時は 9〜13、カタログ指定時は 14〜17、条件付き配置なしは 18 を通って 19 へ合流し、21 は差があるときだけ通る。`P-12-01` は「稼働構成管理（P-12）」の図と共有し、登録簿の初期ビュー（8）は登録簿ありの場合だけ置く。
 
 ### 5.2. 稼働構成管理（P-12）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  actor: {
     shape: rectangle
     style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_project-config: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#ffebee"
+      stroke: "#c62828"
       font-color: "#000000"
     }
   }
@@ -216,69 +223,83 @@ classes: {
       font-color: "#000000"
     }
   }
-  actor: {
+  process_exec-cycle: {
     shape: rectangle
     style: {
-      fill: "#f5f7fa"
-      stroke: "#607d8b"
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
+    }
+  }
+  flow_actor: {
+    style: {
+      font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  flow_project-config: {
+    style: {
+      font-color: "#000000"
+      stroke: "#c62828"
+      stroke-width: 2
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
     }
   }
 }
 
-requester_lane: "要求者（人間の参加者・AI Agent・Orchestrator）" {
-  class: lane
-  requester: "🧑 要求者" { class: actor }
-  change_requested: "⚡ 稼働構成の変更要求が発生した" { class: event }
-}
-arc_lane: "ARC" {
-  class: lane
-  setup_record: "📝 P-01-05 初期構成確認・記録" { class: process }
-  change_eval: "🔎 P-12-01 変更要件評価" { class: process }
-  proposal: "📝 P-12-02 構成案作成" { class: process }
-}
-approver_lane: "承認の権限を持つ人間" {
-  class: lane
-  approval: "✅ P-12-03 構成案承認" { class: process }
-}
-operator_lane: "人・対話型 Orchestrator" {
-  class: lane
-  apply: "🛠️ P-12-04 変更反映" { class: process }
-  verify: "🔍 P-12-05 反映検証・記録" { class: process }
-}
-exec_lane: "実行サイクル" {
-  class: lane
-  exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process }
-}
+requester: "🧑 要求者" { class: actor }
+change_eval: "🔎 変更要件評価\nP-12-01（ARC）" { class: process_project-config }
+setup_record: "📝 初期構成確認・記録\nP-01-05（ARC）" { class: process_project-config }
+proposal: "📝 構成案作成\nP-12-02（ARC）" { class: process_project-config }
+approval: "✅ 構成案承認\nP-12-03（承認の権限を持つ人間）" { class: process_project-config }
+apply: "🛠️ 変更反映\nP-12-04（人・対話型 Orchestrator）" { class: process_project-config }
+verify: "🔍 反映検証・記録\nP-12-05（人・対話型 Orchestrator）" { class: process_project-config }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 register: "📒 登録簿 / register" { class: store_transaction }
 exec_log: "🧾 実行記録" { class: store_transaction }
+exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process_exec-cycle }
 
-requester_lane.requester -> requester_lane.change_requested: "1. 変更要求"
-requester_lane.change_requested <- arc_lane.setup_record: "2. 既存構成との差"
-requester_lane.change_requested -> arc_lane.change_eval: "3. 起動条件"
-arc_lane.change_eval <- config: "4. 現在の稼働構成"
-arc_lane.change_eval <- exec_log: "5. 止まった実行・申し送り"
-arc_lane.change_eval -> register: "6. 評価結果"
-arc_lane.change_eval -> arc_lane.proposal: "7. 変更が要る評価結果"
-arc_lane.proposal <- kata: "8. 保護された設定の範囲"
-arc_lane.proposal -> register: "9. 構成案"
-arc_lane.proposal -> approver_lane.approval: "10. 境界を確かめた構成案"
-approver_lane.approval -> register: "11. 判断・判断者・承認範囲"
-approver_lane.approval -> operator_lane.apply: "12. 承認済み構成案"
-operator_lane.apply <- exec_log: "13. 申し送りの提案差分"
-operator_lane.apply <- kata: "14. 新しい版の配布内容・変更履歴"
-operator_lane.apply -> config: "15. 承認した差分"
-operator_lane.apply -> kata: "16. 配置・版"
-operator_lane.apply -> operator_lane.verify: "17. 反映した構成"
-operator_lane.verify <- config: "18. 実効の設定"
-operator_lane.verify -> register: "19. 検証結果・再開要求"
-operator_lane.verify -> exec_lane.exec_cycle: "20. 再開要求"
-arc_lane.proposal <- approver_lane.approval: "21. 修正の要求"
+requester -> change_eval: "1. 変更要求" { class: flow_actor }
+setup_record -> change_eval: "2. 既存構成との差" { class: flow_project-config }
+requester -> change_eval: "3. ⚡ 稼働構成の変更要求が発生した" { class: event_flow }
+config -> change_eval: "4. 現在の稼働構成" { class: read_flow }
+exec_log -> change_eval: "5. 止まった実行・申し送り" { class: read_flow }
+change_eval -> register: "6. 評価結果" { class: flow_project-config }
+change_eval -> proposal: "7. 変更が要る評価結果" { class: flow_project-config }
+kata -> proposal: "8. 保護された設定の範囲" { class: read_flow }
+proposal -> register: "9. 構成案" { class: flow_project-config }
+proposal -> approval: "10. 境界を確かめた構成案" { class: flow_project-config }
+approval -> register: "11. 判断・判断者・承認範囲" { class: flow_project-config }
+approval -> apply: "12. 承認済み構成案" { class: flow_project-config }
+exec_log -> apply: "13. 申し送りの提案差分" { class: read_flow }
+kata -> apply: "14. 新しい版の配布内容・変更履歴" { class: read_flow }
+apply -> config: "15. 承認した差分" { class: flow_project-config }
+apply -> kata: "16. 配置・版" { class: flow_project-config }
+apply -> verify: "17. 反映した構成" { class: flow_project-config }
+config -> verify: "18. 実効の設定" { class: read_flow }
+verify -> register: "19. 検証結果・再開要求" { class: flow_project-config }
+verify -> exec_cycle: "20. 再開要求" { class: flow_project-config }
+approval -> proposal: "21. 修正の要求" { class: flow_project-config }
 ```
 
-凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。手順 1〜6 の後、変更不要の評価は 6 で終わり、変更が要れば 7〜11 へ進み、承認なら 12〜20、修正の要求なら 21 から 8 へ戻り、不採用は 11 で終わる。`P-01-05` は「プロジェクト初期セットアップ（P-01）」の図と共有し、13 は申し送りの適用、14 は版の更新の場合だけ通る。
+凡例は全体概要の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。手順 1〜6 の後、変更不要の評価は 6 で終わり、変更が要れば 7〜11 へ進み、承認なら 12〜20、修正の要求なら 21 から 8 へ戻り、不採用は 11 で終わる。`P-01-05` は「プロジェクト初期セットアップ（P-01）」の図と共有し、13 は申し送りの適用、14 は版の更新の場合だけ通る。
 
 ## 6. 個別プロセス主要入出力
 

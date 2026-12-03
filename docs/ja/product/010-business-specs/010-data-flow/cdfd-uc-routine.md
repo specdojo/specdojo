@@ -75,20 +75,20 @@ specdojo:
 shape: sequence_diagram
 
 classes: {
-  process: {
-    shape: rectangle
-    style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
   event: {
     shape: hexagon
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  process_routine: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
       font-color: "#000000"
     }
   }
@@ -100,25 +100,43 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
+    }
+  }
 }
 
 job_start: "⚡ 定型的に実行する処理の\n手順が定まった" { class: event }
 routine_start: "⚡ 定期的に確認・実行する\n事項が判明した" { class: event }
-job_def: "⏰ P-06 ジョブ定義" { class: process }
-routine_def: "⏰ P-05 定期実行定義" { class: process }
+job_def: "⏰ P-06 ジョブ定義" { class: process_routine }
+routine_def: "⏰ P-05 定期実行定義" { class: process_routine }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 job: "🧰 ジョブ定義 / job" { class: store_master }
 routine: "⏰ 定期実行定義 / routine" { class: store_master }
 
-job_start -> job_def: "起動条件"
-config -> job_def: "実行主体・権限"
-kata -> job_def: "定義の型"
-job_def -> job: "入力・手順・実行主体・成功条件"
-job_def -> routine_def: "利用できる Job"
-routine_start -> routine_def: "起動条件"
-job -> routine_def: "対象 Job"
-routine_def -> routine: "周期・条件・対象 Job・取りこぼしの扱い"
+job_start -> job_def: "起動条件" { class: event_flow }
+config -> job_def: "実行主体・権限" { class: read_flow }
+kata -> job_def: "定義の型" { class: read_flow }
+job_def -> job: "入力・手順・実行主体・成功条件" { class: flow_routine }
+job_def -> routine_def: "利用できる Job" { class: flow_routine }
+routine_start -> routine_def: "起動条件" { class: event_flow }
+job -> routine_def: "対象 Job" { class: read_flow }
+routine_def -> routine: "周期・条件・対象 Job・取りこぼしの扱い" { class: flow_routine }
 ```
 
 定義の整備に Orchestrator の定義要求が関わる場合も、その調整は全体概要の図に委ねて省略する。ジョブ定義と定期実行定義は次の図と同じデータストアである。
@@ -131,20 +149,29 @@ routine_def -> routine: "周期・条件・対象 Job・取りこぼしの扱い
 shape: sequence_diagram
 
 classes: {
-  process: {
-    shape: rectangle
-    style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
   event: {
     shape: hexagon
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  process_routine: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
+      font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -164,11 +191,35 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+    }
+  }
 }
 
 cycle_start: "⚡ PDCA の各サイクルが\n到来した" { class: event }
-routine_sys: "⏰ P-05 定期実行定義" { class: process }
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+routine_sys: "⏰ P-05 定期実行定義" { class: process_routine }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
 routine: "⏰ 定期実行定義 / routine" { class: store_master }
 job: "🧰 ジョブ定義 / job" { class: store_master }
 config: "🧩 稼働構成" { class: store_master }
@@ -177,16 +228,16 @@ register: "📒 登録簿 / register" { class: store_transaction }
 schedule: "📅 Schedule（track）" { class: store_transaction }
 exec_plan: "📋 実行計画 / plan" { class: store_transaction }
 
-cycle_start -> routine_sys: "定時の起動"
-routine -> routine_sys: "周期・条件・対象 Job・次回判定の状態"
-routine_sys -> routine: "試行開始"
-routine_sys -> exec_cycle: "対象 Job・予定時刻・入力・busy 時はスキップする指定"
-job -> exec_cycle: "入力・手順・成功条件"
-config -> exec_cycle: "実行主体・権限"
-exec_log -> exec_cycle: "既存の job run・前回成功情報"
-register -> exec_cycle: "対象登録項目・必要な承認"
-schedule -> exec_cycle: "対象タスク・担当・依存"
-exec_cycle -> exec_plan: "job run の実行計画"
+cycle_start -> routine_sys: "定時の起動" { class: event_flow }
+routine -> routine_sys: "周期・条件・対象 Job・次回判定の状態" { class: read_flow }
+routine_sys -> routine: "試行開始" { class: flow_routine }
+routine_sys -> exec_cycle: "対象 Job・予定時刻・入力・busy 時はスキップする指定" { class: flow_routine }
+job -> exec_cycle: "入力・手順・成功条件" { class: read_flow }
+config -> exec_cycle: "実行主体・権限" { class: read_flow }
+exec_log -> exec_cycle: "既存の job run・前回成功情報" { class: read_flow }
+register -> exec_cycle: "対象登録項目・必要な承認" { class: read_flow }
+schedule -> exec_cycle: "対象タスク・担当・依存" { class: read_flow }
+exec_cycle -> exec_plan: "job run の実行計画" { class: flow_exec-cycle }
 ```
 
 実行機会がない場合は要求せず、時期・取りこぼしの選択規則は [[cdfd-routine|routine 系のプロセスグループ別 CDFD]] に委ねる。routine 系・実行サイクル・実行記録・登録簿は次の図と共有する。
@@ -199,20 +250,12 @@ exec_cycle -> exec_plan: "job run の実行計画"
 shape: sequence_diagram
 
 classes: {
-  process: {
+  process_routine: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
       font-color: "#000000"
     }
   }
@@ -224,6 +267,33 @@ classes: {
       font-color: "#000000"
     }
   }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  process_register: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
   store_transaction: {
     shape: cylinder
     style: {
@@ -232,31 +302,63 @@ classes: {
       font-color: "#000000"
     }
   }
+  event: {
+    shape: hexagon
+    style: {
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+    }
+  }
+  flow_register: {
+    style: {
+      font-color: "#000000"
+      stroke: "#ef6c00"
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
+    }
+  }
 }
 
-routine_sys: "⏰ P-05 定期実行定義" { class: process }
+routine_sys: "⏰ P-05 定期実行定義" { class: process_routine }
 routine: "⏰ 定期実行定義 / routine" { class: store_master }
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
-register_sys: "📒 register 系\nP-02" { class: process }
-schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" { class: process }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
+register_sys: "📒 register 系\nP-02" { class: process_register }
+schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" { class: process_schedule }
 deliverables: "📄 成果物 / deliverable" { class: store_transaction }
 grade: "🧪 評価結果" { class: store_transaction }
 exec_log: "🧾 実行記録" { class: store_transaction }
 register: "📒 登録簿 / register" { class: store_transaction }
 run_recorded: "⚡ job run の結果が\n記録された" { class: event }
 
-exec_cycle -> register_sys: "登録項目の実行要求"
-exec_cycle -> schedule_sys: "タスクの実行・再開・評価要求"
-register_sys -> exec_cycle: "対応結果・利用制限の理由"
-schedule_sys -> exec_cycle: "タスク結果・利用制限の理由"
-exec_cycle -> deliverables: "作成・更新した成果物"
-exec_cycle -> grade: "grade・finding・評価不能の理由"
-exec_cycle -> register: "登録項目の判断記録"
-exec_cycle -> exec_log: "job run・試行結果・evidence・スキップ理由・完了記録"
-exec_cycle -> run_recorded: "今回の job run の結果・完了可否"
-exec_cycle -> routine_sys: "Job の結果・理由（busy・対象なしを含む）"
-routine_sys -> routine: "集約した結果・理由・次回判定の状態"
-routine_sys -> exec_log: "routine の実行履歴・失敗記録"
+exec_cycle -> register_sys: "登録項目の実行要求" { class: flow_exec-cycle }
+exec_cycle -> schedule_sys: "タスクの実行・再開・評価要求" { class: flow_exec-cycle }
+register_sys -> exec_cycle: "対応結果・利用制限の理由" { class: flow_register }
+schedule_sys -> exec_cycle: "タスク結果・利用制限の理由" { class: flow_schedule }
+exec_cycle -> deliverables: "作成・更新した成果物" { class: flow_exec-cycle }
+exec_cycle -> grade: "grade・finding・評価不能の理由" { class: flow_exec-cycle }
+exec_cycle -> register: "登録項目の判断記録" { class: flow_exec-cycle }
+exec_cycle -> exec_log: "job run・試行結果・evidence・スキップ理由・完了記録" { class: flow_exec-cycle }
+exec_cycle -> run_recorded: "今回の job run の結果・完了可否" { class: flow_exec-cycle }
+exec_cycle -> routine_sys: "Job の結果・理由（busy・対象なしを含む）" { class: flow_exec-cycle }
+routine_sys -> routine: "集約した結果・理由・次回判定の状態" { class: flow_routine }
+routine_sys -> exec_log: "routine の実行履歴・失敗記録" { class: flow_routine }
 ```
 
 register 系・schedule 系は要求先の境界だけを描き、その内部は [[cdfd-uc-register|register 系の CDFD]]・[[cdfd-uc-schedule|schedule 系の CDFD]] に委ねる。評価・完了は要求がある場合だけ実行サイクルの中で行い、その内部の流れは描かない。routine 系は返された結果から busy の流し直し待ちを判定する（[[cdfd-routine|routine 系のプロセスグループ別 CDFD]] の `E-05-05`）。
@@ -269,25 +371,46 @@ register 系・schedule 系は要求先の境界だけを描き、その内部�
 shape: sequence_diagram
 
 classes: {
-  process: {
+  process_routine: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
       font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
     }
   }
 }
 
-job_def: "⏰ P-06 ジョブ定義" { class: process }
-routine_def: "⏰ P-05 定期実行定義" { class: process }
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+job_def: "⏰ P-06 ジョブ定義" { class: process_routine }
+routine_def: "⏰ P-05 定期実行定義" { class: process_routine }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
 
-exec_cycle -> job_def: "不足した入力・成功条件・権限"
-job_def -> exec_cycle: "補った Job の定義"
-exec_cycle -> routine_def: "参照できない対象 Job"
-routine_def -> exec_cycle: "補った対象 Job・予定時刻・入力"
+exec_cycle -> job_def: "不足した入力・成功条件・権限" { class: flow_exec-cycle }
+job_def -> exec_cycle: "補った Job の定義" { class: flow_routine }
+exec_cycle -> routine_def: "参照できない対象 Job" { class: flow_exec-cycle }
+routine_def -> exec_cycle: "補った対象 Job・予定時刻・入力" { class: flow_routine }
 ```
 
 定義の不備は推測で補正せず定義の担当へ返す。register 系・schedule 系から返る利用制限の理由は前の図に示し、評価できない範囲や未充足の完了条件による実行サイクル内部の戻り、データストアと内部の再試行、Orchestrator による再開の調整は省略する。

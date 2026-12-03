@@ -95,29 +95,23 @@ Job は実行方式によらず、ジョブ定義がレビューを宣言した�
 ### 5.1. タスク実行（P-07）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  actor: {
     shape: rectangle
     style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_exec-cycle: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -137,27 +131,42 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_actor: {
+    style: {
+      font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
 }
 
-requester_lane: "要求元の系統" {
-  class: lane
-  requester: "📨 register 系・schedule 系・\nroutine 系・Orchestrator" { class: process }
-  exec_requested: "⚡ 実行指示された" { class: event }
-}
-pm_lane: "PM（runner）" {
-  class: lane
-  start_task: "🚩 P-07-01 着手" { class: process }
-  claimed: "⚡ 着手が記録された" { class: event }
-  verify_result: "🔎 P-07-03 実行結果の検証" { class: process }
-  verified: "⚡ 実行結果の検証が成功した" { class: event }
-  integrate: "🔀 P-07-04 統合・作業完了記録" { class: process }
-}
-owner_lane: "owner ロール（人・executor、直接実行の Job は runner）" {
-  class: lane
-  do_work: "🛠️ P-07-02 作業実施" { class: process }
-  work_reported: "⚡ 作業者が完了を報告した" { class: event }
-}
-
+requester: "📨 register 系・schedule 系・\nroutine 系・Orchestrator" { class: actor }
+start_task: "🚩 着手\nP-07-01（PM）" { class: process_exec-cycle }
+do_work: "🛠️ 作業実施\nP-07-02（各タスクの owner ロール）" { class: process_exec-cycle }
+verify_result: "🔎 実行結果の検証\nP-07-03（PM）" { class: process_exec-cycle }
+integrate: "🔀 統合・作業完了記録\nP-07-04（PM）" { class: process_exec-cycle }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
@@ -169,66 +178,60 @@ exec_plan: "📋 実行計画 / plan" { class: store_transaction }
 exec_log: "🧾 実行記録" { class: store_transaction }
 deliverables: "📄 成果物 / deliverable" { class: store_transaction }
 
-requester_lane.requester -> requester_lane.exec_requested: "1. 実行要求"
-requester_lane.exec_requested -> pm_lane.start_task: "2. 起動条件"
-pm_lane.start_task <- schedule: "3. タスク・依存・担当"
-pm_lane.start_task <- register: "4. 対象の登録項目"
-pm_lane.start_task <- job: "5. 手順・成功条件"
-pm_lane.start_task <- strategy: "6. 作業要件・判断基準"
-pm_lane.start_task <- config: "7. 実行主体・権限"
-pm_lane.start_task <- exec_plan: "8. 実行計画"
-pm_lane.start_task -> exec_plan: "9. Job 計画"
-pm_lane.start_task <- exec_log: "10. 現在状態・既存の job run"
-pm_lane.start_task -> exec_log: "11. 着手記録・job run"
-pm_lane.start_task -> pm_lane.claimed: "12. 着手済みの対象"
-pm_lane.claimed -> owner_lane.do_work: "13. 起動条件"
-owner_lane.do_work <- exec_plan: "14. 手順・完了条件"
-owner_lane.do_work <- catalog: "15. 完了条件・根拠参照"
-owner_lane.do_work <- kata: "16. 作業の型"
-owner_lane.do_work -> deliverables: "17. 成果物"
-owner_lane.do_work -> register: "18. 対応内容"
-owner_lane.do_work -> exec_log: "19. evidence"
-owner_lane.do_work -> owner_lane.work_reported: "20. 完了報告"
-pm_lane.verify_result <- owner_lane.work_reported: "21. 起動条件"
-pm_lane.verify_result <- deliverables: "22. 変更内容"
-pm_lane.verify_result <- exec_log: "23. evidence"
-pm_lane.verify_result <- config: "24. 検証の範囲"
-pm_lane.verify_result -> exec_log: "25. 検証結果・result"
-pm_lane.verify_result -> pm_lane.verified: "26. 検証済みの成果"
-pm_lane.verified -> pm_lane.integrate: "27. 起動条件"
-pm_lane.integrate -> deliverables: "28. 統合済みの成果物"
-pm_lane.integrate -> exec_log: "29. 作業完了記録・checkpoint"
-requester_lane.requester <- pm_lane.integrate: "30. 対応・実行記録・job run の結果"
+requester -> start_task: "1. 実行要求" { class: flow_actor }
+requester -> start_task: "2. ⚡ 実行指示された" { class: event_flow }
+schedule -> start_task: "3. タスク・依存・担当" { class: read_flow }
+register -> start_task: "4. 対象の登録項目" { class: read_flow }
+job -> start_task: "5. 手順・成功条件" { class: read_flow }
+strategy -> start_task: "6. 作業要件・判断基準" { class: read_flow }
+config -> start_task: "7. 実行主体・権限" { class: read_flow }
+exec_plan -> start_task: "8. 実行計画" { class: read_flow }
+start_task -> exec_plan: "9. Job 計画" { class: flow_exec-cycle }
+exec_log -> start_task: "10. 現在状態・既存の job run" { class: read_flow }
+start_task -> exec_log: "11. 着手記録・job run" { class: flow_exec-cycle }
+start_task -> do_work: "12. 着手済みの対象" { class: flow_exec-cycle }
+start_task -> do_work: "13. ⚡ 着手が記録された" { class: event_flow }
+exec_plan -> do_work: "14. 手順・完了条件" { class: read_flow }
+catalog -> do_work: "15. 完了条件・根拠参照" { class: read_flow }
+kata -> do_work: "16. 作業の型" { class: read_flow }
+do_work -> deliverables: "17. 成果物" { class: flow_exec-cycle }
+do_work -> register: "18. 対応内容" { class: flow_exec-cycle }
+do_work -> exec_log: "19. evidence" { class: flow_exec-cycle }
+do_work -> verify_result: "20. 完了報告" { class: flow_exec-cycle }
+do_work -> verify_result: "21. ⚡ 作業者が完了を報告した" { class: event_flow }
+deliverables -> verify_result: "22. 変更内容" { class: read_flow }
+exec_log -> verify_result: "23. evidence" { class: read_flow }
+config -> verify_result: "24. 検証の範囲" { class: read_flow }
+verify_result -> exec_log: "25. 検証結果・result" { class: flow_exec-cycle }
+verify_result -> integrate: "26. 検証済みの成果" { class: flow_exec-cycle }
+verify_result -> integrate: "27. ⚡ 実行結果の検証が成功した" { class: event_flow }
+integrate -> deliverables: "28. 統合済みの成果物" { class: flow_exec-cycle }
+integrate -> exec_log: "29. 作業完了記録・checkpoint" { class: flow_exec-cycle }
+integrate -> requester: "30. 対応・実行記録・job run の結果" { class: flow_exec-cycle }
 ```
 
-凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。3〜5 と 9 は対象の系統（Schedule task・登録項目・Job）に応じて参照・記録し、10〜11・29〜30 の job run・checkpoint は Job の場合だけ、18 は登録項目の場合だけ記録する。要求元ノードは 3 系統と Orchestrator の代表ノードをまとめたもので、5.2 と共有する。例外時の中断の流れは「主要例外とグループ外への委譲」に委ねて省略した。
+凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。3〜5 と 9 は対象の系統（Schedule task・登録項目・Job）に応じて参照・記録し、10〜11・29〜30 の job run・checkpoint は Job の場合だけ、18 は登録項目の場合だけ記録する。要求元ノードは 3 系統と Orchestrator の代表ノードをまとめたもので、5.2 と共有する。例外時の中断の流れは「主要例外とグループ外への委譲」に委ねて省略した。
 
 ### 5.2. 成果物評価（P-08）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  actor: {
     shape: rectangle
     style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_exec-cycle: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -248,69 +251,83 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_actor: {
+    style: {
+      font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
 }
 
-requester_lane: "要求元の系統" {
-  class: lane
-  requester: "📨 register 系・schedule 系・\nroutine 系・Orchestrator" { class: process }
-  grade_requested: "⚡ 成果物の内容または評価コンテキストの\n変化に対する評価要求が発行された" { class: event }
-  kata_grade_requested: "⚡ Kata の評価要求が発行された" { class: event }
-}
-qe_lane: "QE（runner）" {
-  class: lane
-  grade_deliverable: "🧪 P-08-01 成果物評価" { class: process }
-  grade_kata: "📐 P-08-02 Kata 評価" { class: process }
-}
-
+requester: "📨 register 系・schedule 系・\nroutine 系・Orchestrator" { class: actor }
+grade_deliverable: "🧪 成果物評価\nP-08-01（QE）" { class: process_exec-cycle }
+grade_kata: "📐 Kata 評価\nP-08-02（QE）" { class: process_exec-cycle }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 deliverables: "📄 成果物 / deliverable" { class: store_transaction }
 grade: "🧪 評価結果" { class: store_transaction }
 
-requester_lane.requester -> requester_lane.grade_requested: "1. 評価要求"
-requester_lane.grade_requested -> qe_lane.grade_deliverable: "2. 起動条件"
-qe_lane.grade_deliverable <- deliverables: "3. 評価時点の内容"
-qe_lane.grade_deliverable <- catalog: "4. 完了条件"
-qe_lane.grade_deliverable <- kata: "5. rubric・既定観点"
-qe_lane.grade_deliverable <- config: "6. プロジェクトの観点"
-qe_lane.grade_deliverable <- grade: "7. 前回の grade・finding"
-qe_lane.grade_deliverable -> grade: "8. grade・finding・完了条件の判定"
-qe_lane.grade_deliverable -> deliverables: "9. finding の注記・grade"
-requester_lane.requester -> requester_lane.kata_grade_requested: "10. Kata 評価要求"
-requester_lane.kata_grade_requested -> qe_lane.grade_kata: "11. 起動条件"
-qe_lane.grade_kata <- kata: "12. Kata 本体・rubric"
-qe_lane.grade_kata -> grade: "13. Kata の grade・finding"
+requester -> grade_deliverable: "1. 評価要求" { class: flow_actor }
+requester -> grade_deliverable: "2. ⚡ 成果物の内容または評価コンテキストの変化に対する評価要求が発行された" { class: event_flow }
+deliverables -> grade_deliverable: "3. 評価時点の内容" { class: read_flow }
+catalog -> grade_deliverable: "4. 完了条件" { class: read_flow }
+kata -> grade_deliverable: "5. rubric・既定観点" { class: read_flow }
+config -> grade_deliverable: "6. プロジェクトの観点" { class: read_flow }
+grade -> grade_deliverable: "7. 前回の grade・finding" { class: read_flow }
+grade_deliverable -> grade: "8. grade・finding・完了条件の判定" { class: flow_exec-cycle }
+grade_deliverable -> deliverables: "9. finding の注記・grade" { class: flow_exec-cycle }
+requester -> grade_kata: "10. Kata 評価要求" { class: flow_actor }
+requester -> grade_kata: "11. ⚡ Kata の評価要求が発行された" { class: event_flow }
+kata -> grade_kata: "12. Kata 本体・rubric" { class: read_flow }
+grade_kata -> grade: "13. Kata の grade・finding" { class: flow_exec-cycle }
 ```
 
-凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。1〜9 は成果物評価、10〜13 は選択の Kata 評価の経路で、Kata の評価要求がない場合は 9 で正常完了する。要求元ノードは 5.1 と、成果物・評価結果は 5.3 と共有する。
+凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。1〜9 は成果物評価、10〜13 は選択の Kata 評価の経路で、Kata の評価要求がない場合は 9 で正常完了する。要求元ノードは 5.1 と、成果物・評価結果は 5.3 と共有する。
 
 ### 5.3. タスク完了（P-11）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  actor: {
     shape: rectangle
     style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_exec-cycle: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -330,23 +347,33 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
 }
 
-pm_lane: "PM（review の executor・runner）" {
-  class: lane
-  review_ready: "⚡ 完了要求と\n照合材料がそろった" { class: event }
-  review_check: "🔍 P-11-01 完了照合" { class: process }
-  verdict_recorded: "⚡ 完了照合が保留以外の\nverdict で記録された" { class: event }
-}
-po_lane: "PO（人間）" {
-  class: lane
-  confirm_completion: "✅ P-11-02 完了確定" { class: process }
-}
-requester_lane: "要求元の系統" {
-  class: lane
-  requester: "📨 register 系・schedule 系・\nroutine 系・Orchestrator" { class: process }
-}
-
+requester: "📨 register 系・schedule 系・\nroutine 系・Orchestrator" { class: actor }
+review_check: "🔍 完了照合\nP-11-01（PM）" { class: process_exec-cycle }
+confirm_completion: "✅ 完了確定\nP-11-02（PO）" { class: process_exec-cycle }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 register: "📒 登録簿 / register" { class: store_transaction }
 exec_plan: "📋 実行計画 / plan" { class: store_transaction }
@@ -355,25 +382,25 @@ deliverables: "📄 成果物 / deliverable" { class: store_transaction }
 grade: "🧪 評価結果" { class: store_transaction }
 report: "📊 進捗報告" { class: store_transaction }
 
-pm_lane.review_ready -> pm_lane.review_check: "1. 起動条件"
-pm_lane.review_check <- grade: "2. 最新の grade・finding・判定"
-pm_lane.review_check <- deliverables: "3. 照合時点の内容"
-pm_lane.review_check <- catalog: "4. 完了条件"
-pm_lane.review_check <- report: "5. 判断事項"
-pm_lane.review_check <- exec_log: "6. result・検証結果・統合差分・job run の実行記録"
-pm_lane.review_check <- register: "7. 完了条件・対応内容"
-pm_lane.review_check <- exec_plan: "8. 実行計画"
-pm_lane.review_check -> exec_log: "9. verdict・照合結果"
-pm_lane.review_check -> pm_lane.verdict_recorded: "10. 照合済みの対象"
-pm_lane.verdict_recorded -> po_lane.confirm_completion: "11. 起動条件"
-po_lane.confirm_completion <- exec_log: "12. 照合結果・実行記録"
-po_lane.confirm_completion -> deliverables: "13. 完成の確定"
-po_lane.confirm_completion -> register: "14. 完了・決定記録"
-po_lane.confirm_completion -> exec_log: "15. 完了・差し戻し記録"
-po_lane.confirm_completion -> requester_lane.requester: "16. 完了記録"
+requester -> review_check: "1. ⚡ 完了要求と照合材料がそろった" { class: event_flow }
+grade -> review_check: "2. 最新の grade・finding・判定" { class: read_flow }
+deliverables -> review_check: "3. 照合時点の内容" { class: read_flow }
+catalog -> review_check: "4. 完了条件" { class: read_flow }
+report -> review_check: "5. 判断事項" { class: read_flow }
+exec_log -> review_check: "6. result・検証結果・統合差分・job run の実行記録" { class: read_flow }
+register -> review_check: "7. 完了条件・対応内容" { class: read_flow }
+exec_plan -> review_check: "8. 実行計画" { class: read_flow }
+review_check -> exec_log: "9. verdict・照合結果" { class: flow_exec-cycle }
+review_check -> confirm_completion: "10. 照合済みの対象" { class: flow_exec-cycle }
+review_check -> confirm_completion: "11. ⚡ 完了照合が保留以外のverdict で記録された" { class: event_flow }
+exec_log -> confirm_completion: "12. 照合結果・実行記録" { class: read_flow }
+confirm_completion -> deliverables: "13. 完成の確定" { class: flow_exec-cycle }
+confirm_completion -> register: "14. 完了・決定記録" { class: flow_exec-cycle }
+confirm_completion -> exec_log: "15. 完了・差し戻し記録" { class: flow_exec-cycle }
+confirm_completion -> requester: "16. 完了記録" { class: flow_exec-cycle }
 ```
 
-凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。2〜5 は Schedule task の照合材料、6〜8 は登録項目・Job の照合材料（7 は登録項目だけ）で、3 は更新した成果物がある場合にも参照する。Job は 9 の統合可否の記録を `P-07-04` へ渡し、人間が完了確定する対象は 10〜16 へ進む（13 は成果物、14 は登録項目、差し戻しは 15〜16）。成果物・評価結果は 5.2 と、要求元・実行計画・実行記録・登録簿は 5.1 と共有する。
+凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。2〜5 は Schedule task の照合材料、6〜8 は登録項目・Job の照合材料（7 は登録項目だけ）で、3 は更新した成果物がある場合にも参照する。Job は 9 の統合可否の記録を `P-07-04` へ渡し、人間が完了確定する対象は 10〜16 へ進む（13 は成果物、14 は登録項目、差し戻しは 15〜16）。成果物・評価結果は 5.2 と、要求元・実行計画・実行記録・登録簿は 5.1 と共有する。
 
 ## 6. 個別プロセス主要入出力
 

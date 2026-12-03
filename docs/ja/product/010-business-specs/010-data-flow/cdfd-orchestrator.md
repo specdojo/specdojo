@@ -60,37 +60,77 @@ Orchestrator グループは全体概要の 1 領域を引き継ぐ。領域 ID�
 ### 5.1. 運転の開始から引き継ぎまで
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
-    shape: rectangle
-    style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
-      font-color: "#000000"
-    }
-  }
   actor: {
     shape: rectangle
     style: {
       fill: "#f5f7fa"
       stroke: "#607d8b"
+      font-color: "#000000"
+    }
+  }
+  process_project-config: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#ffebee"
+      stroke: "#c62828"
+      font-color: "#000000"
+    }
+  }
+  process_register: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  process_routine: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
+      font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  process_deprecation: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fce4ec"
+      stroke: "#c2185b"
+      font-color: "#000000"
+    }
+  }
+  process_orchestrator: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e8eaf6"
+      stroke: "#283593"
       font-color: "#000000"
     }
   }
@@ -110,72 +150,131 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_orchestrator: {
+    style: {
+      font-color: "#000000"
+      stroke: "#283593"
+      stroke-width: 2
+    }
+  }
+  flow_actor: {
+    style: {
+      font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  flow_project-config: {
+    style: {
+      font-color: "#000000"
+      stroke: "#c62828"
+      stroke-width: 2
+    }
+  }
+  flow_register: {
+    style: {
+      font-color: "#000000"
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
+      stroke-width: 2
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
+  flow_deprecation: {
+    style: {
+      font-color: "#000000"
+      stroke: "#c2185b"
+      stroke-width: 2
+    }
+  }
 }
 
-trigger_lane: "利用者・定時の起動" {
-  class: lane
-  user: "🧑 利用者（承認者）" { class: actor }
-  session_start: "⚡ 利用者が対話型の運転を\n始めた" { class: event }
-  cycle_start: "⚡ 定時の起動が到来した" { class: event }
-  session_end: "⚡ 運転を終える、または\nセッション・LLM を切り替える" { class: event }
-}
-orch_lane: "PM（対話型は全参加者、自動運転は runner）" {
-  class: lane
-  start: "🚀 P-14-01 運転の開始" { class: process }
-  decide: "🧭 P-14-02 要求の決定" { class: process }
-  request: "📨 P-14-03 要求の発行と\n結果の受け取り" { class: process }
-  handoff: "📝 P-14-04 引き継ぎの記録" { class: process }
-}
-delegate_lane: "要求先のプロセスグループ" {
-  class: lane
-  project_config: "🚀 プロジェクト構成の構築・管理\nP-01・P-12" { class: process }
-  register_sys: "📒 register 系\nP-02" { class: process }
-  schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" { class: process }
-  routine_sys: "⏰ routine 系\nP-05〜P-06" { class: process }
-  exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
-  deprecation: "📦 文書の廃棄（非推奨化・保管）\nP-13" { class: process }
-}
-
+user: "🧑 利用者（承認者）" { class: actor }
+project_config: "🚀 プロジェクト構成の構築・管理\nP-01・P-12" { class: process_project-config }
+register_sys: "📒 register 系\nP-02" { class: process_register }
+schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" { class: process_schedule }
+routine_sys: "⏰ routine 系\nP-05〜P-06" { class: process_routine }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
+deprecation: "📦 文書の廃棄（非推奨化・保管）\nP-13" { class: process_deprecation }
+runner: "⚙️ runner（定時の起動元）" { class: actor }
+start: "🚀 運転の開始\nP-14-01（PM）" { class: process_orchestrator }
+decide: "🧭 要求の決定\nP-14-02（PM）" { class: process_orchestrator }
+request: "📨 要求の発行と結果の受け取り\nP-14-03（PM）" { class: process_orchestrator }
+handoff: "📝 引き継ぎの記録\nP-14-04（PM）" { class: process_orchestrator }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 register: "📒 登録簿 / register" { class: store_transaction }
 exec_log: "🧾 実行記録" { class: store_transaction }
 
-trigger_lane.session_start -> orch_lane.start: "1. 起動条件"
-trigger_lane.cycle_start -> orch_lane.start: "2. 起動条件"
-orch_lane.start <- config: "3. 対象プロジェクト・宣言されたリポジトリ"
-orch_lane.start <- register: "4. 開いている引き継ぎ"
-orch_lane.start -> register: "5. 引き継ぎの受け取り"
-orch_lane.start -> orch_lane.decide: "6. 運転の範囲"
-trigger_lane.user -> orch_lane.decide: "7. 意図・承認"
-orch_lane.decide <- register: "8. 承認済項目・判断待ち"
-orch_lane.decide <- exec_log: "9. 実行状態・中断の理由"
-orch_lane.decide <- kata: "10. 運転の手順"
-orch_lane.decide <- config: "11. agent の名簿・振り分け"
-orch_lane.decide -> orch_lane.request: "12. 承認された要求"
-orch_lane.start -> orch_lane.request: "13. 定時の起動"
-orch_lane.request -> delegate_lane.project_config: "14. 構成要求"
-orch_lane.request -> delegate_lane.register_sys: "15. 登録要求"
-orch_lane.request -> delegate_lane.schedule_sys: "16. 計画要求"
-orch_lane.request -> delegate_lane.routine_sys: "17. 定義要求・定時の起動"
-orch_lane.request -> delegate_lane.exec_cycle: "18. 実行要求"
-orch_lane.request -> delegate_lane.deprecation: "19. 廃棄要求"
-orch_lane.request <- exec_log: "20. 記録された結果・実行状態"
-delegate_lane.project_config -> orch_lane.request: "26. 要求先の結果・理由"
-delegate_lane.register_sys -> orch_lane.request: "27. 要求先の結果・理由"
-delegate_lane.schedule_sys -> orch_lane.request: "28. 要求先の結果・理由"
-delegate_lane.routine_sys -> orch_lane.request: "29. 要求先の結果・理由"
-delegate_lane.exec_cycle -> orch_lane.request: "30. 要求先の結果・理由"
-delegate_lane.deprecation -> orch_lane.request: "31. 要求先の結果・理由"
-orch_lane.request -> config: "32. 承認済構成（P-12 の代行）"
-orch_lane.decide <- orch_lane.request: "21. 次の要求の判断材料"
-trigger_lane.user <- orch_lane.request: "22. 結果の報告"
-trigger_lane.session_end -> orch_lane.handoff: "23. 起動条件"
-trigger_lane.user -> orch_lane.handoff: "24. 承認"
-orch_lane.handoff -> register: "25. 引き継ぎ・判断待ち"
+user -> start: "1. ⚡ 利用者が対話型の運転を始めた" { class: event_flow }
+runner -> start: "2. ⚡ 定時の起動が到来した" { class: event_flow }
+config -> start: "3. 対象プロジェクト・宣言されたリポジトリ" { class: read_flow }
+register -> start: "4. 開いている引き継ぎ" { class: read_flow }
+start -> register: "5. 引き継ぎの受け取り" { class: flow_orchestrator }
+start -> decide: "6. 運転の範囲" { class: flow_orchestrator }
+user -> decide: "7. 意図・承認" { class: flow_actor }
+register -> decide: "8. 承認済項目・判断待ち" { class: read_flow }
+exec_log -> decide: "9. 実行状態・中断の理由" { class: read_flow }
+kata -> decide: "10. 運転の手順" { class: read_flow }
+config -> decide: "11. agent の名簿・振り分け" { class: read_flow }
+decide -> request: "12. 承認された要求" { class: flow_orchestrator }
+start -> request: "13. 定時の起動" { class: flow_orchestrator }
+request -> project_config: "14. 構成要求" { class: flow_orchestrator }
+request -> register_sys: "15. 登録要求" { class: flow_orchestrator }
+request -> schedule_sys: "16. 計画要求" { class: flow_orchestrator }
+request -> routine_sys: "17. 定義要求・定時の起動" { class: flow_orchestrator }
+request -> exec_cycle: "18. 実行要求" { class: flow_orchestrator }
+request -> deprecation: "19. 廃棄要求" { class: flow_orchestrator }
+exec_log -> request: "20. 記録された結果・実行状態" { class: read_flow }
+project_config -> request: "26. 要求先の結果・理由" { class: flow_project-config }
+register_sys -> request: "27. 要求先の結果・理由" { class: flow_register }
+schedule_sys -> request: "28. 要求先の結果・理由" { class: flow_schedule }
+routine_sys -> request: "29. 要求先の結果・理由" { class: flow_routine }
+exec_cycle -> request: "30. 要求先の結果・理由" { class: flow_exec-cycle }
+deprecation -> request: "31. 要求先の結果・理由" { class: flow_deprecation }
+request -> config: "32. 承認済構成（P-12 の代行）" { class: flow_orchestrator }
+request -> decide: "21. 次の要求の判断材料" { class: flow_orchestrator }
+request -> user: "22. 結果の報告" { class: flow_orchestrator }
+user -> handoff: "23. ⚡ 運転を終える、またはセッション・LLM を切り替える" { class: event_flow }
+user -> handoff: "24. 承認" { class: flow_actor }
+handoff -> register: "25. 引き継ぎ・判断待ち" { class: flow_orchestrator }
 ```
 
-凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。対話型の運転は 1・3〜12・14〜31（4〜5 は開いている引き継ぎがある場合だけ、14〜19 と 26〜31 は決めた要求先に対応する各 1 本だけ、20 は記録がある場合、32 は承認済みの構成の変更を代わりに書き込む場合）、自動運転は 2〜3・13・17・29 と、記録がある場合の 20 をたどる。17 は定時の起動として routine 系へ渡し、実行機会の判定は routine 系が行う。32 は稼働構成管理（`P-12-04`）の作業を代行する流れで、反映の検証と記録は同グループの手順に従う。各グループが結果を自らのデータストアへ記録する流れと、例外時の中断・再開の流れは「主要例外とグループ外への委譲」に委ねて省略した。
+凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。対話型の運転は 1・3〜12・14〜31（4〜5 は開いている引き継ぎがある場合だけ、14〜19 と 26〜31 は決めた要求先に対応する各 1 本だけ、20 は記録がある場合、32 は承認済みの構成の変更を代わりに書き込む場合）、自動運転は 2〜3・13・17・29 と、記録がある場合の 20 をたどる。17 は定時の起動として routine 系へ渡し、実行機会の判定は routine 系が行う。32 は稼働構成管理（`P-12-04`）の作業を代行する流れで、反映の検証と記録は同グループの手順に従う。各グループが結果を自らのデータストアへ記録する流れと、例外時の中断・再開の流れは「主要例外とグループ外への委譲」に委ねて省略した。
 
 ## 6. 個別プロセス主要入出力
 
