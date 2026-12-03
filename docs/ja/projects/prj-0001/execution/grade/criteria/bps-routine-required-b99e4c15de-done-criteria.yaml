@@ -2,12 +2,12 @@
 id: bps-routine-required-grade-criteria
 document: bps-routine-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md
-graded_at: "2026-11-30T15:43:04.597Z"
+graded_at: "2026-12-03T16:47:13.931Z"
 graded_by: opus-review-executor
 content_hash: 79cedb542276cda58716d987ef00a1b1032b150d1d326f0b4231d6b15675da79
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -33,7 +33,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 検証・受入観点に E-02 と S-03（取りこぼし・重複起動の扱い）を確かめる行がなく、例外と処理の経路を受入条件と全部は対応付けられない
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
