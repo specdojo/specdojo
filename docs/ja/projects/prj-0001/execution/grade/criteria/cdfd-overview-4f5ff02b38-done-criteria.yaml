@@ -2,12 +2,12 @@
 id: cdfd-overview-grade-criteria
 document: cdfd-overview
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md
-graded_at: "2026-12-03T15:36:36.387Z"
+graded_at: "2026-12-03T22:34:43.054Z"
 graded_by: sol-review-executor
-content_hash: 7b830adfc463200b486571d7e03866ea6f8e0957dfdb0457d570bf9fb0da0dd8
+content_hash: 457ea3495c665ec701758f31b6ab9e362f84b01a9fd6c42ca8a099d1815f047b
 summary:
-  satisfied: 2
-  unsatisfied: 2
+  satisfied: 4
+  unsatisfied: 0
   total: 4
 criteria:
   - id: DC-001
@@ -17,8 +17,7 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-business-value
-    status: unsatisfied
-    reason: 14領域と7区分は表・図にあるが、routine の定時起動、実行機会の判定、実行結果を次回判定へ戻すデータフローが不足している。
+    status: satisfied
   - id: DC-002
     text: register と schedule が epic と track でつながる全体関係、および routine が Job を通じて両者を動かす業務境界を承認できること
     roles:
@@ -36,5 +35,4 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
-    status: unsatisfied
-    reason: C-01 が P-08 を対象領域に含む一方、領域表と概要図は register 系が P-08 を経由しないと定めており、分割と領域対応が一致していない。
+    status: satisfied
