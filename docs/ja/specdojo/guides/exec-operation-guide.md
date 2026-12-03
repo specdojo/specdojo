@@ -41,6 +41,8 @@ exec が扱う関心事、タスクの出どころによる実行経路の選び
 
 既定の `exec run --task` はカレントリポジトリで単発実行し、状態イベントや worktree を作りません。
 
+実行記録は通常の run ディレクトリにそのまま残ります。保存のための `exec run --archive-on-success` と `exec archive`（`--delete` なし）は非推奨で、受け付けますが無作用であることを警告します。`exec archive --delete` は従来どおり plan だけを削除し、この警告を出しません。保存先と再実行時の扱いは [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+
 ### 1.2. 実行経路の使い分け
 
 agent にタスクを実行させる経路には、業務の起点・着手承認・完了判断を担う register と、成果物カタログに基づく途中の進み具合を担う schedule があります。両者は同格の 2 経路ではなく、register を親、schedule を子とする階層関係にあります。routine はそれらを時刻条件で発火させるトリガー層で、それ自体は実行機構を持ちません。「何を実行するか」（register の項目 / schedule のタスク）と「いつ実行するか」（人が起動する / routine が定期起動する）は独立に選べます。

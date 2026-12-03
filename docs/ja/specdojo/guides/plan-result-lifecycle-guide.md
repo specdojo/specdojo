@@ -279,13 +279,9 @@ worktree を再利用する `exec resume` では、再開直前の worktree resu
 
 ### 4.1. アーカイブ
 
-`exec archive` は完了した plan を同じ run ディレクトリに保持します。`exec complete`、`exec run --track-state` の成功時、`--archive-on-success` でも保存先は変わりません。
+実行記録は通常の run ディレクトリにそのまま残るため、保存の操作は不要です。`exec archive`（`--delete` なし）と `exec run --archive-on-success` は非推奨です。引き続き受け付けますが、無作用であることと、指定しなくても記録が run ディレクトリに残ることを警告します。`exec complete` や `exec run --track-state` の成功時も保存先は変わりません。
 
-```bash
-specdojo exec archive --project <project-id> --task <task-id>
-```
-
-不要な plan は `--delete` で削除できます。result は実行記録として残ります。
+不要な plan は `exec archive --delete` で従来どおり削除でき、非推奨の警告は出ません。result は実行記録として残ります。記録の保管期間は変わりません。
 
 ### 4.2. 再実行
 

@@ -450,7 +450,7 @@ export function registerExecCommands(program: Command): void {
 
   const archiveCmd = exec
     .command("archive")
-    .description("Keep a completed run plan in its run directory, or delete it");
+    .description("Delete a run plan with --delete; retaining it is deprecated and has no effect");
   addProjectOptions(archiveCmd);
   archiveCmd.option("--task <taskId>", "Scheduled task ID whose plan to archive");
   archiveCmd.option(
@@ -474,6 +474,11 @@ export function registerExecCommands(program: Command): void {
           ? (opts.task as string).trim()
           : resolveDeliverableTarget(catalogPath ?? "", (opts.deliverable as string).trim()).slug;
 
+      if (!opts.delete) {
+        process.stderr.write(
+          "WARN: exec archive without --delete is deprecated and has no effect. Run records remain in their run directory without this command.\n",
+        );
+      }
       const result = archivePlan({ executionPath, slug, delete: !!opts.delete });
       process.stdout.write(
         result.deleted ? `Deleted: ${result.from}\n` : `Archived: ${result.from} -> ${result.to}\n`,
