@@ -54,3 +54,16 @@
       from: "-"
       to: easy
   previous_event_id: reg_ee78d23fb5e84ffe99bec73424ae67ef
+- v: 1
+  id: reg_2caea05ae65f458e9827c7d55fd910c2
+  ts: "2026-12-03T15:18:03Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_bcc71c9a583d43ce8fd6b16182c8e370
