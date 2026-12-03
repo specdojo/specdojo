@@ -80,3 +80,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_ce0ec1edd44d4db9a61c935a904474ad
+- v: 1
+  id: reg_f130cb8153864fea90b6713822ae0b07
+  ts: "2026-12-03T15:45:03Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_76c12f89621f4baabaad52ba7f17eb58
