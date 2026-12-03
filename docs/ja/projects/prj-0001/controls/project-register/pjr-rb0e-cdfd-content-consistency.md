@@ -37,6 +37,7 @@ CDFD 5 文書の grade で指摘された、登録項目の完了経路・共用
 - minor の指摘は直さなくてよい。直した文書を grade し直すのはオーケストレーターが行う。
 - 作業を終える前に `npm run -s lint:md`・`npm run lint:d2` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果の「CHANGELOG に書く事項」の小節には「なし」と書く。
+- 2 回目の実行（2026-12-04）: 1 回目の後の grade（run id rb0e-cdfd-2026-12-04）で、cdfd-overview（96）と cdfd-uc-register（96）は pass になった。cdfd-routine（needs-work 84、major 5）・cdfd-uc-routine（86、major 3）・cdfd-uc-schedule（93、major 3）の major を、1 回目と同じ決まりで直す。直さないものは、1 回目の表に行を足して理由と扱う先を書く。1 回目で `_UNDECIDED_` とした点（定期実行の状態と履歴のローカルの保管など）は、決めずに残してよい。
 
 ## 4. 作業内容
 
