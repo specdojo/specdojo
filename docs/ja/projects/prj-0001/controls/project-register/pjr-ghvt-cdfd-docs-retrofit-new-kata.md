@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ghvt-cdfd-docs-retrofit-new-kata
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-03T13:49:46Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-03T17:08:02Z"
+  conclusion: プロセスグループ別の 7 文書をシーケンス図に、全体概要とユースケース別 3 文書を新しい色に直した。受け渡しの名前は、起点の条件をイベントの名前に置き換えた分を除いて消えておらず、文書の状態は変えていない。grade は 7 文書のうち 6 文書が pass、cdfd-routine・cdfd-overview・ユースケース別 3 文書は needs-work で、指摘の多くは P-08 の経路など図の形と別の内容の食い違い
   derived_from:
     - PJR-HFR7
 ---
