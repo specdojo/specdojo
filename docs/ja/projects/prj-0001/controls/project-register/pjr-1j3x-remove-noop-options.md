@@ -40,13 +40,31 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                           | 担当   | 状態 | メモ                                                                                                                                                                |
+| --- | ---------------------------------------------- | ------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | CLI の互換受理・警告・エラー・ヘルプを変更する | DEV    | done | kata 3 操作の警告を標準エラーへ出し、scaffold 2 入口と共有処理は書き込み前に user-level 非対応とリポジトリ設定の生成コマンドを案内する                              |
+| 2   | 文書と呼び出し元を確認し、単体テストを追加する | DEV    | done | reference・設定ガイドを同期。生成設定・配布雛形・ほかのコマンドに対象指定の呼び出しなし。警告・通常出力の維持・ヘルプ・全 provider の拒否・無書き込みのテストを追加 |
+| 3   | executor 側の整形・検査を行う                  | DEV    | done | Prettier・履歴リンク・catalog 検査・register build・差分検査が成功。catalog は既存の参照先に関する警告のみ                                                          |
+| 4   | 親の検証を通す                                 | runner | open | pipeline の指示により executor では実行不可。型・TS/Markdown lint・単体テストなどは executor 終了後に親 runner が実行し、成功後に完了を確認する                     |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `src/kata/command.ts`: `list`・`show`・`status` の `--dry-run` をヘルプから隠した。互換受理を維持し、働きがないこと・次の互換性を変えられる版で外すこと・指定を外す移行方法を標準エラーへ警告する。`eject`・`install` の有効な `--dry-run` はそのまま表示する。
+- `src/shared/specdojo-config.ts`・`src/exec/commands.ts`・`src/shared/provider-scaffold.ts`: `--global` を非表示にし、provider を指定しない場合も含め、書き込み前に失敗させる。user-level 設定の生成は非対応で、`specdojo config scaffold --provider <name>` はリポジトリ設定を作る指定であると案内し、同等の user-level 設定を作れるとは説明しない。
+- `tests/src/kata/command.test.ts`・`tests/src/cli-verb-taxonomy.test.ts`・`tests/src/shared/provider-scaffold.test.ts`: 警告文・フラグなしとの標準出力の一致・ヘルプ出力・両 scaffold 入口での全 provider と provider 省略時のエラー文・無書き込みを確認する単体テストを追加した。
+- `docs/ja/specdojo/references/command-reference.md`・`docs/ja/specdojo/guides/exec-config-guide.md`: 閲覧系の共通指定としての案内を非推奨と移行方法に置き換え、scaffold の `--global` の案内を外した。旧 Antigravity 設計は削除前の設計記録であるため保存した。
+- 呼び出し調査: `src/`・`templates/`・`tools/`・配布用 agent/skill と現行ガイドを調べ、生成設定・配布雛形・ほかのコマンドから対象指定を呼ぶ箇所はなかった。履歴内の plan・result・既存個票は保存した。
+- executor 検証: 変更 10 ファイルの `npx prettier --write`、`npm run validate:history-links`、hook の `node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build --project prj-0001`、`git diff --check` が成功。catalog の警告は変更していないカタログの re-export 参照や未作成文書などで、今回の変更へのエラーはない。YAML の変更がないため個別 schema 検査は非適用。
+- 申し送り: `typecheck`・`lint:ts`・`test:unit`・`lint:md` を含む指定された親検証は runner が実行する。作業内容 No. 4 は実行後の結果を確認して完了にする。executor は result・登録簿の状態・Git 設定を変更していない。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Deprecated
+- 行の文案: `kata list`・`kata show`・`kata status` の無作用な `--dry-run` を非推奨とし、ヘルプから隠しました。指定時は警告を出し、次の互換性を変えられる版で外す予定です。呼び出しからこの指定を外してください。
+- 区分: Changed
+- 行の文案: `config scaffold`・`exec scaffold` の非対応な `--global` をヘルプと案内から外しました。指定時は書き込み前に失敗し、user-level 設定の生成は非対応であることと、リポジトリ設定を作る `config scaffold --provider <name>` を案内します。
+
+`CHANGELOG.md` 自体は変更していない。
 
 ## 6. 関連ドキュメント
 
