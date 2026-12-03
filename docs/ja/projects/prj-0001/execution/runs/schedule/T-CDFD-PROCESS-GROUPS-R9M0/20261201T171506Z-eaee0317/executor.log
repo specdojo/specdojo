@@ -1,0 +1,34 @@
+I wrote the new register-group data flow doc at `docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md`, left as `draft`. Prettier formatted it and markdownlint found no issues. I couldn't check the D2 diagram here: running the D2 tool wasn't approved. The parent runner's `npm run lint:d2` and `lint:fm` will be the first real check of the diagram and frontmatter.
+
+**Decision: create new.** The doc didn't exist, and the catalog already defines its path and `done_criteria`. It follows the rulebook and the existing schedule-group doc.
+
+**What's in it**
+- **Four processes for `P-02`:**
+  - `P-02-01` register an item: everyone can do this, and it also covers updating notes.
+  - `P-02-02` link an epic to its track: only for epic items.
+  - `P-02-03` decide how an item will be handled, then send it to the execution cycle or record why it waits.
+  - `P-02-04` human decision to close or reopen: covers reject, defer, decision and epic closure, closing a note, and reopening.
+- **Data stores:** the four stores this group uses, with the same names and categories as the overview. The register is read and written; the track schedule is read when deciding whether an epic is finished.
+- **Status changes:** these only point to the existing status definition for register items, by transition ID (`T-01` to `T-42`). Start, wait, review, send-back and review approval during execution are left to the execution-cycle doc.
+- **Seven main exceptions (`E-02-01` to `E-02-07`):** ID conflict, missing or invalid fields, duplicate track or epic dependency cycle, a refused status change, register-wide validation failure, uncommitted changes already present, and commit/sync failure. Each has a detection condition and a restart condition.
+- **Hand-offs** to the execution-cycle, schedule, project-config and orchestrator docs, plus one open question.
+
+**What the code confirmed**
+- `register.ts`:
+  - An explicit ID that already exists is refused.
+  - A failed validation in a batch rolls back every item in it.
+  - Writing is refused if the target files already have uncommitted changes.
+  - A failed commit leaves the records in the working tree, uncommitted.
+  - With sync enabled, the change is committed on the register branch and pushed.
+- `transition-commands.ts`: when each status command is refused, and that a note can't be closed without a conclusion.
+- `epic.ts`: an epic needs a track, and the track must be unique. It also checks domains, start date and dependency cycles between epics.
+
+**Gaps (not reflected in the code, for follow-up)**
+1. Reading the track schedule when closing an epic isn't in the code I was given (`epic.ts` doesn't read it). I kept it in the doc because the overview and the status definition call for it.
+2. Some behaviour sits in files outside the listed sources, so I wrote the doc without checking them: field validation, the work-table check before closing, view rebuilding, push failures, and how the actor is recorded.
+3. After a failed commit the records stay uncommitted. A retry with commit then looks likely to be refused for having uncommitted changes. The restart condition is written generally, and QE should confirm the actual restart steps.
+4. Whether the system should enforce approvals and evidence at close is the same open question as `M-01` in the status definition. I recorded it as the doc's open question.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Created docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md as draft under the rulebook. Approach: new deliverable (the catalog defines path and `done_criteria`). P-02 is split into 4 processes (P-02-01 to P-02-04). The doc covers data store reads and writes, references to the STSD by T-ID, 7 main exceptions (ID conflict, missing fields, epic duplicate or cycle, refused transition, validation failure, pre-existing uncommitted changes, sync failure) and delegations to exec-cycle, schedule, project-config and orchestrator. Prettier and markdownlint passed on the file. The D2 diagram was not checked locally because running the D2 tool was not approved, so it is left to the parent runner's lint:d2.","handoff":["Not in the code evidence: P-02-04 reading Schedule (track) when deciding epic closure is not in src/register/epic.ts. It is kept as intended spec from cdfd-overview and stsd-register-entry. Confirm in a later review whether the implementation should be changed.","Unchecked scope: field validation (core.ts validateFields), the work-table check before close (work-table.ts), view rebuilding (views.ts), push failure behaviour (shared/register-branch.ts), add/update options (create-commands.ts, update.ts) and actor recording are outside the declared evidence and were not checked.","QE follow-up candidate: after a commit failure (E-02-07) the records stay uncommitted in the working tree. A retry with --commit then looks likely to be refused as pre-existing uncommitted changes (E-02-06). Confirm the actual restart steps and update the restart condition.","Open question: whether to enforce approval and evidence at close is tracked in the open-questions section as the same issue as stsd-register-entry M-01."],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md","status":"passed","summary":"Formatted the new file"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"No history files changed","reason":"Only a product deliverable under docs/ja/product was changed; no plan, result or pjr ticket was edited"}]}
+</specdojo_executor_evidence>

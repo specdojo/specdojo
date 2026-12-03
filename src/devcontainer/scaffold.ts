@@ -14,6 +14,78 @@ export interface RunDevcontainerScaffoldOptions {
   tmux: boolean;
   force: boolean;
   dryRun: boolean;
+  /**
+   * `run.worktree_base` of the project. Omitted means the value in
+   * `.specdojo/specdojo.config.json` of `repoRoot` (current project), then `../worktrees`.
+   */
+  worktreeBase?: string;
+}
+
+/** First line of the post-create step that prepares the workspace volumes and dependencies. */
+const POST_CREATE_DEPENDENCY_ANCHOR = "# Workspace volumes and dependencies";
+/** Placeholder in post-create.sh for the container path of the exec worktree volume. */
+const POST_CREATE_WORKTREE_DIR_PLACEHOLDER = "__SPECDOJO_WORKTREE_DIR__";
+const DEFAULT_WORKTREE_BASE = "../worktrees";
+
+async function configuredWorktreeBase(repoRoot: string): Promise<string | undefined> {
+  const configPath = path.join(repoRoot, ".specdojo", "specdojo.config.json");
+  if (!existsSync(configPath)) return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(await readFile(configPath, "utf8"));
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    process.stdout.write(
+      `Warning: could not read worktree_base from ${configPath} (${reason}); using ${DEFAULT_WORKTREE_BASE}.\n`,
+    );
+    return undefined;
+  }
+  const config = objectValue(parsed);
+  const projects = objectValue(config.projects);
+  const current = typeof config.current_project === "string" ? config.current_project : undefined;
+  const project = objectValue(current ? projects[current] : undefined);
+  const value = objectValue(project.run).worktree_base;
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/**
+ * Container path of `worktree_base`, or undefined when it cannot be put on a volume: an absolute
+ * host path, a path outside the mounted workspace parent, or characters unsafe in a mount entry.
+ */
+function containerWorktreeDir(
+  workspaceRoot: string,
+  repoRoot: string,
+  worktreeBase: string,
+): string | undefined {
+  if (path.isAbsolute(worktreeBase)) return undefined;
+  const repoDir = path.posix.join(workspaceRoot, path.basename(path.resolve(repoRoot)));
+  const target = path.posix.normalize(path.posix.join(repoDir, worktreeBase.replace(/\\/g, "/")));
+  const insideWorkspace = target.startsWith(`${workspaceRoot}/`);
+  const insideRepo = target === repoDir || target.startsWith(`${repoDir}/`);
+  if (!insideWorkspace || insideRepo || !/^[A-Za-z0-9._/-]+$/.test(target)) return undefined;
+  return target;
+}
+
+/**
+ * The exec worktrees (worktree_base, which also holds the sync branch worktrees under .sync/) and
+ * node_modules are slow on the shared folder, so they live on named volumes (PJR-37YQ).
+ * post-create.sh hands them to the container user and runs npm ci.
+ */
+function workspaceVolumeMounts(
+  workspaceRoot: string,
+  worktreeBase: string,
+  worktreeDir: string | undefined,
+  volumeName: (name: string) => string,
+): string[] {
+  if (!worktreeDir) {
+    process.stdout.write(
+      `Warning: worktree_base ${worktreeBase} is not under the workspace parent mounted at ${workspaceRoot}; the exec worktrees are not put on a named volume.\n`,
+    );
+  }
+  return [
+    ...(worktreeDir ? [`source=${volumeName("worktrees")},target=${worktreeDir},type=volume`] : []),
+    `source=${volumeName("node-modules")},target=${workspaceRoot}/\${localWorkspaceFolderBasename}/node_modules,type=volume`,
+  ];
 }
 
 export const DEVCONTAINER_PRESETS = ["minimal", "recommended", "full"] as const;
@@ -186,7 +258,23 @@ export function generateSshConfigSample(ports: number[]): string {
   return lines.join("\n");
 }
 
-export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptions): Promise<void> {
+export interface DevcontainerFiles {
+  devcontainer: Record<string, unknown>;
+  postCreateScript: string;
+  tmuxConfTemplate?: string;
+  emacsInitTemplate?: string;
+  vimrcTemplate?: string;
+  extensionsFile?: Record<string, unknown>;
+  specdojoTmuxScript: string;
+  sshConfigScript: string;
+}
+
+export type RenderDevcontainerOptions = Omit<RunDevcontainerScaffoldOptions, "force" | "dryRun">;
+
+/** 書き込まずに、devcontainer の scaffold が作るファイルの中身を組み立てる。 */
+export async function renderDevcontainerFiles(
+  opts: RenderDevcontainerOptions,
+): Promise<DevcontainerFiles> {
   const {
     packageRoot,
     repoRoot,
@@ -197,8 +285,6 @@ export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptio
     ollama,
     cron,
     tmux,
-    force,
-    dryRun,
   } = opts;
   if (preset !== undefined && !DEVCONTAINER_PRESETS.includes(preset as DevcontainerPreset)) {
     throw new Error(
@@ -211,17 +297,7 @@ export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptio
   const effectiveTmux = tmux || includesRecommended;
   const effectiveOllama = ollama || full;
   const effectiveCron = cron || full;
-  const devcontainerDir = path.join(repoRoot, ".devcontainer");
   const workspaceName = resolveWorkspaceName(repoRoot, workspaceNameOverride);
-
-  if (existsSync(devcontainerDir) && !force) {
-    if (dryRun) {
-      process.stdout.write(`[dry-run] skipped: .devcontainer/ already exists\n`);
-    } else {
-      process.stdout.write(`Skipped (already exists): .devcontainer/\n`);
-    }
-    return;
-  }
 
   const templateDir = path.join(packageRoot, "templates", "devcontainer");
   if (!existsSync(templateDir)) {
@@ -240,9 +316,18 @@ export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptio
   devcontainer.mounts = devcontainer.mounts.map((mount: string) =>
     mount.replace(/^source=specdojo-/, `source=${volumePrefix}-specdojo-`),
   );
+  const worktreeBase =
+    opts.worktreeBase ?? (await configuredWorktreeBase(repoRoot)) ?? DEFAULT_WORKTREE_BASE;
+  const worktreeDir = containerWorktreeDir(workspaceRoot, repoRoot, worktreeBase);
+  devcontainer.mounts.push(
+    ...workspaceVolumeMounts(workspaceRoot, worktreeBase, worktreeDir, volumeName),
+  );
 
   const postCreateScriptPath = path.join(templateDir, "post-create.sh");
-  let postCreateScript = await readFile(postCreateScriptPath, "utf8");
+  let postCreateScript = (await readFile(postCreateScriptPath, "utf8")).replace(
+    POST_CREATE_WORKTREE_DIR_PLACEHOLDER,
+    worktreeDir ?? "",
+  );
 
   // options に応じて json と script を改変
   const aptPackages: string[] = [];
@@ -436,9 +521,13 @@ fi`);
   }
 
   if (extraScripts.length > 0) {
+    // Insert before the workspace volume and dependency step, which needs the tools above.
+    const anchor = postCreateScript.includes(POST_CREATE_DEPENDENCY_ANCHOR)
+      ? POST_CREATE_DEPENDENCY_ANCHOR
+      : "npm install";
     postCreateScript = postCreateScript.replace(
-      "npm install",
-      extraScripts.join("\n\n") + "\n\nnpm install",
+      anchor,
+      extraScripts.join("\n\n") + "\n\n" + anchor,
     );
   }
 
@@ -470,6 +559,40 @@ fi`);
 
   const publishedPorts = extractPublishedPorts(devcontainer);
   const sshConfigScript = generateSshConfigSample(publishedPorts);
+
+  return {
+    devcontainer,
+    postCreateScript,
+    tmuxConfTemplate,
+    emacsInitTemplate,
+    vimrcTemplate,
+    extensionsFile,
+    specdojoTmuxScript,
+    sshConfigScript,
+  };
+}
+
+export async function runDevcontainerScaffold(opts: RunDevcontainerScaffoldOptions): Promise<void> {
+  const { repoRoot, force, dryRun } = opts;
+  const devcontainerDir = path.join(repoRoot, ".devcontainer");
+  if (existsSync(devcontainerDir) && !force) {
+    if (dryRun) {
+      process.stdout.write(`[dry-run] skipped: .devcontainer/ already exists\n`);
+    } else {
+      process.stdout.write(`Skipped (already exists): .devcontainer/\n`);
+    }
+    return;
+  }
+  const {
+    postCreateScript,
+    devcontainer,
+    tmuxConfTemplate,
+    emacsInitTemplate,
+    vimrcTemplate,
+    extensionsFile,
+    specdojoTmuxScript,
+    sshConfigScript,
+  } = await renderDevcontainerFiles(opts);
 
   if (dryRun) {
     process.stdout.write(`[dry-run] would write: .devcontainer/devcontainer.json\n`);

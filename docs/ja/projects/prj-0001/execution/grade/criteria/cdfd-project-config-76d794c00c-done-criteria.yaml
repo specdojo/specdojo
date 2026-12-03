@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: cdfd-project-config-grade-criteria
+document: cdfd-project-config
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md
+graded_at: "2026-12-01T19:50:32.803Z"
+graded_by: opus-review-executor
+content_hash: 27dbeda3c9c0d0426d8fc00f2d89ff15c0216ebcb849dfd9916b9c63518bf91e
+summary:
+  satisfied: 4
+  unsatisfied: 0
+  total: 4
+criteria:
+  - id: DC-001
+    text: 全体概要の P-01・P-12 の起点イベント・業務目的が「プロセス領域」章で領域ごとに矛盾なく詳細化され、Kata の配置と稼働構成の初期化・変更がプロセス単位で確認できること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: satisfied
+  - id: DC-002
+    text: 稼働構成と Kata への読み書きと生成先がプロセス単位で識別でき、名称が全体概要の「データストア」と一致し、他グループへの引き渡しがグループ外委譲として示されていること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: satisfied
+  - id: DC-003
+    text: 既存設定の検出、雛形の不足、構成の検証失敗など、成果の採否を変える主要例外の検出条件と再開条件が判定できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: satisfied
+  - id: DC-004
+    text: 稼働構成の変更の承認が人間の判断として表され、承認境界が承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-decision-readiness
+    status: satisfied

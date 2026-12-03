@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-drd0-orchestrator-skills-foundation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T05:32:22Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T22:19:40Z"
+  conclusion: skill を足す仕組みとして、配る skill を走査で決める同期の道具、本文が挙げた skill を読む決まり、skill 全体を見る同期の hook を入れた
   derived_from:
     - PJR-R2J1
 ---

@@ -1,0 +1,10 @@
+個票の「対応結果」の表に 1 行を追記しました。変更したファイルは `docs/ja/projects/prj-0001/controls/project-register/pjr-jsey-exec-run-split-smoke.md` だけです。
+
+- **追記した行:** 2026-11-30 10:11 JST、確認対象 PJR-6AAE、agent は `sonnet-executor` です。
+- **確認対象の根拠:** `git log --merges` で、完了条件の一覧のうち最も新しく統合されたのが PJR-6AAE と分かりました（統合 merge commit `a46ba61a04`、2026-11-30 10:06 JST）。
+- **本文の更新:** 作業内容の表のメモと、対応結果の本文の確認対象を、前回の PJR-NTWB から PJR-6AAE に直しました。
+- **検証:** lint や test など親 runner の検証は、runner が実行して evidence に追加します。executor では実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果表に PJR-6AAE（最新統合、2026-11-30 10:11 JST、sonnet-executor）を追記し、本文と作業内容のメモを更新した。個票以外は変更していない。","handoff":["親 runner の検証、reporter の result 記入、統合、review 遷移は後続段で確認する。"],"validations":[{"command":"npm run validate:history-links","status":"not_run","summary":"個票を変更したが、実行は親 runner に任せた。"}]}
+</specdojo_executor_evidence>

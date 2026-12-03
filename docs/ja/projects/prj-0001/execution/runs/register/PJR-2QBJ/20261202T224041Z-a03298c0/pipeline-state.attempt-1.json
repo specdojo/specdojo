@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-2QBJ",
+  "run_id": "pjr-2qbj-20261202T224041Z-a03298c0",
+  "updated_at": "2026-12-02T22:47:42.996Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T22:41:42.065Z",
+      "completed_at": "2026-12-02T22:44:35.723Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "gemma26-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-02T22:46:11.053Z",
+      "completed_at": "2026-12-02T22:47:42.996Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T22:41:02.782Z",
+      "completed_at": "2026-12-02T22:41:42.061Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T224041Z-a03298c0/result.md"
+  }
+}

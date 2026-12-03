@@ -3,6 +3,7 @@ import {
   isInBranchScope,
   isInSyncScope,
   resolveSyncBranchTargets,
+  withSyncRepositoryLockSync,
   type RegisterBranchTarget,
 } from "./register-branch.js";
 
@@ -87,8 +88,11 @@ function mergeOneBranch(target: RegisterBranchTarget, branch: string): RegisterB
     );
   }
 
-  gitOutput(worktree, ["fetch", "--", target.remote, `refs/heads/${target.branch}`]);
-  const remoteHead = gitOutput(worktree, ["rev-parse", "FETCH_HEAD"]).trim();
+  // The branch writers fetch into the same FETCH_HEAD under the repository lock (PJR-8AT2).
+  const remoteHead = withSyncRepositoryLockSync(target, () => {
+    gitOutput(worktree, ["fetch", "--", target.remote, `refs/heads/${target.branch}`]);
+    return gitOutput(worktree, ["rev-parse", "FETCH_HEAD"]).trim();
+  });
   if (isAncestor(worktree, remoteHead, "HEAD")) {
     return { status: "up-to-date", source: target.branch, branch };
   }

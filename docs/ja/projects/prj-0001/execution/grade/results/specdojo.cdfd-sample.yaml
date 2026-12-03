@@ -3,17 +3,17 @@ version: 1
 document: specdojo:cdfd-sample
 path: docs/ja/specdojo/samples/cdfd-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-11-23T21:53:58.826Z"
-graded_by: sonnet-review-executor
-content_hash: 985c5fb061e86ea970f6055827371fdc0b8707ae76451cd2cac33f4e2c68d5a9
+score: 96
+graded_at: "2026-12-02T21:27:16.569Z"
+graded_by: sol-review-executor
+content_hash: 883451bf029fe13b9e2f7629737d37864ed8ebdc363ea0ec4cf8bbbc228a58a4
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 100
   implementation:
     score: 100
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -109,15 +109,35 @@ finding_counts:
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-conciseness
-    line: 245
-    anchor: "| `P-02-04`   | 売場補充     | 受入品、仕入記録の確定結果、確定済みの入荷数量・受入結果 | 売場商品、販売グループへの入荷数量・受入結果   | 仕入記録、売場棚   |"
-    message: "`P-02-04` 売場補充の主要入力で「仕入記録の確定結果」と「確定済みの入荷数量・受入結果」は内容がほぼ重なっています。どちらかに統一し、図の「確定済みの入荷数量・受入結果」の線と対応させてください。"
-    message_ja: "`P-02-04` 売場補充の主要入力で「仕入記録の確定結果」と「確定済みの入荷数量・受入結果」は内容がほぼ重なっています。どちらかに統一し、図の「確定済みの入荷数量・受入結果」の線と対応させてください。"
+    rule: vp-qe-omissions-consistency
+    line: 313
+    anchor: >-
+      | `E-02-02` | `P-02-03`    | 仕入記録の検品結果との一致、または在庫記録の入荷数量の反映を読み返しで確認できない | 当該商品の未反映の記録更新、売場補充、返品引渡し |
+      未確定の記録と検品済み商品を分けて保持し、仕入記録と在庫記録の双方を確認できるまで `P-02-03` の更新と読み返しを再試行する | 仕入記録の一致と在庫記録の入荷数量を確認した後、受入品は `P-02-04`、返品対象は
+      `P-02-05` へ進む |
+    message: >-
+      `E-02-02` の停止範囲に「当該商品の未反映の記録更新」を含める一方、本グループでの扱いでは `P-02-03`
+      の更新を再試行するとしており、同じ更新が停止対象と実行対象の両方に読めます。復旧のための更新再試行を許可する範囲と、停止を続ける後続処理を区別してください。
+    message_ja: >-
+      `E-02-02` の停止範囲に「当該商品の未反映の記録更新」を含める一方、本グループでの扱いでは `P-02-03`
+      の更新を再試行するとしており、同じ更新が停止対象と実行対象の両方に読めます。復旧のための更新再試行を許可する範囲と、停止を続ける後続処理を区別してください。
   - id: F002
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 246
-    anchor: "| `P-02-05`   | 返品引渡し   | 返品対象商品、不一致・不良情報                           | 返品商品、返品連絡、仕入記録に記録した返品情報 | 仕入記録           |"
-    message: "`P-02-05` 返品引渡しの主要入力にある「不一致・不良情報」は、5.2 の図では検品から返品引渡しへ渡る線が「返品対象商品」だけです。図に情報の受け渡しを追加するか、入力から外して、入出力表と図を一致させてください。"
-    message_ja: "`P-02-05` 返品引渡しの主要入力にある「不一致・不良情報」は、5.2 の図では検品から返品引渡しへ渡る線が「返品対象商品」だけです。図に情報の受け渡しを追加するか、入力から外して、入出力表と図を一致させてください。"
+    rule: vp-ops-operability
+    line: 313
+    anchor: >-
+      | `E-02-02` | `P-02-03`    | 仕入記録の検品結果との一致、または在庫記録の入荷数量の反映を読み返しで確認できない | 当該商品の未反映の記録更新、売場補充、返品引渡し |
+      未確定の記録と検品済み商品を分けて保持し、仕入記録と在庫記録の双方を確認できるまで `P-02-03` の更新と読み返しを再試行する | 仕入記録の一致と在庫記録の入荷数量を確認した後、受入品は `P-02-04`、返品対象は
+      `P-02-05` へ進む |
+    message: >-
+      記録反映を確認できない場合の復旧操作として `P-02-03`
+      の更新再試行を求めていますが、停止範囲にも未反映の記録更新が含まれています。復旧担当者が実施できる更新・読み返しと、確認完了まで禁止する売場補充・返品引渡しを分けて示してください。
+    message_ja: >-
+      記録反映を確認できない場合の復旧操作として `P-02-03`
+      の更新再試行を求めていますが、停止範囲にも未反映の記録更新が含まれています。復旧担当者が実施できる更新・読み返しと、確認完了まで禁止する売場補充・返品引渡しを分けて示してください。
+size_metrics:
+  characters: 8915
+  previous_characters: 8858
+  growth_ratio: 1.01
+  operations_characters: 0
+  operations_ratio: 0

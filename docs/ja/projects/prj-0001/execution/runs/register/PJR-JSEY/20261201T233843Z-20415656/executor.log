@@ -1,0 +1,11 @@
+個票の「対応結果」の表に 1 行追記しました。変更したファイルは `pjr-jsey-exec-run-split-smoke.md` だけです。親の検証は後続段の runner が実行するため、ここでは流していません。個票への Prettier の確認は通っています。
+
+- **追記した行:** `2026-12-02 08:40 | PJR-E338 | sonnet-executor`
+- **確認対象の根拠:** 対象一覧のうち最も新しく統合されたのが PJR-E338 です。exec commit `78ab3115dd`（2026-12-02 08:37 JST）が、この worktree の `git log` に載っていることを確かめました。PJR-PCBA はそれより前（08:29 JST）です。
+- **併せて直した箇所:** 作業内容の表のメモと、表の後ろの確認対象の説明文を、PJR-XDTA から PJR-E338 に書き換えました。
+
+`git diff --stat` には `pipeline-state.json` の変更も出ていますが、runner が管理するファイルで、私は編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果に PJR-E338（最新統合）の確認行を追記し、メモと説明文も更新した。変更は個票のみ。","handoff":["確認対象は PJR-E338（exec commit 78ab3115dd、2026-12-02 08:37 JST）。親 runner の検証・reporter・統合は後続段で確認する。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-jsey-exec-run-split-smoke.md","status":"passed","summary":"Prettier 準拠"}]}
+</specdojo_executor_evidence>

@@ -13,6 +13,7 @@ import {
 import {
   acquireSchedulerLockAsync,
   buildEvent,
+  checkpointEventPaths,
   claimOwnerOf,
   foldEventsToState,
   readAllEventFiles,
@@ -408,7 +409,7 @@ export function prepareScheduleIntegrationResume(params: {
   const checkpointPaths = withPlanConventionsFiles([
     recordPathForRead(executionPath, "plan", task.id),
     resultPath,
-    ...(claimEventPath ? [claimEventPath] : []),
+    ...checkpointEventPaths(schedulePath, [claimEventPath]),
     ...gradeCheckpointPaths({ repoRoot, executionPath }),
   ]);
 

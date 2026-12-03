@@ -3,12 +3,12 @@ version: 1
 document: specdojo:cdfd-uc-rulebook
 path: docs/ja/specdojo/rulebooks/cdfd-uc-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 99
-graded_at: "2026-11-13T06:13:10.696Z"
+score: 97
+graded_at: "2026-12-02T22:30:18.557Z"
 graded_by: sol-review-executor
-content_hash: 4658df77a19bec06f9e5a069f8ec68ad5bb2e27937973c1cc02119d416676902
+content_hash: ccdcce6604f3bac3c8ac7dd94be37e961fe5904a53c8f5b8a1c1f5dd25fe8b05
 categories:
   purpose:
     score: 100
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
     score: 100
 viewpoints:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -81,14 +81,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -104,21 +104,50 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-conciseness
-    line: 175
-    anchor: "- 共通して通る領域の内部を複数の詳細文書へ重複して描く、必要な例外時の戻りを重要度や線の多さを理由に省略する、または全体概要の凡例と異なる絵文字の有無・割り当てにする。"
+    rule: vp-qe-kata-conformance
+    line: 71
+    anchor: "- 対象はケース ID、参加単位、開始イベント、終了時の成果、必要な組織・システム境界を 1 行（1 文）で示します。"
+    message: 適用範囲の対象・対象外をそれぞれ「1行（1文）」に限定していますが、宣言されたsampleの対象は2文、対象外は3文です。完成例が内容規則に適合するよう、sampleを各1文へそろえるか、本規定の文数制約を見直して両者を一致させてください。
+    message_ja: 適用範囲の対象・対象外をそれぞれ「1行（1文）」に限定していますが、宣言されたsampleの対象は2文、対象外は3文です。完成例が内容規則に適合するよう、sampleを各1文へそろえるか、本規定の文数制約を見直して両者を一致させてください。
+  - id: F002
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 108
+    anchor: "- 図の題は「欠品から売場補充まで」「起票から完了記録まで」のように業務の言葉で付けます。説明は、その図から読み取れる流れや関係を 1 文で書きます。凡例への参照は別の短い注記にし、凡例を再定義しません。"
     message: >-
-      This prohibition repeats the shared-area internal-detail rule at line 69, emoji consistency rule at line 117, and
-      exception-return coverage rule at line 130, all of which are also checked in “完成判定”; replace this repeated wording
-      with references to “描き方の選択”, “概念データフロー”, and “例外時の戻りの図” while retaining their detailed guidance and completion
-      checks.
+      各図の説明を1文と定めていますが、宣言された `cdfd-uc-sample.md` の「5.2.
+      例外時の戻り」の説明は2文です。完成例をそのまま規範として利用できるよう、sampleの説明を1文にまとめるか、本規定の文数制約を見直して一致させてください。
     message_ja: >-
-      This prohibition repeats the shared-area internal-detail rule at line 69, emoji consistency rule at line 117, and
-      exception-return coverage rule at line 130, all of which are also checked in “完成判定”; replace this repeated wording
-      with references to “描き方の選択”, “概念データフロー”, and “例外時の戻りの図” while retaining their detailed guidance and completion
-      checks.
+      各図の説明を1文と定めていますが、宣言された `cdfd-uc-sample.md` の「5.2.
+      例外時の戻り」の説明は2文です。完成例をそのまま規範として利用できるよう、sampleの説明を1文にまとめるか、本規定の文数制約を見直して一致させてください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 57
+    anchor: >-
+      どちらの方式でも、複数の系統（ユースケース）が共通して通るプロセス領域（領域のまとまりを含む）の内部は、全体概要またはその領域の詳細文書の 1 か所だけで描きます。ほかの詳細文書では、その領域を 1
+      つのノードとして置き、領域との受け渡しの線だけを描きます。内部を描く文書を役割表の「参照先」に示し、内部のプロセス・データストアの読み書き・例外時の戻りを重複して展開しません。その領域から外へ返す例外の情報は、受け渡しとして省略せず描きます。
+    message: 共用領域の内部ではデータストアの読み書きを展開しないと定めていますが、sampleは仕入を共用するグループと説明しながら、仕入だけが利用する「仕入記録」への書き込みを通常の図に展開しています。この書き込みを内部の正本へ委ねるか、横断図に残せるデータストアの条件を本規定で明確にし、完成例と詳細化の境界を一致させてください。
+    message_ja: 共用領域の内部ではデータストアの読み書きを展開しないと定めていますが、sampleは仕入を共用するグループと説明しながら、仕入だけが利用する「仕入記録」への書き込みを通常の図に展開しています。この書き込みを内部の正本へ委ねるか、横断図に残せるデータストアの条件を本規定で明確にし、完成例と詳細化の境界を一致させてください。
+  - id: F004
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 126
+    anchor: "- 各論点は本文中の `_UNDECIDED_` と対応させ、論点と、影響するケース・参加単位を示します。解決済みの論点や論点のない空表は残しません。"
+    message: >-
+      本行は未決事項に論点と影響するケース・参加単位を示すと定め、本文39・126行では論点を「判断者」と呼んでいますが、template の未決事項の表は「決定者」「決定時期」の列を持ち呼称と項目がずれているため、rulebook
+      に決定者（判断者）・決定時期の扱いを明記するか、template の列名を「判断者」にそろえて用語を統一してください。
+    message_ja: >-
+      本行は未決事項に論点と影響するケース・参加単位を示すと定め、本文39・126行では論点を「判断者」と呼んでいますが、template の未決事項の表は「決定者」「決定時期」の列を持ち呼称と項目がずれているため、rulebook
+      に決定者（判断者）・決定時期の扱いを明記するか、template の列名を「判断者」にそろえて用語を統一してください。
+size_metrics:
+  characters: 7379
+  previous_characters: 7360
+  growth_ratio: 1
+  operations_characters: 200
+  operations_ratio: 0.03

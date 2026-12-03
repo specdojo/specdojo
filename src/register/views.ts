@@ -437,7 +437,25 @@ export function generateDerivedViewFiles(paths: RegisterPaths, scope: BuildScope
   return [...registerViews, ...controlsViews];
 }
 
+let viewWritesDeferred = false;
+
+/**
+ * Skips the view rebuild that each item write does, for a caller that rebuilds every view once
+ * after `operation` (register `--commit`, PJR-8AT2). The item writes inside `operation` read the
+ * tickets, not the views they skip.
+ */
+export function withDeferredRegisterViews<T>(operation: () => T): T {
+  if (viewWritesDeferred) return operation();
+  viewWritesDeferred = true;
+  try {
+    return operation();
+  } finally {
+    viewWritesDeferred = false;
+  }
+}
+
 export function writeDerivedViews(paths: RegisterPaths, scope: BuildScope): ViewFile[] {
+  if (viewWritesDeferred) return [];
   const views = generateDerivedViewFiles(paths, scope);
   const hasRegisterViews = views.some((view) => dirname(view.path) === paths.generatedPath);
   const hasControlsViews = views.some((view) => dirname(view.path) === paths.controlsGeneratedPath);

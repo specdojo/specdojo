@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: cdfd-deprecation
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 96
+graded_at: "2026-12-01T20:01:58.969Z"
+graded_by: sol-review-executor
+content_hash: 093027ba538b70b1a9d674844a5c3a2087a09044a73d975b1a89f84e8469c64e
+source_hashes:
+  catalog-entry: 5894e16f7e0efe693129a197cbc96e3cc3375bba8bebe8f3815073d33e9e9320
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 94
+  planning:
+    score: 92
+  business:
+    score: 100
+  consistency:
+    score: 100
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 88
+  quality:
+    score: 94
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 3
+    score: 75
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 3
+    score: 75
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 5
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 171
+    anchor: >-
+      | _UNDECIDED_:
+      状態が廃止でない文書の移動を止めるか。全体概要は人間の非推奨化判断を前提とするが、現在の移動は警告だけで続く                                                |
+      `P-13-02`、`E-13-07`               | PO・ARC | `stsd-deliverable` の確定前 |
+    message: 未決事項2件には決定者と決定時期があるが、PJR等の追跡先レコードへの参照がないため、担当 Role code と引き継ぎ先を示し、判断待ちから決定記録まで追跡できるようにする。
+    message_ja: 未決事項2件には決定者と決定時期があるが、PJR等の追跡先レコードへの参照がないため、担当 Role code と引き継ぎ先を示し、判断待ちから決定記録まで追跡できるようにする。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 139
+    anchor: "| 成果物 | `P-13-01`（未確定・利用可能→廃止） | [[stsd-deliverable\\|ステータス定義（成果物）]] |"
+    message: 状態遷移の参照表にある「未確定・利用可能→廃止」は stsd-deliverable の遷移定義の再掲であり、P-13-01 と参照先の対応だけを残しても判断情報を失わないため、遷移元・遷移先の記述を参照に置き換える。
+    message_ja: 状態遷移の参照表にある「未確定・利用可能→廃止」は stsd-deliverable の遷移定義の再掲であり、P-13-01 と参照先の対応だけを残しても判断情報を失わないため、遷移元・遷移先の記述を参照に置き換える。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 156
+    anchor: >-
+      | `E-13-08` | `P-13-02`    | 文書が保管庫へ移った後に、カタログの対象項目の `path` の保存に失敗した（文書の位置とカタログの `path` が食い違う）   | 完了の扱いと、同じ
+      `local_id` の移動の再指示 | 移動を完了と扱わず、移動済みの文書の位置と未更新の `path` を示して停止する。現在の実装は移動を戻さない | 担当（ARC）が、カタログの対象項目の `path`
+      を移動先へ更新する、または文書を元の位置へ戻す。受入条件は、カタログの `path` が実在する文書を指し、`local_id` を含むほかの項目が変わっていないこと。再指示はその後に行う |
+    message: >-
+      前回不足していた部分完了時の整合状態と ARC の復旧責務は E-13-08 で定義されたが、path
+      を移動先へ補完する場合と文書を元へ戻す場合に同じ再指示条件を適用しているため、前者は完了確認へ進み、後者は移動を再指示するよう終了・再開条件を分ける。
+    message_ja: >-
+      前回不足していた部分完了時の整合状態と ARC の復旧責務は E-13-08 で定義されたが、path
+      を移動先へ補完する場合と文書を元へ戻す場合に同じ再指示条件を適用しているため、前者は完了確認へ進み、後者は移動を再指示するよう終了・再開条件を分ける。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 149
+    anchor: >-
+      | `E-13-01` | `P-13-01`    | 新 ID へ引き継ぐが、新しい正本または旧文書からの移行先への案内が用意されていない                                     |
+      旧文書の廃止の記録と `P-13-02`               | 旧文書の状態を変えず、新しい正本の作成を委譲先へ求める                                                 |
+      新しい正本が用意された後に判断し直す                                                                                                                                                                                
+      |
+    message: E-13-01 は新しい正本または移行先への案内の不足で停止するが、再開条件は新しい正本の用意だけなので、案内が欠けたままでも再開条件を満たしてしまうため、正本と移行案内の双方を確認してから再判断する条件にそろえる。
+    message_ja: E-13-01 は新しい正本または移行先への案内の不足で停止するが、再開条件は新しい正本の用意だけなので、案内が欠けたままでも再開条件を満たしてしまうため、正本と移行案内の双方を確認してから再判断する条件にそろえる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-ops-operability
+    line: 156
+    anchor: >-
+      | `E-13-08` | `P-13-02`    | 文書が保管庫へ移った後に、カタログの対象項目の `path` の保存に失敗した（文書の位置とカタログの `path` が食い違う）   | 完了の扱いと、同じ
+      `local_id` の移動の再指示 | 移動を完了と扱わず、移動済みの文書の位置と未更新の `path` を示して停止する。現在の実装は移動を戻さない | 担当（ARC）が、カタログの対象項目の `path`
+      を移動先へ更新する、または文書を元の位置へ戻す。受入条件は、カタログの `path` が実在する文書を指し、`local_id` を含むほかの項目が変わっていないこと。再指示はその後に行う |
+    message: >-
+      前回不足していた移動済み文書とカタログの照合、ARC による復旧、整合回復条件は追加されたが、path の補完後は文書が既に移動先にあるため、移動を再指示すると E-13-04 の既存ファイル条件に該当する。path
+      を補完した場合は移動結果を確認して終了し、文書を元へ戻した場合だけ再指示する手順を明記する。
+    message_ja: >-
+      前回不足していた移動済み文書とカタログの照合、ARC による復旧、整合回復条件は追加されたが、path の補完後は文書が既に移動先にあるため、移動を再指示すると E-13-04 の既存ファイル条件に該当する。path
+      を補完した場合は移動結果を確認して終了し、文書を元へ戻した場合だけ再指示する手順を明記する。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 4
+  total: 4
+  detail_ref: cdfd-deprecation-grade-criteria
+size_metrics:
+  characters: 6278
+  sample: specdojo:cdfd-sample
+  sample_characters: 8858
+  sample_ratio: 0.71
+  previous_characters: 5780
+  growth_ratio: 1.09
+  operations_characters: 429
+  operations_ratio: 0.07

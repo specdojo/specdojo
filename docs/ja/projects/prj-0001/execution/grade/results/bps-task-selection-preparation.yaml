@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-task-selection-preparation
+path: docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 90
+graded_at: "2026-11-30T17:39:58.918Z"
+graded_by: opus-review-executor
+content_hash: 0d4fce5e8a4a1d929c5524fd5290233471f59cf24c9d5e85f83e5b7110927074
+source_hashes:
+  catalog-entry: 9d2413bdf85b02e2c655874561c72c16608d06d78658798804a3380778160701
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bps-planning-schedule-event-update: 1e4aa47bc079e3e15b02a556029b90e58b1be98eb6be6df8b201b8ee37daae6b
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 92
+  consistency:
+    score: 75
+  architecture:
+    score: 100
+  usability:
+    score: 88
+  implementation:
+    score: 100
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 1
+  minor: 8
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 37
+    anchor: >-
+      | 実行指示                             | 指示者               | 対象または範囲、起点の系統、指示時点を固定する                       |
+      ○                                                  | 実行指示             |
+    message: S-05 の実行方式、S-06 の状態を追跡するかどうか、S-01 の mode の入手元が入力の表と T-01 の受領情報にないため、実行指示の行に実行方式と状態追跡の有無を加えるか、稼働構成の行の利用目的に含めてください。
+    message_ja: S-05 の実行方式、S-06 の状態を追跡するかどうか、S-01 の mode の入手元が入力の表と T-01 の受領情報にないため、実行指示の行に実行方式と状態追跡の有無を加えるか、稼働構成の行の利用目的に含めてください。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 8
+    anchor: "- プロセス領域: 実行サイクルのタスク実行（`P-07`）のうち、実行受入（`P-07-01`）"
+    message: >-
+      `P-07-01` は cdfd-overview に定義がなく（同書は `P-07` タスク実行だけを定義）、rulebook の「BPS だけでプロセス ID を追加しない」と食い違うため、CDFD
+      側で個別プロセスを定めるか、P-07 への対応に留めてください。
+    message_ja: >-
+      `P-07-01` は cdfd-overview に定義がなく（同書は `P-07` タスク実行だけを定義）、rulebook の「BPS だけでプロセス ID を追加しない」と食い違うため、CDFD
+      側で個別プロセスを定めるか、P-07 への対応に留めてください。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 29
+    anchor: "- 対象に対応する実行計画を特定できるか、出どころの定義から実行計画を作れる。どちらもできない場合は `E-03` とする。"
+    message: 前提条件の実行計画の特定（29行目）と実行の競合（31行目）は、S-02・S-04 の判断と E-03・E-04 の検出条件の言い直しで、処理と例外の表で同じ判断をしているため、前提条件からは外すか参照だけにまとめてください。
+    message_ja: 前提条件の実行計画の特定（29行目）と実行の競合（31行目）は、S-02・S-04 の判断と E-03・E-04 の検出条件の言い直しで、処理と例外の表で同じ判断をしているため、前提条件からは外すか参照だけにまとめてください。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 実行受入"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.66 倍（6,344 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.66 倍（6,344 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 実行受入"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 26%（1,657 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 26%（1,657 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 85
+    anchor: >-
+      | 範囲指示の選択             | 範囲内に着手可能な候補が複数ある                          | 選択戦略の順位どおりに指示件数だけ対象が確定し、確定した 1
+      件ごとに受入済みタスクができる     | 選択の記録、着手の記録         |
+    message: 確認可能な記録に挙げた「選択の記録」は出力の表にも S-01 の出力・完了条件にもないため、S-01 の出力に選択結果（順位と選んだ対象）の記録を加えるか、記録名を出力の表の記録に合わせてください。
+    message_ja: 確認可能な記録に挙げた「選択の記録」は出力の表にも S-01 の出力・完了条件にもないため、S-01 の出力に選択結果（順位と選んだ対象）の記録を加えるか、記録名を出力の表の記録に合わせてください。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 54
+    anchor: >-
+      | `S-04`      | `P-07-01`     | PM（runner が支援） | 対象、タスクの現在状態、登録項目、先行依存               |
+      先行依存がすべて完了していること、対象が着手可能な状態であること、同じ対象が実行中でないこと、同じプロジェクトの別の実行と競合しないことを確かめる                                                
+      | 開始条件がすべて成立している                                                                | `E-02`、`E-04` |
+    message: E-02 の検出条件にある「人の承認が要る対象で承認を確認できない」に対応する承認の確認が S-04 の活動・判断にないため、S-04 に承認の確認を加えるか、E-02 の検出条件から外してください。
+    message_ja: E-02 の検出条件にある「人の承認が要る対象で承認を確認できない」に対応する承認の確認が S-04 の活動・判断にないため、S-04 に承認の確認を加えるか、E-02 の検出条件から外してください。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 21
+    anchor: >-
+      | `T-01`      | 実行指示された（`bes-task-execution-requested`）       | 人（PM、task owner）、Orchestrator、または計画を持つ系統 |
+      指示の対象（タスク、登録項目、ジョブと入力、または実行計画）、起点の系統 | 対象を一つ以上特定できる               | 開始しない。指示者へ対象の特定を求める |
+    message: T-01 の発生元「task owner」は概要と出力の「owner ロール」と表記が違い、同じ役割か読み手が迷うため、「owner ロール」に揃えてください。
+    message_ja: T-01 の発生元「task owner」は概要と出力の「owner ロール」と表記が違い、同じ役割か読み手が迷うため、「owner ロール」に揃えてください。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-config-validity
+    line: 98
+    anchor: >-
+      | _ASSUMPTION_: CDFD プロセス `P-07-01`
+      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）と保管庫の旧
+      CDFD（`archive/ja/product/trash/cdfd-do.md`）の個別プロセスに従った | 処理                   | `P-07-01` として対応付ける。全体概要または詳細 CDFD
+      が個別プロセスを定めたら、ID と名称を照合して直す            |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-task-selection-preparation-grade-criteria
+size_metrics:
+  characters: 6344
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.66
+  operations_characters: 1657
+  operations_ratio: 0.26

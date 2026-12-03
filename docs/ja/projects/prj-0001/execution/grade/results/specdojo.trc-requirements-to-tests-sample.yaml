@@ -3,12 +3,12 @@ version: 1
 document: specdojo:trc-requirements-to-tests-sample
 path: docs/ja/specdojo/samples/trc-requirements-to-tests-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 99
-graded_at: "2026-11-22T06:57:44.575Z"
+score: 96
+graded_at: "2026-11-30T01:36:42.878Z"
 graded_by: opus-review-executor
-content_hash: 80452756d70c8b8783456bbc0c0901a934ae3c8763bf1fb540483c6aef2ed109
+content_hash: 199a6fb9061765f2ddab7b2842dc6d4bd3025a1c76b752dbcfad8044cb96febc
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 100
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 83
   consistency:
     score: 100
 viewpoints:
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -81,14 +81,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -104,22 +104,44 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 2
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 73
-    anchor: >-
-      | `bac-sample BAC-01`, `prj-success-criteria-and-acceptance-criteria-sample SC-01`・`AC-01`・`AC-03`・`AC-04` |
-      対応テストが `draft`         | `atc-cash-sale`・`stc-cash-sale` を各カタログの `ready` 条件（判定に影響する前提の解消を含む）でレビューし、人が `ready`
-      にする                     | 再生成で該当行が `充足` になる                                                        |
+    rule: vp-dev-testability
+    line: 28
+    anchor: "- 確認の手順: 同じ版で `specdojo test-docs generate --check` を実行し、差分がないことを確かめる。差分があれば生成元を確かめ、本書を直さずに再生成する。"
     message: >-
-      ギャップと対応方針の表の「対象」列で、`prj-success-criteria-and-acceptance-criteria-sample SC-01`・`AC-01` や `bac-sample BAC-02`,
-      `BAC-03` のように 2 件目以降の項目 ID に要求文書 ID がなく、区切りも `,` と `・` が混在しており、rulebook の要求項目の表記 `＜要求文書ID＞ ＜項目ID＞`
-      とマトリクスの要求ID列に揃っていないため、各項目に文書 ID を付けて区切りを統一する（前回の指摘は各グループの先頭に文書 ID が付いたことで大部分が解消し、残りは表記の統一だけのため minor とする）。
+      確認の手順を「`specdojo test-docs generate —check` で差分がないことを確かめる」としているが、実装のコマンドは `—config` を必須とし、既定の
+      `—fail-on`（`unknown-id,untested`）で本書の BAC-09 と未着手 6 件を検出して差分がなくても exit 1 になるため、使った `—config`
+      のパスと、差分の確認と検査の失敗を区別する指定（例: `—fail-on none` で差分だけを確かめる、または exit 1 の原因が検査であることを読む）を書き、別の人が同じ結果を得られるようにする。
     message_ja: >-
-      ギャップと対応方針の表の「対象」列で、`prj-success-criteria-and-acceptance-criteria-sample SC-01`・`AC-01` や `bac-sample BAC-02`,
-      `BAC-03` のように 2 件目以降の項目 ID に要求文書 ID がなく、区切りも `,` と `・` が混在しており、rulebook の要求項目の表記 `＜要求文書ID＞ ＜項目ID＞`
-      とマトリクスの要求ID列に揃っていないため、各項目に文書 ID を付けて区切りを統一する（前回の指摘は各グループの先頭に文書 ID が付いたことで大部分が解消し、残りは表記の統一だけのため minor とする）。
+      確認の手順を「`specdojo test-docs generate —check` で差分がないことを確かめる」としているが、実装のコマンドは `—config` を必須とし、既定の
+      `—fail-on`（`unknown-id,untested`）で本書の BAC-09 と未着手 6 件を検出して差分がなくても exit 1 になるため、使った `—config`
+      のパスと、差分の確認と検査の失敗を区別する指定（例: `—fail-on none` で差分だけを確かめる、または exit 1 の原因が検査であることを読む）を書き、別の人が同じ結果を得られるようにする。
+  - id: F002
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 75
+    anchor: >-
+      | `prj-success-criteria-and-acceptance-criteria-sample SC-09`,
+      `prj-success-criteria-and-acceptance-criteria-sample AC-02`, `prj-success-criteria-and-acceptance-criteria-sample
+      AC-05` | 対応テストがない         | つけ残高と在庫の受入テストを `tests/acceptance/stock-credit-check/` に、AC-02・AC-05 の総合テストを
+      `tests/system/stock-update/` に作成し、該当の `@req:` tag を付ける | 再生成で 3 行が `充足` になる              |
+    message: >-
+      SC-09・AC-02・AC-05 の行で AC-02・AC-05 の総合テストを `tests/system/stock-update/` にだけ作るとしているが、`stc-index-sample` は
+      AC-05・AC-02 を `stc-stock-update`（`tests/system/stock-update/`）と
+      `stc-credit-balance`（`tests/system/credit-balance/`）の両方に割り当てており、つけ残高の総合テストの置き場所が抜けているため、`tests/system/credit-balance/`
+      にもつけ購入・入金と残高照合の総合テストを作り tag を付けることを書き加える。
+    message_ja: >-
+      SC-09・AC-02・AC-05 の行で AC-02・AC-05 の総合テストを `tests/system/stock-update/` にだけ作るとしているが、`stc-index-sample` は
+      AC-05・AC-02 を `stc-stock-update`（`tests/system/stock-update/`）と
+      `stc-credit-balance`（`tests/system/credit-balance/`）の両方に割り当てており、つけ残高の総合テストの置き場所が抜けているため、`tests/system/credit-balance/`
+      にもつけ購入・入金と残高照合の総合テストを作り tag を付けることを書き加える。
+size_metrics:
+  characters: 5018
+  previous_characters: 4445
+  growth_ratio: 1.13
+  operations_characters: 0
+  operations_ratio: 0

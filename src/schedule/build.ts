@@ -1,6 +1,12 @@
 import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { readYaml } from "../shared/fs.js";
+import {
+  allocateScheduleTaskId,
+  legacyScheduleTaskId,
+  scheduleTaskKey,
+  SCHEDULE_TASK_ID_LIMIT,
+} from "../shared/schedule-task-id.js";
 import type { DctDoc, DctSection } from "../catalog/types.js";
 import type { AgentAssignment } from "../shared/agent-types.js";
 import { resolveAgentMember, type MemberRoster } from "../shared/specdojo-config.js";
@@ -164,6 +170,7 @@ export type BuildResult = {
   milestones: GeneratedMilestone[];
   errors: string[];
   warnings: string[];
+  retiredTaskIds?: string[];
 };
 
 // --- Helpers ---
@@ -350,6 +357,7 @@ export function buildScheduleTrack(
   strategyPath: string,
   baseDir: string,
   roster?: MemberRoster | null,
+  allocateIds = true,
 ): BuildResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -794,8 +802,6 @@ export function buildScheduleTrack(
   if (errors.length > 0)
     return { projectId, track, status, startDate, tasks: [], milestones: [], errors, warnings };
 
-  const tasks = [...taskMap.values()];
-
   // Build per-group milestones from group_milestones config
   for (const gm of strategy.group_milestones ?? []) {
     const groupDeliverables = sorted.filter((d) => {
@@ -843,5 +849,71 @@ export function buildScheduleTrack(
     });
   }
 
-  return { projectId, track, status, startDate, tasks, milestones, errors, warnings };
+  // Resolve persisted identities only after generating the complete dependency graph.
+  const trackPath = join(dirname(strategyPath), `sch-track-${track}.yaml`);
+  const saved = existsSync(trackPath)
+    ? (readYaml(trackPath) as {
+        tasks?: GeneratedTask[];
+        retired_task_ids?: string[];
+      })
+    : {};
+  const previous = saved.tasks ?? [];
+  const reserved = new Set(saved.retired_task_ids ?? []);
+  const savedByKey = new Map<string, GeneratedTask>();
+  for (const task of previous) {
+    const id = task.id ?? legacyScheduleTaskId(track, task);
+    if (reserved.has(id))
+      errors.push(`Duplicate saved task ID '${id}' (active or retired) in ${trackPath}.`);
+    reserved.add(id);
+    const key = scheduleTaskKey(task);
+    if (savedByKey.has(key)) errors.push(`Duplicate saved task identity '${key}' in ${trackPath}.`);
+    savedByKey.set(key, { ...task, id });
+  }
+  const replacements = new Map<string, string>();
+  const retained = new Set<string>();
+  const tasks: GeneratedTask[] = [];
+  try {
+    for (const [legacyId, task] of taskMap) {
+      const old = savedByKey.get(scheduleTaskKey(task));
+      // Saved identities (including implicit legacy IDs) anchor execution history.
+      // Apply the length limit only to combinations that have never been saved.
+      const id = !allocateIds
+        ? legacyId
+        : old?.id
+          ? old.id
+          : legacyId.length <= SCHEDULE_TASK_ID_LIMIT && !reserved.has(legacyId)
+            ? legacyId
+            : allocateScheduleTaskId(track, reserved);
+      replacements.set(legacyId, id);
+      retained.add(id);
+      reserved.add(id);
+      tasks.push({ ...task, ...(old || id !== legacyId || task.id ? { id } : {}) });
+    }
+  } catch (error) {
+    errors.push(error instanceof Error ? error.message : String(error));
+  }
+  const replaceDependencies = (item: { depends_on: string[] }) => {
+    item.depends_on = item.depends_on.map((id) => replacements.get(id) ?? id);
+  };
+  tasks.forEach(replaceDependencies);
+  milestones.forEach(replaceDependencies);
+  const retiredTaskIds = [
+    ...new Set([
+      ...(saved.retired_task_ids ?? []),
+      ...previous
+        .map((task) => task.id ?? legacyScheduleTaskId(track, task))
+        .filter((id) => !retained.has(id)),
+    ]),
+  ];
+  return {
+    projectId,
+    track,
+    status,
+    startDate,
+    tasks,
+    milestones,
+    errors,
+    warnings,
+    retiredTaskIds,
+  };
 }

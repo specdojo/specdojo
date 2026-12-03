@@ -1,0 +1,24 @@
+grade（2026-12-01、needs-work）で出た `cdfd-schedule` の major 7 件をすべて直し、個票に指摘ごとの対応を書きました。変更した 2 ファイルは markdownlint のエラーがなく、`npm run validate:history-links` も通っています。親の検証（`lint:md` など）はこのあと runner が流すので、まだ結果はありません。
+
+**直した点（`cdfd-schedule.md`）**
+
+- **生成要求の流れ（F001・F004・F007）:** 5.3 の図を、`P-10-01` が選んだ段にだけ「実行する段」を渡す形に直しました。渡し先は `P-09-01`・`P-09-02`・`P-10-02` です。`P-10-02` は進捗報告を `P-09-02` からではなく、保存済みのデータから読むようにしました。これに伴い図の線の番号を 1〜23 に振り直し、注記、プロセス一覧、データストアの表、入出力の表も同じ内容にそろえています。作り直す段が 1 つもなければ、何も作らずに正常に終わることも完了条件に書きました。
+- **作り直しの判定（F005・F006・F008、`E-10-02`）:** 次のどれかに当たる段を作り直すようにしました。
+  - 入力を判定できない
+  - 前回の記録がない、または読めない
+  - 入力が前回の成功から変わった
+  - 前回記録した出力がない、または欠けている
+  - 依存する前段を作り直す
+
+  さらに、成功後に入力と出力を記録することを書き、どの段を省いてよいかを当たり／当たらないで判断できる条件にしました。根拠は `src/commands/build-freshness.ts` の `planFreshSteps` と `src/commands/build.ts` の `runFreshBuild` です。
+- **Kata grade の扱い（F002、`E-04-01`）:** 進め方を未決にするのは、grade がまだない場合と、文脈を記入してから下書きする意図で合格でない Kata がある場合に絞りました。成果物を作る意図では不合格でも止めず、recipe が合格かどうかで進め方を決めます。根拠は `src/schedule/approach.ts` の `resolveRecommendedApproach` です。
+
+note の F003（文書の大きさ）は、完了条件にしたがって直していません。全体概要の CDFD、ほかのグループの CDFD、業務プロセス仕様、`CHANGELOG.md` は変えておらず、全体概要に直す必要がある点も見つかりませんでした。
+
+**残っている作業:** 手直し後の grade の再評価です。私からは grade を起動できないため、個票の作業内容表の 3 行目を `open` のまま残しています。
+
+なお `pipeline-state.json` にも差分がありますが、私の編集ではなく runner が更新したものです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-schedule の grade で出た major 7 件（F001・F002・F004〜F008）を直し、個票の作業内容と対応結果を更新した。note の F003 は完了条件にしたがい直していない。","handoff":["手直し後の cdfd-schedule の grade の再評価を Orchestrator が実行する（個票の作業内容表の 3 行目を `open` のまま残している）。","note の F003（大きさの指標が sample の 1.67 倍）は、完了条件（major のみ直す）により直していない。今回の修正で本文は少し長くなった。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md docs/ja/projects/prj-0001/controls/project-register/pjr-xj83-cdfd-schedule-rework.md","status":"passed","summary":"2 files formatted"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md docs/ja/projects/prj-0001/controls/project-register/pjr-xj83-cdfd-schedule-rework.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0; changed ticket valid"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,9 @@
+個票の対応結果の表に 1 行を追記しました。変更したのはこの個票だけです。
+
+追記した行は、日時が 2026-12-01 12:30 JST、確認対象が PJR-VW4E、agent が `sonnet-executor` です。12:30 は plan の run ID（`20261201T033008Z`）を JST に直した時刻です。PJR-VW4E は対象一覧の末尾にあたり、直前の記録から新しく統合された項目は増えていません。
+
+親の検証は、runner が実行して evidence に追記します。executor 側では、検査を実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果の表に 1 行（2026-12-01 12:30 JST / PJR-VW4E / sonnet-executor）を追記した。変更したのは個票のみ。","handoff":["確認対象は対象一覧の末尾の PJR-VW4E のまま。直前の記録から、新しく統合された項目は増えていない。","個票末尾の説明文は直前の run の内容のまま残している。完了条件は表への 1 行追記だけで、変更範囲を広げないため。"],"validations":[{"command":"npm run lint:md","status":"not_run","summary":"親 runner の検証として実行される。"}]}
+</specdojo_executor_evidence>

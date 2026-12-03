@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hhsd-cdfd-sequence-notation-rulebooks
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-29T02:37:19Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T11:37:29Z"
+  conclusion: CDFD のシーケンス図の記法を、D2 と Mermaid の別の rulebook（cdfd-d2-sequence・cdfd-mermaid-sequence）に分けた
   derived_from:
     - PJR-756E
     - PJR-TE6P

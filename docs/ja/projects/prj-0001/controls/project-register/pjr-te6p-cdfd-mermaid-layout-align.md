@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-te6p-cdfd-mermaid-layout-align
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-29T00:05:09Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T11:36:53Z"
+  conclusion: CDFD の Mermaid の記法ルールを、まとまりの囲み・担当のレーン・図の種類ごとの描き方に合わせた
   derived_from:
     - PJR-756E
     - PJR-DM1N

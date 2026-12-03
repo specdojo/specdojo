@@ -20,7 +20,13 @@ import {
   type ProjectMember,
 } from "../../shared/specdojo-config.js";
 import { resolveMemberCommand, type ExecDefaultsConfig } from "../agent-config.js";
-import { canCompleteTask, foldEventsToState, readAllEventFiles } from "../events.js";
+import {
+  canCompleteTask,
+  checkpointEventPaths,
+  eventsPublishedToSyncBranch,
+  foldEventsToState,
+  readAllEventFiles,
+} from "../events.js";
 import { gradeCheckpointPaths } from "../grade-checkpoint.js";
 import { pipelineStateLocation, type PipelineStageRole } from "../pipeline-state.js";
 import {
@@ -137,7 +143,13 @@ export function findClaimEventPath(
   const claims = readAllEventFiles(schedulePath).filter(
     (item) => item.event.task_id === taskId && item.event.type === "claim",
   );
-  if (worktreeRef && existsSync(worktreeRef.worktreePath)) {
+  // Sync-published claims live in the sync worktree and never in the exec worktree, so the
+  // latest claim on the sync branch is the one this run holds (PJR-3Z3D).
+  if (
+    worktreeRef &&
+    existsSync(worktreeRef.worktreePath) &&
+    !eventsPublishedToSyncBranch(schedulePath)
+  ) {
     for (let i = claims.length - 1; i >= 0; i -= 1) {
       const candidate = claims[i]!.path;
       if (
@@ -599,7 +611,7 @@ export async function prepareSingleTask(
       checkpointPaths: withPlanConventionsFiles([
         recordPathForRead(executionPath, "plan", task.id),
         resultPath,
-        claimEventPath,
+        ...checkpointEventPaths(schedulePath, [claimEventPath]),
         ...gradeCheckpointPaths(
           { repoRoot, executionPath },
           taskGradeResultPaths({
@@ -775,7 +787,7 @@ export async function prepareSingleTask(
   const checkpointPaths = withPlanConventionsFiles([
     recordPathForRead(executionPath, "plan", task.id),
     resultPath,
-    claimEventPath,
+    ...checkpointEventPaths(schedulePath, [claimEventPath]),
     ...gradeCheckpointPaths(
       { repoRoot, executionPath },
       taskGradeResultPaths({ task, projectId, catalogPath: planGenPaths.catalogPath, repoRoot }),

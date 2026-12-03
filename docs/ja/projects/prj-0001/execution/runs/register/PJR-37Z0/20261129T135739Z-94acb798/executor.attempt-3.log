@@ -1,0 +1,14 @@
+本体の checkout で `npm start --` を使う手順を文書にし、個票の対応結果へオーケストレーターの確認結果を反映して、PJR-37Z0 の作業を完了しました。`package.json` は変えていません。既存の `start` script（`node dist/specdojo.js`）で足りるためです。
+
+この再開での作業は、個票の「5.2. 確認結果」の更新だけです。オーケストレーターが 2026-11-30 にこの worktree で確かめた結果を書きました。
+
+- **確認の内容:** `src/specdojo.ts` の説明に目印を一時的に入れて build しました。`npm start -- --help` には目印が出て、PATH の `specdojo --help` には出ませんでした。目印は戻して build し直しています。
+- **`npm run build`:** executor の sandbox では流せないため、executor の検証には挙げていません。この確認で代えています。
+
+`CONTRIBUTING.md` と運用メモ（`pm-orchestrator-playbook.md`）の変更は前回の試行で入っており、今回は見直しだけで直していません。`src/specdojo.ts` は目印を戻したため、差分はありません。
+
+親 runner の検証（typecheck、lint、`test:unit` など）は、この作業では流していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"本体の checkout では npm run build の後に npm start -- を使う方法を CONTRIBUTING.md と運用メモに文書化済み。個票の対応結果に、オーケストレーターが 2026-11-30 に行った build と npm start の確認結果を反映した。package.json は変更していない。","handoff":["決めた方法: 本体の checkout・worktree では npm run build の後に npm start -- を使う。既存の start script (node dist/specdojo.js) で足りるため package.json は変更していない。","配布する本文の「提示するコマンドは npx specdojo で統一する」は変更していない。本体向けの例外は運用メモの第 1.1 節に書いた。","npm run build の確認はオーケストレーターが 2026-11-30 にこの worktree で行い、通った。目印は npm start -- --help にだけ出て、PATH の specdojo --help には出なかった。目印は戻して build し直した。","CHANGELOG に書く事項: 区分は Documentation。行の文案は、本体の checkout で npx specdojo が別 checkout を起動する問題に対し、npm start -- <コマンド> で起動する手順を CONTRIBUTING.md に追加した、とする。"],"validations":[{"command":"npm run build","status":"not_applicable","reason":"executor の sandbox では流せない。オーケストレーターが 2026-11-30 にこの worktree で build と npm start -- --help の確認を行い、通った。"}],"target_coverage":[{"target":"CONTRIBUTING.md","status":"changed","path":"CONTRIBUTING.md"},{"target":"docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md","status":"changed","path":"docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md"},{"target":"src/specdojo.ts","status":"unchanged","reason":"確認用の目印を一時的に入れた後、戻して build し直した。最終的な差分は残っていない。"}]}
+</specdojo_executor_evidence>

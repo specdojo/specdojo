@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-a2n6-guides-fix-routine
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:17:16Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:13:11Z"
+  conclusion: routine-operation-guide の grade と cron の説明を作り直した
   derived_from:
     - PJR-XE6W
 ---

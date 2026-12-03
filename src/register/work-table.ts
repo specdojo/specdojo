@@ -1,6 +1,13 @@
+import {
+  TICKET_HEADING,
+  WORK_TABLE_NOTE_HEADERS,
+  WORK_TABLE_STATE_HEADERS,
+  ticketHeadingRegex,
+} from "./ticket-headings.js";
+
 // 個票の「作業内容」の表が実績に合っているかを検査する。close の前に、未着手のまま
 // 理由のない行や `_TODO_` の残った行を見つけ、完了を止める理由として返す。
-const WORK_TABLE_HEADING_RE = /^##\s+(?:\d+\.\s*)?作業内容\s*$/;
+const WORK_TABLE_HEADING_RE = ticketHeadingRegex(TICKET_HEADING.workItems);
 const PLACEHOLDER_CELLS = new Set(["", "-", "_TODO_"]);
 const DONE_STATE = "done";
 
@@ -40,9 +47,9 @@ function workTableLines(content: string): string[] {
 export function registerWorkTableIssues(content: string): string[] {
   const [header, separator, ...rows] = workTableLines(content).map(splitTableRow);
   if (!header || !separator || !isSeparatorRow(separator)) return [];
-  const stateIndex = header.indexOf("状態");
+  const stateIndex = header.findIndex((cell) => WORK_TABLE_STATE_HEADERS.includes(cell));
   if (stateIndex < 0) return [];
-  const noteIndex = header.indexOf("メモ");
+  const noteIndex = header.findIndex((cell) => WORK_TABLE_NOTE_HEADERS.includes(cell));
   const numberIndex = header.indexOf("No");
   return rows.flatMap((cells, index) => {
     const label = `row ${numberIndex >= 0 && cells[numberIndex] ? cells[numberIndex] : index + 1}`;

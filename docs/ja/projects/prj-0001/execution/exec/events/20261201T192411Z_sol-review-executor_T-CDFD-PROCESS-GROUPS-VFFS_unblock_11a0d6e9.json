@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-01T19:24:11Z",
+  "type": "unblock",
+  "task_id": "T-CDFD-PROCESS-GROUPS-VFFS",
+  "by": "sol-review-executor",
+  "msg": "resume integration from persisted pipeline state",
+  "meta": {
+    "pipeline_stage": "integrate",
+    "evidence_ref": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-VFFS/20261201T191225Z-a2b4a190/evidence.json",
+    "pipeline_state_ref": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-VFFS/20261201T191225Z-a2b4a190/pipeline-state.json",
+    "pipeline_run_id": "T-CDFD-PROCESS-GROUPS-VFFS-20261201T191225Z-a2b4a190",
+    "claim_actor": "sol-review-executor",
+    "stage_actor": "sol-review-executor",
+    "pipeline_resume_claimed": "true"
+  }
+}

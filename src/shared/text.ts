@@ -195,7 +195,10 @@ export function stripTerminalControlSequences(text: string): string {
   return text.replace(ANSI_ESCAPE, "").replace(CONTROL_CHARS, "");
 }
 
-/** Kept in sync with tools/check-evidence-secrets.mjs by a parity test. */
+/**
+ * Kept in sync with tools/check-evidence-secrets.mjs and the distributed
+ * templates/lefthook/tools/specdojo-evidence-scan.mjs by parity tests.
+ */
 export const SENSITIVE_TEXT_RULES: ReadonlyArray<{
   kind: string;
   pattern: RegExp;

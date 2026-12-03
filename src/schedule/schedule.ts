@@ -24,6 +24,8 @@ import {
 import { readYaml } from "../shared/fs.js";
 import { resolveSpecdojoPath } from "../docs/template-resolution.js";
 import { generateStrategy, writeStrategyFile } from "./strategy-generate.js";
+import { buildScheduleIndex } from "../shared/schedule-index.js";
+import { legacyScheduleTaskId, scheduleTaskKey } from "../shared/schedule-task-id.js";
 
 type ResolvedScheduleContext = {
   schedulePath: string;
@@ -92,6 +94,7 @@ export function collectProjectMilestones(
   const warnings: string[] = [];
   const owners = new Map<string, string>();
   const prebuiltPath = prebuilt ? resolve(prebuilt.strategyPath) : undefined;
+  const existingTasks = prebuilt ? [...buildScheduleIndex(schedulePath).nodes.values()] : [];
   const strategyFiles = readdirSync(schedulePath)
     .filter((file) => /^sch-strategy-.+\.yaml$/.test(file))
     .sort();
@@ -103,7 +106,7 @@ export function collectProjectMilestones(
       result =
         prebuilt && prebuiltPath === resolve(strategyPath)
           ? prebuilt.result
-          : buildScheduleTrack(strategyPath, baseDir, roster);
+          : buildScheduleTrack(strategyPath, baseDir, roster, !prebuilt);
     } catch (error) {
       errors.push(`${file}: ${error instanceof Error ? error.message : String(error)}`);
       continue;
@@ -119,7 +122,32 @@ export function collectProjectMilestones(
       continue;
     }
 
-    for (const milestone of result.milestones) {
+    // A single-track rebuild must not change references into other saved tracks. They can
+    // use their saved IDs; newly added combinations in the target track use its new IDs.
+    const savedByKey = new Map(
+      existingTasks
+        .filter(
+          (node) =>
+            node.kind === "task" &&
+            resolve(node.schedule_file) === resolve(schedulePath, `sch-track-${result.track}.yaml`),
+        )
+        .map((node) => [scheduleTaskKey(node), node.id]),
+    );
+    const savedIds = new Map(
+      prebuiltPath !== resolve(strategyPath)
+        ? result.tasks.map((task) => [
+            task.id ?? legacyScheduleTaskId(result.track, task),
+            savedByKey.get(scheduleTaskKey(task)) ??
+              task.id ??
+              legacyScheduleTaskId(result.track, task),
+          ])
+        : [],
+    );
+    for (const generatedMilestone of result.milestones) {
+      const milestone = {
+        ...generatedMilestone,
+        depends_on: generatedMilestone.depends_on.map((id) => savedIds.get(id) ?? id),
+      };
       const previousOwner = owners.get(milestone.id);
       if (previousOwner) {
         errors.push(
@@ -253,6 +281,7 @@ export function createScheduleTrackDocument(input: {
   status: string;
   startDate: string | null;
   tasks: GeneratedTask[];
+  retiredTaskIds?: string[];
 }): Record<string, unknown> {
   return {
     kind: "track",
@@ -266,6 +295,7 @@ export function createScheduleTrackDocument(input: {
     track: input.track,
     settings: input.startDate !== null ? { start_date: input.startDate } : {},
     tasks: input.tasks,
+    ...(input.retiredTaskIds?.length ? { retired_task_ids: input.retiredTaskIds } : {}),
   };
 }
 
@@ -507,6 +537,7 @@ export function registerScheduleCommands(program: Command): void {
         status,
         startDate,
         tasks,
+        retiredTaskIds: targetResult.retiredTaskIds,
       });
 
       const outYaml = withSchemaModeline(

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-JH69",
+  "run_id": "pjr-jh69-20261130T145932Z-ea3ecd0b",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T15:00:38.647Z",
+    "completed_at": "2026-11-30T15:02:49.390Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-jh69-cdfd-lane-shape-compare.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-lanes-sample.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-overview-lanes-sample.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-uc-lanes-sample.md",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-jh69-cdfd-lane-shape-compare.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-lanes-sample.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-overview-lanes-sample.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/specdojo/samples/cdfd-uc-lanes-sample.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": ".../pjr-jh69-cdfd-lane-shape-compare.md            | 47 +++++++++++++++++++---\n .../20261130T145932Z-ea3ecd0b/pipeline-state.json  | 10 ++---\n 2 files changed, 47 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/specdojo/samples/cdfd-lanes-sample.md docs/ja/specdojo/samples/cdfd-overview-lanes-sample.md docs/ja/specdojo/samples/cdfd-uc-lanes-sample.md docs/ja/projects/prj-0001/controls/project-register/pjr-jh69-cdfd-lane-shape-compare.md",
+      "status": "passed",
+      "summary": "4 ファイルを整形しました。sample 3 つは変更なしで、個票は整形されました。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:md",
+      "status": "not_run",
+      "summary": "親の runner が実行する検証のため、executor は実行していません。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:d2",
+      "status": "not_run",
+      "summary": "親の runner が実行する検証のため、executor は実行していません。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run lint:mermaid",
+      "status": "not_run",
+      "summary": "親の runner が実行する検証のため、executor は実行していません。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8307 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8307 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JH69\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 8ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1567}\n\n Test Files  19 passed (19)\n      Tests  525 passed (525)\n   Start at  00:03:01\n   Duration  2.51s (transform 4.61s, setup 671ms, import 7.04s, tests 6.40s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JH69/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JH69/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "CDFD の 3 つの sample について、担当のレーンを帯（`grid-rows`）で描いた比較用の draft 版を作りました。作ったのは `cdfd-lanes-sample`・`cdfd-overview-lanes-sample`・`cdfd-uc-lanes-sample` です。図の中身は元の sample と同じで、変えたのはレーンの描き方だけです。個票の作業内容と対応結果は更新済みです。対応結果には、図ごとの帯の表し方と理由、囲みの形を選んだ理由に当たる点、CHANGELOG の小節（区分なし）を書きました。元の sample と rulebook は変えていません。D2 は sandbox 内で実行できず、描画も `lint:d2` も確かめていません。線がノードを横切るかどうかの記述は、D2 の grid の仕様からの予想（`_ASSUMPTION_`）です。",
+  "completion_status": "complete",
+  "handoff": [
+    "D2 の描画は sandbox 内で実行できず、図は見ていません。個票の対応結果にある「線がノードを横切るか」の記述は D2 の grid の仕様からの予想（`_ASSUMPTION_`）で、indie が実際の描画で確かめる必要があります。",
+    "`lint:d2` は親の runner が実行します。executor は実行していないので、grid 内のコンテナ間の辺で構文エラーが出た場合は runner の結果を確認してください。",
+    "決めたこと: 各 `-lanes-sample` は図だけを持つ比較用にし、目的・表・例外などの章は元の sample を正本として再掲していません（二重管理を避けるため）。",
+    "決めたこと: ユースケース別は `sequence_diagram` が `grid-rows` と併用できないため、通常の図（在庫・仕入・販売の横の帯）に替えました。順序はラベル先頭の番号で表しています。",
+    "決めたこと: 全体概要は担当を図に出さないため、「商品の流れ」「つけと締め」の業務のまとまりを帯にしました。データストアと外部主体は、枠なしの帯に置きました。",
+    "作業内容の No.3（`lint:md`・`lint:d2`・`lint:mermaid`）は親の runner が実行する検証のため、個票では `open` のまま残しています。",
+    "次の回で、採る形を rulebook と元の sample に反映し、採らない方のファイルを削除します。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JH69/20261130T145932Z-ea3ecd0b/executor.log",
+      "bytes": 3283,
+      "truncated": false
+    }
+  ]
+}

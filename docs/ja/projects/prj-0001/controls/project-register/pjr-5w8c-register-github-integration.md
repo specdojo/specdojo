@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-5w8c-register-github-integration
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: rejected
   priority: low
   owner: ARC
   registered_at: "2026-08-24T12:01:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T14:24:20Z"
+  conclusion: 登録簿と GitHub Issues・Projects は連携しない。Issue は外からの報告の窓口、登録簿は判断と作業の正本として別に管理し、Issue からの報告は URL を --input に書いて登録簿に起票する
 ---
 
 # PJR-5W8C RegisterとGitHub Issues/Projectsの連携を実装する

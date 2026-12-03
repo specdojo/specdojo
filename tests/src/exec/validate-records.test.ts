@@ -9,6 +9,9 @@ import { validateRunRecordLayout } from "../../../src/exec/validate-records.js";
 import { gitEnvironment } from "../../../src/shared/git-environment.js";
 import { runRecordPaths } from "../../../src/shared/run-records.js";
 
+const slashRelative = (from: string, to: string): string =>
+  relative(from, to).replaceAll("\\", "/");
+
 const roots: string[] = [];
 const originalCwd = process.cwd();
 const envKeys = ["SPECDOJO_PROJECT", "SPECDOJO_SCHEDULE_PATH", "SPECDOJO_EXECUTION_PATH"];
@@ -44,6 +47,59 @@ afterEach(() => {
 });
 
 describe("run record layout audit", () => {
+  it("accepts 160 characters and rejects 161 for runs and events, independently of checkout depth", () => {
+    const f = fixture();
+    const run = runRecordPaths(
+      f.executionPath,
+      "schedule",
+      "T-A-doc-010",
+      "20261201T000000Z-aabbccdd",
+    );
+    f.write(run.plan);
+    f.write(run.result);
+    f.write(run.evidence);
+    const prefix = relative(f.repoRoot, run.directory).length + 1;
+    f.write(join(run.directory, "x".repeat(160 - prefix)));
+    const longRun = join(run.directory, "y".repeat(161 - prefix));
+    f.write(longRun);
+    const events = join(f.executionPath, "exec", "events");
+    const eventPrefix = relative(f.repoRoot, events).length + 1;
+    f.write(join(events, "x".repeat(160 - eventPrefix)));
+    const longEvent = join(events, "y".repeat(161 - eventPrefix));
+    f.write(longEvent);
+    expect(f.check().map(({ path, reason }) => [path, reason])).toEqual([
+      // Issues report repository-relative paths with `/` separators.
+      [slashRelative(f.repoRoot, longEvent), "path-too-long"],
+      [slashRelative(f.repoRoot, longRun), "path-too-long"],
+    ]);
+  });
+
+  it("exempts dated historical paths and old result start times but enforces the cutoff", () => {
+    const f = fixture();
+    const writeRun = (name: string, startedAt?: string) => {
+      const run = runRecordPaths(f.executionPath, "schedule", "T-LONG-" + "a".repeat(110), name);
+      f.write(run.plan);
+      f.write(run.result, startedAt ? `---\nspecdojo:\n  started_at: "${startedAt}"\n---\n` : "{}");
+      return run;
+    };
+    writeRun("20261130T235959Z-aabbccdd");
+    writeRun("20261130T235959123Z-aabbccdd");
+    writeRun("old-human", "2026-11-30T23:59:59Z");
+    const oldUnquoted = writeRun("old-unquoted");
+    f.write(oldUnquoted.result, "---\nspecdojo:\n  started_at: 2026-11-30T23:59:59Z\n---\n");
+    f.write(join(f.executionPath, "exec/events", `20261130T235959Z_${"x".repeat(140)}.json`));
+    expect(f.check()).toEqual([]);
+    const fresh = writeRun("new-human", "2026-12-01T00:00:00.001Z");
+    expect(
+      f
+        .check()
+        .filter((issue) => issue.reason === "path-too-long")
+        .map((issue) => issue.path),
+    ).toEqual([slashRelative(f.repoRoot, fresh.result)]);
+    f.write(fresh.result, "malformed metadata");
+    expect(f.check().some((issue) => issue.reason === "path-too-long")).toBe(true);
+  });
+
   it("accepts all origins, review/attempt logs and independent record trees without findings", () => {
     const f = fixture();
     for (const origin of ["register", "schedule", "job"] as const) {
@@ -97,6 +153,17 @@ describe("run record layout audit", () => {
     },
   );
 
+  it("accepts both the short run directory and the legacy one that repeats the item ID", () => {
+    const f = fixture();
+    const item = join(f.executionPath, "runs", "register", "PJR-AB12");
+    for (const run of ["20261130T134900Z-6fa94ebb", "pjr-ab12-20261129T010203Z-aabbccdd"]) {
+      f.write(join(item, run, "plan.md"));
+      f.write(join(item, run, "result.md"));
+      f.write(join(item, run, "parent-validation-metrics.jsonl"));
+    }
+    expect(f.check()).toEqual([]);
+  });
+
   it("accepts legacy trees without requiring evidence or pairs", () => {
     const f = fixture();
     for (const path of [
@@ -130,7 +197,7 @@ describe("run record layout audit", () => {
     ).toEqual(
       ["evidence.json", "plan.md", "result.md"]
         .filter((name) => !files.includes(name))
-        .map((name) => relative(f.repoRoot, join(paths.directory, name))),
+        .map((name) => slashRelative(f.repoRoot, join(paths.directory, name))),
     );
   });
 
@@ -150,7 +217,9 @@ describe("run record layout audit", () => {
     f.write(join(dirname(paths.directory), "only-plan", "plan.md"));
     f.write(join(dirname(paths.directory), "only-result", "result.md"));
     expect(
-      f.check().filter((issue) => issue.path.startsWith(relative(f.repoRoot, paths.directory))),
+      f
+        .check()
+        .filter((issue) => issue.path.startsWith(slashRelative(f.repoRoot, paths.directory))),
     ).toHaveLength(2);
   });
 
@@ -160,7 +229,7 @@ describe("run record layout audit", () => {
     f.write(paths.plan);
     expect(f.check()).toEqual(
       [paths.evidence, paths.result].map((path) => ({
-        path: relative(f.repoRoot, path),
+        path: slashRelative(f.repoRoot, path),
         reason: "missing",
         message: "required run record is missing or not a regular file",
       })),
@@ -204,16 +273,20 @@ describe("run record layout audit", () => {
       );
   });
 
-  it("does not accept a directory or symlink in place of a required record", () => {
-    const f = fixture();
-    const paths = runRecordPaths(f.executionPath, "register", "PJR-TEST", "run-1");
-    mkdirSync(paths.plan, { recursive: true });
-    f.write(join(f.repoRoot, "outside.json"));
-    symlinkSync(join(f.repoRoot, "outside.json"), paths.evidence);
-    f.write(paths.result);
-    expect(f.check().filter((issue) => issue.reason === "missing")).toHaveLength(2);
-    expect(f.check().filter((issue) => issue.reason === "misplaced")).toHaveLength(2);
-  });
+  // Creating a symbolic link needs administrator rights or developer mode on Windows.
+  it.skipIf(process.platform === "win32")(
+    "does not accept a directory or symlink in place of a required record",
+    () => {
+      const f = fixture();
+      const paths = runRecordPaths(f.executionPath, "register", "PJR-TEST", "run-1");
+      mkdirSync(paths.plan, { recursive: true });
+      f.write(join(f.repoRoot, "outside.json"));
+      symlinkSync(join(f.repoRoot, "outside.json"), paths.evidence);
+      f.write(paths.result);
+      expect(f.check().filter((issue) => issue.reason === "missing")).toHaveLength(2);
+      expect(f.check().filter((issue) => issue.reason === "misplaced")).toHaveLength(2);
+    },
+  );
 
   it("detects unignored and tracked locks, accepts ignored locks, and catches negated rules", () => {
     const f = fixture();
@@ -251,7 +324,7 @@ describe("run record layout audit", () => {
     for (const lock of locks)
       expect(f.check()).toContainEqual(
         expect.objectContaining({
-          path: relative(f.repoRoot, join(lock, "owner.json")),
+          path: slashRelative(f.repoRoot, join(lock, "owner.json")),
           reason: "lock-not-ignored",
         }),
       );
@@ -288,6 +361,8 @@ describe("run record layout audit", () => {
       const paths = runRecordPaths(f.executionPath, "register", "PJR-TEST", "run-1");
       f.write(paths.plan);
       f.write(join(f.routinesPath, ".locks/routine-run.lock/owner.json"));
+      const longEvent = `execution/exec/events/20261201T000000Z_${"x".repeat(140)}.json`;
+      f.write(join(f.repoRoot, longEvent));
       process.chdir(f.repoRoot);
       let output = "";
       vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
@@ -300,6 +375,7 @@ describe("run record layout audit", () => {
         await program.parseAsync(["node", "specdojo", "exec", "validate", ...scope]);
       };
       await run(flags);
+      expect(output).toContain(`${longEvent}: [path-too-long]`);
       expect(process.exitCode).toBe(1);
       expect(output).toContain("execution/runs/register/PJR-TEST/run-1/result.md: [missing]");
       expect(output).toContain("custom-routines/.locks");
@@ -308,6 +384,7 @@ describe("run record layout audit", () => {
       );
 
       rmSync(join(f.routinesPath, ".locks"), { recursive: true });
+      rmSync(join(f.repoRoot, longEvent));
       output = "";
       await run(flags);
       expect(process.exitCode).toBe(flags.length ? 1 : 0);
@@ -356,6 +433,63 @@ describe("run record layout audit", () => {
       );
     },
   );
+
+  it("exec validate --records-only ignores missing repos of both the target and another project", async () => {
+    const f = fixture();
+    for (const key of envKeys) delete process.env[key];
+    f.write(
+      join(f.repoRoot, ".specdojo/specdojo.config.json"),
+      JSON.stringify({
+        version: 1,
+        current_project: "test",
+        projects: {
+          test: {
+            execution_path: "execution",
+            repos: [{ name: "app1", path: "missing-app1" }],
+          },
+          other: { repos: [{ name: "app2", path: "missing-app2" }] },
+        },
+      }),
+    );
+    const paths = runRecordPaths(f.executionPath, "register", "PJR-TEST", "run-1");
+    for (const path of [paths.plan, paths.result, paths.evidence]) f.write(path);
+    process.chdir(f.repoRoot);
+    let output = "";
+    vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      output += String(chunk);
+      return true;
+    });
+    const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    const run = async () => {
+      const program = new Command();
+      registerExecCommands(program);
+      await program.parseAsync([
+        "node",
+        "specdojo",
+        "exec",
+        "validate",
+        "--project",
+        "test",
+        "--records-only",
+      ]);
+    };
+
+    await run();
+    expect(process.exitCode).toBe(0);
+    expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toContain(
+      'projects.other.repos[0].path "missing-app2" does not exist',
+    );
+    expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toContain(
+      'projects.test.repos[0].path "missing-app1" does not exist',
+    );
+    expect(output).not.toContain("ERROR:");
+
+    rmSync(paths.result);
+    output = "";
+    await run();
+    expect(process.exitCode).toBe(1);
+    expect(output).toContain("execution/runs/register/PJR-TEST/run-1/result.md: [missing]");
+  });
 
   it("rejects conflicting validation scopes", async () => {
     const program = new Command();

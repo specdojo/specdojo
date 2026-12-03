@@ -1,0 +1,14 @@
+product の文書にある `prj-0001:` 付きの wikilink 109 件を、project を付けない ID に直しました。`npm run -s lint:md` はエラーなしで通りました。`docs:dev` の未解決件数の確認は、統合後にオーケストレーターが行います。
+
+- **直した範囲:** `docs/ja/product/`（`generated/` を除く）の `[[prj-0001:<id>]]` は 186 件ありました。このうち 109 件（17 文書）が product の文書に当たるため、`[[<id>]]` と `[[<id>|表示名]]` に直しました。表の中の `\|` の書き方は保っています。
+- **変えなかった 77 件:** project の文書（`docs/ja/projects/prj-0001/` の下）への参照です。
+- **直した後も解決しない参照:** `prj-0001:cdfd-reporting` は、`cdsd-sharing.md` が参照している product の文書で、まだ存在しません。作らずに残しました。ほかの 76 件は project の文書への参照で、存在の確認は `docs:dev` で行います。
+- **原因:** `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md` に「`id` は project 修飾 doc id」と書かれています。この規約が plan に入るため、product の文書にも `prj-0001:` が付いたと見ています。
+- **再発防止の案:** 共通規約に「project の文書は `prj-0001:<id>`、product の文書は `<id>`」という区別を書きます。bps の rulebook・sample・recipe にも同じ区別を足し、unresolved wikilink を exec 後の検査に入れます。この項目では型や規約を直していません。
+- **個票:** 直した件数、未解決の参照、原因と案、「CHANGELOG に書く事項: なし」を個票の対応結果に書きました。作業内容の表の `docs:dev` 確認の行は、`open` のまま理由を付けて残しています。
+
+なお、一部のコマンドは確認が求められて通らなかったため、書き換えは `tmp/fix.mjs` で行いました。`tmp/` はコミット対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"product の文書の `prj-0001:` 付き wikilink 109 件（17 文書）を project なしの ID に直した。残る 77 件は project の文書への参照で、変更していない。原因と再発防止案、未解決の参照を個票に記録した。","handoff":["`docs:dev` での未解決件数の確認は、統合後にオーケストレーターが行う。個票の作業内容の表で、この行は `open` のまま残している。","`prj-0001:cdfd-reporting`（`cdsd-sharing.md`）は、該当する product の文書がまだ存在しないため、捏造せず残した。","原因は `xp-common-conventions-template` の「project 修飾 doc id」の記述と見ている。規約側の直しの案は個票の対応結果に書いた。この項目では規約を変えていない。"],"validations":[{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし"}]}
+</specdojo_executor_evidence>

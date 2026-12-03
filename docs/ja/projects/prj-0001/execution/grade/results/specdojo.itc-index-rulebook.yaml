@@ -3,12 +3,12 @@ version: 1
 document: specdojo:itc-index-rulebook
 path: docs/ja/specdojo/rulebooks/itc-index-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-11-23T01:50:17.051Z"
+score: 96
+graded_at: "2026-11-30T00:41:38.034Z"
 graded_by: opus-review-executor
-content_hash: 670ba9c58b780c99934f1c5d74025c5ee10db6c072c44866af9ee356dc85364d
+content_hash: a2911dd341da2acc1fb56bef9682347cba207dc5cdbcf1e10c3509891db76a94
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 92
   implementation:
     score: 100
   quality:
@@ -84,8 +84,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 3
     score: 75
@@ -101,35 +101,35 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 3
   note: 1
 findings:
   - id: F001
-    severity: note
-    rule: vp-arc-conciseness
-    line: 165
-    anchor: "## 7. 禁止事項"
-    message: >-
-      禁止事項の「外部サービス疎通をITの必須範囲に含める」「`case_id`
-      を後から変更する」は記述ガイドの「内部結合テスト共通の境界/依存の扱い」「ケース表の共通カラム」と主張が重なるため、記述ガイド側は手順に絞り、禁止の理由は禁止事項表に寄せると重複が減る。
-    message_ja: >-
-      禁止事項の「外部サービス疎通をITの必須範囲に含める」「`case_id`
-      を後から変更する」は記述ガイドの「内部結合テスト共通の境界/依存の扱い」「ケース表の共通カラム」と主張が重なるため、記述ガイド側は手順に絞り、禁止の理由は禁止事項表に寄せると重複が減る。
-  - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 116
-    anchor: >-
-      - 分配表は「観点/条件」「採用理由」「主担当 `itc-<term>`」「従担当（任意）」「備考」の列で書く。従担当の `itc-<term>` は、ケース表のトレース列に主担当側の `case_id`
-      を記して分配結果を追跡できるようにする。
+    line: 145
+    anchor: "`itc-<term>` はテストコードとテストのレポートから生成するため、ケースの書き方はテストコードの書き方として定める。"
     message: >-
-      「観点/条件の採用基準と対象別への分配方針（共通）」の「従担当の `itc-＜term＞` は、ケース表のトレース列に主担当側の `case_id`
-      を記して」は「ケース表の共通カラム」のトレース列の内容「従担当の場合は主担当側の `case_id`
-      も記す」と同じ規定を二重に述べているため、分配方針側は「ケース表の共通カラム」のトレース列への参照に置き換えると判断情報を失わずに重複を減らせる。
+      「テストコードの共通規則」冒頭の「`itc-＜term＞` はテストコードとテストのレポートから生成するため」は、導入文（5 行目）・全体方針の「正本の分担」（9 行目）・禁止事項の 1〜2 行目（168〜169
+      行目）と同じ「対象別はテストコードから生成し、自動化したケースを手で書かない」という判断を言い直しており、全体方針の「正本の分担」を正とし、6.9
+      冒頭は「ケースの書き方はテストコードの書き方として定める」だけに絞ると判断情報を失わずに重複を減らせる。
     message_ja: >-
-      「観点/条件の採用基準と対象別への分配方針（共通）」の「従担当の `itc-＜term＞` は、ケース表のトレース列に主担当側の `case_id`
-      を記して」は「ケース表の共通カラム」のトレース列の内容「従担当の場合は主担当側の `case_id`
-      も記す」と同じ規定を二重に述べているため、分配方針側は「ケース表の共通カラム」のトレース列への参照に置き換えると判断情報を失わずに重複を減らせる。
+      「テストコードの共通規則」冒頭の「`itc-＜term＞` はテストコードとテストのレポートから生成するため」は、導入文（5 行目）・全体方針の「正本の分担」（9 行目）・禁止事項の 1〜2 行目（168〜169
+      行目）と同じ「対象別はテストコードから生成し、自動化したケースを手で書かない」という判断を言い直しており、全体方針の「正本の分担」を正とし、6.9
+      冒頭は「ケースの書き方はテストコードの書き方として定める」だけに絞ると判断情報を失わずに重複を減らせる。
+  - id: F002
+    severity: note
+    rule: vp-arc-conciseness
+    line: 171
+    anchor: "| 外部サービス疎通をITの必須範囲に含める                         | 外部要因で結果が揺れ、再現性が低く、責務はETへ分離すべきため                           |"
+    message: >-
+      前回指摘のうち `case_id` を後から変更する禁止事項は削除され解消したが、禁止事項の「外部サービス疎通をITの必須範囲に含める」は「内部結合テスト共通の境界/依存の扱い」の外部 API の行（130
+      行目「実疎通せず…実疎通は ET で担保する」）と、「テスト名を条件と期待値の読めない名前にする」は「テストコードの共通規則」のテスト名の行（150
+      行目）と主張が重なるため、記述ガイド側は手順に絞り、禁止の理由は禁止事項表に寄せると重複が減る。
+    message_ja: >-
+      前回指摘のうち `case_id` を後から変更する禁止事項は削除され解消したが、禁止事項の「外部サービス疎通をITの必須範囲に含める」は「内部結合テスト共通の境界/依存の扱い」の外部 API の行（130
+      行目「実疎通せず…実疎通は ET で担保する」）と、「テスト名を条件と期待値の読めない名前にする」は「テストコードの共通規則」のテスト名の行（150
+      行目）と主張が重なるため、記述ガイド側は手順に絞り、禁止の理由は禁止事項表に寄せると重複が減る。
   - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
@@ -143,17 +143,6 @@ findings:
       の構成要素間の責務分担を確認できないため、作成するか対象外とするかを決めて宣言すべきである。
   - id: F004
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 22
-    anchor: TCIndex["itc-index<br>テスト仕様-全体構成"]
-    message: >-
-      位置づけの図のラベル「テスト仕様-全体構成」「テスト仕様-対象別」が
-      H1・導入文の「内部結合テストカタログ概要」「全体概要」およびサブグラフ名「テストカタログ」と表記がそろわず同一文書の呼称がゆれるため、「内部結合テストカタログ-概要」「内部結合テストカタログ-対象別」などに統一すべきである。
-    message_ja: >-
-      位置づけの図のラベル「テスト仕様-全体構成」「テスト仕様-対象別」が
-      H1・導入文の「内部結合テストカタログ概要」「全体概要」およびサブグラフ名「テストカタログ」と表記がそろわず同一文書の呼称がゆれるため、「内部結合テストカタログ-概要」「内部結合テストカタログ-対象別」などに統一すべきである。
-  - id: F005
-    severity: minor
     rule: vp-ops-release-readiness
     line: 1
     anchor: "# 内部結合テストカタログ概要 作成ルール"
@@ -163,3 +152,7 @@ findings:
     message_ja: >-
       sample は規定の章構成と一致して前回の不整合は解消したが、`recipe` と `template` は `undecided` のままで、rulebook を `ready`
       にする前に要否を決めるのか、`undecided` のまま `ready` にしてよいのかが本文と Frontmatter から読み取れないため、ready 化の前提として解消方針を明示すべきである。
+size_metrics:
+  characters: 6553
+  operations_characters: 0
+  operations_ratio: 0

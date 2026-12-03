@@ -10,9 +10,11 @@ specdojo:
   track: kata-wave-6-project
   domains:
     - kata
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-21T03:04:51Z"
+  completed_at: "2026-11-29T22:35:59Z"
+  conclusion: 型の整備 第 6 波（プロジェクトの型）の子の項目はすべて終わった
   derived_from:
     - PJR-6998
 ---

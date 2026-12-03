@@ -6,6 +6,7 @@ import { closeSync, mkdirSync, openSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { dirname } from "node:path";
 import { gitEnvironment } from "../shared/git-environment.js";
+import { spawnInvocation } from "../shared/platform-spawn.js";
 import { selfRunArgs } from "../shared/spawn-self.js";
 import type { StallCategory, StallTargetKind } from "./watch-scan-classify.js";
 
@@ -407,8 +408,9 @@ export const launchDetachedRemedy: RemedyLauncher = (argv, logPath, cwd) => {
   mkdirSync(dirname(logPath), { recursive: true });
   const fd = openSync(logPath, "a");
   try {
-    const [executable, args] = selfRunArgs([...argv]);
-    const child = spawn(executable, args, {
+    const invocation = spawnInvocation(...selfRunArgs([...argv]));
+    const child = spawn(invocation.command, invocation.args, {
+      ...invocation.options,
       cwd,
       detached: true,
       stdio: ["ignore", fd, fd],

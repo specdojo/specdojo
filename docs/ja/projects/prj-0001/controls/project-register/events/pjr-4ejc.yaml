@@ -67,3 +67,22 @@
       from: ""
       to: フォローアップ
   previous_event_id: reg_821e9f386b784e64809ba9765b7dd81f
+- v: 1
+  id: reg_58913f9d938841b19c725aa605530c5f
+  ts: "2026-11-29T13:20:33Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: indie の承認（2026-11-29）で、役目を終えた note を閉じる
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: register_sync を有効にした直後の確かめの記録で、sync への移し替えを済ませた今は古くなった
+  previous_event_id: reg_defcf595851e43769d39ee61198bbeba

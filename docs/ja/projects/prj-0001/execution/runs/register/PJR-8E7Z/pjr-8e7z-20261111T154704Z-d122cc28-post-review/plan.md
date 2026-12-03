@@ -22,9 +22,9 @@ specdojo:
 ## 2. 確認対象
 
 - 登録項目: `docs/ja/projects/prj-0001/controls/project-register/pjr-8e7z-kata-revision-deprecation-rules.md`
-- edit plan: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/pjr-8e7z-20261111T154704Z-d122cc28/plan.md`
-- edit result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/pjr-8e7z-20261111T154704Z-d122cc28/result.md`
-- executor evidence: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/pjr-8e7z-20261111T154704Z-d122cc28/evidence.json`
+- edit plan: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/20261111T154704Z-d122cc28/plan.md`
+- edit result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/20261111T154704Z-d122cc28/result.md`
+- executor evidence: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/20261111T154704Z-d122cc28/evidence.json`
 - 統合前 commit: `6a8d64bbddb53407fddfcd55aa2f2e73af9ba725`
 - 統合後 commit: `15ef5a739419da395345aa5cc82467d394eba5ab`
 - review result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/pjr-8e7z-20261111T154704Z-d122cc28-post-review/result.md`
@@ -41,7 +41,7 @@ specdojo:
 
 1. 登録項目の概要と完了条件、edit plan、edit result を読む。
 2. `git diff --stat 6a8d64bbddb53407fddfcd55aa2f2e73af9ba725..15ef5a739419da395345aa5cc82467d394eba5ab` と `git diff --name-status 6a8d64bbddb53407fddfcd55aa2f2e73af9ba725..15ef5a739419da395345aa5cc82467d394eba5ab` を実行し、必要に応じて同じ範囲の差分本文を読む。
-3. executor evidence がある場合は、変更一覧、検証結果、block 理由、申し送りを確認する。`docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/pjr-8e7z-20261111T154704Z-d122cc28/evidence.json` が `-` の場合は、edit result と差分から確認できる範囲を判断根拠に明記する。
+3. executor evidence がある場合は、変更一覧、検証結果、block 理由、申し送りを確認する。`docs/ja/projects/prj-0001/execution/runs/register/PJR-8E7Z/20261111T154704Z-d122cc28/evidence.json` が `-` の場合は、edit result と差分から確認できる範囲を判断根拠に明記する。
 4. 個票の各完了条件について、満たした根拠または未充足事項を具体的に記録する。
 5. result の「評価結果の確認」には、この review では grade を使わず、edit の検証結果を確認したことを書く。
 

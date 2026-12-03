@@ -1,0 +1,23 @@
+PJR-67PJ の 2 回目として、再 grade で残った major の F002・F003・F011 を、利用者の判断 a・c に沿って 3 件とも直しました。整形と `markdownlint-cli2`（指摘 0 件）、`validate:history-links`（違反なし）は通っています。親 runner の検証はこのあと走ります。
+
+**`cdfd-orchestrator.md`**
+- **F002（実行機会の判定）:** 9 章の `_UNDECIDED_` を消しました。判定（予定の時刻・取りこぼし・busy）は routine 系が担い、Orchestrator は定期実行の起動・停止・再開の調整だけを担う、と適用範囲の対象外、`P-14-03` の業務目的、図の凡例、委譲表に書きました。
+- **F003（稼働構成への書き込み）:** 9 章の `_UNDECIDED_` を消し、データストアの稼働構成を「参照・更新」にしました。図に線 32「承認済構成（P-12 の代行）」を足し、適用範囲・`P-14-03` の入出力・委譲表・凡例にも代行を書きました。図の線と表で、プロセス ID とデータの名前は揃えています。
+- **F011（残っていた `_ASSUMPTION_`）:** 8.2 節の仮定を事実に置き換えました。`src/routine/routine.ts` の `routine run --due` を読み、期限の来た定期実行がないときは `no due routines` を出力して正常終了することを確かめています。
+- 定時の起動を発行する主体の `_UNDECIDED_` は、完了条件どおり残しています。
+
+**`cdfd-overview.md`**（完了条件で認められた点だけ）
+- `P-12` の業務目的に「承認を受けた変更の書き込みは Orchestrator（`P-14`）が代行できる」を足しました。
+- 5.3 節の図の線の名前を「承認済構成（P-12 の代行）」にし、図の説明文にも代行を足しました。
+
+**個票（`pjr-67pj-cdfd-orchestrator-rework.md`）**
+- 作業内容に 3 行目（状態 `done`）を足しました。
+- 対応結果に 5.2 節を足し、指摘ごとに直した内容と確かめた根拠を表にまとめました。
+
+**残る作業:** routine 系ユースケースの CDFD（`cdfd-uc-routine`）は、まだ実行機会の判定を Orchestrator に委ねていて本書と食い違います。完了条件どおり今回は変えておらず、PJR-3GT6 で直す必要があります。
+
+`CHANGELOG.md` と routine 系ユースケースの CDFD は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"再 grade の major F002・F003・F011 を判断 a・c に沿って直した。cdfd-orchestrator.md の該当する `_UNDECIDED_` 2 件と `_ASSUMPTION_` を判断と実装確認の結果へ置き換え、cdfd-overview.md の `P-12` と 5.3 節に代行を足し、個票の作業内容と対応結果を更新した。","handoff":["routine 系ユースケースの CDFD（`cdfd-uc-routine`）は、まだ実行機会の判定を Orchestrator に委ねていて本書と食い違う。PJR-3GT6 で本書（判定は routine 系、Orchestrator は起動・停止・再開の調整）に合わせる必要がある。","定時の起動を発行する主体の `_UNDECIDED_` は、完了条件どおり cdfd-orchestrator.md の 9 章に残した。","F011 は `src/routine/routine.ts` の `routine run --due`（期限の来た定期実行がなければ `no due routines` を出力して正常終了する）を読んで確かめ、仮定を事実へ置き換えた。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md docs/ja/projects/prj-0001/controls/project-register/pjr-67pj-cdfd-orchestrator-rework.md","status":"passed","summary":"3 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md docs/ja/projects/prj-0001/controls/project-register/pjr-67pj-cdfd-orchestrator-rework.md","status":"passed","summary":"0 issues in 0 files"},{"command":"npm run -s validate:history-links","status":"passed","summary":"違反なし（すべて valid）"}]}
+</specdojo_executor_evidence>

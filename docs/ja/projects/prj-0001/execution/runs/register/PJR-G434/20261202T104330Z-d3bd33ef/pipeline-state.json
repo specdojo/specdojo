@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-G434",
+  "run_id": "pjr-g434-20261202T104330Z-d3bd33ef",
+  "updated_at": "2026-12-02T10:54:19.742Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T10:52:58.502Z",
+      "completed_at": "2026-12-02T10:53:47.057Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G434/20261202T104330Z-d3bd33ef/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-02T10:54:06.299Z",
+      "completed_at": "2026-12-02T10:54:06.299Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G434/20261202T104330Z-d3bd33ef/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-02T10:52:24.310Z",
+      "completed_at": "2026-12-02T10:52:58.500Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T10:54:06.309Z",
+      "completed_at": "2026-12-02T10:54:19.742Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G434/20261202T104330Z-d3bd33ef/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G434/20261202T104330Z-d3bd33ef/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-02T10:52:11.154Z",
+      "notes": [
+        "空のリポジトリでの通しはオーケストレーターが行い、結果と直す点を個票の対応結果と完了条件の 3 回目に記帳済み。worktree の個票は統合先の版に戻してある。個票を書き換えず、次の 2 点を入門ガイドの第5章（ja）で直して完了として報告する。1. strategy-planning の段の schedule strategy generate の例を、--dry-run で差分を確かめてから --force で書く形にする（scope と approach_rules を先に書くため、--force が無いと書かれない）。2. 5.5 の前提に、名簿に agent が居ることと作り方（init の --provider など、--help で確かめる）を足す。"
+      ]
+    }
+  ]
+}

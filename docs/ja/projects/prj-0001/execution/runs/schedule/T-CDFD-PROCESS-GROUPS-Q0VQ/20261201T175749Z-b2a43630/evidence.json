@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-Q0VQ",
+  "run_id": "T-CDFD-PROCESS-GROUPS-Q0VQ-20261201T175749Z-b2a43630",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T17:58:57.531Z",
+    "completed_at": "2026-12-01T17:59:47.629Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: cdfd-register\n  type: flow\n  status: draft\n  rulebook: specdojo:cdfd-rulebook\n  based_on:\n    - cdfd-overview\n  supersedes: []\n---\n\n# 概念データフロー図（プロセスグループ別）: register 系\n\n本書は、\\[\\[cdfd-overview|概念データフロー図（全体概要）]] の「register 系」グループ（`P-02`）を詳細化した概念データフロー図である。\n\n## 1. 目的\n\n未整理事項や決定事項の起票から、epic と track の対応付け、対応要求、人間による終了・再開の判断までの内部フローと、実行サイクル・schedule 系への委譲境界を合意し、登録簿の設計と、記録が止まったときの受入確認の入力にするための文書である。\n\n\n… output omitted …\n）、決定記録 | track 計画が生成された（`P-02-04` の epic の終了判断）、または進捗報告の判断事項から起票が要る（`P-02-01`） |\n| `cdfd-project-config` | 登録簿の置き場と同期の設定 | 未設定の置き場・同期先 | 設定が反映された（`P-02-01` の再実施） |\n| `cdfd-orchestrator` | 登録要求の発行と、承認済み項目に基づく運転 | 承認済みの登録項目 | Orchestrator が登録要求を出した（`P-02-01`） |\n\n## 9. 未決事項\n\n| 論点 | 影響する領域・プロセス・例外・委譲 | 決定者 | 決定時期 |\n| - | - | - | - |\n| *UNDECIDED*: 終了・再開の承認者・証跡と `note` 以外の type 別の終了先を記録時に強制するか、人間の確認に委ねるか（STSD の `M-01` と同じ論点） | `P-02-04`、`E-02-04` | PM | `stsd-register-entry` の `M-01` の決定時 |"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8504 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8504 file(s), 56 diagram(s), 56 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nrulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-Q0VQ/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-Q0VQ/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "`cdfd-register.md` は rulebook と `done_criteria` をほぼ満たしていた。直したのは 1 行だけで、`E-02-03` の検出条件「domain が重複する」を、実装（`src/register/epic.ts` の `Duplicate epic domains`）が示す事実に合わせて「一つの epic に同じ domain が重複する」と明確にした。ほかの記述は変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "参照した資料: rulebook `cdfd-rulebook` の本文要件・記述ガイド・禁止事項を構造面の基準とし、記法は全体概要の凡例に従って D2 とした。sample と recipe には、既存の記述がない箇所がなかったため形式の参照を要しなかった。`depends_on` の `cdfd-overview` は `P-02` の行、データストア、概念データフロー（図 5.1〜5.3）と照合した。",
+    "修正の根拠: `E-02-03` の「domain が重複する」は、epic 間の重複とも epic 内の重複とも読めた。実装の根拠（`src/register/epic.ts`）では、domain の重複を一つの epic の `domains` の中だけで検出しているため、その事実に限って最小限の文言を補った。",
+    "照合して変えなかった箇所: `P-02` の起点イベント・業務目的と、データストアの名前・区分（登録簿 / register、Schedule（track）、稼働構成、Kata / kata）は全体概要と一致した。対応要求・track 計画・epic 対応・承認済項目の受け渡しは、図とグループ外への委譲の表に揃っていた。状態の扱いは STSD（`stsd-register-entry`）を参照するだけで、定め直していない。",
+    "review への申し送り: 全体概要の図 5.1 には、実行サイクルから register 系へ向かう `Job 実行要求` の線がある。本書では、これに当たる受け渡しを「補完が必要な不足事項」（図の 14 番、`P-02-03`）として扱っている。この対応が合っているかは宣言された資料だけでは確定できないため、review で確かめてほしい。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-Q0VQ/20261201T175749Z-b2a43630/executor.log",
+      "bytes": 4439,
+      "truncated": false
+    }
+  ]
+}

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-xe6w-guides-audit-exec
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   registered_at: "2026-11-29T03:02:36Z"
+  completed_at: "2026-11-29T21:23:39Z"
+  conclusion: 実行と計画のガイドの古い記述を洗い出し、直す todo に分けた
 ---
 
 # PJR-XE6W ガイドの古い記述を洗い出す（実行と計画）

@@ -3,12 +3,12 @@ version: 1
 document: specdojo:cdfd-uc-sample
 path: docs/ja/specdojo/samples/cdfd-uc-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-11-13T06:15:19.423Z"
+score: 92
+graded_at: "2026-12-02T21:36:03.921Z"
 graded_by: sol-review-executor
-content_hash: 2716a8c4101e12e2ac7d483865d2f7b6d1e8080fb9f3ced8ad5eeb1cfa3e0205
+content_hash: dfc579969b20c401520012ea06bbe9ccb04f3f1bc05a669aac7f778ba4d1701a
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -78,14 +78,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -104,6 +104,75 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 6
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 16
+    anchor: >-
+      ケース `C-02`
+      は在庫、仕入、販売の三グループをこの順に横断する。領域の分割・名称は全体概要、各グループの役割は本章、受け渡しは図を正本とする。各グループの内部はほかのケースも通るため、役割表の参照先を唯一の正本とする。本書では各グループを 1
+      つの代表ノードにし、グループ間の受け渡しの線だけを描く。
+    message: >-
+      プロセス領域の章冒頭の「各グループの内部はほかのケースも通るため、役割表の参照先を唯一の正本とする。本書では各グループを 1 つの代表ノードにし、グループ間の受け渡しの線だけを描く。」は、適用範囲の対象外（line
+      12）と例外図の注記（line 167）でも同じ判断を言い直している。通過順と正本の関係の1文に絞り、内部を委ねる判断は1か所にまとめる。
+    message_ja: >-
+      プロセス領域の章冒頭の「各グループの内部はほかのケースも通るため、役割表の参照先を唯一の正本とする。本書では各グループを 1 つの代表ノードにし、グループ間の受け渡しの線だけを描く。」は、適用範囲の対象外（line
+      12）と例外図の注記（line 167）でも同じ判断を言い直している。通過順と正本の関係の1文に絞り、内部を委ねる判断は1か所にまとめる。
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 概念データフロー図（ユースケース別）: 欠品から補充まで"
+    message: >-
+      大きさの指標: 本文が前回の grade の時点（3,549 字）から 1.34 倍（4,767 字）に増え、上限（minor 1.3 倍・major 1.8
+      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が前回の grade の時点（3,549 字）から 1.34 倍（4,767 字）に増え、上限（minor 1.3 倍・major 1.8
+      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 11
+    anchor: >-
+      - **対象**: 単一店舗の `C-02`「欠品から補充まで」を対象とする。範囲は、在庫が補充基準を下回ってから、在庫（`P-05`〜`P-06`）→ 仕入（`P-01`〜`P-02`）→
+      販売（`P-03`〜`P-04`）を経て受入品を売場棚へ配置し、販売が商品を扱えるようになるまでとする。
+    message: >-
+      適用範囲の「対象」が「〜を対象とする。範囲は〜までとする。」の2文で、「対象外」（line 12）も3文になっており、rulebook
+      の「適用範囲」の1行（1文）の要件に合わない。対象は開始の出来事から終了の成果までを1文に、対象外は委ねる先と除外する項目を1文にまとめ、責任分担の参照は1文に収めるか省く。
+    message_ja: >-
+      適用範囲の「対象」が「〜を対象とする。範囲は〜までとする。」の2文で、「対象外」（line 12）も3文になっており、rulebook
+      の「適用範囲」の1行（1文）の要件に合わない。対象は開始の出来事から終了の成果までを1文に、対象外は委ねる先と除外する項目を1文にまとめ、責任分担の参照は1文に収めるか省く。
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 190
+    anchor: 仕入は補充依頼の不足を在庫へ返し、販売は受入結果や売場配置の不一致を仕入へ返す。返された側は、補完・再判断した情報を再提示する。
+    message: 「例外時の戻り」の説明が「仕入は〜返す。返された側は〜再提示する。」の2文で、rulebook の「概念データフロー」にある「説明 1 文」の要件に合わない。返す先と再提示を1文にまとめる。
+    message_ja: 「例外時の戻り」の説明が「仕入は〜返す。返された側は〜再提示する。」の2文で、rulebook の「概念データフロー」にある「説明 1 文」の要件に合わない。返す先と再提示を1文にまとめる。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 178
+    anchor: 'purchasing -> purchase_record: "発注・受入結果" { class: flow_purchasing }'
+    message: >-
+      仕入だけが利用する「仕入記録」への「発注・受入結果」の書込みを横断図に描いているが、本文12・16行は仕入内部を `cdfd-purchasing` へ委ね、rulebook 6.1
+      も共用領域内部のデータストアの読み書きを重複して展開しないと定めている。この記録処理は仕入の詳細文書へ委ね、本図のノードとデータストア表の対応行も整理し、横断の受け渡しを示す完成例として境界をそろえる。
+    message_ja: >-
+      仕入だけが利用する「仕入記録」への「発注・受入結果」の書込みを横断図に描いているが、本文12・16行は仕入内部を `cdfd-purchasing` へ委ね、rulebook 6.1
+      も共用領域内部のデータストアの読み書きを重複して展開しないと定めている。この記録処理は仕入の詳細文書へ委ね、本図のノードとデータストア表の対応行も整理し、横断の受け渡しを示す完成例として境界をそろえる。
+  - id: F006
+    severity: minor
+    rule: vp-ux-readability
+    line: 247
+    anchor: 'purchasing -> inventory: "不足項目・商品候補・現在庫・補充基準" { class: flow_purchasing }'
+    message: 戻りの線のラベル「不足項目・商品候補・現在庫・補充基準」には、在庫が自ら在庫記録・商品台帳から参照する「現在庫」「補充基準」が含まれ、仕入が返す情報として読みにくい。「補充依頼の不足項目（商品・数量・承認の欠け）」のように、仕入が在庫へ返す情報だけに絞る。
+    message_ja: 戻りの線のラベル「不足項目・商品候補・現在庫・補充基準」には、在庫が自ら在庫記録・商品台帳から参照する「現在庫」「補充基準」が含まれ、仕入が返す情報として読みにくい。「補充依頼の不足項目（商品・数量・承認の欠け）」のように、仕入が在庫へ返す情報だけに絞る。
+size_metrics:
+  characters: 4767
+  previous_characters: 3549
+  growth_ratio: 1.34
+  operations_characters: 0
+  operations_ratio: 0

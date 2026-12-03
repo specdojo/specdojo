@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e4e592e0e69e4764b518b9acb162c8d6
+  ts: "2026-12-01T16:38:55Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 専用ブランチを有効にした project で schedule のタスクが始まらない不具合を直す
+    - field: description
+      from: ""
+      to: exec-events の専用 worktree がリポジトリの外にあると、schedule のタスクの準備の checkpoint が claim のイベントのパスで Path is outside repository root になり、claim が取り消される。
+    - field: input
+      from: ""
+      to: '["CDFD の track（epic PJR-0YZX）を流して見つかった（2026-12-02）。v0.12.0 に入れる不具合の修正として夜のうちに直す（2026-12-01 の利用者の判断の範囲）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+    - field: commit_type
+      from: ""
+      to: fix
+- v: 1
+  id: reg_a729c9da4324473ead5c49b959bffca6
+  ts: "2026-12-01T16:39:39Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e4e592e0e69e4764b518b9acb162c8d6
+- v: 1
+  id: reg_86801b9c92bd4df8b28641f89076cae6
+  ts: "2026-12-01T16:48:51Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a729c9da4324473ead5c49b959bffca6
+- v: 1
+  id: reg_ba596ff5a4d5459594a0144eb73012f1
+  ts: "2026-12-01T17:07:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と統合テストを確かめ、exec smoke が通り、prj-0001 の CDFD の track で schedule のタスクが claim から統合まで進んだことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 専用ブランチを有効にした project では、schedule のタスクの checkpoint に claim のイベントを含めず、専用ブランチの記帳に任せるようにした。再開のときの claim のイベントの探し方も揃えた。
+  previous_event_id: reg_86801b9c92bd4df8b28641f89076cae6

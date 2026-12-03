@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: specdojo:cdfd-mermaid-sequence-rulebook
+path: docs/ja/specdojo/rulebooks/cdfd-mermaid-sequence-rulebook.md
+target: kata
+rubric: grade-rubric-v3
+verdict: pass
+score: 93
+graded_at: "2026-12-02T21:44:11.617Z"
+graded_by: sol-review-executor
+content_hash: 0ab6daca6906c22a2557aaf96af64edfd9cf3979926baf00ba1eaa5060cb2d9d
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  architecture:
+    score: 100
+  usability:
+    score: 92
+  implementation:
+    score: 100
+  quality:
+    score: 92
+  consistency:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-qe-kata-conformance:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 3
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 32
+    anchor: >-
+      コードの順序は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]] の「本文構成（標準テンプレ）」と同じとし、`classes` 定義の代わりに先頭で
+      `sequenceDiagram` を宣言します。`classDef` は置きません。
+    message: classDef を置かない規則が93行のスタイル節と重複しています。32行の禁止文をスタイル節へ集約し、classDef が使えないこと、色を付けないこと、参加者の種類で区別することを一か所で説明してください。
+    message_ja: classDef を置かない規則が93行のスタイル節と重複しています。32行の禁止文をスタイル節へ集約し、classDef が使えないこと、色を付けないこと、参加者の種類で区別することを一か所で説明してください。
+  - id: F002
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 56
+    anchor: >-
+      - プロセスグループ別では手順の番号をラベルの先頭に書きます（`autonumber` は使いません）。番号の振り方は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]]
+      の「受け渡しの矢印」と同じです。ユースケース別では番号を付けず、最初の矢印は開始の出来事から最初の参加単位への「起動条件」、最後の矢印は最後の参加単位から終了の出来事への成果とします。
+    message: 最初の矢印印を開始の出来事から、最後の矢印を終了の出来事へ結ぶ規則が無条件になっており、32行・67行で認める分割図や戻りの図での出来事の省略と整合しません。各規則を該当する出来事を描く図に限定し、省略する図では共有参加単位との受け渡しで接続を追うことを明記してください。
+    message_ja: 最初の矢印印を開始の出来事から、最後の矢印を終了の出来事へ結ぶ規則が無条件になっており、32行・67行で認める分割図や戻りの図での出来事の省略と整合しません。各規則を該当する出来事を描く図に限定し、省略する図では共有参加単位との受け渡しで接続を追うことを明記してください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 92
+    anchor: >-
+      - 図直後の注記は [[specdojo:cdfd-mermaid-rulebook|Mermaid 記法ルール]] の「凡例と可読性」に従います。共通凡例には、`sequenceDiagram`
+      の上からの並びが順序を表すことと、参加者の種類と矢印の種類の割り当てを書きます。
+    message: >-
+      参照先の Mermaid 記法ルールの「凡例と可読性」は、共通凡例がない場合に flowchart 用のノード形状・線種を含む既定凡例へ従うよう指示しています。本書では参加者の種類と -＞＞・—＞＞
+      を既定の割り当てとして使うことを明記し、43行の注記から参照する既定凡例を特定してください。
+    message_ja: >-
+      参照先の Mermaid 記法ルールの「凡例と可読性」は、共通凡例がない場合に flowchart 用のノード形状・線種を含む既定凡例へ従うよう指示しています。本書では参加者の種類と -＞＞・—＞＞
+      を既定の割り当てとして使うことを明記し、43行の注記から参照する既定凡例を特定してください。
+size_metrics:
+  characters: 4377
+  previous_characters: 3772
+  growth_ratio: 1.16
+  operations_characters: 0
+  operations_ratio: 0

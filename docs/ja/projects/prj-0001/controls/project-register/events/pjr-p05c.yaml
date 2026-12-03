@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_83fb79627bc44bb2a18c35bdfa9d8ba4
+  ts: "2026-11-30T11:14:56Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 登録簿の専用 worktree の置き場を設定で変えられるようにし、本物の環境の記帳を速くする
+    - field: description
+      from: ""
+      to: 8AT2 の後も、Dev Container の bind mount の上にある専用 worktree では記帳 1 件に 33〜42 秒かかる（検査用の環境では 4 秒前後）。専用 worktree の置き場を設定で速い場所に変えられるようにする
+    - field: input
+      from: ""
+      to: '["indie の指示（2026-11-30）: 8AT2 の残りの案のうち、専用 worktree の置き場を変える案を起票する。担当 DEV・期限 2026-12-10","オーケストレーターの観測（2026-11-30）: 8AT2 を入れた後の本物の環境で、記帳 1 件が 33〜42 秒だった。PJR-4EFH の測定では、bind mount の上で status が 1 回 1.3〜1.5 秒かかる"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-8AT2"]'
+- v: 1
+  id: reg_efd11ac6b9d24fabb07368fc9bd3c36f
+  ts: "2026-11-30T11:15:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_83fb79627bc44bb2a18c35bdfa9d8ba4
+- v: 1
+  id: reg_286dd7f37c3c445db2ca9c1f19701d94
+  ts: "2026-11-30T11:33:58Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_efd11ac6b9d24fabb07368fc9bd3c36f
+- v: 1
+  id: reg_7cdd0c63c1294f76ae482ac76735ff94
+  ts: "2026-11-30T11:41:56Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレン…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレン…"
+  previous_event_id: reg_286dd7f37c3c445db2ca9c1f19701d94
+- v: 1
+  id: reg_0c80a95db8d6441dbfc6abde8ad8b9a9
+  ts: "2026-11-30T11:44:02Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレン…"
+      to: "-"
+  previous_event_id: reg_7cdd0c63c1294f76ae482ac76735ff94
+- v: 1
+  id: reg_418cf22772064103b926148383be413b
+  ts: "2026-11-30T11:49:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_0c80a95db8d6441dbfc6abde8ad8b9a9
+- v: 1
+  id: reg_f08d880a7f134cf490cf355c12b55abf
+  ts: "2026-11-30T12:44:39Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: fields updated
+  changes:
+    - field: priority
+      from: medium
+      to: high
+  previous_event_id: reg_418cf22772064103b926148383be413b
+- v: 1
+  id: reg_6361a0f2eef34719b1373d558a8e0821
+  ts: "2026-11-30T12:53:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-30）が通った。indie の承認のもと /home/node/.cache/specdojo-sync に移して測った。開発用のリポジトリでは hook が tsx を使うため、置き場の親に node_modules へのリンクを置いた。専用ブランチの lefthook.yml が古いと飛ばすはずの hook が流れて失敗するため、先に branch-refresh が要る
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: ローカル設定の sync_worktree_root で専用 worktree の置き場を変えられるようにした。prj-0001 の本物の環境で、記帳 1 件が 33〜42 秒から 7.5〜9.7 秒（初回は worktree の作成を含め 14.2 秒）になった
+  previous_event_id: reg_f08d880a7f134cf490cf355c12b55abf

@@ -1,16 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { dump, load } from "js-yaml";
-import { format } from "prettier";
+import { format, resolveConfig } from "prettier";
 import {
   applyGradeSubmission,
   buildGradeSubmissionFromAnalysis,
   discoverGradeTargets,
   doneCriteriaDetailPath,
   gradeMarkdownContent,
+  renderDoneCriteriaDetail,
   gradeMarkdownDocument,
   matchesGradeTargetFilters,
   parseGradeExecutorAnalysis,
@@ -31,7 +40,10 @@ import {
   type GradeSubmission,
   pipelineContentHash,
 } from "../../../src/grade/grade.js";
-import { resolveGradeReferencePathsFromCatalog } from "../../../src/grade/targets.js";
+import {
+  repoRelativePath,
+  resolveGradeReferencePathsFromCatalog,
+} from "../../../src/grade/targets.js";
 import type { ReviewViewpointsDoc } from "../../../src/review/types.js";
 import type { MemberRoster } from "../../../src/shared/specdojo-config.js";
 import type { GradeResult, StoredGradeFinding } from "../../../src/grade/result.js";
@@ -146,7 +158,10 @@ describe("grade target filters", () => {
   };
 
   it("discovers artifact templates but excludes internal exec templates from kata", () => {
-    const targets = discoverGradeTargets({ target: "kata" });
+    // Compare with `/` separators; the discovered paths are native.
+    const targets = discoverGradeTargets({ target: "kata" }).map((target) =>
+      target.replaceAll("\\", "/"),
+    );
 
     expect(targets).toContainEqual(expect.stringContaining("/templates/prj-overview-template.md"));
     expect(targets).not.toContainEqual(expect.stringContaining("/exec-templates/"));
@@ -1303,14 +1318,54 @@ LEVEL: 4
 
   it("resolves declared and reverse-linked Kata references", () => {
     const root = "tests/fixtures/grade/kata-references";
+    // The resolved paths are native; compare with `/` separators.
     const references = resolveGradeReferencePathsFromCatalog(
       `${root}/docs/ja/specdojo/samples/example-sample.md`,
       loadKataReferences(root),
-    );
+    ).map((reference) => reference.replaceAll("\\", "/"));
     expect(references).toEqual([
       `${root}/docs/ja/specdojo/rulebooks/example-rulebook.md`,
       `${root}/docs/ja/specdojo/templates/example-template.md`,
     ]);
+  });
+
+  it("adds the guide authoring standard as a reference for a guide", () => {
+    const references = resolveGradeReferencePathsFromCatalog(
+      "docs/ja/specdojo/guides/kata-guide.md",
+      [],
+    ).map((reference) => repoRelativePath(reference));
+
+    expect(references).toEqual(["docs/ja/specdojo/standards/guide-authoring-standard.md"]);
+  });
+
+  it("does not add a standard as its own reference", () => {
+    const references = resolveGradeReferencePathsFromCatalog(
+      "docs/ja/specdojo/standards/standard-authoring-standard.md",
+      [],
+    );
+
+    expect(references).toEqual([]);
+  });
+
+  it("writes a guide plan that uses the guide authoring standard as the measure", () => {
+    const outputDirectory = "logs/grade-plan-guide-test";
+    try {
+      const plans = writeGradePlans({
+        target: "deliverable",
+        paths: ["docs/ja/specdojo/guides/kata-guide.md"],
+        referenceExampleCandidates: [],
+        viewpoints,
+        projectId: "prj-0001",
+        outputDirectory,
+      });
+
+      expect(plans).toHaveLength(1);
+      const content = readFileSync(plans[0].path, "utf8");
+      expect(content).toContain("- `docs/ja/specdojo/standards/guide-authoring-standard.md`");
+      expect(content).toContain("判定する物差しとして使う");
+    } finally {
+      rmSync(outputDirectory, { recursive: true, force: true });
+    }
   });
 
   it("ignores stale generated YAML pages when loading Kata references", () => {
@@ -1414,8 +1469,8 @@ LEVEL: 4
       random: () => 0.999,
     });
 
-    expect(first).toMatch(/\/rulebooks\/cdfd-overview-rulebook\.md$/);
-    expect(second).toMatch(/\/rulebooks\/cdfd-rulebook\.md$/);
+    expect(first).toMatch(/[\\/]rulebooks[\\/]cdfd-overview-rulebook\.md$/);
+    expect(second).toMatch(/[\\/]rulebooks[\\/]cdfd-rulebook\.md$/);
     expect(first).not.toBe(second);
   });
 
@@ -1952,7 +2007,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
     expect(withoutDefinitions).not.toContain("done_criteria");
   });
 
-  it("writes one overwritten detail file per deliverable next to the grade", () => {
+  it("writes one overwritten detail file per deliverable next to the grade", async () => {
     const directory = "logs/grade-apply-criteria-test";
     const documentPath = `${directory}/example-doc.md`;
     const criteriaDirectory = `${directory}/criteria`;
@@ -1974,10 +2029,10 @@ DC-002: unsatisfied: 承認時点の記載がない。
       };
       const detailPath = doneCriteriaDetailPath(criteriaDirectory, documentPath);
 
-      const changed = applyGradeSubmission(options);
+      const changed = await applyGradeSubmission(options);
 
       expect(changed).toEqual([expect.stringMatching(/-done-criteria\.yaml$/), documentPath]);
-      expect(detailPath).toMatch(/\/criteria\/example-doc-[0-9a-f]{10}-done-criteria\.yaml$/);
+      expect(detailPath).toMatch(/[\\/]criteria[\\/]example-doc-[0-9a-f]{10}-done-criteria\.yaml$/);
       const detail = readFileSync(detailPath, "utf8");
       expect(detail).toMatch(
         /^# yaml-language-server: \$schema=(?:\.\.\/)+docs\/specdojo\/schemas\/v1\/grade-done-criteria\.schema\.yaml\n/,
@@ -1991,14 +2046,45 @@ DC-002: unsatisfied: 承認時点の記載がない。
       );
 
       // 同じ結果を再適用しても履歴は増えず、成果物も詳細ファイルも変更なしになる。
-      expect(applyGradeSubmission(options)).toEqual([]);
+      expect(await applyGradeSubmission(options)).toEqual([]);
       expect(existsSync(detailPath)).toBe(true);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
   });
 
-  it("writes the latest result sidecar without changing the deliverable", () => {
+  it("renders a done-criteria detail whose reason contains double quotes in the form Prettier keeps", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "specdojo-grade-criteria-"));
+    try {
+      // commit hook と同じ設定で整えられるよう、リポジトリの .prettierrc を一時ディレクトリへ写す。
+      copyFileSync(join(process.cwd(), ".prettierrc.yaml"), join(directory, ".prettierrc.yaml"));
+      const detailPath = join(directory, "example-doc-done-criteria.yaml");
+      // `: ` を含むため js-yaml は二重引用符で書き、prettier は単引用符へ書き換える値。
+      const reason = 'report -> exec_lane.exec_cycle: "19. 判断事項" is undefined.';
+
+      const rendered = await renderDoneCriteriaDetail(
+        {
+          id: "prj-0001:example-doc-grade-criteria",
+          document: "prj-0001:example-doc",
+          path: "docs/example-doc.md",
+          graded_at: "2026-12-02T00:00:00.000Z",
+          graded_by: "codex-executor",
+          content_hash: "0".repeat(64),
+          summary: { satisfied: 0, unsatisfied: 1, total: 1 },
+          criteria: [{ ...doneCriteria[0], status: "unsatisfied", reason }],
+        },
+        detailPath,
+      );
+      const config = await resolveConfig(detailPath);
+
+      expect(await format(rendered, { ...(config ?? {}), filepath: detailPath })).toBe(rendered);
+      expect(rendered).toContain(`reason: '${reason}'`);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("writes the latest result sidecar without changing the deliverable", async () => {
     const directory = "logs/grade-apply-sidecar-test";
     const documentPath = `${directory}/example-doc.md`;
     const resultsDirectory = `${directory}/results`;
@@ -2007,7 +2093,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
     writeFileSync(documentPath, deliverableMarkdown, "utf8");
     try {
       const before = readFileSync(documentPath, "utf8");
-      const changed = applyGradeSubmission({
+      const changed = await applyGradeSubmission({
         submission: {
           rubric: "grade-rubric-v1",
           documents: [{ ...deliverableInput, path: documentPath }],
@@ -2024,7 +2110,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
       expect(readFileSync(documentPath, "utf8")).toBe(before);
       expect(changed).toEqual([
         expect.stringMatching(/-done-criteria\.yaml$/),
-        expect.stringMatching(/results\/prj-0001\.example-doc\.yaml$/),
+        expect.stringMatching(/results[\\/]prj-0001\.example-doc\.yaml$/),
       ]);
       const sidecar = readFileSync(join(resultsDirectory, "prj-0001.example-doc.yaml"), "utf8");
       expect(sidecar).toContain("findings: []");
@@ -2036,7 +2122,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
     }
   });
 
-  it("carries severity by the canonical English message, not the Japanese display text", () => {
+  it("carries severity by the canonical English message, not the Japanese display text", async () => {
     const directory = "logs/grade-canonical-message-test";
     const documentPath = `${directory}/example-doc.md`;
     const resultsDirectory = `${directory}/results`;
@@ -2060,7 +2146,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
           },
         ],
       };
-      applyGradeSubmission({
+      await applyGradeSubmission({
         submission: base,
         viewpoints,
         target: "deliverable",
@@ -2075,7 +2161,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
         message_ja: "承認時点がありません。",
         line: 1,
       };
-      applyGradeSubmission({
+      await applyGradeSubmission({
         submission: repeated,
         viewpoints,
         target: "deliverable",

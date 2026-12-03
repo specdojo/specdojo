@@ -1,0 +1,132 @@
+---
+specdojo:
+  id: prj-0001:pjr-mp91-bps-init
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: review
+  priority: medium
+  difficulty: hard
+  owner: BA
+  registered_at: "2026-11-30T14:32:02Z"
+  due_on: "2026-12-31"
+  derived_from:
+    - PJR-AK5V
+---
+
+# PJR-MP91 初期セットアップ（P-01）の BPS を作る
+
+## 1. 概要
+
+業務プロセス領域 P-01 の BPS（bps-init-required・bps-init-optional）を、今の SpecDojo の動きから復元して作る
+
+## 2. 入力
+
+- indie の判断（2026-11-30）: BPS は AK5V の照合に要る分（案 B）を先に作り、時間が余れば残りにも着手する。担当 BA・期限 2026-12-31 はオーケストレーターの推奨
+
+## 3. 完了条件
+
+- 成果物カタログ（業務モデル／業務プロセス仕様、`dct-business-model-bps`）にある `bps-init-required`・`bps-init-optional` を、bps-rulebook に従って作る。置き場はカタログの `base_path` と `path` に従う。業務プロセス領域は P-01 に当たる。
+- 中身は、今の SpecDojo のコマンド・runner の動き・ガイドと、登録簿と実行の記録から読み取れる事実で書く（今の動きからの復元）。読み取れない点は推測で埋めず、`_ASSUMPTION_`（仮定）か `_UNDECIDED_`（未決）で示し、根拠のファイルを書く。
+- 既にある BPS（`bps-task-completion`・`bps-deliverable-evaluation`）と、システム化機能一覧（sf-index）・業務イベント一覧（bes-index）の領域・イベントの ID と食い違わないようにする。食い違いを見つけたら、作る文書の側で合わせられないものは直さず、個票の対応結果に書く（PJR-AK5V の照合の材料にする）。
+- frontmatter の `status` は `draft` とする。成果物カタログ、sf-index、bes-index は変えない。
+- 型の grade は agent を起動するため executor では流さない。統合の後にオーケストレーターが流す。
+- `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作る（製品の文書の追加のため、多くは「なし」）。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-01）: 統合の後の grade（run-id `bps-a-2026-12-01`、sol-review-executor）で `bps-init-required` が 80、`bps-init-optional` が 79 の needs-work になった。次の major を直す。
+  - `bps-init-optional`: E-04 に「停止する」と「続ける」が並んでいる。カタログを確定できない失敗（停止）と、配置を続けられる警告（継続と合流先）を分け、完了条件と期待結果をそろえる。
+  - `bps-init-optional`: 出力の確定条件と期待結果が、既存の構成を保護する方針（以前からある未選択の provider の構成や既存の雛形が残る）と両立していない。新しく配置するものと、既存のまま残るものを分けて判定できる条件にする。
+  - `bps-init-optional` と `bps-init-required`: 途中で止まった後の再実施で、稼働構成が残っている状態から再開できる前提と再開の位置を、両方の文書で食い違わないように書く。
+  - `bps-init-required`: 条件付きのプロセスへ分かれたとき、共通のプロジェクト登録・名簿の作成と provider の配置のどこを必須の側で行うかと、合流の条件を書く。E-04 に対応する受入の行を足す。既存の `.gitignore` への不足分の追記を不合格にしない確認の条件にする。
+  - 直すのは grade の major と明らかな誤りだけとする。minor・info は直さなくてよい。直さなかった指摘と理由を個票の対応結果に書く。
+  - CDFD のプロセス ID（`P-07-01` などの枝番）の `_ASSUMPTION_` は、詳細の CDFD が無いことによる未決のため解かずに残す（人が決める）。
+  - grade の指摘を確かめるときは、grade の結果の YAML（文書の id と同じ名前）を読む。結果の YAML は変えない。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
+- 3 回目の実行（2026-12-01）: 2 回目の後の grade（run-id `bps-a2-2026-12-01`、sol-review-executor）で `bps-init-required` は 97 になり、`bps-init-optional` が 81 で残った。`bps-init-optional` だけを直す。
+  - E-03 は既にあるファイルをファイルごと飛ばすとしているが、provider の起動の入口・Git hook・Slidev の導入では、既存の `package.json` の値を保ったまま scripts と依存を足す。ファイルごと変えない構成と、既存の値を保って項目を足す構成を分け、S-03〜S-07 の出力と、既存の構成を守ったことの確認の記録（差分なしか、許した追加の差分だけか）をそれに合わせる。実際の動きは `init` のコードで確かめる。
+  - 直すのは major だけとし、2 回目までに直した点を崩さない。これを最後の手直しとし、残った指摘は個票の対応結果に書いて止める。
+  - CDFD のプロセス ID の `_ASSUMPTION_` は解かずに残す。grade の結果の YAML（文書の id と同じ名前）を読んで指摘を確かめ、結果の YAML は変えない。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
+
+## 4. 作業内容
+
+| No  | 作業                                             | 担当               | 状態 | メモ                                                                                           |
+| --- | ------------------------------------------------ | ------------------ | ---- | ---------------------------------------------------------------------------------------------- |
+| 1   | 初期化のコード・ガイドから P-01 の流れを復元する | BA（executor）     | done | 初回の照合に加え、2 回目は `init.ts`・`catalog/scaffold.ts` と grade の YAML を確認した        |
+| 2   | `bps-init-required` を作る                       | BA（executor）     | done | 共通構成の実施順、条件付き経路との合流、再開条件、失敗と除外規則の受入条件を修正した           |
+| 3   | `bps-init-optional` を作る                       | BA（executor）     | done | 2 回目に停止と継続・既存保持・再開を、3 回目に E-03 と `package.json` の項目追加の分離を直した |
+| 4   | sf-index・bes-index・CDFD・既存 BPS との照合     | BA（executor）     | done | 食い違いは対応結果に記録した                                                                   |
+| 5   | 型の grade                                       | オーケストレーター | open | agent を起動するため executor では流さない。統合の後にオーケストレーターが流す                 |
+
+## 5. 対応結果
+
+### 5.1. 実施内容
+
+- 成果物カタログ `dct-business-model-bps` の `base_path` と `path` に従い、[[bps-init-required|初期セットアップ・必須プロセス]] と [[bps-init-optional|初期セットアップ・条件付きプロセス]] を `draft` で作った。
+- 中身は 2026-12-01 時点の `src/commands/init.ts`・`src/shared/provider-scaffold.ts`・`src/shared/specdojo-gitignore.ts`・`src/devcontainer/scaffold.ts`・`templates/init-*.yaml` と、Quick Start ガイド・型の構成ガイドから復元した。読み取れない点は各 BPS の未決事項に `_ASSUMPTION_` / `_UNDECIDED_` と根拠のファイルで示した。
+- 2 回目の実行では、`execution/grade/results/bps-init-required.yaml`・`bps-init-optional.yaml` の major を基準に、処理・出力・例外・受入条件を修正した。grade の YAML と result は編集していない。
+
+### 5.2. 決めた点と理由
+
+- 必須と条件付きの境界: 既定の導入条件（登録簿あり・provider 1 つ・委譲なし・カタログなし・Dev Container なし・Git hook なし）で進む流れを必須、それ以外の選択と既存構成の保護・事前確認を条件付きとした。共通のプロジェクト登録・人間名簿・Kata 参照は条件付き経路でも必須側が担い、provider 配置は条件付き側に置き換える。カタログの `overview` と `init.ts` の配置順に合わせるため。
+- 処理の CDFD プロセス列は `P-01` とした。CDFD に個別番号がないため（P-02 の BPS と同じ扱い）。
+- 主担当は ARC、ID・名称の決定は PO とした（`_ASSUMPTION_`）。CDFD の主な担当（PO、ARC）と bes-index の主体に拠る。初期化は実施者のロールを記録しない。
+- 「Kata の配置」は、同梱 Kata をコピーせず言語を記録して参照すること、および provider 雛形（agent 定義・権限設定・skill・起動入口）を置くこととした。型の構成ガイドの「同梱を既定で参照し、必要な文書だけ eject する」に拠る。eject と版の更新は `P-12` に委ねた。
+
+### 5.3. 照合で見つけた食い違い（PJR-AK5V の材料）
+
+- カタログは両 BPS を `P-01-01`〜`P-01-03` とするが、`cdfd-overview` には領域 `P-01` しかない（各 BPS の `U-01`）。
+- sf-index の `SF-SETUP-01` は CLI 列に `kata` を挙げるが、初期化は `kata` コマンドを使わず同梱 Kata を参照するだけである。`kata` の eject・install を `SF-SETUP-01`（`P-01`）と `SF-SETUP-02`（`P-12`）のどちらに置くかは照合時に決める。BPS 側では `P-12` に委ねた。
+- bes-index の `bes-project-launched` の発生条件「稼働構成にまだ登録されていない」に対し、稼働構成が既にあるリポジトリでは初期化が別のプロジェクトを登録しない。2 件目のプロジェクト追加の流れがどの領域に属するかが未定（`bps-init-required` の `U-02`）。
+- 初期化の後から Git hook・CI を足す構成の配布（`config scaffold`）を `P-01` と `P-12` のどちらとするかが未定（`bps-init-optional` の `U-03`）。
+- 既存 BPS（`bps-task-completion`・`bps-deliverable-evaluation`）とは扱う領域が重ならず、ID の食い違いはない。sf-index の `SF-SETUP-01` の代表 BPS・テスト対象と、CDFD の領域名・主な担当とは一致した。
+
+### 5.4. CHANGELOG に書く事項
+
+- なし（プロジェクトの製品仕様文書の追加で、SpecDojo の利用者向けの変更を含まないため）。
+
+### 5.5. 残課題
+
+- 型の grade は統合の後にオーケストレーターが流す。
+
+### 5.6. 2 回目の修正と検証
+
+- 必須の F003・F007・F009: 条件付き側の事前確認後も、必須側の共通構成を経てから条件付きの配置を行う順序と合流条件を明記した。登録簿なし・provider なしの出力と受入条件も分けた。
+- 必須の F008・F010: 途中停止と再開の受入行を追加した。既存ファイルの保持と `.gitignore` の不足分だけの追記を分けて判定する。
+- 条件付きの F001・F006・F007: 新規配置の対象を選択した不足分に限定し、未選択 provider を含む既存の雛形・起動入口・環境構成の保持と区別した。条件付き出力に対応する受入行も補った。
+- 条件付きの F002・F004・F008: `src/catalog/scaffold.ts` の生成エラーを停止の `E-04`、未解決項目の除外警告だけの場合を継続の `E-05` とした。警告とエラーが併存すれば停止を優先し、継続は後続配置から合流へ進み、除外項目を `P-03` に渡す。
+- 必須の F013、条件付きの F003・F009・F010: 再開は同じプロジェクト・元の導入条件・破損のない既存構成に限定し、必須側の `S-02` から全体を再実施する。初期化は既存設定を読み替えず、今回の入力から配置先を計算するため、条件変更・既存ファイル修復は `P-12` に渡す。
+- 再開の `_ASSUMPTION_` は、コードの照合と隔離した一時リポジトリでの実動確認に基づき外した。provider 配置先を書き込めない場合と、カタログ配置先を書き込めない場合の 2 ケースで `runInit` を停止させ、原因除去後に同じ入力で再実施した。前者は稼働構成・人間名簿の 2 ファイル、後者は加えて agent 名簿・実行既定値の計 4 ファイルが同一内容で残り、不足していた配置と次の手順の案内まで到達した。後者は後続の tmux 手順の作成も確認した。部分的に破損した既存ファイルの自動修復は、この確認の対象ではなく、再開の前提から除いた。
+- 明らかな誤りとして、一時ディレクトリの拒否条件を「ルート自体との一致」に直し、書き込み失敗の対象に共通構成も含めた（必須の F004・F005・F011）。必須の F001・F012 と条件付きの F005 のうち再開・条件付き出力の確認は major の修正に伴って反映した。
+- executor の検証: 変更した 3 文書の Prettier 整形、`npm run validate:history-links`、hook のカタログ検証（`node --import tsx tools/catalog-validate-if-configured.mjs`）と登録簿の派生ビュー生成（`node --import tsx src/specdojo.ts register build --project prj-0001`）、差分の空白検査が通った。カタログ検証は対象外の既存カタログの参照・未作成文書などを警告したが、エラーはなかった。
+
+### 5.7. 今回は直さなかった指摘と申し送り
+
+- 必須の F002（minor、未決事項の追跡先の追加）と F006（note、文量の指標）は、major と明らかな誤りだけを直す今回の範囲から外した。既存の未決事項と PJR-AK5V への照合材料は維持した。
+- CDFD の枝番は詳細の CDFD がないため決めず、両 BPS の `U-01` を残した。主担当のロールの帰属に関する必須の `U-04` も、初期化が実施者のロールを記録しないため `_ASSUMPTION_` のままとした。F013・F010 が指す再開の仮定と分けて扱った。
+- `status` は両 BPS とも `draft`。成果物カタログ・sf-index・bes-index・保護された設定・CHANGELOG・個票の状態は変更していない。CHANGELOG に書く事項は引き続きなし。
+- `lint:md`・`lint:mermaid` など指定された親検証は runner に委ねる。型の grade は executor で起動せず、統合後にオーケストレーターが再実行する。
+
+### 5.8. 3 回目の修正と検証
+
+- 条件付きの F001・F002・F006・F007・F008・F009・F010（いずれも E-03 の適用範囲）: `src/shared/provider-scaffold.ts`・`src/shared/lefthook-scaffold.ts`・`src/shared/slidev-scaffold.ts` で、既存の `package.json` は同名の script・依存を変えずにスキップし、不足分だけ足し、`package.json` がなければ作らずに足す項目を案内することを確かめた。これに合わせ、`E-03` をファイルごと配る構成（agent 定義・権限設定・skill、Dev Container・tmux の手順、Git hook・文書検査・CI・Prettier の設定、カタログの雛形）に限り、既存の値を保って項目を足す `package.json` の扱いを新しい `E-06` に分けた。`S-03`・`S-07`・`S-08` の出力、6章の provider と実行環境・検査の行、8章の受入（`E-03` は対象ファイルの差分なし、`E-06` は許した追加の差分だけ）をそろえた。
+- 決めた点: 新しい例外は既存の `E-04`・`E-05` の番号を変えないよう `E-06` とした。必須の BPS は既存構成の扱いを条件付きの BPS に従うとしているため、今回は変えていない。
+- 直さなかった指摘: 条件付きの F003・F004・F005（minor。再開の説明の重複と文量の指標）は major だけを直す範囲から外した。形式の壊れた `package.json`（`scripts` が object でないなど）では、provider の起動入口の追加は終了コード 1 を残して続き、Git hook・Slidev は例外で止まる。これは grade の指摘になく、今回の範囲から外した（次に手直しするときの材料）。CDFD の枝番の `_ASSUMPTION_`（`U-01`）は残した。これで最後の手直しとする。
+- executor の検証: 変更した 2 文書の Prettier 整形、`npm run validate:history-links` が通った。`lint:md`・`lint:mermaid` などの親の検証は runner に委ねる。型の grade は統合の後にオーケストレーターが流す。
+
+### 5.9. 3 回目の後の grade と夜の手直しの打ち切り
+
+- 3 回目の後の grade（run-id `bps-a3-2026-12-01`）は codex の上限で sol-review-executor から opus-review-executor へ切り替わって流れた。`bps-init-optional` は needs-work 95 になった。
+- 残った major は 1 件である（F001、文書どうしの整合）。条件どうしの整合を確かめる場所と対話での扱いが `bps-init-required` と食い違う。`bps-init-required` は S-02 ですべての整合を書き込む前に確かめ、E-01 では対話で同じ質問を出し直す。本書は S-02 を形式の確かめに限り、S-01 と E-01 で整合を確かめ、対話で問い直すのは provider がない場合だけとしている。`init` のコードに合わせて、どちらか一方に寄せる必要がある。
+- 夜の手直しは 2 回までと決めているため、この指摘は直さずに記録して止めた（specdojo-orchestrator）。ほかの major は CDFD のプロセス ID の `_ASSUMPTION_` だけである。
+
+## 6. 関連ドキュメント
+
+- 成果物: [[bps-init-required|初期セットアップ・必須プロセス]]、[[bps-init-optional|初期セットアップ・条件付きプロセス]]
+- 根拠: [[cdfd-overview|概念データフロー図（全体概要）]]、[[bes-index|業務イベント一覧]]、[[sf-index|システム化機能一覧]]、[[specdojo:quick-start-guide|Quick Start ガイド]]
+- 追跡先: [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]

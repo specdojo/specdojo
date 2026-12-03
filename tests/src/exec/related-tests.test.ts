@@ -135,7 +135,6 @@ describe("import and launched path extraction", () => {
   it("returns only relative import specifiers", () => {
     const text = [
       'import { a } from "../../src/a.js";',
-      'import type { B } from "./b.js";',
       'export { c } from "../c.js";',
       'import "./side-effect.js";',
       'const d = await import("../d.js");',
@@ -147,9 +146,20 @@ describe("import and launched path extraction", () => {
       "../../src/a.js",
       "../c.js",
       "../d.js",
-      "./b.js",
       "./side-effect.js",
     ]);
+  });
+
+  it("skips type-only import and export statements, which are erased at run time", () => {
+    const text = [
+      'import type { B } from "./b.js";',
+      'export type { E } from "./e.js";',
+      'import type {\n  F,\n  G,\n} from "./fg.js";',
+      'import { type H, h } from "./h.js";',
+      'import type from "./default-named-type.js";',
+    ].join("\n");
+
+    expect(relativeImportSpecifiers(text)).toEqual(["./default-named-type.js", "./h.js"]);
   });
 
   it("maps a built CLI entry to its source", () => {

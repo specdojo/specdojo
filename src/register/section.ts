@@ -73,6 +73,12 @@ export function validateSectionFile(
     throw new Error(`Cannot read section file: ${label}`, { cause: error });
   }
 
+  validateSectionBody(fileContent, filePath);
+  return fileContent;
+}
+
+/** 章の本文に `###` 以外の見出しが無いことを検査する。`label` はエラーに出す入力元の名前。 */
+export function validateSectionBody(fileContent: string, label: string): void {
   const tree = unified().use(remarkParse).parse(fileContent);
   const disallowed = findDisallowedHeading(tree);
   if (disallowed) {
@@ -80,11 +86,9 @@ export function validateSectionFile(
     const text = fileContent.split(/\r?\n/)[(line ?? 1) - 1] ?? "";
     throw new Error(
       `Section file must not contain markdown headings other than "###" subsection headings` +
-        ` (only "###" is allowed in a section body): ${filePath}:${line ?? "?"}: ${text.trim()}`,
+        ` (only "###" is allowed in a section body): ${label}:${line ?? "?"}: ${text.trim()}`,
     );
   }
-
-  return fileContent;
 }
 
 /**

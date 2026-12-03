@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-r2j1-orchestrator-skills-extraction
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   registered_at: "2026-11-29T03:11:49Z"
+  completed_at: "2026-11-29T21:24:50Z"
+  conclusion: オーケストレーターの本文から skill に切り出す機能を洗い出し、todo に分けた
 ---
 
 # PJR-R2J1 オーケストレーターの本文から skill に切り出す機能を洗い出す

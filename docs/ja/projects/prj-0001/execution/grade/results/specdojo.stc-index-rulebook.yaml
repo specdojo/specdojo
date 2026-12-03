@@ -3,12 +3,12 @@ version: 1
 document: specdojo:stc-index-rulebook
 path: docs/ja/specdojo/rulebooks/stc-index-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 97
-graded_at: "2026-11-23T01:51:55.812Z"
+score: 93
+graded_at: "2026-11-30T00:44:36.820Z"
 graded_by: opus-review-executor
-content_hash: f64c6c4c53d84fc02eb4feb10514eb35b46de01c5c9bafaee87560cbe8f31a0b
+content_hash: 7735d98ddf0015c726d14e07c4a709b36f3827c6a0bc6024f0ac9e9cdf69df47
 categories:
   purpose:
     score: 100
@@ -21,11 +21,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
     score: 75
 viewpoints:
@@ -69,8 +69,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-testability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -81,8 +81,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -101,17 +101,57 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
+    rule: vp-dev-testability
+    line: 188
+    anchor: >-
+      | 属さないテスト   | どの term
+      のテストコードの場所にも属さないテストは、生成のときの検査で見つけ、対象の表へ加えるか場所を移します                                                                       
+      |
+    message: 属さないテストを「生成のときの検査」で見つけるとしているが、生成のコマンドは将来課題（PJR-32BZ）で未導入とされている。コマンドが導入されるまでに、何をもって属さないテストを検出し、生成結果を確かめるのか（暫定の手作業の照合など）を示すべきである。
+    message_ja: 属さないテストを「生成のときの検査」で見つけるとしているが、生成のコマンドは将来課題（PJR-32BZ）で未導入とされている。コマンドが導入されるまでに、何をもって属さないテストを検出し、生成結果を確かめるのか（暫定の手作業の照合など）を示すべきである。
+  - id: F002
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 148
-    anchor: "- 分配は業務/価値境界→境界横断→運用境界の順で判断し、対象別のケース表とトレース列で追跡できるようにします。"
+    line: 157
+    anchor: "- 分配は業務/価値境界→境界横断→運用境界の順で判断します。分配結果は、主担当の term のテストコードの場所に観点の `describe` を置くことで追跡します。"
     message: >-
       分配方針の判断順「業務/価値境界→境界横断→運用境界」は、分割基準の「業務/価値境界→境界横断→データ境界→運用境界」からデータ境界だけが理由なく抜けており、データ境界で分けた term
       への分配をどう判断するか読み取れないため、データ境界を加えるか、除いた理由を明記すべきである。
     message_ja: >-
       分配方針の判断順「業務/価値境界→境界横断→運用境界」は、分割基準の「業務/価値境界→境界横断→データ境界→運用境界」からデータ境界だけが理由なく抜けており、データ境界で分けた term
       への分配をどう判断するか読み取れないため、データ境界を加えるか、除いた理由を明記すべきである。
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 157
+    anchor: "- 分配は業務/価値境界→境界横断→運用境界の順で判断します。分配結果は、主担当の term のテストコードの場所に観点の `describe` を置くことで追跡します。"
+    message: >-
+      分配結果を「主担当の term のテストコードの場所に観点の describe
+      を置く」ことだけで追跡するとしており、従担当（参照）の割り当てをテストコードと生成物のどこで追跡するかが定まっていない。従担当の側でも判定するテストを主担当の場所に置くのか、従担当の場所に同じ観点の describe
+      を置いてよいのかを明記すべきである。
+    message_ja: >-
+      分配結果を「主担当の term のテストコードの場所に観点の describe
+      を置く」ことだけで追跡するとしており、従担当（参照）の割り当てをテストコードと生成物のどこで追跡するかが定まっていない。従担当の側でも判定するテストを主担当の場所に置くのか、従担当の場所に同じ観点の describe
+      を置いてよいのかを明記すべきである。
+  - id: F004
+    severity: minor
+    rule: vp-ux-readability
+    line: 190
+    anchor: >-
+      `case_id`・`perspective_key`・`trace_key`
+      は自動化したテストに付けません。期待値は、商品Aを2個・60円で会計確定する場合「販売記録が1件（数量2・60円）でき、在庫が5個から3個になる」のように観測点と値をテスト名に示します。
+    message: >-
+      「`case_id`・`perspective_key`・`trace_key` は自動化したテストに付けません」とあるが、これらのキーの意味と出どころ（旧形式の対象別カタログの列であることや、stc-rulebook
+      の定義）を本書で示していないため、初見の読者が何を付けないのか判断できない。出どころへの参照か、一言の説明を添えるべきである。
+    message_ja: >-
+      「`case_id`・`perspective_key`・`trace_key` は自動化したテストに付けません」とあるが、これらのキーの意味と出どころ（旧形式の対象別カタログの列であることや、stc-rulebook
+      の定義）を本書で示していないため、初見の読者が何を付けないのか判断できない。出どころへの参照か、一言の説明を添えるべきである。
+size_metrics:
+  characters: 5886
+  operations_characters: 0
+  operations_ratio: 0

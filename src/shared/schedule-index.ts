@@ -337,6 +337,9 @@ export function buildScheduleIndex(projectPath: string): ScheduleIndex {
               ...(typeof taskAgent.reporter === "string" ? { reporter: taskAgent.reporter } : {}),
             }
           : undefined;
+      if (nodes.has(id)) throw new Error(`${f}: Duplicate task ID '${id}'.`);
+      const retired = Array.isArray(d["retired_task_ids"]) ? d["retired_task_ids"] : [];
+      if (retired.includes(id)) throw new Error(`${f}: Duplicate task ID '${id}' is retired.`);
       nodes.set(id, {
         id,
         ...(taskLocalId ? { local_id: taskLocalId } : {}),

@@ -96,7 +96,7 @@ scope:
   include_kinds: [work]
 ```
 
-同じ成果物を複数 strategy が選択しても構いません。生成 task ID は `T-<TRACK>-<local_id>-<suffix>` なので、各 track の作成・レビュー・完了状態は `exec refresh` と dashboard で別々に扱われます。成果物カタログを定義する track は `catalog_status: primary` の track です。`catalog_status` は登録簿から導き、track のドメインごとのカタログ計画（`approach: catalog-planning` の todo）がすべて `done` なら `primary` になります。旧 `tml-index.yaml` の値と食い違う場合は登録簿から導いた値を使い、警告を出します。別 track による再修正はその定義責任や所属ドメインを変更しません。`schedule strategy generate` は既存 strategy の catalog ごとの `local_ids` を維持し、選択外の成果物には rule やタスクを生成しません。
+同じ成果物を複数 strategy が選択しても構いません。生成 task ID は track ごとに分かれるため（短縮の規則は「タスクID」を参照）、各 track の作成・レビュー・完了状態は `exec refresh` と dashboard で別々に扱われます。成果物カタログを定義する track は `catalog_status: primary` の track です。`catalog_status` は登録簿から導き、track のドメインごとのカタログ計画（`approach: catalog-planning` の todo）がすべて `done` なら `primary` になります。旧 `tml-index.yaml` の値と食い違う場合は登録簿から導いた値を使い、警告を出します。別 track による再修正はその定義責任や所属ドメインを変更しません。`schedule strategy generate` は既存 strategy の catalog ごとの `local_ids` を維持し、選択外の成果物には rule やタスクを生成しません。
 
 計画成果物を Schedule に載せるプロジェクトでは、専用の `planning` ドメインと `planning` トラックを用います。人または agent が更新する計画入力は `kind: work`、track と milestones は `kind: generated` としてカタログへ登録します。ただし `sch-strategy-planning` 自身は `kind: control` とするか planning scope 外へ置き、strategy が自身の作成タスクを生成する循環を避けます。`dct-<domain>.yaml` 自身と `generated/` 配下の表示用生成物は Schedule 対象にしません。
 
@@ -210,9 +210,16 @@ default_phase_sets: [first-pass, finalize-pass]
 
 ### 2.4. タスクID
 
-タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。`id:` フィールドは `sch-track` の YAML に書かず、自動導出します。
+タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。新規の通常タスクで基本形式が 28 文字以内なら `id:` を省略し、自動導出します。
+
+28 文字を超える新規生成タスクは `T-<TRACK>-<4桁の乱数>`（例: `T-KATA-WAVE-6-PROJECT-8CX4`）に短縮し、`id:` を YAML に明記します。乱数は登録簿の項目 ID と同じ文字集合（`0123456789ABCDEFGHJKMNPQRSTVWXYZ`）を使い、track 内の既存・廃止 ID と重なれば引き直します。短縮しても28文字に収まらない track 名（21文字超）は、新しい組を追加する前に短い名前へ変更してください。`task_suffix` は段のメタデータとして維持します。
+
+`schedule build --force` でも、成果物と段（`local_id`・`phase_suffix`・`phase_set`・`phase_id`・`cycle`・`iteration`）が同じなら保存済みの ID を引き継ぎます。既存タスクに `id:` がない場合は従来の規則で導出した ID を引き継ぎ、再生成する YAML に明記します。横断 pass は `phase_id` で識別します。削除した ID は track の `retired_task_ids` に残し、使い回しません。この履歴を手で消さないでください。track 内で ID が重複すると `schedule build` と `exec validate` はエラーになります。`exec status`、ready と CPM の一覧は、ID の横に成果物と段を表示します。
+
+長い旧 ID と旧ハッシュ ID も再生成時に維持し、旧イベント・実行記録と状態の対応を保ちます。短縮は新しく追加する組だけに適用します。記録のパス長の目安と過去の記録の除外は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ```text
+# 基本形式（28文字を超える場合は短縮）
 # 反復なし
 T-LAUNCH-prj-overview-010
 
@@ -358,7 +365,7 @@ sch-track task
 
 ### 3.5. intent 宣言と approach の決定論的導出
 
-phase や owner rule に書く `approach` は、タスクの目的と実践の型が使える状態かどうかで決まります。目的は strategy の `approach_rules`、利用可能性は Kata に保存された grade を正本とし、strategy 生成時に facts を収集して都度導出します。
+phase や owner rule に書く `approach` は、タスクの目的と実践の型が使える状態かどうかで決まります。目的は strategy の `approach_rules`、利用可能性は Kata に保存された grade（配布物の Kata の例外は後述）を正本とし、strategy 生成時に facts を収集して都度導出します。
 
 | 段階     | 正本・担当                             | 出力                                                         |
 | -------- | -------------------------------------- | ------------------------------------------------------------ |
@@ -369,7 +376,7 @@ phase や owner rule に書く `approach` は、タスクの目的と実践の�
 | 構造生成 | コード（`schedule strategy generate`） | scope・profile・owner・gate・依存・milestone を持つ strategy |
 
 - `TaskIntent` 8 種は `author-deliverable`、`draft-with-context`、`bootstrap-kata-set`、`reflect-implementation`、`deduplicate-across-deliverables`、`improve-kata`、`confirm-deliverable`、`confirm-with-kata-set` です。同じ track や owner rule 内でも成果物ごとに別の rule へ分けられます。
-- `author-deliverable` は grade が `pass` の Kata を利用可能とし、`fully-guided` / `recipe-guided` / `freeform` を導出します。他の intent は目的別の `bootstrap` / `retrofit` / 横断整理 / maintenance / finalize 系へ一意に写像します。
+- `author-deliverable` は grade が `pass` の Kata を利用可能とし、`fully-guided` / `recipe-guided` / `freeform` を導出します。npm package から解決された配布物の Kata（eject していないもの）は、project の grade の記録も frontmatter の grade も無ければ利用可能とみなし、そのことを `WARN:` の理由に示します。eject した Kata と project が書いた Kata は grade を必要とします。他の intent は目的別の `bootstrap` / `retrofit` / 横断整理 / maintenance / finalize 系へ一意に写像します。
 - `bootstrap` は `bootstrap_scope`（作成条件から必要と判断し、一式で初期整備する実践の型）と理由の記載が必要です。`not-needed` またはすべて利用可能な型を対象にできません。`retrofit` は解決済みの `evidence_refs` が 1 件以上必要です。
 - intent の欠落・重複、必要な grade や追加パラメータの欠落、参照切れがある場合は暫定 approach を使わず生成を停止します。
 - 標準 profile は `bootstrap`、`retrofit`、`draft`、`fully-guided`、`recipe-guided`、`freeform`、4種の maintenance、横断整理、`finalize` / `bootstrap-finalize` を、固定の phase ID・suffix・duration・execution・mode・agent pipeline へ写像します。`not-needed` の型に対応する maintenance は生成せず、成果物ごとに異なる profile は `owner_rules[].phase_sets` で分けます。

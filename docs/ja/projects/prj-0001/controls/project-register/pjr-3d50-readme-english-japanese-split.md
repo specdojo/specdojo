@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3d50-readme-english-japanese-split
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: PO
   registered_at: "2026-11-29T09:30:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:21:30Z"
+  conclusion: README を英語の README.md と日本語の README.ja.md に分け、頭に言語のリンクを置いた
   derived_from:
     - PJR-82H2
 ---

@@ -124,7 +124,8 @@ describe("generateDeliverablePlan", () => {
       target,
     });
 
-    expect(outPath).toMatch(/\/runs\/schedule\/only-a\/[^/]+\/plan\.md$/);
+    // The returned path is native; compare it with `/` separators.
+    expect(outPath.replaceAll("\\", "/")).toMatch(/\/runs\/schedule\/only-a\/[^/]+\/plan\.md$/);
     const plan = readFileSync(outPath, "utf8");
     expect(plan).toContain("task_id: only-a");
     expect(plan).toContain("criterion for only-a");

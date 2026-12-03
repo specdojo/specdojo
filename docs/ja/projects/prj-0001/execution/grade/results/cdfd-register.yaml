@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: cdfd-register
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 98
+graded_at: "2026-12-01T19:52:46.613Z"
+graded_by: sol-review-executor
+content_hash: 7e3d7dcd75887084280c839a7eba64588c48a8568a7806224c4f6fc6278ba13d
+source_hashes:
+  catalog-entry: 3608e3ab9569d20d42daae270ce39f209e652feabe54cdf4c501a59b2dd0fec7
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 100
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 94
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 2
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 176
+    anchor: >-
+      | `E-02-04` | `P-02-03`、`P-02-04` | 状態変更の前提を満たさない（終えた項目への待機・終了・却下・延期、活動中の項目の再開、`note` の却下・延期、`note`
+      の結論なしの終了、個票の作業内容の表が終了の条件を満たさない、空の待機理由） | その項目の状態変更                                                                
+      |
+      個票・イベントを変更せず、拒否の理由を示す                                                                                                                                                                
+      |
+      先に再開する、結論・待機理由を補う、または作業内容の表を整えてから再実施する                                                                                                                                                
+      |
+    message: >-
+      E-02-04 は、終えた項目への状態変更、活動中の項目の再開、note の却下・延期・結論なしの終了など、stsd-register-entry の「5.1. 共通条件と審査・承認」「5.5.
+      現行制約との対応」にある条件を再掲している。条件の列挙を該当節への参照に置き換え、ここには停止範囲・拒否時の扱い・再開位置を残せば判断情報を失わず重複を減らせる。
+    message_ja: >-
+      E-02-04 は、終えた項目への状態変更、活動中の項目の再開、note の却下・延期・結論なしの終了など、stsd-register-entry の「5.1. 共通条件と審査・承認」「5.5.
+      現行制約との対応」にある条件を再掲している。条件の列挙を該当節への参照に置き換え、ここには停止範囲・拒否時の扱い・再開位置を残せば判断情報を失わず重複を減らせる。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 176
+    anchor: >-
+      | `E-02-04` | `P-02-03`、`P-02-04` | 状態変更の前提を満たさない（終えた項目への待機・終了・却下・延期、活動中の項目の再開、`note` の却下・延期、`note`
+      の結論なしの終了、個票の作業内容の表が終了の条件を満たさない、空の待機理由） | その項目の状態変更                                                                
+      |
+      個票・イベントを変更せず、拒否の理由を示す                                                                                                                                                                
+      |
+      先に再開する、結論・待機理由を補う、または作業内容の表を整えてから再実施する                                                                                                                                                
+      |
+    message: >-
+      DC-003 は状態の定義と遷移を STSD への参照に留めることを求めるが、E-02-04 は終端からの変更禁止、活動中からの再開禁止、note の終了条件などを本文で再規定している。遷移の許否条件は STSD
+      の該当節へ参照を集約する必要がある。
+    message_ja: >-
+      DC-003 は状態の定義と遷移を STSD への参照に留めることを求めるが、E-02-04 は終端からの変更禁止、活動中からの再開禁止、note の終了条件などを本文で再規定している。遷移の許否条件は STSD
+      の該当節へ参照を集約する必要がある。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 3
+  total: 4
+  unsatisfied:
+    DC-003:
+      - ARC
+  detail_ref: cdfd-register-grade-criteria
+size_metrics:
+  characters: 8279
+  sample: specdojo:cdfd-sample
+  sample_characters: 8858
+  sample_ratio: 0.93
+  previous_characters: 7274
+  growth_ratio: 1.14
+  operations_characters: 179
+  operations_ratio: 0.02

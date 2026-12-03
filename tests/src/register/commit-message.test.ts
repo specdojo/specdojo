@@ -1,5 +1,40 @@
 import { describe, expect, it } from "vitest";
-import { registerCommitMessageFromParagraphs } from "../../../src/register/register.js";
+import {
+  defaultRegisterCommitMessage,
+  registerCommitMessageFromParagraphs,
+} from "../../../src/register/register.js";
+
+describe("defaultRegisterCommitMessage", () => {
+  it("keeps the single-item subject with the ID in the scope", () => {
+    expect(defaultRegisterCommitMessage("close", [{ id: "PJR-AAAA", title: "題名  A" }])).toBe(
+      "docs(register PJR-AAAA): close 題名 A",
+    );
+  });
+
+  it("lists every ID in the subject and one ID and title per body line for a batch", () => {
+    const actual = defaultRegisterCommitMessage("close", [
+      { id: "PJR-AAAA", title: "題名 A" },
+      { id: "PJR-BBBB", title: "題名 B" },
+    ]);
+
+    expect(actual).toBe(
+      "docs(register): close PJR-AAAA, PJR-BBBB\n\n- PJR-AAAA: 題名 A\n- PJR-BBBB: 題名 B",
+    );
+  });
+
+  it("truncates the subject and each body line to 100 characters", () => {
+    const results = Array.from({ length: 12 }, (_, index) => ({
+      id: `PJR-${String(index).padStart(4, "0")}`,
+      title: "x".repeat(120),
+    }));
+
+    const lines = defaultRegisterCommitMessage("close", results).split("\n");
+
+    expect(lines.every((line) => line.length <= 100)).toBe(true);
+    expect(lines[0]!.endsWith("…")).toBe(true);
+    expect(lines).toHaveLength(14);
+  });
+});
 
 describe("registerCommitMessageFromParagraphs", () => {
   it("joins repeated -m values as paragraphs like git commit -m", () => {

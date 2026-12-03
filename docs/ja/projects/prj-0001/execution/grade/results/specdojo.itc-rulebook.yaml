@@ -3,17 +3,17 @@ version: 1
 document: specdojo:itc-rulebook
 path: docs/ja/specdojo/rulebooks/itc-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-11-23T01:49:13.812Z"
+score: 91
+graded_at: "2026-11-30T01:30:57.467Z"
 graded_by: opus-review-executor
-content_hash: 6df1cd9beb95c5e17c1a6586ec1b9d239229332b70558ffce276102b9ff75d2d
+content_hash: d096ecacfb6ff0031ff51a7343bc1bdf037afcf4d92d48cb178ab20f23387aef
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -21,9 +21,9 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 83
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 92
   consistency:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -84,8 +84,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -93,8 +93,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -104,50 +104,104 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 137
-    anchor: "- ケースは代表→境界→重大例外の順で増やし、直積は作らない。"
+    line: 109
+    anchor: "- **判断基準**: 「生成の前提」の版とレポートから再生成すると同じ表が得られ、サマリの件数が表の行数と一致し、`failed`・`未実行`・`未実施` がすべて名指しされていること。"
     message: >-
-      本文137行目の「ケースは代表→境界→重大例外の順で増やし、直積は作らない。」は itc-index の「条件の立て方（共通）」の再掲で、直積の禁止は本書の禁止事項（本文150行目）とも重なるため、削除するか itc-index
-      への参照に置き換えること。
+      本文112行目の判断基準「サマリの件数が表の行数と一致し、`failed`・`未実行`・`未実施`
+      がすべて名指しされていること」は「生成の手順」の手順5・6の言い直しになっているため、「『生成の手順』の手順5・6を満たし、『生成の前提』から再生成して同じ表が得られること」のように参照へ縮めること。
     message_ja: >-
-      本文137行目の「ケースは代表→境界→重大例外の順で増やし、直積は作らない。」は itc-index の「条件の立て方（共通）」の再掲で、直積の禁止は本書の禁止事項（本文150行目）とも重なるため、削除するか itc-index
-      への参照に置き換えること。
+      本文112行目の判断基準「サマリの件数が表の行数と一致し、`failed`・`未実行`・`未実施`
+      がすべて名指しされていること」は「生成の手順」の手順5・6の言い直しになっているため、「『生成の手順』の手順5・6を満たし、『生成の前提』から再生成して同じ表が得られること」のように参照へ縮めること。
   - id: F002
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 128
-    anchor: "- 観点の分割・統合で保証内容が変わる場合は、新しい `perspective_key` と `case_id` を採番し、旧ケースの行は残して備考に移行先の `case_id` を書く。"
+    rule: vp-dev-implementation-readiness
+    line: 65
+    anchor: "| 4    | 実行結果のサマリ           | ○    | テストの一覧と自動化しないテストのケース     |"
     message: >-
-      本文128行目の「旧ケースの行は残して備考に移行先の `case_id` を書く」と本文118行目の「備考へ理由を残す」は、itc-index
-      の「ケース表の共通カラム」に備考列がないため書く先が定まらない。トレース表の備考に書くのか、ケース表に列を足すのかを明記すること。
+      「実行結果のサマリ」は生成元しか定めておらず、itc-sample が使う「区分（自動化したテスト／自動化しないテストのケース）×
+      `passed`・`failed`・`skipped`・`未実行`・`未実施`・合計」の表の形が本書にないため、生成コマンド（PJR-32BZ）でも手作業でも出力がぶれないよう、サマリの行と列（該当しない欄は
+      `-`）を「テストの一覧の列」と同じように定義すること。
     message_ja: >-
-      本文128行目の「旧ケースの行は残して備考に移行先の `case_id` を書く」と本文118行目の「備考へ理由を残す」は、itc-index
-      の「ケース表の共通カラム」に備考列がないため書く先が定まらない。トレース表の備考に書くのか、ケース表に列を足すのかを明記すること。
+      「実行結果のサマリ」は生成元しか定めておらず、itc-sample が使う「区分（自動化したテスト／自動化しないテストのケース）×
+      `passed`・`failed`・`skipped`・`未実行`・`未実施`・合計」の表の形が本書にないため、生成コマンド（PJR-32BZ）でも手作業でも出力がぶれないよう、サマリの行と列（該当しない欄は
+      `-`）を「テストの一覧の列」と同じように定義すること。
   - id: F003
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 87
-    anchor: "- 結合として保証する振る舞いを、動詞で始まる箇条書きで3〜7個程度示す（例: API入力を永続化モデルへ変換する／同一要求の冪等性を保証する）。"
+    rule: vp-dev-implementation-readiness
+    line: 75
+    anchor: "| 観点         | テストコードの最上位の `describe` の名前                                             |"
     message: >-
-      本文87行目の「動詞で始まる箇条書き」は、同じ行の例「API入力を永続化モデルへ変換する」や itc-sample
-      の責務の各行（目的語から始まり動詞で終わる）と食い違うため、「振る舞いを表す述語で終わる箇条書き」など日本語の語順に合う表現に改めること。
+      「観点」列は「最上位の `describe` の名前」とだけ定め、手順5で検出する最上位の `describe` の外にあるテスト（観点のないテスト）を一覧の「観点」列にどう書くか（空欄、`（観点なし）`
+      など）が決まっていないため、その表記を明記すること。
     message_ja: >-
-      本文87行目の「動詞で始まる箇条書き」は、同じ行の例「API入力を永続化モデルへ変換する」や itc-sample
-      の責務の各行（目的語から始まり動詞で終わる）と食い違うため、「振る舞いを表す述語で終わる箇条書き」など日本語の語順に合う表現に改めること。
+      「観点」列は「最上位の `describe` の名前」とだけ定め、手順5で検出する最上位の `describe` の外にあるテスト（観点のないテスト）を一覧の「観点」列にどう書くか（空欄、`（観点なし）`
+      など）が決まっていないため、その表記を明記すること。
   - id: F004
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 117
-    anchor: "- 観点・ケース表の「トレース」列は仕様IDを直書きせず `TR-01` / `TR-01,TR-02` のように記載する。根拠の追加時は先にトレース表へ行を追加する。"
+    rule: vp-qe-omissions-consistency
+    line: 126
+    anchor: "| 外部サービスとの実疎通を自動化しないケースとして恒久化する         | 外部要因で結果が揺れ、外部結合テストへ分ける責務のため |"
     message: >-
-      本文117行目はケース表のトレース列に仕様IDを直書きせず `TR-xx` を書くと定めるが、itc-index-rulebook の「ケース表の共通カラム」はトレース列を「根拠仕様（BAC・NFR・BR 等）の
-      ID。従担当の場合は主担当側の `case_id` も記す」と定義しており食い違うため、どちらかに揃え、従担当の場合に `TR-xx` と主担当 `case_id` をどう併記するかを本書に明記すること。
+      禁止事項「外部サービスとの実疎通を自動化しないケースとして恒久化する」は「恒久化」の語のせいで一時的な記載なら認めるように読め、itc-index-rulebook
+      の「テストコードの共通規則」（自動化しない理由は依存障害に限る）や「外部 API・外部サービスは実疎通せず ET で担保する」と食い違うため、「外部サービスとの実疎通を自動化しないケースに書く」と言い切ること。
     message_ja: >-
-      本文117行目はケース表のトレース列に仕様IDを直書きせず `TR-xx` を書くと定めるが、itc-index-rulebook の「ケース表の共通カラム」はトレース列を「根拠仕様（BAC・NFR・BR 等）の
-      ID。従担当の場合は主担当側の `case_id` も記す」と定義しており食い違うため、どちらかに揃え、従担当の場合に `TR-xx` と主担当 `case_id` をどう併記するかを本書に明記すること。
+      禁止事項「外部サービスとの実疎通を自動化しないケースとして恒久化する」は「恒久化」の語のせいで一時的な記載なら認めるように読め、itc-index-rulebook
+      の「テストコードの共通規則」（自動化しない理由は依存障害に限る）や「外部 API・外部サービスは実疎通せず ET で担保する」と食い違うため、「外部サービスとの実疎通を自動化しないケースに書く」と言い切ること。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 68
+    anchor: "- 「概要」には、結合のまとまり・経路・根拠仕様・テストコードの場所・依存の扱いを対象の表から写す。"
+    message: >-
+      「概要」に「依存の扱い」を対象の表から写すとし（本文69行目）、依存を対象別に変える場合は対象の表を改訂するとしている（本文12行目）が、itc-index-rulebook
+      が定める対象の表の列（`itc-＜term＞`・結合のまとまり・経路・根拠仕様・テストコードの場所・括った理由）に「依存の扱い」がなく、itc-sample も itc-index
+      の「内部結合テスト共通の境界/依存の扱い」を参照しているため、「依存の扱い」は itc-index の同章を参照して写すと改めるか、itc-index-rulebook の対象の表に列を足すかのどちらかに揃えること。
+    message_ja: >-
+      「概要」に「依存の扱い」を対象の表から写すとし（本文69行目）、依存を対象別に変える場合は対象の表を改訂するとしている（本文12行目）が、itc-index-rulebook
+      が定める対象の表の列（`itc-＜term＞`・結合のまとまり・経路・根拠仕様・テストコードの場所・括った理由）に「依存の扱い」がなく、itc-sample も itc-index
+      の「内部結合テスト共通の境界/依存の扱い」を参照しているため、「依存の扱い」は itc-index の同章を参照して写すと改めるか、itc-index-rulebook の対象の表に列を足すかのどちらかに揃えること。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 95
+    anchor: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。"
+    message: >-
+      本文95行目と手順3は `specdojo test-docs generate` で生成するとしているが、itc-sample の「生成の前提」は「rulebook
+      の『生成の手順』による手作業（生成のコマンドは未実装）」のままで、itc-index-rulebook の「メモ / 将来課題」も生成のコマンド（PJR-32BZ）の導入を候補に残しているため、コマンドが使えることを前提に
+      sample の生成の手段と itc-index-rulebook の記載を揃えるか、手作業で生成する場合の扱いを本書に残すこと。
+    message_ja: >-
+      本文95行目と手順3は `specdojo test-docs generate` で生成するとしているが、itc-sample の「生成の前提」は「rulebook
+      の『生成の手順』による手作業（生成のコマンドは未実装）」のままで、itc-index-rulebook の「メモ / 将来課題」も生成のコマンド（PJR-32BZ）の導入を候補に残しているため、コマンドが使えることを前提に
+      sample の生成の手段と itc-index-rulebook の記載を揃えるか、手作業で生成する場合の扱いを本書に残すこと。
+  - id: F007
+    severity: minor
+    rule: vp-ux-readability
+    line: 79
+    anchor: "| テストコード | テストコードのパス。テストコードの場所の中の記載順に並べ、同じ観点の行を続けて並べる |"
+    message: 「テストコード」列の説明に「テストコードの場所の中の記載順に並べ、同じ観点の行を続けて並べる」という一覧全体の行の並べ方が混ざっていて、列の値の定義と区別しにくく、複数ファイルのあいだの並べ方（ファイルパス順など）も曖昧なため、並べ方を表の外の箇条書きに出し、ファイルの間の順序も明記すること。
+    message_ja: 「テストコード」列の説明に「テストコードの場所の中の記載順に並べ、同じ観点の行を続けて並べる」という一覧全体の行の並べ方が混ざっていて、列の値の定義と区別しにくく、複数ファイルのあいだの並べ方（ファイルパス順など）も曖昧なため、並べ方を表の外の箇条書きに出し、ファイルの間の順序も明記すること。
+  - id: F008
+    severity: minor
+    rule: vp-ops-operability
+    line: 99
+    anchor: >-
+      3. `npx specdojo test-docs generate --config <設定のパス>` を実行する。コマンドは対象の表の行を「概要」に、根拠仕様を `based_on`
+      に写し、「テストの一覧」と「実行結果のサマリ」を生成し、前の版の「自動化しないテストのケース」を引き継ぐ。
+    message: >-
+      手順4「前の版の『自動化しないテストのケース』を引き継ぐ」に、新しい版で生成するとき前の版の結果をそのまま残すのか `未実施` に戻すのか、どんな変更（生成元の版の変更など）で実施し直すのかの決まりがなく、古い版の
+      `passed` が新しい版の結果としてサマリに数えられるおそれがあるため、引き継ぐときの結果の扱いを明記すること。
+    message_ja: >-
+      手順4「前の版の『自動化しないテストのケース』を引き継ぐ」に、新しい版で生成するとき前の版の結果をそのまま残すのか `未実施` に戻すのか、どんな変更（生成元の版の変更など）で実施し直すのかの決まりがなく、古い版の
+      `passed` が新しい版の結果としてサマリに数えられるおそれがあるため、引き継ぐときの結果の扱いを明記すること。
+size_metrics:
+  characters: 4487
+  previous_characters: 4433
+  growth_ratio: 1.01
+  operations_characters: 0
+  operations_ratio: 0

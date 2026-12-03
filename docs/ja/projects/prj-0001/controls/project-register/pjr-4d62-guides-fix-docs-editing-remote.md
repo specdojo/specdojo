@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4d62-guides-fix-docs-editing-remote
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-29T05:23:04Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:15:02Z"
+  conclusion: docs-editing-guide と remote-host-development-guide の導入手順を今の版に合わせた
   derived_from:
     - PJR-X250
 ---

@@ -3,12 +3,12 @@ version: 1
 document: specdojo:cdfd-overview-rulebook
 path: docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-11-23T20:17:05.777Z"
-graded_by: sonnet-review-executor
-content_hash: 50bf5b72aabcb4d71c5d15b6010dab9110a7542a166e3865ac90de2089c1ca05
+score: 97
+graded_at: "2026-12-02T22:32:50.950Z"
+graded_by: sol-review-executor
+content_hash: dc72a2d8c3108970a0815b8fb7b1200b31d3bf663a89207bfb67975a4b04e892
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-implementation-readiness:
     level: 4
     score: 100
@@ -101,10 +101,17 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 5
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 73
+    anchor: 対象業務または運用が何を扱うかを一文で定義します。詳細な効果・指標・実装方式は列挙しません。
+    message: 導入文を一文、目的を1〜2文、対象と対象外を各1文とする条件は、本文56〜58行と73・77・83行で重複しているため、一方を参照に置き換えるか統合し、記述ガイドには例や追加の判断条件を残すことで、判断情報を失わず重複を減らす必要がある。
+    message_ja: 導入文を一文、目的を1〜2文、対象と対象外を各1文とする条件は、本文56〜58行と73・77・83行で重複しているため、一方を参照に置き換えるか統合し、記述ガイドには例や追加の判断条件を残すことで、判断情報を失わず重複を減らす必要がある。
+  - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
     line: 118
@@ -117,7 +124,7 @@ findings:
     message_ja: >-
       物理保管をトランザクションデータ表の末尾へ例外として併記し、章冒頭または凡例で併記が分類への所属を意味しないと説明する規則に対し、recipe の「データストア」章に物理保管の問い・コツがなく、sample
       の章冒頭にも併記の説明がないため、recipe と sample へ同規則を反映する必要がある。（sample は反映済みだが recipe は未反映）
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
     line: 15
@@ -128,3 +135,33 @@ findings:
     message_ja: >-
       rulebook は既定の構成方式を「プロセスグループ方式」と定めているが、recipe（作成前に集める情報・各章の書き方）、sample（概念データフロー章冒頭）、template（コメントと
       TODO）は「今の方式」を使い続けており、Kata 間で方式名が食い違って読み手が混乱するため、「プロセスグループ方式」へ統一する必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 128
+    anchor: "- 対象範囲内の参加者は領域の担当であり、外部主体にしません。外部主体は対象範囲外の入力元・出力先に限ります。起点イベントは領域表に置きますが、系統の関係を描く方式では系統の入口を図示できます。"
+    message: >-
+      系統の入口イベントを全体概要に図示できる規則に対し、D2 記法ルールの概念対応表と「色と線の決まり」は event をユースケース別の開始・終了、event_flow
+      をシーケンス図用としており、入口イベントに使う記号と線種を一貫して選べないため、同方式への適用条件または本書との優先関係を明記する必要がある。
+    message_ja: >-
+      系統の入口イベントを全体概要に図示できる規則に対し、D2 記法ルールの概念対応表と「色と線の決まり」は event をユースケース別の開始・終了、event_flow
+      をシーケンス図用としており、入口イベントに使う記号と線種を一貫して選べないため、同方式への適用条件または本書との優先関係を明記する必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 137
+    anchor: >-
+      章冒頭で「位置づけと用語定義」にある詳細化の分担と、状態定義の正本を示します。内部プロセスは二重管理しません。ユースケース別の構造は [[specdojo:cdfd-uc-rulebook|ユースケース別 CDFD
+      作成ルール]] に従います。
+    message: >-
+      参照先の cdfd-uc-rulebook の「描き方の選択」は共用領域の内部を全体概要または詳細文書の一か所で描くと定めているが、本書10・84・124・172行は内部処理・内部領域・例外分岐を詳細 CDFD
+      へ委ねているため、共用領域の内部を置ける文書を両 rulebook で統一し、全体概要の粒度に相反する指示を残さない必要がある。
+    message_ja: >-
+      参照先の cdfd-uc-rulebook の「描き方の選択」は共用領域の内部を全体概要または詳細文書の一か所で描くと定めているが、本書10・84・124・172行は内部処理・内部領域・例外分岐を詳細 CDFD
+      へ委ねているため、共用領域の内部を置ける文書を両 rulebook で統一し、全体概要の粒度に相反する指示を残さない必要がある。
+size_metrics:
+  characters: 7640
+  previous_characters: 7523
+  growth_ratio: 1.02
+  operations_characters: 151
+  operations_ratio: 0.02

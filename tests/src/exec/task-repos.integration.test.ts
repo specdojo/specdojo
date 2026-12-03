@@ -42,7 +42,6 @@ import { gitOutput, gitResult, type ExecWorktree } from "../../../src/exec/workt
 import {
   commitProductWorktrees,
   integrateTaskRepositories,
-  mergeProductIntoTarget,
   productMergeBlockers,
   projectMergeBlockers,
   syncTaskWorktreesWithIntegrationTargets,
@@ -278,6 +277,39 @@ afterEach(() => {
 });
 
 describe("multi-repository task worktrees", () => {
+  it("rejects preparing a missing product repository with its name and resolved path", async () => {
+    const fixture = setup();
+    const missingRoot = join(fixture.repo, "missing-product");
+    const products = resolveProductRepos(fixture.repo, {
+      repos: [{ name: "missing", path: "missing-product" }],
+    });
+
+    await expect(
+      ensureProductWorktrees({
+        products,
+        worktreeBase: fixture.worktreeBase,
+        taskId: WORKTREE_TASK_ID,
+      }),
+    ).rejects.toThrow(
+      `Product repository "missing" does not exist: ${missingRoot} (check repos[].path)`,
+    );
+    expect(existsSync(join(fixture.worktreeBase, TASK_DIR_NAME, "missing"))).toBe(false);
+  });
+
+  it("blocks integration with the resolved path when the product checkout disappears", async () => {
+    const fixture = setup();
+    const worktree = await prepare(fixture);
+    const product = worktree.repos![0]!;
+    const missingRoot = join(fixture.repo, "missing-product");
+
+    expect(productMergeBlockers({ ...product, repoRoot: missingRoot })).toEqual([
+      {
+        repo: product.name,
+        message: `Product repository does not exist: ${missingRoot} (check repos[].path)`,
+      },
+    ]);
+  });
+
   it("creates <base>/<task>/project and one worktree per product repository", async () => {
     const fixture = setup();
 
@@ -645,7 +677,7 @@ describe("multi-repository task worktrees", () => {
   });
 
   it.each(["project", "product"])(
-    "rejects unrelated staged changes in the %s before merging any repository",
+    "preserves unrelated staged changes in the %s while integrating repositories",
     async (target) => {
       const fixture = setup();
       const worktree = await prepare(fixture);
@@ -654,19 +686,10 @@ describe("multi-repository task worktrees", () => {
       const checkout = target === "project" ? fixture.repo : app1.repoRoot;
       writeFile(join(checkout, "unrelated.txt"), "keep staged\n");
       git(checkout, "add", "unrelated.txt");
-      const roots = [fixture.repo, ...fixture.products.map((product) => product.repoRoot)];
-      const heads = roots.map((root) => git(root, "rev-parse", "HEAD"));
       const index = git(checkout, "diff", "--cached", "--binary");
 
-      await expect(integrateFixture(fixture, worktree)).rejects.toThrow(
-        /Staged changes.*unrelated\.txt.*git restore --staged/,
-      );
-      if (target === "product") {
-        await expect(mergeProductIntoTarget({ product: app1, message: "merge" })).rejects.toThrow(
-          /Staged changes/,
-        );
-      }
-      expect(roots.map((root) => git(root, "rev-parse", "HEAD"))).toEqual(heads);
+      await integrateFixture(fixture, worktree);
+      expect(gitResult(checkout, ["show", "HEAD:unrelated.txt"]).status).not.toBe(0);
       expect(git(checkout, "diff", "--cached", "--binary")).toBe(index);
       expect(readFileSync(join(checkout, "unrelated.txt"), "utf8")).toBe("keep staged\n");
     },

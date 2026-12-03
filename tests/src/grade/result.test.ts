@@ -1,6 +1,8 @@
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { format, resolveConfig } from "prettier";
 import { describe, expect, it } from "vitest";
 import { preserveStoredFindingSeverities } from "../../../src/grade/core.js";
 import {
@@ -45,15 +47,49 @@ function result(): GradeResult {
 }
 
 describe("grade result sidecar", () => {
-  it("writes one schema-tagged YAML file per document id", () => {
+  it("writes one schema-tagged YAML file per document id", async () => {
     const directory = mkdtempSync(join(tmpdir(), "specdojo-grade-result-"));
     try {
       const path = gradeResultPath(directory, "prj-0001:example");
-      expect(writeGradeResult(path, result())).toBe(true);
-      expect(writeGradeResult(path, result())).toBe(false);
+      expect(await writeGradeResult(path, result())).toBe(true);
+      expect(await writeGradeResult(path, result())).toBe(false);
       const content = readFileSync(path, "utf8");
       expect(content).toContain("grade-result.schema.yaml");
       expect(parseGradeResult(content, path)).toEqual(result());
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("writes a finding whose anchor contains double quotes in the form Prettier keeps", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "specdojo-grade-result-"));
+    try {
+      const path = gradeResultPath(directory, "prj-0001:example");
+      const stored = result();
+      stored.verdict = "fail";
+      stored.finding_counts.minor = 1;
+      stored.findings = [
+        {
+          id: "f-1",
+          severity: "minor",
+          rule: "vp-qe-verifiability",
+          line: 12,
+          anchor: 'report -> exec_lane.exec_cycle: "19. 判断事項"',
+          message: 'The label "19. 判断事項" does not match the process list.',
+        },
+      ];
+
+      // commit hook と同じ設定で整えられるよう、リポジトリの .prettierrc を一時ディレクトリへ写す。
+      copyFileSync(join(process.cwd(), ".prettierrc.yaml"), join(directory, ".prettierrc.yaml"));
+
+      await writeGradeResult(path, stored);
+      const content = readFileSync(path, "utf8");
+      const config = await resolveConfig(path);
+      const formatted = await format(content, { ...(config ?? {}), filepath: path });
+
+      expect(formatted).toBe(content);
+      expect(content).toContain("anchor: 'report -> exec_lane.exec_cycle: \"19. 判断事項\"'");
+      expect(parseGradeResult(content, path)).toEqual(stored);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
@@ -340,6 +376,28 @@ describe("grade result sidecar", () => {
     expect(retryFailed.accepted).toBe(false);
     expect(retryFailed.result.findings[0].message_ja).toBe("Run `npm test`.");
     expect(retryFailed.result.findings[1].message_ja).toBe("文書を追加してください。");
+  });
+});
+
+describe("gradeContentHash", () => {
+  it("returns the same hash for LF, CRLF and CR line endings", () => {
+    const lf = gradeContentHash(markdown);
+
+    expect(gradeContentHash(markdown.replaceAll("\n", "\r\n"))).toBe(lf);
+    expect(gradeContentHash(markdown.replaceAll("\n", "\r"))).toBe(lf);
+  });
+
+  it("keeps the hash of LF content equal to the plain SHA-256 of the content", () => {
+    // 既存の grade result の content_hash は LF の中身の SHA-256 で記録されている。
+    expect(gradeContentHash(markdown)).toBe(createHash("sha256").update(markdown).digest("hex"));
+  });
+
+  it("validates a CRLF checkout against a result recorded from the LF content", () => {
+    const stored = result();
+
+    expect(
+      validateGradeResult(stored, markdown.replaceAll("\n", "\r\n"), "docs/example.md"),
+    ).toEqual([]);
   });
 });
 

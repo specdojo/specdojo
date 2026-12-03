@@ -72,13 +72,32 @@ function diagnosticLine(output: string, kind: AgentLimitKind): string {
     : matched;
 }
 
-function timezoneOffsetMinutes(token: string | undefined): number | undefined {
+// An IANA zone such as "Asia/Tokyo", read at the observed time. Without this the offset fell back
+// to the process-local zone, which is only right when the host runs in that zone.
+function ianaZoneOffsetMinutes(zone: string, at: Date): number | undefined {
+  let name: string | undefined;
+  try {
+    name = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longOffset" })
+      .formatToParts(at)
+      .find((part) => part.type === "timeZoneName")?.value;
+  } catch (error) {
+    if (error instanceof RangeError) return undefined; // not a zone name
+    throw error;
+  }
+  if (name === "GMT") return 0;
+  const match = name?.match(/^GMT([+-])(\d{2}):(\d{2})$/);
+  if (!match) return undefined;
+  const sign = match[1] === "+" ? 1 : -1;
+  return sign * (Number.parseInt(match[2], 10) * 60 + Number.parseInt(match[3], 10));
+}
+
+function timezoneOffsetMinutes(token: string | undefined, at: Date): number | undefined {
   if (!token) return undefined;
   const normalized = token.trim().toUpperCase();
   if (normalized === "UTC" || normalized === "GMT" || normalized === "Z") return 0;
   if (normalized === "JST") return 9 * 60;
   const match = normalized.match(/^(?:UTC|GMT)?([+-])(\d{1,2})(?::?(\d{2}))?$/);
-  if (!match) return undefined;
+  if (!match) return token.includes("/") ? ianaZoneOffsetMinutes(token.trim(), at) : undefined;
   const hours = Number.parseInt(match[2], 10);
   const minutes = Number.parseInt(match[3] ?? "0", 10);
   if (hours > 23 || minutes > 59) return undefined;
@@ -163,7 +182,8 @@ function parseProviderReset(output: string, observedAt: Date): Date | undefined 
   // Provider CLIs commonly omit the timezone for a reset shown in the operator's local time
   // (for example, "try again at 1:29 AM"). In that form use the process-local offset.
   const offset =
-    timezoneOffsetMinutes(timeOnly[4] ?? timeOnly[5]) ?? -observedAt.getTimezoneOffset();
+    timezoneOffsetMinutes(timeOnly[4] ?? timeOnly[5], observedAt) ??
+    -observedAt.getTimezoneOffset();
   let hour = Number.parseInt(timeOnly[1], 10);
   const minute = Number.parseInt(timeOnly[2], 10);
   const meridiem = timeOnly[3]?.toLowerCase();

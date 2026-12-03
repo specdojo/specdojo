@@ -801,13 +801,24 @@ describe("specdojo init", () => {
         devcontainer.features?.["ghcr.io/rocker-org/devcontainer-features/apt-packages:1"]
           ?.packages,
       ).toContain("gh");
+      const worktreeDir = `/workspaces/stable-workspace/${basename(repo)}-worktrees`;
       expect(devcontainer.mounts).toEqual(
         expect.arrayContaining([
           expect.stringMatching(
             /^source=.+-specdojo-gh,target=\/home\/node\/\.config\/gh,type=volume$/,
           ),
+          // init writes run.worktree_base as ../<repository>-worktrees.
+          expect.stringMatching(
+            new RegExp(`^source=.+-specdojo-worktrees,target=${worktreeDir},type=volume$`, "u"),
+          ),
+          expect.stringMatching(
+            /^source=.+-specdojo-node-modules,target=\/workspaces\/stable-workspace\/\$\{localWorkspaceFolderBasename\}\/node_modules,type=volume$/,
+          ),
         ]),
       );
+      const postCreate = readFileSync(join(repo, ".devcontainer/post-create.sh"), "utf8");
+      expect(postCreate).toContain(`WORKTREE_DIR="${worktreeDir}"`);
+      expect(postCreate).toContain("npm ci --no-audit --no-fund");
       expect(existsSync(join(repo, ".devcontainer/vim/vimrc"))).toBe(true);
       expect(existsSync(join(repo, ".devcontainer/emacs/init.el"))).toBe(true);
       const extensions = JSON.parse(

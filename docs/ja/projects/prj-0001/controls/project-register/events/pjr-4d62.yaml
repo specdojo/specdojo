@@ -106,3 +106,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_705f1f5ab44140469a657735e145af57
+- v: 1
+  id: reg_3ab0a4e15ac749bebeaf78c6ad15f602
+  ts: "2026-11-29T21:15:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 変えたファイルが完了条件の対象の文書に収まり、対応結果に直した点と直さなかった点が書かれていることを確かめた（2026-11-30）。lint:md・validate:history-links と親の検証が通っている。対象は 2 冊
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: docs-editing-guide と remote-host-development-guide の導入手順を今の版に合わせた
+  previous_event_id: reg_206004ce0b004e5cb1b816c66aefdf35

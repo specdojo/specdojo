@@ -32,7 +32,7 @@ Spec道の道場である SpecDojo でプロジェクトを進めるときの業
 | 領域 ID | PDCA | プロセス領域 | 業務目的 | 主な担当 | 起点イベント |
 | --- | --- | --- | --- | --- | --- |
 | `P-01` | Plan | プロジェクト初期セットアップ | プロジェクトの推進環境を整備する。 | PO、ARC | PO が新しいプロジェクトを立ち上げた |
-| `P-12` | Action | 稼働構成管理 | 人間の承認に基づき SpecDojo の稼働構成を変更管理する。 | ARC | 稼働構成の変更要求が発生した |
+| `P-12` | Action | 稼働構成管理 | 人間の承認に基づき SpecDojo の稼働構成を変更管理する。承認を受けた変更の書き込みは Orchestrator（`P-14`）が代行できる。 | ARC | 稼働構成の変更要求が発生した |
 
 ### 3.2. register 系（P-02）
 
@@ -65,8 +65,8 @@ Spec道の道場である SpecDojo でプロジェクトを進めるときの業
 | 領域 ID | PDCA | プロセス領域 | 業務目的 | 主な担当 | 起点イベント |
 | --- | --- | --- | --- | --- | --- |
 | `P-07` | Do | タスク実行 | 実行可能なタスクを人または AI Agent が担当し、成果物と検証可能な実行結果を残す。 | PM（実担当は各タスクの owner ロール） | 実行指示された |
-| `P-08` | Check | 成果物評価 | editor から独立した runner が成果物や登録項目の対応結果を一度だけ確認し、品質や適合性を評価する。 | QE | 成果物の内容または評価コンテキストの変化に対する評価要求が発行された |
-| `P-11` | Action | タスク完了 | review phase で最新の grade・finding と完了条件を照合し、タスクの完了可否を確定して記録する。 | PO、PM | 最新の grade・finding と完了要求がそろった |
+| `P-08` | Check | 成果物評価 | editor から独立した runner が評価要求のある成果物を一度だけ確認し、品質や適合性を評価する。 | QE | 成果物の内容または評価コンテキストの変化に対する評価要求が発行された |
+| `P-11` | Action | タスク完了 | review phase で成果または対応結果を完了条件と照合し、タスクの完了可否を確定して記録する。 | PO、PM | 完了要求と照合材料がそろった（Schedule task は最新の grade・finding、登録項目は `P-08` を経ず result・個票の対応内容・統合差分・検証結果で照合） |
 
 ### 3.6. 文書の廃棄（非推奨化・保管）（P-13）
 
@@ -203,7 +203,7 @@ register_sys <- schedule: "track 計画"
 schedule_sys <- register: "epic 対応"
 schedule_sys -> schedule: "タスク計画"
 schedule_sys -> exec_plan: "実行計画"
-register_sys -> exec_cycle: "対応要求"
+register_sys -> exec_cycle: "対応要求（P-07 → P-11、P-08 を経由しない）"
 schedule_sys -> exec_cycle: "実行要求"
 register_sys <- exec_cycle: "Job 実行要求"
 schedule_sys <- exec_cycle: "Job 実行・評価要求"
@@ -422,7 +422,7 @@ orchestrator -> routine_sys: "定義要求"
 orchestrator -> exec_cycle: "実行要求"
 orchestrator -> deprecation: "廃棄要求"
 orchestrator <- config: "運転設定"
-orchestrator -> config: "承認済構成"
+orchestrator -> config: "承認済構成（P-12 の代行）"
 orchestrator <- register: "承認済項目"
 orchestrator -> register: "登録項目・決定"
 orchestrator <- exec_log: "実行状態"
@@ -436,11 +436,26 @@ schedule_sys -> exec_cycle: {style.opacity: 0}
 routine_sys -> exec_cycle -> deprecation: {style.opacity: 0}
 ```
 
-Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・実行記録を直接読み書きして PDCA を進める関係を示す。
+Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・実行記録を直接読み書きして PDCA を進める関係を示す。稼働構成への承認済構成の書き込みは、人の承認を条件に稼働構成管理（`P-12`）の作業を代行するものである。
 
 ## 6. 詳細 CDFD 一覧
 
-各系統の流れはユースケース別 CDFD でプロセス領域の単位に詳細化し、入口・引き渡し・終了のイベントとデータストアの読み書きを定める。
+各区分の内部はプロセスグループ別 CDFD で、各系統の流れはユースケース別 CDFD でプロセス領域の単位に詳細化し、入口・引き渡し・終了のイベントとデータストアの読み書きを定める。状態の定義と遷移は詳細 CDFD でも再定義せず、STSD に従う状態定義を正本とする。
+
+### 6.1. プロセスグループ別 CDFD
+
+<!-- prettier-ignore -->
+| プロセスグループ | 含む領域 | プロセスグループ別 CDFD |
+| --- | --- | --- |
+| プロジェクト構成の構築・管理 | `P-01`・`P-12` | `cdfd-project-config` |
+| register 系 | `P-02` | `cdfd-register` |
+| schedule 系 | `P-03`〜`P-04`・`P-09`〜`P-10` | `cdfd-schedule` |
+| routine 系 | `P-05`〜`P-06` | `cdfd-routine` |
+| 実行サイクル（実行・評価・完了） | `P-07`〜`P-08`・`P-11` | `cdfd-exec-cycle` |
+| 文書の廃棄（非推奨化・保管） | `P-13` | `cdfd-deprecation` |
+| Orchestrator | `P-14` | `cdfd-orchestrator` |
+
+### 6.2. ユースケース別 CDFD
 
 <!-- prettier-ignore -->
 | ケース ID | ユースケース（系統名） | 業務目的 | 対象系統・領域 | ユースケース別 CDFD |

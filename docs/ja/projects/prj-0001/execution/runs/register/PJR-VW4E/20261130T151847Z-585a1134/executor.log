@@ -1,0 +1,15 @@
+`grade` の `--kata` の説明を、kata の名前（rulebook の接頭辞。例: `cdfd`）と完全に一致するものだけを選ぶ書き方に直しました。途中までの文字列による前方一致はしないことも書きました。
+
+`npm run typecheck` は通りました。`lint:ts` と `test:unit` は、親の runner が実行する検証なので、ここでは流していません。
+
+- **`--help`:** `src/grade/command-shared.ts` の説明文を修正しました。
+- **コマンドリファレンス:** `docs/ja/specdojo/references/command-reference.md` の `--kata` の段落に、同じ内容を書きました。
+- **個票:** `pjr-vw4e-grade-kata-help.md` の作業内容の表と対応結果を更新しました。「CHANGELOG に書く事項」の小節には、区分 Changed と行の文案を書きました。`CHANGELOG.md` は変えていません。
+
+`Unknown kata` のエラーに近い名前の候補を出すかは、出さないと決めました。完了条件では実装者の判断とされており、今回は説明の修正に範囲を絞ったためです。単体テストも追加していません。
+
+`git status` には `pipeline-state.json` の変更も出ています。これは runner が管理するファイルで、私は編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"--kata の説明を完全一致と分かる文言に修正（--help とコマンドリファレンス）。候補提示は見送り。個票を更新。","handoff":["Unknown kata への近い名前の候補提示は、完了条件で executor 判断とされているため実装していない。必要なら別 todo で扱う。"],"validations":[{"command":"npm run typecheck","status":"passed","summary":"型エラーなし"}]}
+</specdojo_executor_evidence>

@@ -20,7 +20,8 @@ function executable(path: string, body: string): void {
   chmodSync(path, 0o755);
 }
 
-describe("host script Docker discovery", () => {
+// 偽の docker を実行ビットと shebang で PATH に置き、/bin/sh・/bin/bash で起動するため、Windows では外す。
+describe.skipIf(process.platform === "win32")("host script Docker discovery", () => {
   let root: string;
   let workspace: string;
   let bin: string;

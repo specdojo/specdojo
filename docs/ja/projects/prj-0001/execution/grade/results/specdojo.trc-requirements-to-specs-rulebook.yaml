@@ -3,12 +3,12 @@ version: 1
 document: specdojo:trc-requirements-to-specs-rulebook
 path: docs/ja/specdojo/rulebooks/trc-requirements-to-specs-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-11-23T19:23:47.094Z"
-graded_by: sonnet-review-executor
-content_hash: 9cb293d7cffc3cb3a162ab4c5382c3316c3879d481135f12f882289fc2b697e6
+score: 90
+graded_at: "2026-11-30T15:00:22.665Z"
+graded_by: opus-review-executor
+content_hash: 214f28d93f987d1abf252437c3627a886e660a6b2bf2119ae58b7415311490d3
 categories:
   purpose:
     score: 100
@@ -17,13 +17,13 @@ categories:
   planning:
     score: 100
   business:
-    score: 92
+    score: 100
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 83
   consistency:
@@ -51,8 +51,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -60,14 +60,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -104,38 +104,78 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 53
-    anchor: ""
-    message: 手順4で記録した仕様は別表で示すとの規定（72行）はあるが、本文要件の表は「別の表」のみで、同じ表に`なし`で並べる選択肢の記述（前回指摘の箇所）と整合させ、1つの方式に定める必要がある。
-    message_ja: 手順4で記録した仕様は別表で示すとの規定（72行）はあるが、本文要件の表は「別の表」のみで、同じ表に`なし`で並べる選択肢の記述（前回指摘の箇所）と整合させ、1つの方式に定める必要がある。
+    rule: vp-arc-conciseness
+    line: 57
+    anchor: >-
+      `specdojo trace specs --config <path>`（コマンドリファレンスの `trace`）で生成し、`--check`
+      で生成元との差が無いことを確かめます。差があるときは本書の表を直さず、生成し直します。コマンドは次の順に処理します。
+    message: 「生成した章は手編集せず生成元を直して再生成する」旨が本文11行・53行・57行・125行で繰り返されているため、全体方針の編集の境界に集約し、生成の手段の「差があるときは本書の表を直さず、生成し直します」は削るか参照に置き換えるとよい。
+    message_ja: 「生成した章は手編集せず生成元を直して再生成する」旨が本文11行・53行・57行・125行で繰り返されているため、全体方針の編集の境界に集約し、生成の手段の「差があるときは本書の表を直さず、生成し直します」は削るか参照に置き換えるとよい。
   - id: F002
     severity: minor
-    rule: vp-qe-verifiability
-    line: 53
-    anchor: ""
-    message: "本文要件はマトリクスで母集団の全要求を並べ、要求に対応しない仕様は別表とするため、前回の矛盾は縮小した。ただし要求に対応しない仕様のギャップ記入条件（例: 空の宣言をどう書くか）は未規定で、判定が書き手に依存する。"
-    message_ja: "本文要件はマトリクスで母集団の全要求を並べ、要求に対応しない仕様は別表とするため、前回の矛盾は縮小した。ただし要求に対応しない仕様のギャップ記入条件（例: 空の宣言をどう書くか）は未規定で、判定が書き手に依存する。"
+    rule: vp-dev-implementation-readiness
+    line: 57
+    anchor: >-
+      `specdojo trace specs --config <path>`（コマンドリファレンスの `trace`）で生成し、`--check`
+      で生成元との差が無いことを確かめます。差があるときは本書の表を直さず、生成し直します。コマンドは次の順に処理します。
+    message: >-
+      生成の設定のキー（`id`・要求文書の指定・`items`・抽出範囲・`based_on`・`context`）が本文に散在し、要求文書と抽出範囲のキー名も設定の
+      schema・雛形への参照もないため、設定の項目を一か所にまとめるか、正本への参照を示す必要がある。
+    message_ja: >-
+      生成の設定のキー（`id`・要求文書の指定・`items`・抽出範囲・`based_on`・`context`）が本文に散在し、要求文書と抽出範囲のキー名も設定の
+      schema・雛形への参照もないため、設定の項目を一か所にまとめるか、正本への参照を示す必要がある。
   - id: F003
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 79
-    anchor: "- **判断基準**: どのレビュー・変更判断に使い、どのリリースや領域の要求を対象とするかが分かること。"
-    message: 判定表は `draft` と `ready` だけを扱い、`deprecated` など他の status の対応仕様がある場合の充足状況が定義されていないため、規定する必要がある。
-    message_ja: 判定表は `draft` と `ready` だけを扱い、`deprecated` など他の status の対応仕様がある場合の充足状況が定義されていないため、規定する必要がある。
+    rule: vp-qe-verifiability
+    line: 85
+    anchor: どの母集団の要求項目にも対応しない仕様は、マトリクスの後に「仕様ID / `relations.satisfies` の宣言 / ギャップ」の表で示します。この表の行は充足状況を持たず、サマリの充足状況ごとの件数に含めません。
+    message: "本文要件はマトリクスで母集団の全要求を並べ、要求に対応しない仕様は別表とするため、前回の矛盾は縮小した。ただし要求に対応しない仕様のギャップ記入条件（例: 空の宣言をどう書くか）は未規定で、判定が書き手に依存する。"
+    message_ja: "本文要件はマトリクスで母集団の全要求を並べ、要求に対応しない仕様は別表とするため、前回の矛盾は縮小した。ただし要求に対応しない仕様のギャップ記入条件（例: 空の宣言をどう書くか）は未規定で、判定が書き手に依存する。"
   - id: F004
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 72
-    anchor: ""
+    rule: vp-qe-omissions-consistency
+    line: 33
+    anchor: >-
+      項目に数えるのは、要求文書を `relations.satisfies` で宣言し、かつ本文に項目 ID を書いた組だけです。本文だけに書いた項目は数えず、宣言の漏れとして検出します。項目 ID が ID
+      参照の形（英小文字・数字・ハイフン）に合う要求文書では、`relations.satisfies` に項目 ID を直接書いてもかまいません。
     message: >-
-      sample の2つ目の表は、`bes-audit-log` が空の宣言なのに req-r1-004 の対応仕様から外れる説明をしており、rulebook の手順4（要求 ID
-      を1つも持たない仕様）と重なる行と、マトリクス備考の `bes-audit-log` の扱いが二重になっている。表の対象を定義の語で絞る、または sample を見直して整合させる必要がある。
+      「項目に数えるのは宣言と本文の項目IDの組だけ」とした直後に `relations.satisfies` へ項目IDを直接書く形を認めており、その場合に本文の `@req:`
+      なしで対応に数えるかが不明で規定が矛盾して読めるため、数え方を明記する必要がある。
     message_ja: >-
-      sample の2つ目の表は、`bes-audit-log` が空の宣言なのに req-r1-004 の対応仕様から外れる説明をしており、rulebook の手順4（要求 ID
-      を1つも持たない仕様）と重なる行と、マトリクス備考の `bes-audit-log` の扱いが二重になっている。表の対象を定義の語で絞る、または sample を見直して整合させる必要がある。
+      「項目に数えるのは宣言と本文の項目IDの組だけ」とした直後に `relations.satisfies` へ項目IDを直接書く形を認めており、その場合に本文の `@req:`
+      なしで対応に数えるかが不明で規定が矛盾して読めるため、数え方を明記する必要がある。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 65
+    anchor: >-
+      | 種別                  |
+      検出するもの                                                                                      | 既定で止める |
+    message: >-
+      既定で止めない検査種別（`out-of-population`・`undeclared-relation`・`document-only`）の検出結果を生成したビューのどの章に出すか、また `document-only`
+      の仕様を `unmapped-spec` の表にも重ねて出すかが規定されていないため、出力先と重複時の扱いを定める必要がある。
+    message_ja: >-
+      既定で止めない検査種別（`out-of-population`・`undeclared-relation`・`document-only`）の検出結果を生成したビューのどの章に出すか、また `document-only`
+      の仕様を `unmapped-spec` の表にも重ねて出すかが規定されていないため、出力先と重複時の扱いを定める必要がある。
+  - id: F006
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 50
+    anchor: "| ギャップと対応方針   | 必須     | 作成者 | 優先して解消する要求 ID と理由、ギャップごとに直す生成元の成果物と解消の判定条件が分かること                 |"
+    message: >-
+      ギャップと対応方針の受入条件は「優先して解消する要求 ID」だけを求めるが、sample
+      は要求に対応しない仕様（`bes-product-master`・`bes-audit-log`）も優先順と対応表に含めているため、仕様のギャップを対象に含めるかを rulebook で定めて sample
+      と整合させる必要がある。
+    message_ja: >-
+      ギャップと対応方針の受入条件は「優先して解消する要求 ID」だけを求めるが、sample
+      は要求に対応しない仕様（`bes-product-master`・`bes-audit-log`）も優先順と対応表に含めているため、仕様のギャップを対象に含めるかを rulebook で定めて sample
+      と整合させる必要がある。
+size_metrics:
+  characters: 5490
+  operations_characters: 0
+  operations_ratio: 0

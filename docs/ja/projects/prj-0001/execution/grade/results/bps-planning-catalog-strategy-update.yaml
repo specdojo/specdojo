@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-planning-catalog-strategy-update
+path: docs/ja/product/010-business-specs/030-business-model/bps-planning-catalog-strategy-update.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 98
+graded_at: "2026-11-30T18:10:30.517Z"
+graded_by: sol-review-executor
+content_hash: 2307ac118edd86cf2da6bc75afa37fc1496a569c2726f9550d7bcbb97febe997
+source_hashes:
+  catalog-entry: 82d65ff68fff34f0b1f54ad1ebf98db80137695fde483c51f337468cbb212a4a
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 94
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 100
+  architecture:
+    score: 100
+  usability:
+    score: 100
+  implementation:
+    score: 100
+  quality:
+    score: 94
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 3
+    score: 75
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 2
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 75
+    anchor: >-
+      | 新規定義               | 管理対象の判断と上流の根拠がそろう                               | 対象の ID・配置・依存・検証可能な完了条件がそろい、PM へ渡せる     |
+      判断記録、カタログ、検証結果、整備範囲 |
+    message: >-
+      第2章と S-01
+      は管理対象の「除外」も扱うが、第8章には除外後の結果を確認する受入ケースがない。除外対象が管理対象から外れ、残存する定義の依存が解決でき、意図しない定義を変更していないことを確かめる入力条件・期待成果・記録を追加する。
+    message_ja: >-
+      第2章と S-01
+      は管理対象の「除外」も扱うが、第8章には除外後の結果を確認する受入ケースがない。除外対象が管理対象から外れ、残存する定義の依存が解決でき、意図しない定義を変更していないことを確かめる入力条件・期待成果・記録を追加する。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ops-operability
+    line: 47
+    anchor: >-
+      | `S-05`      | `P-03-01`     | BA     | 確認済みカタログ、決定・検証の記録   | PM
+      へ整備済みの範囲を渡す                                                                                                                     
+      | `bes-catalog-prepared` の成立を確認でき、PM が同じ定義を参照できる       | -              |
+    message: >-
+      S-05 は「PM が同じ定義を参照できる」を完了条件とするが、参照を確認できない場合の停止状態・記録・再開先がない。カタログ確認済みでも未引き渡しとして保持する範囲、BA が残す記録、参照可能になった後に S-05
+      を再実施する条件を定める。
+    message_ja: >-
+      S-05 は「PM が同じ定義を参照できる」を完了条件とするが、参照を確認できない場合の停止状態・記録・再開先がない。カタログ確認済みでも未引き渡しとして保持する範囲、BA が残す記録、参照可能になった後に S-05
+      を再実施する条件を定める。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-planning-catalog-strategy-update-grade-criteria
+size_metrics:
+  characters: 4663
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.22
+  operations_characters: 800
+  operations_ratio: 0.17

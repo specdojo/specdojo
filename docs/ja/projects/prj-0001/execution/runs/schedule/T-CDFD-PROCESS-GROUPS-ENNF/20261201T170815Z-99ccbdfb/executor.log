@@ -1,0 +1,23 @@
+routine 系のプロセスグループ別 CDFD を `cdfd-routine.md` として新しく作りました（`status: draft`）。手元で実行した検査は Prettier による整形だけです。lint は親 runner が実行するため、まだ結果は出ていません。
+
+**判断**: 新設。対象のファイルはありませんでした（似た名前の `cdfd-uc-routine.md` はユースケース別の別文書です）。カタログに `path` と `done_criteria` は定義済みでした。
+
+**内容**
+- **プロセス**: 5 つ定義しました。定期実行定義（`P-05`）は、定義・実行する機会の判定・要求と結果の記録の 3 つです。ジョブ定義（`P-06`）は 1 つです。
+- **図**: D2 の二図に分けました。一図は定義の流れ、もう一図は定時の起動から結果の記録までです。
+- **委譲**: Job の実行は実行サイクルへ、Job を介さない操作は register 系・schedule 系・Orchestrator へ直接要求する形で示しました。
+- **データストア**: 定期実行定義・ジョブ定義・実行記録を、全体概要と同じ名前で示しました。
+- **主要例外**: 7 件（`E-05-01`〜`E-05-07`）です。対象なし、取りこぼし、重複起動、別の実行が進行中でのスキップ（流し直し待ちの上限 24 回）、前提条件によるスキップ、二重実行の防止、失敗と利用制限を扱い、それぞれに再開の条件を書いています。
+
+**実装・既存文書との食い違い（未決事項に記載、どちらも未解決）**
+- **実行機会の判定の担当**: 実装と全体概要では routine 系の役割です。一方、`cdfd-uc-routine` は Orchestrator に委ねています。本書は routine 系に置きました。
+- **次回判定の状態と実行履歴の保管先**: 全体概要は `rtn-*.yaml` としていますが、実装ではリポジトリ外のローカル領域にあります。失敗記録だけは `execution/routines/failures/` に置かれ、全体概要の保管先には載っていません。
+
+**確認できていない点**
+- `src/routine/definition.ts` と `src/routine/storage.ts`・`src/routine/failure.ts` は根拠の一覧に入っていませんが、取りこぼしの扱い・保管先・失敗記録の確認に読みました。
+- 利用制限で中断したときに Job の実行がどの結果を返すかは、`src/exec` を読んでいないため分かりません。`E-05-07` では「失敗または部分完了で返った場合」とだけ書いています。
+- 定義の型として Kata（schema）を参照する点は全体概要に基づくもので、実装では確かめていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md` を新設した（`status: draft`）。routine 系の 5 プロセス（`P-05-01`〜`P-05-03`、`P-06-01`）、D2 の二図、データストア、7 件の主要例外（`E-05-01`〜`E-05-07`）、グループ外への委譲、未決事項 2 件を記載した。手元で実行した検査は Prettier の整形のみで、lint は親 runner が実行する。","handoff":["判断は新設。対象パスが存在せず、カタログに `path` と `done_criteria` が定義済みだった。参照した実装エビデンスは `src/routine/routine.ts`・`src/job/job.ts`・`src/job/definition.ts` で、根拠の一覧外の `src/routine/definition.ts`（`missed_run`・cron の遡り）、`src/routine/storage.ts`（状態の保管先）、`src/routine/failure.ts`（失敗記録）も変更せずに読んだ。","乖離（PJR または review finding の候補）: 実行機会の判定（時期・取りこぼし・busy）は、実装と全体概要では routine 系の責務だが、`cdfd-uc-routine` は Orchestrator に委ねている。本書は routine 系に置き、未決事項に記載した。`cdfd-uc-routine` の修正、または `cdfd-orchestrator` 作成時の判断が必要。","乖離: 全体概要の「データストア」は、定期実行定義（次回判定の状態を含む）の保管先を `rtn-*.yaml` としている。実装では状態と実行履歴がリポジトリ外のローカル状態（`routine-state.json`・`routine-runs.jsonl`）にあり、失敗記録だけが `execution/routines/failures/` に残る。全体概要の保管先の改訂が必要かを ARC・OPS が判断する（未決事項に記載）。","未確認: AI Agent の利用制限で job run が中断したときに Job の実行が返す結果（失敗か部分完了か）は、`src/exec` を読んでいないため確認していない。`E-05-07` では「失敗または部分完了で返った場合」として書いた。","未確認: 定義の型（schema）として Kata を参照する点は、全体概要の「定義の型」の流れに基づく。実装エビデンスでは確認していない。","job run の生成・重複の防止・checkpoint の更新は `src/job/job.ts` にあるが、`cdfd-exec-cycle` の `P-07-01`（Job 計画）と整合させるため実行サイクルへの委譲として扱い、本グループのプロセスにはしていない。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md","status":"passed","summary":"新設した Markdown を整形し、エラーなし"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴ファイルを変更していない","reason":"変更は product 成果物（`docs/ja/product/` 配下）だけで、plan・result・個票などの履歴ファイルは変更していない"},{"command":"npm run validate:catalog","status":"not_applicable","summary":"カタログ・project 配下の成果物は変更していない","reason":"変更は `docs/ja/product/` 配下だけで、`docs/ja/projects/` 配下の成果物には触れていない"}]}
+</specdojo_executor_evidence>

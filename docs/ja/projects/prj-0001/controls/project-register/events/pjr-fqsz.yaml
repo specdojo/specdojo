@@ -106,3 +106,22 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_760728c1bc5b440c8855552a7206d013
+- v: 1
+  id: reg_1af6d21df1344237a22accb637dfdd6f
+  ts: "2026-11-29T21:11:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 変えたファイルが完了条件の対象の文書に収まり、対応結果に直した点と直さなかった点が書かれていることを確かめた（2026-11-30）。lint:md・validate:history-links と親の検証が通っている。kata_locale は 3R7V の実装に合わせている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: kata-guide と practice-system-composition-guide の kata の言語の設定と旧い置き場の記述を直した
+  previous_event_id: reg_0f697cb20c0d4d3382092a1d19faa78e

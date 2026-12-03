@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-deprecation-storage
+path: docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 93
+graded_at: "2026-11-30T15:32:40.613Z"
+graded_by: opus-review-executor
+content_hash: fac0f5c10405f3b5ce90fc34d40c30688b6b48c4f31a84ff9adc32d9c3fc0327
+source_hashes:
+  catalog-entry: 4e33a7c3875dbe86eea1549df22a4069d2b6be1a03dd998191a1567a78ac6606
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bps-deprecation-process: 7d792bf5f63b6ed20c532da07c1d738f0da0fd349b6e5104bf1eb249fb6192c9
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 92
+  consistency:
+    score: 88
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 1
+  minor: 6
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 59
+    anchor: >-
+      | 保管の記録                     | PM                 | 対象、旧所在、保管先、保管した時点を確認できる                                      |
+      登録簿 / register        | 登録項目の完了                 |
+    message: 出力「保管の記録」（対象・旧所在・保管先・保管した時点）を登録簿に残すステップと担当が処理表にないため、S-03 か S-04 の完了条件に保管の記録の確定を加え、出力とステップをつなぐ。
+    message_ja: 出力「保管の記録」（対象・旧所在・保管先・保管した時点）を登録簿に残すステップと担当が処理表にないため、S-03 か S-04 の完了条件に保管の記録の確定を加え、出力とステップをつなぐ。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 46
+    anchor: >-
+      | `S-01`      | `P-13-02`     | PM   | 保管の要求、非推奨化の承認、対象文書                              | 非推奨化の承認があり、対象文書の
+      `specdojo.status` が `deprecated`
+      であることを確かめる                                                                                             |
+      保管してよい文書であることを確認できる                                                                 |
+      `E-03`                         |
+    message: >-
+      処理表の CDFD プロセス `P-13-02`・`P-13-03` は cdfd-overview（3.6 の表は `P-13` だけ）に定義がなく、本書は bps-deprecation-process の
+      _ASSUMPTION_ を参照するだけなので、本書の未決事項にも仮 ID であることと CDFD 改訂時に合わせる扱いを置く。
+    message_ja: >-
+      処理表の CDFD プロセス `P-13-02`・`P-13-03` は cdfd-overview（3.6 の表は `P-13` だけ）に定義がなく、本書は bps-deprecation-process の
+      _ASSUMPTION_ を参照するだけなので、本書の未決事項にも仮 ID であることと CDFD 改訂時に合わせる扱いを置く。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 51
+    anchor: "`S-01` は [[bps-deprecation-process|非推奨化]] の結果（`P-13-02`）を受け取る確認であり、状態を変えない。"
+    message: >-
+      「S-01 は非推奨化の結果を受け取る確認であり、状態を変えない」は本文 15 行目の「保管は文書の状態を変えない配置の変更」と同じ判断の言い直しで、本文 23 行目の業務イベント欠落も未決事項（90
+      行目）と重なるため、どちらか一方にまとめる。
+    message_ja: >-
+      「S-01 は非推奨化の結果を受け取る確認であり、状態を変えない」は本文 15 行目の「保管は文書の状態を変えない配置の変更」と同じ判断の言い直しで、本文 23 行目の業務イベント欠落も未決事項（90
+      行目）と重なるため、どちらか一方にまとめる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 29
+    anchor: "- 対象文書の `specdojo.status` が `deprecated` である。そうでない場合は `E-03` とする。"
+    message: >-
+      非推奨化の承認と `specdojo.status` が `deprecated` であることの確認を、トリガーの開始条件・前提条件・S-01・E-03 の 4 か所で言い直しているため、前提条件は例外 ID
+      への対応付けだけに絞り、確認内容は S-01 に集約する。
+    message_ja: >-
+      非推奨化の承認と `specdojo.status` が `deprecated` であることの確認を、トリガーの開始条件・前提条件・S-01・E-03 の 4 か所で言い直しているため、前提条件は例外 ID
+      への対応付けだけに絞り、確認内容は S-01 に集約する。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 保管"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,477 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,477 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 79
+    anchor: >-
+      | 保管後の除外           | 保管を終えた文書がある                                                          | 文書が現行文書の探索と評価の対象にならず、旧
+      ID からカタログで所在をたどれる                                         | カタログ、評価の対象一覧               |
+    message: >-
+      「保管後の除外」の期待成果「現行文書の探索と評価の対象にならず」と記録「評価の対象一覧」が、どの記録に対象文書が含まれないことを見れば合格かを示していないため、判定に使う一覧（例: 再生成後の索引・grade
+      の対象）と確認内容を具体化する。
+    message_ja: >-
+      「保管後の除外」の期待成果「現行文書の探索と評価の対象にならず」と記録「評価の対象一覧」が、どの記録に対象文書が含まれないことを見れば合格かを示していないため、判定に使う一覧（例: 再生成後の索引・grade
+      の対象）と確認内容を具体化する。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-config-validity
+    line: 15
+    anchor: >-
+      本書は [[cdfd-overview|概念データフロー図（全体概要）]] の `P-13` を具体化し、データストア「保管庫（trash） / trash」への書き込みを担う。保管先の規約は
+      [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]] の「`trash`
+      ディレクトリへの移動」を正本とする。保管は文書の状態を変えない配置の変更であり、[[stsd-deliverable|成果物ステータス定義]] の状態遷移に当たらない。個別プロセス ID の置き方は
+      [[bps-deprecation-process|非推奨化]] の _ASSUMPTION_ に従う。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-deprecation-storage-grade-criteria
+size_metrics:
+  characters: 5251
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.37
+  operations_characters: 1477
+  operations_ratio: 0.28

@@ -54,3 +54,22 @@
       from: _TODO_
       to: "2026-12-31"
   previous_event_id: reg_252197cc4b184ec59275eeb922e7400e
+- v: 1
+  id: reg_4cec2251168949388fd37483f8b1b12e
+  ts: "2026-11-30T12:43:22Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: 2026-11-30 の対話で indie が案 A を承認した
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: トレースの表は生成のビューにする。要求→テストは PJR-N8ZH・JE7C・32BZ で生成に変えた。要求→仕様は relations.satisfies から生成する（PJR-9937）
+  previous_event_id: reg_86ed882599954b5f98bbce52e022d360

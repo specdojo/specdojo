@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-756e-cdfd-d2-layout-samples
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-28T14:00:03Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T11:36:08Z"
+  conclusion: CDFD の D2 の記法と 3 つの sample を、業務のまとまりの囲み・担当のレーン・受け渡しの手順番号で描き、凡例を全体概要の共通の凡例にまとめた
   derived_from:
     - PJR-PYS2
     - PJR-DM1N

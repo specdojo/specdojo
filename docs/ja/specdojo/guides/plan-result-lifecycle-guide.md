@@ -102,11 +102,57 @@ review は元の項目の下の別 run とします。plan と result の文書 
 
 新しい plan の生成では `<slug>-<UTC>-<rand>` のユニークな run ID を採番します。`<rand>` は4バイト（16進8桁）で、同一プロセス内で重複した場合は連番を加えます。job の attempt など、呼び出し側が run ID を指定する場合も同じ配置モジュールを通します。
 
+run のディレクトリ名（配置の `<run ID>` の段）は、run ID から先頭の項目 ID を除いた `<UTC>-<rand>` です（例: `runs/register/PJR-ZXC8/20261130T134900Z-6fa94ebb/`）。項目 ID は親のディレクトリが持つため繰り返しません。項目 ID で始まらない run ID（`<UTC>-<rand>` の形でないものを含む）は、そのままディレクトリ名にします。plan の文書 ID と state・evidence の `run_id` は項目 ID を含む run ID のままで、ディレクトリから run ID を戻すときは項目 ID を補います（register は小文字の `pjr-xxxx-`）。
+
+置き場の長さの目安は、リポジトリの根から **160 文字以内**です。Windows の終端を除く 259 文字から、clone 先と exec の worktree の根の分として 99 文字を残します。例えばユーザー名が10文字、app 名が `specdojo`（8文字）、project が `prj-0001`、タスク ID が最大28文字なら、`C:\Users\<name>\workspaces\specdojo-workspace\specdojo\` は59文字、`C:\Users\<name>\workspaces\specdojo-workspace\worktrees\prj-0001-<task>\` は98文字で、最長でも `98 + 160 = 258` 文字です。より長い名前・深い配置・複数リポジトリの worktree を使う場合は、実際の根の長さに合わせて clone 先と worktree の配置を浅くしてください。run ID の UTC・rand とログのファイル名は維持します。
+
+`exec validate` と `exec validate --records-only` は `runs/` と `exec/events/` のファイルについてこの目安を検査し、超過を `[path-too-long]` と終了コード 1 で報告します。`--commit <rev>` でも同じ相対パスを検査します。長い schedule の新規 ID は [[specdojo:schedule-design-guide|Schedule設計ガイド]] の規則で短縮します。
+
+2026-12-01 00:00:00 UTC より前の記録は、ID と参照を保つためパス長の検査から除きます。run はディレクトリ名の日付（旧ミリ秒形式を含む）、イベントはファイル名の先頭の日付で判定します。日付のない human／job などの run は `result.md` の `started_at` を使います。日時が不明なら除外しません。この例外はパス長だけに適用し、配置や欠落の検査は続けます。`exec shorten-run-dirs --dry-run` は実行記録とイベントの合計、超過エラー数、除外した過去の超過件数も表示します。過去の長いパスは残るため、Windows で扱う際は [[specdojo:quick-start-guide|Quick Start ガイド]] の長いパスの設定も確認してください。
+
+ディレクトリ名を短くする前に作られた、項目 ID を繰り返す run のディレクトリ（`<項目 ID>-<UTC>-<rand>/`）もそのまま読めます。同じ run ID の短いディレクトリがなく、旧名のディレクトリがあれば、再開・統合・検査とも旧名のディレクトリを使います。
+
 plan と result のファイル名はそれぞれ `plan.md` と `result.md` です。同じ task の新しい実行は別 run に保存します。同一 run の再開では保存先を維持し、executor をやり直す前の state・evidence・ログを `*.attempt-N.*` に退避します。
 
 state と evidence は元も残し、ログは退避先へ移します。退避した evidence の `log_refs` も退避先を指します。引き継ぐ evidence が参照するログは元の名前でも保持します。reporter からの再開では executor の試行を退避せず、evidence とログをそのまま使います。
 
 ### 2.3. 既存記録の移行
+
+項目 ID を繰り返す run のディレクトリは、`exec shorten-run-dirs` で短い名前へ移せます。移さなくても CLI は読めますが、パスが長いままだと Windows で clone できないことがあります。まず `--dry-run` で、移す run の件数・飛ばす run・書き換える記録の件数と、runs 配下の最長のパスが何文字から何文字に縮むかを確かめます。
+
+```bash
+specdojo exec shorten-run-dirs --project <project-id> --dry-run
+specdojo exec shorten-run-dirs --project <project-id>
+git add -A docs/ja/projects/<project-id>/execution
+```
+
+```text
+[dry-run] run directories: 1928 moved, 2 skipped; reference files updated: 7792
+files under runs/: 17160; over 200 characters: 492 -> 0
+empty run directories left in place: 0
+sync branch files left unchanged (legacy references are read through): 0
+longest path: 263 -> 195 characters
+```
+
+- 移すのは作業ツリーの rename だけで、Git の index は変えません。stage と commit は利用者が行います。
+- rename なので、git の管理外のファイル（`.gitignore` で除いた `post-integration.log` など）も run と一緒に移ります。
+- execution 配下の `*.json`・`*.jsonl`・`*.md`・`*.yaml`・`*.yml` にある `runs/<出どころ>/<項目 ID>/<run>` の参照を新しい名前へ書き換えます。ログ（`*.log`）の本文と、execution の外（個票など）の記述は変えません。
+- 作業中の exec worktree が残っている項目の run と、移し先が既にある run は飛ばし、`skipped:` に理由を出します。run の実行中には流さず、worktree を片付けてから流し直します。
+- ファイルの無い run のディレクトリ（途中で止まった run の残り）は移さず、`empty run directories left in place:` に件数を出します。`exec validate --records-only` は空のディレクトリを記録の欠けとして誤りにするため、中身が無いことを確かめて消してから検査します。
+- 2 回目以降は移すものがなく、何も書き換えません。
+
+#### 2.3.1. 専用ブランチを有効にした project
+
+登録簿の専用ブランチ（`sync`・`register_sync`）を有効にした project では、専用ブランチの範囲のファイル（`execution/exec/events/` の exec のイベント）を書き換えません。イベントは追記だけの記録で、統合先で書き換えると `register-branch-guard` が commit を止めるためです。書き換えずに残したファイルの件数は `sync branch files left unchanged` に出ます。イベントに残る古い置き場の参照（`pipeline_state_ref`・`evidence_ref` など）は、読むときに新しい置き場へ読み替えます。そのため移し替えの後も、`exec run` の再開・`exec status`・`exec watch` は古い記録も新しい記録も読めます。
+
+手順は専用ブランチを使わない project と同じで、統合先（`project/<project-id>/develop` など）で流して commit します。
+
+1. `exec run`・`exec cycle`・予約の列が走っていないことを確かめ、残っている exec worktree を片付ける。
+2. `--dry-run` で、移す件数・飛ばす run・空の run・書き換えずに残す専用ブランチのファイルの件数を確かめる。
+3. 本番を流し、`git add -A docs/ja/projects/<project-id>/execution` で stage する。イベントは変わらないため stage されず、`register-branch-guard` を通って commit できる。
+4. `specdojo exec validate --project <project-id> --records-only` と、もう一度 `--dry-run` を流し、移すものが 0 件であることを確かめる。
+
+項目 ID を繰り返す配置より前の旧配置の扱いは次のとおりです。
 
 旧配置（`exec/plans/`・`exec/results/`・`exec/evidence/`）の記録は CLI の通常の探索では使いません。移行コマンド `exec migrate-records` は 0.10.0 で削除しました。現在は新形式の実行記録配置（`execution/runs/`）が標準形式であり、通常の運用や検査を通すために旧記録の移行は不要です。旧記録を使う場合は、`git mv` で `runs/` へ手で移してください。移さない場合の制約は次のとおりです。
 

@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8e6f869141204911bbc4de2f2488e378
+  ts: "2026-12-02T14:38:55Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: --force-restart で作り直したとき、前の run の記録が evidence の欠けた形で残らないようにする
+    - field: description
+      from: ""
+      to: 統合の段で止まった register の run を exec run --force-restart で作り直すと、worktree にだけあった前の run の evidence.json と executor.log が消え、統合先に commit 済みの plan・result・pipeline-state だけが残る。push の前の exec validate --records-only がこれを止める
+    - field: input
+      from: ""
+      to: '["2026-12-02 に PJR-PZZJ の run（20261202T131829Z-54c8bd15）を統合の段で止めたあと --force-restart で作り直した。push の前の検査が evidence.json の欠けを見つけ、オーケストレーターが使わなかった run の記録を外す commit（c93eaa42f0）で対処した","前の run の plan・result・pipeline-state は、止まったときに runner が wait の commit で統合先に入れていた"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-PZZJ"]'
+- v: 1
+  id: reg_b612e37f52e149879aa8ed96139cf5a1
+  ts: "2026-12-02T14:39:24Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8e6f869141204911bbc4de2f2488e378
+- v: 1
+  id: reg_b8d40509b13a493eabaec23021ed5daf
+  ts: "2026-12-02T14:42:16Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_b612e37f52e149879aa8ed96139cf5a1
+- v: 1
+  id: reg_f00ec1a0d4954272b93f1d78bd4d0ff1
+  ts: "2026-12-02T14:55:05Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b8d40509b13a493eabaec23021ed5daf
+- v: 1
+  id: reg_e4496851c41f4a168d68f6d4503d3abf
+  ts: "2026-12-02T21:23:27Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・統合テスト・実際の exec run で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: --force-restart で前の run を捨てるとき、統合先に残る前の run の記録が records-only の検査を通る形になるようにし、失う記録を出力で知らせるようにした。統合テストで確かめ、新しい runner での PJR-MGCB の run が通ることを確かめた
+  previous_event_id: reg_f00ec1a0d4954272b93f1d78bd4d0ff1

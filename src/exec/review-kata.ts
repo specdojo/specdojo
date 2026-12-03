@@ -6,6 +6,7 @@ import { reviewGradeFreshness, renderReviewGradeSummary } from "../review/grade.
 import type { ReviewVerdict } from "../review/types.js";
 import { getProjectSchedulePath, loadConfig, specdojoRootDir } from "../shared/specdojo-config.js";
 import { load } from "../shared/yaml.js";
+import { taskBelongsToTrack } from "../shared/schedule-task-id.js";
 import type { ReadyTaskView } from "./types.js";
 
 export type KataReviewSubject = { path: string; label: string };
@@ -35,7 +36,7 @@ export function scheduleKataReviewSubjects(
 ): KataReviewSubject[] {
   if (!task.local_id || !task.schedule_file) return [];
   const track = basename(task.schedule_file).match(/^sch-track-(.+)\.ya?ml$/)?.[1];
-  if (!track || !task.id.startsWith(`T-${track.toUpperCase()}-`)) return [];
+  if (!track || !taskBelongsToTrack(task.id, track)) return [];
   const strategyPath = strategyDirectories(task.schedule_file, projectId)
     .flatMap((directory) =>
       ["yaml", "yml"].map((ext) => join(directory, `sch-strategy-${track}.${ext}`)),

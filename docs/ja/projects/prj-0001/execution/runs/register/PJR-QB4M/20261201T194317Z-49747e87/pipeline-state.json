@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-QB4M",
+  "run_id": "pjr-qb4m-20261201T194317Z-49747e87",
+  "updated_at": "2026-12-01T19:46:47.788Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T19:44:18.114Z",
+      "completed_at": "2026-12-01T19:46:12.253Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QB4M/20261201T194317Z-49747e87/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-01T19:46:29.617Z",
+      "completed_at": "2026-12-01T19:46:29.617Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QB4M/20261201T194317Z-49747e87/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T19:43:39.075Z",
+      "completed_at": "2026-12-01T19:44:18.111Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T19:46:29.625Z",
+      "completed_at": "2026-12-01T19:46:47.788Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QB4M/20261201T194317Z-49747e87/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QB4M/20261201T194317Z-49747e87/result.md"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-32BZ",
+  "run_id": "pjr-32bz-20261130T003425Z-d88167ab",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T00:36:04.759Z",
+    "completed_at": "2026-11-30T00:50:58.163Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-32bz-test-docs-generator.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/specdojo.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/test-docs/analyze.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/command.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/config.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/generate.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/markdown.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/render.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/reports.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/requirements.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/tags.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/types.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/xml.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/test-docs/generate.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/test-docs/reports.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-32bz-test-docs-generator.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/specdojo.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/test-docs/analyze.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/command.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/config.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/generate.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/markdown.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/render.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/reports.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/requirements.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/tags.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/types.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/test-docs/xml.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/test-docs/generate.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/test-docs/reports.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 16,
+    "summary": ".../pjr-32bz-test-docs-generator.md                | 43 ++++++++++--\n .../pipeline-state.json                            | 10 +--\n docs/ja/specdojo/references/command-reference.md   | 82 +++++++++++++++++++++-\n src/specdojo.ts                                    |  2 +\n 4 files changed, 125 insertions(+), 12 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/test-docs tests/src/cli-verb-taxonomy.test.ts",
+      "status": "passed",
+      "summary": "24 tests passed (15 new test-docs tests + CLI taxonomy)"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc -b --noEmit",
+      "status": "passed",
+      "summary": "no type errors (dev check; the parent runs npm run typecheck)"
+    },
+    {
+      "source": "executor",
+      "command": "npx eslint src/test-docs tests/src/test-docs src/specdojo.ts",
+      "status": "passed",
+      "summary": "no errors or warnings"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check src/test-docs tests/src/test-docs src/specdojo.ts docs/ja/specdojo/references/command-reference.md",
+      "status": "passed",
+      "summary": "all files formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/specdojo/references/command-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-32bz-test-docs-generator.md",
+      "status": "passed",
+      "summary": "0 issues; generated sample outputs in tmp/td/out also 0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "exit 0; ticket file valid"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-32BZ/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-32BZ/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1122). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-32BZ/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-32BZ/src/shared/specdojo-config.ts\n  1275:1  warning  File has too many lines (1276). Maximum allowed is 1000  max-lines\n\n✖ 45 problems (0 errors, 45 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8242 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8242 file(s), 38 diagram(s), 38 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-32BZ\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 6ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1551}\n\n Test Files  19 passed (19)\n      Tests  515 passed (515)\n   Start at  09:51:21\n   Duration  2.49s (transform 4.84s, setup 715ms, import 7.12s, tests 6.33s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "related tests only (12 of 58 test files depend on the changed files): exit 0: > specdojo@0.11.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/src/commands/git.integration.test.ts tests/src/commands/guarded-push.integration.test.ts tests/src/commands/where.integration.test.ts tests/src/exec/job-sequence.integration.test.ts tests/src/exec/plan-markdownlint.integration.test.ts tests/src/exec/register-pipeline-e2e.integration.test.ts tests/src/exec/worktree-ops.integration.test.ts tests/src/grade/yaml.integration.test.ts tests/src\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match f…",
+      "test_selection": {
+        "mode": "related",
+        "reason": "12 of 58 test files depend on the changed files",
+        "selected_tests": [
+          "tests/src/commands/git.integration.test.ts",
+          "tests/src/commands/guarded-push.integration.test.ts",
+          "tests/src/commands/where.integration.test.ts",
+          "tests/src/exec/job-sequence.integration.test.ts",
+          "tests/src/exec/plan-markdownlint.integration.test.ts",
+          "tests/src/exec/register-pipeline-e2e.integration.test.ts",
+          "tests/src/exec/worktree-ops.integration.test.ts",
+          "tests/src/grade/yaml.integration.test.ts",
+          "tests/src/register/external-project.integration.test.ts",
+          "tests/src/register/register-branch.integration.test.ts",
+          "tests/src/shared/local-config.integration.test.ts",
+          "tests/templates/lefthook/tools/specdojo-hooks.integration.test.ts"
+        ],
+        "omitted_tests": [
+          "tests/src/commands/build.integration.test.ts",
+          "tests/src/commands/init-agent-roster.integration.test.ts",
+          "tests/src/commands/watch-diagnosis.integration.test.ts",
+          "tests/src/commands/watch-scan.integration.test.ts",
+          "tests/src/deliverable/trash.integration.test.ts",
+          "tests/src/devcontainer/scaffold.integration.test.ts",
+          "tests/src/docs/translation-staleness.integration.test.ts",
+          "tests/src/exec/agent-git-state.integration.test.ts",
+          "tests/src/exec/catalogless-register.integration.test.ts",
+          "tests/src/exec/cycle.integration.test.ts",
+          "tests/src/exec/job-worktree.integration.test.ts",
+          "tests/src/exec/kata-authoring.integration.test.ts",
+          "tests/src/exec/kata-review-stage.integration.test.ts",
+          "tests/src/exec/parent-validation-output.integration.test.ts",
+          "tests/src/exec/parent-validation-timeout.integration.test.ts",
+          "tests/src/exec/pipeline-e2e.integration.test.ts",
+          "tests/src/exec/register-multiple-ids.integration.test.ts",
+          "tests/src/exec/register-resume.integration.test.ts",
+          "tests/src/exec/register-worktree.integration.test.ts",
+          "tests/src/exec/release-reset-worktree.integration.test.ts",
+          "tests/src/exec/run/agent-timeout.integration.test.ts",
+          "tests/src/exec/run/auto-run-stop.integration.test.ts",
+          "tests/src/exec/run/change-scope.integration.test.ts",
+          "tests/src/exec/task-repos.integration.test.ts",
+          "tests/src/exec/trailing-records.integration.test.ts",
+          "tests/src/exec/validate-records-commit.integration.test.ts",
+          "tests/src/exec/watch-coexist.integration.test.ts",
+          "tests/src/exec/worktree-command.integration.test.ts",
+          "tests/src/exec/worktree-process.integration.test.ts",
+          "tests/src/exec/worktree-yaml-pages.integration.test.ts",
+          "tests/src/exec/worktree.integration.test.ts",
+          "tests/src/project/move-check.integration.test.ts",
+          "tests/src/register/commit.integration.test.ts",
+          "tests/src/register/cross-project.integration.test.ts",
+          "tests/src/register/register-branch-merge.integration.test.ts",
+          "tests/src/register/register-branch-push.integration.test.ts",
+          "tests/src/register/sync-branches.integration.test.ts",
+          "tests/src/register/sync-lock-batch.integration.test.ts",
+          "tests/src/shared/lefthook-scaffold.integration.test.ts",
+          "tests/templates/lefthook/tools/specdojo-pre-commit.integration.test.ts",
+          "tests/test-environment.integration.test.ts",
+          "tests/tools/check-evidence-secrets.integration.test.ts",
+          "tests/tools/commit-msg-merge.integration.test.ts",
+          "tests/tools/d2-cli.integration.test.ts",
+          "tests/tools/open-agent-worktree.integration.test.ts",
+          "tests/tools/src-move-codemod.integration.test.ts"
+        ]
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-32BZ/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-32BZ/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-32BZ\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (73 tests) 297ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":297}\n[\n… output omitted …\n it as a baseline and review the diff before regenerating.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build."
+    }
+  ],
+  "final_message": "Added `specdojo test-docs generate` (src/test-docs/): it reads Playwright JSON and JUnit XML reports plus `@req:`/`@p0` tags, writes `<level>-<term>` test documents and `trc-requirements-to-tests`, keeps the hand-written manual-case sections, and exits 1 on unknown IDs and untested requirements (`--fail-on` changes which, `--check` detects stale docs). Added unit tests (15), a test-docs section in the command reference, and updated the ticket's work table, results, decisions and CHANGELOG draft.",
+  "completion_status": "complete",
+  "handoff": [
+    "Decision: placed the command as a new top-level group `test-docs generate`. `catalog` handles the deliverable catalog and `index` handles the doc-id index, and neither takes test reports. `build` is reserved for the internal `build --only` entries, so the verb is `generate`.",
+    "Decision: input is a YAML config (`--config`). Targets, assigned requirements, test paths and basis specs are read from the `<level>-index` target table (the source of truth); the config can only override or add targets. Paths are relative to the current directory.",
+    "Decision: tags are read from reports (Playwright tags/annotations; JUnit title-embedded tags and `<property name=tags|req>`) rather than parsing test code, to stay language-independent per PJR-N8ZH. Use `playwright test --list --reporter=json` as an extra report to list tests that have no results.",
+    "Decision: `untested` means a population item with no test or manual case at any level (trc `未着手`) and fails by default together with `unknown-id`. Assigned-but-missing in a term (`missing-in-term`), `out-of-population`, `unassigned-in-term` and `unmapped-test` are warnings. The `items` option limits the population so out-of-scope items (e.g. SC-02〜06) don't fail.",
+    "Follow-up: the atc/stc/etc/itc/utc rulebooks and trc-requirements-to-tests-rulebook still describe a manual generation procedure, with an `_UNDECIDED_` note referencing PJR-32BZ. Replacing it with the command needs a separate kata-revision ticket (out of scope here).",
+    "Follow-up (PJR-JE7C): the trc rulebook asks for author-written '優先する要求項目と理由' in the coverage summary. The command generates that section, so the note is expected in 'ギャップと対応方針' for now; the rulebook revision should settle this.",
+    "CHANGELOG draft (Added) is in ticket section 5.3; CHANGELOG.md was not edited. No protected configuration changes were needed.",
+    "Ticket work row 5 (typecheck/lint:ts/test:unit and the parent validations) is left `open` because the parent runner executes those checks."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-32BZ/20261130T003425Z-d88167ab/executor.log",
+      "bytes": 7397,
+      "truncated": false
+    }
+  ]
+}

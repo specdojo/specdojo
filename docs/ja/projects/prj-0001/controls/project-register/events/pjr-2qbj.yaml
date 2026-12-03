@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e5bfd8097dc54b31b8c702e9355f21ff
+  ts: "2026-12-02T21:59:15Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: grade と run の統合を並べて流せるようにする（統合の commit を限り、grade の記録を枠の中で commit する）
+    - field: description
+      from: ""
+      to: grade は結果と criteria を主の作業ツリーに書くだけで commit せず、run の統合は同じ作業ツリーで merge と commit をするため、並べて流すと grade の書きかけが統合の commit に混ざる。統合の commit を exec のブランチの変更に限り、grade の記録は lifecycle の枠の中で commit できるようにする
+    - field: input
+      from: ""
+      to: '["2026-12-02 に PJR-G434 の統合の commit（58cd4b1cfc）へ、同時に流れていた CDFD の grade が書いた criteria の 2 ファイル（cdfd-exec-cycle-358da095d1-done-criteria.yaml・cdfd-routine-513f35f4d7-done-criteria.yaml）が入った","進め方は案 A＋B（統合の commit を exec のブランチの変更に限る、grade に記録の commit を足して lifecycle の枠の中で行う）。v0.12.0 に入れる（2026-12-03 の利用者の判断）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-03"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_74f64780f669473dbfd32627c380fe72
+  ts: "2026-12-02T21:59:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e5bfd8097dc54b31b8c702e9355f21ff
+- v: 1
+  id: reg_9577170f9545458db6ee44420c5356a9
+  ts: "2026-12-02T22:00:13Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_74f64780f669473dbfd32627c380fe72
+- v: 1
+  id: reg_bcc61d19531b422280d4210df1779dd2
+  ts: "2026-12-02T22:16:01Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-ts"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-ts"
+  previous_event_id: reg_9577170f9545458db6ee44420c5356a9
+- v: 1
+  id: reg_7237d7b22dbb49a39caf66842258f96d
+  ts: "2026-12-02T22:17:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_bcc61d19531b422280d4210df1779dd2
+- v: 1
+  id: reg_b7db5bd4061a46aaa6e4d7634d22be34
+  ts: "2026-12-02T22:19:12Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: lint-ts"
+      to: "-"
+  previous_event_id: reg_7237d7b22dbb49a39caf66842258f96d
+- v: 1
+  id: reg_386e0a61a016431ca42ba51aa6e34f7f
+  ts: "2026-12-02T22:24:16Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b7db5bd4061a46aaa6e4d7634d22be34
+- v: 1
+  id: reg_c5e9b5e6d64f48d98b6a2fdb5e0a1fe5
+  ts: "2026-12-02T22:40:13Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_386e0a61a016431ca42ba51aa6e34f7f
+- v: 1
+  id: reg_caf4bf8a7c14429fa5dce839a74d95f6
+  ts: "2026-12-02T22:40:53Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_c5e9b5e6d64f48d98b6a2fdb5e0a1fe5
+- v: 1
+  id: reg_2cecc69b34de48169e04f5c525e77737
+  ts: "2026-12-02T22:47:45Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_caf4bf8a7c14429fa5dce839a74d95f6
+- v: 1
+  id: reg_0f6648f4ab774559935baa01404fa24c
+  ts: "2026-12-02T22:48:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_2cecc69b34de48169e04f5c525e77737
+- v: 1
+  id: reg_465fb6be46d447bc9b8c6495d9a2fa40
+  ts: "2026-12-02T22:49:40Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_0f6648f4ab774559935baa01404fa24c
+- v: 1
+  id: reg_f3ca3aeb3d6340ceae97c647cc9df8a7
+  ts: "2026-12-02T22:53:32Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-02T22:51:09.460Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_465fb6be46d447bc9b8c6495d9a2fa40
+- v: 1
+  id: reg_429e1f71544c48af90401f2f9378c64f
+  ts: "2026-12-03T13:27:15Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 実装の差分・親の検証・実際の grade run --commit で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: 統合の commit を exec のブランチの変更に限り、grade run --commit で文書ごとに lifecycle の枠の中で grade の記録を commit するようにした。2026-12-03 の cdfd-mermaid の grade で、commit（0b32f249c9）が commitlint を通ることを確かめた。消した途中の状態のファイルが git にあると、その削除は commit に入らない（手で 97c895fd4b を commit した）
+  previous_event_id: reg_f3ca3aeb3d6340ceae97c647cc9df8a7

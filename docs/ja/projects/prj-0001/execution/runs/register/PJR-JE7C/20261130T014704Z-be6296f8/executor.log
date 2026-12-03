@@ -1,0 +1,5 @@
+4回目の手直しを rulebook に反映し、個票の対応結果も更新しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"rulebook を4回目の範囲で直した。「要求」列でも `@req:<要求文書ID>:<項目ID>` を必須にし、導入文と良い例に自動化しないケースの「要求」列を足した。禁止事項の列名を `要求ID`・`対応テスト` にそろえた。確かめる段は `未割り当て` と書く決まりにした。段の割り当てのない要求は、テストの有無で `未着手` と `一部充足` に分けた。サマリの優先要求の求めは「ギャップと対応方針」へ移した。個票の対応結果に4回目の内容を追記した。sample は変えていない。","handoff":["F001（同じ判断の言い直しの集約）は範囲外のため記録のみ。","3回目の完了条件にあった「`@req:` は省略可」は誤りだった。個票に訂正を記録した。","型の grade（opus）はオーケストレーターが統合後に流す。個票の作業内容の行4は `open` のまま。","保護された設定と `CHANGELOG.md` は変えていない。CHANGELOG の文案は個票の対応結果にある。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/rulebooks/trc-requirements-to-tests-rulebook.md docs/ja/projects/prj-0001/controls/project-register/pjr-je7c-trc-tests-from-tags.md","status":"passed","summary":"rulebook を整形した。個票は変更なし。"},{"command":"npm run validate:history-links","status":"passed","summary":"出力の末尾3行を確認し、いずれも valid だった。全件の確認はしていない。"}]}
+</specdojo_executor_evidence>

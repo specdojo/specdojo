@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ab4fe91477ab437dbbc3c80a0393db0c
+  ts: "2026-11-30T14:32:27Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 登録簿定義（P-02）の BPS を作る
+    - field: description
+      from: ""
+      to: 業務プロセス領域 P-02 の BPS（bps-register-required・bps-register-response・bps-register-resume-audit）を、今の SpecDojo の動きから復元して作る
+    - field: input
+      from: ""
+      to: '["indie の判断（2026-11-30）: BPS は AK5V の照合に要る分（案 B）を先に作り、時間が余れば残りにも着手する。担当 BA・期限 2026-12-31 はオーケストレーターの推奨"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-AK5V"]'
+- v: 1
+  id: reg_97ee61d4dfea4261add6cfc91d58c128
+  ts: "2026-11-30T14:32:38Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_ab4fe91477ab437dbbc3c80a0393db0c
+- v: 1
+  id: reg_50c3c5e48ee7493a96c05626d7805316
+  ts: "2026-11-30T16:01:38Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_97ee61d4dfea4261add6cfc91d58c128
+- v: 1
+  id: reg_dd2e38aeff1742a385bce397ac764524
+  ts: "2026-11-30T16:11:30Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_50c3c5e48ee7493a96c05626d7805316

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f0ea4f13157b4589a0646da21ebc04ae
+  ts: "2026-12-01T13:57:35Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: register add と update で、複数の項目を 1 回の commit で記帳する
+    - field: description
+      from: ""
+      to: 起票と更新が 1 件ごとに 1 commit になり、履歴が記帳で埋まる。複数の項目をまとめて 1 回の記帳と 1 件の commit で起票・更新できるようにする。
+    - field: input
+      from: ""
+      to: '["起票のたびに 1 commit、取り込みでさらに merge の commit が増える（2026-12-01 の確認）。v0.12.0 に入れる（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_618606a670ea42e292db730ef88f76cd
+  ts: "2026-12-01T14:57:54Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f0ea4f13157b4589a0646da21ebc04ae
+- v: 1
+  id: reg_172e206c3cae4068a7aa3ac7e1be08b3
+  ts: "2026-12-01T15:07:57Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_618606a670ea42e292db730ef88f76cd
+- v: 1
+  id: reg_5ecf1f0981ef44fc9708c1b848bfc93e
+  ts: "2026-12-01T16:12:46Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分を確かめ、register add --batch --dry-run で 2 件をまとめて扱えることと、exec smoke が通ったことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: register add と register update に --batch を足し、複数の項目を 1 回の記帳と 1 件の commit にまとめられるようにした。
+  previous_event_id: reg_172e206c3cae4068a7aa3ac7e1be08b3

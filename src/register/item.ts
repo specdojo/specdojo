@@ -5,7 +5,7 @@
 // 表示 ID・タイトル・説明は frontmatter に重複させず、`id` / H1 / 本文から導出する。
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { dump, load } from "../shared/yaml.js";
 import { BARE_HTTP_URL, encloseBareHttpUrls, inlineCodeAnglePlaceholders } from "../shared/text.js";
 import type { Approach } from "../shared/agent-types.js";
@@ -126,9 +126,7 @@ export const DEFAULT_ITEM_TYPE_COMMIT_TYPE_MAP: Record<string, string> = {
 
 export const TERMINAL_STATUSES_SET = new Set(["done", "decided", "rejected", "deferred"]);
 
-// PJR-ID の乱数部分に使う 32 文字セット。曖昧文字（`I` / `L` / `O` / `U`）を除いた
-// 英大文字（単一ケース）と数字で構成し、目視・手入力時の誤読を避ける。
-export const PJR_ID_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+export { SHORT_ID_ALPHABET as PJR_ID_ALPHABET } from "../shared/id-alphabet.js";
 
 // PJR-ID の書式。旧来の数字4桁（例: `PJR-0163`）も 0-9 が集合に含まれるため引き続き一致する。
 export const PJR_ID_RE = /^PJR-[0-9ABCDEFGHJKMNPQRSTVWXYZ]{4}$/;
@@ -450,7 +448,36 @@ export function toDisplayItem(item: PjrItem, timeZone: string): PjrDisplayItem {
 
 // 登録簿ディレクトリ直下の個票ファイルを走査し、ID 昇順で返す。走査順（readdir の列挙順）は
 // 結果に影響しない。一覧本体（pjr-index.md）と生成ビュー（generated/）は対象外。
+let itemDocsSnapshot: Map<string, RegisterItemDoc[]> | undefined;
+
+/**
+ * Within `operation`, every loadRegisterItemDocs of the same register reads the tickets once
+ * (PJR-8AT2). A rebuild validates derived_from and depends_on and writes the views, which used to
+ * read all tickets each. Use it only where no ticket is written during `operation`.
+ */
+export function withRegisterItemDocsSnapshot<T>(operation: () => T): T {
+  if (itemDocsSnapshot) return operation();
+  itemDocsSnapshot = new Map();
+  try {
+    return operation();
+  } finally {
+    itemDocsSnapshot = undefined;
+  }
+}
+
 export function loadRegisterItemDocs(projectRegisterPath: string): RegisterItemDoc[] {
+  if (!itemDocsSnapshot) return readRegisterItemDocs(projectRegisterPath);
+  const key = resolve(projectRegisterPath);
+  let docs = itemDocsSnapshot.get(key);
+  if (!docs) {
+    docs = readRegisterItemDocs(projectRegisterPath);
+    itemDocsSnapshot.set(key, docs);
+  }
+  // Callers may sort or extend what they receive, so each gets its own copies.
+  return docs.map((doc) => ({ ...doc, item: { ...doc.item } }));
+}
+
+function readRegisterItemDocs(projectRegisterPath: string): RegisterItemDoc[] {
   if (!existsSync(projectRegisterPath)) return [];
 
   const docs: RegisterItemDoc[] = [];

@@ -1,0 +1,20 @@
+`cdfd-schedule.md` の冗長な箇所を整理しました。変更は 6 章「個別プロセス主要入出力」の各節にあった導入文 3 つの削除だけで、ほかの文書は変えていません。
+
+**削除した 3 文と理由**
+- 削除した文は次の 3 つです。
+  - 「管理対象の判断からカタログの確定までの、判定と定義の入出力を示す。」
+  - 「カタログ整備から実行要求までの、戦略・計画・手順の入出力を示す。」
+  - 「報告時期または生成要求から、報告と派生ビュー・索引の提供までの入出力を示す。」
+- どれも節の見出しと表の列名を言い直しているだけで、判断に使う情報はありません。
+- sample（`cdfd-sample.md` 276 行目）の導入文の型にならって書かれたものと判断し、原因は Kata の sample としました。
+
+**残した箇所と理由**
+- **5 章の図の後の注記**：経路ごとの番号の範囲と「12・13 は補完のときだけ通り、8 からやり直す」のようなやり直し先は、template（`cdfd-template.md` 163 行目）が求めているため残しました。凡例の参照先を書く一文は 3 つの図で同じ文が続きますが、rulebook 6.4 が図ごとの注記に凡例の適用元を書くよう定めているため、これも残しました。
+- **3 章と 4 章の冒頭文**：rulebook 6.2 が求める全体概要との正本関係を示す文と、template どおりの対応を示す文なので残しました。
+- **7 章の補足文**：「状態を変えるプロセスはほかにない」という事実と、成果物の状態の正本がどこかを示す判断の情報なので残しました。
+
+結果として、P-03・P-04・P-09・P-10 のプロセス表、データストアの名称、主要例外の検出条件と再開条件は変えていません。`npx prettier --check` は通っています。lint などの検査は後で親の runner が行います。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cdfd-schedule.md` の6章「個別プロセス主要入出力」から、見出しと表を言い直しているだけの導入文3つを削除した。図の後の注記（template が求める経路ごとの番号の範囲と、rulebook が求める凡例の適用元）、3章・4章の冒頭文、7章の補足文は判断に要る情報として残した。プロセス表・データストア・主要例外・委譲は変えていない。","handoff":[],"validations":[{"command":"npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md","status":"passed","summary":"All matched files use Prettier code style"}],"condense_records":[{"location":"個別プロセス主要入出力 > 成果物カタログ定義（P-03）の導入文「管理対象の判断からカタログの確定までの、判定と定義の入出力を示す。」","category":"table-prose","action":"delete","reason":"見出しと表の列名（主要入力・主要出力）を言い直しているだけで、判断に使う情報がない。表は変えていない。","cause":{"type":"kata","kind":"sample","location":"cdfd-sample.md 276行目「次の表は、各プロセスが受け取る入力と渡す出力、読み書きするデータストアを、概念データフローの線と同じ名称で示す。」"}},{"location":"個別プロセス主要入出力 > スケジュール計画展開（P-04）の導入文「カタログ整備から実行要求までの、戦略・計画・手順の入出力を示す。」","category":"table-prose","action":"delete","reason":"見出しと表の内容を言い直しているだけで、判断に使う情報がない。表は変えていない。","cause":{"type":"kata","kind":"sample","location":"cdfd-sample.md 276行目「次の表は、各プロセスが受け取る入力と渡す出力、読み書きするデータストアを、概念データフローの線と同じ名称で示す。」"}},{"location":"個別プロセス主要入出力 > 進捗可視化報告と派生生成閲覧提供（P-09・P-10）の導入文「報告時期または生成要求から、報告と派生ビュー・索引の提供までの入出力を示す。」","category":"table-prose","action":"delete","reason":"見出しと表の内容を言い直しているだけで、判断に使う情報がない。表は変えていない。","cause":{"type":"kata","kind":"sample","location":"cdfd-sample.md 276行目「次の表は、各プロセスが受け取る入力と渡す出力、読み書きするデータストアを、概念データフローの線と同じ名称で示す。」"}},{"location":"概念データフロー > 3つの図の後の注記（経路ごとの番号の範囲と、やり直し先）","category":"figure-prose","action":"retain","reason":"template が条件で分かれる経路の番号の範囲を書くよう求めている。やり直し先（8・10から）と、17〜20を生成要求の場合だけ通ることは図から読み取れない判断の情報である。","cause":{"type":"kata","kind":"template","location":"cdfd-template.md 163行目「条件で経路が分かれる図では、経路ごとの番号の範囲も書く。」"}},{"location":"概念データフロー > 3つの図の後の注記にある凡例の参照の文「凡例は全体概要の『凡例（本プロダクト共通）』を参照し、線は `->`・`<-` だけを使う。」","category":"repetition","action":"retain","reason":"rulebook が図ごとの注記に凡例の適用元と使う線の種類を書くよう定めているため、図ごとに残す。","cause":{"type":"kata","kind":"rulebook","location":"cdfd-rulebook.md「概念データフロー」の節「図直後の注記は…凡例の適用元・使用線種・省略した入出力と理由・共有ノードを 1〜2 文で示します。」"}},{"location":"プロセス領域の冒頭文（全体概要と概念データフローを正本とする文）","category":"canonical-restatement","action":"retain","reason":"rulebook が冒頭で全体概要との正本関係を示すよう求めている。正本の内容は書き写さず、参照しているだけである。","cause":{"type":"kata","kind":"rulebook","location":"cdfd-rulebook.md「プロセス領域」の節「冒頭でグループ名・領域数・全体概要との正本関係を示します。」"}},{"location":"状態遷移の参照 > 表の下の補足文（`P-09-01` は状態を変えない、成果物の状態の正本）","category":"unneeded-background","action":"retain","reason":"状態を変えるプロセスがほかにないことと、成果物の状態の正本がどこかを示しており、STSD をどこまで参照するかを決めるのに要る。","cause":{"type":"document"}}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ee78d23fb5e84ffe99bec73424ae67ef
+  ts: "2026-12-03T14:39:08Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: Windows の CI で generated-drift のテストの準備が時間切れになる
+    - field: description
+      from: ""
+      to: Windows の CI（run 47118301959）で、tests/src/update/generated-drift.test.ts の beforeEach が 10 秒で時間切れになり、後片付けの一時ディレクトリの削除が ENOTEMPTY で落ちた。前の run では通っており、Windows の遅さによる時々の失敗と見られる。準備を軽くするか待ち時間を延ばし、後片付けを確実にする
+    - field: input
+      from: ""
+      to: '["2026-12-03 の CI（commit 40ff91d9a1、Actions の run 47118301959）の windows-git-bash で、collectGeneratedDriftCandidates の 2 件が Hook timed out in 10000ms で落ちた。続けて rmdir の ENOTEMPTY（new/templates/codex）が出た","前の run 46970605196 では同じテストが通っていた","利用者の判断（2026-12-03）: 03EC は close し、この時間切れは別の todo で扱う。continue-on-error は Windows が安定して通るまで残す。担当 DEV、期限 2026-12-31"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-03"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-03EC"]'

@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4efh-register-commit-slow-investigation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-28T14:35:56Z"
   due_on: "2026-12-07"
+  completed_at: "2026-11-30T12:29:02Z"
+  conclusion: 記帳 1 件が遅い原因（hook の作り直し、status の回数、bind mount の上のファイル操作、ロックの待ち）を調べ、案を 25TB・00EK・XRR7 で入れた
 ---
 
 # PJR-4EFH register の記帳の --commit が 1 件に 1 分前後かかる原因を調べる
@@ -47,12 +49,12 @@ register update/close --commit が 1 件に 50〜90 秒かかる。時間の内�
 
 ## 4. 作業内容
 
-| No  | 作業                                 | 担当  | 状態 | メモ                                                                                         |
-| --- | ------------------------------------ | ----- | ---- | -------------------------------------------------------------------------------------------- |
-| 1   | 担当と期限を決める                   | indie | open | indie が決める作業のため、executor は行わない                                                |
-| 2   | 記帳の時間の内訳を測る               | DEV   | done | 専用ブランチの worktree で段ごとに測った。通しの計測は人が流す（対応結果「通しの測り直し」） |
-| 3   | 長い段の原因と短くする案をまとめる   | DEV   | done | 原因 4 つと案 5 つを対応結果に書いた                                                         |
-| 4   | 案から直す todo を起票するかを決める | indie | open | indie が判断する作業のため、executor は行わない                                              |
+| No  | 作業                                 | 担当  | 状態 | メモ                                                                                                                                  |
+| --- | ------------------------------------ | ----- | ---- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 担当と期限を決める                   | indie | done | indie が担当 DEV・期限 2026-12-07 を決め、案 1・3・4 を選んだ（2026-11-29）。25TB・00EK・XRR7 で入り、M1SQ・NTWB・8AT2・P05C で続けた |
+| 2   | 記帳の時間の内訳を測る               | DEV   | done | 専用ブランチの worktree で段ごとに測った。通しの計測は人が流す（対応結果「通しの測り直し」）                                          |
+| 3   | 長い段の原因と短くする案をまとめる   | DEV   | done | 原因 4 つと案 5 つを対応結果に書いた                                                                                                  |
+| 4   | 案から直す todo を起票するかを決める | indie | done | 案 1・3・4 を 25TB・00EK・XRR7 として起票して流した。続きは 8AT2・P05C                                                                |
 
 ## 5. 対応結果
 

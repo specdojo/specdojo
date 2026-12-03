@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-QQYH",
+  "run_id": "pjr-qqyh-20261202T102937Z-923f47a2",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-02T10:30:39.681Z",
+    "completed_at": "2026-12-02T10:34:49.405Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-qqyh-fresh-repo-kata-grade-missing.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/schedule-design-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/schedule/approach.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/schedule/approach.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-qqyh-fresh-repo-kata-grade-missing.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/schedule-design-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/schedule/approach.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/schedule/approach.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": ".../pjr-qqyh-fresh-repo-kata-grade-missing.md      | 40 +++++++++++++++-----\n .../20261202T102937Z-923f47a2/pipeline-state.json  | 10 ++---\n docs/ja/specdojo/guides/schedule-design-guide.md   |  4 +-\n docs/ja/specdojo/references/command-reference.md   |  2 +-\n src/schedule/approach.ts                           | 43 +++++++++++++++++++---\n 5 files changed, 77 insertions(+), 22 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run tests/src/schedule/approach.test.ts tests/src/schedule/strategy-generate.test.ts",
+      "status": "passed",
+      "summary": "2 ファイルの 27 件が通った（新規 3 件を含む）"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/specdojo/guides/schedule-design-guide.md docs/ja/specdojo/references/command-reference.md src/schedule/approach.ts tests/src/schedule/approach.test.ts",
+      "status": "passed",
+      "summary": "整形の差分なし。個票は prettier --write で整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/specdojo/guides/schedule-design-guide.md docs/ja/specdojo/references/command-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-qqyh-fresh-repo-kata-grade-missing.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npx eslint src/schedule/approach.ts tests/src/schedule/approach.test.ts",
+      "status": "passed",
+      "summary": "エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "違反なし（個票を含む）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "tsc の build が成功"
+    },
+    {
+      "source": "executor",
+      "command": "npm pack --ignore-scripts and npm install into an empty repository, then the quick-start epic flow up to schedule strategy generate",
+      "status": "requires_human",
+      "summary": "sandbox が /tmp 配下のディレクトリ作成を拒否した。人が空のリポジトリで流し、「grade がない Kata」で止まらないことを確かめ、結果を個票に追記する"
+    }
+  ],
+  "final_message": "`src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、個票の対応結果を記入した。sandbox で `/tmp` 配下のディレクトリ作成が許可されず、空のリポジトリでの `npm install` から `schedule strategy generate` までの通し確認ができていない。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "完了条件の残り: 空のリポジトリ（`npm run build` の後に `npm pack --ignore-scripts` で作った版を `npm install`）で、入門ガイドの epic の手順を `schedule strategy generate` まで流し、「grade がない Kata」で止まらないこと（`WARN:` に「grade の記録が無い配布物の Kata を usable とみなした」が出ること）を確かめる。流したコマンドと結果を個票の対応結果の確認結果に追記する。PJR-G434 の不足（カタログの段の雛形と名簿）で止まった場合は、その段を手で補い、補ったことを書く。executor の sandbox は `/tmp` 配下のディレクトリ作成を許可しなかった。",
+    "後片付け: `npm pack` の出力 `/tmp/specdojo-0.11.0.tgz` と、中身が空の `tmp/qqyh-pack/` を削除する。",
+    "CHANGELOG に書く事項（個票の「CHANGELOG に書く事項」にも記載）: 区分 Changed。文案「`schedule strategy generate` は、npm package から解決された配布物の Kata（eject していないもの）に grade の記録が無い場合も利用可能とみなし、そのことを `WARN:` に示すようにした。導入直後のリポジトリで「grade がない Kata」で止まらなくなる。eject した Kata と project が書いた Kata は従来どおり grade を求める。（PJR-QQYH）」"
+  ],
+  "block_reason": "executor reported incomplete: `src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、個票の対応結果を記入した。sandbox で `/tmp` 配下のディレクトリ作成が許可されず、空のリポジトリでの `npm install` から `schedule strategy generate` までの通し確認ができていない。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QQYH/20261202T102937Z-923f47a2/executor.attempt-1.log",
+      "bytes": 6768,
+      "truncated": false
+    }
+  ]
+}

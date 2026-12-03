@@ -614,7 +614,7 @@ describe("plan generation (conciseness prevention)", () => {
 
 describe("plan generation (rulebook includes)", () => {
   // specdojoRootDir() は cwd から上方探索するため、実リポジトリのテンプレートと
-  // 移行済み specdojo:cdfd-rulebook（includes: specdojo:cdfd-mermaid-rulebook）を用いて注入を検証する。
+  // specdojo:cdfd-rulebook が includes で宣言する Mermaid・D2 のシーケンス図記法ルールの注入を検証する。
   async function generateFullyGuidedPlan(rulebook: string | undefined): Promise<string> {
     const root = mkdtempSync(join(tmpdir(), "specdojo-exec-inc-"));
     const executionPath = join(root, "execution");
@@ -684,7 +684,10 @@ describe("plan generation (rulebook includes)", () => {
     const plan = await generateFullyGuidedPlan("specdojo:cdfd-rulebook");
 
     expect(plan).toContain("併せて適用する rulebook（記法など）:");
-    expect(plan).toContain("`docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md`");
+    expect(plan).toContain("`docs/ja/specdojo/rulebooks/cdfd-mermaid-sequence-rulebook.md`");
+    expect(plan).toContain("`docs/ja/specdojo/rulebooks/cdfd-d2-sequence-rulebook.md`");
+    expect(plan).not.toContain("`docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md`");
+    expect(plan).not.toContain("`docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md`");
     expect(plan).not.toContain("_RULEBOOK_INCLUDES_");
   });
 
@@ -1061,7 +1064,9 @@ describe("generateSinglePlan", () => {
         },
       });
 
-      expect(outPath).toMatch(/\/runs\/schedule\/T-TEST-overview-020\/[^/]+\/plan\.md$/);
+      expect(outPath).toMatch(
+        /[\\/]runs[\\/]schedule[\\/]T-TEST-overview-020[\\/][^\\/]+[\\/]plan\.md$/,
+      );
       const plan = readPlanFile(outPath);
       expect(plan).toContain("task_id: T-TEST-overview-020");
       expect(plan).toContain("rulebook: none");

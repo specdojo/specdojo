@@ -51,3 +51,48 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_24187762fa8343708428b0b5595f8ece
+- v: 1
+  id: reg_32a6775a907e487b94143c9c356bb875
+  ts: "2026-11-29T14:16:58Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ec7305277ae14413868a2c5eaae81600
+- v: 1
+  id: reg_234656d7b17f4b149dbbe7ce2a01bd97
+  ts: "2026-11-29T14:26:54Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_32a6775a907e487b94143c9c356bb875
+- v: 1
+  id: reg_c1ed6b931432445c954aa5d1644da27b
+  ts: "2026-11-29T21:05:19Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（src/grade の targets・plan、テスト、コマンドリファレンス）と対応結果を完了条件に照らした。2026-11-29 に specdojo-philosophy を grade run --target deliverable で評価し、philosophy の書き方の標準の構成の原則などを物差しにした指摘が出ることを確かめた（pass 93）。運用メモへの文案の反映は indie の承認のもとで行う
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: guide・philosophy・standard・reference を、type に合う書き方の標準を物差しにして grade できるようにした
+  previous_event_id: reg_234656d7b17f4b149dbbe7ce2a01bd97

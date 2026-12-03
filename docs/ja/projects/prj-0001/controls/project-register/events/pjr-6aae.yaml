@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_40b94b89ac344d2fb1e066b727ad51a2
+  ts: "2026-11-29T23:09:09Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: grade list で --kata と --kind が絞り込みに効かない
+    - field: description
+      from: ""
+      to: grade list が選び方の指定のうち --kata と --kind を渡しておらず、--kata cdfd でも全件（304 件）が選ばれる。grade run とそろえる
+    - field: input
+      from: ""
+      to: '["オーケストレーターの観測（2026-11-29 の夜）: grade list --kata cdfd --changed-only で CDFD 以外の型まで 192 件が選ばれた。2026-11-30 に --kata cdfd だけでも 304 件が選ばれることを確かめた","担当・期限は未定（indie が不在のため。決まったら記帳する）"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_1c8c041aadbb4cd3acbef7e1c024db0b
+  ts: "2026-11-29T23:09:55Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_40b94b89ac344d2fb1e066b727ad51a2
+- v: 1
+  id: reg_abe88f17b85049a192d58f2c83005a80
+  ts: "2026-11-30T00:57:57Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1c8c041aadbb4cd3acbef7e1c024db0b
+- v: 1
+  id: reg_1e9fc6153a624a2394bd6d60a2ee6438
+  ts: "2026-11-30T01:06:06Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_abe88f17b85049a192d58f2c83005a80
+- v: 1
+  id: reg_136bdf247f0b4dc594f538aae611a58f
+  ts: "2026-11-30T01:16:50Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-30）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。2026-11-30 に grade list --kata cdfd が 2 件、--kind sample で 1 件に絞られることを実物で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: grade list でも --kata と --kind が絞り込みに効くようにし、grade run と同じ選び方にした
+  previous_event_id: reg_1e9fc6153a624a2394bd6d60a2ee6438

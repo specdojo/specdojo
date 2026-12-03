@@ -123,29 +123,33 @@ SpecDojo の文書は、説明・判断・方針を記述する Markdown と、�
 
 ## 3. SpecDojo Unitと二種類の文書
 
-SpecDojo は、一つのプロダクト文脈に属するプロダクトドキュメント・プロジェクトドキュメント・型（Kata）を、**SpecDojo Unit** という論理的な管理境界としてまとめて扱います。
-一つの SpecDojo Unit には、プロダクトの最新状態と、そのプロダクトを構築・改修する複数のプロジェクトを格納できます。
+SpecDojo は、1つのプロジェクトリポジトリ（1つの `docs/` ルート）にまとめるプロジェクトドキュメントと型（Kata）を、**SpecDojo Unit** という管理境界として扱います。文書 ID は Unit の中で一意にし、SpecDojo CLI は Unit を単位に動きます。
 
-次の図は、既定の別リポジトリ構成での配置です。
+Unit とプロダクトは 1 対 1 ではありません。1つの Unit に複数の project を置き、各 project が `.specdojo/specdojo.config.json` の `repos` で、変更するプロダクトリポジトリを宣言します。同じプロダクトを複数の project から管理することも、別のプロダクトを管理する project を足すこともできます。
+
+次の図は、既定の別リポジトリ構成の例です。prj-0001 と prj-0002 が `app1` を、prj-0003 が `app1-lp` を管理します。
 
 ```mermaid
-flowchart TB
-  subgraph U["SpecDojo Unit（一つのプロダクト文脈）"]
-    subgraph PR["プロダクトリポジトリ app1/"]
-      PD["プロダクトドキュメント<br/>プロダクトの現在の正"]
-    end
-    subgraph SR["プロジェクトリポジトリ app1-specdojo/"]
-      P1["プロジェクトドキュメント<br/>prj-0001"]
-      P2["プロジェクトドキュメント<br/>prj-0002"]
-      K["型（Kata）"]
-    end
+flowchart LR
+  subgraph U["SpecDojo Unit：プロジェクトリポジトリ app1-specdojo/"]
+    P1["prj-0001<br/>プロジェクトドキュメント"]
+    P2["prj-0002<br/>プロジェクトドキュメント"]
+    P3["prj-0003<br/>プロジェクトドキュメント"]
+    K["型（Kata）"]
+  end
+  subgraph A["プロダクトリポジトリ app1/"]
+    AD["実装・プロダクトドキュメント"]
+  end
+  subgraph L["プロダクトリポジトリ app1-lp/"]
+    LD["実装・プロダクトドキュメント"]
   end
 
-  P1 -->|構築・改修結果を反映| PD
-  P2 -->|構築・改修結果を反映| PD
+  P1 -->|repos で宣言して変更| AD
+  P2 -->|repos で宣言して変更| AD
+  P3 -->|repos で宣言して変更| LD
 ```
 
-プロダクト文書は実装と同じプロダクトリポジトリに置きます。登録簿・計画・実行記録などのプロジェクト文書と型はプロジェクトリポジトリに置き、記帳 commit や実行記録をプロダクトの履歴から分離します。1つのプロジェクトリポジトリには複数のプロジェクトを格納できます。プロダクトリポジトリを変更する項目は、project に `repos` を宣言し、exec の worktree 実行でリポジトリごとに統合します。成果物と実装が常に同じ変更として動く場合に限り、**同一リポジトリ構成**を選び、すべてを1つのリポジトリの `docs/` ルートに置きます。
+プロダクトドキュメントは実装と同じ revision で改訂するため、各プロダクトリポジトリに置きます。登録簿・計画・実行記録などのプロジェクトドキュメントと型はプロジェクトリポジトリに置き、記帳 commit や実行記録をプロダクトの履歴から分離します。`repos` で宣言したリポジトリは、exec の worktree 実行でリポジトリごとに統合します。成果物と実装が常に同じ変更として動く場合に限り、**同一リポジトリ構成**を選び、プロダクトドキュメントも Unit の `docs/` ルートに置きます。
 
 | 分類                     | 表すもの                                     | ライフサイクル                                   |
 | ------------------------ | -------------------------------------------- | ------------------------------------------------ |
@@ -185,32 +189,50 @@ SpecDojo では、成果物と、それを作るための型（Kata）を分け�
 
 ## 5. プロジェクトの基本的な流れ
 
-プロジェクトでは、最初からすべての成果物を作るのではなく、未整理の課題と判断を register で記録し、目的とスコープを明らかにしてから、トラックごとの `epic` を起点として必要な成果物を実行可能な単位へ展開します。
+プロジェクトの仕事は、登録簿の項目を 1 件ずつ回す流れと、決まった成果物群を epic・カタログ・strategy・schedule で一気に作る流れの 2 系統で進めます。最初からすべての成果物を作る必要はなく、ふだんは前者を使います。
+
+| 系統                  | いつ使うか                                                             | 実行の単位                  |
+| --------------------- | ---------------------------------------------------------------------- | --------------------------- |
+| 登録簿の項目を回す    | 気づき・課題・判断・単発の作業・計画外の対応。最もよく使う             | `todo` などの項目 1 件      |
+| schedule で一気に作る | 作る成果物とその依存が決まり、track 単位でまとめて作成・確定したいとき | Schedule のタスク（依存順） |
 
 ```mermaid
-flowchart LR
-  A["register<br/>issue・question・decisionを記録"]
-  B["decision<br/>目的・スコープを決定"]
-  C["epicを起票<br/>trackごとの範囲・順序・期間"]
-  D["子todo<br/>catalog-planning・strategy-planning"]
-  E["Scheduleを実行<br/>exec run --auto / --task"]
-  F["grade・review・確定<br/>人がepicをclose"]
+flowchart TB
+  subgraph R["登録簿の項目を回す"]
+    R1["起票<br/>todo・issue・decision など<br/>完了条件を書く"]
+    R2["exec run --register"]
+    R3["確かめて close<br/>直すなら reopen"]
+    R1 --> R2 --> R3
+    R3 -->|改善点を次の項目へ| R1
+  end
+  subgraph S["schedule で一気に作る"]
+    S1["epic を起票<br/>track の範囲・順序・期間"]
+    S2["子 todo<br/>catalog-planning・strategy-planning"]
+    S3["Schedule のタスクを実行<br/>exec run --auto / --task"]
+    S4["grade・review・ready へ確定<br/>人が epic を close"]
+    S1 --> S2 --> S3 --> S4
+  end
 
-  A --> B --> C --> D --> E --> F
-  E -->|修正・次の反復| E
-  F -->|改善点を次の項目へ| A
+  R3 -->|成果物と範囲が決まったら| S1
+  S2 -.->|子 todo も登録簿の項目| R2
+  S3 -->|計画外の対応・改善点| R1
 ```
 
-代表的な進め方は次のとおりです。
+登録簿の項目を回す流れは次のとおりです。
 
-1. 未整理の問題、確認事項、判断事項があれば register に `issue` / `question` / `decision` として記録します。
-2. 調査と判断を行い、プロジェクトの背景、目的、スコープ、成功条件、対象成果物を明らかにします。
-3. track ごとに `epic` を起票します。epic は全体計画の正本で、範囲（`domains`）、epic 間の順序（`depends_on`）、予定開始日と期限を持ち、`dashboard build` で全体計画として確かめられます。
-4. epic の子 todo で、成果物カタログを作ります（`--approach catalog-planning --target domain:<id>`）。続く子 todo で strategy を作り（`--approach strategy-planning --target track:<id>`）、`schedule strategy generate` と `schedule build --track` で Schedule に展開します。どちらも `exec run --register` で agent に実行させます。
-5. 人またはエージェントが schedule の依存グラフに従って成果物を作成・更新します（`exec run --auto`、track を絞る場合は `--track` を併用、1件なら `--task`）。途中の進み具合は schedule が持ちます。
-6. 機械検証に加え、grade で成果物の品質を評価します。review は grade の結果を事実として受け取り、変更内容・実行記録・完了条件を照合してタスクの完了可否を判断します。
-7. human が review result と成果物を確認して最終承認と `ready` への確定を行い、トラック全体の成果を確認して人が `epic` を close します。
-8. 確かめて見つかった改善点や計画外の対応は、次の register の項目にします。成果物から型そのものを見直す場合は、maintenance 系の `approach` で型を直します。
+1. 気づき・問題・確認事項・判断事項・決まった作業を、`todo` / `issue` / `question` / `decision` などの項目として起票し、個票に完了条件を書きます。
+2. agent に任せる項目は `exec run --register` で 1 件ずつ実行します。executor が成果物を変え、reporter が result を書き、項目は review に進みます。
+3. 人が結果を確かめて `register close` します。足りなければ reopen や change-request で直し、見つかった改善点は次の項目にします。成果物から型そのものを見直す場合は、maintenance 系の `approach` で型を直します。
+
+schedule で一気に作る流れは次のとおりです。
+
+1. track ごとに `epic` を起票します。epic は全体計画の正本で、範囲（`domains`）、epic 間の順序（`depends_on`）、予定開始日と期限を持ち、`dashboard build` で全体計画として確かめられます。epic 自体は実行しません。
+2. epic の子 todo（`--from` で epic につなぐ）で、成果物カタログを作ります（`--approach catalog-planning --target domain:<id>`）。続く子 todo で strategy を作り（`--approach strategy-planning --target track:<id>`）、`schedule strategy generate` と `schedule build --track` で Schedule に展開します。子 todo は登録簿の項目なので、`exec run --register` で実行して close します。
+3. 人またはエージェントが schedule の依存グラフに従って成果物を作成・更新します（`exec run --auto`、track を絞る場合は `--track` を併用、1件なら `--task`）。途中の進み具合は schedule が持ち、個々のタスクを登録簿に二重に起票しません。
+4. 機械検証に加え、grade で成果物の品質を評価します。review は grade の結果を事実として受け取り、変更内容・実行記録・完了条件を照合してタスクの完了可否を判断します。
+5. human が review result と成果物を確認して最終承認と `ready` への確定を行い、トラック全体の成果を確認して人が `epic` を close します。
+
+2 つの流れは登録簿でつながります。登録簿の項目で調べて決めたことが schedule の起点（epic と範囲）になり、epic の計画は子 todo として登録簿の流れで実行します。schedule の実行中に出た計画外の対応や改善点は、登録簿の項目として起票します。使い分けの詳細は [[specdojo:exec-operation-guide|exec運用ガイド]] の `実行経路の使い分け` を参照してください。
 
 トラックの構成と実行順序は
 [[specdojo:track-design-guide|トラック設計ガイド]]、
@@ -260,7 +282,7 @@ CLI の導入は
 | branch / worktree  | プロジェクトやタスクの変更を分離して安全に統合する                   | [[specdojo:branch-workflow-guide\|ブランチワークフロー]] |
 | exec設定           | エージェント、実行要件、権限、共通ポリシーを設定する                 | [[specdojo:exec-config-guide\|exec設定]]                 |
 
-これらはすべてのプロジェクトで一度に導入する必要はありません。register は未整理事項がある立ち上げ時にも使用し、合意済みの計画作業へ移った後は、必要になった管理機能を段階的に利用します。
+これらはすべてのプロジェクトで一度に導入する必要はありません。register は立ち上げ時から日々の作業まで使い、ほかの機能は必要になった時点で足します。
 
 ## 8. 目的別の次の読み物
 
@@ -324,4 +346,4 @@ CLI の導入は
 | Markdownの見出し番号や表を編集する                 | [[specdojo:docs-editing-guide\|ドキュメント編集ガイド]] |
 
 最初に全機能を理解する必要はありません。
-導入時は「構成を理解する」「必要な成果物を選ぶ」「小さな Schedule で実行する」の順に進み、必要に応じて登録簿、レビュー、自動実行へ範囲を広げます。
+導入時は「構成を理解する」「登録簿の todo を 1 件実行して close する」の順に進み、必要に応じて Schedule、レビュー、自動実行へ範囲を広げます。

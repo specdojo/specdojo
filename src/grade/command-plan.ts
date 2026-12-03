@@ -18,28 +18,32 @@ import {
 export function registerGradePlanCommands(grade: Command): void {
   addSelection(
     grade.command("list").description("Print selected document paths without writing grade plans"),
-  ).action((options) => {
-    try {
-      const paths = discoverGradeTargets({
-        target: requireTarget(options.target),
-        project: options.project,
-        paths: options.path,
-        changedOnly: options.changedOnly,
-        dependencyChanged: options.dependencyChanged,
-        rulebookChanged: options.rulebookChanged,
-        unreviewed: options.unreviewed,
-        verdict: options.verdict,
-        minScore: options.minScore,
-        maxFindings: options.maxFindings,
-        ungraded: options.ungraded,
-        incomplete: options.incomplete,
-        rubricOutdated: options.rubricOutdated,
-      });
-      for (const path of paths) process.stdout.write(`${repoRelativePath(path)}\n`);
-    } catch (error) {
-      commandError(error);
-    }
-  });
+  )
+    .option("--kind <kind>", "Kata kind: rulebook, recipe, sample, template, all")
+    .action((options) => {
+      try {
+        const paths = discoverGradeTargets({
+          target: requireTarget(options.target),
+          project: options.project,
+          paths: options.path,
+          kata: options.kata,
+          kind: options.kind,
+          changedOnly: options.changedOnly,
+          dependencyChanged: options.dependencyChanged,
+          rulebookChanged: options.rulebookChanged,
+          unreviewed: options.unreviewed,
+          verdict: options.verdict,
+          minScore: options.minScore,
+          maxFindings: options.maxFindings,
+          ungraded: options.ungraded,
+          incomplete: options.incomplete,
+          rubricOutdated: options.rubricOutdated,
+        });
+        for (const path of paths) process.stdout.write(`${repoRelativePath(path)}\n`);
+      } catch (error) {
+        commandError(error);
+      }
+    });
 
   addSelection(
     grade

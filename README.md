@@ -89,7 +89,9 @@ SpecDojo is a document and run-management tool used during development, so insta
 
 If you answer the questions from `specdojo init`, it creates the `prj-0001` configuration, the register, the roster of people and AI, the settings for AI execution, and the npm scripts that launch the orchestrator. In the example of delegating work to AI with Claude Code, choose `claude` as the provider and answer "yes" to the exec question. Existing files are not overwritten, and you can check what will be created beforehand with `--dry-run`.
 
-It also adds lines to `.gitignore` that exclude `node_modules/` and SpecDojo's generated files (`docs/**/generated/*`, `.specdojo/doc-index.json`, and so on) from Git. If you already track `node_modules/` or generated files in Git, follow the guidance shown, untrack them, and commit.
+On Windows you can use Git Bash from Git for Windows as well as WSL. Run `git config --global core.longpaths true` before cloning, and set up with `npx specdojo init --no-tmux`. For line endings and checking the agent sandbox, see "Windows と Git Bash で使う" in the [Quick Start guide](docs/ja/specdojo/guides/quick-start-guide.md).
+
+It also adds lines to `.gitignore` that exclude `node_modules/` and SpecDojo's generated files (`docs/**/generated/*`, `.specdojo/doc-index.json`, and so on) from Git, and a `.gitattributes` that checks out text files with LF line endings. If you already track `node_modules/` or generated files in Git, follow the guidance shown, untrack them, and commit.
 
 To upgrade, use `npx specdojo update`. It shows the `CHANGELOG.md` entries between the current and target versions before updating, and when files distributed by `config scaffold` differ from the new version, it shows the differences and asks whether to apply them. You can check beforehand with `--dry-run`. For the first upgrade from a version without `update` (up to 0.9.2), call `npx specdojo@latest update` (or `npx specdojo@<version> update` to pick a version).
 

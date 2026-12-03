@@ -88,7 +88,9 @@ SpecDojo は開発時に使う文書・実行管理ツールなので、`--save-
 
 `specdojo init` の質問に答えると、`prj-0001` の設定、登録簿、人と AI の名簿、AI に実行させる設定、オーケストレーターを起動する npm script がまとめて作られます。Claude Code で AI に作業を任せる例では、provider に `claude`、exec の質問に「はい」を選びます。既存ファイルは上書きせず、作成内容は `--dry-run` で先に確認できます。
 
-あわせて、`node_modules/` と SpecDojo の生成物（`docs/**/generated/*`、`.specdojo/doc-index.json` など）を Git の管理から外す行が `.gitignore` に用意されます。すでに `node_modules/` や生成物を Git で管理している場合は、表示される案内に従って管理から外し、コミットします。
+Windows では WSL のほかに、Git for Windows の Git Bash でも使えます。clone の前に `git config --global core.longpaths true` を設定し、`npx specdojo init --no-tmux` で導入します。改行・agent の sandbox の確かめ方などの注意は [Quick Start ガイド](docs/ja/specdojo/guides/quick-start-guide.md)の「Windows と Git Bash で使う」を参照してください。
+
+あわせて、`node_modules/` と SpecDojo の生成物（`docs/**/generated/*`、`.specdojo/doc-index.json` など）を Git の管理から外す行が `.gitignore` に用意されます。作業ツリーの改行を LF にそろえる `.gitattributes` も用意されます。すでに `node_modules/` や生成物を Git で管理している場合は、表示される案内に従って管理から外し、コミットします。
 
 版を上げるときは `npx specdojo update` を使います。今の版と上げる先の版の間の `CHANGELOG.md` を示してから更新し、`config scaffold` で配ったファイルが新しい版と違うときは、差分を示して適用するかを聞きます。`--dry-run` で先に確かめられます。`update` を持たない版（0.9.2 まで）から上げる最初の 1 回は、`npx specdojo@latest update`（版を指定する場合は `npx specdojo@<版> update`）で呼びます。
 

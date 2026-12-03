@@ -7,6 +7,7 @@ import { dump, load } from "../shared/yaml.js";
 import { runScaffold, type ProjectSize } from "../catalog/scaffold.js";
 import { runDevcontainerScaffold, type DevcontainerPreset } from "../devcontainer/scaffold.js";
 import { runProviderScaffold } from "../shared/provider-scaffold.js";
+import { runGithubActionsScaffold } from "../shared/github-actions-scaffold.js";
 import { runLefthookScaffold } from "../shared/lefthook-scaffold.js";
 import { ensureMarkdownlintConfig } from "../shared/markdownlint-config.js";
 import { runSlidevScaffold, SLIDEV_KATA_PATTERNS } from "../shared/slidev-scaffold.js";
@@ -25,6 +26,10 @@ import {
   formatGitignoreReport,
   gitignorePatternsForLayouts,
 } from "../shared/specdojo-gitignore.js";
+import {
+  ensureGitattributes,
+  formatGitattributesReport,
+} from "../shared/specdojo-gitattributes.js";
 import { specdojoPackageRootDir } from "../shared/package-paths.js";
 import {
   DEFAULT_KATA_LOCALE,
@@ -70,6 +75,10 @@ export type InitOptions = {
   catalog?: string;
   devcontainer?: boolean;
   lefthook?: boolean;
+  /** With lefthook, the pre-push hook also rejects pushes to refs/heads/main. */
+  protectMain?: boolean;
+  /** Generates the GitHub Actions workflow; never prompted, only by --github-actions. */
+  githubActions?: boolean;
   slidev?: boolean;
   devcontainerPreset?: string;
   tmux?: boolean;
@@ -773,10 +782,13 @@ export async function runInit(
     deps?.prompter ??
     (interactive ? createInterface({ input: process.stdin, output: process.stdout }) : undefined);
   const answers = await collectInitAnswers(options, prompter);
+  if (options.protectMain && !answers.lefthook) {
+    throw new Error("--protect-main requires lefthook (--lefthook or answering yes)");
+  }
   const config = buildConfig(answers, repoRoot);
   const dryRun = !!options.dryRun;
 
-  writeNewFile(
+  const wroteConfig = writeNewFile(
     repoRoot,
     ".specdojo/specdojo.config.json",
     `${JSON.stringify(config, null, 2)}\n`,
@@ -788,6 +800,9 @@ export async function runInit(
     { dryRun },
   );
   process.stdout.write(formatGitignoreReport(gitignore, dryRun));
+  process.stdout.write(
+    formatGitattributesReport(ensureGitattributes(repoRoot, { dryRun }), dryRun),
+  );
   writeNewFile(
     repoRoot,
     join(
@@ -817,6 +832,11 @@ export async function runInit(
       packageRoot,
       repoRoot,
       workspaceName: options.workspaceName,
+      // The value written above, so --dry-run (which does not write the config) agrees. An
+      // existing config is kept, and the scaffold reads worktree_base from it.
+      ...(wroteConfig
+        ? { worktreeBase: config.projects[answers.projectId]?.run?.worktree_base }
+        : {}),
       preset: answers.devcontainerPreset,
       providers: answers.providers,
       editors: [],
@@ -836,9 +856,13 @@ export async function runInit(
       repoRoot,
       config,
       slidevKataPatterns: answers.slidev ? SLIDEV_KATA_PATTERNS : [],
+      protectMain: !!options.protectMain,
       force: false,
       dryRun,
     });
+  }
+  if (options.githubActions) {
+    await runGithubActionsScaffold({ packageRoot, repoRoot, config, force: false, dryRun });
   }
   if (answers.slidev) {
     await runSlidevScaffold({ repoRoot, dryRun });
@@ -891,7 +915,17 @@ export function registerInitCommand(program: Command): void {
     .option("--exec", "Configure executor and reporter agents", false)
     .option("--catalog <size>", "Create a deliverables catalog (small|medium|large)")
     .option("--devcontainer", "Create a Dev Container for the selected providers", false)
-    .option("--lefthook", "Create pre-commit hooks for SpecDojo repositories", false)
+    .option("--lefthook", "Create pre-commit and pre-push hooks for SpecDojo repositories", false)
+    .option(
+      "--protect-main",
+      "With lefthook, also reject pushes to refs/heads/main in the pre-push hook",
+      false,
+    )
+    .option(
+      "--github-actions",
+      "Create a GitHub Actions workflow for the credential scan and run record layout check",
+      false,
+    )
     .option("--slidev", "Set up Slidev and formatting for kata (default with full preset)")
     .option("--no-slidev", "Skip Slidev setup, including with the full preset")
     .option(

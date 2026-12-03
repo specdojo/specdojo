@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-45EH",
+  "run_id": "T-CDFD-PROCESS-GROUPS-45EH-20261201T183639Z-35a6f4cf",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-review-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T18:37:37.306Z",
+    "completed_at": "2026-12-01T18:39:59.947Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/execution/grade/results/cdfd-schedule.yaml",
+      "status": "MM"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ""
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md --changed-only",
+      "status": "passed",
+      "summary": "開始時・判定直前とも終了コード0、標準出力なし。評価対象本文の変更による鮮度失効なし。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md --dependency-changed",
+      "status": "passed",
+      "summary": "開始時・判定直前とも終了コード0、標準出力なし。評価コンテキストの変更による鮮度失効なし。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md --incomplete",
+      "status": "passed",
+      "summary": "開始時・判定直前とも終了コード0、標準出力なし。評価パイプライン未完了の対象なし。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md\n\nlint:md:changed: no changed files"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\nlint:fm:changed: no changed files"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8522 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8522 file(s), 56 diagram(s), 56 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nrulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-45EH/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-45EH/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "レビュー作業を完了。review verdict は incomplete。最新 grade は needs-work / 83点、blocker 0・major 7・minor 0・note 1。DC-003 未充足と実装対応記録の不足が完了を妨げる。成果物・実装・result・Git 状態は変更していない。確認できなかった範囲: 指定4パスの委譲先全体、実行計画作成の実装、クリティカルパス生成の実体、STSD の遷移対応、生成コマンドの実行時挙動。親 runner の検証コマンドは実行していない。",
+  "completion_status": "complete",
+  "handoff": [
+    "decision: verdict は incomplete。docs/ja/projects/prj-0001/execution/grade/results/cdfd-schedule.yaml を読み、grade の verdict=needs-work、score=83、finding_counts=blocker 0 / major 7 / minor 0 / note 1、done_criteria=satisfied 2 / total 3、unsatisfied=DC-003（QE）を確認した。DC-001・DC-002 は grade の判定を受け入れ、再評価していない。DC-003 が未充足のため complete-with-findings にはできない。",
+    "評価結果の確認: validations に示す --changed-only・--dependency-changed・--incomplete の3コマンドを開始時と判定直前の各2回実行し、すべて終了コード0、標準出力なしだった。サイドカーは読み取り可能で、content_hash は fdf359042a17b1466f08d73743783004468c6aea9f8c4383423a37dcd1fd422c。鮮度は最初・最後とも最新で、評価パイプライン未完了の対象出力もなかった。",
+    "判断根拠: 先行記録 [[prj-0001:xer-t-cdfd-process-groups-efgt-20261201t170453z-018760be|実装調査・草案反映の実行結果]]、[[prj-0001:xer-t-cdfd-process-groups-zxxt-20261201t180239z-54167306|磨き込みの実行結果]]、[[prj-0001:xer-t-cdfd-process-groups-5r15-20261201t181613z-340f9773|冗長さ整理の実行結果]] と各 evidence.json を読んだ。git show で ea66ceaf9f の成果物新設、e0d19b1972 の導入文3箇所・計6行の削除を確認した。確認した2コミットの変更対象は成果物と実行管理記録で、実装変更はない。[[cdfd-schedule|schedule 系の概念データフロー図]] に9プロセス、入出力表、例外・委譲、未決事項が実在することを確認した。先行 result の「完了条件を満たす」という自己申告は判定根拠に採用せず、最新 grade の DC-003 未充足を優先した。",
+    "approach に応じた確認・src/catalog/catalog.ts: 先行 result に P-03 の記述との対応と一致・乖離等のパス別判定がなく、executor.log の4ファイルを読んだ旨の列挙だけでは不足する。今回、runPlanScaffold の検証エラー時の書き込み中止、registerCatalogCommands のカタログ個別検証・based_on・領域・索引検証の呼び出しを直接確認した。これらは P-03-02・E-03-02・E-03-03 との対応を記録する根拠候補であり、委譲先内部を含む全体一致を認定したものではない。改善対象候補は先行実装調査の対応記録。",
+    "approach に応じた確認・src/schedule/build.ts: 先行 result には E-04-01 と P-04-03 の未確認範囲はあるが、P-04-02 の生成処理との対応・判定が記録されていない。今回、buildScheduleTrack による戦略読込、依存循環時の空の tasks・milestones とエラーの返却、保存済み ID の維持、retiredTaskIds の生成を直接確認した。P-04-02・E-04-03 との対応記録を補完する必要がある。戦略整備・実行計画保存の実装と保存入口全体は未確認。",
+    "approach に応じた確認・src/dashboard/dashboard.ts: 先行 result に aggregateActionRequired の読取失敗時の欠落という乖離候補、PM による判断、クリティカルパスの未確認範囲が記録されている。今回も ready.json・state.json の読取例外を無視する catch と、writeDashboard がダッシュボード・実行記録一覧・タイムライン SVG・カタログ雛形一覧を書き込むことを直接確認した。[[cdfd-schedule|schedule 系の概念データフロー図]] の未決事項にも欠落明示の判断が残っている。修正対象候補は意思決定、決定に応じた実装・文書。委譲された描画処理を追っていないため、クリティカルパス生成の不存在とは断定しない。",
+    "approach に応じた確認・src/commands/build.ts: 先行記録は成功記録を図から省略する理由を記載しているが、P-10-01 の段選択と P-10-02 の生成経路に対する一致・乖離の判定が不足している。今回、resolveSteps が選択された scope で段を絞り込むこと、runFreshBuild が planFreshSteps の判断で段を省略し、成功後に入力キー・出力を記録することを直接確認した。選択経路に関する既存 F001・F004・F007 を再指摘・再採点せず、対応記録の補完と既存 finding の文書修正へ引き継ぐ。",
+    "未充足事項・改善指示: DC-003 に対応する既存 F005・F006・F008 に従い、E-10-02 に記録済み出力なし・出力欠落・依存する前段の再生成を含む省略不可条件、後続段の再判定と復旧完了条件を記載する。既存 F002 に従い E-04-01 の未評価と評価済み利用不可、intent ごとの停止・継続を区別する。既存 F001・F004・F007 に従い、選択した段だけを起動する経路と全段省略時の正常完了を表・図で整合させる。F003 は簡潔さの改善指示として保持する。修正対象候補は文書であり、実装変更は本 review の対象外。実装から業務目的・将来方針を推測して書いたことを示す finding は今回の grade にはなく、その理由による追加の完了阻害判定は行っていない。",
+    "先行検証: 各先行 run の evidence.json で runner が実行した npm run lint:md:changed、npm run lint:fm:changed、npm run lint:mermaid、npm run lint:d2、npm run validate:schema が passed であることを確認した。その他の親検証は記録上 not_applicable。これは過去の runner 証跡の確認であり、今回の validations に重複計上しない。",
+    "reporter への引継ぎ: 今回の review result の「評価結果の確認」「判断根拠」「未充足事項・改善指示」「approach に応じた確認」「decision」を上記証跡で埋め、verdict=incomplete とする。result は executor 段の指示に従って編集していない。後続 edit では指定4パスごとに対応する記述・確認範囲・判定・根拠を残し、乖離には修正対象候補を明記する。成果物の修正後は再 grade と再 review を行う。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-45EH/20261201T183639Z-35a6f4cf/executor.log",
+      "bytes": 8318,
+      "truncated": false
+    }
+  ]
+}

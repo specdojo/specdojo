@@ -1,0 +1,28 @@
+guide・philosophy・standard・reference を、それぞれの書き方の標準を物差しにして `grade` で評価できるようにしました。guide を 1 本選んだ plan に `guide-authoring-standard` が載ることは単体テストで確かめています。ただし、実際の grade はまだ 1 本も流していません。agent を起動して利用枠を使うため executor では流さず、作業内容の 6 行目は `open` のままです。
+
+**調べた結果**
+- **選び方:** `--path` を繰り返せば、これらの文書を指定できます。ただし `--path` なしの自動探索では選ばれません。Kata の置き場にも成果物カタログにも入っていないためです。
+- **物差し:** 実装前は使われていませんでした。参考資料は `rulebook` などの参照からたどって決まり、guide などは `rulebook` を宣言しないので、参考資料は「なし」になっていました。
+- **`--target`:** `kata` を使うと、rulebook などの責務を見る観点（`vp-qe-kata-conformance`）が guide にもかかり、合いません。`deliverable` を使います。
+- **保存先:** target に関わらず、文書 ID ごとに `<execution_path>/grade/results/<文書 ID>.yaml` です。
+- **`--changed-only`・`--ungraded`:** `--path` と組み合わせて働きます。ただし書き方の標準を直しても `--changed-only` は検出しません。
+
+**変更したこと**
+- `src/grade/targets.ts`: 文書の `type` が guide・philosophy・standard・reference のとき、`docs/ja/specdojo/standards/<type>-authoring-standard.md` を参考資料に加えます。標準そのものを評価するときは自分自身を加えません。
+- `src/grade/plan.ts`: 書き方の標準があれば、章構成・記述・Frontmatter・禁止事項の物差しとして使うよう、plan で executor に指示します。
+- `tests/src/grade/grade.test.ts`: テストを 3 件足しました。このファイルの 73 件はすべて通りました。
+- `docs/ja/specdojo/references/command-reference.md`: `grade` の章に、guide などの選び方、標準を参考資料に加えること、`--changed-only` が標準の変更を検出しないことを書きました。
+- 個票: 作業内容の表、対応結果（調査結果、決めたこと、運用メモに足す文案、CHANGELOG に書く事項、残課題）、関連ドキュメントを埋めました。
+
+`command-reference.md` で `grade plan` を実際に動かし、参考資料に `reference-authoring-standard.md` と物差しの指示が載ることも見ました。`npm run validate:history-links` と prettier の確認は通っています。`typecheck`・`lint:ts`・`test:unit` は個票の完了条件に入っていますが、親の runner が流すため、ここでは流していません。
+
+**決めたこと（詳しい理由は個票の「決めたこと」）**
+- 新しい `--target` は作らず、`--target deliverable --path` で評価します。target を足すと、重み、観点、schema に影響が広く及ぶためです。
+- 標準は、利用リポジトリにあるときだけ加えます。package にしかない標準を渡すと、plan の生成が失敗するためです。
+- 書き方の標準を直したときは、`--changed-only` で拾わず、`--path` で明示して流し直す運用にします。
+
+運用メモへの反映と、実際の grade の実行はオーケストレーターに任せます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"guide・philosophy・standard・reference を書き方の標準を物差しにして grade できるようにした。`type` から `<type>-authoring-standard.md` を参考資料に加え、物差しとして使うよう plan で指示する。評価は `--target deliverable --path` で行う。単体テスト 3 件、コマンドリファレンス、個票の対応結果（調査結果・決めたこと・運用メモの文案・CHANGELOG の文案）を更新した。実際の grade の実行は流していない。","handoff":["実際の grade（個票の作業内容 6）は agent を起動して利用枠を使うため executor では流していない。オーケストレーターが `grade run --target deliverable --path <document.md>` で流す。","決めたこと: 新しい `--target` は足さず `--target deliverable --path` で評価する。target を足すと `grade_rubric.weights`・観点の `grade_targets`・schema の列挙・結果の `target` に影響が広く及ぶ。`kata` だと `vp-qe-kata-conformance` が guide にかかって合わない。種類ごとの重みや自動探索が要るようになったら別の todo にする。","決めたこと: 書き方の標準は利用リポジトリにあるときだけ参考資料に加える。plan の参考資料はリポジトリ内のパスに限られ（`resolveSafeRepositoryPath`）、package のパスを渡すと plan の生成が失敗するため。利用者は `kata eject` で標準を取り込む。","決めたこと: 書き方の標準の変更は `--changed-only` で検出しない（`comparison_sources` には足さない）。標準を直したときは、その種類の文書を `--path` で明示して流し直す。","運用メモ（`prj-0001:pm-orchestrator-playbook`）に足す小節「guide・philosophy・standard・reference の評価」の文案は個票の対応結果 5.4 にある。反映はオーケストレーターが行う。","CHANGELOG の文案（区分 Changed）は個票の対応結果 5.5 にある。","保護された設定の変更は不要だった。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"exit 0。変更した個票を含む履歴ファイルに違反なし"},{"command":"npx prettier --check src/grade/targets.ts src/grade/plan.ts tests/src/grade/grade.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-100s-grade-guides-philosophy.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"変更したファイルはすべて Prettier の書式どおり"},{"command":"npx vitest run tests/src/grade/grade.test.ts","status":"passed","summary":"73 件すべて通過（追加した 3 件を含む）"},{"command":"npx tsx src/specdojo.ts grade plan --target deliverable --project prj-0001 --path docs/ja/specdojo/references/command-reference.md --out tmp/grade-plan-check","status":"passed","summary":"参考資料に reference-authoring-standard.md と物差しの指示が載ることを確認"}]}
+</specdojo_executor_evidence>

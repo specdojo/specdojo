@@ -38,6 +38,10 @@ specdojo:
 - `npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-11-30）: indie の確認で、次の 2 点が今の使い方と合っていないと指摘された。
+  - 「SpecDojo Unit と二種類の文書」: Unit を「1 つのプロダクトの文脈」とし、図もプロダクトリポジトリが 1 つの形だけになっている。実際は、1 つのプロジェクトリポジトリ（例: `app1-specdojo`）に複数の project を置き、各 project が `repos` でプロダクトリポジトリを宣言する。同じプロダクト（`app1`）を prj-0001 と prj-0002 から管理することも、prj-0003 を足して別のプロダクト（`app1-lp`）を管理することもある。この構成が分かる説明と図に書き直す。SpecDojo Unit という概念を残して定義し直すか、別の言い方に置き換えるかは executor が決め、理由を個票の対応結果に書く。定義の正本の `docs-structure-guide` の記述を同じ形に直し、`directory-layout-reference`・`git-branching-standard`・`id-and-file-naming-standard` の SpecDojo Unit の記述と食い違えば直す。
+  - 「プロジェクトの基本的な流れ」: 登録簿で一番使うのは todo なので、epic を起点にした一本の流れでは違和感がある。todo などの登録簿の項目を起票して `exec run --register` で 1 件ずつ実行し、確かめて close する流れと、成果物が確定してから epic・カタログ・strategy・schedule で一気に作る流れの 2 系統として書き、どちらをいつ使うか、2 つがどうつながるか（epic の子の todo、schedule のタスクなど）を示す。
+  - 英語版（`docs/en/`）は変えない。`npm run -s lint:md` と `npm run validate:history-links` を通し、親の検証を通す。文面は再び indie が確かめる。
 
 ## 4. 作業内容
 
@@ -47,6 +51,7 @@ specdojo:
 | 2   | 全章を philosophy の 2 文書と突き合わせ、食い違いを直す                | BA    | done | 3 件を直し、残りの章は食い違いなしを確認                                                                         |
 | 3   | `lint:md`・`validate:history-links` と親の検証を通す                   | BA    | done | 対象ファイルの markdownlint と `validate:history-links` を executor で実行。`lint:md` ほかは親 runner が実行する |
 | 4   | 文面を indie が確かめる                                                | indie | open | 人の確認のため executor は実行できない                                                                           |
+| 5   | 2 回目: Unit の定義と図、基本的な流れを 2 系統に直す                   | BA    | done | 対応結果の「2 回目の実行で直したこと」に記録                                                                     |
 
 ## 5. 対応結果
 
@@ -92,15 +97,35 @@ specdojo:
 ### 5.5. CHANGELOG に書く事項
 
 - 区分: Changed
-- 行の文案: 全体概要ガイドの「SpecDojo Unitと二種類の文書」と「プロジェクトの基本的な流れ」を今の仕組みに合わせました。Unit に型を含め、図を別リポジトリ構成の配置で描き直し、epic・`catalog-planning`・`strategy-planning`・`exec run --auto` による流れに改めました。あわせて流（Ryu）の導出と型の 4 種・8 種の関係を SpecDojo の考え方とそろえました（PJR-R6XC）。
+- 行の文案: 全体概要ガイドの「SpecDojo Unitと二種類の文書」と「プロジェクトの基本的な流れ」を今の仕組みに合わせました。SpecDojo Unit を、複数の project を置き各 project が `repos` でプロダクトリポジトリを宣言するプロジェクトリポジトリの管理境界として定義し直し（ドキュメント構成ガイド・ID とファイル命名の標準も同じ形に修正）、流れを「登録簿の項目を 1 件ずつ回す」と「epic・カタログ・strategy・schedule で一気に作る」の 2 系統に改めました。あわせて流（Ryu）の導出と型の 4 種・8 種の関係を SpecDojo の考え方とそろえました（PJR-R6XC）。
 
-### 5.6. 残課題
+### 5.6. 2 回目の実行で直したこと
+
+indie の確認（2026-11-30）で指摘された 2 点を直した。英語版・README・`CHANGELOG.md`・philosophy の 2 文書は変えていない。
+
+| No  | 文書・章                                                                                    | 古かった記述                                                                                                                  | 直し方                                                                                                                                                                                                                                                                                                                                         |
+| --- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 全体概要ガイド「SpecDojo Unitと二種類の文書」                                               | Unit を「一つのプロダクト文脈」とし、図もプロダクトリポジトリが 1 つの形だけだった                                            | Unit をプロジェクトリポジトリ（1 つの `docs/` ルート）の管理境界と定義し直し、Unit とプロダクトが 1 対 1 でないこと、各 project が `repos` で宣言することを書いた。図を `app1-specdojo` の prj-0001・prj-0002 が `app1` を、prj-0003 が `app1-lp` を管理する形に描き直した                                                                     |
+| 2   | 全体概要ガイド「プロジェクトの基本的な流れ」                                                | epic を起点にした一本の流れだけだった                                                                                         | 「登録簿の項目を回す」（起票 → `exec run --register` → 確かめて close）と「schedule で一気に作る」（epic → 子 todo → `exec run --auto` → 確定と epic の close）の 2 系統に書き分け、いつ使うかの表と、つながり（範囲が決まったら epic を起票、epic の計画は子 todo として登録簿で実行、schedule 中の計画外の対応は登録簿へ）を本文と図に書いた |
+| 3   | 全体概要ガイド「遂行を支える機能」「目的別の次の読み物」                                    | register を立ち上げ時の道具として扱い、導入順を「小さな Schedule で実行する」としていた                                       | register を日々の作業まで使うと直し、導入順を「登録簿の todo を 1 件実行して close する」から始める形にした。2 系統の流れと食い違うため直した                                                                                                                                                                                                  |
+| 4   | ドキュメント構成ガイド「SpecDojoで扱うドキュメントの全体構成」                              | Unit を「1 つのプロダクト文脈」とし、「1 つのリポジトリで複数プロダクトを扱う場合はプロダクトごとに Unit を分ける」としていた | 全体概要ガイドと同じ定義に直し、`repos` による宣言と prj-0001〜0003 の例を書いた。複数プロダクトで Unit を分ける記述は今の使い方と食い違うため削った                                                                                                                                                                                           |
+| 5   | ID とファイル命名の標準「SpecDojo Unit と ID の一意性」・「プロダクト文書のID」・禁止例の表 | Unit が 1 つのプロダクト文脈を表すことを、プロダクト文書に namespace を付けない理由にしていた                                 | Unit の説明を新しい定義に直し、namespace を付けない理由を「プロダクト文書の置き場（`docs/ja/product/`）が 1 つのプロダクトに対応するため」に置き換えた。ID の規則そのものは変えていない                                                                                                                                                        |
+
+`directory-layout-reference`（Unit のプロジェクトドキュメントとプロダクトドキュメントの構成を一覧する）と `git-branching-standard`（Unit を管理するリポジトリ）は、新しい定義と食い違わないため変えていない。
+
+#### 5.6.1. SpecDojo Unit を残して定義し直した理由
+
+- ID 標準は以前から「1 つの `docs/` ルートを Unit とする」と定め、ID の一意性・doc index・CLI の実行単位として使われている。食い違っていたのは「1 つのプロダクト文脈」という補足だけなので、概念を残し、プロジェクトリポジトリの管理境界として定義し直すのが最小の変更で済む。
+- 別の言い方に置き換えると、ID 標準・ブランチ標準・レイアウトリファレンスと英語版の用語を合わせて変える必要があり、英語版を変えない完了条件と両立しない。
+
+### 5.7. 残課題
 
 - 作業内容 4（文面を indie が確かめる）は人の確認のため残っている。
+- 英語版（`docs/en/`）の同じ章は 1 回目・2 回目とも変えていないため、日本語版と食い違っている。追従は別の項目で扱う。
 
 ## 6. 関連ドキュメント
 
-- [[specdojo:specdojo-overview-guide|全体概要ガイド]]: 変更した文書。
+- [[specdojo:specdojo-overview-guide|全体概要ガイド]]: 変更した文書。2 回目は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] と [[specdojo:id-and-file-naming-standard|ID・ファイル命名規約]] の SpecDojo Unit の記述も変更した。
 - [[specdojo:specdojo-philosophy|SpecDojo の考え方]]、[[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]]: 突き合わせた正本。
 - [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]、[[specdojo:register-operation-guide|登録簿運用ガイド]]、[[specdojo:exec-operation-guide|exec運用ガイド]]、[[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、[[specdojo:command-reference|CLIコマンドリファレンス]]、[[specdojo:practice-system-composition-guide|型の構成ガイド]]: 今の仕組みの根拠。
 - PJR-6V26: 派生元。

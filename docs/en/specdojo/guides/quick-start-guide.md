@@ -5,12 +5,13 @@ specdojo:
   status: draft
   translated_from:
     locale: ja
-    commit: 482fcc65eaf35612371d98d82add6ca59b08224d
+    source_hash: 0edd054eecbeafa018a4f565c4f275dca2c9480f5452705623ae45f2bfd85d88
+    date: "2026-12-02"
 ---
 
 # Quick Start Guide
 
-This guide walks through SpecDojo as one continuous story, driven by conversations with the orchestrator: installing SpecDojo, setting up the managed repository and Git flow, filing items in the register and running them with AI, creating deliverables from a deliverables catalog with a schedule, and registering a routine.
+This guide walks through SpecDojo as one continuous story, driven by conversations with the orchestrator: installing SpecDojo, setting up the managed repository and Git flow, filing items in the register and running them with AI, creating deliverables with a schedule that starts from an epic, and registering a routine.
 
 The guide uses a website product repository, `../landing-page`, as the running example. The todos, issues, and decisions shown here are examples for this guide, not facts about a real project.
 
@@ -34,7 +35,7 @@ Each step has the same structure:
 
 - Installing SpecDojo in a project repository, and setting up the managed repository (`../landing-page`) and Git flow branch rules
 - Filing a feature (todo), a bug investigation (issue), and a choice between approaches (decision) in the register, and running them in isolation with AI
-- Preparing a deliverables catalog (`dct-*.yaml`) and creating deliverables systematically with a schedule
+- Creating deliverables systematically with a schedule, from filing an epic through creating the deliverables catalog (`dct-*.yaml`) and the strategy
 - Registering periodic runs with a routine and wiring them into cron or CI
 
 **What to read next**
@@ -55,6 +56,12 @@ landing-page-workspace/
 ```
 
 ### 1.1. Preparing the workspace and installing
+
+On Windows, keep the clone location and the exec worktree location shallow (for example `C:\ws\app`), and check the absolute path including a long user name or app name. Relative paths of run records are checked against a guideline of 160 characters, but existing long records remain. For the calculation and the exclusions, see the [[specdojo:plan-result-lifecycle-guide|plan/result Lifecycle Guide (Japanese)]].
+
+For long paths in Git for Windows, you can set `git config --global core.longpaths true` with your own user permissions ([Git for Windows FAQ](https://github.com/git-for-windows/git-for-windows.github.io/blob/main/content/faq.md)). Set it before cloning an existing repository. Old run records are not renamed, so you also need this setting when you create an exec worktree of prj-0001, which contains them, on Windows.
+
+The OS-side setting needs administrator permissions. Set `LongPathsEnabled` (DWORD) under the registry key `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem` to `1`, or enable the group policy "Computer Configuration → Administrative Templates → System → Filesystem → Enable Win32 long paths". A restart may be required. Applications also need to support long paths, so an editor or another tool may fail to open files even when Git can fetch them ([Microsoft's explanation of path length](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)). If you do not have administrator permissions, use a shallow layout and shorter IDs.
 
 #### Prerequisites
 
@@ -85,6 +92,7 @@ For a minimal setup, answer the interactive `init` as follows (values in `[]` ar
 ```text
 Project ID [prj-0001]:                              <- Enter (prj-0001)
 Project name [My Project]: Landing page improvements <- enter a project name
+Kata language (ja / en) [ja]:                       <- Enter (Japanese)
 Create a project register? [Y/n]:                   <- Enter (create the register)
 Your nickname [owner]: owner                        <- your nickname
 Your display name [Project Owner]: Site owner       <- display name
@@ -93,7 +101,12 @@ Delegate work to agents (exec)? [y/N]: y            <- y (enable delegating work
 Create a Dev Container? [y/N]: n                    <- Enter (work on the local machine)
 Keep agent sessions running with tmux (macOS / WSL / Linux)? [y/N]: n <- Enter (no tmux)
 Create Git hooks with lefthook? [y/N]: n            <- Enter (not in the initial setup)
+Set up Slidev for kata? [y/N]: n                    <- Enter (do not set it up)
 ```
+
+You can also set the kata language and Slidev with `--kata-locale` and `--slidev` (see `npx specdojo init --help`).
+
+If you create Git hooks, they format and check documents and check run records for credentials before each commit, and check where run records are placed before each push. The check that rejects pushes to main is added only when you pass `--protect-main`. The GitHub Actions workflow is not asked about; it is created only when you pass `--github-actions`. To add them later, use `npx specdojo config scaffold --lefthook` and `npx specdojo config scaffold --github-actions`. For details, see `config scaffold` in the [[specdojo:command-reference|CLI Command Reference (Japanese)]].
 
 When initialization finishes, it shows the orchestrator start script for the provider you chose. Start the orchestrator with:
 
@@ -123,7 +136,7 @@ You: Yes, please go ahead.
 - `orch:<provider>` scripts are added to `package.json`.
 - You can now talk to the orchestrator.
 
-To upgrade SpecDojo, use `npx specdojo update` instead of `npm install`. In one run it compares versions, shows the `CHANGELOG.md` entries in between, updates with the package manager that matches your lockfile, and checks the files distributed by `config scaffold` for differences, fixing them interactively. Run `npx specdojo update --dry-run` first to see what it would do. Versions without `update` (up to 0.9.2) stop with `unknown command 'update'`, so for the first upgrade from such a version, call `npx specdojo@latest update` (or `npx specdojo@<version> update` to pick a version). For details, see `update` in the [[specdojo:command-reference|CLI Command Reference (Japanese)]].
+To upgrade SpecDojo, use `npx specdojo update` instead of `npm install`. In one run it compares versions, shows the `CHANGELOG.md` entries in between, updates with the package manager that matches your lockfile, and checks the files distributed by `config scaffold` and `init` (agent definitions and skills, plus `lefthook.yml`, the GitHub workflows, and `.devcontainer/`) for differences, fixing them interactively. Run `npx specdojo update --dry-run` first to see what it would do. Versions without `update` (up to 0.9.2) stop with `unknown command 'update'`, so for the first upgrade from such a version, call `npx specdojo@latest update` (or `npx specdojo@<version> update` to pick a version). For details, see `update` in the [[specdojo:command-reference|CLI Command Reference (Japanese)]].
 
 #### Collapsed commands and configuration diffs
 
@@ -160,7 +173,7 @@ landing-page-specdojo/
 
 ### 1.2. Environment patterns
 
-In `init`, you choose whether to use a Dev Container and whether to keep sessions alive with tmux. That gives the six combinations below. First check the prerequisites with `npx specdojo doctor` (Node.js, Git name and email, the agent CLI, and, depending on the pattern, Docker, the Dev Container CLI, or tmux), and install anything missing as shown.
+In `init`, you choose whether to use a Dev Container and whether to keep sessions alive with tmux. That gives the seven combinations below. First check the prerequisites with `npx specdojo doctor` (Node.js, Git name and email, the agent CLI, and, depending on the pattern, Docker, the Dev Container CLI, or tmux), and install anything missing as shown.
 
 | Pattern             | `init` answer / option                                           | Prerequisite check                          | What is created / how to enter                                                                                                                                                   |
 | ------------------- | ---------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -170,6 +183,7 @@ In `init`, you choose whether to use a Dev Container and whether to keep session
 | macOS, tmux         | `--tmux`                                                         | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`. Enter the session with `bash .specdojo/host/local-tmux.sh`                                                                                       |
 | WSL                 | Default                                                          | `npx specdojo doctor`                       | Use it directly in the WSL terminal                                                                                                                                              |
 | WSL, tmux           | `--tmux`                                                         | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`. Enter the session with `bash .specdojo/host/local-tmux.sh`                                                                                       |
+| Windows, Git Bash   | `--no-tmux`                                                      | `npx specdojo doctor`                       | Use it directly in the Git Bash terminal. For steps and cautions, see "Using Windows and Git Bash"                                                                               |
 
 Whatever the pattern, the goal for the first 10 minutes is to file your first todo and run it through an agent.
 
@@ -183,6 +197,23 @@ npm run orch:opus                   # ask the orchestrator to "file the first to
 - With the tmux patterns, the orchestrator and any `exec run` started inside the session keep running even if you close the terminal or lose the connection. Run the same script to re-enter.
 - On WSL, keep the working tree in the Linux home directory (for example `~/src`), not on the Windows side (under `/mnt/c`). Paths under `/mnt/c` are slow and prone to file permission problems; `doctor` warns about this. If you use a Dev Container, enable the WSL integration in Docker Desktop.
 - Install tmux with `brew install tmux` on macOS, and with `sudo apt install tmux` on WSL and Linux.
+
+### 1.3. Using Windows and Git Bash
+
+You can use SpecDojo from Git Bash, which comes with Git for Windows, without installing WSL. Install the Windows version of Node.js (22.13 or later), and check that `node` and `npm` are found from Git Bash.
+
+```bash
+git config --global core.longpaths true   # once, before cloning
+git config --global core.autocrlf false   # leave line endings to .gitattributes
+npx specdojo doctor
+npx specdojo init --yes --no-tmux         # Git Bash has no tmux, so do not use it
+```
+
+- `init` (and `config init`) places a `.gitattributes` that normalizes line endings in the working tree to LF (only `*.cmd`, `*.bat`, and `*.ps1` use CRLF). If you already have files checked out with CRLF, run `git add --renormalize .` once as shown, and commit.
+- To prepare for long paths, keep the clone location and the worktree location shallow (see "Preparing the workspace and installing").
+- When SpecDojo starts `.cmd` files such as `npm`, `specdojo`, and `markdownlint` on Windows, it goes through `cmd.exe`. Arguments that contain line breaks cannot be passed through `cmd.exe`, so pass multi-line text from a file, for example with `register add --section-file`.
+- On Windows, the agent `command_template` and the steps of jobs and routines run in `cmd.exe`. The distributed `command_template` for claude, codex, and opencode works as is, but the copilot `command_template` relies on `"$(cat)"` and single quotes, so it cannot be used on Windows. For cautions on writing steps, see the [[specdojo:job-sequence-guide|Job Sequence Guide (Japanese)]].
+- The Claude Code and codex sandboxes behave differently on Windows than on Linux and macOS. Before delegating to an agent, run one `npx specdojo exec run --register <id>` on the real machine, and check that the agent cannot write outside the working tree and that the checks pass.
 
 ## 2. Managed repository and Git flow setup
 
@@ -548,17 +579,17 @@ npx specdojo register close \
 
 Besides the types above, the register has the following types. Use them according to your purpose. For how to choose a type and its state transitions, see the [[specdojo:register-operation-guide|Register Operation Guide (Japanese)]].
 
-| Type             | Main use                                                    | Status when finished         |
-| ---------------- | ----------------------------------------------------------- | ---------------------------- |
-| `todo`           | Work with defined completion criteria                       | `done`                       |
-| `issue`          | A problem to investigate (symptom, cause, impact) and fix   | `done`                       |
-| `decision`       | A choice made by comparing options and recording the reason | `decided`                    |
-| `question`       | An open question or point to confirm                        | `decided`                    |
-| `change-request` | A request to change an agreed specification or scope        | `done`                       |
-| `risk`           | A potential hazard or uncertainty to prepare for            | `done`                       |
-| `note`           | An observation or memo for later reference                  | `open` (accumulates)         |
-| `epic`           | A broad grouping of several pieces of work at track level   | `done` (decided by a person) |
-| `handoff`        | A handover when switching sessions or LLMs                  | `done` (received)            |
+| Type             | Main use                                                    | Status when finished          |
+| ---------------- | ----------------------------------------------------------- | ----------------------------- |
+| `todo`           | Work with defined completion criteria                       | `done`                        |
+| `issue`          | A problem to investigate (symptom, cause, impact) and fix   | `done`                        |
+| `decision`       | A choice made by comparing options and recording the reason | `decided`                     |
+| `question`       | An open question or point to confirm                        | `decided`                     |
+| `change-request` | A request to change an agreed specification or scope        | `done`                        |
+| `risk`           | A potential hazard or uncertainty to prepare for            | `done`                        |
+| `note`           | An observation or memo for later reference                  | `done` (leave a `conclusion`) |
+| `epic`           | A broad grouping of several pieces of work at track level   | `done` (decided by a person)  |
+| `handoff`        | A handover when switching sessions or LLMs                  | `done` (received)             |
 
 ## 4. Advanced: running one task in a worktree
 
@@ -640,46 +671,52 @@ npx specdojo register close \
 
 </details>
 
-## 5. Advanced: from a deliverables catalog to a schedule
+## 5. Advanced: from an epic to a schedule
 
-This path goes beyond managing individual todos and issues: you plan the landing page's specifications and design documents (requirements, screen design, operating procedures, and so on) as a whole, and create them step by step along their dependencies.
+This path goes beyond managing individual todos and issues: you plan the landing page's specifications and design documents (requirements, screen design, operating procedures, and so on) as a whole, and create them step by step along their dependencies. The starting point is an epic. Both the deliverables catalog and the strategy are created as child todos of the epic, through the register flow. If you run `schedule strategy generate` without going through an epic, the scope and `approach_rules` are not settled, and it stops.
 
-### 5.1. Creating a deliverables catalog
+The flow is:
+
+1. In 5.1, file an epic with a track and a scope.
+2. In 5.2, the child todo `catalog-planning` creates the deliverables catalog.
+3. In 5.3, the child todo `strategy-planning` creates the strategy (including `approach_rules`).
+4. In 5.4, generate the track with `schedule build` and check the Ready tasks.
+5. In 5.5, run the Ready tasks with `exec run --auto --track`.
+
+### 5.1. Filing an epic
 
 #### Prerequisites
 
-- You want to manage specifications and design documents systematically.
-- `catalog_path` (for example `010-deliverables-catalog`) is set in `.specdojo/specdojo.config.json`.
+- `catalog_path` (for example `010-deliverables-catalog`), `schedule_path`, `execution_path`, `roles_path`, and `members_path` are set under `projects.prj-0001` in `.specdojo/specdojo.config.json`.
+- `pm-roles.yaml` has the ROLE code `BA`, and `BA` is assigned to `roles` of the person in `pm-members.yaml` (nickname `owner`). Assign it with the user's approval, and commit the settings change before you continue.
+  - `init` creates `pm-members.yaml` (with empty `roles`). `pm-roles.yaml` is created from the template with `deliverable scaffold`. Both require `title` and `rulebook`, which are filled in when you create them from the template.
+- Choose the epic's scope (domain) from the domains that have a catalog template. For a domain without a template, `exec plan` in 5.2 stops with "No catalog template found for domain". This example uses `glossary`.
 
 #### Conversation
 
 ```chat
-You: I'd like a complete, organized set of specifications and design documents for the landing page. How do I start with a deliverables catalog?
+You: I'd like a complete, organized set of specifications and design documents for the landing page. Where do I start?
 
-Orchestrator: Let me check the current settings. `catalog_path` is not set, so I propose `010-deliverables-catalog` as the location for the deliverables catalog (dct-*.yaml). The next steps also need the schedule and execution output locations, the member list and role mapping, and locations for routines and Jobs. Please review the settings diff.
-  Please also confirm the catalog contents:
-  - Size (size): generate the small size, which covers a minimal basic set? (you can add or remove deliverables later)
-  - Location: place it in catalog_path (010-deliverables-catalog) in .specdojo/specdojo.config.json.
-  May I first generate the small catalog skeleton and validate its syntax?
+Orchestrator: First, file an epic for each track. The epic is the source of truth for the overall plan, and holds the scope (domain) and the period. Points to confirm:
+  - Track name: is launch, for the launch, fine?
+  - Scope (domain): choose from the domains that have a catalog template. Shall we start with just glossary?
+  - Planned start date and due date: you can leave them out if undecided.
+  If the settings (such as `catalog_path`) and pm-roles.yaml are not created yet, I'll show the diff before adding them.
 
-You: First add `catalog_path` if it's not set, and prepare `roles_path`, `schedule_path`, `execution_path`, `routines_path`, `jobs_path`, and the member and role files. After I check the diff and the initial files, generate the small catalog.
+You: Track launch, domain glossary, and due 2026-12-31. Please also prepare the settings and the member list.
 
-Orchestrator: Generated and validated the deliverables catalog, and generated the deliverable skeletons.
-  - Created dct-project-definition.yaml (the project definition catalog).
-  - Generated the deliverable files referenced by the catalog (under docs/ja/projects/prj-0001/010-deliverables/).
-  You can adjust the deliverable definitions in the catalog to fit the project's scope.
+Orchestrator: Filed epic PJR-AB12. May I go on and file the catalog creation and the strategy creation as child todos?
 ```
 
 #### Results and where to check them
 
-- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-project-definition.yaml` is created.
-- Markdown deliverable skeletons are generated under `docs/ja/projects/prj-0001/010-deliverables/`.
-- Derived catalog views are written to `docs/ja/projects/prj-0001/010-deliverables-catalog/generated/`.
+- The epic is added to the register with its item file.
+- You can check the epic and its child items in `generated/pjr-epic-items.md`, and the epic's scope in the overall plan under `execution/generated/`.
 
 #### Collapsed commands and configuration diffs
 
 <details>
-<summary>Catalog operations and the project settings diff (click to expand)</summary>
+<summary>Commands to file the epic, and the project settings diff (click to expand)</summary>
 
 Example settings keys to add under `projects.prj-0001`. They are resolved relative to `base_path`.
 
@@ -695,80 +732,142 @@ Example settings keys to add under `projects.prj-0001`. They are resolved relati
 }
 ```
 
-After initialization, prepare `030-project-management/pm-members.yaml` and `pm-roles.yaml`. Check that `pm-roles.yaml` has the ROLE code `BA`, and with the user's approval, add `BA` to `roles` of the person in `pm-members.yaml` (for example, the person whose nickname is `owner`). Use the ROLE code `BA` for the owner arguments of the strategy, and the person's nickname (`owner` in this example) for `--by` at run time. After changing run settings, commit them to the project repository before starting exec.
-
 ```bash
-# Generate the catalog from a size template
-npx specdojo catalog scaffold --project prj-0001 --size small
+# Check which domains have a template (the template's domain field is the domain name)
+npx specdojo kata list --kind template | grep dct-
+npx specdojo kata show specdojo:dct-glossary-template | grep '^domain:'
 
-# Validate the catalog structure and dependencies
-npx specdojo catalog validate --project prj-0001
+# Create pm-roles.yaml from the template (init has already created pm-members.yaml)
+npx specdojo deliverable scaffold --project prj-0001 --target prj-0001:pm-roles \
+  --target-path docs/ja/projects/prj-0001/030-project-management/pm-roles.yaml \
+  --target-rulebook specdojo:pm-roles-rulebook
+# Remove the roles you do not adopt from pm-roles.yaml, and add BA to roles of owner in pm-members.yaml
 
-# Generate the deliverable files the catalog points to
-npx specdojo deliverable scaffold --project prj-0001
+# File an epic with a track and a scope (domain)
+npx specdojo register add --type epic --title "Prepare the glossary" --topic launch-glossary \
+  --track launch --domain glossary --due 2026-12-31
 
-# Build the Markdown views of the catalog
-npx specdojo build --only catalog --project prj-0001
+# Update and check the overall plan
+npx specdojo build --only register
+npx specdojo build --only dashboard
 ```
+
+Replace `PJR-AB12` with the ID of the epic you filed.
 
 </details>
 
-### 5.2. Creating a track strategy
+### 5.2. Creating the deliverables catalog
 
 #### Prerequisites
 
-- You create a track strategy, `sch-strategy-<track>.yaml`, that defines the phases, owner roles, and durations for creating the catalog's deliverables.
-- The member list of `members_path` (`030-project-management/pm-members.yaml`) and the roles of `roles_path` (`030-project-management/pm-roles.yaml`) are ready.
+- The epic is filed.
+- If you run it with an agent, the run settings such as `.specdojo/exec-defaults.yaml` are ready.
 
 #### Conversation
 
 ```chat
-You: I want to create a schedule strategy for producing the catalog's deliverables.
+You: Please create the catalog for the epic's scope.
 
-Orchestrator: I'll generate a track strategy (sch-strategy-launch.yaml). Points to confirm:
-  - Track name: is launch, for the launch track, fine?
-  - Creation owner (default-owner): use the ROLE code BA from pm-roles.yaml?
-  - Gate and milestone owners: also the ROLE code BA?
-  - Person: I'll check that the person whose nickname is owner in pm-members.yaml has BA in roles.
+Orchestrator: I'll file `catalog-planning` (target domain glossary) as a child todo of epic PJR-AB12, and run it with `exec run --register`. During the run, it builds a deliverable decision plan from the input documents, generates the catalog (dct-glossary.yaml) with `catalog scaffold --plan`, registers it in `dct-index.yaml`, and passes `catalog validate`. May I file it?
 
-You: Track launch, and BA as the role for creation, gates, and milestones. The person is owner, and BA is already in their roles.
+You: Yes, please go ahead.
 
-Orchestrator: Generated sch-strategy-launch.yaml.
-  I'll check the generated file and task definitions, and read the task IDs, deliverable paths, dependencies, owners, and execution modes from the actual output.
+Orchestrator: Ran child todo PJR-AB13. Please review dct-glossary.yaml and the decision plan. If there are no problems, I'll close it.
+```
+
+#### Results and where to check them
+
+- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-glossary.yaml` is created.
+- The child todo moves to review, and you `register close` it after checking. When all catalog-planning todos are `done`, the track becomes `catalog_status: primary`.
+
+#### Collapsed commands and configuration diffs
+
+<details>
+<summary>Commands for the catalog child todo (click to expand)</summary>
+
+```bash
+# File the catalog planning as a child todo of the epic
+npx specdojo register add --type todo --title "Create the glossary catalog" \
+  --topic glossary-catalog --from PJR-AB12 \
+  --approach catalog-planning --target domain:glossary
+
+# Run it with an agent (the item's completion criteria are the baseline)
+npx specdojo exec run --register PJR-AB13
+
+# Close it after checking
+npx specdojo register close --id PJR-AB13 --conclusion "Created and validated the catalog"
+```
+
+</details>
+
+### 5.3. Creating the strategy
+
+#### Prerequisites
+
+- The catalog planning child todo is `done`.
+- The owner role `BA` is assigned to a person in the member list.
+
+#### Conversation
+
+```chat
+You: I want to create a strategy for producing the catalog's deliverables.
+
+Orchestrator: I'll file `strategy-planning` (target track launch) as a child todo. During the run, it declares `scope.catalogs`, `include_kinds`, and `approach_rules` in `sch-strategy-launch.yaml`, settles the main owner, and then runs `schedule strategy generate`. Points to confirm:
+  - Creation owner (default-owner): use the ROLE code BA?
+  - Gate and milestone owners: also BA?
+
+You: BA for all the owner roles, please.
+
+Orchestrator: I'll file it with "pass --default-owner BA" written in the item's input for the main owner. Without it, the `schedule strategy generate` run by the agent cannot settle the main owner's role and stops.
+  Ran child todo PJR-AB14. Please review the contents of sch-strategy-launch.yaml (task IDs, deliverable paths, dependencies, owners).
 ```
 
 #### Results and where to check them
 
 - `docs/ja/projects/prj-0001/schedule/sch-strategy-launch.yaml` is generated.
+- Because `sch-strategy-launch.yaml` already exists with `scope` and `approach_rules` written first, `schedule strategy generate` without `--force` does not write and reports "already exists; use --force to overwrite". Check the diff with `--dry-run`, then write with `--force`.
+- If `schedule strategy generate` stops partway for missing `approach_rules`, declare the `local_id` of the missing deliverables in `approach_rules`. If it stops with "some deliverables have no main owner role that can be determined", supply the owner with `owner_rules`, or with `--owner <local_id>=<ROLE>` and `--default-owner <ROLE>`.
 
 #### Collapsed commands and configuration diffs
 
 <details>
-<summary>Track strategy generation command (click to expand)</summary>
+<summary>Commands for the strategy child todo (click to expand)</summary>
 
 ```bash
-npx specdojo schedule strategy generate \
-  --project prj-0001 \
-  --track launch \
-  --default-owner BA \
-  --gate-owner BA \
-  --milestone-owner BA
+# File the strategy planning as a child todo of the epic
+npx specdojo register add --type todo --title "Create the launch strategy" \
+  --topic launch-strategy --from PJR-AB12 --depends-on PJR-AB13 \
+  --approach strategy-planning --target track:launch \
+  --input "The main owner is the ROLE code BA. Pass --default-owner BA --gate-owner BA --milestone-owner BA to schedule strategy generate"
+
+# Run it with an agent
+npx specdojo exec run --register PJR-AB14
+
+# Strategy generation run inside the child todo
+# The strategy already has scope and approach_rules, so check the diff with --dry-run, then write with --force
+npx specdojo schedule strategy generate --project prj-0001 --track launch \
+  --default-owner BA --gate-owner BA --milestone-owner BA --dry-run
+npx specdojo schedule strategy generate --project prj-0001 --track launch \
+  --default-owner BA --gate-owner BA --milestone-owner BA --force
+
+# Close it after checking
+npx specdojo register close --id PJR-AB14 --conclusion "Created and validated the strategy"
 ```
 
 </details>
 
-### 5.3. Generating the schedule
+### 5.4. Generating the schedule
 
 #### Prerequisites
 
-- The catalog and the track strategy exist.
+- The catalog and the strategy (including `approach_rules`) exist.
 
 #### Conversation
 
 ```chat
 You: I want to generate the schedule and see which tasks I can start now.
 
-Orchestrator: I've checked track launch and the output location (`schedule_path` defaults to docs/ja/projects/prj-0001/schedule). May I run build --only schedule and exec refresh?
+Orchestrator: I've checked the strategy for track launch. May I run `schedule build` and `exec refresh`?
 
 You: Yes, please run them.
 
@@ -787,8 +886,8 @@ Orchestrator: Generated the schedule (sch-track-launch.yaml) and ran exec refres
 <summary>CLI commands to build the schedule (click to expand)</summary>
 
 ```bash
-# Build the schedule
-npx specdojo build --only schedule --project prj-0001 --track launch --force
+# Generate the track
+npx specdojo schedule build --project prj-0001 --track launch --force
 
 # Update Ready tasks and the critical path
 npx specdojo exec refresh --project prj-0001
@@ -796,54 +895,52 @@ npx specdojo exec refresh --project prj-0001
 
 </details>
 
-### 5.4. Running one task
+### 5.5. Running the Ready tasks
 
 #### Prerequisites
 
-- After `exec refresh`, there are actual Ready tasks. Check the task IDs registered in the catalog and schedule, and where their deliverables go.
+- After `exec refresh`, there are actual Ready tasks. Check the task IDs and where their deliverables go in the generated output.
+- The agent member list (`.specdojo/agent-members.yaml`) has executor and reporter agents. Without them, `exec run --auto` stops with "No agents found" and does not run. The list is created with agents for the chosen provider when you answer `y` to `Delegate work to agents (exec)?` in `init` (or, with `--yes`, when you pass a provider as in `--exec --provider claude`). `init --yes` alone does not create it.
+- If you run `init` again later, existing files (such as `.specdojo/specdojo.config.json`) are not rewritten and are reported as "Skipped (already exists)". Check which files would be written with `npx specdojo init --exec --provider claude --dry-run` first. Check the options with `npx specdojo init --help`.
 
 #### Conversation
 
 ```chat
-You: I want to work on the first Ready task.
+You: I want to work through the Ready tasks. First, let me see what will run.
 
-Orchestrator: Here are the task ID, deliverable path, owner, execution mode, and input requirements from the Ready list. The task owner is the ROLE code BA, and I've confirmed from the member list that the person with BA in roles has the nickname owner. Please review.
-  - Shall I claim this task with --by owner?
+Orchestrator: With `exec run --auto --track launch --dry-run`, I'll show the task IDs, deliverable paths, owners, and execution modes of the tasks that would be chosen. Please review them.
+  - May I run them as they are?
 
-You: Yes, I've reviewed it. Please claim it.
+You: Yes, please run them.
 
-Orchestrator: Claimed. Please check the deliverable file shown and where the generated result is.
-  When the completion criteria are met, tell me "mark it complete".
-
-You: I've finished editing the deliverable. Please mark it complete.
-
-Orchestrator: Recorded the task ID shown as complete and updated the next Ready tasks.
+Orchestrator: Done. Here are the deliverable files and where `result.md` is. The following tasks move up to Ready with `exec refresh`. To run just one, use `--task <task-id>`.
 ```
 
 #### Results and where to check them
 
-- The deliverable file and `result.md` under `<execution_path>/runs/schedule/<task-id>/<run-id>/` are recorded.
-- `exec refresh` moves the following tasks up to Ready.
+- The deliverable files and `result.md` under `<execution_path>/runs/schedule/<task-id>/<run-id>/` are recorded.
+- The following tasks move up to Ready.
 
 #### Collapsed commands and configuration diffs
 
-Replace `<task-id>` with the actual task ID shown in the Ready list, and `<nickname>` with the nickname of the person in `pm-members.yaml` who has the owner role `BA` (`owner` in this example), including the angle brackets. `BA` is a ROLE code used for the strategy's owner arguments, while `owner` in `--by owner` is a person's nickname.
+Replace `<task-id>` with the actual task ID shown in the Ready list, including the angle brackets. For a task owned by a person, start it with `exec claim`, edit the deliverable, and record completion with `exec complete`. Pass the nickname in `pm-members.yaml` (`owner` in this example) to `--by`. The owner role `BA` is a ROLE code used for the strategy's owner arguments.
 
 <details>
-<summary>CLI commands to run a task (click to expand)</summary>
+<summary>CLI commands to run tasks (click to expand)</summary>
 
 ```bash
-# Check the next task
-npx specdojo exec scheduler --project prj-0001 --by owner --dry-run
+# Check which tasks will run
+npx specdojo exec run --project prj-0001 --auto --track launch --dry-run
 
-# Claim the task
-npx specdojo exec claim --project prj-0001 --task <task-id> --by <nickname>
+# Run automatically in Ready order
+npx specdojo exec run --project prj-0001 --auto --track launch
 
-# After editing the deliverable and result, record completion
-npx specdojo exec complete --project prj-0001 --task <task-id> --by <nickname>
+# To run just one
+npx specdojo exec run --project prj-0001 --task <task-id>
 
-# Update Ready tasks
-npx specdojo exec refresh --project prj-0001
+# Start and complete a task owned by a person
+npx specdojo exec claim --project prj-0001 --task <task-id> --by owner
+npx specdojo exec complete --project prj-0001 --task <task-id> --by owner
 ```
 
 </details>

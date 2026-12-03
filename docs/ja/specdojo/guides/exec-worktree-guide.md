@@ -238,18 +238,17 @@ specdojo exec worktree merge \
 | exec branch 側に未統合 commit がある             | merge する差分が存在する        |
 | task worktree に commit 対象の未commit変更がない | result / 成果物を取りこぼさない |
 | 現在ブランチが exec branch ではない              | 自分自身へ merge しない         |
-| 統合先の index に stage 済み変更がない           | 別の操作の stage を保持する     |
 | 現在の未commit変更と merge 対象パスが重複しない  | 手作業の変更を壊さない          |
 
 `prepare` が root に残した plan、result、claim event の複製は、重複判定の前に解放します（exec branch の commit 済み内容が merge で入るため）。それ以外の未commit変更が merge 対象パスと重複する場合は停止します。
 
-stage 済み変更は merge 対象との重複にかかわらず、複製の解放前に対象パスと復旧手順を示して停止します。表示された worktree で commit するか、各パスに `git restore --staged -- <path>` を実行して本文を残してから再開します。複数リポジトリの統合も、いずれかの統合先に stage 済み変更があれば全体の事前検査で停止します。
+merge 対象と重ならない stage 済み変更は、index の差分を一時保存して merge 後に戻します。部分 stage とバイナリも保持し、作業中のファイルは書き換えません。統合 commit に入るのは exec branch の変更と runner の記録だけで、別の grade が書いた未 commit の結果・criteria は作業ツリーに残ります。複数リポジトリの統合先にも同じ規則を適用します。merge が失敗した場合も stage を戻します。外部の Git 操作との競合で復元できなければ、復旧用の差分ファイルの場所を示して停止します。
 
-通常は `git merge --no-ff` 相当で統合します。自動実行では `exec(<task-id>): <task name>` を merge commit の subject に使い、統合先の first-parent を1タスク1commitにします（`prepare execution` / `apply task changes` は exec branch 側に残ります）。`--ff-only` 指定時は fast-forward 可能な場合だけ統合します。
+通常は `git merge --no-ff` 相当で統合します。自動実行（`exec run --register`・`--auto`・`--track`・`--task`、夜間の実行）では `exec(<task-id>): <task name>` を merge commit の subject に使い、統合先の first-parent を1タスク1commitにします。merge の直前に、exec branch の途中の commit（`prepare execution`・register の `start`・成果物・統合段の state・register の `review`、wait の後の取り込みの merge）を、木を先端のまま親を統合先との merge-base にした 1 件の commit へ畳みます。統合先に入る commit は、成功した 1 回の実行で畳んだ 1 件と merge commit の 2 件です。畳んだ commit の本文には、畳んだ commit の subject を `Folded-Exec-Commits:` の行で残します。畳む前の先端は exec branch の reflog に残り、merge が失敗した場合は exec branch を畳む前の先端へ戻すため、再開は畳む前と同じ履歴で進みます。手動の `exec worktree merge` は畳みません。`--ff-only` 指定時は fast-forward 可能な場合だけ統合します。
 
 merge とその後の dist 更新も非同期で待ち、完了まで scheduler lock とタスク統合の排他を保持します。lock の取得待ちも event loop を止めません。処理別の所要時間は runner の標準エラーへ JSON の `worktree-operation-timing` として記録します。`operation` は `npm-ci`・`specdojo-build`・`yaml-pages-build`・`root-merge`・`product-merge`・`build-if-stale`、`at` は開始時刻、`duration_ms` は所要時間、`event_loop_delay_max_ms` は待機中の最長の停止時間です（PJR-CSRM）。
 
-`sync.enabled: true`（または `register_sync.enabled: true`）の場合、個票・イベントと exec のイベントは専用ブランチへ書き、exec の commit から除きます。統合先には exec の merge のほかに専用ブランチの取り込みが増えます。転送と復旧は [[specdojo:register-operation-guide|登録簿運用ガイド]] に従います。以下の個票・イベントの競合解決は専用ブランチを使わない場合の処理です。
+`sync.enabled: true`（または `register_sync.enabled: true`）の場合、個票・イベントと exec のイベントは専用ブランチへ書き、exec の commit から除きます。統合先には exec の merge のほかに専用ブランチの取り込みの merge commit が増えます。start・review などの遷移と個票の応答の公開は専用ブランチにだけ commit し、統合の後の取り込みでまとめて統合先へ入れるため、統合先で作る commit は成功した 1 回の実行で 3 件（畳んだ 1 件、merge commit、取り込みの merge commit）です。転送と復旧は [[specdojo:register-operation-guide|登録簿運用ガイド]] に従います。以下の個票・イベントの競合解決は専用ブランチを使わない場合の処理です。
 
 register 項目の統合で競合したのが項目自身の記帳ファイル（個票・イベント・plan・result）だけの場合は、記帳ファイルを次のように解決して merge commit を作ります。`waiting` を複数回経た項目では、wait 時の同期 merge の後も統合先と exec branch の双方で記帳ファイルが変わるためです。解決後の commit は通常の `git merge` と同じく pre-commit hook を実行しません。
 

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-EKEJ",
+  "run_id": "pjr-ekej-20261202T114225Z-80b64ddb",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-02T11:43:55.376Z",
+    "completed_at": "2026-12-02T11:46:45.327Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ekej-docs-site-readability.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/.vitepress/config.mts",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/.vitepress/theme/custom.css",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ekej-docs-site-readability.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/.vitepress/config.mts",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/.vitepress/theme/custom.css",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../pjr-ekej-docs-site-readability.md              |  35 ++++++-\n .../20261202T114225Z-80b64ddb/pipeline-state.json  |  10 +-\n packages/docs-site/.vitepress/config.mts           |   3 +\n packages/docs-site/.vitepress/theme/custom.css     | 104 +++++++++++++++++++--\n 4 files changed, 135 insertions(+), 17 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm --prefix packages/docs-site run typecheck",
+      "status": "requires_human",
+      "summary": "executor サンドボックスで実行権限が拒否された。オーケストレーターが実行する"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check packages/docs-site/.vitepress/theme/custom.css packages/docs-site/.vitepress/config.mts",
+      "status": "passed",
+      "summary": "整形済み"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-ekej-docs-site-readability.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run -s validate:history-links",
+      "status": "passed",
+      "summary": "終了コード 0、変更した個票は valid"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-ekej-docs-site-readability\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  difficulty: medium\n  owner: DEV\n  registered_at: \"2026-12-02T11:32:43Z\"\n  due_on: \"2026-12-10\"\n---\n\n# PJR-EKEJ 文書サイトを読みやすくする（目次・本文の幅・表・字）\n\n## 1. 概要\n\nVitePress の文書サイトで、右の目次を本文の上のドロップダウンにし、本文の幅を広\n… output omitted …\nイトのビルドと表示は、完了条件により統合の後にオーケストレーターが確かめる。とくに 1280px 以上でのドロップダウンの表示、サイドバーの折りたたみ中の一覧の位置、開発中の版の帯があるときの local nav の位置、frontmatter で `aside` を指定したページを見る。\n\n### 5.3. CHANGELOG に書く事項\n\n- 区分: Changed\n- 行の文案: 文書サイトを読みやすくした。右の目次を本文の上の「On this page」のドロップダウンにまとめ、本文の最大の幅を 1080px に広げた。表の見出しのセルを折り返さず、中身のセルに最小の幅を付けて、細く折り返しすぎないようにした。日本語のページで端末の日本語フォントを明示し、本文の行間・字間と見出しの約物の詰めを整えた（PJR-EKEJ）。\n\n## 6. 関連ドキュメント\n\n- 変更したファイル: `packages/docs-site/.vitepress/config.mts`、`packages/docs-site/.vitepress/theme/custom.css`"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8617 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8617 file(s), 56 diagram(s), 56 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: packages/docs-site/.vitepress/theme/custom.css): exit 0: > specdojo@0.11.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-EKEJ\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/register-branch.integration.test.ts\"}\n\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipelin…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "non-code file changed under a source root: packages/docs-site/.vitepress/theme/custom.css"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-EKEJ/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-EKEJ/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: packages/docs-site/.vitepress/theme/custom.css): exit 0: > specdojo@0.11.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-EKEJ\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (74 tests) 364ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":364}\n[\n… output omitted …\n it as a baseline and review the diff before regenerating.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN: tm…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "non-code file changed under a source root: packages/docs-site/.vitepress/theme/custom.css"
+      }
+    }
+  ],
+  "final_message": "右の目次をやめて本文の上の「On this page」のドロップダウン（local nav）を全幅で出し、本文の最大幅を 1080px に広げ、表のセルの最小幅と見出しの折り返し禁止、日本語のフォント・行間・字間・見出しの約物の詰めを config.mts と custom.css で整えた。値と理由、CHANGELOG の文案は個票の対応結果に記載。docs-site の typecheck はサンドボックスの権限で実行できなかった。",
+  "completion_status": "complete",
+  "handoff": [
+    "`npm --prefix packages/docs-site run typecheck` は executor のサンドボックスで拒否され実行できなかった。オーケストレーターが実行すること（変更は themeConfig への `aside: false` 追加のみ）。",
+    "統合の後、文書サイトをビルドして表示を確かめること: 1280px 以上でのドロップダウン表示、960〜1279px、960px 未満、サイドバー折りたたみ中の一覧の位置、開発中の版の帯（NextChannelBanner）があるときの local nav の位置、frontmatter で `aside` を指定したページで目次と local nav が二重にならないこと。",
+    "CHANGELOG に書く事項（区分 Changed）の文案は個票の対応結果「CHANGELOG に書く事項」に記載した。CHANGELOG.md は変更していない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-EKEJ/20261202T114225Z-80b64ddb/executor.log",
+      "bytes": 4846,
+      "truncated": false
+    }
+  ]
+}

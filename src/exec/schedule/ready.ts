@@ -1,3 +1,4 @@
+import { scheduleTaskContext } from "../../shared/schedule-task-id.js";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -197,17 +198,20 @@ export function writeReadyFiles(projectPath: string, readySnapshot: ReadySnapsho
   } else {
     lines.push(`## Ready Order (critical-first)`);
     lines.push("");
-    lines.push(`| rank | id | owner | slack | ES | schedule_file |`);
-    lines.push(`|---:|---|---|---:|---:|---|`);
+    lines.push(`| rank | id | artifact / phase | owner | slack | ES | schedule_file |`);
+    lines.push(`|---:|---|---|---|---:|---:|---|`);
     for (const task of readySnapshot.tasks) {
       lines.push(
-        `| ${task.critical_first_rank} | \`${task.id}\` | ${task.owner ?? "-"} | ${task.cpm ? formatDays(task.cpm.slack) : "-"} | ${task.cpm ? formatDays(task.cpm.es) : "-"} | ${task.schedule_file || "-"} |`,
+        `| ${task.critical_first_rank} | \`${task.id}\` | ${scheduleTaskContext(task).replaceAll("|", "\\|")} | ${task.owner ?? "-"} | ${task.cpm ? formatDays(task.cpm.slack) : "-"} | ${task.cpm ? formatDays(task.cpm.es) : "-"} | ${task.schedule_file || "-"} |`,
       );
     }
     lines.push("");
     lines.push(`## FIFO Order`);
     lines.push("");
-    for (const id of readySnapshot.strategies.fifo.ordered_task_ids) lines.push(`- \`${id}\``);
+    for (const id of readySnapshot.strategies.fifo.ordered_task_ids)
+      lines.push(
+        `- \`${id}\` (${scheduleTaskContext(readySnapshot.tasks.find((task) => task.id === id))})`,
+      );
     lines.push("");
   }
 

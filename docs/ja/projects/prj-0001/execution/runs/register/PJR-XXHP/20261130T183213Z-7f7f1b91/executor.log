@@ -1,0 +1,23 @@
+I shortened `bps-task-verification` so its 運用・検証 chapters are now 27% of the body, below the 30% major limit from the grade. The grade itself hasn't been re-run on it yet; I checked the number with my own copy of the grade's counting rule.
+
+**What I changed (two files)**
+- `docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md`:
+  - In 検証・受入観点, I cut repeated subjects and wording that restated the exception table from the input-condition and expected-outcome cells. All rows are still there.
+  - In 未決事項, I shortened each issue and its interim handling. The cited source files are unchanged.
+  - Those chapters went from 1,467 of 4,967 characters (30%) to 1,276 of 4,776 (27%). The other 3 BPS were not changed.
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md`: I added work-table row 9 (`done`) and a new section 5.4 「2 回目の実行」 in 対応結果. The old 残課題 and CHANGELOG sections are now 5.5 and 5.6.
+
+**Left as they were**
+- The section is still above the 20% minor limit. What remains is the acceptance rows and 未決事項 the rulebook requires, and the instruction was only to get below 30%.
+- The CDFD process ID `_ASSUMPTION_` (F008) stays for a person to decide, as instructed.
+- I did not fix the minor findings F001, F002, F004, F005, F006 or F007, because the instruction limits this run to major findings and clear errors. The reasons are in the ticket. F005 and F007 affect meaning, so they are the candidates for the next round of fixes.
+
+**Checks**
+- markdownlint and prettier on both changed files: 0 issues.
+- `npm run validate:history-links`: no violations.
+- `npm run -s lint:md` and `npm run lint:mermaid` across the repo are left to the parent runner.
+- The type-level grade (row 8) is still `open`; the orchestrator runs it after integration.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bps-task-verification の運用・検証の章を 30% から 27%（1,276 / 4,776 字、grade と同じ数え方を自前で再現して測定）に縮め、grade の major F003 を解消した。F008 の `_ASSUMPTION_` と minor は指示どおり直さず、理由を個票の対応結果に書いた。ほかの 3 件の BPS は変えていない。","handoff":["`bps-task-verification` の F003（運用・検証の章の割合）: 「検証・受入観点」の言い直しと「未決事項」の冗長な記述を縮め、1,467 / 4,967 字（30%）から 1,276 / 4,776 字（27%）にした。minor の上限 20% はまだ超えるが、残りは rulebook が求める受入観点の行と未決事項のため、指示の範囲で止めた。","F008（CDFD のプロセス ID `P-07-03` の `_ASSUMPTION_`）は、詳細の CDFD が無いことによる未決のため解かずに残した。人が決める。","直さなかった minor: F001・F002（同じ判断の言い直し）、F004（再利用経路の受入の行がない）、F005（適用外の理由の記録先が出力と受入で不一致）、F006（`E-02` の検出条件が読み取りにくい）、F007（owner ロールと task owner の呼び分け）。指示が major と明らかな誤りだけを直すとしているため。F005・F007 は次の手直しの候補。","型の grade（作業内容の 8 行目）は agent を起動するため executor では流していない。統合の後にオーケストレーターが流す。","CHANGELOG に書く事項: なし（製品の文書の手直しのため）。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md","status":"passed","summary":"整形済み（unchanged）"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし（すべて valid）"}]}
+</specdojo_executor_evidence>

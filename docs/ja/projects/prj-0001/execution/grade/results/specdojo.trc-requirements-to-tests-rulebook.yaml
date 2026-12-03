@@ -3,12 +3,12 @@ version: 1
 document: specdojo:trc-requirements-to-tests-rulebook
 path: docs/ja/specdojo/rulebooks/trc-requirements-to-tests-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-11-22T06:56:23.492Z"
+score: 96
+graded_at: "2026-11-30T15:26:25.703Z"
 graded_by: opus-review-executor
-content_hash: 898513e5bb28dcb32ad8cbe1300ecf5e0d5b0474bb2a2263900c486c5f06ec3a
+content_hash: ceaf71aef57cecba0a673a591c39c6506f50721bc50efe28b882194753d6b750
 categories:
   purpose:
     score: 100
@@ -21,13 +21,13 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 83
+    score: 92
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 92
   consistency:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-kata-conformance:
     level: 3
     score: 75
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -110,48 +110,60 @@ findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 78
+    line: 19
     anchor: >-
-      対応テストは手順 3 で対応づけたものを指します。`relations.verifies` の宣言が必要なのは、そのテスト種別の rulebook が宣言を定めている種別（受入テスト
-      `atc-*`）だけです。定めていない種別（総合テスト `stc-*`）は、「トレース」の表の仕様ID が要求項目を指すことを文書単位の対応とし、宣言の有無を判定に使いません。
+      本ビューは、要求（業務の受入基準 `bac-*`、システム受入条件 `sac-*`
+      など）と、それを検証するテスト（受入テスト・総合テストのコードと自動化しないケース）の作成後に生成し、テストのレビュー時と要求・テストの変更時に再生成します。段の割り当てのない要求項目は、母集団に入れる場合はカタログ概要の割り当ての不備としてギャップに記録します。どの要求をどの段（受入・総合）で確かめるかは人が決め、カタログ概要（`atc-index`・`stc-index`）に書きます。
     message: >-
-      `relations.verifies` を定める種別（受入テスト）と定めない種別（総合テスト）の区別が、本文 10 行目・53 行目・78 行目で繰り返されているため、充足状況の判定の前文に 1 か所だけ定義し、全体方針と手順
-      2 からはそこを参照してください。
+      段の割り当てのない要求項目をギャップに記録する判断を、位置づけ（19 行目）・標準列の「確かめる段」（64 行目）・充足状況の判定（74 行目）の 3
+      か所で言い直しているため、充足状況の判定の章に集約し、ほかは参照に置き換えてください。
     message_ja: >-
-      `relations.verifies` を定める種別（受入テスト）と定めない種別（総合テスト）の区別が、本文 10 行目・53 行目・78 行目で繰り返されているため、充足状況の判定の前文に 1 か所だけ定義し、全体方針と手順
-      2 からはそこを参照してください。
+      段の割り当てのない要求項目をギャップに記録する判断を、位置づけ（19 行目）・標準列の「確かめる段」（64 行目）・充足状況の判定（74 行目）の 3
+      か所で言い直しているため、充足状況の判定の章に集約し、ほかは参照に置き換えてください。
   - id: F002
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 60
-    anchor: >-
-      4. 照合する: 母集団にない項目または文書を指す行を記録する。また、`relations.verifies` を定める種別のテストで、「トレース」の表が指す要求文書が `relations.verifies`
-      にない場合を記録する。
+    rule: vp-dev-implementation-readiness
+    line: 68
+    anchor: "| 備考       | 判定に使った各テストの状態（有効・`skip` など）                                                             |"
     message: >-
-      手順 3 の規則は「要求文書だけで項目 ID がない行は手順 4 で記録する」とするが、手順 4 が記録するのは母集団にない項目・文書を指す行と `relations.verifies`
-      との不一致だけで、母集団の要求文書を指しながら項目 ID がない行の記録先（母集団外の参照の表に入れるかどうか）が定まらないため、手順 4 にこの場合の記録先と表の書き方を加えてください。
+      標準列「備考」は対応テストがない行に書く値を定めておらず、`specdojo test-docs generate`（`render.ts` の `matrixRow`）は `-` を出力する一方 sample は `なし`
+      と書いているため、手作業の生成と結果が揃うよう対応テストがないときの値（コマンドに合わせて `-`）を明記してください。
     message_ja: >-
-      手順 3 の規則は「要求文書だけで項目 ID がない行は手順 4 で記録する」とするが、手順 4 が記録するのは母集団にない項目・文書を指す行と `relations.verifies`
-      との不一致だけで、母集団の要求文書を指しながら項目 ID がない行の記録先（母集団外の参照の表に入れるかどうか）が定まらないため、手順 4 にこの場合の記録先と表の書き方を加えてください。
+      標準列「備考」は対応テストがない行に書く値を定めておらず、`specdojo test-docs generate`（`render.ts` の `matrixRow`）は `-` を出力する一方 sample は `なし`
+      と書いているため、手作業の生成と結果が揃うよう対応テストがないときの値（コマンドに合わせて `-`）を明記してください。
   - id: F003
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 78
+    line: 26
     anchor: >-
-      対応テストは手順 3 で対応づけたものを指します。`relations.verifies` の宣言が必要なのは、そのテスト種別の rulebook が宣言を定めている種別（受入テスト
-      `atc-*`）だけです。定めていない種別（総合テスト `stc-*`）は、「トレース」の表の仕様ID が要求項目を指すことを文書単位の対応とし、宣言の有無を判定に使いません。
+      - **tag の書式**: テストコードの tag・annotation には、要求文書 ID と項目 ID の組を `@req:<要求文書ID>:<項目ID>`（例:
+      `@req:bac-checkout:BAC-01`）と書きます。Playwright では tag、道具が tag を持たない場合は同じ文字列の annotation とします。1 つのテストが複数の要求を確かめるときは
+      tag を複数付けます。自動化しないケースは、ケースの表の「要求」列に同じ `@req:<要求文書ID>:<項目ID>` を書きます（atc・stc の rulebook と `specdojo test-docs
+      generate` が読む書式で、`@req:` は省けない）。空白で区切る `<要求文書ID> <項目ID>` はコマンドが読めないため、tag・要求列には使いません。これら以外（別の表やコメント）には書きません。
     message: >-
-      前回の major のうち `relations.verifies` に関する部分は本文 10 行目と 78 行目で解消されたため minor に下げるが、`stc-rulebook` が仕様ID
-      を「根拠仕様の文書ID」と定めたままで、本 rulebook は項目 ID のない行を項目への対応としないため `stc-rulebook` どおりの総合テストは要求項目に対応せず、仕様ID に項目 ID まで書くよう
-      `stc-rulebook` 側の対応を求めるか、本 rulebook にその前提を明記してください。
+      sample のギャップと対応方針（sample 88 行目）が自動化しないケースの要求列に「SC-07 を入れる」と書き、本書が必須とする `@req:＜要求文書ID＞:＜項目ID＞` の書式（省くと
+      `readManualCases` が読まない）と食い違うため、sample を `@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07`
+      を書く形に直してください。
     message_ja: >-
-      前回の major のうち `relations.verifies` に関する部分は本文 10 行目と 78 行目で解消されたため minor に下げるが、`stc-rulebook` が仕様ID
-      を「根拠仕様の文書ID」と定めたままで、本 rulebook は項目 ID のない行を項目への対応としないため `stc-rulebook` どおりの総合テストは要求項目に対応せず、仕様ID に項目 ID まで書くよう
-      `stc-rulebook` 側の対応を求めるか、本 rulebook にその前提を明記してください。
+      sample のギャップと対応方針（sample 88 行目）が自動化しないケースの要求列に「SC-07 を入れる」と書き、本書が必須とする `@req:＜要求文書ID＞:＜項目ID＞` の書式（省くと
+      `readManualCases` が読まない）と食い違うため、sample を `@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07`
+      を書く形に直してください。
   - id: F004
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 125
-    anchor: "| 要求 ID または対応テスト ID の空欄                              | 未対応なのか記入漏れなのか判別できないため           |"
-    message: 禁止事項の「要求 ID または対応テスト ID の空欄」は、標準列名の「要求ID」「対応テストID」と表記が揺れていて、同じ列を指すことが読み取りにくいため、列名と同じ表記にそろえてください。
-    message_ja: 禁止事項の「要求 ID または対応テスト ID の空欄」は、標準列名の「要求ID」「対応テストID」と表記が揺れていて、同じ列を指すことが読み取りにくいため、列名と同じ表記にそろえてください。
+    rule: vp-qe-kata-conformance
+    line: 106
+    anchor: >-
+      - **判断基準**:
+      ギャップはマトリクスから転記し、対応方針にはどのテストコードまたは要求文書をどう直せば再生成で解消と判定できるかを書くこと。優先して直す要求項目には、業務上の影響など判断の理由を添えます。担当・期限は登録簿で追跡し、本ビューに列を設けません。
+    message: >-
+      本書は優先する要求項目と理由をギャップと対応方針に書きサマリは件数だけとした（42・106 行目）が、sample は生成される充足状況サマリ（sample 77〜81
+      行目）に優先する要求項目と理由を残しており、再生成で消える箇所を手書きする例になっているため、sample の優先の理由をギャップと対応方針へ移してください。
+    message_ja: >-
+      本書は優先する要求項目と理由をギャップと対応方針に書きサマリは件数だけとした（42・106 行目）が、sample は生成される充足状況サマリ（sample 77〜81
+      行目）に優先する要求項目と理由を残しており、再生成で消える箇所を手書きする例になっているため、sample の優先の理由をギャップと対応方針へ移してください。
+size_metrics:
+  characters: 6407
+  previous_characters: 6352
+  growth_ratio: 1.01
+  operations_characters: 0
+  operations_ratio: 0

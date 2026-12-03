@@ -53,7 +53,13 @@ import {
   traceKey,
 } from "../repo-trace.js";
 import { readResultFrontmatterSnapshot, scaffoldResult, updateResultStatus } from "../results.js";
-import { recordPathForRead, recordRef, runLogPath, taskRecordPaths } from "../run-records.js";
+import {
+  recordPathForRead,
+  recordRef,
+  runEvidencePath,
+  runLogPath,
+  taskRecordPaths,
+} from "../run-records.js";
 import { qualifyTaskId } from "../shared.js";
 import {
   configuredProductRepos,
@@ -114,6 +120,7 @@ import {
   type RegisterRunContext,
 } from "./register-core.js";
 import { runRegisterPostReview } from "./register-post-review.js";
+import { prepareRegisterForceRestart } from "./register-restart.js";
 import {
   commitRegisterStateAsync,
   rebuildRootRegisterViews,
@@ -226,10 +233,19 @@ async function integrateRegisterWorktreeRun(
         "post-integration.log",
       ),
     });
-  const bookkeepingPaths =
+  const suppliedBookkeepingPaths =
     typeof params.bookkeepingPaths === "function"
       ? params.bookkeepingPaths()
       : params.bookkeepingPaths;
+  // The wait commit must contain the saved executor evidence as well as plan/result/state.
+  // Keep these paths in the shared bookkeeping set for both wait synchronization and resume
+  // integration. Never manufacture evidence for a run that stopped before the executor.
+  const pipelineRecords = params.pipelineStatePath
+    ? [params.pipelineStatePath, runEvidencePath(params.pipelineStatePath)]
+        .filter((path) => existsSync(path))
+        .map((path) => resolve(repoRoot, repoRelativePath(worktree.path, path)))
+    : [];
+  const bookkeepingPaths = [...new Set([...suppliedBookkeepingPaths, ...pipelineRecords])];
   const worktreeRegisterPaths = registerPathsInsideWorktree(repoRoot, worktree.path, registerPaths);
   const worktreeTicketPath = ticketPath
     ? pathInsideWorktree(repoRoot, worktree.path, ticketPath)
@@ -589,6 +605,9 @@ async function integrateRegisterWorktreeRun(
               worktree,
               taskId: stem,
               message: mergeMessage,
+              // start の checkpoint・成果物・review の commit を 1 件に畳み、統合先に入る commit を
+              // 畳んだ 1 件と merge commit の 2 件にする（PJR-SX7G）。
+              foldMessage: subject,
               releaseRootPaths: [...bookkeepingPaths],
               // waiting を複数回経た項目では、wait 時の同期後も統合先と exec branch の双方で
               // 記帳ファイルが変わる。項目自身の記帳ファイルだけの競合は exec branch 側で解決する。
@@ -803,6 +822,14 @@ export async function runSingleRegisterItemWorktree(
       };
     }
 
+    if (!preparation && opts.forceRestart) {
+      await prepareRegisterForceRestart({
+        repoRoot,
+        executionPath,
+        taskId: item.id,
+        worktreePath: findExecWorktree(repoRoot, worktreeTaskId)?.path,
+      });
+    }
     const discarded = preparation
       ? null
       : discardStaleExecWorktree({ context: wtContext, worktreeTaskId, products });

@@ -1,0 +1,21 @@
+P-01 の BPS を 2 本作り、個票の作業内容と対応結果を埋めました。整形（Prettier）・markdownlint・`npm run validate:history-links` は通っています。`npm run lint:md`・`npm run lint:mermaid`・`npm run lint:fm` などは、指示どおり親 runner に任せ、ここでは流していません。
+
+**変更したファイル**
+- `docs/ja/product/010-business-specs/030-business-model/bps-init-required.md`（新規、`draft`）：既定の答えで進む初期化を書きました。導入条件の確定、稼働構成の初期化、Kata の配置、Git への記録の 5 ステップと、例外 4 件です。
+- `docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md`（新規、`draft`）：答えによって変わる部分を書きました。provider の組、agent への委譲、成果物カタログ、実行環境、Git hook・CI・Slidev、事前確認、既存ファイルを上書きしないことの 8 ステップと、例外 4 件です。
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md`：作業内容の表と対応結果を埋めました。対応結果には、決めた点、食い違い、「CHANGELOG に書く事項：なし」を入れています。
+
+中身は `src/commands/init.ts` などの今の実装と、Quick Start ガイド・型の構成ガイドから読み取れる事実で書きました。読み取れない点は各 BPS の未決事項に `_ASSUMPTION_` / `_UNDECIDED_` と根拠のファイルで示しています。成果物カタログ、sf-index、bes-index、`CHANGELOG.md`、保護された設定は変えていません。
+
+**照合で見つけた食い違い**（直さず、個票に PJR-AK5V の材料として書きました）
+- カタログは両 BPS を `P-01-01`〜`P-01-03` としていますが、CDFD には領域 `P-01` しかありません。処理の表は `P-01` で書きました。
+- sf-index の `SF-SETUP-01` は CLI に `kata` を挙げていますが、`init` は `kata` コマンドを使わず、パッケージ同梱の Kata を参照するだけです。
+- bes-index の `bes-project-launched` は「まだ登録されていない」ことを条件にしています。一方、稼働構成が既にあるリポジトリでは、`init` は 2 件目のプロジェクトを登録しません。
+- 既存 BPS とは領域が重ならず、sf-index の `SF-SETUP-01` の代表 BPS や CDFD の担当とは一致しました。
+
+**残っていること**
+型の grade は agent を起動するため、ここでは流していません。個票の作業内容の 5 行目を `open` のまま残しています。統合の後にオーケストレーターが流してください。なお `pipeline-state.json` の変更は runner によるもので、こちらでは触っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"P-01 の BPS（bps-init-required・bps-init-optional）を今の init・provider scaffold・ガイドから復元して draft で作成し、個票の作業内容・対応結果（決めた点、PJR-AK5V 向けの食い違い、CHANGELOG に書く事項：なし）を更新した。型の grade は executor では流さず open のまま。","handoff":["決めた点: 必須と条件付きの境界は、既定の導入条件（登録簿あり・provider 1 つ・委譲なし・カタログなし・Dev Container なし・Git hook なし）で進む流れを必須、それ以外の選択と既存構成の保護・事前確認を条件付きとした。カタログの overview に合わせたため。","決めた点: CDFD に個別番号がないため、処理の CDFD プロセス列は `P-01` とした。カタログの `P-01-01`〜`P-01-03` との食い違いは各 BPS の `U-01` で PJR-AK5V の照合材料とした。","決めた点（`_ASSUMPTION_`）: 主担当は ARC、プロジェクト ID・名称の決定は PO とした。CDFD の主な担当と bes-index の主体に拠る。init は実施者のロールを記録しない。","PJR-AK5V の材料: sf-index の `SF-SETUP-01` の CLI 列にある `kata` は init が使わない（同梱 Kata を参照するだけ）。kata の eject・install を `SF-SETUP-01` と `SF-SETUP-02` のどちらに置くかを照合時に決める。","PJR-AK5V の材料: 稼働構成が既にあるリポジトリでは init が 2 件目のプロジェクトを登録しない。2 件目のプロジェクト追加の領域が未定（bps-init-required の `U-02`）。後から Git hook・CI を足す `config scaffold` の領域も未定（bps-init-optional の `U-03`）。","型の grade は agent を起動するため executor では流していない。統合の後にオーケストレーターが流す（個票の作業内容 No.5 は open）。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-init-required.md docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md","status":"passed","summary":"変更した Markdown 3 件を整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md docs/ja/product/010-business-specs/030-business-model/bps-init-required.md docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"個票を含む履歴ファイルがすべて valid、exit 0"}]}
+</specdojo_executor_evidence>

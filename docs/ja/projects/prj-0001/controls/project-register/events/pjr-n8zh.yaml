@@ -73,3 +73,44 @@
       from: ""
       to: 検討した選択肢
   previous_event_id: reg_25a6a35ec8e946c4af4cbb7f05ae8674
+- v: 1
+  id: reg_88123f6ecaa144f0bf12995ef118b7d4
+  ts: "2026-11-29T23:02:33Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sections "決定内容", "採択理由", "承認", "影響範囲とフォローアップ" updated
+  changes:
+    - field: section
+      from: ""
+      to: 決定内容
+    - field: section
+      from: ""
+      to: 採択理由
+    - field: section
+      from: ""
+      to: 承認
+    - field: section
+      from: ""
+      to: 影響範囲とフォローアップ
+  previous_event_id: reg_c278306a6a5f4b0493a6933ab23749ea
+- v: 1
+  id: reg_0e9f3b8afc6440378e808cd3aa82db0b
+  ts: "2026-11-29T23:03:09Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: 2026-11-30 の対話で indie が推奨の案 B を承認した。後続は PJR-32BZ・PJR-0GMT・PJR-JE7C
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: "案 B: テストコードを正本にし、テストの対象別の文書はテストコードとレポートから生成する。手で書くのは tsp-index・カタログ概要・自動化しないテストだけ。トレースは受入・総合テストと BAC・SAC の ID を tag で結ぶ"
+  previous_event_id: reg_88123f6ecaa144f0bf12995ef118b7d4

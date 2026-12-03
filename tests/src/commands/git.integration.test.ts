@@ -192,6 +192,32 @@ const timer = setInterval(() => {
     });
   });
 
+  it("locks with the caller's config when -C points at a product repository without config", async () => {
+    await fixture(async (root, execution, children) => {
+      const product = mkdtempSync(join(tmpdir(), "specdojo-git-product-"));
+      try {
+        git(product, ["init"]);
+        writeFileSync(join(product, "product.txt"), "product\n");
+        const pool = execLifecyclePoolPath(execution);
+        const runner = await acquirePoolSlot(pool, 1, { actor: "runner" });
+        const wrapper = launch(root, ["--", "-C", product, "add", "product.txt"]);
+        children.push(wrapper.child);
+        try {
+          await until(() => wrapper.output().includes("Waiting for the exec-lifecycle lock"));
+          expect(git(product, ["diff", "--cached", "--name-only"])).toBe("");
+        } finally {
+          releaseLock(runner);
+        }
+        expect(await wrapper.result, wrapper.output()).toBe(0);
+        expect(wrapper.output()).not.toContain("No config found");
+        expect(git(product, ["diff", "--cached", "--name-only"])).toBe("product.txt\n");
+        expect(existsSync(join(pool, "slot-1"))).toBe(false);
+      } finally {
+        rmSync(product, { recursive: true, force: true });
+      }
+    });
+  });
+
   it("preserves a failing hook exit code and releases the lifecycle lock", async () => {
     await fixture(async (root, execution, children) => {
       git(root, ["add", "file.txt"]);

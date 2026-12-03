@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c54f037df073486493299ec2ae5dc6f2
+  ts: "2026-11-30T14:31:43Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 定期実行・ジョブ・オーケストレーター（P-05・P-06・P-14）の BPS を作る
+    - field: description
+      from: ""
+      to: 業務プロセス領域 P-05・P-06・P-14 の BPS（bps-routine-required・bps-routine-job-run・bps-routine-register-schedule-cycle）を、今の SpecDojo の動きから復元して作る
+    - field: input
+      from: ""
+      to: '["indie の判断（2026-11-30）: BPS は AK5V の照合に要る分（案 B）を先に作り、時間が余れば残りにも着手する。担当 BA・期限 2026-12-31 はオーケストレーターの推奨"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-AK5V"]'
+- v: 1
+  id: reg_a79d7ce4d95748649eb438f7d634447b
+  ts: "2026-11-30T14:31:54Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c54f037df073486493299ec2ae5dc6f2
+- v: 1
+  id: reg_d2372423018c4518839eb4c40e63daa9
+  ts: "2026-11-30T15:29:33Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a79d7ce4d95748649eb438f7d634447b
+- v: 1
+  id: reg_575f32efb70a41ad862747c9a21d3198
+  ts: "2026-11-30T15:36:47Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d2372423018c4518839eb4c40e63daa9

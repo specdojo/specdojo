@@ -90,3 +90,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_bfba0b1b76e5413e83356682c82f6e78
+- v: 1
+  id: reg_a310b0da75f74f70a4f0d38ae0814d16
+  ts: "2026-11-29T21:23:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた todo（VYS5・31BQ・FQSZ・A9PW・QQA0 など）は 2026-11-30 に確かめて close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 入門と考え方のガイドの古い記述を洗い出し、直す todo に分けた
+  previous_event_id: reg_86f9a8c20b43473d84d2153bcf77c8a0

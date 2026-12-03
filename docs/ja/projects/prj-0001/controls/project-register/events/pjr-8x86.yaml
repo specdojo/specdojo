@@ -90,3 +90,22 @@
       from: ""
       to: 関連ドキュメント
   previous_event_id: reg_02af863f0c464150851c440565f995de
+- v: 1
+  id: reg_a6d2803fd8334909b58616c3a7342ac8
+  ts: "2026-11-29T13:19:45Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: indie の承認（2026-11-29）で、役目を終えた note を閉じる
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: 11-21 の型の grade のし直しの後の観測は、続きを第 4〜6 波の epic（HJ3H・JZ2F・G1M8・SBGQ・PYS2）と CPA8 へ移した
+  previous_event_id: reg_605f58ba8e7e4d0d9f5f6472306ac942

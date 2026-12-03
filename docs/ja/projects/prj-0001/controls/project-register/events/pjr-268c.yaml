@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f01a7caa85084e16ba619154c7d22b48
+  ts: "2026-12-01T11:35:44Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: specdojo update が lefthook・workflow・devcontainer の配布物も見るようにする
+    - field: description
+      from: ""
+      to: update は agent の定義と skill しか新しい版と比べないため、配った lefthook.yml・GitHub の workflow・devcontainer のファイルの更新が既存の利用者に届かない。これらも比べて示し、書き換えを尋ねる。
+    - field: input
+      from: ""
+      to: '["v0.12.0 では M3G0 で配る lefthook.yml と workflow が変わる。今の update は CHANGELOG の該当行を示すだけで、既存の利用者に新しい検査が入らない（2026-12-01 の確認）。","v0.12.0 に入れる（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_7755b9d829284f26a38e023b618cd2b9
+  ts: "2026-12-01T11:45:48Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f01a7caa85084e16ba619154c7d22b48
+- v: 1
+  id: reg_8f9ff91a631347f7bd61d4769d3b0e1e
+  ts: "2026-12-01T11:55:30Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7755b9d829284f26a38e023b618cd2b9
+- v: 1
+  id: reg_69543ba14a014e2390293eb3a3262d95
+  ts: "2026-12-01T11:56:57Z"
+  action: update
+  actor: SpecDojo
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8f9ff91a631347f7bd61d4769d3b0e1e
+- v: 1
+  id: reg_3f390f19d6b34eb39b448b6ce152d3de
+  ts: "2026-12-01T11:57:32Z"
+  action: start
+  actor: sonnet-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_69543ba14a014e2390293eb3a3262d95
+- v: 1
+  id: reg_76b0beac7548441bab85a9c5d81d4755
+  ts: "2026-12-01T12:02:59Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3f390f19d6b34eb39b448b6ce152d3de
+- v: 1
+  id: reg_c087a73711bb4074ad2fe6b11eab66b7
+  ts: "2026-12-01T12:04:54Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回目の差分と update のテスト 43 件を確かめ、空のリポジトリで update --dry-run が手を加えた lefthook.yml と hook の入口を示すことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: update が、provider の配布物に加えて lefthook.yml と hook の入口（tools/ の 4 つ）、GitHub の workflow、devcontainer のファイルを新しい版の原本と比べ、示して書き換えを尋ねるようにした。
+  previous_event_id: reg_76b0beac7548441bab85a9c5d81d4755

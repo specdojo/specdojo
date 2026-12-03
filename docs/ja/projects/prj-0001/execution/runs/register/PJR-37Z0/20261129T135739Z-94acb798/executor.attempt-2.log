@@ -1,0 +1,15 @@
+`npm start -- <コマンド>` を本体の checkout で CLI を起動する方法に決め、文書を直しました。ただし、再 build の確認はこの sandbox で実行できず、実施していません。
+
+- **起動方法:** 本体の checkout と worktree では、対象のルートで `npm run build` を実行してから `npm start -- <コマンド>` を使います。既存の `start` script がその checkout の `dist/specdojo.js` を直接起動します。`package.json` は変えていません。
+- **`npx specdojo` の扱い:** 依存として導入した利用リポジトリ向けとして残します。本体では別 checkout を起動し得るため、`npm start --` を使います。配布する本文は変えていません。
+- **確認:** 前回の試行で、`src/specdojo.ts` に一時的な識別文字列を入れて、この checkout の変更が `npm start --` 経由で反映されることを確認しています。今回、その文字列を `src/specdojo.ts` から戻しました。
+- **未確認の点:** 文字列が消えることを確かめる再 build は未実施です。この sandbox では `npm run build` を実行できませんでした。
+- **文書の更新:**
+  - `CONTRIBUTING.md` に「本体の checkout で CLI を起動する」(4.7) を追加しました。
+  - `pm-orchestrator-playbook.md` に 1.1 節を追加し、本体向けのコマンド例を `npm start --` に直しました。
+  - 個票の「対応結果」と「関連ドキュメント」を記入し、「CHANGELOG に書く事項」の案も書きました。
+- **`target_coverage`:** `src/specdojo.ts` は、一時変更を戻したため差分がなく `unchanged` で報告します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"本体の checkout では npm run build の後に npm start -- <コマンド> を使う方式に決め、CONTRIBUTING.md と運用メモ、個票の対応結果を更新した。src/specdojo.ts の一時的な識別文字列は戻した。再 build の確認は sandbox で実行できず、実施していない。","handoff":["決定: package.json は変えず、既存の start script（node dist/specdojo.js）を使う。自分自身への bin リンクは保護された設定や環境ごとの npm link を要し、別 checkout の誤起動を再発させ得るため採らなかった。","配布する本文の「提示するコマンドは npx specdojo で統一する」は変えていない。本体では npm start -- を使う例外を運用メモの 1.1 節に明記した。本文へ反映する場合の文案は「SpecDojo を依存として導入した利用リポジトリでは npx specdojo、本体の checkout では npm start -- を使う」。","src/specdojo.ts に一時的に入れた識別文字列は戻した。戻した後の再 build と npm start -- --help での消失確認は executor の sandbox で実行できず、実施していない。","CHANGELOG に書く事項: 区分は Documentation。行の文案は「本体の checkout で npx specdojo が別 checkout を起動する問題に対し、npm start -- <コマンド> で起動する手順を CONTRIBUTING.md に追加した」。"],"validations":[{"command":"npm run build","status":"not_run","summary":"sandbox で承認が必要なため実行できなかった。前回の試行では識別文字列の反映を確認済み。再 build の確認は未実施。"},{"command":"npm run validate:history-links","status":"not_applicable","reason":"変更した個票は docs/ja/projects/prj-0001/controls/project-register/pjr-37z0-npx-specdojo-in-own-checkout.md で、追記は wikilink を使わず Markdown リンクも含まない。"}],"target_coverage":[{"target":"CONTRIBUTING.md","status":"changed","path":"CONTRIBUTING.md"},{"target":"docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md","status":"changed","path":"docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md"},{"target":"src/specdojo.ts","status":"unchanged","reason":"前回の試行で入れた起動先確認用の一時的な識別文字列を戻した。本変更に src の変更は不要で、HEAD との差分はない。"}]}
+</specdojo_executor_evidence>

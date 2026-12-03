@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-100s-grade-guides-philosophy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-11-29T09:42:53Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:05:19Z"
+  conclusion: guide・philosophy・standard・reference を、type に合う書き方の標準を物差しにして grade できるようにした
 ---
 
 # PJR-100S guide・philosophy などを書き方の標準で grade し、改善の周期を回せるようにする
@@ -40,14 +42,71 @@ kata と同じく、guide・philosophy・standard・reference をそれぞれの
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                       | 担当         | 状態 | メモ                                                                                 |
+| --- | ---------------------------------------------------------- | ------------ | ---- | ------------------------------------------------------------------------------------ |
+| 1   | 選び方・物差し・保存先・`--changed-only` の現状を調べる    | ARC          | done | 結果は対応結果の「調査の結果」                                                       |
+| 2   | 書き方の標準を参考資料と物差しとして plan に載せる         | ARC          | done | `src/grade/targets.ts`・`src/grade/plan.ts`                                          |
+| 3   | guide の plan と標準の解決を単体テストで確かめる           | ARC          | done | `tests/src/grade/grade.test.ts` に 3 件                                              |
+| 4   | コマンドリファレンスの `grade` を実装に合わせて直す        | ARC          | done | 選び方・参考資料・`--changed-only` が検出しないもの                                  |
+| 5   | 運用メモに足す文案と CHANGELOG の文案を書く                | ARC          | done | 対応結果の小節に記載。反映はオーケストレーター                                       |
+| 6   | guide・philosophy・standard・reference を実際に grade する | orchestrator | open | agent の起動と利用枠の消費を伴うため executor は流さない。運用メモの文案の手順で流す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 調査の結果
+
+実装前の状態を `src/grade/` の読み取りと `grade list` / `grade plan` の実行で確かめた。
+
+| 項目              | 実装前                                                                                                                                       | 実装後                                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `--target`        | `kata` と `deliverable` だけ。自動探索は Kata の置き場か成果物カタログで、guide などはどちらにも入らない                                     | 変更なし。`--target deliverable --path` で選ぶ                                                         |
+| `--path`          | 繰り返し指定で guide・philosophy・standard・reference を選べる（`grade list` で確認）                                                        | 変更なし                                                                                               |
+| 評価の物差し      | 参考資料は Kata の `rulebook` などの参照から解決する。guide などは `rulebook` を宣言しないため参考資料が「なし」で、書き方の標準が使われない | `specdojo.type` から `<type>-authoring-standard.md` を参考資料に加え、物差しとして使うよう plan に書く |
+| 観点              | `--target kata` では `vp-qe-kata-conformance`（rulebook などの責務）が guide にも適用される。`deliverable` では成果物の観点が適用される      | `deliverable` を使う（下の判断を参照）                                                                 |
+| 結果の保存先      | 文書 ID から `<execution_path>/grade/results/<文書 ID>.yaml`（例: `specdojo.kata-guide.yaml`）。target に関わらず同じ                        | 変更なし                                                                                               |
+| `--changed-only`  | 本文の hash で働く（`--path` と併用可）。書き方の標準の変更は検出しない。`rulebook` を持たないため `--rulebook-changed` も選ばない           | 変更なし。検出しない旨をコマンドリファレンスに書いた                                                   |
+| `--ungraded` など | `--path` と併用で働く                                                                                                                        | 変更なし                                                                                               |
+
+### 5.2. 実施内容
+
+- `src/grade/targets.ts`: `resolveGradeReferencePathsFromCatalog` が、評価対象の `specdojo.type` が `guide` / `philosophy` / `standard` / `reference` のとき、リポジトリの `docs/ja/specdojo/standards/<type>-authoring-standard.md` を参考資料に加える。標準そのものを評価するときは自身を加えない。
+- `src/grade/plan.ts`: 参考資料に `-authoring-standard.md` があるとき、章構成・記述・Frontmatter・禁止事項の物差しとして使う旨を executor plan に書く。
+- `tests/src/grade/grade.test.ts`: guide に `guide-authoring-standard` が加わること、標準が自身を参考資料にしないこと、guide を 1 本選んだ `writeGradePlans` の plan に標準と物差しの指示が載ることを確かめる。
+- `docs/ja/specdojo/references/command-reference.md` の `grade`: guide などの選び方、参考資料への標準の追加、`--changed-only` が標準の変更を検出しないことを書いた。
+- 確認: `grade plan --target deliverable --path docs/ja/specdojo/references/command-reference.md --out tmp/grade-plan-check` で、参考資料に `reference-authoring-standard.md` と物差しの指示が載ることを見た。
+
+### 5.3. 決めたこと
+
+- 新しい `--target`（例: `doc`）は足さず、`--target deliverable --path` で評価する。理由: target を足すと `grade_rubric.weights`・観点の `grade_targets`・schema の列挙・結果の `target` に広く波及する。`deliverable` の観点は文書一般に当てはまり、`kata` の `vp-qe-kata-conformance` は guide に当てはまらない。種類ごとの重みや一覧の自動探索が要るようになったら、別の todo で target を足す。
+- 物差しは参考資料として渡す。Kata の rulebook と同じ経路で、plan・埋め込み（`--embed-documents`）・再開の扱いを変えずに済むため。
+- 利用リポジトリに標準がない場合（package にだけある場合）は加えない。plan の参考資料はリポジトリ内のパスに限られ（`resolveSafeRepositoryPath`）、package のパスを渡すと plan の生成が失敗するため。利用者が guide を grade する場合は `kata eject` で標準を取り込む。
+- 書き方の標準の変更を `--changed-only` で拾う仕組み（`comparison_sources` への追加など）は入れない。標準の変更は頻度が低く、変更したら `--path` で明示して再評価すれば足りる。
+
+### 5.4. 運用メモに足す文案
+
+「型（kata）の整備と評価での注意点」の後に、次の小節を足す案。反映はオーケストレーターが行う。
+
+```markdown
+### 6.4. guide・philosophy・standard・reference の評価
+
+- guide・philosophy・standard・reference は、kata と同じく評価 → 改善の todo → 手直しの周期で回す。評価は `grade run --target deliverable --path <document.md>` で流す。自動探索では選ばれないため、`--path` を繰り返して対象を明示する。plan は文書の `type` に対応する `<type>-authoring-standard` を物差しとして参考資料に載せる（PJR-100S）。
+- 定期の見直しでは、`grade list --target deliverable --path ... --changed-only` と `--ungraded` で、本文が変わった文書と未評価の文書を選ぶ。書き方の標準を直したときは `--changed-only` で拾えないため、その種類の文書を `--path` で明示して流し直す。
+- 指摘は文書ごとに改善の todo を起票し、完了条件に「`grade` の verdict が `pass`」と手直しの範囲（「grade の指摘への手直しの範囲と止め方」）を書く。標準そのものの問題が原因の指摘は、標準の手直しの todo に分ける。
+- 手直しの合否は、手直し後の `grade run --target deliverable --path <document.md>` の verdict が `pass` であることで判定する。
+```
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: `grade` の plan が、guide・philosophy・standard・reference を評価するとき、文書の種類に対応する書き方の標準（`<type>-authoring-standard.md`）を参考資料に加え、物差しとして使うよう executor に指示するようになった。これらの文書は `--target deliverable --path` で評価する。（PJR-100S）
+
+### 5.6. 残課題
+
+- 実際の grade（作業内容 6）はオーケストレーターが流す。
+- `--target` の追加・自動探索・標準の変更検出は、必要になったら別の todo にする（「決めたこと」を参照）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]]: `grade` の記述を更新した。
+- [[specdojo:guide-authoring-standard|Guide 記述標準]]・[[specdojo:philosophy-authoring-standard|Philosophy 記述標準]]・[[specdojo:standard-authoring-standard|Standard 記述標準]]・[[specdojo:reference-authoring-standard|Reference 記述標準]]: 物差しとして plan に載る。
+- [[prj-0001:pm-orchestrator-playbook]]: 文案の反映先。

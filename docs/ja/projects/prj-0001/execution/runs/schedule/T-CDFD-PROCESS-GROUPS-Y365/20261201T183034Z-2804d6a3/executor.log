@@ -1,0 +1,17 @@
+`cdfd-register.md` を見直し、冗長な記述を 1 か所削りました。残りの候補 4 件は、判断や境界の説明に必要なので残しています。判断に要る背景・制約・例外・完了条件と、文書の意味は変えていません。変更したファイルはこの 1 件だけで、`npx prettier --check` は通っています。lint などのほかの検査は、このあと runner が実行します。
+
+**削ったもの（1 件）**
+- 「個別プロセス主要入出力」の表の前にあった導入文「起票から epic の対応付け、対応要求、終了・再開の記録までの入出力を示す。」。見出しと表の内容を言い直しているだけでした。
+
+**残したもの（4 件）**
+
+| 場所 | 種類 | 残した理由 |
+| --- | --- | --- |
+| 「目的」と「適用範囲」の範囲の列挙 | 繰り返し | 「目的」は合意する境界と使い道を、「適用範囲」は扱う範囲と扱わない範囲を定めていて、役割が違う |
+| 「概念データフロー」図の後にある経路の説明 | 図をなぞる文 | どの番号の経路をどんな条件で通るかは図からは読み取れない。また、凡例を全体概要への参照で済ませている |
+| 「プロセス領域」冒頭の、全体概要を正本とする宣言 | 正本の再掲 | 全体概要の内容を書き写したものではなく、正本を参照する一文になっている |
+| 「状態遷移の参照」の表の後にある `P-02-02` と実行サイクルの補足 | 表と本文の二重の説明 | 表にない「状態を変えない」ことと、`cdfd-exec-cycle` へ任せる境界を示していて、状態の定義（STSD）に頼らずにどこまでが本書の範囲かを判断するのに要る |
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-register.md で、表の内容を言い直していた「個別プロセス主要入出力」の導入文を削除した。ほかの候補 4 件は、判断や境界の説明に必要なため残した。prettier --check は通過。","handoff":[],"validations":[{"command":"npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md","status":"passed","summary":"All matched files use Prettier code style"}],"condense_records":[{"location":"個別プロセス主要入出力 > 登録簿定義（P-02） の表の前の導入文","category":"table-prose","action":"delete","reason":"見出しと表の列が示す入出力の範囲を言い直すだけの文で、削っても情報が失われない","cause":{"type":"document"}},{"location":"目的 と 適用範囲 > 対象 の範囲の列挙","category":"repetition","action":"retain","reason":"目的は合意する境界と使い道を、適用範囲は扱う範囲と扱わない範囲を定めており、役割が違うため両方要る","cause":{"type":"document"}},{"location":"概念データフロー > 登録簿定義（P-02） の図の後の経路の説明","category":"figure-prose","action":"retain","reason":"どの番号の経路をどんな条件で通るか（epic のとき、不足事項が返されたとき、再開したとき）は図から読み取れず、凡例も全体概要への参照で済ませている","cause":{"type":"document"}},{"location":"プロセス領域 の冒頭の段落","category":"canonical-restatement","action":"retain","reason":"全体概要の内容を書き写さず、全体概要と概念データフローを正本として参照する宣言にとどまっている","cause":{"type":"document"}},{"location":"状態遷移の参照 の表の後の段落","category":"table-prose","action":"retain","reason":"表にない P-02-02 の状態を変えないことと、cdfd-exec-cycle へ委ねる境界を示しており、STSD を再定義せずに本書の範囲を判断するのに要る","cause":{"type":"document"}}]}
+</specdojo_executor_evidence>

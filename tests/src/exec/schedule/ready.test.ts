@@ -276,7 +276,16 @@ describe("writeReadyFiles", () => {
       restoreEnv();
 
       const cpm = makeCpm({ A: { slack: 0, es: 0 } });
-      const snapshot = buildReadySnapshot(projectPath, makeSchedule(dir), ["A"], cpm);
+      const schedule = makeSchedule(dir);
+      Object.assign(schedule.nodes.get("A")!, {
+        local_id: "doc",
+        phase_set: "first",
+        phase_id: "draft",
+        phase_suffix: "010",
+        cycle: 2,
+        iteration: 3,
+      });
+      const snapshot = buildReadySnapshot(projectPath, schedule, ["A"], cpm);
       writeReadyFiles(projectPath, snapshot);
 
       const generatedDir = join(executionPath, "generated");
@@ -288,6 +297,8 @@ describe("writeReadyFiles", () => {
       expect(claimNext.strategies["critical-first"].next_task_id).toBe("A");
       expect(readyMd).toContain("# Ready Tasks");
       expect(readyMd).toContain("`A`");
+      expect(readyMd).toContain("doc first/draft/010 C2 I3");
+      expect(readyMd).toContain("artifact / phase");
     } finally {
       process.chdir(originalCwd);
       rmSync(dir, { recursive: true, force: true });

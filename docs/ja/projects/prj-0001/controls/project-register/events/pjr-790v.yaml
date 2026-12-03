@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_691554f22ba04b97bf136459df686a80
+  ts: "2026-12-02T10:51:26Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: rulebook が宣言しない配布物の sample の WARN を利用者のリポジトリで出さない
+    - field: description
+      from: ""
+      to: 配布物の sample のうち rulebook が宣言しないもの（cdfd-uc-lanes-sample・cdfd-lanes-sample・cdfd-overview-lanes-sample・opd-sample）の WARN が、利用者のリポジトリの catalog validate・exec run・exec refresh でも出る
+    - field: input
+      from: ""
+      to: '["2026-12-02 に空のリポジトリで入門ガイドの第5章を通したとき、npm package の sample の WARN が利用者の操作のたびに出た（PJR-G434 の確かめ）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-G434"]'
+- v: 1
+  id: reg_34c16bf33e364338b7345a4cba4b1ee4
+  ts: "2026-12-02T11:08:41Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sections "概要", "完了条件", "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: description
+      from: 配布物の sample のうち rulebook が宣言しないもの（cdfd-uc-lanes-sample・cdfd-lanes-sample・cdfd-overview-lanes-sample・opd-sample）の WARN が、利用者のリポジトリの catalog validate・exec run・exec refresh でも出る
+      to: rulebook が宣言しない sample を知らせる `WARN:`（`src/catalog/build.ts`）は、npm package の中の sample も対象にしている。そのため、利用者が直せない配布物の sample の WARN が、利用者のリポジトリの `catalog validate`・`exec run`・`exec refresh` のたびに出る。利用者のリポジトリでは、利用者のリポジトリにある sample（eject したものと project が書いたもの）だけを対象にする。
+  previous_event_id: reg_691554f22ba04b97bf136459df686a80
+- v: 1
+  id: reg_48a380558e9a4f68809d130250294e89
+  ts: "2026-12-02T11:09:22Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_34c16bf33e364338b7345a4cba4b1ee4
+- v: 1
+  id: reg_0862e8746856466ca94616840d69aba8
+  ts: "2026-12-02T11:14:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_48a380558e9a4f68809d130250294e89
+- v: 1
+  id: reg_02c395eaa76d4b7986443889466f6b59
+  ts: "2026-12-02T11:16:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・空のリポジトリで確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 利用者のリポジトリでは配布物の sample の WARN を出さないようにした（判定は isBundledPackagePath に共通化）。空のリポジトリで catalog validate・exec refresh の WARN が 0 件になり、SpecDojo 自身のリポジトリでは 4 件出ることを確かめた
+  previous_event_id: reg_0862e8746856466ca94616840d69aba8

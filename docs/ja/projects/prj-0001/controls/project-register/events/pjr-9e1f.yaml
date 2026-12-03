@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_39a8e2d9cd7443a8b20c57afbc98fc74
+  ts: "2026-11-29T13:06:16Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロダクトリポジトリへの書き込みの git 操作を specdojo git で流せない
+    - field: description
+      from: ""
+      to: プロダクトリポジトリとプロジェクトリポジトリを分けた構成で、プロダクトリポジトリへの書き込みの git 操作を specdojo git で流せない。-C を付けても、-C の先で設定を探して No config found で止まる
+    - field: input
+      from: ""
+      to: '["利用者の報告（2026-11-29、indie 経由）: プロダクトリポジトリとプロジェクトリポジトリを分けた際に、プロダクトリポジトリで npx specdojo git が動かなかった。-C を付けてもうまく動かなかった","オーケストレーターの再現（2026-11-29）: specdojo 0.11.0 を入れたプロジェクトリポジトリから npx specdojo git --project prj-0001 -- -C ../product の status は通り、add と commit は No config found: ../product/.specdojo/specdojo.config.json で止まった","オーケストレーターの見立て: src/commands/git.ts の runSerializedGit が gitRoot(globals, cwd) で -C の先のルートを求め、そこで設定を読む","担当 DEV・期限 2026-12-10 は indie の承認（推奨どおり）"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_e5c1c181fed84b6b94f1c4c99c1e7da4
+  ts: "2026-11-29T13:06:52Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_39a8e2d9cd7443a8b20c57afbc98fc74
+- v: 1
+  id: reg_9085604046c740168d28c8fb31a2f923
+  ts: "2026-11-29T13:40:56Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e5c1c181fed84b6b94f1c4c99c1e7da4
+- v: 1
+  id: reg_04796f2d2dd54053b986f38008a53875
+  ts: "2026-11-29T13:47:21Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9085604046c740168d28c8fb31a2f923
+- v: 1
+  id: reg_0d5cd1c705f34d6a9e6eff6bdef7ef80
+  ts: "2026-11-29T21:02:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と対応結果を完了条件に照らした。統合テストは add を確かめている。commit は 2026-11-30 にオーケストレーターが検査用の別リポジトリで開発中の CLI から -C の add と commit を流して確かめた。指示の本文へ足す文案は保護された設定のため、indie の承認のもとで反映する
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: specdojo git が、-C の先に設定が無いときはコマンドを打った作業ツリーの設定とロックを使うようにし、プロダクトリポジトリへの add・commit を流せるようにした
+  previous_event_id: reg_04796f2d2dd54053b986f38008a53875

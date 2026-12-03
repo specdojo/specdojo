@@ -67,30 +67,24 @@ _GROUP_NAME_ グループは全体概要の _AREA_COUNT_ 領域を引き継ぐ�
 
 ## 5. 概念データフロー
 
-_TODO_: 「プロセス領域」の各表の行を一つのプロセスノードとして配置し、同一グループ内の領域間の受け渡し、起点イベント、「データストア」の各行、必要な外部主体、グループ外の委譲先をつなぐ。条件付き・選択プロセスは、起動する経路と非起動でも正常完了する経路の双方をたどれるようにする。図は領域ごと、または業務の性質が近いプロセスごとに分ける。一図のプロセスノードが 15 個を超える場合も分割する。
+_TODO_: 「プロセス領域」の各表の行を一本のプロセスの縦の線にし、同一グループ内の領域間の受け渡し、起点イベント、「データストア」の各行、必要な外部主体、グループ外の委譲先をつなぐ。条件付き・選択プロセスは、起動する経路と非起動でも正常完了する経路の双方をたどれるようにする。図は領域ごと、または業務の性質が近いプロセスごとに分ける。一図のプロセスが 15 個を超える場合も分割する。受け渡しを起こる順に上から書き、ラベルの先頭に手順の番号を付けて、誰が・どの順で・何を渡すかを読めるようにする。
 
 ### 5.1. _FLOW_SCOPE_NAME_（_AREA_ID_RANGE_）
 
-<!-- 以下は D2 の例。記法は全体概要の「凡例（本プロダクト共通）」の宣言に従う。凡例が D2 を宣言した場合は specdojo:cdfd-d2-rulebook に従い、凡例が Mermaid を宣言した場合、記法を宣言しない場合、または凡例がない場合は、本図を specdojo:cdfd-mermaid-rulebook に従う Mermaid の flowchart へ置き換える。色・絵文字の割り当ては凡例があればそれに合わせる。対象グループで使わない雛形のノード・線・classes は削除し、物を渡す線には material_flow class、現物の保管先には physical_store class を使う。 -->
+<!-- 以下は D2 の例。記法は全体概要の「凡例（本プロダクト共通）」の宣言に従う。凡例が D2 を宣言した場合は specdojo:cdfd-d2-sequence-rulebook に従い、凡例が Mermaid を宣言した場合、記法を宣言しない場合、または凡例がない場合は、本図を specdojo:cdfd-mermaid-sequence-rulebook に従う Mermaid の sequenceDiagram へ置き換える。色と線の class は specdojo:cdfd-d2-rulebook の「色と線の決まり」の名前を使い、process_GROUP・flow_GROUP の GROUP を対象グループと委譲先のグループのスラッグに置き換えて、色は全体概要の凡例の割り当てに合わせる。対象グループで使わない雛形の縦の線・線・classes は削除し、物を渡す線には material_flow class、現物の保管先には physical_store class を使う。 -->
+
+<!-- 縦の線と番号の約束: 入力元の外部主体・委譲先のグループを左端、プロセスを手順で最初に登場する順、データストア・物理保管、出力先だけの外部主体・委譲先のグループを右端の順に宣言する。プロセスの見出しは「絵文字 プロセス名\nプロセス ID（主な担当）」とする。起点のイベントは縦の線にせず、イベントを起こした側から起動するプロセスへの event_flow の点線にし、名前を「番号. ⚡ 出来事の文」とする。イベントへ入っていた情報・物の線は、起動するプロセスへの線にする。番号は図ごとに 1 から、受け渡しが起こる順に一本ずつ振り、データストアの参照・更新と起点のイベントの点線も数え、受け渡しをまとめない。条件で経路が分かれる場合は、分かれる前までを通して振り、分かれた後は先に書く経路から経路ごとに続きの番号を振る。戻りも渡す側から受け取る側へ -> で書き、groups・spans・配置制御用の線は使わない。 -->
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  process: {
+  process_GROUP: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
       fill: "#fff3e0"
-      stroke: "#fb8c00"
+      stroke: "#ef6c00"
       font-color: "#000000"
     }
   }
@@ -127,26 +121,51 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_GROUP: {
+    style: {
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_actor: {
+    style: {
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
   material_flow: {
     style: {
-      stroke-width: 3
+      stroke: "#6d4c41"
+      stroke-width: 4
+    }
+  }
+  event_flow: {
+    style: {
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
     }
   }
 }
 
 external: "_EXTERNAL_NAME_" { class: actor }
-start_event: "_START_EVENT_" { class: event }
-process: "_PROCESS_ID_ _PROCESS_NAME_" { class: process }
+process: "_PROCESS_NAME_\n_PROCESS_ID_（_OWNER_ROLE_）" { class: process_GROUP }
 master_store: "_MASTER_STORE_NAME_" { class: store_master }
 transaction_store: "_TRANSACTION_STORE_NAME_" { class: store_transaction }
 
-external -> start_event: "_EVENT_INPUT_LABEL_"
-start_event -> process: "起動条件"
-master_store -> process: "_REFERENCE_LABEL_"
-process -> transaction_store: "_OUTPUT_LABEL_"
+external -> process: "1. _EVENT_INPUT_LABEL_" { class: flow_actor }
+external -> process: "2. ⚡ _START_EVENT_" { class: event_flow }
+master_store -> process: "3. _REFERENCE_LABEL_" { class: read_flow }
+process -> transaction_store: "4. _OUTPUT_LABEL_" { class: flow_GROUP }
 ```
 
-_TODO_: 凡例の適用元を書く。全体概要に「凡例（本プロダクト共通）」がある場合はその章を参照し、ない場合は「ノード形状・線種・色・絵文字は `specdojo:cdfd-mermaid-rulebook` の既定凡例に従う」と書く。続けて、使用した線種（D2 は `->`・`<-` と `material_flow` class、Mermaid は `-->` / `==>`）、省略した入出力と理由、別図と共有するノード、他グループの内部処理を省略したことを 1〜2 文で書く。状態名をノードとして並べず、状態間の遷移を描かない。
+_TODO_: 凡例の適用元を書く。全体概要に「凡例（本プロダクト共通）」がある場合はその章を参照し、ない場合は「ノード形状・線種・色・絵文字は `specdojo:cdfd-mermaid-rulebook` の既定凡例に従う」と書く。続けて、使用した線種（D2 は線の class、Mermaid は `->>`・`-->>`・`--)`）、省略した入出力と理由、別図と共有する縦の線、他グループの内部処理を省略したことを 1〜2 文で書く。条件で経路が分かれる図では、経路ごとの番号の範囲も書く。状態名をノードとして並べず、状態間の遷移を描かない。
 
 <!-- 図が一つで足りる場合は 5.1 の見出しを削除して図を直下へ置く。複数図に分ける場合は 5.2 以降として同じ「見出し＋図＋直後の注記」を繰り返す。 -->
 

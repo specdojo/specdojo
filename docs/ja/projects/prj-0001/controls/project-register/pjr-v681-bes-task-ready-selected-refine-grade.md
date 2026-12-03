@@ -15,6 +15,8 @@ specdojo:
   derived_from:
     - PJR-2GD6
     - PJR-T88P
+  depends_on:
+    - PJR-AK5V
   commit_type: docs
   commit_scope: register
   approach: fully-guided

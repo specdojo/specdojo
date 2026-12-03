@@ -3,7 +3,11 @@ import { constants as osConstants } from "node:os";
 import { resolve } from "node:path";
 import { type Command } from "commander";
 import { resolveReferences, validateReferences } from "../shared/reference-directories.js";
-import { agentExtraRootArguments, resolveProductRepos } from "../exec/task-repos.js";
+import {
+  agentExtraRootArguments,
+  claudeRulePath,
+  resolveProductRepos,
+} from "../exec/task-repos.js";
 import {
   OPENCODE_CONFIG_CONTENT_ENV,
   opencodeAgentNameFromArguments,
@@ -105,7 +109,10 @@ export function buildOrchestratorLaunch(options: {
             ...references,
             "--disallowedTools",
             ...references.map(
-              (root) => `Edit(/${root.replaceAll("\\", "/").replace(/[?*[\]]/g, "\\$&")}/**)`,
+              (root) =>
+                `Edit(/${claudeRulePath(root)
+                  .replaceAll("\\", "/")
+                  .replace(/[?*[\]]/g, "\\$&")}/**)`,
             ),
           );
           break;

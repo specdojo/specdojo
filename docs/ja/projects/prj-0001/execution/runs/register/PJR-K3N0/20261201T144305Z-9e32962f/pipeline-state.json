@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-K3N0",
+  "run_id": "pjr-k3n0-20261201T144305Z-9e32962f",
+  "updated_at": "2026-12-01T15:37:53.797Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T15:32:17.710Z",
+      "completed_at": "2026-12-01T15:33:33.103Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-K3N0/20261201T144305Z-9e32962f/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-01T15:37:29.652Z",
+      "completed_at": "2026-12-01T15:37:29.652Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-K3N0/20261201T144305Z-9e32962f/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T15:37:34.113Z",
+      "completed_at": "2026-12-01T15:37:53.797Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-K3N0/20261201T144305Z-9e32962f/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-K3N0/20261201T144305Z-9e32962f/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-01T15:32:17.695Z",
+      "notes": [
+        "親の検証 lint-fm-changed・test-docs・test-unit が落ちた。原因は docs/specdojo/schemas/v1/common-frontmatter.schema.yaml の translated_from で、anyOf の中の required: [source_hash] が properties に source_hash を定めずに書かれ、ajv の strict mode（strict required）で schema を読めないこと。translated_from の properties に source_hash（と日付）を定め、anyOf の各枝が定めたプロパティだけを required にするよう直す。直した後に npm run lint:fm:changed、npm run test:docs、npm run test:unit を流して通ることを確かめる。また tests/src/docs/translation-staleness.integration.test.ts を消しているが、古さの判定の検証が単体テストで置き換わっているかを確かめ、置き換わっていなければ中身のハッシュの方式でテストを書き直す。消した理由と置き換え先を個票の対応結果に書く。"
+      ]
+    }
+  ]
+}

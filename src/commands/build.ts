@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { loadConfig, loadEnv, specdojoRootDir } from "../shared/specdojo-config.js";
 import type { SpecDojoConfig, SpecDojoProjectConfig } from "../shared/specdojo-config.js";
+import { spawnInvocation } from "../shared/platform-spawn.js";
 import { selfRunArgs } from "../shared/spawn-self.js";
 import {
   collectStepOutputs,
@@ -322,8 +323,11 @@ function runStep(step: StepDef, index: number, total: number): boolean {
   log(`step ${index + 1}/${total}: ${step.label}`);
 
   const start = Date.now();
-  const [cmd, args] = selfRunArgs(step.subArgs);
-  const result = spawnSync(cmd, args, { stdio: "inherit" });
+  const invocation = spawnInvocation(...selfRunArgs(step.subArgs));
+  const result = spawnSync(invocation.command, invocation.args, {
+    stdio: "inherit",
+    ...invocation.options,
+  });
   const elapsed = ((Date.now() - start) / 1000).toFixed(1);
   const exitCode = result.status ?? 1;
 

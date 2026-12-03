@@ -35,3 +35,176 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_ff8f1d26249a410f875a55a817ae42a2
+  ts: "2026-11-29T13:05:01Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-10"
+  previous_event_id: reg_a02b23313dc44bbfb5cefcc1b2bf83a5
+- v: 1
+  id: reg_ed70868c63d74ba7b955227e4bc83ad4
+  ts: "2026-11-29T13:57:55Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ff8f1d26249a410f875a55a817ae42a2
+- v: 1
+  id: reg_40bb2ae86e9240268f7be5787a764923
+  ts: "2026-11-29T14:01:21Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: executor rate limit reached
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: executor rate limit reached
+  previous_event_id: reg_ed70868c63d74ba7b955227e4bc83ad4
+- v: 1
+  id: reg_fe56e8ee84b84598b1120d1af8626e2d
+  ts: "2026-11-29T14:05:51Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: fields updated
+  changes:
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_40bb2ae86e9240268f7be5787a764923
+- v: 1
+  id: reg_0c5866ee25dd498da05fc737444fabd9
+  ts: "2026-11-29T14:28:26Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: executor rate limit reached
+      to: "-"
+  previous_event_id: reg_fe56e8ee84b84598b1120d1af8626e2d
+- v: 1
+  id: reg_83d378a8d29f4b1eba54b42e7e6c03f3
+  ts: "2026-11-29T14:33:39Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: npm run build"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: npm run build"
+  previous_event_id: reg_0c5866ee25dd498da05fc737444fabd9
+- v: 1
+  id: reg_fb793a764edc4090bf3a81c6a627a170
+  ts: "2026-11-29T21:01:59Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor validation failed or not run: npm run build"
+      to: "-"
+  previous_event_id: reg_83d378a8d29f4b1eba54b42e7e6c03f3
+- v: 1
+  id: reg_bbb0e4250ef245af8df139a2e44b4988
+  ts: "2026-11-29T21:06:21Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: npm run build"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: npm run build"
+  previous_event_id: reg_fb793a764edc4090bf3a81c6a627a170
+- v: 1
+  id: reg_daf38c0d4a434b74aaef8ae5bec4bf3b
+  ts: "2026-11-29T21:18:14Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor validation failed or not run: npm run build"
+      to: "-"
+  previous_event_id: reg_bbb0e4250ef245af8df139a2e44b4988
+- v: 1
+  id: reg_2100a649193d4e81b4eac7f50fa642b7
+  ts: "2026-11-29T21:20:53Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_daf38c0d4a434b74aaef8ae5bec4bf3b
+- v: 1
+  id: reg_a2684e5ce1084d35a92b07da404e449a
+  ts: "2026-11-29T21:25:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2026-11-30 にオーケストレーターが worktree で目印を入れた build を行い、npm start -- --help に目印が出て、PATH の specdojo --help には出ないことを確かめた。既存の start script を使うため保護された設定の変更は無い。1 回目は difficulty が無く codex で流れて上限で止まり、sonnet で再開した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 本体の checkout では npm run build の後に npm start -- `<コマンド>` で、その checkout の dist を起動する方法に決め、CONTRIBUTING.md と運用メモに書いた
+  previous_event_id: reg_2100a649193d4e81b4eac7f50fa642b7

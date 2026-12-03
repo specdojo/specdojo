@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_b8b99b47b1f54536a058a68d2cca424c
+  ts: "2026-12-02T11:53:29Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 変更範囲の推定がブランチ名やコードの語をパスと読まないようにする
+    - field: description
+      from: ""
+      to: runner の変更範囲の推定（change-scope）は、個票のバッククォートの中のブランチ名（feature/prj-0001/foo）やコードの語（it.fails）をパスとして予約し、関係のない項目どうしを順番待ちにする。git の ref に一致する語と、実在せずよく使う拡張子でもないルートの名前.拡張子を範囲から外す
+    - field: input
+      from: ""
+      to: '["別のプロジェクト（v0.10.0）で、入力に書いたブランチ名と課題内容の it.fails により、関係のない項目が順番待ちになった（2026-12-02 の利用者の報告）","今の版でも同じく読まれることを、inferChangeScope に同じ文を渡して確かめた（バッククォートの中のブランチ名は project:feature/prj-0001/foo、it.fails は project:it.fails になる。バッククォート無しでは読まれない）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_6844e821d3c4458d957b346a4cd9b454
+  ts: "2026-12-02T11:53:50Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_b8b99b47b1f54536a058a68d2cca424c
+- v: 1
+  id: reg_328a4077f65e4d4bb3e516e5ac206f48
+  ts: "2026-12-02T11:58:04Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_6844e821d3c4458d957b346a4cd9b454
+- v: 1
+  id: reg_4b4417361e2d4ef9bf994de995996cc1
+  ts: "2026-12-02T12:03:51Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_328a4077f65e4d4bb3e516e5ac206f48
+- v: 1
+  id: reg_b2cc721d5c3942b7ab1de77409c97d41
+  ts: "2026-12-02T12:27:39Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・実際の exec run で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: バッククォートの中の git の ref の名前と、実在せず既知の拡張子でもないルートの 名前.拡張子 を範囲から外した。inferChangeScope で it.fails・vi.mock・既存のブランチ名が外れ、本物のパスが残ることを確かめ、新しい版の runner の PJR-FKAA の run で範囲の推定と順番待ちが正しく働くことを確かめた
+  previous_event_id: reg_4b4417361e2d4ef9bf994de995996cc1

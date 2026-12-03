@@ -1,0 +1,15 @@
+`trc-requirements-to-tests` の rulebook と sample を、テストコードの tag から生成するビューに改め終えました。`npm run -s lint:md` は出力なしで通りました。`npm run validate:history-links` は末尾 5 行しか見ていませんが、すべて valid でした。型の grade は agent を起動するため流していません。
+
+- **rulebook**: 正本を、テストコード 1 か所の tag `@req:<要求文書ID>:<項目ID>` だけにしました。テストの文書ごとの「トレース」の表と `trace_key` はやめています。
+  - 項目単位で要求と結ぶのは受入テストと総合テストだけです。単体・内部結合・外部結合は仕様の文書の単位とし、要求→仕様のビューに任せます。
+  - 生成の手順に、存在しない ID と、テストの無い要求の検査を入れました。存在しない ID は CI で止める決まりです。
+  - 充足状況は、カタログ概要が割り当てた段に有効なテスト（`skip`・`fixme` でない）があるかで判定します。テストの合否は従来どおり扱いません。
+- **sample**: 標準列に「確かめる段」「対応テスト」を入れ、検査で見つけた参照の表（存在しない ID と母集団外）を加えて作り直しました。
+- **個票**: 作業内容の表と対応結果を更新しました。PJR-RJV2 の確認と「CHANGELOG に書く事項」の小節も書いています。関連ドキュメントは wikilink にしました。
+- **PJR-RJV2 の確認**: 要求→テストについては、この改訂で満たされます。要求→仕様は対象外で、論点が残ります。
+
+作業内容の表の「型の grade」だけは `open` のままで、メモにその理由を書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"trc-requirements-to-tests の rulebook と sample を tag 生成ビューへ改訂し、個票の作業内容・対応結果（PJR-RJV2 確認、CHANGELOG 事項含む）を更新した。型の grade は executor では流していない。","handoff":["決めた内容: tag の書式は `@req:<要求文書ID>:<項目ID>`（Playwright の tag は @ 始まりが必要なため）。充足状況は、カタログ概要が割り当てた段に有効なテスト（skip・fixme でない）があるかで判定し、テストの合否は扱わない。","生成コマンドは PJR-32BZ に委ね、rulebook の `_UNDECIDED_` はそれで解消した。recipe・template は追加しない。","PJR-RJV2 の論点は要求→テストについて満たされる。要求→仕様（`trc-requirements-to-specs`）は対象外で残る。全件レビューの trc の sample の段の扱いは PJR-RJV2 の決定に委ねる。","CHANGELOG に書く事項（Changed）: `trc-requirements-to-tests` の型を、テストコードの tag から生成するビューに改め、「トレース」の表と `trace_key` を廃止した。個票の対応結果の「CHANGELOG に書く事項」にも記載済み。","残課題: 型の grade（opus）を統合後にオーケストレーターが流す。atc・stc の rulebook と sample に「トレース」の表と `trace_key` の記述が残り、PJR-0GMT で改訂する。`dct-test-specs.yaml` の目録は変えていない。","保護された設定は変更していない。"],"validations":[{"command":"npm run lint:md","status":"passed","summary":"出力なしで通過"},{"command":"npm run validate:history-links","status":"passed","summary":"出力の末尾 5 行はすべて valid"}]}
+</specdojo_executor_evidence>

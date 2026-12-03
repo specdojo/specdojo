@@ -10,6 +10,7 @@ import {
   runWorkspaceScaffold,
 } from "../../../src/shared/workspace-scaffold.js";
 
+// Each finally returns here before removing its directory: Windows cannot remove the current directory.
 const originalCwd = process.cwd();
 
 async function runConfigCommand(args: string[]): Promise<void> {
@@ -62,6 +63,7 @@ describe("runWorkspaceScaffold", () => {
     try {
       await expect(runWorkspaceScaffold({ repoRoot: tempDir })).rejects.toThrow("No config found");
     } finally {
+      process.chdir(originalCwd);
       rmSync(tempDir, { recursive: true, force: true });
     }
   });
@@ -88,6 +90,7 @@ describe("runWorkspaceScaffold", () => {
         "Project 'prj-0001' has no 'repos' configured",
       );
     } finally {
+      process.chdir(originalCwd);
       rmSync(tempDir, { recursive: true, force: true });
     }
   });
@@ -112,6 +115,7 @@ describe("runWorkspaceScaffold", () => {
         runWorkspaceScaffold({ repoRoot: tempDir, projectId: "prj-nonexistent" }),
       ).rejects.toThrow("Unknown project: prj-nonexistent");
     } finally {
+      process.chdir(originalCwd);
       rmSync(tempDir, { recursive: true, force: true });
     }
   });
@@ -159,6 +163,7 @@ describe("runWorkspaceScaffold", () => {
       ]);
       expect(output.join("")).toContain("Written: prj-0002.code-workspace\n");
     } finally {
+      process.chdir(originalCwd);
       rmSync(tempDir, { recursive: true, force: true });
     }
   });
@@ -205,6 +210,7 @@ describe("runWorkspaceScaffold", () => {
       expect(parsed.folders).toBeDefined();
       expect(output.join("")).toContain("Written: prj-0002.code-workspace\n");
     } finally {
+      process.chdir(originalCwd);
       rmSync(tempDir, { recursive: true, force: true });
     }
   });
@@ -249,6 +255,7 @@ describe("runWorkspaceScaffold", () => {
         "[dry-run] skipped: prj-0002.code-workspace already exists",
       );
     } finally {
+      process.chdir(originalCwd);
       rmSync(tempDir, { recursive: true, force: true });
     }
   });
@@ -268,9 +275,29 @@ describe("config scaffold CLI command", () => {
       await runConfigCommand(["scaffold"]);
       expect(process.exitCode).toBe(1);
       expect(stderr.join("")).toContain(
-        "Specify --provider <name>, --workspace, --lefthook, or --slidev to scaffold.",
+        "Specify --provider <name>, --workspace, --lefthook, --github-actions, or --slidev to scaffold.",
       );
     } finally {
+      process.chdir(originalCwd);
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("rejects --protect-main without --lefthook", async () => {
+    const tempDir = mkdtempSync(join(tmpdir(), "ws-scaffold-cli-"));
+    const stderr: string[] = [];
+    vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
+      stderr.push(String(chunk));
+      return true;
+    });
+
+    try {
+      process.chdir(tempDir);
+      await runConfigCommand(["scaffold", "--github-actions", "--protect-main"]);
+      expect(process.exitCode).toBe(1);
+      expect(stderr.join("")).toContain("--protect-main requires --lefthook");
+    } finally {
+      process.chdir(originalCwd);
       rmSync(tempDir, { recursive: true, force: true });
     }
   });
@@ -306,6 +333,7 @@ describe("config scaffold CLI command", () => {
       expect(existsSync(join(tempDir, "prj-0002.code-workspace"))).toBe(true);
       expect(stdout.join("")).toContain("Written: prj-0002.code-workspace\n");
     } finally {
+      process.chdir(originalCwd);
       rmSync(tempDir, { recursive: true, force: true });
     }
   });

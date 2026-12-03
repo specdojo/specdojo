@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_511f7a826d024299b7ac6e7eea2e80d2
+  ts: "2026-12-01T13:53:11Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 文書ごとの変更の履歴を出すコマンドを足す
+    - field: description
+      from: ""
+      to: 記帳の commit に埋もれる文書の改変の履歴を、doc id から取り出せるようにする。commit の文の Refs から登録簿の項目へたどれるようにし、文書サイトでの表示も検討する。
+    - field: input
+      from: ""
+      to: '["プロジェクトドキュメントをプロジェクトリポジトリへ分けると prj-overview などの改変の履歴が記帳に埋もれるため、文書ごとの履歴を出すコマンドで解く（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_86f09f3a44804c9893092d946536dca2
+  ts: "2026-12-01T15:09:21Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_511f7a826d024299b7ac6e7eea2e80d2
+- v: 1
+  id: reg_885b9901a61f4c789882fb62c5d2f0d6
+  ts: "2026-12-01T15:16:55Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_86f09f3a44804c9893092d946536dca2
+- v: 1
+  id: reg_9dea2113c65f4e709c12b0495ac86ee2
+  ts: "2026-12-01T16:12:55Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分を確かめ、index history specdojo:specdojo-philosophy で履歴が出ることを確かめ、親の検証が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: doc id から文書の変更の履歴を出す index history を足した。記帳の commit は既定で除き、名前の変更をたどる。
+  previous_event_id: reg_885b9901a61f4c789882fb62c5d2f0d6

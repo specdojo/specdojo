@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-x250-guides-audit-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   registered_at: "2026-11-29T03:05:20Z"
+  completed_at: "2026-11-29T21:24:14Z"
+  conclusion: 文書とリポジトリのガイドの古い記述を洗い出し、直す todo に分けた
 ---
 
 # PJR-X250 ガイドの古い記述を洗い出す（文書とリポジトリの運用）

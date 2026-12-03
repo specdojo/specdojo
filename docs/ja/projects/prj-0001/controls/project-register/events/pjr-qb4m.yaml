@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_2c34fa505a6d470d8da935ed76af1bfd
+  ts: "2026-12-01T19:24:05Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD（文書の廃棄）の grade の major を直す
+    - field: description
+      from: ""
+      to: cdfd-deprecation の最新の grade（needs-work）の major の指摘を直す手直しの 1 回目
+    - field: input
+      from: ""
+      to: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+    - field: commit_type
+      from: ""
+      to: docs
+    - field: commit_scope
+      from: ""
+      to: cdfd
+- v: 1
+  id: reg_583f0c2e3b814fb5be7b5cd975967d7c
+  ts: "2026-12-01T19:43:28Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_2c34fa505a6d470d8da935ed76af1bfd
+- v: 1
+  id: reg_378d4533131c4abcb8c7c37e968bdbc6
+  ts: "2026-12-01T19:46:41Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_583f0c2e3b814fb5be7b5cd975967d7c
+- v: 1
+  id: reg_9457c19537f14f1ca11559c02ad1daed
+  ts: "2026-12-01T20:04:14Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分が対象の文書と実行記録だけであること、個票の対応結果の指摘ごとの表、再 grade の pass を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: major の指摘を直し、再 grade で pass（project-config 94・register 98・schedule 95・deprecation 96、残りは minor だけ）
+  previous_event_id: reg_378d4533131c4abcb8c7c37e968bdbc6

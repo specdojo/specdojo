@@ -10,10 +10,12 @@ specdojo:
   track: glossary
   domains:
     - glossary
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-11T15:05:57Z"
+  completed_at: "2026-11-29T22:34:47Z"
+  conclusion: 用語集の epic の子の項目はすべて終わった
 ---
 
 # PJR-6XQ4 用語集（gl-common）を、実装と文書の用語に合わせて磨き込む

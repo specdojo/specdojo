@@ -3,12 +3,12 @@ version: 1
 document: specdojo:etc-rulebook
 path: docs/ja/specdojo/rulebooks/etc-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
 score: 96
-graded_at: "2026-11-23T01:45:24.421Z"
+graded_at: "2026-11-30T01:29:48.577Z"
 graded_by: opus-review-executor
-content_hash: 0c270a4bca8440284cc3f99b2dbde1957eba74fa337ed496c568b4faa341a3e8
+content_hash: 63ee3831b01729a279b396a92ebc020350adf516b27f332961609cf0ff61ee6e
 categories:
   purpose:
     score: 100
@@ -104,39 +104,73 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-dev-implementation-readiness
-    line: 41
-    anchor: "- ファイル名は `etc-010-外部結合テストカタログ-<term>.md` 等（例: `etc-010-外部結合テストカタログ-決済ゲートウェイ.md`）。"
+    line: 46
+    anchor: "- ファイル名は `etc-<term>.md` を基本とし、成果物カタログの宣言に合わせる（例: `etc-010-外部結合テストカタログ-決済ゲートウェイ.md`）。表示名は H1 に日本語で書いてよい。"
     message: >-
-      ファイル名の規則が「`etc-010-外部結合テストカタログ-＜term＞.md` 等」と例示だけで、番号部 `010`
-      の意味（並び順か連番か）と採番規則、「等」で許す変形の範囲が定義されていないため、ファイル名を一意に決められる規則を明記する必要がある。
+      ファイル名は「`etc-＜term＞.md` を基本とし、成果物カタログの宣言に合わせる」と正本を示したことで前回より改善したが、例の `etc-010-外部結合テストカタログ-決済ゲートウェイ.md` が基本形
+      `etc-＜term＞.md` とも `id` の例 `etc-payment-gateway` とも異なり、番号部 `010`
+      と日本語の名前の部分がどの宣言から来るかの説明がないため、カタログの宣言の形を基本形として示すか、例を基本形に合わせて違いを説明する必要がある（残る問題が例と基本形の違いの説明に限られるため minor のままとする）。
     message_ja: >-
-      ファイル名の規則が「`etc-010-外部結合テストカタログ-＜term＞.md` 等」と例示だけで、番号部 `010`
-      の意味（並び順か連番か）と採番規則、「等」で許す変形の範囲が定義されていないため、ファイル名を一意に決められる規則を明記する必要がある。
+      ファイル名は「`etc-＜term＞.md` を基本とし、成果物カタログの宣言に合わせる」と正本を示したことで前回より改善したが、例の `etc-010-外部結合テストカタログ-決済ゲートウェイ.md` が基本形
+      `etc-＜term＞.md` とも `id` の例 `etc-payment-gateway` とも異なり、番号部 `010`
+      と日本語の名前の部分がどの宣言から来るかの説明がないため、カタログの宣言の形を基本形として示すか、例を基本形に合わせて違いを説明する必要がある（残る問題が例と基本形の違いの説明に限られるため minor のままとする）。
   - id: F002
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 14
+    rule: vp-dev-implementation-readiness
+    line: 102
     anchor: >-
-      - _UNDECIDED_: `recipe`・`template` の要否は未判断である（template は PJR-WYTX で扱う）。sample
-      は「本文要件」の見出し構成・`trace_key`・条件・ケース表へ未整合であり、後続の sample の見直しで揃える。いずれも ready 化前に解消する。
-    message: >-
-      対応 sample は本書の見出し構成・`trace_key`・条件・ケース表へ整合済みで前回の major は解消したが、`_UNDECIDED_` に「sample は未整合であり、後続の sample
-      の見直しで揃える」と残っており rulebook と sample の関係の記述が実態と矛盾するため、sample の記述を削除して未決事項を `recipe`・`template`
-      の要否だけに更新する必要がある（矛盾が記述の更新漏れに限られるため severity を minor に下げる）。
-    message_ja: >-
-      対応 sample は本書の見出し構成・`trace_key`・条件・ケース表へ整合済みで前回の major は解消したが、`_UNDECIDED_` に「sample は未整合であり、後続の sample
-      の見直しで揃える」と残っており rulebook と sample の関係の記述が実態と矛盾するため、sample の記述を削除して未決事項を `recipe`・`template`
-      の要否だけに更新する必要がある（矛盾が記述の更新漏れに限られるため severity を minor に下げる）。
+      3. `npx specdojo test-docs generate --config <設定のパス>` を実行する。コマンドは対象の表の行を「概要」に、根拠仕様を `based_on`
+      に写し、「テストの一覧」と「実行結果のサマリ」を生成し、前の版の「自動化しないテストのケース」を引き継ぐ。
+    message: 「実行結果のサマリ」に書く内容が「件数と該当するテスト」だけで、区分（自動化したテスト／自動化しないテストのケース）と結果（`passed`・`failed`・`skipped`・`未実行`・`未実施`）ごとの件数の表という形が定められていないため、生成のコマンドの実装で出力を一意に決められるよう、サマリの表の行と列を「本文要件」に定義する必要がある。
+    message_ja: 「実行結果のサマリ」に書く内容が「件数と該当するテスト」だけで、区分（自動化したテスト／自動化しないテストのケース）と結果（`passed`・`failed`・`skipped`・`未実行`・`未実施`）ごとの件数の表という形が定められていないため、生成のコマンドの実装で出力を一意に決められるよう、サマリの表の行と列を「本文要件」に定義する必要がある。
   - id: F003
     severity: minor
+    rule: vp-qe-kata-conformance
+    line: 119
+    anchor: >-
+      - **良い例**: 「`et-receipt-print-manual-010` ／ 自動化しない理由: 用紙を抜く物理操作が要る ／ 期待値: `receipt-print` が終了コード `1` を返し、印字状態が
+      `unknown`、会計確定の通知は残る」
+    message: >-
+      「自動化しないテストのケース」の良い例が `et-receipt-print-manual-010` を「用紙を抜く物理操作が要る」ケースとしているが、対応 sample では manual-010
+      は紙面の目視のケースで用紙切れは manual-020 であり、同じ節の良い例（本文115行目）のレポートのパス `reports/et/receipt-print.json` も sample の
+      `reports/et/receipt-print-junit.xml` と異なるため、rulebook の例を sample の完成例に合わせる必要がある。
+    message_ja: >-
+      「自動化しないテストのケース」の良い例が `et-receipt-print-manual-010` を「用紙を抜く物理操作が要る」ケースとしているが、対応 sample では manual-010
+      は紙面の目視のケースで用紙切れは manual-020 であり、同じ節の良い例（本文115行目）のレポートのパス `reports/et/receipt-print.json` も sample の
+      `reports/et/receipt-print-junit.xml` と異なるため、rulebook の例を sample の完成例に合わせる必要がある。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 98
+    anchor: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。"
+    message: >-
+      「生成の手順」は `specdojo test-docs generate` で生成すると定めているが、対応 sample の「生成の前提」は生成の手段を「rulebook
+      の『生成の手順』による手作業（生成のコマンドは未実装）」としており、コマンドが実装済みの現状と食い違うため、sample の生成の手段をコマンドに合わせる（外部 ID と実行運用メモだけを手作業で補う旨を含む）よう
+      rulebook と sample を揃える必要がある。
+    message_ja: >-
+      「生成の手順」は `specdojo test-docs generate` で生成すると定めているが、対応 sample の「生成の前提」は生成の手段を「rulebook
+      の『生成の手順』による手作業（生成のコマンドは未実装）」としており、コマンドが実装済みの現状と食い違うため、sample の生成の手段をコマンドに合わせる（外部 ID と実行運用メモだけを手作業で補う旨を含む）よう
+      rulebook と sample を揃える必要がある。
+  - id: F005
+    severity: minor
     rule: vp-ux-language-consistency
-    line: 55
-    anchor: "- `based_on` は原則 `[tsp-index, etc-index]` を最低限とし、対象固有の根拠（`br-*` / `bac-*` / `spec-*` / `nfr-*` 等）は本文「トレース」に集約します。"
-    message: 本文の大半は「〜する」の常体だが、「推奨ルール」（「集約します」「所属させます」）と「本文要件」（「配置します」）だけ敬体で文体が混在しているため、常体に統一する必要がある。
-    message_ja: 本文の大半は「〜する」の常体だが、「推奨ルール」（「集約します」「所属させます」）と「本文要件」（「配置します」）だけ敬体で文体が混在しているため、常体に統一する必要がある。
+    line: 5
+    anchor: 外部結合テストカタログの対象別 `etc-<term>` を、テストコードとテストのレポートから生成するビューとして示す形式と、手で書く自動化しないテストのケース・実行運用メモの基準を定めます。
+    message: >-
+      前回指摘した「推奨 Frontmatter
+      項目」「本文要件」の敬体は常体に直って解消したが、導入文だけ「〜基準を定めます。」と敬体が残り本文の常体と混在しているため、「定める。」に統一する必要がある（残る箇所が導入文1か所に限られるため minor とする）。
+    message_ja: >-
+      前回指摘した「推奨 Frontmatter
+      項目」「本文要件」の敬体は常体に直って解消したが、導入文だけ「〜基準を定めます。」と敬体が残り本文の常体と混在しているため、「定める。」に統一する必要がある（残る箇所が導入文1か所に限られるため minor とする）。
+size_metrics:
+  characters: 5176
+  previous_characters: 4832
+  growth_ratio: 1.07
+  operations_characters: 0
+  operations_ratio: 0
