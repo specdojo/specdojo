@@ -4,11 +4,11 @@ document: cdfd-uc-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 86
-graded_at: "2026-12-03T22:47:53.398Z"
+verdict: pass
+score: 91
+graded_at: "2026-12-03T23:25:12.724Z"
 graded_by: sol-review-executor
-content_hash: 5cfceac8f8ca04f8e71c6d2ea0eaa9725f05a7d8a77082e10fc8aa1356932860
+content_hash: f3b5ddd0311f45604ed7d0eacb76c0c00384a6f4d27802bc52e681a48207e5cd
 source_hashes:
   catalog-entry: 3ac6bcbcf89a1013e422ae8b055a822e8105c309b6aa1d1607efc5685080469b
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -19,30 +19,30 @@ source_hashes:
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 75
+    score: 100
   operations:
     score: 100
   planning:
     score: 100
   business:
-    score: 83
+    score: 92
   consistency:
-    score: 75
+    score: 88
   architecture:
     score: 92
   usability:
-    score: 94
+    score: 88
   implementation:
     score: 88
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -59,20 +59,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 3
     score: 75
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -86,8 +86,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -120,56 +120,24 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 8
-  note: 1
+  major: 0
+  minor: 11
+  note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-po-decision-readiness
-    line: 12
-    anchor: >-
-      - **対象外**: 実行サイクルの内部、Orchestrator（`P-14`）による定時の起動の発行と停止・再開の調整、register 系・schedule
-      系の内部、コマンド・保存形式などの実装詳細は扱わず、責任分担と調整は [[cdfd-overview|全体概要]]、状態の定義・遷移は [[stsd-routine-run|定期処理の実行結果のステータス定義]] と未作成の
-      `stsd-job-run`・`stsd-task-execution` へ委ねる。
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 129
+    anchor: 'routine_def -> routine: "周期・条件・対象 Job・取りこぼしの扱い" { class: flow_routine }'
     message: >-
-      停止・再開の調整を対象外として全体概要へ委ねていますが、本文には自動運転が従う定義・権限の上限、人間の停止指示後に止める範囲、再開に必要な人間の判断と記録の対応がありません。調整手順の内部は正本へ委ねたまま、routine
-      系との受け渡しに関わる許容範囲と停止・再開条件を明示し、該当する正本の節へ参照を付けてください。
+      前回の停止・再開時の外部動作と権限境界の欠落は第5.4節で解消しています。現在残る別の軽微な不足は、23・41行では段の対象を「Job または操作」とする一方、第5.1節の説明と定義の書き込みが対象 Job
+      だけになっている点です。Job を使わず操作を直接要求する定期実行も定義できることを、定義の流れに示してください。
     message_ja: >-
-      停止・再開の調整を対象外として全体概要へ委ねていますが、本文には自動運転が従う定義・権限の上限、人間の停止指示後に止める範囲、再開に必要な人間の判断と記録の対応がありません。調整手順の内部は正本へ委ねたまま、routine
-      系との受け渡しに関わる許容範囲と停止・再開条件を明示し、該当する正本の節へ参照を付けてください。
+      前回の停止・再開時の外部動作と権限境界の欠落は第5.4節で解消しています。現在残る別の軽微な不足は、23・41行では段の対象を「Job または操作」とする一方、第5.1節の説明と定義の書き込みが対象 Job
+      だけになっている点です。Job を使わず操作を直接要求する定期実行も定義できることを、定義の流れに示してください。
     cause:
       type: document
   - id: F002
-    severity: major
-    rule: vp-ba-requirements-completeness
-    line: 11
-    anchor: >-
-      - **対象**: `C-03` の routine 系（`P-05`〜`P-06`）と、3 系統が共用する実行サイクル（`P-07`〜`P-08`・`P-11`）との受け渡しを対象に、定期実行と Job
-      の定義、および「PDCA の各サイクルが到来した」から Job の実行、register 系・schedule 系への要求、評価・完了と結果の記録までを扱う。
-    message: 自動運転の対象範囲は示されていますが、人間が停止した後に後続の要求を開始するか、進行中の成果をどう扱うか、どの判断と記録に基づいて再開するかを本文から確認できません。利用者が自動運転の受入可否を判断できるよう、停止・再開時の外部動作と権限の境界を簡潔に補ってください。
-    message_ja: 自動運転の対象範囲は示されていますが、人間が停止した後に後続の要求を開始するか、進行中の成果をどう扱うか、どの判断と記録に基づいて再開するかを本文から確認できません。利用者が自動運転の受入可否を判断できるよう、停止・再開時の外部動作と権限の境界を簡潔に補ってください。
-    cause:
-      type: document
-  - id: F003
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 12
-    anchor: >-
-      - **対象外**: 実行サイクルの内部、Orchestrator（`P-14`）による定時の起動の発行と停止・再開の調整、register 系・schedule
-      系の内部、コマンド・保存形式などの実装詳細は扱わず、責任分担と調整は [[cdfd-overview|全体概要]]、状態の定義・遷移は [[stsd-routine-run|定期処理の実行結果のステータス定義]] と未作成の
-      `stsd-job-run`・`stsd-task-execution` へ委ねる。
-    message: >-
-      stsd-job-run と stsd-task-execution を「未作成」としていますが、docs/ja/product/010-business-specs/020-data-model/stsd-job-run.md
-      と docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md は同じ ID を持つ draft
-      文書として存在します。作成状況の記述を更新し、既存文書への参照に置き換えてください。
-    message_ja: >-
-      stsd-job-run と stsd-task-execution を「未作成」としていますが、docs/ja/product/010-business-specs/020-data-model/stsd-job-run.md
-      と docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md は同じ ID を持つ draft
-      文書として存在します。作成状況の記述を更新し、既存文書への参照に置き換えてください。
-    cause:
-      type: document
-  - id: F004
     severity: minor
     rule: vp-arc-technical-constraints
     line: 52
@@ -184,18 +152,30 @@ findings:
       job run の照合を区別できるようにしてください。
     cause:
       type: document
-  - id: F005
-    severity: note
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 23
+    anchor: >-
+      | 2    | routine 系             | P-05 定期実行定義 | Plan | 継続的に確認・実行する事項を、周期・条件、段ごとの対象（Job
+      または操作）、取りこぼしの扱いを持つ定義にまとめる。起動ごとに実行機会を判定し、Job は実行サイクルへ、操作は register 系・schedule 系などへ直接要求する。各要求先から受けた結果を集約し、busy
+      を含む結果を次回判定へ反映する。推測で定義を補正しない。 | [[cdfd-routine\|routine 系のプロセスグループ別 CDFD]] |
+    message: 役割表末尾の「推測で定義を補正しない」は420行の「定義の不備は推測で補正せず定義の担当へ返す」と同じ判断です。例外時の戻りを扱う第5.4節へ集約し、役割表からこの一文を削っても責務・制約の情報は失われません。
+    message_ja: 役割表末尾の「推測で定義を補正しない」は420行の「定義の不備は推測で補正せず定義の担当へ返す」と同じ判断です。例外時の戻りを扱う第5.4節へ集約し、役割表からこの一文を削っても責務・制約の情報は失われません。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 概念データフロー図（定期処理・自動運転）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.17 倍（10,327 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.33 倍（11,113 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.17 倍（10,327 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.33 倍（11,113 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 365
@@ -208,7 +188,7 @@ findings:
       を実行記録から照合して結果を集約します。51行の実行記録の利用と 5.3 節の図に、P-05 が対応する job run を参照する線を加えてください。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-qe-done-criteria
     line: 52
@@ -223,7 +203,7 @@ findings:
       DC-002 を確認できるようにしてください。
     cause:
       type: document
-  - id: F008
+  - id: F007
     severity: minor
     rule: vp-qe-done-criteria
     line: 235
@@ -236,23 +216,22 @@ findings:
       がある場合の重複実行防止の判断が示されていません。状態遷移の詳細を複製せず、それぞれ要求する場合・要求しない場合と次回判定への接続を簡潔に示し、DC-003 を本文で確認できるようにしてください。
     cause:
       type: document
-  - id: F009
-    severity: major
+  - id: F008
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 12
+    line: 29
     anchor: >-
-      - **対象外**: 実行サイクルの内部、Orchestrator（`P-14`）による定時の起動の発行と停止・再開の調整、register 系・schedule
-      系の内部、コマンド・保存形式などの実装詳細は扱わず、責任分担と調整は [[cdfd-overview|全体概要]]、状態の定義・遷移は [[stsd-routine-run|定期処理の実行結果のステータス定義]] と未作成の
-      `stsd-job-run`・`stsd-task-execution` へ委ねる。
+      | 3    | 実行サイクル           | `P-07`〜`P-08`・`P-11` | Do・Check・Action | Job の実行要求を受けて job run の結果と理由を返す。Job
+      の成功と委譲先タスクの完成を区別する。評価・レビューの適用は対象ごとに決める。 | [[cdfd-exec-cycle\|実行サイクル]] 第 3.4 節・第 5〜6 章・第 8.1 節 |
     message: >-
-      DC-004 が求める自動運転の許容範囲と人間による停止・再開介入の境界について、本文には調整を対象外とする記述しかなく、停止後の後続要求・進行中の成果の扱いと再開判断を確認できません。routine
-      系の受け渡しに必要な条件を明示し、詳細の正本へ参照を付けてください。
+      前回の DC-004 に関する境界情報の欠落は422〜434行の現行動作と受入前の未決事項の明示で解消しています。別の軽微な不足として、DC-001 が求める job run
+      生成は、役割表では結果返却、図では実行計画と結果記録だけが示され、生成を担う参加単位と生成の受け渡しを確認できません。実行サイクルの内部を展開せず、役割表と実行記録への線で生成の責務を明示してください。
     message_ja: >-
-      DC-004 が求める自動運転の許容範囲と人間による停止・再開介入の境界について、本文には調整を対象外とする記述しかなく、停止後の後続要求・進行中の成果の扱いと再開判断を確認できません。routine
-      系の受け渡しに必要な条件を明示し、詳細の正本へ参照を付けてください。
+      前回の DC-004 に関する境界情報の欠落は422〜434行の現行動作と受入前の未決事項の明示で解消しています。別の軽微な不足として、DC-001 が求める job run
+      生成は、役割表では結果返却、図では実行計画と結果記録だけが示され、生成を担う参加単位と生成の受け渡しを確認できません。実行サイクルの内部を展開せず、役割表と実行記録への線で生成の責務を明示してください。
     cause:
       type: document
-  - id: F010
+  - id: F009
     severity: minor
     rule: vp-qe-verifiability
     line: 229
@@ -265,7 +244,7 @@ findings:
       run・前回成功情報」を読む線だけでは、同じ機会のどの記録なら要求を抑止し、どの場合に試行を継続するかを判定できません。取りこぼしについても検知後の要求の採否が本文にないため、正本の該当規則へ対応付けた短い分岐説明を加え、期待動作を確認できるようにしてください。
     cause:
       type: document
-  - id: F011
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 29
@@ -280,7 +259,7 @@ findings:
       経由の要求を受ける条件付きの参加場面、横断上の役割、内部の正本への参照を追加し、表と図の参加単位を対応させてください。
     cause:
       type: document
-  - id: F012
+  - id: F011
     severity: minor
     rule: vp-ux-user-flow
     line: 362
@@ -294,9 +273,11 @@ findings:
     cause:
       type: document
 done_criteria:
-  satisfied: 1
+  satisfied: 0
   total: 4
   unsatisfied:
+    DC-001:
+      - BA
     DC-002:
       - ARC
     DC-003:
@@ -305,11 +286,11 @@ done_criteria:
       - PO
   detail_ref: cdfd-uc-routine-grade-criteria
 size_metrics:
-  characters: 10327
+  characters: 11113
   sample: specdojo:cdfd-uc-sample
   sample_characters: 4767
-  sample_ratio: 2.17
-  previous_characters: 10139
-  growth_ratio: 1.02
-  operations_characters: 279
-  operations_ratio: 0.03
+  sample_ratio: 2.33
+  previous_characters: 10327
+  growth_ratio: 1.08
+  operations_characters: 471
+  operations_ratio: 0.04
