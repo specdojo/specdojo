@@ -54,3 +54,29 @@
       from: "-"
       to: easy
   previous_event_id: reg_30cae9b90ef7433bb101d254a4e56856
+- v: 1
+  id: reg_9ab5427bb03e4a4d944244df7faf64a7
+  ts: "2026-12-03T15:07:17Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0fe430564e814b2e878c0c03c1ef0123
+- v: 1
+  id: reg_ae01ae675f3546b0bda53ffa80ab6d43
+  ts: "2026-12-03T15:16:37Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9ab5427bb03e4a4d944244df7faf64a7

@@ -51,3 +51,19 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_46d01c1044b746379c003e74e2c01b05
+- v: 1
+  id: reg_ce0ec1edd44d4db9a61c935a904474ad
+  ts: "2026-12-03T15:09:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: ARC
+    - field: due
+      from: _TODO_
+      to: "2026-12-10"
+  previous_event_id: reg_4b579176b0534cc0b116aa148727fe6a

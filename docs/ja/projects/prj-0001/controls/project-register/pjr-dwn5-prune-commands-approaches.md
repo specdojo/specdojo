@@ -10,7 +10,9 @@ specdojo:
   item_status: open
   priority: medium
   difficulty: hard
+  owner: ARC
   registered_at: "2026-12-03T15:03:39Z"
+  due_on: "2026-12-10"
 ---
 
 # PJR-DWN5 不要なコマンドと approach を洗い出し、整理の案を作る
