@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   owner: DEV
   registered_at: "2026-12-03T13:51:26Z"
   due_on: null
+  completed_at: "2026-12-03T17:08:58Z"
+  conclusion: "v0.12.0 を公開した（specdojo 0.12.0、@specdojo/docs-site 0.8.0、@specdojo/docs-lint 0.5.2、PR #48、タグ v0.12.0・docs-site-v0.8.0・docs-lint-v0.5.2）。npm の latest は 0.12.0 で、npm から入れた版で init・register add・kata list が通った。文書サイトは site/next の 03EC の個票の記述で build が止まっていたため site/next を develop へ進め、GitHub Pages の公開の段が 2 回時間切れになった後、3 回目で本番と開発中の版を公開した"
 ---
 
 # PJR-0RMV v0.12.0 をリリースする
