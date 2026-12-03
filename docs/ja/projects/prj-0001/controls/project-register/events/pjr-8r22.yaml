@@ -83,3 +83,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_6e4c9d97b44a4b248a591bfde6407cee
+- v: 1
+  id: reg_5737d2a203a14a87bd05e62de0749119
+  ts: "2026-12-03T23:07:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・統合後のヘルプの出力で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: exec run --archive-on-success と exec archive の保存の操作（--delete なし）に、働きが無く記録は run のディレクトリに残ることを示す非推奨の警告を足した。動きは変えず、exec archive --delete は警告なしで残した。ガイド・コマンドリファレンス・CLI 仕様を直した
+  previous_event_id: reg_2a445d3392564db886232f92387fe256

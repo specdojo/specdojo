@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8r22-deprecate-exec-archive-save
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-03T21:45:09Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-03T23:07:02Z"
+  conclusion: exec run --archive-on-success と exec archive の保存の操作（--delete なし）に、働きが無く記録は run のディレクトリに残ることを示す非推奨の警告を足した。動きは変えず、exec archive --delete は警告なしで残した。ガイド・コマンドリファレンス・CLI 仕様を直した
   derived_from:
     - PJR-DWN5
 ---

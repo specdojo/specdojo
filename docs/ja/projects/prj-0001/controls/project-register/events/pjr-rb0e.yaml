@@ -83,3 +83,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_0afabc9988b84cc88b833e93e1b4e20c
+- v: 1
+  id: reg_b7fe239a65ad45429724d4cfd0c25be7
+  ts: "2026-12-03T23:06:39Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 残る 3 文書の major を直す 2 回目を完了条件に足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_df3f803c22714e179a864ec10a8f6a82
