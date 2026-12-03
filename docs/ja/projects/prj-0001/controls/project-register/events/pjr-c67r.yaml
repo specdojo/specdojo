@@ -86,3 +86,19 @@
       from: "-"
       to: "executor reported incomplete: 実装・文書・個票・回帰テストを更新。build と対象ファイルの検査は成功したが、全体の履歴リンク検査が変更対象外の既存 result で失敗した。"
   previous_event_id: reg_19b0288dd16743478cfd1f5e119fe139
+- v: 1
+  id: reg_4ac6c366cfe94e6eb4e8e53fd59393f1
+  ts: "2026-12-03T23:05:20Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_ea35f1d7511b455f8276b4742be37e5a
