@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-03T21:45:07Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: 実装・文書・個票・回帰テストを更新。build と対象ファイルの検査は成功したが、全体の履歴リンク検査が変更対象外の既存 result で失敗した。"
   derived_from:
     - PJR-DWN5
 ---
