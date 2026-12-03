@@ -5,19 +5,19 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-config-change-pr
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 90
-graded_at: "2026-11-30T17:27:36.455Z"
+score: 88
+graded_at: "2026-12-03T16:08:54.496Z"
 graded_by: opus-review-executor
 content_hash: 1257495423b99a509d0443a5a7e27904c69fc1efbf4cfb411a954d826710891a
 source_hashes:
   catalog-entry: 3705c2e55e4ac205d43cd269ad6b0cde091a9169ce6d87cb7e2f4d8f94c1153a
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
   dependency:bps-config-change-evaluation: f5f1048440fc2172ec8bd15d557f23491589c1a13f809a0e76b943ccafe76fac
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 88
@@ -36,7 +36,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 7
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -171,6 +171,21 @@ findings:
       type: document
   - id: F004
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 58
+    anchor: >-
+      | 承認済み構成案 | 人または対話型 Orchestrator | 承認者、承認時点、承認した提案差分を確認でき、変更はまだ反映されていない | 登録簿 / register |
+      [[bps-config-change-apply-verify\|設定変更・検証]] |
+    message: >-
+      出力「承認済み構成案」の確定条件が承認者・承認時点・承認した提案差分だけで、bps-config-change-apply-verify の T-01
+      が受領情報とする「止まった実行の位置」を含まない。評価結果から引き継ぐ止まった実行の再開の位置を確定条件に加えるか、apply-verify 側の受領情報の入手元を評価結果と明示してそろえる。
+    message_ja: >-
+      出力「承認済み構成案」の確定条件が承認者・承認時点・承認した提案差分だけで、bps-config-change-apply-verify の T-01
+      が受領情報とする「止まった実行の位置」を含まない。評価結果から引き継ぐ止まった実行の再開の位置を確定条件に加えるか、apply-verify 側の受領情報の入手元を評価結果と明示してそろえる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 15
     anchor: "_ASSUMPTION_: CDFD プロセス ID は [[bps-config-change-evaluation|構成変更・変更要件評価]] の概要と同じ置き方で `P-12-01` とした。"
@@ -182,7 +197,7 @@ findings:
       の概要）を未決事項の行にまとめ、本文側は目印だけにする。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -193,7 +208,18 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 23%（956 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F006
+  - id: F007
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 79
+    anchor: >-
+      | 境界の違反（`E-02`） | agent に保護された設定を書かせる変更が構成案に含まれる           | 承認へ進まず、修正の要求または不採用が記録される               |
+      登録簿の個票                       |
+    message: 完了条件 DC-004 に対し、出力「不採用の判断」（不採用の理由と止まった実行の扱い）を確かめる受入観点の行がなく、出力と受入条件の対応が一部確認できない。不採用の経路の行を加える。
+    message_ja: 完了条件 DC-004 に対し、出力「不採用の判断」（不採用の理由と止まった実行の扱い）を確かめる受入観点の行がなく、出力と受入条件の対応が一部確認できない。不採用の経路の行を加える。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 79
@@ -204,7 +230,7 @@ findings:
     message_ja: 受入観点に、S-03 で人間が不採用を選び、不採用の理由と止まった実行の扱い（中止または再開）が登録簿に残ることを確かめる行がない。境界違反の行の期待成果「修正の要求または不採用」も、条件ごとに分けて判定できる形にする。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 17
@@ -217,7 +243,7 @@ findings:
       を正本とし」に合わせ、根拠は概要の項目や未決事項へ移すか、template の側で章を認めるかを決める。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: major
     rule: vp-qe-config-validity
     line: 15
@@ -225,13 +251,18 @@ findings:
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 5
+  satisfied: 4
   total: 5
+  unsatisfied:
+    DC-004:
+      - QE
   detail_ref: bps-config-change-proposal-approval-grade-criteria
 size_metrics:
   characters: 4127
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.08
+  previous_characters: 4127
+  growth_ratio: 1
   operations_characters: 956
   operations_ratio: 0.23
