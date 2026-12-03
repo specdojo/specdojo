@@ -2,9 +2,9 @@
 id: bps-planning-schedule-event-update-grade-criteria
 document: bps-planning-schedule-event-update
 path: docs/ja/product/010-business-specs/030-business-model/bps-planning-schedule-event-update.md
-graded_at: "2026-11-30T18:12:55.587Z"
-graded_by: sol-review-executor
-content_hash: 1e4aa47bc079e3e15b02a556029b90e58b1be98eb6be6df8b201b8ee37daae6b
+graded_at: "2026-12-03T16:31:14.467Z"
+graded_by: opus-review-executor
+content_hash: 72377cea3ec3bc3111de5a33756e6356d39281090661b9112a882941315b40ca
 summary:
   satisfied: 5
   unsatisfied: 0
