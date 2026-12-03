@@ -53,15 +53,15 @@ specdojo where playbook --project prj-0001
 
 ## 2. init / config / project
 
-| コマンド          | 用途                                                                                            | 例                                        |
-| ----------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `init`            | project から agent 実行までを質問式で初期設定する                                               | `specdojo init`                           |
-| `config init`     | `specdojo.config.json` と `.gitignore` を個別に用意する                                         | `specdojo config init`                    |
-| `config show`     | 有効な `repos`、`references` と、ローカル設定に由来する値を表示する                             | `specdojo config show --project prj-0001` |
-| `config scaffold` | provider、VS Code ワークスペース、Git hook、GitHub Actions の workflow、Slidev を個別に配置する | `specdojo config scaffold --slidev`       |
-| `project list`    | 登録済み project を表示する                                                                     | `specdojo project list`                   |
-| `doctor`          | 使う環境のパターンに合わせて導入の前提を確かめる                                                | `specdojo doctor --tmux`                  |
-| `project move`    | 別リポジトリへ移す前に、読むだけの点検をする                                                    | `specdojo project move prj-0002 --check`  |
+| コマンド          | 用途                                                                                                                | 例                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `init`            | project から agent 実行までを質問式で初期設定する                                                                   | `specdojo init`                           |
+| `config init`     | `specdojo.config.json` と `.gitignore` を個別に用意する                                                             | `specdojo config init`                    |
+| `config show`     | 有効な `repos`、`references` と、ローカル設定に由来する値を表示する                                                 | `specdojo config show --project prj-0001` |
+| `config scaffold` | provider、レビュー観点の差分、VS Code ワークスペース、Git hook、GitHub Actions の workflow、Slidev を個別に配置する | `specdojo config scaffold --slidev`       |
+| `project list`    | 登録済み project を表示する                                                                                         | `specdojo project list`                   |
+| `doctor`          | 使う環境のパターンに合わせて導入の前提を確かめる                                                                    | `specdojo doctor --tmux`                  |
+| `project move`    | 別リポジトリへ移す前に、読むだけの点検をする                                                                        | `specdojo project move prj-0002 --check`  |
 
 `init` は対話できる端末で、project ID と名前、kata の言語（`Kata language (ja / en) [ja]:`）、register、人の nickname と表示名、複数指定可能な
 provider、exec、Dev Container、tmux、Git hook、Slidev の順に質問します。Dev Container を選んだ場合だけ、続けて `minimal` / `recommended` / `full` の preset を質問します（既定は `recommended`）。Git hook は既定では作りません。Slidev の質問は `full` を選んだ場合だけ既定が「はい」、それ以外は「いいえ」です。成果物カタログは対話では質問せず、`--catalog <size>` を
@@ -770,7 +770,7 @@ kata authoring は register 専用です。Schedule の task は対象成果物�
 | `exec queue`            | grade・`exec run`・統合の後の処理を混ぜた順番を予約し、順に流す（「実行の予約（exec queue）」を参照）                                                                                                      | `specdojo exec queue add nightly --project prj-0001 --step "exec run --register PJR-XXXX"`              |
 | `exec stop`             | 走っている `exec run --auto`・`exec cycle`・予約の列を、走っているタスクを終えてから止める（「走っている run を区切りで止める（exec stop）」を参照）                                                       | `specdojo exec stop --project prj-0001 --msg "exec-defaults を変える"`                                  |
 | `exec watch`            | 見張りの記録に指定した種類のイベントが新しく足されるまで待ち、内容を出して終わる（「見張りのイベントを待つ（exec watch）」を参照）                                                                         | `specdojo exec watch --project prj-0001 --event stalled --timeout 2h`                                   |
-| `exec scaffold`         | 共通レビュー観点を継承するプロジェクト差分を生成する                                                                                                                                                       | `specdojo exec scaffold --project prj-0001`                                                             |
+| `exec scaffold`         | 非推奨。`config scaffold --viewpoints` または `config scaffold --provider <name>` へ移行する                                                                                                               | `specdojo config scaffold --viewpoints --project prj-0001`                                              |
 | `exec plan`             | plan だけを生成する                                                                                                                                                                                        | `specdojo exec plan --project prj-0001 --task <task-id>`                                                |
 | `exec archive`          | `--delete` で plan を削除する。保存操作（`--delete` なし）は非推奨・無作用                                                                                                                                 | `specdojo exec archive --project prj-0001 --task <task-id> --delete`                                    |
 | `exec shorten-run-dirs` | 項目 ID を繰り返す run のディレクトリを `<UTC>-<rand>` へ移し、記録の中のパスを書き換える。専用ブランチの範囲（exec のイベント）は書き換えず、読むときに読み替える（`--dry-run` で件数と最長のパスを示す） | `specdojo exec shorten-run-dirs --project prj-0001 --dry-run`                                           |
@@ -801,9 +801,9 @@ schedule の `exec resume` は `--task` を省略すると、`doing` と pipelin
 
 schedule の `exec resume --task <task-id> --resume-from executor` は、executor が `succeeded` で reporter が未完了、または統合段（commit・検査・merge）で止まった pipeline、あるいは approach の必須項目（`condense_records` など）を欠いた報告として runner が executor の段で止めた pipeline を、既存 worktree・変更・同じ run を引き継いで executor → reporter → 統合の順に再実行します。対象状態は reporter 段・統合段・executor 段の `blocked` または中断した `doing` で、executor の試行回数を増やし、`blocked` からの状態遷移は `unblock` イベントへ記録します。統合段から戻す場合は、executor を起動する前に統合先（project は root の現在ブランチ）を exec branch と worktree へ取り込みます。統合が成功済みの run、一部のリポジトリを統合済みの run、exec branch が merge 済みの run、worktree が merge の途中の run、executor 未成功、pipeline 以外、`executor` 以外の値は拒否します。`--task` は必須で、`--due` とは併用できません。worktree の `<execution_path>/runs/schedule/<task-id>/<run-id>/plan.md` を編集してから再開すると、その plan を使います。変更理由と再開の経緯を報告の `handoff` へ記載するよう plan に指示し、再開後の result の申し送りを確認してください。手順は [[specdojo:exec-operation-guide|exec運用ガイド]] の「blockedタスクの復帰」を参照してください。
 
-`exec scaffold --project <project-id>` は、対象 project の `viewpoints_path` へ `extends: specdojo:pm-review-viewpoints` を持つ空の差分ファイルを生成します。共通正本は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] であり、scaffold 時点の全量コピーは作りません。そのため、共通側の更新は次回の review plan 生成時に継承 project へ反映されます。既存ファイルは既定で保持し、`--force` の指定時だけ差分雛形で置き換えます。
+`config scaffold --viewpoints --project <project-id>` は、対象 project の `viewpoints_path` へ `extends: specdojo:pm-review-viewpoints` を持つ空の差分ファイルを生成します。共通正本は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] であり、scaffold 時点の全量コピーは作りません。そのため、共通側の更新は次回の review plan 生成時に継承 project へ反映されます。既存ファイルは既定で保持し、`--force` の指定時だけ差分雛形で置き換えます。`--dry-run` は書き込まず、予定のパスだけを表示します。`--project` を省いた場合は `SPECDOJO_PROJECT`、`current_project`、先頭の project の順に選びます。`viewpoints_path` のない project では何も生成せず、同梱の共通観点を使う旨を表示します。
 
-プロジェクト差分の upsert、無効化、独自ロールの宣言規則は [[specdojo:review-guide|レビューガイド]] を参照してください。provider 設定の推奨入口は `config scaffold --provider <name>` です。従来の `exec scaffold --provider <name>` も互換入口として同じ設定一式を生成します。
+プロジェクト差分の upsert、無効化、独自ロールの宣言規則は [[specdojo:review-guide|レビューガイド]] を参照してください。`exec scaffold` は非推奨の互換入口です。`--provider <name>` 付きは `config scaffold --provider <name>`、省略時は `config scaffold --viewpoints` と同じファイルを生成し、標準エラー出力へ移行先を示す警告を出します。provider を省いた `exec scaffold` は `--dry-run` を無視して書き込むため、確認には `config scaffold --viewpoints --dry-run` を使ってください。
 
 状態イベントの `--msg` は、イベント種別によって必須・省略可が分かれます。
 

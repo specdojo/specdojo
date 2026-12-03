@@ -24,6 +24,7 @@ import {
   specdojoPackageRootDir,
 } from "./provider-scaffold.js";
 import { runWorkspaceScaffold } from "./workspace-scaffold.js";
+import { runViewpointsScaffold } from "./viewpoints-scaffold.js";
 import { runGithubActionsScaffold } from "./github-actions-scaffold.js";
 import { runLefthookScaffold } from "./lefthook-scaffold.js";
 import { ensureMarkdownlintConfig } from "./markdownlint-config.js";
@@ -1439,9 +1440,14 @@ export function registerConfigCommands(program: Command): void {
   cfg
     .command("scaffold")
     .description(
-      "Scaffold provider settings, a VS Code multi-root workspace, Git hooks, a GitHub Actions workflow, or Slidev",
+      "Scaffold provider settings, review viewpoints, a VS Code multi-root workspace, Git hooks, a GitHub Actions workflow, or Slidev",
     )
     .option("--provider <name>", "Provider template to copy (claude|codex|copilot|opencode)")
+    .option(
+      "--viewpoints",
+      "Generate the project's review viewpoints overlay at viewpoints_path (extends specdojo:pm-review-viewpoints)",
+      false,
+    )
     .option(
       "--workspace",
       "Generate VS Code multi-root workspace (<project-id>.code-workspace) from repos config",
@@ -1461,7 +1467,7 @@ export function registerConfigCommands(program: Command): void {
     .option("--slidev", "Set up Slidev and formatting for kata", false)
     .option(
       "--project <id>",
-      "Target project ID for workspace scaffolding (defaults to current_project)",
+      "Target project ID for --workspace and --viewpoints (defaults to current_project)",
     )
     .option("--force", "Overwrite existing files", false)
     .option("--dry-run", "Show planned files without writing", false)
@@ -1473,13 +1479,14 @@ export function registerConfigCommands(program: Command): void {
         if (opts.global) throw new Error(GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE);
         if (
           !opts.provider &&
+          !opts.viewpoints &&
           !opts.workspace &&
           !opts.lefthook &&
           !opts.githubActions &&
           !opts.slidev
         ) {
           throw new Error(
-            "Specify --provider <name>, --workspace, --lefthook, --github-actions, or --slidev to scaffold.",
+            "Specify --provider <name>, --viewpoints, --workspace, --lefthook, --github-actions, or --slidev to scaffold.",
           );
         }
         if (opts.protectMain && !opts.lefthook) {
@@ -1492,6 +1499,13 @@ export function registerConfigCommands(program: Command): void {
             force: !!opts.force,
             dryRun: !!opts.dryRun,
             global: !!opts.global,
+          });
+        }
+        if (opts.viewpoints) {
+          runViewpointsScaffold({
+            projectId: opts.project ? String(opts.project) : undefined,
+            force: !!opts.force,
+            dryRun: !!opts.dryRun,
           });
         }
         if (opts.workspace) {

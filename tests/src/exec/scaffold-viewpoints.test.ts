@@ -13,6 +13,7 @@ describe("exec scaffold viewpoints", () => {
     const previous = process.cwd();
     const root = mkdtempSync(join(tmpdir(), "specdojo-scaffold-viewpoints-"));
     const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     try {
       writeGradeRunFixture(root);
       process.chdir(root);
@@ -22,6 +23,9 @@ describe("exec scaffold viewpoints", () => {
       const program = new Command();
       registerExecCommands(program);
       await program.parseAsync(["node", "specdojo", "exec", "scaffold", "--project", "test"]);
+      expect(stderr).toHaveBeenCalledWith(
+        expect.stringContaining("Use: specdojo config scaffold --viewpoints"),
+      );
       expect(load(readFileSync("project/review.yaml", "utf8"))).toMatchObject({
         extends: "specdojo:pm-review-viewpoints",
         status: "draft",
@@ -40,6 +44,7 @@ describe("exec scaffold viewpoints", () => {
       );
     } finally {
       stdout.mockRestore();
+      stderr.mockRestore();
       process.chdir(previous);
       rmSync(root, { recursive: true, force: true });
     }

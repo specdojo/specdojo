@@ -166,7 +166,7 @@ custom agent は親 Codex セッションが明示的に spawn する subagent �
 
 実際のファイル: `.codex/agents/codex-expert-review-executor.toml`
 
-配布原本は `templates/codex/agents/` 配下に置く。利用プロジェクトの `.codex/agents/` へは `specdojo exec scaffold --provider codex` で配置する。
+配布原本は `templates/codex/agents/` 配下に置く。利用プロジェクトの `.codex/agents/` へは `specdojo config scaffold --provider codex` で配置する。
 
 | ファイル名                          | モデル         | reasoning effort | sandbox           | 用途                               |
 | ----------------------------------- | -------------- | ---------------- | ----------------- | ---------------------------------- |

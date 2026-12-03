@@ -740,12 +740,12 @@ Claude member の `mode` はこの `{mode}` を権限プロファイル名へ展
 specdojo config scaffold --provider claude
 ```
 
-従来の `specdojo exec scaffold --provider <name>` も互換入口として残り、同じ処理を実行します。
+`specdojo exec scaffold` は非推奨の互換入口です。実行は受け付けますが、標準エラー出力へ移行先の `config scaffold` の指定を示す警告を出します。
 
 挙動は次のとおりです。
 
 - `config scaffold` の `--provider <name>` は必須です。package 内の `templates/<name>/` を配布原本として上記の配置規則でコピーします。
-- 互換入口の `exec scaffold` では、`--provider` を指定した場合に provider 設定をコピーします。省略した場合は従来どおり `pm-review-viewpoints.yaml` の scaffold を行い、挙動を変えません。
+- 互換入口の `exec scaffold` は、`--provider` を指定した場合に `config scaffold --provider <name>` と同じ provider 設定をコピーします。省略した場合はレビュー観点のプロジェクト差分を生成し、`config scaffold --viewpoints` と同じファイルを作ります。ただし provider を省いた `exec scaffold` は従来どおり `--dry-run` を無視して書き込みます。
 - 配布原本はインストール済み package のルートから解決します。`templates/<name>/` が存在しない provider を指定した場合は、指定可能な provider 一覧を添えてエラーにします。
 - 配置先に同名ファイルが存在する場合は上書きせず `Skipped (already exists):` を出力します。`--force` 指定時のみ上書きします。ファイルごとに `Written:` / `Skipped:` を 1 行ずつ出力します（既存の scaffold 系コマンドの出力形式に合わせます）。
 - `--dry-run` 指定時は書き込みを行わず、コピー予定のファイル一覧を表示します。

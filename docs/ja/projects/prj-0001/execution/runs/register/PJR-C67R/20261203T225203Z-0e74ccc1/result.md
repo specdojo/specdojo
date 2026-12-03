@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-C67R
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-C67R/20261203T225203Z-0e74ccc1/plan.md
   started_at: "2026-12-03T22:52:09.621Z"
-  completed_at: "2026-12-03T23:00:42.572Z"
+  completed_at: "2026-12-03T23:33:38.396Z"
   agent: sol-executor
-  block_reason: "executor reported incomplete: 実装・文書・個票・回帰テストを更新。build と対象ファイルの検査は成功したが、全体の履歴リンク検査が変更対象外の既存 result で失敗した。"
 ---
 
 # Edit Result
