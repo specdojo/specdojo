@@ -5,10 +5,10 @@ path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-schedule.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 93
-graded_at: "2026-12-03T22:53:06.458Z"
-graded_by: sol-review-executor
-content_hash: 287b82ce1200579d5ed66a3ba775b482df7371c1aab00854e3981e8c167225f4
+score: 92
+graded_at: "2026-12-03T23:27:39.179Z"
+graded_by: opus-review-executor
+content_hash: 4c5ad1f9b4c86ec348cb1da9986584d200a281e830557241d3249105ca662f3c
 source_hashes:
   catalog-entry: 105a8eb724c928570e05764305a506dee28941b9848b568317d13b87b21c5296
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -19,7 +19,7 @@ source_hashes:
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 75
+    score: 88
   operations:
     score: 100
   planning:
@@ -27,22 +27,22 @@ categories:
   business:
     score: 100
   consistency:
-    score: 100
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 88
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -65,14 +65,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -86,14 +86,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -120,21 +120,23 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 2
+  major: 1
+  minor: 6
   note: 0
 findings:
   - id: F001
-    severity: major
+    severity: minor
     rule: vp-po-decision-readiness
-    line: 288
-    anchor: 'strategy -> exec_cycle: "ゲート・マイルストーン基準" { class: read_flow }'
+    line: 550
+    anchor: >-
+      | _UNDECIDED_: 現行の後続着手判定はゲート・マイルストーンの先行タスク完了をたどり、人間の承認記録を参照しない。第 5.3 節の人間の判定を後続着手の必須条件とするか、記録方法と制御を決める。 |
+      C-02・P-04・P-11・実行サイクル | PO・PM・ARC・QE | ゲート運用の確定前 |
     message: >-
-      ゲート・マイルストーン基準を実行サイクルへ渡す線はあるが、マイルストーン判定とゲート通過を人間が判断することが本文に明示されていない。成果物の ready
-      確定とは別に、判断事項の提示から人間の判定と決定記録へ至る責務境界を示す必要がある。
+      未決事項は後続着手の制御だけを扱っており、P-11 でのマイルストーン・ゲートの人間判定が正本 cdfd-exec-cycle の
+      P-11-02（完成・完了・差し戻しのみ）にまだ定義されていない点を論点・影響範囲として示していないため、正本改訂の要否を PO が判断できるよう追記する必要がある。
     message_ja: >-
-      ゲート・マイルストーン基準を実行サイクルへ渡す線はあるが、マイルストーン判定とゲート通過を人間が判断することが本文に明示されていない。成果物の ready
-      確定とは別に、判断事項の提示から人間の判定と決定記録へ至る責務境界を示す必要がある。
+      未決事項は後続着手の制御だけを扱っており、P-11 でのマイルストーン・ゲートの人間判定が正本 cdfd-exec-cycle の
+      P-11-02（完成・完了・差し戻しのみ）にまだ定義されていない点を論点・影響範囲として示していないため、正本改訂の要否を PO が判断できるよう追記する必要がある。
     cause:
       type: document
   - id: F002
@@ -142,9 +144,8 @@ findings:
     rule: vp-pm-dependency-risk
     line: 16
     anchor: >-
-      ケース `C-02` は、schedule 系と実行サイクル（実行・評価・完了）の二つの区分を横断する。主経路は P-03 → P-04 → 実行サイクルの順に進み、P-09・P-10
-      は要求に応じて起動する提供経路とする。全体の調整は [[cdfd-overview|概念データフロー図（全体概要）]] の Orchestrator（`P-14`）へ委ねる。実行サイクルの領域間の受け渡し・読み書きは
-      [[cdfd-exec-cycle|実行サイクル]] 第 3.1〜3.4 節・第 5〜6 章、検証失敗・差し戻しは同書第 5.4 節・第 8.1 節を正本とし、本書では一つの参加単位として外部との受け渡しを示す。
+      全体概要の `C-02` を引き継ぎ、P-03 → P-04 → 実行サイクルを主経路、P-09・P-10 を要求時の提供経路とする。実行サイクルは一つの参加単位とし、内部は [[cdfd-exec-cycle|実行サイクル]]
+      第 3〜6 章、検証失敗・差し戻しは同書第 5.4・8.1 節を正本とする。
     message: >-
       本文では cdfd-exec-cycle の表・図・例外定義を必須の正本として参照しているが、dct-data-flow.yaml の cdfd-uc-schedule の depends_on は cdfd-overview
       のみである。参照先改訂時の計画への影響を追えるよう、cdfd-exec-cycle への依存追加を変更事項として引き継ぐ必要がある。
@@ -154,53 +155,79 @@ findings:
     cause:
       type: document
   - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 465
-    anchor: 派生情報から正本や完了判断を書き換えない。
-    message: 「派生情報から正本や完了判断を書き換えない」は25行の P-10 の責務にある「生成結果から正本や完了判断を書き換えない」と同じ判断を繰り返している。465行を削除して責務表へ集約すれば、判断情報を失わずに短くできる。
-    message_ja: 「派生情報から正本や完了判断を書き換えない」は25行の P-10 の責務にある「生成結果から正本や完了判断を書き換えない」と同じ判断を繰り返している。465行を削除して責務表へ集約すれば、判断情報を失わずに短くできる。
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 31
+    anchor: >-
+      | 3    | 実行サイクル（P-07・P-08・P-11） | P-07 が実行、P-08 が評価、P-11 が照合し、PO（人間）が完成・マイルストーン・ゲート通過を判断、PM が記録する（第 5.3 節）。 |
+      [[cdfd-exec-cycle\|実行サイクル]] 第 3.3 節・第 5〜6 章 |
+    message: >-
+      本書は実行サイクル（P-11）で PO がマイルストーン・ゲート通過を判断しスケジュール戦略のゲート・マイルストーン基準を参照するとし分担を cdfd-exec-cycle 第 3.3・5.3
+      節に委ねているが、cdfd-exec-cycle の P-11-02 は完成・完了・差し戻しの確定だけを定義し、第 4.1
+      節のスケジュール戦略の利用も着手時の作業要件・担当の判断基準に限られるため、どちらかを改訂して責務と正本の記述を一致させる必要がある。
+    message_ja: >-
+      本書は実行サイクル（P-11）で PO がマイルストーン・ゲート通過を判断しスケジュール戦略のゲート・マイルストーン基準を参照するとし分担を cdfd-exec-cycle 第 3.3・5.3
+      節に委ねているが、cdfd-exec-cycle の P-11-02 は完成・完了・差し戻しの確定だけを定義し、第 4.1
+      節のスケジュール戦略の利用も着手時の作業要件・担当の判断基準に限られるため、どちらかを改訂して責務と正本の記述を一致させる必要がある。
     cause:
       type: document
   - id: F004
-    severity: major
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 222
+    anchor: P-09 の判断事項と戦略の基準を P-11 が照合し、PO（人間）がマイルストーン到達・ゲート通過・成果物の完成（`ready`）をそれぞれ判断して、PM が決定と根拠を記録する。
+    message: PO（人間）がマイルストーン・ゲート・完成を判断し PM が記録するという分担を、31行の役割表・222行の図の説明・295行の注記で繰り返しているため、役割表と1か所の注記へ集約し図の説明は図から読み取る流れの1文に絞れる。
+    message_ja: PO（人間）がマイルストーン・ゲート・完成を判断し PM が記録するという分担を、31行の役割表・222行の図の説明・295行の注記で繰り返しているため、役割表と1か所の注記へ集約し図の説明は図から読み取る流れの1文に絞れる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 概念データフロー図（スケジュール計画から完了まで）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.61 倍（12,441 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.47 倍（11,782 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.61 倍（12,441 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.47 倍（11,782 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F005
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 56
-    anchor: >-
-      | 進捗報告             | P-09、実行サイクル                   | P-09
-      が確認済みの進捗と判断事項を更新し、実行サイクルがマイルストーン・ゲート判断の入力として参照する。                                                  |
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 104
+    anchor: "event_flow: {"
     message: >-
-      DC-004 が要求するマイルストーン判定・ゲート通過の人間による判断境界が、判断事項を参照する実行サイクルと具体的に対応付いていない。人間による ready
-      確定だけで条件全体を満たしたとは扱えないため、両判断の提示先と確定責務を本文または明示した正本の該当節で確認できるようにする必要がある。
+      D2 の classes で flow_schedule・flow_exec-cycle・read_flow・event_flow に stroke-width と stroke-dash
+      がなく、cdfd-d2-rulebook の「色と線の決まり」（情報線は太さ2、read_flow は太さ1、event_flow は太さ2の点線）を全図で満たしていないため、各図の線の class
+      を規定どおりにそろえる必要がある。
     message_ja: >-
-      DC-004 が要求するマイルストーン判定・ゲート通過の人間による判断境界が、判断事項を参照する実行サイクルと具体的に対応付いていない。人間による ready
-      確定だけで条件全体を満たしたとは扱えないため、両判断の提示先と確定責務を本文または明示した正本の該当節で確認できるようにする必要がある。
+      D2 の classes で flow_schedule・flow_exec-cycle・read_flow・event_flow に stroke-width と stroke-dash
+      がなく、cdfd-d2-rulebook の「色と線の決まり」（情報線は太さ2、read_flow は太さ1、event_flow は太さ2の点線）を全図で満たしていないため、各図の線の class
+      を規定どおりにそろえる必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 29
+    anchor: >-
+      | 順序 | 参加単位・含む領域               |
+      横断上の役割                                                                                                             
+      | 参照先                                                  |
+    message: 第3.2節の役割表が「プロセスグループ・区分」列を欠き「参加単位・含む領域」という独自列にしており、rulebook「プロセス領域」の列構成（プロセスグループ・区分と含む領域を別列）と一致しないため、第3.1節と同じ列構成に直す必要がある。
+    message_ja: 第3.2節の役割表が「プロセスグループ・区分」列を欠き「参加単位・含む領域」という独自列にしており、rulebook「プロセス領域」の列構成（プロセスグループ・区分と含む領域を別列）と一致しないため、第3.1節と同じ列構成に直す必要がある。
     cause:
       type: document
 done_criteria:
-  satisfied: 3
+  satisfied: 4
   total: 4
-  unsatisfied:
-    DC-004:
-      - PO
   detail_ref: cdfd-uc-schedule-grade-criteria
 size_metrics:
-  characters: 12441
+  characters: 11782
   sample: specdojo:cdfd-uc-sample
   sample_characters: 4767
-  sample_ratio: 2.61
-  previous_characters: 15520
-  growth_ratio: 0.8
-  operations_characters: 0
-  operations_ratio: 0
+  sample_ratio: 2.47
+  previous_characters: 12441
+  growth_ratio: 0.95
+  operations_characters: 179
+  operations_ratio: 0.02
