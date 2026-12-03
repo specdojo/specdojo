@@ -6,18 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 90
-graded_at: "2026-11-30T19:24:42.586Z"
+graded_at: "2026-12-03T16:28:10.825Z"
 graded_by: opus-review-executor
 content_hash: ca555a7a765fa7f8e6f55fcaeca8f9cb9e2ebe18a61035814b377cb5e10eec2f
 source_hashes:
   catalog-entry: 0a69d6bdfc55c5231ca5509a8dc89e36d01248f8125299e14d91d590f6d28a20
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
   dependency:bps-parallel-isolation-work: e7c39cc8c78f7cf4b5a3c845263a8f7d9b5661435fd1d60c9ba7b15c322c9b82
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -232,7 +232,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 2.29
-  previous_characters: 7994
-  growth_ratio: 1.09
+  previous_characters: 8741
+  growth_ratio: 1
   operations_characters: 1912
   operations_ratio: 0.22
