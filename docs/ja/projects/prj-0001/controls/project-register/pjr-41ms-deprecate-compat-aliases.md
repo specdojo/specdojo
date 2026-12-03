@@ -37,6 +37,7 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 - 単体テストで、各指定の警告の文と、正規の指定では警告が出ないことを確かめる。既存のテストが古い指定を使っている場合は、互換を確かめるテストを除いて正規の指定に直す。
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分（非推奨）と行の文案を書く。受理を外す予定の版は `_UNDECIDED_` とする。
+- 2 回目の実行（2026-12-04）: 1 回目は親の検証の `test-unit` で、`tests/src/commands/deprecated-options.test.ts` の「grade run still rejects both executor options」が `process.exit unexpectedly called with "1"` で落ちた。`--by` と `--stage-1-executor` の両方を指定したときの拒否は保ち、テストは既存のテストの書き方に合わせて `process.exit` を受け止めて確かめる。1 回目の後に 8R22・1J3X が同じファイル（コマンドリファレンス、`src/exec/run/register-command.ts` など）を変えて統合されたため、今の develop の内容を土台にして作り直す。
 
 ## 4. 作業内容
 
