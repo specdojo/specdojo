@@ -6,7 +6,11 @@ import { getProjectExecutionPath, specdojoRootDir } from "../shared/specdojo-con
 import { delay, LOCK_POLL_MS, tryAcquireLock, releaseLock } from "../shared/cross-process-lock.js";
 import { applyGradeSubmission, buildGradeSubmissionFromAnalysis } from "./apply.js";
 import { type GradeTarget, type GradeTargetFilters } from "./core.js";
-import { readGradePipelineState, recordGradePipelineStage } from "./pipeline-state.js";
+import {
+  gradePipelineStatePath,
+  readGradePipelineState,
+  recordGradePipelineStage,
+} from "./pipeline-state.js";
 import { writeGradePlans } from "./plan.js";
 import { gradeContentHash, gradeFindingCount, readGradeResultForDocument } from "./result.js";
 import { discoverGradeTargets } from "./target-discovery.js";
@@ -369,23 +373,10 @@ async function runGradeUnlocked(
   let currentActor = actor;
   for (const [index, document] of state.documents.entries()) {
     const reference = references.get(document.path);
-    if (document.status === "complete") {
-      if (opts.commit && document.commitPaths?.length) {
-        await lifecycle.runExclusive(async () => {
-          assertCurrentContext(document, reference);
-          const result = readGradeResultForDocument({
-            documentPath: document.path,
-            project: projectId,
-          });
-          if (!result || digest(result) !== document.resultHash)
-            throw new Error(
-              `${document.path}: completed grade was replaced or removed; use a new --run-id`,
-            );
-          await commitGradePaths(specdojoRootDir(), document.commitPaths!, opts.runId);
-          delete document.commitPaths;
-          writeState(statePath, state);
-        });
-      }
+    const pipelinePath = repoRelativePath(
+      gradePipelineStatePath(document.path, projectId, specdojoRootDir(), pipelineStateDirectory),
+    );
+    const completePipeline = () =>
       recordGradePipelineStage({
         directory: pipelineStateDirectory,
         target: opts.target,
@@ -397,6 +388,27 @@ async function runGradeUnlocked(
         maxFailures,
         status: "complete",
       });
+    if (document.status === "complete") {
+      if (opts.commit) {
+        await lifecycle.runExclusive(async () => {
+          assertCurrentContext(document, reference);
+          const result = readGradeResultForDocument({
+            documentPath: document.path,
+            project: projectId,
+          });
+          if (!result || digest(result) !== document.resultHash)
+            throw new Error(
+              `${document.path}: completed grade was replaced or removed; use a new --run-id`,
+            );
+          // Include older run records whose pending paths only listed the sidecars.
+          document.commitPaths = [...new Set([...(document.commitPaths ?? []), pipelinePath])];
+          writeState(statePath, state);
+          completePipeline();
+          await commitGradePaths(specdojoRootDir(), document.commitPaths, opts.runId);
+          delete document.commitPaths;
+          writeState(statePath, state);
+        });
+      } else completePipeline();
       process.stdout.write(`resumed complete: ${document.path}\n`);
       continue;
     }
@@ -518,12 +530,15 @@ async function runGradeUnlocked(
           project: projectId,
           now: new Date(document.appliedAt),
         };
-        // Persist intended output paths before writing either sidecar so an interruption between
-        // writing criteria and result cannot strand a file outside the resumed commit.
+        // Persist sidecars and this document's state deletion before applying them, so an
+        // interruption cannot strand an output or deletion outside the resumed commit.
         const changed = await applyGradeSubmission({ ...application, dryRun: true });
-        document.commitPaths = [...new Set([...(document.commitPaths ?? []), ...changed])];
+        document.commitPaths = [
+          ...new Set([...(document.commitPaths ?? []), ...changed, pipelinePath]),
+        ];
         writeState(statePath, state);
         await applyGradeSubmission(application);
+        completePipeline();
         if (opts.commit) {
           await commitGradePaths(specdojoRootDir(), document.commitPaths, opts.runId);
           delete document.commitPaths;
@@ -536,17 +551,6 @@ async function runGradeUnlocked(
         document.status = "complete";
         document.resultHash = digest(result);
         writeState(statePath, state);
-        recordGradePipelineStage({
-          directory: pipelineStateDirectory,
-          target: opts.target,
-          project: projectId,
-          path: document.path,
-          runId: opts.runId,
-          stage: 1,
-          stageTotal: 1,
-          maxFailures,
-          status: "complete",
-        });
         process.stdout.write(
           `graded: ${document.path} actor=${actualActor} verdict=${result.verdict} score=${result.score} findings=${gradeFindingCount(result)}\n`,
         );
