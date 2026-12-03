@@ -2,12 +2,12 @@
 id: cdfd-uc-routine-grade-criteria
 document: cdfd-uc-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
-graded_at: "2026-12-03T16:00:18.342Z"
-graded_by: opus-review-executor
-content_hash: 5228af8df14ec0cb6b24b9f3c384e820abb8c43966c02d48f6e5d7cc063a9075
+graded_at: "2026-12-03T22:47:53.398Z"
+graded_by: sol-review-executor
+content_hash: 5cfceac8f8ca04f8e71c6d2ea0eaa9725f05a7d8a77082e10fc8aa1356932860
 summary:
-  satisfied: 3
-  unsatisfied: 1
+  satisfied: 1
+  unsatisfied: 3
   total: 4
 criteria:
   - id: DC-001
@@ -24,16 +24,18 @@ criteria:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: unsatisfied
-    reason: cdfd-routine が定める routine 系から register/schedule への直接の操作の要求と結果の経路、および定期実行定義の段ごとの対象が表・図にない
+    reason: P-05 が実行記録から今回の機会に対応する job run を照合する読み取りが表と図にない。
   - id: DC-003
     text: busy 時のスキップ、利用制限、重複実行防止、取りこぼし検知などの分岐と次回判定の記録が確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
-    status: satisfied
+    status: unsatisfied
+    reason: 取りこぼし検知後の要求の採否と、既存 job run による重複実行防止の分岐を本文から確認できない。
   - id: DC-004
     text: 自動運転の許容範囲、人間による停止・再開介入の境界が承認できること
     roles:
       - PO
     viewpoint: vp-po-decision-readiness
-    status: satisfied
+    status: unsatisfied
+    reason: 自動運転の権限上限、停止後の後続要求・進行中の成果の扱い、再開に必要な人間の判断と記録が示されていない。
