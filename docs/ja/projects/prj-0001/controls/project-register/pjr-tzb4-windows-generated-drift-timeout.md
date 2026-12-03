@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-tzb4-windows-generated-drift-timeout
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-03T14:39:06Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-03T21:50:27Z"
+  conclusion: generated-drift のテストの準備で写すファイルを、確かめる範囲の原本だけに減らし、後片付けの削除に再試行を足した。期待値と Linux の動きは変えていない。push 後の CI（run 47209757719、commit 1baee950fa）の Windows の単体テストは 290 ファイル・4941 件がすべて通った
   derived_from:
     - PJR-03EC
 ---
