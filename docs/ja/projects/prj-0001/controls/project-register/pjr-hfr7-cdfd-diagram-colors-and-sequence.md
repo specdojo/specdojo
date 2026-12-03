@@ -64,10 +64,11 @@ specdojo:
 | 7 | 3 つの template と recipe を rulebook に合わせる | BA | done | 全体概要の rulebook の「本文要件」が求める突き合わせ |
 | 8 | 縦のレーンの比較版 3 つを消す | BA | done | 参照は履歴の個票だけで、直す参照はなかった |
 | 9 | 図ごとに重なりを数える | BA | done | 「重なりの数」に表で書いた |
-| 10 | rulebook と sample の組を grade する | オーケストレーター | open | 初回の統合後に実施済み。2 回目の修正後の再 grade は executor の担当外のため、統合後にオーケストレーターが流す |
+| 10 | rulebook と sample の組を grade する | オーケストレーター | open | 2 回目の後の grade は実施済み。3 回目の Mermaid 記法ルール修正後の再 grade は executor の担当外のため、統合後にオーケストレーターが流す |
 | 11 | 2 回目: D2 と Mermaid の色・線の適用範囲を整合させる | BA | done | F007。3 つの主 rulebook と D2・Mermaid 記法ルールの導入を修正 |
 | 12 | 2 回目: 同じ判断の規定を記述ガイドへ集約する | BA | done | グループ別 F002、ユースケース別 F001。完成判定の確認項目は維持 |
 | 13 | 2 回目: draft の記法ルールを ready にする案と条件を記録する | BA | done | Mermaid の F003・F012。状態は変えず「ready 昇格案」に記録 |
+| 14 | 3 回目: Mermaid のエッジラベル義務と subgraph の用途制限を集約する | BA | done | F008。「エッジ」「図の種類ごとの描き方」を正本とし、構成表・禁止事項などを参照にした |
 
 ## 5. 対応結果
 
@@ -124,7 +125,7 @@ specdojo:
 ### 5.5. 申し送り
 
 - SpecDojo 自身のプロダクトの CDFD（`docs/ja/product/010-business-specs/010-data-flow/` の `cdfd-*.md`）は、まだ前の色（`#e3f2fd` / `#1e88e5` など）と縦のレーンで描かれている。型に合わせる場合は別の項目で直す。
-- 2 回目の統合後は、修正した型（`cdfd-rulebook`・`cdfd-uc-rulebook`・`cdfd-overview-rulebook`・`cdfd-d2-rulebook`・`cdfd-mermaid-rulebook`）をオーケストレーターが再 grade する。Mermaid の F003・F012 の状態の不整合は人の確定待ちであり、下記「ready 昇格案」の条件を満たした後に判断する。
+- 3 回目の統合後は、修正した `cdfd-mermaid-rulebook` をオーケストレーターが再 grade する。F003・F014 は利用者が記法ルール 4 つ（`cdfd-mermaid`・`cdfd-mermaid-sequence`・`cdfd-d2`・`cdfd-d2-sequence`）を確認して `ready` に上げることで解消する。今回は状態を変えず、確認条件は「ready 昇格案」に従う。
 
 ### 5.6. CHANGELOG に書く事項
 
@@ -156,6 +157,14 @@ specdojo:
 - 変更した 6 文書の Prettier 整形、`git diff --check`、`npm run validate:history-links` は成功した。
 - hook の `node --import tsx tools/catalog-validate-if-configured.mjs` は終了コード 0。再エクスポートだけの実装参照や未作成文書に関する既存カタログの WARN は残るが、今回カタログ・実装参照は変更していない。
 - Markdown・Frontmatter・D2・Mermaid・schema など設定済みの親検証は runner に委ねる。今回 YAML の変更はなく、`npm run validate:schema:file` は適用外。図のコードと sample は変更していない。
+
+### 5.10. grade の F008 への対応（3 回目、2026-12-03）
+
+- エッジラベルの義務・名詞形・改行禁止を「エッジ」に集約した。全体方針・構成表・禁止事項は参照にし、用語定義と可読性の重複を除いた。情報・物・見直しの線種、構文例、配置制御用 `~~~` を許す条件とコメント、受け渡す内容を読み取るためという理由は残した。
+- `subgraph` の用途制限を「図の種類ごとの描き方」に集約した。概念の対応表・構成表・「ノードとコンテナ」・禁止事項は参照にし、凡例の節での言い直しを除いた。所属・配置の条件、代表ノード・凡例への転用と入れ子の禁止、構文例、囲みの意味を一意にする理由は残した。
+- 変更は Mermaid 記法ルールの本文と本個票のみ。図のコード・sample・ほかの rulebook・状態・保護された設定・CHANGELOG・result は変更していない。再 grade と F003・F014 の判断は「申し送り」のとおり。
+- 検証: 変更した 2 文書の `npx prettier --write`、`git diff --check`、`npm run validate:history-links` は成功した。hook の `node --import tsx tools/catalog-validate-if-configured.mjs` も終了コード 0（既存の実装参照・未作成文書に関する WARN は残る）。`git show HEAD:<対象パス>` の内容との比較を `node --input-type=module` で行い、両文書の frontmatter とコードブロックが不変であることを確認した。Node.js 内で Git を起動する比較は sandbox の `EPERM` になったため、Git の出力を作業用ファイルへ保存して比較し直し、成功後に作業用ファイルを削除した。
+- Markdown・Frontmatter・Mermaid・D2・schema など設定済みの検証は親 runner に委ねる。YAML の変更がないため `npm run validate:schema:file` は適用外。
 
 ## 6. 関連ドキュメント
 
