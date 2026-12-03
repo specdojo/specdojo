@@ -10,7 +10,9 @@ specdojo:
   item_status: open
   priority: medium
   difficulty: hard
+  owner: BA
   registered_at: "2026-12-03T21:45:12Z"
+  due_on: "2026-12-17"
   derived_from:
     - PJR-GHVT
 ---

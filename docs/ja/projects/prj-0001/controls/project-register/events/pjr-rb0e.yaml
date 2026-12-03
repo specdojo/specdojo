@@ -41,3 +41,19 @@
     - field: derived_from
       from: ""
       to: '["PJR-GHVT"]'
+- v: 1
+  id: reg_c6265e9c812a414db13ae6611d2324dd
+  ts: "2026-12-03T22:15:21Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: BA
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_ab57faa6ed444eb789a2fe2c109424a4

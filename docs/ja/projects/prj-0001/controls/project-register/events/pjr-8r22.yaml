@@ -41,3 +41,19 @@
     - field: derived_from
       from: ""
       to: '["PJR-DWN5"]'
+- v: 1
+  id: reg_4ab1afd2e2be4cb6a29c03fe71580744
+  ts: "2026-12-03T22:15:17Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_e42a9f266aac452789c5da0c413aa881
