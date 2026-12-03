@@ -40,13 +40,30 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                       | 担当 | 状態 | メモ                                                                                                                             |
+| --- | -------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 対象指定の警告を実装する   | DEV  | done | 共通の警告ヘルパーで標準エラーへ移行例を出す。受理と優先・拒否規則を維持                                                         |
+| 2   | 利用文書とテストを更新する | DEV  | done | リファレンス・登録簿ガイドを更新し、警告文・正規指定の無警告・互換動作のテストを追加                                             |
+| 3   | executor の検査を行う      | DEV  | done | Prettier・履歴リンク・catalog・register build・実行時 import の依存検査が成功。指定の lint・型検査・単体テストは親 runner が実行 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容
+
+- `exec run --agent-config`、`register wait --conclusion`、`build --scope`、`grade run --stage-1-executor`、`init --devcontainer-preset none` / `-`、authoring の `register add` / `update` で参照元を追加の `--target` に並べる入力へ、標準エラーの非推奨警告と置き換え例を追加した。警告は指定の種類ごとに CLI プロセス内で1回出す。
+- `--exec-defaults` の優先、`build --scope all` の全区分実行、wait と grade の同時指定拒否、旧参照元の保存・読取り互換を維持した。`register close --conclusion`・`watch --scope`・通常項目の複数対象・保存済みの authoring 参照元には警告しない。
+- `tests/src/commands/deprecated-options.test.ts` と登録簿 CLI の既存テストに、警告文、正規指定の無警告、互換動作の確認を追加した。残した旧指定のテストは互換・競合・非推奨警告の確認用である。
+- 利用者向けの案内は [[specdojo:command-reference|コマンドリファレンス]] と [[specdojo:register-operation-guide|登録簿運用ガイド]] に記載した。
+
+### 検証と申し送り
+
+Prettier、`npm run validate:history-links`、`node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build --project prj-0001`、`npm run check:src-imports` は終了コード 0。catalog の警告は変更していないカタログの再 export 参照・未作成文書に関するもので、本票のエラーはない。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` など plan の親検証は runner が実行する。executor は result を編集せず、検査結果と本節の申し送りを evidence に記載する。
+
+### CHANGELOG に書く事項
+
+- 区分: 非推奨
+- 行の文案: CLI の互換指定（`exec run --agent-config`、`register wait --conclusion`、`build --scope`、`grade run --stage-1-executor`、`init --devcontainer-preset none` / `-`、authoring の参照元を追加の `--target` に並べる入力）で、標準エラーに正規指定への移行例を表示する。この版では引き続き受け付ける。
+- 受理を外す予定の版: `_UNDECIDED_`
 
 ## 6. 関連ドキュメント
 

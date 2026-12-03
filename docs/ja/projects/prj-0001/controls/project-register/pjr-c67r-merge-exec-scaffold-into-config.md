@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-03T21:45:07Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: 実装・文書・個票・回帰テストを更新。build と対象ファイルの検査は成功したが、全体の履歴リンク検査が変更対象外の既存 result で失敗した。"
   derived_from:
     - PJR-DWN5
 ---
@@ -39,13 +40,45 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                  | 担当         | 状態 | メモ                                                                                                                                                |
+| --- | ----------------------------------------------------- | ------------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `config scaffold --viewpoints` と互換入口の警告を実装 | DEV          | done | 観点雛形の生成・project 選択を共有し、旧入口の挙動を維持                                                                                            |
+| 2   | 利用者向けの案内を更新                                | DEV          | done | ガイド・リファレンス・provider README・関連設計を更新。本文・skill は既に新入口を案内                                                               |
+| 3   | 回帰テストを追加                                      | DEV          | done | ファイル一致・警告・force・dry-run を追加。単体テストの実行は親 runner の担当                                                                       |
+| 4   | 整形・補助検査                                        | DEV          | open | build・変更 Markdown・カタログ・同期・変更個票の履歴リンクは成功。全体の履歴リンク検査は既存の PJR-G6Y7 result のリンクで失敗し、対象外のため未修正 |
+| 5   | 統合後の PJR-JSEY 動作確認                            | orchestrator | open | 実 agent と統合後の本体が必要なため executor では実行できない。運用メモ第 6.1 節に従い close 前に確認                                               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容
+
+- 新指定は `--viewpoints` とした。既存の `--workspace`・`--lefthook`・`--github-actions`・`--slidev` と同じく、生成対象を名詞のフラグで明示する方式に合わせた。`--provider` と併用できる。
+- `src/shared/viewpoints-scaffold.ts` へ project 選択と生成処理を集約した。`--project`、`SPECDOJO_PROJECT`、`current_project`、先頭 project の順の選択と、`viewpoints_path` 未設定時の共通観点へのフォールバックを維持した。
+- `exec scaffold` は標準エラー出力へ非推奨警告と指定に応じた移行先を出す。provider の配置処理は従来と同じ `runProviderScaffold` を使う。
+- exec 設定・運用・review ガイド、コマンド・設定リファレンス、CLI 仕様・Codex 設定設計、Claude/OpenCode の README を更新した。
+- 配布するオーケストレーター本文（`.agents/specdojo-orchestrator.agent.md` と provider ごとの写し）と onboarding skill（正本・配布原本）は既に `config scaffold --provider <name>` を案内しており、旧入口の案内はなかった。保護された設定の変更案は不要。
+
+### オプションの対応
+
+| 対象                                      | `--force`（両入口）                                  | `exec scaffold` の `--dry-run`               | 移行先の `config scaffold` の `--dry-run` |
+| ----------------------------------------- | ---------------------------------------------------- | -------------------------------------------- | ----------------------------------------- |
+| `--provider <name>` → `--provider <name>` | 同名の配布ファイルを上書き。既存の npm script は保持 | 書き込まない                                 | 書き込まない                              |
+| provider 省略 → `--viewpoints`            | 設定されたレビュー観点ファイルを差分雛形で上書き     | 従来どおり無視し、書き込む。この差も警告する | ディレクトリもファイルも書き込まない      |
+
+`--force` なしでは両入口とも既存ファイルを保持する。`viewpoints_path` 未設定時にはどちらもファイルを生成しない。
+
+### 検証と申し送り
+
+- `tests/src/shared/viewpoints-scaffold.test.ts` に、新旧入口の生成ファイル一致、4 provider の一致、非推奨警告、既存ファイル保持・上書き・dry-run、project 選択・共通観点へのフォールバック・不明 project の検査を追加した。既存の exec 観点テストにも警告の確認を追加した。
+- `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・Markdown 全体の lint を含む親検証は executor 内では重複実行せず、親 runner の結果を正とする。executor の整形・補助検査結果は evidence に記録する。
+- executor で `npm run build`、変更 Markdown の整形・markdownlint、`node --import tsx tools/catalog-validate-if-configured.mjs`、`npm run lint:orchestrator-sync`、変更個票を指定した `validate:history-links`、`git diff --check` が成功した。カタログ検証は既存の参照先に関する警告を出すが終了コードは 0。ビルド済み CLI の `config scaffold --viewpoints --project prj-0001 --dry-run` も既存ファイルを保持した。
+- 全体の `npm run validate:history-links` は、`docs/ja/projects/prj-0001/execution/runs/register/PJR-G6Y7/20261203T224325Z-b80e3dfc/result.md` の 32 行目のラベル付き外部リンクで失敗した。HEAD にも同じリンクがあることを確認した。今回の変更対象外かつ別 run の result のため修正していない。担当 orchestrator が別途修正を扱い、全体検査を再実行する必要がある。plan の静的検査未解消時の規定に従い、executor の完了報告は incomplete とする。
+- 統合後は orchestrator が本体で `npm run build` を行い、運用メモ第 6.1 節の `npm start -- exec smoke --project prj-0001 --register PJR-JSEY --targets PJR-C67R --executor-by claude-executor --reporter-by gemma26-reporter` を実行してから close する。実 agent 起動を伴うため executor の sandbox では実行していない。
+
+### CHANGELOG に書く事項
+
+- 区分: Added。文案: `config scaffold --viewpoints` でレビュー観点のプロジェクト差分を生成できるようにした。`--dry-run` に対応する。
+- 区分: Deprecated。文案: `exec scaffold` を非推奨とし、provider 指定時は `config scaffold --provider <name>`、省略時は `config scaffold --viewpoints` への移行を警告する。旧入口の動作は維持する。
 
 ## 6. 関連ドキュメント
 
