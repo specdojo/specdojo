@@ -212,3 +212,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_465fb6be46d447bc9b8c6495d9a2fa40
+- v: 1
+  id: reg_429e1f71544c48af90401f2f9378c64f
+  ts: "2026-12-03T13:27:15Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 実装の差分・親の検証・実際の grade run --commit で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: 統合の commit を exec のブランチの変更に限り、grade run --commit で文書ごとに lifecycle の枠の中で grade の記録を commit するようにした。2026-12-03 の cdfd-mermaid の grade で、commit（0b32f249c9）が commitlint を通ることを確かめた。消した途中の状態のファイルが git にあると、その削除は commit に入らない（手で 97c895fd4b を commit した）
+  previous_event_id: reg_f3ca3aeb3d6340ceae97c647cc9df8a7
