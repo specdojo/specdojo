@@ -6,7 +6,11 @@ import { validateCatalogLocalIds, validateRulebookKata } from "../catalog/build.
 import { resolveRegisterPaths } from "../register/core.js";
 import { loadRegisterItemDocs } from "../register/item.js";
 import { commonViewpointsPath, scaffoldViewpoints } from "../review/plan.js";
-import { runProviderScaffold, specdojoPackageRootDir } from "../shared/provider-scaffold.js";
+import {
+  GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE,
+  runProviderScaffold,
+  specdojoPackageRootDir,
+} from "../shared/provider-scaffold.js";
 import {
   assertValidExecActor,
   getProjectRegisterPath,
@@ -693,16 +697,16 @@ export function registerExecCommands(program: Command): void {
     "Copy the provider's agent/settings templates (templates/<name>) into the repository",
   );
   scaffoldCmd.option("--dry-run", "Show planned files without writing", false);
-  scaffoldCmd.option(
-    "--global",
-    "Merge provider permissions into user-level settings (no provider currently supports it)",
-    false,
+  scaffoldCmd.addOption(
+    new Option("--global", "Unsupported user-level settings option").default(false).hideHelp(),
   );
   scaffoldCmd.action(async (opts) => {
+    if (opts.global) {
+      process.stderr.write(`${GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE}\n`);
+      process.exitCode = 1;
+      return;
+    }
     try {
-      if (opts.global && !opts.provider) {
-        throw new Error("--global requires --provider <name>");
-      }
       if (opts.provider) {
         await runProviderScaffold(String(opts.provider), {
           packageRoot: specdojoPackageRootDir(),

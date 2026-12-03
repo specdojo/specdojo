@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sol-executor",
     "status": "succeeded",
-    "started_at": "2026-12-03T22:33:00.425Z",
-    "completed_at": "2026-12-03T22:37:53.260Z",
+    "started_at": "2026-12-03T23:07:40.275Z",
+    "completed_at": "2026-12-03T23:16:31.783Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -59,82 +59,50 @@
       "status": "M"
     },
     {
-      "path": "docs/ja/specdojo/guides/exec-config-guide.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/references/command-reference.md",
-      "status": "M"
-    },
-    {
       "path": "src/exec/commands.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/kata/command.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/shared/provider-scaffold.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/shared/specdojo-config.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/cli-verb-taxonomy.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/kata/command.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/shared/provider-scaffold.test.ts",
       "status": "M"
     }
   ],
   "diff_summary": {
     "files_changed": 10,
-    "summary": ".../pjr-1j3x-remove-noop-options.md                | 32 ++++++++++---\n .../20261203T223150Z-c29c4662/pipeline-state.json  | 10 ++--\n docs/ja/specdojo/guides/exec-config-guide.md       |  2 +-\n docs/ja/specdojo/references/command-reference.md   |  6 ++-\n src/exec/commands.ts                               | 16 +++----\n src/kata/command.ts                                | 19 ++++++--\n src/shared/provider-scaffold.ts                    |  6 ++-\n src/shared/specdojo-config.ts                      | 18 ++++----\n tests/src/cli-verb-taxonomy.test.ts                | 53 +++++++++++++++++++++-\n tests/src/kata/command.test.ts                     | 40 +++++++++++++++-\n tests/src/shared/provider-scaffold.test.ts         | 48 +++++++++++---------\n 11 files changed, 191 insertions(+), 59 deletions(-)"
+    "summary": ".../pjr-1j3x-remove-noop-options.md                |  7 ++-\n .../20261203T223150Z-c29c4662/pipeline-state.json  | 10 ++--\n docs/ja/specdojo/guides/exec-config-guide.md       |  2 +-\n docs/ja/specdojo/references/command-reference.md   |  6 ++-\n src/exec/commands.ts                               | 20 ++++----\n src/kata/command.ts                                | 19 ++++++--\n src/shared/provider-scaffold.ts                    |  6 ++-\n src/shared/specdojo-config.ts                      | 18 ++++----\n tests/src/cli-verb-taxonomy.test.ts                | 53 +++++++++++++++++++++-\n tests/src/kata/command.test.ts                     | 40 +++++++++++++++-\n tests/src/shared/provider-scaffold.test.ts         | 48 +++++++++++---------\n 11 files changed, 174 insertions(+), 55 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx prettier --write src/kata/command.ts src/shared/provider-scaffold.ts src/shared/specdojo-config.ts src/exec/commands.ts tests/src/kata/command.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/shared/provider-scaffold.test.ts docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/exec-config-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-1j3x-remove-noop-options.md",
+      "command": "node --import tsx tmp/verify-scaffold-global.mjs",
       "status": "passed",
-      "summary": "変更した 10 ファイルを整形した。"
+      "summary": "exec/config の provider 省略・4 provider 指定の計10通りで、標準エラーの完全一致・終了コード1・標準出力なし・書き込みなし・ヘルプ非表示を確認。一時スクリプトは削除済み。"
     },
     {
       "source": "executor",
-      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-1j3x-remove-noop-options.md",
+      "command": "npx prettier --write src/exec/commands.ts docs/ja/projects/prj-0001/controls/project-register/pjr-1j3x-remove-noop-options.md",
       "status": "passed",
-      "summary": "検証結果を追記した個票を整形した。"
+      "summary": "再開時に変更した2ファイルの整形が成功。"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "passed",
-      "summary": "履歴リンク検査が終了コード 0 で成功した。"
+      "summary": "履歴リンク検査が成功。"
     },
     {
       "source": "executor",
       "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
       "status": "passed",
-      "summary": "catalog 検査成功。変更していないカタログの参照先・未作成文書などに関する警告あり。"
+      "summary": "カタログ検査が成功。既存の re-export 参照・未作成文書等の警告あり。"
     },
     {
       "source": "executor",
       "command": "node --import tsx src/specdojo.ts register build --project prj-0001",
       "status": "passed",
-      "summary": "登録簿を検証し、派生ビューを生成した。"
+      "summary": "登録簿の派生文書生成が成功。"
     },
     {
       "source": "executor",
       "command": "git diff --check",
       "status": "passed",
-      "summary": "空白・差分エラーなし。"
+      "summary": "空白・差分検査が成功。"
     },
     {
       "source": "executor",
@@ -185,21 +153,21 @@
       "source": "runner",
       "command": "npm run lint:mermaid",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8686 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8694 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
     },
     {
       "id": "lint-d2",
       "source": "runner",
       "command": "npm run lint:d2",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8686 file(s), 49 diagram(s), 49 passed, 0 error"
+      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8694 file(s), 49 diagram(s), 49 passed, 0 error"
     },
     {
       "id": "test-docs",
       "source": "runner",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-1J3X\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 8ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1542}\n\n Test Files  19 passed (19)\n      Tests  533 passed (533)\n   Start at  07:38:17\n   Duration  2.91s (transform 6.49s, setup 680ms, import 9.42s, tests 6.59s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-1J3X\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/dct-schema.test.ts\"}\n ✓\n… output omitted …\nster-plan-escape.test.ts\",\"duration_ms\":1529}\n\n Test Files  19 passed (19)\n      Tests  533 passed (533)\n   Start at  08:16:56\n   Duration  2.76s (transform 7.67s, setup 808ms, import 10.35s, tests 5.82s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
     },
     {
       "id": "test-integration",
@@ -308,8 +276,8 @@
       "id": "test-unit",
       "source": "runner",
       "command": "npm run test:unit",
-      "status": "failed",
-      "summary": "related tests only (208 of 295 test files depend on the changed files): exit 1: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/agent/helpers/orchestrator-scenario.test.ts tests/agent/orchestrator-quick-start.agent.test.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts tests/src/catalog/based-on.test.ts tests/src/catalog/build.test.ts tests/src/catalog/generate.test.ts tests/src/catalog/index.test.ts tests/src/catalog/merge.test.ts tests/src/catalog/plan-command.test.ts tests/src/catalog/plan-generate.test.ts tests/sr\n… output omitted …\n:72\n     95|       await program.parseAsync([command, \"scaffold\", ...args, \"--globa…\n     96|       expect(process.exitCode).toBe(1);\n     97|       expect(stderr.mock.calls.map(([text]) => String(text)).join(\"\"))…\n       |                                                                        ^\n     98|         \"--global is not supported: user-level settings generation is …\n     99|           \"To generate reposit…",
+      "status": "passed",
+      "summary": "related tests only (208 of 295 test files depend on the changed files): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/agent/helpers/orchestrator-scenario.test.ts tests/agent/orchestrator-quick-start.agent.test.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts tests/src/catalog/based-on.test.ts tests/src/catalog/build.test.ts tests/src/catalog/generate.test.ts tests/src/catalog/index.test.ts tests/src/catalog/merge.test.ts tests/src/catalog/plan-command.test.ts tests/src/catalog/plan-generate.test.ts tests/sr\n… output omitted …\n it as a baseline and review the diff before regenerating.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN: tml-index.yaml is deprecated. Mo…",
       "test_selection": {
         "mode": "related",
         "reason": "208 of 295 test files depend on the changed files",
@@ -615,24 +583,16 @@
       }
     }
   ],
-  "final_message": "kata 3 操作の --dry-run を非表示化し、互換受理と非推奨警告を追加。scaffold 2 入口の --global を非表示化し、user-level 非対応とリポジトリ設定の生成方法を案内するエラーに統一。単体テスト・利用文書・個票を更新した。",
+  "final_message": "src/exec/commands.ts の --global 拒否時の出力先を修正し、個票に原因・対応・検証結果を追記した。",
   "completion_status": "complete",
   "handoff": [
-    "指定された型検査・lint・単体テストなどは pipeline の指示に従い親 runner に委ねた。個票の作業内容 No. 4 は open のまま、理由を記載済み。親検証の成功後に完了を確認する。",
-    "CHANGELOG.md は変更していない。個票 5.1「CHANGELOG に書く事項」に Deprecated（kata の無作用な --dry-run）と Changed（scaffold の非対応な --global）の文案を記載済み。",
-    "result は executor の担当外のため編集していない。変更内容・検証結果・申し送りは個票の対応結果に記載済み。"
+    "親 runner で npm run test:unit を含む指定された親検証を実行し、成功後に個票の作業内容 No. 4 の完了を確認する。result は executor では編集していない。"
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1J3X/20261203T223150Z-c29c4662/executor.log",
-      "bytes": 2827,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1J3X/20261203T223150Z-c29c4662/parent-validation-attempt-1-test-unit.log",
-      "bytes": 87458,
+      "bytes": 2066,
       "truncated": false
     }
   ]

@@ -1,6 +1,6 @@
 import { warnDeprecated } from "./deprecation.js";
 import { validateReferences } from "./reference-directories.js";
-import { type Command } from "commander";
+import { type Command, Option } from "commander";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, posix, resolve } from "node:path";
@@ -18,7 +18,11 @@ import {
 import Ajv2020Module from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
 import type { AgentStageRole, Proficiency, SchedulerStrategy, TaskMode } from "./agent-types.js";
-import { runProviderScaffold, specdojoPackageRootDir } from "./provider-scaffold.js";
+import {
+  GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE,
+  runProviderScaffold,
+  specdojoPackageRootDir,
+} from "./provider-scaffold.js";
 import { runWorkspaceScaffold } from "./workspace-scaffold.js";
 import { runGithubActionsScaffold } from "./github-actions-scaffold.js";
 import { runLefthookScaffold } from "./lefthook-scaffold.js";
@@ -1461,13 +1465,12 @@ export function registerConfigCommands(program: Command): void {
     )
     .option("--force", "Overwrite existing files", false)
     .option("--dry-run", "Show planned files without writing", false)
-    .option(
-      "--global",
-      "Merge provider permissions into user-level settings (no provider currently supports it)",
-      false,
+    .addOption(
+      new Option("--global", "Unsupported user-level settings option").default(false).hideHelp(),
     )
     .action(async (opts) => {
       try {
+        if (opts.global) throw new Error(GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE);
         if (
           !opts.provider &&
           !opts.workspace &&
@@ -1481,9 +1484,6 @@ export function registerConfigCommands(program: Command): void {
         }
         if (opts.protectMain && !opts.lefthook) {
           throw new Error("--protect-main requires --lefthook");
-        }
-        if (opts.global && !opts.provider) {
-          throw new Error("--global requires --provider <name>");
         }
         if (opts.provider) {
           await runProviderScaffold(String(opts.provider), {
