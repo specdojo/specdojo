@@ -2,12 +2,12 @@
 id: cdfd-project-config-grade-criteria
 document: cdfd-project-config
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md
-graded_at: "2026-12-01T19:50:32.803Z"
-graded_by: opus-review-executor
-content_hash: 27dbeda3c9c0d0426d8fc00f2d89ff15c0216ebcb849dfd9916b9c63518bf91e
+graded_at: "2026-12-03T15:40:34.992Z"
+graded_by: sol-review-executor
+content_hash: bb0541b34ed3fc8ccbb2bb30ee619a2b038717c847cf9fe0ace8bdccd4d95ec2
 summary:
-  satisfied: 4
-  unsatisfied: 0
+  satisfied: 3
+  unsatisfied: 1
   total: 4
 criteria:
   - id: DC-001
@@ -27,7 +27,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 初期化の再実施で残存構成の由来を判定する根拠と、変更反映の経路ごとに適用する例外条件が明示されていない。
   - id: DC-004
     text: 稼働構成の変更の承認が人間の判断として表され、承認境界が承認できること
     roles:
