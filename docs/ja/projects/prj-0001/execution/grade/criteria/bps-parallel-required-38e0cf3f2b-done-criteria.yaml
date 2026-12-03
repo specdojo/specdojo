@@ -2,8 +2,8 @@
 id: bps-parallel-required-grade-criteria
 document: bps-parallel-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md
-graded_at: "2026-11-30T19:03:50.540Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-03T16:26:46.708Z"
+graded_by: opus-review-executor
 content_hash: 10c570c654c4c54c895d2ff91a7f13d6dcb561e99029b6aa6474080b33720597
 summary:
   satisfied: 4
@@ -34,7 +34,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 先行成果の統合後に予約を解放し、再判定を経て後続を一度だけ着手させる経路に対応する受入ケースがない。
+    reason: 先行タスクの統合後に予約を解放し、後続を再判定して一度だけ着手させる経路に対応する受入ケースが第8章にない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

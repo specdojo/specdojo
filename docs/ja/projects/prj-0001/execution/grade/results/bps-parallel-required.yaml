@@ -5,38 +5,38 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-require
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 94
-graded_at: "2026-11-30T19:03:50.540Z"
-graded_by: sol-review-executor
+score: 83
+graded_at: "2026-12-03T16:26:46.708Z"
+graded_by: opus-review-executor
 content_hash: 10c570c654c4c54c895d2ff91a7f13d6dcb561e99029b6aa6474080b33720597
 source_hashes:
   catalog-entry: 2e9e37e1f87eda05b064ad55bd226ec6fa9c0115b44046c8647b5866d249da11
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
-  dependency:bps-planning-schedule-event-update: 1e4aa47bc079e3e15b02a556029b90e58b1be98eb6be6df8b201b8ee37daae6b
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bps-planning-schedule-event-update: 72377cea3ec3bc3111de5a33756e6356d39281090661b9112a882941315b40ca
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 75
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 69
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -60,20 +60,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -90,23 +90,23 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-operability:
     level: 4
     score: 100
@@ -121,11 +121,29 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 5
+  major: 4
+  minor: 10
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 11
+    anchor: "- 開始点: 件数の上限を付けた実行指示、または実行中の実行へ別の対象を合流させる実行指示（`bes-task-execution-requested`）を受領した時点"
+    message: 開始点とトリガー表に、順番待ちのタスクの待ちが先行の統合で解けた時点の起点がない。65行目の後続処理と分離と作業のT-02は本書の`S-03`からの再判定を前提にしているので、待ち解除を受けて`S-03`から再判定する起点（受領情報・開始条件）を明記する必要がある。
+    message_ja: 開始点とトリガー表に、順番待ちのタスクの待ちが先行の統合で解けた時点の起点がない。65行目の後続処理と分離と作業のT-02は本書の`S-03`からの再判定を前提にしているので、待ち解除を受けて`S-03`から再判定する起点（受領情報・開始条件）を明記する必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 8
+    anchor: "- プロセス領域: 実行サイクルのタスク実行（`P-07`）のうち、並行実行の受入（`P-07-01`）"
+    message: "`cdfd-exec-cycle`は`P-07-01`を「着手」と定義しているが、本書は「並行実行の受入（`P-07-01`）」と呼び、96行目のASSUMPTIONは「全体概要に定義がない」としたままである。詳細CDFDが個別プロセスを定めたので、名称を`cdfd-exec-cycle`と照合し、15行目の根拠参照に`cdfd-exec-cycle`を加えてASSUMPTIONを解消する必要がある。"
+    message_ja: "`cdfd-exec-cycle`は`P-07-01`を「着手」と定義しているが、本書は「並行実行の受入（`P-07-01`）」と呼び、96行目のASSUMPTIONは「全体概要に定義がない」としたままである。詳細CDFDが個別プロセスを定めたので、名称を`cdfd-exec-cycle`と照合し、15行目の根拠参照に`cdfd-exec-cycle`を加えてASSUMPTIONを解消する必要がある。"
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 55
@@ -134,29 +152,43 @@ findings:
     message_ja: S-02の単件照合への委譲は49行の処理表と55行の補足で二重に説明されている。55行にある参照範囲「S-01〜S-05」を49行へまとめて補足を削除すれば、判断情報を保持したまま説明を短くできる。
     cause:
       type: document
-  - id: F002
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 並行実行受入"
-    message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.11 倍（8,064 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.11 倍（8,064 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 並行実行受入"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,991 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,991 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F004
+    severity: major
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: >-
+      本書は [[cdfd-overview|概念データフロー図（全体概要）]] の `P-07` のうち、複数のタスクを同時に受け入れるときに 1 件ずつの受入へ加わる判断を具体化する。内容は現行の SpecDojo
+      の動きから復元した。根拠は [[specdojo:exec-operation-guide|exec運用ガイド]] の「project単位の実行ロック」「実行中の register worktree
+      実行へ後から合流する」「変更範囲が重なる項目の順番待ち」、[[specdojo:schedule-operation-guide|Schedule実行運用ガイド]] の auto
+      実行の節、[[specdojo:exec-config-guide|exec設定ガイド]] の並列数と provider の同時実行の上限、[[sf-task-execution|システム化機能（タスク実行）]] である。1
+      件ずつの照合は [[bps-task-selection-preparation|実行受入]] を正本とし、本書は並行に固有の判断だけを置く。
+    message: 「1件ずつの照合・着手の記録は実行受入に従い、本書は並行に固有の判断だけを置く」という同じ判断を、13行（対象外）・15行・24行・49行・53行末尾・55行・57行で繰り返している。対象外と15行の一文に集約し、S-06末尾と57行の重複（着手の記録を1件ずつ行う）は片方を削除すべきである。
+    message_ja: 「1件ずつの照合・着手の記録は実行受入に従い、本書は並行に固有の判断だけを置く」という同じ判断を、13行（対象外）・15行・24行・49行・53行末尾・55行・57行で繰り返している。対象外と15行の一文に集約し、S-06末尾と57行の重複（着手の記録を1件ずつ行う）は片方を削除すべきである。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 並行実行受入"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.11 倍（8,064 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.11 倍（8,064 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 並行実行受入"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,991 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,991 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F007
     severity: minor
     rule: vp-dev-testability
     line: 82
@@ -168,7 +200,7 @@ findings:
     message_ja: 重なる対象を待たせる検証はあるが、56行と65行が定める「先行成果の統合後に再判定して着手する」経路の期待結果がない。先行の統合後に予約が解放され、統合後の内容を起点として後続を一度だけ着手させる受入ケースを追加する必要がある。
     cause:
       type: document
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-done-criteria
     line: 82
@@ -180,7 +212,76 @@ findings:
     message_ja: DC-004について、56行・65行が定める統合後の再判定と後続着手に対応する受入ケースが第8章にない。予約解放、統合後の内容からの準備、後続の一度だけの着手を確認する入力条件・期待結果・記録を追加し、受入条件との対応を完成させる必要がある。
     cause:
       type: document
-  - id: F006
+  - id: F009
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 90
+    anchor: >-
+      | 範囲の不明（`E-04`）     |
+      変更範囲を推定できない対象を、順に進める扱いで指示する                                                                                |
+      不明な対象はほかの対象と順に進み、同時に作業されない                                                               |
+      順番待ちの記録                           |
+    message: E-04の受入観点は「順に進める」扱いだけで、「推定できた範囲だけで判定する」扱い、S-06の名前の指名とschedule再開に上限を当てはめない経路、S-02の候補なしの終了には判定行がない。条件付き経路ごとに入力条件・期待成果・記録の行を追加する必要がある。
+    message_ja: E-04の受入観点は「順に進める」扱いだけで、「推定できた範囲だけで判定する」扱い、S-06の名前の指名とschedule再開に上限を当てはめない経路、S-02の候補なしの終了には判定行がない。条件付き経路ごとに入力条件・期待成果・記録の行を追加する必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 49
+    anchor: >-
+      | `S-02`      | `P-07-01`     | PM（runner が支援） | 実行指示、受入済みタスク                                   |
+      明示された対象、または範囲から確定した対象を、上限件数の内で [[bps-task-selection-preparation\|実行受入]]
+      の照合に通す。照合に通らない対象は同書の例外として扱い、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+      | 上限件数の内で、1 件ずつ照合に通った対象の集まりが確定している。範囲内に候補がなければ着手せずに終える                                       | -              |
+    message: S-02の「範囲内に候補がなければ着手せずに終える」条件付き終了が、終了点（12行）と出力表に対応する成果・記録として定義されていない。rulebookの「業務成果と引き渡し」に従い、候補なしで終えた記録と受け手を出力に追加する必要がある。
+    message_ja: S-02の「範囲内に候補がなければ着手せずに終える」条件付き終了が、終了点（12行）と出力表に対応する成果・記録として定義されていない。rulebookの「業務成果と引き渡し」に従い、候補なしで終えた記録と受け手を出力に追加する必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-readability
+    line: 53
+    anchor: >-
+      | `S-06`      | `P-07-01`     | runner              | 並行して着手する対象、同時実行の上限                       |
+      実行主体の種類ごとに、同時に動いている数が上限に達していないかを確かめる。自動の選択では、担当中の実行主体を候補の後ろへ回し、上限に達した種類の候補を外して別の種類の候補へ繰り上げる。すべての候補が上限に達していれば、着手を記録せず作業場所も用意せずに当該タスクを次の機会へ繰り延べ、runner
+      がその時点で `S-05` の予約を取り消す。繰り延べたタスクは次の機会に `S-03`
+      から再判定し、予約を取り直す。登録項目の隔離した実行では、実行主体を名前で指名した場合も含め、作業の段と記録の段ごとに空きを待つ。それ以外の経路での名前の指名（schedule
+      の段の実行主体の指定、実行主体を指名する実行の指示）と、schedule のタスクの再開には上限を当てはめない。着手の記録は [[bps-task-selection-preparation\|実行受入]] に従い 1
+      件ずつ順に行う | 並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残り、予約を持たない | -              |
+    message: S-06の活動・判断セルに、枠の確認・自動選択の並べ替え・繰り延べと予約取り消し・再判定・名前指名時の待ち・上限の適用除外・着手記録の直列化が1セルに詰め込まれ、分岐を読み取りにくい。分岐条件と行き先を表の後の箇条書きへ分けるべきである。
+    message_ja: S-06の活動・判断セルに、枠の確認・自動選択の並べ替え・繰り延べと予約取り消し・再判定・名前指名時の待ち・上限の適用除外・着手記録の直列化が1セルに詰め込まれ、分岐を読み取りにくい。分岐条件と行き先を表の後の箇条書きへ分けるべきである。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 56
+    anchor: >-
+      - `S-05` の予約は、作業主体の終了や変更の確定では外れず、先行タスクの成果の統合（[[bps-parallel-sync-integration|並行成果の検証・統合]]）で外れる。例外は、`S-06`
+      の繰り延べでの取り消し、準備中の失敗での解放（[[bps-parallel-isolation-work|分離と作業]] の `E-01`）、`S-04`
+      の古い予約の回収だけである。準備の後の作業・統合で失敗した予約と応答が止まった予約は、未統合の障害として回収の対象にせず、`E-02` とする。根拠は
+      [[specdojo:exec-operation-guide|exec運用ガイド]]
+      の「変更範囲が重なる項目の順番待ち」である。待たせた対象は、統合の後の統合先の内容から作業場所を用意する（[[bps-parallel-isolation-work|分離と作業]]）。
+    message: 本文全体で「実行主体」と書いているのに、56行だけ「作業主体の終了」と表記しており、同じ概念か別の概念かが読み取れない。「実行主体」に統一するか、違いを定義する必要がある。
+    message_ja: 本文全体で「実行主体」と書いているのに、56行だけ「作業主体の終了」と表記しており、同じ概念か別の概念かが読み取れない。「実行主体」に統一するか、違いを定義する必要がある。
+    cause:
+      type: document
+  - id: F013
+    severity: major
+    rule: vp-ops-release-readiness
+    line: 96
+    anchor: >-
+      | _ASSUMPTION_: CDFD プロセス `P-07-01`
+      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
+      `overview` に従った。既存の [[bps-task-selection-preparation\|実行受入]]
+      と同じ扱いである                                                   | 処理                 | `P-07-01` として対応付ける。全体概要または詳細
+      CDFD が個別プロセスを定めたら、ID と名称を照合して直す                        |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
+  - id: F014
     severity: major
     rule: vp-qe-config-validity
     line: 96
@@ -204,7 +305,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 2.11
-  previous_characters: 7351
-  growth_ratio: 1.1
+  previous_characters: 8064
+  growth_ratio: 1
   operations_characters: 1991
   operations_ratio: 0.25
