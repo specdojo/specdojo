@@ -2,9 +2,9 @@
 id: cdfd-routine-grade-criteria
 document: cdfd-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
-graded_at: "2026-12-03T15:49:07.601Z"
+graded_at: "2026-12-03T22:38:30.289Z"
 graded_by: sol-review-executor
-content_hash: 23cac885887f05a70889efada41dc2720b9acf6286f0970263a1b7b9405bbf7c
+content_hash: 4418922bab3626987fc3ff8322e9ff312b4bd8a2db794f81b2a5a3150bbe3ff8
 summary:
   satisfied: 2
   unsatisfied: 1
@@ -28,4 +28,4 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 取りこぼしの探索上限・超過時の扱いと、中断後に安全に再実行・結果補正・履歴補完できる条件が確定または具体的に参照されていない。
+    reason: E-05-08 の生存不明時の再実行・結果補正・履歴補完について、証跡から可否を判断する条件と承認条件が未確定である。
