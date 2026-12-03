@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-rb0e-cdfd-content-consistency
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-03T21:45:12Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-03T23:28:33Z"
+  conclusion: CDFD の 5 文書の major を直した。grade し直しで cdfd-overview 96・cdfd-uc-register 96・cdfd-uc-routine 91 が pass、cdfd-uc-schedule は 92（major 1、P-11 のゲートの判断の分担）。cdfd-routine の major 5 件は定期実行の状態と履歴の保管・復旧の判断（M-01・M-02、_UNDECIDED_）に依存するため本文を変えず、判断先と理由を個票の表に記録した。cdfd-uc-register を ready のままにするかは人の判断として残した
   derived_from:
     - PJR-GHVT
 ---
