@@ -145,3 +145,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_a7eb4dce62714c9c915b5227a568e33f
+- v: 1
+  id: reg_3e6cc80745e244c2ab09fb54472d3ba8
+  ts: "2026-12-03T13:26:59Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 利用者が縦のレーンを採らないと決めた（2026-12-02）。比較版は HFR7 で消した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: 縦のレーンは採らず、全体概要は囲みの形の色分け、詳細はシーケンス図にした（PJR-HFR7）。比較版の 3 つの sample は HFR7 で消した
+  previous_event_id: reg_ae22abffb5ac4ae68ac7db84231dcb99
