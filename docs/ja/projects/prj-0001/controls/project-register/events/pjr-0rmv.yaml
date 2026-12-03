@@ -35,3 +35,22 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_13ee009cc69d4e658b6c9b060385bcd1
+  ts: "2026-12-03T17:08:28Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sections "完了条件", "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: due
+      from: _TODO_
+      to: "2026-12-04"
+  previous_event_id: reg_905b6ae3fc834e3e87e1d60275eb7b5a
