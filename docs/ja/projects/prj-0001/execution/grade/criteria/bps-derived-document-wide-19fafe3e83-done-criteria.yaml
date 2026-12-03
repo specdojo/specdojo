@@ -2,9 +2,9 @@
 id: bps-derived-document-wide-grade-criteria
 document: bps-derived-document-wide
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md
-graded_at: "2026-11-30T18:48:08.389Z"
-graded_by: sol-review-executor
-content_hash: d0440464206b1e9cd4504b24f684f7c2f38e05b0179178e181436a355e5ed049
+graded_at: "2026-12-03T16:14:15.788Z"
+graded_by: opus-review-executor
+content_hash: a1fa5f7631ceecba02ad38e34a6ac67a67af0b48bedd10ff8c472fc28fe23105
 summary:
   satisfied: 4
   unsatisfied: 1
@@ -34,7 +34,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: T-02 の変更・未追跡 YAML のページ未生成時と CLI 不在時について、期待成果・確認記録・親検証への引き渡しに対応する受入条件が不足している。
+    reason: T-02 の、変更・未追跡 YAML のページ未生成時と CLI 不在時の生成省略に対応する受入条件が第8章にない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

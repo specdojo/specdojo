@@ -5,37 +5,37 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-derived-document
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 95
-graded_at: "2026-11-30T18:48:08.389Z"
-graded_by: sol-review-executor
-content_hash: d0440464206b1e9cd4504b24f684f7c2f38e05b0179178e181436a355e5ed049
+score: 84
+graded_at: "2026-12-03T16:14:15.788Z"
+graded_by: opus-review-executor
+content_hash: a1fa5f7631ceecba02ad38e34a6ac67a67af0b48bedd10ff8c472fc28fe23105
 source_hashes:
   catalog-entry: 7eba175d36c87c7d1942a8c8170fc837a5b4eb591486060013c1927de59145bf
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 100
+    score: 50
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 69
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,14 +65,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -89,14 +89,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -104,8 +104,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
     level: 4
     score: 100
@@ -120,22 +120,53 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 2
-  note: 1
+  major: 3
+  minor: 8
+  note: 0
 findings:
   - id: F001
-    severity: note
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 48
+    anchor: >-
+      | `S-04`      | `P-10-03`     | runner                   | ページ・索引の生成結果       |
+      表示ページと索引の所在、変更・省略の結果を要求元へ返す                                              | 生成対象と参照先を確認できる                       |
+      `E-03`                 |
+    message: >-
+      S-04 の CDFD プロセス `P-10-03` は `cdfd-schedule` の P-10（`P-10-01` 生成対象確定・`P-10-02` 派生ビュー・索引生成のみ）に存在しない。rulebook
+      が禁じる「BPS だけでのプロセス ID 追加」に当たるため、S-04 を CDFD の既存 ID（結果の返却を `P-10-02` の出力提供とするなど）へ対応付けるか、先に CDFD を更新する必要がある。93
+      行目の仮定も、CDFD の定義済み ID との照合結果へ更新する必要がある。
+    message_ja: >-
+      S-04 の CDFD プロセス `P-10-03` は `cdfd-schedule` の P-10（`P-10-01` 生成対象確定・`P-10-02` 派生ビュー・索引生成のみ）に存在しない。rulebook
+      が禁じる「BPS だけでのプロセス ID 追加」に当たるため、S-04 を CDFD の既存 ID（結果の返却を `P-10-02` の出力提供とするなど）へ対応付けるか、先に CDFD を更新する必要がある。93
+      行目の仮定も、CDFD の定義済み ID との照合結果へ更新する必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 73
+    anchor: 他処理所有のページを保存することは正常な条件付き処理である。部分失敗時に既存ページを一括削除・巻き戻しする保証はなく、再生成完了まで最新の表示一式とは扱わない。
+    message: >-
+      例外表の後の段落は、部分生成物を成功扱いしない判断（E-03 の処置と同じ）と他処理所有ページの扱い（S-02・受入「他処理の表示保護」と同じ）を言い直している。巻き戻しを保証しない点だけを E-03
+      の再開条件に残して段落を削り、22 行目の第 9 章への留保も未決事項の行へまとめることで、判断情報を失わずに短くできる。
+    message_ja: >-
+      例外表の後の段落は、部分生成物を成功扱いしない判断（E-03 の処置と同じ）と他処理所有ページの扱い（S-02・受入「他処理の表示保護」と同じ）を言い直している。巻き戻しを保証しない点だけを E-03
+      の再開条件に残して段落を削り、22 行目の第 9 章への留保も未決事項の行へまとめることで、判断情報を失わずに短くできる。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 文書全体対象の派生生成"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 29%（1,461 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 29%（1,452 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 29%（1,461 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 29%（1,452 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F002
+  - id: F004
     severity: minor
     rule: vp-dev-testability
     line: 84
@@ -150,7 +181,7 @@ findings:
       不在時の省略を確認できない。それぞれについて、生成または省略の期待結果、確認記録、親検証への引き渡しを受入表に追加する必要がある。
     cause:
       type: document
-  - id: F003
+  - id: F005
     severity: minor
     rule: vp-qe-done-criteria
     line: 84
@@ -165,14 +196,85 @@ findings:
       不在で生成を省略する場合に対応する受入条件がない。各ケースの期待成果、確認記録、親検証を継続する条件を第8章に追加する必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 79
+    anchor: >-
+      | project 構成なし  | 対象 YAML・Markdown があり、project の配置設定がない             |
+      表示ページと索引を生成し、正本を参照できる                           | 正本、生成ページ、索引、ID の検索結果  |
+    message: >-
+      受入「project 構成なし」の期待成果「表示ページと索引を生成し、正本を参照できる」は判定基準が曖昧である。表示ページに対象 YAML の所在への案内があること、索引で対象文書の ID
+      から所在を一意に解決できることなど、記録で確かめられる条件に書き換える必要がある。
+    message_ja: >-
+      受入「project 構成なし」の期待成果「表示ページと索引を生成し、正本を参照できる」は判定基準が曖昧である。表示ページに対象 YAML の所在への案内があること、索引で対象文書の ID
+      から所在を一意に解決できることなど、記録で確かめられる条件に書き換える必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 93
+    anchor: >-
+      | _ASSUMPTION_: 個別プロセス ID の対応はカタログの概要に基づく仮定。根拠は
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` | 処理の CDFD プロセス列   |
+      共通の留保と対応確定後の扱いは [[bps-derived-project-scoped\|project 構成依存の派生生成]] 第 9 章に従う |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 54
+    anchor: >-
+      現行の表示対象は文書 ID を収集できる `docs/ja/`・`docs/en/` の YAML で、同階層の `generated/<name>.md` が参照先となる。スキーマなど対象外の YAML
+      は表示ページにしない。既定の走査範囲は `docs`、索引の既定の保存先は `.specdojo/doc-index.json` である。指定を狭めた場合の前提生成物を、この流れが自動補完することはない。
+    message: >-
+      表示ページの参照先 `generated/＜name＞.md` と索引の保存先 `.specdojo/doc-index.json` は物理的なファイル配置の詳細であり、rulebook
+      の記述ガイド（業務上の論理名で記載し物理名へ展開しない）に沿わない。業務上の論理名（YAML と同階層の表示ページ、稼働構成が定める索引の保存先）に置き換え、具体的なパスは機能設計へ委ねる必要がある。
+    message_ja: >-
+      表示ページの参照先 `generated/＜name＞.md` と索引の保存先 `.specdojo/doc-index.json` は物理的なファイル配置の詳細であり、rulebook
+      の記述ガイド（業務上の論理名で記載し物理名へ展開しない）に沿わない。業務上の論理名（YAML と同階層の表示ページ、稼働構成が定める索引の保存先）に置き換え、具体的なパスは機能設計へ委ねる必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 73
+    anchor: 他処理所有のページを保存することは正常な条件付き処理である。部分失敗時に既存ページを一括削除・巻き戻しする保証はなく、再生成完了まで最新の表示一式とは扱わない。
+    message: >-
+      「他処理所有のページを保存することは正常な条件付き処理である」は、S-02
+      の「他の生成処理のページは書き換えない」や受入の「上書きせず、所有権による省略として返す」と逆の意味に読める。「他処理所有のページを書き換えずに省略することは正常な条件付き処理である」のように、意図した処理を明確に書く必要がある。
+    message_ja: >-
+      「他処理所有のページを保存することは正常な条件付き処理である」は、S-02
+      の「他の生成処理のページは書き換えない」や受入の「上書きせず、所有権による省略として返す」と逆の意味に読める。「他処理所有のページを書き換えずに省略することは正常な条件付き処理である」のように、意図した処理を明確に書く必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 93
+    anchor: >-
+      | _ASSUMPTION_: 個別プロセス ID の対応はカタログの概要に基づく仮定。根拠は
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` | 処理の CDFD プロセス列   |
+      共通の留保と対応確定後の扱いは [[bps-derived-project-scoped\|project 構成依存の派生生成]] 第 9 章に従う |
+    message: >-
+      個別プロセス ID の仮定は、CDFD（`cdfd-schedule` の P-10）で ID が定義済みのため照合可能になっているが、未決事項の当面の扱いが「共通の留保に従う」のままで、ready
+      化の前提条件が読み取れない。照合結果（S-04 の対応の修正要否）を反映し、残る未決事項だけを ready の判断材料として示す必要がある。
+    message_ja: >-
+      個別プロセス ID の仮定は、CDFD（`cdfd-schedule` の P-10）で ID が定義済みのため照合可能になっているが、未決事項の当面の扱いが「共通の留保に従う」のままで、ready
+      化の前提条件が読み取れない。照合結果（S-04 の対応の修正要否）を反映し、残る未決事項だけを ready の判断材料として示す必要がある。
+    cause:
+      type: document
+  - id: F011
     severity: major
     rule: vp-qe-config-validity
     line: 93
     anchor: >-
       | _ASSUMPTION_: 個別プロセス ID の対応はカタログの概要に基づく仮定。根拠は
       `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` | 処理の CDFD プロセス列   |
-      共通の留保と対応確定後の扱いは [[prj-0001:bps-derived-project-scoped\|project 構成依存の派生生成]] 第 9 章に従う |
+      共通の留保と対応確定後の扱いは [[bps-derived-project-scoped\|project 構成依存の派生生成]] 第 9 章に従う |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
@@ -183,11 +285,11 @@ done_criteria:
       - QE
   detail_ref: bps-derived-document-wide-grade-criteria
 size_metrics:
-  characters: 4991
+  characters: 4937
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.31
-  previous_characters: 4707
-  growth_ratio: 1.06
-  operations_characters: 1461
+  sample_ratio: 1.29
+  previous_characters: 4991
+  growth_ratio: 0.99
+  operations_characters: 1452
   operations_ratio: 0.29
