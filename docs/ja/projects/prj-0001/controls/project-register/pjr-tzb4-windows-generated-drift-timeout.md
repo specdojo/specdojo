@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: low
+  difficulty: easy
   owner: DEV
   registered_at: "2026-12-03T14:39:06Z"
   due_on: "2026-12-31"
@@ -30,7 +31,12 @@ Windows の CI（run 47118301959）で、tests/src/update/generated-drift.test.t
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `tests/src/update/generated-drift.test.ts` の `beforeEach` が Windows の CI で 10 秒の時間切れにならないようにする。準備で写すファイルを、テストが確かめる範囲に限って軽くするか、このテストのファイルに限って hook の待ち時間を延ばす。どちらを選んだかと理由を個票の対応結果に書く。
+- 後片付けの一時ディレクトリの削除が、Windows の `ENOTEMPTY`・`EBUSY` で落ちず、一時ディレクトリを残さない形にする（`rm` の `maxRetries` を使うなど）。
+- テストが確かめる振る舞い（期待値）は変えない。Linux での振る舞いを変えない。製品のコード（`src/`）は、原因が製品にあると分かった場合に限って直し、その理由を書く。
+- executor の環境では Windows で流せないため、Windows で通ったとは報告しない。確かめは、統合と push の後にオーケストレーターが CI の Windows のジョブで行う。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く（テストだけの変更なら「なし」と書く）。
 
 ## 4. 作業内容
 
