@@ -5,24 +5,24 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-task-edit.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 92
-graded_at: "2026-11-30T17:37:10.114Z"
+score: 91
+graded_at: "2026-12-03T16:48:34.515Z"
 graded_by: opus-review-executor
 content_hash: 82a8cce8f3497a3a2d834ff0165c996fde2a8498023aab067b3986764dd5d37d
 source_hashes:
   catalog-entry: fee00e9a7fdeccdebcb7d6f336ab3dba26a0c8fb9897a29ea1b5b712338ef259
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
   dependency:bps-task-selection-preparation: 0d4fce5e8a4a1d929c5524fd5290233471f59cf24c9d5e85f83e5b7110927074
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
@@ -105,8 +105,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-operability:
     level: 4
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 1
+  major: 2
   minor: 8
   note: 0
 findings:
@@ -215,6 +215,19 @@ findings:
       type: document
   - id: F009
     severity: major
+    rule: vp-ops-release-readiness
+    line: 94
+    anchor: >-
+      | _ASSUMPTION_: CDFD プロセス `P-07-02`
+      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）と保管庫の旧
+      CDFD（`archive/ja/product/trash/cdfd-do.md`）の個別プロセスに従った              | 処理                 | `P-07-02`
+      として対応付ける。全体概要または詳細 CDFD が個別プロセスを定めたら、ID と名称を照合して直す |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
+  - id: F010
+    severity: major
     rule: vp-qe-config-validity
     line: 94
     anchor: >-
@@ -233,5 +246,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.53
+  previous_characters: 5846
+  growth_ratio: 1
   operations_characters: 1442
   operations_ratio: 0.25
