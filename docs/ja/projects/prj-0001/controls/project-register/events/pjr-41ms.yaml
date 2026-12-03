@@ -163,3 +163,32 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_55755962487c497681cbec61fce37d1f
+- v: 1
+  id: reg_bbe146a5667e4a1085e26d4005dc1a0a
+  ts: "2026-12-03T23:44:27Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: lint-ts, typecheck; rate limit fallback: sol-executor -> opus-executor at 2026-12-03T23:23:13.587Z"
+      to: "-"
+  previous_event_id: reg_e233132a4bcf49babc2a9454a68eafb1
+- v: 1
+  id: reg_a8fcdd443dd04be5a358286af85c3a33
+  ts: "2026-12-03T23:48:56Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_bbe146a5667e4a1085e26d4005dc1a0a

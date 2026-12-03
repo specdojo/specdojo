@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-03T21:45:02Z"
   due_on: "2026-12-17"
-  block_reason: "parent validation failed: lint-ts, typecheck; rate limit fallback: sol-executor -> opus-executor at 2026-12-03T23:23:13.587Z"
   derived_from:
     - PJR-DWN5
 ---
@@ -22,7 +21,7 @@ specdojo:
 
 ## 1. 概要
 
-_TODO_: 実施すべき作業と、その作業が必要になった理由を 1〜3 文で記載する。
+DWN5 で非推奨 O1 とした互換の別名と古い指定に、正規の指定と置き換え例を示す警告を出す。受理は保ったまま利用者を正規の指定へ移し、後の版で受理を外せるようにする。
 
 ## 2. 入力
 
@@ -61,6 +60,8 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 Prettier、`npm run validate:history-links`、`npm run check:src-imports`、関係するテストファイル（`deprecated-options`・`register/commands`・`build-command`・`init`・`grade/run`・`cli-verb-taxonomy`）の vitest は成功した。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` は親 runner が実行する。
 
+再開（2026-12-04）: 親の検証の `typecheck`（`vi.spyOn` の型引数の TS2344）と `lint-ts`（`import()` の型注釈の `consistent-type-imports`）の失敗を受け、`tests/src/commands/deprecated-options.test.ts` を既存のテストの書き方（`import type * as` と `MockInstance`）に直した。ファイル単体の `tsc -p tsconfig.test.json`・ESLint・Prettier・vitest（12 件）は成功した。
+
 ### CHANGELOG に書く事項
 
 - 区分: 非推奨
@@ -69,4 +70,5 @@ Prettier、`npm run validate:history-links`、`npm run check:src-imports`、関�
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 影響先: [[specdojo:command-reference|コマンドリファレンス]]、[[specdojo:register-operation-guide|登録簿運用ガイド]]
+- 根拠: PJR-DWN5 の個票のコマンドの表（非推奨 O1）
