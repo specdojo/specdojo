@@ -123,12 +123,48 @@ Spec道の道場である SpecDojo でプロジェクトを進めるときの業
 direction: down
 
 classes: {
-  process: {
+  process_register: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  process_routine: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
+      font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  process_deprecation: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fce4ec"
+      stroke: "#c2185b"
       font-color: "#000000"
     }
   }
@@ -140,26 +176,68 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_register: {
+    style: {
+      font-color: "#000000"
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
+  flow_deprecation: {
+    style: {
+      font-color: "#000000"
+      stroke: "#c2185b"
+      stroke-width: 2
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
+      stroke-width: 2
+    }
+  }
 }
 
 register_sys: "📒 register 系\nP-02" {
-  class: process
+  class: process_register
 }
 
 schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" {
-  class: process
+  class: process_schedule
 }
 
 routine_sys: "⏰ routine 系\nP-05〜P-06" {
-  class: process
+  class: process_routine
 }
 
 exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" {
-  class: process
+  class: process_exec-cycle
 }
 
 deprecation: "📦 文書の廃棄（非推奨化・保管）\nP-13" {
-  class: process
+  class: process_deprecation
 }
 
 register: "📒 登録簿 / register" {
@@ -198,32 +276,32 @@ derived: "🗂️ 派生ビュー・索引" {
   class: store_transaction
 }
 
-register_sys -> register: "登録項目・決定"
-register_sys <- schedule: "track 計画"
-schedule_sys <- register: "epic 対応"
-schedule_sys -> schedule: "タスク計画"
-schedule_sys -> exec_plan: "実行計画"
-register_sys -> exec_cycle: "対応要求（P-07 → P-11、P-08 を経由しない）"
-schedule_sys -> exec_cycle: "実行要求"
-register_sys <- exec_cycle: "Job 実行要求"
-schedule_sys <- exec_cycle: "Job 実行・評価要求"
-register <- exec_cycle: "対応・完了記録"
-schedule -> exec_cycle: "タスク計画"
-exec_plan <- exec_cycle: "Job 計画"
-exec_plan -> exec_cycle: "実行計画"
-exec_cycle -> deliverables: "成果物"
-exec_cycle -> exec_log: "実行記録"
-exec_cycle -> grade: "grade・finding"
-schedule_sys <- exec_log: "実行記録"
-schedule_sys <- grade: "grade・finding"
-schedule_sys <- deliverables: "対象文書"
-schedule_sys -> report: "進捗報告"
-schedule_sys -> derived: "派生ビュー・索引"
-exec_cycle <- report: "判断事項"
-deliverables <- deprecation: "非推奨化文書"
-deprecation -> trash: "保管文書"
+register_sys -> register: "登録項目・決定" { class: flow_register }
+register_sys <- schedule: "track 計画" { class: read_flow }
+schedule_sys <- register: "epic 対応" { class: read_flow }
+schedule_sys -> schedule: "タスク計画" { class: flow_schedule }
+schedule_sys -> exec_plan: "実行計画" { class: flow_schedule }
+register_sys -> exec_cycle: "対応要求（P-07 → P-11、P-08 を経由しない）" { class: flow_register }
+schedule_sys -> exec_cycle: "実行要求" { class: flow_schedule }
+register_sys <- exec_cycle: "Job 実行要求" { class: flow_exec-cycle }
+schedule_sys <- exec_cycle: "Job 実行・評価要求" { class: flow_exec-cycle }
+register <- exec_cycle: "対応・完了記録" { class: flow_exec-cycle }
+schedule -> exec_cycle: "タスク計画" { class: read_flow }
+exec_plan <- exec_cycle: "Job 計画" { class: flow_exec-cycle }
+exec_plan -> exec_cycle: "実行計画" { class: read_flow }
+exec_cycle -> deliverables: "成果物" { class: flow_exec-cycle }
+exec_cycle -> exec_log: "実行記録" { class: flow_exec-cycle }
+exec_cycle -> grade: "grade・finding" { class: flow_exec-cycle }
+schedule_sys <- exec_log: "実行記録" { class: read_flow }
+schedule_sys <- grade: "grade・finding" { class: read_flow }
+schedule_sys <- deliverables: "対象文書" { class: read_flow }
+schedule_sys -> report: "進捗報告" { class: flow_schedule }
+schedule_sys -> derived: "派生ビュー・索引" { class: flow_schedule }
+exec_cycle <- report: "判断事項" { class: read_flow }
+deliverables <- deprecation: "非推奨化文書" { class: flow_deprecation }
+deprecation -> trash: "保管文書" { class: flow_deprecation }
 
-routine_sys -> exec_cycle: "実行要求"
+routine_sys -> exec_cycle: "実行要求" { class: flow_routine }
 
 # 配置制御用（受け渡しではない）
 exec_cycle -> deprecation: {style.opacity: 0}
@@ -248,12 +326,48 @@ register・schedule・routine の 3 系統が計画を作り、実行サイク�
 direction: down
 
 classes: {
-  process: {
+  process_project-config: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#ffebee"
+      stroke: "#c62828"
+      font-color: "#000000"
+    }
+  }
+  process_register: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  process_routine: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
+      font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -265,26 +379,54 @@ classes: {
       font-color: "#000000"
     }
   }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
+  flow_project-config: {
+    style: {
+      font-color: "#000000"
+      stroke: "#c62828"
+      stroke-width: 2
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
+      stroke-width: 2
+    }
+  }
 }
 
 project_config: "🚀 プロジェクト構成の構築・管理\nP-01・P-12" {
-  class: process
+  class: process_project-config
 }
 
 register_sys: "📒 register 系\nP-02" {
-  class: process
+  class: process_register
 }
 
 schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" {
-  class: process
+  class: process_schedule
 }
 
 routine_sys: "⏰ routine 系\nP-05〜P-06" {
-  class: process
+  class: process_routine
 }
 
 exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" {
-  class: process
+  class: process_exec-cycle
 }
 
 config: "🧩 稼働構成" {
@@ -312,24 +454,24 @@ job: "🧰 ジョブ定義 / job" {
 }
 
 # ELK で 3 系統の左右順をそろえるため、エッジの宣言順を維持する
-register_sys <- config: "稼働構成"
-register_sys <- kata: "実践の型"
-exec_cycle <- strategy: "作業要件・判断基準"
-schedule_sys -> strategy: "生成戦略"
-project_config -> config: "稼働構成"
-exec_cycle <- config: "稼働構成"
-exec_cycle <- catalog: "完了条件・根拠参照"
-routine_sys <- config: "稼働構成"
-exec_cycle <- kata: "実践の型・rubric"
-routine_sys -> job: "手順・成功条件"
-schedule_sys <- config: "稼働構成"
-schedule_sys -> catalog: "成果物定義"
-routine_sys -> routine: "定期実行定義"
-routine_sys <- kata: "定義の型"
-project_config -> kata: "配置・版"
-exec_cycle <- job: "手順・成功条件"
-project_config <- kata: "provider 雛形"
-schedule_sys <- kata: "Kata・作成要件"
+register_sys <- config: "稼働構成" { class: read_flow }
+register_sys <- kata: "実践の型" { class: read_flow }
+exec_cycle <- strategy: "作業要件・判断基準" { class: read_flow }
+schedule_sys -> strategy: "生成戦略" { class: flow_schedule }
+project_config -> config: "稼働構成" { class: flow_project-config }
+exec_cycle <- config: "稼働構成" { class: read_flow }
+exec_cycle <- catalog: "完了条件・根拠参照" { class: read_flow }
+routine_sys <- config: "稼働構成" { class: read_flow }
+exec_cycle <- kata: "実践の型・rubric" { class: read_flow }
+routine_sys -> job: "手順・成功条件" { class: flow_routine }
+schedule_sys <- config: "稼働構成" { class: read_flow }
+schedule_sys -> catalog: "成果物定義" { class: flow_schedule }
+routine_sys -> routine: "定期実行定義" { class: flow_routine }
+routine_sys <- kata: "定義の型" { class: read_flow }
+project_config -> kata: "配置・版" { class: flow_project-config }
+exec_cycle <- job: "手順・成功条件" { class: read_flow }
+project_config <- kata: "provider 雛形" { class: read_flow }
+schedule_sys <- kata: "Kata・作成要件" { class: read_flow }
 
 # 配置制御用（受け渡しではない）
 project_config -> register_sys: {style.opacity: 0}
@@ -348,12 +490,66 @@ routine_sys -> exec_cycle: {style.opacity: 0}
 direction: down
 
 classes: {
-  process: {
+  process_orchestrator: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e8eaf6"
+      stroke: "#283593"
+      font-color: "#000000"
+    }
+  }
+  process_project-config: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#ffebee"
+      stroke: "#c62828"
+      font-color: "#000000"
+    }
+  }
+  process_register: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  process_routine: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
+      font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  process_deprecation: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fce4ec"
+      stroke: "#c2185b"
       font-color: "#000000"
     }
   }
@@ -373,34 +569,48 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_orchestrator: {
+    style: {
+      font-color: "#000000"
+      stroke: "#283593"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
 }
 
 orchestrator: "🧭 Orchestrator\nP-14" {
-  class: process
+  class: process_orchestrator
 }
 
 project_config: "🚀 プロジェクト構成の構築・管理\nP-01・P-12" {
-  class: process
+  class: process_project-config
 }
 
 register_sys: "📒 register 系\nP-02" {
-  class: process
+  class: process_register
 }
 
 schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" {
-  class: process
+  class: process_schedule
 }
 
 routine_sys: "⏰ routine 系\nP-05〜P-06" {
-  class: process
+  class: process_routine
 }
 
 exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" {
-  class: process
+  class: process_exec-cycle
 }
 
 deprecation: "📦 文書の廃棄（非推奨化・保管）\nP-13" {
-  class: process
+  class: process_deprecation
 }
 
 config: "🧩 稼働構成" {
@@ -415,17 +625,17 @@ exec_log: "🧾 実行記録" {
   class: store_transaction
 }
 
-orchestrator -> project_config: "構成要求"
-orchestrator -> register_sys: "登録要求"
-orchestrator -> schedule_sys: "計画要求"
-orchestrator -> routine_sys: "定義要求"
-orchestrator -> exec_cycle: "実行要求"
-orchestrator -> deprecation: "廃棄要求"
-orchestrator <- config: "運転設定"
-orchestrator -> config: "承認済構成（P-12 の代行）"
-orchestrator <- register: "承認済項目"
-orchestrator -> register: "登録項目・決定"
-orchestrator <- exec_log: "実行状態"
+orchestrator -> project_config: "構成要求" { class: flow_orchestrator }
+orchestrator -> register_sys: "登録要求" { class: flow_orchestrator }
+orchestrator -> schedule_sys: "計画要求" { class: flow_orchestrator }
+orchestrator -> routine_sys: "定義要求" { class: flow_orchestrator }
+orchestrator -> exec_cycle: "実行要求" { class: flow_orchestrator }
+orchestrator -> deprecation: "廃棄要求" { class: flow_orchestrator }
+orchestrator <- config: "運転設定" { class: read_flow }
+orchestrator -> config: "承認済構成（P-12 の代行）" { class: flow_orchestrator }
+orchestrator <- register: "承認済項目" { class: read_flow }
+orchestrator -> register: "登録項目・決定" { class: flow_orchestrator }
+orchestrator <- exec_log: "実行状態" { class: read_flow }
 
 # 配置制御用（受け渡しではない）
 project_config -> register_sys: {style.opacity: 0}
@@ -466,26 +676,36 @@ Orchestrator が 6 つの区分に指示を出し、稼働構成・登録簿・�
 
 ## 7. 凡例（本プロダクト共通）
 
-本プロダクトの全 CDFD が共通して参照する、D2 記法によるノード形状・線種・色・絵文字の対応を示す。
+本プロダクトの全 CDFD は D2 記法を使い、色と線は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] の「色と線の決まり」に従う。グループへの配色は概要図 5.1〜5.3 で代表ノードが初めて現れる順に固定し、詳細図のプロセスと委譲先にも同じ色を使う。
+
+全体概要の矢印は受け渡しを表し、実行順や毎回の通過を意味しない。詳細 2 種類はシーケンス図の上から下へ順序を示し、プロセスグループ別は一プロセスを一本の縦の線、起点イベントを番号と ⚡ の付いた点線にする。更新の線は更新前の参照を含み、配置制御用の非表示の線は受け渡しを表さない。
 
 ```d2
 direction: down
 
 classes: {
-  process: {
+  actor: {
     shape: rectangle
     style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
       font-color: "#000000"
     }
   }
   event: {
     shape: hexagon
     style: {
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  process_register: {
+    shape: rectangle
+    style: {
+      border-radius: 8
       fill: "#fff3e0"
-      stroke: "#fb8c00"
+      stroke: "#ef6c00"
       font-color: "#000000"
     }
   }
@@ -514,17 +734,33 @@ classes: {
       font-color: "#000000"
     }
   }
-  actor: {
-    shape: rectangle
+  flow_actor: {
     style: {
-      fill: "#f5f7fa"
-      stroke: "#607d8b"
       font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  flow_register: {
+    style: {
+      font-color: "#000000"
+      stroke: "#ef6c00"
+      stroke-width: 2
     }
   }
   material_flow: {
     style: {
-      stroke-width: 3
+      font-color: "#000000"
+      stroke: "#6d4c41"
+      stroke-width: 4
     }
   }
 }
@@ -536,7 +772,7 @@ event_node: "⚡ 起点イベント" {
   class: event
 }
 process_node: "⚙️ プロセス／グループ／系統" {
-  class: process
+  class: process_register
 }
 master_store: "🗄️ マスタ・構成データ" {
   class: store_master
@@ -548,25 +784,33 @@ physical_store_node: "🏬 物理保管" {
   class: physical_store
 }
 
-actor_node -> process_node: "情報の流れ"
-event_node -> process_node: "起動条件"
-process_node -> master_store: "参照・更新"
-process_node -> transaction_store: "更新"
-process_node -> physical_store_node: "物の流れ" {
-  class: material_flow
-}
+actor_node -> process_node: "情報の流れ" { class: flow_actor }
+event_node -> process_node: "起動条件" { class: event_flow }
+process_node -> master_store: "参照・更新" { class: flow_register }
+process_node -> transaction_store: "更新" { class: flow_register }
+process_node -> physical_store_node: "物の流れ" { class: material_flow }
 ```
 
 <!-- prettier-ignore -->
-| 概念 | 形状 | 色 | 絵文字例 |
+| 概念 | 形状・線 | class と色（塗り / 線） | 絵文字例 |
 | --- | --- | --- | --- |
-| プロセス／プロセスグループ／系統・共通基盤 | 角丸四角形（`style.border-radius: 8`） | 青（`#e3f2fd` / `#1e88e5`） | 業務内容が伝わる絵文字（例: ⚙️） |
-| 起点イベント | 六角形（`shape: hexagon`） | 橙（`#fff3e0` / `#fb8c00`） | 出来事が伝わる絵文字（例: ⚡） |
-| データストア（マスタ・構成データ） | 円柱（`shape: cylinder`） | 薄い緑（`#e8f5e9` / `#43a047`） | 保管物が伝わる絵文字（例: 📐） |
-| データストア（トランザクションデータ） | 円柱（`shape: cylinder`） | 中間の緑（`#c8e6c9` / `#2e7d32`） | 保管物が伝わる絵文字（例: 📒） |
-| 物理保管 | 大角丸四角形（`style.border-radius: 20`） | 中間の緑（トランザクションデータと同じ） | 保管場所が伝わる絵文字（例: 🏬） |
-| 外部主体 | 四角形（`shape: rectangle`） | グレー（`#f5f7fa` / `#607d8b`） | 主体が伝わる絵文字（例: 🧑） |
-| 情報の流れ | ラベル付き通常線 `->` | — | — |
-| 物の流れ | ラベル付き太線 `->`（`material_flow` class） | — | — |
+| プロセス（register 系） | 角丸四角形（`style.border-radius: 8`） | `process_register`（`#fff3e0` / `#ef6c00`） | 📒 |
+| プロセス（schedule 系） | 角丸四角形（`style.border-radius: 8`） | `process_schedule`（`#e3f2fd` / `#1565c0`） | 📅 |
+| プロセス（routine 系） | 角丸四角形（`style.border-radius: 8`） | `process_routine`（`#f3e5f5` / `#7b1fa2`） | ⏰ |
+| プロセス（実行サイクル） | 角丸四角形（`style.border-radius: 8`） | `process_exec-cycle`（`#e0f7fa` / `#00838f`） | ⚙️ |
+| プロセス（文書の廃棄） | 角丸四角形（`style.border-radius: 8`） | `process_deprecation`（`#fce4ec` / `#c2185b`） | 📦 |
+| プロセス（プロジェクト構成の構築・管理） | 角丸四角形（`style.border-radius: 8`） | `process_project-config`（`#ffebee` / `#c62828`） | 🚀 |
+| プロセス（Orchestrator） | 角丸四角形（`style.border-radius: 8`） | `process_orchestrator`（`#e8eaf6` / `#283593`） | 🧭 |
+| 起点イベント（ユースケース別の開始・終了） | 六角形（`shape: hexagon`） | `event`（`#fffde7` / `#f9a825`） | ⚡ |
+| データストア（マスタ・構成データ） | 円柱（`shape: cylinder`） | `store_master`（`#e8f5e9` / `#43a047`） | 📐 |
+| データストア（トランザクションデータ） | 円柱（`shape: cylinder`） | `store_transaction`（`#c8e6c9` / `#2e7d32`） | 📒 |
+| 物理保管 | 大角丸四角形（`style.border-radius: 20`） | `physical_store`（`#c8e6c9` / `#2e7d32`） | 🏬 |
+| 外部主体・複数系統をまとめた要求元／先 | 四角形（`shape: rectangle`） | `actor`（`#f5f7fa` / `#607d8b`） | 🧑 |
+| 業務のまとまり（全体概要） | コンテナ | `area`（`#fafafa` / `#9e9e9e`） | — |
+| 情報・実行要求の流れ | ラベル付きの通常線（太さ 2） | 出たグループの `flow_<group>`。外部主体は `flow_actor`（`#607d8b`） | — |
+| データストアから読む線 | 細線（太さ 1） | `read_flow`（`#78909c`） | — |
+| 物の流れ | 太線（太さ 4） | `material_flow`（`#6d4c41`） | — |
+| 見直し | 点線（太さ 2、`stroke-dash: 5`） | `review_flow`（見直しを出すグループの線の色） | — |
+| 起点イベントの線 | 点線（太さ 2、`stroke-dash: 5`） | `event_flow`（`#f9a825`）。プロセスグループ別では番号と ⚡ を付ける | ⚡ |
 
-ノード形状・線種・スタイルの記法は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]] に従い、詳細 CDFD は本章を参照して再掲しない。
+ノード形状・線種・スタイルの記法は [[specdojo:cdfd-d2-rulebook|D2 記法ルール]]、詳細図は [[specdojo:cdfd-d2-sequence-rulebook|D2 シーケンス図記法ルール]] に従う。

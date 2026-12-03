@@ -78,20 +78,20 @@ specdojo:
 shape: sequence_diagram
 
 classes: {
-  process: {
+  event: {
+    shape: hexagon
+    style: {
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
@@ -111,20 +111,38 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+    }
+  }
 }
 
 start: "⚡ 何を成果物として管理するかの\n判断が確定した" { class: event }
-catalog_def: "📅 P-03 成果物カタログ定義" { class: process }
-planning: "📅 P-04 スケジュール計画展開" { class: process }
+catalog_def: "📅 P-03 成果物カタログ定義" { class: process_schedule }
+planning: "📅 P-04 スケジュール計画展開" { class: process_schedule }
 kata: "📐 Kata / kata" { class: store_master }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 register: "📒 登録簿 / register" { class: store_transaction }
 
-start -> catalog_def: "管理対象の判断"
-kata -> catalog_def: "定義の型"
-register -> catalog_def: "決定記録"
-catalog_def -> catalog: "成果物定義・完了条件・根拠参照"
-catalog_def -> planning: "検証済み成果物カタログ"
+start -> catalog_def: "管理対象の判断" { class: event_flow }
+kata -> catalog_def: "定義の型" { class: read_flow }
+register -> catalog_def: "決定記録" { class: read_flow }
+catalog_def -> catalog: "成果物定義・完了条件・根拠参照" { class: flow_schedule }
+catalog_def -> planning: "検証済み成果物カタログ" { class: flow_schedule }
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。次図とは P-04・成果物カタログ・Kata・登録簿を共有し、計画展開の読み書きは次図、定義の不足と再計画の戻りは「例外時の戻り：カタログと計画の補完」に示す。
@@ -137,20 +155,12 @@ catalog_def -> planning: "検証済み成果物カタログ"
 shape: sequence_diagram
 
 classes: {
-  process: {
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
@@ -170,9 +180,21 @@ classes: {
       font-color: "#000000"
     }
   }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+    }
+  }
 }
 
-planning: "📅 P-04 スケジュール計画展開" { class: process }
+planning: "📅 P-04 スケジュール計画展開" { class: process_schedule }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
@@ -181,14 +203,14 @@ register: "📒 登録簿 / register" { class: store_transaction }
 schedule: "📅 Schedule（track）" { class: store_transaction }
 plan: "📋 実行計画 / plan" { class: store_transaction }
 
-catalog -> planning: "定義の正本"
-kata -> planning: "Kata grade・作成要件"
-config -> planning: "メンバー・ロール"
-register -> planning: "epic・track の対応"
-strategy -> planning: "生成戦略"
-planning -> strategy: "整合済みの戦略"
-planning -> schedule: "タスク・担当・依存・マイルストーン"
-planning -> plan: "対象・手順・完了条件"
+catalog -> planning: "定義の正本" { class: read_flow }
+kata -> planning: "Kata grade・作成要件" { class: read_flow }
+config -> planning: "メンバー・ロール" { class: read_flow }
+register -> planning: "epic・track の対応" { class: read_flow }
+strategy -> planning: "生成戦略" { class: read_flow }
+planning -> strategy: "整合済みの戦略" { class: flow_schedule }
+planning -> schedule: "タスク・担当・依存・マイルストーン" { class: flow_schedule }
+planning -> plan: "対象・手順・完了条件" { class: flow_schedule }
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。前図とは P-04・成果物カタログ・Kata・登録簿を共有する。Schedule・実行計画は「計画に沿ったタスクの実行と評価」へ、成果物カタログ・スケジュール戦略は「完了判断と完了記録」へ引き継ぎ、実行サイクル内部は全体概要へ委ねる。
@@ -201,20 +223,20 @@ planning -> plan: "対象・手順・完了条件"
 shape: sequence_diagram
 
 classes: {
-  process: {
-    shape: rectangle
-    style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
   event: {
     shape: hexagon
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -234,10 +256,28 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+    }
+  }
 }
 
 exec_start: "⚡ 実行指示された" { class: event }
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 schedule: "📅 Schedule（track）" { class: store_transaction }
@@ -246,15 +286,15 @@ deliverable: "📄 成果物 / deliverable" { class: store_transaction }
 record: "🧾 実行記録" { class: store_transaction }
 grade: "🧪 評価結果" { class: store_transaction }
 
-exec_start -> exec_cycle: "実行開始条件"
-config -> exec_cycle: "実行権限・ロール"
-kata -> exec_cycle: "実践の型・rubric"
-schedule -> exec_cycle: "対象タスク・担当・依存"
-plan -> exec_cycle: "対象・手順・完了条件"
-deliverable -> exec_cycle: "更新対象の成果物"
-exec_cycle -> deliverable: "作成・更新した成果物"
-exec_cycle -> record: "result・evidence・検証結果"
-exec_cycle -> grade: "grade・finding・評価不能理由"
+exec_start -> exec_cycle: "実行開始条件" { class: event_flow }
+config -> exec_cycle: "実行権限・ロール" { class: read_flow }
+kata -> exec_cycle: "実践の型・rubric" { class: read_flow }
+schedule -> exec_cycle: "対象タスク・担当・依存" { class: read_flow }
+plan -> exec_cycle: "対象・手順・完了条件" { class: read_flow }
+deliverable -> exec_cycle: "更新対象の成果物" { class: read_flow }
+exec_cycle -> deliverable: "作成・更新した成果物" { class: flow_exec-cycle }
+exec_cycle -> record: "result・evidence・検証結果" { class: flow_exec-cycle }
+exec_cycle -> grade: "grade・finding・評価不能理由" { class: flow_exec-cycle }
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。実行サイクル内部（`P-07`・`P-08`・`P-11`）の処理やデータストア読み書きは全体概要を参照し、前図とは Schedule・実行計画を、次図とは実行サイクル・成果物・実行記録・評価結果を共有する。
@@ -267,20 +307,12 @@ exec_cycle -> grade: "grade・finding・評価不能理由"
 shape: sequence_diagram
 
 classes: {
-  process: {
+  process_exec-cycle: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -300,9 +332,29 @@ classes: {
       font-color: "#000000"
     }
   }
+  event: {
+    shape: hexagon
+    style: {
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+    }
+  }
 }
 
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 strategy: "🧭 スケジュール戦略" { class: store_master }
 report: "📊 進捗報告" { class: store_transaction }
@@ -312,14 +364,14 @@ record: "🧾 実行記録" { class: store_transaction }
 register: "📒 登録簿 / register" { class: store_transaction }
 finish: "⚡ 完了判断と完了記録を\n確認できた" { class: event }
 
-catalog -> exec_cycle: "完了条件・根拠参照"
-strategy -> exec_cycle: "ゲート・マイルストーン基準"
-report -> exec_cycle: "判断事項"
-grade -> exec_cycle: "最新の grade・finding"
-exec_cycle -> record: "人間の確定に基づく完了記録"
-exec_cycle -> register: "完了・再計画の決定記録"
-exec_cycle -> deliverable: "人間が確定した完成（status の ready 更新）"
-exec_cycle -> finish: "完了成立"
+catalog -> exec_cycle: "完了条件・根拠参照" { class: read_flow }
+strategy -> exec_cycle: "ゲート・マイルストーン基準" { class: read_flow }
+report -> exec_cycle: "判断事項" { class: read_flow }
+grade -> exec_cycle: "最新の grade・finding" { class: read_flow }
+exec_cycle -> record: "人間の確定に基づく完了記録" { class: flow_exec-cycle }
+exec_cycle -> register: "完了・再計画の決定記録" { class: flow_exec-cycle }
+exec_cycle -> deliverable: "人間が確定した完成（status の ready 更新）" { class: flow_exec-cycle }
+exec_cycle -> finish: "完了成立" { class: flow_exec-cycle }
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。前図とは実行サイクル・成果物・実行記録・評価結果を共有し、判断事項を作る流れは「進捗の可視化報告」、完了条件未充足や判断材料不足の戻りは「例外時の戻り：カタログと計画の補完」「例外時の戻り：判断事項の補完」に示す。実行サイクル内部の照合手順は全体概要を参照する。
@@ -332,20 +384,20 @@ exec_cycle -> finish: "完了成立"
 shape: sequence_diagram
 
 classes: {
-  process: {
+  event: {
+    shape: hexagon
+    style: {
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
@@ -365,10 +417,28 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+    }
+  }
 }
 
 report_time: "⚡ 定期的な報告時期が\n到来した" { class: event }
-reporting: "📅 P-09 進捗可視化報告" { class: process }
+reporting: "📅 P-09 進捗可視化報告" { class: process_schedule }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 strategy: "🧭 スケジュール戦略" { class: store_master }
 schedule: "📅 Schedule（track）" { class: store_transaction }
@@ -378,15 +448,15 @@ grade: "🧪 評価結果" { class: store_transaction }
 report: "📊 進捗報告" { class: store_transaction }
 reported: "⚡ 要求された進捗報告を\n関係者が参照できた" { class: event }
 
-report_time -> reporting: "報告契機"
-catalog -> reporting: "報告対象の定義"
-strategy -> reporting: "ゲート・マイルストーン基準"
-schedule -> reporting: "計画"
-record -> reporting: "実績・実行状態"
-register -> reporting: "判断事項・対応状況"
-grade -> reporting: "grade・finding"
-reporting -> report: "確認済みの進捗・判断事項"
-reporting -> reported: "報告提供完了"
+report_time -> reporting: "報告契機" { class: event_flow }
+catalog -> reporting: "報告対象の定義" { class: read_flow }
+strategy -> reporting: "ゲート・マイルストーン基準" { class: read_flow }
+schedule -> reporting: "計画" { class: read_flow }
+record -> reporting: "実績・実行状態" { class: read_flow }
+register -> reporting: "判断事項・対応状況" { class: read_flow }
+grade -> reporting: "grade・finding" { class: read_flow }
+reporting -> report: "確認済みの進捗・判断事項" { class: flow_schedule }
+reporting -> reported: "報告提供完了" { class: flow_schedule }
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。進捗報告で提示された判断事項は「完了判断と完了記録」で人間の判断入力として参照され、Orchestrator による要求発行は全体概要を参照する。
@@ -399,20 +469,20 @@ reporting -> reported: "報告提供完了"
 shape: sequence_diagram
 
 classes: {
-  process: {
+  event: {
+    shape: hexagon
+    style: {
+      fill: "#fffde7"
+      stroke: "#f9a825"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
@@ -432,10 +502,28 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+    }
+  }
 }
 
 generate_request: "⚡ 派生成果物の生成が\n要求された" { class: event }
-publishing: "📅 P-10 派生生成閲覧提供" { class: process }
+publishing: "📅 P-10 派生生成閲覧提供" { class: process_schedule }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 schedule: "📅 Schedule（track）" { class: store_transaction }
 register: "📒 登録簿 / register" { class: store_transaction }
@@ -444,14 +532,14 @@ deliverable: "📄 成果物 / deliverable" { class: store_transaction }
 derived: "🗂️ 派生ビュー・索引" { class: store_transaction }
 published: "⚡ 正本と整合する派生情報を\n関係者が閲覧できた" { class: event }
 
-generate_request -> publishing: "生成契機"
-catalog -> publishing: "生成対象の定義"
-schedule -> publishing: "計画の正本"
-register -> publishing: "登録項目の正本"
-record -> publishing: "実行結果の正本"
-deliverable -> publishing: "成果物の正本"
-publishing -> derived: "整合確認済みの派生情報"
-publishing -> published: "閲覧提供完了"
+generate_request -> publishing: "生成契機" { class: event_flow }
+catalog -> publishing: "生成対象の定義" { class: read_flow }
+schedule -> publishing: "計画の正本" { class: read_flow }
+register -> publishing: "登録項目の正本" { class: read_flow }
+record -> publishing: "実行結果の正本" { class: read_flow }
+deliverable -> publishing: "成果物の正本" { class: read_flow }
+publishing -> derived: "整合確認済みの派生情報" { class: flow_schedule }
+publishing -> published: "閲覧提供完了" { class: flow_schedule }
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。生成結果から正本や完了判断を書き換えず、Orchestrator による要求発行は全体概要を参照する。
@@ -464,20 +552,21 @@ publishing -> published: "閲覧提供完了"
 shape: sequence_diagram
 
 classes: {
-  process: {
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_exec-cycle: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -489,28 +578,38 @@ classes: {
       font-color: "#000000"
     }
   }
-  store_transaction: {
-    shape: cylinder
+  flow_schedule: {
     style: {
-      fill: "#c8e6c9"
-      stroke: "#2e7d32"
       font-color: "#000000"
+      stroke: "#1565c0"
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
     }
   }
 }
 
-catalog_def: "📅 P-03 成果物カタログ定義" { class: process }
-planning: "📅 P-04 スケジュール計画展開" { class: process }
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+catalog_def: "📅 P-03 成果物カタログ定義" { class: process_schedule }
+planning: "📅 P-04 スケジュール計画展開" { class: process_schedule }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 
-planning -> catalog_def: "定義の不足・不整合"
-catalog_def -> planning: "補完・修正済みの成果物カタログ"
-exec_cycle -> catalog_def: "不足する評価条件・根拠参照・特定できない完了条件"
-catalog_def -> catalog: "補完した完了条件・根拠参照"
-catalog -> exec_cycle: "補完した完了条件・根拠参照"
-exec_cycle -> planning: "再計画要求（依存・期間・担当の不整合・完了条件未充足）"
-planning -> exec_cycle: "再展開されたタスク・実行計画"
+planning -> catalog_def: "定義の不足・不整合" { class: flow_schedule }
+catalog_def -> planning: "補完・修正済みの成果物カタログ" { class: flow_schedule }
+exec_cycle -> catalog_def: "不足する評価条件・根拠参照・特定できない完了条件" { class: flow_exec-cycle }
+catalog_def -> catalog: "補完した完了条件・根拠参照" { class: flow_schedule }
+catalog -> exec_cycle: "補完した完了条件・根拠参照" { class: read_flow }
+exec_cycle -> planning: "再計画要求（依存・期間・担当の不整合・完了条件未充足）" { class: flow_exec-cycle }
+planning -> exec_cycle: "再展開されたタスク・実行計画" { class: flow_schedule }
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。P-03・P-04・実行サイクル・成果物カタログを「管理対象の確定から成果物カタログの整備まで」「スケジュール戦略からタスクと実行計画の展開まで」「完了判断と完了記録」と共有する。実行サイクル内部（`P-07`・`P-08`・`P-11`）の例外戻り（検証失敗・レビュー差し戻し）と内部の再試行手順は全体概要を参照する。
@@ -523,28 +622,21 @@ planning -> exec_cycle: "再展開されたタスク・実行計画"
 shape: sequence_diagram
 
 classes: {
-  process: {
+  process_schedule: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_exec-cycle: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
-      font-color: "#000000"
-    }
-  }
-  store_master: {
-    shape: cylinder
-    style: {
-      fill: "#e8f5e9"
-      stroke: "#43a047"
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -556,15 +648,33 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+    }
+  }
 }
 
-reporting: "📅 P-09 進捗可視化報告" { class: process }
-exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
+reporting: "📅 P-09 進捗可視化報告" { class: process_schedule }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
 report: "📊 進捗報告" { class: store_transaction }
 
-exec_cycle -> reporting: "判断事項の不足・報告対象と時点"
-reporting -> report: "補完した判断事項"
-report -> exec_cycle: "補完した判断事項"
+exec_cycle -> reporting: "判断事項の不足・報告対象と時点" { class: flow_exec-cycle }
+reporting -> report: "補完した判断事項" { class: flow_schedule }
+report -> exec_cycle: "補完した判断事項" { class: read_flow }
 ```
 
 凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。P-09・実行サイクル・進捗報告を「進捗の可視化報告」「完了判断と完了記録」と共有し、報告生成の内部は省略する。

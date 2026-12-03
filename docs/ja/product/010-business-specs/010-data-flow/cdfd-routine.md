@@ -66,29 +66,23 @@ routine 系グループは全体概要の 2 領域を引き継ぐ。領域 ID、
 ### 5.1. Job と定期実行の定義
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  actor: {
     shape: rectangle
     style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_routine: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
       font-color: "#000000"
     }
   }
@@ -100,62 +94,89 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
+      stroke-width: 2
+    }
+  }
 }
 
-pm_lane: "PM（定義は全参加者）" {
-  class: lane
-  job_start: "⚡ 定型的に実行する処理の\n手順が定まった" { class: event }
-  define_job: "🧰 P-06-01 ジョブの定義" { class: process }
-}
-ops_lane: "PM・OPS" {
-  class: lane
-  routine_start: "⚡ 定期的に確認・実行する\n事項が判明した" { class: event }
-  define_routine: "⏰ P-05-01 定期実行の定義" { class: process }
-}
-
+participants: "🧑 全参加者（定義の管理: PM）" { class: actor }
+pm_ops: "🧑 PM・OPS" { class: actor }
+define_job: "🧰 ジョブの定義\nP-06-01（PM）" { class: process_routine }
+define_routine: "⏰ 定期実行の定義\nP-05-01（PM、OPS）" { class: process_routine }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 job: "🧰 ジョブ定義 / job" { class: store_master }
 routine: "⏰ 定期実行定義 / routine" { class: store_master }
 
-pm_lane.job_start -> pm_lane.define_job: "1. 起動条件"
-pm_lane.define_job <- kata: "2. 定義の型"
-pm_lane.define_job <- config: "3. agent の名簿"
-pm_lane.define_job -> job: "4. 入力・手順・成功条件・識別規則"
-ops_lane.routine_start -> ops_lane.define_routine: "5. 起動条件"
-ops_lane.define_routine <- kata: "6. 定義の型"
-ops_lane.define_routine <- job: "7. 対象 Job"
-ops_lane.define_routine -> routine: "8. 周期・条件・取りこぼしの扱い・段"
+participants -> define_job: "1. ⚡ 定型的に実行する処理の手順が定まった" { class: event_flow }
+kata -> define_job: "2. 定義の型" { class: read_flow }
+config -> define_job: "3. agent の名簿" { class: read_flow }
+define_job -> job: "4. 入力・手順・成功条件・識別規則" { class: flow_routine }
+pm_ops -> define_routine: "5. ⚡ 定期的に確認・実行する事項が判明した" { class: event_flow }
+kata -> define_routine: "6. 定義の型" { class: read_flow }
+job -> define_routine: "7. 対象 Job" { class: read_flow }
+define_routine -> routine: "8. 周期・条件・取りこぼしの扱い・段" { class: flow_routine }
 ```
 
-凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。1〜4 と 5〜8 は独立に起動し、7 は段の対象が Job の場合だけ参照し、定期実行定義は「実行機会の判定から結果の記録まで」の図と共有する。
+凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。1〜4 と 5〜8 は独立に起動し、7 は段の対象が Job の場合だけ参照し、定期実行定義は「実行機会の判定から結果の記録まで」の図と共有する。
 
 ### 5.2. 実行機会の判定から結果の記録まで
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  process_orchestrator: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#e8eaf6"
+      stroke: "#283593"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_exec-cycle: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  actor: {
+    shape: rectangle
+    style: {
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
+      font-color: "#000000"
+    }
+  }
+  process_routine: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
       font-color: "#000000"
     }
   }
@@ -175,47 +196,78 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_orchestrator: {
+    style: {
+      font-color: "#000000"
+      stroke: "#283593"
+      stroke-width: 2
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_routine: {
+    style: {
+      font-color: "#000000"
+      stroke: "#7b1fa2"
+      stroke-width: 2
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
+  flow_actor: {
+    style: {
+      font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
 }
 
-trigger_lane: "Orchestrator・人間" {
-  class: lane
-  orchestrator: "🧭 Orchestrator\nP-14" { class: process }
-  cycle_start: "⚡ 定時の起動が発行された、\nまたは即時実行が指示された" { class: event }
-}
-ops_lane: "OPS（runner）" {
-  class: lane
-  judge: "🕒 P-05-02 実行機会の判定" { class: process }
-  attempt_started: "⚡ 実行機会の試行開始が\n記録された" { class: event }
-  request: "📨 P-05-03 実行要求と結果の記録" { class: process }
-}
-delegate_lane: "要求先の系統" {
-  class: lane
-  exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process }
-  other_sys: "📒📅 register 系・schedule 系・\nOrchestrator" { class: process }
-}
-
+orchestrator: "🧭 Orchestrator\nP-14" { class: process_orchestrator }
+exec_cycle: "⚙️ 実行サイクル（実行・評価・完了）\nP-07〜P-08・P-11" { class: process_exec-cycle }
+other_sys: "📒📅 register 系・schedule 系・\nOrchestrator" { class: actor }
+judge: "🕒 実行機会の判定\nP-05-02（OPS）" { class: process_routine }
+request: "📨 実行要求と結果の記録\nP-05-03（OPS）" { class: process_routine }
 config: "🧩 稼働構成" { class: store_master }
 routine: "⏰ 定期実行定義 / routine" { class: store_master }
 exec_log: "🧾 実行記録" { class: store_transaction }
 
-trigger_lane.orchestrator -> trigger_lane.cycle_start: "1. 定時の起動"
-trigger_lane.cycle_start -> ops_lane.judge: "2. 起動条件"
-ops_lane.judge <- config: "3. 定義の置き場所"
-ops_lane.judge <- routine: "4. 周期・条件・次回判定の状態"
-ops_lane.judge -> routine: "5. 試行開始"
-ops_lane.judge -> ops_lane.attempt_started: "6. 実行する機会"
-ops_lane.attempt_started -> ops_lane.request: "7. 起動条件"
-ops_lane.request <- routine: "8. 段ごとの対象"
-ops_lane.request -> delegate_lane.exec_cycle: "9. Job の実行要求"
-ops_lane.request <- delegate_lane.exec_cycle: "10. Job の結果"
-ops_lane.request -> delegate_lane.other_sys: "11. 操作の要求"
-ops_lane.request <- delegate_lane.other_sys: "12. 操作の結果"
-ops_lane.request <- exec_log: "13. 対応する job run"
-ops_lane.request -> routine: "14. 結果・理由・次回判定の状態"
-ops_lane.request -> exec_log: "15. 実行履歴・失敗記録"
+orchestrator -> judge: "1. 定時の起動" { class: flow_orchestrator }
+orchestrator -> judge: "2. ⚡ 定時の起動が発行された、または即時実行が指示された" { class: event_flow }
+config -> judge: "3. 定義の置き場所" { class: read_flow }
+routine -> judge: "4. 周期・条件・次回判定の状態" { class: read_flow }
+judge -> routine: "5. 試行開始" { class: flow_routine }
+judge -> request: "6. 実行する機会" { class: flow_routine }
+judge -> request: "7. ⚡ 実行機会の試行開始が記録された" { class: event_flow }
+routine -> request: "8. 段ごとの対象" { class: read_flow }
+request -> exec_cycle: "9. Job の実行要求" { class: flow_routine }
+exec_cycle -> request: "10. Job の結果" { class: flow_exec-cycle }
+request -> other_sys: "11. 操作の要求" { class: flow_routine }
+other_sys -> request: "12. 操作の結果" { class: flow_actor }
+exec_log -> request: "13. 対応する job run" { class: read_flow }
+request -> routine: "14. 結果・理由・次回判定の状態" { class: flow_routine }
+request -> exec_log: "15. 実行履歴・失敗記録" { class: flow_routine }
 ```
 
-凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。1 は人間が即時実行を指示する場合は省き、定時の起動で実行する機会が 0 件なら 6 以降を起動せず正常に終える（`E-05-02`）。人間が定義を指定した即時実行では、有効・無効や時期によらず 1 回を選ぶ。9〜10・13 は段の対象が Job、11〜12 は register 系・schedule 系などの操作の場合だけ流れ、段が複数なら段ごとに繰り返す。例外時の流し直しは「主要例外とグループ外への委譲」に委ねて省略した。
+凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。1 は人間が即時実行を指示する場合は省き、定時の起動で実行する機会が 0 件なら 6 以降を起動せず正常に終える（`E-05-02`）。人間が定義を指定した即時実行では、有効・無効や時期によらず 1 回を選ぶ。9〜10・13 は段の対象が Job、11〜12 は register 系・schedule 系などの操作の場合だけ流れ、段が複数なら段ごとに繰り返す。例外時の流し直しは「主要例外とグループ外への委譲」に委ねて省略した。
 
 ## 6. 個別プロセス主要入出力
 
