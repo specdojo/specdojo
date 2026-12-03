@@ -103,3 +103,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b6e6056344d64c7cb45f1824a3cf2eae
+- v: 1
+  id: reg_4ec88a86dbf34f94aa535a70c286b608
+  ts: "2026-12-03T22:50:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分・外部の URL・README のリンクを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: 入門ガイド（日本語・英語）の冒頭に前提の節を作り、OS ごとの準備、Git の名前とメール、agent の CLI（Claude Code・Codex・OpenCode）の導入とログインをまとめた。ほかの箇所は前提の節を参照する。README と英語版の Node.js の版を 22.17 にそろえ、README の wikilink を文書サイトの URL に直した。公式の手順の URL が実在することを確かめた
+  previous_event_id: reg_d660bb68fd7f464488f0b415158762ae

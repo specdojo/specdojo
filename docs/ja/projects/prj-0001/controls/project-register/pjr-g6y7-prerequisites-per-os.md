@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-g6y7-prerequisites-per-os
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-03T22:26:05Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-03T22:50:24Z"
+  conclusion: 入門ガイド（日本語・英語）の冒頭に前提の節を作り、OS ごとの準備、Git の名前とメール、agent の CLI（Claude Code・Codex・OpenCode）の導入とログインをまとめた。ほかの箇所は前提の節を参照する。README と英語版の Node.js の版を 22.17 にそろえ、README の wikilink を文書サイトの URL に直した。公式の手順の URL が実在することを確かめた
 ---
 
 # PJR-G6Y7 入門ガイドに OS ごとの前提の節を作り、Node.js の版の食い違いを直す
