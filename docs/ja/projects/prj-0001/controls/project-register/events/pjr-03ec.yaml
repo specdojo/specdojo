@@ -180,3 +180,35 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_06c9889fae504596a695b3c317ccc96b
+- v: 1
+  id: reg_7c06b2f8cf99475ab7cfdcb2116b1c8f
+  ts: "2026-12-03T14:38:57Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 3 回の実行の差分と、Windows の CI（run 47118301959）で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: Windows の単体テストの失敗を 49 ファイルから 0 にした（直した 5 ファイルを含め、run 47118301959 で通った）。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れは別の項目で扱い、continue-on-error は Windows が安定して通るまで残す
+  previous_event_id: reg_f1a5063c0b3f4275a0f8584a2799eaf5
+- v: 1
+  id: reg_70a61e0dc44a4915b43802a888219d76
+  ts: "2026-12-03T14:39:31Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: 結論の失敗の件数を正しくした
+  changes:
+    - field: conclusion
+      from: Windows の単体テストの失敗を 49 ファイルから 0 にした（直した 5 ファイルを含め、run 47118301959 で通った）。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れは別の項目で扱い、continue-on-error は Windows が安定して通るまで残す
+      to: Windows の単体テストの失敗を 49 ファイルから 1 ファイルに減らした。この項目で直した 48 ファイルは run 47118301959 で通った。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れ（前の run では通っていた）は PJR-TZB4 で扱い、continue-on-error は Windows が安定して通るまで残す
+  previous_event_id: reg_7c06b2f8cf99475ab7cfdcb2116b1c8f
