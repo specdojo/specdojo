@@ -37,6 +37,7 @@ Dev Container を使わない場合も導入準備を 1 か所で確認できる
 - CLI の動き・doctor の判定・設定は変えない。
 - 作業を終える前に `npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 2 回目の実行（2026-12-04）: README.ja.md と README.md は GitHub と npm の上で表示され、wikilink が解決しない。README の中の wikilink（今回足した入門ガイドの「前提」への参照と、前からある `orchestrator-operation-guide` への参照）を、README のほかの箇所と同じく文書サイトの URL（`https://specdojo.github.io/specdojo/ja/...` / `.../en/...` の `.html`）への Markdown リンクに置き換える。見出しへのリンクは、文書サイトの見出しの anchor が確かめられる場合だけ付ける。OpenCode の公式手順の URL は、版の付かない `https://opencode.ai/docs/` を使う。ほかの内容は変えない。
 
 ## 4. 作業内容
 

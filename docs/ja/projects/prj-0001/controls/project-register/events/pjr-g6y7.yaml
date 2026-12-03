@@ -64,3 +64,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_63167903c4134f45b6ad8811dfe6e25f
+- v: 1
+  id: reg_6fb32735ca4b424f81841831aabc244f
+  ts: "2026-12-03T22:43:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: README の wikilink を直す 2 回目を完了条件に足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_4bf26eb6dc574ddca067b518d0bcf356
