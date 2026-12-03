@@ -54,3 +54,16 @@
       from: _TODO_
       to: "2026-12-04"
   previous_event_id: reg_905b6ae3fc834e3e87e1d60275eb7b5a
+- v: 1
+  id: reg_d27159bdb9484ae6bdfd8d0b597a4079
+  ts: "2026-12-03T17:08:48Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が決めていない期限を書いていたため外した
+  changes:
+    - field: due
+      from: "2026-12-04"
+      to: "-"
+  previous_event_id: reg_13ee009cc69d4e658b6c9b060385bcd1

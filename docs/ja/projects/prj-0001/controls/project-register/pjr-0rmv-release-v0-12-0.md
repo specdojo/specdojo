@@ -11,7 +11,7 @@ specdojo:
   priority: high
   owner: DEV
   registered_at: "2026-12-03T13:51:26Z"
-  due_on: "2026-12-04"
+  due_on: null
 ---
 
 # PJR-0RMV v0.12.0 をリリースする
