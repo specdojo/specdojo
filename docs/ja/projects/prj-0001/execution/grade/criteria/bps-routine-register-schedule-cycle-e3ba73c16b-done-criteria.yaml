@@ -2,12 +2,12 @@
 id: bps-routine-register-schedule-cycle-grade-criteria
 document: bps-routine-register-schedule-cycle
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md
-graded_at: "2026-11-30T15:41:56.753Z"
+graded_at: "2026-12-03T16:44:54.739Z"
 graded_by: opus-review-executor
 content_hash: 46a1be51585d716bc25f38b0e98136d8180bb3ebf8ef2771f6fb0299e713b395
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -33,7 +33,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: E-01 と E-02 の上限到達の経路に対応する受入観点がなく、上限の値も正本もないため、テストシナリオとの対応を確認できない
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
