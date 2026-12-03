@@ -19,7 +19,7 @@ specdojo:
 
 ## 1. 概要
 
-_TODO_: 実施すべき作業と、その作業が必要になった理由を 1〜3 文で記載する。
+Dev Container を使わない場合も導入準備を 1 か所で確認できるよう、入門ガイドに OS ごとの前提をまとめる。README と日英の入門ガイドの Node.js 最低版を、実装の 22.17 以上にそろえる。
 
 ## 2. 入力
 
@@ -40,14 +40,36 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                      | 担当   | 状態 | メモ                                                                                                                        |
+| --- | ----------------------------------------- | ------ | ---- | --------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 日英の入門ガイドに OS 別の前提を集約      | DEV    | done | 4 環境の導入例・doctor の指定、Git の設定、3 CLI の導入・ログインを追加。既存の重複は参照へ置換し、Windows 固有の説明は維持 |
+| 2   | README と翻訳情報を更新                   | DEV    | done | README 2 言語の Node.js 最低版を 22.17 以上へ修正し、前提の節へ案内。英語ガイドの `translated_from` を更新                  |
+| 3   | 公式情報と実装との整合を確認              | DEV    | done | 2026-12-04 に公式手順を確認。`package.json` の `engines`、doctor の hint、Dev Container の生成処理と照合                    |
+| 4   | executor の整形・カタログ・履歴リンク検査 | DEV    | done | Prettier で整形。カタログ・履歴リンク検査は終了コード 0。カタログには既存の参照先・再エクスポートの警告あり                 |
+| 5   | Markdown lint と親の検証                  | runner | open | pipeline 指示により executor での実行は禁止。`npm run lint:md` を含む指定検査を executor 終了後に親 runner が実行する       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容と成果物
+
+- 日本語・英語の入門ガイドの冒頭に「前提」を追加。macOS、Windows ＋ Git Bash、Linux・WSL、Dev Container の道具・導入例・doctor の確認コマンドを表にし、Git の名前とメール、Claude Code・Codex・OpenCode の導入とログインを集約した。
+- CLI の公式手順は autolink で記載。Claude Code と Codex の npm 導入例を doctor の hint とそろえ、OpenCode は生成処理で採用する `opencode-ai` の公式 V1 手順を参照した。doctor は認証状態を確認しないことも明示した。
+- 「ワークスペースの準備と導入」「使う環境のパターン」「Windows と Git Bash で使う」は新設の節への参照へ整理。Windows 固有の長いパス・改行・`cmd.exe` の説明は残した。
+- `README.ja.md`・`README.md` の最低版を Node.js 22.17 以上に修正して前提へ案内し、英語ガイドへ同じ内容を反映した。`translated_from.source_hash` は整形後の日本語正本全体の SHA-256、日付は 2026-12-04 とした。
+- CLI の動作・doctor の判定・設定・`CHANGELOG.md` は変更していない。
+
+### 検証と申し送り
+
+- executor の検査は作業内容の No. 4 のとおり。Markdown だけの変更のため、ファイル単位の YAML schema 検査は適用外。
+- 個票の完了条件にある Markdown lint は、pipeline 指示に従い親 runner の `npm run lint:md` に委ねる。その他の指定済み親検証も executor 終了後の結果を確認すること。executor は result を編集せず、本節の内容と検証結果を reporter・runner へ引き継ぐ。
+
+### CHANGELOG に書く事項
+
+- 区分: 不具合修正（Fixed）
+- 行の文案: 入門ガイドの日英版に OS ごとの前提と agent CLI の導入・ログイン手順を集約し、README と入門ガイドの Node.js 最低版を 22.17 以上に統一した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:quick-start-guide|Quick Start ガイド]]
+- [[specdojo:command-reference|CLIコマンドリファレンス]]（doctor の確認項目）
+- [[specdojo:remote-host-development-guide|常時稼働ホスト運用ガイド]]（Dev Container の構成）
