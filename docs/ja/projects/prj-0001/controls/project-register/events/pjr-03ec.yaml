@@ -164,3 +164,19 @@
       from: in-progress
       to: review
   previous_event_id: reg_7049824bb98a4a2a81a0c6e5497db86d
+- v: 1
+  id: reg_f1a5063c0b3f4275a0f8584a2799eaf5
+  ts: "2026-12-03T13:59:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 文書サイトのビルドが {…} を属性と読んで止まるため、エラーの文をコードの書式にした
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_06c9889fae504596a695b3c317ccc96b
