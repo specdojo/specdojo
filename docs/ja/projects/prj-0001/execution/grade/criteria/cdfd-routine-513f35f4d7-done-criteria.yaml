@@ -2,12 +2,12 @@
 id: cdfd-routine-grade-criteria
 document: cdfd-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
-graded_at: "2026-12-02T10:50:40.418Z"
-graded_by: opus-review-executor
-content_hash: dde992816a012ab858049c63d52e3acef628417d401a77cfa583d0eee3da996a
+graded_at: "2026-12-03T15:49:07.601Z"
+graded_by: sol-review-executor
+content_hash: 23cac885887f05a70889efada41dc2720b9acf6286f0970263a1b7b9405bbf7c
 summary:
-  satisfied: 3
-  unsatisfied: 0
+  satisfied: 2
+  unsatisfied: 1
   total: 3
 criteria:
   - id: DC-001
@@ -27,4 +27,5 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 取りこぼしの探索上限・超過時の扱いと、中断後に安全に再実行・結果補正・履歴補完できる条件が確定または具体的に参照されていない。
