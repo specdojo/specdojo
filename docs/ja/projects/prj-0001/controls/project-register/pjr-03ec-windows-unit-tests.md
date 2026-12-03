@@ -59,7 +59,7 @@ windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、
 | `tests/src/exec/validation-metrics.test.ts`                  | AssertionError: expected [ 'tests\active.test.ts' ] to deeply equal [ 'tests/active.test.ts' ]                                                                             |
 | `tests/src/exec/watch-control.test.ts`                       | AssertionError: expected undefined to be 12 // Object.is equality                                                                                                          |
 | `tests/src/exec/worktree.test.ts`                            | AssertionError: expected { …(2) } to deeply equal { …(2) }                                                                                                                 |
-| `tests/src/grade/grade.test.ts`                              | AssertionError: expected [ …(350) ] to deep equally contain StringContaining{…}                                                                                            |
+| `tests/src/grade/grade.test.ts`                              | `AssertionError: expected [ …(350) ] to deep equally contain StringContaining{…}`                                                                                          |
 | `tests/src/init/environment.test.ts`                         | AssertionError: expected +0 not to be +0 // Object.is equality                                                                                                             |
 | `tests/src/job/job.test.ts`                                  | AssertionError: expected +0 not to be +0 // Object.is equality                                                                                                             |
 | `tests/src/job/noop.test.ts`                                 | Error: Invalid plan conventions reference: C:/Users/RUNNER~1/AppData/Local/Temp/specdojo-job-noop-U3Dkaq/repo/execution/conventions/c24e4bdb0ed7b384ec30cc8890c1a156f87bd7 |
@@ -112,7 +112,7 @@ windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、
   - `tests/src/grade/run.test.ts`: Error: EBUSY: resource busy or locked, rmdir 'C:\Users\RUNNER~1\AppData\Local\Temp\specdojo-grade-run-UKLgsc'
   - `tests/src/job/noop.test.ts`: AssertionError: expected true to be false // Object.is equality
   - `tests/src/project/playbook.test.ts`: AssertionError: expected 'docs/p/030-project-management/pm-orch…' to be 'docs\p\030-project-management\pm-orch…' // Object.is equality
-  - `tests/tools/grade-per-document.test.ts`: AssertionError: expected [ …(23) ] to deep equally contain StringMatching{…}
+  - `tests/tools/grade-per-document.test.ts`: `AssertionError: expected [ …(23) ] to deep equally contain StringMatching{…}`
   - `tests/tools/lint-mermaid.test.ts`: Error: Cannot find module '@mermaid-js/mermaid-cli'
 - 3 回目の実行（2026-12-03）: 2 回目の後の CI（commit 68efc49e2e、Actions の run 46970605196）で、Windows の単体テストは 5 ファイル（11 件）の失敗に減った。次の 5 ファイルを 1 回目と同じ分け方で直し、対応結果に 3 回目の表を足す。製品の不具合（Windows の利用者にも起きるもの）かテストの書き方かを、ファイルごとに見分けて書く。各ファイルの最初のエラー:
   - `tests/src/devcontainer/scaffold.test.ts`（2 件）: 期待値が `Installed Emacs init: C:\Users\...` なのに、出力は `/tmp/...` の POSIX のパスになっている（Vim も同じ）。

@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_30cae9b90ef7433bb101d254a4e56856
+  ts: "2026-12-03T13:41:17Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: grade run --commit が、消した途中の状態のファイルの削除を commit に入れない
+    - field: description
+      from: ""
+      to: grade run --commit は grade の結果を commit するが、終わって消した途中の状態のファイル（execution/grade/pipeline の json）が git に入っていると、その削除を commit に入れず、作業ツリーに削除が残る。--commit の対象に、その文書の途中の状態のファイルの削除を含める
+    - field: input
+      from: ""
+      to: '["2026-12-03 の cdfd-mermaid の grade（run id hfr7-kata-r4-2026-12-03）で、結果は 0b32f249c9 で commit されたが、cdfd-mermaid-rulebook-030c7311d187.json の削除が作業ツリーに残った。オーケストレーターが 97c895fd4b で手で commit した","途中の状態のファイルは、前に手で commit したときなどに git に入っていた（pipeline には 6 件が追跡されていた）","利用者の判断（2026-12-03）: v0.12.0 には入れない。担当 DEV、期限 2026-12-31"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-03"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-2QBJ"]'
+- v: 1
+  id: reg_0fe430564e814b2e878c0c03c1ef0123
+  ts: "2026-12-03T13:41:35Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: difficulty
+      from: "-"
+      to: easy
+  previous_event_id: reg_30cae9b90ef7433bb101d254a4e56856
