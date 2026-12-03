@@ -6,10 +6,10 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-03T23:22:53.001Z",
-    "completed_at": "2026-12-03T23:29:00.512Z",
+    "started_at": "2026-12-03T23:45:14.885Z",
+    "completed_at": "2026-12-03T23:46:44.780Z",
     "exit_code": 0,
-    "attempts": 2
+    "attempts": 1
   },
   "changes": [
     {
@@ -67,85 +67,33 @@
       "status": "M"
     },
     {
-      "path": "docs/ja/specdojo/guides/register-operation-guide.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/references/command-reference.md",
-      "status": "M"
-    },
-    {
-      "path": "src/commands/build.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/commands/init.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/run/register-command.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/grade/command-run.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/register/create-commands.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/register/transition-commands.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/grade/run.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/register/commands.test.ts",
-      "status": "M"
-    },
-    {
       "path": "tests/src/commands/deprecated-options.test.ts",
       "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 12,
-    "summary": ".../pjr-41ms-deprecate-compat-aliases.md           | 28 +++----\n .../20261203T232144Z-868b3c74/pipeline-state.json  | 10 +--\n .../ja/specdojo/guides/register-operation-guide.md |  2 +-\n docs/ja/specdojo/references/command-reference.md   | 13 ++--\n src/commands/build.ts                              | 11 ++-\n src/commands/init.ts                               | 19 ++++-\n src/exec/run/register-command.ts                   |  7 ++\n src/grade/command-run.ts                           |  9 ++-\n src/register/create-commands.ts                    | 13 +++-\n src/register/transition-commands.ts                |  7 ++\n tests/src/grade/run.test.ts                        | 27 +++++++\n tests/src/register/commands.test.ts                | 90 +++++++++++++++++++++-\n 12 files changed, 201 insertions(+), 35 deletions(-)"
+    "summary": ".../pjr-41ms-deprecate-compat-aliases.md           |  7 +-\n .../20261203T232144Z-868b3c74/pipeline-state.json  | 12 +--\n .../ja/specdojo/guides/register-operation-guide.md |  2 +-\n docs/ja/specdojo/references/command-reference.md   | 13 ++--\n src/commands/build.ts                              | 11 ++-\n src/commands/init.ts                               | 19 ++++-\n src/exec/run/register-command.ts                   |  7 ++\n src/grade/command-run.ts                           |  9 ++-\n src/register/create-commands.ts                    | 13 +++-\n src/register/transition-commands.ts                |  7 ++\n tests/src/grade/run.test.ts                        | 27 +++++++\n tests/src/register/commands.test.ts                | 90 +++++++++++++++++++++-\n 12 files changed, 192 insertions(+), 25 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx prettier --check src tests/src/commands/deprecated-options.test.ts tests/src/register/commands.test.ts tests/src/grade/run.test.ts docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/register-operation-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-41ms-deprecate-compat-aliases.md",
+      "command": "npx prettier --check tests/src/commands/deprecated-options.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-41ms-deprecate-compat-aliases.md",
       "status": "passed",
-      "summary": "All matched files use Prettier code style"
+      "summary": "変更した 2 ファイルとも整形済み"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "passed",
-      "summary": "exit 0、変更した個票を含め違反なし"
-    },
-    {
-      "source": "executor",
-      "command": "npm run check:src-imports",
-      "status": "passed",
-      "summary": "src runtime imports are declared in dependencies or peerDependencies"
-    },
-    {
-      "source": "executor",
-      "command": "npx vitest run --config vitest.unit.config.ts tests/src/commands/deprecated-options.test.ts tests/src/register/commands.test.ts tests/src/grade/run.test.ts tests/src/commands/build-command.test.ts tests/src/commands/init.test.ts",
-      "status": "passed",
-      "summary": "203 tests passed（全件の test:unit は親 runner が実行）"
+      "summary": "すべて valid と表示され、エラーの行はない。パイプ経由で実行したため終了コードは確かめていない"
     },
     {
       "id": "lint-ts",
       "source": "runner",
       "command": "npm run lint:ts",
-      "status": "failed",
-      "summary": "exit 1: > specdojo@0.12.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1128). Maximum allo\n… output omitted …\nrktrees/prj-0001-PJR-41MS/src/shared/specdojo-config.ts\n  1277:1  warning  File has too many lines (1281). Maximum allowed is 1000  max-lines\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/tests/src/commands/deprecated-options.test.ts\n   7:35  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports\n  11:35  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports\n\n✖ 51 problems (2 errors, 49 warnings)"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1128). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/shared/specdojo-config.ts\n  1277:1  warning  File has too many lines (1295). Maximum allowed is 1000  max-lines\n\n✖ 49 problems (0 errors, 49 warnings)"
     },
     {
       "id": "lint-md-changed",
@@ -182,21 +130,21 @@
       "source": "runner",
       "command": "npm run lint:mermaid",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8698 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8700 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
     },
     {
       "id": "lint-d2",
       "source": "runner",
       "command": "npm run lint:d2",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8698 file(s), 49 diagram(s), 49 passed, 0 error"
+      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8700 file(s), 49 diagram(s), 49 passed, 0 error"
     },
     {
       "id": "test-docs",
       "source": "runner",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 8ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1567}\n\n Test Files  19 passed (19)\n      Tests  533 passed (533)\n   Start at  08:29:24\n   Duration  2.51s (transform 4.81s, setup 692ms, import 7.22s, tests 5.69s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 6ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1548}\n\n Test Files  19 passed (19)\n      Tests  533 passed (533)\n   Start at  08:47:09\n   Duration  2.46s (transform 4.48s, setup 675ms, import 7.08s, tests 5.74s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
     },
     {
       "id": "test-integration",
@@ -298,18 +246,18 @@
       "id": "typecheck",
       "source": "runner",
       "command": "npm run typecheck",
-      "status": "failed",
-      "summary": "exit 2: > specdojo@0.12.0 typecheck\n> tsc -b --noEmit\n\ntests/src/commands/deprecated-options.test.ts(29,63): error TS2344: Type '\"write\"' does not satisfy the constraint '\"timeout\" | \"readable\" | \"pending\" | \"rows\" | \"columns\" | \"closed\" | \"isTTY\" | \"autoSelectFamilyAttemptedAddresses\" | \"bufferSize\" | \"bytesRead\" | \"bytesWritten\" | \"connecting\" | ... 27 more ... | \"fd\"'."
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 typecheck\n> tsc -b --noEmit"
     },
     {
       "id": "test-unit",
       "source": "runner",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "related tests only (80 of 296 test files depend on the changed files): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/agent/helpers/orchestrator-scenario.test.ts tests/agent/orchestrator-quick-start.agent.test.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/commands/build-command.test.ts tests/src/commands/build-freshness.test.ts tests/src/commands/build.test.ts tests/src/commands/deprecated-options.test.ts tests/src/commands/init-isolation.test.ts tests/src/co\n… output omitted …\nustomer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-sqRiRB/target). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-Shn28c/target). Operations using this external project will fail.\nWARN: tml-index.yaml is deprecated. Mov…",
+      "summary": "related tests only (81 of 297 test files depend on the changed files): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/agent/helpers/orchestrator-scenario.test.ts tests/agent/orchestrator-quick-start.agent.test.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/commands/build-command.test.ts tests/src/commands/build-freshness.test.ts tests/src/commands/build.test.ts tests/src/commands/deprecated-options.test.ts tests/src/commands/init-isolation.test.ts tests/src/co\n… output omitted …\nustomer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-k7MZdB/target). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-EY4lhQ/target). Operations using this external project will fail.\nWARN: tml-index.yaml is deprecated. Mov…",
       "test_selection": {
         "mode": "related",
-        "reason": "80 of 296 test files depend on the changed files",
+        "reason": "81 of 297 test files depend on the changed files",
         "selected_tests": [
           "tests/agent/helpers/orchestrator-scenario.test.ts",
           "tests/agent/orchestrator-quick-start.agent.test.ts",
@@ -390,7 +338,8 @@
           "tests/src/shared/dist-freshness.test.ts",
           "tests/src/shared/platform-spawn.test.ts",
           "tests/src/shared/reference-directories.test.ts",
-          "tests/src/shared/spawn-self.test.ts"
+          "tests/src/shared/spawn-self.test.ts",
+          "tests/src/shared/viewpoints-scaffold.test.ts"
         ],
         "omitted_tests": [
           "tests/docs/specdojo/schemas/dct-schema.test.ts",
@@ -613,38 +562,16 @@
       }
     }
   ],
-  "rate_limit_events": [
-    {
-      "action": "fallback",
-      "trigger": "rate_limit",
-      "from_actor": "sol-executor",
-      "to_actor": "opus-executor",
-      "resumed_at": "2026-12-03T23:23:13.587Z"
-    }
-  ],
-  "final_message": "DWN5 の O1 とした互換指定（exec run --agent-config、register wait --conclusion、build --scope、grade run --stage-1-executor、init --devcontainer-preset none/-、authoring の追加 --target）に、標準エラーの非推奨警告と置き換え例を追加した。受理と結果は変えていない。今の develop の上で作り直し、grade run の両方指定のテストは process.exit を受け止めて確かめる形にした。コマンドリファレンス・登録簿運用ガイドと個票も更新した。",
+  "final_message": "親の検証で落ちた typecheck（`vi.spyOn` の型引数による TS2344）と lint-ts（`import()` の型注釈が `consistent-type-imports` に当たる）を、tests/src/commands/deprecated-options.test.ts を既存のテストの書き方に合わせて直した（`import type * as` と `MockInstance`）。あわせて個票に残っていた `_TODO_` 2 か所（概要と関連ドキュメント）を埋め、対応結果に今回の再開での修正を書き足した。リポジトリ全体の typecheck・lint:ts・test:unit は親 runner が実行する。",
   "completion_status": "complete",
   "handoff": [
-    "CHANGELOG に書く事項は個票の対応結果に書いた。区分は「非推奨」、行の文案は個票のとおり。受理を外す版は `_UNDECIDED_` で、利用者が決める。",
-    "警告は `warnDeprecated` により指定の種類ごとに 1 プロセスで 1 回出す。テストでは `vi.resetModules()` で数え直している。"
+    "再開（2026-12-04）: tests/src/commands/deprecated-options.test.ts の型注釈と import を直した。ファイル単体の tsc（`tsconfig.test.json`）・ESLint・Prettier・vitest（12 件）は成功。リポジトリ全体の typecheck・lint:ts・test:unit は親 runner が確かめる。"
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-41MS/20261203T232144Z-868b3c74/executor.log",
-      "bytes": 5558,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-41MS/20261203T232144Z-868b3c74/parent-validation-attempt-1-lint-ts.log",
-      "bytes": 9665,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-41MS/20261203T232144Z-868b3c74/parent-validation-attempt-1-typecheck.log",
-      "bytes": 457,
+      "bytes": 3276,
       "truncated": false
     }
   ]

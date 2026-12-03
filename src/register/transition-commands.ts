@@ -1,5 +1,6 @@
 import type { Command } from "commander";
 import { readFileSync } from "node:fs";
+import { warnDeprecated } from "../shared/deprecation.js";
 import { inlineCodeAnglePlaceholders } from "../shared/text.js";
 import { nowUtcTimestamp } from "./date.js";
 import { CELL_NONE, type PjrItem } from "./item.js";
@@ -309,6 +310,12 @@ export function registerTransitionCommands(
   waitCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(waitCmd);
   waitCmd.action(async (opts) => {
+    if (opts.conclusion !== undefined) {
+      warnDeprecated(
+        "register wait --conclusion",
+        'Use --reason instead (e.g. `specdojo register wait --id PJR-XXXX --reason "<text>"`).',
+      );
+    }
     await runForIds("wait", opts, (id) => (context) => {
       if (opts.reason !== undefined && opts.conclusion !== undefined) {
         throw new Error("Specify only one of --reason or --conclusion");

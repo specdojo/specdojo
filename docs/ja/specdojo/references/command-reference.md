@@ -98,7 +98,7 @@ provider、exec、Dev Container、tmux、Git hook、Slidev の順に質問しま
 | `--workspace-name <name>`      | Dev Container 内で使う親ディレクトリ名                                     | ホスト側の親名                                    |
 | `--dry-run`                    | 作成・変更予定だけを表示する                                               | 書き込む                                          |
 
-`--devcontainer-preset none` は後方互換のため受け付け、`minimal` と同じ構成として扱います。
+`--devcontainer-preset none` と `-` は非推奨です。この版では `minimal` と同じ構成として受け付け、標準エラーに `--devcontainer-preset minimal` への置き換え例を出します。`minimal` を指定してください。
 `init --yes --devcontainer --devcontainer-preset full` は Slidev も追加します。Dev Container の
 `full` は VS Code 拡張 `antfu.slidev` も含み、`minimal` / `recommended` は含みません。
 拡張の選択とリポジトリの npm・整形設定は独立しているため、`--no-slidev` は拡張を外しません。
@@ -604,7 +604,7 @@ specdojo schedule strategy generate \
 
 既定値は個票へ書き込まず、共通関数で利用時に解決します。優先順位と設定例は [[specdojo:specdojo-config-reference|設定リファレンス]] を参照してください。この段階では exec の commit メッセージやブランチ名には反映しません。
 
-`--approach` を指定する場合、通常は `--target` が 1 件だけ必須です。成果物を作成・修正する approach の対象は、成果物カタログを優先して doc id を解決します。カタログがなくても、既存文書は文書索引と frontmatter から、新規文書は明示したパスと rulebook から解決できます。kata maintenance の対象は文書索引で解決し、approach に対応する kata 種別との一致も書き込み前に検証します。kata authoring は `--target` を新しい kata ID、`--source` を 0 件以上の読み取り専用の手本とします。互換性のため、2 個目以降の `--target` も `--source` と同じ手本として扱います。
+`--approach` を指定する場合、通常は `--target` が 1 件だけ必須です。成果物を作成・修正する approach の対象は、成果物カタログを優先して doc id を解決します。カタログがなくても、既存文書は文書索引と frontmatter から、新規文書は明示したパスと rulebook から解決できます。kata maintenance の対象は文書索引で解決し、approach に対応する kata 種別との一致も書き込み前に検証します。kata authoring は `--target` を新しい kata ID、`--source` を 0 件以上の読み取り専用の手本とします。2 個目以降の `--target` を手本として扱う旧入力は非推奨です。この版では `--source` と同じ手本として受け付け、標準エラーに `--source` への置き換え例を出します。
 
 `sample-maintenance` は `type` を見ず、対象 `id` の末尾が `-sample` かどうかで判定します。利用者の authority の sample も同じ規則です。recipe・template・rulebook の maintenance は従来どおり `type` の一致を検証します。sample の `type` の規約は [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] を参照してください。
 
@@ -712,13 +712,13 @@ specdojo register add --project prj-0001 --type todo --from PJR-AB12 \
 
 `--source` は次の順で解釈します。コロンの前が対象 project の `repos[].name` と一致すれば `<repo>:<path>`、一致せず値に `/` または拡張子があればプロジェクトリポジトリのパス、残りは文書索引で解決する doc id です。パスはファイル、ディレクトリ、glob を受け付けます。ディレクトリと glob はファイルへ展開し、重複を除いた合計が 100 件を超えると停止します。この上限は広すぎるパターンによる読み取り範囲と plan の肥大化を防ぐためです。プロダクトリポジトリの手本は plan に `$SPECDOJO_REPO_<NAME>/<path>` として載ります。カタログは必須ではなく、いずれの形も見つからなければ起票時と実行時に理由を示して停止します。
 
-新しい ID の authority、種類別の末尾、既存 ID との重複も起票時と実行時に検証します。既存 ID には対応する `*-maintenance` を使います。手本がカタログ成果物で、該当参照が `undecided` または未記入なら同じ実行で新 ID へ更新します。別 ID または `not-needed` なら上書きせず result へ申し送り、カタログ外とプロダクトリポジトリの手本は変更も参照更新もしません。互換性のため、新しい kata ID に続く 2 個目以降の `--target` も `--source` と同じ手本として受け付けます。`approach` を指定しない `--target` は複数回指定でき、従来どおり変更網羅検証の対象宣言として使えます。`register update` でも同じ検証を行います。
+新しい ID の authority、種類別の末尾、既存 ID との重複も起票時と実行時に検証します。既存 ID には対応する `*-maintenance` を使います。手本がカタログ成果物で、該当参照が `undecided` または未記入なら同じ実行で新 ID へ更新します。別 ID または `not-needed` なら上書きせず result へ申し送り、カタログ外とプロダクトリポジトリの手本は変更も参照更新もしません。新しい kata ID に続く 2 個目以降の `--target` を手本とする旧入力は非推奨です（警告を出して受け付けます）。手本は `--source` で指定してください。保存済みの個票の旧形式は警告なしで読み取ります。`approach` を指定しない `--target` は複数回指定でき、従来どおり変更網羅検証の対象宣言として使えます。`register update` でも同じ検証を行います。
 
 kata authoring は register 専用です。Schedule の task は対象成果物を起点にするため、「新しい kata ID + 0 件以上の手本」という target 契約を損なわずに表現できません。strategy の phase に指定した場合は plan 生成時に停止します。
 
 記帳系コマンドの `--commit` は、register の worktree 実行と同じ project の `register lifecycle` 枠を取得してから、記帳、`register build` 相当の検証・派生ビュー再生成、pathspec を限定した commit を行います。commit 対象はコマンドが新たに変更した個票・event・参照文書だけで、開始前からあるほかの変更を含めません。対象個票・event・参照文書に開始前の未 commit 変更がある場合は、既存差分との混在を避けるため記帳前に停止します。既定件名は `docs(register PJR-XXXX): <command> <title>` で、`-m` / `--message` により上書きできます。`git commit -m` と同じく `-m` は繰り返せ、各値を空行で区切った段落にします（1 つ目が件名、2 つ目以降が本文）。commit が hook などで失敗した場合は、原因と記帳済みで未 commit のファイルを標準エラー出力へ書き、終了コード 1 で終わります。commit の hook が整形して stage したファイルは、commit の後に index から HEAD へ戻し、staged のまま残しません。schedule の task の統合も同じ枠を取るため、記帳の commit の途中に始まった統合は、記帳の staged のファイルで失敗せずに commit の終わりを待ちます。`--dry-run --commit` は変更予定だけを表示し、枠の取得と commit は行いません。`--commit` では、項目ごとの書き込みのたびに派生ビューを作り直さず、commit の前の 1 回の再生成にまとめます。この再生成の検証と派生ビューは、個票の読み込みを 1 回で共有します。
 
-状態遷移の `close`・`reject`・`defer`・`reopen`・`start`・`wait`・`review` は、`--id` の繰り返しまたはカンマ区切り（`--id PJR-AAAA,PJR-BBBB`）で複数の項目を受け取ります。ほかのオプションは全項目に同じ値を使い、同じ ID を 2 回指定すると書き込まずに終了コード 1 で止まります。`--commit` では全項目を 1 回の commit（同期を有効にした project では 1 回の push）に入れ、既定の件名は `docs(register): <command> PJR-AAAA, PJR-BBBB`、本文は 1 行ずつ `- <ID>: <title>` です。`-m` の `{id}` はカンマで区切った ID の並びに置き換えます。どれかの項目の検証・書き込み・再生成が失敗した場合は、書き込んだ個票と event を HEAD へ戻し、どの項目も commit せずに終了コード 1 で止まります。`--commit` が無い場合は指定の順に書き、最初の失敗で止まります。
+状態遷移の `close`・`reject`・`defer`・`reopen`・`start`・`wait`・`review` は、`--id` の繰り返しまたはカンマ区切り（`--id PJR-AAAA,PJR-BBBB`）で複数の項目を受け取ります。ほかのオプションは全項目に同じ値を使い、同じ ID を 2 回指定すると書き込まずに終了コード 1 で止まります。`--commit` では全項目を 1 回の commit（同期を有効にした project では 1 回の push）に入れ、既定の件名は `docs(register): <command> PJR-AAAA, PJR-BBBB`、本文は 1 行ずつ `- <ID>: <title>` です。`-m` の `{id}` はカンマで区切った ID の並びに置き換えます。どれかの項目の検証・書き込み・再生成が失敗した場合は、書き込んだ個票と event を HEAD へ戻し、どの項目も commit せずに終了コード 1 で止まります。`--commit` が無い場合は指定の順に書き、最初の失敗で止まります。`wait` の旧 `--conclusion` は `--reason` の非推奨の別名です。この版では受け付け、標準エラーに `--reason` への置き換え例を出します。`close` などの終端コマンドの `--conclusion` は正規の指定です。
 
 別 project への `register add` は `--commit` が必須です。対象 project の登録簿に未 commit 変更がある場合、または統合ブランチがローカルに存在しない場合は、何も書き込まず終了コード 1 で停止します。元の worktree とブランチは変更しません。`close`、`reject` など別 project の状態遷移は受け付けず、対象 project の worktree での実行を案内します。
 
@@ -818,6 +818,7 @@ schedule の `exec resume --task <task-id> --resume-from executor` は、executo
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `--task <task-id>`                      | 対象タスクを指定する                                                                                     | 状態遷移系 / `run` / `plan`                                                                         |
 | `--by <actor>`                          | 実行 actor / agent の nickname を指定する（手動ターゲットの agent 選択も兼ねる）                         | 状態遷移系 / `run` / `resume` / `worktree agent`                                                    |
+| `--exec-defaults <path>`                | 読む exec-defaults を指定する。旧 `--agent-config` は非推奨（併用時はこちらを優先）                      | `run`                                                                                               |
 | `--edit-by <nickname>`                  | `--auto` バッチで edit タスクに使う agent nickname                                                       | `run --auto` / `resume`                                                                             |
 | `--review-by <nickname>`                | `--auto` の review タスク、または register の統合後 review に使う agent nickname                         | `run --auto` / `run --register --post-review` / `resume`                                            |
 | `--strategy <name>`                     | 選択戦略を切り替える（`critical-first` 既定 / `fifo`）                                                   | `scheduler` / `run --auto`                                                                          |
@@ -1174,7 +1175,7 @@ specdojo grade validate --target kata --project prj-0001
 
 `--isolate-pipeline-state` は、文書別の再試行状態を共有の `<execution_path>/grade/pipeline/` から run 保存先の `pipeline/` へ分離します。`--work-dir` を併用すればその配下になります。再開判定では共有 state を使わず、連続失敗回数と再試行上限も run 内だけで管理し、共有 state の更新・削除は行いません。同じ引数と run ID なら失敗段から再開し、成功後は自分の state だけを削除します。Schedule の review 前の grade はこのオプションを常に指定し、他 run の checkpoint を失敗状態の更新で変更しません。分離した状態は `grade state --exhausted` や `grade list --incomplete` の共有状態一覧には含めません。正本の評価結果と完了条件詳細の保存先、および project 単位の grade 排他制御は変わりません。
 
-`--by`（別名 `--stage-1-executor`）を省略すると、名簿の有効な review executor を既存の priority 規則で選びます。該当しなければ旧形式の review agent を選びます。別名で指定してもサイドカーの `graded_by` と run 記録には実体名を残します。`--exec-defaults` で起動設定を引き継げます。`--dry-run` は選択と actor を表示し、agent の起動とファイル更新を行いません。同一 project の grade 実行は排他制御します。
+`--by` を省略すると、名簿の有効な review executor を既存の priority 規則で選びます。該当しなければ旧形式の review agent を選びます。別名で指定してもサイドカーの `graded_by` と run 記録には実体名を残します。`--exec-defaults` で起動設定を引き継げます。旧 `--stage-1-executor` は `--by` の非推奨の別名です。この版では受け付け、標準エラーに `--by` への置き換え例を出します。両方を指定するとエラーで止まります。`--dry-run` は選択と actor を表示し、agent の起動とファイル更新を行いません。同一 project の grade 実行は排他制御します。
 
 `--if-busy fail|wait` は同一 project の grade が実行中の場合の動作を指定します。省略時と `fail` は即時エラー、`wait` は既存 run の lock 解放を待って実行します。待機方針は同じ run ID の再開条件に含めません。Schedule の review 前の grade は `wait` を指定します。
 
@@ -1417,7 +1418,7 @@ specdojo exec worktree prune --project prj-0001
 
 schedule は track の明示と上書きの判断が必要なため、一括 `build` に含めません。`specdojo build --only schedule --project prj-0001 --track launch --force` で生成し、実行状態も更新する場合は続けて `exec refresh` を実行します。
 
-`--dry-run` は全区分で子コマンドの実行予定だけを表示し、ファイルを書き込みません。固有オプションは対応する `--only` と組み合わせます。旧 `build --scope <区分>` と `--scope all` は内部互換用として受け付けます。`--only` と `--scope` は併用できません。
+`--dry-run` は全区分で子コマンドの実行予定だけを表示し、ファイルを書き込みません。固有オプションは対応する `--only` と組み合わせます。旧 `build --scope <区分>` と `--scope all` は非推奨です。この版では受け付け、標準エラーに置き換え例を出します。`--scope <区分>` は `--only <区分>` に置き換え、`--scope all` は指定を省いてください。`--only` と `--scope` は併用できません。
 
 `build --skip-fresh` は既定の段のうち、前回 `--skip-fresh` で成功した時から入力が変わった段だけを実行します。`docs:dev` の前段の `specdojo-docs-site generate --skip-if-fresh` が使います。段ごとの入力ファイルのパス・サイズ・更新時刻、CLI の実装、`.specdojo/` の設定、`SPECDOJO_*` 環境変数、依存する前段の判定から鍵を作り、`node_modules/.cache/specdojo/build-steps.json` に記録した鍵と比べます。`generated/` の生成物は入力に数えません。exec・register・dashboard は日付が変わっても作り直します。記録した出力が欠けた段、依存する前段を作り直す段、`repos` があり入力を repo の中で数えられない場合は作り直します。既定の段は `external_projects` の別リポジトリを読まないため、`external_projects` があっても判定します。`--only` とは併用できません。`--skip-fresh` を付けない `build` は従来どおり全段を実行します。
 

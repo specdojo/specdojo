@@ -1,0 +1,138 @@
+parent validation: lint-ts
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.12.0 lint:ts
+> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'
+
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/catalog/catalog.ts
+  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/dashboard/dashboard.ts
+  1144:1  warning  File has too many lines (1128). Maximum allowed is 1000  max-lines
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/devcontainer/scaffold.ts
+  275:8  warning  Async function 'renderDevcontainerFiles' has too many lines (272). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/commands.ts
+  131:8  warning  Function 'registerExecCommands' has too many lines (635). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/parent-validation.ts
+  1167:1  warning  File has too many lines (1002). Maximum allowed is 1000  max-lines
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/reporter.ts
+  1198:1  warning  File has too many lines (1137). Maximum allowed is 1000  max-lines
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/agent-pipeline.ts
+  144:8  warning  Async function 'runReporterStage' has too many lines (228). Maximum allowed is 200  max-lines-per-function
+  416:8  warning  Async function 'runAgentPipeline' has too many lines (257). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/agent.ts
+  684:8  warning  Async function 'runWithRetry' has too many lines (294). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/in-place.ts
+  304:8  warning  Async function 'runInPlaceMode' has too many lines (524). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/job.ts
+    97:1  warning  Async function 'runCommandJobMode' has too many lines (251). Maximum allowed is 200    max-lines-per-function
+   563:1  warning  Async function 'runJobWorktreeMode' has too many lines (307). Maximum allowed is 200   max-lines-per-function
+   881:1  warning  Async function 'runJobModeUnchecked' has too many lines (206). Maximum allowed is 200  max-lines-per-function
+  1046:1  warning  File has too many lines (1098). Maximum allowed is 1000                                max-lines
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/lifecycle-commands.ts
+  560:8  warning  Async function 'runResumeMode' has too many lines (368). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/register-command.ts
+   27:8   warning  Function 'registerRunCommand' has too many lines (436). Maximum allowed is 200  max-lines-per-function
+  188:37  warning  Async arrow function has too many lines (276). Maximum allowed is 200           max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/register-core.ts
+  421:8  warning  Async function 'runSingleRegisterItem' has too many lines (269). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/register-mode.ts
+  65:8  warning  Async function 'runRegisterMode' has too many lines (339). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/register-post-review.ts
+  383:8  warning  Async function 'runRegisterPostReview' has too many lines (224). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/register-resume.ts
+  301:8  warning  Async function 'resumeSingleRegisterItemWorktree' has too many lines (511). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/register-worktree.ts
+   219:1  warning  Async function 'integrateRegisterWorktreeRun' has too many lines (423). Maximum allowed is 200   max-lines-per-function
+   685:8  warning  Async function 'runSingleRegisterItemWorktree' has too many lines (437). Maximum allowed is 200  max-lines-per-function
+   757:5  warning  Async arrow function has too many lines (276). Maximum allowed is 200                            max-lines-per-function
+  1096:1  warning  File has too many lines (1054). Maximum allowed is 1000                                          max-lines
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/schedule-mode.ts
+  119:8  warning  Async function 'runBatchMode' has too many lines (332). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/schedule-prepare.ts
+  339:8  warning  Async function 'prepareSingleTask' has too many lines (471). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/run/schedule-task.ts
+   121:8   warning  Async function 'runPreparedTask' has too many lines (850). Maximum allowed is 200  max-lines-per-function
+   615:78  warning  Async arrow function has too many lines (365). Maximum allowed is 200              max-lines-per-function
+  1062:1   warning  File has too many lines (1059). Maximum allowed is 1000                            max-lines
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/schedule/gantt-chart-render.ts
+  51:8  warning  Function 'buildGanttChartSvg' has too many lines (429). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/strategy.ts
+  191:8  warning  Function 'buildPhaseModeIndex' has too many lines (227). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/exec/worktree-ops-merge.ts
+  325:8  warning  Async function 'mergeWorktreeIntoCurrent' has too many lines (204). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/grade/apply.ts
+  752:8  warning  Async function 'applyGradeSubmission' has too many lines (213). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/grade/command-apply.ts
+  59:8  warning  Function 'registerGradeApplyCommands' has too many lines (304). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/grade/plan.ts
+  293:1  warning  Function 'renderGradePlanWithEmbedding' has too many lines (249). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/grade/run.ts
+  155:1  warning  Async function 'runGradeUnlocked' has too many lines (451). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/grade/target-discovery.ts
+  42:8  warning  Function 'discoverGradeTargets' has too many lines (201). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/job/definition.ts
+  576:8  warning  Function 'parseJobDefinition' has too many lines (359). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/register/create-commands.ts
+   226:8   warning  Function 'registerCreateCommands' has too many lines (333). Maximum allowed is 200  max-lines-per-function
+   576:8   warning  Function 'registerUpdateCommand' has too many lines (516). Maximum allowed is 200   max-lines-per-function
+   683:69  warning  Arrow function has too many lines (392). Maximum allowed is 200                     max-lines-per-function
+   684:15  warning  Arrow function has too many lines (391). Maximum allowed is 200                     max-lines-per-function
+  1040:1   warning  File has too many lines (1058). Maximum allowed is 1000                             max-lines
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/register/transition-commands.ts
+  42:8  warning  Function 'registerTransitionCommands' has too many lines (309). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/routine/routine.ts
+  531:8  warning  Function 'registerRoutineCommands' has too many lines (243). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/schedule/build.ts
+  356:8  warning  Function 'buildScheduleTrack' has too many lines (498). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/schedule/strategy-generate-document.ts
+  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/src/shared/specdojo-config.ts
+  1277:1  warning  File has too many lines (1281). Maximum allowed is 1000  max-lines
+
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-41MS/tests/src/commands/deprecated-options.test.ts
+   7:35  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports
+  11:35  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports
+
+✖ 51 problems (2 errors, 49 warnings)
+
+
+
+--- stderr ---
