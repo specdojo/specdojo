@@ -38,3 +38,19 @@
     - field: derived_from
       from: ""
       to: '["PJR-03EC"]'
+- v: 1
+  id: reg_b574a6350c7148efa9f959397f42ae59
+  ts: "2026-12-03T15:28:35Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_a10bb9d7e0d64803b78bb0d995edc1b9
