@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -21,7 +21,7 @@ specdojo:
 
 ## 1. 概要
 
-_TODO_: 実施すべき作業と、その作業が必要になった理由を 1〜3 文で記載する。
+働きのない `kata list`・`kata show`・`kata status` の `--dry-run` を非推奨にし、互換受理と警告を残してヘルプから隠す。全 provider で非対応の scaffold の `--global` もヘルプと案内から外し、指定時は書き込み前に理由とリポジトリ設定を作る指定を示して失敗させる。
 
 ## 2. 入力
 
@@ -55,6 +55,7 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 - 呼び出し調査: `src/`・`templates/`・`tools/`・配布用 agent/skill と現行ガイドを調べ、生成設定・配布雛形・ほかのコマンドから対象指定を呼ぶ箇所はなかった。履歴内の plan・result・既存個票は保存した。
 - executor 検証: 変更 10 ファイルの `npx prettier --write`、`npm run validate:history-links`、hook の `node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build --project prj-0001`、`git diff --check` が成功。catalog の警告は変更していないカタログの re-export 参照や未作成文書などで、今回の変更へのエラーはない。YAML の変更がないため個別 schema 検査は非適用。
 - 申し送り: `typecheck`・`lint:ts`・`test:unit`・`lint:md` を含む指定された親検証は runner が実行する。作業内容 No. 4 は実行後の結果を確認して完了にする。executor は result・登録簿の状態・Git 設定を変更していない。
+- 再開対応（2026-12-04）: 親の単体テストで失敗した `exec scaffold --global` の 5 件は、共通の例外処理が標準出力へエラーを書いていたことが原因だった。非表示の互換受理は維持し、設定の読み込み・書き込みへ進む前に標準エラーへ共通の非対応メッセージを書き、終了コード 1 で戻るよう修正した。テストの期待値は変更していない。両入口で provider 省略・4 provider 指定の計 10 通りを直接確認し、エラー文の完全一致・終了コード 1・標準出力なし・書き込みなし・ヘルプ非表示を確認した。整形・履歴リンク・catalog 検査・register build・差分検査も成功した。`npm run test:unit` の全件確認は親 runner に委ねる。
 
 ### 5.1. CHANGELOG に書く事項
 
@@ -67,4 +68,6 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-dwn5-prune-commands-approaches|PJR-DWN5 コマンドと approach の整理案]]
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
+- [[specdojo:exec-config-guide|exec設定ガイド]]

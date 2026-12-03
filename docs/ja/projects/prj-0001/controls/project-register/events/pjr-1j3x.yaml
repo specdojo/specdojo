@@ -118,3 +118,16 @@
       from: "parent validation failed: test-unit"
       to: "-"
   previous_event_id: reg_2d37c7ab380142e698e570da7a3238e0
+- v: 1
+  id: reg_ad1d24f767404168810074aee2802a14
+  ts: "2026-12-03T23:18:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5fdde9cb8dbc43078bbcb046d04a0d4c
