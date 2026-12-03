@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f2ac43c28ea644dfa418d036b9ca7190
+  ts: "2026-12-03T13:49:49Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD 7 文書と全体概要を、新しい型の形と色に直す
+    - field: description
+      from: ""
+      to: HFR7 で CDFD の型を変えた（全体概要は囲みの形の色分け、プロセスグループ別はシーケンス図）が、プロダクトの CDFD 7 文書と全体概要は前の形のまま。受け渡しの中身を変えずに新しい型の形と色へ直し、grade してから人が確定する
+    - field: input
+      from: ""
+      to: '["2026-12-03、CDFD の確定の前に、7 文書（cdfd-project-config・register・schedule・routine・exec-cycle・deprecation・orchestrator）の図が囲みの形の D2 のままで、HFR7 の後の型（シーケンス図）に合っていないことが分かった。全体概要（cdfd-overview）も新しい色分けになっていない","利用者の判断（2026-12-03）: CDFD の文書は ready にせず v0.12.0 のリリースを先に進める。直しはリリースの後に行い、書き方の rulebook 4 つ（cdfd-d2・cdfd-d2-sequence・cdfd-mermaid・cdfd-mermaid-sequence）の ready と一緒に人が確定する。担当 BA、期限 2026-12-17","確定のタスクは track cdfd-process-groups の finalize（T-CDFD-PROCESS-GROUPS-GE89・P67D・A6AR・S93Q・3D4Q・9ECK・8YVF）で、前の段の review は done"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-03"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-HFR7"]'
