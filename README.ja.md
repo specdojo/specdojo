@@ -57,7 +57,7 @@ v0.3.0 の `grade` は試験的な機能です。npm package では `grade list`
 
 ### npm で導入する
 
-Node.js 22.13 以上と Git を用意します。オーケストレーターに Claude Code を使う場合は、Claude Code も導入してログインしておきます。ほかの provider も選べます。
+Node.js 22.17 以上と npm、Git、使う agent の CLI を用意します。OS ごとの導入例、Git の名前とメールの設定、CLI のログインと確認は [[specdojo:quick-start-guide|Quick Start ガイド]] の「前提」を参照してください。
 
 既定では、SpecDojo の記録をプロダクトの Git 履歴に混ぜないため、次の **別リポジトリ構成**で始めます。
 
