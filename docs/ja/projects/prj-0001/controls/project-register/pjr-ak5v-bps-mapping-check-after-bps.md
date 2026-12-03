@@ -23,6 +23,7 @@ specdojo:
 
 - kata-wave-1 で sf-index と bes-index を確定するとき、BPS が未作成のため照合できない項目を期限付きの留保とした（indie が 2026-11-15 に承認、PJR-TN43）
 - sf-index: Q-01（BPS・clis-index との対応が暫定）、Q-03（非推奨化の反映をシステムが担う範囲）。bes-index: 主体（誰が／何が）の推定、事実データと正本のデータモデル・schema の照合、bes-routine-due と P-14 の対応
+- 利用者の判断（2026-12-04）: BPS の 10 件（26JZ・7HJC・AV2X・C816・EPYS・F0C7・MP91・NRTZ・PBKP・XXHP）の 29 文書の grade（run id bps-2026-12-04、pass 6・needs-work 23、major 1〜4 件）の指摘は、この照合とまとめて扱う
 
 ## 3. 影響範囲
 
