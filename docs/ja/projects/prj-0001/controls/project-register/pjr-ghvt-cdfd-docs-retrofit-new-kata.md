@@ -9,6 +9,7 @@ specdojo:
   item_type: todo
   item_status: open
   priority: medium
+  difficulty: medium
   owner: BA
   registered_at: "2026-12-03T13:49:46Z"
   due_on: "2026-12-17"
@@ -30,7 +31,15 @@ HFR7 で CDFD の型を変えた（全体概要は囲みの形の色分け、プ
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- プロセスグループ別の CDFD 7 文書（cdfd-project-config・cdfd-register・cdfd-schedule・cdfd-routine・cdfd-exec-cycle・cdfd-deprecation・cdfd-orchestrator）の図を、`cdfd` の rulebook と `cdfd-sample` の形（ユースケース別と同じ形のシーケンス図）と色に直す。元の図の受け渡しと番号は 1 本ずつ残し、まとめない。
+- 全体概要（cdfd-overview）の図を、`cdfd-overview` の rulebook と `cdfd-overview-sample` の色分けに直す。図の配置と受け渡しの中身（ノード・線・名前）は変えない。
+- ユースケース別の CDFD（cdfd-uc-register など）の色が、全体概要と同じ色になっているかを確かめ、違えば形を変えずに色だけ直す。
+- 図以外の章（表・本文）は、図と食い違う箇所だけを直し、受け渡しの中身を足したり減らしたりしない。
+- 図ごとに `d2 --layout elk` で描いて、線どうし・線とノード・線の名前の重なりを数え、図ごとに個票の対応結果に表で書く。
+- 文書の `status` は変えない（確定は人が track cdfd-process-groups の finalize のタスクで行う）。
+- 直した文書を grade し直すのはオーケストレーターが行う。
+- 作業を終える前に `npm run -s lint:md`・`npm run lint:d2` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く（プロダクトの文書だけの変更なら「なし」と書く）。
 
 ## 4. 作業内容
 

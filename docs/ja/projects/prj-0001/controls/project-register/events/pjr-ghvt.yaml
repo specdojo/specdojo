@@ -38,3 +38,19 @@
     - field: derived_from
       from: ""
       to: '["PJR-HFR7"]'
+- v: 1
+  id: reg_40dc6b4cd3aa4091b2d58f85a3f2b2a8
+  ts: "2026-12-03T13:50:07Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_f2ac43c28ea644dfa418d036b9ca7190
