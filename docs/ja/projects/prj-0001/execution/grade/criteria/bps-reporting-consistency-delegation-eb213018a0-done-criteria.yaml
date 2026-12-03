@@ -2,9 +2,9 @@
 id: bps-reporting-consistency-delegation-grade-criteria
 document: bps-reporting-consistency-delegation
 path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md
-graded_at: "2026-11-30T17:34:53.494Z"
+graded_at: "2026-12-03T16:38:49.927Z"
 graded_by: opus-review-executor
-content_hash: 5e228c4f1b263e99f39bbba24a19ab84cf3c1b890838bcf549ab924b9bd05cb7
+content_hash: d04bf357a0f5356709c24454f413a1f1ed6277a55af39e01ddf07b6b2c63fb19
 summary:
   satisfied: 5
   unsatisfied: 0
