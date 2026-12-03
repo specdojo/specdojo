@@ -29,7 +29,7 @@ specdojo:
 ## 3. 申し送り
 
 - 個票の対応結果と CHANGELOG 文案を result に反映し、指定された親検証（npm run lint:md を含む）の結果を確認すること。
-- [OpenCode 公式手順](https://opencode.ai/docs/)の現行の npm 導入例は `@opencode/cli`。今回は URL のみ修正する指定に従い、既存の `opencode-ai` コマンドを維持した。実装と合わせた更新が必要なら別途判断する。
+- OpenCode 公式手順（<https://opencode.ai/docs/>）の現行の npm 導入例は `@opencode/cli`。今回は URL のみ修正する指定に従い、既存の `opencode-ai` コマンドを維持した。実装と合わせた更新が必要なら別途判断する。
 - 適用外の検証: `npm run validate:schema:file`（executor の変更は Markdown 5 ファイルのみで、YAML の変更はない。）
 
 ## 4. 進め方
