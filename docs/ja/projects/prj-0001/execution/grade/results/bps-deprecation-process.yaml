@@ -5,18 +5,18 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-deprecation-proc
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 93
-graded_at: "2026-11-30T15:31:18.078Z"
+score: 86
+graded_at: "2026-12-03T16:10:29.940Z"
 graded_by: opus-review-executor
 content_hash: 7d792bf5f63b6ed20c532da07c1d738f0da0fd349b6e5104bf1eb249fb6192c9
 source_hashes:
   catalog-entry: a3f2a64fd06d43b531341f287089c6d9992b5ba6b749c108d1c286f3ea424b78
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 50
   architecture:
     score: 100
   usability:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 1
+    score: 25
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -86,8 +86,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -120,11 +120,41 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 5
+  major: 3
+  minor: 6
   note: 0
 findings:
   - id: F001
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 17
+    anchor: >-
+      _ASSUMPTION_: `P-13` の個別プロセス ID は CDFD に一覧がないため、成果物カタログ `dct-business-model-bps.yaml` の概要の範囲指定（本書は
+      `P-13-01`・`P-13-02`、保管は `P-13-02`・`P-13-03`）から、`P-13-01` を非推奨化判断・経路選択、`P-13-02` を非推奨化の反映、`P-13-03` を保管と置いた。保管済みの旧
+      CDFD `archive/ja/product/trash/cdfd-deprecation.md`（旧番号 `P-10-01`〜`P-10-04`）の分け方とも対応する。
+    message: >-
+      _ASSUMPTION_ は「CDFD に一覧がない」としているが、`cdfd-deprecation` の「非推奨化保管（P-13）」の表は `P-13-01`
+      を非推奨化の判断（廃止の記録・supersedes・移行先案内まで含む）、`P-13-02` を保管庫への移動と定めている。S-03〜S-05 の `P-13-02` 対応と存在しない `P-13-03` の使用はこの CDFD
+      と矛盾するため、処理表の CDFD プロセス列を `P-13-01` に合わせ、_ASSUMPTION_ と未決事項の該当行を削除する（カタログの概要の範囲指定も CDFD に合わせて直すよう起票する）。
+    message_ja: >-
+      _ASSUMPTION_ は「CDFD に一覧がない」としているが、`cdfd-deprecation` の「非推奨化保管（P-13）」の表は `P-13-01`
+      を非推奨化の判断（廃止の記録・supersedes・移行先案内まで含む）、`P-13-02` を保管庫への移動と定めている。S-03〜S-05 の `P-13-02` 対応と存在しない `P-13-03` の使用はこの CDFD
+      と矛盾するため、処理表の CDFD プロセス列を `P-13-01` に合わせ、_ASSUMPTION_ と未決事項の該当行を削除する（カタログの概要の範囲指定も CDFD に合わせて直すよう起票する）。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 17
+    anchor: >-
+      _ASSUMPTION_: `P-13` の個別プロセス ID は CDFD に一覧がないため、成果物カタログ `dct-business-model-bps.yaml` の概要の範囲指定（本書は
+      `P-13-01`・`P-13-02`、保管は `P-13-02`・`P-13-03`）から、`P-13-01` を非推奨化判断・経路選択、`P-13-02` を非推奨化の反映、`P-13-03` を保管と置いた。保管済みの旧
+      CDFD `archive/ja/product/trash/cdfd-deprecation.md`（旧番号 `P-10-01`〜`P-10-04`）の分け方とも対応する。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 17
@@ -136,7 +166,7 @@ findings:
     message_ja: 17 行目の _ASSUMPTION_ の段落は、未決事項の表（92 行目）で同じ仮定と根拠（カタログの概要、旧 CDFD）を繰り返しているため、どちらか一方にまとめ、もう一方は参照に置き換える。
     cause:
       type: document
-  - id: F002
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 62
@@ -151,7 +181,7 @@ findings:
       回書いているため、どちらか一方にまとめる。
     cause:
       type: document
-  - id: F003
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -162,7 +192,19 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 25%（1,443 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F004
+  - id: F006
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 49
+    anchor: >-
+      | `S-01`      | `P-13-01`     | BA     | 非推奨化の判断、対象文書、カタログエントリ、参照元の成果物 |
+      対象文書を一意に特定し、参照している成果物と依存を洗い出して、非推奨化で追従が要る範囲をまとめる                                                                       
+      | 対象文書、参照元の一覧、追従が要る成果物が判断材料として記録されている                                                   | `E-01` |
+    message: 処理表の CDFD プロセス列が `cdfd-deprecation` と食い違っており、DC-003（システム設計・機能設計の入力として参照できる）を満たさないため、CDFD の `P-13-01` に合わせて対応を直す。
+    message_ja: 処理表の CDFD プロセス列が `cdfd-deprecation` と食い違っており、DC-003（システム設計・機能設計の入力として参照できる）を満たさないため、CDFD の `P-13-01` に合わせて対応を直す。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 86
@@ -177,7 +219,7 @@ findings:
       行に分け、`E-02` は判断保留の記録を、`E-03` は作成依頼の記録を、それぞれ期待結果にする。
     cause:
       type: document
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 96
@@ -193,7 +235,7 @@ findings:
       を記載しない）に近い。「現在、反映を確かめる仕組みはない」という業務上の事実と、`sf-index` の `Q-03` への参照だけにする。
     cause:
       type: document
-  - id: F006
+  - id: F009
     severity: major
     rule: vp-qe-config-validity
     line: 17
@@ -203,14 +245,23 @@ findings:
       CDFD `archive/ja/product/trash/cdfd-deprecation.md`（旧番号 `P-10-01`〜`P-10-04`）の分け方とも対応する。
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+level_corrections:
+  - viewpoint: vp-arc-cross-document-consistency
+    original_level: 2
+    corrected_level: 1
 done_criteria:
-  satisfied: 5
+  satisfied: 4
   total: 5
+  unsatisfied:
+    DC-003:
+      - ARC
   detail_ref: bps-deprecation-process-grade-criteria
 size_metrics:
   characters: 5688
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.49
+  previous_characters: 5688
+  growth_ratio: 1
   operations_characters: 1443
   operations_ratio: 0.25
