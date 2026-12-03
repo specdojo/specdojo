@@ -125,3 +125,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_9fb1609df23e4661a8e68c46771ba161
+- v: 1
+  id: reg_af25521ddd2c4f5cb9e7b5a91bcdc31d
+  ts: "2026-12-03T13:23:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 3 回目の実行（Windows の残り 5 ファイル）を完了条件に足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_38d08da6f0ca439ea4d2302ff329d9cb

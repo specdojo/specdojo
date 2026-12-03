@@ -114,6 +114,13 @@ windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、
   - `tests/src/project/playbook.test.ts`: AssertionError: expected 'docs/p/030-project-management/pm-orch…' to be 'docs\p\030-project-management\pm-orch…' // Object.is equality
   - `tests/tools/grade-per-document.test.ts`: AssertionError: expected [ …(23) ] to deep equally contain StringMatching{…}
   - `tests/tools/lint-mermaid.test.ts`: Error: Cannot find module '@mermaid-js/mermaid-cli'
+- 3 回目の実行（2026-12-03）: 2 回目の後の CI（commit 68efc49e2e、Actions の run 46970605196）で、Windows の単体テストは 5 ファイル（11 件）の失敗に減った。次の 5 ファイルを 1 回目と同じ分け方で直し、対応結果に 3 回目の表を足す。製品の不具合（Windows の利用者にも起きるもの）かテストの書き方かを、ファイルごとに見分けて書く。各ファイルの最初のエラー:
+  - `tests/src/devcontainer/scaffold.test.ts`（2 件）: 期待値が `Installed Emacs init: C:\Users\...` なのに、出力は `/tmp/...` の POSIX のパスになっている（Vim も同じ）。
+  - `tests/src/exec/plan-conventions.test.ts`（1 件）: `Invalid plan conventions reference: ..\..\..\..\conventions\<hash>.txt`。規約の参照の検証（`src/shared/plan-conventions.ts` の `planConventionsFiles`）が `\` 区切りの相対パスを受け付けない。
+  - `tests/src/exec/plans.test.ts`（1 件）: plan のパスが `C:\...` の `\` 区切りで、`/runs/schedule/<task>/<run>/plan.md` の正規表現に合わない。
+  - `tests/src/exec/run/inplace.test.ts`（5 件）: 同じく plan のパスが `\` 区切りで、`/runs/schedule/...` の正規表現に合わない。
+  - `tests/src/grade/grade.test.ts`（2 件）: 参照の例のパス（`.../rulebooks/cdfd-overview-...`）と criteria のパス（`.../criteria/example-doc-...`）が `\` 区切りで、正規表現に合わない。
+- 3 回目で、上の 5 ファイルのほかに Windows で落ちるテストが無くなったら、`.github/workflows/onboarding.yml` の Windows のジョブの `npm run test:unit` から `continue-on-error: true` を外す変更の案を、個票の対応結果に書く（保護された設定のため、executor は変えない）。
 
 ## 4. 作業内容
 
