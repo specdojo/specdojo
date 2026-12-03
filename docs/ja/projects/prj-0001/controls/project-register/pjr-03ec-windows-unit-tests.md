@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-03ec-windows-unit-tests
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-02T11:17:33Z"
+  completed_at: "2026-12-03T14:38:57Z"
+  conclusion: Windows の単体テストの失敗を 49 ファイルから 0 にした（直した 5 ファイルを含め、run 47118301959 で通った）。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れは別の項目で扱い、continue-on-error は Windows が安定して通るまで残す
   derived_from:
     - PJR-4RG8
 ---
