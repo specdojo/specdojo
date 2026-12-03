@@ -58,7 +58,7 @@ Current changes are summarized in the [CHANGELOG](CHANGELOG.md). If you are upda
 
 ### Install with npm
 
-Prepare Node.js 22.13 or later and Git. If you use Claude Code for the orchestrator, install it and log in as well. Other providers can also be chosen.
+Prepare Node.js 22.17 or later, npm, Git, and your chosen agent CLI. For OS-specific installation examples, Git name and email settings, CLI sign-in, and checks, see "Prerequisites" in the [[specdojo:quick-start-guide|Quick Start guide]].
 
 By default, to keep SpecDojo's records out of the product's Git history, you start with the following **separate-repository layout**.
 
