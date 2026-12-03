@@ -5,7 +5,7 @@ specdojo:
   status: draft
   translated_from:
     locale: ja
-    source_hash: a5ae607888b2d77b18aaa40ddc995ab126e0db111657da10604a716f9be858bd
+    source_hash: 3e62bc7a7bdac6d1722d8739ed701b695cba32689e9c843baadae3892f60e3b3
     date: "2026-12-04"
 ---
 
@@ -76,7 +76,7 @@ Install at least one provider CLI in the environment that runs the orchestrator 
 | ----------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Claude Code | `npm install -g @anthropic-ai/claude-code` | Start `claude` and follow the first-run browser sign-in prompts. To sign in again, use `/login` inside the session    | <https://code.claude.com/docs/en/setup#install-with-npm>, <https://code.claude.com/docs/en/quickstart>         |
 | Codex       | `npm install -g @openai/codex`             | Start `codex`, select "Sign in with ChatGPT", and follow the prompts                                                  | <https://github.com/openai/codex#installing-and-running-codex-cli>, <https://developers.openai.com/codex/cli/> |
-| OpenCode    | `npm install -g opencode-ai`               | Start `opencode`, select a provider with `/connect`, and follow its authentication steps, such as entering an API key | <https://opencode.ai/v1/docs/>                                                                                 |
+| OpenCode    | `npm install -g opencode-ai`               | Start `opencode`, select a provider with `/connect`, and follow its authentication steps, such as entering an API key | <https://opencode.ai/docs/>                                                                                    |
 
 `doctor` checks the Node.js version, Git name and email, agent CLI `--version` output, and other prerequisites. It does not verify agent login or API access, so start your chosen CLI and complete authentication yourself.
 

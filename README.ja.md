@@ -57,7 +57,7 @@ v0.3.0 の `grade` は試験的な機能です。npm package では `grade list`
 
 ### npm で導入する
 
-Node.js 22.17 以上と npm、Git、使う agent の CLI を用意します。OS ごとの導入例、Git の名前とメールの設定、CLI のログインと確認は [[specdojo:quick-start-guide|Quick Start ガイド]] の「前提」を参照してください。
+Node.js 22.17 以上と npm、Git、使う agent の CLI を用意します。OS ごとの導入例、Git の名前とメールの設定、CLI のログインと確認は [Quick Start ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/quick-start-guide.html) の「前提」を参照してください。
 
 既定では、SpecDojo の記録をプロダクトの Git 履歴に混ぜないため、次の **別リポジトリ構成**で始めます。
 
@@ -114,7 +114,7 @@ npm run orch:opus
 
 各設定を個別に管理したい場合は、後述の「設定を個別に行う場合」にある `config init` と `config scaffold` を使います。
 
-0.10.0 で、SpecDojo から Antigravity CLI（`agy`）を起動する対応を外しました。[Antigravity の FAQ](https://antigravity.google/docs/faq) が consumer plan の対象外としているのは、他社の agent や application の中に agy を包むこと（wrapping）です。利用者が agy を直接起動し、対話のオーケストレーターとして SpecDojo を操作することはできます。手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] の「agy を利用者が直接起動する」を参照してください。`.specdojo/agent-members.yaml` に provider が `antigravity` の member があるとエラーになるため、その member と向き先の別名を消し、`exec-defaults.yaml` の参照をほかの member へ替え、SpecDojo から agy を起動する npm script を消してください。
+0.10.0 で、SpecDojo から Antigravity CLI（`agy`）を起動する対応を外しました。[Antigravity の FAQ](https://antigravity.google/docs/faq) が consumer plan の対象外としているのは、他社の agent や application の中に agy を包むこと（wrapping）です。利用者が agy を直接起動し、対話のオーケストレーターとして SpecDojo を操作することはできます。手順は [オーケストレーター運用ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) の「agy を利用者が直接起動する」を参照してください。`.specdojo/agent-members.yaml` に provider が `antigravity` の member があるとエラーになるため、その member と向き先の別名を消し、`exec-defaults.yaml` の参照をほかの member へ替え、SpecDojo から agy を起動する npm script を消してください。
 
 #### Dev Container を使う場合（任意）
 

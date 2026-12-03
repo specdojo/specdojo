@@ -72,7 +72,7 @@ git config --global user.email "you@example.com"
 | ----------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Claude Code | `npm install -g @anthropic-ai/claude-code` | `claude` を起動し、初回の案内に従ってブラウザーでログインする。再ログインはセッション内の `/login` | <https://code.claude.com/docs/en/setup#install-with-npm>、<https://code.claude.com/docs/en/quickstart>         |
 | Codex       | `npm install -g @openai/codex`             | `codex` を起動して「Sign in with ChatGPT」を選び、案内に従ってログインする                         | <https://github.com/openai/codex#installing-and-running-codex-cli>、<https://developers.openai.com/codex/cli/> |
-| OpenCode    | `npm install -g opencode-ai`               | `opencode` を起動し、`/connect` で provider を選んで、その認証手順（API キーの入力など）に従う     | <https://opencode.ai/v1/docs/>                                                                                 |
+| OpenCode    | `npm install -g opencode-ai`               | `opencode` を起動し、`/connect` で provider を選んで、その認証手順（API キーの入力など）に従う     | <https://opencode.ai/docs/>                                                                                    |
 
 `doctor` は Node.js の版、Git の名前とメール、agent CLI の `--version` などを確かめます。agent のログイン状態や API の利用可否までは確かめないため、利用者が選んだ CLI を起動して認証を済ませてください。
 
