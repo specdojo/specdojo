@@ -48,6 +48,7 @@ Dev Container を使わない場合も導入準備を 1 か所で確認できる
 | 3   | 公式情報と実装との整合を確認              | DEV    | done | 2026-12-04 に公式手順を確認。`package.json` の `engines`、doctor の hint、Dev Container の生成処理と照合                    |
 | 4   | executor の整形・カタログ・履歴リンク検査 | DEV    | done | Prettier で整形。カタログ・履歴リンク検査は終了コード 0。カタログには既存の参照先・再エクスポートの警告あり                 |
 | 5   | Markdown lint と親の検証                  | runner | open | pipeline 指示により executor での実行は禁止。`npm run lint:md` を含む指定検査を executor 終了後に親 runner が実行する       |
+| 6   | 2 回目のリンク修正                        | DEV    | done | README の wikilink を文書サイトの URL に置換。日英ガイドの OpenCode URL を版なしに変更し、翻訳元ハッシュを更新              |
 
 ## 5. 対応結果
 
@@ -59,10 +60,17 @@ Dev Container を使わない場合も導入準備を 1 か所で確認できる
 - `README.ja.md`・`README.md` の最低版を Node.js 22.17 以上に修正して前提へ案内し、英語ガイドへ同じ内容を反映した。`translated_from.source_hash` は整形後の日本語正本全体の SHA-256、日付は 2026-12-04 とした。
 - CLI の動作・doctor の判定・設定・`CHANGELOG.md` は変更していない。
 
+### 2 回目の実行（2026-12-04）
+
+- README.ja.md の入門ガイド・オーケストレーター運用ガイドと README.md の入門ガイドへの wikilink を、既存の記載と同じ文書サイトの `.html` URL への Markdown リンクに置き換えた。README.md のオーケストレーター運用ガイドへの参照はすでに通常リンクだったため維持した。見出し anchor は付けていない。
+- 日英の入門ガイドの OpenCode 公式手順を <https://opencode.ai/docs/> に変更し、英語ガイドの `translated_from.source_hash` を整形後の日本語正本全体の SHA-256 に更新した。本文の手順・コマンドは完了条件の指定どおり維持した。
+- 版なしの OpenCode 公式ページが開けることを確認した。同ページの現行の npm 導入例は `@opencode/cli` だが、本タスクの 2 回目の範囲は URL の修正のみのため、既存の `opencode-ai` の導入例は変更していない。実装側と合わせた導入例の更新が必要なら別途判断する。
+
 ### 検証と申し送り
 
 - executor の検査は作業内容の No. 4 のとおり。Markdown だけの変更のため、ファイル単位の YAML schema 検査は適用外。
 - 個票の完了条件にある Markdown lint は、pipeline 指示に従い親 runner の `npm run lint:md` に委ねる。その他の指定済み親検証も executor 終了後の結果を確認すること。executor は result を編集せず、本節の内容と検証結果を reporter・runner へ引き継ぐ。
+- 2 回目も、変更した Markdown 5 ファイルを Prettier で整形した。カタログ・履歴リンク検査、`node --import tsx src/specdojo.ts register build --project prj-0001`、`git diff --check` は終了コード 0。README の wikilink が残っていないこと、Node.js 最低版、日英の OpenCode URL、翻訳元ハッシュの一致も確認した。カタログの警告は No. 4 と同種の既存参照に関するもの。指定された親検証は runner に委ねる。
 
 ### CHANGELOG に書く事項
 
