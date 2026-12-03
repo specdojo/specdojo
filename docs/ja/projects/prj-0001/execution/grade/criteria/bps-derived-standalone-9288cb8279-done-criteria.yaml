@@ -2,12 +2,12 @@
 id: bps-derived-standalone-grade-criteria
 document: bps-derived-standalone
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md
-graded_at: "2026-11-30T17:50:13.532Z"
-graded_by: sol-review-executor
-content_hash: 39dc77edb4b8b4d1f4a0cd7993cfd2cb78921f9aa99e40de69b5163861ffd7ff
+graded_at: "2026-12-03T16:17:58.723Z"
+graded_by: opus-review-executor
+content_hash: 15fef81db1870956cf0782373367ced0b30ea0463a5add0568abc63efaba3dc1
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -27,7 +27,8 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: satisfied
+    status: unsatisfied
+    reason: 処理表の CDFD プロセス列が cdfd-schedule に存在しない P-10-03 を含み、S-04 のサイト生成も CDFD の P-10-02 の範囲外であるため、設計の入力として CDFD と対応付けられない。
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
