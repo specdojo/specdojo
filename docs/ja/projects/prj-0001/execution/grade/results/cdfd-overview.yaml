@@ -3,45 +3,45 @@ version: 1
 document: cdfd-overview
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md
 target: deliverable
-rubric: grade-rubric-v2
-verdict: pass
-score: 100
-graded_at: "2026-11-10T16:04:43.193Z"
-graded_by: flash-high-executor
-content_hash: 0aecdaca4ce0a56ed8f672e9882bce4023abc8d4b6ec7cb5645fc181ca6ede74
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 80
+graded_at: "2026-12-03T15:36:36.387Z"
+graded_by: sol-review-executor
+content_hash: 7b830adfc463200b486571d7e03866ea6f8e0957dfdb0457d570bf9fb0da0dd8
 source_hashes:
   catalog-entry: 4aad45cc1c891ce33192fb41ac4656064eb2b08574b8b3d986237f79d6bc6577
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 04012afc4200d6818182c8456f8de807ea5bbe3f4471aa1ad474356633280281
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 100
+    score: 75
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
-    score: 100
+    score: 83
   consistency:
-    score: 100
+    score: 38
   architecture:
-    score: 100
+    score: 75
   usability:
     score: 100
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -58,17 +58,17 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 1
+    score: 25
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-conciseness:
     level: 4
     score: 100
@@ -82,14 +82,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -103,8 +103,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -116,11 +116,140 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
+  major: 8
   minor: 0
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: major
+    rule: vp-po-decision-readiness
+    line: 663
+    anchor: >-
+      | `C-01` | register 系（登録簿起票から完了まで） | 未整理事項の発見または意思決定を入口に、登録項目の起票、対応、評価、完了記録と epic・track の引き渡しを定める | 固有:
+      `P-02`。実行サイクル: `P-07`・`P-08`・`P-11`。調整: `P-14` | [[cdfd-uc-register\|register 系の CDFD]] |
+    message: >-
+      C-01 は「対応、評価、完了記録」と対象領域 P-08 を掲げる一方、59行と274行は登録項目が P-08 を経由しないと定めており、PO が承認すべき完了経路を一意に判断できないため、C-01
+      の業務目的と対象領域を現行の経路へそろえてください。
+    message_ja: >-
+      C-01 は「対応、評価、完了記録」と対象領域 P-08 を掲げる一方、59行と274行は登録項目が P-08 を経由しないと定めており、PO が承認すべき完了経路を一意に判断できないため、C-01
+      の業務目的と対象領域を現行の経路へそろえてください。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 49
+    anchor: "| `P-05` | Plan | 定期実行定義 | 定義された時期・条件に基づき、継続的な確認または実行を定義する。 | PM、OPS | 定期的に確認・実行する事項が判明した |"
+    message: >-
+      P-05 の業務目的と起点は定義作成だけを扱い、621行も routine
+      系への「定義要求」だけで、定時の起動を受けた実行機会の判定と、実行結果を次回判定へ戻す流れが表・図にありません。定期実行の利用場面を確認できるよう、担当領域・起点・結果の受け渡しを概要に追加してください。
+    message_ja: >-
+      P-05 の業務目的と起点は定義作成だけを扱い、621行も routine
+      系への「定義要求」だけで、定時の起動を受けた実行機会の判定と、実行結果を次回判定へ戻す流れが表・図にありません。定期実行の利用場面を確認できるよう、担当領域・起点・結果の受け渡しを概要に追加してください。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 274
+    anchor: 'register_sys -> exec_cycle: "対応要求（P-07 → P-11、P-08 を経由しない）" { class: flow_register }'
+    message: >-
+      本書は登録項目の対応を「P-07 → P-11、P-08 を経由しない」とする一方、docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-register.md
+      の「適用範囲」「プロセス領域」は正常系を P-02 → P-07 → P-08 → P-11 とし、最新の grade・finding
+      による照合を要求しています。参照先によって完了条件が変わるため、両文書の経路と照合材料を統一してください。
+    message_ja: >-
+      本書は登録項目の対応を「P-07 → P-11、P-08 を経由しない」とする一方、docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-register.md
+      の「適用範囲」「プロセス領域」は正常系を P-02 → P-07 → P-08 → P-11 とし、最新の grade・finding
+      による照合を要求しています。参照先によって完了条件が変わるため、両文書の経路と照合材料を統一してください。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 88
+    anchor: "| 定期実行定義 / routine | 周期・条件、対象ジョブ、次回判定に使う状態 | `<project-id>/routines/rtn-*.yaml` |"
+    message: >-
+      本書は次回判定の状態を定期実行定義に含め、その保管先を rtn-*.yaml としますが、src/routine/storage.ts の routineStoragePaths は routine-state.json と
+      routine-runs.jsonl を src/shared/local-state.ts のリポジトリ外の状態領域へ保存します。cdfd-routine.md
+      第9章もこの相違を未決事項としており、定義・状態・履歴の保管先と論理境界を実装に合わせて整理してください。
+    message_ja: >-
+      本書は次回判定の状態を定期実行定義に含め、その保管先を rtn-*.yaml としますが、src/routine/storage.ts の routineStoragePaths は routine-state.json と
+      routine-runs.jsonl を src/shared/local-state.ts のリポジトリ外の状態領域へ保存します。cdfd-routine.md
+      第9章もこの相違を未決事項としており、定義・状態・履歴の保管先と論理境界を実装に合わせて整理してください。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 88
+    anchor: "| 定期実行定義 / routine | 周期・条件、対象ジョブ、次回判定に使う状態 | `<project-id>/routines/rtn-*.yaml` |"
+    message: >-
+      承認された変更で更新するマスタ・構成データに「次回判定に使う状態」を含め、定義 YAML
+      だけを保管先とすると、実行のたびに変わる状態と安定した定義を区別できません。定義・運転状態・実行履歴の更新契機、保存範囲、参照主体を分けて、詳細設計の前提を確定してください。
+    message_ja: >-
+      承認された変更で更新するマスタ・構成データに「次回判定に使う状態」を含め、定義 YAML
+      だけを保管先とすると、実行のたびに変わる状態と安定した定義を区別できません。定義・運転状態・実行履歴の更新契機、保存範囲、参照主体を分けて、詳細設計の前提を確定してください。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 663
+    anchor: >-
+      | `C-01` | register 系（登録簿起票から完了まで） | 未整理事項の発見または意思決定を入口に、登録項目の起票、対応、評価、完了記録と epic・track の引き渡しを定める | 固有:
+      `P-02`。実行サイクル: `P-07`・`P-08`・`P-11`。調整: `P-14` | [[cdfd-uc-register\|register 系の CDFD]] |
+    message: >-
+      DC-001 が求めるライフサイクルのデータフローには定時起動・実行機会判定・結果の次回判定への受け渡しが不足し、DC-004 が求める領域対応では C-01 の P-08
+      が59行・274行の経路と矛盾しています。両条件の不足を解消し、表・図・詳細 CDFD 一覧で対応を確認できるようにしてください。
+    message_ja: >-
+      DC-001 が求めるライフサイクルのデータフローには定時起動・実行機会判定・結果の次回判定への受け渡しが不足し、DC-004 が求める領域対応では C-01 の P-08
+      が59行・274行の経路と矛盾しています。両条件の不足を解消し、表・図・詳細 CDFD 一覧で対応を確認できるようにしてください。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 663
+    anchor: >-
+      | `C-01` | register 系（登録簿起票から完了まで） | 未整理事項の発見または意思決定を入口に、登録項目の起票、対応、評価、完了記録と epic・track の引き渡しを定める | 固有:
+      `P-02`。実行サイクル: `P-07`・`P-08`・`P-11`。調整: `P-14` | [[cdfd-uc-register\|register 系の CDFD]] |
+    message: >-
+      C-01 の対象領域に P-08 を含めて「評価」を業務目的に置く記述は、59行の登録項目の完了条件と274行の評価を経由しない経路に反します。共有する実行サイクルの所属領域と、register
+      系で実際に通る領域を区別して記載してください。
+    message_ja: >-
+      C-01 の対象領域に P-08 を含めて「評価」を業務目的に置く記述は、59行の登録項目の完了条件と274行の評価を経由しない経路に反します。共有する実行サイクルの所属領域と、register
+      系で実際に通る領域を区別して記載してください。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-ops-operability
+    line: 99
+    anchor: >-
+      | 実行記録 | result、状態遷移イベント、evidence、trial、ジョブ実行記録、agent 実行ログ |
+      `<project-id>/execution/exec/results/`、<br>`<project-id>/execution/exec/events/`、<br>`<project-id>/execution/exec/evidence/`、<br>`<project-id>/execution/exec/trials/`、<br>`<project-id>/execution/jobs/runs/`、<br>`logs/`
+      |
+    message: >-
+      実行記録の保管先には Job の記録などが列挙されていますが、routine の実行履歴 routine-runs.jsonl のローカル保管先がなく、88行の次回判定状態も定義 YAML
+      に置かれるように読めます。定期実行の確認・引き継ぎ・復旧で正本を探せるよう、状態と履歴の実際の所在および詳細手順への参照を追加してください。
+    message_ja: >-
+      実行記録の保管先には Job の記録などが列挙されていますが、routine の実行履歴 routine-runs.jsonl のローカル保管先がなく、88行の次回判定状態も定義 YAML
+      に置かれるように読めます。定期実行の確認・引き継ぎ・復旧で正本を探せるよう、状態と履歴の実際の所在および詳細手順への参照を追加してください。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 4
+  satisfied: 2
   total: 4
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
   detail_ref: cdfd-overview-grade-criteria
+size_metrics:
+  characters: 19296
+  sample: specdojo:cdfd-overview-sample
+  sample_characters: 13227
+  sample_ratio: 1.46
+  operations_characters: 0
+  operations_ratio: 0
