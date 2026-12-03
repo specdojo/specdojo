@@ -4,6 +4,93 @@ SpecDojo の利用者に影響する変更を記録します。
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-03
+
+### 追加
+
+- Windows の Git Bash（Git for Windows）で使えるようにしました。`init` と `config init` は、改行を LF にそろえる `.gitattributes` を置きます（PJR-4RG8）。
+- `register add` と `register update` に `--batch <file>` を足しました。複数の項目を 1 回の記帳と 1 件の commit で起票・更新でき、1 件でも検査に落ちた場合は何も書きません（PJR-TTVM）。
+- 状態遷移のコマンド（`close`・`reject`・`defer`・`reopen`・`start`・`wait`・`review`）の `--id` に、複数の ID を渡せるようにしました。`--commit` では全項目を 1 回の commit と push にまとめ、1 件でも失敗すればどれも書きません（PJR-8AT2）。
+- `register branch-refresh` を足しました。リモートの統合ブランチを登録簿の専用ブランチ（`sync` の register・exec-events、互換の `register_sync`）へ `--no-ff` で取り込んで push し、develop で変えた workflow や設定を専用ブランチへ届けます（PJR-QJ33）。
+- `.specdojo/specdojo.local.config.json` の `sync_worktree_root` で、登録簿・exec-events の専用ブランチの専用 worktree を、コンテナの中など速い場所へ置けるようにしました。ロックは Git 共通ディレクトリに残ります（PJR-P05C）。
+- `guarded-push --expect <sha>` で、承認した先端を指定できるようにしました。dry-run の `Tip:` の SHA と実行時の先端が違う場合は、差分の件数を示して送らずに止まります（PJR-PME9）。
+- `grade run --commit` を足しました。書いた結果と criteria を、登録簿や統合と同じ lifecycle の枠の中で、文書ごとに commit します（PJR-2QBJ）。
+- `specdojo test-docs generate` を足しました。JUnit XML・Playwright の JSON レポーターとテストコードの tag（`@req:<要求文書ID>:<項目ID>`・`@p0`〜`@p2`）から、テストの対象別の文書（`<level>-<term>`）とトレースの表（`trc-requirements-to-tests`）を生成し、存在しない ID とテストの無い要求を終了コード 1 で知らせます。`--check` で、生成の結果より古い文書を見つけます（PJR-32BZ）。
+- `specdojo trace specs` を足しました。仕様の文書の `relations.satisfies` と本文の `@req:<要求文書ID>:<項目ID>` から、要求から仕様へのトレース（`trc-requirements-to-specs`）を生成し、存在しない要求を指す仕様と、仕様の無い要求を終了コード 1 で知らせます（PJR-9937）。
+- `specdojo index history <doc-id>` を足しました。文書の変更の履歴を、名前の変更をたどり、登録簿の記帳の commit を除いて出します（PJR-RCZK）。
+- `specdojo index kata-column [--check]` を足し、成果物リファレンスの表に、rulebook の frontmatter から生成する「型」の列（ru・sa・te・re）を足しました。`index build` でも更新します（PJR-PCBA）。
+- `specdojo exec shorten-run-dirs` を足しました。項目 ID を繰り返す既存の run のディレクトリを新しい名前へ移し、記録の中のパスを書き換えます。`--dry-run` で、移す件数と最長のパスの長さを示します（PJR-ZXC8）。
+- exec の記録・イベントの相対パスが 160 文字を超えないかを検査し、Windows の浅い配置と長いパスの設定を案内するようにしました（PJR-BMYX）。
+- `init --lefthook` と `config scaffold --lefthook` が生成する `lefthook.yml` に、検査を足しました。pre-commit には、実行記録の認証情報の検査（`evidence-secret-scan`）と、登録簿の専用ブランチの外で個票・イベントを直接変える commit を止める検査（`register-branch-guard`）を足しました。pre-push には、実行記録の配置と専用ブランチへの push を調べる検査（`tools/specdojo-pre-push.mjs`）を足しました。main への push を拒む検査は、`--protect-main` を付けたときだけ入ります（PJR-M3G0）。
+- `config scaffold --github-actions`（`init --github-actions`）で、実行記録の認証情報と配置を検査する GitHub Actions の workflow（`.github/workflows/specdojo-checks.yml`）を生成できるようにしました（PJR-M3G0）。
+- オーケストレーターの skill を 4 つ足し、`init` と `config scaffold` で `.agents/skills/` と `.claude/skills/` へ配るようにしました。導入の直後に設定を整える `specdojo-onboarding`（PJR-VTQ2）、完了条件の書き方の `specdojo-criteria-writing`（PJR-V83Z）、run が止まったときの対処の `specdojo-exec-recover` と、close の前の確かめ方の `specdojo-close-check`（PJR-HCYB）です。オーケストレーターの本文の該当する節は、skill を呼ぶ一文と守る要点だけになりました。
+
+### 利用者から見て動きが変わる点
+
+- `exec run --register` と、schedule のタスクの worktree での実行は、統合の直前に exec ブランチの途中の commit を 1 件に畳みます。成功した 1 回の実行で統合先に入る commit は、畳んだ 1 件と merge commit の 2 件になります。`exec(register <ID>): start` などの commit は `git log` に出なくなり、畳んだ commit の本文の `Folded-Exec-Commits:` の行に subject が残ります（PJR-SX7G）。
+- 実行記録の run のディレクトリ名から、繰り返していた項目 ID を除き、`runs/<出どころ>/<項目 ID>/<UTC>-<rand>/` にしました。Windows の既定のパスの長さの上限（260 文字）でも clone できます。run ID と plan の文書 ID は変わりません（PJR-ZXC8）。
+- 長い schedule の新しいタスク ID を、track 名と 4 桁の乱数に短くしました。作り直すときは ID を引き継ぎ、廃止した ID は使い回しません（PJR-BMYX）。
+- 登録簿の専用ブランチの専用 worktree の既定の置き場を、Git 共通ディレクトリの下から `<worktree_base>/.sync/` の下へ移しました。`sync_worktree_root` を設定している場合は変わりません。`.sync` という名前になる task ID は、exec の worktree に使えなくなりました（PJR-37YQ）。
+- `init --devcontainer` と `devcontainer scaffold` が生成する Dev Container は、exec の worktree の置き場（`worktree_base`）とリポジトリの `node_modules` を named volume に置き、`post-create.sh` で持ち主をそろえてから、空の volume に `npm ci` を流すようにしました（PJR-37YQ）。
+- `specdojo update` が、`init` と `config scaffold` で配った `lefthook.yml`・`.github/workflows/specdojo-checks.yml`・`.devcontainer/` 配下のファイルも新しい版と比べ、手で直していないものと手で直したものを分けて示し、書き換えるかを尋ねるようにしました（PJR-268C）。
+- `schedule strategy generate` は、npm package から解決された配布物の kata（eject していないもの）に grade の記録が無くても、使えるものとみなし、そのことを `WARN:` で示すようにしました。導入直後のリポジトリで「grade がない Kata」で止まらなくなります。eject した kata と project が書いた kata は、これまでどおり grade を求めます（PJR-QQYH）。
+- 今の `sch-*.yaml` に無いタスクの古いイベントの warning を、件数・タスクの数・例を示す 1 行にまとめました。1 件ずつの一覧は `specdojo exec validate --list-historical-events` で出します（PJR-93XP）。
+- `grade` の plan が、guide・philosophy・standard・reference を評価するとき、文書の種類に合う書き方の標準（`<type>-authoring-standard.md`）を参考資料に加え、物差しとして使うよう executor に指示するようにしました（PJR-100S）。
+- grade の `content_hash` と翻訳の正本のハッシュは、改行を LF にそろえてから求めます。LF の文書の値は変わりません（PJR-4RG8）。翻訳の鮮度は正本の SHA-256 で判定し、旧い形式は確認が要る翻訳として示します（PJR-K3N0）。
+- 個票の英語の見出し（`Inputs`・`Completion criteria`・`Work items`・`Results`・`Related documents`）と、作業内容の表の列（`State`・`Notes`）を、日本語の見出しと同じく扱います。maintenance 系の approach の commit の許可範囲に、`docs/en/specdojo` の型の置き場を加えました（PJR-GS5W）。
+- `grade` の `--kata` の説明を、kata の名前と完全に一致するものだけを選ぶ指定だと分かる書き方に直しました（PJR-VW4E）。
+- 文書サイトを読みやすくしました。右の目次を本文の上の「On this page」のドロップダウンにまとめ、本文の最大の幅を 1080px に広げました。表の見出しのセルを折り返さず、中身のセルに最小の幅を付けました。日本語のページでは端末の日本語フォントを明示し、行間・字間と見出しの約物の詰めを整えました（PJR-EKEJ）。
+
+### 性能
+
+- 登録簿の専用ブランチへの `register ... --commit` が、run の統合が書く exec-events のブランチの記帳と、主の作業ツリーの `register lifecycle` の枠を待たなくなりました。同期のロックを専用ブランチごとに分け、派生ビューの作り直しを commit の前の 1 回にまとめました（PJR-8AT2）。
+- 登録簿の専用ブランチ（`project/*/sync/*`）の commit では、`index-build`・`register-build`・`catalog-validate` の hook を飛ばし、記帳 1 件の時間を減らしました（PJR-25TB）。
+- 親の検証の `test-integration` で、関係するテストを選ぶとき、`import type` / `export type` の文を依存として数えないようにしました（PJR-N4R1）。
+- `specdojo build --skip-fresh`（`docs:dev` の前段）が、`external_projects` を設定したリポジトリで毎回すべての段を作り直していたのを直しました（PJR-XDTA）。
+
+### 型と文書
+
+- CDFD の 3 つの型（全体概要・プロセスグループ別・ユースケース別）の、D2 での色と線をそろえました。プロセスはプロセスグループごとの色、情報の線は出たグループの色、データストアから読む線は細い灰色、物の流れは茶色の太線、見直しは点線です。決まりの正本は `cdfd-d2-rulebook` の「色と線の決まり」に置きました（PJR-HFR7）。
+- CDFD のプロセスグループ別の図を、ユースケース別と同じ形のシーケンス図に変えました。縦の線はプロセス（見出しに担当）・外部主体・委譲先のグループ・データストアで、起点のイベントは ⚡ 付きの点線です（PJR-HFR7）。
+- CDFD の Mermaid の記法ルールは、受け渡しの意味を D2 とそろえ、色と線の外観は各記法ルールに従うことを明記しました。シーケンス図には色を付けません（PJR-HFR7）。
+- CDFD の D2 記法ルールに、図の種類ごとの描き方を足しました。template と recipe も rulebook の描き方にそろえ、rulebook と全体概要の sample を grade の指摘で手直ししました（PJR-756E・PJR-FBMR・PJR-J1KD）。
+- テストの段（utc・itc・etc・stc・atc）の対象別カタログと `trc-requirements-to-tests` の型を、テストコードとテストのレポートから生成するビューに改めました。手で書くのは自動化しないテストのケースだけです。「トレース」の表と `trace_key` はやめました（PJR-0GMT・PJR-JE7C）。
+- `trc-requirements-to-specs` の rulebook と sample を、`specdojo trace specs` で生成するビューの形に改めました。項目の単位の対応は、仕様の本文に `@req:<要求文書ID>:<項目ID>` で書きます（PJR-9937）。
+- 入門ガイドの「epic から schedule へ展開する」節を、epic の起票からカタログ・strategy の子 todo、`schedule build`、`exec run --auto --track` までの手順に書き直しました（PJR-G434）。英語版の入門ガイドを日本語版から訳し直し、Windows と Git Bash の準備を足しました（PJR-ABQ3）。英語版の `civic-tech-starter-guide` と `pjr-rulebook` も日本語版に合わせました（PJR-V1YB）。
+- exec 系と文書・ブランチ・登録簿のガイドで重複していた説明の正本を決め、ほかのガイドは参照に置き換えました（PJR-3BZV）。`branch-workflow-guide` に専用ブランチへの同期と `guarded-push` の運用を（PJR-R85P）、`project-move-guide` に `project move --check` と専用ブランチの運用を反映しました（PJR-5T8B）。
+
+### 非推奨
+
+- 単冊の形の `opd-sample` を非推奨にし、`docs/ja/specdojo/samples/` から外しました。運用方針・設計の sample は、分冊の `opd-index-sample` などを参照してください（PJR-F2HR）。
+
+### 不具合修正
+
+- Windows で、`npm.cmd`・`specdojo.cmd`・`markdownlint.cmd` などの起動が `EINVAL` で失敗していたのを、`cmd.exe` を介して起動するよう直しました。job の段の引用符が崩れていたのも直しました（PJR-4RG8）。
+- Windows で、`specdojo-docs-lint` の検査と `markdownlint`・`remark` が起動しない不具合、`register add` の `--target-path` が区切りの `\` を受け付けない不具合、設定のパスが `\` 区切りで返る不具合、plan の共通規約の参照が `\` 区切りや別のドライブで検証に落ちる不具合を直しました（PJR-03EC）。
+- Windows で、成果物カタログのファイル名を読み違えて plan の成果物の情報が `_MISSING_` になる不具合、`catalog plan scaffold` が止まる不具合、lock の heartbeat が一時ディレクトリや worktree の削除を妨げる不具合を直しました（PJR-03EC）。
+- agent の利用上限の通知にある `resets 2:20am (Asia/Tokyo)` のような IANA のタイムゾーン名を読み、host のタイムゾーンによらず解除の時刻を求めるようにしました（PJR-03EC）。
+- register と schedule の worktree の統合で、同時に流れている grade や、利用者が stage した変更・stage していない変更を commit に混ぜず、残すようにしました（PJR-2QBJ）。
+- register の worktree での実行が、親の検証や統合で waiting になったとき、保存済みの evidence も wait の commit に含めるようにしました。ほかの変更の push が、実行記録の欠けを見つける検査で止まっていました（PJR-14CE）。
+- `exec run --register --force-restart` で、統合に失敗した run を作り直すとき、不完全な旧い実行記録を専用の commit で外し、捨てる evidence とログを先に知らせるようにしました。旧い run の evidence の欠けが、`exec validate --records-only` と push を妨げていました（PJR-3PXM）。
+- 明示の ID の無い既存の schedule を作り直しても、旧いタスク ID を保ち、完了の状態と実行記録の対応が切れないようにしました（PJR-BMYX）。
+- 登録簿の専用ブランチを有効にした project で、専用 worktree がリポジトリの外にあると、schedule のタスクの準備が `Path is outside repository root` で止まり、claim が取り消される不具合を直しました（PJR-3Z3D）。
+- `exec run` の変更範囲の推定が、バッククォートの中のブランチ名・タグ名と `it.fails` のようなコードの語をパスとして予約しなくなり、関係のない項目が順番待ちにならなくなりました（PJR-XCXW）。
+- `grade` の結果と done_criteria の YAML を、書き出しの直後に commit の hook と同じ prettier の設定で整えるようにしました。値に `"` を含む finding があると、schedule の review の統合が範囲外の変更で止まっていました（PJR-E338）。
+- `grade list` の `--kata` が絞り込みに効かず全件が選ばれる不具合を直し、`--kind` を足しました。`grade run --kata` も `--changed-only` などの絞り込みに従います（PJR-6AAE）。
+- 利用者のリポジトリで、rulebook が宣言しない npm package の sample について、`catalog validate`・`exec run`・`exec refresh` のたびに `WARN:` を出していたのを止めました（PJR-790V）。
+- plan の共通規約で、project・product・型の文書 ID を区別し、IFX 一覧を生成するときに参照先へ誤った namespace を補わないようにしました（PJR-MGCB）。
+- `specdojo git` の書き込みが、`-C` で設定を持たないプロダクトリポジトリを指すと `No config found` で止まる不具合を直しました。指した先に設定が無いときは、コマンドを打った作業ツリーの設定とロックを使います（PJR-9E1F）。
+- `repos` の置き場が無いとき、設定の読み込みを警告にとどめ、CI の `exec validate --records-only` など、そのリポジトリを使わない操作を実行できるようにしました（PJR-9M35）。
+- `exec run --resume-note` の指示に含まれる山括弧のプレースホルダを、plan へ書く前にインラインコードで囲み、親の検証が落ちないようにしました（PJR-VRWK）。
+- `docs:dev` の実行中に、run のロックなどの一時ファイルが写す前に消えると、開発サーバが `ENOENT` で落ちる不具合を直しました（PJR-FKAA）。
+- `@specdojo/docs-lint` を 0.5.2 に、`@specdojo/docs-site` を 0.8.0 にしました。docs-lint は Windows での起動を直し、docs-site は上の読みやすさの変更と `docs:dev` の不具合修正を含みます。
+
+### 移行の注意
+
+- 以前の版で生成した `lefthook.yml` と `tools/` は上書きされません。新しい検査を使うには、`npx specdojo config scaffold --lefthook --force` で作り直すか、`specdojo update` の案内に従ってください（PJR-M3G0・PJR-268C）。
+- 既に `.git` の下にある登録簿の専用 worktree は、そのまま使い続けます。新しい置き場へ移すには、`specdojo register branch-push --project <project-id> --dry-run` で未公開の記帳が無いことを確かめてから、古い worktree を `git worktree remove` で外します。以前の雛形で作った Dev Container は volume を持たないため、`devcontainer scaffold --force` で作り直すか、`mounts` と `post-create.sh` を手で合わせてください。作り直す前に、ホストの `worktree_base` の下にある未統合の worktree を統合・撤去してください（PJR-37YQ）。
+- 旧い名前の run のディレクトリはそのまま読めるので、移さなくても実行・再開・検査は動きます。Windows で clone する場合やパスの長さの上限に近い場合は、run が走っていないときに `specdojo exec shorten-run-dirs --project <project-id> --dry-run` で確かめてから移し、execution 配下を commit してください（PJR-ZXC8）。
+
 ## [0.11.0] - 2026-11-29
 
 ### 追加
