@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "queue_id": "day-b-2026-12-04",
+  "project_id": "prj-0001",
+  "created_at": "2026-12-03T22:15:46.383Z",
+  "updated_at": "2026-12-03T22:15:46.383Z",
+  "state": "pending",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "pending",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-41MS",
+        "--worktree",
+        "--join",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--executor-by",
+        "sol-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--project",
+        "prj-0001"
+      ]
+    },
+    {
+      "index": 2,
+      "on_failure": "continue",
+      "status": "pending",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-1J3X",
+        "--worktree",
+        "--join",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--executor-by",
+        "sol-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--project",
+        "prj-0001"
+      ]
+    },
+    {
+      "index": 3,
+      "on_failure": "continue",
+      "status": "pending",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-8R22",
+        "--worktree",
+        "--join",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--executor-by",
+        "sol-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--project",
+        "prj-0001"
+      ]
+    },
+    {
+      "index": 4,
+      "on_failure": "continue",
+      "status": "pending",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-C67R",
+        "--worktree",
+        "--join",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--executor-by",
+        "sol-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--project",
+        "prj-0001"
+      ]
+    }
+  ]
+}
