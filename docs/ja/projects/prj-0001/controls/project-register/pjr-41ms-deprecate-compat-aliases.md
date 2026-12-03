@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-03T21:45:02Z"
   due_on: "2026-12-17"
-  block_reason: "parent validation failed: lint-ts, typecheck; rate limit fallback: sol-executor -> opus-executor at 2026-12-03T23:23:13.587Z"
   derived_from:
     - PJR-DWN5
 ---
