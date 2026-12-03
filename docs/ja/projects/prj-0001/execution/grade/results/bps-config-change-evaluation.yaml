@@ -5,29 +5,29 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-config-change-ev
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 91
-graded_at: "2026-11-30T17:25:59.578Z"
+score: 88
+graded_at: "2026-12-03T16:07:23.588Z"
 graded_by: opus-review-executor
 content_hash: f5f1048440fc2172ec8bd15d557f23491589c1a13f809a0e76b943ccafe76fac
 source_hashes:
   catalog-entry: 3f6e87be17dbadd1f3d4b6cbd3790dc472f0ddfad07e821e1919cf3fc23e3adf
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
-    score: 100
+    score: 92
   business:
     score: 100
   consistency:
-    score: 75
+    score: 63
   architecture:
     score: 100
   usability:
@@ -41,8 +41,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -50,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -120,11 +120,60 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 6
+  major: 2
+  minor: 9
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 94
+    anchor: >-
+      | _UNDECIDED_: Kata の配置と版の変更（版の更新、eject、配布ファイルの差し替え）を本領域で評価するのか、導入時の `P-01` と分けるのかが sf-index
+      で定まっていない（`SF-SETUP-01` が Kata
+      の配置を持つ）                                                                               | `S-01`                 |
+      導入の後の変更は本領域で評価する                                                   |
+    message: >-
+      未決事項の「Kata の配置と版の変更を本領域で評価するのか…sf-index で定まっていない」は、cdfd-project-config の適用範囲（P-12 は稼働構成と Kata の配置・版を扱う）と
+      P-12-04（Kata の配置・版へ反映）で決まっています。CDFD を根拠に決定済みとして本文へ反映し、未決事項から外してください。
+    message_ja: >-
+      未決事項の「Kata の配置と版の変更を本領域で評価するのか…sf-index で定まっていない」は、cdfd-project-config の適用範囲（P-12 は稼働構成と Kata の配置・版を扱う）と
+      P-12-04（Kata の配置・版へ反映）で決まっています。CDFD を根拠に決定済みとして本文へ反映し、未決事項から外してください。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 8
+    anchor: >-
+      - プロセス領域: Action の稼働構成管理（`P-12`）のうち、変更要件の評価。領域の境界は [[cdfd-overview|概念データフロー図（全体概要）]] を正本とする。`P-12` を含むユースケース別 CDFD
+      はない。
+    message: >-
+      プロセス領域の正本を cdfd-overview だけとしていますが、P-12 を個別プロセスまで詳細化した cdfd-project-config（「稼働構成管理（P-12）」の P-12-01 変更要件評価）がこの BPS
+      の直接の照合先です。参照先に cdfd-project-config を加え、P-12-01 との対応を示してください。
+    message_ja: >-
+      プロセス領域の正本を cdfd-overview だけとしていますが、P-12 を個別プロセスまで詳細化した cdfd-project-config（「稼働構成管理（P-12）」の P-12-01 変更要件評価）がこの BPS
+      の直接の照合先です。参照先に cdfd-project-config を加え、P-12-01 との対応を示してください。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 17
+    anchor: >-
+      _ASSUMPTION_: `P-12` の個別プロセス ID は CDFD に一覧がないため、成果物カタログ `dct-business-model-bps.yaml` の概要の範囲指定（本書と構成案作成・承認は
+      `P-12-01`、設定変更・検証は `P-12-02`）に従い、`P-12-01` を変更の評価と承認、`P-12-02` を反映と検証と置いた。
+    message: >-
+      _ASSUMPTION_ は「P-12 の個別プロセス ID は CDFD に一覧がない」として P-12-01 を「変更の評価と承認」、P-12-02 を「反映と検証」と置いていますが、cdfd-project-config
+      の「稼働構成管理（P-12）」は P-12-01 変更要件評価・P-12-02 構成案作成・P-12-03 構成案承認・P-12-04 変更反映・P-12-05 反映検証・記録と定めており、P-12-02
+      の意味が相反します。CDFD の定義に合わせて仮定を削除し、本書を P-12-01（変更要件評価）として記述してください。
+    message_ja: >-
+      _ASSUMPTION_ は「P-12 の個別プロセス ID は CDFD に一覧がない」として P-12-01 を「変更の評価と承認」、P-12-02 を「反映と検証」と置いていますが、cdfd-project-config
+      の「稼働構成管理（P-12）」は P-12-01 変更要件評価・P-12-02 構成案作成・P-12-03 構成案承認・P-12-04 変更反映・P-12-05 反映検証・記録と定めており、P-12-02
+      の意味が相反します。CDFD の定義に合わせて仮定を削除し、本書を P-12-01（変更要件評価）として記述してください。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 52
@@ -141,7 +190,7 @@ findings:
       の稼働構成の定義にある「索引規則」（`.specdojo/index-config.yaml`）が含まれていません。索引規則の変更要求を分類できないため、CDFD の定義に合わせて追加してください。
     cause:
       type: document
-  - id: F002
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 75
@@ -150,7 +199,7 @@ findings:
     message_ja: 「変更が不要と判断されることは例外としない」は、57行目の S-02 の分岐の説明と出力表の「変更不要の判断」の行で既に示されている判断の言い直しです。どちらか一か所にまとめてください。
     cause:
       type: document
-  - id: F003
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 17
@@ -161,7 +210,7 @@ findings:
     message_ja: P-12-01・P-12-02 の仮置きを述べた _ASSUMPTION_ の段落は、未決事項の表の1行目（91行目）とほぼ同じ内容です。本文側の段落を削り、未決事項の表だけに残してください。
     cause:
       type: document
-  - id: F004
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -172,7 +221,7 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 23%（1,160 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 85
@@ -187,7 +236,7 @@ findings:
       に残る）、確認できる記録を1行追加してください。
     cause:
       type: document
-  - id: F006
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 19
@@ -200,7 +249,19 @@ findings:
       や関連文書への参照で示し、経緯は登録簿の個票へ移してください。
     cause:
       type: document
-  - id: F007
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 93
+    anchor: >-
+      | _UNDECIDED_: 変更要求の記録の形が定まっていない。人間の要求は登録簿の項目、agent
+      の提案は実行記録の申し送りと個票の対応結果に残るが、`bes-runtime-config-change-requested` をどちらの記録の時点で成立させるかは決まっていない（`src/exec/handoff.ts`
+      は実行記録の申し送りを読む） | トリガー、`S-01`       | どちらの記録も受領情報として扱う。BES の個別仕様で記録の時点が決まったら合わせる   |
+    message: 未決事項に実装ファイル `src/exec/handoff.ts` を記載しており、bps-rulebook の禁止事項（実装クラス等を記載しない）に抵触します。業務上の記録名（実行記録の申し送り）だけで論点を述べてください。
+    message_ja: 未決事項に実装ファイル `src/exec/handoff.ts` を記載しており、bps-rulebook の禁止事項（実装クラス等を記載しない）に抵触します。業務上の記録名（実行記録の申し送り）だけで論点を述べてください。
+    cause:
+      type: document
+  - id: F011
     severity: major
     rule: vp-qe-config-validity
     line: 17
@@ -218,5 +279,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.35
+  previous_characters: 5151
+  growth_ratio: 1
   operations_characters: 1160
   operations_ratio: 0.23
