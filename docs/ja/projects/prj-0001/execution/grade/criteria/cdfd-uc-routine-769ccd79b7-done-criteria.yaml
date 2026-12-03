@@ -2,12 +2,12 @@
 id: cdfd-uc-routine-grade-criteria
 document: cdfd-uc-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
-graded_at: "2026-11-30T16:03:40.897Z"
-graded_by: sol-review-executor
-content_hash: 1e37477a7a3458bdb5b8123bc8fe864c48e1967271fbf4a9a992d0835350d592
+graded_at: "2026-12-03T16:00:18.342Z"
+graded_by: opus-review-executor
+content_hash: 5228af8df14ec0cb6b24b9f3c384e820abb8c43966c02d48f6e5d7cc063a9075
 summary:
-  satisfied: 1
-  unsatisfied: 3
+  satisfied: 3
+  unsatisfied: 1
   total: 4
 criteria:
   - id: DC-001
@@ -17,22 +17,20 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: サイクル到来後の routine 定義判定から job run 生成へ至る流れを、プロセス領域に対応する表と図または特定された共用処理の正本で確認できない。
+    status: satisfied
   - id: DC-002
     text: 各プロセス領域とデータストア（定期実行定義、ジョブ定義、job run、実行記録、稼働構成など）の読み書き、および委譲先（register/schedule）との境界が識別できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: unsatisfied
-    reason: 次回判定に使う routine 実行状態の保持先・読取元・更新主体が明確でなく、各領域との読み書きの対応を確認できない。
+    reason: cdfd-routine が定める routine 系から register/schedule への直接の操作の要求と結果の経路、および定期実行定義の段ごとの対象が表・図にない
   - id: DC-003
     text: busy 時のスキップ、利用制限、重複実行防止、取りこぼし検知などの分岐と次回判定の記録が確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
-    status: unsatisfied
-    reason: busy・利用制限・重複防止の記述はあるが、取りこぼし検知の入力と分岐、非起動経路ごとの記録有無、次回判定記録への接続が確認できない。
+    status: satisfied
   - id: DC-004
     text: 自動運転の許容範囲、人間による停止・再開介入の境界が承認できること
     roles:
