@@ -2,9 +2,9 @@
 id: bps-planning-catalog-strategy-update-grade-criteria
 document: bps-planning-catalog-strategy-update
 path: docs/ja/product/010-business-specs/030-business-model/bps-planning-catalog-strategy-update.md
-graded_at: "2026-11-30T18:10:30.517Z"
-graded_by: sol-review-executor
-content_hash: 2307ac118edd86cf2da6bc75afa37fc1496a569c2726f9550d7bcbb97febe997
+graded_at: "2026-12-03T16:29:50.845Z"
+graded_by: opus-review-executor
+content_hash: 7cc0f88a9d4573338f9f24e708ca8c26424d14dfa00327c9b59111282246ed4e
 summary:
   satisfied: 5
   unsatisfied: 0
