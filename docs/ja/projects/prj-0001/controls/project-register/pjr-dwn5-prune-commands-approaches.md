@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-dwn5-prune-commands-approaches
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-03T15:03:39Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-03T15:55:50Z"
+  conclusion: CLI の全コマンドと approach 20 種を、文書・テスト・内部の呼び出し・この project での使用の根拠つきで表にし、整理の案を 8 つ（O1 互換の別名の非推奨化、O2 無作用のオプションの削除、C1〜C5 のまとめと保留、A1・A2 approach のパラメーター化）にまとめた。採否と互換の期間は利用者が決め、別の項目で行う
 ---
 
 # PJR-DWN5 不要なコマンドと approach を洗い出し、整理の案を作る
