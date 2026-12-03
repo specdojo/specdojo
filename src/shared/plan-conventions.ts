@@ -94,14 +94,17 @@ export function planConventionsFiles(plan: string, baseDirectory = specdojoRootD
   if (!reference) return [];
   const { hash, ref, legacy } = reference;
   const decoded = legacy ? decodeURIComponent(ref) : ref;
+  // Older plans may contain native Windows separators, including encoded legacy links.
+  // On POSIX a backslash is a filename character, so retain the existing rejection there.
+  const normalized = process.platform === "win32" ? decoded.replaceAll("\\", "/") : decoded;
   if (
-    isAbsolute(decoded) ||
-    decoded.includes("\\") ||
-    !(decoded === `conventions/${hash}.txt` || decoded.endsWith(`/conventions/${hash}.txt`))
+    isAbsolute(normalized) ||
+    normalized.includes("\\") ||
+    !(normalized === `conventions/${hash}.txt` || normalized.endsWith(`/conventions/${hash}.txt`))
   ) {
     throw new Error(`Invalid plan conventions reference: ${ref}`);
   }
-  const path = resolve(legacy ? baseDirectory : repositoryRoot(baseDirectory), decoded);
+  const path = resolve(legacy ? baseDirectory : repositoryRoot(baseDirectory), normalized);
   if (!existsSync(path)) {
     throw new Error(`Plan conventions version not found: sha256:${hash}; path=${path}`);
   }

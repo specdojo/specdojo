@@ -1064,7 +1064,9 @@ describe("generateSinglePlan", () => {
         },
       });
 
-      expect(outPath).toMatch(/\/runs\/schedule\/T-TEST-overview-020\/[^/]+\/plan\.md$/);
+      expect(outPath).toMatch(
+        /[\\/]runs[\\/]schedule[\\/]T-TEST-overview-020[\\/][^\\/]+[\\/]plan\.md$/,
+      );
       const plan = readPlanFile(outPath);
       expect(plan).toContain("task_id: T-TEST-overview-020");
       expect(plan).toContain("rulebook: none");

@@ -856,7 +856,9 @@ describe("exec run (in-place, default)", () => {
       // A scheduled task retains a separate run directory even without worktree or events.
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
-      expect(planFiles[0]).toMatch(/\/runs\/schedule\/T-TEST-doc-010\/[^/]+\/plan\.md$/);
+      expect(planFiles[0]).toMatch(
+        /[\\/]runs[\\/]schedule[\\/]T-TEST-doc-010[\\/][^\\/]+[\\/]plan\.md$/,
+      );
       expect(readdirSync(join(executionPath, "exec", "events"))).toHaveLength(0);
       expect(process.exitCode).toBeUndefined();
 
@@ -894,7 +896,9 @@ describe("exec run (in-place, default)", () => {
       expect(readFileSync(join(repo, "agent-ran.txt"), "utf8")).toContain("Content is complete");
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
-      expect(planFiles[0]).toMatch(/\/runs\/schedule\/doc\/\d{8}T\d{6}Z-[0-9a-f]{8}\/plan\.md$/);
+      expect(planFiles[0]).toMatch(
+        /[\\/]runs[\\/]schedule[\\/]doc[\\/]\d{8}T\d{6}Z-[0-9a-f]{8}[\\/]plan\.md$/,
+      );
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
@@ -956,7 +960,7 @@ describe("exec run (in-place, default)", () => {
       // Run records remain together; completed plans no longer move to done/.
       const remaining = listRunRecords(executionPath, "plan");
       expect(remaining).toHaveLength(1);
-      expect(remaining[0]).toMatch(/\/runs\/schedule\/doc\/[^/]+\/plan\.md$/);
+      expect(remaining[0]).toMatch(/[\\/]runs[\\/]schedule[\\/]doc[\\/][^\\/]+[\\/]plan\.md$/);
       expect(existsSync(join(executionPath, "exec", "plans", "done"))).toBe(false);
     } finally {
       process.chdir(originalCwd);
@@ -1136,7 +1140,9 @@ describe("exec plan (command naming)", () => {
       // The latest task run can be found by claim/complete without renaming its records.
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
-      expect(planFiles[0]).toMatch(/\/runs\/schedule\/T-TEST-doc-010\/[^/]+\/plan\.md$/);
+      expect(planFiles[0]).toMatch(
+        /[\\/]runs[\\/]schedule[\\/]T-TEST-doc-010[\\/][^\\/]+[\\/]plan\.md$/,
+      );
       expect(process.exitCode).toBe(0);
     } finally {
       process.chdir(originalCwd);
@@ -1153,7 +1159,9 @@ describe("exec plan (command naming)", () => {
 
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
-      expect(planFiles[0]).toMatch(/\/runs\/schedule\/doc\/\d{8}T\d{6}Z-[0-9a-f]{8}\/plan\.md$/);
+      expect(planFiles[0]).toMatch(
+        /[\\/]runs[\\/]schedule[\\/]doc[\\/]\d{8}T\d{6}Z-[0-9a-f]{8}[\\/]plan\.md$/,
+      );
       expect(process.exitCode).toBe(0);
     } finally {
       process.chdir(originalCwd);

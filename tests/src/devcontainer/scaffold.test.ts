@@ -28,6 +28,16 @@ describe("runDevcontainerScaffold", () => {
     return call;
   }
 
+  function bashHomePath(home: string): string {
+    // Git Bash converts HOME to its own POSIX path (for example /tmp/...), unlike node:path.
+    const result = spawnSync("bash", ["-c", 'printf "%s" "$HOME"'], {
+      encoding: "utf8",
+      env: { ...process.env, HOME: home },
+    });
+    expect(result.status, result.stderr).toBe(0);
+    return result.stdout;
+  }
+
   beforeEach(() => {
     vi.resetAllMocks();
     stdoutWrite.mockImplementation(() => true);
@@ -1066,7 +1076,9 @@ describe("runDevcontainerScaffold", () => {
         if (testCase.installedPath) {
           const installedPath = path.join(home, testCase.installedPath);
           expect(actualFs.readFileSync(installedPath, "utf8")).toBe(";;; bundled Emacs defaults");
-          expect(result.stdout).toContain(`Installed Emacs init: ${installedPath}`);
+          expect(result.stdout).toContain(
+            `Installed Emacs init: ${path.posix.join(bashHomePath(home), testCase.installedPath)}`,
+          );
         } else {
           expect(actualFs.existsSync(configInit)).toBe(false);
           expect(actualFs.existsSync(legacyInit)).toBe(false);
@@ -1128,7 +1140,9 @@ describe("runDevcontainerScaffold", () => {
         const vimrc = path.join(home, ".vimrc");
         if (testCase.expectInstalled) {
           expect(actualFs.readFileSync(vimrc, "utf8")).toBe("bundled");
-          expect(result.stdout).toContain(`Installed Vim config: ${vimrc}`);
+          expect(result.stdout).toContain(
+            `Installed Vim config: ${path.posix.join(bashHomePath(home), ".vimrc")}`,
+          );
         } else if (testCase.existingPath === ".vimrc") {
           expect(actualFs.readFileSync(vimrc, "utf8")).toBe("user config");
         } else {
