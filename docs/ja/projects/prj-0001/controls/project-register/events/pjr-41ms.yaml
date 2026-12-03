@@ -102,3 +102,16 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_f3232b5d946747db9430abf9d64f5603
+- v: 1
+  id: reg_b204af3971c643bd8d89a56eb44f4492
+  ts: "2026-12-03T23:21:27Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: 1 回目の失敗の点と作り直しを 2 回目として足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_55776021c5e94cc9a4c480c18a00b65c

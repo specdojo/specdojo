@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1j3x-remove-noop-options
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-03T21:45:05Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-03T23:21:39Z"
+  conclusion: kata list・show・status の --dry-run は受け付けたまま非推奨の警告を出してヘルプから隠し、config scaffold・exec scaffold の --global はヘルプから外し、指定されたときは書き込む前に、user-level の生成に対応しないこととリポジトリの設定を作る指定を示して失敗するようにした。統合後の CLI で警告とエラーの文、ヘルプに --global が出ないことを確かめた
   derived_from:
     - PJR-DWN5
 ---

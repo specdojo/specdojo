@@ -131,3 +131,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_5fdde9cb8dbc43078bbcb046d04a0d4c
+- v: 1
+  id: reg_51d6646321cc4acb8b8bd82dd89b9b25
+  ts: "2026-12-03T23:21:39Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分・親の検証・統合後の CLI の出力で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: kata list・show・status の --dry-run は受け付けたまま非推奨の警告を出してヘルプから隠し、config scaffold・exec scaffold の --global はヘルプから外し、指定されたときは書き込む前に、user-level の生成に対応しないこととリポジトリの設定を作る指定を示して失敗するようにした。統合後の CLI で警告とエラーの文、ヘルプに --global が出ないことを確かめた
+  previous_event_id: reg_ad1d24f767404168810074aee2802a14
