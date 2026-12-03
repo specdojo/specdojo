@@ -2,7 +2,7 @@
 id: bps-routine-job-run-grade-criteria
 document: bps-routine-job-run
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md
-graded_at: "2026-11-30T15:39:58.444Z"
+graded_at: "2026-12-03T16:42:25.254Z"
 graded_by: opus-review-executor
 content_hash: 4bf5457c956b49b2d3e9111597286ab083ae2cc078ac3238f75e4386c28418d5
 summary:
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: CDFD が示す実行サイクルからの定義不足の戻りがトリガーにない。また register 系・schedule 系への要求を出すジョブの扱いがなく、業務観点での正確さに不足がある。
+    reason: CDFD が示す実行サイクルから P-06 への定義不足の戻りがトリガーに含まれず、トリガーの記述が CDFD と一致していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:

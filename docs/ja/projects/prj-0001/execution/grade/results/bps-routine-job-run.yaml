@@ -5,23 +5,23 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 93
-graded_at: "2026-11-30T15:39:58.444Z"
+score: 91
+graded_at: "2026-12-03T16:42:25.254Z"
 graded_by: opus-review-executor
 content_hash: 4bf5457c956b49b2d3e9111597286ab083ae2cc078ac3238f75e4386c28418d5
 source_hashes:
   catalog-entry: e49c5799232348937191a1c3ace7687dbad496670475c3347806e4efcc943623
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 88
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
@@ -31,7 +31,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 100
   quality:
@@ -101,11 +101,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-operability:
     level: 4
     score: 100
@@ -120,8 +120,8 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 4
+  major: 2
+  minor: 5
   note: 1
 findings:
   - id: F001
@@ -189,6 +189,29 @@ findings:
     cause:
       type: document
   - id: F006
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 47
+    anchor: >-
+      | `S-02`      | `P-06-01`     | 起案者     | `S-01` の区分、手順を実装した入口      | 実行内容を変える値だけを入力として値域とともに定め、同じ論理実行を同じ Run
+      とする識別規則を決める。実行枠ごとに処理するジョブは実行枠を識別規則に含める                                          |
+      入力と値域、同じ論理実行の識別規則が定まり、表示専用の値が識別規則に含まれていない                     | -      |
+    message: S-02 と受入観点（73行）が同じ論理実行の単位を「Run」と書いているが、cdfd-uc-routine・cdfd-routine は「job run」で統一しているため、CDFD の用語に合わせるべきである。
+    message_ja: S-02 と受入観点（73行）が同じ論理実行の単位を「Run」と書いているが、cdfd-uc-routine・cdfd-routine は「job run」で統一しているため、CDFD の用語に合わせるべきである。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-ops-release-readiness
+    line: 81
+    anchor: >-
+      | _ASSUMPTION_: 定義を確定する者を PM とした。根拠は CDFD の主な担当（`PM（定義は全参加者）`）で、現行の Job 定義標準とガイドに確定・承認の手続きの記述はなく、変更はリポジトリへの commit
+      で残る | 概要、`S-04`         | PM の確定として扱う。承認の手続きが定められたら `S-04` の担当と記録を直す                          |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
+  - id: F008
     severity: major
     rule: vp-qe-config-validity
     line: 81
@@ -209,5 +232,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.09
+  previous_characters: 4150
+  growth_ratio: 1
   operations_characters: 891
   operations_ratio: 0.21
