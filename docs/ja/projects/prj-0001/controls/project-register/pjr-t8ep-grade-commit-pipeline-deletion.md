@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-t8ep-grade-commit-pipeline-deletion
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-03T13:41:14Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-03T16:56:26Z"
+  conclusion: grade run --commit が、git に入っていた途中の状態のファイルの削除を、その文書の結果と同じ commit に入れるようにした。cdt-sample の grade で、cdt-sample-a0374cb5bf51.json の削除が結果と一緒に commit され、作業ツリーに削除が残らないことを確かめた
   derived_from:
     - PJR-2QBJ
 ---
