@@ -118,3 +118,16 @@
       from: "executor reported incomplete: 実装・文書・個票・回帰テストを更新。build と対象ファイルの検査は成功したが、全体の履歴リンク検査が変更対象外の既存 result で失敗した。"
       to: "-"
   previous_event_id: reg_4ac6c366cfe94e6eb4e8e53fd59393f1
+- v: 1
+  id: reg_c4dafedbe070441b961ba7de87115f24
+  ts: "2026-12-03T23:41:30Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-03T23:34:37.512Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_85d7fdfe1f10422d904868fbf1f2fdd1
