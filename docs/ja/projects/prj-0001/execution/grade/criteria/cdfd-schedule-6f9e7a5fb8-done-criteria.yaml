@@ -2,9 +2,9 @@
 id: cdfd-schedule-grade-criteria
 document: cdfd-schedule
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md
-graded_at: "2026-12-01T19:54:34.651Z"
-graded_by: opus-review-executor
-content_hash: 9209f81cecf3ed63345b03f6b1e3471c605ca3646ba9b02f87e5c244df77b735
+graded_at: "2026-12-03T15:53:04.993Z"
+graded_by: sol-review-executor
+content_hash: acf694f973aaa8843d7f1d056221bf07df23f27354105a113a77bc4231196fd6
 summary:
   satisfied: 3
   unsatisfied: 0
