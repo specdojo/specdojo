@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-25tb-register-branch-skip-heavy-hooks
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-29T05:28:19Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-03T13:27:24Z"
+  conclusion: 専用ブランチ（project/*/sync/*）の commit で index-build・register-build・catalog-validate を飛ばす。反映は 2026-11-29 の def5fc55eb で済んでいた。lefthook dump で専用ブランチの worktree に skip の ref が効いていること、記帳 1 件（close）が全体で 9.3 秒で終わることを確かめた（PJR-4EFH では hook だけで 11.7〜16.3 秒）
   derived_from:
     - PJR-4EFH
 ---

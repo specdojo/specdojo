@@ -106,3 +106,22 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_a6311129d7ae4226b4ddce5f5ade2329
+- v: 1
+  id: reg_f902d4221f7143bcbbd20c0ff3bef85c
+  ts: "2026-12-03T13:27:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: lefthook.yml への反映（def5fc55eb、2026-11-29）と専用ブランチでの skip を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: 専用ブランチ（project/*/sync/*）の commit で index-build・register-build・catalog-validate を飛ばす。反映は 2026-11-29 の def5fc55eb で済んでいた。lefthook dump で専用ブランチの worktree に skip の ref が効いていること、記帳 1 件（close）が全体で 9.3 秒で終わることを確かめた（PJR-4EFH では hook だけで 11.7〜16.3 秒）
+  previous_event_id: reg_ac4d5daa022444f69452eae73c10e120

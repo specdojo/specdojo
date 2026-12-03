@@ -132,6 +132,7 @@ windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、
 | 4   | CI の環境の 3 件の変更の案を書く                              | DEV                | done | 下記 B。`.github/workflows/` は変えていない                                              |
 | 5   | Windows の CI で通ることを確かめる                            | オーケストレーター | open | executor では Windows を流せない。統合と push の後に windows-git-bash のジョブで確かめる |
 | 6   | 2 回目: 残った 20 ファイルを分類して直す                      | DEV                | done | 下記「2 回目の対応結果」                                                                 |
+| 7   | 3 回目: 残った 5 ファイルを分類して直す                       | DEV                | done | 下記「3 回目の対応結果」。Windows での確認は No 5 に申し送る                             |
 
 ## 5. 対応結果
 
@@ -227,13 +228,30 @@ CI のログは読めないため、概要の表の最初のエラーとコー�
 - E（lock の heartbeat）: heartbeat の子プロセスは cwd を指定せずに起動し、実行中のリポジトリか worktree を cwd にしていた。Windows では、プロセスの cwd にあるディレクトリは消せない（`EBUSY`）。lock を手放すときの kill は非同期のため、すぐ後の削除と重なる。利用者の環境でも、worktree の削除などを妨げうる。heartbeat を `dirname(process.execPath)` から起動し、lock のディレクトリは絶対パスで渡すようにした。POSIX では cwd がディレクトリの削除を妨げないため、動きは変わらない。
 - docs-site の 3 件の除外は、`process.platform === "win32"` で `packages/docs-site/node_modules` が無いときだけ効く。5.1 の B の案で CI が依存を入れれば、Windows でも流れる。
 
-### 5.3. CHANGELOG に書く事項
+### 5.3. 3 回目の対応結果
+
+完了条件にある 5 ファイル（11 件）のエラーと実装を照合した。今回の変更でテストの除外は追加していない。Linux の単体テスト・型検査・lint は親 runner が実行する。executor では Windows を実行できないため、Windows で通ったとは判断していない。
+
+executor では変更した 7 ファイルの Prettier 整形、`npm run validate:history-links`、hook に定められた `node --import tsx tools/catalog-validate-if-configured.mjs` を実行し、いずれも終了コード 0 を確認した。カタログ検証では参照先の未作成などの警告が出ている。
+
+| テストのファイル                          | 原因                                                                                                                                                         | 分類           | 直した内容                                                                                                                                                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/src/devcontainer/scaffold.test.ts` | Node の native のパスと、Git Bash が `HOME` を変換した POSIX のパスでログを比較していた。生成する script は Dev Container の Bash 用で、配置先の実体は正しい | テストの書き方 | Emacs・Vim のログの期待値を、同じ `HOME` を渡した Bash から得たパスで組む。配置先のファイル内容と既存設定の保持の検査も維持する                                                                                   |
+| `tests/src/exec/plan-conventions.test.ts` | `planConventionsFiles` が旧形式の参照に含まれる native の相対パスを拒否する。Windows で保存済みの plan の読み込みや移動にも影響する                          | 製品の不具合   | Windows でだけ、decode 後の `\` を `/` に揃えて検証・解決する。新旧形式と URL encode された旧形式を回帰テストに追加し、絶対パス・snapshot の欠損・ハッシュ不一致の拒否も確かめる。POSIX では `\` の拒否を維持する |
+| `tests/src/exec/plans.test.ts`            | 返却する plan の native のパスを `/` 専用の正規表現で比較していた                                                                                            | テストの書き方 | 区切りを `[\\/]`、run の 1 階層を `[^\\/]+` で照合する                                                                                                                                                            |
+| `tests/src/exec/run/inplace.test.ts`      | 同じパスの比較が 5 箇所に残っていた                                                                                                                          | テストの書き方 | task・deliverable・完了後の plan のパスを両方の区切りで照合する                                                                                                                                                   |
+| `tests/src/grade/grade.test.ts`           | 参照例と criteria の native のパスを `/` 専用の正規表現で比較していた                                                                                        | テストの書き方 | 参照例 2 箇所と criteria 1 箇所の区切りを `[\\/]` で照合する                                                                                                                                                      |
+
+申し送り: 統合と承認された push の後に、オーケストレーターが `onboarding` の `windows-git-bash` ジョブで `npm run test:unit` を確かめる。失敗が 0 件になったら、`.github/workflows/onboarding.yml` の同ジョブの `npm run test:unit` の段から `continue-on-error: true` と、その直前の暫定措置のコメントを取り除く変更を提案する。これは Windows の成功を確認してから適用する保護された設定の変更であり、executor は変更していない。
+
+### 5.4. CHANGELOG に書く事項
 
 区分: 不具合修正
 
 - Windows で、`specdojo-docs-lint` の `yaml-schema`・`history-links` などの検査と、`markdownlint`・`remark` が起動しない不具合を直しました。`register add` の `--target-path` が区切りの `\` を受け付けない不具合、設定のパス（`base_path` との結合）が `\` 区切りで返る不具合、一時ディレクトリなど別のドライブにある plan の規約の参照が検証で落ちる不具合も直しました。Claude へ渡す追加のディレクトリの編集の許可は、Claude が照合する `//c/...` の形で渡すようにしました（PJR-03EC）。
 - Windows で、成果物カタログのファイル名を読み違えて plan の成果物の情報（`path`・rulebook の参照・`depends_on`）が `_MISSING_` になる不具合と、`catalog plan scaffold` が `project_id` を得られずに止まる不具合を直しました。lock の heartbeat がリポジトリを cwd にして起動し、Windows で一時ディレクトリや worktree の削除を妨げる不具合も直しました（PJR-03EC）。
 - agent の利用上限の通知にある `resets 2:20am (Asia/Tokyo)` のような IANA のタイムゾーン名を読み、host のタイムゾーンによらず解除時刻を求めるようにしました（PJR-03EC）。
+- Windows で、共通規約の参照に `\` 区切りの相対パスを含む保存済み plan を読み込めない不具合を直しました（PJR-03EC）。
 
 ## 6. 関連ドキュメント
 

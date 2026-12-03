@@ -27,6 +27,7 @@ TypeScript 7・vitest 5・@types/node 26・markdown-it 15・actions/checkout と
 - 利用者の決定（2026-11-20、案 A）: major の更新は minor・patch と分け、担当 DEV が 1 つずつ評価する。期限は未定。今晩の列には入れない
 - orchestrator の調べ（2026-11-20）: #36 に TypeScript 6.0.3→7.0.2、vitest 4.1.12→5.1.0、@types/node 25.9.8→26.6.6（ルート）。#40 は markdown-it 14.3.3→15.0.3（docs-site の配る依存）。#35 は actions/checkout と actions/setup-node の 5→7
 - orchestrator の見立て（2026-11-20）: TypeScript 7 と vitest 5 は型の検査とテストの動きが変わるおそれがある。package.json・lockfile・.github/workflows は保護された設定のため、変更は案として個票に書き、反映は利用者の承認のもとで行う
+- 利用者の決定（2026-12-03）: 評価の報告にある major の更新は v0.12.0 には入れず、v0.12.0 の後に持ち越す
 
 ## 3. 完了条件
 

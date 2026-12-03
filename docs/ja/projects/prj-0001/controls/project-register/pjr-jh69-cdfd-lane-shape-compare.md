@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-jh69-cdfd-lane-shape-compare
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-30T12:37:19Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-03T13:26:59Z"
+  conclusion: 縦のレーンは採らず、全体概要は囲みの形の色分け、詳細はシーケンス図にした（PJR-HFR7）。比較版の 3 つの sample は HFR7 で消した
   derived_from:
     - PJR-HTYM
 ---

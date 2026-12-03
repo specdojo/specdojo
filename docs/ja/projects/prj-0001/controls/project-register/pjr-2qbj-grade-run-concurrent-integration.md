@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-02T21:59:13Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-03T13:27:15Z"
+  conclusion: 統合の commit を exec のブランチの変更に限り、grade run --commit で文書ごとに lifecycle の枠の中で grade の記録を commit するようにした。2026-12-03 の cdfd-mermaid の grade で、commit（0b32f249c9）が commitlint を通ることを確かめた。消した途中の状態のファイルが git にあると、その削除は commit に入らない（手で 97c895fd4b を commit した）
 ---
 
 # PJR-2QBJ grade と run の統合を並べて流せるようにする（統合の commit を限り、grade の記録を枠の中で commit する）

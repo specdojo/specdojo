@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hfr7-cdfd-diagram-colors-and-sequence
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-02T14:15:10Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-03T13:26:43Z"
+  conclusion: 全体概要を ov2 の色分け、プロセスグループ別をユースケース別と同じ形のシーケンス図にし、3 つの CDFD の色と線を揃えた。縦のレーンの比較版は消した。型の grade は主の rulebook 3 つと D2 の書き方が pass、mermaid の書き方は needs-work 83 で、残る major（F003・F014）は書き方の rulebook を人が ready に上げると解ける
   derived_from:
     - PJR-JH69
 ---

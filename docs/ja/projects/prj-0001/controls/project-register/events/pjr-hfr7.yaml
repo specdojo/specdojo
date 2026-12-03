@@ -238,3 +238,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_55f4c28f9dbb4f48a0b8b840acfa200a
+- v: 1
+  id: reg_cdad5d1bc57b4d28abba259b117713b0
+  ts: "2026-12-03T13:26:43Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 3 回の実行の差分・個票・型の grade で完了条件を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: 全体概要を ov2 の色分け、プロセスグループ別をユースケース別と同じ形のシーケンス図にし、3 つの CDFD の色と線を揃えた。縦のレーンの比較版は消した。型の grade は主の rulebook 3 つと D2 の書き方が pass、mermaid の書き方は needs-work 83 で、残る major（F003・F014）は書き方の rulebook を人が ready に上げると解ける
+  previous_event_id: reg_3407053edba64347a10c4bbf0ecbe3c8
