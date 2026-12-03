@@ -2,9 +2,9 @@
 id: cdfd-deprecation-grade-criteria
 document: cdfd-deprecation
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md
-graded_at: "2026-12-01T20:01:58.969Z"
+graded_at: "2026-12-03T15:24:09.617Z"
 graded_by: sol-review-executor
-content_hash: 093027ba538b70b1a9d674844a5c3a2087a09044a73d975b1a89f84e8469c64e
+content_hash: ed951e0f082a5d2cae9ec94621e7cab6edddae7a7efc3e714a01cd538327a9ff
 summary:
   satisfied: 4
   unsatisfied: 0
