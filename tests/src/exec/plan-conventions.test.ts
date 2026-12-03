@@ -317,6 +317,44 @@ describe("stored plan conventions", () => {
     expect(expandPlanConventions(f.stored, dirname(moved))).toBe(f.full);
   });
 
+  it.each(["new", "legacy", "legacy-encoded"])(
+    "accepts Windows separators only on Windows for %s references without bypassing validation",
+    (format) => {
+      const f = save();
+      const hash = basename(f.version, ".txt");
+      const nativePath = relative(
+        format === "new" ? f.root : dirname(f.planPath),
+        f.version,
+      ).replaceAll("/", "\\");
+      const reference =
+        format === "new"
+          ? `\`共通規約 sha256:${hash}\` \`${nativePath}\``
+          : `[共通規約 sha256:${hash}](${format === "legacy-encoded" ? encodeURIComponent(nativePath) : nativePath})`;
+      if (process.platform !== "win32") {
+        expect(() => expandPlanConventions(reference, dirname(f.planPath))).toThrow(
+          "Invalid plan conventions reference",
+        );
+        return;
+      }
+      expect(planConventionsFiles(reference, dirname(f.planPath))).toEqual([f.version]);
+      expect(expandPlanConventions(reference, dirname(f.planPath))).toBe(
+        readFileSync(f.version, "utf8").trimEnd(),
+      );
+      const absoluteReference = `\`共通規約 sha256:${hash}\` \`${f.version}\``;
+      expect(() => planConventionsFiles(absoluteReference, dirname(f.planPath))).toThrow(
+        "Invalid plan conventions reference",
+      );
+      writeFileSync(f.version, "corrupted\n");
+      expect(() => expandPlanConventions(reference, dirname(f.planPath))).toThrow(
+        "SHA-256 mismatch",
+      );
+      rmSync(f.version);
+      expect(() => expandPlanConventions(reference, dirname(f.planPath))).toThrow(
+        "version not found",
+      );
+    },
+  );
+
   it("retains convention references when archiving a run plan", () => {
     const f = fixture();
     const legacy = join(f.executionPath, "runs", "schedule", "custom", "custom", "plan.md");

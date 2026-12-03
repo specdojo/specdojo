@@ -1469,8 +1469,8 @@ LEVEL: 4
       random: () => 0.999,
     });
 
-    expect(first).toMatch(/\/rulebooks\/cdfd-overview-rulebook\.md$/);
-    expect(second).toMatch(/\/rulebooks\/cdfd-rulebook\.md$/);
+    expect(first).toMatch(/[\\/]rulebooks[\\/]cdfd-overview-rulebook\.md$/);
+    expect(second).toMatch(/[\\/]rulebooks[\\/]cdfd-rulebook\.md$/);
     expect(first).not.toBe(second);
   });
 
@@ -2032,7 +2032,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
       const changed = await applyGradeSubmission(options);
 
       expect(changed).toEqual([expect.stringMatching(/-done-criteria\.yaml$/), documentPath]);
-      expect(detailPath).toMatch(/\/criteria\/example-doc-[0-9a-f]{10}-done-criteria\.yaml$/);
+      expect(detailPath).toMatch(/[\\/]criteria[\\/]example-doc-[0-9a-f]{10}-done-criteria\.yaml$/);
       const detail = readFileSync(detailPath, "utf8");
       expect(detail).toMatch(
         /^# yaml-language-server: \$schema=(?:\.\.\/)+docs\/specdojo\/schemas\/v1\/grade-done-criteria\.schema\.yaml\n/,
