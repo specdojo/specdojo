@@ -2,12 +2,12 @@
 id: cdfd-uc-register-grade-criteria
 document: cdfd-uc-register
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-register.md
-graded_at: "2026-12-03T15:57:27.128Z"
+graded_at: "2026-12-03T22:43:44.516Z"
 graded_by: sol-review-executor
-content_hash: cea565329d14eca9e07335a0e8bdd7991d677b3156ca92389abd43fc54e00dc8
+content_hash: 033de79a877b53753215568e937ecda3314980246ae63fc0127dc36f3cc0afc6
 summary:
-  satisfied: 1
-  unsatisfied: 3
+  satisfied: 4
+  unsatisfied: 0
   total: 4
 criteria:
   - id: DC-001
@@ -15,22 +15,19 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: 起票から完了記録までの図と表で P-07・P-08・P-11 が一括され、プロセス領域単位の流れを確認できない。
+    status: satisfied
   - id: DC-002
     text: 各プロセス領域とデータストア（登録簿、実行計画、実行記録など）の読み書き、および引き渡し情報と条件が識別できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: 実行記録・評価結果を含む P-07・P-08・P-11 ごとの読み書きと引き渡し情報・条件が本文に示されていない。
+    status: satisfied
   - id: DC-003
     text: 差し戻しや保留・却下などの分岐、引き渡し条件を満たさない場合の戻り先がプロセス領域単位で確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
-    status: unsatisfied
-    reason: 実行・評価・完了ごとの差し戻し先と、補完後に再提示する領域が本文の表と図から識別できない。
+    status: satisfied
   - id: DC-004
     text: 登録項目の承認、review から close への遷移、完了確定を人間が担う境界が承認できること
     roles:
