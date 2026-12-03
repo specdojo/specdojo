@@ -2,9 +2,9 @@
 id: bps-reporting-conditional-grade-criteria
 document: bps-reporting-conditional
 path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-conditional.md
-graded_at: "2026-11-30T17:33:37.636Z"
+graded_at: "2026-12-03T16:37:12.487Z"
 graded_by: opus-review-executor
-content_hash: 32b245b447bc5b68e06ac2ed6ecf5758f24b45b7cb798069dc8bf1c58346e7f4
+content_hash: 256dc17c36a555196ddd12ec2098f8122d2f02e2f96ba7251d7dc3ec65f443b5
 summary:
   satisfied: 5
   unsatisfied: 0

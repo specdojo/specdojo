@@ -6,18 +6,18 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-11-30T17:33:37.636Z"
+graded_at: "2026-12-03T16:37:12.487Z"
 graded_by: opus-review-executor
-content_hash: 32b245b447bc5b68e06ac2ed6ecf5758f24b45b7cb798069dc8bf1c58346e7f4
+content_hash: 256dc17c36a555196ddd12ec2098f8122d2f02e2f96ba7251d7dc3ec65f443b5
 source_hashes:
   catalog-entry: f0d9e92eee367d2c6da35450d14e2f24d68525d1f9d31ebf060be17fbf0bb459
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
-  dependency:bps-reporting-monitoring-detection: 802f57c343b76257c2b8977189158692e105ff77a20e4b4e6c5dbae2bd211f97
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bps-reporting-monitoring-detection: 59a5c69d8294afa0c7666d7e345534cb25c87b334fcb8257da10496cf3ac0e5f
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -162,7 +162,7 @@ findings:
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 11
-    anchor: "- 開始点: [[prj-0001:bps-reporting-monitoring-detection|報告対象確定・進捗集計]] から条件付きの確認を依頼された時点。"
+    anchor: "- 開始点: [[bps-reporting-monitoring-detection|報告対象確定・進捗集計]] から条件付きの確認を依頼された時点。"
     message: >-
       bps-reporting-consistency-delegation の S-02 は「判断が必要な事項は条件付き報告へ渡し」としているが、本書の開始点と T-01
       は報告対象確定・進捗集計からの依頼しか扱っていないため、報告確定から依頼された場合も開始点・トリガーに含めるか、同じ T-01 で受けることを明記する。
@@ -185,7 +185,7 @@ findings:
     rule: vp-arc-conciseness
     line: 97
     anchor: >-
-      - 会議情報の責務: [[prj-0001:cdsd-sharing|活用と共有のデータストア]] は人間が確定する報告・議事録と更新責務を定義する。実装と実績が不足する部分は第 9 章に留保し、`SF-VIEW-01`
+      - 会議情報の責務: [[cdsd-sharing|活用と共有のデータストア]] は人間が確定する報告・議事録と更新責務を定義する。実装と実績が不足する部分は第 9 章に留保し、`SF-VIEW-01`
       に会議・エスカレーション自動化があるとは扱わない。
     message: 第10章の会議情報の項が、第9章（90行）の「会議・エスカレーションの自動連携を実装事実としない」という留保を再び述べているため、第9章への参照に置き換えるか、どちらか一方にまとめる。
     message_ja: 第10章の会議情報の項が、第9章（90行）の「会議・エスカレーションの自動連携を実装事実としない」という留保を再び述べているため、第9章への参照に置き換えるか、どちらか一方にまとめる。
@@ -260,9 +260,11 @@ done_criteria:
   total: 5
   detail_ref: bps-reporting-conditional-grade-criteria
 size_metrics:
-  characters: 4678
+  characters: 4606
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.22
+  sample_ratio: 1.21
+  previous_characters: 4678
+  growth_ratio: 0.98
   operations_characters: 964
   operations_ratio: 0.21
