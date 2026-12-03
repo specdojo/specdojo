@@ -131,3 +131,19 @@
       from: "parent validation failed: test-unit"
       to: "-"
   previous_event_id: reg_b204af3971c643bd8d89a56eb44f4492
+- v: 1
+  id: reg_55755962487c497681cbec61fce37d1f
+  ts: "2026-12-03T23:32:40Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-ts, typecheck; rate limit fallback: sol-executor -> opus-executor at 2026-12-03T23:23:13.587Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-ts, typecheck; rate limit fallback: sol-executor -> opus-executor at 2026-12-03T23:23:13.587Z"
+  previous_event_id: reg_37961aa639974bd6806861e3412eed53

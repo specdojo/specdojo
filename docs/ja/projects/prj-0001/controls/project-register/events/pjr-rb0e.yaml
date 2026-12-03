@@ -122,3 +122,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_80ba105ca2c54c85a3e8c35e046fad37
+- v: 1
+  id: reg_04d44d3611314b0d9c843e95c92a17b2
+  ts: "2026-12-03T23:28:33Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分・個票の対応結果の表・grade し直しで確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: CDFD の 5 文書の major を直した。grade し直しで cdfd-overview 96・cdfd-uc-register 96・cdfd-uc-routine 91 が pass、cdfd-uc-schedule は 92（major 1、P-11 のゲートの判断の分担）。cdfd-routine の major 5 件は定期実行の状態と履歴の保管・復旧の判断（M-01・M-02、_UNDECIDED_）に依存するため本文を変えず、判断先と理由を個票の表に記録した。cdfd-uc-register を ready のままにするかは人の判断として残した
+  previous_event_id: reg_d3fa1a304f944f789e4b027a51f244a6
