@@ -5,7 +5,7 @@ import { join, resolve as pathResolve } from "node:path";
 import { validateCatalogLocalIds, validateRulebookKata } from "../catalog/build.js";
 import { resolveRegisterPaths } from "../register/core.js";
 import { loadRegisterItemDocs } from "../register/item.js";
-import { commonViewpointsPath, scaffoldViewpoints } from "../review/plan.js";
+import { runViewpointsScaffold } from "../shared/viewpoints-scaffold.js";
 import {
   GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE,
   runProviderScaffold,
@@ -14,7 +14,6 @@ import {
 import {
   assertValidExecActor,
   getProjectRegisterPath,
-  getProjectViewpointsPath,
   getProjectRoutinesPath,
   loadConfig,
   specdojoRootDir,
@@ -126,6 +125,14 @@ export function printExecPaths(opts: { project?: string }): void {
   } catch (error) {
     printCommandError(error, false);
   }
+}
+
+/** Point the deprecated exec scaffold entry at the config scaffold option that replaces it. */
+export function execScaffoldDeprecationMessage(provider: unknown): string {
+  const replacement = provider
+    ? `specdojo config scaffold --provider ${String(provider)}`
+    : "specdojo config scaffold --viewpoints";
+  return `WARN: exec scaffold is deprecated. Use: ${replacement}`;
 }
 
 export function registerExecCommands(program: Command): void {
@@ -684,11 +691,11 @@ export function registerExecCommands(program: Command): void {
   registerExecWorktreeCommands(exec);
   registerExecTrialCommands(exec);
 
-  // exec scaffold: creates project setup files (viewpoints etc.) or provider templates
+  // exec scaffold: deprecated compatibility entry for config scaffold --provider / --viewpoints
   const scaffoldCmd = exec
     .command("scaffold")
     .description(
-      "Scaffold project setup files (pm-review-viewpoints.yaml) or provider templates (--provider)",
+      "(deprecated) Use config scaffold --viewpoints or config scaffold --provider <name>",
     );
   addProjectOptions(scaffoldCmd);
   scaffoldCmd.option("--force", "Overwrite existing files", false);
@@ -706,6 +713,7 @@ export function registerExecCommands(program: Command): void {
       process.exitCode = 1;
       return;
     }
+    process.stderr.write(`${execScaffoldDeprecationMessage(opts.provider)}\n`);
     try {
       if (opts.provider) {
         await runProviderScaffold(String(opts.provider), {
@@ -718,42 +726,12 @@ export function registerExecCommands(program: Command): void {
         return;
       }
 
-      const { config } = loadConfig();
-      if (!config) throw new Error("specdojo.config.json not found. Run: specdojo config init");
-
-      const projectId =
-        opts.project?.trim() ||
-        process.env.SPECDOJO_PROJECT?.trim() ||
-        config.current_project?.trim() ||
-        Object.keys(config.projects)[0] ||
-        "";
-      if (!projectId) throw new Error("No project specified. Use --project <id>.");
-
-      const project = config.projects[projectId];
-      if (!project) throw new Error(`Unknown project: ${projectId}`);
-
-      const baseDir = specdojoRootDir();
-      const commonPath = commonViewpointsPath();
-
-      const viewpointsRel = getProjectViewpointsPath(project);
-      if (viewpointsRel) {
-        const outputPath = pathResolve(baseDir, viewpointsRel);
-        const result = scaffoldViewpoints({
-          commonPath,
-          projectId,
-          outputPath,
-          force: !!opts.force,
-        });
-        if (result.written) {
-          process.stdout.write(`Written: ${outputPath}\n`);
-        } else {
-          process.stdout.write(`Skipped (already exists): ${outputPath}\n`);
-        }
-      } else {
-        process.stdout.write(
-          `viewpoints_path not set for project '${projectId}'; using specdojo:pm-review-viewpoints (${commonPath}).\n`,
+      if (opts.dryRun) {
+        process.stderr.write(
+          "WARN: exec scaffold ignores --dry-run without --provider and writes files; config scaffold --viewpoints --dry-run does not write.\n",
         );
       }
+      runViewpointsScaffold({ projectId: opts.project, force: !!opts.force, dryRun: false });
     } catch (error) {
       printCommandError(error, false);
     }
