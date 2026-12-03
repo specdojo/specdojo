@@ -115,3 +115,19 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_55776021c5e94cc9a4c480c18a00b65c
+- v: 1
+  id: reg_37961aa639974bd6806861e3412eed53
+  ts: "2026-12-03T23:22:03Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-unit"
+      to: "-"
+  previous_event_id: reg_b204af3971c643bd8d89a56eb44f4492
