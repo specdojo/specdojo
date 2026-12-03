@@ -45,6 +45,10 @@ specdojo:
   - `cdfd-rulebook` の F002 と `cdfd-uc-rulebook` の F001: 同じ判断・規定の繰り返しを、1 か所にまとめて参照に置き換える。判断に要る条件と例外は残し、長さだけでは削らない。
   - `cdfd-mermaid-rulebook` の F003・F012（draft の rulebook を ready の rulebook が併せて適用している）: 状態を ready にするかは人の確定の判断のため、変えない。ready にする案と、そのために満たすべき点を個票の対応結果に書く。
   - 直した後に、直した型の文書を grade し直すのはオーケストレーターが行う。
+- 3 回目の実行（2026-12-03）: 2 回目の後の型の grade で、`cdfd-rulebook`・`cdfd-uc-rulebook`・`cdfd-overview-rulebook` と D2 の書き方の rulebook は pass になった。残る `cdfd-mermaid-rulebook`（needs-work 81）の F008 を直す。
+  - F008: エッジに名詞形のラベルを付ける決まりと、subgraph の用途を限る決まりが、それぞれ 3 か所以上で言い直されている。それぞれを 1 か所にまとめ、構成の表と禁止事項は参照に置き換える。構文の例、例外の条件、決まりの理由は残し、長さだけでは削らない。
+  - F003・F014（draft の rulebook を ready の rulebook が併せて適用している）は、利用者が書き方の rulebook 4 つ（`cdfd-mermaid`・`cdfd-mermaid-sequence`・`cdfd-d2`・`cdfd-d2-sequence`）を確かめて ready に上げることで解く。この項目では状態を変えない。
+  - 図のコードと sample、ほかの rulebook は変えない。直した後の grade し直しはオーケストレーターが行う。
 
 ## 4. 作業内容
 
