@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c67r-merge-exec-scaffold-into-config
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-03T21:45:07Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-03T23:43:24Z"
+  conclusion: config scaffold に --viewpoints を足し、provider を省いたときのレビュー観点の雛形の作成を移した。exec scaffold は受け付けたまま、移し先の config scaffold の指定を示す非推奨の警告を出す。--force・--dry-run の違い（exec scaffold の provider 省略時は --dry-run を無視して書き込む従来の動き）は個票に表で残した。ガイド・リファレンス・配る雛形の README の案内を config scaffold に替えた
   derived_from:
     - PJR-DWN5
 ---

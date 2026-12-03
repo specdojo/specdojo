@@ -147,3 +147,19 @@
       from: "-"
       to: "parent validation failed: lint-ts, typecheck; rate limit fallback: sol-executor -> opus-executor at 2026-12-03T23:23:13.587Z"
   previous_event_id: reg_37961aa639974bd6806861e3412eed53
+- v: 1
+  id: reg_e233132a4bcf49babc2a9454a68eafb1
+  ts: "2026-12-03T23:42:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_55755962487c497681cbec61fce37d1f

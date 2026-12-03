@@ -41,29 +41,30 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 4. 作業内容
 
-| No  | 作業                       | 担当 | 状態 | メモ                                                                                                                             |
-| --- | -------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 対象指定の警告を実装する   | DEV  | done | 共通の警告ヘルパーで標準エラーへ移行例を出す。受理と優先・拒否規則を維持                                                         |
-| 2   | 利用文書とテストを更新する | DEV  | done | リファレンス・登録簿ガイドを更新し、警告文・正規指定の無警告・互換動作のテストを追加                                             |
-| 3   | executor の検査を行う      | DEV  | done | Prettier・履歴リンク・catalog・register build・実行時 import の依存検査が成功。指定の lint・型検査・単体テストは親 runner が実行 |
+| No  | 作業                       | 担当 | 状態 | メモ                                                                                                                                      |
+| --- | -------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 対象指定の警告を実装する   | DEV  | done | 2 回目は今の develop を土台に作り直した。既存の `warnDeprecated` で標準エラーへ置き換え例を出し、受理と優先・拒否規則を維持               |
+| 2   | 利用文書とテストを更新する | DEV  | done | コマンドリファレンス・登録簿運用ガイドを更新し、警告文・正規指定の無警告・互換動作のテストを追加                                          |
+| 3   | executor の検査を行う      | DEV  | done | Prettier・履歴リンク・実行時 import の依存検査と関係するテストファイルの vitest が成功。指定の lint・型検査・単体テストは親 runner が実行 |
 
 ## 5. 対応結果
 
 ### 実施内容
 
-- `exec run --agent-config`、`register wait --conclusion`、`build --scope`、`grade run --stage-1-executor`、`init --devcontainer-preset none` / `-`、authoring の `register add` / `update` で参照元を追加の `--target` に並べる入力へ、標準エラーの非推奨警告と置き換え例を追加した。警告は指定の種類ごとに CLI プロセス内で1回出す。
-- `--exec-defaults` の優先、`build --scope all` の全区分実行、wait と grade の同時指定拒否、旧参照元の保存・読取り互換を維持した。`register close --conclusion`・`watch --scope`・通常項目の複数対象・保存済みの authoring 参照元には警告しない。
-- `tests/src/commands/deprecated-options.test.ts` と登録簿 CLI の既存テストに、警告文、正規指定の無警告、互換動作の確認を追加した。残した旧指定のテストは互換・競合・非推奨警告の確認用である。
-- 利用者向けの案内は [[specdojo:command-reference|コマンドリファレンス]] と [[specdojo:register-operation-guide|登録簿運用ガイド]] に記載した。
+- `exec run --agent-config`、`register wait --conclusion`、`build --scope`、`grade run --stage-1-executor`、`init --devcontainer-preset none` / `-`、`*-authoring` の `register add` / `update` で 2 個目以降の `--target` に手本を並べる入力へ、`src/shared/deprecation.ts` の `warnDeprecated` で標準エラーの非推奨警告と置き換え例を出すようにした。警告は指定の種類ごとに CLI プロセス内で 1 回出す。
+- 受理と結果は変えていない。`--exec-defaults` の優先、`build --scope all` の全区分実行、`wait` と `grade run` の同時指定の拒否、旧手本の `sources` への保存と保存済み個票の読取りを維持した。`register close --conclusion`・`watch --scope`・`init` の対話入力・保存済みの authoring 旧形式には警告しない。
+- 1 回目の失敗（`grade run` の両方指定のテストが `process.exit` で落ちた）に対し、新しい `tests/src/commands/deprecated-options.test.ts` は `exitOverride` と必須の `--target` を渡し、`process.exit` を例外に置き換えて呼ばれないことを確かめる。拒否は `commandError` による `process.exitCode = 1` で確かめる。警告の 1 回制限はテストごとに `vi.resetModules()` で数え直す。
+- 登録簿 CLI のテスト（`tests/src/register/commands.test.ts`）に `wait --conclusion` と旧 `--target` の警告、`wait --reason`・`close --conclusion`・`--source` の無警告を足した。`tests/src/grade/run.test.ts` に `--stage-1-executor` が `--by` として渡る互換のテストを足した。残した旧指定のテストは互換・競合・警告の確認用である。
+- 利用者向けの案内は [[specdojo:command-reference|コマンドリファレンス]] と [[specdojo:register-operation-guide|登録簿運用ガイド]] で、非推奨であることと置き換え先を書いた。`exec run` のオプション表に `--exec-defaults` の行を足した。help の文言も「Deprecated alias」に揃えた。
 
 ### 検証と申し送り
 
-Prettier、`npm run validate:history-links`、`node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build --project prj-0001`、`npm run check:src-imports` は終了コード 0。catalog の警告は変更していないカタログの再 export 参照・未作成文書に関するもので、本票のエラーはない。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` など plan の親検証は runner が実行する。executor は result を編集せず、検査結果と本節の申し送りを evidence に記載する。
+Prettier、`npm run validate:history-links`、`npm run check:src-imports`、関係するテストファイル（`deprecated-options`・`register/commands`・`build-command`・`init`・`grade/run`・`cli-verb-taxonomy`）の vitest は成功した。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` は親 runner が実行する。
 
 ### CHANGELOG に書く事項
 
 - 区分: 非推奨
-- 行の文案: CLI の互換指定（`exec run --agent-config`、`register wait --conclusion`、`build --scope`、`grade run --stage-1-executor`、`init --devcontainer-preset none` / `-`、authoring の参照元を追加の `--target` に並べる入力）で、標準エラーに正規指定への移行例を表示する。この版では引き続き受け付ける。
+- 行の文案: CLI の互換指定（`exec run --agent-config`、`register wait --conclusion`、`build --scope`、`grade run --stage-1-executor`、`init --devcontainer-preset none` / `-`、`*-authoring` の手本を 2 個目以降の `--target` に並べる入力）を非推奨にし、標準エラーに正規の指定への置き換え例を出す。この版では引き続き受け付ける。
 - 受理を外す予定の版: `_UNDECIDED_`
 
 ## 6. 関連ドキュメント
