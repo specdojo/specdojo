@@ -2,12 +2,12 @@
 id: bps-derived-project-scoped-grade-criteria
 document: bps-derived-project-scoped
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md
-graded_at: "2026-11-30T18:50:29.571Z"
-graded_by: sol-review-executor
-content_hash: 7393d286fe666b0e56b04538a43be2465794d434fbae7b3303fa15c1dc32cec7
+graded_at: "2026-12-03T16:16:11.449Z"
+graded_by: opus-review-executor
+content_hash: f0b8f5ef72bce33e9b68262245a759162230e21495d1239dd68a5f88726538ed
 summary:
-  satisfied: 3
-  unsatisfied: 2
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -27,15 +27,14 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: 処理表の P-10-01〜03 が仮対応であり、設計の根拠となる正式な CDFD プロセスとの対応を確認できない。
+    status: satisfied
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 入力変更・出力欠落・判定不能・依存する前段の再生成による再生成経路と受入条件の対応が不足している。
+    reason: 第5章の鮮度判定で定める再生成経路（入力変更・出力欠落・判定不能・前段の再生成）に対応する受入行がなく、テストシナリオとの対応を確認できない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
