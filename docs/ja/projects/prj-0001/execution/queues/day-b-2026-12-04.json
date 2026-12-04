@@ -3,13 +3,13 @@
   "queue_id": "day-b-2026-12-04",
   "project_id": "prj-0001",
   "created_at": "2026-12-03T22:15:46.383Z",
-  "updated_at": "2026-12-03T22:15:46.383Z",
-  "state": "pending",
+  "updated_at": "2026-12-03T23:01:19.390Z",
+  "state": "completed_with_failures",
   "steps": [
     {
       "index": 1,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "failed",
       "kind": "exec-run",
       "argv": [
         "exec",
@@ -28,12 +28,16 @@
         "opus-executor",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-03T22:16:37.003Z",
+      "completed_at": "2026-12-03T22:31:39.024Z",
+      "exit_code": 1,
+      "summary": "exit code 1"
     },
     {
       "index": 2,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "failed",
       "kind": "exec-run",
       "argv": [
         "exec",
@@ -52,12 +56,16 @@
         "opus-executor",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-03T22:31:39.029Z",
+      "completed_at": "2026-12-03T22:42:09.120Z",
+      "exit_code": 1,
+      "summary": "exit code 1"
     },
     {
       "index": 3,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "exec-run",
       "argv": [
         "exec",
@@ -76,12 +84,16 @@
         "opus-executor",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-03T22:42:09.125Z",
+      "completed_at": "2026-12-03T22:51:48.389Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 4,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "failed",
       "kind": "exec-run",
       "argv": [
         "exec",
@@ -100,7 +112,11 @@
         "opus-executor",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-03T22:51:48.393Z",
+      "completed_at": "2026-12-03T23:01:19.386Z",
+      "exit_code": 1,
+      "summary": "exit code 1"
     }
   ]
 }

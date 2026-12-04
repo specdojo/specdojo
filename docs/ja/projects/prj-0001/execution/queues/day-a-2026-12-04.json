@@ -3,13 +3,13 @@
   "queue_id": "day-a-2026-12-04",
   "project_id": "prj-0001",
   "created_at": "2026-12-03T22:15:45.740Z",
-  "updated_at": "2026-12-03T22:15:45.740Z",
-  "state": "pending",
+  "updated_at": "2026-12-03T22:53:31.241Z",
+  "state": "succeeded",
   "steps": [
     {
       "index": 1,
       "on_failure": "stop",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "exec-run",
       "argv": [
         "exec",
@@ -28,12 +28,16 @@
         "opus-executor",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-03T22:16:17.051Z",
+      "completed_at": "2026-12-03T22:31:01.525Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 2,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -62,7 +66,11 @@
         "docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-schedule.md",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-03T22:31:01.529Z",
+      "completed_at": "2026-12-03T22:53:31.237Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     }
   ]
 }
