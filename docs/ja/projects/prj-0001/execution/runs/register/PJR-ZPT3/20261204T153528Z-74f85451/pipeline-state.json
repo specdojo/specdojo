@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-ZPT3",
   "run_id": "pjr-zpt3-20261204T153528Z-74f85451",
-  "updated_at": "2026-12-04T15:44:09.798Z",
+  "updated_at": "2026-12-04T15:49:29.330Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -38,11 +38,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "failed",
-      "actor": "sol-executor",
-      "attempts": 1,
-      "started_at": "2026-12-04T15:44:03.812Z",
-      "completed_at": "2026-12-04T15:44:09.798Z",
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 2,
+      "started_at": "2026-12-04T15:49:13.096Z",
+      "completed_at": "2026-12-04T15:49:29.330Z",
       "artifact_ref": null,
       "repos": {
         "project": {
