@@ -2,12 +2,12 @@
 id: bps-routine-register-schedule-cycle-grade-criteria
 document: bps-routine-register-schedule-cycle
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md
-graded_at: "2026-12-03T16:44:54.739Z"
+graded_at: "2026-12-04T15:10:11.362Z"
 graded_by: opus-review-executor
-content_hash: 46a1be51585d716bc25f38b0e98136d8180bb3ebf8ef2771f6fb0299e713b395
+content_hash: e1e24ea610a34ac72163c0997b5489594cfff498b2c4be8c8620a6f66de66d91
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 2
+  unsatisfied: 3
   total: 5
 criteria:
   - id: DC-001
@@ -15,13 +15,15 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: 前提条件の重複起動の扱いが cdfd-routine `E-05-04` の 1 時間の取り直しと合わず、実行状態の正本も CDFD の「定期実行状態」と食い違っている。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: satisfied
+    status: unsatisfied
+    reason: プロセス領域を `P-14` としているが、上位 CDFD は実行機会の判定と記録を `P-05-02`・`P-05-03` に置いており、スコープを承認できる形になっていない。
   - id: DC-003
     text: システム設計・機能設計の入力として参照できること
     roles:
@@ -34,7 +36,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: E-01 と E-02 の上限到達の経路に対応する受入観点がなく、上限の値も正本もないため、テストシナリオとの対応を確認できない
+    reason: "`E-01` と `E-02` の上限到達に対応する受入観点の行がなく、上限の値も示されていない。"
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
