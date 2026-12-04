@@ -10,7 +10,9 @@ specdojo:
   item_status: open
   priority: medium
   difficulty: hard
+  owner: DEV
   registered_at: "2026-12-04T10:51:10Z"
+  due_on: "2026-12-17"
   derived_from:
     - PJR-HB6X
 ---

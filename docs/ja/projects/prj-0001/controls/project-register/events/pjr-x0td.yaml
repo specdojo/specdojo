@@ -41,3 +41,19 @@
     - field: derived_from
       from: ""
       to: '["PJR-HB6X"]'
+- v: 1
+  id: reg_9bfc6f39b8aa4b18a713d970d60b1a03
+  ts: "2026-12-04T10:53:08Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_5ae54a88f0d8491d915bd80a53d175e8
