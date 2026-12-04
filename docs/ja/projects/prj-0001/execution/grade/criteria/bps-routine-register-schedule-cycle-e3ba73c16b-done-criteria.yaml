@@ -2,12 +2,12 @@
 id: bps-routine-register-schedule-cycle-grade-criteria
 document: bps-routine-register-schedule-cycle
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md
-graded_at: "2026-12-04T17:16:33.158Z"
+graded_at: "2026-12-04T23:22:29.665Z"
 graded_by: sol-review-executor
-content_hash: 9f4b32f92145eda9ff116e7d82ad31c0a2f84d4f8598d871052b809b925c7df7
+content_hash: 2406f010b86a44ed5d0f9aa9c33c8c2864c220300077f9d4c81e8bedbc946b5a
 summary:
-  satisfied: 0
-  unsatisfied: 5
+  satisfied: 2
+  unsatisfied: 3
   total: 5
 criteria:
   - id: DC-001
@@ -16,32 +16,30 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 重複起動・busy の分岐が不足し、定義不正時の停止範囲が正本と異なり、後続要求の継続条件も本文内で一致していない。
+    reason: 前提条件が先行判定の進行中を一律に非起動とし、正本の1時間超の lock 再取得条件を正確に反映していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
     status: unsatisfied
-    reason: 概要は P-14 をプロセス領域とする一方、主要処理は P-05 の内部であり、承認対象となる領域宣言と責務境界が揃っていない。
+    reason: 概要のプロセス領域を P-14 とする宣言と、主要処理を P-05 に属させる対応の境界が統一されていない。
   - id: DC-003
     text: システム設計・機能設計の入力として参照できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: 異常時に他の定義と後続要求を継続するかを一意に確定できず、システム・機能設計へ渡す処理条件が未確定である。
+    status: satisfied
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: E-01 と E-02 の上限到達に対応する受入観点がなく、Run を作らない経路と複数 Run の経路の期待結果も区別されていない。
+    reason: Run を作らない直接操作の起動記録と、結果確定後の履歴記録失敗について受入観点との対応が不足している。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: unsatisfied
-    reason: 停止範囲・後続要求・busy 時の流し直し条件に不整合や欠落があり、実装設計の分岐条件を確定できない。
+    status: satisfied
