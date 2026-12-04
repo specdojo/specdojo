@@ -80,3 +80,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_c8ebcd94617b4021b6eaa5a1b4d5cd33
+- v: 1
+  id: reg_9fa7cdd278674e73ac35a8f38e636779
+  ts: "2026-12-04T15:21:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 2 回目の観測に、ログに無い文言を書いていたため事実だけに直した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8231fb18c2514fceb7fb81a5f06e68f3
