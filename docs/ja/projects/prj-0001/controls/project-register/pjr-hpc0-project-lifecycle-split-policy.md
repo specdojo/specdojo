@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-11-28T23:56:12Z"
+  completed_at: "2026-12-04T23:07:32Z"
+  conclusion: "案 A: 開発から運用・保守まで同じ project で続け、大規模なバージョンアップで新しい project にする"
 ---
 
 # PJR-HPC0 project を開発から運用・保守まで続けるか、運用・保守で分けるかの方針を決める
@@ -46,20 +48,30 @@ specdojo-orchestrator の推奨は案 A。indie の考えと同じで、理解�
 
 ## 4. 決定内容
 
-_TODO_: 採択した内容を明確に記載する。
+案 A を採る。project（`prj-xxxx`）は、開発から運用・保守まで同じ project のまま続ける。大規模なバージョンアップのときに、新しい project（`prj-yyyy`）にする。
+
+新しい project にする目安は、次のどれかに当たるときとする。
+
+- 古い版の保守と新しい版の開発を並行して進める。
+- prj-scope を書き直すほど、範囲や関係者が変わる。
+- 成果物の体系を作り直し、古い仕様を引き継がない。
+
+どれにも当たらない版の更新は、同じ project の中で版ごとの epic（track）として扱う。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 判断の記録と成果物の正本が 1 つの登録簿に続き、運用中の変更から開発時の判断をたどれる。理解の負債を減らすという SpecDojo の考え方に合う。
+- 繰り返しの仕事は routine と job、段階は epic と track で、project の中で分けられる。
+- 運用・保守を別の project に分けると、同じ成果物の正本がどちらにあるかが曖昧になり、project をまたぐ参照が増える。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
+| 項目     | 内容                                                         |
+| -------- | ------------------------------------------------------------ |
+| 決定者   | indie                                                        |
+| 決定日   | 2026-12-05                                                   |
+| 承認方式 | commit                                                       |
+| 証跡     | この項目を decided にした登録簿の commit（`register close`） |
 
 - 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
 - 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。

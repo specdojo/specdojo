@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-04T22:55:14Z"
   due_on: "2026-12-17"
-  block_reason: "parent validation failed: lint-ts"
 ---
 
 # PJR-GEZE agy のセッションの設定を Windows のパスで正しく組み立て、テストを Windows で通す
