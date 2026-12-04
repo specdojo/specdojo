@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-04T10:51:10Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: provider 一覧のテストを antigravity の包含だけを確認する形へ修正し、個票を更新した。全体の履歴リンク検査は既存 result.md のリンク表記で失敗しており、reporter／runner の修正が必要。"
   derived_from:
     - PJR-HB6X
 ---
