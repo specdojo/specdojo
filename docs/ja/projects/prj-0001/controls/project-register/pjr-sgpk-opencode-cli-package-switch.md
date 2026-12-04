@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sgpk-opencode-cli-package-switch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-04T10:33:33Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-04T14:27:59Z"
+  conclusion: OpenCode は今は切り替えない。@opencode/cli（2.4.4）は同じ製品の 2 系で、公式の導入手順が案内している。opencode-ai（1.19.6）に deprecated の印は無い。2 系は権限を順序付きの配列で書くが、V1 の設定の形も引き続き使える。ローカルの DB の移行は公式の情報で確かめられなかった。切り替えるときは、隔離した環境で 2 系の起動・権限・Ollama への接続を確かめてから、別の項目で Dev Container の雛形・テスト・ガイド・手順書をそろえる
   derived_from:
     - PJR-G6Y7
 ---
@@ -109,6 +111,20 @@ OpenCode の公式手順が案内する npm パッケージ `@opencode/cli`（2 
 ### CHANGELOG に書く事項
 
 なし
+
+### 6. オーケストレーターの確かめ（2026-12-04）
+
+agy（`neon-executor`）が書いた外部の事実を、一次情報と npm で確かめた。
+
+| 事実                  | 確かめた結果                                                                                                                                                               | 根拠                                   |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| npm の版              | `@opencode/cli` は 2.4.4（リポジトリ `anomalyco/opencode`）、`opencode-ai` は 1.19.6 で、npm の deprecated の印は無い                                                      | `npm view`（2026-12-04）               |
+| 公式手順の npm の導入 | `npm install -g @opencode/cli`。V2 の導入の経路（`/v2/install`、`opencode-v2` など）も並ぶ                                                                                 | <https://opencode.ai/docs/>            |
+| 権限の書き方          | V2 は順序付きの `permissions` 配列で、`bash` は `shell`、`task` は `subagent`、`write`・`patch` は `edit` にまとめられた。ただし **V1 の設定の形は V2 でも引き続き使える** | <https://opencode.ai/docs/migrate-v1/> |
+| ローカルの DB の移行  | 公式の移行の案内には `opencode.db` の記述が無く、確かめられなかった（agy の記述は未確認のまま）                                                                            | 同上                                   |
+
+- agy の「2 系では権限の設定を書き換える必要がある」という趣旨の記述は、V1 の形が使えるため言い過ぎである。ただし、V2 の形へ移す場合と、V1 と V2 で同じ設定のファイルを読む点の注意は公式の案内のとおりである。
+- 結論の「今は切り替えない（隔離した環境で確かめてから別の項目で切り替える）」は、DB の扱いが未確認で、prj-0001 の reporter（`gemma26-reporter`）が opencode で動いていることから、妥当とする。
 
 ## 6. 関連ドキュメント
 
