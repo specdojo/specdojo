@@ -40,6 +40,7 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 - 単体テストで、agy の起動の argv、雛形の生成、名簿の antigravity の member が受け付けられることを確かめる。
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md`・`npm run validate:schema` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 2 回目の実行（2026-12-04）: 1 回目は親の検証の `test-unit` で、`tests/src/shared/specdojo-config.test.ts` の「accepts an antigravity member」2 件が、テストの名簿の member に schema が必須とする `capabilities`・`proficiency`・`priority` が無く落ちた。テストの名簿は、ほかの member のテストと同じく必須のキーを持つ形で書く。再開の後の統合で、runner の実行の記録と個票が統合先とぶつかって止まったため、今の develop から作り直す。1 回目の対応結果（個票に移した記録）を参考にしてよい。
 
 ## 4. 作業内容
 

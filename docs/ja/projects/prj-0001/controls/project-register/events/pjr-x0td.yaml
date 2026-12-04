@@ -182,3 +182,16 @@
       from: "-"
       to: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
   previous_event_id: reg_b34f88a8c9ef4f6495927e92456139e4
+- v: 1
+  id: reg_c4ef5467d2f74c9ca74d1939eb13ff80
+  ts: "2026-12-04T11:42:19Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: 1 回目のテストの直し方と作り直しを 2 回目として足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e75a34845d524f6baa2cfe6cec9b65fa
