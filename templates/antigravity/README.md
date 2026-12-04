@@ -24,7 +24,7 @@ command_template: 'specdojo agent launch --provider antigravity --role {mode} --
 
 `mode` は edit / review / report です。起動処理が役割プロファイルと runner の宣言済み task worktree の絶対パスを単一の `--settings` JSON にまとめて渡し、保存しません。edit は通常成果物を編集し、秘密情報・保護設定を拒否します。review / report は全ファイルの書き込みと command / MCP を拒否します。検証は親 runner に委ねます。
 
-headless の edit は全コマンドを `command(*)` で許可し、git の add・commit・push・config・reset、gh、`rm -rf`、sudo などを deny で止めます。[CLI 権限仕様](https://antigravity.google/docs/permissions/?tab=cli)（2026-12-04 確認）は `deny > ask > allow` と POSIX の単語単位の前方一致を定めます。scaffold 済みの既存プロファイルにも起動時に `command(*)` を足し、ファイルや独自の deny／ask は変更しません。独自の `ask` に一致するコマンドは headless では拒否されるため、利用者が制限を確認して調整してください。この形は agy 1.5.24 で確かめる対象です。
+headless の edit は全コマンドを `command(*)` で許可し、git の add・commit・push・config・reset と branch・tag・stash などの Git metadata を書き換えるサブコマンド、`sed -i`・`sort -o` などの書き換え、gh、`rm -rf`、sudo などを deny で止めます。前方一致の deny は書き換えのオプションが先頭に来る書き方だけを止めるため、保護設定と Git 状態は runner の検出で止めます。[CLI 権限仕様](https://antigravity.google/docs/permissions/?tab=cli)（2026-12-04 確認）は `deny > ask > allow` と POSIX の単語単位の前方一致を定めます。scaffold 済みの既存プロファイルにも起動時に `command(*)` を足し、ファイルや独自の deny／ask は変更しません。独自の `ask` に一致するコマンドは headless では拒否されるため、利用者が制限を確認して調整してください。この形は agy 1.5.24 で確かめる対象です。
 
 対話型は生成された `npm run orch:flash` または次の入口を使います。
 

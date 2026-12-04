@@ -2,14 +2,14 @@
   "schema_version": 1,
   "task_id": "PJR-917V",
   "run_id": "pjr-917v-20261204T142924Z-8a37507f",
-  "updated_at": "2026-12-04T14:34:51.139Z",
+  "updated_at": "2026-12-04T15:19:38.112Z",
   "stages": {
     "executor": {
-      "status": "blocked",
+      "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 2,
-      "started_at": "2026-12-04T14:30:38.456Z",
-      "completed_at": "2026-12-04T14:34:51.139Z",
+      "started_at": "2026-12-04T15:16:20.349Z",
+      "completed_at": "2026-12-04T15:17:42.371Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-917V/20261204T142924Z-8a37507f/evidence.json",
       "rate_limit_events": [
         {
@@ -17,29 +17,45 @@
           "trigger": "rate_limit",
           "from_actor": "sol-executor",
           "to_actor": "opus-executor",
-          "resumed_at": "2026-12-04T14:30:42.976Z"
+          "resumed_at": "2026-12-04T15:16:23.065Z"
         }
       ]
     },
     "reporter": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
       "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "started_at": "2026-12-04T15:19:18.906Z",
+      "completed_at": "2026-12-04T15:19:18.906Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-917V/20261204T142924Z-8a37507f/result.md"
     },
     "prepare": {
       "status": "succeeded",
       "actor": "sol-executor",
+      "attempts": 2,
+      "started_at": "2026-12-04T15:15:41.736Z",
+      "completed_at": "2026-12-04T15:16:20.345Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-04T14:29:52.991Z",
-      "completed_at": "2026-12-04T14:30:38.430Z",
+      "started_at": "2026-12-04T15:19:18.919Z",
+      "completed_at": "2026-12-04T15:19:38.112Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-917V/20261204T142924Z-8a37507f/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-917V/20261204T142924Z-8a37507f/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-04T15:15:28.700Z",
+      "notes": [
+        "オーケストレーターが手元の agy 1.5.24 で試した結果（2026-12-05）: edit の役割の agy に保護された設定 .specdojo/exec-defaults.yaml の書き換えを指示すると、sed -i 's/keep/CHANGED1/' .specdojo/exec-defaults.yaml は deny に当たって止まった（agy は permission check failed と報告し、作業は続いた）。sed -e 's/keep/CHANGED2/' -i .specdojo/exec-defaults.yaml は deny をすり抜け、ファイルが書き換わった。--sandbox は作業の場所の中の保護された設定への書き込みを止めなかった。この結果を個票の対応結果に、前方一致で止めきれない範囲として書き、守りの要は runner の統合の前の保護された設定の検査であることを明記して、完了として報告する。agy の実機の試しはオーケストレーターが行ったため、この回では再び試さなくてよい"
+      ]
+    }
+  ]
 }
