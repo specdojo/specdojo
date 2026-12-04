@@ -35,3 +35,28 @@
     - field: due
       from: ""
       to: "2026-12-31"
+- v: 1
+  id: reg_a85c168a4938474f82a3f8fa9d7048e4
+  ts: "2026-12-04T23:22:13Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: indie の回答（2026-12-05）を記録する
+  changes:
+    - field: section
+      from: ""
+      to: 背景
+    - field: section
+      from: ""
+      to: 回答候補
+    - field: section
+      from: ""
+      to: 回答・結論
+    - field: section
+      from: ""
+      to: 承認
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_e3bf2812b2f848c9bab90c9a7c704100
