@@ -4,13 +4,13 @@ document: cdfd-uc-schedule
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-schedule.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 90
-graded_at: "2026-12-04T11:02:03.392Z"
+verdict: pass
+score: 93
+graded_at: "2026-12-04T11:30:03.622Z"
 graded_by: sol-review-executor
 content_hash: 2c9a9b516cab57ea01b5fa20fab60422462e6040d92e8a48f9218c7b93c0e2b1
 source_hashes:
-  catalog-entry: 105a8eb724c928570e05764305a506dee28941b9848b568317d13b87b21c5296
+  catalog-entry: d841fbc0e97b48600e596e36281b328822f7591d34b71466307427e7741e363a
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cdfd-overview: 457ea3495c665ec701758f31b6ab9e362f84b01a9fd6c42ca8a099d1815f047b
@@ -21,13 +21,13 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 92
   business:
     score: 100
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -86,8 +86,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
@@ -104,8 +104,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -120,8 +120,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 8
+  major: 0
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -140,21 +140,20 @@ findings:
     cause:
       type: document
   - id: F002
-    severity: major
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 548
-    anchor: >-
-      2026-12-04 の利用者の決定により、ゲート・マイルストーンの先行タスク完了から充足を判定し、後続の着手に人間の承認待ちを設けない現行動作を、当面の正式な方針として受け入れる。P-11
-      の人間による成果物の完成確定とは別の判定であり、後続着手の条件にその承認記録を加えない。人間の追加の意思決定が必要な事項は PM
-      が登録簿へ起票し、承認待ちの制御が必要になった場合は別の項目で扱う（[[prj-0001:pjr-5g05-routine-recovery-decision|PJR-5G05]]）。
+    line: 453
+    anchor: 'schedule -> publishing: "計画の正本" { class: read_flow }'
     message: >-
-      本文295・548行はゲート・マイルストーンを先行タスクの完了から判定し、人間の個別承認を後続着手の条件にしないと定めるが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml
-      の cdfd-uc-schedule の第4完了条件はマイルストーン判定・ゲート通過を人間が担うことを求めている。PJR-5G05
-      の利用者の決定に合わせてカタログの条件を改訂する変更事項を引き継ぎ、本文と受入基準を一致させる必要がある。
+      前回の DC-004 の不整合はカタログ改訂で解消しているが、本文453〜455行は P-10 が
+      Schedule・登録簿・実行記録を直接読んで派生情報を生成する一方、docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md
+      第5.3節では、それらの集約は P-09 が担い、P-10 は選択した集約・報告の段を P-09 に依頼し、生成済みの進捗報告を読む。P-10 から P-09 への条件付き要求と、進捗報告から P-10
+      への参照を表と図に反映し、領域ごとの責務を一致させる必要がある。
     message_ja: >-
-      本文295・548行はゲート・マイルストーンを先行タスクの完了から判定し、人間の個別承認を後続着手の条件にしないと定めるが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml
-      の cdfd-uc-schedule の第4完了条件はマイルストーン判定・ゲート通過を人間が担うことを求めている。PJR-5G05
-      の利用者の決定に合わせてカタログの条件を改訂する変更事項を引き継ぎ、本文と受入基準を一致させる必要がある。
+      前回の DC-004 の不整合はカタログ改訂で解消しているが、本文453〜455行は P-10 が
+      Schedule・登録簿・実行記録を直接読んで派生情報を生成する一方、docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md
+      第5.3節では、それらの集約は P-09 が担い、P-10 は選択した集約・報告の段を P-09 に依頼し、生成済みの進捗報告を読む。P-10 から P-09 への条件付き要求と、進捗報告から P-10
+      への参照を表と図に反映し、領域ごとの責務を一致させる必要がある。
     cause:
       type: document
   - id: F003
@@ -184,19 +183,16 @@ findings:
       大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.48 倍（11,843 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
-    severity: major
+    severity: minor
     rule: vp-qe-done-criteria
-    line: 548
-    anchor: >-
-      2026-12-04 の利用者の決定により、ゲート・マイルストーンの先行タスク完了から充足を判定し、後続の着手に人間の承認待ちを設けない現行動作を、当面の正式な方針として受け入れる。P-11
-      の人間による成果物の完成確定とは別の判定であり、後続着手の条件にその承認記録を加えない。人間の追加の意思決定が必要な事項は PM
-      が登録簿へ起票し、承認待ちの制御が必要になった場合は別の項目で扱う（[[prj-0001:pjr-5g05-routine-recovery-decision|PJR-5G05]]）。
+    line: 141
+    anchor: 'kata -> planning: "Kata grade・作成要件" { class: read_flow }'
     message: >-
-      DC-004
-      が求める人間によるマイルストーン判定・ゲート通過の境界は、295・548行で個別承認を設けない方針に変更されているため未充足である。本文にはこの完了条件が未充足であることとカタログ改訂の必要性が示されていないため、利用者の決定による仕様の確定と、現行の完了条件への適合を区別して引き継ぐ必要がある。
+      前回の DC-004 の未充足はカタログ改訂で解消しているが、DC-002 が求める読み書きには P-10 の進捗報告参照と P-09 への生成要求がなく、DC-003 が求める分岐には必要な Kata
+      が未評価の場合の評価依頼と P-04 への戻りがない。これらの未充足条件を明示し、対応する受け渡しを補完して再照合する必要がある。
     message_ja: >-
-      DC-004
-      が求める人間によるマイルストーン判定・ゲート通過の境界は、295・548行で個別承認を設けない方針に変更されているため未充足である。本文にはこの完了条件が未充足であることとカタログ改訂の必要性が示されていないため、利用者の決定による仕様の確定と、現行の完了条件への適合を区別して引き継ぐ必要がある。
+      前回の DC-004 の未充足はカタログ改訂で解消しているが、DC-002 が求める読み書きには P-10 の進捗報告参照と P-09 への生成要求がなく、DC-003 が求める分岐には必要な Kata
+      が未評価の場合の評価依頼と P-04 への戻りがない。これらの未充足条件を明示し、対応する受け渡しを補完して再照合する必要がある。
     cause:
       type: document
   - id: F006
@@ -251,36 +247,26 @@ findings:
       共通凡例と共有ノードの説明を章頭へ一括記載しているが、各図直後には cdfd-d2-sequence-rulebook
       第5章が必須とする使用線種・省略範囲・共有する縦の線の注記がそろっておらず、物の流れを対象外とする説明もない。各図の接続先と委譲範囲を短い注記で補う必要がある。
     cause:
-      type: document
-  - id: F010
-    severity: minor
-    rule: vp-ops-release-readiness
-    line: 548
-    anchor: >-
-      2026-12-04 の利用者の決定により、ゲート・マイルストーンの先行タスク完了から充足を判定し、後続の着手に人間の承認待ちを設けない現行動作を、当面の正式な方針として受け入れる。P-11
-      の人間による成果物の完成確定とは別の判定であり、後続着手の条件にその承認記録を加えない。人間の追加の意思決定が必要な事項は PM
-      が登録簿へ起票し、承認待ちの制御が必要になった場合は別の項目で扱う（[[prj-0001:pjr-5g05-routine-recovery-decision|PJR-5G05]]）。
-    message: >-
-      後続着手に承認待ちを設けない方針を正式に採用している一方、カタログの DC-004 は人間によるゲート・マイルストーン判定を要求したままである。ready
-      化の前提として、採用済み方針に合わせた完了条件の改訂と再照合が必要であることを引き継ぐ必要がある。
-    message_ja: >-
-      後続着手に承認待ちを設けない方針を正式に採用している一方、カタログの DC-004 は人間によるゲート・マイルストーン判定を要求したままである。ready
-      化の前提として、採用済み方針に合わせた完了条件の改訂と再照合が必要であることを引き継ぐ必要がある。
-    cause:
-      type: document
+      type: kata
+      kind: sample
+      location: >-
+        docs/ja/specdojo/samples/cdfd-uc-sample.md
+        第5.1節の図直後の注記「凡例は…を参照する。次の図でも、在庫・仕入・販売は同じ代表ノードを使う。」は、使用線種・省略範囲・物の流れの扱いを例示していない。
 done_criteria:
-  satisfied: 3
+  satisfied: 2
   total: 4
   unsatisfied:
-    DC-004:
-      - PO
+    DC-002:
+      - ARC
+    DC-003:
+      - QE
   detail_ref: cdfd-uc-schedule-grade-criteria
 size_metrics:
   characters: 11843
   sample: specdojo:cdfd-uc-sample
   sample_characters: 4767
   sample_ratio: 2.48
-  previous_characters: 11782
-  growth_ratio: 1.01
+  previous_characters: 11843
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0
