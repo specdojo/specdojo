@@ -3,13 +3,13 @@
   "queue_id": "night-b-2026-12-05",
   "project_id": "prj-0001",
   "created_at": "2026-12-04T14:28:29.157Z",
-  "updated_at": "2026-12-04T14:28:29.157Z",
-  "state": "pending",
+  "updated_at": "2026-12-04T15:05:53.813Z",
+  "state": "succeeded",
   "steps": [
     {
       "index": 1,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "exec-run",
       "argv": [
         "exec",
@@ -28,12 +28,16 @@
         "opus-executor",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-04T14:29:33.268Z",
+      "completed_at": "2026-12-04T14:42:55.795Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 2,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "exec-run",
       "argv": [
         "exec",
@@ -52,7 +56,11 @@
         "opus-executor",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-04T14:42:55.798Z",
+      "completed_at": "2026-12-04T15:05:53.810Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     }
   ]
 }
