@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-11-28T23:56:12Z"
+  completed_at: "2026-12-04T23:07:32Z"
+  conclusion: "案 A: 開発から運用・保守まで同じ project で続け、大規模なバージョンアップで新しい project にする"
 ---
 
 # PJR-HPC0 project を開発から運用・保守まで続けるか、運用・保守で分けるかの方針を決める
