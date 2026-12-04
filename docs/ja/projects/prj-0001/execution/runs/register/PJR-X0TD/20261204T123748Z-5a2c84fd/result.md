@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-X0TD
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-X0TD/20261204T123748Z-5a2c84fd/plan.md
   started_at: "2026-12-04T12:38:01.935Z"
-  completed_at: "2026-12-04T13:06:07.701Z"
+  completed_at: "2026-12-04T13:08:53.776Z"
   agent: sol-executor
-  block_reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
 ---
 
 # Edit Result

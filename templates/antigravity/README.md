@@ -24,6 +24,8 @@ command_template: 'specdojo agent launch --provider antigravity --role {mode} --
 
 `mode` は edit / review / report です。起動処理が役割プロファイルと runner の宣言済み task worktree の絶対パスを単一の `--settings` JSON にまとめて渡し、保存しません。edit は通常成果物を編集し、秘密情報・保護設定を拒否します。review / report は全ファイルの書き込みと command / MCP を拒否します。検証は親 runner に委ねます。
 
+headless の edit には、配布原本の読み取り・検索コマンドと検査コマンドの allow を起動時に補完します。scaffold 済みの既存プロファイルも対象とし、ファイルや独自の deny／ask は変更しません。[CLI 権限仕様](https://antigravity.google/docs/permissions/?tab=cli)（2026-12-04 確認）は `deny > ask > allow` と POSIX の単語単位の前方一致を定めるため、`npm run` と `npm -s run` を別に許可します。独自の `ask: [command(*)]` 等がある場合は headless でも確認が必要になるため、利用者が制限を確認して調整してください。
+
 対話型は生成された `npm run orch:flash` または次の入口を使います。
 
 ```sh

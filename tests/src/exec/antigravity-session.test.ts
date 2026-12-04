@@ -1,4 +1,12 @@
-import { mkdtempSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -18,6 +26,92 @@ afterEach(() => {
 });
 
 describe("Antigravity session permissions", () => {
+  it.each([false, true])("allows headless edit commands with a local profile: %s", (local) => {
+    const cwd = mkdtempSync(join(tmpdir(), "specdojo-agy-session-"));
+    fixtures.push(cwd);
+    const profilePath = join(cwd, ".specdojo", "antigravity", "settings.edit.json");
+    const content = JSON.stringify({
+      customSetting: "preserved",
+      permissions: {
+        allow: ["command(custom-check)", "command(npm run)"],
+        deny: ["command(find)", "read_file(private/)"],
+        ask: ["command(npm run deploy)"],
+      },
+    });
+    if (local) {
+      mkdirSync(join(cwd, ".specdojo", "antigravity"), { recursive: true });
+      writeFileSync(profilePath, content);
+    }
+    const { settings } = buildAntigravitySession({ role: "edit", cwd, repoRoots: [] });
+    for (const command of [
+      "pwd",
+      "ls",
+      "cat",
+      "sed",
+      "head",
+      "tail",
+      "rg",
+      "grep",
+      "find",
+      "wc",
+      "sort",
+      "uniq",
+      "cut",
+      "diff",
+      "git status",
+      "git diff",
+      "npm run",
+      "npm -s run",
+      "npm test",
+      "npx prettier",
+      "npx markdownlint",
+      "specdojo catalog validate",
+    ]) {
+      expect(settings.permissions.allow).toContain(`command(${command})`);
+    }
+    expect(settings.permissions.allow).not.toContain("command(*)");
+    expect(settings.permissions.deny).toEqual(
+      expect.arrayContaining([
+        "command(git commit)",
+        "command(git push)",
+        "command(git config)",
+        `write_file(${cwd}/package.json)`,
+        `read_file(${cwd}/.env)`,
+      ]),
+    );
+    expect(settings.permissions.allow.filter((rule) => rule === "command(npm run)")).toHaveLength(
+      1,
+    );
+    if (local) {
+      expect(settings.customSetting).toBe("preserved");
+      expect(settings.permissions.allow).toContain("command(custom-check)");
+      expect(settings.permissions.deny).toEqual(
+        expect.arrayContaining(["command(find)", "read_file(private/)"]),
+      );
+      expect(settings.permissions.ask).toEqual(["command(npm run deploy)"]);
+      expect(readFileSync(profilePath, "utf8")).toBe(content);
+    } else {
+      expect(existsSync(profilePath)).toBe(false);
+    }
+  });
+
+  it.each(["review", "report", "orchestrator"] as const)(
+    "does not supplement edit commands for %s",
+    (role) => {
+      const cwd = mkdtempSync(join(tmpdir(), "specdojo-agy-session-"));
+      fixtures.push(cwd);
+      mkdirSync(join(cwd, ".specdojo", "antigravity"), { recursive: true });
+      writeFileSync(
+        join(cwd, ".specdojo", "antigravity", `settings.${role}.json`),
+        JSON.stringify({ permissions: { allow: ["command(custom-check)"] } }),
+      );
+      const { settings } = buildAntigravitySession({ role, cwd, repoRoots: [] });
+      expect(settings.permissions.allow).toContain("command(custom-check)");
+      expect(settings.permissions.allow).not.toContain("command(cat)");
+      expect(settings.permissions.allow).not.toContain("command(npm run)");
+    },
+  );
+
   it("protects every repository while allowing edit artifacts under declared roots only", () => {
     const { settings, roots } = buildAntigravitySession({
       role: "edit",

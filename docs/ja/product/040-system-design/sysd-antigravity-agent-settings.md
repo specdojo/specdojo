@@ -87,6 +87,8 @@ agy 1.4.12 の `--settings` は JSON またはファイルパスを取り、セ�
 
 [CLI 権限仕様](https://antigravity.google/docs/permissions/?tab=cli) は `deny > ask > allow`、workspace 内の暗黙許可、ファイルパスの再帰的照合を定める。Claude の `Edit(...)` / `Bash(...)` と agy の `write_file(...)` / `command(...)` は同一の構文ではない。特に agy の `*` は全対象指定であり、Claude のパス glob を転記しない。
 
+headless の edit は、配布原本の allow にある読み取り・検索コマンド（`cat`・`sed`・`rg`・`find` 等）と検査コマンドを使う。既存プロファイルにも起動時に原本の allow を補完し、ファイルは書き換えず、独自の allow・deny・ask を保持する。他の役割には補完しない。2026-12-04 に確認した上記の CLI 権限仕様では、POSIX の `command(...)` は単語単位のリテラル前方一致で照合するため、`npm run` と `npm -s run` は別に許可する。独自の `ask: [command(*)]` 等がある場合、allow の補完後も確認が必要になる。headless で止まる場合は、利用者が独自ルールとグローバル設定を確認する。
+
 _ASSUMPTION_: 公開仕様では `--settings` と既存グローバル・project 設定の permission 配列が結合されるか置換されるかを確定できない。今回確認したのは session-only の help と生成 JSON の内容・起動引数であり、Claude と同等の隔離を実証したとは扱わない。独立した複数の `--settings` のマージには依存せず、必須ルールを毎回一つの JSON に含める。既存の deny / ask が残って許可を狭める場合や、置換によって利用者独自ルールが失われる場合は実機確認が必要である。追加の独自制限は各役割プロファイルへ明示する。
 
 `toolPermission` は `request-review` に固定し、bypass・別 settings・project／会話の再開・別 agent を指定する引数は拒否する。`--dangerously-skip-permissions` に依存しない。秘密情報の任意の別名・入れ子配置や、許可された検証 script 自体の任意処理まで権限 JSON だけで保証するものではない。実機で sandbox と shell の拒否範囲を確認し、provider 非依存の保護設定・Git 状態ガード、worktree、commit 許可リストを引き続き併用する。
