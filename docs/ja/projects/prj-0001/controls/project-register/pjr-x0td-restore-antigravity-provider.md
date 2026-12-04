@@ -56,14 +56,15 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
 
 ## 4. 作業内容
 
-| No  | 作業                                     | 担当   | 状態 | メモ                                                                                                                                          |
-| --- | ---------------------------------------- | ------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | provider・起動・scaffold・配布雛形の復元 | DEV    | done | セッション権限・limit 検出、CLI、Dev Container、schema、README・設計・ガイドを更新した。                                                      |
-| 2   | 回帰テストと再開時の名簿修正             | DEV    | done | antigravity の一律拒否を削除。起動 argv・scaffold・名簿のテストを追加し、失敗した名簿に必須キーを補った。親 runner が単体テストを再実行する。 |
-| 3   | 保護設定・CHANGELOG の申し送り           | DEV    | done | 下記に未適用案と文案を記録した。                                                                                                              |
-| 4   | 実 agy の検証                            | 利用者 | open | ログインと利用枠を伴うため executor では実行できない。使い捨て環境での確認を申し送る。                                                        |
-| 5   | headless 権限と provider の一覧の修正    | DEV    | done | 今回の worktree に読み取り・検索・検査の allow 補完とヘルプ修正を実装。既存 edit プロファイルの独自設定・deny／ask・ファイル内容は保持する。  |
-| 6   | 再開時の provider 一覧テストの修正       | DEV    | done | ヘルプの改行を許容し、エラーは Available 欄に antigravity が含まれることを検査する形で追加。単体テストは親 runner が実行する。                |
+| No  | 作業                                                     | 担当   | 状態 | メモ                                                                                                                                          |
+| --- | -------------------------------------------------------- | ------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | provider・起動・scaffold・配布雛形の復元                 | DEV    | done | セッション権限・limit 検出、CLI、Dev Container、schema、README・設計・ガイドを更新した。                                                      |
+| 2   | 回帰テストと再開時の名簿修正                             | DEV    | done | antigravity の一律拒否を削除。起動 argv・scaffold・名簿のテストを追加し、失敗した名簿に必須キーを補った。親 runner が単体テストを再実行する。 |
+| 3   | 保護設定・CHANGELOG の申し送り                           | DEV    | done | 下記に未適用案と文案を記録した。                                                                                                              |
+| 4   | 実 agy の検証                                            | 利用者 | open | ログインと利用枠を伴うため executor では実行できない。使い捨て環境での確認を申し送る。                                                        |
+| 5   | headless 権限と provider の一覧の修正                    | DEV    | done | 今回の worktree に読み取り・検索・検査の allow 補完とヘルプ修正を実装。既存 edit プロファイルの独自設定・deny／ask・ファイル内容は保持する。  |
+| 6   | 再開時の provider 一覧テストの修正                       | DEV    | done | ヘルプの改行を許容し、エラーは Available 欄に antigravity が含まれることを検査する形で追加。単体テストは親 runner が実行する。                |
+| 7   | edit の command 許可を `command(*)` と deny の形に改める | DEV    | done | 配布原本と起動時の生成を改め、既存プロファイルにも足す。テスト・設計書・配布 README を更新した。単体テストは親 runner が実行する。            |
 
 ## 5. 対応結果
 
@@ -88,6 +89,19 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
 今回の整形、変更 Markdown の検査、ヘルプ表示、カタログ検証、全体の `npm run validate:history-links` と差分空白検査は成功した。カタログの再エクスポート参照・参照文書不在の警告は既存のもの。今回 YAML の変更はなく、ファイル単位の YAML schema 検査は適用外。result は reporter／runner が記入する。保護設定、CHANGELOG、登録簿の状態は変更していない。
 
 実 agy の起動は認証・利用枠を伴うため未実施。統合後、オーケストレーターが `neon-executor` で小さな項目を流し、読み取り・検索・検査から executor evidence、親検証、reporter、統合までを確かめる。保護された設定には今回の追加変更案はなく、下記の既存案を保持する。
+
+### edit の command 許可の改め（5 回目の実行）
+
+5 回目の完了条件に従い、edit の役割の command 許可を、読み取り・検索・検査の allow の一覧から `command(*)` と deny の形に改めた。前回の一覧（`cat`・`rg`・`npm -s run` 等）は配布原本から外した。
+
+- `templates/antigravity/settings.edit.json` の allow を `command(*)` だけにした。deny（git の add・commit・push・config・`reset --hard`、gh、`rm -rf`、sudo、秘密情報の読み取り、保護設定・`.git` への書き込み）は変えていない。
+- `src/exec/antigravity-session.ts` は、edit の役割では配布原本と手元のプロファイルのどちらを使う場合も `command(*)` を allow に足す。起動時の固定の deny（git の add・commit・config・reset・push、gh、`rm -rf`、sudo）は従来どおり足す。
+- 手元の `.specdojo/antigravity/settings.edit.json` がある場合も `command(*)` を足すことにした。理由: scaffold は既存ファイルを上書きしないため、前回までの一覧を持つ既存プロファイルは 1.5.24 の headless で同じく打ち切られる。deny は allow より優先されるため、手元の deny と ask は保ち、ファイルは書き換えない。手元の `ask` に一致するコマンドは headless で拒否されたままになる（設計書と配布 README に記載）。
+- review・report の禁止（`write_file(*)`・`command(*)`・`unsandboxed(*)`・`mcp(*)`・`execute_url(*)` の deny）と orchestrator の扱いは変えていない。
+- 根拠は公式 Permissions の CLI 節（<https://antigravity.google/docs/permissions/?tab=cli>）の `deny > ask > allow` と単語単位の前方一致（4 回目に記録済み）。確かめる対象の版 1.5.24 を設計書（[[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]]）と配布 README に書いた。
+- `config scaffold --help` の provider の一覧に `antigravity` があることを今回の worktree で表示して確かめた（前回の修正が入っている）。
+- `tests/src/exec/antigravity-session.test.ts` を新しい形に合わせた。edit で `command(*)` が 1 件だけ入ること、固定の deny と手元の deny・ask・独自設定が残ること、review・report・orchestrator に `command(*)` が入らないことを確かめる。当該テストファイルを手元で流し 26 件が通った。全体の単体テストは親 runner が実行する。
+- `git checkout`・`git stash`・`git merge`・`git rebase`・`git switch` など Git の状態を変えうるコマンドは、`command(*)` の下では deny に無い限り通る。`git branch` を deny にすると `git branch --show-current` も前方一致で止まるため、今回は足していない（runner の Git の状態のガードで止まる）。`sed -i` などとあわせた洗い出しは PJR-917V に申し送る。
 
 ### 保護された設定の反映案
 
@@ -360,7 +374,7 @@ providers:
 - 区分: Added
 - 文案: Antigravity（agy）provider のセッション別権限、agent／orchestrator 起動、init・scaffold・Dev Container と配布雛形を復元。利用者自身のログインで改変していない公式 CLI を使い、user-level 設定生成（`--global`）は復元しない。
 - 区分: Fixed
-- 文案: Antigravity edit の headless 実行で読み取り・検索・検査に必要な command 許可を既存プロファイルにも補完し、config scaffold のヘルプの provider 一覧に antigravity を追加。
+- 文案: Antigravity edit の headless 実行で、command を `command(*)` で広く許可し危険な操作を deny で止める形に変更（既存プロファイルにも起動時に適用）。config scaffold のヘルプの provider 一覧に antigravity を追加。
 
 ## 6. 関連ドキュメント
 

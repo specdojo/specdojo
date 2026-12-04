@@ -469,3 +469,29 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_f92b88d31d6d422a8e53a81fbde14d68
+- v: 1
+  id: reg_29a93984133a45d9ab844acb6bb75890
+  ts: "2026-12-04T14:07:54Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_da9e3cd3a77d4ed28c54465755eed67d
+- v: 1
+  id: reg_97169979939d4d79aa1e50a087b22245
+  ts: "2026-12-04T14:12:41Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:08:49.455Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_29a93984133a45d9ab844acb6bb75890
