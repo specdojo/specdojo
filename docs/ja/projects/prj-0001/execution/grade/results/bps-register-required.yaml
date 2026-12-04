@@ -4,45 +4,45 @@ document: bps-register-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-register-required.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 83
-graded_at: "2026-12-04T16:53:35.328Z"
+verdict: pass
+score: 91
+graded_at: "2026-12-04T23:18:17.798Z"
 graded_by: sol-review-executor
-content_hash: 9c81fefbe14bf1eceb32e166afcfbdc18452b4080f5c259729c76ed4ef4bfb44
+content_hash: b98b6618e918fa3a77f1c916afb0e008ddb3ac4725b5b7798e801dacdd7eefa8
 source_hashes:
   catalog-entry: 32ab78d4a24a36381c6edd095e613db5cdaaf5769fd0efa613fe18815219c9b8
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 88
+    score: 100
   operations:
     score: 100
   planning:
     score: 100
   business:
-    score: 83
+    score: 100
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
     score: 88
   implementation:
-    score: 63
+    score: 88
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -59,14 +59,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -77,8 +77,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 3
     score: 75
@@ -86,8 +86,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -120,59 +120,14 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 4
+  major: 0
   minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-po-decision-readiness
-    line: 51
-    anchor: >-
-      `S-01` で既存項目が見つかった場合は `S-02` の新規起票を行わず、補足を既存項目の更新へ引き渡して終了する。`S-03` で人間が承認した単発対応は対応・調査へ、epic と計画に関わる決定は `P-04`
-      へ引き渡す。個別プロセス番号の留保は9章に示す。
-    message: >-
-      「個別プロセス番号の留保は9章に示す」とある一方、「未決事項」は「未決事項はない」としているため、PO
-      が番号対応を確定済みと判断してよいか分からない。照合済みなら留保への案内を削除し、留保が残るなら論点と影響するステップを明示する。
-    message_ja: >-
-      「個別プロセス番号の留保は9章に示す」とある一方、「未決事項」は「未決事項はない」としているため、PO
-      が番号対応を確定済みと判断してよいか分からない。照合済みなら留保への案内を削除し、留保が残るなら論点と影響するステップを明示する。
-    cause:
-      type: document
-  - id: F002
-    severity: major
-    rule: vp-ba-requirements-completeness
-    line: 49
-    anchor: >-
-      | `S-03`      | `P-02-03`（保留・却下の確定は `P-02-04`） | PM     | 個票、人間の承認判断           |
-      対応対象と方針を確認し、対応・計画へ渡す。保留・却下なら理由を記録して対応要求を渡さない | 受け手が対象と根拠を参照できる、または保留・却下理由と次の判断条件を確認できる | `E-01` |
-    message: >-
-      S-02 の後に進む S-03 は人間の承認判断を入力とするが、共有・備忘だけの note が記録を確定して終了する経路と、epic が計画への引き渡しに進む条件がない。note を承認待ちにしたり epic
-      を単発対応と同じ経路へ送ったりしないよう、type ごとの適用条件と終了・委譲先を処理に明記する。
-    message_ja: >-
-      S-02 の後に進む S-03 は人間の承認判断を入力とするが、共有・備忘だけの note が記録を確定して終了する経路と、epic が計画への引き渡しに進む条件がない。note を承認待ちにしたり epic
-      を単発対応と同じ経路へ送ったりしないよう、type ごとの適用条件と終了・委譲先を処理に明記する。
-    cause:
-      type: document
-  - id: F003
-    severity: major
     rule: vp-arc-cross-document-consistency
-    line: 49
-    anchor: >-
-      | `S-03`      | `P-02-03`（保留・却下の確定は `P-02-04`） | PM     | 個票、人間の承認判断           |
-      対応対象と方針を確認し、対応・計画へ渡す。保留・却下なら理由を記録して対応要求を渡さない | 受け手が対象と根拠を参照できる、または保留・却下理由と次の判断条件を確認できる | `E-01` |
-    message: >-
-      cdfd-register の「登録簿定義（P-02）」は P-02-03 を実行対象項目に限定し、note は P-02-01、epic は P-02-02、決定の確定は P-02-04 で扱うと定める。一方、本書は S-03
-      を P-02-03 に対応付けたまま、51行で epic と計画に関わる決定も S-03 から P-04 へ渡している。正本に合わせて type ごとの分岐と P-02-02・P-02-04 への対応または委譲を示す。
-    message_ja: >-
-      cdfd-register の「登録簿定義（P-02）」は P-02-03 を実行対象項目に限定し、note は P-02-01、epic は P-02-02、決定の確定は P-02-04 で扱うと定める。一方、本書は S-03
-      を P-02-03 に対応付けたまま、51行で epic と計画に関わる決定も S-03 から P-04 へ渡している。正本に合わせて type ごとの分岐と P-02-02・P-02-04 への対応または委譲を示す。
-    cause:
-      type: document
-  - id: F004
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 82
+    line: 94
     anchor: >-
       未決事項はない。5章の CDFD プロセスは [[cdfd-register|register 系の CDFD]]
       の「登録簿定義（P-02）」と照合した（[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]）。
@@ -184,7 +139,7 @@ findings:
       と同じく個別番号が未確定としている。参照先のない留保と確定状況の食い違いを残さないよう、後続文書の参照と番号対応の説明を更新する。
     cause:
       type: document
-  - id: F005
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 17
@@ -201,25 +156,10 @@ findings:
       などの照合対象ファイルと記録例を列挙しているが本書の流れの判断には寄与しないため、正本（登録簿運用ガイド・pjr-rulebook）への参照1文に縮めるか、作成記録（登録簿の個票）へ移す。
     cause:
       type: document
-  - id: F006
-    severity: major
-    rule: vp-dev-implementation-readiness
-    line: 47
-    anchor: >-
-      | `S-01`      | `P-02-01`                                 | 起票者 | 記録要求または決定、既存項目   | 追跡の要否と重複を確認し、事項の目的に合う type
-      を選ぶ                                   | 新規起票する対象、または既存項目へ渡す補足を特定した                           | `E-01` |
-    message: >-
-      S-01 で type を選ぶものの、S-02 以降の適用条件にその結果が接続されていないため、実装設計者は note の記録のみの終了、epic の対応付け、decision
-      の確定と実行対象項目の対応要求を区別して設計できない。type ごとに次のステップ・終了条件・委譲先を対応付ける。
-    message_ja: >-
-      S-01 で type を選ぶものの、S-02 以降の適用条件にその結果が接続されていないため、実装設計者は note の記録のみの終了、epic の対応付け、decision
-      の確定と実行対象項目の対応要求を区別して設計できない。type ごとに次のステップ・終了条件・委譲先を対応付ける。
-    cause:
-      type: document
-  - id: F007
+  - id: F003
     severity: minor
     rule: vp-dev-change-impact
-    line: 82
+    line: 94
     anchor: >-
       未決事項はない。5章の CDFD プロセスは [[cdfd-register|register 系の CDFD]]
       の「登録簿定義（P-02）」と照合した（[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]）。
@@ -231,39 +171,24 @@ findings:
       の「処理」へ伝播していない。参照元にも確定結果を反映し、後続の設計変更が削除済み論点を前提に進まないようにする。
     cause:
       type: document
-  - id: F008
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 49
-    anchor: >-
-      | `S-03`      | `P-02-03`（保留・却下の確定は `P-02-04`） | PM     | 個票、人間の承認判断           |
-      対応対象と方針を確認し、対応・計画へ渡す。保留・却下なら理由を記録して対応要求を渡さない | 受け手が対象と根拠を参照できる、または保留・却下理由と次の判断条件を確認できる | `E-01` |
-    message: >-
-      DC-001 と DC-005 に対し、選択した type から正常終了・後続処理への分岐を確定できない。note の終了と
-      epic・decision・実行対象項目の委譲条件を処理へ追加し、業務フローとサービス・ユースケースの設計基礎をそろえる。
-    message_ja: >-
-      DC-001 と DC-005 に対し、選択した type から正常終了・後続処理への分岐を確定できない。note の終了と
-      epic・decision・実行対象項目の委譲条件を処理へ追加し、業務フローとサービス・ユースケースの設計基礎をそろえる。
-    cause:
-      type: document
-  - id: F009
+  - id: F004
     severity: minor
     rule: vp-qe-done-criteria
-    line: 72
+    line: 87
     anchor: >-
-      | 観点                 | 入力条件                                               |
-      期待する業務成果                                       | 確認可能な記録                     |
+      | 実行対象の分岐       | 対象の 5 type が承認済み、待機、または終了の判断を受けた | `S-05` の該当する経路だけを通り、要求または理由が残る       | 個票、判断・引き渡し記録          
+      |
     message: DC-004 に対し、承認済み対応要求を受け手が参照できる状態で引き渡したことを確認する受入観点がない。承認済みの入力条件、引き渡し先別の期待成果、確認記録を追加する。
     message_ja: DC-004 に対し、承認済み対応要求を受け手が参照できる状態で引き渡したことを確認する受入観点がない。承認済みの入力条件、引き渡し先別の期待成果、確認記録を追加する。
     cause:
       type: document
-  - id: F010
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
-    line: 72
+    line: 87
     anchor: >-
-      | 観点                 | 入力条件                                               |
-      期待する業務成果                                       | 確認可能な記録                     |
+      | 実行対象の分岐       | 対象の 5 type が承認済み、待機、または終了の判断を受けた | `S-05` の該当する経路だけを通り、要求または理由が残る       | 個票、判断・引き渡し記録          
+      |
     message: >-
       6章の出力「承認済み対応要求」と S-03 の正常経路（人間が承認した単発対応を対応・調査へ、epic と計画に関わる決定を P-04
       へ渡す）を確認する受入観点の行がなく、引き渡しの成立を判定できないため、入力条件（承認済み）・期待成果（受け手が対象と方針・承認を参照できる）・記録を持つ行を追加する。
@@ -272,10 +197,25 @@ findings:
       へ渡す）を確認する受入観点の行がなく、引き渡しの成立を判定できないため、入力条件（承認済み）・期待成果（受け手が対象と方針・承認を参照できる）・記録を持つ行を追加する。
     cause:
       type: document
-  - id: F011
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 84
+    anchor: >-
+      | 意思決定の記録       | 内容・判断者・根拠を特定できる決定がある                 | 決定と記帳の主体を区別でき、判断時点を追える                | 決定個票、承認証跡、項目別イベント
+      |
+    message: >-
+      「意思決定の記録」の期待成果は主体の区別と判断時点の追跡に限られ、S-04 が定める結論・完了日時の確定と、計画に関わる決定の schedule
+      系への引き渡しを確認できない。決定個票・イベントで確認する確定結果と、計画連携が必要な場合の受領確認を受入条件へ追加する。
+    message_ja: >-
+      「意思決定の記録」の期待成果は主体の区別と判断時点の追跡に限られ、S-04 が定める結論・完了日時の確定と、計画に関わる決定の schedule
+      系への引き渡しを確認できない。決定個票・イベントで確認する確定結果と、計画連携が必要な場合の受領確認を受入条件へ追加する。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 80
+    line: 92
     anchor: "## 9. 未決事項"
     message: >-
       「未決事項」は「未決事項はない」と照合履歴だけを記載しているが、bps-rulebook の「未決事項」と bps-template は未決事項がある場合だけ章を置くと定めている。未決事項がないなら章を削除し、照合履歴は
@@ -285,34 +225,30 @@ findings:
       PJR-AK5V の作成・確認記録へ集約する。
     cause:
       type: document
-  - id: F012
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
-    line: 51
+    line: 66
     anchor: >-
-      `S-01` で既存項目が見つかった場合は `S-02` の新規起票を行わず、補足を既存項目の更新へ引き渡して終了する。`S-03` で人間が承認した単発対応は対応・調査へ、epic と計画に関わる決定は `P-04`
-      へ引き渡す。個別プロセス番号の留保は9章に示す。
+      | 登録項目・決定記録 | PM、対応担当者           | 対象・入力・根拠と、起票または判断の主体を確認できる                       | 登録簿 / register | note
+      は記録のみ、その他は第 5 章の type 別経路 |
     message: 「個別プロセス番号の留保は9章に示す」、82行目「5章は確認できる領域 ID を使う」と章を番号だけで参照しており、Markdown 規約（章参照は章タイトルで記載）に反するため「未決事項」「処理」のように章タイトルで参照する。
     message_ja: 「個別プロセス番号の留保は9章に示す」、82行目「5章は確認できる領域 ID を使う」と章を番号だけで参照しており、Markdown 規約（章参照は章タイトルで記載）に反するため「未決事項」「処理」のように章タイトルで参照する。
     cause:
       type: document
 done_criteria:
-  satisfied: 2
+  satisfied: 4
   total: 5
   unsatisfied:
-    DC-001:
-      - BA
     DC-004:
       - QE
-    DC-005:
-      - DEV
   detail_ref: bps-register-required-grade-criteria
 size_metrics:
-  characters: 3666
+  characters: 4708
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 0.96
-  previous_characters: 3678
-  growth_ratio: 1
-  operations_characters: 542
-  operations_ratio: 0.15
+  sample_ratio: 1.23
+  previous_characters: 3666
+  growth_ratio: 1.28
+  operations_characters: 774
+  operations_ratio: 0.16
