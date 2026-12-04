@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-NYHF"]'
+- v: 1
+  id: reg_64186cc842444ffbb6fe8a00cb8de862
+  ts: "2026-12-04T23:55:38Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_16697b39611246109aa5c49b769af2b4
