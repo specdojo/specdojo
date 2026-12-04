@@ -430,3 +430,16 @@
       from: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
       to: "-"
   previous_event_id: reg_4ae82d21ce714708874f3d9802aa96bf
+- v: 1
+  id: reg_a7817513b4ac41bdae35823043ca48ac
+  ts: "2026-12-04T13:18:28Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3c47c1689ac04beeb9be3cdca5225a6f
