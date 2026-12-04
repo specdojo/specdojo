@@ -7,6 +7,7 @@ import {
   buildExecutorEvidence,
   parseExecutorReport,
   recordReporterFailureOutput,
+  recordReporterStderrOutput,
   redactSensitiveText,
   validateResumedTargetCoverage,
 } from "../../../src/exec/evidence.js";
@@ -409,6 +410,74 @@ describe("executor evidence", () => {
     expect(evidence.final_message.length).toBeLessThanOrEqual(4_000);
     expect(Buffer.byteLength(logExcerpt, "utf8")).toBeLessThanOrEqual(65_536);
     expect(evidence.log_refs[0].truncated).toBe(true);
+  });
+
+  it("keeps the redacted stderr of a successful executor in the log excerpt", () => {
+    const { evidence, logExcerpt } = buildExecutorEvidence({
+      taskId: "T-TEST-doc-010",
+      runId: "run-1",
+      actor: "executor",
+      status: "succeeded",
+      startedAt: "2026-08-10T07:03:34Z",
+      completedAt: "2026-08-10T07:04:34Z",
+      exitCode: 0,
+      attempts: 1,
+      stdout: "",
+      stderr: "jetski: no output produced\napi_key=raw-secret-value\n",
+      changes: [],
+      diffStat: "",
+      logRefPath: "execution/runs/schedule/T-TEST-doc-010/run-1/executor.log",
+    });
+
+    expect(logExcerpt).toContain("jetski: no output produced");
+    expect(logExcerpt).toContain("api_key=[REDACTED]");
+    expect(logExcerpt).not.toContain("raw-secret-value");
+    expect(evidence.block_reason).toBeUndefined();
+  });
+
+  it("persists only non-empty stderr of successful reporter invocations", () => {
+    const root = mkdtempSync(join(tmpdir(), "specdojo-reporter-stderr-"));
+    try {
+      const evidenceDir = join(root, "execution", "runs", "schedule", "T-TEST-doc-010", "run-1");
+      mkdirSync(evidenceDir, { recursive: true });
+      const evidencePath = join(evidenceDir, "evidence.json");
+      const { evidence } = buildExecutorEvidence({
+        taskId: "T-TEST-doc-010",
+        runId: "run-1",
+        actor: "executor",
+        status: "succeeded",
+        startedAt: "2026-08-10T07:03:34Z",
+        completedAt: "2026-08-10T07:04:34Z",
+        exitCode: 0,
+        attempts: 1,
+        stdout: "executor done",
+        stderr: "",
+        changes: [],
+        diffStat: "",
+        logRefPath: "execution/runs/schedule/T-TEST-doc-010/run-1/executor.log",
+      });
+
+      const updated = recordReporterStderrOutput({
+        worktreePath: root,
+        evidencePath,
+        evidence,
+        invocationOutputs: [
+          { stdout: "{}", stderr: "" },
+          { stdout: "{}", stderr: "warning: api_key=raw-secret-value\n" },
+        ],
+      });
+
+      const reporterRefs = updated.log_refs.filter((ref) => ref.path.includes("reporter-attempt"));
+      expect(reporterRefs.map((ref) => ref.path.split("/").at(-1))).toEqual([
+        "reporter-attempt-2.stderr.log",
+      ]);
+      const stderr = readFileSync(join(root, reporterRefs[0]?.path ?? ""), "utf8");
+      expect(stderr).toContain("warning: api_key=[REDACTED]");
+      expect(stderr).not.toContain("raw-secret-value");
+      expect(JSON.parse(readFileSync(evidencePath, "utf8"))).toEqual(updated);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("persists failed reporter stdout and stderr as redacted bounded evidence refs", () => {

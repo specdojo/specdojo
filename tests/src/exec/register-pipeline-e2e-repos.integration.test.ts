@@ -1,4 +1,11 @@
-import { existsSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { readSpecdojoFields } from "../../../src/register/item.js";
@@ -8,6 +15,7 @@ import {
   REGISTER_REL,
   MULTI_REPO_ARTIFACT,
   AGENT_CWD_RECORD,
+  AGY_NO_OUTPUT_STDERR,
   TRACE_KEY,
   TASK_DIR_NAME,
   EXEC_BRANCH,
@@ -188,7 +196,7 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
   // プロダクトを対象にしない項目は、プロダクトに変更が無くても従来どおり review に進む。
   const falseSuccessCases: Array<{
     name: string;
-    executor: "exec-no-product" | "exec-denied";
+    executor: "exec-no-product" | "exec-denied" | "exec-silent";
     targetsProduct: boolean;
     expectedStatus: "waiting" | "review";
     expectedReason?: RegExp;
@@ -206,6 +214,14 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
       targetsProduct: false,
       expectedStatus: "waiting",
       expectedReason: /tool permission denial/u,
+    },
+    // PJR-B0TV: 変更も最後のメッセージも無い終了コード 0 は、何もしなかった実行として waiting にする。
+    {
+      name: "waits when the executor exits 0 without changes or output",
+      executor: "exec-silent",
+      targetsProduct: false,
+      expectedStatus: "waiting",
+      expectedReason: /executor produced no changes and no output/u,
     },
     {
       name: "reaches review when an item that does not target a product leaves it unchanged",
@@ -266,7 +282,17 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
           }
           expect(process.exitCode).toBe(1);
           expect(readSpecdojoFields(ticket).block_reason).toMatch(testCase.expectedReason!);
-          expect(execWorktreePath(root)).not.toBeNull();
+          const keptWorktree = execWorktreePath(root);
+          expect(keptWorktree).not.toBeNull();
+          if (testCase.executor === "exec-silent") {
+            // 終了コード 0 でも executor の stderr を実行の記録と理由に残す。
+            const executorLogs = readdirSync(keptWorktree!, { recursive: true, encoding: "utf8" })
+              .filter((path) => path.endsWith("executor.log"))
+              .map((path) => readFileSync(join(keptWorktree!, path), "utf8"));
+            expect(executorLogs).toHaveLength(1);
+            expect(executorLogs[0]).toContain(AGY_NO_OUTPUT_STDERR);
+            expect(readSpecdojoFields(ticket).block_reason).toMatch(/^executor produced no/u);
+          }
           expect(output.join("")).toMatch(
             new RegExp(
               `Register run summary:[\\s\\S]*PJR-AB12[^\\n]*reason=[^\\n]*${testCase.expectedReason!.source}`,

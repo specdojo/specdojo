@@ -88,6 +88,9 @@ export const CONCURRENT_ARTIFACT = "concurrent-artifact.md";
 // register 由来のタスクは既知の成果物ディレクトリ外の新規ファイルを commit しないため docs/ に置く。
 export const MULTI_REPO_ARTIFACT = "docs/multi-repo-artifact.md";
 export const AGENT_CWD_RECORD = "docs/agent-cwd.txt";
+/** The stderr agy printed when headless mode auto-denied a tool permission (PJR-B0TV). */
+export const AGY_NO_OUTPUT_STDERR =
+  'jetski: no output produced — a tool required the "command" permission that headless mode cannot prompt for, so it was auto-denied';
 export const TRACE_KEY = "test:PJR-AB12";
 export const TASK_DIR_NAME = "test-PJR-AB12";
 export const EXEC_BRANCH = `exec/${TASK_DIR_NAME}`;
@@ -218,6 +221,11 @@ if (role === "executor" && skipsProducts) {
       'Error: The user has specified a rule which prevents you from using this specific tool call. {"permission":"external_directory","action":"deny","pattern":"*"}\\n',
     );
   }
+}
+// PJR-B0TV: exec-silent は agy の headless のように何も変えず、stdout も出さずに終了コード 0 で終わる。
+if (role === "executor" && nickname === "exec-silent") {
+  process.stderr.write(${JSON.stringify(`${AGY_NO_OUTPUT_STDERR}\n`)});
+  process.exit(0);
 }
 if (role === "executor") {
   const productNames = skipsProducts ? "" : (process.env.SPECDOJO_REPO_NAMES ?? "");
@@ -623,7 +631,7 @@ export function populateFixture(root: string): void {
       "    capabilities: []",
       "    proficiency: normal",
       "    priority: 1",
-      ...["exec-no-product", "exec-denied"].flatMap((nickname) => [
+      ...["exec-no-product", "exec-denied", "exec-silent"].flatMap((nickname) => [
         `  - nickname: ${nickname}`,
         `    display_name: ${nickname}`,
         "    email: null",
