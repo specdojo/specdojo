@@ -401,3 +401,16 @@
       from: "-"
       to: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
   previous_event_id: reg_48b1330c874a498eb138f70ba5a80ba7
+- v: 1
+  id: reg_4ae82d21ce714708874f3d9802aa96bf
+  ts: "2026-12-04T13:07:28Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: 4 回目で分かったことを書き足し、作り直す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8c65e35a72254df18c0979706ad8e9ad

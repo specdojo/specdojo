@@ -46,6 +46,7 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
   - edit の役割の agy が、headless で plan の作業（ファイルを読む・探すコマンド、完了条件にある検査の `npm run` など）を、許可の確認なしに流せるように、`templates/antigravity/settings.edit.json` と `src/exec/antigravity-session.ts` の許可を見直す。agy の許可の決まり（allow と deny の優先、`command(...)` の照合の仕方）は、公式の情報か、手元の agy 1.5.19 での試しで確かめ、根拠を個票の対応結果に書く。git の commit・push・設定の変更、保護された設定への書き込みなど、今の deny は保つ。
   - 3 回目の完了条件（ヘルプの provider の一覧に `antigravity` を足す）もこの回で行う。
   - この回の executor は sol で流す（agy が直るまで agy では直せないため）。統合の後、オーケストレーターが agy の `neon-executor` で小さな項目を流して確かめる。
+  - 4 回目の 1 度目の作業で分かったこと（2026-12-04）: agy の許可は deny > ask > allow の順で効き、`command(...)` は単語単位の前方一致で照合する（公式の Permissions の CLI 節、<https://antigravity.google/docs/permissions/?tab=cli>）。provider の一覧のエラーの文には `devcontainer`・`host`・`lefthook` も並ぶため、テストは `antigravity` が含まれることだけを確かめる。4 回目は再開の後の統合で runner の個票とぶつかって止まったため（PJR-XQHG）、今の develop から作り直す。
 
 ## 4. 作業内容
 
