@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xqhg-resume-ticket-run-record-conflict
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-04T12:09:51Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T15:51:06Z"
+  conclusion: waiting の項目の再開で、runner が worktree に残る実行の記録と個票を統合先とそろえてから同期・統合するようにした。統合後、AK5V を executor から、ZPT3 を統合の段から、どちらも回避の手順（個票の記録を登録簿へ移す、同じ中身の記録を戻す）を使わずに再開し、ぶつからずに統合まで通った
   derived_from:
     - PJR-41MS
     - PJR-C67R
