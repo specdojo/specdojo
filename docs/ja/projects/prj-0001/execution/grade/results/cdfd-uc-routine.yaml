@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-03T23:25:12.724Z"
+graded_at: "2026-12-04T10:57:33.022Z"
 graded_by: sol-review-executor
-content_hash: f3b5ddd0311f45604ed7d0eacb76c0c00384a6f4d27802bc52e681a48207e5cd
+content_hash: 40bec914234190dff769c9d371e967c94d27b11f89c3faea79ffa42a9898f031
 source_hashes:
   catalog-entry: 3ac6bcbcf89a1013e422ae8b055a822e8105c309b6aa1d1607efc5685080469b
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -170,10 +170,10 @@ findings:
     line: 1
     anchor: "# 概念データフロー図（定期処理・自動運転）"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.33 倍（11,113 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.32 倍（11,077 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.33 倍（11,113 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.32 倍（11,077 字、sample は 4,767 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
     severity: minor
@@ -273,7 +273,7 @@ findings:
     cause:
       type: document
 done_criteria:
-  satisfied: 0
+  satisfied: 1
   total: 4
   unsatisfied:
     DC-001:
@@ -282,15 +282,13 @@ done_criteria:
       - ARC
     DC-003:
       - QE
-    DC-004:
-      - PO
   detail_ref: cdfd-uc-routine-grade-criteria
 size_metrics:
-  characters: 11113
+  characters: 11077
   sample: specdojo:cdfd-uc-sample
   sample_characters: 4767
-  sample_ratio: 2.33
-  previous_characters: 10327
-  growth_ratio: 1.08
-  operations_characters: 471
-  operations_ratio: 0.04
+  sample_ratio: 2.32
+  previous_characters: 11113
+  growth_ratio: 1
+  operations_characters: 0
+  operations_ratio: 0
