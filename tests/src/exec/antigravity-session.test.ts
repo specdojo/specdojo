@@ -43,46 +43,26 @@ describe("Antigravity session permissions", () => {
       writeFileSync(profilePath, content);
     }
     const { settings } = buildAntigravitySession({ role: "edit", cwd, repoRoots: [] });
-    for (const command of [
-      "pwd",
-      "ls",
-      "cat",
-      "sed",
-      "head",
-      "tail",
-      "rg",
-      "grep",
-      "find",
-      "wc",
-      "sort",
-      "uniq",
-      "cut",
-      "diff",
-      "git status",
-      "git diff",
-      "npm run",
-      "npm -s run",
-      "npm test",
-      "npx prettier",
-      "npx markdownlint",
-      "specdojo catalog validate",
-    ]) {
-      expect(settings.permissions.allow).toContain(`command(${command})`);
-    }
-    expect(settings.permissions.allow).not.toContain("command(*)");
+    expect(settings.permissions.allow.filter((rule) => rule === "command(*)")).toHaveLength(1);
+    expect(settings.permissions.allow).not.toContain("command(cat)");
     expect(settings.permissions.deny).toEqual(
       expect.arrayContaining([
         "command(git commit)",
         "command(git push)",
         "command(git config)",
+        "command(git add)",
+        "command(git reset)",
+        "command(gh)",
+        "command(rm -rf)",
+        "command(sudo)",
         `write_file(${cwd}/package.json)`,
         `read_file(${cwd}/.env)`,
       ]),
     );
-    expect(settings.permissions.allow.filter((rule) => rule === "command(npm run)")).toHaveLength(
-      1,
-    );
     if (local) {
+      expect(settings.permissions.allow.filter((rule) => rule === "command(npm run)")).toHaveLength(
+        1,
+      );
       expect(settings.customSetting).toBe("preserved");
       expect(settings.permissions.allow).toContain("command(custom-check)");
       expect(settings.permissions.deny).toEqual(
@@ -96,7 +76,7 @@ describe("Antigravity session permissions", () => {
   });
 
   it.each(["review", "report", "orchestrator"] as const)(
-    "does not supplement edit commands for %s",
+    "does not allow every command for %s",
     (role) => {
       const cwd = mkdtempSync(join(tmpdir(), "specdojo-agy-session-"));
       fixtures.push(cwd);
@@ -107,8 +87,7 @@ describe("Antigravity session permissions", () => {
       );
       const { settings } = buildAntigravitySession({ role, cwd, repoRoots: [] });
       expect(settings.permissions.allow).toContain("command(custom-check)");
-      expect(settings.permissions.allow).not.toContain("command(cat)");
-      expect(settings.permissions.allow).not.toContain("command(npm run)");
+      expect(settings.permissions.allow).not.toContain("command(*)");
     },
   );
 

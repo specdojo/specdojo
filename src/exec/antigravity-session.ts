@@ -70,13 +70,11 @@ export function buildAntigravitySession(options: {
     }
   }
 
-  if (role === "edit" && profilePath !== templatePath) {
-    // Scaffold preserves existing profiles. Supply current headless command grants
-    // at launch without changing local files or removing their deny/ask rules.
-    const defaults = JSON.parse(readFileSync(templatePath, "utf8")) as {
-      permissions: Permissions;
-    };
-    permissions.allow.push(...defaults.permissions.allow);
+  if (role === "edit") {
+    // Headless mode denies every command without an allow rule, and models pick
+    // different commands each run. Allow commands broadly and rely on deny rules,
+    // which take precedence over allow. Local profiles keep their own deny/ask.
+    permissions.allow.push("command(*)");
   }
 
   const references = [...new Set((options.referenceRoots ?? []).map(canonicalRoot))];

@@ -77,17 +77,17 @@ agy 1.4.12 の `--settings` は JSON またはファイルパスを取り、セ�
 
 `src/exec/antigravity-session.ts` はローカルの役割プロファイル（未配置なら配布原本）に追加ルートの絶対パスと固定の制限を足し、重複を除いた単一の `--settings` JSON を渡す。ファイルを生成・保存しない。ルートの symlink は実体へ正規化し、権限構文で安全に表現できない `(`、`)`、`*` 等を含むルートは拒否する。不正な JSON・ルール配列は起動前に失敗する。
 
-| 役割            | ファイル権限                         | command・MCP                            |
-| --------------- | ------------------------------------ | --------------------------------------- |
-| edit            | cwd と宣言済み task worktree を編集  | 検証用 command を allow、その他は確認制 |
-| review / report | 宣言済みルートの読み取りのみ         | 全 command・MCP・ブラウザ操作を deny    |
-| orchestrator    | 宣言済みルートと承認された設定を編集 | 未設定操作は確認制、push・gh 等は deny  |
+| 役割            | ファイル権限                         | command・MCP                           |
+| --------------- | ------------------------------------ | -------------------------------------- |
+| edit            | cwd と宣言済み task worktree を編集  | 全 command を allow、危険な操作を deny |
+| review / report | 宣言済みルートの読み取りのみ         | 全 command・MCP・ブラウザ操作を deny   |
+| orchestrator    | 宣言済みルートと承認された設定を編集 | 未設定操作は確認制、push・gh 等は deny |
 
 全役割で各ルートの `.env` と主要な環境別ファイル、`secrets/` 等の読み取り、Git metadata の書き込みを deny する。edit の固定保護ルールは provider 非依存ガードのディレクトリ・ファイル定義から生成し、既存 commitlint 設定も加える。review / report は `write_file(*)` に加えて `command(*)`・`unsandboxed(*)`・`mcp(*)` を拒否するため、shell からの書き込みも許可しない。検証コマンドは親 runner が担当する。orchestrator は利用者の承認で保護設定を変更する役割なので、executor の設定パス deny を引き継がない。
 
 [CLI 権限仕様](https://antigravity.google/docs/permissions/?tab=cli) は `deny > ask > allow`、workspace 内の暗黙許可、ファイルパスの再帰的照合を定める。Claude の `Edit(...)` / `Bash(...)` と agy の `write_file(...)` / `command(...)` は同一の構文ではない。特に agy の `*` は全対象指定であり、Claude のパス glob を転記しない。
 
-headless の edit は、配布原本の allow にある読み取り・検索コマンド（`cat`・`sed`・`rg`・`find` 等）と検査コマンドを使う。既存プロファイルにも起動時に原本の allow を補完し、ファイルは書き換えず、独自の allow・deny・ask を保持する。他の役割には補完しない。2026-12-04 に確認した上記の CLI 権限仕様では、POSIX の `command(...)` は単語単位のリテラル前方一致で照合するため、`npm run` と `npm -s run` は別に許可する。独自の `ask: [command(*)]` 等がある場合、allow の補完後も確認が必要になる。headless で止まる場合は、利用者が独自ルールとグローバル設定を確認する。
+headless の edit は、全コマンドを `command(*)` で許可し、危険な操作を deny で止める。headless では allow の無いコマンドが確認できずに拒否され、作業全体が打ち切られる。モデルが選ぶコマンドは回ごとに変わるため、許可の一覧を広げる形では追いつかない。2026-12-04 に確認した上記の CLI 権限仕様では deny が allow より優先され、POSIX の `command(...)` は単語単位のリテラル前方一致で照合する。既存プロファイルにも起動時に `command(*)` を足す。ファイルは書き換えず、独自の allow・deny・ask を保持する。配布原本の allow を持たない既存プロファイルも同じく headless で止まるため、足さない理由がない。他の役割には足さない。deny は git の add・commit・push・config・reset、gh、`rm -rf`、sudo、秘密情報の読み取り、保護設定・`.git` への書き込みを保つ。`sed -i` など書き換えうる使い方の洗い出しは PJR-917V で行う。独自の `ask` に一致するコマンドは headless で引き続き拒否されるため、止まる場合は利用者が独自ルールとグローバル設定を確認する。この形の動作は agy 1.5.24 を対象とする（1.5.24 では `git branch` が allow に無いだけで作業全体が打ち切られた）。
 
 _ASSUMPTION_: 公開仕様では `--settings` と既存グローバル・project 設定の permission 配列が結合されるか置換されるかを確定できない。今回確認したのは session-only の help と生成 JSON の内容・起動引数であり、Claude と同等の隔離を実証したとは扱わない。独立した複数の `--settings` のマージには依存せず、必須ルールを毎回一つの JSON に含める。既存の deny / ask が残って許可を狭める場合や、置換によって利用者独自ルールが失われる場合は実機確認が必要である。追加の独自制限は各役割プロファイルへ明示する。
 
