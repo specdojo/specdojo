@@ -42,6 +42,8 @@ specdojo:
 - 直した文書を grade し直すのはオーケストレーターが行う。
 - 作業を終える前に `npm run -s lint:md`・`npm run lint:d2` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果の「CHANGELOG に書く事項」の小節には「なし」と書く。
+- 2 回目の実行（2026-12-04）: 1 回目の後の grade で、cdfd-routine（93）・cdfd-uc-register（96）・cdfd-uc-routine（91）は pass になった。cdfd-uc-schedule（needs-work 90）の F002・F005 は、成果物カタログ（`dct-data-flow.yaml`）の cdfd-uc-schedule の第 4 の完了条件（DC-004）が、マイルストーンの判定とゲートの通過を人間が担うことを求めたままで、利用者の決定（後続の着手に人の個別の承認を設けない）と食い違うことが原因である。利用者の承認（2026-12-04）のもと、DC-004 を決定に合わせて改める（マイルストーンとゲートは先行タスクの完了から判定し、人は判定の結果を確かめる、など、決定と本文の 295 行・548 行の書き方にそろえる）。ほかの完了条件と、ほかの成果物の完了条件は変えない。
+- stsd-routine-run の major（カタログの `depends_on` が未作成の `bdd-routine-definition` を指す）は、文書の M-04 と同じ未決の依存のため直さない。個票の対応結果にその旨を書く。
 
 ## 4. 作業内容
 
