@@ -993,6 +993,196 @@ members:
       が行う。edit/review どちらの executor の後段にも使う。権限設計は specdojo:exec-config-guide の「agent
       権限とプロンプトインジェクション対策」を正とする。
 
+  # Antigravity（agy）。PJR-HB6X で再び有効にした（2026-12-04）。モデルは agy models で確かめた Gemini 4 と Claude 5.5。
+  - nickname: hydrogen-executor
+    disabled: false
+    priority: 4
+    display_name: Antigravity Hydrogen Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-hydrogen-high
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: neon-executor
+    disabled: false
+    priority: 4
+    display_name: Antigravity Neon Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-neon-medium
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: carbon-executor
+    disabled: false
+    priority: 5
+    display_name: Antigravity Carbon Expert Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-carbon-high
+    mode: edit
+    stage_role: executor
+    proficiency: expert
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+      - complex-analysis
+      - architecture-judgment
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: neon-review-executor
+    disabled: false
+    priority: 4
+    display_name: Antigravity Neon Review Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-neon-medium
+    mode: review
+    stage_role: executor
+    proficiency: normal
+    persona: multi-viewpoint-reviewer
+    focus:
+      - done-criteria-verification
+      - cross-viewpoint-consistency
+      - quality-assurance
+    capabilities:
+      - web_search
+    scheduler_strategy: fifo
+  - nickname: carbon-review-executor
+    disabled: false
+    priority: 5
+    display_name: Antigravity Carbon Expert Review Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-carbon-medium
+    mode: review
+    stage_role: executor
+    proficiency: expert
+    persona: multi-viewpoint-reviewer
+    focus:
+      - done-criteria-verification
+      - cross-viewpoint-consistency
+      - quality-assurance
+      - complex-analysis
+    capabilities:
+      - web_search
+    scheduler_strategy: fifo
+  - nickname: hydrogen-reporter
+    disabled: false
+    priority: 4
+    display_name: Antigravity Hydrogen Reporter
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-hydrogen-medium
+    stage_role: reporter
+    proficiency: normal
+    persona: execution-reporter
+    focus:
+      - evidence-summarization
+      - structured-result-generation
+    capabilities: []
+    scheduler_strategy: fifo
+    mode: report
+  - nickname: agy-sonnet-executor
+    disabled: false
+    priority: 4
+    display_name: Antigravity Claude Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: claude-sonnet-5-5-medium
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: agy-opus-executor
+    disabled: false
+    priority: 6
+    display_name: Antigravity Claude Expert Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: claude-opus-5-5-high
+    mode: edit
+    stage_role: executor
+    proficiency: expert
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+      - complex-analysis
+      - architecture-judgment
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: agy-opus-review-executor
+    disabled: false
+    priority: 6
+    display_name: Antigravity Claude Expert Review Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: claude-opus-5-5-high
+    mode: review
+    stage_role: executor
+    proficiency: expert
+    persona: multi-viewpoint-reviewer
+    focus:
+      - done-criteria-verification
+      - cross-viewpoint-consistency
+      - quality-assurance
+      - complex-analysis
+    capabilities:
+      - web_search
+    scheduler_strategy: fifo
 # 別名（PJR-ZM1K・PJR-8MPY）。今の名前を実体へ向ける。Job・routine・文書・利用者の設定は別名のまま動く。
 # イベントと result の actor には実体の名前を記録する（PJR-YK1C）。
 aliases:
@@ -1016,3 +1206,13 @@ aliases:
     alias_of: sol-review-executor
   - nickname: codex-reporter
     alias_of: luna-reporter
+  - nickname: agy-executor
+    alias_of: neon-executor
+  - nickname: agy-expert-executor
+    alias_of: carbon-executor
+  - nickname: agy-review-executor
+    alias_of: neon-review-executor
+  - nickname: agy-expert-review-executor
+    alias_of: carbon-review-executor
+  - nickname: agy-reporter
+    alias_of: hydrogen-reporter
