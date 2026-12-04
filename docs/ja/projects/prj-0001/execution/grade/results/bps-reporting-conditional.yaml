@@ -6,15 +6,15 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-03T16:37:12.487Z"
-graded_by: opus-review-executor
-content_hash: 256dc17c36a555196ddd12ec2098f8122d2f02e2f96ba7251d7dc3ec65f443b5
+graded_at: "2026-12-04T17:03:28.490Z"
+graded_by: sol-review-executor
+content_hash: 500ab2eea94b5ed9e0f46b1a8b67c49cd6a5bbc4053dc9b93f455caa60c76125
 source_hashes:
   catalog-entry: f0d9e92eee367d2c6da35450d14e2f24d68525d1f9d31ebf060be17fbf0bb459
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
-  dependency:bps-reporting-monitoring-detection: 59a5c69d8294afa0c7666d7e345534cb25c87b334fcb8257da10496cf3ac0e5f
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bps-reporting-monitoring-detection: 96ed624c7d2c3b6e1677b03fc93827357f9f47ff225dfcc23dea4f18dac5a82f
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
@@ -32,11 +32,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 88
+    score: 94
   implementation:
     score: 88
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -87,8 +87,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -102,8 +102,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -122,13 +122,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 12
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-dependency-risk
-    line: 90
+    line: 89
     anchor: >-
       | _UNDECIDED_: 会議結果を報告へ取り込む実行実績・共通の保存先は確認できない | `S-04`、第 6 章      | 根拠は `pm-communication-plan.md` の会議条件と
       `cdsd-sharing.md` の保存先の留保。`S-04` は両文書の要求から復元した条件付きの責務であり、自動連携の実装事実とはしない。会議を実施した場合に確認者・記録を特定し、特定できなければ `E-03` |
@@ -141,13 +141,28 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 48
     anchor: >-
-      | `S-03`      | `P-09-03`     | PM   | 判断を要する論点、判断経路     | 必要な判断と影響を整理して権限者へ渡し、回答の有無を確認する           |
+      | `S-03`      | `P-09-02`     | PM   | 判断を要する論点、判断経路     | 必要な判断と影響を整理して権限者へ渡し、回答の有無を確認する           |
       判断先と追跡先、決定済みか判断待ちかが分かる   | `E-02` |
     message: 第4章の「費用・参加負荷の根拠」は第9章で S-03 に影響するとされているが、S-03 の入力列にないため、S-03 の入力にこの根拠（影響を報告する場合のみ）を加えて、入力と処理の対応をそろえる。
     message_ja: 第4章の「費用・参加負荷の根拠」は第9章で S-03 に影響するとされているが、S-03 の入力列にないため、S-03 の入力にこの根拠（影響を報告する場合のみ）を加えて、入力と処理の対応をそろえる。
     cause:
       type: document
   - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 21
+    anchor: >-
+      | `T-01`      | 集計から対応・エスカレーション・会議情報の整理を依頼された | PM     | 対象・時点、確認対象、集計と根拠 | 対応候補、権限者の判断が必要な論点、対象期間の会議記録のいずれかがある |
+      いずれもなければ非起動。通常の報告確定へ進む |
+    message: >-
+      T-01 は会議情報だけを扱う場合に「対象期間の会議記録」があることを開始条件とするため、会議を実施したが記録を入手できない場合は非起動となり、30行と E-03
+      が求める未確認の記録へ進めない。会議実施を確認できれば記録未入手でも起動し、E-03 で扱う条件を明記する。
+    message_ja: >-
+      T-01 は会議情報だけを扱う場合に「対象期間の会議記録」があることを開始条件とするため、会議を実施したが記録を入手できない場合は非起動となり、30行と E-03
+      が求める未確認の記録へ進めない。会議実施を確認できれば記録未入手でも起動し、E-03 で扱う条件を明記する。
+    cause:
+      type: document
+  - id: F004
     severity: minor
     rule: vp-ba-stakeholder-clarity
     line: 39
@@ -158,7 +173,7 @@ findings:
     message_ja: 「会議の確認者」がどの役割（Role code、または会議を主催・記録した当事者）かを定義していないため、E-03 で確認を求める相手を特定できるよう、役割を明記する。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 11
@@ -171,7 +186,22 @@ findings:
       は報告対象確定・進捗集計からの依頼しか扱っていないため、報告確定から依頼された場合も開始点・トリガーに含めるか、同じ T-01 で受けることを明記する。
     cause:
       type: document
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 8
+    anchor: "- プロセス領域: schedule 系の進捗可視化報告（`P-09`）のうち、進捗報告作成（`P-09-02`）で条件により加える対応・判断要求・会議情報。"
+    message: >-
+      本書は概要と全ステップを現行 CDFD の P-09-02
+      に対応付けているが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の
+      bps-reporting-conditional の overview は「P-09-02・03」を対象としている。カタログの対応プロセスを現行 CDFD と本書に合わせ、対象範囲の相違を解消する。
+    message_ja: >-
+      本書は概要と全ステップを現行 CDFD の P-09-02
+      に対応付けているが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の
+      bps-reporting-conditional の overview は「P-09-02・03」を対象としている。カタログの対応プロセスを現行 CDFD と本書に合わせ、対象範囲の相違を解消する。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 54
@@ -180,10 +210,10 @@ findings:
     message_ja: 「診断案を対応済み・権限者の決定として扱わない」が前提条件（28行）・S-02（47行）・本行・受入観点（81行）で言い直されているため、規範は前提条件か S-02 の1か所に置き、本行の重ねた記述を削る。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
-    line: 97
+    line: 96
     anchor: >-
       - 会議情報の責務: [[cdsd-sharing|活用と共有のデータストア]] は人間が確定する報告・議事録と更新責務を定義する。実装と実績が不足する部分は第 9 章に留保し、`SF-VIEW-01`
       に会議・エスカレーション自動化があるとは扱わない。
@@ -191,18 +221,7 @@ findings:
     message_ja: 第10章の会議情報の項が、第9章（90行）の「会議・エスカレーションの自動連携を実装事実としない」という留保を再び述べているため、第9章への参照に置き換えるか、どちらか一方にまとめる。
     cause:
       type: document
-  - id: F007
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 条件付き報告"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 21%（964 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 21%（964 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 61
@@ -213,7 +232,22 @@ findings:
     message_ja: 出力「判断待ち・未確認の記録」の正本「報告の確認記録」がどのデータストア（CDFD / CDSD の名称）かを示していないため、CDFD のデータストア名に合わせるか、未決事項として第9章に挙げる。
     cause:
       type: document
-  - id: F009
+  - id: F010
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 21
+    anchor: >-
+      | `T-01`      | 集計から対応・エスカレーション・会議情報の整理を依頼された | PM     | 対象・時点、確認対象、集計と根拠 | 対応候補、権限者の判断が必要な論点、対象期間の会議記録のいずれかがある |
+      いずれもなければ非起動。通常の報告確定へ進む |
+    message: >-
+      DC-001 が求める正確な業務フローについて、会議記録未入手時の起動条件と E-03 の対応、および費用根拠と S-03 の入力対応が不足している。DC-004
+      についても78行の再計画案を扱う処理との対応がないため、これらを補完するか未充足として明示する。
+    message_ja: >-
+      DC-001 が求める正確な業務フローについて、会議記録未入手時の起動条件と E-03 の対応、および費用根拠と S-03 の入力対応が不足している。DC-004
+      についても78行の再計画案を扱う処理との対応がないため、これらを補完するか未充足として明示する。
+    cause:
+      type: document
+  - id: F011
     severity: minor
     rule: vp-qe-verifiability
     line: 78
@@ -224,10 +258,10 @@ findings:
     message_ja: エスカレーションの受入観点が「PM の再計画案」を期待成果に含めているが、計画の変更は対象外で S-03 も再計画案を作らないため、「判断内容・影響・権限者・追跡先が判断要求として記録される」など本書の成果に限った条件へ直す。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 95
+    line: 94
     anchor: >-
       - 対応・判断の経路: [[prj-0001:pm-communication-plan|コミュニケーション計画]] 第 2〜4
       章、[[specdojo:pr-rulebook|進捗報告作成ルール]]、[[specdojo:register-operation-guide|登録簿運用ガイド]]
@@ -240,31 +274,21 @@ findings:
       の禁止事項「実装クラス…を記載しません」に近いため、実装への参照を外し、根拠は上位文書の参照か登録簿へ移す。
     cause:
       type: document
-  - id: F011
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 60
-    anchor: >-
-      | 条件付き情報の確認結果 | 報告確定を行う PM        | 集計との対応、対応状況、必要な判断・会議確認の根拠が分かる | 進捗報告の材料。決定・課題は登録簿 / register | `P-09-03`
-      の報告確定             |
-    message: >-
-      自文書の S-03〜S-05 も P-09-03 に対応するのに、後続処理を「P-09-03
-      の報告確定」と書いているため、[[prj-0001:bps-reporting-consistency-delegation|進捗報告確定]] の文書名で示し、自文書のステップと区別する。
-    message_ja: >-
-      自文書の S-03〜S-05 も P-09-03 に対応するのに、後続処理を「P-09-03
-      の報告確定」と書いているため、[[prj-0001:bps-reporting-consistency-delegation|進捗報告確定]] の文書名で示し、自文書のステップと区別する。
-    cause:
-      type: document
 done_criteria:
-  satisfied: 5
+  satisfied: 3
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
   detail_ref: bps-reporting-conditional-grade-criteria
 size_metrics:
-  characters: 4606
+  characters: 4583
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.21
-  previous_characters: 4678
-  growth_ratio: 0.98
-  operations_characters: 964
-  operations_ratio: 0.21
+  sample_ratio: 1.2
+  previous_characters: 4606
+  growth_ratio: 1
+  operations_characters: 827
+  operations_ratio: 0.18
