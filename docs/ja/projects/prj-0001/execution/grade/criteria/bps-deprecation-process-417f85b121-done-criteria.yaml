@@ -2,12 +2,12 @@
 id: bps-deprecation-process-grade-criteria
 document: bps-deprecation-process
 path: docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md
-graded_at: "2026-12-04T15:59:43.594Z"
+graded_at: "2026-12-04T23:08:00.909Z"
 graded_by: sol-review-executor
-content_hash: 807fa2b6f59f343d34fe33048a06268261aa89d4e92d3da73929305109f6d250
+content_hash: 3d134f04b3fee001017d8066c59e3ef2c313c0fa61338f537524c364134ea813
 summary:
-  satisfied: 1
-  unsatisfied: 4
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -15,8 +15,7 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: S-02 と出力が要求する BR ID の記録条件が、BR 未作成期間の当面の扱いと一致していない。
+    status: satisfied
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -28,19 +27,17 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: 判断根拠として必須にする BR が未作成で、代替根拠の記録契約が処理・出力に反映されていない。
+    status: satisfied
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: E-02 の判断保留と E-03 の作成依頼を分けた入力条件・期待結果・確認記録がない。
+    reason: E-02 の判断保留と E-03 の作成依頼について、個別の入力条件・期待結果・確認記録が対応付けられていない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: unsatisfied
-    reason: BR 未作成期間に S-02 を完了させる記録条件が統一されず、ユースケースの完了契約を確定できない。
+    status: satisfied
