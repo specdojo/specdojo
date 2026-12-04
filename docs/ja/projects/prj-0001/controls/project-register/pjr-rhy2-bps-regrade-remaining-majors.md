@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-rhy2-bps-regrade-remaining-majors
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-04T22:42:39Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T23:28:51Z"
+  conclusion: major 32 件を 1 件ずつ扱い、17 件を直した。grade し直し（run id rhy2-after-2026-12-05）で、直した 7 文書の major は 28 件から 6 件に減り、bps-deprecation-process・bps-derived-project-scoped・bps-register-required・bps-routine-register-schedule-cycle が pass になった。残る 6 件のうち 5 件は個票で判断待ちとした指摘（bes-index の PO・QE の確認の記録、bps-parallel-required の仮定、sf-index の Q-02）で、1 件（sf-index の orchestrator watch-* のコマンドが機能の行にない）は新しい指摘
   derived_from:
     - PJR-AK5V
 ---
