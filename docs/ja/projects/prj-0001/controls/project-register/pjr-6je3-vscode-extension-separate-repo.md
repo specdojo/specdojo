@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-6je3-vscode-extension-separate-repo
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: low
   registered_at: "2026-11-08T14:26:32Z"
+  completed_at: "2026-12-04T23:32:49Z"
+  conclusion: VS Code 拡張はこのリポジトリと prj-0001 に置いたままにし、条件に当たったらリポジトリと project を一緒に分けることを判断する
 ---
 
 # PJR-6JE3 VS Code 拡張を別のリポジトリに分けるか
