@@ -106,3 +106,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_e37dcfaf7d4c47b28618a0b1023e6c50
+- v: 1
+  id: reg_6607e58aa55b4cdeb0d9334f8f88e154
+  ts: "2026-12-04T11:30:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分・カタログの変更・grade し直しで確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: 定期実行の復旧の方針（M-01〜M-03 は当面の今の動き、状態と履歴は手元に置く）を stsd-routine-run と cdfd-routine に反映し、uc-routine・uc-schedule に受け入れた動きを書いた。cdfd-uc-register は draft に戻した。カタログの cdfd-uc-schedule の DC-004 を決定に合わせて改めた。grade は cdfd-routine 93・uc-register 96・uc-routine 91・uc-schedule 93 が pass。stsd-routine-run（91）の major 1 件は未作成の bdd-routine-definition への依存（M-04）で残る
+  previous_event_id: reg_7a90953216174c44b3a0d9bf92c07eda
