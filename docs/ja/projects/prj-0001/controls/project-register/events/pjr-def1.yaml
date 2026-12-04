@@ -76,3 +76,22 @@
       from: ""
       to: 影響範囲とフォローアップ
   previous_event_id: reg_0d14fe29d7654487b5d9139ef923d949
+- v: 1
+  id: reg_9f52f5f8918943938dbcf8e5dde03c03
+  ts: "2026-12-04T10:49:22Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: 利用者が案 D を決めた（2026-12-04）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: 案 D。runner が改変していない agent の CLI を利用者自身のログインで起動する方式を既定として続け、対話の中では skill specdojo-exec-in-session を使う。親の agent が subagent で項目を流す試作（PJR-R7ZC）は見送る
+  previous_event_id: reg_97c0847d51f0410b8cf658ff81ce72e1

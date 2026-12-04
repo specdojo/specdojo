@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   owner: PO
   registered_at: "2026-11-21T02:20:55Z"
+  completed_at: "2026-12-04T10:49:22Z"
+  conclusion: 案 D。runner が改変していない agent の CLI を利用者自身のログインで起動する方式を既定として続け、対話の中では skill specdojo-exec-in-session を使う。親の agent が subagent で項目を流す試作（PJR-R7ZC）は見送る
   derived_from:
     - PJR-5V0T
 ---
