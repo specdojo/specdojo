@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-zpt3-lint-docs-site-breaking-markdown
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-03T15:28:11Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-04T15:50:56Z"
+  conclusion: markdownlint の独自の規則 MD062（no-trailing-attribute-braces）を足し、lint:md・lint:md:changed（親の検証）・pre-commit・runner の result の検査で、コードの書式の外の行末の {...} を見つけて止めるようにした。統合後の lint で、表の中の StringContaining{…} が MD062 で見つかることを確かめた。登録簿の専用ブランチの commit も hook を通るので個票も見る。lint が見つけた 03EC の個票の書き方は、登録簿の記帳で直した
   derived_from:
     - PJR-03EC
 ---
