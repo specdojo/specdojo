@@ -9,7 +9,7 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-X0TD/20261204T110632Z-c9028d9c/plan.md
   started_at: "2026-12-04T11:06:38.441Z"
-  completed_at: "2026-12-04T11:34:18.943Z"
+  completed_at: "2026-12-04T11:40:40.442Z"
   agent: sol-executor
   block_reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
 ---
@@ -18,7 +18,7 @@ specdojo:
 
 ## 1. 実施内容
 
-- 失敗した2件のテスト名簿に capabilities・proficiency・priority を補い、antigravity member を受け付ける期待値を維持した。個票の対応結果・保護設定案・CHANGELOG 文案も記入した。単体テストの再検証は親 runner が実行する。
+- 再開対象のテスト名簿に capabilities・proficiency・priority が追加済みであることを確認し、受け入れ期待を維持。個票へ確認結果を記録し、残っていた概要・関連文書のプレースホルダを解消した。
 
 ## 2. 変更ファイル
 
@@ -68,12 +68,9 @@ specdojo:
 
 ## 3. 申し送り
 
-- 親 runner で `npm run test:unit` を再実行し、修正した2件を含む全件の成功を確認する。
-- 保護設定の未適用案を個票に記載した。利用者の承認後、オーケストレーターが11 member、`providers.antigravity`、4起動 script を反映する。既存 routing は維持し、モデル ID は利用者自身の `agy models` で確認する。
-- 実 agy は認証・利用枠を伴うため未起動。使い捨て環境で役割別権限・設定の優先順位・保護対象の拒否を確認し、register pipeline の実行証跡を記録する。
-- CHANGELOG の区分は Added。文案は個票「CHANGELOG に書く事項」に記載済み。`CHANGELOG.md` は変更していない。
-- 人の確認が必要: `agy models`（利用者のログイン環境で復元案のモデル ID を確認する。）
-- 人の確認が必要: `tools/exec/verify-multi-repo-agent-write.sh antigravity`（認証・利用枠を伴う実 CLI の確認を利用者環境で行う。）
+- `npm run test:unit` を含む指定の親検証は runner が再実行し、結果を result へ記録する。executor は result・登録簿のステータス・Git 状態を変更していない。
+- 保護された設定の反映案と CHANGELOG の Added 文案は個票の対応結果に記載済み。設定の適用は利用者の承認後にオーケストレーターが行う。
+- 実 agy の認証・利用枠を伴う確認は未実施。個票に記載した権限・設定優先順位・モデル・pipeline の実機検証を引き継ぐ。
 
 ## 4. 進め方
 
