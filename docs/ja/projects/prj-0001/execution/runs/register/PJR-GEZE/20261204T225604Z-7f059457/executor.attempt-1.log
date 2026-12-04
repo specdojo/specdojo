@@ -1,0 +1,648 @@
+Windows の権限パスとドライブ直下の引数を修正し、回帰テスト・設計・個票を更新しました。整形・catalog・履歴リンク検証は成功しました。単体テスト等は親 runner、Windows CI は統合後の確認に引き継ぎます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Windows の agy 権限対象を公式仕様どおり正規化し、ドライブ直下の引数、OS 共通の期待値、Windows 回帰テストを修正した。設計・個票に生成例と CHANGELOG 文案を記録した。","handoff":["親 runner が指定済みの単体テスト・型検査・lint 等を実行し、その結果を result に反映する。executor は result を編集していない。","統合後にオーケストレーターが Windows Onboarding CI（windows-git-bash）の成功を確認する。実 agy は認証・使用枠を伴うため起動せず、Windows の照合規則は https://antigravity.google/docs/permissions?tab=cli の公開仕様で確認した。","CHANGELOG に書く事項（Fixed）: agy セッションの Windows 権限パスを公式の照合規則にそろえ、ドライブ直下の作業ディレクトリ指定と Windows / POSIX 共通のパステストを修正した。保護された設定の変更は不要。"],"validations":[{"command":"npx prettier --write src/exec/antigravity-session.ts tests/helpers/platform-path.ts tests/src/exec/antigravity-session.test.ts tests/src/commands/orchestrator.test.ts docs/ja/product/040-system-design/sysd-antigravity-agent-settings.md docs/ja/projects/prj-0001/controls/project-register/pjr-geze-agy-session-windows-paths.md","status":"passed","summary":"変更した6ファイルを整形した。最終追記後も対象を再整形した。"},{"command":"node --import tsx tools/catalog-validate-if-configured.mjs","status":"passed","summary":"終了コード0。参照先未検出・re-export に関する警告あり。"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴リンク検証が終了コード0で成功した。"},{"command":"git diff --check","status":"passed","summary":"差分の空白エラーなし。"},{"command":"npm run validate:schema:file","status":"not_applicable","summary":"個別 YAML schema 検証の対象なし。","reason":"executor が変更したファイルに *.yaml / *.yml はない。"},{"command":"GitHub Actions: Onboarding (windows-git-bash)","status":"requires_human","summary":"統合後にオーケストレーターが Windows CI の成功を確認する。"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GEZE
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a24346-c02d-7d82-8900-ef7437d6a855
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-geze-20261204t225604z-7f059457
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-GEZE
+  name: "agy のセッションの設定を Windows のパスで正しく組み立て、テストを Windows で通す"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-GEZE agy のセッションの設定を Windows のパスで正しく組み立て、テストを Windows で通す
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-GEZE「agy のセッションの設定を Windows のパスで正しく組み立て、テストを Windows で通す」に対応する。
+
+Windows の CI で antigravity-session と orchestrator の agy のテスト 9 件が、POSIX のパスを期待して落ちる。実装が Windows で agy に渡す許可・deny の形を確かめて直す
+
+## 2. 対象項目
+
+- `id`: PJR-GEZE
+- `type`: todo
+- `priority`: high
+- `owner`: DEV
+- `due`: 2026-12-17
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-geze-agy-session-windows-paths.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- 利用者の判断（2026-12-05）: Windows の CI の失敗を直す todo を起票して流す。担当は DEV、期限は 12/17
+- GitHub Actions の Onboarding（run 47440355872、develop の 0b1bc16e81）で、windows-git-bash の npm run test:unit が失敗した。失敗は tests/src/exec/antigravity-session.test.ts の 8 件と tests/src/commands/orchestrator.test.ts の 1 件（launches agy with one session profile and read-only references）で、ほかの 5041 件は通った。macOS と Linux の job は通った
+- 失敗の例: 期待値の `write_file(C:\Users\RUNNER~1\AppData\Local\Temp\specdojo-agy-session-xxxx/package.json)` が deny に無い。args に /product が 1 つあることを期待したが 0 だった。テストは /product や ${cwd}/package.json の POSIX のパスで期待値を組み立てている
+- 12/4 に Windows の test:unit の continue-on-error を外して必須にした（feature/prj-0001/windows-unit-required）ため、失敗が CI の失敗として出るようになった
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は docs/ja/specdojo/defaults/pm-review-viewpoints.yaml の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: lint-ts, lint-md-changed, lint-fm-changed, lint-md, lint-fm, lint-mermaid, lint-d2, test-docs, test-integration, validate-schema, typecheck, test-unit (npm run lint:ts, npm run lint:md:changed, npm run lint:fm:changed, npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:d2, npm run test:docs, npm run test:integration, npm run validate:schema, npm run typecheck, npm run test:unit). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}]}
+</specdojo_executor_evidence>
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票と共通規約、agy セッションの設計・実装を確認して修正します。result の記入と指定の検査は親 runner に委ね、ここでは成果物の編集と残りの検証を行います。
+
+exec
+/bin/bash -lc 'cat docs/ja/specdojo/exec-templates/xp-common-conventions-template.md docs/ja/specdojo/exec-templates/xep-common-conventions-template.md docs/ja/projects/prj-0001/controls/project-register/pjr-geze-agy-session-windows-paths.md' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GEZE
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+---
+specdojo:
+  id: prj-0001:pjr-geze-agy-session-windows-paths
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: high
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-04T22:55:14Z"
+  due_on: "2026-12-17"
+---
+
+# PJR-GEZE agy のセッションの設定を Windows のパスで正しく組み立て、テストを Windows で通す
+
+## 1. 概要
+
+Windows の CI で antigravity-session と orchestrator の agy のテスト 9 件が、POSIX のパスを期待して落ちる。実装が Windows で agy に渡す許可・deny の形を確かめて直す
+
+## 2. 入力
+
+- 利用者の判断（2026-12-05）: Windows の CI の失敗を直す todo を起票して流す。担当は DEV、期限は 12/17
+- GitHub Actions の Onboarding（run 47440355872、develop の 0b1bc16e81）で、windows-git-bash の npm run test:unit が失敗した。失敗は tests/src/exec/antigravity-session.test.ts の 8 件と tests/src/commands/orchestrator.test.ts の 1 件（launches agy with one session profile and read-only references）で、ほかの 5041 件は通った。macOS と Linux の job は通った
+- 失敗の例: 期待値の `write_file(C:\Users\RUNNER~1\AppData\Local\Temp\specdojo-agy-session-xxxx/package.json)` が deny に無い。args に /product が 1 つあることを期待したが 0 だった。テストは /product や ${cwd}/package.json の POSIX のパスで期待値を組み立てている
+- 12/4 に Windows の test:unit の continue-on-error を外して必須にした（feature/prj-0001/windows-unit-required）ため、失敗が CI の失敗として出るようになった
+
+## 3. 完了条件
+
+- `src/exec/antigravity-session.ts` などが Windows のパス（ドライブ文字・`\` の区切り）を受けたときに、agy に渡す許可・deny の指定（`write_file(...)`・`read_file(...)` の対象のパス、作業の場所の一覧の引数）の形を確かめ、個票の対応結果に、入力のパスと組み立てた指定の例を表で書く。
+- Windows の agy が許可・deny の指定でどの区切りとドライブ文字の書き方を照合するかを、agy の公開の文書などの根拠で確かめて書く。確かめられない場合は `_UNDECIDED_` とし、どの形にそろえたかと理由を書く。同じ場所を指す区切りの違いで deny をすり抜けないようにする。
+- 実装が Windows で誤った形を組み立てていれば直す。POSIX での組み立ての結果は変えない（今の Linux・macOS のテストが変えずに通る）。
+- 2 つのテストファイルの期待値を、実装と同じ規則（`node:path` などを使い、文字列の `/` の連結にしない）で組み立て、Windows と POSIX のどちらでも通る形にする。Windows でしか起きない形を確かめるテストは、パスの関数を差し替えるなどして Linux の上でも確かめる。テストを Windows で飛ばして済ませない。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。Windows の CI の onboarding が通ることは、統合の後にオーケストレーターが確かめる。
+- 保護された設定（`templates/antigravity/` の配る設定を除く `.specdojo/`・`.github/workflows` など）を変える必要があれば、案を個票の対応結果に書く。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+
+exec
+/bin/bash -lc "cat package.json .specdojo/specdojo.config.json; rg --files -g '*AGENTS.md' -g '*lefthook*' -g '*antigravity*' -g '*orchestrator*'" in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GEZE
+ succeeded in 0ms:
+{
+  "name": "specdojo",
+  "version": "0.12.0",
+  "description": "A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.",
+  "license": "MIT",
+  "author": "naoji3x",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "specdojo": "dist/specdojo.js"
+  },
+  "files": [
+    "dist",
+    "docs/ja/specdojo",
+    "!docs/ja/specdojo/**/generated/**",
+    "docs/en/specdojo",
+    "!docs/en/specdojo/**/generated/**",
+    "docs/specdojo",
+    "!docs/specdojo/**/generated/**",
+    "templates",
+    ".github/agents/specdojo-orchestrator.md",
+    "README.md",
+    "README.ja.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/specdojo/specdojo.git"
+  },
+  "homepage": "https://specdojo.org",
+  "bugs": {
+    "url": "https://github.com/specdojo/specdojo/issues"
+  },
+  "keywords": [
+    "specdojo",
+    "cli",
+    "specification",
+    "project-management",
+    "workflow"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepare": "node tools/install-lefthook.mjs",
+    "pre-commit": "lefthook run pre-commit",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && node -e \"require('node:fs').chmodSync('dist/specdojo.js', 0o755)\"",
+    "build:if-stale": "node tools/build-if-stale.mjs",
+    "test": "vitest run",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:agent": "npm run build && vitest run --config vitest.agent.config.ts",
+    "test:docs": "vitest run --config vitest.docs.config.ts",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && tsx tools/e2e/exec-run-e2e.ts",
+    "dev": "tsx src/specdojo.ts",
+    "start": "node dist/specdojo.js",
+    "prepack": "npm run build",
+    "specdojo:build": "npm run build",
+    "vscode:install": "npm --prefix packages/vscode-specdojo ci",
+    "update:agents": "node tools/update-agent-clis.mjs",
+    "vscode:build": "npm --prefix packages/vscode-specdojo run compile",
+    "vscode:package": "npm --prefix packages/vscode-specdojo run package",
+    "exec:watch-claude-log": "tools/exec/watch-claude-log.sh",
+    "worktree:sync": "tools/worktree/sync.sh",
+    "orch:sonnet": "tsx src/specdojo.ts orchestrator launch --provider claude -- --agent specdojo-orchestrator --model sonnet",
+    "orch:sonnet:work": "tools/worktree/open-agent-worktree.sh claude-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider claude -- --agent specdojo-orchestrator --model sonnet",
+    "orch:opus": "tsx src/specdojo.ts orchestrator launch --provider claude -- --agent specdojo-orchestrator --model opus",
+    "orch:opus:work": "tools/worktree/open-agent-worktree.sh claude-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider claude -- --agent specdojo-orchestrator --model opus",
+    "orch:luna": "tsx src/specdojo.ts orchestrator launch --provider codex -- -m gpt-6-luna \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:luna:work": "tools/worktree/open-agent-worktree.sh codex-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider codex -- -m gpt-6-luna \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:agy": "tsx src/specdojo.ts orchestrator launch --provider antigravity -- --add-dir \"$(pwd)\" --model gemini-pro-orchestrator -i \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:agy:work": "tools/worktree/open-agent-worktree.sh agy-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider antigravity -- --add-dir . --model gemini-pro-orchestrator -i \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:agy-neon": "tsx src/specdojo.ts orchestrator launch --provider antigravity -- --add-dir \"$(pwd)\" --model gemini-pro-orchestrator-neon -i \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:agy-neon:work": "tools/worktree/open-agent-worktree.sh agy-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider antigravity -- --add-dir . --model gemini-pro-orchestrator-neon -i \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:sol": "tsx src/specdojo.ts orchestrator launch --provider codex -- -m gpt-6.1-sol \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:sol:work": "tools/worktree/open-agent-worktree.sh codex-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider codex -- -m gpt-6.1-sol \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:copilot": "tsx src/specdojo.ts orchestrator launch --provider copilot -- --agent specdojo-orchestrator",
+    "orch:copilot:work": "tools/worktree/open-agent-worktree.sh copilot-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider copilot -- --agent specdojo-orchestrator",
+    "orch:qwen": "tsx src/specdojo.ts orchestrator launch --provider opencode -- --agent qwen-orchestrator",
+    "orch:qwen:work": "tools/worktree/open-agent-worktree.sh qwen-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider opencode -- --agent qwen-orchestrator",
+    "orch:gemma": "tsx src/specdojo.ts orchestrator launch --provider opencode -- --agent gemma-orchestrator",
+    "orch:gemma:work": "tools/worktree/open-agent-worktree.sh gemma-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider opencode -- --agent gemma-orchestrator",
+    "code:red": "tools/vscode/open-worktree-workspace.sh red",
+    "code:blue": "tools/vscode/open-worktree-workspace.sh blue",
+    "code:green": "tools/vscode/open-worktree-workspace.sh green",
+    "typecheck": "tsc -b --noEmit",
+    "lint:ts": "eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'",
+    "lint:ts:fix": "eslint --fix 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'",
+    "lint:orchestrator-sync": "node tools/validate-orchestrator-sync.mjs",
+    "orchestrator:sync": "node tools/generate-orchestrator-wrappers.mjs",
+    "lint:md": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'",
+    "lint:md:changed": "node tools/lint-changed.mjs md",
+    "lint:md:fix": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint --fix '**/*.md'",
+    "format": "prettier --write '**/*.{ts,js,mjs,cjs,json,yaml,yml,md}'",
+    "format:check": "prettier --check '**/*.{ts,js,mjs,cjs,json,yaml,yml,md}'",
+    "docs:generate": "node --import tsx src/specdojo.ts build",
+    "docs:generate:fresh": "node packages/docs-site/bin/specdojo-docs-site.js generate . --skip-if-fresh",
+    "docs:dev": "npm run docs:generate:fresh && npm --prefix packages/docs-site run docs:dev",
+    "docs:build:mermaid": "npm --prefix packages/docs-site run docs:build:mermaid",
+    "docs:rebuild:mermaid": "rm -f .vitepress/mermaid/*.svg && npm run docs:build:mermaid",
+    "docs:build": "npm run docs:generate && NODE_OPTIONS=--max-old-space-size=8192 npm --prefix packages/docs-site run docs:build",
+    "lint:fm": "node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/**/*.{md,mdx}\" --quiet --frail",
+    "lint:fm:changed": "node tools/lint-changed.mjs fm",
+    "lint:mermaid": "node tools/lint-mermaid.mjs",
+    "lint:d2": "node tools/lint-d2.mjs",
+    "validate:schema:job-run": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --schema docs/specdojo/schemas/v1/job-run.schema.yaml --data \"docs/ja/**/execution/jobs/runs/*.json\" --allow-empty",
+    "validate:schema:grade-pipeline": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --schema docs/specdojo/schemas/v1/grade-pipeline-state.schema.yaml --data \"docs/ja/**/execution/grade/pipeline/*.json\" --allow-empty",
+    "validate:schema:pipeline-state": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --schema docs/specdojo/schemas/v1/pipeline-state.schema.yaml --data \"docs/ja/**/execution/runs/**/pipeline-state.json\" --allow-empty",
+    "validate:schema:file": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema",
+    "validate:schema": "npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary",
+    "validate:schema:rulebook-enums": "node packages/docs-lint/bin/specdojo-docs-lint.js rulebook-schema-enums",
+    "validate:schema:glossary": "node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+    "validate:catalog": "tsx src/specdojo.ts catalog validate",
+    "check:kata-column": "tsx src/specdojo.ts index kata-column --check",
+    "validate:history-links": "node packages/docs-lint/bin/specdojo-docs-lint.js history-links",
+    "check": "npm run typecheck && npm --prefix packages/docs-site run typecheck && npm run lint:ts && npm run check:src-imports && npm run lint:md && npm run lint:fm && npm run lint:mermaid && npm run lint:d2 && npm run validate:schema && npm run validate:catalog && npm run check:kata-column && npm run validate:history-links && npm test",
+    "check:fast": "node tools/run-checks-parallel.mjs --test",
+    "check:release": "node tools/run-checks-parallel.mjs --test --max-workers 4",
+    "check:src-imports": "node tools/check-src-imports-in-dependencies.mjs",
+    "dc:ps": "docker ps --format \"table {{.Names}}\\t{{.Image}}\\t{{.Status}}\"",
+    "dc:name": "bash -lc 'docker ps --format \"{{.Names}}\\t{{.Image}}\" | awk \"\\$2 ~ /^vsc-specdojo/ {print \\$1; exit}\"'",
+    "dc:bash": "bash -lc 'name=$(docker ps --format \"{{.Names}}\\t{{.Image}}\" | awk \"\\$2 ~ /^vsc-specdojo/ {print \\$1; exit}\"); [ -n \"$name\" ] && docker exec -it --detach-keys=\"ctrl-]\" -e LANG=C.UTF-8 -e LC_ALL=C.UTF-8 -u node \"$name\" bash -lc \"cd /workspaces/specdojo-workspace/specdojo && exec bash\" || echo \"matching container not found\"'",
+    "vscode:ps": "bash .devcontainer/kill-stale-vscode.sh --list",
+    "vscode:kill-stale": "bash .devcontainer/kill-stale-vscode.sh",
+    "specdojo:exec:opencode": "specdojo exec run --auto --loop --parallel 1 --edit-by opencode-edit-agent --review-by opencode-review-agent > logs/exec-opencode.stdout.log 2> logs/exec-opencode.stderr.log",
+    "specdojo:exec:auto": "specdojo exec run --auto --loop --parallel 1 > logs/exec-auto.stdout.log 2> logs/exec-auto.stderr.log",
+    "specdojo:exec:auto2": "specdojo exec run --auto --loop --parallel 2 > logs/exec-auto.stdout.log 2> logs/exec-auto.stderr.log",
+    "specdojo:exec:auto3": "specdojo exec run --auto --loop --parallel 3 > logs/exec-auto.stdout.log 2> logs/exec-auto.stderr.log",
+    "validate:schema:yaml": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline"
+  },
+  "engines": {
+    "node": ">=22.17"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.10",
+    "js-yaml": "^5.4.3",
+    "prettier": "^3.10.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@types/node": "^25.9.2",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "ajv-formats": "^3.0.1",
+    "cloc": "^2.11.0",
+    "eslint-config-prettier": "^10.1.8",
+    "gray-matter": "^4.0.3",
+    "lefthook": "^2.2.4",
+    "markdownlint-cli": "^0.50.1",
+    "remark": "^15.0.1",
+    "remark-cli": "^12.0.1",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-lint": "^10.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-stringify": "^11.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "fast-uri": "^3.1.9",
+    "vite": "^8.3.8",
+    "source-map-js": "^1.2.2",
+    "minimatch": "^11.0.1",
+    "glob": "^14.0.2",
+    "katex": "^0.18.2"
+  }
+}
+{
+  "version": 1,
+  "current_project": "prj-0001",
+  "external_projects": {
+    "prj-0002": {
+      "path": "../specdojo-prj-0002",
+      "project_id": "prj-0002"
+    }
+  },
+  "projects": {
+    "prj-0001": {
+      "base_path": "docs/ja/projects/prj-0001",
+      "catalog_path": "010-deliverables-catalog",
+      "schedule_path": "schedule",
+      "execution_path": "execution",
+      "members_path": "030-project-management/pm-members.yaml",
+      "roles_path": "030-project-management/pm-roles.yaml",
+      "viewpoints_path": "030-project-management/pm-review-viewpoints.yaml",
+      "project_register_path": "controls/project-register",
+      "routines_path": "routines",
+      "jobs_path": "jobs",
+      "project_context": ["prj-overview"],
+      "run": {
+        "register_date_timezone": "Asia/Tokyo",
+        "exec_defaults": ".specdojo/exec-defaults.yaml"
+      },
+      "sync": {
+        "enabled": true
+      }
+    }
+  }
+}
+lefthook.yml
+AGENTS.md
+src/commands/orchestrator-handoff.ts
+src/commands/night-orchestrator.ts
+src/commands/orchestrator.ts
+tools/validate-orchestrator-sync.mjs
+tools/generate-orchestrator-wrappers.mjs
+tools/install-lefthook.mjs
+src/shared/lefthook-scaffold.ts
+tests/agent/orchestrator-quick-start.agent.test.ts
+templates/antigravity/settings.orchestrator.json
+templates/antigravity/orchestrator.md
+tests/agent/helpers/orchestrator-scenario.ts
+tests/agent/helpers/orchestrator-scenario.test.ts
+templates/codex/orchestrator.md
+src/exec/antigravity-session.ts
+templates/claude/settings.orchestrator.json
+templates/opencode/agents/specdojo-orchestrator.md
+templates/lefthook/tools/install-lefthook.mjs
+templates/codex/agents/specdojo-orchestrator.toml
+tests/tools/validate-orchestrator-sync.test.ts
+templates/claude/agents/specdojo-orchestrator.md
+tests/src/commands/orchestrator-handoff.test.ts
+tests/src/commands/orchestrator.test.ts
+tests/src/commands/night-orchestrator.test.ts
+docs/ja/product/040-system-design/sysd-antigravity-agent-settings.md
+docs/ja/product/040-system-design/sysd-orchestrator-agent-settings.md
+tests/src/shared/lefthook-scaffold.test.ts
+tests/src/shared/lefthook-scaffold.integration.test.ts
+docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md
+archive/ja/product/trash/cdfd-orchestrator.md
+docs/ja/specdojo/guides/orchestrator-operation-guide.md
+docs/ja/specdojo/rulebooks/pm-orchestrator-playbook-rulebook.md
+tests/src/exec/antigravity-session.test.ts
+tests/src/exec/antigravity-session.integration.test.ts
+docs/ja/specdojo/templates/pm-orchestrator-playbook-template.md
+docs/ja/specdojo/samples/pm-orchestrator-playbook-sample.md
+docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md
+docs/ja/projects/prj-0001/execution/reports/night-orchestrator/night-orchestrator-20261122T150000000Z.md
+docs/ja/projects/prj-0001/execution/reports/night-orchestrator/night-orchestrator-20261127T150000000Z.md
+docs/ja/projects/prj-0001/execution/reports/night-orchestrator/night-orchestrator-20261119T150000000Z.md
+docs/ja/projects/prj-0001/execution/reports/night-orchestrator/night-orchestrator-20261111T151841094Z.md
+docs/ja/projects/prj-0001/execution/reports/night-orchestrator/night-orchestrator-20261111T142811594Z.md
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.pm-orchestrator-playbook-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/cdfd-orchestrator-0888f9bb68-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.pm-orchestrator-playbook-template.yaml
+docs/ja/projects/prj-0001/execution/grade/results/sysd-orchestrator-agent-settings.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.pm-orchestrator-playbook-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/sysd-antigravity-agent-settings.yaml
+docs/ja/projects/prj-0001/execution/grade/results/cdfd-orchestrator.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/sysd-antigravity-agent-settings-e0daf68b06-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/sysd-orchestrator-agent-settings-b1c21895d4-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/sysd-orchestrator-agent-settings-b1c21895d4-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/sysd-antigravity-agent-settings-e0daf68b06-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/cdfd-orchestrator-0888f9bb68-done-criteria.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-8nrn-orchestrator-handoff-20261128-1324.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-5v0t-antigravity-provider-support.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-7p27-readme-orchestrator-approval-dialog.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-4fp2-orchestrator-vscode-guide.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-69zx-playbook-to-orchestrator-body.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-v8nd-orchestrator-dry-run-id-in-refs.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-67pj-cdfd-orchestrator-rework.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-5q7r-cdfd-overview-orchestrator-flow.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-62t2-lefthook-markdownlint-empty-files.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-def1-orchestrator-native-subagent-execution.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-n6fq-remove-antigravity-0-10.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-nje4-hotfix-0-9-2-block-antigravity.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-kefk-orchestrator-feature-branch-rule.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-9170-orchestrator-playbook-kata-docs.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-hcyb-orchestrator-skill-exec-recover-close-check.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-s7jj-prj-0001-orchestrator-playbook.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-5erg-orchestrator-body-sync.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-me20-antigravity-codex-trial.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-v83z-orchestrator-skill-criteria-writing.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-d4rj-orchestrator-git-push-with-approval.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-a12b-remove-dead-lefthook-docs-build.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-eq9j-orchestrator-sync-wording.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-r2j1-orchestrator-skills-extraction.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-2t2s-antigravity-provider.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-ese7-exec-events-orchestrator-actor.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-drd0-orchestrator-skills-foundation.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-d5rs-agy-interactive-orchestrator.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-kv58-cdfd-overview-orchestrator-direct.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-c50g-orchestrator-prompt-operations.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-1zmy-orchestrator-handoff-20261129-0112.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-3dy1-night-orchestrator-autopilot.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-xz9b-orchestrator-implement-skill.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-4y48-orchestrator-launch-signal.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-3r8f-orchestrator-agent-test-tool-selection.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-zgj4-orchestrator-product-repo-access.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-05qs-cdfd-overview-orchestrator-table.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-fnb7-orchestrator-test-minimal-check.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-bfw0-orchestrator-revision-same-item.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-49jk-readme-orchestrator-onboarding.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-6dhy-night-orchestrator-approved-queue.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-hb6x-reenable-antigravity.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-rpsx-scaffold-orchestrator-npm-scripts.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-n02e-antigravity-quota-separation.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-7h7n-lefthook-scaffold-for-users.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-zfca-exec-release-force-orchestrator-idle-claim.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-06y5-orchestrator-handoff-20261128-1548.md
+docs/ja/projects/prj-0001/execution/exec/events/20260917T231304Z_codex-expert-review-executor_T-DATA-FLOW-PDCA-cdfd-orchestrator-090_complete_3b69.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T054318Z_opus-executor_T-KATA-REVIEW-ALL-pm-orchestrator-playbook-sample-140_complete_ad4e9fb8.json
+docs/ja/projects/prj-0001/execution/exec/events/20261122T051757Z_specdojo-orchestrator_T-KATA-WAVE-3-imp-test-sample-140_release_6f95517d.json
+docs/ja/projects/prj-0001/execution/exec/events/20260917T131435Z_indie_T-DATA-FLOW-PDCA-cdfd-orchestrator-075_reopen_ebbf.json
+docs/ja/projects/prj-0001/execution/exec/events/20260915T141623Z_codex-expert-executor_T-DATA-FLOW-PDCA-cdfd-orchestrator-010_complete_2892.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T020636Z_opus-executor_T-KATA-REVIEW-ALL-pm-orchestrator-playbook-sample-130_claim_3db48763.json
+docs/ja/projects/prj-0001/execution/exec/events/20260915T140411Z_codex-expert-executor_T-DATA-FLOW-PDCA-cdfd-orchestrator-010_claim_1b82.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T144220Z_opus-executor_T-KATA-REVIEW-ALL-pm-orchestrator-playbook-sample-110_complete_fc64e5e3.json
+docs/ja/projects/prj-0001/execution/exec/events/20261115T121743Z_indie_T-DATA-FLOW-PDCA-cdfd-orchestrator-140_cancel_5857721f.json
+docs/ja/projects/prj-0001/execution/exec/events/20260917T131510Z_codex-expert-executor_T-DATA-FLOW-PDCA-cdfd-orchestrator-075_claim_a7f7.json
+docs/ja/projects/prj-0001/execution/exec/events/20260916T143529Z_codex-expert-executor_T-DATA-FLOW-PDCA-cdfd-orchestrator-075_complete_2f0d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261122T051753Z_specdojo-orchestrator_T-KATA-WAVE-3-imp-test-sample-140_claim_0774c622.json
+docs/ja/projects/prj-0001/execution/exec/events/20260917T132346Z_codex-expert-executor_T-DATA-FLOW-PDCA-cdfd-orchestrator-075_complete_45ec.json
+docs/ja/projects/prj-0001/execution/exec/events/20260916T090631Z_qwen-executor_T-DATA-FLOW-PDCA-cdfd-orchestrator-070_unblock_2a25.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T053149Z_opus-executor_T-KATA-REVIEW-ALL-pm-orchestrator-playbook-sample-140_claim_cfb52131.json
+docs/ja/projects/prj-0001/controls/project-register/pjr-g6nt-orchestrator-playbook-where.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-2p7c-orchestrator-playbook-kata.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-70ss-orchestrator-knowledge-kata-night.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-xw9m-orchestrator-note-type-non-terminal.md
+docs/ja/
