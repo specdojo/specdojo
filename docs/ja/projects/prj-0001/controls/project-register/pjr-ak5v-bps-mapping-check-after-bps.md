@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-15T09:55:07Z"
   due_on: null
+  block_reason: "executor reported incomplete: BPS の 29 文書を CDFD・src と照合し、29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新した。CDFD 列の ID はすべて CDFD に定義のある ID になった。sf-index の Q-03 と、bes-index の主体の推定と bes-routine-due の留…"
 ---
 
 # PJR-AK5V BPS を作った後に、sf-index と bes-index の業務プロセスとの対応を照合する
