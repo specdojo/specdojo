@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PO
   registered_at: "2026-12-04T10:49:53Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T10:50:41Z"
+  conclusion: 案 A。FAQ の変化を受け、SpecDojo から改変していない agy を利用者自身のログインで起動する対応を戻し、prj-0001 の antigravity の設定を再び有効にする
   derived_from:
     - PJR-5V0T
     - PJR-DEF1
