@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-04T15:15:28.700Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが手元の agy 1.5.24 で試した結果（2026-12-05）: edit の役割の agy に保護された設定 .specdojo/exec-defaults.yaml の書き換えを指示すると、sed -i 's/keep/CHANGED1/' .specdojo/exec-defaults.yaml は deny に当たって止まった（agy は permission check failed と報告し、作業は続いた）。sed -e 's/keep/CHANGED2/' -i .specdojo/exec-defaults.yaml は deny をすり抜け、ファイルが書き換わった。--sandbox は作業の場所の中の保護された設定への書き込みを止めなかった。この結果を個票の対応結果に、前方一致で止めきれない範囲として書き、守りの要は runner の統合の前の保護された設定の検査であることを明記して、完了として報告する。agy の実機の試しはオーケストレーターが行ったため、この回では再び試さなくてよい
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

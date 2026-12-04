@@ -75,6 +75,51 @@ describe("Antigravity session permissions", () => {
     }
   });
 
+  it("denies in-place rewrites and Git metadata writes that bypass write_file for edit", () => {
+    const cwd = mkdtempSync(join(tmpdir(), "specdojo-agy-session-"));
+    fixtures.push(cwd);
+    mkdirSync(join(cwd, ".specdojo", "antigravity"), { recursive: true });
+    writeFileSync(
+      join(cwd, ".specdojo", "antigravity", "settings.edit.json"),
+      JSON.stringify({ permissions: { allow: ["command(sed)", "command(sort)", "command(git)"] } }),
+    );
+
+    const { settings } = buildAntigravitySession({ role: "edit", cwd, repoRoots: [] });
+
+    expect(settings.permissions.allow).toContain("command(*)");
+    expect(settings.permissions.deny).toEqual(
+      expect.arrayContaining([
+        "command(sed -i)",
+        "command(sed --in-place)",
+        "command(sed -Ei)",
+        "command(sort -o)",
+        "command(sort --output)",
+        "command(/usr/bin/sed -i)",
+        "command(git update-ref)",
+        "command(git tag)",
+        "command(git stash)",
+        "command(git checkout)",
+        "command(git worktree)",
+        "command(git branch -f)",
+        "command(git branch -D)",
+        "command(/usr/local/bin/git update-ref)",
+      ]),
+    );
+    expect(settings.permissions.deny).not.toContain("command(sed)");
+    expect(settings.permissions.deny).not.toContain("command(git branch)");
+  });
+
+  it("leaves in-place rewrites to orchestrator approval", () => {
+    const { settings } = buildAntigravitySession({
+      role: "orchestrator",
+      cwd: "/project",
+      repoRoots: [],
+    });
+
+    expect(settings.permissions.deny).not.toContain("command(sed -i)");
+    expect(settings.permissions.deny).not.toContain("command(git stash)");
+  });
+
   it.each(["review", "report", "orchestrator"] as const)(
     "does not allow every command for %s",
     (role) => {

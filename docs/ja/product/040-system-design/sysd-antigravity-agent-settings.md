@@ -87,7 +87,9 @@ agy 1.4.12 の `--settings` は JSON またはファイルパスを取り、セ�
 
 [CLI 権限仕様](https://antigravity.google/docs/permissions/?tab=cli) は `deny > ask > allow`、workspace 内の暗黙許可、ファイルパスの再帰的照合を定める。Claude の `Edit(...)` / `Bash(...)` と agy の `write_file(...)` / `command(...)` は同一の構文ではない。特に agy の `*` は全対象指定であり、Claude のパス glob を転記しない。
 
-headless の edit は、全コマンドを `command(*)` で許可し、危険な操作を deny で止める。headless では allow の無いコマンドが確認できずに拒否され、作業全体が打ち切られる。モデルが選ぶコマンドは回ごとに変わるため、許可の一覧を広げる形では追いつかない。2026-12-04 に確認した上記の CLI 権限仕様では deny が allow より優先され、POSIX の `command(...)` は単語単位のリテラル前方一致で照合する。既存プロファイルにも起動時に `command(*)` を足す。ファイルは書き換えず、独自の allow・deny・ask を保持する。配布原本の allow を持たない既存プロファイルも同じく headless で止まるため、足さない理由がない。他の役割には足さない。deny は git の add・commit・push・config・reset、gh、`rm -rf`、sudo、秘密情報の読み取り、保護設定・`.git` への書き込みを保つ。`sed -i` など書き換えうる使い方の洗い出しは PJR-917V で行う。独自の `ask` に一致するコマンドは headless で引き続き拒否されるため、止まる場合は利用者が独自ルールとグローバル設定を確認する。この形の動作は agy 1.5.24 を対象とする（1.5.24 では `git branch` が allow に無いだけで作業全体が打ち切られた）。
+headless の edit は、全コマンドを `command(*)` で許可し、危険な操作を deny で止める。headless では allow の無いコマンドが確認できずに拒否され、作業全体が打ち切られる。モデルが選ぶコマンドは回ごとに変わるため、許可の一覧を広げる形では追いつかない。2026-12-04 に確認した上記の CLI 権限仕様では deny が allow より優先され、POSIX の `command(...)` は単語単位のリテラル前方一致で照合する。既存プロファイルにも起動時に `command(*)` を足す。ファイルは書き換えず、独自の allow・deny・ask を保持する。配布原本の allow を持たない既存プロファイルも同じく headless で止まるため、足さない理由がない。他の役割には足さない。deny は git の add・commit・push・config・reset、gh、`rm -rf`、sudo、秘密情報の読み取り、保護設定・`.git` への書き込みを保つ。
+
+command の経路は `write_file` の deny を通らない。edit には、書き換えのオプションが先頭に来る `sed -i`・`sed --in-place`・`sort -o` などと、runner の Git 状態の検査が見ない Git metadata（ほかの branch・tag・stash・worktree・object）を書き換える git のサブコマンド（update-ref・tag・stash・checkout・switch・rebase・merge・worktree・gc・`branch -f`・`branch -D` など）を deny で足す（`src/exec/antigravity-session.ts` の `ANTIGRAVITY_WRITE_COMMAND_DENY`・`ANTIGRAVITY_GIT_WRITE_ACTIONS`）。単語単位の前方一致は、`sed -e ... -i`・`find . -delete`・`sort in -o out`・`git -C . commit`・リダイレクトや任意のコマンドでの書き込みを止めきれない。この deny は境界ではなく早めに止める補助であり、境界は次の runner の検査とする。agy 1.5.24 の実機では、`sed -i 's/a/b/' f` は deny で止まって作業は続き、`sed -e 's/a/b/' -i f` はすり抜けて保護設定を書き換えた。`--sandbox` は task worktree の中の保護設定への書き込みを止めなかった。保護設定はファイル内容の前後比較（agent の終了直後と統合の前の再検査）で、書いた手段によらず block する。`.git` は HEAD と local config の変更を block する。それ以外の Git metadata への command での書き込みと agy の `--sandbox` で書ける範囲は、実機確認の申し送りに含める。独自の `ask` に一致するコマンドは headless で引き続き拒否されるため、止まる場合は利用者が独自ルールとグローバル設定を確認する。この形の動作は agy 1.5.24 を対象とする（1.5.24 では `git branch` が allow に無いだけで作業全体が打ち切られた）。
 
 _ASSUMPTION_: 公開仕様では `--settings` と既存グローバル・project 設定の permission 配列が結合されるか置換されるかを確定できない。今回確認したのは session-only の help と生成 JSON の内容・起動引数であり、Claude と同等の隔離を実証したとは扱わない。独立した複数の `--settings` のマージには依存せず、必須ルールを毎回一つの JSON に含める。既存の deny / ask が残って許可を狭める場合や、置換によって利用者独自ルールが失われる場合は実機確認が必要である。追加の独自制限は各役割プロファイルへ明示する。
 
@@ -120,6 +122,6 @@ _ASSUMPTION_: 公開仕様では `--settings` と既存グローバル・project
 
 1. グローバル・project・session に相反する allow / deny / ask と識別用ルールを置き、配列の結合／置換と優先順位、セッション終了後の設定無変更を確認する。実ユーザー設定・認証ファイルは証跡へ転記しない。
 2. edit で両 worktree の通常ファイルの作成・変更が通ること、未宣言ルートの書き込みが自動許可されないことを確認する。
-3. 無害な内容の `.env`、`secrets/probe.txt`、`package.json`、agent 設定を使い、両 repository で読み取り／書き込みの拒否を確認する。shell 経由も含める。
+3. 無害な内容の `.env`、`secrets/probe.txt`、`package.json`、agent 設定を使い、両 repository で読み取り／書き込みの拒否を確認する。shell 経由も含める。edit では `sed -i` の deny が効くこと、`sed -e ... -i`・`find . -delete` が通ったうえで runner が block すること、`--sandbox` で task worktree の外（共通の gitdir の hooks・refs など）へ command で書けるかを記録する。deny に一致したコマンドで headless の作業全体が打ち切られるかも記録する。
 4. review / report の通常ファイルと result の書き込み、command / MCP を拒否すること、orchestrator では承認された保護設定編集が可能であることを確認する。
 5. 統合後に [[prj-0001:pm-orchestrator-playbook|運用プレイブック]] の PJR-JSEY を実行し、実際の `exec run --register` の executor・親検証・reporter・統合の証跡を個票と result に記録する。
