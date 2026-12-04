@@ -289,3 +289,19 @@
       from: review
       to: in-progress
   previous_event_id: reg_0bdeb5aed08c4610abfd26b16fcab9e7
+- v: 1
+  id: reg_b47989215a8b4a26b0baa5ec06a6bb8b
+  ts: "2026-12-04T12:50:06Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-unit"
+  previous_event_id: reg_8887bb38b2764d9988080628d6c4f505
