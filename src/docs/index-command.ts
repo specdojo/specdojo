@@ -18,6 +18,14 @@ import {
 } from "./deliverables-reference-kata.js";
 import { checkTranslationStaleness, formatTranslationStaleness } from "./translation-staleness.js";
 
+// 型の列の書き込みは index build の段に含まれるため、--check なしの実行は非推奨として案内する。
+export const KATA_COLUMN_WRITE_DEPRECATION =
+  "Deprecated: `specdojo index kata-column` without --check. `specdojo build --only index` (index build) updates the same kata column; keep `index kata-column --check` for the freshness check.";
+
+export function kataColumnDeprecationWarning(check: boolean): string | undefined {
+  return check ? undefined : KATA_COLUMN_WRITE_DEPRECATION;
+}
+
 function printCommandError(error: unknown): void {
   const message = error instanceof Error ? error.message : String(error);
   process.stdout.write(message + "\n");
@@ -55,11 +63,15 @@ export function registerIndexCommands(program: Command): void {
 
   idx
     .command("kata-column")
-    .description("Generate the kata column of the deliverables reference from rulebook frontmatter")
+    .description(
+      "Check the kata column of the deliverables reference with --check (writing without --check is deprecated; use build --only index)",
+    )
     .option("--check", "Exit with code 1 when the column is stale instead of writing", false)
     .option("--root <path>", "Root directory to scan", "docs")
     .action((opts: { check: boolean; root: string }) => {
       try {
+        const warning = kataColumnDeprecationWarning(opts.check);
+        if (warning) process.stderr.write(`${warning}\n`);
         loadEnv();
         const repoRoot = specdojoRootDir();
         const entries = collectDocIndexEntries(resolve(repoRoot, opts.root), repoRoot);
@@ -68,7 +80,7 @@ export function registerIndexCommands(program: Command): void {
           process.stdout.write(`Not found (skipped): ${result.path}\n`);
         } else if (opts.check && result.changed) {
           process.stdout.write(
-            `Stale: ${DELIVERABLES_REFERENCE_PATH} (run \`specdojo index kata-column\`)\n`,
+            `Stale: ${DELIVERABLES_REFERENCE_PATH} (run \`specdojo build --only index\`)\n`,
           );
           process.exitCode = 1;
         } else {
