@@ -329,28 +329,50 @@ describe("split human and agent member registries", () => {
     expect(loadMemberRoster(root, {})?.members.length).toBeGreaterThan(0);
   });
 
-  it.each([false, true])(
-    "rejects an antigravity member with the reason and the fix (disabled: %s)",
-    (disabled) => {
-      const root = mkdtempSync(join(tmpdir(), "specdojo-members-"));
-      write(
-        join(root, ".specdojo", "agent-members.yaml"),
-        `version: 1\nmembers:${agentMember}
+  it.each([false, true])("accepts an antigravity member (disabled: %s)", (disabled) => {
+    const root = mkdtempSync(join(tmpdir(), "specdojo-members-"));
+    write(
+      join(root, ".specdojo", "agent-members.yaml"),
+      `version: 1\nmembers:${agentMember}
   - nickname: flash-executor
     display_name: Flash Executor
     email: null
     roles: []
     type: agent
     provider: antigravity
+    capabilities: [exec]
+    proficiency: expert
+    priority: 1
     disabled: ${disabled}
 `,
-      );
+    );
 
-      expect(() => loadMemberRoster(root, {})).toThrow(
-        /agent-members\.yaml: provider antigravity was removed in SpecDojo 0\.10\.0 \(members: flash-executor\)\..*Additional Terms \(Section 6\).*remove these members and any aliases.*routing, strategy, and fallback.*providers\.antigravity.*package\.json scripts/,
+    try {
+      expect(loadMemberRoster(root, {})?.members).toEqual(
+        expect.arrayContaining([expect.objectContaining({ provider: "antigravity", disabled })]),
       );
-    },
-  );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("ships a schema-valid antigravity registry snippet", () => {
+    const root = mkdtempSync(join(tmpdir(), "specdojo-members-"));
+    try {
+      write(
+        join(root, ".specdojo", "agent-members.yaml"),
+        readFileSync(
+          join(specdojoPackageRootDir(), "templates/antigravity/agent-members-snippet.yaml"),
+          "utf8",
+        ),
+      );
+      expect(
+        loadMemberRoster(root, {})?.members.every((member) => member.provider === "antigravity"),
+      ).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 
   it("keeps returning null when neither human nor agent registry exists", () => {
     const root = mkdtempSync(join(tmpdir(), "specdojo-members-"));

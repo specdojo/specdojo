@@ -480,7 +480,7 @@ fi`);
   }
 
   // providers の処理
-  const knownProviders = new Set(["claude", "codex", "opencode"]);
+  const knownProviders = new Set(["claude", "codex", "opencode", "antigravity"]);
   for (const provider of providers) {
     if (!knownProviders.has(provider)) {
       process.stdout.write(`Warning: unknown provider "${provider}"\n`);
@@ -508,6 +508,14 @@ fi`);
       // 本リポジトリの devcontainer と同じく公式の install.sh を使い、失敗したら npm で入れる。
       extraScripts.push(
         'if ! curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh; then\n  echo "Warning: Codex installer failed; falling back to npm."\n  sudo npm install -g @openai/codex@latest\nfi',
+      );
+    } else if (provider === "antigravity") {
+      devcontainer.mounts.push(
+        `source=${volumeName("antigravity")},target=/home/node/.config/antigravity,type=volume`,
+        `source=${volumeName("gemini")},target=/home/node/.gemini,type=volume`,
+      );
+      extraScripts.push(
+        'if ! curl -fsSL https://antigravity.google/cli/install.sh | bash; then\n  echo "Warning: Antigravity CLI installer failed."\nfi',
       );
     } else if (provider === "opencode") {
       devcontainer.mounts.push(

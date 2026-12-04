@@ -23,7 +23,7 @@ specdojo:
 - **1本文・環境別ラッパー**: 指示本文（システムプロンプト）を単一の正本（SSOT）に集約し、各 agent CLI 設定へ同一本文を埋め込む（`設定ファイル構成` を参照）。
 - **安全既定**: 破壊的変更や `git push` を行わない。認証情報・秘密鍵・`.env` / `secrets/` を読み込まない。会話で確定していないプロジェクト事実を捏造しない。
 
-SpecDojo が起動する agent CLI は共通設定と同じ4系統（Claude Code / Codex / GitHub Copilot / OpenCode）である。これに加え、利用者が agy（Antigravity）を直接起動して使う対話用の本文と権限設定を配布する。個別 CLI の認証・provider・非対話起動の詳細は共通設定の各子設計に従う。
+SpecDojo が起動する agent CLI は共通設定と同じ5系統（Claude Code / Codex / GitHub Copilot / OpenCode / Antigravity）である。個別 CLI の認証・provider・非対話起動の詳細は共通設定の各子設計に従う。
 
 ## 2. 責務分担
 
@@ -73,7 +73,7 @@ specdojo サブコマンドと引数へマッピング（必要なら --help で
 | Codex              | `.codex/agents/specdojo-orchestrator.toml` | `developer_instructions` に SSOT 本文、`approval_policy` を宣言       |
 | OpenCode / Qwen    | `.opencode/agents/qwen-orchestrator.md`    | frontmatter に `mode: primary` と `permission`、本文は SSOT と同一    |
 | OpenCode / Gemma   | `.opencode/agents/gemma-orchestrator.md`   | frontmatter に `mode: primary` と `permission`、本文は SSOT と同一    |
-| agy（直接起動用）  | `templates/antigravity/orchestrator.md`    | ファイル全体が SSOT と同一。権限は隣接の `settings.orchestrator.json` |
+| Antigravity（agy） | `templates/antigravity/orchestrator.md`    | ファイル全体が SSOT と同一。権限は隣接の `settings.orchestrator.json` |
 
 各ラッパーの本文は SSOT とバイト単位で一致させる。個別 CLI の認証・provider・モデル選択・非対話起動の詳細は共通設定の各子設計に従う。
 
@@ -84,7 +84,7 @@ specdojo サブコマンドと引数へマッピング（必要なら --help で
 - **Claude Code / GitHub Copilot**: 状態変更コマンドはハーネスの承認フローを通す。破壊的操作と `git push` は本文で禁止する。
 - **Codex**: `approval_policy = "on-request"` とし、状態変更コマンドの実行時に承認を求める。`sandbox_mode = "workspace-write"` でリポジトリ外への書き込みを避ける。
 - **OpenCode**: `permission.bash` を許可リスト方式とし、読み取り系 `specdojo`（`--help` / `project list` / `exec status` / `where exec` / `exec validate` / `* --help` / `* --dry-run`）は `allow`、その他の `specdojo *` は `ask` とする。`.env` / `secrets/` の読み取りは `deny` する。
-- **agy（直接起動用）**: `agentMode: ""`・`toolPermission: "request-review"` と編集の `ask` を指定し、`git push`・主要な秘密パスを `deny` にする。パス指定の限界と手動起動の手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] に従う。
+- **Antigravity（agy）**: `agentMode: ""`・`toolPermission: "request-review"` と編集の `ask` を指定し、`git push`・主要な秘密パスを `deny` にする。セッション別権限と起動の手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] に従う。
 
 共通の禁止事項は次のとおりとする。
 
@@ -138,3 +138,5 @@ agy の対話用ラッパーは provider ではなく、利用者が直接起動
 - 同期後は `npm run lint:orchestrator-sync` を実行する。この検証は Markdown ラッパーの frontmatter と Codex の `developer_instructions` を除いた本文を抽出し、SSOT とバイト単位で比較する。対象ファイルの変更時には pre-commit hook からも自動実行する。
 - Markdown ラッパー（Claude / Copilot / OpenCode）は pre-commit の Markdown 整形（prettier）で表の列幅が整形されうる。整形後の本文を Codex の TOML にも反映し、全ラッパーを再検証する。
 - モデル・権限・provider の変更は本文ではなく各ラッパーの frontmatter / TOML 側で行い、共通設定の各子設計と整合させる。
+
+Antigravity は `orchestrator launch --provider antigravity` が宣言済みルートの権限をセッション内に生成する。`references` は読み取り専用とし、user-level 設定は変更しない。詳細は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] に従う。

@@ -845,6 +845,30 @@ describe("runDevcontainerScaffold", () => {
     expect(shCall[1]).not.toContain("antigravity.google/cli/install.sh");
   });
 
+  it("installs Antigravity with persistent configuration only when selected", async () => {
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      providers: ["antigravity"],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+    const container = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+    expect(container.mounts).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("target=/home/node/.config/antigravity,type=volume"),
+        expect.stringContaining("target=/home/node/.gemini,type=volume"),
+      ]),
+    );
+    expect(findWriteCall("post-create.sh")[1]).toContain(
+      "https://antigravity.google/cli/install.sh",
+    );
+  });
+
   it("should add Emacs tools, setup, and init template only when requested", async () => {
     await runDevcontainerScaffold({
       packageRoot,

@@ -74,7 +74,10 @@ describe("CLI generation verb taxonomy", () => {
       [
         [],
         ["--workspace"],
-        ...["claude", "codex", "copilot", "opencode"].map((provider) => ["--provider", provider]),
+        ...["claude", "codex", "copilot", "opencode", "antigravity"].map((provider) => [
+          "--provider",
+          provider,
+        ]),
       ]
         .filter((args) => command === "config" || !args.includes("--workspace"))
         .map((args) => ({ command, args })),
@@ -172,7 +175,7 @@ describe("CLI generation verb taxonomy", () => {
       expect(visible(find("exec"))).not.toContain(name);
     }
     expect(visible(find("exec"))).toEqual(expect.arrayContaining(["run", "status", "claim"]));
-    expect(subcommandNames(program, "agent")).toEqual(["run"]);
+    expect(subcommandNames(program, "agent")).toEqual(["launch", "run"]);
     expect(visible(find("agent"))).toEqual(["help"]);
     expect(visible(program)).not.toContain("agent");
   });

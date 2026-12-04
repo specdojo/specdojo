@@ -10,7 +10,7 @@ specdojo:
 
 # Antigravity CLI エージェント設定
 
-0.10.0 で SpecDojo から Antigravity CLI（`agy`）を起動する provider は削除した。以下は削除前の非対話実行の設計記録であり、現在の設定には適用しない。利用者が agy を直接起動する対話用ラッパーは [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] に従う。
+0.10.0 で外した Antigravity provider を、利用者自身のログインで改変していない公式 CLI を起動する方式で復元する。[Antigravity の FAQ](https://antigravity.google/docs/faq)（2026-12-04 確認）は、利用者自身のログインで改変していない公式 CLI の `agy -p` を使い、別の harness から tool・subagent として呼ぶことを認めています。資格情報・利用権の第三者ソフト内での直接利用、runtime の改変・迂回、外部 agent loop 向けの生のモデル proxy 化、利用権の共有・プール・転売は禁止されています。
 
 ## 1. 設計方針
 
@@ -61,7 +61,7 @@ providers:
 
 `agy` は repository root まで探索し、`AGENTS.md`、`.agents/rules/*.md`、`.agents/skills/<name>/SKILL.md` を読む。プロジェクト共通の言語・安全規則は `AGENTS.md`、環境別の薄い規則ラッパーは `.agents/rules/`、再利用手順は `.agents/skills/` を正本とする。
 
-executor 向けの stage 契約は `src/exec/run/agent.ts` が plan 末尾へ付加し、reporter の prompt・出力契約は `src/exec/reporter.ts`、両 stage の進行は `src/exec/run/agent-pipeline.ts` が担う。executor は成果物の編集と検証だけを行い result・lifecycle を更新せず、reporter は evidence から構造化結果を返すだけでファイルを書かない。したがって `templates/antigravity/agents/` は設けない。一方、`config scaffold --provider antigravity` はオーケストレーターと provider 設定スニペットをリポジトリへ配置し、`--global` 指定時だけ CLI のユーザー権限設定をマージする。
+executor 向けの stage 契約は `src/exec/run/agent.ts` が plan 末尾へ付加し、reporter の prompt・出力契約は `src/exec/reporter.ts`、両 stage の進行は `src/exec/run/agent-pipeline.ts` が担う。executor は成果物の編集と検証だけを行い result・lifecycle を更新せず、reporter は evidence から構造化結果を返すだけでファイルを書かない。したがって `templates/antigravity/agents/` は設けない。`config scaffold --provider antigravity` は役割プロファイル、オーケストレーター、provider 設定スニペットと共通 skill をリポジトリへ配置する。user-level 設定生成（`--global`）は対応しない。必要な場合のバックアップ・手動反映・確認手順は配布原本 `templates/antigravity/README.md` に従う。
 
 対話型オーケストレーターはファイル定義 agent ではなく、`npm run orch:argon` が `gemini-4-argon-medium`、`npm run orch:flash` が `gemini-3.8-flash-high` を指定し、`.agents/specdojo-orchestrator.agent.md` の本文を `-i` で渡して起動する。
 
@@ -73,7 +73,7 @@ executor 向けの stage 契約は `src/exec/run/agent.ts` が plan 末尾へ付
 
 agy 1.4.12 の `--settings` は JSON またはファイルパスを取り、セッション内だけに適用する（2026-11-02 のローカル `agy --version` / `agy --help` で確認）。通常の scaffold は `settings.edit.json`、`settings.review.json`、`settings.report.json`、`settings.orchestrator.json` を `.specdojo/antigravity/` へ配置し、ユーザーのグローバル設定を書き換えない。
 
-非対話実行は `specdojo agent launch --provider antigravity --role {mode} -- <agy 引数>` を通す。同じ版の `specdojo` が PATH に必要である。runner が追加する `--add-dir` はこの入口を通り、`SPECDOJO_REPO_*` から得た task worktree と cwd に含まれる場合だけ受け付ける。対話型は `orchestrator launch --provider antigravity` が選択 project の宣言済み product repository と宣言済み外部 project を同じ生成処理へ渡す。任意の外部 repository は自動許可しない。
+非対話実行は `specdojo agent launch --provider antigravity --role {mode} -- <agy 引数>` を通す。同じ版の `specdojo` が PATH に必要である。runner が追加する `--add-dir` はこの入口を通り、`SPECDOJO_REPO_*` から得た task worktree と cwd に含まれる場合だけ受け付ける。対話型は `orchestrator launch --provider antigravity` が選択 project の宣言済み product repository と宣言済み外部 project を同じ生成処理へ渡す。`references` のルートは読み取りだけを許し、同じルートの `write_file` を deny する。任意の外部 repository は自動許可しない。
 
 `src/exec/antigravity-session.ts` はローカルの役割プロファイル（未配置なら配布原本）に追加ルートの絶対パスと固定の制限を足し、重複を除いた単一の `--settings` JSON を渡す。ファイルを生成・保存しない。ルートの symlink は実体へ正規化し、権限構文で安全に表現できない `(`、`)`、`*` 等を含むルートは拒否する。不正な JSON・ルール配列は起動前に失敗する。
 
@@ -96,7 +96,7 @@ _ASSUMPTION_: 公開仕様では `--settings` と既存グローバル・project
 1. `config scaffold --provider antigravity --dry-run` を確認してから通常実行し、役割プロファイルを追加する。既存ファイルは保持され、`--force` は内容確認後にだけ使う。
 2. `providers.antigravity.command_template` を上記の `agent launch` 形式へ変更し、member の `mode` を edit / review / report に合わせる。member の個別 command がある場合も移行する。
 3. 旧 `--dangerously-skip-permissions` を削除する。対話型の npm script は `orchestrator launch` 経由にする。scaffold は既存 npm script を上書きしない。
-4. 旧 `--global` で追加した executor 用 deny が orchestrator の設定編集を妨げる場合、バックアップと自身のルールを照合して必要な項目だけ手動で各役割へ移す。CLI は既存グローバルルールを自動削除しない。`settings.global.json` と明示的な `--global` は互換入口として残すが、新規導入には不要である。
+4. 旧 `--global` で追加した executor 用 deny が orchestrator の設定編集を妨げる場合、バックアップと自身のルールを照合して必要な項目だけ手動で各役割へ移す。CLI は既存グローバルルールを自動削除しない。`settings.global.json` と user-level 設定生成は配布しない。`--global` はファイルを生成する前にエラーとする。
 5. 設定を commit し、下記の実機検証後に運用へ適用する。本リポジトリ自身の保護設定は個票・result の申し送りを承認後に反映する。
 
 ## 7. 利用制限と検証
@@ -110,7 +110,7 @@ _ASSUMPTION_: 公開仕様では `--settings` と既存グローバル・project
 3. dry-run で各 nickname が意図した `--model` を含む `agy` コマンドへ解決される。
 4. 指示ディレクトリまたは root 指示ファイルの変更が `agent-config-write` で block される。
 5. 実タスクでは executor evidence、親 runner 検証、reporter、統合までを確認する。
-6. 一時 HOME を使い、`--global --dry-run` が無変更、実適用が既存キーを保持してバックアップを作ること、再実行が冪等であることを確認する。
+6. `--global` が拒否され、repository・user-level のファイルが生成されないことを確認する。
 
 ### 7.1. 実機確認の申し送り
 

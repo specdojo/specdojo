@@ -283,6 +283,24 @@ describe("listProviderTemplates", () => {
 });
 
 describe("buildProviderScaffoldPlan", () => {
+  it("ships Antigravity role profiles and shared skills without user-level settings", async () => {
+    const plan = await buildProviderScaffoldPlan({
+      packageRoot: specdojoPackageRootDir(),
+      repoRoot: "/fixture",
+      provider: "antigravity",
+    });
+    const paths = plan.entries.map((entry) => entry.destinationRelPath);
+    for (const role of ["edit", "review", "report", "orchestrator"]) {
+      expect(paths).toContain(`.specdojo/antigravity/settings.${role}.json`);
+    }
+    expect(paths).toContain(".specdojo/antigravity/agent-members-snippet.yaml");
+    expect(paths).toContain(".agents/skills/specdojo-close-check/SKILL.md");
+    expect(paths.some((file) => file.includes("settings.global.json"))).toBe(false);
+    expect(ORCHESTRATOR_NPM_SCRIPTS.antigravity["orch:flash"]).toContain(
+      "orchestrator launch --provider antigravity",
+    );
+  });
+
   it("copies provider agent member snippets under their agent registry name", async () => {
     const packageRoot = specdojoPackageRootDir();
     const dir = await mkdtemp(path.join(tmpdir(), "specdojo-test-"));
@@ -532,7 +550,7 @@ describe("applyProviderScaffoldPlan", () => {
 });
 
 describe("runProviderScaffold", () => {
-  it.each(["claude", "codex", "copilot", "opencode"])(
+  it.each(["claude", "codex", "copilot", "opencode", "antigravity"])(
     "rejects global mode for %s before writing repository files",
     async (provider) => {
       const dir = await mkdtemp(path.join(tmpdir(), "specdojo-test-"));
