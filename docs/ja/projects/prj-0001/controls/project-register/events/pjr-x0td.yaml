@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_5ae54a88f0d8491d915bd80a53d175e8
+  ts: "2026-12-04T10:51:13Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: Antigravity（agy）の対応を戻す
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["利用者の決定（2026-12-04、PJR-HB6X）: SpecDojo から改変していない agy を利用者自身のログインで起動する対応を戻し、prj-0001 の antigravity の agent の設定を再び有効にする","0.10.0 で agy の対応を外した commit は f1071c571d（PJR-N6FQ）、prj-0001 の名簿・設定・起動のスクリプトを消した commit は c811d4c742","外した後に、config scaffold と exec scaffold の --global は外した（PJR-1J3X）。--global は agy の user-level の設定のための指定だった"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-HB6X"]'
+- v: 1
+  id: reg_9bfc6f39b8aa4b18a713d970d60b1a03
+  ts: "2026-12-04T10:53:08Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_5ae54a88f0d8491d915bd80a53d175e8
+- v: 1
+  id: reg_8e04159c232f4efcbff997480fac3046
+  ts: "2026-12-04T11:06:43Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_9bfc6f39b8aa4b18a713d970d60b1a03
+- v: 1
+  id: reg_8802fbc81d26436a971a909ec888c796
+  ts: "2026-12-04T11:25:28Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-unit"
+  previous_event_id: reg_8e04159c232f4efcbff997480fac3046
+- v: 1
+  id: reg_0fead4118dc9473099a63bb0fe3bfc2d
+  ts: "2026-12-04T11:26:25Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_8802fbc81d26436a971a909ec888c796
+- v: 1
+  id: reg_7a1fa2b3810149148280913251fc4332
+  ts: "2026-12-04T11:27:04Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-unit"
+      to: "-"
+  previous_event_id: reg_0fead4118dc9473099a63bb0fe3bfc2d
+- v: 1
+  id: reg_f07c12dc82a04ebb97efe61e98ea62a9
+  ts: "2026-12-04T11:34:23Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+  previous_event_id: reg_7a1fa2b3810149148280913251fc4332
+- v: 1
+  id: reg_b8b96f046e884ad691282ae74e36ef63
+  ts: "2026-12-04T11:35:11Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_f07c12dc82a04ebb97efe61e98ea62a9
+- v: 1
+  id: reg_b34f88a8c9ef4f6495927e92456139e4
+  ts: "2026-12-04T11:35:55Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+      to: "-"
+  previous_event_id: reg_b8b96f046e884ad691282ae74e36ef63
+- v: 1
+  id: reg_e75a34845d524f6baa2cfe6cec9b65fa
+  ts: "2026-12-04T11:40:44Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+  previous_event_id: reg_b34f88a8c9ef4f6495927e92456139e4
+- v: 1
+  id: reg_c4ef5467d2f74c9ca74d1939eb13ff80
+  ts: "2026-12-04T11:42:19Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: 1 回目のテストの直し方と作り直しを 2 回目として足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e75a34845d524f6baa2cfe6cec9b65fa
+- v: 1
+  id: reg_42e4ebbf76ec4a018a92a94f11af6c9a
+  ts: "2026-12-04T11:42:52Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+      to: "-"
+  previous_event_id: reg_c4ef5467d2f74c9ca74d1939eb13ff80
+- v: 1
+  id: reg_ee83c02055664b6b9530736d2f610b23
+  ts: "2026-12-04T11:55:55Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_42e4ebbf76ec4a018a92a94f11af6c9a
+- v: 1
+  id: reg_b93b3d53dd954ca5b96176e51631ff52
+  ts: "2026-12-04T12:19:36Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: ヘルプの一覧の直しを 3 回目として足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_ee83c02055664b6b9530736d2f610b23

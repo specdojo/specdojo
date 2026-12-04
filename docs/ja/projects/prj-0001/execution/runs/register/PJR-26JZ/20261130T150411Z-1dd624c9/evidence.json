@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-26JZ",
+  "run_id": "pjr-26jz-20261130T150411Z-1dd624c9",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T15:05:10.091Z",
+    "completed_at": "2026-11-30T15:09:46.546Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-26jz-bps-deprecation.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-26jz-bps-deprecation.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../project-register/pjr-26jz-bps-deprecation.md   | 57 ++++++++++++++++++++--\n .../20261130T150411Z-1dd624c9/pipeline-state.json  | 10 ++--\n 2 files changed, 57 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md docs/ja/projects/prj-0001/controls/project-register/pjr-26jz-bps-deprecation.md",
+      "status": "passed",
+      "summary": "3ファイルを整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md docs/ja/projects/prj-0001/controls/project-register/pjr-26jz-bps-deprecation.md",
+      "status": "passed",
+      "summary": "0 issues in 3 files"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "変更した個票を含め、違反は検出されなかった"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8311 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8311 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-26JZ/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-26JZ/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "P-13 の BPS 2件（`bps-deprecation-process`・`bps-deprecation-storage`）を今の SpecDojo の動きから復元して draft で作り、個票の作業内容・対応結果・関連ドキュメントを更新した。照合で見つけた食い違い7件は個票と handoff に書いた。",
+  "completion_status": "complete",
+  "handoff": [
+    "個別プロセス ID: CDFD に P-13 の個別プロセス一覧がないため、カタログの概要の範囲指定に合わせて `P-13-01` 非推奨化判断・経路選択、`P-13-02` 非推奨化の反映、`P-13-03` 保管と仮に置いた（`_ASSUMPTION_`）。旧 CDFD `archive/ja/product/trash/cdfd-deprecation.md` は4つに分けていたが、カタログと合う3つを採った。PJR-AK5V で CDFD 側の定義を確認すること。",
+    "保管先の食い違い: CDFD の保管庫と ID・ファイル命名標準は `docs/ja/product/trash/` と `<project-id>/trash/` だけを挙げるが、prj-0001 の実際の保管先は `archive/ja/product/trash/`（docs-structure-guide、PJR-XD12）。BPS は CDFD・標準の保管先で書き、`archive/` への移動を対象外とした（`_UNDECIDED_`）。",
+    "担当の食い違い: CDFD の P-13 は PM・ARC、メタ情報標準は承認を PO・影響分析を BA とする。非推奨化は PO・BA、保管は PM・ARC とした。",
+    "STSD の `deprecated` への遷移（`T-03`・`T-04`）は文書置換だけで、BES の「継続利用しない判断」（後継なし）に当たる遷移がない（`_UNDECIDED_`）。",
+    "保管の要求に当たる業務イベントが bes-index にない。CDFD の Orchestrator の図の「廃棄要求」を起点とした。",
+    "sf-index の `SF-DEPR-01` は照合の行で `bps-deprecation-process` だけを挙げるが、保管への移動に当たるのは `bps-deprecation-storage`。`Q-03` について、実装に status や `supersedes` を検査する処理はなく、`deliverable trash` は deprecated でない文書も警告だけで移す。BPS は業務として止める（`E-03`）と書いた。",
+    "`br-deprecation-route-selection` は未作成のため、ID をバッククォートで仮置きした。",
+    "型の grade は executor では流していない。統合の後にオーケストレーターが流すこと。個票の作業内容の表 No.5 は open のまま。",
+    "CHANGELOG に書く事項: なし。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-26JZ/20261130T150411Z-1dd624c9/executor.log",
+      "bytes": 5995,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-Y2X4",
+  "run_id": "pjr-y2x4-20261130T151415Z-1e6c835d",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T15:15:20.894Z",
+    "completed_at": "2026-11-30T15:17:17.773Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-y2x4-sysd-critical-flows-conformance.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-y2x4-sysd-critical-flows-conformance.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ".../pjr-y2x4-sysd-critical-flows-conformance.md    | 85 +++++++++++++++++++---\n .../pipeline-state.json                            | 10 +--\n 2 files changed, 81 insertions(+), 14 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-y2x4-sysd-critical-flows-conformance.md",
+      "status": "passed",
+      "summary": "個票を整形した。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run -s validate:history-links",
+      "status": "passed",
+      "summary": "個票を含む履歴ファイルのリンクは valid。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-y2x4-sysd-critical-flows-conformance\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: issue\n  item_status: open\n  priority: medium\n  difficulty: medium\n  owner: ARC\n  registered_at: \"2026-11-15T04:05:25Z\"\n---\n\n# PJR-Y2X4 重要フローの実装・運用への適合を確かめる（sysd-critical-flows の CF-U02〜04）\n\n## 1. 課題内容\n\nCF-U02〜04 の証跡を集め、受入条件 AC-01\n… output omitted …\n境界・用語の照合）は本タスクの入力に含まれず、照合していない。\n\n### 5.6. CHANGELOG に書く事項\n\n- なし。ARC と PO が AC の充足を判断した後、テストを足した場合に限り、足した検証を書く。\n\n### 5.7. 迷った点と決めた理由\n\n- 全体枠: 該当キーが見つからないため、`--parallel` と `pipeline.parent_validation_concurrency` を候補として並べ、同一視しなかった。\n- テスト未実行: 親 runner が変更ファイルに関係するテストだけを流し、sandbox では実 Git の統合テストを実行できない。\n- 作業内容の表: この個票に作業内容の表はない。\n\n## 6. 関連ドキュメント\n\n- \\[\\[sysd-critical-flows]]\n- \\[\\[prj-0001:pjr-bj97-codeowners-and-branch-protection]]\n- \\[\\[prj-0001:pjr-qw5t-protect-main-push-and-merge-method]]"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8315 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8315 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-Y2X4/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-Y2X4/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "個票の対応結果に AC-01〜05 と証跡候補の対応表を書いた。証跡なしと判断要を分けて記録し、満たすかの判断はしていない。文書・保護設定・CHANGELOG は未変更。テストは実行していない。",
+  "completion_status": "complete",
+  "handoff": [
+    "AC-01: GitHub の branch protection の実設定と、merge SHA から個票へ戻る転記の仕組みはリポジトリ内に証跡がない。人間（ARC、PO）が hosting で確認する必要がある。",
+    "AC-04: 全体の並列枠に当たるキーが見つからない。`--parallel` と `pipeline.parent_validation_concurrency` を候補としたが同一視していない。同一 task への競合 claim を投入するテストも未特定。ARC が全体枠の正本とテスト追加の要否を判断する。",
+    "AC-02・AC-03・AC-05: 競合時の保持と resume 継続、書き込み途中失敗での部分適用なし、同時 due の単一再開を直接確かめるテストが未特定。穴を許容するかテストを足すかを ARC と PO が判断する。",
+    "V-02〜05 の suite 全体の実行結果は未確認。親 runner の検証は変更ファイルに関係するテストだけを流すため、別に確かめる必要がある。",
+    "CF-U01（現行 CDFD との境界・用語の照合）は本タスクの入力に含まれず、照合していない。",
+    "CHANGELOG に書く事項: なし。テストを足した場合に限り、足した検証を書く（個票の 5.6 参照）。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-Y2X4/20261130T151415Z-1e6c835d/executor.log",
+      "bytes": 3762,
+      "truncated": false
+    }
+  ]
+}

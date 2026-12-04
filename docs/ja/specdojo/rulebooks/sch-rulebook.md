@@ -55,7 +55,8 @@ Schedule は「いつ・誰が・どの順で作業するか」を定義する�
 
 - 基本形式は `T-<TRACK>-<local_id>-<phase_suffix>` とし、反復する場合だけ `-C<cycle>` / `-I<iteration>` を末尾に付ける（順序は `C`、`I`。反復回数が 2 以上の場合のみ、`01` 始まりの 2 桁以上ゼロ埋め）。
 - `cross_deliverable_passes` の横断タスクだけは `T-<TRACK>-<pass_id>-<phase_suffix>` とし、対象成果物群は `target_local_ids` で追跡する。
-- `schedule build` で生成されるタスクの `id` は YAML に書かず、自動導出に委ねる。
+- 基本形式が 28 文字を超える新規生成タスクは、[[specdojo:schedule-design-guide|Schedule設計ガイド]] の短縮規則に従い、`id` を YAML に明記する。短い新規の通常タスクは `id` を省略し、自動導出に委ねる。横断タスクは長さによらず `id` を明記する。
+- 再生成では既存の ID を長さによらず引き継ぐ。`id` がない既存タスクは基本形式で導出した ID を引き継ぎ、YAML に明記する。
 - 例: `T-LAUNCH-prj-overview-010`、反復例: `T-LAUNCH-prj-overview-010-C01-I02`
 - パターン: `^[A-Za-z0-9][A-Za-z0-9_-]{1,127}$`（最大128文字。スキーマ上の制約）
 - 導出規則と反復の考え方は [[specdojo:schedule-design-guide]] の `タスクID` と `phase_setsの反復` を参照する。

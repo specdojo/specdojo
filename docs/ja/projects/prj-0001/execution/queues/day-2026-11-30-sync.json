@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "queue_id": "day-2026-11-30-sync",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-30T11:19:25.124Z",
+  "updated_at": "2026-11-30T11:42:50.257Z",
+  "state": "completed_with_failures",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-QJ33",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-30T11:19:25.533Z",
+      "completed_at": "2026-11-30T11:33:30.854Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 2,
+      "on_failure": "continue",
+      "status": "failed",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-P05C",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-30T11:33:30.856Z",
+      "completed_at": "2026-11-30T11:42:50.255Z",
+      "exit_code": 1,
+      "summary": "exit code 1"
+    }
+  ]
+}

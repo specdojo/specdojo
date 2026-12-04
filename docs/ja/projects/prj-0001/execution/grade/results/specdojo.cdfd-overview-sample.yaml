@@ -4,11 +4,11 @@ document: specdojo:cdfd-overview-sample
 path: docs/ja/specdojo/samples/cdfd-overview-sample.md
 target: kata
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 94
-graded_at: "2026-11-29T13:58:56.888Z"
+verdict: pass
+score: 99
+graded_at: "2026-12-02T21:31:58.087Z"
 graded_by: sol-review-executor
-content_hash: 385395770f79366f779174226e469ab124d26ff43abdb9fff7a4b57c0de53e15
+content_hash: 67c709d44aa3f024436643ea5471ab4768c77d996ba31849e6019e4c0c7a8743
 categories:
   purpose:
     score: 100
@@ -25,7 +25,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 83
+    score: 100
   consistency:
     score: 100
 viewpoints:
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -100,51 +100,36 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
+  major: 0
   minor: 3
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 256
+    line: 334
     anchor: >-
       本書の詳細化先は、プロセスグループ別 CDFD とユースケース別 CDFD の 2 種類である。プロセスグループ別 CDFD はグループ内部のプロセス・起点イベント・例外・復旧・データストアの読み書きを定め、ユースケース別
       CDFD はグループ間の順序と引き渡し条件だけを定める。
     message: プロセスグループ別 CDFD とユースケース別 CDFD の役割分担の2項目は rulebook の分担定義の再掲であり、参照を添えた短い要約に圧縮できる。
     message_ja: プロセスグループ別 CDFD とユースケース別 CDFD の役割分担の2項目は rulebook の分担定義の再掲であり、参照を添えた短い要約に圧縮できる。
   - id: F002
-    severity: major
-    rule: vp-qe-kata-conformance
-    line: 73
-    anchor: "| 顧客台帳 | 常連客の氏名、連絡先、つけ上限 | 常連客ノートの顧客欄（つけ台帳と媒体を共有）、<br>_UNDECIDED_: システム化後の保管先 |"
-    message: >-
-      顧客台帳の主な内容に「連絡先」が含まれるが、参照先の specdojo:prj-overview-sample
-      は「顧客の連絡先は管理しない」と定めている。同じ店舗の完成例から相反する管理対象を導かないよう、顧客台帳から連絡先を削除して上位方針と整合させる必要がある。
-    message_ja: >-
-      顧客台帳の主な内容に「連絡先」が含まれるが、参照先の specdojo:prj-overview-sample
-      は「顧客の連絡先は管理しない」と定めている。同じ店舗の完成例から相反する管理対象を導かないよう、顧客台帳から連絡先を削除して上位方針と整合させる必要がある。
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 536
+    anchor: データストアの色分けは、大分類「データストア」の中の業務上のサブ分類を表す。マスタ・構成データは、他のプロセスから参照される比較的安定した基準情報（商品台帳、顧客台帳）を指す。トランザクションデータは、業務活動に伴い都度更新される記録（販売記録、仕入記録、在庫記録、つけ台帳、日次締め記録、月次報告）を指す。物理保管は現物の保管先であり、いずれの区分にも属さない。物理保管にトランザクションデータと同じ色を使うのは、「データストア」の章で述べたとおり図に置くための例外であり、区分への所属を意味しない。
+    message: 物理保管をトランザクションデータと同じ色・同じ表に置くのは図に置くための例外だという説明が、「データストア」の章冒頭（本文65行目）と凡例の本段落で重複しているため、凡例側は「データストア」の章への参照だけに留めて重複を削る。
+    message_ja: 物理保管をトランザクションデータと同じ色・同じ表に置くのは図に置くための例外だという説明が、「データストア」の章冒頭（本文65行目）と凡例の本段落で重複しているため、凡例側は「データストア」の章への参照だけに留めて重複を削る。
   - id: F003
     severity: minor
-    rule: vp-qe-kata-conformance
-    line: 250
-    anchor: 仕入・販売・在庫・顧客・締めの五つのグループが、商品と支払を受け渡し、台帳や記録を読み書きして店舗運営を支える関係を示す。
-    message: >-
-      概要図の直後には業務上の説明と入力省略の注記があるが、適用される D2
-      記法ルール「凡例と可読性」が求める共通凡例の参照先と使用線種の注記がない。「凡例（本プロダクト共通）」への参照と、通常線が情報、太線が物の流れを表す旨を追加する必要がある。
-    message_ja: >-
-      概要図の直後には業務上の説明と入力省略の注記があるが、適用される D2
-      記法ルール「凡例と可読性」が求める共通凡例の参照先と使用線種の注記がない。「凡例（本プロダクト共通）」への参照と、通常線が情報、太線が物の流れを表す旨を追加する必要がある。
-  - id: F004
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 3
-    anchor: >-
-      本書は、駄菓子屋きぬやの店舗運営を対象とする概念データフロー図（Conceptual Data Flow Diagram:
-      CDFD）の全体概要である。仕入から店頭販売、在庫管理、常連客のつけ管理、日次・月次の締めまでを業務プロセスとして整理する。
-    message: 導入文が二文で構成され、rulebook の「対象業務・運用を一文で定義」という要件から外れている。対象業務の列挙は適用範囲にもあるため、導入文を対象を定義する一文にまとめる必要がある。
-    message_ja: 導入文が二文で構成され、rulebook の「対象業務・運用を一文で定義」という要件から外れている。対象業務の列挙は適用範囲にもあるため、導入文を対象を定義する一文にまとめる必要がある。
+    rule: vp-arc-conciseness
+    line: 369
+    anchor: 全体概要の図では、起点イベントと担当をプロセス領域の表に置き、図から省く。店主代表と家族利用者代表は領域の担当であり、対象範囲外の顧客と仕入先だけを外部主体にする。
+    message: 店主代表と家族利用者代表は領域の担当であり図から入力を省くという説明が、図直後の注記（本文252行目）と凡例の本段落で重複しているため、どちらか一方に寄せて他方は参照に置き換える。
+    message_ja: 店主代表と家族利用者代表は領域の担当であり図から入力を省くという説明が、図直後の注記（本文252行目）と凡例の本段落で重複しているため、どちらか一方に寄せて他方は参照に置き換える。
 size_metrics:
-  characters: 10832
+  characters: 13227
+  previous_characters: 10868
+  growth_ratio: 1.22
   operations_characters: 127
   operations_ratio: 0.01

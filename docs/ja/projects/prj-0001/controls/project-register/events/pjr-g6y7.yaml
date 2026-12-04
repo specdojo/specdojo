@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e57c5c055a9b4985b95cb32f66da0633
+  ts: "2026-12-03T22:26:07Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 入門ガイドに OS ごとの前提の節を作り、Node.js の版の食い違いを直す
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["利用者の問い（2026-12-04）: Dev Container を使わず Windows や macOS で動かすときに要る事前のインストール（Claude Code の CLI など）がどこかにまとまっているか","オーケストレーターの調べ: 前提は入門ガイドの「ワークスペースの準備と導入」の前提・「使う環境のパターン」・「Windows と Git Bash で使う」と README に分かれ、OS ごとに 1 か所で見られない。agent の CLI の入れ方とログイン、Git の名前とメールの設定、macOS と tmux の入れ方は書かれていない（doctor の案内だけ）","オーケストレーターの調べ: package.json の engines と doctor の判定は Node.js 22.17 以上だが、README.ja.md と入門ガイドの Windows の節は 22.13 以上と書いている","利用者の判断（2026-12-04）: 推奨どおり起票してすぐ流す。担当 DEV、期限 2026-12-17"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+- v: 1
+  id: reg_63167903c4134f45b6ad8811dfe6e25f
+  ts: "2026-12-03T22:27:14Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e57c5c055a9b4985b95cb32f66da0633
+- v: 1
+  id: reg_4bf26eb6dc574ddca067b518d0bcf356
+  ts: "2026-12-03T22:40:55Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_63167903c4134f45b6ad8811dfe6e25f
+- v: 1
+  id: reg_6fb32735ca4b424f81841831aabc244f
+  ts: "2026-12-03T22:43:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: README の wikilink を直す 2 回目を完了条件に足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_4bf26eb6dc574ddca067b518d0bcf356
+- v: 1
+  id: reg_b6e6056344d64c7cb45f1824a3cf2eae
+  ts: "2026-12-03T22:44:27Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_6fb32735ca4b424f81841831aabc244f
+- v: 1
+  id: reg_d660bb68fd7f464488f0b415158762ae
+  ts: "2026-12-03T22:48:49Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b6e6056344d64c7cb45f1824a3cf2eae
+- v: 1
+  id: reg_4ec88a86dbf34f94aa535a70c286b608
+  ts: "2026-12-03T22:50:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分・外部の URL・README のリンクを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: 入門ガイド（日本語・英語）の冒頭に前提の節を作り、OS ごとの準備、Git の名前とメール、agent の CLI（Claude Code・Codex・OpenCode）の導入とログインをまとめた。ほかの箇所は前提の節を参照する。README と英語版の Node.js の版を 22.17 にそろえ、README の wikilink を文書サイトの URL に直した。公式の手順の URL が実在することを確かめた
+  previous_event_id: reg_d660bb68fd7f464488f0b415158762ae

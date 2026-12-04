@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: bps-derived-standalone-grade-criteria
+document: bps-derived-standalone
+path: docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md
+graded_at: "2026-12-03T16:17:58.723Z"
+graded_by: opus-review-executor
+content_hash: 15fef81db1870956cf0782373367ced0b30ea0463a5add0568abc63efaba3dc1
+summary:
+  satisfied: 4
+  unsatisfied: 1
+  total: 5
+criteria:
+  - id: DC-001
+    text: トリガー・前提・入力・処理・出力が業務観点で正確に記述されていること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: satisfied
+  - id: DC-002
+    text: プロセスのスコープと業務的妥当性を承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-purpose-alignment
+    status: satisfied
+  - id: DC-003
+    text: システム設計・機能設計の入力として参照できること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: unsatisfied
+    reason: 処理表の CDFD プロセス列が cdfd-schedule に存在しない P-10-03 を含み、S-04 のサイト生成も CDFD の P-10-02 の範囲外であるため、設計の入力として CDFD と対応付けられない。
+  - id: DC-004
+    text: テストシナリオ設計・受入条件との対応が確認できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: satisfied
+  - id: DC-005
+    text: 実装設計（サービス・ユースケース）の基礎として参照できること
+    roles:
+      - DEV
+    viewpoint: vp-dev-implementation-readiness
+    status: satisfied

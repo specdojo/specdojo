@@ -6140,3 +6140,491 @@
       from: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: 8AT2・M3G0・32BZ・6AAE）"
       to: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: QJ33・P05C）"
   previous_event_id: reg_e5ef91852409451092d09e125bddaf3f
+- v: 1
+  id: reg_e3865aaa1d254e4c9c8bf0d89e803590
+  ts: "2026-11-30T14:51:53Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-ZXC8 の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-11-30"
+      to: "-"
+  previous_event_id: reg_6f6b6351cee443939f8cc68da0ff194c
+- v: 1
+  id: reg_f252c0feae6a438fa2a3548194681137
+  ts: "2026-11-30T15:54:30Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e3865aaa1d254e4c9c8bf0d89e803590
+- v: 1
+  id: reg_372fb9545ff44a049f8f7bf76fa9710a
+  ts: "2026-11-30T15:56:02Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_f252c0feae6a438fa2a3548194681137
+- v: 1
+  id: reg_fbc923a5ca8344e2b22a0f33d0ed0d40
+  ts: "2026-11-30T15:57:03Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: Smoke passed（start=reg_f252c0feae6a438fa2a3548194681137、review=reg_372fb9545ff44a049f8f7bf76fa9710a）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: QJ33・P05C）"
+      to: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: ZXC8・GS5W・9937・VW4E）"
+  previous_event_id: reg_372fb9545ff44a049f8f7bf76fa9710a
+- v: 1
+  id: reg_d7c20584818846858f780f8584f2fe6a
+  ts: "2026-12-01T03:29:37Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-ZXC8 の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-01"
+      to: "-"
+  previous_event_id: reg_fbc923a5ca8344e2b22a0f33d0ed0d40
+- v: 1
+  id: reg_57d59047ea6943d9a034b37fcfd1d658
+  ts: "2026-12-01T03:30:26Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_d7c20584818846858f780f8584f2fe6a
+- v: 1
+  id: reg_c3bc551b62c0472386ebcfd68a725f59
+  ts: "2026-12-01T03:31:59Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_57d59047ea6943d9a034b37fcfd1d658
+- v: 1
+  id: reg_a12e5af75db84d0b8ff1ab16b408e2e5
+  ts: "2026-12-01T04:03:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: ZXC8・GS5W・9937・VW4E）"
+      to: ZXC8 の統合の後の exec run --register の動きを確かめた（smoke passed）。
+  previous_event_id: reg_c3bc551b62c0472386ebcfd68a725f59
+- v: 1
+  id: reg_b4fa22b99e1843bb99dfc78de478a409
+  ts: "2026-12-01T13:58:38Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-37YQ・PJR-BMYX の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-01"
+      to: "-"
+  previous_event_id: reg_a12e5af75db84d0b8ff1ab16b408e2e5
+- v: 1
+  id: reg_2f7feb9dd7c14b808801de217584bd44
+  ts: "2026-12-01T13:59:13Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_b4fa22b99e1843bb99dfc78de478a409
+- v: 1
+  id: reg_ae4aff96675945fba92757071f480b61
+  ts: "2026-12-01T14:00:52Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2f7feb9dd7c14b808801de217584bd44
+- v: 1
+  id: reg_888c67cd97dd4a1dad8d9b4827b61a30
+  ts: "2026-12-01T14:08:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: ZXC8 の統合の後の exec run --register の動きを確かめた（smoke passed）。
+      to: 37YQ と BMYX の統合の後の exec run --register の動きを確かめた（smoke passed）。
+  previous_event_id: reg_ae4aff96675945fba92757071f480b61
+- v: 1
+  id: reg_0663a879d9024d91967b1226d57c5c56
+  ts: "2026-12-01T15:49:28Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-SX7G・PJR-TTVM の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-01"
+      to: "-"
+  previous_event_id: reg_888c67cd97dd4a1dad8d9b4827b61a30
+- v: 1
+  id: reg_ec361bae4b76456587b770c8131e5a7a
+  ts: "2026-12-01T15:50:03Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0663a879d9024d91967b1226d57c5c56
+- v: 1
+  id: reg_a55604db6b314e0e9bfdcb900bce0a7a
+  ts: "2026-12-01T15:51:31Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ec361bae4b76456587b770c8131e5a7a
+- v: 1
+  id: reg_5e8b84be9b2e4420ada81a02bc646e64
+  ts: "2026-12-01T16:13:14Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: 37YQ と BMYX の統合の後の exec run --register の動きを確かめた（smoke passed）。
+      to: SX7G と TTVM の統合の後の exec run --register の動きを確かめた（smoke passed）。
+  previous_event_id: reg_a55604db6b314e0e9bfdcb900bce0a7a
+- v: 1
+  id: reg_80b87abfe18f40bdbe59d68e9ccb0b02
+  ts: "2026-12-01T16:50:18Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-3Z3D の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-02"
+      to: "-"
+  previous_event_id: reg_5e8b84be9b2e4420ada81a02bc646e64
+- v: 1
+  id: reg_5b522b65ac0c455b867a1a5ec23423c1
+  ts: "2026-12-01T16:50:53Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_80b87abfe18f40bdbe59d68e9ccb0b02
+- v: 1
+  id: reg_0f7329ef1771462fba428d6e04829d60
+  ts: "2026-12-01T16:52:25Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5b522b65ac0c455b867a1a5ec23423c1
+- v: 1
+  id: reg_955d39013fc8447ea2171d7f36d634f3
+  ts: "2026-12-01T17:07:33Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: SX7G と TTVM の統合の後の exec run --register の動きを確かめた（smoke passed）。
+      to: 3Z3D の統合の後の exec run --register の動きを確かめた（smoke passed）。
+  previous_event_id: reg_0f7329ef1771462fba428d6e04829d60
+- v: 1
+  id: reg_21857166b3c74ee2b8bdd2ff4b7d5e4a
+  ts: "2026-12-01T22:38:45Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-N4R1・PJR-XDTA の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-02"
+      to: "-"
+  previous_event_id: reg_955d39013fc8447ea2171d7f36d634f3
+- v: 1
+  id: reg_71263e3d1076448cabe0b88186d2a3c6
+  ts: "2026-12-01T22:39:17Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_21857166b3c74ee2b8bdd2ff4b7d5e4a
+- v: 1
+  id: reg_3675ceb88bc945c080124ff7e5fb493d
+  ts: "2026-12-01T22:40:48Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_71263e3d1076448cabe0b88186d2a3c6
+- v: 1
+  id: reg_f69f36b92d8a4d84b3e6405b8406e67d
+  ts: "2026-12-01T22:42:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（対象 N4R1・XDTA）が統合まで成功した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: 3Z3D の統合の後の exec run --register の動きを確かめた（smoke passed）。
+      to: N4R1・XDTA の統合後の exec run --register が通った
+  previous_event_id: reg_3675ceb88bc945c080124ff7e5fb493d
+- v: 1
+  id: reg_7c16a6f1b6254587bcab0a38031879f1
+  ts: "2026-12-01T23:38:22Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-PCBA・PJR-E338 の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-02"
+      to: "-"
+  previous_event_id: reg_f69f36b92d8a4d84b3e6405b8406e67d
+- v: 1
+  id: reg_7834e7d33ea349f0be89deed257c3fac
+  ts: "2026-12-01T23:38:54Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7c16a6f1b6254587bcab0a38031879f1
+- v: 1
+  id: reg_87dea6bf73a949a9980df479e3659723
+  ts: "2026-12-01T23:40:27Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7834e7d33ea349f0be89deed257c3fac
+- v: 1
+  id: reg_23b54ecc4951403f9adb5b077aa39dc2
+  ts: "2026-12-01T23:43:39Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（対象 PCBA・E338）が統合まで成功した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: N4R1・XDTA の統合後の exec run --register が通った
+      to: PCBA・E338 の統合後の exec run --register が通った
+  previous_event_id: reg_87dea6bf73a949a9980df479e3659723
+- v: 1
+  id: reg_956888993e214045a389f3138e5f83cc
+  ts: "2026-12-02T10:16:03Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: PJR-PCBA の統合後の動作確認
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-02"
+      to: "-"
+  previous_event_id: reg_23b54ecc4951403f9adb5b077aa39dc2
+- v: 1
+  id: reg_fd30ba16d0d6476c9fabe2658072a7ed
+  ts: "2026-12-02T10:18:14Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_956888993e214045a389f3138e5f83cc
+- v: 1
+  id: reg_ea2ded5a1d414163bfbdfee85ddfb96a
+  ts: "2026-12-02T10:19:38Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_fd30ba16d0d6476c9fabe2658072a7ed
+- v: 1
+  id: reg_eae194c9d9f84b9cb383118176c6b2c0
+  ts: "2026-12-02T10:20:46Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: smoke の確かめが通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: PCBA・E338 の統合後の exec run --register が通った
+      to: PJR-PCBA と T1Q7 の反映の後の smoke が通った
+  previous_event_id: reg_ea2ded5a1d414163bfbdfee85ddfb96a

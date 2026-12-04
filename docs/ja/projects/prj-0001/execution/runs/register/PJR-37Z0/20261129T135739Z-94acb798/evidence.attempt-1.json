@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-37Z0",
+  "run_id": "pjr-37z0-20261129T135739Z-94acb798",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "rate_limited",
+    "started_at": "2026-11-29T13:59:17.168Z",
+    "completed_at": "2026-11-29T14:01:16.276Z",
+    "exit_code": 1,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "CONTRIBUTING.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md",
+      "status": "M"
+    },
+    {
+      "path": "src/specdojo.ts",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "CONTRIBUTING.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md",
+      "status": "M"
+    },
+    {
+      "path": "src/specdojo.ts",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": "CONTRIBUTING.md                                          | 16 ++++++++++++++++\n .../030-project-management/pm-orchestrator-playbook.md   | 16 +++++++++++-----\n .../pipeline-state.json                                  | 10 +++++-----\n src/specdojo.ts                                          |  2 +-\n 4 files changed, 33 insertions(+), 11 deletions(-)"
+  },
+  "validations": [],
+  "final_message": "",
+  "block_reason": "executor rate limit reached",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37Z0/20261129T135739Z-94acb798/executor.attempt-1.log",
+      "bytes": 65535,
+      "truncated": true
+    }
+  ]
+}

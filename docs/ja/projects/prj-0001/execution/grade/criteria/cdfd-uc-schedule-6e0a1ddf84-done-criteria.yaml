@@ -2,12 +2,12 @@
 id: cdfd-uc-schedule-grade-criteria
 document: cdfd-uc-schedule
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-schedule.md
-graded_at: "2026-11-10T16:14:16.374Z"
-graded_by: flash-high-executor
-content_hash: c64e6c8be92f091bbaf4b739d9aa32b42b83bb4e24e5eb3ed65e0309a2ef38b9
+graded_at: "2026-12-04T11:30:03.622Z"
+graded_by: sol-review-executor
+content_hash: 2c9a9b516cab57ea01b5fa20fab60422462e6040d92e8a48f9218c7b93c0e2b1
 summary:
-  satisfied: 4
-  unsatisfied: 0
+  satisfied: 2
+  unsatisfied: 2
   total: 4
 criteria:
   - id: DC-001
@@ -21,15 +21,17 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: satisfied
+    status: unsatisfied
+    reason: 派生生成時の P-10 から P-09 への条件付き要求と、生成済みの進捗報告を P-10 が読む関係が表・図に不足している。
   - id: DC-003
     text: 検証失敗、レビュー差し戻し、依存未解決などの分岐、引き渡し条件を満たさない場合の戻り先がプロセス領域単位で確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
-    status: satisfied
+    status: unsatisfied
+    reason: 必要な Kata が未評価で計画を確定できない場合の、実行サイクルへの評価依頼と評価結果記録後の P-04 への戻りが示されていない。
   - id: DC-004
-    text: マイルストーン判定、ゲート通過、成果物の完成確定（status を ready に更新）を人間が担う境界が承認できること
+    text: マイルストーン・ゲートの充足を先行タスクの完了から判定し、後続着手に人間の個別承認を設けないことと、人間が判定結果を確認し、成果物の完成確定（status を ready に更新）を担う責務の境界が確認できること
     roles:
       - PO
     viewpoint: vp-po-decision-readiness

@@ -1,0 +1,37 @@
+起動を遅くしていたのは Mermaid ではなく、前段の生成物の再生成でした。それを直し、変更がない 2 回目の起動は約 30.6 秒から約 8.5 秒になりました。`typecheck`・`lint:ts`・`test:unit` は sandbox では流しておらず、親の検証に任せます。
+
+**段ごとの時間（秒）**
+
+| 場合 | 再生成 | Mermaid | D2 | VitePress の起動 | 合計 |
+| --- | --- | --- | --- | --- | --- |
+| 直す前・変更なし | 21.6 | 0.3 | 0.4 以下 | 9.0 | 30.6 |
+| 直す前・文書を 1 つ変えた | 19.8 | 0.2 | 0.4 以下 | 7.9 | 27.7 |
+| 直した後・変更なし | 0.7 | 0.1 | 0.4 以下 | 7.8 | 8.5 |
+| 直した後・文書を 1 つ変えた | 16.0 | 0.1 | 0.4 以下 | 8.0 | 24.0 |
+
+- **遅かった原因:** `.specdojo/specdojo.config.json` に `external_projects` が足されてから、PJR-E73Z の `--skip-fresh` が「入力を数えられない」と判断し、毎回 6 段すべてを作り直していました。既定の 6 段は別リポジトリの project を読みません。宣言は `.specdojo/` にあり、判定の鍵に入っています。そこで `src/commands/build-freshness.ts` の判定から `external_projects` を外しました。`repos` がある場合は、今までどおり作り直します。
+- **図:** Mermaid と D2 は、変わっていない図をすでに作り直していませんでした。コードは変えず、変えた図だけを作り直し、他の図の SVG を残すことを確かめる単体テストを足しました。2 回目以降の Mermaid は 0.1〜0.3 秒です。以前に Mermaid が遅いとみられたのは、キャッシュが空の初回（58.3 秒）だったとみられます。
+- **生成物の比較:** 一部の段を飛ばした生成と全段の生成を比べ、383 ファイルのうち 382 が一致しました。違ったのは `dashboard.md` の生成時刻の行だけで、全段を 2 回流しても同じ行が違います。
+- **docs:build:** `docs:build` は流していません。`docs:build` の経路は今回変えた判定を通らず、SVG の生成も変えていないので、出力は直す前と同じになると判断しました。個票の完了条件は確認を求めているので、レビューで受け入れられるかを見てください。
+
+**変えたファイル**
+- `src/commands/build-freshness.ts`
+- `tests/src/commands/build-freshness.test.ts`
+- `tests/packages/docs-site/gen-mermaid-svg.test.ts`
+- `tests/packages/docs-site/d2.test.ts`
+- `docs/ja/specdojo/references/command-reference.md`（`build --skip-fresh` の説明）
+- 個票 `pjr-xdta-docs-dev-startup-speed.md`（作業内容・対応結果。CHANGELOG の文案は区分 Fixed）
+
+保護された設定と `package.json` は変えていません。
+
+**私が流した検証**
+- 関係する 3 つのテストファイル（39 件）は通りました。
+- Prettier、markdownlint、`validate:history-links` も通りました。
+
+計測の途中で `docs:generate` が `.specdojo/doc-index.json` を作り直しました。このファイルは Git の管理外で、生成物の比較にも使いました。計測用のスクリプトは `tmp/xdta/` に置いてあります。
+
+**残課題:** 直した後もまだ遅いのは、VitePress の検索の索引（約 6.4 秒）と、文書を変えた後の register（約 6.7 秒）・dashboard（約 7.3 秒）です。別の項目にする候補です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"docs:dev の起動を段ごとに測った。いちばん遅い段は生成物の再生成（docs:generate:fresh、21.6 秒）で、`external_projects` があると `--skip-fresh` が毎回 6 段すべてを作り直していた。`src/commands/build-freshness.ts` の判定から `external_projects` を外し、変更がない 2 回目の起動は 30.6 秒から 8.5 秒になった。Mermaid と D2 はもともと変わっていない図を作り直していなかったので、変えた図だけを作り直すことを確かめる単体テストを足した。一部の段を飛ばした生成と全段の生成は 383 ファイル中 382 が一致し、違いは dashboard の `generated_at` だけだった。コマンドリファレンスと個票を更新した。","handoff":["いちばん遅い段は Mermaid ではなく生成物の再生成（docs:generate:fresh）だった。完了条件の例（図の SVG）ではなく、測っていちばん遅かったこの段を直すと executor が決めた。Mermaid と D2 はすでに図ごとのハッシュと manifest で作り直しを避けていたため、コードは変えず単体テストだけを足した。","`external_projects` を判定をあきらめる理由から外した理由: 既定の 6 段（exec refresh・catalog・register・yaml-pages・dashboard・index）のソースに `external_projects` の参照がない。参照するのは登録簿へ書く操作と orchestrator だけである。宣言は共通の鍵に入る `.specdojo/` にある。`repos` と repo の外を指すパスは、今までどおり作り直す側に倒す。","docs:build は流していない。docs:build は `--skip-fresh` なしの docs:generate を通り、今回変えた判定を通らない。SVG の生成コードも変えていないので、SVG と HTML は直す前と同じになると判断した。代わりに、一部の段を飛ばした生成物と全段の生成物を内容のハッシュで比べ、一致を確かめた（違いは dashboard.md の `generated_at` だけ）。文書サイトのビルドはオーケストレーターが区切りでまとめて流す。","計測で docs:generate を流したため、Git 管理外の `.specdojo/doc-index.json` と `generated/` が作り直された。計測用のスクリプトは `tmp/xdta/` にある（commit 対象外）。","残課題の候補（別の項目にする）: VitePress の dev 起動時の検索索引の作成（約 6.4 秒）と、文書を変えた後の register build（約 6.7 秒）・dashboard build（約 7.3 秒）。","CHANGELOG の文案（区分 Fixed）は個票の「CHANGELOG に書く事項」にある。"],"validations":[{"command":"npx vitest run tests/packages/docs-site/gen-mermaid-svg.test.ts tests/packages/docs-site/d2.test.ts tests/src/commands/build-freshness.test.ts","status":"passed","summary":"3 files, 39 tests passed"},{"command":"npx prettier --check (changed md/ts files)","status":"passed","summary":"個票を prettier --write で整形した後、変更したファイルはすべて整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xdta-docs-dev-startup-speed.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含め、違反なし"}]}
+</specdojo_executor_evidence>

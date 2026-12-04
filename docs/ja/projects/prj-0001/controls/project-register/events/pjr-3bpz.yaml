@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_620d307269c24160b0333b57f001002c
+  ts: "2026-12-01T19:24:03Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD（実行サイクル）の grade の major を直す
+    - field: description
+      from: ""
+      to: cdfd-exec-cycle の最新の grade（needs-work）の major の指摘を直す手直しの 1 回目
+    - field: input
+      from: ""
+      to: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+    - field: commit_type
+      from: ""
+      to: docs
+    - field: commit_scope
+      from: ""
+      to: cdfd
+- v: 1
+  id: reg_6aed239e56e941c1accd168bd4b7a233
+  ts: "2026-12-01T19:37:46Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_620d307269c24160b0333b57f001002c
+- v: 1
+  id: reg_ffaf25cd013f430b934608021cd86480
+  ts: "2026-12-01T19:42:25Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_6aed239e56e941c1accd168bd4b7a233
+- v: 1
+  id: reg_28c9814e9ed84582a3654d71e354e74b
+  ts: "2026-12-01T20:04:36Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_ffaf25cd013f430b934608021cd86480
+- v: 1
+  id: reg_59063c200861455cb0aca36e73a7fa01
+  ts: "2026-12-01T20:05:35Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_28c9814e9ed84582a3654d71e354e74b
+- v: 1
+  id: reg_641b4e0b3f8b4fc9b19403674533a680
+  ts: "2026-12-01T20:10:22Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-01T20:08:13.720Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_59063c200861455cb0aca36e73a7fa01
+- v: 1
+  id: reg_8bd87e83ce9546918c78d3a417c90565
+  ts: "2026-12-01T20:29:42Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_641b4e0b3f8b4fc9b19403674533a680
+- v: 1
+  id: reg_2a00c05ac60440b494bf3434318d19ba
+  ts: "2026-12-02T10:25:41Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: input
+      from: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）"]'
+      to: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）","2026-12-02 の判断 b: 登録項目は評価（P-08）を経ずに完了（P-11）へ進んでよい。全体概要にこの経路を足す（利用者の判断）"]'
+  previous_event_id: reg_8bd87e83ce9546918c78d3a417c90565
+- v: 1
+  id: reg_c9c9626045c64b26a2c735a938fe0a03
+  ts: "2026-12-02T10:36:23Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_2a00c05ac60440b494bf3434318d19ba
+- v: 1
+  id: reg_032e80249e984b12a1a3c86785d0d74c
+  ts: "2026-12-02T10:42:18Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_c9c9626045c64b26a2c735a938fe0a03
+- v: 1
+  id: reg_5bdc8f848054411d83efa6ead3e86589
+  ts: "2026-12-02T10:52:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と再 grade の結果で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 利用者の判断 b に従い、登録項目は P-08 を経ずに P-11 へ進む経路を実行サイクルの CDFD と全体概要に書いた。再 grade は pass 93（major 0）
+  previous_event_id: reg_032e80249e984b12a1a3c86785d0d74c

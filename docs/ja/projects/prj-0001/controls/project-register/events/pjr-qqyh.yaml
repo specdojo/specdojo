@@ -1,0 +1,162 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a8f8c7809c8b4587b7913b3ea761beac
+  ts: "2026-12-01T19:30:57Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 導入直後のリポジトリで schedule strategy generate が配布 kata の grade 不在で止まる
+    - field: description
+      from: ""
+      to: 導入直後のリポジトリでは、配った kata に grade の記録が無いため、`author-deliverable` などの intent で approach が `undecided` になり、`schedule strategy generate` が止まる。入門ガイドの epic から schedule へ展開する手順は、この段を越えられない。
+    - field: input
+      from: ""
+      to: '["2026-12-02 の夜、G434 の確かめとして空のリポジトリ（npm pack --ignore-scripts した 0.11.0 の版を npm install）で入門ガイドの epic の手順を通した","epic（track launch・domain glossary）、カタログの判定計画（catalog plan scaffold）、catalog scaffold --plan、dct-index.yaml、strategy の scope と `approach_rules`（intent author-deliverable）までは通った","schedule strategy generate が「gl-lp approach を導出できない（grade がない Kata rulebook, sample）」で止まった。続けて「strategy profile の選択結果が無い」「`owner_rules` が空になる」も出る","kata の grade は project の grade の記録か kata の frontmatter の grade から読むが、配布物にはどちらも無い（src/schedule/approach.ts の usability が unknown になる）","入門ガイドにも CLI の案内にも、kata を grade する段や回避の方法が書かれていない"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-G434"]'
+- v: 1
+  id: reg_5c10e725d7244cc0b138de71fd5b111a
+  ts: "2026-12-02T10:27:13Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_a8f8c7809c8b4587b7913b3ea761beac
+- v: 1
+  id: reg_896840579d0c4840b1a86002e8425113
+  ts: "2026-12-02T10:29:03Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_5c10e725d7244cc0b138de71fd5b111a
+- v: 1
+  id: reg_6aadad959888433db98ef65ad5fee600
+  ts: "2026-12-02T10:29:47Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_896840579d0c4840b1a86002e8425113
+- v: 1
+  id: reg_54666553a83340fea456ba72af5caf45
+  ts: "2026-12-02T10:34:52Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: `src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: `src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、…"
+  previous_event_id: reg_6aadad959888433db98ef65ad5fee600
+- v: 1
+  id: reg_d07ec210d40b4fd3ab233c9de1959516
+  ts: "2026-12-02T10:37:07Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "影響範囲", "対応結果", "関連ドキュメント" updated
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応結果
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_54666553a83340fea456ba72af5caf45
+- v: 1
+  id: reg_579f180af5da43ca960d176776359344
+  ts: "2026-12-02T10:38:06Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: `src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、…"
+      to: "-"
+  previous_event_id: reg_d07ec210d40b4fd3ab233c9de1959516
+- v: 1
+  id: reg_53769a7cd18a4f70b67513059bdb7ff4
+  ts: "2026-12-02T10:40:29Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_579f180af5da43ca960d176776359344
+- v: 1
+  id: reg_b10393bacb7240adba22a4ff75df6ed9
+  ts: "2026-12-02T10:41:42Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を差分・個票・親の検証・空のリポジトリで確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 案 B を実装した。配布物の kata は grade の記録が無ければ usable とみなし、WARN に示す。空のリポジトリで schedule strategy generate が grade の段を越え、schedule build まで通ることを確かめた
+  previous_event_id: reg_53769a7cd18a4f70b67513059bdb7ff4

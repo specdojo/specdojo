@@ -54,3 +54,48 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_1e29f0a2a39e47d38f5ca0484123926d
+- v: 1
+  id: reg_c6d4fc7c807c445fb183bdfa47a963cd
+  ts: "2026-11-30T14:16:42Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7a5b77fd15e14f939e018d464974ea32
+- v: 1
+  id: reg_9ec00c19e5954e3db18ca45f02796c9c
+  ts: "2026-11-30T14:24:45Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_c6d4fc7c807c445fb183bdfa47a963cd
+- v: 1
+  id: reg_1bbda5784c94445b825066e303e2e8d2
+  ts: "2026-11-30T14:58:52Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と対応結果の食い違いの表を完了条件に照らした。型の grade（opus、2026-11-30）で 6 件すべて pass（89〜97）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: CDFD の template 3 つと recipe 3 つを、確定した rulebook の描き方（囲み・レーン・手順番号・シーケンス図の記法・共通の凡例）にそろえた
+  previous_event_id: reg_9ec00c19e5954e3db18ca45f02796c9c

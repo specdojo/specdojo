@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   chmodSync,
   cpSync,
@@ -15,6 +16,8 @@ import { dirname, join, resolve } from "node:path";
 import { Command } from "commander";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { writeEventFile } from "../../../src/exec/events.js";
+import { ensureExecWorktree } from "../../../src/exec/worktree.js";
+import { removeWorktree } from "../../../src/exec/worktree-ops-lifecycle.js";
 import { registerRegisterCommands } from "../../../src/register/register.js";
 import { gitEnvironment } from "../../../src/shared/git.js";
 import { mergeRegisterBranch } from "../../../src/shared/register-merge.js";
@@ -55,7 +58,7 @@ describe("sync_worktree_root moves the dedicated worktrees of the sync branches"
   let repo: string;
   let syncRoot: string;
 
-  function fixture(withSyncRoot: boolean): void {
+  function fixture(withSyncRoot: boolean, run?: { worktree_base: string }): void {
     parent = realpathSync(mkdtempSync(join(tmpdir(), "specdojo-sync-worktree-root-")));
     repo = join(parent, "repo");
     syncRoot = join(parent, "fast");
@@ -75,6 +78,7 @@ describe("sync_worktree_root moves the dedicated worktrees of the sync branches"
             schedule_path: "schedule",
             execution_path: "execution",
             sync: { enabled: true },
+            ...(run ? { run } : {}),
           },
         },
       }),
@@ -269,5 +273,93 @@ describe("sync_worktree_root moves the dedicated worktrees of the sync branches"
       "must be outside the main working tree",
     );
     expect(existsSync(join(repo, "tmp", "sync"))).toBe(false);
+  });
+
+  describe("without sync_worktree_root", () => {
+    function legacyWorktree(kind: "register" | "exec-events", branch: string): string {
+      const key = createHash("sha256").update(branch).digest("hex").slice(0, 16);
+      return join(repo, ".git", "specdojo", "sync", kind, key, "worktree");
+    }
+
+    it("creates both worktrees under .sync of the default worktree_base", async () => {
+      fixture(false);
+
+      await addItem();
+      claim();
+
+      expect(process.exitCode).toBeUndefined();
+      for (const kind of ["register", "exec-events"] as const) {
+        const worktree = worktreeOf(kind);
+        expect(worktree).toMatch(
+          new RegExp(
+            `^${parent}/worktrees/\\.sync/[0-9a-f]{16}/sync/${kind}/[0-9a-f]{16}/worktree$`,
+            "u",
+          ),
+        );
+      }
+      expect(existsSync(join(repo, ".git", "specdojo", "register", "lock"))).toBe(true);
+    });
+
+    it("follows the project's run.worktree_base", async () => {
+      fixture(false, { worktree_base: "../custom-worktrees" });
+
+      await addItem();
+
+      expect(process.exitCode).toBeUndefined();
+      expect(worktreeOf("register").startsWith(`${parent}/custom-worktrees/.sync/`)).toBe(true);
+    });
+
+    it("keeps using a worktree already checked out under .git", async () => {
+      fixture(false);
+      const legacy = legacyWorktree("register", REGISTER_BRANCH);
+      mkdirSync(dirname(legacy), { recursive: true });
+      git(repo, "worktree", "add", legacy, REGISTER_BRANCH);
+
+      await addItem();
+
+      expect(process.exitCode).toBeUndefined();
+      expect(worktreeOf("register")).toBe(legacy);
+      expect(checkoutsOf(REGISTER_BRANCH)).toBe(1);
+      expect(existsSync(join(legacy, REGISTER, "events", "pjr-ab12.yaml"))).toBe(true);
+      expect(
+        registerBranchWorktree(resolveSyncBranchTarget(PROJECT, "register")!).fallback,
+      ).toMatch(new RegExp(`^${parent}/worktrees/\\.sync/`, "u"));
+      expect(existsSync(join(parent, "worktrees", ".sync"))).toBe(false);
+    });
+
+    it("keeps the sync worktrees when an exec worktree under the same base is removed", async () => {
+      fixture(false);
+      await addItem();
+      claim();
+      const syncWorktrees = [worktreeOf("register"), worktreeOf("exec-events")];
+      const execWorktree = await ensureExecWorktree({
+        repoRoot: repo,
+        worktreeBase: join(parent, "worktrees"),
+        taskId: "sample:T-001",
+        installDependencies: async () => {},
+        generateArtifacts: async () => {},
+      });
+
+      removeWorktree({
+        context: {
+          repoRoot: repo,
+          schedulePath: join(repo, "docs/sample/schedule"),
+          executionPath: join(repo, "docs/sample/execution"),
+        },
+        worktree: execWorktree,
+        taskId: "sample:T-001",
+        force: true,
+        deleteBranch: true,
+      });
+      git(repo, "worktree", "prune", "--expire=now");
+
+      expect(existsSync(execWorktree.path)).toBe(false);
+      for (const worktree of syncWorktrees) {
+        expect(existsSync(join(worktree, ".git"))).toBe(true);
+      }
+      await addItem("PJR-CD34", "second-item");
+      expect(process.exitCode).toBeUndefined();
+      expect(worktreeOf("register")).toBe(syncWorktrees[0]);
+    });
   });
 });

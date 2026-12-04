@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a27667f58a304b7f947189c01c88577f
+  ts: "2026-11-30T14:31:20Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 非推奨化保管（P-13）の BPS を作る
+    - field: description
+      from: ""
+      to: 業務プロセス領域 P-13 の BPS（bps-deprecation-process・bps-deprecation-storage）を、今の SpecDojo の動きから復元して作る
+    - field: input
+      from: ""
+      to: '["indie の判断（2026-11-30）: BPS は AK5V の照合に要る分（案 B）を先に作り、時間が余れば残りにも着手する。担当 BA・期限 2026-12-31 はオーケストレーターの推奨"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-AK5V"]'
+- v: 1
+  id: reg_1d5ae8b58d524291b43469eee673d6e5
+  ts: "2026-11-30T14:31:32Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_a27667f58a304b7f947189c01c88577f
+- v: 1
+  id: reg_d7699023fe204a2d83047b4939a0aedb
+  ts: "2026-11-30T15:04:22Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1d5ae8b58d524291b43469eee673d6e5
+- v: 1
+  id: reg_a160f9bd19b248fcad4f4aa869333489
+  ts: "2026-11-30T15:10:16Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d7699023fe204a2d83047b4939a0aedb

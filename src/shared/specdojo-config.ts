@@ -1,6 +1,6 @@
 import { warnDeprecated } from "./deprecation.js";
 import { validateReferences } from "./reference-directories.js";
-import { type Command } from "commander";
+import { type Command, Option } from "commander";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, posix, resolve } from "node:path";
@@ -18,8 +18,13 @@ import {
 import Ajv2020Module from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
 import type { AgentStageRole, Proficiency, SchedulerStrategy, TaskMode } from "./agent-types.js";
-import { runProviderScaffold, specdojoPackageRootDir } from "./provider-scaffold.js";
+import {
+  GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE,
+  runProviderScaffold,
+  specdojoPackageRootDir,
+} from "./provider-scaffold.js";
 import { runWorkspaceScaffold } from "./workspace-scaffold.js";
+import { runViewpointsScaffold } from "./viewpoints-scaffold.js";
 import { runGithubActionsScaffold } from "./github-actions-scaffold.js";
 import { runLefthookScaffold } from "./lefthook-scaffold.js";
 import { ensureMarkdownlintConfig } from "./markdownlint-config.js";
@@ -30,6 +35,7 @@ import {
   gitignorePatternsForLayouts,
   type ProjectGitignoreLayout,
 } from "./specdojo-gitignore.js";
+import { ensureGitattributes, formatGitattributesReport } from "./specdojo-gitattributes.js";
 import {
   applyLocalConfig,
   formatConfigShow,
@@ -230,7 +236,7 @@ export const DEFAULT_PROJECT_CONTEXT = ["prj-overview"] as const;
 
 // Agent runtime provider family. Selects which providers.<name> override in
 // exec-defaults.yaml applies to a member's failure handling.
-export type AgentProvider = "opencode" | "claude" | "codex" | "copilot" | "custom";
+export type AgentProvider = "opencode" | "claude" | "codex" | "copilot" | "antigravity" | "custom";
 
 // Member launch profiles include the task-facing executor modes plus the reporter-only
 // profile. `report` never becomes a TaskMode: reporter eligibility is resolved by stage_role.
@@ -473,7 +479,8 @@ export function defaultConfigPath(rootDir: string = specdojoRootDir()): string {
 function withBasePath(project: SpecDojoProjectConfig, relPath: string): string {
   const base = project.base_path?.trim();
   const rel = relPath.trim();
-  return base ? join(base, rel) : rel;
+  // Repo-root-relative paths use `/` on every platform, as in the config file itself.
+  return base ? posix.join(base, rel) : rel;
 }
 
 function withOptionalBasePath(
@@ -934,7 +941,6 @@ export function loadMemberRoster(
         `Invalid agent members file: ${agentFullPath}: human '${human.nickname ?? "<unknown>"}' is not allowed`,
       );
     }
-    assertNoRemovedProviders(agentFullPath, agentRoster);
     validateMemberFile("agent-members.schema.yaml", agentFullPath, agentRoster);
     validateAgentAliases(agentFullPath, agentRoster);
   }
@@ -968,31 +974,6 @@ export function loadMemberRoster(
   const aliases = agentRoster?.aliases;
   if (humanRoster) return { ...humanRoster, members, ...(aliases ? { aliases } : {}) };
   return { version: agentRoster?.version ?? 1, members, ...(aliases ? { aliases } : {}) };
-}
-
-// SpecDojo 0.10.0 removed the Antigravity (agy) provider (PJR-5V0T, PJR-N6FQ). A roster that still
-// declares one fails here, before schema validation, so the error names the reason and the fix
-// instead of a bare enum mismatch. Disabled members fail too: the provider no longer exists.
-const REMOVED_ANTIGRAVITY_PROVIDER = "antigravity";
-
-function assertNoRemovedProviders(path: string, roster: AgentMemberRoster): void {
-  const removed = roster.members
-    .filter((member) => {
-      // The YAML is not yet schema-validated, so the value may lie outside AgentProvider.
-      const provider: unknown = member?.provider;
-      return provider === REMOVED_ANTIGRAVITY_PROVIDER;
-    })
-    .map((member) => member.nickname ?? "<unknown>");
-  if (removed.length === 0) return;
-  throw new Error(
-    `Invalid agent members file: ${path}: provider antigravity was removed in SpecDojo 0.10.0 ` +
-      `(members: ${removed.join(", ")}). On consumer plans, the Antigravity FAQ does not cover ` +
-      `launching agy from third-party agents or applications, and the Antigravity Additional ` +
-      `Terms (Section 6) treat it as a breach of contract. To fix: remove these members and any ` +
-      `aliases that point to them, move routing, strategy, and fallback references in ` +
-      `exec-defaults.yaml to another member, delete providers.antigravity from exec-defaults.yaml, ` +
-      `and delete package.json scripts that launch agy.`,
-  );
 }
 
 function validateAgentAliases(path: string, roster: AgentMemberRoster): void {
@@ -1345,6 +1326,8 @@ function writeGitignoreForConfig(config: SpecDojoConfig, dryRun: boolean): void 
     dryRun,
   });
   process.stdout.write(formatGitignoreReport(result, dryRun));
+  const attributes = ensureGitattributes(specdojoRootDir(), { dryRun });
+  process.stdout.write(formatGitattributesReport(attributes, dryRun));
 }
 
 export function registerConfigCommands(program: Command): void {
@@ -1356,11 +1339,11 @@ export function registerConfigCommands(program: Command): void {
     .command("init")
     .description(
       "Create .specdojo/specdojo.config.json template (does not overwrite existing) " +
-        "and initialize .gitignore and markdownlint settings",
+        "and initialize .gitignore, .gitattributes and markdownlint settings",
     )
     .option(
       "--dry-run",
-      "Show the planned config, .gitignore and markdownlint settings without writing",
+      "Show the planned config, .gitignore, .gitattributes and markdownlint settings without writing",
       false,
     )
     .action((opts: { dryRun?: boolean }) => {
@@ -1431,9 +1414,14 @@ export function registerConfigCommands(program: Command): void {
   cfg
     .command("scaffold")
     .description(
-      "Scaffold provider settings, a VS Code multi-root workspace, Git hooks, a GitHub Actions workflow, or Slidev",
+      "Scaffold provider settings, review viewpoints, a VS Code multi-root workspace, Git hooks, a GitHub Actions workflow, or Slidev",
     )
     .option("--provider <name>", "Provider template to copy (claude|codex|copilot|opencode)")
+    .option(
+      "--viewpoints",
+      "Generate the project's review viewpoints overlay at viewpoints_path (extends specdojo:pm-review-viewpoints)",
+      false,
+    )
     .option(
       "--workspace",
       "Generate VS Code multi-root workspace (<project-id>.code-workspace) from repos config",
@@ -1453,33 +1441,30 @@ export function registerConfigCommands(program: Command): void {
     .option("--slidev", "Set up Slidev and formatting for kata", false)
     .option(
       "--project <id>",
-      "Target project ID for workspace scaffolding (defaults to current_project)",
+      "Target project ID for --workspace and --viewpoints (defaults to current_project)",
     )
     .option("--force", "Overwrite existing files", false)
     .option("--dry-run", "Show planned files without writing", false)
-    .option(
-      "--global",
-      "Merge provider permissions into user-level settings (no provider currently supports it)",
-      false,
+    .addOption(
+      new Option("--global", "Unsupported user-level settings option").default(false).hideHelp(),
     )
     .action(async (opts) => {
       try {
+        if (opts.global) throw new Error(GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE);
         if (
           !opts.provider &&
+          !opts.viewpoints &&
           !opts.workspace &&
           !opts.lefthook &&
           !opts.githubActions &&
           !opts.slidev
         ) {
           throw new Error(
-            "Specify --provider <name>, --workspace, --lefthook, --github-actions, or --slidev to scaffold.",
+            "Specify --provider <name>, --viewpoints, --workspace, --lefthook, --github-actions, or --slidev to scaffold.",
           );
         }
         if (opts.protectMain && !opts.lefthook) {
           throw new Error("--protect-main requires --lefthook");
-        }
-        if (opts.global && !opts.provider) {
-          throw new Error("--global requires --provider <name>");
         }
         if (opts.provider) {
           await runProviderScaffold(String(opts.provider), {
@@ -1488,6 +1473,13 @@ export function registerConfigCommands(program: Command): void {
             force: !!opts.force,
             dryRun: !!opts.dryRun,
             global: !!opts.global,
+          });
+        }
+        if (opts.viewpoints) {
+          runViewpointsScaffold({
+            projectId: opts.project ? String(opts.project) : undefined,
+            force: !!opts.force,
+            dryRun: !!opts.dryRun,
           });
         }
         if (opts.workspace) {

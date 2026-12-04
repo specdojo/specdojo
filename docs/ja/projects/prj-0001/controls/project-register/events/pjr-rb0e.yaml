@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ab57faa6ed444eb789a2fe2c109424a4
+  ts: "2026-12-03T21:45:14Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CDFD の文書の中身の食い違い（P-08 の経路など）を直す
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["2026-12-04 の grade（run id ghvt-cdfd-2026-12-04）で、cdfd-overview（needs-work 80）・cdfd-routine（84）・cdfd-uc-register（79）・cdfd-uc-routine（87）・cdfd-uc-schedule（79）が needs-work だった。指摘の多くは図の形ではなく中身の食い違い（登録項目が P-08 を経由するか、routine の次回判定の状態の置き場など）","利用者の判断（2026-12-04）: 食い違いを直す todo を起票してから、CDFD の確定に進む"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-GHVT"]'
+- v: 1
+  id: reg_c6265e9c812a414db13ae6611d2324dd
+  ts: "2026-12-03T22:15:21Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: BA
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_ab57faa6ed444eb789a2fe2c109424a4
+- v: 1
+  id: reg_0afabc9988b84cc88b833e93e1b4e20c
+  ts: "2026-12-03T22:16:35Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_c6265e9c812a414db13ae6611d2324dd
+- v: 1
+  id: reg_df3f803c22714e179a864ec10a8f6a82
+  ts: "2026-12-03T22:30:11Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_0afabc9988b84cc88b833e93e1b4e20c
+- v: 1
+  id: reg_b7fe239a65ad45429724d4cfd0c25be7
+  ts: "2026-12-03T23:06:39Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 残る 3 文書の major を直す 2 回目を完了条件に足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_df3f803c22714e179a864ec10a8f6a82
+- v: 1
+  id: reg_80ba105ca2c54c85a3e8c35e046fad37
+  ts: "2026-12-03T23:07:59Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_b7fe239a65ad45429724d4cfd0c25be7
+- v: 1
+  id: reg_d3fa1a304f944f789e4b027a51f244a6
+  ts: "2026-12-03T23:19:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_80ba105ca2c54c85a3e8c35e046fad37
+- v: 1
+  id: reg_04d44d3611314b0d9c843e95c92a17b2
+  ts: "2026-12-03T23:28:33Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分・個票の対応結果の表・grade し直しで確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: CDFD の 5 文書の major を直した。grade し直しで cdfd-overview 96・cdfd-uc-register 96・cdfd-uc-routine 91 が pass、cdfd-uc-schedule は 92（major 1、P-11 のゲートの判断の分担）。cdfd-routine の major 5 件は定期実行の状態と履歴の保管・復旧の判断（M-01・M-02、_UNDECIDED_）に依存するため本文を変えず、判断先と理由を個票の表に記録した。cdfd-uc-register を ready のままにするかは人の判断として残した
+  previous_event_id: reg_d3fa1a304f944f789e4b027a51f244a6

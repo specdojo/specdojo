@@ -1,0 +1,974 @@
+parent validation: test-unit
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.12.0 test:unit
+> vitest run --config vitest.unit.config.ts tests/agent/helpers/orchestrator-scenario.test.ts tests/agent/orchestrator-quick-start.agent.test.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts tests/src/catalog/based-on.test.ts tests/src/catalog/build.test.ts tests/src/catalog/generate.test.ts tests/src/catalog/index.test.ts tests/src/catalog/merge.test.ts tests/src/catalog/plan-command.test.ts tests/src/catalog/plan-generate.test.ts tests/src/catalog/plan.test.ts tests/src/catalog/scaffold.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/commands/agent.test.ts tests/src/commands/build-command.test.ts tests/src/commands/build-freshness.test.ts tests/src/commands/build.test.ts tests/src/commands/git.test.ts tests/src/commands/guarded-push.test.ts tests/src/commands/init-isolation.test.ts tests/src/commands/init.test.ts tests/src/commands/night-orchestrator.test.ts tests/src/commands/nightly-integration-tests.test.ts tests/src/commands/orchestrator-handoff.test.ts tests/src/commands/orchestrator.test.ts tests/src/dashboard/dashboard.test.ts tests/src/dashboard/epic-plan.test.ts tests/src/dashboard/timeline-build.test.ts tests/src/dashboard/timeline-catalog-status.test.ts tests/src/deliverable/scaffold.test.ts tests/src/docs/doc-index.test.ts tests/src/docs/template-resolution.test.ts tests/src/docs/yaml-pages.test.ts tests/src/docs/yaml-tables.test.ts tests/src/exec/agent-config-allow-commands.test.ts tests/src/exec/agent-config-command.test.ts tests/src/exec/agent-config.test.ts tests/src/exec/commit-hook-skips.test.ts tests/src/exec/condense.test.ts tests/src/exec/deliverable.test.ts tests/src/exec/draft-plan.test.ts tests/src/exec/event-msg-default.test.ts tests/src/exec/events.test.ts tests/src/exec/evidence.test.ts tests/src/exec/exec.test.ts tests/src/exec/executor-outcome-checks.test.ts tests/src/exec/executor-report-contract.test.ts tests/src/exec/format.test.ts tests/src/exec/frontier.test.ts tests/src/exec/handoff.test.ts tests/src/exec/mechanical-result.test.ts tests/src/exec/parent-validation.test.ts tests/src/exec/pipeline-state.test.ts tests/src/exec/plan-conventions.test.ts tests/src/exec/plan-implementation-evidence.test.ts tests/src/exec/plan-markdownlint.test.ts tests/src/exec/plans-generated-kata.test.ts tests/src/exec/plans-grade-findings.test.ts tests/src/exec/plans.test.ts tests/src/exec/post-integration.test.ts tests/src/exec/project.test.ts tests/src/exec/protection-handoff.test.ts tests/src/exec/ready-promotion.test.ts tests/src/exec/register-multiple-ids.test.ts tests/src/exec/register-plan-escape.test.ts tests/src/exec/register-post-review.test.ts tests/src/exec/register-product-message.test.ts tests/src/exec/register-resume.test.ts tests/src/exec/register.test.ts tests/src/exec/related-tests.test.ts tests/src/exec/release-all-blocked.test.ts tests/src/exec/reopen-command.test.ts tests/src/exec/repo-integration.test.ts tests/src/exec/repo-trace.test.ts tests/src/exec/reporter-repair.test.ts tests/src/exec/reporter-schema-check-skip.test.ts tests/src/exec/reporter.test.ts tests/src/exec/result-markdownlint.test.ts tests/src/exec/results.test.ts tests/src/exec/review-kata.test.ts tests/src/exec/review-template-table.test.ts tests/src/exec/run-records.test.ts tests/src/exec/run/agent-timeout.test.ts tests/src/exec/run/block-after-actor-switch.test.ts tests/src/exec/run/change-scope.test.ts tests/src/exec/run/deferred-cleanup.test.ts tests/src/exec/run/downgrade-unfilled.test.ts tests/src/exec/run/explain-unrunnable-task.test.ts tests/src/exec/run/human-task-skip.test.ts tests/src/exec/run/inplace.test.ts tests/src/exec/run/lock-command.test.ts tests/src/exec/run/lock.test.ts tests/src/exec/run/parent-validation-gate.test.ts tests/src/exec/run/pinned-rate-limit.test.ts tests/src/exec/run/register-scope.test.ts tests/src/exec/run/resolve-claiming-actor.test.ts tests/src/exec/run/resolve-command.test.ts tests/src/exec/run/resume-notes.test.ts tests/src/exec/run/resume.test.ts tests/src/exec/run/resumed-coverage.test.ts tests/src/exec/run/run.test.ts tests/src/exec/run/schedule-integration-lock.test.ts tests/src/exec/run/track-filter.test.ts tests/src/exec/run/worker-pool.test.ts tests/src/exec/scaffold-viewpoints.test.ts tests/src/exec/schedule/calendar.test.ts tests/src/exec/schedule/cpm.test.ts tests/src/exec/schedule/gantt-chart-render.test.ts tests/src/exec/schedule/hash.test.ts tests/src/exec/schedule/historical-event-warning.test.ts tests/src/exec/schedule/progress.test.ts tests/src/exec/schedule/ready.test.ts tests/src/exec/schedule/validation.test.ts tests/src/exec/scheduler-command.test.ts tests/src/exec/scheduler-lock-async.test.ts tests/src/exec/shared-display-width.test.ts tests/src/exec/shared.test.ts tests/src/exec/shorten-run-dirs.test.ts tests/src/exec/smoke.test.ts tests/src/exec/strategy.test.ts tests/src/exec/task-repos.test.ts tests/src/exec/task-view.test.ts tests/src/exec/trial.test.ts tests/src/exec/unblock-claim-owner.test.ts tests/src/exec/validate-records.test.ts tests/src/exec/validation-metrics.test.ts tests/src/exec/watch-control.test.ts tests/src/exec/watch-diagnosis.test.ts tests/src/exec/watch-remedy.test.ts tests/src/exec/watch-scan.test.ts tests/src/exec/watch-wait.test.ts tests/src/exec/worktree-ops-lifecycle.test.ts tests/src/exec/worktree-ops.test.ts tests/src/exec/worktree-yaml-pages.test.ts tests/src/exec/worktree.test.ts tests/src/grade/discovery-kata.test.ts tests/src/grade/finding-cause.test.ts tests/src/grade/grade.test.ts tests/src/grade/kata-documents.test.ts tests/src/grade/repo-results.test.ts tests/src/grade/result.test.ts tests/src/grade/run.test.ts tests/src/grade/size-metrics.test.ts tests/src/grade/triggers.test.ts tests/src/grade/yaml.test.ts tests/src/job/job.test.ts tests/src/job/noop.test.ts tests/src/job/sequence.test.ts tests/src/kata/command.test.ts tests/src/kata/kata.test.ts tests/src/project/move-check.test.ts tests/src/project/playbook.test.ts tests/src/register/approach.test.ts tests/src/register/authoring-sources.test.ts tests/src/register/branch-push.test.ts tests/src/register/catalogless-target.test.ts tests/src/register/commands.test.ts tests/src/register/commit-message.test.ts tests/src/register/commit-type-scope.test.ts tests/src/register/cross-project.test.ts tests/src/register/date.test.ts tests/src/register/dependency.test.ts tests/src/register/empty-views.test.ts tests/src/register/epic.test.ts tests/src/register/event-merge.test.ts tests/src/register/external-project.test.ts tests/src/register/history.test.ts tests/src/register/input.test.ts tests/src/register/item.test.ts tests/src/register/migrate-events.test.ts tests/src/register/planning.test.ts tests/src/register/push-check.test.ts tests/src/register/register.test.ts tests/src/register/section.test.ts tests/src/register/template-locale.test.ts tests/src/register/track-domains.test.ts tests/src/register/transition-commands.test.ts tests/src/register/view-order.test.ts tests/src/review/grade.test.ts tests/src/review/plan.test.ts tests/src/routine/busy-skip.test.ts tests/src/routine/execution.test.ts tests/src/routine/routine.test.ts tests/src/routine/storage.test.ts tests/src/schedule/approach.test.ts tests/src/schedule/build.test.ts tests/src/schedule/command.test.ts tests/src/schedule/strategy-generate.test.ts tests/src/schedule/task-id.test.ts tests/src/shared/dist-freshness.test.ts tests/src/shared/local-config.test.ts tests/src/shared/markdown-format.test.ts tests/src/shared/platform-spawn.test.ts tests/src/shared/provider-scaffold.test.ts tests/src/shared/reference-directories.test.ts tests/src/shared/register-sync-config.test.ts tests/src/shared/spawn-self.test.ts tests/src/shared/specdojo-config-command.test.ts tests/src/shared/specdojo-config-env.test.ts tests/src/shared/specdojo-config-external-projects.test.ts tests/src/shared/specdojo-config-repos.test.ts tests/src/shared/specdojo-config.test.ts tests/src/shared/specdojo-gitignore.test.ts tests/src/shared/workspace-scaffold.test.ts tests/src/update/generated-drift.test.ts tests/src/update/run.test.ts tests/src/update/scaffold-drift.test.ts tests/tools/catalog-validate-if-configured.test.ts
+
+
+ RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-1J3X
+
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/grade.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/commands.test.ts"}
+ ✓ tests/src/grade/grade.test.ts (74 tests) 413ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/grade.test.ts","duration_ms":413}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/reporter.test.ts"}
+ ✓ tests/src/exec/reporter.test.ts (136 tests) 67ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/reporter.test.ts","duration_ms":67}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/results.test.ts"}
+ ✓ tests/src/register/commands.test.ts (94 tests) 1724ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/commands.test.ts","duration_ms":1724}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/plans.test.ts"}
+ ✓ tests/src/exec/results.test.ts (58 tests) 987ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/results.test.ts","duration_ms":987}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/register.test.ts"}
+Updated ticket status → ready: /tmp/specdojo-ticket-pQGm2j/pjr-0001-topic.md
+Updated ticket status → ready: /tmp/specdojo-ticket-rxgBw1/pjr-0001-topic.md
+Updated ticket status → ready: /tmp/specdojo-ticket-UnpIxN/pjr-0001-topic.md
+Updated ticket status → ready: /tmp/specdojo-ticket-iZ3dzv/pjr-0001-topic.md
+Warning: PJR-0001 ticket has unresolved _TODO_; kept as draft (not promoted to ready): /tmp/specdojo-ticket-j2Rrpw/pjr-0001-topic.md
+Updated ticket status → deprecated: /tmp/specdojo-ticket-xTnqB6/pjr-0001-topic.md
+ ✓ tests/src/register/register.test.ts (77 tests) 617ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/register.test.ts","duration_ms":617}
+[parent-validation:test-file] {"event":"start","file":"tests/src/dashboard/dashboard.test.ts"}
+ ✓ tests/src/exec/plans.test.ts (97 tests) 1673ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/plans.test.ts","duration_ms":1673}
+ ✓ tests/src/dashboard/dashboard.test.ts (34 tests) 607ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/dashboard/dashboard.test.ts","duration_ms":607}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/events.test.ts"}
+ ✓ tests/src/exec/events.test.ts (94 tests) 39ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/events.test.ts","duration_ms":39}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/register-resume.test.ts"}
+ ✓ tests/src/exec/register-resume.test.ts (62 tests) 49ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/register-resume.test.ts","duration_ms":49}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/inplace.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/init.test.ts"}
+Using default: project
+Using default: name
+Using default: kata-locale=ja
+Using default: nickname
+Using default: display-name
+Using default: provider
+Using default: register=yes
+Using default: exec=no
+Using default: catalog=none
+Using default: lefthook=no
+Using default: slidev=no
+Using default: devcontainer-preset=recommended
+Using default: tmux=yes
+Using default: project
+Using default: name
+Using default: kata-locale=ja
+Using default: nickname
+Using default: display-name
+Using default: provider
+Using default: register=yes
+Using default: exec=no
+Using default: catalog=none
+Using default: lefthook=no
+Using default: slidev=no
+Using default: tmux=no
+Using default: project
+Using default: name
+Using default: kata-locale=ja
+Using default: nickname
+Using default: display-name
+Using default: provider
+Using default: register=yes
+Using default: exec=no
+Using default: catalog=none
+Using default: lefthook=no
+Using default: slidev=no
+Using default: tmux=no
+Using default: project
+Using default: name
+Using default: kata-locale=ja
+Using default: nickname
+Using default: display-name
+Using default: provider
+Using default: register=yes
+Using default: exec=no
+Using default: catalog=none
+Using default: lefthook=no
+Using default: slidev=yes
+Using default: tmux=yes
+ ✓ tests/src/commands/init.test.ts (35 tests) 292ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/init.test.ts","duration_ms":292}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/run.test.ts"}
+grade run is busy for this project; waiting for the active run
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/samples/top-level.yaml actor=actual-grader verdict=pass score=75 findings=1
+graded: docs/ja/specdojo/samples/external.yml actor=actual-grader verdict=pass score=75 findings=1
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+[dry-run] docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader status=pending
+ ✓ tests/src/exec/run/inplace.test.ts (19 tests) 1115ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/inplace.test.ts","duration_ms":1115}
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+graded: docs/ja/specdojo/rulebooks/other-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/provider-scaffold.test.ts"}
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+grade run: rate limit on primary; switching to fallback backup
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=backup verdict=pass score=100 findings=0
+grade run: rate limit on primary; switching to fallback backup
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+ ✓ tests/src/shared/provider-scaffold.test.ts (37 tests) 153ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/provider-scaffold.test.ts","duration_ms":153}
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+graded: ../product/document.md actor=actual-grader verdict=pass score=100 findings=0
+graded: ../api-checkout/document.md actor=actual-grader verdict=pass score=100 findings=0
+graded: ../web-checkout/document.md actor=actual-grader verdict=pass score=100 findings=0
+resumed complete: ../api-checkout/document.md
+graded: document.md actor=actual-grader verdict=pass score=100 findings=0
+resumed complete: ../web-checkout/document.md
+resumed complete: ../api-checkout/document.md
+resumed complete: document.md
+resumed complete: ../web-checkout/document.md
+graded: docs/ja/specdojo/rulebooks/alpha-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/samples/alpha-sample.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/rulebooks/beta-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/samples/beta-sample.md actor=actual-grader verdict=pass score=100 findings=0
+kata results:
+  alpha: 完了 (complete)
+  beta: 完了 (complete)
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/change-scope.test.ts"}
+graded: docs/ja/specdojo/samples/alpha-sample.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/rulebooks/beta-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/samples/beta-sample.md actor=actual-grader verdict=pass score=100 findings=0
+kata results:
+  alpha: 失敗 (failed)
+  beta: 完了 (complete)
+graded: docs/ja/specdojo/samples/alpha-sample.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/rulebooks/beta-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+graded: docs/ja/specdojo/samples/beta-sample.md actor=actual-grader verdict=pass score=100 findings=0
+kata results:
+  alpha: 未実行 (pending)
+  beta: 完了 (complete)
+ ✓ tests/src/grade/run.test.ts (33 tests) 841ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/run.test.ts","duration_ms":841}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/register-plan-escape.test.ts"}
+ ✓ tests/src/exec/run/change-scope.test.ts (82 tests) 580ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/change-scope.test.ts","duration_ms":580}
+[parent-validation:test-file] {"event":"start","file":"tests/src/job/job.test.ts"}
+before
+  
+  
+docs/selected.md
+ ✓ tests/src/job/job.test.ts (41 tests) 293ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/job/job.test.ts","duration_ms":293}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/section.test.ts"}
+ ✓ tests/src/register/section.test.ts (28 tests) 189ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/section.test.ts","duration_ms":189}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/parent-validation.test.ts"}
+ ✓ tests/src/exec/parent-validation.test.ts (48 tests) 338ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/parent-validation.test.ts","duration_ms":338}
+ ✓ tests/src/exec/register-plan-escape.test.ts (36 tests) 1537ms
+     ✓ approach の有無によらず、共通の規約は参照パスと要点だけを本文に載せる  893ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/register-plan-escape.test.ts","duration_ms":1537}
+[parent-validation:test-file] {"event":"start","file":"tests/src/docs/doc-index.test.ts"}
+ ✓ tests/src/docs/doc-index.test.ts (28 tests) 44ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/docs/doc-index.test.ts","duration_ms":44}
+[parent-validation:test-file] {"event":"start","file":"tests/src/kata/command.test.ts"}
+ ✓ tests/src/kata/command.test.ts (37 tests) 136ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/kata/command.test.ts","duration_ms":136}
+[parent-validation:test-file] {"event":"start","file":"tests/src/schedule/strategy-generate.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/run.test.ts"}
+ ✓ tests/src/exec/run/run.test.ts (53 tests) 17ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/run.test.ts","duration_ms":17}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/watch-scan.test.ts"}
+ ✓ tests/src/schedule/strategy-generate.test.ts (24 tests) 472ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/schedule/strategy-generate.test.ts","duration_ms":472}
+ ✓ tests/src/exec/watch-scan.test.ts (28 tests) 81ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/watch-scan.test.ts","duration_ms":81}
+[parent-validation:test-file] {"event":"start","file":"tests/src/kata/kata.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/schedule/build.test.ts"}
+ ✓ tests/src/kata/kata.test.ts (37 tests) 112ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/kata/kata.test.ts","duration_ms":112}
+ ✓ tests/src/schedule/build.test.ts (18 tests) 41ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/schedule/build.test.ts","duration_ms":41}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/item.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/agent-config.test.ts"}
+ ✓ tests/src/register/item.test.ts (55 tests) 225ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/item.test.ts","duration_ms":225}
+ ✓ tests/src/exec/agent-config.test.ts (54 tests) 273ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/agent-config.test.ts","duration_ms":273}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/worktree.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/docs/yaml-pages.test.ts"}
+ ✓ tests/src/exec/worktree.test.ts (49 tests) 29ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/worktree.test.ts","duration_ms":29}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/plan.test.ts"}
+ ✓ tests/src/catalog/plan.test.ts (42 tests) 93ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/plan.test.ts","duration_ms":93}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/generate.test.ts"}
+ ✓ tests/src/docs/yaml-pages.test.ts (48 tests) 383ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/docs/yaml-pages.test.ts","duration_ms":383}
+ ✓ tests/src/catalog/generate.test.ts (21 tests) 70ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/generate.test.ts","duration_ms":70}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/build.test.ts"}
+ ✓ tests/src/catalog/build.test.ts (65 tests) 25ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/build.test.ts","duration_ms":25}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/commit-type-scope.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/validate-records.test.ts"}
+ ✓ tests/src/register/commit-type-scope.test.ts (43 tests) 278ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/commit-type-scope.test.ts","duration_ms":278}
+ ✓ tests/src/exec/validate-records.test.ts (28 tests) 270ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/validate-records.test.ts","duration_ms":270}
+[parent-validation:test-file] {"event":"start","file":"tests/src/schedule/task-id.test.ts"}
+ ✓ tests/src/schedule/task-id.test.ts (7 tests) 52ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/schedule/task-id.test.ts","duration_ms":52}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/register.test.ts"}
+ ✓ tests/src/exec/register.test.ts (44 tests) 12ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/register.test.ts","duration_ms":12}
+[parent-validation:test-file] {"event":"start","file":"tests/src/routine/routine.test.ts"}
+ ✓ tests/src/routine/routine.test.ts (36 tests) 79ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/routine/routine.test.ts","duration_ms":79}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/specdojo-config-repos.test.ts"}
+ ✓ tests/src/shared/specdojo-config-repos.test.ts (62 tests) 138ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/specdojo-config-repos.test.ts","duration_ms":138}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run-records.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/triggers.test.ts"}
+ ✓ tests/src/exec/run-records.test.ts (29 tests) 137ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run-records.test.ts","duration_ms":137}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/history.test.ts"}
+ ✓ tests/src/register/history.test.ts (17 tests) 49ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/history.test.ts","duration_ms":49}
+ ✓ tests/src/grade/triggers.test.ts (20 tests) 293ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/triggers.test.ts","duration_ms":293}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/specdojo-config.test.ts"}
+ ✓ tests/src/shared/specdojo-config.test.ts (39 tests) 61ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/specdojo-config.test.ts","duration_ms":61}
+[parent-validation:test-file] {"event":"start","file":"tests/src/deliverable/scaffold.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/orchestrator.test.ts"}
+ ✓ tests/src/commands/orchestrator.test.ts (17 tests) 14ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/orchestrator.test.ts","duration_ms":14}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/evidence.test.ts"}
+ ✓ tests/src/deliverable/scaffold.test.ts (10 tests) 197ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/deliverable/scaffold.test.ts","duration_ms":197}
+ ✓ tests/src/exec/evidence.test.ts (15 tests) 84ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/evidence.test.ts","duration_ms":84}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/pipeline-state.test.ts"}
+ ✓ tests/src/exec/pipeline-state.test.ts (10 tests) 107ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/pipeline-state.test.ts","duration_ms":107}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/condense.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/task-repos.test.ts"}
+ ✓ tests/src/exec/task-repos.test.ts (42 tests) 7ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/task-repos.test.ts","duration_ms":7}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/release-all-blocked.test.ts"}
+ ✓ tests/src/exec/release-all-blocked.test.ts (22 tests) 111ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/release-all-blocked.test.ts","duration_ms":111}
+ ✓ tests/src/exec/condense.test.ts (20 tests) 614ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/condense.test.ts","duration_ms":614}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/plan-conventions.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/draft-plan.test.ts"}
+ ✓ tests/src/exec/plan-conventions.test.ts (18 tests) 140ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/plan-conventions.test.ts","duration_ms":140}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/result.test.ts"}
+ ✓ tests/src/grade/result.test.ts (15 tests) 43ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/result.test.ts","duration_ms":43}
+[parent-validation:test-file] {"event":"start","file":"tests/src/review/plan.test.ts"}
+ ✓ tests/src/review/plan.test.ts (18 tests) 102ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/review/plan.test.ts","duration_ms":102}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/external-project.test.ts"}
+0.10.0
+0.4.5
+0.4.5
+ ✓ tests/src/register/external-project.test.ts (23 tests) 35ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/external-project.test.ts","duration_ms":35}
+[parent-validation:test-file] {"event":"start","file":"tests/src/review/grade.test.ts"}
+ ✓ tests/src/exec/draft-plan.test.ts (15 tests) 789ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/draft-plan.test.ts","duration_ms":789}
+ ✓ tests/src/review/grade.test.ts (20 tests) 27ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/review/grade.test.ts","duration_ms":27}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/specdojo-config-command.test.ts"}
+ ✓ tests/src/shared/specdojo-config-command.test.ts (16 tests) 61ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/specdojo-config-command.test.ts","duration_ms":61}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/track-filter.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/size-metrics.test.ts"}
+ ✓ tests/src/grade/size-metrics.test.ts (15 tests) 81ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/size-metrics.test.ts","duration_ms":81}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/approach.test.ts"}
+ ✓ tests/src/exec/run/track-filter.test.ts (20 tests) 367ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/track-filter.test.ts","duration_ms":367}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/local-config.test.ts"}
+ ✓ tests/src/shared/local-config.test.ts (22 tests) 111ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/local-config.test.ts","duration_ms":111}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/validation-metrics.test.ts"}
+ ✓ tests/src/exec/validation-metrics.test.ts (11 tests) 269ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/validation-metrics.test.ts","duration_ms":269}
+ ✓ tests/src/register/approach.test.ts (22 tests) 1030ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/approach.test.ts","duration_ms":1030}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/finding-cause.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/orchestrator-handoff.test.ts"}
+ ✓ tests/src/commands/orchestrator-handoff.test.ts (14 tests) 11ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/orchestrator-handoff.test.ts","duration_ms":11}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/review-kata.test.ts"}
+  [grade] checking docs/overview.md (--target deliverable)
+  [grade] checking rulebook: docs/ja/specdojo/rulebooks/test-rulebook.md (--target kata)
+  [grade] checking sample: specdojo:test-sample: docs/ja/specdojo/samples/test-sample.md (--target kata)
+  [grade] executed: run id test
+  [grade] checking docs/overview.md (--target deliverable)
+  [grade] checking rulebook: docs/ja/specdojo/rulebooks/test-rulebook.md (--target kata)
+  [grade] checking sample: specdojo:test-sample: docs/ja/specdojo/samples/test-sample.md (--target kata)
+  [grade] executed: run id test
+  [grade] checking docs/overview.md (--target deliverable)
+  [grade] checking rulebook: docs/ja/specdojo/rulebooks/test-rulebook.md (--target kata)
+  [grade] checking sample: specdojo:test-sample: docs/ja/specdojo/samples/test-sample.md (--target kata)
+  [grade] executed: run id test
+ ✓ tests/src/grade/finding-cause.test.ts (20 tests) 484ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/finding-cause.test.ts","duration_ms":484}
+  [grade] checking docs/ja/specdojo/samples/test-sample.md (--target kata)
+  [grade] checking rulebook: docs/ja/specdojo/rulebooks/test-rulebook.md (--target kata)
+  [grade] executed: run id test
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/catalogless-target.test.ts"}
+ ✓ tests/src/exec/review-kata.test.ts (18 tests) 338ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/review-kata.test.ts","duration_ms":338}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/frontier.test.ts"}
+ ✓ tests/src/exec/frontier.test.ts (20 tests) 28ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/frontier.test.ts","duration_ms":28}
+[parent-validation:test-file] {"event":"start","file":"tests/src/schedule/command.test.ts"}
+ ✓ tests/src/schedule/command.test.ts (13 tests) 26ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/schedule/command.test.ts","duration_ms":26}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/merge.test.ts"}
+ ✓ tests/src/catalog/merge.test.ts (12 tests) 35ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/merge.test.ts","duration_ms":35}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/workspace-scaffold.test.ts"}
+ ✓ tests/src/shared/workspace-scaffold.test.ts (11 tests) 11ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/workspace-scaffold.test.ts","duration_ms":11}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/plan-command.test.ts"}
+ ✓ tests/src/catalog/plan-command.test.ts (10 tests) 240ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/plan-command.test.ts","duration_ms":240}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/schedule/ready.test.ts"}
+ ✓ tests/src/exec/schedule/ready.test.ts (17 tests) 14ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/schedule/ready.test.ts","duration_ms":14}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/strategy.test.ts"}
+ ✓ tests/src/exec/strategy.test.ts (12 tests) 11ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/strategy.test.ts","duration_ms":11}
+[parent-validation:test-file] {"event":"start","file":"tests/src/dashboard/timeline-build.test.ts"}
+ ✓ tests/src/dashboard/timeline-build.test.ts (19 tests) 26ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/dashboard/timeline-build.test.ts","duration_ms":26}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/epic.test.ts"}
+ ✓ tests/src/register/epic.test.ts (13 tests) 432ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/epic.test.ts","duration_ms":432}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/related-tests.test.ts"}
+ ✓ tests/src/exec/related-tests.test.ts (24 tests) 23ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/related-tests.test.ts","duration_ms":23}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/scaffold.test.ts"}
+ ✓ tests/src/register/catalogless-target.test.ts (27 tests) 2967ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/catalogless-target.test.ts","duration_ms":2967}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/deliverable.test.ts"}
+ ✓ tests/src/exec/deliverable.test.ts (15 tests) 120ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/deliverable.test.ts","duration_ms":120}
+ ✓ tests/src/catalog/scaffold.test.ts (67 tests) 1055ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/scaffold.test.ts","duration_ms":1055}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/resolve-command.test.ts"}
+ ✓ tests/src/exec/run/resolve-command.test.ts (21 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/resolve-command.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/index.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/dependency.test.ts"}
+ ✓ tests/src/register/dependency.test.ts (22 tests) 39ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/dependency.test.ts","duration_ms":39}
+ ✓ tests/src/catalog/index.test.ts (9 tests) 91ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/index.test.ts","duration_ms":91}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/lock.test.ts"}
+ ✓ tests/src/exec/run/lock.test.ts (12 tests) 111ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/lock.test.ts","duration_ms":111}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/human-task-skip.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/build-freshness.test.ts"}
+ ✓ tests/src/exec/run/human-task-skip.test.ts (11 tests) 102ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/human-task-skip.test.ts","duration_ms":102}
+ ✓ tests/src/commands/build-freshness.test.ts (14 tests) 120ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/build-freshness.test.ts","duration_ms":120}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/agent-config-command.test.ts"}
+ ✓ tests/src/exec/agent-config-command.test.ts (21 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/agent-config-command.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/schedule/validation.test.ts"}
+ ✓ tests/src/exec/schedule/validation.test.ts (13 tests) 34ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/schedule/validation.test.ts","duration_ms":34}
+[parent-validation:test-file] {"event":"start","file":"tests/src/update/run.test.ts"}
+ ✓ tests/src/update/run.test.ts (12 tests) 266ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/update/run.test.ts","duration_ms":266}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/dist-freshness.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/cli-verb-taxonomy.test.ts"}
+ ✓ tests/src/shared/dist-freshness.test.ts (22 tests) 35ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/dist-freshness.test.ts","duration_ms":35}
+ ❯ tests/src/cli-verb-taxonomy.test.ts (20 tests | 5 failed) 33ms
+     ✓ retains all six build entries for automation while hiding them from command lists 5ms
+     ✓ offers provider setup under config while retaining the exec compatibility entry 4ms
+     ✓ rejects 'config' scaffold --global with [] before writing 3ms
+     ✓ rejects 'config' scaffold --global with [ '--workspace' ] before writing 1ms
+     ✓ rejects 'config' scaffold --global with [ '--provider', 'claude' ] before writing 1ms
+     ✓ rejects 'config' scaffold --global with [ '--provider', 'codex' ] before writing 1ms
+     ✓ rejects 'config' scaffold --global with [ '--provider', 'copilot' ] before writing 1ms
+     ✓ rejects 'config' scaffold --global with [ '--provider', 'opencode' ] before writing 1ms
+     × rejects 'exec' scaffold --global with [] before writing 4ms
+     × rejects 'exec' scaffold --global with [ '--provider', 'claude' ] before writing 2ms
+     × rejects 'exec' scaffold --global with [ '--provider', 'codex' ] before writing 2ms
+     × rejects 'exec' scaffold --global with [ '--provider', 'copilot' ] before writing 1ms
+     × rejects 'exec' scaffold --global with [ '--provider', 'opencode' ] before writing 1ms
+     ✓ registers deliverable scaffold and removes catalog generate 0ms
+     ✓ registers exec refresh and removes exec build 1ms
+     ✓ registers the grade list/plan/apply/validate/run workflow 1ms
+     ✓ hides internal commands from help while keeping them registered (PJR-R7BQ) 2ms
+     ✓ accepts the grading reference on grade apply 0ms
+     ✓ offers reference selection as an opt-in on grade plan 0ms
+     ✓ offers stored-result filters on every grade workflow command 1ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/cli-verb-taxonomy.test.ts","duration_ms":33}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/plans-grade-findings.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/trial.test.ts"}
+ ✓ tests/src/exec/trial.test.ts (7 tests) 45ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/trial.test.ts","duration_ms":45}
+[parent-validation:test-file] {"event":"start","file":"tests/src/routine/execution.test.ts"}
+ ✓ tests/src/exec/plans-grade-findings.test.ts (25 tests) 264ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/plans-grade-findings.test.ts","duration_ms":264}
+ ✓ tests/src/routine/execution.test.ts (7 tests) 63ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/routine/execution.test.ts","duration_ms":63}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/post-integration.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/repo-results.test.ts"}
+ ✓ tests/src/exec/post-integration.test.ts (34 tests) 35ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/post-integration.test.ts","duration_ms":35}
+ ✓ tests/src/grade/repo-results.test.ts (5 tests) 123ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/repo-results.test.ts","duration_ms":123}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/protection-handoff.test.ts"}
+ ✓ tests/src/exec/protection-handoff.test.ts (13 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/protection-handoff.test.ts","duration_ms":5}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/planning.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/git.test.ts"}
+ ✓ tests/src/commands/git.test.ts (58 tests) 20ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/git.test.ts","duration_ms":20}
+ ✓ tests/src/register/planning.test.ts (12 tests) 212ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/planning.test.ts","duration_ms":212}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/event-merge.test.ts"}
+ ✓ tests/src/register/event-merge.test.ts (7 tests) 23ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/event-merge.test.ts","duration_ms":23}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/specdojo-config-external-projects.test.ts"}
+ ✓ tests/src/shared/specdojo-config-external-projects.test.ts (17 tests) 25ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/specdojo-config-external-projects.test.ts","duration_ms":25}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/night-orchestrator.test.ts"}
+[night] approved queue (1/10): PJR-AB12
+  PJR-AB12  success  transition=review  commit=committed abc123
+[night] morning report: execution/reports/night-orchestrator/night-orchestrator-20261203T224001158Z.md
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/schedule/cpm.test.ts"}
+ ✓ tests/src/exec/schedule/cpm.test.ts (17 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/schedule/cpm.test.ts","duration_ms":5}
+ ✓ tests/src/commands/night-orchestrator.test.ts (8 tests) 170ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/night-orchestrator.test.ts","duration_ms":170}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/exec.test.ts"}
+ ✓ tests/src/exec/exec.test.ts (9 tests) 8ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/exec.test.ts","duration_ms":8}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/reference-directories.test.ts"}
+ ✓ tests/src/shared/reference-directories.test.ts (29 tests) 63ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/reference-directories.test.ts","duration_ms":63}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/watch-remedy.test.ts"}
+ ✓ tests/src/exec/watch-remedy.test.ts (17 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/watch-remedy.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/date.test.ts"}
+ ✓ tests/src/register/date.test.ts (27 tests) 17ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/date.test.ts","duration_ms":17}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/worktree-ops.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/resume-notes.test.ts"}
+ ✓ tests/src/exec/run/resume-notes.test.ts (14 tests) 42ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/resume-notes.test.ts","duration_ms":42}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/event-msg-default.test.ts"}
+ ✓ tests/src/exec/event-msg-default.test.ts (7 tests) 49ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/event-msg-default.test.ts","duration_ms":49}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/track-domains.test.ts"}
+ ✓ tests/src/register/track-domains.test.ts (7 tests) 39ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/track-domains.test.ts","duration_ms":39}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/input.test.ts"}
+ ✓ tests/src/register/input.test.ts (17 tests) 134ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/input.test.ts","duration_ms":134}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/unblock-claim-owner.test.ts"}
+ ✓ tests/src/exec/unblock-claim-owner.test.ts (11 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/unblock-claim-owner.test.ts","duration_ms":5}
+result-markdownlint: result execution/runs/schedule/TASK/TASK/result.md not found; skipped pre-commit lint
+ ✓ tests/src/exec/worktree-ops.test.ts (15 tests) 1444ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/worktree-ops.test.ts","duration_ms":1444}
+[parent-validation:test-file] {"event":"start","file":"tests/src/job/noop.test.ts"}
+ ✓ tests/src/job/noop.test.ts (11 tests) 54ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/job/noop.test.ts","duration_ms":54}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/watch-control.test.ts"}
+ ✓ tests/src/exec/watch-control.test.ts (17 tests) 16ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/watch-control.test.ts","duration_ms":16}
+[parent-validation:test-file] {"event":"start","file":"tests/docs/specdojo/schemas/sch-strategy-schema.test.ts"}
+ ✓ tests/docs/specdojo/schemas/sch-strategy-schema.test.ts (12 tests) 25ms
+[parent-validation:test-file] {"event":"end","file":"tests/docs/specdojo/schemas/sch-strategy-schema.test.ts","duration_ms":25}
+[parent-validation:test-file] {"event":"start","file":"tests/src/dashboard/epic-plan.test.ts"}
+ ✓ tests/src/dashboard/epic-plan.test.ts (18 tests) 16ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/dashboard/epic-plan.test.ts","duration_ms":16}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/schedule/calendar.test.ts"}
+ ✓ tests/src/exec/schedule/calendar.test.ts (27 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/schedule/calendar.test.ts","duration_ms":5}
+[parent-validation:test-file] {"event":"start","file":"tests/src/docs/yaml-tables.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/plan-generate.test.ts"}
+ ✓ tests/src/catalog/plan-generate.test.ts (5 tests) 22ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/plan-generate.test.ts","duration_ms":22}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/specdojo-gitignore.test.ts"}
+ ✓ tests/src/shared/specdojo-gitignore.test.ts (17 tests) 21ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/specdojo-gitignore.test.ts","duration_ms":21}
+ ✓ tests/src/docs/yaml-tables.test.ts (38 tests) 305ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/docs/yaml-tables.test.ts","duration_ms":305}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/plan-implementation-evidence.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/pinned-rate-limit.test.ts"}
+Rate limit detected for pinned agent pinned. Waiting until 2026-12-03T22:41:04.457Z before resuming the same stage.
+resumed
+Rate limit detected for pinned agent primary. Falling back to fallback at 2026-12-03T22:40:04.599Z.
+fallback complete
+Connection error detected for pinned agent primary-reporter. Falling back to fallback-reporter at 2026-12-03T22:40:04.732Z.
+fallback reporter complete
+ ✓ tests/src/exec/run/pinned-rate-limit.test.ts (5 tests) 464ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/pinned-rate-limit.test.ts","duration_ms":464}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/register-multiple-ids.test.ts"}
+ ✓ tests/src/exec/register-multiple-ids.test.ts (17 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/register-multiple-ids.test.ts","duration_ms":4}
+ ✓ tests/src/exec/plan-implementation-evidence.test.ts (17 tests) 878ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/plan-implementation-evidence.test.ts","duration_ms":878}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/result-markdownlint.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/reopen-command.test.ts"}
+ ✓ tests/src/exec/reopen-command.test.ts (3 tests) 60ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/reopen-command.test.ts","duration_ms":60}
+ ✓ tests/src/exec/result-markdownlint.test.ts (10 tests) 266ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/result-markdownlint.test.ts","duration_ms":266}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/based-on.test.ts"}
+ ✓ tests/src/catalog/based-on.test.ts (10 tests) 15ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/based-on.test.ts","duration_ms":15}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/agent-config-allow-commands.test.ts"}
+ ✓ tests/src/exec/agent-config-allow-commands.test.ts (31 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/agent-config-allow-commands.test.ts","duration_ms":5}
+[parent-validation:test-file] {"event":"start","file":"tests/src/routine/busy-skip.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/shorten-run-dirs.test.ts"}
+ ✓ tests/src/exec/shorten-run-dirs.test.ts (6 tests) 51ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/shorten-run-dirs.test.ts","duration_ms":51}
+ ✓ tests/src/routine/busy-skip.test.ts (11 tests) 117ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/routine/busy-skip.test.ts","duration_ms":117}
+[parent-validation:test-file] {"event":"start","file":"tests/src/update/generated-drift.test.ts"}
+ ✓ tests/src/update/generated-drift.test.ts (7 tests) 112ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/update/generated-drift.test.ts","duration_ms":112}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/register-product-message.test.ts"}
+ ✓ tests/src/exec/register-product-message.test.ts (28 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/register-product-message.test.ts","duration_ms":5}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/build-command.test.ts"}
+ ✓ tests/src/commands/build-command.test.ts (26 tests) 12ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/build-command.test.ts","duration_ms":12}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/shared.test.ts"}
+ ✓ tests/src/exec/shared.test.ts (28 tests) 8ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/shared.test.ts","duration_ms":8}
+[parent-validation:test-file] {"event":"start","file":"tests/src/docs/template-resolution.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/repo-trace.test.ts"}
+ ✓ tests/src/docs/template-resolution.test.ts (7 tests) 15ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/docs/template-resolution.test.ts","duration_ms":15}
+ ✓ tests/src/exec/repo-trace.test.ts (12 tests) 31ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/repo-trace.test.ts","duration_ms":31}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/agent.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/smoke.test.ts"}
+ ✓ tests/src/exec/smoke.test.ts (21 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/smoke.test.ts","duration_ms":5}
+Wrote agent stdout: /tmp/specdojo-agent-command-Gd92qL/outputs/response.txt
+Wrote agent stdout: /tmp/specdojo-agent-command-NrAu7h/outputs/partial.txt
+ ✓ tests/src/commands/agent.test.ts (3 tests) 79ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/agent.test.ts","duration_ms":79}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/plans-generated-kata.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/register-scope.test.ts"}
+ ✓ tests/src/exec/run/register-scope.test.ts (7 tests) 111ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/register-scope.test.ts","duration_ms":111}
+ ✓ tests/src/exec/plans-generated-kata.test.ts (9 tests) 502ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/plans-generated-kata.test.ts","duration_ms":502}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/parent-validation-gate.test.ts"}
+ ✓ tests/src/exec/run/parent-validation-gate.test.ts (3 tests) 43ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/parent-validation-gate.test.ts","duration_ms":43}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/register-post-review.test.ts"}
+ ✓ tests/src/exec/register-post-review.test.ts (13 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/register-post-review.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/init-isolation.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/watch-wait.test.ts"}
+ ✓ tests/src/commands/init-isolation.test.ts (6 tests) 30ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/init-isolation.test.ts","duration_ms":30}
+ ✓ tests/src/exec/watch-wait.test.ts (11 tests) 10ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/watch-wait.test.ts","duration_ms":10}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/schedule/hash.test.ts"}
+ ✓ tests/src/exec/schedule/hash.test.ts (5 tests) 12ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/schedule/hash.test.ts","duration_ms":12}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/schedule/progress.test.ts"}
+ ✓ tests/src/exec/schedule/progress.test.ts (9 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/schedule/progress.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/worktree-yaml-pages.test.ts"}
+ ✓ tests/src/exec/worktree-yaml-pages.test.ts (7 tests) 6ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/worktree-yaml-pages.test.ts","duration_ms":6}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/platform-spawn.test.ts"}
+ ✓ tests/src/shared/platform-spawn.test.ts (13 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/platform-spawn.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/update/scaffold-drift.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/agent-timeout.test.ts"}
+ ✓ tests/src/exec/run/agent-timeout.test.ts (14 tests) 6ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/agent-timeout.test.ts","duration_ms":6}
+ ✓ tests/src/update/scaffold-drift.test.ts (8 tests) 109ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/update/scaffold-drift.test.ts","duration_ms":109}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/project.test.ts"}
+ ✓ tests/src/exec/project.test.ts (7 tests) 11ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/project.test.ts","duration_ms":11}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/yaml.test.ts"}
+ ✓ tests/src/grade/yaml.test.ts (13 tests) 7ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/yaml.test.ts","duration_ms":7}
+[parent-validation:test-file] {"event":"start","file":"tests/src/routine/storage.test.ts"}
+ ✓ tests/src/routine/storage.test.ts (7 tests) 24ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/routine/storage.test.ts","duration_ms":24}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/executor-report-contract.test.ts"}
+ ✓ tests/src/exec/executor-report-contract.test.ts (11 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/executor-report-contract.test.ts","duration_ms":5}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/downgrade-unfilled.test.ts"}
+ ✓ tests/src/exec/run/downgrade-unfilled.test.ts (9 tests) 9ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/downgrade-unfilled.test.ts","duration_ms":9}
+[parent-validation:test-file] {"event":"start","file":"tests/src/dashboard/timeline-catalog-status.test.ts"}
+ ✓ tests/src/dashboard/timeline-catalog-status.test.ts (9 tests) 9ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/dashboard/timeline-catalog-status.test.ts","duration_ms":9}
+[parent-validation:test-file] {"event":"start","file":"tests/src/schedule/approach.test.ts"}
+ ✓ tests/src/schedule/approach.test.ts (3 tests) 19ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/schedule/approach.test.ts","duration_ms":19}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/executor-outcome-checks.test.ts"}
+ ✓ tests/src/exec/executor-outcome-checks.test.ts (10 tests) 11ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/executor-outcome-checks.test.ts","duration_ms":11}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/mechanical-result.test.ts"}
+ ✓ tests/src/exec/mechanical-result.test.ts (3 tests) 80ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/mechanical-result.test.ts","duration_ms":80}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/format.test.ts"}
+ ✓ tests/src/exec/format.test.ts (8 tests) 61ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/format.test.ts","duration_ms":61}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/kata-documents.test.ts"}
+ ✓ tests/src/grade/kata-documents.test.ts (9 tests) 20ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/kata-documents.test.ts","duration_ms":20}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/nightly-integration-tests.test.ts"}
+ ✓ tests/src/commands/nightly-integration-tests.test.ts (10 tests) 64ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/nightly-integration-tests.test.ts","duration_ms":64}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/view-order.test.ts"}
+ ✓ tests/src/register/view-order.test.ts (4 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/view-order.test.ts","duration_ms":5}
+[parent-validation:test-file] {"event":"start","file":"tests/tools/catalog-validate-if-configured.test.ts"}
+ ✓ tests/tools/catalog-validate-if-configured.test.ts (5 tests) 44ms
+[parent-validation:test-file] {"event":"end","file":"tests/tools/catalog-validate-if-configured.test.ts","duration_ms":44}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/resolve-claiming-actor.test.ts"}
+ ✓ tests/src/exec/run/resolve-claiming-actor.test.ts (8 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/resolve-claiming-actor.test.ts","duration_ms":3}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/lock-command.test.ts"}
+ ✓ tests/src/exec/run/lock-command.test.ts (2 tests) 17ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/lock-command.test.ts","duration_ms":17}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/branch-push.test.ts"}
+ ✓ tests/src/register/branch-push.test.ts (6 tests) 12ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/branch-push.test.ts","duration_ms":12}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/schedule/historical-event-warning.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/authoring-sources.test.ts"}
+ ✓ tests/src/exec/schedule/historical-event-warning.test.ts (6 tests) 12ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/schedule/historical-event-warning.test.ts","duration_ms":12}
+ ✓ tests/src/register/authoring-sources.test.ts (7 tests) 15ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/authoring-sources.test.ts","duration_ms":15}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/schedule/gantt-chart-render.test.ts"}
+ ✓ tests/src/exec/schedule/gantt-chart-render.test.ts (4 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/schedule/gantt-chart-render.test.ts","duration_ms":3}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/reporter-repair.test.ts"}
+ ✓ tests/src/exec/reporter-repair.test.ts (8 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/reporter-repair.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/push-check.test.ts"}
+ ✓ tests/src/register/push-check.test.ts (8 tests) 6ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/push-check.test.ts","duration_ms":6}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/scheduler-command.test.ts"}
+ ✓ tests/src/exec/scheduler-command.test.ts (1 test) 53ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/scheduler-command.test.ts","duration_ms":53}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/resumed-coverage.test.ts"}
+ ✓ tests/src/exec/run/resumed-coverage.test.ts (4 tests) 6ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/resumed-coverage.test.ts","duration_ms":6}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/register-sync-config.test.ts"}
+ ✓ tests/src/shared/register-sync-config.test.ts (29 tests) 22ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/register-sync-config.test.ts","duration_ms":22}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/deferred-cleanup.test.ts"}
+ ✓ tests/src/exec/run/deferred-cleanup.test.ts (4 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/deferred-cleanup.test.ts","duration_ms":2}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/markdown-format.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/repo-integration.test.ts"}
+ ✓ tests/src/exec/repo-integration.test.ts (4 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/repo-integration.test.ts","duration_ms":3}
+ ✓ tests/src/shared/markdown-format.test.ts (3 tests) 32ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/markdown-format.test.ts","duration_ms":32}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/build.test.ts"}
+ ✓ tests/src/commands/build.test.ts (7 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/build.test.ts","duration_ms":2}
+[parent-validation:test-file] {"event":"start","file":"tests/src/project/playbook.test.ts"}
+ ✓ tests/src/project/playbook.test.ts (6 tests) 5ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/project/playbook.test.ts","duration_ms":5}
+[parent-validation:test-file] {"event":"start","file":"tests/agent/helpers/orchestrator-scenario.test.ts"}
+ ✓ tests/agent/helpers/orchestrator-scenario.test.ts (6 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/agent/helpers/orchestrator-scenario.test.ts","duration_ms":3}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/block-after-actor-switch.test.ts"}
+ ✓ tests/src/exec/run/block-after-actor-switch.test.ts (2 tests) 9ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/block-after-actor-switch.test.ts","duration_ms":9}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/migrate-events.test.ts"}
+ ✓ tests/src/register/migrate-events.test.ts (4 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/migrate-events.test.ts","duration_ms":3}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/schedule-integration-lock.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/worker-pool.test.ts"}
+ ✓ tests/src/exec/run/worker-pool.test.ts (2 tests) 8ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/worker-pool.test.ts","duration_ms":8}
+ ✓ tests/src/exec/run/schedule-integration-lock.test.ts (2 tests) 213ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/schedule-integration-lock.test.ts","duration_ms":213}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/discovery-kata.test.ts"}
+ ✓ tests/src/grade/discovery-kata.test.ts (6 tests) 14ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/discovery-kata.test.ts","duration_ms":14}
+[parent-validation:test-file] {"event":"start","file":"tests/src/commands/guarded-push.test.ts"}
+ ✓ tests/src/commands/guarded-push.test.ts (31 tests) 8ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/commands/guarded-push.test.ts","duration_ms":8}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/commit-hook-skips.test.ts"}
+ ✓ tests/src/exec/commit-hook-skips.test.ts (5 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/commit-hook-skips.test.ts","duration_ms":3}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/task-view.test.ts"}
+ ✓ tests/src/exec/task-view.test.ts (3 tests) 10ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/task-view.test.ts","duration_ms":10}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/watch-diagnosis.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/spawn-self.test.ts"}
+ ✓ tests/src/shared/spawn-self.test.ts (5 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/spawn-self.test.ts","duration_ms":3}
+ ✓ tests/src/exec/watch-diagnosis.test.ts (4 tests) 72ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/watch-diagnosis.test.ts","duration_ms":72}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/plan-markdownlint.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/commit-message.test.ts"}
+ ✓ tests/src/register/commit-message.test.ts (7 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/commit-message.test.ts","duration_ms":2}
+ ✓ tests/src/exec/plan-markdownlint.test.ts (5 tests) 85ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/plan-markdownlint.test.ts","duration_ms":85}
+[parent-validation:test-file] {"event":"start","file":"tests/src/project/move-check.test.ts"}
+ ✓ tests/src/project/move-check.test.ts (5 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/project/move-check.test.ts","duration_ms":2}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/reporter-schema-check-skip.test.ts"}
+ ✓ tests/src/exec/reporter-schema-check-skip.test.ts (5 tests) 10ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/reporter-schema-check-skip.test.ts","duration_ms":10}
+[parent-validation:test-file] {"event":"start","file":"tests/src/job/sequence.test.ts"}
+ ✓ tests/src/job/sequence.test.ts (15 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/job/sequence.test.ts","duration_ms":3}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/resume.test.ts"}
+ ✓ tests/src/exec/run/resume.test.ts (4 tests) 8ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/resume.test.ts","duration_ms":8}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/scheduler-lock-async.test.ts"}
+ ✓ tests/src/exec/scheduler-lock-async.test.ts (2 tests) 6ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/scheduler-lock-async.test.ts","duration_ms":6}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/scaffold-viewpoints.test.ts"}
+ ✓ tests/src/exec/scaffold-viewpoints.test.ts (1 test) 19ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/scaffold-viewpoints.test.ts","duration_ms":19}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/handoff.test.ts"}
+ ✓ tests/src/exec/handoff.test.ts (3 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/handoff.test.ts","duration_ms":2}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run/explain-unrunnable-task.test.ts"}
+ ✓ tests/src/exec/run/explain-unrunnable-task.test.ts (3 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run/explain-unrunnable-task.test.ts","duration_ms":2}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/cross-project.test.ts"}
+ ✓ tests/src/register/cross-project.test.ts (6 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/cross-project.test.ts","duration_ms":2}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/template-locale.test.ts"}
+ ✓ tests/src/register/template-locale.test.ts (1 test) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/template-locale.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/empty-views.test.ts"}
+ ✓ tests/src/register/empty-views.test.ts (1 test) 33ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/empty-views.test.ts","duration_ms":33}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/worktree-ops-lifecycle.test.ts"}
+ ✓ tests/src/exec/worktree-ops-lifecycle.test.ts (3 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/worktree-ops-lifecycle.test.ts","duration_ms":3}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/review-template-table.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/shared-display-width.test.ts"}
+ ✓ tests/src/exec/shared-display-width.test.ts (9 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/shared-display-width.test.ts","duration_ms":2}
+ ✓ tests/src/exec/review-template-table.test.ts (1 test) 92ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/review-template-table.test.ts","duration_ms":92}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/ready-promotion.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/transition-commands.test.ts"}
+ ✓ tests/src/exec/ready-promotion.test.ts (2 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/ready-promotion.test.ts","duration_ms":3}
+ ✓ tests/src/register/transition-commands.test.ts (4 tests) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/transition-commands.test.ts","duration_ms":2}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/specdojo-config-env.test.ts"}
+ ✓ tests/src/shared/specdojo-config-env.test.ts (1 test) 2ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/specdojo-config-env.test.ts","duration_ms":2}
+
+ Test Files  1 failed | 206 passed (207)
+      Tests  5 failed | 4022 passed (4027)
+   Start at  07:39:37
+   Duration  36.02s (transform 3.56s, setup 2.73s, import 24.19s, tests 33.16s, environment 10ms)
+
+
+
+--- stderr ---
+stderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata
+grade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta
+
+error: unknown option '--reserve'
+error: unknown option '--local'
+error: unknown option '--strict-sync'
+error: unknown option '--integration-branch'
+error: unknown option '--integration-worktree'
+reporter failedproblem
+WARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > intent から文脈付き profile を生成し、human と agent の段・approach・依存順を保つ
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > 生成した strategy の task_suffix を引用符付きの文字列で書く
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > DCT・Timeline・intent・grade から混在 profile、owner、gate、依存を生成する
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > bootstrap-kata-set が wave-1 と同じ型の整備段・suffix・依存順を生成する
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > improve-kata が wave-1 と同じ型の整備段・suffix・依存順を生成する
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > bootstrap で同じ owner の成果物も not-needed の宣言ごとに段を分ける
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > rulebook-maintenance で同じ owner の成果物も not-needed の宣言ごとに段を分ける
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > improve-kata の recipe 直接指定は指定した型だけを見直す
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > improve-kata の sample 直接指定は指定した型だけを見直す
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > improve-kata の template 直接指定は指定した型だけを見直す
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > 既存 scope の local_ids を保ち、選択した成果物だけの strategy を再生成する
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > 既存 scope の local_ids がカタログに存在しない場合は停止する
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > owner を解決できない場合は推測せず停止する
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > intent 宣言が不足する場合は候補を返さない
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+WARN: timeline_path is deprecated. Use register epics and dashboard build.
+stderr | tests/src/schedule/strategy-generate.test.ts > strategy generator > schedule strategy generate CLI が正準パスへ strategy を生成する
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+unknown format "date" ignored in schema at path "./sch-common.schema.yaml#/$defs/Date"
+
+WARN: external_projects.customer.path "../missing-external" does not exist (project_id "remote", resolved to /tmp/missing-external). Operations using this external project will fail.
+WARN: external_projects.customer.path "external-project" does not exist (project_id "remote", resolved to /tmp/specdojo-orchestrator-external-i0jt7K/external-project). Operations using this external project will fail.
+WARN: external_projects.customer.path "../target" does not exist (project_id "target", resolved to /tmp/specdojo-external-register-unit-se2cwX/target). Operations using this external project will fail.
+WARN: external_projects.customer.path "../target" does not exist (project_id "target", resolved to /tmp/specdojo-external-register-unit-7PaP43/target). Operations using this external project will fail.
+[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed
+[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed
+WARN:  domain 'data-flow' already has a catalog: docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml. Treat it as a baseline and review the diff before regenerating.
+WARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.
+WARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.
+rate limit; retry-after: 60 seconds
+rate limit
+Cannot connect to API: ECONNREFUSED
+ECONNREFUSED
+WARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/src/cli-verb-taxonomy.test.ts > CLI generation verb taxonomy > rejects 'exec' scaffold --global with [] before writing
+ FAIL  tests/src/cli-verb-taxonomy.test.ts > CLI generation verb taxonomy > rejects 'exec' scaffold --global with [ '--provider', 'claude' ] before writing
+ FAIL  tests/src/cli-verb-taxonomy.test.ts > CLI generation verb taxonomy > rejects 'exec' scaffold --global with [ '--provider', 'codex' ] before writing
+ FAIL  tests/src/cli-verb-taxonomy.test.ts > CLI generation verb taxonomy > rejects 'exec' scaffold --global with [ '--provider', 'copilot' ] before writing
+ FAIL  tests/src/cli-verb-taxonomy.test.ts > CLI generation verb taxonomy > rejects 'exec' scaffold --global with [ '--provider', 'opencode' ] before writing
+AssertionError: expected '' to be '--global is not supported: user-level…' // Object.is equality
+
+- Expected
++ Received
+
+- --global is not supported: user-level settings generation is not supported for any provider. To generate repository settings, run: specdojo config scaffold --provider <name> (without --global).
+-
+
+ ❯ tests/src/cli-verb-taxonomy.test.ts:97:72
+     95|       await program.parseAsync([command, "scaffold", ...args, "--globa…
+     96|       expect(process.exitCode).toBe(1);
+     97|       expect(stderr.mock.calls.map(([text]) => String(text)).join(""))…
+       |                                                                        ^
+     98|         "--global is not supported: user-level settings generation is …
+     99|           "To generate repository settings, run: specdojo config scaff…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+

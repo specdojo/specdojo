@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "project_id": "prj-0001",
+  "target": "kata",
+  "document": "docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md",
+  "content_hash": "dc72a2d8c3108970a0815b8fb7b1200b31d3bf663a89207bfb67975a4b04e892",
+  "stage_completed": 0,
+  "stage_failed": 1,
+  "stage_total": 1,
+  "consecutive_failures": 1,
+  "max_failures": 3,
+  "last_run_id": "hfr7-kata-r2-2026-12-03",
+  "updated_at": "2026-12-02T22:33:15.082Z"
+}

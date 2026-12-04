@@ -77,3 +77,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ab722350dd734af8a3006ee83264a5e6
+- v: 1
+  id: reg_d18730740dd149c18c32312a26e03c22
+  ts: "2026-11-30T12:53:21Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-30）が通った。2026-11-30 に indie の承認のもと prj-0001 で branch-refresh を流し、2 本の専用ブランチの .github と lefthook.yml が develop と同じになり、その後の記帳の push で workflow が動かないことを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: specdojo register branch-refresh で、専用ブランチへ統合ブランチを取り込めるようにし、取り込んだ merge を専用ブランチの検査で許すようにした
+  previous_event_id: reg_a4dfd0fcd70144a7bfb81bb9be7d24e2

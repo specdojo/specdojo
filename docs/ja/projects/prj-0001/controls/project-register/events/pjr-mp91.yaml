@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_96c4a83386d547fb8a5eb887ee9c9c18
+  ts: "2026-11-30T14:32:05Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 初期セットアップ（P-01）の BPS を作る
+    - field: description
+      from: ""
+      to: 業務プロセス領域 P-01 の BPS（bps-init-required・bps-init-optional）を、今の SpecDojo の動きから復元して作る
+    - field: input
+      from: ""
+      to: '["indie の判断（2026-11-30）: BPS は AK5V の照合に要る分（案 B）を先に作り、時間が余れば残りにも着手する。担当 BA・期限 2026-12-31 はオーケストレーターの推奨"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-AK5V"]'
+- v: 1
+  id: reg_1f255dfc88364960a6b988610196d602
+  ts: "2026-11-30T14:32:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_96c4a83386d547fb8a5eb887ee9c9c18
+- v: 1
+  id: reg_fa33f6e6e75f4d2f9a94a997721c9b16
+  ts: "2026-11-30T16:12:31Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1f255dfc88364960a6b988610196d602
+- v: 1
+  id: reg_b749f21418384088be05e197334a3e66
+  ts: "2026-11-30T16:18:51Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_fa33f6e6e75f4d2f9a94a997721c9b16
+- v: 1
+  id: reg_580488099a6846b3af6d0b369f8e42f9
+  ts: "2026-11-30T18:15:33Z"
+  action: update
+  actor: SpecDojo
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_b749f21418384088be05e197334a3e66
+- v: 1
+  id: reg_a03b15cf4ab04f8581e3b45f08782e45
+  ts: "2026-11-30T18:17:04Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_580488099a6846b3af6d0b369f8e42f9
+- v: 1
+  id: reg_9b96bedb14d244ee8125d02b09dbc670
+  ts: "2026-11-30T18:24:45Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a03b15cf4ab04f8581e3b45f08782e45
+- v: 1
+  id: reg_6acb0d5df8a84fdda6287a0dc616095e
+  ts: "2026-11-30T19:08:26Z"
+  action: update
+  actor: SpecDojo
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_9b96bedb14d244ee8125d02b09dbc670
+- v: 1
+  id: reg_a800c4a5a18046ad81c9f7866c4b6a4f
+  ts: "2026-11-30T19:09:43Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_6acb0d5df8a84fdda6287a0dc616095e
+- v: 1
+  id: reg_4cc73794af964bfd81472e0035428e31
+  ts: "2026-11-30T19:12:44Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a800c4a5a18046ad81c9f7866c4b6a4f
+- v: 1
+  id: reg_299a44ded9ff48aebb0f7a0de26bb10a
+  ts: "2026-11-30T19:26:08Z"
+  action: update
+  actor: SpecDojo
+  from_status: review
+  to_status: review
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_4cc73794af964bfd81472e0035428e31

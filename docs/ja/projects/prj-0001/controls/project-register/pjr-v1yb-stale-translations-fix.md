@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v1yb-stale-translations-fix
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-11-30T12:39:39Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-30T15:29:46Z"
+  conclusion: 英語版の civic-tech-starter-guide と pjr-rulebook を正本の今の内容で訳し直し、docs/en/index.md に translated_from を足した
   derived_from:
     - PJR-HTYM
 ---
@@ -39,14 +41,24 @@ PJR-4N4K の index stale-translations で見つかった、正本より古い英
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                 | 担当 | 状態 | メモ                                                                                                                                               |
+| --- | ---------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 英語版 3 件の `translated_from` 更新と本文の訳し直し | BA   | done | `civic-tech-starter-guide` は本文を訳し直し、`pjr-rulebook` は本文が既に合っており commit のみ更新、`docs/en/index.md` は `translated_from` を追加 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `docs/en/specdojo/guides/civic-tech-starter-guide.md`: 日本語版の手直し（用語表、理解の負債の定義の置き換え、まず todo 1 件から始める流れ、`Creating several kata together` の節）に合わせて訳し直し、`translated_from` を `eff0b0e530` にした。
+- `docs/en/specdojo/rulebooks/pjr-rulebook.md`: 本文は既に日本語版の `note` の終端の変更を反映していたため、`translated_from` を `c48c3df0d6` に更新した。
+- `docs/en/index.md`: `translated_from`（`2e517bd24d`）を持つ frontmatter を追加した。
+- `specdojo index stale-translations --strict` は、対象 3 件を出さなくなった。別件の `quick-start-guide`（英語版が日本語版より古い）が 1 件残る。本 todo の範囲外のため直していない。
+- 保護された設定は変更していない。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: Documentation
+- 文案: 英語版の `civic-tech-starter-guide`・`pjr-rulebook` を日本語版に合わせて更新し、`docs/en/index.md` に翻訳元の情報を追加した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:civic-tech-starter-guide]]
+- [[specdojo:pjr-rulebook]]

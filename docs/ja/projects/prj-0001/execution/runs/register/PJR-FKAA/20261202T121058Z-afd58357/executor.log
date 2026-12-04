@@ -1,0 +1,15 @@
+1 回目の型検査で落ちた原因を直しました。ただし `npm run typecheck` も単体テストも、このサンドボックスではまだ流していません。修正が効いたかどうかは、このあと親の runner が流す検査で決まります。
+
+- **型エラーの修正:** 原因は `tests/packages/docs-site/kata-staging.test.ts` の 159・161 行目です。外側で `let` 宣言した `root` をクロージャの中で使っていたため、型が `string | undefined` に戻っていました。`lockPath` と `pagePath` を先に定数に入れて使う形に直しました。
+- **本体の修正(1 回目のまま):** `packages/docs-site/.vitepress/kata-staging.ts` の `syncFile` は、起動時と同じ除外規則でロックや実行の記録のファイルを写しません。写す前にファイルが消えて `ENOENT` が出ても、落ちずに消えたものとして扱います。
+- **個票:** 作業内容の 4 行目のメモを今回の修正の内容に書き換えました。5 行目の「`docs:dev` での確かめ」は人の作業なので、`open` のまま残しています。
+
+この実行で流した検査は 3 つで、すべて通りました。
+
+- `npx prettier --write`
+- `npx markdownlint-cli2`(個票に対して)
+- `npm run validate:history-links`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"テストのクロージャ内で `root` の型が絞り込まれず `typecheck` が落ちていたのを、パスを先に定数に入れる形で直した。`syncFile` の修正（除外規則を当てる、ENOENT で落ちない）は 1 回目のまま。個票の作業内容のメモを更新した。","handoff":["`docs:dev` での確かめ（個票の作業内容 No 5）は、統合の後にオーケストレーターが行う。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-fkaa-docs-dev-lock-file-crash.md tests/packages/docs-site/kata-staging.test.ts","status":"passed","summary":"整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-fkaa-docs-dev-lock-file-crash.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-fkaa-docs-dev-lock-file-crash.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-fkaa-docs-dev-lock-file-crash.md"},{"target":"packages/docs-site/.vitepress/kata-staging.ts","status":"changed","path":"packages/docs-site/.vitepress/kata-staging.ts"},{"target":"tests/packages/docs-site/kata-staging.test.ts","status":"changed","path":"tests/packages/docs-site/kata-staging.test.ts"}]}
+</specdojo_executor_evidence>

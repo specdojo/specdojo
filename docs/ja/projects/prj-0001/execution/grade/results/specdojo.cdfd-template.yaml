@@ -3,12 +3,12 @@ version: 1
 document: specdojo:cdfd-template
 path: docs/ja/specdojo/templates/cdfd-template.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-11-23T21:55:21.573Z"
-graded_by: sonnet-review-executor
-content_hash: aad347076b4337585f78f230cca46d7b8fa00c5eb0be6832a971f4be15e916a3
+score: 97
+graded_at: "2026-11-30T14:56:59.472Z"
+graded_by: opus-review-executor
+content_hash: 8a014c4980f91f8ffde9a1262e1ed48b583ffb7ad0e3ea87455de03ba35de727
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 92
   implementation:
     score: 100
   quality:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -104,17 +104,50 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 1
+  minor: 3
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 60
+    anchor: >-
+      <!-- レーンと手順番号の約束: 担当（人・システム・外部主体・他グループ）ごとに一番外のコンテナ（lane
+      class）を作り、表示ラベルを担当名にする。プロセスは主な担当のレーン、外部主体と他グループの委譲先代表ノードはその主体のレーン、イベントは出来事を起こした担当のレーン（起こした担当を決められない出来事は起動するプロセスのレーン）に置く。データストアと物理保管はどのレーンにも入れず一番外に置く。レーンは、手順の番号で最初に登場する担当が一番上になる順に書き、上にあるノードへ戻る線は
+      a <- b と書く。レーンどうしに配置制御用の線を引かず、grid-rows・grid-columns も使わない。番号は図ごとに 1
+      から、受け渡しが起こる順に一本ずつ振り、データストアの参照・更新とイベントからの起動条件も数える。条件で経路が分かれる場合は、分かれる前までを通して振り、分かれた後は先に書く経路から経路ごとに続きの番号を振る。 -->
+    message: >-
+      レーンと手順番号の約束のコメントは cdfd-d2-rulebook の「担当のレーンと手順の番号」とレシピの概念データフローのコツをほぼ再掲し、本文 54 行目の TODO とも重複しているため、記法 rulebook
+      の該当節への参照に置き換えるか、template 固有の注意だけに絞ってください。
+    message_ja: >-
+      レーンと手順番号の約束のコメントは cdfd-d2-rulebook の「担当のレーンと手順の番号」とレシピの概念データフローのコツをほぼ再掲し、本文 54 行目の TODO とも重複しているため、記法 rulebook
+      の該当節への参照に置き換えるか、template 固有の注意だけに絞ってください。
+  - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
     line: 58
     anchor: >-
       <!-- 以下は D2 の例。記法は全体概要の「凡例（本プロダクト共通）」の宣言に従う。凡例が D2 を宣言した場合は specdojo:cdfd-d2-rulebook に従い、凡例が Mermaid
-      を宣言した場合、記法を宣言しない場合、または凡例がない場合は、本図を specdojo:cdfd-mermaid-rulebook に従う Mermaid の flowchart
-      へ置き換える。色・絵文字の割り当ては凡例があればそれに合わせる。対象グループで使わない雛形のノード・線・classes は削除し、物を渡す線には material_flow class、現物の保管先には
-      physical_store class を使う。 -->
+      を宣言した場合、記法を宣言しない場合、または凡例がない場合は、本図を specdojo:cdfd-mermaid-rulebook に従う Mermaid の flowchart へ置き換える（レーンは
+      subgraph、lane class）。色・絵文字の割り当ては凡例があればそれに合わせる。対象グループで使わない雛形のノード・線・classes は削除し、物を渡す線には material_flow
+      class、現物の保管先には physical_store class を使う。 -->
     message: rulebook の既定記法は Mermaid ですが、図の雛形は D2 のみです。Mermaid の flowchart 雛形を併記するか、D2 雛形が例である理由と既定記法との関係を明記してください。
     message_ja: rulebook の既定記法は Mermaid ですが、図の雛形は D2 のみです。Mermaid の flowchart 雛形を併記するか、D2 雛形が例である理由と既定記法との関係を明記してください。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 54
+    anchor: >-
+      _TODO_:
+      「プロセス領域」の各表の行を一つのプロセスノードとして配置し、同一グループ内の領域間の受け渡し、起点イベント、「データストア」の各行、必要な外部主体、グループ外の委譲先をつなぐ。条件付き・選択プロセスは、起動する経路と非起動でも正常完了する経路の双方をたどれるようにする。図は領域ごと、または業務の性質が近いプロセスごとに分ける。一図のプロセスノードが
+      15 個を超える場合も分割する。プロセスは主な担当のレーンに置き、受け渡しのラベルの先頭に手順の番号を付けて、誰が・どの順で・何を渡すかを読めるようにする。
+    message: >-
+      「一図のプロセスノードが 15 個を超える場合も分割する」は、記法 rulebook が「ノード数の目安は包含元が定める」とする一方で包含元の cdfd-rulebook に定めがなく、template
+      だけが規則を持ち込んでいるため、cdfd-rulebook の概念データフローの記述ガイドへ目安を移すか、template から削除してください。
+    message_ja: >-
+      「一図のプロセスノードが 15 個を超える場合も分割する」は、記法 rulebook が「ノード数の目安は包含元が定める」とする一方で包含元の cdfd-rulebook に定めがなく、template
+      だけが規則を持ち込んでいるため、cdfd-rulebook の概念データフローの記述ガイドへ目安を移すか、template から削除してください。
+size_metrics:
+  characters: 5624
+  operations_characters: 122
+  operations_ratio: 0.02

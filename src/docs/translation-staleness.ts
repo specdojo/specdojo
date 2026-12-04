@@ -1,20 +1,17 @@
-import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { gitEnvironment } from "../shared/git-environment.js";
 import { load } from "../shared/yaml.js";
 import { readSpecdojoNamespace } from "./frontmatter-namespace.js";
 
-export type TranslationStatus =
-  "fresh" | "stale" | "missing-translated-from" | "commit-not-found" | "source-missing";
+export type TranslationStatus = "fresh" | "stale" | "missing-translated-from" | "source-missing";
 
 export interface TranslationStalenessRow {
   translation: string;
   source: string;
   status: TranslationStatus;
-  commit?: string;
-  newerCommitCount?: number;
-  latestCommit?: string;
+  sourceHash?: string;
+  date?: string;
 }
 
 export interface TranslationStalenessOptions {
@@ -27,19 +24,6 @@ export interface TranslationStalenessOptions {
 
 const DEFAULT_SOURCE_LOCALE = "ja";
 const INDEX_CONFIG_REL = ".specdojo/index-config.yaml";
-
-function git(repoRoot: string, args: string[]): string | undefined {
-  try {
-    return execFileSync("git", args, {
-      cwd: repoRoot,
-      env: gitEnvironment(),
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    });
-  } catch {
-    return undefined;
-  }
-}
 
 export function loadLocales(repoRoot: string): string[] {
   const configPath = join(repoRoot, INDEX_CONFIG_REL);
@@ -70,28 +54,27 @@ function classify(
   repoRoot: string,
   translation: string,
   source: string,
-  commit: string | undefined,
+  sourceHash: string | undefined,
+  date: string | undefined,
 ): TranslationStalenessRow {
-  const base = { translation, source };
-  if (!commit) return { ...base, status: "missing-translated-from" };
-  if (!existsSync(join(repoRoot, source))) return { ...base, status: "source-missing", commit };
-  if (git(repoRoot, ["cat-file", "-e", `${commit}^{commit}`]) === undefined) {
-    return { ...base, status: "commit-not-found", commit };
+  const base = { translation, source, sourceHash, date };
+  if (!existsSync(join(repoRoot, source))) return { ...base, status: "source-missing" };
+  if (
+    !sourceHash ||
+    !/^[a-f0-9]{64}$/.test(sourceHash) ||
+    !date ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date)
+  ) {
+    return { ...base, status: "missing-translated-from" };
   }
-  const log = git(repoRoot, ["log", "--format=%H", `${commit}..HEAD`, "--", source]);
-  if (log === undefined) return { ...base, status: "commit-not-found", commit };
-  const commits = log.split("\n").filter((line) => line.length > 0);
-  if (commits.length === 0) return { ...base, status: "fresh", commit, newerCommitCount: 0 };
-  return {
-    ...base,
-    status: "stale",
-    commit,
-    newerCommitCount: commits.length,
-    latestCommit: commits[0],
-  };
+  // Windows の CRLF の checkout でも、LF で記録したハッシュと比べられるよう改行をそろえる。
+  const currentHash = createHash("sha256")
+    .update(readFileSync(join(repoRoot, source), "utf8").replace(/\r\n?/g, "\n"))
+    .digest("hex");
+  return { ...base, status: sourceHash === currentHash ? "fresh" : "stale" };
 }
 
-// 翻訳 variant ごとに、translated_from.commit より後に正本が変わったかを調べる。
+// 正本のファイル全体のハッシュを翻訳時の記録と比較する。
 export function checkTranslationStaleness(
   repoRoot: string,
   options: TranslationStalenessOptions = {},
@@ -115,10 +98,15 @@ export function checkTranslationStaleness(
         typeof record.locale === "string" && record.locale.length > 0
           ? record.locale
           : defaultSource;
-      const commit =
-        typeof record.commit === "string" && record.commit.length > 0 ? record.commit : undefined;
+      const sourceHash = typeof record.source_hash === "string" ? record.source_hash : undefined;
+      const date =
+        typeof record.date === "string"
+          ? record.date
+          : record.date instanceof Date && !Number.isNaN(record.date.valueOf())
+            ? record.date.toISOString().slice(0, 10)
+            : undefined;
       const source = `${docsDir}/${sourceLocale}/${rel}`;
-      rows.push(classify(repoRoot, translation, source, commit));
+      rows.push(classify(repoRoot, translation, source, sourceHash, date));
     }
   }
   return rows;
@@ -128,11 +116,9 @@ function describeRow(row: TranslationStalenessRow): string {
   const parts = [
     `translation: ${row.translation}`,
     `source: ${row.source}`,
-    `translated_from.commit: ${row.commit ?? "-"}`,
+    `translated_from.source_hash: ${row.sourceHash ?? "-"}`,
+    `translated_from.date: ${row.date ?? "-"}`,
   ];
-  if (row.status === "stale") {
-    parts.push(`newer source commits: ${row.newerCommitCount}`, `latest: ${row.latestCommit}`);
-  }
   return `[${row.status}] ${parts.join(" | ")}`;
 }
 
@@ -145,7 +131,7 @@ export function formatTranslationStaleness(rows: TranslationStalenessRow[]): str
     ...[...stale, ...others].map(describeRow),
   ];
   if (stale.length > 0) {
-    lines.push("Check the diff with: git log <translated_from.commit>.. -- <source>");
+    lines.push("Review source changes with: git log -p --since=<translated_from.date> -- <source>");
   }
   return lines.join("\n") + "\n";
 }

@@ -200,6 +200,59 @@ describe("change scope inference", () => {
     expect(Date.now() - started).toBeLessThan(2000);
   });
 
+  it("excludes backticked branch and tag names that match Git refs", () => {
+    const refs = new Set(["feature/prj-0001/foo", "origin/feature/prj-0001/bar", "v0.10.0"]);
+    const scope = inferChangeScope({
+      projectId: "test",
+      repoRoot: root,
+      gitRefNames: () => refs,
+      text: "`feature/prj-0001/foo` と `origin/feature/prj-0001/bar` と `v0.10.0` で `src/run.ts` を直す。",
+    });
+
+    expect(scope).toEqual(known("src/run.ts"));
+  });
+
+  it("keeps backticked branch-like paths when Git refs cannot be listed", () => {
+    const scope = inferChangeScope({
+      projectId: "test",
+      repoRoot: root,
+      gitRefNames: () => undefined,
+      text: "`feature/prj-0001/foo` を使う。",
+    });
+
+    expect(scope).toEqual(known("feature/prj-0001/foo"));
+  });
+
+  it("falls back to keeping branch-like paths outside a Git repository", () => {
+    const scope = inferChangeScope({
+      projectId: "test",
+      repoRoot: root,
+      text: "`feature/prj-0001/foo` を使う。",
+    });
+
+    expect(scope).toEqual(known("feature/prj-0001/foo"));
+  });
+
+  it("ignores root code words but keeps existing root files and known extensions", () => {
+    writeFileSync(join(root, "notes.custom"), "x\n");
+    const scope = inferChangeScope({
+      projectId: "test",
+      repoRoot: root,
+      gitRefNames: () => new Set(),
+      text: "`it.fails` と `vi.mock` を使い、`notes.custom`・`CHANGELOG.md`・`tsconfig.json`・`setup.sh` を直す。",
+    });
+
+    expect(scope).toEqual({
+      paths: [
+        "project:CHANGELOG.md",
+        "project:notes.custom",
+        "project:setup.sh",
+        "project:tsconfig.json",
+      ],
+      unknown: false,
+    });
+  });
+
   it("reads item inputs but not generated register plan procedures and conventions", () => {
     const scope = inferChangeScope({
       projectId: "test",

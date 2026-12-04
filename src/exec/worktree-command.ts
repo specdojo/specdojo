@@ -29,6 +29,7 @@ import {
 } from "./agent-protected-config.js";
 import {
   acquireSchedulerLockAsync,
+  checkpointEventPaths,
   foldEventsToState,
   readAllEventFiles,
   releaseSchedulerLock,
@@ -351,7 +352,7 @@ async function prepare(opts: CommonOpts): Promise<void> {
       checkpointPaths: [
         planPath,
         resultPath,
-        lockedState.claimEventPath,
+        ...checkpointEventPaths(context.schedulePath, [lockedState.claimEventPath]),
         ...gradeCheckpointPaths(context),
       ],
       commitMessage: `exec(${opts.task}): prepare execution`,
@@ -519,7 +520,7 @@ async function merge(opts: MergeOpts): Promise<void> {
   const releaseRootPaths = [
     recordPathForRead(context.executionPath, "plan", opts.task!),
     recordPathForRead(context.executionPath, "result", opts.task!),
-    ...(claimEventPath ? [claimEventPath] : []),
+    ...checkpointEventPaths(context.schedulePath, [claimEventPath]),
     ...gradeCheckpointPaths(context),
   ];
   await mergeWorktreeIntoCurrent({

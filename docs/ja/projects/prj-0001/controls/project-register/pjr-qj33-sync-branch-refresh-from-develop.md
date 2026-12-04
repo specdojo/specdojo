@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qj33-sync-branch-refresh-from-develop
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-30T11:17:55Z"
   due_on: "2026-12-10"
+  completed_at: "2026-11-30T12:53:21Z"
+  conclusion: specdojo register branch-refresh で、専用ブランチへ統合ブランチを取り込めるようにし、取り込んだ merge を専用ブランチの検査で許すようにした
 ---
 
 # PJR-QJ33 登録簿の専用ブランチへ統合ブランチの新しい内容を取り込めるようにする

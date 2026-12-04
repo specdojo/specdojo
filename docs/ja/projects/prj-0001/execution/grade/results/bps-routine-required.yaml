@@ -1,0 +1,273 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-routine-required
+path: docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 90
+graded_at: "2026-12-03T16:47:13.931Z"
+graded_by: opus-review-executor
+content_hash: 79cedb542276cda58716d987ef00a1b1032b150d1d326f0b4231d6b15675da79
+source_hashes:
+  catalog-entry: e030a36e186c06fde822950df4671823d980e97735ab6f3b8e9be415647d63af
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bps-routine-job-run: 4bf5457c956b49b2d3e9111597286ab083ae2cc078ac3238f75e4386c28418d5
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 88
+  planning:
+    score: 100
+  business:
+    score: 92
+  consistency:
+    score: 75
+  architecture:
+    score: 100
+  usability:
+    score: 100
+  implementation:
+    score: 100
+  quality:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 2
+    score: 50
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 6
+  note: 1
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 43
+    anchor: >-
+      | `S-01`      | `P-05-01`     | PM、OPS | 対象と時期・条件、ジョブ定義            |
+      対象を担うジョブ定義を特定し、ジョブへ渡す入力の値を値域の範囲で決める。独立した複数の委譲単位を同じ機会に順に起動する場合だけ、複数のジョブを順に並べる                 |
+      対象のジョブ（または順に起動するジョブの並び）と入力の値が定まっている                   | `E-01` |
+    message: >-
+      S-01 は段の対象を Job に限っているが、cdfd-routine の P-05-01 は「段ごとの対象（Job、または register 系・schedule 系などの操作）」とし、routine.schema.yaml
+      の action も specdojoAction を許すため、Job 以外の段を対象に含めるか対象外とするかを S-01・E-01・対象外のいずれかに明記する。
+    message_ja: >-
+      S-01 は段の対象を Job に限っているが、cdfd-routine の P-05-01 は「段ごとの対象（Job、または register 系・schedule 系などの操作）」とし、routine.schema.yaml
+      の action も specdojoAction を許すため、Job 以外の段を対象に含めるか対象外とするかを S-01・E-01・対象外のいずれかに明記する。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 53
+    anchor: >-
+      | 検証済みの定期実行定義 | 定期起点の PDCA 運転                | 対象のジョブ、入力、時期、取りこぼしと重複起動の扱い、有効・無効の別を持ち、`S-04` に合格している | 定期実行定義 /
+      routine | [[bps-routine-register-schedule-cycle\|定期起点の PDCA 運転]] |
+    message: >-
+      dct-business-model-bps.yaml の overview は「次回判定情報を持つ定期実行定義」、cdfd-uc-routine
+      の52行目は「次回判定の基準（周期型は今回の試行開始、暦型は処理済みの予定時刻）を保持する」、cdfd-overview
+      の98行目は「次回判定に使う状態」としているが、本書の出力の確定条件（対象のジョブ、入力、時期、取りこぼしと重複起動の扱い、有効・無効）には次回判定の基準が含まれない。定義が保持するのか、P-14
+      の実行状態が保持するのかを明記して整合させる。
+    message_ja: >-
+      dct-business-model-bps.yaml の overview は「次回判定情報を持つ定期実行定義」、cdfd-uc-routine
+      の52行目は「次回判定の基準（周期型は今回の試行開始、暦型は処理済みの予定時刻）を保持する」、cdfd-overview
+      の98行目は「次回判定に使う状態」としているが、本書の出力の確定条件（対象のジョブ、入力、時期、取りこぼしと重複起動の扱い、有効・無効）には次回判定の基準が含まれない。定義が保持するのか、P-14
+      の実行状態が保持するのかを明記して整合させる。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 13
+    anchor: >-
+      - 対象外:
+      ジョブの手順・実行主体・成功条件（[[bps-routine-job-run|ジョブ定義]]）、期日の判定・競合判定・起動・実行状態の追跡（[[bps-routine-register-schedule-cycle|定期起点の
+      PDCA 運転]]）、ジョブの実行と結果の記録（`P-07`）、外部スケジューラの導入と設定の方式
+    message: >-
+      cdfd-routine の33〜35行目は P-05 の内に P-05-02（実行機会の判定）と P-05-03（実行要求と結果の記録）を置くが、本書の対象外は期日の判定・起動・実行状態の追跡を P-14 の
+      bps-routine-register-schedule-cycle へ委ねており、CDFD の P-05-02・P-05-03 をどの BPS が具体化するかを対象外の記述で明示する。
+    message_ja: >-
+      cdfd-routine の33〜35行目は P-05 の内に P-05-02（実行機会の判定）と P-05-03（実行要求と結果の記録）を置くが、本書の対象外は期日の判定・起動・実行状態の追跡を P-14 の
+      bps-routine-register-schedule-cycle へ委ねており、CDFD の P-05-02・P-05-03 をどの BPS が具体化するかを対象外の記述で明示する。
+    cause:
+      type: document
+  - id: F004
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 定期実行定義"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 24%（961 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 24%（961 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 66
+    anchor: >-
+      | 観点                     | 入力条件                                         |
+      期待する業務成果                                                                                 |
+      確認可能な記録                       |
+    message: 完了条件 DC-004 に対し、検証・受入観点が E-02 と S-03（取りこぼし・重複起動の扱い）を確かめる行を欠き、出力と例外の各経路と受入観点の対応を全数確認できない。
+    message_ja: 完了条件 DC-004 に対し、検証・受入観点が E-02 と S-03（取りこぼし・重複起動の扱い）を確かめる行を欠き、出力と例外の各経路と受入観点の対応を全数確認できない。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 66
+    anchor: >-
+      | 観点                     | 入力条件                                         |
+      期待する業務成果                                                                                 |
+      確認可能な記録                       |
+    message: >-
+      検証・受入観点に E-02（型の書式に合わない、参照するジョブがない、入力が値域を外れる、時期を二つ併記した）の行がない。template と recipe は例外ごとに1行置くよう求めている。また、S-03
+      で決める取りこぼしの扱い（流さない・最新1回・すべて）と重複起動の見送りを確かめる行もない。これらの行を追加し、第三者が pass / fail を判定できるようにする。
+    message_ja: >-
+      検証・受入観点に E-02（型の書式に合わない、参照するジョブがない、入力が値域を外れる、時期を二つ併記した）の行がない。template と recipe は例外ごとに1行置くよう求めている。また、S-03
+      で決める取りこぼしの扱い（流さない・最新1回・すべて）と重複起動の見送りを確かめる行もない。これらの行を追加し、第三者が pass / fail を判定できるようにする。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 43
+    anchor: >-
+      | `S-01`      | `P-05-01`     | PM、OPS | 対象と時期・条件、ジョブ定義            |
+      対象を担うジョブ定義を特定し、ジョブへ渡す入力の値を値域の範囲で決める。独立した複数の委譲単位を同じ機会に順に起動する場合だけ、複数のジョブを順に並べる                 |
+      対象のジョブ（または順に起動するジョブの並び）と入力の値が定まっている                   | `E-01` |
+    message: >-
+      S-01〜S-04 と E-01・E-02 の担当が「PM、OPS」の併記で、どちらが完了を判断するのかが定まらない。rulebook
+      は1ステップに一つの責任主体を求めているので、主責任の役割を一つに定めるか、承認・引き渡しでステップを分ける。
+    message_ja: >-
+      S-01〜S-04 と E-01・E-02 の担当が「PM、OPS」の併記で、どちらが完了を判断するのかが定まらない。rulebook
+      は1ステップに一つの責任主体を求めているので、主責任の役割を一つに定めるか、承認・引き渡しでステップを分ける。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-ops-release-readiness
+    line: 79
+    anchor: >-
+      | _ASSUMPTION_: 有効・無効の判断を PM とした。prj-0001 では 2026-11-28
+      に利用者の依頼で全定義を無効にし、理由を定義のコメントに残しているが（`docs/ja/projects/prj-0001/routines/rtn-*.yaml`）、判断者の役割はガイドに定めがない                          
+      | `S-05`               | PM の判断として扱う。判断者が定められたら `S-05`
+      の担当を直す                                                          |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-config-validity
+    line: 79
+    anchor: >-
+      | _ASSUMPTION_: 有効・無効の判断を PM とした。prj-0001 では 2026-11-28
+      に利用者の依頼で全定義を無効にし、理由を定義のコメントに残しているが（`docs/ja/projects/prj-0001/routines/rtn-*.yaml`）、判断者の役割はガイドに定めがない                          
+      | `S-05`               | PM の判断として扱う。判断者が定められたら `S-05`
+      の担当を直す                                                          |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-004:
+      - QE
+  detail_ref: bps-routine-required-grade-criteria
+size_metrics:
+  characters: 3984
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.04
+  previous_characters: 3984
+  growth_ratio: 1
+  operations_characters: 961
+  operations_ratio: 0.24

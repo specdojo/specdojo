@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_46d01c1044b746379c003e74e2c01b05
+  ts: "2026-12-03T15:03:40Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 不要なコマンドと approach を洗い出し、整理の案を作る
+    - field: description
+      from: ""
+      to: CLI のコマンド・サブコマンド・主なオプションと、schedule の approach を全件挙げ、使われ方（文書・テスト・この project の実行の記録・routine）を調べて、残す・まとめる・非推奨にする・消すの案を理由と影響つきで作る。コードと文書は変えない
+    - field: input
+      from: ""
+      to: '["利用者の指示（2026-12-04）: specdojo で不要なコマンドや approach がないか調査する todo を起票して実行してほしい。そろそろ整理を進めたい","調査と案の作成までを扱い、実際の削除・非推奨化は案を見て利用者が決めた後に別の項目で行う"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_4b579176b0534cc0b116aa148727fe6a
+  ts: "2026-12-03T15:04:02Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_46d01c1044b746379c003e74e2c01b05
+- v: 1
+  id: reg_ce0ec1edd44d4db9a61c935a904474ad
+  ts: "2026-12-03T15:09:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: ARC
+    - field: due
+      from: _TODO_
+      to: "2026-12-10"
+  previous_event_id: reg_4b579176b0534cc0b116aa148727fe6a
+- v: 1
+  id: reg_76c12f89621f4baabaad52ba7f17eb58
+  ts: "2026-12-03T15:25:07Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ce0ec1edd44d4db9a61c935a904474ad
+- v: 1
+  id: reg_f130cb8153864fea90b6713822ae0b07
+  ts: "2026-12-03T15:45:03Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_76c12f89621f4baabaad52ba7f17eb58
+- v: 1
+  id: reg_1f35a58ef58e41d1a67c8d61d44a0607
+  ts: "2026-12-03T15:55:50Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 個票の対応結果（コマンドの表・approach の表・整理の案）と、実行がコードと文書を変えていないことを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: CLI の全コマンドと approach 20 種を、文書・テスト・内部の呼び出し・この project での使用の根拠つきで表にし、整理の案を 8 つ（O1 互換の別名の非推奨化、O2 無作用のオプションの削除、C1〜C5 のまとめと保留、A1・A2 approach のパラメーター化）にまとめた。採否と互換の期間は利用者が決め、別の項目で行う
+  previous_event_id: reg_f130cb8153864fea90b6713822ae0b07

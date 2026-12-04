@@ -129,7 +129,8 @@ describe("Job output without precondition", () => {
       paths.state,
       paths.log("command.stdout.log"),
     ]) {
-      const relative = file.slice(repo.length + 1);
+      // git の status は `/` 区切りで返るため、Windows の native のパスを揃える。
+      const relative = file.slice(repo.length + 1).replaceAll("\\", "/");
       write(relative, "Run bookkeeping");
       git.paths.push(relative);
     }

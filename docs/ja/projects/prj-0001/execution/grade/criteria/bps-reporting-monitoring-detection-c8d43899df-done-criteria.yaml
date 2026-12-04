@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: bps-reporting-monitoring-detection-grade-criteria
+document: bps-reporting-monitoring-detection
+path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md
+graded_at: "2026-12-03T16:40:47.701Z"
+graded_by: opus-review-executor
+content_hash: 59a5c69d8294afa0c7666d7e345534cb25c87b334fcb8257da10496cf3ac0e5f
+summary:
+  satisfied: 4
+  unsatisfied: 1
+  total: 5
+criteria:
+  - id: DC-001
+    text: トリガー・前提・入力・処理・出力が業務観点で正確に記述されていること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: unsatisfied
+    reason: >-
+      処理表の CDFD プロセス対応（S-01→P-09-01、S-02→P-09-02）が cdfd-schedule の
+      P-09-01「実行・登録状況集約」・P-09-02「進捗報告作成」の定義とずれ、処理が正確に記述されていない。
+  - id: DC-002
+    text: プロセスのスコープと業務的妥当性を承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-purpose-alignment
+    status: satisfied
+  - id: DC-003
+    text: システム設計・機能設計の入力として参照できること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: satisfied
+  - id: DC-004
+    text: テストシナリオ設計・受入条件との対応が確認できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: satisfied
+  - id: DC-005
+    text: 実装設計（サービス・ユースケース）の基礎として参照できること
+    roles:
+      - DEV
+    viewpoint: vp-dev-implementation-readiness
+    status: satisfied

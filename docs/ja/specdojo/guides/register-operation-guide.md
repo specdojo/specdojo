@@ -114,6 +114,8 @@ SpecDojo 自身のリポジトリへ起票する場合も、同じように別�
 
 タイトルが日本語の場合は、内容を表す英語の `--topic` を小文字・ハイフン区切りで指定します。省略して `item` や日本語タイトル中の英単語だけが topic になった場合、`register add` は作成を続けたうえで警告します。警告後も、`register update --topic` で個票名と文書 ID を変更できます。成果物や kata（実践の型）を作成・修正する todo では、`--approach <approach> --target <doc-id>` を指定して進め方と対象を宣言できます（詳細は [[specdojo:exec-operation-guide|exec運用ガイド]] の「register の todo から approach で成果物・kata を作る・直す手順」を参照してください）。
 
+複数の項目を起票・更新するときは、項目を 1 件ずつ記帳せず `--batch <file>`（YAML）で 1 回の記帳と 1 件の commit にまとめます。起票と更新のたびに commit が増えず、履歴が記帳で埋まりません。1 件でも検査に落ちた場合はどの項目も書きません。書式は [[specdojo:command-reference|コマンドリファレンス]] の `register add --batch` を参照してください。
+
 対話で確かめた前提・制約・調査を任せる範囲は、`--input <text>` を繰り返して個票本文の `入力` 節へ記録します。完了条件は別に記載します。
 
 ```bash
@@ -265,7 +267,7 @@ specdojo register close --id PJR-AB12 --by <受け取った主体>
 - 直接終端させる場合は、誰がどの経路で対応したかを `register close --by <actor> --reason "<経路と根拠>"` で残します。exec 経由でないため plan / result / evidence が生成されず、実施内容と検証結果は個票の対応結果が唯一の記録になります。
 - agent へ実行させる項目は `exec run --register` を使います。この経路では runner が `start` と `wait` / `review` を記録し、plan / result / evidence も残ります。着手の記録が要る項目は、この経路を選びます。
 - 動いていない `open` や期限切れの項目は放置せず、期限の更新、優先度の見直し、`defer` / `reject` のいずれかへ整理します。`note` の `open` は生きている記録を意味します。使い終わった note は `register close --conclusion <text>` で `done` にし、移した先または古くなった理由を残します。`--status` を省いた場合も `done` になり、`decided` など他の状態は拒否します。`register reject` / `register defer` は使いません。必要になれば `register reopen` で `open` に戻せます。対応・回答・判断が必要な場合は、目的に合う別項目を起票します。
-- `waiting` へ移す理由は `register wait --reason "<理由>"` で個票 Frontmatter の `block_reason` に記録します。これは `waiting` 中だけの現在値であり、`start` / `review` / `close` などで別の状態へ遷移すると個票から削除されます。削除前の理由は項目別イベントログに残り、終端時の結論を表す `conclusion` は変更しません。旧 `--conclusion` も互換性のため受け付けますが、記録先は `block_reason` です。誤った現在値を状態遷移なしで削除する場合は `register update --block-reason -` を使います。
+- `waiting` へ移す理由は `register wait --reason "<理由>"` で個票 Frontmatter の `block_reason` に記録します。これは `waiting` 中だけの現在値であり、`start` / `review` / `close` などで別の状態へ遷移すると個票から削除されます。削除前の理由は項目別イベントログに残り、終端時の結論を表す `conclusion` は変更しません。旧 `--conclusion` は非推奨です。この版では受け付けて `block_reason` に記録し、標準エラーに `--reason` への置き換え例を出します。誤った現在値を状態遷移なしで削除する場合は `register update --block-reason -` を使います。
 
 すべての登録項目は個票（`pjr-XXXX-<topic>.md`）を持ちます。`close` / `reject` は処理状態の遷移とあわせて個票 Frontmatter の `status`（文書成熟度）も更新します。処理状態とは別の状態軸であり、遷移基準は [[specdojo:pjr-rulebook|プロジェクト登録簿 作成ルール]] の `個票 status の遷移基準` を正本とします。
 
@@ -305,16 +307,16 @@ specdojo register branch-push --project prj-0001
 
 `register branch-push` は、push の先を設定した `remote` と専用ブランチだけに絞った専用のコマンドです。`--sync register` または `--sync exec-events` で 1 本に絞れます。省くと register、exec-events の順に処理します。手元にもリモートにもブランチが無ければ、統合のブランチ（`integration_branch`、省略時は `project/<project-id>/develop`）のリモートの先端から作って push します。手元にしかない統合のブランチの commit は含めません。リモートに統合のブランチが無いときだけ、手元の先端から作り、その旨を案内します。リモートにだけあれば、手元のブランチと専用 worktree を作るだけにします。`--dry-run` は、作るブランチ・push する commit の範囲・検査の結果を示すだけで何も変えません。
 
-ほかの利用者は初回の同期時にリモートからローカルブランチと worktree を作れます。既存の専用 worktree は再利用し、無ければ Git 共通ディレクトリ配下（ローカル設定の `sync_worktree_root` があればその下）に作成して保持します。hook が使う依存関係や、追跡外の名簿などが必要な環境では、事前に専用 worktree を用意して必要なセットアップを行ってください。元の worktree の未 commit 変更は専用ブランチへコピーしません。
+ほかの利用者は初回の同期時にリモートからローカルブランチと worktree を作れます。既存の専用 worktree は再利用し、無ければ `<worktree_base>/.sync/` の下（ローカル設定の `sync_worktree_root` があればその下）に作成して保持します。hook が使う依存関係や、追跡外の名簿などが必要な環境では、事前に専用 worktree を用意して必要なセットアップを行ってください。元の worktree の未 commit 変更は専用ブランチへコピーしません。
 
-Dev Container でリポジトリがホストの bind mount の上にあり、記帳が遅いときは、`.specdojo/specdojo.local.config.json` の `sync_worktree_root` でコンテナの中の速いディレクトリを指します（キーの扱いは [[specdojo:specdojo-config-reference|設定リファレンス]] の「同期ブランチの専用 worktree の置き場」）。既存の専用 worktree はそのまま使われ続けるので、次の順に移します。古い worktree を消すまでブランチは古い置き場で checkout されたままで、新しい置き場で同じブランチを checkout することはありません。
+専用 worktree の置き場は、`sync_worktree_root` を書く・消すときと、以前の既定の置き場（Git 共通ディレクトリの下）から今の既定の置き場（`<worktree_base>/.sync/`）へ移るときに変わります。`specdojo init --devcontainer` が配る Dev Container は `worktree_base` を named volume に置くため、今の既定の置き場へ移ると記帳のファイル走査が bind mount を通らなくなります。`worktree_base` を volume に置かない Dev Container で記帳が遅いときは、`.specdojo/specdojo.local.config.json` の `sync_worktree_root` でコンテナの中の速いディレクトリを指します（置き場とキーの扱いは [[specdojo:specdojo-config-reference|設定リファレンス]] の「同期ブランチの専用 worktree の置き場」）。既存の専用 worktree はどの場合もそのまま使われ続けるので、次の順に移します。古い worktree を消すまでブランチは古い置き場で checkout されたままで、新しい置き場で同じブランチを checkout することはありません。
 
-1. ローカル設定に `sync_worktree_root` を書きます。
+1. `sync_worktree_root` で移すときは、ローカル設定に書きます。以前の既定の置き場から今の既定の置き場へ移るときは、設定を変えずに次へ進みます。
 2. `specdojo register branch-push --project <project-id> --dry-run` で、各ブランチの専用 worktree に未 commit の変更・止まった rebase・未公開の commit が無いことを確かめます。古い置き場を使っているブランチには、`Worktree:` の行に新しい置き場と `git worktree remove` のコマンドが出ます。残りがあれば `--dry-run` を外して公開します。
 3. 表示された古い worktree を `git worktree remove <古い worktree>` で消します。未 commit の変更が残っていると Git が拒否するので、`--force` は付けません。ブランチと commit は消えません。
 4. 次の記帳（または `register branch-push`）が新しい置き場に worktree を作ります。
 
-元の置き場へ戻すときは、`sync_worktree_root` を消して同じ手順を流します。
+`sync_worktree_root` を消して同じ手順を流すと、既定の置き場（`<worktree_base>/.sync/`）へ戻ります。
 
 同期は fetch と `pull --rebase` の後に記帳し、non-fast-forward なら再び `pull --rebase` して push し直します。push は最大 3 回です。
 

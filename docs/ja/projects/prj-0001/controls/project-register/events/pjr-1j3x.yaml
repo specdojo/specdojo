@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c0c634410e264140af40eebebaea7ffc
+  ts: "2026-12-03T21:45:07Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 働きのないオプションを外す（DWN5 の O2）
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-04）: DWN5 の整理の案のうち、影響の小さい O1・O2・C1・C3 から 1 件ずつ todo にして流す","対象は DWN5 の個票で O2 とした kata list / show / status の --dry-run と、config scaffold / exec scaffold の --global"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-DWN5"]'
+- v: 1
+  id: reg_30a07b48cb7644c59a7d8c036468fdad
+  ts: "2026-12-03T22:15:11Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_c0c634410e264140af40eebebaea7ffc
+- v: 1
+  id: reg_1075b347fd874cca84ebed5116de47f8
+  ts: "2026-12-03T22:32:08Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_30a07b48cb7644c59a7d8c036468fdad
+- v: 1
+  id: reg_6a80ea0da0044fc88fc7414014ef5f12
+  ts: "2026-12-03T22:41:35Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-unit"
+  previous_event_id: reg_1075b347fd874cca84ebed5116de47f8
+- v: 1
+  id: reg_2d37c7ab380142e698e570da7a3238e0
+  ts: "2026-12-03T23:05:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_6a80ea0da0044fc88fc7414014ef5f12
+- v: 1
+  id: reg_5fdde9cb8dbc43078bbcb046d04a0d4c
+  ts: "2026-12-03T23:06:48Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-unit"
+      to: "-"
+  previous_event_id: reg_2d37c7ab380142e698e570da7a3238e0
+- v: 1
+  id: reg_ad1d24f767404168810074aee2802a14
+  ts: "2026-12-03T23:18:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5fdde9cb8dbc43078bbcb046d04a0d4c
+- v: 1
+  id: reg_51d6646321cc4acb8b8bd82dd89b9b25
+  ts: "2026-12-03T23:21:39Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分・親の検証・統合後の CLI の出力で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: kata list・show・status の --dry-run は受け付けたまま非推奨の警告を出してヘルプから隠し、config scaffold・exec scaffold の --global はヘルプから外し、指定されたときは書き込む前に、user-level の生成に対応しないこととリポジトリの設定を作る指定を示して失敗するようにした。統合後の CLI で警告とエラーの文、ヘルプに --global が出ないことを確かめた
+  previous_event_id: reg_ad1d24f767404168810074aee2802a14

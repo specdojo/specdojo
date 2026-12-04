@@ -398,7 +398,7 @@ pipeline:
     - { id: test-docs, paths: ["docs/ja/specdojo/**", "docs/specdojo/**"] }
 ```
 
-`test-unit` と `test-integration` の要素に `related: true` を書くと、変更したファイルに関係するテストのファイルだけを流します（PJR-9X52）。書かなければ今までどおり全件を流します。親 runner は `tests/` 配下の各テストから相対 import と、テストが子プロセスで起動するファイル（`src/specdojo.ts` など。`dist/<name>.js` は `src/<name>.ts` とみなす）を辿り、変更したファイルに依存するテストのファイルを固定の npm script の `--` の後ろへ渡します。見逃しを避けるため、次の場合は全件を流します。
+`test-unit` と `test-integration` の要素に `related: true` を書くと、変更したファイルに関係するテストのファイルだけを流します（PJR-9X52）。書かなければ今までどおり全件を流します。親 runner は `tests/` 配下の各テストから相対 import（実行時に消える `import type` / `export type` の文は除きます。型の変化は `typecheck` が全件で確かめます。PJR-N4R1）と、テストが子プロセスで起動するファイル（`src/specdojo.ts` など。`dist/<name>.js` は `src/<name>.ts` とみなす）を辿り、変更したファイルに依存するテストのファイルを固定の npm script の `--` の後ろへ渡します。見逃しを避けるため、次の場合は全件を流します。
 
 - 変更一覧が無い、または evidence の上限で切れた場合。
 - 関係するテストが 1 つも見つからない場合。
@@ -740,16 +740,16 @@ Claude member の `mode` はこの `{mode}` を権限プロファイル名へ展
 specdojo config scaffold --provider claude
 ```
 
-従来の `specdojo exec scaffold --provider <name>` も互換入口として残り、同じ処理を実行します。
+`specdojo exec scaffold` は非推奨の互換入口です。実行は受け付けますが、標準エラー出力へ移行先の `config scaffold` の指定を示す警告を出します。
 
 挙動は次のとおりです。
 
 - `config scaffold` の `--provider <name>` は必須です。package 内の `templates/<name>/` を配布原本として上記の配置規則でコピーします。
-- 互換入口の `exec scaffold` では、`--provider` を指定した場合に provider 設定をコピーします。省略した場合は従来どおり `pm-review-viewpoints.yaml` の scaffold を行い、挙動を変えません。
+- 互換入口の `exec scaffold` は、`--provider` を指定した場合に `config scaffold --provider <name>` と同じ provider 設定をコピーします。省略した場合はレビュー観点のプロジェクト差分を生成し、`config scaffold --viewpoints` と同じファイルを作ります。ただし provider を省いた `exec scaffold` は従来どおり `--dry-run` を無視して書き込みます。
 - 配布原本はインストール済み package のルートから解決します。`templates/<name>/` が存在しない provider を指定した場合は、指定可能な provider 一覧を添えてエラーにします。
 - 配置先に同名ファイルが存在する場合は上書きせず `Skipped (already exists):` を出力します。`--force` 指定時のみ上書きします。ファイルごとに `Written:` / `Skipped:` を 1 行ずつ出力します（既存の scaffold 系コマンドの出力形式に合わせます）。
 - `--dry-run` 指定時は書き込みを行わず、コピー予定のファイル一覧を表示します。
-- `--global` は、ユーザーディレクトリ設定を持つ provider へ permission rule を追記するオプションです。0.10.0 では対応する provider がないため、指定するとリポジトリへ書き込む前にエラーにします。
+- 生成先はリポジトリ内です。どの provider も利用者の設定（user-level）の生成には対応していません。
 - コピー完了後、次の 2 点を案内メッセージとして出力します。配置ファイルのコミットが必要であること（worktree 実行の前提）、および `.specdojo/exec-defaults.yaml` の `providers.claude.command_template` に `--settings` の指定が必要であること。
 - `settings.*.json` の `Edit(...)` / `Write(...)` パスパターンの調整は利用者に委ねます。scaffold は `.specdojo/specdojo.config.json` のパス設定に基づく書き換えを行いません（テンプレートを事実上の推奨レイアウト前提で配布します）。
 - 将来 provider を追加する場合は `templates/<provider>/` を追加し、`package.json` の `files` に含めます。repository 内へのコピーは provider 名からディレクトリを解決します。
@@ -998,3 +998,19 @@ executor / reporter pipelineのexecutor promptは、commitとrepository設定を
 新しい作業要件を追加する場合は、まず `sch-strategy-<track>.yaml` の phase に `capabilities` / `proficiency` を追加します。必要な能力を持つ agent が `.specdojo/agent-members.yaml` に存在しない場合だけ、保護設定を変更できる人間または orchestrator が追加します。
 
 `approach: rulebook-maintenance` のような進め方の違いも phase に直接定義します。実践の型メンテナンスを通常成果物作業に暗黙で混ぜず、必要な phase として明示します。
+
+## Antigravity（agy）provider
+
+`config scaffold --provider antigravity` は役割別設定とスニペットをリポジトリへ配置します。`init --provider antigravity --exec` は名簿と次の起動設定も用意します。`--global` は対応しません。
+
+```yaml
+providers:
+  antigravity:
+    command_template: 'specdojo agent launch --provider antigravity --role {mode} -- --sandbox --model {model} -p "$(cat)"'
+    rate_limit_detection:
+      stderr_patterns: [rate limit, "429", quota, RESOURCE_EXHAUSTED]
+```
+
+`agent launch` は edit / review / report のプロファイルへ宣言済み worktree の権限を加え、単一の `--settings` JSON で公式 `agy` を起動します。review / report は command・MCP と書き込みを拒否するため、検証は親 runner に委ねます。`rate limit` の相対 reset 時刻も共通の limit 処理で再開時刻へ変換します。
+
+利用条件と移行は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]、権限の制約と実機確認は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] を参照してください。

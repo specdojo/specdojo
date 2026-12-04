@@ -3,13 +3,12 @@ version: 1
 document: specdojo:cdfd-uc-recipe
 path: docs/ja/specdojo/recipes/cdfd-uc-recipe.md
 target: kata
-rubric: grade-rubric-v2
-reference: specdojo:prj-overview-recipe
+rubric: grade-rubric-v3
 verdict: pass
-score: 100
-graded_at: "2026-11-19T20:24:07.769Z"
-graded_by: flash-high-executor
-content_hash: 1714a4589d9acab5d0b4cd6a8ea0c630f85ba0c1400bf37038d0d226cce5dd8d
+score: 93
+graded_at: "2026-11-30T14:54:46.426Z"
+graded_by: opus-review-executor
+content_hash: 1d3d76b5babe312f05daf06b367a189ba08078c1be023df914a47e14d1a47cde
 categories:
   purpose:
     score: 100
@@ -18,15 +17,15 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   architecture:
-    score: 100
+    score: 92
   usability:
-    score: 100
+    score: 83
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 92
   consistency:
     score: 100
 viewpoints:
@@ -52,17 +51,17 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -82,14 +81,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-kata-conformance:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -105,6 +104,65 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 0
+  minor: 5
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 9
+    anchor: >-
+      - 全体概要のケース ID と業務目的（Why）を引き継ぎ、開始・終了と参加単位の範囲（What）を決め、参加単位の責務と受け渡しの線（How）で流れを示す。ケース ID・領域
+      ID・データストア名を表と図で同じにして、流れを全体概要までたどれるようにする（Trace）。
+    message: >-
+      「このレシピの使い方」は箇条書きが1項目だけで、recipe
+      記述標準が求める「使う順序と確認の進め方」と、必須の章あたり3項目以上の具体項目を満たしていないため、作成順の要点とレビュー観点・仕上げチェックを使う時点を分けて書く。
+    message_ja: >-
+      「このレシピの使い方」は箇条書きが1項目だけで、recipe
+      記述標準が求める「使う順序と確認の進め方」と、必須の章あたり3項目以上の具体項目を満たしていないため、作成順の要点とレビュー観点・仕上げチェックを使う時点を分けて書く。
+  - id: F002
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 26
+    anchor: >-
+      1.
+      概念データフローの正常系の図を、シーケンス図で最初に描く。順序の正本は図なので、表から書くと順序欄と図がずれる。縦の線は開始の出来事（一番左）、参加単位（通過順）、データストア、終了の出来事（一番右）の順に宣言し、受け渡しを起こる順に上から書く。
+    message: >-
+      手順1と「作成前に集める情報」で、全体概要の凡例が宣言する図の記法（Mermaid か D2 か、宣言がなければ Mermaid）を確かめる手順がないため、記法の選択を集める情報か作成手順に加える。また template
+      の縦の線の順にある外部主体の扱いもそろえる。
+    message_ja: >-
+      手順1と「作成前に集める情報」で、全体概要の凡例が宣言する図の記法（Mermaid か D2 か、宣言がなければ Mermaid）を確かめる手順がないため、記法の選択を集める情報か作成手順に加える。また template
+      の縦の線の順にある外部主体の扱いもそろえる。
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 142
+    anchor: "| 図の形     | 図をシーケンス図にし、上下の並びで順序を示す          | 手順の番号やレーンで順序を示す、戻りを `<-` で書く |"
+    message: >-
+      図の形の禁止事項（手順の番号・`＜-`・囲み・配置制御用の線・図の中の凡例）が 4.5 のコツ（96行目）、良い例 /
+      悪い例（142行目）、仕上げチェック（159行目）で同じ列挙として繰り返されているため、列挙は1か所に置き、ほかは観点名や短い確認に縮める。
+    message_ja: >-
+      図の形の禁止事項（手順の番号・`＜-`・囲み・配置制御用の線・図の中の凡例）が 4.5 のコツ（96行目）、良い例 /
+      悪い例（142行目）、仕上げチェック（159行目）で同じ列挙として繰り返されているため、列挙は1か所に置き、ほかは観点名や短い確認に縮める。
+  - id: F004
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 29
+    anchor: 4. 例外時の戻りを集め、戻りの図を描く。
+    message: >-
+      手順4と「例外時の戻りの図」の節（98行目）で戻りの図の置き場所を示していないため、rulebook と sample・template に合わせて「概念データフロー」の章の中の節（例: 5.2.
+      例外時の戻り）として描くことを書き加える。
+    message_ja: >-
+      手順4と「例外時の戻りの図」の節（98行目）で戻りの図の置き場所を示していないため、rulebook と sample・template に合わせて「概念データフロー」の章の中の節（例: 5.2.
+      例外時の戻り）として描くことを書き加える。
+  - id: F005
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 137
+    anchor: "| 区分       | 区分は全体概要の「調達」とし、PDCA は別の列で Do      | 区分の欄に Do と書く                               |"
+    message: "良い例の区分名「調達」は全体概要の sample にない名称で、「区分は全体概要の名前を使う」というコツと食い違って見えるため、共通サンプル文脈の全体概要にある名称（例: 仕入）に置き換える。"
+    message_ja: "良い例の区分名「調達」は全体概要の sample にない名称で、「区分は全体概要の名前を使う」というコツと食い違って見えるため、共通サンプル文脈の全体概要にある名称（例: 仕入）に置き換える。"
+size_metrics:
+  characters: 3299
+  operations_characters: 119
+  operations_ratio: 0.04

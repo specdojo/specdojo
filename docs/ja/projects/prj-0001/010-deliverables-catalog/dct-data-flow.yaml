@@ -34,7 +34,369 @@ groups:
           - text: 7 区分のプロセス領域と 3 系統の詳細 CDFD への分割に重複または欠落がないことを、詳細 CDFD 一覧と各領域の対応で確認できること
             roles: [QE]
             viewpoint: vp-qe-omissions-consistency
-  - name: プロジェクト推進
+  - name: プロセスグループ別 CDFD
+    deliverables:
+      - local_id: cdfd-project-config
+        name: 概念データフロー図（プロジェクト構成の構築・管理）
+        kind: work
+        overview: プロジェクト初期セットアップと稼働構成管理からなるプロジェクト構成の構築・管理グループ（P-01・P-12）の領域内プロセス、起点イベント、例外・復旧、データストアの読み書きを定義する
+        path: cdfd-project-config.md
+        rulebook: specdojo:cdfd-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/commands/init.ts
+            purpose: init コマンドによるプロジェクトの初期化と Kata・稼働構成の配置
+          - kind: implementation
+            path: src/shared/specdojo-config.ts
+            purpose: specdojo.config.json の読込・検証とプロジェクト登録・パス設定の解決
+          - kind: implementation
+            path: src/exec/agent-config.ts
+            purpose: agent・provider・実行既定値の稼働構成の読込と検証
+          - kind: implementation
+            path: src/update/run.ts
+            purpose: update コマンドによる SpecDojo の版と配置済み雛形の更新
+        depends_on:
+          - cdfd-overview
+        note: 全体概要のプロジェクト構成の構築・管理（P-01・P-12）を詳細化する。稼働構成の変更の承認は人間が担う
+        done_criteria:
+          - text: 全体概要の P-01・P-12 の起点イベント・業務目的が「プロセス領域」章で領域ごとに矛盾なく詳細化され、Kata の配置と稼働構成の初期化・変更がプロセス単位で確認できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 稼働構成と Kata への読み書きと生成先がプロセス単位で識別でき、名称が全体概要の「データストア」と一致し、他グループへの引き渡しがグループ外委譲として示されていること
+            roles: [ARC]
+            viewpoint: vp-arc-technical-constraints
+          - text: 既存設定の検出、雛形の不足、構成の検証失敗など、成果の採否を変える主要例外の検出条件と再開条件が判定できること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+          - text: 稼働構成の変更の承認が人間の判断として表され、承認境界が承認できること
+            roles: [PO]
+            viewpoint: vp-po-decision-readiness
+      - local_id: cdfd-register
+        name: 概念データフロー図（register 系）
+        kind: work
+        overview: 未整理事項や決定事項を登録項目として起票し、epic と track をつなぐ登録簿定義グループ（P-02）の領域内プロセス、起点イベント、例外・復旧、データストアの読み書きを定義する
+        path: cdfd-register.md
+        rulebook: specdojo:cdfd-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/register/register.ts
+            purpose: register コマンド入口から到達する登録項目の起票・更新・派生ビュー生成
+          - kind: implementation
+            path: src/register/transition-commands.ts
+            purpose: 登録項目の状態遷移（start・wait・review・close・reject・defer・reopen）
+          - kind: implementation
+            path: src/register/epic.ts
+            purpose: epic の検証と track・domain との対応
+        depends_on:
+          - cdfd-overview
+        note: 全体概要の register 系（P-02）を詳細化する。登録項目の実行・評価・完了は実行サイクル（cdfd-exec-cycle）へ、状態の定義と遷移は STSD へ委ねる
+        done_criteria:
+          - text: 全体概要の P-02 の起点イベント・業務目的が「プロセス領域」章で矛盾なく詳細化され、登録項目の起票から epic と track の引き渡しまでがプロセス単位で確認できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 登録簿と Schedule（track）への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致し、実行サイクルへの対応要求がグループ外委譲として示されていること
+            roles: [ARC]
+            viewpoint: vp-arc-cross-document-consistency
+          - text: 登録項目の状態の定義と遷移を本書で再定義せず、STSD への参照に留めていること
+            roles: [ARC]
+            viewpoint: vp-arc-document-structure
+          - text: ID の競合、必須項目の不足、同期の失敗など、後続の対応を変える主要例外の検出条件と再開条件が判定できること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+      - local_id: cdfd-schedule
+        name: 概念データフロー図（schedule 系）
+        kind: work
+        overview: 成果物カタログ定義、スケジュール計画展開、進捗可視化報告、派生生成閲覧提供からなる schedule 系グループ（P-03〜P-04・P-09〜P-10）の領域内プロセス、起点イベント、例外・復旧、データストアの読み書きを定義する
+        path: cdfd-schedule.md
+        rulebook: specdojo:cdfd-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/catalog/catalog.ts
+            purpose: catalog コマンド入口から到達する成果物カタログの判定計画・生成・検証
+          - kind: implementation
+            path: src/schedule/build.ts
+            purpose: 成果物カタログとスケジュール戦略からの track のタスク・依存・マイルストーンの生成
+          - kind: implementation
+            path: src/dashboard/dashboard.ts
+            purpose: 進捗ダッシュボード・クリティカルパス・ガントチャートの生成
+          - kind: implementation
+            path: src/commands/build.ts
+            purpose: 派生ビュー・索引の一括生成
+        depends_on:
+          - cdfd-overview
+        note: 全体概要の schedule 系（P-03〜P-04・P-09〜P-10）を詳細化する。4 領域を含むため、概念データフローは領域または使い方の流れで分ける。タスクの実行・評価・完了は実行サイクル（cdfd-exec-cycle）へ委ねる
+        done_criteria:
+          - text: 全体概要の P-03〜P-04・P-09〜P-10 の起点イベント・業務目的が「プロセス領域」章で領域ごとに矛盾なく詳細化されていること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 成果物カタログ、スケジュール戦略、Schedule（track）、実行計画、進捗報告、派生ビュー・索引への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致していること
+            roles: [ARC]
+            viewpoint: vp-arc-cross-document-consistency
+          - text: カタログ検証の失敗、依存の循環、strategy と Kata grade の不整合、古い生成物など、後続の起動を変える主要例外の検出条件と再開条件が判定できること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+      - local_id: cdfd-routine
+        name: 概念データフロー図（routine 系）
+        kind: work
+        overview: 定期実行定義とジョブ定義からなる routine 系グループ（P-05〜P-06）の領域内プロセス、起点イベント、例外・復旧、データストアの読み書きを定義する
+        path: cdfd-routine.md
+        rulebook: specdojo:cdfd-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/routine/routine.ts
+            purpose: 定期実行定義の検証と due 判定、委譲と実行結果の記録
+          - kind: implementation
+            path: src/job/job.ts
+            purpose: ジョブ定義の検証と job run の生成・checkpoint の更新
+          - kind: implementation
+            path: src/job/definition.ts
+            purpose: ジョブ定義の runner 直接実行と agent 委譲の区分・成功条件の読込
+        depends_on:
+          - cdfd-overview
+        note: 全体概要の routine 系（P-05〜P-06）を詳細化する。旧グループ分けの cdfd-routine（定期処理）を置き換える。定期実行が発行した要求の実行・評価は実行サイクル（cdfd-exec-cycle）へ委ねる
+        done_criteria:
+          - text: 全体概要の P-05〜P-06 の起点イベント・業務目的が「プロセス領域」章で領域ごとに矛盾なく詳細化され、定期実行の定義から register 系・schedule 系への要求までがプロセス単位で確認できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 定期実行定義、ジョブ定義、実行記録への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致し、実行サイクルへの実行要求がグループ外委譲として示されていること
+            roles: [ARC]
+            viewpoint: vp-arc-technical-constraints
+          - text: 対象なし、取りこぼし、重複起動、利用制限など、次回の判定を変える主要例外の検出条件と再開条件が判定できること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+      - local_id: cdfd-exec-cycle
+        name: 概念データフロー図（実行サイクル）
+        kind: work
+        overview: タスク実行、成果物評価、タスク完了からなり、register・schedule・routine の 3 系統が共用する実行サイクルグループ（P-07〜P-08・P-11）の領域内プロセス、起点イベント、例外・復旧、データストアの読み書きを定義する
+        path: cdfd-exec-cycle.md
+        rulebook: specdojo:cdfd-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/exec/commands.ts
+            purpose: exec コマンド入口から到達する plan の生成、claim・complete・block の状態遷移、状態の参照
+          - kind: implementation
+            path: src/exec/run/agent-pipeline.ts
+            purpose: executor・reporter の起動、親の検証、result の記録
+          - kind: implementation
+            path: src/exec/events.ts
+            purpose: 実行記録の状態遷移イベントの記録と現在状態の導出
+          - kind: implementation
+            path: src/grade/core.ts
+            purpose: 成果物と Kata の評価、done_criteria の判定、finding の記録
+          - kind: implementation
+            path: src/exec/review-completion.ts
+            purpose: review の verdict によるタスクの完了可否の判定
+        depends_on:
+          - cdfd-overview
+        note: 全体概要の実行サイクル（P-07〜P-08・P-11）を詳細化する。Schedule task・登録項目・Job のいずれを対象にしても同じプロセスで説明する。完了の確定は人間が担う
+        done_criteria:
+          - text: 全体概要の P-07〜P-08・P-11 の起点イベント・業務目的が「プロセス領域」章で領域ごとに矛盾なく詳細化され、3 系統のどの要求でも同じプロセスで説明できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 実行計画、Kata、稼働構成、成果物、登録簿、実行記録、評価結果への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致していること
+            roles: [ARC]
+            viewpoint: vp-arc-technical-constraints
+          - text: 利用制限、保護対象の変更、検証失敗、統合失敗、評価の陳腐化など、成果の採否と再開位置を変える主要例外の検出条件と再開条件が判定できること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+          - text: 承認と完了の確定を AI Agent の自動処理として表していないこと
+            roles: [PO]
+            viewpoint: vp-po-decision-readiness
+      - local_id: cdfd-deprecation
+        name: 概念データフロー図（文書の廃棄）
+        kind: work
+        overview: 非推奨化保管からなる文書の廃棄グループ（P-13）の領域内プロセス、起点イベント、例外・復旧、データストアの読み書きを定義する
+        path: cdfd-deprecation.md
+        rulebook: specdojo:cdfd-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/deliverable/deliverable.ts
+            purpose: deliverable コマンド入口から到達する非推奨化した成果物の退避
+          - kind: implementation
+            path: src/deliverable/trash.ts
+            purpose: 文書の保管庫への移動と成果物カタログの path の更新（local_id は維持）
+        depends_on:
+          - cdfd-overview
+        note: 全体概要の文書の廃棄（P-13）を詳細化する。旧グループ分けの cdfd-deprecation（非推奨化・保管）を置き換える。非推奨化の判断は人間が担う
+        done_criteria:
+          - text: 全体概要の P-13 の起点イベント・業務目的が「プロセス領域」章で矛盾なく詳細化され、非推奨化の判断から保管庫への移動までがプロセス単位で確認できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 成果物、成果物カタログ、保管庫（trash）への読み書きがプロセス単位で識別でき、local_id と Schedule task ID を維持する対応関係が示されていること
+            roles: [ARC]
+            viewpoint: vp-arc-technical-constraints
+          - text: 移動先が既に存在する場合、対象文書またはカタログの項目が見つからない場合の停止条件が判定できること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+          - text: 非推奨化の判断が人間の判断として表され、恒久的な削除・復元を対象外とする承認境界が承認できること
+            roles: [PO]
+            viewpoint: vp-po-decision-readiness
+      - local_id: cdfd-orchestrator
+        name: 概念データフロー図（Orchestrator）
+        kind: work
+        overview: 6 つのプロセスグループへ要求を発行してプロジェクト全体の PDCA を調整する Orchestrator グループ（P-14）の領域内プロセス、起点イベント、例外・復旧、データストアの読み書きを定義する。対話型の運転と runner による自動運転を含む
+        path: cdfd-orchestrator.md
+        rulebook: specdojo:cdfd-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/commands/orchestrator.ts
+            purpose: orchestrator コマンドによる対話型オーケストレーターの起動
+          - kind: implementation
+            path: .claude/agents/specdojo-orchestrator.md
+            purpose: 対話型オーケストレーターの入口指示
+          - kind: implementation
+            path: src/routine/routine.ts
+            purpose: 自動運転での定期実行の due 判定と起動
+        depends_on:
+          - cdfd-project-config
+          - cdfd-register
+          - cdfd-schedule
+          - cdfd-routine
+          - cdfd-exec-cycle
+          - cdfd-deprecation
+        note: 全体概要の Orchestrator（P-14）を詳細化する。旧グループ分けの cdfd-orchestrator（PDCA 構成）を置き換える。各グループの内部処理は担当せず、要求の発行と実行状態の受け取りに限る
+        done_criteria:
+          - text: 全体概要の P-14 の起点イベント・業務目的が「プロセス領域」章で矛盾なく詳細化され、対話型運転と自動運転が同じ要求発行のプロセスで説明できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 稼働構成、登録簿、実行記録への直接の読み書きと、6 つのプロセスグループへの要求がグループ外委譲として識別できること
+            roles: [ARC]
+            viewpoint: vp-arc-technical-constraints
+          - text: 実行ロックの競合、要求先の失敗、承認待ちなど、サイクルの継続を変える主要例外の検出条件と再開条件が判定できること
+            roles: [QE]
+            viewpoint: vp-qe-verifiability
+  - name: ユースケース別 CDFD
+    deliverables:
+      - local_id: cdfd-uc-register
+        name: 概念データフロー図（登録簿起票から完了まで）
+        kind: work
+        overview: 登録項目の起票から対応、評価、完了記録までの register 系の流れを、プロセス領域の単位と入口のイベントを含めて可視化し定義する
+        path: cdfd-uc-register.md
+        rulebook: specdojo:cdfd-uc-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/register/register.ts
+            purpose: register コマンド入口から到達する登録項目の起票・状態遷移・派生ビュー更新
+          - kind: implementation
+            path: src/exec/exec.ts
+            purpose: exec コマンド入口から到達する登録項目を対象とする exec run の遷移
+        depends_on:
+          - cdfd-overview
+          - cdfd-plan
+          - cdfd-do
+          - cdfd-check
+          - cdfd-action
+        note: 全体概要の register 系の流れをプロセス領域の単位で詳細化する（PJR-SJQC）
+        done_criteria:
+          - text: 未整理事項の検知などの入口イベントから起票、対応、評価、完了記録までの register 系の流れが、プロセス領域の単位で表と図で確認できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 各プロセス領域とデータストア（登録簿、実行計画、実行記録など）の読み書き、および引き渡し情報と条件が識別できること
+            roles: [ARC]
+            viewpoint: vp-arc-technical-constraints
+          - text: 差し戻しや保留・却下などの分岐、引き渡し条件を満たさない場合の戻り先がプロセス領域単位で確認できること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: 登録項目の承認、review から close への遷移、完了確定を人間が担う境界が承認できること
+            roles: [PO]
+            viewpoint: vp-po-decision-readiness
+      - local_id: cdfd-uc-schedule
+        name: 概念データフロー図（スケジュール計画から完了まで）
+        kind: work
+        overview: 成果物カタログの定義からスケジュール展開、タスク実行、評価、完了記録までの schedule 系の流れを、プロセス領域の単位と入口のイベントを含めて可視化し定義する
+        path: cdfd-uc-schedule.md
+        rulebook: specdojo:cdfd-uc-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/catalog/catalog.ts
+            purpose: catalog コマンド入口から到達する成果物カタログの検証と派生生成
+          - kind: implementation
+            path: src/schedule/schedule.ts
+            purpose: schedule コマンド入口から到達する成果物カタログから Schedule task への展開
+          - kind: implementation
+            path: src/exec/exec.ts
+            purpose: exec コマンド入口から到達する Schedule task を対象とする実行と完了
+        depends_on:
+          - cdfd-overview
+        note: cdfd-uc-deliverable を引き継ぐ新しい ID。全体概要の schedule 系の流れをプロセス領域の単位で詳細化する（PJR-SJQC）
+        done_criteria:
+          - text: 計画着手などの入口イベントからカタログ定義、スケジュール戦略、タスク展開、実行、評価、完了記録までの schedule 系の流れが、プロセス領域の単位で表と図で確認できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 各プロセス領域とデータストア（成果物カタログ、スケジュール戦略、Schedule、成果物など）の読み書き、およびレビューによる確定と grade による評価の責務分担が識別できること
+            roles: [ARC]
+            viewpoint: vp-arc-technical-constraints
+          - text: 検証失敗、レビュー差し戻し、依存未解決などの分岐、引き渡し条件を満たさない場合の戻り先がプロセス領域単位で確認できること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: マイルストーン・ゲートの充足を先行タスクの完了から判定し、後続着手に人間の個別承認を設けないことと、人間が判定結果を確認し、成果物の完成確定（status を ready に更新）を担う責務の境界が確認できること
+            roles: [PO]
+            viewpoint: vp-po-decision-readiness
+      - local_id: cdfd-uc-routine
+        name: 概念データフロー図（定期処理・自動運転）
+        kind: work
+        overview: Orchestrator による PDCA 到来から定期実行判定、Job によるタスク生成・委譲、自動実行、状態更新までの routine 系の流れを、プロセス領域の単位と入口のイベントを含めて可視化し定義する
+        path: cdfd-uc-routine.md
+        rulebook: specdojo:cdfd-uc-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/routine/routine.ts
+            purpose: routine の due 判定・委譲・実行結果更新
+          - kind: implementation
+            path: src/job/job.ts
+            purpose: Job Definition 検証・job run 生成・checkpoint 更新
+          - kind: implementation
+            path: src/exec/exec.ts
+            purpose: exec コマンド入口から到達する cycle 制御・auto 実行
+        depends_on:
+          - cdfd-overview
+        note: 全体概要の routine 系の流れをプロセス領域の単位で詳細化する。Orchestrator のサイクル到来を起点イベントとする（PJR-SJQC）
+        done_criteria:
+          - text: Orchestrator のサイクル到来イベントから routine 定義判定、job run 生成、register/schedule への委譲、自動実行、状態記録までの routine 系の流れが、プロセス領域の単位で表と図で確認できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 各プロセス領域とデータストア（定期実行定義、ジョブ定義、job run、実行記録、稼働構成など）の読み書き、および委譲先（register/schedule）との境界が識別できること
+            roles: [ARC]
+            viewpoint: vp-arc-technical-constraints
+          - text: busy 時のスキップ、利用制限、重複実行防止、取りこぼし検知などの分岐と次回判定の記録が確認できること
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: 自動運転の許容範囲、人間による停止・再開介入の境界が承認できること
+            roles: [PO]
+            viewpoint: vp-po-decision-readiness
+      - local_id: cdfd-uc-deliverable
+        name: 概念データフロー図（成果物の作成から完了まで）
+        kind: work
+        overview: 成果物カタログの定義からタスク展開、実行、評価、完了記録までの Plan → Do → Check → Action の順序と引き渡し条件を定義する。グループ内部のプロセスは再掲しない
+        path: /archive/ja/product/trash/cdfd-uc-deliverable.md
+        rulebook: specdojo:cdfd-uc-rulebook
+        evidence_refs:
+          - kind: implementation
+            path: src/schedule/schedule.ts
+            purpose: schedule コマンド入口から到達する成果物カタログから Schedule task への展開
+          - kind: implementation
+            path: src/exec/exec.ts
+            purpose: exec コマンド入口から到達するSchedule task を対象とする実行と完了
+        depends_on:
+          - cdfd-plan
+          - cdfd-do
+          - cdfd-check
+          - cdfd-action
+        note: 全体概要のケース C-02 を詳細化する
+        done_criteria:
+          - text: カタログ定義から完了記録までの各引き渡しについて、送り元グループ、受け側グループ、引き渡す情報、引き渡し条件、戻す条件が表で確認できること
+            roles: [BA]
+            viewpoint: vp-ba-requirements-completeness
+          - text: 引き渡し条件を満たさない場合の戻り先がグループ単位で示され、グループ内部の例外を扱っていないこと
+            roles: [QE]
+            viewpoint: vp-qe-omissions-consistency
+          - text: レビューによる確定と grade による評価の責務分担が引き渡し条件として区別できること
+            roles: [ARC]
+            viewpoint: vp-arc-cross-document-consistency
+  # 旧グループ分け（data-flow・data-flow-pdca の track）の項目。文書は保管庫へ退避済み。
+  # 完了済みの strategy の scope.local_ids、Schedule の過去タスク ID、ユースケース別 CDFD の
+  # depends_on が参照するため、local_id を維持して残す。新規の参照はプロセスグループ別 CDFD を使う。
+  - name: 旧グループ分け（アーカイブ）
     deliverables:
       - local_id: cdfd-init
         name: 概念データフロー図（初期セットアップ）
@@ -178,37 +540,6 @@ groups:
           - text: ready確定、差し戻し、前提不足時のPJR登録とPO判断に必要な情報が識別できること
             roles: [PO]
             viewpoint: vp-po-decision-readiness
-  - name: オペレーション推進
-    deliverables:
-      - local_id: cdfd-routine
-        name: 概念データフロー図（定期処理）
-        kind: work
-        overview: routine定義とdue判定に基づき、既存の登録項目・Scheduleタスク、順次実行cycle、またはJobから生成した実行単位を起動し結果を反映する流れを可視化し定義する
-        path: /archive/ja/product/trash/cdfd-routine.md
-        rulebook: specdojo:cdfd-rulebook
-        evidence_refs:
-          - kind: implementation
-            path: src/routine/routine.ts
-            purpose: routineのdue判定・委譲・実行結果更新
-          - kind: implementation
-            path: src/exec/exec.ts
-            purpose: exec コマンド入口から到達するresume・状態再計算・autoを単一ロック内で順次実行するcycle制御
-          - kind: implementation
-            path: src/job/job.ts
-            purpose: Job Definition検証・job run生成・checkpoint更新
-        depends_on:
-          - cdfd-register-lifecycle
-          - cdfd-task-execution
-        done_criteria:
-          - text: routine定義の選択・due判定・register/schedule実行への委譲、resumeから状態再計算・autoへ進むexec-cycleに加え、job run生成を伴う反復作業との境界・実行結果更新の流れが表と図で確認できること
-            roles: [BA]
-            viewpoint: vp-ba-business-value
-          - text: rtn-*.yamlのaction kind・filter・interval・limit、個票Frontmatterを正本とするregister対象選択、exec-cycleのstrategy・parallel・loop、Job連携時のcron・timezone・missed/overlap policyと、委譲先へ渡す入力および返却される結果が識別できること
-            roles: [ARC]
-            viewpoint: vp-arc-technical-constraints
-          - text: projectがbusyの場合、対象なし・利用制限・cycleのstep別失敗・再開時刻待ち・重複job run・取りこぼしの場合に、last_run・last_resultと次回判定がどのように記録されるか確認できること
-            roles: [QE]
-            viewpoint: vp-qe-omissions-consistency
       - local_id: cdfd-multi-project
         name: 概念データフロー図（複数プロジェクト・ブランチ並行処理）
         kind: work
@@ -319,36 +650,6 @@ groups:
           - text: 更新漏れ・古い生成ビュー・未報告の遅延・未転記の決定事項を検知する確認経路が識別できること
             roles: [QE]
             viewpoint: vp-qe-omissions-consistency
-      - local_id: cdfd-deprecation
-        name: 概念データフロー図（非推奨化・保管）
-        kind: work
-        overview: 役割を終えた、または新IDへ引き継がれた文書を非推奨化し、id・Schedule taskIDを維持したまま誤参照を防ぐ保管場所へ移す流れを可視化し定義する
-        path: /archive/ja/product/trash/cdfd-deprecation.md
-        rulebook: specdojo:cdfd-rulebook
-        evidence_refs:
-          - kind: implementation
-            path: src/deliverable/deliverable.ts
-            purpose: deliverable コマンド入口から到達する非推奨化した成果物ファイルのtrashディレクトリへの移動とカタログpath書き換え、frontmatterのspecdojo名前空間・status読込
-          - kind: implementation
-            path: src/catalog/catalog.ts
-            purpose: catalog コマンド入口から到達するbase_path・pathの解決規則
-        depends_on:
-          - cdfd-init
-        done_criteria:
-          - text: 非推奨化の判断から、id移行経路（ファイル名のみ変更・新IDへの切替）の使い分け、trashディレクトリへの物理移動までの流れが表と図で確認できること
-            roles: [BA]
-            viewpoint: vp-ba-requirements-completeness
-          - text: local_idとSchedule task IDを変更せず、成果物カタログのpathフィールドだけを更新して `docs/ja/product/trash/` または `docs/ja/projects/<project-id>/trash/` へ配置する対応関係が識別できること
-            roles: [ARC]
-            viewpoint: vp-arc-technical-constraints
-          - text: 移動先が既に存在する場合、対象文書またはcatalogエントリが見つからない場合の停止条件が確認できること
-            roles: [QE]
-            viewpoint: vp-qe-omissions-consistency
-          - text: 非推奨化の承認境界と、恒久的な削除・復元の方針が本領域の対象外として未定義のままであることを承認できること
-            roles: [PO]
-            viewpoint: vp-po-decision-readiness
-  - name: プロセスグループ別 CDFD
-    deliverables:
       - local_id: cdfd-onboarding
         name: 概念データフロー図（Onboarding）
         kind: work
@@ -503,163 +804,3 @@ groups:
           - text: 完了確定、構成変更の承認、非推奨化の判断が人間の判断として表され、承認境界が承認できること
             roles: [PO]
             viewpoint: vp-po-decision-readiness
-      - local_id: cdfd-orchestrator
-        name: 概念データフロー図（Orchestrator）
-        kind: work
-        overview: Plan・Do・Check・Action へ要求を発行して PDCA を回す Orchestrator グループ（P-14）の領域内プロセス、起点イベント、例外・復旧、データストアの読み書きを定義する。参加者の意図に基づく対話型の運転と、定期実行定義に基づく自動運転を含む
-        path: /archive/ja/product/trash/cdfd-orchestrator.md
-        rulebook: specdojo:cdfd-rulebook
-        evidence_refs:
-          - kind: implementation
-            path: src/routine/routine.ts
-            purpose: 定期実行の due 判定と起動、routine-state の記録
-          - kind: implementation
-            path: src/exec/exec.ts
-            purpose: exec コマンド入口から到達するauto 実行と Ready task の選択
-          - kind: implementation
-            path: .claude/agents/specdojo-orchestrator.md
-            purpose: 対話型オーケストレーターの入口指示
-        depends_on:
-          - cdfd-plan
-          - cdfd-do
-          - cdfd-check
-          - cdfd-action
-        note: 全体概要の Orchestrator（P-14）を詳細化する。各グループの内部処理は担当せず、要求の発行と実行状態の受け取りに限る。旧 cdfd-routine は参照しない
-        done_criteria:
-          - text: 全体概要の P-14 の主要入力・主要出力・データストアが「プロセス領域」章で矛盾なく詳細化され、対話型運転と自動運転が同じ要求発行のプロセスで説明できること
-            roles: [BA]
-            viewpoint: vp-ba-requirements-completeness
-          - text: 稼働構成、成果物カタログ、スケジュール戦略、定期実行定義、実行計画、実行記録への読み書きと、Plan・Do・Check・Action への要求がグループ外委譲として識別できること
-            roles: [ARC]
-            viewpoint: vp-arc-technical-constraints
-          - text: 実行ロックの競合、定期実行の取りこぼし、要求先の失敗など、サイクルの継続を変える主要例外の検出条件と再開条件が判定できること
-            roles: [QE]
-            viewpoint: vp-qe-verifiability
-  - name: ユースケース別 CDFD
-    deliverables:
-      - local_id: cdfd-uc-register
-        name: 概念データフロー図（登録簿起票から完了まで）
-        kind: work
-        overview: 登録項目の起票から対応、評価、完了記録までの register 系の流れを、プロセス領域の単位と入口のイベントを含めて可視化し定義する
-        path: cdfd-uc-register.md
-        rulebook: specdojo:cdfd-uc-rulebook
-        evidence_refs:
-          - kind: implementation
-            path: src/register/register.ts
-            purpose: register コマンド入口から到達する登録項目の起票・状態遷移・派生ビュー更新
-          - kind: implementation
-            path: src/exec/exec.ts
-            purpose: exec コマンド入口から到達する登録項目を対象とする exec run の遷移
-        depends_on:
-          - cdfd-overview
-          - cdfd-plan
-          - cdfd-do
-          - cdfd-check
-          - cdfd-action
-        note: 全体概要の register 系の流れをプロセス領域の単位で詳細化する（PJR-SJQC）
-        done_criteria:
-          - text: 未整理事項の検知などの入口イベントから起票、対応、評価、完了記録までの register 系の流れが、プロセス領域の単位で表と図で確認できること
-            roles: [BA]
-            viewpoint: vp-ba-requirements-completeness
-          - text: 各プロセス領域とデータストア（登録簿、実行計画、実行記録など）の読み書き、および引き渡し情報と条件が識別できること
-            roles: [ARC]
-            viewpoint: vp-arc-technical-constraints
-          - text: 差し戻しや保留・却下などの分岐、引き渡し条件を満たさない場合の戻り先がプロセス領域単位で確認できること
-            roles: [QE]
-            viewpoint: vp-qe-omissions-consistency
-          - text: 登録項目の承認、review から close への遷移、完了確定を人間が担う境界が承認できること
-            roles: [PO]
-            viewpoint: vp-po-decision-readiness
-      - local_id: cdfd-uc-schedule
-        name: 概念データフロー図（スケジュール計画から完了まで）
-        kind: work
-        overview: 成果物カタログの定義からスケジュール展開、タスク実行、評価、完了記録までの schedule 系の流れを、プロセス領域の単位と入口のイベントを含めて可視化し定義する
-        path: cdfd-uc-schedule.md
-        rulebook: specdojo:cdfd-uc-rulebook
-        evidence_refs:
-          - kind: implementation
-            path: src/catalog/catalog.ts
-            purpose: catalog コマンド入口から到達する成果物カタログの検証と派生生成
-          - kind: implementation
-            path: src/schedule/schedule.ts
-            purpose: schedule コマンド入口から到達する成果物カタログから Schedule task への展開
-          - kind: implementation
-            path: src/exec/exec.ts
-            purpose: exec コマンド入口から到達する Schedule task を対象とする実行と完了
-        depends_on:
-          - cdfd-overview
-        note: cdfd-uc-deliverable を引き継ぐ新しい ID。全体概要の schedule 系の流れをプロセス領域の単位で詳細化する（PJR-SJQC）
-        done_criteria:
-          - text: 計画着手などの入口イベントからカタログ定義、スケジュール戦略、タスク展開、実行、評価、完了記録までの schedule 系の流れが、プロセス領域の単位で表と図で確認できること
-            roles: [BA]
-            viewpoint: vp-ba-requirements-completeness
-          - text: 各プロセス領域とデータストア（成果物カタログ、スケジュール戦略、Schedule、成果物など）の読み書き、およびレビューによる確定と grade による評価の責務分担が識別できること
-            roles: [ARC]
-            viewpoint: vp-arc-technical-constraints
-          - text: 検証失敗、レビュー差し戻し、依存未解決などの分岐、引き渡し条件を満たさない場合の戻り先がプロセス領域単位で確認できること
-            roles: [QE]
-            viewpoint: vp-qe-omissions-consistency
-          - text: マイルストーン判定、ゲート通過、成果物の完成確定（status を ready に更新）を人間が担う境界が承認できること
-            roles: [PO]
-            viewpoint: vp-po-decision-readiness
-      - local_id: cdfd-uc-routine
-        name: 概念データフロー図（定期処理・自動運転）
-        kind: work
-        overview: Orchestrator による PDCA 到来から定期実行判定、Job によるタスク生成・委譲、自動実行、状態更新までの routine 系の流れを、プロセス領域の単位と入口のイベントを含めて可視化し定義する
-        path: cdfd-uc-routine.md
-        rulebook: specdojo:cdfd-uc-rulebook
-        evidence_refs:
-          - kind: implementation
-            path: src/routine/routine.ts
-            purpose: routine の due 判定・委譲・実行結果更新
-          - kind: implementation
-            path: src/job/job.ts
-            purpose: Job Definition 検証・job run 生成・checkpoint 更新
-          - kind: implementation
-            path: src/exec/exec.ts
-            purpose: exec コマンド入口から到達する cycle 制御・auto 実行
-        depends_on:
-          - cdfd-overview
-        note: 全体概要の routine 系の流れをプロセス領域の単位で詳細化する。Orchestrator のサイクル到来を起点イベントとする（PJR-SJQC）
-        done_criteria:
-          - text: Orchestrator のサイクル到来イベントから routine 定義判定、job run 生成、register/schedule への委譲、自動実行、状態記録までの routine 系の流れが、プロセス領域の単位で表と図で確認できること
-            roles: [BA]
-            viewpoint: vp-ba-requirements-completeness
-          - text: 各プロセス領域とデータストア（定期実行定義、ジョブ定義、job run、実行記録、稼働構成など）の読み書き、および委譲先（register/schedule）との境界が識別できること
-            roles: [ARC]
-            viewpoint: vp-arc-technical-constraints
-          - text: busy 時のスキップ、利用制限、重複実行防止、取りこぼし検知などの分岐と次回判定の記録が確認できること
-            roles: [QE]
-            viewpoint: vp-qe-omissions-consistency
-          - text: 自動運転の許容範囲、人間による停止・再開介入の境界が承認できること
-            roles: [PO]
-            viewpoint: vp-po-decision-readiness
-      - local_id: cdfd-uc-deliverable
-        name: 概念データフロー図（成果物の作成から完了まで）
-        kind: work
-        overview: 成果物カタログの定義からタスク展開、実行、評価、完了記録までの Plan → Do → Check → Action の順序と引き渡し条件を定義する。グループ内部のプロセスは再掲しない
-        path: /archive/ja/product/trash/cdfd-uc-deliverable.md
-        rulebook: specdojo:cdfd-uc-rulebook
-        evidence_refs:
-          - kind: implementation
-            path: src/schedule/schedule.ts
-            purpose: schedule コマンド入口から到達する成果物カタログから Schedule task への展開
-          - kind: implementation
-            path: src/exec/exec.ts
-            purpose: exec コマンド入口から到達するSchedule task を対象とする実行と完了
-        depends_on:
-          - cdfd-plan
-          - cdfd-do
-          - cdfd-check
-          - cdfd-action
-        note: 全体概要のケース C-02 を詳細化する
-        done_criteria:
-          - text: カタログ定義から完了記録までの各引き渡しについて、送り元グループ、受け側グループ、引き渡す情報、引き渡し条件、戻す条件が表で確認できること
-            roles: [BA]
-            viewpoint: vp-ba-requirements-completeness
-          - text: 引き渡し条件を満たさない場合の戻り先がグループ単位で示され、グループ内部の例外を扱っていないこと
-            roles: [QE]
-            viewpoint: vp-qe-omissions-consistency
-          - text: レビューによる確定と grade による評価の責務分担が引き渡し条件として区別できること
-            roles: [ARC]
-            viewpoint: vp-arc-cross-document-consistency

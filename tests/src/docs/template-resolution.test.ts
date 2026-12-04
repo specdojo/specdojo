@@ -61,10 +61,9 @@ describe("resolveSpecdojoTemplatePath", () => {
       expect(() =>
         resolveSpecdojoTemplatePath("missing-template.md", { repositoryRoot, packageRoot }),
       ).toThrow(
-        new RegExp(
-          `Searched repository template: ${repositoryPath}\\n` +
-            `Searched bundled package template: ${bundledPath}`,
-        ),
+        // Match the text literally: Windows path separators, which a RegExp would read as escapes.
+        `Searched repository template: ${repositoryPath}\n` +
+          `Searched bundled package template: ${bundledPath}`,
       );
     } finally {
       rmSync(root, { recursive: true, force: true });

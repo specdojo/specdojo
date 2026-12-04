@@ -12,8 +12,8 @@ specdojo:
   owner: DEV
   registered_at: "2026-10-14T15:10:59Z"
   due_on: null
-  completed_at: "2026-11-30T12:13:02Z"
-  conclusion: "統合後の exec run --register が sonnet-executor で start から review まで記帳されることを確かめた（対象: QJ33・P05C）"
+  completed_at: "2026-12-02T10:20:46Z"
+  conclusion: PJR-PCBA と T1Q7 の反映の後の smoke が通った
   autopilot: approved
 ---
 
@@ -25,15 +25,15 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 
 ## 2. 完了条件
 
-- 本個票の「対応結果」の表に、実行した日時（JST）、確認対象の項目 ID、実行した agent の nickname を 1 行追記する。確認対象の項目 ID は、実行時点で `review` または `done` になっている runner・register・exec のコード変更の項目（PJR-3W2N・PJR-2JFM・PJR-GBPX・PJR-13M6・PJR-NA04・PJR-MHHP・PJR-XP0J・PJR-BZ9J・PJR-MX4F・PJR-DT3Q・PJR-GBWW・PJR-CY80・PJR-BHMH・PJR-H06F・PJR-YK1C・PJR-TSP6・PJR-E025・PJR-NJ6J・PJR-6EF8・PJR-T46Y・PJR-8WBN・PJR-6DHY・PJR-E412・PJR-NS8Y・PJR-283N・PJR-G90K・PJR-0EFN・PJR-DKD8・PJR-A6PV・PJR-5HYP・PJR-XRAB・PJR-HE9R・PJR-W93C・PJR-CNNT・PJR-Q4CD・PJR-5B42・PJR-CT6G・PJR-EKRW・PJR-C95G・PJR-ZV60・PJR-SS72・PJR-68KR・PJR-R1FB・PJR-84F7・PJR-JJBY・PJR-6HS2・PJR-XTE6・PJR-P14M・PJR-6WQY・PJR-K87Y・PJR-XSM8・PJR-H988・PJR-8NWR・PJR-6RVJ・PJR-B4Y4・PJR-WAGY・PJR-484B・PJR-0D0T・PJR-EXH2・PJR-0QW0・PJR-3MY5・PJR-6DD7・PJR-SC8T・PJR-D0GB・PJR-YKMA・PJR-E45K・PJR-S23T・PJR-TC62・PJR-790T・PJR-Z7GX・PJR-M1DH・PJR-B5TY・PJR-6NEM・PJR-RKHR・PJR-561Q・PJR-FVRZ・PJR-W7YX・PJR-MERV・PJR-FYN5・PJR-Z807・PJR-Y431・PJR-SJBV・PJR-0MR5・PJR-1BRQ・PJR-H2V8・PJR-Z0XR・PJR-PZBP・PJR-TA6W・PJR-BRN4・PJR-BVS9・PJR-9BY9・PJR-JT5J・PJR-KC0T・PJR-8YH0・PJR-G1W9・PJR-HQVE・PJR-C4KF・PJR-CBV6・PJR-0X0S・PJR-V141・PJR-EWZG・PJR-30SA・PJR-1Y1M・PJR-KVWH・PJR-97KE・PJR-NHT7・PJR-DGRZ・PJR-A61W・PJR-MJ8V・PJR-V0FQ・PJR-DH8E・PJR-C4J1・PJR-JKQX・PJR-R7BQ・PJR-8NB8・PJR-9JN6・PJR-C07H・PJR-ZK3T・PJR-QQRH・PJR-V277・PJR-PP4X・PJR-50RQ・PJR-7KQT・PJR-TF6F・PJR-WB78・PJR-VQK2・PJR-B6NS・PJR-YS9M・PJR-K8F1・PJR-9X52・PJR-EF7M・PJR-0JVB・PJR-TJZM・PJR-N4D0・PJR-EKGQ・PJR-1HJH・PJR-C11R・PJR-TN64・PJR-YQ32・PJR-3M4M・PJR-2Q0G・PJR-T4E0・PJR-FNB7・PJR-AEGN・PJR-1TYG・PJR-VM2S・PJR-VKY2・PJR-ZFCA・PJR-YNQG・PJR-3R7V・PJR-FB3D・PJR-8TPF・PJR-XRR7・PJR-00EK・PJR-WVWZ・PJR-NTWB・PJR-8AT2・PJR-M3G0・PJR-32BZ・PJR-6AAE・PJR-QJ33・PJR-P05C）のうち最も新しく統合されたものとする。
+- 本個票の「対応結果」の表に、実行した日時（JST）、確認対象の項目 ID、実行した agent の nickname を 1 行追記する。確認対象の項目 ID は、実行時点で `review` または `done` になっている runner・register・exec のコード変更の項目（PJR-3W2N・PJR-2JFM・PJR-GBPX・PJR-13M6・PJR-NA04・PJR-MHHP・PJR-XP0J・PJR-BZ9J・PJR-MX4F・PJR-DT3Q・PJR-GBWW・PJR-CY80・PJR-BHMH・PJR-H06F・PJR-YK1C・PJR-TSP6・PJR-E025・PJR-NJ6J・PJR-6EF8・PJR-T46Y・PJR-8WBN・PJR-6DHY・PJR-E412・PJR-NS8Y・PJR-283N・PJR-G90K・PJR-0EFN・PJR-DKD8・PJR-A6PV・PJR-5HYP・PJR-XRAB・PJR-HE9R・PJR-W93C・PJR-CNNT・PJR-Q4CD・PJR-5B42・PJR-CT6G・PJR-EKRW・PJR-C95G・PJR-ZV60・PJR-SS72・PJR-68KR・PJR-R1FB・PJR-84F7・PJR-JJBY・PJR-6HS2・PJR-XTE6・PJR-P14M・PJR-6WQY・PJR-K87Y・PJR-XSM8・PJR-H988・PJR-8NWR・PJR-6RVJ・PJR-B4Y4・PJR-WAGY・PJR-484B・PJR-0D0T・PJR-EXH2・PJR-0QW0・PJR-3MY5・PJR-6DD7・PJR-SC8T・PJR-D0GB・PJR-YKMA・PJR-E45K・PJR-S23T・PJR-TC62・PJR-790T・PJR-Z7GX・PJR-M1DH・PJR-B5TY・PJR-6NEM・PJR-RKHR・PJR-561Q・PJR-FVRZ・PJR-W7YX・PJR-MERV・PJR-FYN5・PJR-Z807・PJR-Y431・PJR-SJBV・PJR-0MR5・PJR-1BRQ・PJR-H2V8・PJR-Z0XR・PJR-PZBP・PJR-TA6W・PJR-BRN4・PJR-BVS9・PJR-9BY9・PJR-JT5J・PJR-KC0T・PJR-8YH0・PJR-G1W9・PJR-HQVE・PJR-C4KF・PJR-CBV6・PJR-0X0S・PJR-V141・PJR-EWZG・PJR-30SA・PJR-1Y1M・PJR-KVWH・PJR-97KE・PJR-NHT7・PJR-DGRZ・PJR-A61W・PJR-MJ8V・PJR-V0FQ・PJR-DH8E・PJR-C4J1・PJR-JKQX・PJR-R7BQ・PJR-8NB8・PJR-9JN6・PJR-C07H・PJR-ZK3T・PJR-QQRH・PJR-V277・PJR-PP4X・PJR-50RQ・PJR-7KQT・PJR-TF6F・PJR-WB78・PJR-VQK2・PJR-B6NS・PJR-YS9M・PJR-K8F1・PJR-9X52・PJR-EF7M・PJR-0JVB・PJR-TJZM・PJR-N4D0・PJR-EKGQ・PJR-1HJH・PJR-C11R・PJR-TN64・PJR-YQ32・PJR-3M4M・PJR-2Q0G・PJR-T4E0・PJR-FNB7・PJR-AEGN・PJR-1TYG・PJR-VM2S・PJR-VKY2・PJR-ZFCA・PJR-YNQG・PJR-3R7V・PJR-FB3D・PJR-8TPF・PJR-XRR7・PJR-00EK・PJR-WVWZ・PJR-NTWB・PJR-8AT2・PJR-M3G0・PJR-32BZ・PJR-6AAE・PJR-QJ33・PJR-P05C・PJR-ZXC8・PJR-GS5W・PJR-9937・PJR-VW4E・PJR-37YQ・PJR-BMYX・PJR-SX7G・PJR-TTVM・PJR-3Z3D・PJR-N4R1・PJR-XDTA・PJR-PCBA・PJR-E338）のうち最も新しく統合されたものとする。
 - 本個票以外のファイルは変更しない。
 - 親の検証（lint-ts・lint-fm・lint-md・typecheck・test-unit・test-integration・validate-schema）が通り、統合まで終わる。
 
 ## 3. 作業内容
 
-| No  | 作業                        | 担当 | 状態 | メモ                                |
-| --- | --------------------------- | ---- | ---- | ----------------------------------- |
-| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-P05C の統合後の再実行を記録した |
+| No  | 作業                        | 担当 | 状態 | メモ                                             |
+| --- | --------------------------- | ---- | ---- | ------------------------------------------------ |
+| 1   | 対応結果の表に 1 行追記する | DEV  | done | PJR-E338 の統合後の再実行（19:19 JST）を記録した |
 
 ## 4. 対応結果
 
@@ -143,8 +143,16 @@ runner・register・exec のコード変更を統合した後に exec run --regi
 | 2026-11-29 20:48 | PJR-NTWB | sonnet-executor        |
 | 2026-11-30 10:11 | PJR-6AAE | sonnet-executor        |
 | 2026-11-30 21:05 | PJR-P05C | sonnet-executor        |
+| 2026-12-01 00:55 | PJR-VW4E | sonnet-executor        |
+| 2026-12-01 12:30 | PJR-VW4E | sonnet-executor        |
+| 2026-12-01 23:00 | PJR-BMYX | sonnet-executor        |
+| 2026-12-02 00:50 | PJR-TTVM | sonnet-executor        |
+| 2026-12-02 01:52 | PJR-3Z3D | sonnet-executor        |
+| 2026-12-02 07:41 | PJR-XDTA | sonnet-executor        |
+| 2026-12-02 08:40 | PJR-E338 | sonnet-executor        |
+| 2026-12-02 19:19 | PJR-E338 | sonnet-executor        |
 
-今回の確認対象は、対象一覧のうち最も新しく統合された PJR-P05C とした（統合 merge commit `808ea91642`、2026-11-30 20:50 JST）。この worktree の HEAD に含まれることを `git log --merges` で確認した。executor の nickname は `sonnet-executor` とした。
+今回の確認対象は、対象一覧のうち最も新しく統合された PJR-E338 とした（exec commit `78ab3115dd`、2026-12-02 08:37 JST）。その後の統合（図の lint の paths、check の型の列の検査）は対象一覧の項目ではない。この worktree の HEAD に含まれることを `git log` で確認した。executor の nickname は `sonnet-executor` とした。
 
 申し送り: executor が変更した成果物は本個票のみ。親 runner の検証（lint-ts・lint-fm・lint-md・lint-mermaid・lint-d2・typecheck・test-unit・test-integration・validate-schema）、reporter の result 記入、統合、`review` 遷移の完了は後続段で確認する。
 

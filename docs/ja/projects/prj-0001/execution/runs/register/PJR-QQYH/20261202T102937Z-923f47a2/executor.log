@@ -1,0 +1,14 @@
+PJR-QQYH の対応はすべて終わり、完了として報告します。`typecheck`・`lint:ts`・`test:unit`・`lint:md` は、手順の指定どおり親の runner がこの後に流すので、私は実行していません。
+
+- **コードの変更**: `src/schedule/approach.ts` で、npm package から入った配布物の Kata（eject していないもの）は、grade の記録が無くても利用可能とみなすようにしました。そうみなしたときは、その旨を `WARN:` に出します。eject した Kata と project が書いた Kata は、これまでどおり grade を求めます。
+- **単体テスト**: `tests/src/schedule/approach.test.ts` で、配布物の Kata・eject した Kata・grade の記録がある配布物の Kata の 3 つの場合を確かめるテストを足しました。
+- **文書**: Schedule 設計ガイドと CLI コマンドリファレンスに、この振る舞いの変化を短く書きました。
+- **空のリポジトリでの通し**: オーケストレーターが行い、結果は個票の確認結果に記録済みです。
+  - 「grade がない Kata」では止まらなくなりました。
+  - その次の「主担当ロールを決定できない」は PJR-G434 の不足によるもので、`--default-owner BA` を手で補っています。
+- **個票と後片付け**: 個票は統合先の版のままで、今回は書き換えていません。`/tmp/specdojo-0.11.0.tgz` と `tmp/qqyh-pack/` が消えていることは確かめました。
+- **CHANGELOG**: `CHANGELOG.md` は変えていません。書く事項（区分 Changed と文案）は個票に記載済みです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-QQYH の対応はすべて終わった。配布物の Kata（npm package から解決され、eject していないもの）は grade の記録が無くても usable とみなし、その旨を `WARN:` に出す。単体テスト 3 件と、Schedule 設計ガイド・CLI コマンドリファレンスへの追記も済んでいる。空のリポジトリでの通しはオーケストレーターが行い、個票の確認結果に記録済み。後片付けも済んでいる。typecheck・lint:ts・test:unit・lint:md は親の runner が流す。","handoff":["CHANGELOG に書く事項（個票の「CHANGELOG に書く事項」に記載済み）: 区分 Changed。文案「`schedule strategy generate` は、npm package から解決された配布物の Kata（eject していないもの）に grade の記録が無い場合も利用可能とみなし、そのことを `WARN:` に示すようにした。導入直後のリポジトリで「grade がない Kata」で止まらなくなる。eject した Kata と project が書いた Kata は従来どおり grade を求める。（PJR-QQYH）」","空のリポジトリでの通しで出た「主担当ロールを決定できない」は、PJR-G434 の 2 回目で直す名簿とロールの作り方の不足によるもので、`--default-owner BA` を手で補った（個票に記録済み）。"],"validations":[{"command":"npm run validate:history-links","status":"not_applicable","summary":"この再開の回では履歴蓄積ファイルを変更していない","reason":"個票は統合先の版に戻されており、executor は今回書き換えていない。plan.md・result.md も executor の変更ではない"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-qqyh-fresh-repo-kata-grade-missing.md","status":"unchanged","reason":"個票の対応結果（通しの確認・CHANGELOG に書く事項）はオーケストレーターが登録簿で記帳済み。再開の指示に従い、worktree の個票は統合先の版のまま書き換えていない"},{"target":"docs/ja/specdojo/guides/schedule-design-guide.md","status":"changed","path":"docs/ja/specdojo/guides/schedule-design-guide.md"},{"target":"docs/ja/specdojo/references/command-reference.md","status":"changed","path":"docs/ja/specdojo/references/command-reference.md"},{"target":"src/schedule/approach.ts","status":"changed","path":"src/schedule/approach.ts"},{"target":"tests/src/schedule/approach.test.ts","status":"changed","path":"tests/src/schedule/approach.test.ts"}]}
+</specdojo_executor_evidence>

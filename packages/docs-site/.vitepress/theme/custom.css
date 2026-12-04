@@ -49,20 +49,60 @@
   --vp-sidebar-width: 340px; /* お好みで */
   --vp-sidebar-width-mobile: 320px; /* モバイル用（必要なら） */
 
-  /* 本文（目次ありページ）の最大幅。content-container と layout-max-width の両方で参照する */
-  --vp-doc-content-width: 900px;
+  /* 本文の最大幅。右の目次（aside）を既定で出さないため、目次の分（256px）を本文に回す。
+     以前の本文 900px + 目次 256px の幅を上限に、1 行が全角でおよそ 65 字に収まる 1080px とする。
+     content-container と layout-max-width の両方で参照する */
+  --vp-doc-content-width: 1080px;
 
-  /* レイアウト全体（ナビ・サイドバー・本文・目次・フッター）の最大幅。
-     サイドバー幅 + 本文左右パディング(64px) + 本文幅 + 目次幅(256px) を合計し、
+  /* レイアウト全体（ナビ・サイドバー・本文・フッター）の最大幅。
+     サイドバー幅 + .VPDoc の左右パディング(64px) + .content の左右パディング(64px) + 本文幅 を合計し、
      これを超える画面幅では左右に均等な余白が入るようにする */
-  --vp-layout-max-width: calc(var(--vp-sidebar-width) + 64px + var(--vp-doc-content-width) + 256px);
+  --vp-layout-max-width: calc(var(--vp-sidebar-width) + 128px + var(--vp-doc-content-width));
 }
 
-/* ▼ 本文（目次ありページ）の最大幅を 688px → 900px に拡張
+/* ▼ 本文の最大幅（目次なし・目次ありの両方）
    VitePress 側のコンポーネントスコープCSSが [data-v-xxxx] 属性で
-   詳細度を上げているため、!important で上書きする */
+   詳細度を上げているため、!important で上書きする。
+   frontmatter で aside を指定したページは目次の分だけ本文が狭まる（flex で自動的に縮む） */
+.VPDoc.has-sidebar .content-container,
 .VPDoc.has-aside .content-container {
   max-width: var(--vp-doc-content-width) !important;
+}
+
+/* ▼ 本文の上の「On this page」のドロップダウン（VPLocalNav）を画面の幅にかかわらず出す
+   VitePress は 1280px 以上で local nav を隠し、右の目次（aside）に任せる。
+   themeConfig.aside: false で目次を既定で出さないため、1280px 以上でも local nav を表示する。
+   scoped の規則（.VPLocalNav[data-v-…]、詳細度 0,2,0）を html .Layout > .VPLocalNav（0,2,1）で上書きする。
+   見出しが無いページ（.VPLocalNav.empty[data-v-…]、0,3,0）は VitePress の既定どおり 960px 以上で隠れたままにする */
+@media (min-width: 1280px) {
+  html .Layout > .VPLocalNav {
+    display: block;
+  }
+
+  /* frontmatter で aside を指定し右の目次が出るページは、目次と二重にならないよう既定どおり隠す */
+  html:has(.VPDoc.has-aside) .Layout > .VPLocalNav {
+    display: none;
+  }
+}
+
+/* ▼ ドロップダウンの一覧の位置
+   VitePress は一覧を local nav 基準で left: サイドバー幅 + 32px に置くため、
+   1440px 以上の左右の余白や、サイドバーの折りたたみ中にボタンの位置とずれる。
+   960px 以上ではボタンの包み（.VPLocalNavOutlineDropdown）を基準にし、ボタンの真下に開く。
+   960px 未満は VitePress の既定（画面の幅いっぱいに開く）のままにする */
+@media (min-width: 960px) {
+  html .VPLocalNavOutlineDropdown {
+    position: relative;
+  }
+
+  html .VPLocalNavOutlineDropdown .items {
+    left: 32px;
+  }
+
+  /* サイドバーの折りたたみ中は本文が左端から始まるため、local nav の左の余白も外す */
+  html.vp-sidebar-collapsed .Layout > .VPLocalNav.has-sidebar {
+    padding-left: 0;
+  }
 }
 
 /* ▼ 左サイドバーの折りたたみ（SidebarToggle.vue で html 要素にクラスを付与）
@@ -111,6 +151,56 @@
   html.vp-sidebar-collapsed .VPNavBar.has-sidebar .content {
     padding-left: 52px;
   }
+}
+
+/* ▼ 日本語のフォント（端末のフォントを使い、Web フォントは読み込まない）
+   欧文は VitePress が同梱する Inter（外部から読み込まない）をそのまま使い、
+   和文は system-ui より前に端末の日本語フォントを明示して、OS ごとの代替フォントの揺れを防ぐ。
+   macOS / iOS: ヒラギノ角ゴ、Windows: BIZ UDPゴシック → 游ゴシック → メイリオ、
+   Linux / Android: Noto Sans JP / Noto Sans CJK JP */
+:root:where(:lang(ja)) {
+  --vp-font-family-base:
+    "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI",
+    "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* ▼ 本文の行間と字間（日本語のページ）
+   VitePress の既定（16px に 28px = 1.75、字間なし）は欧文向け。
+   和文は字面が大きく詰まって見えるため、行間を 1.85、字間を 0.02em にする。
+   行頭・行末の約物の禁則は strict にする */
+:lang(ja) .vp-doc p,
+:lang(ja) .vp-doc li {
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  line-break: strict;
+}
+
+/* ▼ 見出しの約物の詰め（日本語のページ）
+   「」（）、。などの全角の約物は字面の左右に空きがあり、見出しの大きな字では間延びする。
+   palt（プロポーショナルの字幅）で約物を詰め、既定の負の字間（-0.02em）は palt と重なって詰まりすぎるため 0 に戻す */
+:lang(ja) .vp-doc h1,
+:lang(ja) .vp-doc h2,
+:lang(ja) .vp-doc h3,
+:lang(ja) .vp-doc h4 {
+  font-feature-settings: "palt";
+  letter-spacing: 0;
+}
+
+/* ▼ 表
+   VitePress の表は display: block + overflow-x: auto で、収まらない表は横スクロールになる（この挙動は変えない）。
+   ただし列が多いと各セルが最小の幅まで縮み、和文はどこでも改行できるため 1〜2 文字ごとに折り返す。
+   - 見出しのセルは折り返さない（列の最小の幅が見出しの字数になる）
+   - 中身のセルは最小の幅を 5em（14px で全角 5 文字、約 70px）にする。
+     「状態」「No」など短い列で余白が出すぎない上限として 5em とした
+   - 行間は 14px の字に 1.6 とし、複数行のセルでも行が読み分けられるようにする */
+.vp-doc th {
+  white-space: nowrap;
+}
+
+.vp-doc td {
+  min-width: 5em;
+  line-height: 1.6;
 }
 
 /* ▼ Chat 共通コンテナ */

@@ -1,0 +1,23 @@
+概念データフロー図（実行サイクル）を、既存の内容をほとんど変えずに 2 点だけ直しました。対象の成果物で 4 つの完了の狙いはどれも満たしていると判断し、未解決の論点も残っていません。変更したのは `docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md` だけです（17 行追加・16 行削除）。
+
+**直した点**
+
+1. **5.1 の図と入出力表のずれ:** 6.1 の表では `P-07-03` 実行結果の検証が実行記録から evidence を読むことになっていますが、図にその線がありませんでした。rulebook の完成判定は表と図の一致を求めるため、`23. evidence` の線を足し、それ以降の番号を 24〜30 に一つずつずらしました。図の後の注記が使う番号（3〜5、9、18）は変わりません。
+2. **すでにある文書への参照:** 「適用範囲」の対象外と 8.2 の委譲先の表で、`cdfd-register` などのプロセスグループ別 CDFD 5 本と、ユースケース別の `cdfd-uc-schedule`・`cdfd-uc-routine` をバッククォートで書いていました。どれもすでにあることを確かめたので、共通規約どおり wikilink に変えました（表の中は `\|` でエスケープ）。プロセスグループ別の表示名は、全体概要がユースケース別に使う「register 系の CDFD」と重ならないよう「（プロセスグループ別）」としました。
+
+**完了の狙いとの照合**
+
+- **owner の狙い:** `P-07-01`・`P-08-01`・`P-11-01` の起動条件は全体概要の起点イベントと一致しています。業務目的にも食い違いはありません。
+- **[ARC] データストア:** 実行計画・Kata・稼働構成・成果物・登録簿・実行記録・評価結果の名称は全体概要と一致しています。読み書きもプロセスごとに区別して書かれています。
+- **[QE] 例外:** 利用制限、保護対象の変更、検証失敗、統合失敗、評価の陳腐化は `E-07-02`、`E-07-03`、`E-07-05`、`E-07-06`、`E-11-01` で、検出条件と再開条件がそろっています。
+- **[PO] 承認・完了の確定:** `P-11-02` は人間（PO）の判断として書かれ、AI Agent はこの判断を行わないと明記されています。
+
+**手を入れなかった点**
+
+- 全体概要の `P-08` の業務目的は「登録項目の対応結果」の評価も含みますが、`P-08-01` は成果物だけを対象にしています。`src/grade/core.ts` には登録項目を評価する処理が見当たらないため、裏付けなしには書き足しませんでした。
+
+**検証:** 対象ファイルに `npx prettier --write` を実行して整形し、`npx markdownlint-cli2` は 0 件でした。lint や test は親の runner が実行します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-exec-cycle を最小限磨き込んだ。5.1 図に P-07-03 が実行記録から evidence を読む受け渡し（23）を追加して 6.1 入出力表と整合させ、以降を 24〜30 に振り直した。既存の CDFD 7 件（プロセスグループ別 5・ユースケース別 2）への backtick 参照を wikilink に置換した（表セル内は `\\|` エスケープ）。起点イベント・データストア名・主要例外・人間による完了確定はすでに done_criteria を満たしており変更なし。","handoff":["P-08-01 の業務目的は成果物の評価に限られ、全体概要 P-08 の業務目的にある「登録項目の対応結果」の評価を明示していない。src/grade/core.ts に登録項目評価の根拠が見当たらないため加筆を見送った。review で全体概要側と本書のどちらに合わせるかを判断すること。","判断根拠: 図への evidence 読み取りの線の追加は rulebook の完成判定（表・図・入出力表の照合）への不適合修正。wikilink 化は共通規約（既存文書は [[id|title]] で参照）への適合。プロセスグループ別 CDFD の表示名は、全体概要がユースケース別 CDFD に使う「register 系の CDFD」と衝突しないよう「（プロセスグループ別）」とした。削除・統合した既存記述はない。","参照した文書: cdfd-overview（depends_on・based_on）、cdfd-rulebook。読み取り専用の evidence_refs として src/exec/run/agent-pipeline.ts・src/grade/core.ts の該当箇所を grep で確認した。recipe・sample・cdfd-d2-rulebook・プロジェクトコンテキスト（prj-overview）は今回読んでいない。既存の構成が rulebook の要件を満たし、具体値を新たに足していないため。他の CDFD は存在確認と H1 タイトル取得のみ行った。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md","status":"passed","summary":"整形完了"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md","status":"passed","summary":"0 issues"}]}
+</specdojo_executor_evidence>

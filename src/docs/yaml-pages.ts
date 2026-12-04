@@ -224,12 +224,11 @@ const IFX_DIRECTION_LABELS: Record<string, string> = {
 
 const IFX_LABEL_RE = /_(?:TODO|UNDECIDED|ASSUMPTION)_/g;
 
-function ifxSpecRefCell(specRef: string, docId: string): string {
+function ifxSpecRefCell(specRef: string): string {
   if (specRef === "") return "未記入";
   if (specRef === "TBD") return "未整備（TBD）";
-  // 成果物の wikilink は project 修飾 ID で解決するため、修飾のない参照には一覧の修飾を補う。
-  const prefix = docId.includes(":") ? `${docId.slice(0, docId.indexOf(":"))}:` : "";
-  return `[[${specRef.includes(":") ? specRef : `${prefix}${specRef}`}]]`;
+  // spec_ref は参照先の文書 ID。一覧の namespace を補うと product の参照を壊す。
+  return `[[${specRef}]]`;
 }
 
 function renderIfxIndexBody(
@@ -273,7 +272,7 @@ function renderIfxIndexBody(
       IFX_DIRECTION_LABELS[direction] ?? direction,
       glossaryText(item.kind),
       glossaryText(item.format),
-      ifxSpecRefCell(glossaryText(item.spec_ref), docId),
+      ifxSpecRefCell(glossaryText(item.spec_ref)),
       noteCell,
     ];
     lines.push(`| ${cells.map((cell) => glossaryCell(cell) || "-").join(" | ")} |`);
@@ -292,7 +291,7 @@ function renderIfxIndexBody(
       ["形式", glossaryText(item.format)],
       ["タイミング", glossaryText(item.timing)],
       ["異常時の扱い", glossaryText(item.error_handling)],
-      ["詳細仕様", ifxSpecRefCell(glossaryText(item.spec_ref), docId)],
+      ["詳細仕様", ifxSpecRefCell(glossaryText(item.spec_ref))],
     ];
     lines.push(
       `### 2.${index + 1}. ${glossaryCell(name) || "-"}`,

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { dump, load } from "../../../src/shared/yaml.js";
 import { describe, expect, it } from "vitest";
+import { buildScheduleTrack } from "../../../src/schedule/build.js";
 import {
   collectProjectMilestones,
   registerScheduleCommands,
@@ -86,6 +87,39 @@ describe("schedule command registration", () => {
 });
 
 describe("project milestone rebuild", () => {
+  it("単一 track の短縮 ID への再生成で、別の旧 track の milestone 参照を変えない", () => {
+    const dir = mkdtempSync(join(tmpdir(), "specdojo-milestone-legacy-ids-"));
+    try {
+      const targetTrack = "first-long-track";
+      const savedTrack = "other-long-track";
+      const targetPath = join(dir, writeMilestoneStrategy(dir, targetTrack, "G-FIRST-first"));
+      writeMilestoneStrategy(dir, savedTrack, "G-OTHER-first");
+      const legacyId = `T-${savedTrack.toUpperCase()}-doc-${savedTrack}-010`;
+      writeFileSync(
+        join(dir, `sch-track-${savedTrack}.yaml`),
+        dump({
+          kind: "track",
+          track: savedTrack,
+          tasks: [{ local_id: `doc-${savedTrack}`, phase_suffix: "010", depends_on: [] }],
+        }),
+      );
+      const targetResult = buildScheduleTrack(targetPath, dir);
+      const result = collectProjectMilestones(dir, dir, "prj-test", {
+        strategyPath: targetPath,
+        result: targetResult,
+      });
+      expect(result.errors).toEqual([]);
+      expect(
+        result.milestones.find((milestone) => milestone.id === "G-OTHER-first")?.depends_on,
+      ).toEqual([legacyId]);
+      expect(
+        result.milestones.find((milestone) => milestone.id === "G-FIRST-first")?.depends_on,
+      ).toEqual([targetResult.tasks[0].id]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("全 strategy の milestone をファイル名順に集約する", () => {
     const dir = mkdtempSync(join(tmpdir(), "specdojo-schedule-milestones-"));
     try {

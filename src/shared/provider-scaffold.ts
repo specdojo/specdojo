@@ -21,6 +21,12 @@ export const ORCHESTRATOR_NPM_SCRIPTS: Record<string, Record<string, string>> = 
     "orch:luna":
       'specdojo orchestrator launch --provider codex -- -m gpt-6-luna "$(cat .specdojo/codex/orchestrator.md)"',
   },
+  antigravity: {
+    "orch:argon":
+      'specdojo orchestrator launch --provider antigravity -- --model gemini-4-argon-medium -i "$(cat .specdojo/antigravity/orchestrator.md)"',
+    "orch:flash":
+      'specdojo orchestrator launch --provider antigravity -- --model gemini-3.8-flash-high -i "$(cat .specdojo/antigravity/orchestrator.md)"',
+  },
   opencode: {
     "orch:opencode":
       "specdojo orchestrator launch --provider opencode -- --agent specdojo-orchestrator",
@@ -46,6 +52,10 @@ export const ORCHESTRATOR_NPM_SCRIPTS: Record<string, Record<string, string>> = 
 // provider ではない、全 provider が共有する skill 正本の置き場。
 export const SHARED_SKILL_TEMPLATE_DIR = "agent-skills";
 
+export const GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE =
+  "--global is not supported: user-level settings generation is not supported for any provider. " +
+  "To generate repository settings, run: specdojo config scaffold --provider <name> (without --global).";
+
 // skill の正本 .agents/skills/** を配る provider。Codex・opencode・Copilot は .agents/skills を
 // そのまま読む。Claude Code は .claude/skills しか読まないため、templates/claude/skills の
 // ラッパーを併せて配る。
@@ -54,6 +64,7 @@ export const SKILL_PROVIDERS: ReadonlySet<string> = new Set([
   "codex",
   "copilot",
   "opencode",
+  "antigravity",
 ]);
 
 export interface ProviderScaffoldEntry {
@@ -210,9 +221,9 @@ export async function runProviderScaffold(
   opts: RunProviderScaffoldOptions,
 ): Promise<void> {
   // --global merged Antigravity's user-level settings, the only provider that defined them.
-  // Refuse it before writing repository files now that no provider supports it.
+  // Keep user-level settings generation unsupported, including for Antigravity.
   if (opts.global) {
-    throw new Error(`Provider ${provider} does not define global settings for --global`);
+    throw new Error(GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE);
   }
   const plan = await buildProviderScaffoldPlan({
     packageRoot: opts.packageRoot,

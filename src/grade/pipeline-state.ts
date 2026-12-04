@@ -25,7 +25,7 @@ function gradePipelineStateDirectory(projectOption?: string, rootDir = specdojoR
   return resolve(rootDir, getProjectExecutionPath(project), "grade", "pipeline");
 }
 
-function gradePipelineStatePath(
+export function gradePipelineStatePath(
   documentPath: string,
   projectOption?: string,
   rootDir = specdojoRootDir(),

@@ -1,0 +1,35 @@
+`pipeline-e2e` と `register-resume` の統合テストを、N4R1 と同じく `tests/src/exec/` に共通の fixture を置く形で分けました。分ける前後でテストの名前の一覧は一致しており（48 件）、分けた 8 ファイルは全件通っています。親の検証（`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run test:integration` など）はまだ通っておらず、runner がこの後に流します。
+
+**分けたファイル**
+
+- `pipeline-e2e`（32 件）は `pipeline-e2e-fixture.ts` と 5 ファイルにしました。元の名前のファイルに、pipeline E2E と sync worktree の 2 つの `describe` を残しています。resume の `describe` は `-resume-restart`・`-resume-reject`・`-resume-integrate`・`-resume-merged` の 4 ファイルに分けました。
+- `register-resume`（16 件）は `register-resume-fixture.ts` と、`register-resume`・`-sync`・`-guard` の 3 ファイルにしました。
+- `describe` の名前・テストの名前・テストの本文は変えていません。
+- resume の `startReporterBlock` の中身は fixture の `prepareReporterBlock` と `runReporterBlock` に移しました。テストの本文が `fixture`・`worktreeBase` を直接使うため、4 ファイルそれぞれの `describe` に同じ変数と、短い `startReporterBlock`・`afterEach` を置いています。
+- テストの本文ではありませんが、3 つの `describe` で同じだった `afterEach` の片付けは `removePipelineFixture` に、`selfRunArgs` の mock は `mockSelfRunArgs` にまとめました。
+
+**秒数**（executor で vitest を直接流した値で、負荷でぶれます）
+
+| 流したもの | 分ける前 | 分けた後 |
+| --- | --- | --- |
+| `pipeline-e2e` 単独 | 78.1 秒 | 最も遅いファイル 21.2 秒 |
+| `register-resume` 単独 | 56.0 秒 | 最も遅いファイル 24.3 秒 |
+| 分けた 8 ファイルをまとめて | — | 25.7 秒 |
+| runner の 1 ファイル（`src/exec/run/agent-pipeline.ts`）の変更で選ばれる範囲 | 26 / 65 ファイル、78.7 秒（N4R1 の記録） | 32 / 71 ファイル、59.6 秒と 81.5 秒（2 回） |
+
+- 代表の変更の 2 回の差は、測り始めの負荷の違いによるものです（1 回目は load average 19 から始まりました）。負荷の低い 2 回目では、律速が `register-pipeline-e2e` の 4 ファイル（約 42〜58 秒）に移りました。
+- 分ける前の組み合わせを同じ条件で測り直すことはしていません。原本の写しを `tests/` に置くコマンドが承認待ちで止まったため、分ける前の値は今回の単独の実測と N4R1 の記録を使っています。
+
+**迷って決めたこと**
+
+- 分け目は 1 ファイル約 20 秒を目安にしました。16 コアで並べて流せるためで、N4R1（35〜48 秒）より細かくしています。
+- 元のファイル名は残しました。過去の記録や運用メモの参照と突き合わせられるようにするためです。
+
+**その他**
+
+- 個票の作業内容（6 行すべて `done`）と対応結果を記入しました。テストの名前の突き合わせ、秒数、迷った点、「CHANGELOG に書く事項」（区分は性能）も書いています。
+- 保護された設定と `CHANGELOG.md` は変えていません。保護された設定への変更の提案もありません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"pipeline-e2e（32 件）を pipeline-e2e-fixture.ts と 5 つのテストファイルに、register-resume（16 件）を register-resume-fixture.ts と 3 つのテストファイルに分けた。describe・テストの名前と本文は変えていない。前後の名前の一覧は 48 件で一致し、全件通った。最も遅いファイルは 78.1 秒から 24.3 秒になった。代表の変更で選ばれるファイルは 59.6〜81.5 秒（負荷でぶれる）で、律速は register-pipeline-e2e に移った。個票の作業内容と対応結果を記入した。親の検証は未実行。","handoff":["決めたこと: 分け目は 1 ファイル約 20 秒にした（16 コアで並べて流せるため、N4R1 の 35〜48 秒より細かい）。元のファイル名は、pipeline E2E と sync worktree の describe を残す形で残した（過去の記録や pm-orchestrator-playbook の参照と突き合わせるため）。","決めたこと: resume の describe の `fixture`・`worktreeBase` は fixture へ移さず、各ファイルの describe に置いた。テストの本文がこれらを直接読み書きするため。startReporterBlock の中身は `prepareReporterBlock`・`runReporterBlock` に移した。テストの本文ではないが、3 つの describe で同じだった afterEach の片付けは `removePipelineFixture` に、`selfRunArgs` の mock は `mockSelfRunArgs` にまとめた。","秒数（executor で vitest を直接流した値）: pipeline-e2e は単独 78.1 秒から最も遅いファイル 21.2 秒、register-resume は 56.0 秒から 24.3 秒、分けた 8 ファイルをまとめて 25.7 秒。代表の変更（src/exec/run/agent-pipeline.ts）で選ばれる範囲は 32 / 71 ファイルで、59.6 秒と 81.5 秒（負荷でぶれる）。N4R1 の記録は 78.7 秒。分ける前の組み合わせは同じ条件で測り直していない（原本の写しを tests/ に置くコマンドが承認待ちで止まったため）。親 runner の test-integration の結果を正とする。","残課題（起票は orchestrator の判断）: 代表の変更での test-integration の律速は register-pipeline-e2e の 4 ファイル（負荷の低い状態で約 42〜58 秒）に移った。","CHANGELOG に書く事項（個票の対応結果にも記載）: 区分は性能。文案: 統合テストの `pipeline-e2e` と `register-resume` を共通の fixture と複数のファイルに分け、並べて流せるようにしました。1 ファイルの最も長い秒数が約 78 秒から約 25 秒になります（PJR-MR0N）。","保護された設定は変えていない。変更の提案もない。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/pipeline-e2e tests/src/exec/register-resume","status":"passed","summary":"分けた 8 ファイルの 48 件が通った。分ける前後でテストの fullName の一覧が一致した"},{"command":"npx eslint tests/src/exec/pipeline-e2e*.ts tests/src/exec/register-resume-fixture.ts tests/src/exec/register-resume*.integration.test.ts","status":"passed","summary":"変更した 10 ファイルでエラーなし"},{"command":"npx prettier --check tests/src/exec/pipeline-e2e*.ts tests/src/exec/register-resume-fixture.ts tests/src/exec/register-resume*.integration.test.ts","status":"passed","summary":"整形済み"},{"command":"npx tsc --noEmit -p tsconfig.test.json","status":"passed","summary":"tests の型エラーなし"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-mr0n-split-pipeline-e2e-register-resume.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0"}]}
+</specdojo_executor_evidence>

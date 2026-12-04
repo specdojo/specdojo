@@ -83,7 +83,7 @@ Issue Log Documentation Rules
 
 ### 6.6. 関連ドキュメント
 
-- 根拠、影響先、課題から起票したリスク・変更要求・決定記録を project 修飾の文書 ID（例: `<project-id>:pm-risk-register`）で示す。なければ `（本書のみ）` と書く。
+- 根拠、影響先、課題から起票したリスク・変更要求・決定記録を参照先の `specdojo.id` で示す。ID の使い分けは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従う。なければ `（本書のみ）` と書く。
 
 ## 7. 禁止事項
 

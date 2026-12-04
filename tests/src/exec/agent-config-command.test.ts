@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { load } from "js-yaml";
 import {
   hasMemberCommandSource,
   resolveMemberCommand,
@@ -45,6 +47,23 @@ const codexTemplateConfig: ExecDefaultsConfig = {
 };
 
 describe("resolveMemberCommand", () => {
+  it.each(["edit", "review", "report"] as const)(
+    "builds the shipped Antigravity %s command",
+    (mode) => {
+      const config = load(
+        readFileSync("templates/init-exec-defaults.yaml", "utf8"),
+      ) as ExecDefaultsConfig;
+      expect(
+        resolveMemberCommand(
+          config,
+          buildMember({ provider: "antigravity", mode, model: "fixture" }),
+        ),
+      ).toBe(
+        `specdojo agent launch --provider antigravity --role ${mode} -- --sandbox --model fixture -p "$(cat)"`,
+      );
+    },
+  );
+
   it("expands built-in placeholders from member attributes", () => {
     const actual = resolveMemberCommand(claudeTemplateConfig, buildMember());
 

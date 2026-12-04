@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: cdfd-register-grade-criteria
+document: cdfd-register
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md
+graded_at: "2026-12-03T15:44:23.065Z"
+graded_by: sol-review-executor
+content_hash: b7b0bbb6a08165d733b53edbc80d7568b0dad49e615abff65651046b21adce7c
+summary:
+  satisfied: 3
+  unsatisfied: 1
+  total: 4
+criteria:
+  - id: DC-001
+    text: 全体概要の P-02 の起点イベント・業務目的が「プロセス領域」章で矛盾なく詳細化され、登録項目の起票から epic と track の引き渡しまでがプロセス単位で確認できること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: satisfied
+  - id: DC-002
+    text: 登録簿と Schedule（track）への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致し、実行サイクルへの対応要求がグループ外委譲として示されていること
+    roles:
+      - ARC
+    viewpoint: vp-arc-cross-document-consistency
+    status: satisfied
+  - id: DC-003
+    text: 登録項目の状態の定義と遷移を本書で再定義せず、STSD への参照に留めていること
+    roles:
+      - ARC
+    viewpoint: vp-arc-document-structure
+    status: unsatisfied
+    reason: E-02-04 が状態変更の許否条件を列挙しており、STSD への参照に留まっていない。
+  - id: DC-004
+    text: ID の競合、必須項目の不足、同期の失敗など、後続の対応を変える主要例外の検出条件と再開条件が判定できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: satisfied

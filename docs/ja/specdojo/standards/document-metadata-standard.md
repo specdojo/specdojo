@@ -35,6 +35,7 @@ Markdown の Frontmatter と YAML・JSON の構造化メタデータに関する
 - `id` / `type` / `status` は全種別で必須とし、`specdojo:` 配下に置く。
 - `id` は共通スキーマの `idRef` に従い、`^[a-z0-9][a-z0-9-:]*$` に一致させる。
 - npm package が所有する型（Kata）の文書の `id` は `<authority>:<local-id>` とし、SpecDojo core は `specdojo:` を使用する。これは Frontmatter の親キー `specdojo:` とは別に、ID値の所有元を表す namespace である。
+- 文書への wikilink には参照先の `specdojo.id` をそのまま使う。project の文書は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書はローカル ID（例: `cdfd-overview`）、SpecDojo core の型は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とし、product や型の ID に project を付けない。ID の形式は [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]] を正本とする。
 - `type` は各ドキュメント種別のスキーマに定義された値を使用する。
 - 成果物の `type` は次の意味で選び、準拠する rulebook の `specdojo.deliverable_type` を正本とする。index も扱う内容と同じ分類にする。
 
@@ -397,3 +398,5 @@ specdojo:
 - `.vscode/settings.json` の `yaml.schemas` へ YAML データファイルの対応表を重複管理しない。VS Code の YAML 拡張は modeline を読み、CLI 検証も同じ宣言を読む。
 - schema 検証が不要な YAML には `# specdojo-schema: none reason=<reason>` を先頭コメントで明示する。template のように modeline は必要だが完成前プレースホルダにより検証対象外とする YAML には `# specdojo-schema: validate=false reason=template` を併記する。
 - スキーマの適用状況は、対象ファイルへ一時的に不正なキー（YAML データファイル・Frontmatter）や不足した章（Markdown 本文）を作り、エディタまたは検証コマンドがエラーを報告するかで確認できる。エラーが出ない場合は、意図したスキーマが適用されていない。
+
+翻訳の `specdojo.translated_from` は正本の `locale`、翻訳時の正本ファイル全体の SHA-256 `source_hash`、翻訳日 `date` を記録します。旧形式の `commit` は読み込めますが鮮度判定には使いません。運用は [[specdojo:command-reference|コマンドリファレンス]] を参照してください。

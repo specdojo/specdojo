@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-37YQ",
+  "run_id": "pjr-37yq-20261201T120522Z-23d6ccbd",
+  "updated_at": "2026-12-01T12:37:22.403Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T12:32:32.595Z",
+      "completed_at": "2026-12-01T12:33:06.785Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37YQ/20261201T120522Z-23d6ccbd/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-01T12:36:59.314Z",
+      "completed_at": "2026-12-01T12:36:59.314Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37YQ/20261201T120522Z-23d6ccbd/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T12:37:02.273Z",
+      "completed_at": "2026-12-01T12:37:22.403Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37YQ/20261201T120522Z-23d6ccbd/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37YQ/20261201T120522Z-23d6ccbd/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-01T12:32:32.581Z",
+      "notes": [
+        "成果物は変えなくてよい。shellcheck は sandbox で流せないため、evidence の検証に not_run として挙げない。生成した post-create.sh への shellcheck と bash の構文検査は、統合テスト（scaffold.integration.test.ts）の結果として記録する。オーケストレーターが worktree で shellcheck templates/devcontainer/post-create.sh を流し、誤りが無いことを確かめている。"
+      ]
+    }
+  ]
+}

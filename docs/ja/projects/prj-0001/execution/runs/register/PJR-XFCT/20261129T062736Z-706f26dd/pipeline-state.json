@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XFCT",
+  "run_id": "pjr-xfct-20261129T062736Z-706f26dd",
+  "updated_at": "2026-11-29T10:04:22.739Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T07:24:41.851Z",
+      "completed_at": "2026-11-29T07:25:57.801Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-29T08:08:23.239Z",
+      "completed_at": "2026-11-29T08:08:23.239Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 2,
+      "started_at": "2026-11-29T10:03:13.589Z",
+      "completed_at": "2026-11-29T10:04:22.739Z",
+      "artifact_ref": null,
+      "repos": {
+        "project": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/plan.md"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XFCT/20261129T062736Z-706f26dd/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-29T07:24:41.837Z",
+      "notes": [
+        "親の検証 test-docs が tests/src/exec/run-records.test.ts の「keeps the full plan-result-lifecycle-guide layout tree aligned with the path module」で落ちた。ガイドの reporter-attempt-<n>.stdout.log・stderr.log への直しは実装（src/exec/evidence.ts が reporter-attempt-<attempt>.<stream>.log を書く）と実物の実行記録に合っており正しい。古いのはテストの期待値（records.log(\"reporter.log\")）のほうなので、このテストの期待値を実装の名前に合わせて直す（オーケストレーターの判断、2026-11-29）。ガイドの直しは戻さない。直した後に npm run test:docs を通す。"
+      ]
+    }
+  ]
+}

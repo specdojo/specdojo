@@ -1,0 +1,34 @@
+PJR-C67R の作業は完了しました。前回の run の実装は worktree に残っていなかったため、すべて作り直しました。
+
+**実装**
+- `config scaffold` に `--viewpoints` を足し、レビュー観点のプロジェクト差分の雛形を作れるようにしました。名前は `--workspace`・`--lefthook` などと同じく、作るものを名詞のフラグで示す付け方に合わせました。この指定は `--dry-run` にも対応します。
+- 観点の雛形を作る処理と project の選び方を `src/shared/viewpoints-scaffold.ts` に移しました。`config scaffold` の定義は `src/shared/` にあり、`src/shared/` からは他の機能を import できない決まりのためです。`src/review/plan.ts` から従来の名前で import しているコードは、そのまま動きます。
+- `exec scaffold` は今までどおり動きますが、実行のたびに移し先を示す非推奨の警告を出します。
+  - `--provider <name>` 付きのとき: `config scaffold --provider <name>`
+  - provider を省いたとき: `config scaffold --viewpoints`
+- 2 つの入口で `--dry-run` の扱いが違います。provider を省いた `exec scaffold` は、従来どおり `--dry-run` を無視してファイルを書き込みます。この違いも警告で知らせ、個票の対応結果に表で書きました。
+
+**文書**
+- exec 設定・運用・レビューの各ガイド、コマンドリファレンス、設定リファレンス、CLI 仕様、Codex 設定設計、Claude・OpenCode の README の案内を `config scaffold` に置き換えました。
+- 配るオーケストレーターの本文と skill には `exec scaffold` の案内がなかったため、変えていません。
+
+**テスト**
+- `tests/src/shared/viewpoints-scaffold.test.ts` を新しく作りました。確かめている内容は次のとおりです。
+  - 新旧の入口が同じファイルを作ること（観点の雛形と、4 つの provider それぞれ）
+  - 非推奨の警告が出ること
+  - `--force`・`--dry-run` の扱い
+  - `viewpoints_path` がないときに何も書かないこと
+  - 存在しない project を指定したときのエラー
+- 既存の `tests/src/exec/scaffold-viewpoints.test.ts` に警告の確認を、`tests/src/shared/workspace-scaffold.test.ts` に新しいエラー文の期待値を足しました。
+
+**個票**
+概要・作業内容・対応結果・関連ドキュメントを更新し、「CHANGELOG に書く事項」として Added と Deprecated の文案を書きました。作業内容の 5 行目（統合後の PJR-JSEY 動作確認）は、実際の agent と統合後の本体が要るため `open` のままです。
+
+**検証**
+- 成功: `npm run build`、変更ファイルの prettier と markdownlint、`npm run validate:history-links`（全体と個票）、`git diff --check`、関連するテストファイル 5 本の vitest 個別実行（61 件）。
+- 前回の run を止めた全体の履歴リンク検査は、今回は成功しました。
+- `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` など親 runner が流す検査は、ここでは実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"config scaffold --viewpoints を追加し、exec scaffold を移し先を示す警告付きの非推奨の互換入口にした。観点の雛形の処理は src/shared/viewpoints-scaffold.ts へ移した。利用者向けの文書・回帰テスト・個票を更新した。前回の run の変更は残っていなかったため作り直した。","handoff":["統合後に orchestrator が本体で `npm run build` を実行し、運用メモ第 6.1 節の PJR-JSEY 動作確認（`npm start -- exec smoke --project prj-0001 --register PJR-JSEY --targets PJR-C67R --executor-by claude-executor --reporter-by gemma26-reporter`）を行ってから close する。個票の作業内容の No 5 は open のまま。","CHANGELOG.md は変えていない。個票の「CHANGELOG に書く事項」に Added（`config scaffold --viewpoints`）と Deprecated（`exec scaffold`）の文案がある。","provider を省いた `exec scaffold` は、従来の挙動を保つため `--dry-run` を無視して書き込む。この違いは警告で示し、個票に表で書いた。"],"validations":[{"command":"npm run build","status":"passed","summary":"tsc -p tsconfig.build.json succeeded"},{"command":"npx prettier --write (changed .ts/.md files)","status":"passed","summary":"all changed files formatted; check passes"},{"command":"npx markdownlint-cli2 (changed .md files)","status":"passed","summary":"0 issues in 10 changed Markdown files"},{"command":"npm run validate:history-links","status":"passed","summary":"full run and ticket-only run report valid"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/shared/viewpoints-scaffold.test.ts tests/src/exec/scaffold-viewpoints.test.ts tests/src/shared/workspace-scaffold.test.ts tests/src/review/plan.test.ts tests/src/cli-verb-taxonomy.test.ts","status":"passed","summary":"5 files, 61 tests passed (targeted run; full test:unit is parent-run)"},{"command":"git diff --check","status":"passed","summary":"no whitespace errors"}]}
+</specdojo_executor_evidence>

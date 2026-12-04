@@ -54,3 +54,48 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_f0f3917dc46645d08b81ea46024d47f3
+- v: 1
+  id: reg_eaaa02e8d72a4f05b3397ad6ced2147f
+  ts: "2026-11-30T14:26:19Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_afe4c0fb63674bc69733f2e60208c6c6
+- v: 1
+  id: reg_831d5ae20b3246ee9c39d2884ec7280e
+  ts: "2026-11-30T14:37:00Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_eaaa02e8d72a4f05b3397ad6ced2147f
+- v: 1
+  id: reg_c5fc06cd08944b48aac29ec7fdf7908b
+  ts: "2026-11-30T15:57:11Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-12-01）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: 個票の英語の見出し・列名でも、章と作業内容の表を探す処理が働くようにし、maintenance 系の commit の許可範囲に docs/en の型の置き場を足した
+  previous_event_id: reg_831d5ae20b3246ee9c39d2884ec7280e

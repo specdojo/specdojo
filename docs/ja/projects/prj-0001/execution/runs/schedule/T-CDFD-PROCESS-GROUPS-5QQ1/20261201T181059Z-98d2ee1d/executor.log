@@ -1,0 +1,19 @@
+`cdfd-orchestrator.md` の冗長な説明を 2 か所削り、6 か所は残しました。内容・決定・完了条件の意味は変えておらず、新しい内容も足していません。Prettier の整形チェックは通っています。
+
+**削った箇所**
+- **「概念データフロー」章の冒頭**: 2 文目の「対話型と自動運転で共有し、対話型だけが…」を削りました。図の後の注記に、たどる番号つきで同じことが書かれているためです。図の流れと `P-14-02` / `P-14-04` の必須性の列とも重なっていました。
+- **「個別プロセス主要入出力」の 6.1 節の冒頭**: 「運転の開始から…までを扱う。」の 1 文を削りました。見出しの言い換えで、範囲は表とプロセス領域に書かれているためです。
+
+**残した箇所と理由**
+- 冒頭の「詳細化した文書である」と、目的の「同じ要求発行のプロセスで説明する」は、それぞれ CDFD の作成ルール（rulebook）が求める位置づけと、owner の狙いそのものです。
+- 「プロセス領域」と「データストア」の冒頭文は、ルールが求める全体概要との正本関係と、委譲の境界を示す文です。
+- 図の後の注記は、ルールで定めた 1〜2 文の範囲に収まっており、両方の運転のたどり方と省いた流れを示しています。
+- 「状態遷移の参照」の末尾の 1 文は、ほかのグループが状態を変え、このグループは読むだけという境界を ARC が見分けるのに必要です。
+
+`lint:md` などの静的検査はこの後 runner が実行します。
+
+**要判断（編集はしていません）**: 「グループ外への委譲」の表で、`cdfd-uc-register` へのリンクの表示名が「register 系の CDFD」になっています。`cdfd-register` の行と同じ名前なので、表示名の誤りと思われます。冗長さの整理の範囲外なので、別のタスクで直すかどうか判断してください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-orchestrator.md の冗長な説明を 2 件削り（図をなぞる文 1 件、見出しの言い換え 1 件）、6 件は理由を付けて残した。内容と必須情報は変えていない。prettier --check は通過。","handoff":["8.2 グループ外への委譲の表で、[[cdfd-uc-register]] へのリンクの表示名が「register 系の CDFD」になっており、cdfd-register の行と重なる。表示名の誤りと思われる。冗長さの整理の範囲外なので、別タスクで直すかどうかの判断が必要。"],"validations":[{"command":"npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴ファイルを変更していない","reason":"変更したのはプロダクト文書 cdfd-orchestrator.md だけで、plan・result・個票は変更していない"}],"condense_records":[{"location":"5. 概念データフロー の冒頭の 2 文目（運転の開始から要求の発行・結果の受け取りまでを対話型と自動運転で共有し、対話型だけが要求の決定と引き継ぎの記録を通る。）","category":"figure-prose","action":"delete","reason":"図の後の注記に、対話型と自動運転がたどる番号つきで同じことが書かれている。図の流れと P-14-02・P-14-04 の必須性の列とも重なるため、削っても意味は変わらない","cause":{"type":"document"}},{"location":"6.1 運転の開始から引き継ぎまで の冒頭（運転の開始から要求の発行、結果の受け取り、引き継ぎの記録までを扱う。）","category":"repetition","action":"delete","reason":"節の見出しの言い換えで、範囲は表と 3. プロセス領域 に書かれている。rulebook の 6.5 も入出力の表だけを求めている","cause":{"type":"document"}},{"location":"冒頭の正本関係の文（本書は全体概要の Orchestrator グループを詳細化した文書である）","category":"canonical-restatement","action":"retain","reason":"rulebook が求める、全体概要との位置づけを示す冒頭の文。frontmatter の based_on だけでは本文から読み取れない","cause":{"type":"document"}},{"location":"1. 目的 の末尾の文（対話型の運転と自動運転を同じ要求発行のプロセスで説明する）","category":"repetition","action":"retain","reason":"owner の狙いそのもので、文書の目的を判断するのに必要","cause":{"type":"document"}},{"location":"3. プロセス領域 の冒頭の正本関係の文","category":"canonical-restatement","action":"retain","reason":"rulebook 6.2 の要求（冒頭でグループ名・領域数・全体概要との正本関係を示す）に当たり、全体概要の内容を書き写した文ではない","cause":{"type":"document"}},{"location":"4. データストア の冒頭の文（各グループが読み書きするデータストアは含めない）","category":"unneeded-background","action":"retain","reason":"直接の読み書きと 6 グループへの委譲を分ける境界で、ARC が見分けるのに必要","cause":{"type":"document"}},{"location":"5. 概念データフロー の図の後の注記","category":"figure-prose","action":"retain","reason":"rulebook 6.4 が定める図の後の注記（凡例の参照元・線種・省いた流れ）で、1〜2 文に収まっている。両方の運転のたどり方は図だけでは読み取れない","cause":{"type":"document"}},{"location":"7. 状態遷移の参照 の表の後の文（タスク実行などの状態は各グループが変え、本グループは読むだけである）","category":"table-prose","action":"retain","reason":"表に載っていない状態をなぜ扱わないかを示す、委譲の境界の文。データストアの表の「参照」だけでは状態を変える主体が読み取れない","cause":{"type":"document"}}]}
+</specdojo_executor_evidence>

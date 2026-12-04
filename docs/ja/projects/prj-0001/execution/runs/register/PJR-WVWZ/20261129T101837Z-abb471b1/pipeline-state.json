@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-WVWZ",
+  "run_id": "pjr-wvwz-20261129T101837Z-abb471b1",
+  "updated_at": "2026-11-29T11:14:00.106Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T11:05:56.487Z",
+      "completed_at": "2026-11-29T11:08:08.991Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WVWZ/20261129T101837Z-abb471b1/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-11-29T11:11:53.299Z",
+      "completed_at": "2026-11-29T11:11:53.299Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WVWZ/20261129T101837Z-abb471b1/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T11:11:57.404Z",
+      "completed_at": "2026-11-29T11:14:00.106Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WVWZ/20261129T101837Z-abb471b1/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WVWZ/20261129T101837Z-abb471b1/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-29T11:05:56.444Z",
+      "notes": [
+        "前回の実行で、repos の path の解決と案内の直しと単体テストは済んだ（作業ツリーに未 commit で残っている）。残りの 3 つを行って完了させる。1 つ目は、sync を有効にし repos を宣言した一時のリポジトリで、専用 worktree を使う register update の commit が通り、専用ブランチに commit が残ることを確かめる統合テスト。2 つ目は、記帳が残っていない失敗のときに、記帳が残っていると案内しないことを確かめるテスト。3 つ目は、案内の直しで落ちるようになった既存の統合テスト tests/src/register/register-branch.integration.test.ts の stops with initialization guidance before writing if the remote branch is absent を通すこと。remote のブランチが無いときの初期化の案内（create it from the project develop branch を含む文言）は今までどおり出す。直した後に npm run typecheck、npm run lint:ts、npm run test:unit と、このテストのファイルを通す（オーケストレーターの指示、2026-11-29）。"
+      ]
+    }
+  ]
+}

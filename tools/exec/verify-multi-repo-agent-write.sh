@@ -3,7 +3,7 @@
 # product repositories through the same extra-root arguments as SpecDojo.
 #
 # Usage:
-#   tools/exec/verify-multi-repo-agent-write.sh <claude|codex|all>
+#   tools/exec/verify-multi-repo-agent-write.sh <claude|codex|antigravity|all>
 #   KEEP_TMP=1 tools/exec/verify-multi-repo-agent-write.sh all
 #
 # The script invokes real agent CLIs and may consume provider quota. Run it from
@@ -12,9 +12,9 @@ set -euo pipefail
 
 provider="${1:-}"
 case "$provider" in
-  claude | codex | all) ;;
+  claude | codex | antigravity | all) ;;
   *)
-    echo "usage: $0 <claude|codex|all>" >&2
+    echo "usage: $0 <claude|codex|antigravity|all>" >&2
     exit 2
     ;;
 esac
@@ -92,12 +92,27 @@ run_codex() {
   verify_output codex
 }
 
+run_antigravity() {
+  require_command agy
+  prompt="$(prompt_for antigravity)"
+  (
+    cd "$project_repo"
+    SPECDOJO_REPO_NAMES=app1,app2 \
+      SPECDOJO_REPO_APP1="$app1_repo" SPECDOJO_REPO_APP2="$app2_repo" \
+      node --import "$repo_root/node_modules/tsx/dist/loader.mjs" "$repo_root/src/specdojo.ts" \
+      agent launch --provider antigravity --role edit -- --sandbox -p "$prompt"
+  )
+  verify_output antigravity
+}
+
 case "$provider" in
   claude) run_claude ;;
   codex) run_codex ;;
+  antigravity) run_antigravity ;;
   all)
     run_claude
     run_codex
+    run_antigravity
     ;;
 esac
 

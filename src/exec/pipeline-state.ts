@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import type { ExecEvidence } from "./evidence.js";
-import { runEvidencePath, taskEvidencePaths } from "./run-records.js";
+import { resolveRunRecordRef, runEvidencePath, taskEvidencePaths } from "./run-records.js";
 import type { RateLimitRecoveryEvent } from "./run/shared.js";
 import { ensureDir } from "./shared.js";
 import type { AgentStageRole } from "./types.js";
@@ -352,7 +352,8 @@ function resolveArtifactRef(worktreePath: string, ref: string): string | null {
   const path = resolve(root, ref);
   const rel = relative(root, path);
   if (rel === ".." || rel.startsWith(`..${sep}`) || rel === "") return null;
-  return path;
+  // Events keep the legacy run directory after `exec shorten-run-dirs` (PJR-ZXC8).
+  return resolveRunRecordRef(path);
 }
 
 /**

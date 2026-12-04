@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4cf54a2a1dd142f5a4740b48be48a3f8
+  ts: "2026-12-03T21:45:09Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: exec scaffold の provider の設定を config scaffold にまとめる（DWN5 の C1）
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-04）: DWN5 の整理の案のうち、影響の小さい O1・O2・C1・C3 から 1 件ずつ todo にして流す","DWN5 の調べ: exec scaffold と config scaffold --provider は同じ runProviderScaffold を呼ぶ。provider を省いたレビュー観点の雛形の作成は config scaffold に今は代わりがない"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-DWN5"]'
+- v: 1
+  id: reg_9ecfa44548e34138894f239f18e67d02
+  ts: "2026-12-03T22:15:13Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_4cf54a2a1dd142f5a4740b48be48a3f8
+- v: 1
+  id: reg_19b0288dd16743478cfd1f5e119fe139
+  ts: "2026-12-03T22:52:15Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_9ecfa44548e34138894f239f18e67d02
+- v: 1
+  id: reg_ea35f1d7511b455f8276b4742be37e5a
+  ts: "2026-12-03T23:00:45Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 実装・文書・個票・回帰テストを更新。build と対象ファイルの検査は成功したが、全体の履歴リンク検査が変更対象外の既存 result で失敗した。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 実装・文書・個票・回帰テストを更新。build と対象ファイルの検査は成功したが、全体の履歴リンク検査が変更対象外の既存 result で失敗した。"
+  previous_event_id: reg_19b0288dd16743478cfd1f5e119fe139
+- v: 1
+  id: reg_4ac6c366cfe94e6eb4e8e53fd59393f1
+  ts: "2026-12-03T23:05:20Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_ea35f1d7511b455f8276b4742be37e5a
+- v: 1
+  id: reg_85d7fdfe1f10422d904868fbf1f2fdd1
+  ts: "2026-12-03T23:33:43Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: 実装・文書・個票・回帰テストを更新。build と対象ファイルの検査は成功したが、全体の履歴リンク検査が変更対象外の既存 result で失敗した。"
+      to: "-"
+  previous_event_id: reg_4ac6c366cfe94e6eb4e8e53fd59393f1
+- v: 1
+  id: reg_c4dafedbe070441b961ba7de87115f24
+  ts: "2026-12-03T23:41:30Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-03T23:34:37.512Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_85d7fdfe1f10422d904868fbf1f2fdd1
+- v: 1
+  id: reg_a4ba493e646b493a93c328d27cd0afa6
+  ts: "2026-12-03T23:43:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・個票のオプションの対応の表・親の検証・統合後の CLI の出力で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: config scaffold に --viewpoints を足し、provider を省いたときのレビュー観点の雛形の作成を移した。exec scaffold は受け付けたまま、移し先の config scaffold の指定を示す非推奨の警告を出す。--force・--dry-run の違い（exec scaffold の provider 省略時は --dry-run を無視して書き込む従来の動き）は個票に表で残した。ガイド・リファレンス・配る雛形の README の案内を config scaffold に替えた
+  previous_event_id: reg_c4dafedbe070441b961ba7de87115f24

@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f1990438bf344e06adf56ba34f04a5a2
+  ts: "2026-12-01T03:21:50Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 長い schedule のタスク ID を短くし、パスの長さの目安を検査に入れる
+    - field: description
+      from: ""
+      to: Windows のパスの上限に、clone した作業ツリーと exec の worktree の両方で収まるように、長い schedule のタスク ID を短くし、パスの長さの目安を検査に入れる。導入のガイドに Windows の長いパスの設定を書く。
+    - field: input
+      from: ""
+      to: "[\"PJR-ZXC8 の移し替えの後も、exec の worktree（`<app>-workspace`/worktrees/ の下）では最長のパスが 268 文字前後になり、Windows の上限を超える（2026-12-01 の計算）。\",\"利用者の配置は C:\\\\Users\\\\`<name>`\\\\workspaces\\\\`<app>-workspace`\\\\`<app>` である（利用者の申告）。\",\"LongPathsEnabled は管理者の権限が要るため、管理者の権限が無い環境でも効く対策とする。UTC と rand を短くする案は、効果が小さく run ID の互換の手間が要るため採らない（2026-12-01 の会話）。\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-ZXC8"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-ZXC8"]'
+- v: 1
+  id: reg_3e5eca8caa97418dbd83da0db5ef92f6
+  ts: "2026-12-01T03:22:14Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: input
+      from: "[\"PJR-ZXC8 の移し替えの後も、exec の worktree（`<app>-workspace`/worktrees/ の下）では最長のパスが 268 文字前後になり、Windows の上限を超える（2026-12-01 の計算）。\",\"利用者の配置は C:\\\\Users\\\\`<name>`\\\\workspaces\\\\`<app>-workspace`\\\\`<app>` である（利用者の申告）。\",\"LongPathsEnabled は管理者の権限が要るため、管理者の権限が無い環境でも効く対策とする。UTC と rand を短くする案は、効果が小さく run ID の互換の手間が要るため採らない（2026-12-01 の会話）。\"]"
+      to: "[\"PJR-ZXC8 の移し替えの後も、exec の worktree（`<app>-workspace`/worktrees/ の下）では最長のパスが 268 文字前後になり、Windows の上限を超える（2026-12-01 の計算）。\",\"利用者の配置は `C:\\\\Users\\\\<name>\\\\workspaces\\\\<app>-workspace\\\\<app>` である（利用者の申告）。\",\"LongPathsEnabled は管理者の権限が要るため、管理者の権限が無い環境でも効く対策とする。UTC と rand を短くする案は、効果が小さく run ID の互換の手間が要るため採らない（2026-12-01 の会話）。\"]"
+  previous_event_id: reg_f1990438bf344e06adf56ba34f04a5a2
+- v: 1
+  id: reg_802246b6cf4c4931b1d1a08badcca1e7
+  ts: "2026-12-01T11:23:13Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3e5eca8caa97418dbd83da0db5ef92f6
+- v: 1
+  id: reg_4b1ef4486e684d289077518597ce0e04
+  ts: "2026-12-01T11:43:38Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_802246b6cf4c4931b1d1a08badcca1e7
+- v: 1
+  id: reg_960aa3487aad4234945de3be82b582e0
+  ts: "2026-12-01T12:57:11Z"
+  action: update
+  actor: SpecDojo
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_4b1ef4486e684d289077518597ce0e04
+- v: 1
+  id: reg_309034ebc2d74eddadb1b015041346d0
+  ts: "2026-12-01T12:57:55Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_960aa3487aad4234945de3be82b582e0
+- v: 1
+  id: reg_e3126ee83f0e423298f4928606f6507d
+  ts: "2026-12-01T13:15:48Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-ts, test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-ts, test-unit"
+  previous_event_id: reg_309034ebc2d74eddadb1b015041346d0
+- v: 1
+  id: reg_84aa56640c8f40c083c1bb0f6919a148
+  ts: "2026-12-01T13:16:59Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: lint-ts, test-unit"
+      to: "-"
+  previous_event_id: reg_e3126ee83f0e423298f4928606f6507d
+- v: 1
+  id: reg_c286e2a20b1e412db38f5faa921ede67
+  ts: "2026-12-01T13:25:42Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_84aa56640c8f40c083c1bb0f6919a148
+- v: 1
+  id: reg_28681aec72194f4fb3361a4db97e0a5f
+  ts: "2026-12-01T13:27:32Z"
+  action: update
+  actor: SpecDojo
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c286e2a20b1e412db38f5faa921ede67
+- v: 1
+  id: reg_433f38b2e40a45968b818a008c36812c
+  ts: "2026-12-01T13:28:09Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_28681aec72194f4fb3361a4db97e0a5f
+- v: 1
+  id: reg_8eabf2da95c94c88827f6ad74bb850eb
+  ts: "2026-12-01T13:41:33Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-unit"
+  previous_event_id: reg_433f38b2e40a45968b818a008c36812c
+- v: 1
+  id: reg_81fe9272d47a4e76832669896985c01d
+  ts: "2026-12-01T13:43:48Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-unit"
+      to: "-"
+  previous_event_id: reg_8eabf2da95c94c88827f6ad74bb850eb
+- v: 1
+  id: reg_d8a004d8846949808c85a11599c52f3b
+  ts: "2026-12-01T13:52:08Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_81fe9272d47a4e76832669896985c01d
+- v: 1
+  id: reg_bc75c44d03b94de183ff8244148e85e4
+  ts: "2026-12-01T14:08:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 3 回目の差分を確かめ、既存の 3 つの track（591 件）の作り直しの dry-run で ID が変わらないこと、schedule のテスト 192 件、exec smoke と check:release（5594 件）が通ったことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: 長い schedule のタスク ID を `T-<TRACK>-<4 桁の乱数>` にし、割り当てを track の YAML に残して作り直しでも引き継ぐ。記録とイベントのパスの長さの目安（160 文字）を exec validate に入れ、2026-12-01 より前の記録は対象から外した。Windows での注意を導入のガイドに書いた。
+  previous_event_id: reg_d8a004d8846949808c85a11599c52f3b

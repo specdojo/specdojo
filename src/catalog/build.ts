@@ -14,6 +14,7 @@ import { declaredIncludes, declaredKata, resolveKataDocumentPathIfExists } from 
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import { flattenTemplateFrontmatter } from "../docs/template-frontmatter.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
+import { isBundledPackagePath } from "../shared/package-paths.js";
 import {
   buildMarkdown,
   isRecord,
@@ -478,7 +479,9 @@ export function validateRulebookKata(catalogPath: string): DctValidationResult {
           ? declaredId.split(":").slice(1).join(":")
           : declaredId
         : file.replace(/\.(?:md|yaml|json)$/, "");
-      if (!declaredSampleLocalIds.has(localId)) {
+      // 利用リポジトリでは、利用者が直せない配布物の sample を知らせない。
+      // SpecDojo 自身のリポジトリでは配布物とみなされないため、すべての sample を知らせる。
+      if (!declaredSampleLocalIds.has(localId) && !isBundledPackagePath(repoRoot, fsPath)) {
         warnings.push(`sample '${localId}' exists but no rulebook declares it: ${fsPath}`);
       }
     }

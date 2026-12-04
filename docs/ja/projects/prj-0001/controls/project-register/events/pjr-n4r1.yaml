@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_218aa97e256a44e88ae14bb219b3b940
+  ts: "2026-12-01T21:37:33Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 親の検証の test-integration を短くする（関係するテストの選び方と遅いテストの調査）
+    - field: description
+      from: ""
+      to: related で 62 ファイル中 37 ファイルが選ばれ 140 秒かかる test-integration について、選ばれる理由と遅いテストを調べ、危険の小さい直しを入れる
+    - field: input
+      from: ""
+      to: '["2026-12-02 の実測で、コードを変えた run の test-integration は約 140 秒。related の選び方で 62 ファイル中 37 ファイル（3Z3D の run）が選ばれていた","共通のモジュールを多くのテストが import しているため、選び方が広くなっているとみられる（確かめていない）","2026-12-02 に利用者が推奨の案（B を調査の todo として流す）で進めることを決めた"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: commit_type
+      from: ""
+      to: perf
+    - field: commit_scope
+      from: ""
+      to: exec
+- v: 1
+  id: reg_b7206d7280554688bae089ee61b74901
+  ts: "2026-12-01T21:38:23Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_218aa97e256a44e88ae14bb219b3b940
+- v: 1
+  id: reg_b04e1b14fc0f42949b816a98ac1c8718
+  ts: "2026-12-01T21:58:23Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b7206d7280554688bae089ee61b74901
+- v: 1
+  id: reg_c09c1c88a54a4e2e90a27f2cb8a97358
+  ts: "2026-12-01T22:41:43Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（related-tests.ts の 8 行、テストの分割で件数 30 か所・57 件が同じ）、個票の対応結果、親の検証の evidence、統合後の exec smoke の成功を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 関係するテストの選び方で型だけの import を数えないようにし、最も遅い統合テストのファイルを 4 つに分けた。代表の変更で test-integration は約 140 秒から約 80 秒になった
+  previous_event_id: reg_b04e1b14fc0f42949b816a98ac1c8718

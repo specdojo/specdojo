@@ -33,13 +33,13 @@ afterEach(() => {
 describe("getProjectPlaybookPath", () => {
   it("defaults to the project-management folder under base_path", () => {
     expect(getProjectPlaybookPath({ base_path: "docs/p" })).toBe(
-      join("docs/p", "030-project-management/pm-orchestrator-playbook.md"),
+      "docs/p/030-project-management/pm-orchestrator-playbook.md",
     );
   });
 
   it("uses playbook_path relative to base_path when configured", () => {
     expect(getProjectPlaybookPath({ base_path: "docs/p", playbook_path: "ops/notes.md" })).toBe(
-      join("docs/p", "ops/notes.md"),
+      "docs/p/ops/notes.md",
     );
   });
 });

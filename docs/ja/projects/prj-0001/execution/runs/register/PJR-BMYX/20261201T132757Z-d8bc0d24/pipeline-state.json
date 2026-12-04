@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-BMYX",
+  "run_id": "pjr-bmyx-20261201T132757Z-d8bc0d24",
+  "updated_at": "2026-12-01T13:52:16.725Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T13:44:04.829Z",
+      "completed_at": "2026-12-01T13:48:06.993Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T132757Z-d8bc0d24/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-01T13:51:51.947Z",
+      "completed_at": "2026-12-01T13:51:51.947Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T132757Z-d8bc0d24/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T13:51:55.445Z",
+      "completed_at": "2026-12-01T13:52:16.725Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T132757Z-d8bc0d24/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T132757Z-d8bc0d24/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-01T13:44:04.812Z",
+      "notes": [
+        "親の検証 test-unit が落ちた。tests/src/exec/schedule/validation.test.ts の findEditedGeneratedTracks の 4 件は、作り直した track の YAML に引き継いだ id を書き出したため、strategy から作り直した結果との比較で、手で直していない track まで直接編集と判定している。比較の側で、引き継いだ id（保存済みの id）を作り直しの結果に反映してから比べるなど、直接編集の検出の意味を保ったまま直す。tests/src/schedule/task-id.test.ts の uses compact IDs for cross-deliverable passes and preserves legacy pass metadata は、項目が 1 つ増えた（id）ために落ちている。どちらもテストを弱めず、意図した動きに合わせて実装かテストの期待値を直し、期待値を変えた場合は理由を個票の対応結果に書く。直した後に npm run test:unit と npm run lint:ts を流して通ることを確かめる。"
+      ]
+    }
+  ]
+}

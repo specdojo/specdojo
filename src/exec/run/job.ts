@@ -19,6 +19,7 @@ import {
   type JobReviewAgentNomination,
   type JobRunRecord,
 } from "../../job/job.js";
+import { spawnInvocation } from "../../shared/platform-spawn.js";
 import { selfRunArgs } from "../../shared/spawn-self.js";
 import { specdojoRootDir, type MemberRoster } from "../../shared/specdojo-config.js";
 import {
@@ -642,9 +643,10 @@ async function runJobWorktreeMode(opts: RunOpts): Promise<void> {
   // materializeJobRun resolves an omitted --scheduled-at to the manual launch time. Reuse that
   // exact slot in the child so the worktree writes the job run that the parent previewed.
   const childArgs = jobChildArgs(opts, projectId, preview.record.scheduled_at);
-  const [executable, fullArgs] = selfRunArgs(childArgs);
+  const invocation = spawnInvocation(...selfRunArgs(childArgs));
   process.stdout.write(`Running job run ${preview.record.run_id} in ${worktree.path}.\n`);
-  const child = spawnSync(executable, fullArgs, {
+  const child = spawnSync(invocation.command, invocation.args, {
+    ...invocation.options,
     cwd: worktree.path,
     env: {
       ...gitEnvironment(),

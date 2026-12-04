@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_d2447792f3a943a887f5320b0516a80f
+  ts: "2026-12-02T21:54:56Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: register の run が waiting の間も、ほかの commit の push が記録の検査で止まらないようにする
+    - field: description
+      from: ""
+      to: register の run が止まって waiting になると、runner は plan・result・pipeline-state を統合先へ commit するが、evidence.json は worktree にしか無い。push の前の exec validate --records-only がこれを欠けとみなし、ほかの項目の分も含めて push 全体が止まる
+    - field: input
+      from: ""
+      to: '["2026-12-03 に PJR-HFR7 の run が親の検証で止まって waiting の間、develop の先端の records-only の検査が PJR-HFR7 の run の evidence.json の欠けで失敗し、push できなかった。HFR7 の統合の後は通った","同じ形は 2026-12-02 の PJR-PZZJ でも起きた（統合の段で止まった run の記録）。--force-restart の場合は PJR-3PXM で直した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-03"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-3PXM"]'
+- v: 1
+  id: reg_df719d556a954023811195801b816eb5
+  ts: "2026-12-02T21:55:14Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_d2447792f3a943a887f5320b0516a80f
+- v: 1
+  id: reg_41cea72c923e4b01ad56e7cf317a7067
+  ts: "2026-12-02T21:55:55Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_df719d556a954023811195801b816eb5
+- v: 1
+  id: reg_d53b1c23dcba483aa57f61d6ae5d7090
+  ts: "2026-12-02T22:06:34Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_41cea72c923e4b01ad56e7cf317a7067
+- v: 1
+  id: reg_a267f36069a94bbebac87195b976794c
+  ts: "2026-12-02T22:07:36Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_d53b1c23dcba483aa57f61d6ae5d7090
+- v: 1
+  id: reg_febe6c6786ee433787f8539d16e3f75e
+  ts: "2026-12-02T22:08:19Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_a267f36069a94bbebac87195b976794c
+- v: 1
+  id: reg_797bd9ecb45d40ae82375e98047e847f
+  ts: "2026-12-02T22:16:55Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_febe6c6786ee433787f8539d16e3f75e
+- v: 1
+  id: reg_564a1d0000cf4d28a37230f7539b35ac
+  ts: "2026-12-02T22:17:24Z"
+  action: wait
+  actor: sol-executor
+  from_status: review
+  to_status: waiting
+  reason: "integrate failed: git merge failed: fatal: You have not concluded your merge (MERGE_HEAD exists)."
+  changes:
+    - field: status
+      from: review
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: git merge failed: fatal: You have not concluded your merge (MERGE_HEAD exists)."
+  previous_event_id: reg_797bd9ecb45d40ae82375e98047e847f
+- v: 1
+  id: reg_5e517def517f4eb9914693d3b3ed2e91
+  ts: "2026-12-02T22:18:39Z"
+  action: start
+  actor: gemma26-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: integration resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: git merge failed: fatal: You have not concluded your merge (MERGE_HEAD exists)."
+      to: "-"
+  previous_event_id: reg_564a1d0000cf4d28a37230f7539b35ac
+- v: 1
+  id: reg_d8b0ae4348ca4820a1ed59afad42fbf4
+  ts: "2026-12-02T22:22:09Z"
+  action: review
+  actor: gemma26-reporter
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5e517def517f4eb9914693d3b3ed2e91
+- v: 1
+  id: reg_8d8ec81ee74d4effb38644cecf61b0ba
+  ts: "2026-12-02T22:48:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・統合テスト・本物の waiting の場面で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: register の run が waiting になったときの wait commit に evidence.json も含め、waiting の間もほかの commit の push が記録の検査で止まらないようにした。統合テストで確かめ、新しい runner で PJR-2QBJ の run が親の検証で waiting になったときに、develop の先端の records-only の検査が通ることを確かめた
+  previous_event_id: reg_d8b0ae4348ca4820a1ed59afad42fbf4

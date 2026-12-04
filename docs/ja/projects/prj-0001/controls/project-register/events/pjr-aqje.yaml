@@ -132,3 +132,42 @@
       from: in-progress
       to: review
   previous_event_id: reg_3d839cc48a11447798cc98f44066f8ac
+- v: 1
+  id: reg_05c904a4cdb143b4bcb5f86b6f39a5be
+  ts: "2026-11-30T13:45:03Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_b5012fa3b87643f9bfa27b71bb4a9429
+- v: 1
+  id: reg_6b76094152a2426db04093b1795db728
+  ts: "2026-11-30T15:11:20Z"
+  action: start
+  actor: sonnet-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_05c904a4cdb143b4bcb5f86b6f39a5be
+- v: 1
+  id: reg_d6531b0d70f0404ca52ff0ac43669d2e
+  ts: "2026-11-30T15:13:21Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_6b76094152a2426db04093b1795db728

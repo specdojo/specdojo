@@ -1,0 +1,26 @@
+PJR-F0C7 で求められた 3 つの BPS を作り、`status: draft` で置きました。どれも今の SpecDojo の動きから復元した内容です。prettier・markdownlint（新規 3 文書と個票）・`npm run validate:history-links` は通りました。`npm run -s lint:md`・`npm run lint:mermaid`・`lint:fm` は親の runner が流すので、ここではまだ結果がありません。
+
+**作った文書**（`docs/ja/product/010-business-specs/030-business-model/` 配下）
+- `bps-routine-job-run.md`（`P-06` ジョブ定義）：決まった手順と agent に任せる判断を分け、入力・実行主体・成功条件・同じ実行を見分ける規則を定めて検証する流れ（`P-06-01`）。
+- `bps-routine-required.md`（`P-05` 定期実行定義）：対象のジョブ、時期（経過時間か暦上の予定時刻）、取りこぼしと重複起動の扱いを決めて検証し、有効・無効を判断する流れ（`P-05-01`）。
+- `bps-routine-register-schedule-cycle.md`（`P-14` 定期起点の PDCA 運転）：期日の判定 → 競合の判定 → 要求の発行 → 実行状態の追跡と、PM が朝報告を読んで次の行動を決める段まで（`P-14-01`〜`04`）。
+
+読み取れなかった点は、各文書の未決事項に `_ASSUMPTION_` / `_UNDECIDED_` として根拠のファイルと並べて書きました。成果物カタログ、sf-index、bes-index、CDFD は変えていません。
+
+**個票** `pjr-f0c7-bps-routine.md` では、作業内容の表（No 1〜6 を `done`）と対応結果（実施内容、根拠、決めたこと、食い違い、残課題、「CHANGELOG に書く事項」＝なし）、関連ドキュメントを埋めました。No 7 の型の grade は agent を起動するので `open` のまま残し、統合の後にオーケストレーターが流すとメモしています。
+
+**私が決めたこと**
+- 個別プロセス ID には、カタログの `overview` にある `P-05-01`・`P-06-01`・`P-14-01`〜`04` を使いました。CDFD は領域 ID までしか持ちませんが、既存の `bps-task-completion` などと同じ扱いです。
+- `P-14` の 4 段は、sf-index の注記の割当てに合わせました。
+- `P-14` の BPS は定期起点だけを扱い、プロジェクトの開始（`bes-project-started`）を起点とする流れと対話型の運転は対象外にしました。カタログの名前と `overview` が定期起点だけを指しているためです。
+- ジョブ定義に従う実行そのものは `P-07` に属するとし、`P-06` の BPS には入れていません（sf-index の注記どおり）。
+
+**PJR-AK5V の照合に回す主な食い違い**（詳細は個票の「食い違い」に 7 件）
+1. sf-index の `SF-ORCH-01` は、機能一覧では `bps-routine-register-schedule-cycle`、照合表では代表の BPS が「なし」で、表どうしがずれています。しかも対話型オーケストレーターの起動は今回の BPS の対象外なので、どの BPS も扱っていません。
+2. sf-index は `P-14` の「実行状態の追跡」を `SF-REG-01`・`SF-VIEW-01` に割り当てています。実際に記録しているのは routine（`SF-ROUT-01`）と `orchestrator watch-scan`・`orchestrator night` で、`SF-ORCH-01` の範囲を越えています。
+3. CDFD は次回判定に使う状態を `routines/rtn-*.yaml` が持つとしていますが、実際の実行状態はリポジトリ外の端末側にあります。BPS では実行記録として扱い、`_ASSUMPTION_` にしました。
+4. CDFD と bes-index は起動の契機を「時期または条件」としていますが、今の定期実行定義は時期しか持ちません。条件はジョブの事前判定が担っています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"P-05・P-06・P-14 の BPS 3 件（`bps-routine-required`・`bps-routine-job-run`・`bps-routine-register-schedule-cycle`）を現行の SpecDojo の動きから復元して draft で作成し、個票の作業内容・対応結果・関連ドキュメントを更新した。sf-index・bes-index・CDFD・カタログとの食い違い 7 件を個票に記録した。型の grade は executor では流さず open のまま残した。","handoff":["型の grade（個票の作業内容 No 7）は agent を起動するため executor では流していない。統合の後にオーケストレーターが 3 文書（`bps-routine-required`・`bps-routine-job-run`・`bps-routine-register-schedule-cycle`）の grade を流す。","executor の判断: 個別プロセス ID はカタログの `overview` にある `P-05-01`・`P-06-01`・`P-14-01`〜`04` を使った。CDFD は領域 ID までしか持たないが、既存の `bps-task-completion`・`bps-deliverable-evaluation` と同じ扱いにそろえた。","executor の判断: `P-14` の 4 つの個別プロセスは sf-index の注記の割当て（運転要求の確定・競合判定・PDCA 要求の発行・実行状態の追跡）に合わせた。BPS は定期起点に限り、`bes-project-started` を起点とする流れと対話型オーケストレーターの運転は対象外とした（カタログの名前と `overview` が定期起点だけを指すため）。","executor の判断: ジョブ定義に従う実行は `P-07` に属するとし（sf-index の注記）、`P-06` の BPS には含めなかった。","PJR-AK5V の照合材料（詳細は個票の「食い違い」）: (1) sf-index の `SF-ORCH-01` は機能一覧と照合表で BPS がずれ（`bps-routine-register-schedule-cycle` と「なし」）、対話型オーケストレーターの起動はどの BPS も扱わない。(2) sf-index は `P-14` の実行状態の追跡を `SF-REG-01`・`SF-VIEW-01` に割り当てるが、実際は routine（`SF-ROUT-01`）と `orchestrator watch-scan`・`orchestrator night` が担い、`SF-ORCH-01` の範囲を越える。(3) 照合表の `SF-ROUT-01`・`SF-ROUT-03` の代表の BPS が `bps-routine-required` で、今回の配置と機能一覧の記載とずれる。(4) CDFD は次回判定の状態を `routines/rtn-*.yaml` が持つとするが、実際の実行状態は端末側にある。(5) CDFD と bes-index は「時期または条件」とするが、定期実行定義は時期だけを持つ。(6) bes-index の `bes-cycle-arrived` の主体と、PM による即時実行に当たる業務イベントがない。(7) 個別プロセス ID が CDFD になくカタログの `overview` だけにある。","CHANGELOG に書く事項: なし（製品の文書の追加のため）。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md docs/ja/projects/prj-0001/controls/project-register/pjr-f0c7-bps-routine.md","status":"passed","summary":"4 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-routine-*.md docs/ja/projects/prj-0001/controls/project-register/pjr-f0c7-bps-routine.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"検出なし（すべて valid）"}]}
+</specdojo_executor_evidence>

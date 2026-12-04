@@ -1,5 +1,6 @@
 import type { Command } from "commander";
 import type { GradeAgentRuntime } from "../shared/agent-plan.js";
+import { warnDeprecated } from "../shared/deprecation.js";
 import {
   addGradeSelectionOptions,
   commandError,
@@ -20,11 +21,16 @@ export function registerGradeRunCommand(grade: Command, runtime?: GradeAgentRunt
     .option("--kind <kind>", "Kata kind: rulebook, recipe, sample, template, all")
     .option("--by <nickname>", "Grading executor (default: roster auto-selection)")
     .option("--fallback-by <nickname>", "Grader that takes over when --by hits a rate limit")
-    .option("--stage-1-executor <nickname>", "Alias for --by")
+    .option("--stage-1-executor <nickname>", "Deprecated alias for --by")
     .option("--stages <count>", "Native pipeline stage count (1)", "1")
     .option("--work-dir <directory>", "Repository-relative run state directory")
     .option("--isolate-pipeline-state", "Keep retry state inside this run directory")
     .option("--if-busy <policy>", "Project grade lock policy: fail or wait")
+    .option(
+      "--commit",
+      "Commit each document's result and criteria under the lifecycle lock",
+      false,
+    )
     .option("--reference <path>", "Comparison reference document")
     .option(
       "--reference-per-kind",
@@ -42,6 +48,12 @@ export function registerGradeRunCommand(grade: Command, runtime?: GradeAgentRunt
     )
     .action(async (options) => {
       try {
+        if (options.stage1Executor !== undefined) {
+          warnDeprecated(
+            "grade run --stage-1-executor",
+            "Use --by instead (e.g. `specdojo grade run --by <nickname> ...`).",
+          );
+        }
         if (!runtime) throw new Error("Grade agent runtime is not configured");
         if (options.stages !== "1") throw new Error("grade run supports --stages 1");
         if (options.by && options.stage1Executor)

@@ -25,6 +25,7 @@ import { MAX_CHANGE_FILES, redactSensitiveText } from "./evidence.js";
 import type { RelatedTestKind, RelatedTestSelection } from "./related-tests.js";
 import { buildTestDependencyGraph, selectRelatedTests } from "./related-tests.js";
 import { PROJECT_REPO_WORKTREE_DIRNAME, REPO_NAME_PATTERN } from "../shared/specdojo-config.js";
+import { npmExecutable, platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
 
 export const MAX_PARENT_VALIDATION_STREAM_BYTES = 1024 * 1024;
 const MAX_SUMMARY_LENGTH = 1_000;
@@ -90,98 +91,98 @@ export type ParentValidationInvoker = (
 const PARENT_VALIDATION_REGISTRY: Record<ParentValidationId, ParentValidationDefinition> = {
   "validate-schema": {
     id: "validate-schema",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "validate:schema"],
     displayCommand: "npm run validate:schema",
     timeoutMs: 10 * 60 * 1_000,
   },
   typecheck: {
     id: "typecheck",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "typecheck"],
     displayCommand: "npm run typecheck",
     timeoutMs: 10 * 60 * 1_000,
   },
   "test-unit": {
     id: "test-unit",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "test:unit"],
     displayCommand: "npm run test:unit",
     timeoutMs: 10 * 60 * 1_000,
   },
   "test-integration": {
     id: "test-integration",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "test:integration"],
     displayCommand: "npm run test:integration",
     timeoutMs: 10 * 60 * 1_000,
   },
   "lint-ts": {
     id: "lint-ts",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "lint:ts"],
     displayCommand: "npm run lint:ts",
     timeoutMs: 10 * 60 * 1_000,
   },
   "lint-fm": {
     id: "lint-fm",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "lint:fm"],
     displayCommand: "npm run lint:fm",
     timeoutMs: 10 * 60 * 1_000,
   },
   "lint-md": {
     id: "lint-md",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "lint:md"],
     displayCommand: "npm run lint:md",
     timeoutMs: 10 * 60 * 1_000,
   },
   "lint-fm-changed": {
     id: "lint-fm-changed",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "lint:fm:changed"],
     displayCommand: "npm run lint:fm:changed",
     timeoutMs: 10 * 60 * 1_000,
   },
   "lint-md-changed": {
     id: "lint-md-changed",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "lint:md:changed"],
     displayCommand: "npm run lint:md:changed",
     timeoutMs: 10 * 60 * 1_000,
   },
   "test-docs": {
     id: "test-docs",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "test:docs"],
     displayCommand: "npm run test:docs",
     timeoutMs: 10 * 60 * 1_000,
   },
   "lint-mermaid": {
     id: "lint-mermaid",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "lint:mermaid"],
     displayCommand: "npm run lint:mermaid",
     timeoutMs: 10 * 60 * 1_000,
   },
   "lint-d2": {
     id: "lint-d2",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "lint:d2"],
     displayCommand: "npm run lint:d2",
     timeoutMs: 10 * 60 * 1_000,
   },
   build: {
     id: "build",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "build"],
     displayCommand: "npm run build",
     timeoutMs: 10 * 60 * 1_000,
   },
   "format-check": {
     id: "format-check",
-    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    command: npmExecutable(),
     args: ["run", "format:check"],
     displayCommand: "npm run format:check",
     timeoutMs: 10 * 60 * 1_000,
@@ -625,8 +626,10 @@ export async function invokeParentValidation(
     const loopStall = new EventLoopStallTracker();
     let child: ChildProcess;
     try {
-      child = spawn(definition.command, [...definition.args], {
+      const invocation = platformSpawn(definition.command, definition.args);
+      child = spawn(invocation.command, invocation.args, {
         cwd,
+        ...platformSpawnOptions(invocation),
         env: { ...gitEnvironment(), SPECDOJO_PARENT_VALIDATION_METRICS: "1" },
         shell: false,
         // PJR-6690: pipe ではなくファイルへ書かせる。runner の event loop が他のタスクの

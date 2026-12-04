@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: deferred
   priority: medium
   owner: DEV
   registered_at: "2026-11-21T02:21:37Z"

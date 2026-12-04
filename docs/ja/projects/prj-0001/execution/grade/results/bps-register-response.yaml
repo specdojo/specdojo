@@ -1,0 +1,231 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-register-response
+path: docs/ja/product/010-business-specs/030-business-model/bps-register-response.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 94
+graded_at: "2026-12-03T16:34:21.882Z"
+graded_by: opus-review-executor
+content_hash: b821198f7db9db5d42980ba1754982cfcc23c6df939ed7b87e13e315a318b50f
+source_hashes:
+  catalog-entry: 600c502881ac412128aab61e1e3879f3a3ade36f27a6dccf8bff581e7e26b032
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 88
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 88
+  architecture:
+    score: 100
+  usability:
+    score: 81
+  implementation:
+    score: 100
+  quality:
+    score: 100
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 3
+    score: 75
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 8
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 52
+    anchor: >-
+      `T-02` は `S-02` から入る。先行条件が未充足なら `S-01` で実行せず終了し、先行完了後に再提示する。`S-03` が補完待ちなら `S-04` へ進まず終了し、補完後の結果を `S-02`
+      で受け取る。実行失敗時の未検証の個票本文は再開用の作業場所に保持し、共有済みの結果とは区別する。個別番号の対応は [[bps-register-required|登録簿・必須プロセス]] の `U-01` と同じく未確定である。
+    message: 5章末で CDFD 個別番号（P-02 と P-02-01 の対応）が未確定と書いているが、9章の未決事項に論点として挙がっておらず、承認時に見落とされるため、9章へ論点・影響するステップ・当面の扱いを追加する。
+    message_ja: 5章末で CDFD 個別番号（P-02 と P-02-01 の対応）が未確定と書いているが、9章の未決事項に論点として挙がっておらず、承認時に見落とされるため、9章へ論点・影響するステップ・当面の扱いを追加する。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: "### 1.1. 復元の根拠"
+    message: 1.1「復元の根拠」はソースファイル一覧と照合の経緯を述べる作成の記録で、流れの判断に寄与しないため、登録簿の個票（PJR-PBKP など）への参照に置き換えて削る。
+    message_ja: 1.1「復元の根拠」はソースファイル一覧と照合の経緯を述べる作成の記録で、流れの判断に寄与しないため、登録簿の個票（PJR-PBKP など）への参照に置き換えて削る。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 62
+    anchor: >-
+      状態と履歴の扱いは [[stsd-register-entry|登録項目個票のステータス定義]] を参照する。直接対応では実行していない着手の事実を後から追加せず、個票に実施経路・検証を記録する。agent 実行では
+      executor の結果を reporter・runner が実行記録へ残す。
+    message: 6章末の段落の「直接対応では実行していない着手の事実を後から追加せず、個票に実施経路・検証を記録する」は、8章「直接対応」の行（78行）と同じ判断の言い直しなので、どちらか一方にまとめる。
+    message_ja: 6章末の段落の「直接対応では実行していない着手の事実を後から追加せず、個票に実施経路・検証を記録する」は、8章「直接対応」の行（78行）と同じ判断の言い直しなので、どちらか一方にまとめる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 登録簿・対応・調査"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 21%（919 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 21%（919 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 17
+    anchor: >-
+      [[specdojo:register-operation-guide|登録簿運用ガイド]] の完了記録・状態遷移と [[specdojo:exec-operation-guide|exec運用ガイド]] の実行経路・統合後
+      review
+      を、`src/exec/register.ts`、`src/exec/run/register-core.ts`、`src/exec/run/register-sync.ts`、`src/exec/run/register-post-review.ts`、`src/register/work-table.ts`
+      と照合した。実例は [[prj-0001:pjr-ewzg-register-resume-ticket-edits-lost|PJR-EWZG]]
+      の対応結果・項目別イベントと、[[prj-0001:xer-pjr-ewzg-20261116t112739z-1829802f|実行記録]]。個票に原因・実施内容・判断を記録し、実行記録と対応付けた後に審査へ渡している。
+    message: "`src/exec/register.ts` などのソースファイル名を本文に挙げており、rulebook の禁止事項「実装クラス…を記載しません」に抵触するおそれがあるため、運用ガイドなどの文書参照にとどめる。"
+    message_ja: "`src/exec/register.ts` などのソースファイル名を本文に挙げており、rulebook の禁止事項「実装クラス…を記載しません」に抵触するおそれがあるため、運用ガイドなどの文書参照にとどめる。"
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 85
+    anchor: >-
+      - `U-01` _UNDECIDED_: [[bps-task-completion|タスク完了]] と [[cdfd-uc-register|登録簿系 CDFD]] は人間の完了判断を定める。一方、現行 runner
+      は統合後 review が完了可能と判定し、作業表の不備がなく、runner 実装の変更でない todo・issue を自動 close
+      する（`src/exec/run/register-post-review.ts`、[[specdojo:exec-operation-guide|exec運用ガイド]]
+      2.7）。どの人間の承認をこの経路の根拠とするかはこれらだけでは確定できない。本書は完了判断への引き渡しまでとし、業務上の承認と自動化の整合判断は
+      [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]] の照合材料として残す。結果の記録は継続できるが、自動 close を人間の承認済みとみなす受入判断は留保する。
+    message: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
+    message_ja: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-ux-readability
+    line: 62
+    anchor: >-
+      状態と履歴の扱いは [[stsd-register-entry|登録項目個票のステータス定義]] を参照する。直接対応では実行していない着手の事実を後から追加せず、個票に実施経路・検証を記録する。agent 実行では
+      executor の結果を reporter・runner が実行記録へ残す。
+    message: 「executor」「reporter」「runner」を定義や参照なしで使っており、初見の読者が役割の違いを理解できないため、用語の正本（exec運用ガイドなど）への参照か短い説明を添える。
+    message_ja: 「executor」「reporter」「runner」を定義や参照なしで使っており、初見の読者が役割の違いを理解できないため、用語の正本（exec運用ガイドなど）への参照か短い説明を添える。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 48
+    anchor: >-
+      | `S-02`      | `P-02`        | 対応者                           | 返却された成果・調査結果、検証記録 |
+      個票へ実施内容、作業行ごとの実績、結論案と未解決事項を反映し、根拠を対応付ける               | 完了した作業と未完了の理由を区別でき、結果の出典を追える | `E-02`         |
+    message: 「作業行」（48・76行）と「作業表」（85行）が同じ対象を指すのか読み取れないため、用語を統一するか関係を明記する。
+    message_ja: 「作業行」（48・76行）と「作業表」（85行）が同じ対象を指すのか読み取れないため、用語を統一するか関係を明記する。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-register-response-grade-criteria
+size_metrics:
+  characters: 4408
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.15
+  previous_characters: 4408
+  growth_ratio: 1
+  operations_characters: 919
+  operations_ratio: 0.21

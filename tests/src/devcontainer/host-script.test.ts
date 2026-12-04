@@ -73,8 +73,8 @@ describe("devcontainer host-script", () => {
       expect(existsSync(targetPath)).toBe(true);
 
       const stat = statSync(targetPath);
-      // 実行権限 (0o755 / 0o111) が付与されているか
-      expect(stat.mode & 0o111).toBe(0o111);
+      // 実行権限 (0o755 / 0o111) が付与されているか。Windows のファイルには実行ビットが無い。
+      if (process.platform !== "win32") expect(stat.mode & 0o111).toBe(0o111);
 
       const content = readFileSync(targetPath, "utf8");
       expect(content).toContain("#!/usr/bin/env bash");
@@ -113,7 +113,8 @@ describe("devcontainer host-script", () => {
     });
   });
 
-  describe("devcontainer-tmux.sh script behavior", () => {
+  // 偽のコマンドを実行ビットと shebang で PATH に置き、/bin/bash で起動するため、Windows では外す。
+  describe.skipIf(process.platform === "win32")("devcontainer-tmux.sh script behavior", () => {
     let workspaceDir: string;
     let fakeBin: string;
     let commandLog: string;

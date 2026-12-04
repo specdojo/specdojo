@@ -72,7 +72,7 @@ afterEach(() => {
 describe("grade results across repositories", () => {
   it.each([undefined, "custom/results"])(
     "isolates apply, prior findings and dashboard results (directory=%s)",
-    (customDirectory) => {
+    async (customDirectory) => {
       const resultsDirectory = customDirectory ?? "execution/grade/results";
       const viewpoints = loadViewpoints("test");
       const apply = (selected: typeof documents) =>
@@ -94,7 +94,7 @@ describe("grade results across repositories", () => {
         });
 
       // An existing unscoped result still belongs to the project repository.
-      apply([documents[0]]);
+      await apply([documents[0]]);
       expect(
         readGradeResult(
           gradeResultPathForDocument({
@@ -114,7 +114,7 @@ describe("grade results across repositories", () => {
         }),
       ).not.toContain(documents[0].message);
 
-      apply(documents.slice(1));
+      await apply(documents.slice(1));
       for (const document of documents) {
         const path = gradeResultPathForDocument({
           documentPath: document.path,
@@ -154,7 +154,7 @@ describe("grade results across repositories", () => {
       const snapshots = documents.map((document) =>
         readFileSync(join(resultsDirectory, document.result), "utf8"),
       );
-      apply([{ ...documents[1], message: "Updated API finding." }]);
+      await apply([{ ...documents[1], message: "Updated API finding." }]);
       expect(readFileSync(join(resultsDirectory, documents[0].result), "utf8")).toBe(snapshots[0]);
       expect(readFileSync(join(resultsDirectory, documents[2].result), "utf8")).toBe(snapshots[2]);
       expect(readFileSync(join(resultsDirectory, documents[1].result), "utf8")).toContain(
@@ -166,7 +166,7 @@ describe("grade results across repositories", () => {
     },
   );
 
-  it("omits the obsolete placeholder finding from prior findings only for kata", () => {
+  it("omits the obsolete placeholder finding from prior findings only for kata", async () => {
     const viewpoints = loadViewpoints("test");
     const obsolete = "未解決の _TODO_ / _ASSUMPTION_ が残っています。";
     const apply = (target: "kata" | "deliverable") =>
@@ -193,7 +193,7 @@ describe("grade results across repositories", () => {
         resultsDirectory: "execution/grade/results",
       });
 
-    apply("kata");
+    await apply("kata");
     const kataPlan = renderGradePlan({
       target: "kata",
       path: documents[0].path,
@@ -202,7 +202,7 @@ describe("grade results across repositories", () => {
     });
     expect(kataPlan).not.toContain(obsolete);
 
-    apply("deliverable");
+    await apply("deliverable");
     const deliverablePlan = renderGradePlan({
       target: "deliverable",
       path: documents[0].path,

@@ -1,0 +1,13 @@
+規模別の kata の組の案を個票の対応結果（`pjr-5tzs-kata-presets-by-scale.md`）に書きました。ガイド、目録、保護された設定は変えていません。採用する組は indie が決めます。個票の作業内容 3 行は `done` にしました。
+
+案の概要は次のとおりです。
+
+- **小（入門の型の組）:** 2〜5 人のチームが対象で、型は 5 種です。入門ガイドの 5 種と同じで、プロジェクト概要、課題と解決アプローチ、ビジネスルール、システム化機能一覧、プロジェクト登録簿です。
+- **中（小規模 Web システムの基本設計）:** 3〜8 人が対象で、小の組にプロジェクトスコープ、システム化機能仕様、画面仕様、非機能要件、業務受入条件を足します。
+- **大（複数人・複数機能の設計と検証）:** 8 人以上、または複数チームが対象で、中の組にシステム設計、外部連携仕様、データモデル、受入テストカタログ、要件から仕様への追跡を足します。
+
+各組には、対象、選ぶ目安、次の組へ広げる目安を表にしました。成果物カタログの初期化での選び方（案）と、CHANGELOG に書く事項（区分 Added と文案）も個票に入れました。検査は Prettier だけ整形に使い、markdownlint はエラーなしで終わりました。それ以外の検査は親 runner が実行します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票に小・中・大の kata の組の案、選ぶ目安・広げる目安、CHANGELOG 文案を記載した。文書・保護された設定は未変更。","handoff":["判断: 中の組に、入門ガイドが「後で足す型」にしている `bac`（業務受入条件）を、実装前に受入の条件を決める意図で入れた。外す場合は 4 種で始められる。","判断: 大の組の `sysd-index`・`ifx-index`・`dmd-index`・`atc-index`・`trc-requirements-to-specs` は rulebook の存在だけを確認した。各 rulebook の前提（依存する成果物）は未確認のため、採用時に依存順を確かめる。","保護された設定の変更は不要。組の定義の置き場所と、成果物カタログの初期化の質問の実装は未起票で、採用が決まってから起票する。","CHANGELOG に書く事項: 区分 Added。文案「成果物カタログの初期化で選べるように、規模別の型の組（小: 入門の型の組、中: 小規模 Web システムの基本設計、大: 複数人・複数機能の設計と検証）の案を示した。」案の採否が決まるまでは書かない。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-5tzs-kata-presets-by-scale.md","status":"passed","summary":"整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-5tzs-kata-presets-by-scale.md","status":"passed","summary":"エラーなし"}]}
+</specdojo_executor_evidence>

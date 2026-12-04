@@ -54,3 +54,48 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_84d8e5dd0a3849fb815f9c9f262fbe14
+- v: 1
+  id: reg_61209137c051481f90e6061e71d5fc74
+  ts: "2026-11-30T14:41:44Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_89a8b49ea9d94e898b03bee612fe63c2
+- v: 1
+  id: reg_29d69ddfe1604c178d875eade35acaef
+  ts: "2026-11-30T14:54:07Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_61209137c051481f90e6061e71d5fc74
+- v: 1
+  id: reg_c8cdccbdd9eb4ef09a304ce98c93f5ef
+  ts: "2026-11-30T15:57:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-12-01）で統合後の exec run --register の動作を確かめ、差分と対応結果を完了条件に照らした。trc-requirements-to-specs の型の grade（opus、2026-12-01）が rulebook pass 90・sample pass 92
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: "仕様の文書の relations.satisfies と本文の @req: tag から、要求→仕様のトレースを生成し、存在しない要求を指す仕様と仕様の無い要求を検出するコマンドを足した"
+  previous_event_id: reg_29d69ddfe1604c178d875eade35acaef

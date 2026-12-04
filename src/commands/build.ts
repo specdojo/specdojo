@@ -1,8 +1,10 @@
 import { type Command, Option } from "commander";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { warnDeprecated } from "../shared/deprecation.js";
 import { loadConfig, loadEnv, specdojoRootDir } from "../shared/specdojo-config.js";
 import type { SpecDojoConfig, SpecDojoProjectConfig } from "../shared/specdojo-config.js";
+import { spawnInvocation } from "../shared/platform-spawn.js";
 import { selfRunArgs } from "../shared/spawn-self.js";
 import {
   collectStepOutputs,
@@ -207,7 +209,7 @@ export function registerBuildCommand(program: Command): void {
         .conflicts("scope"),
     )
     .addOption(
-      new Option("--scope <scope>", "Compatibility alias for --only (all runs every default step)")
+      new Option("--scope <scope>", "Deprecated alias for --only (all runs every default step)")
         .choices(VALID_SCOPES)
         .hideHelp(),
     )
@@ -227,6 +229,14 @@ export function registerBuildCommand(program: Command): void {
     )
     .option("--dry-run", "Print commands without executing", false)
     .action((opts) => {
+      if (opts.scope !== undefined) {
+        warnDeprecated(
+          "build --scope",
+          opts.scope === "all"
+            ? "Omit --scope to run every default step (e.g. `specdojo build`)."
+            : `Use --only instead (e.g. \`specdojo build --only ${opts.scope}\`).`,
+        );
+      }
       const scope = (opts.only ?? opts.scope ?? "all") as BuildScope;
       const optionError =
         scope === "schedule" && !opts.track?.trim()
@@ -322,8 +332,11 @@ function runStep(step: StepDef, index: number, total: number): boolean {
   log(`step ${index + 1}/${total}: ${step.label}`);
 
   const start = Date.now();
-  const [cmd, args] = selfRunArgs(step.subArgs);
-  const result = spawnSync(cmd, args, { stdio: "inherit" });
+  const invocation = spawnInvocation(...selfRunArgs(step.subArgs));
+  const result = spawnSync(invocation.command, invocation.args, {
+    stdio: "inherit",
+    ...invocation.options,
+  });
   const elapsed = ((Date.now() - start) / 1000).toFixed(1);
   const exitCode = result.status ?? 1;
 

@@ -10,7 +10,7 @@ import {
 import { displayIdFromRegisterEventFilename, REGISTER_EVENTS_DIRNAME } from "../register/events.js";
 import { displayIdFromTicketFilename } from "../register/item.js";
 import { isGradeCheckpointPath } from "./grade-checkpoint.js";
-import { stagedMergeBlocker } from "../shared/git.js";
+import { suspendStagedChanges } from "./merge-staged-changes.js";
 import {
   appendGitFailureLog,
   gitOutput,
@@ -231,6 +231,93 @@ async function resolveBranchOwnedConflicts(params: {
   return commit.status === 0 ? conflicted : null;
 }
 
+export const FOLDED_COMMITS_TRAILER = "Folded-Exec-Commits";
+// commitlint の body-max-line-length（100）に収める。
+const FOLDED_COMMIT_LINE_MAX = 100;
+
+function foldedCommitLine(subject: string): string {
+  const line = `${FOLDED_COMMITS_TRAILER}: ${subject}`;
+  const chars = [...line];
+  return chars.length <= FOLDED_COMMIT_LINE_MAX
+    ? line
+    : `${chars.slice(0, FOLDED_COMMIT_LINE_MAX - 1).join("")}…`;
+}
+
+// PJR-SX7G: 実行の途中の記帳（start の checkpoint、wait の後の取り込み、統合段の state など）は
+// exec ブランチにだけ積み、統合の直前に 1 件の commit へ畳む。木は先端のまま、親は統合先との
+// merge-base にするため、--no-ff の merge で統合先に入る commit は畳んだ 1 件と merge commit の
+// 2 件になる。exec ブランチは worktree で checkout されたままでも、木が同じなので index と作業
+// ツリーは変わらない。畳む前の先端は reflog に残る。畳む対象が 1 件以下なら何もしない。
+export function foldExecBranchCommits(params: {
+  repoRoot: string;
+  branch: string;
+  base: string;
+  message: string;
+}): { folded: string; previousTip: string } | null {
+  const { repoRoot, branch, base } = params;
+  const tip = gitOutput(repoRoot, ["rev-parse", "--verify", `${branch}^{commit}`]).trim();
+  const subjects = gitOutput(repoRoot, ["log", "--reverse", "--format=%s", `${base}..${tip}`])
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (subjects.length <= 1) return null;
+  const tree = gitOutput(repoRoot, ["rev-parse", "--verify", `${tip}^{tree}`]).trim();
+  const message = [
+    params.message.trim(),
+    "",
+    ...subjects.map((subject) => foldedCommitLine(subject)),
+  ].join("\n");
+  const folded = gitOutput(repoRoot, ["commit-tree", tree, "-p", base, "-m", message]).trim();
+  // 旧値を指定し、畳む間に別の process が exec ブランチを進めていたら失敗させる。
+  gitOutput(repoRoot, [
+    "update-ref",
+    "-m",
+    "specdojo: fold exec branch commits before integration",
+    `refs/heads/${branch}`,
+    folded,
+    tip,
+  ]);
+  return { folded, previousTip: tip };
+}
+
+function foldBeforeMerge(
+  repoRoot: string,
+  branch: string,
+  base: string,
+  message: string,
+): { folded: string; previousTip: string } | null {
+  const fold = foldExecBranchCommits({ repoRoot, branch, base, message });
+  if (fold) {
+    process.stdout.write(
+      `  [integrate] folded exec branch ${branch} into ${fold.folded.slice(0, 12)}\n`,
+    );
+  }
+  return fold;
+}
+
+// 統合が完了しなかったときに、畳んだ exec ブランチを畳む前の先端へ戻す。再開の経路（grade の
+// checkpoint の照合など）を畳む前と同じ履歴で通すため。
+function restoreFoldedExecBranch(
+  repoRoot: string,
+  branch: string,
+  fold: { folded: string; previousTip: string },
+): void {
+  const result = gitResult(repoRoot, [
+    "update-ref",
+    "-m",
+    "specdojo: restore exec branch after failed integration",
+    `refs/heads/${branch}`,
+    fold.previousTip,
+    fold.folded,
+  ]);
+  if (result.status !== 0) {
+    process.stderr.write(
+      `  [integrate] warning: could not restore ${branch} to ${fold.previousTip.slice(0, 12)} ` +
+        `after a failed merge: ${String(result.stderr ?? "").trim()}\n`,
+    );
+  }
+}
+
 // Merge the task exec branch into the branch currently checked out at repoRoot.
 // Serializes with the scheduler lock so parallel merges do not race on root HEAD.
 // `releaseRootPaths` are root-side working copies of bookkeeping files that the exec branch also
@@ -248,6 +335,8 @@ export async function mergeWorktreeIntoCurrent(params: {
   ffOnly?: boolean;
   dryRun?: boolean;
   failureLogPath?: string;
+  // 指定すると、merge の直前に exec ブランチの commit をこの subject の 1 件へ畳む（PJR-SX7G）。
+  foldMessage?: string;
 }): Promise<void> {
   const { context, worktree, taskId } = params;
   assertCommitScope(context, worktree, taskId, { dryRun: params.dryRun });
@@ -258,6 +347,8 @@ export async function mergeWorktreeIntoCurrent(params: {
   let lockDir = "";
   let released: RootWorkingCopy[] = [];
   let merged = false;
+  let restoreStaged: (() => void) | undefined;
+  let fold: { folded: string; previousTip: string } | null = null;
   let releasePaths = (params.releaseRootPaths ?? []).map((path) =>
     repoRelative(context.repoRoot, path),
   );
@@ -270,8 +361,6 @@ export async function mergeWorktreeIntoCurrent(params: {
         lockStaleMs: DEFAULT_LOCK_STALE_MS,
       });
     }
-    const stagedBlocker = stagedMergeBlocker(context.repoRoot);
-    if (stagedBlocker) throw new Error(stagedBlocker);
     if (!params.dryRun) {
       // Canonical grades may have been refreshed in the root after branching. Release only
       // the checkpoint copies; refuse to discard a newer root-side evaluation.
@@ -363,6 +452,10 @@ export async function mergeWorktreeIntoCurrent(params: {
       );
       return;
     }
+    if (params.foldMessage && !params.ffOnly) {
+      fold = foldBeforeMerge(context.repoRoot, worktree.branch, compareBase, params.foldMessage);
+    }
+    restoreStaged = suspendStagedChanges(context.repoRoot);
     const mergeArgs = params.ffOnly
       ? ["merge", "--ff-only", worktree.branch]
       : params.message
@@ -435,9 +528,14 @@ export async function mergeWorktreeIntoCurrent(params: {
       throw new Error(`git merge failed: ${summary}`);
     }
   } finally {
-    if (merged) await runBuildIfStaleAfterMerge(context.repoRoot);
-    if (!merged && released.length > 0) restoreRootWorkingCopies(context.repoRoot, released);
-    if (lockDir) releaseSchedulerLock(lockDir);
+    try {
+      restoreStaged?.();
+    } finally {
+      if (merged) await runBuildIfStaleAfterMerge(context.repoRoot);
+      if (!merged && fold) restoreFoldedExecBranch(context.repoRoot, worktree.branch, fold);
+      if (!merged && released.length > 0) restoreRootWorkingCopies(context.repoRoot, released);
+      if (lockDir) releaseSchedulerLock(lockDir);
+    }
   }
 }
 

@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_1468b45138fd435091bcca6bbeab8ddf
+  ts: "2026-12-01T13:52:57Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 翻訳の古さの判定を、commit のハッシュから正本の中身のハッシュに置き換える
+    - field: description
+      from: ""
+      to: translated\_from.commit は履歴を移す・消すと判定できなくなる。翻訳した時点の正本の中身のハッシュと日付で古さを判定し、commit のハッシュに頼らないようにする。
+    - field: input
+      from: ""
+      to: '["なるべく git の commit のハッシュに頼らない設計にする（2026-12-01 の利用者の方針）。判定に commit のハッシュを使っているのは翻訳の古さの判定だけで、ほかの記録は参照が読めなくなるだけである（2026-12-01 の調べ）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_b091d54d958e4f3582d8cb314665e238
+  ts: "2026-12-01T14:43:19Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1468b45138fd435091bcca6bbeab8ddf
+- v: 1
+  id: reg_01b7811099484530b3efa51927d5cfbb
+  ts: "2026-12-01T14:52:37Z"
+  action: wait
+  actor: terra-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-fm-changed, test-docs, test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-fm-changed, test-docs, test-unit"
+  previous_event_id: reg_b091d54d958e4f3582d8cb314665e238
+- v: 1
+  id: reg_9b35ba96310941deac846f33de2c6b2a
+  ts: "2026-12-01T15:32:00Z"
+  action: start
+  actor: terra-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: lint-fm-changed, test-docs, test-unit"
+      to: "-"
+  previous_event_id: reg_01b7811099484530b3efa51927d5cfbb
+- v: 1
+  id: reg_e6a9b18fdb024574954fe7bef81aa34b
+  ts: "2026-12-01T15:37:47Z"
+  action: review
+  actor: terra-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9b35ba96310941deac846f33de2c6b2a
+- v: 1
+  id: reg_1b43e4c9805a4cb58944c5c7f498108e
+  ts: "2026-12-01T16:13:04Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回目の差分を確かめ、schema の誤りが直り、置き換えの単体テストを含む親の検証が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 翻訳の古さの判定を、translated_from の正本の中身のハッシュと日付で行うようにし、commit のハッシュに頼らないようにした。古い commit だけの翻訳も読める。
+  previous_event_id: reg_e6a9b18fdb024574954fe7bef81aa34b

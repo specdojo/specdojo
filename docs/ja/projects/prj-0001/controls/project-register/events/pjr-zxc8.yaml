@@ -51,3 +51,87 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_d6da19fe307c410f8a1108272f4eb9fa
+- v: 1
+  id: reg_35f54f1146a947ae9f38c1a62fa12614
+  ts: "2026-11-30T13:49:15Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7cf7c782e3134c738db9413fd75e93ef
+- v: 1
+  id: reg_c5791aa5e9ab4587a33e059261ddbde5
+  ts: "2026-11-30T14:15:26Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_35f54f1146a947ae9f38c1a62fa12614
+- v: 1
+  id: reg_ee174d7c0aa3410ba8c5aa8870d946a6
+  ts: "2026-12-01T03:14:48Z"
+  action: update
+  actor: SpecDojo
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c5791aa5e9ab4587a33e059261ddbde5
+- v: 1
+  id: reg_3cfc4c8d06384cde8e0e3988b79cc417
+  ts: "2026-12-01T03:15:47Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_ee174d7c0aa3410ba8c5aa8870d946a6
+- v: 1
+  id: reg_1510deaf9c7d4032aa7638bd6523562a
+  ts: "2026-12-01T03:26:40Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3cfc4c8d06384cde8e0e3988b79cc417
+- v: 1
+  id: reg_dabb5b29743e4dfea6ffc7293a6806d6
+  ts: "2026-12-01T04:03:31Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回目の実行の差分とテストを確かめ、exec smoke が通り、prj-0001 の移し替えを利用者の承認のもとで commit して検査が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: run のディレクトリ名から項目 ID の繰り返しを除き、移し替えのコマンド exec shorten-run-dirs を用意した。専用ブランチを有効にした project ではイベントを書き換えず読む側で読み替える。prj-0001 の 1932 件を移し、最長のパスは 263 文字から 195 文字になった。
+  previous_event_id: reg_1510deaf9c7d4032aa7638bd6523562a

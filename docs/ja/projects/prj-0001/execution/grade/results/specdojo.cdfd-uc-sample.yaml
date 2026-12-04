@@ -6,9 +6,9 @@ target: kata
 rubric: grade-rubric-v3
 verdict: pass
 score: 92
-graded_at: "2026-11-29T14:03:51.323Z"
-graded_by: opus-review-executor
-content_hash: 3a7f32512807d44aa4c909386315355499d9bba3acfc5567697a4e48e503e845
+graded_at: "2026-12-02T21:36:03.921Z"
+graded_by: sol-review-executor
+content_hash: dfc579969b20c401520012ea06bbe9ccb04f3f1bc05a669aac7f778ba4d1701a
 categories:
   purpose:
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 6
   note: 0
 findings:
   - id: F001
@@ -123,6 +123,17 @@ findings:
       12）と例外図の注記（line 167）でも同じ判断を言い直している。通過順と正本の関係の1文に絞り、内部を委ねる判断は1か所にまとめる。
   - id: F002
     severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 概念データフロー図（ユースケース別）: 欠品から補充まで"
+    message: >-
+      大きさの指標: 本文が前回の grade の時点（3,549 字）から 1.34 倍（4,767 字）に増え、上限（minor 1.3 倍・major 1.8
+      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が前回の grade の時点（3,549 字）から 1.34 倍（4,767 字）に増え、上限（minor 1.3 倍・major 1.8
+      倍）を超えています。手直しで足した記述が既存の判断の言い直しや正本の再掲になっていないか確かめ、削る・まとめる・参照に置き換えてください。
+  - id: F003
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 11
     anchor: >-
@@ -134,32 +145,34 @@ findings:
     message_ja: >-
       適用範囲の「対象」が「〜を対象とする。範囲は〜までとする。」の2文で、「対象外」（line 12）も3文になっており、rulebook
       の「適用範囲」の1行（1文）の要件に合わない。対象は開始の出来事から終了の成果までを1文に、対象外は委ねる先と除外する項目を1文にまとめ、責任分担の参照は1文に収めるか省く。
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 140
+    line: 190
     anchor: 仕入は補充依頼の不足を在庫へ返し、販売は受入結果や売場配置の不一致を仕入へ返す。返された側は、補完・再判断した情報を再提示する。
     message: 「例外時の戻り」の説明が「仕入は〜返す。返された側は〜再提示する。」の2文で、rulebook の「概念データフロー」にある「説明 1 文」の要件に合わない。返す先と再提示を1文にまとめる。
     message_ja: 「例外時の戻り」の説明が「仕入は〜返す。返された側は〜再提示する。」の2文で、rulebook の「概念データフロー」にある「説明 1 文」の要件に合わない。返す先と再提示を1文にまとめる。
-  - id: F004
-    severity: minor
-    rule: vp-qe-kata-conformance
-    line: 60
-    anchor: "```d2"
-    message: >-
-      sample の D2 は rulebook どおり `shape: sequence_diagram` で描いているが、template の両方の図は `direction: down`（戻りは `＜-`）で、sample と
-      template の骨組みで記法が食い違っている。template を `shape: sequence_diagram` と `-＞` の向きにそろえ、sample が template から作れる完成例になるようにする。
-    message_ja: >-
-      sample の D2 は rulebook どおり `shape: sequence_diagram` で描いているが、template の両方の図は `direction: down`（戻りは `＜-`）で、sample と
-      template の骨組みで記法が食い違っている。template を `shape: sequence_diagram` と `-＞` の向きにそろえ、sample が template から作れる完成例になるようにする。
   - id: F005
     severity: minor
+    rule: vp-qe-kata-conformance
+    line: 178
+    anchor: 'purchasing -> purchase_record: "発注・受入結果" { class: flow_purchasing }'
+    message: >-
+      仕入だけが利用する「仕入記録」への「発注・受入結果」の書込みを横断図に描いているが、本文12・16行は仕入内部を `cdfd-purchasing` へ委ね、rulebook 6.1
+      も共用領域内部のデータストアの読み書きを重複して展開しないと定めている。この記録処理は仕入の詳細文書へ委ね、本図のノードとデータストア表の対応行も整理し、横断の受け渡しを示す完成例として境界をそろえる。
+    message_ja: >-
+      仕入だけが利用する「仕入記録」への「発注・受入結果」の書込みを横断図に描いているが、本文12・16行は仕入内部を `cdfd-purchasing` へ委ね、rulebook 6.1
+      も共用領域内部のデータストアの読み書きを重複して展開しないと定めている。この記録処理は仕入の詳細文書へ委ね、本図のノードとデータストア表の対応行も整理し、横断の受け渡しを示す完成例として境界をそろえる。
+  - id: F006
+    severity: minor
     rule: vp-ux-readability
-    line: 161
-    anchor: 'purchasing -> inventory: "不足項目・商品候補・現在庫・補充基準"'
+    line: 247
+    anchor: 'purchasing -> inventory: "不足項目・商品候補・現在庫・補充基準" { class: flow_purchasing }'
     message: 戻りの線のラベル「不足項目・商品候補・現在庫・補充基準」には、在庫が自ら在庫記録・商品台帳から参照する「現在庫」「補充基準」が含まれ、仕入が返す情報として読みにくい。「補充依頼の不足項目（商品・数量・承認の欠け）」のように、仕入が在庫へ返す情報だけに絞る。
     message_ja: 戻りの線のラベル「不足項目・商品候補・現在庫・補充基準」には、在庫が自ら在庫記録・商品台帳から参照する「現在庫」「補充基準」が含まれ、仕入が返す情報として読みにくい。「補充依頼の不足項目（商品・数量・承認の欠け）」のように、仕入が在庫へ返す情報だけに絞る。
 size_metrics:
-  characters: 3549
+  characters: 4767
+  previous_characters: 3549
+  growth_ratio: 1.34
   operations_characters: 0
   operations_ratio: 0

@@ -9,7 +9,7 @@ specdojo:
 
 Quick Start Guide
 
-SpecDojo の導入から始め、オーケストレーターとの対話を通して、管理対象リポジトリと Git flow の初期設定、register での起票・AI 実行、成果物カタログから schedule による成果物作成、routine の登録までを一貫したストーリーで体験します。
+SpecDojo の導入から始め、オーケストレーターとの対話を通して、管理対象リポジトリと Git flow の初期設定、register での起票・AI 実行、epic から始める schedule による成果物作成、routine の登録までを一貫したストーリーで体験します。
 
 本書では、共通の題材として Web サイトのプロダクトリポジトリ `../landing-page` を用います（※掲載している todo・issue・decision はガイド用の例であり、実プロジェクトの事実ではありません）。
 
@@ -31,7 +31,7 @@ SpecDojo の導入から始め、オーケストレーターとの対話を通�
 
 - プロジェクトリポジトリの導入と、管理対象リポジトリ（`../landing-page`）および Git flow ブランチルールの初期設定
 - register を使った機能追加（todo）、不具合調査（issue）、方針比較（decision）の起票と AI による隔離実行
-- 成果物カタログ（`dct-*.yaml`）の準備と、schedule による成果物の体系的作成
+- epic の起票から成果物カタログ（`dct-*.yaml`）・strategy の作成を経た、schedule による成果物の体系的作成
 - routine による定期実行の登録と cron / CI への組み込み
 
 **次に読む文書**
@@ -40,9 +40,45 @@ SpecDojo の導入から始め、オーケストレーターとの対話を通�
 - オーケストレーターの起動や安全設計は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] を参照してください。
 - 隔離実行の詳細は [[specdojo:exec-worktree-guide|exec worktree運用ガイド]]、ブランチ運用規則は [[specdojo:branch-workflow-guide|ブランチワークフローガイド]] を参照してください。
 
+## 前提
+
+### OS ごとの準備
+
+SpecDojo の最低要件は Node.js 22.17 以上です。npm を含めて <https://nodejs.org/en/download> から導入し、`node --version` と `npm --version` で確かめます。Linux・WSL では、同ページの nvm などの手順で要件を満たす版を選びます。
+
+| 環境                | 入れておくもの                                                                                                                                                          | 入れ方の例                                                                                                                                                                                                                                                                                                               | 確かめ方（SpecDojo 導入後）                                                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| macOS               | Node.js と npm、Git、agent CLI。セッションを保つ場合は tmux                                                                                                             | Node.js は上の公式ページから。Homebrew（<https://brew.sh/>）を入れた端末で `brew install git`。tmux を使う場合は `brew install tmux`。Git の設定と agent CLI は下記                                                                                                                                                      | `npx specdojo doctor`。tmux を使う場合は `npx specdojo doctor --tmux`                                                                                           |
+| Windows ＋ Git Bash | Windows 版の Node.js と npm、Git for Windows（Git Bash を含む）、agent CLI                                                                                              | Node.js は上の公式ページ、Git は <https://gitforwindows.org/> から導入し、Git Bash を開く。Git の設定と agent CLI は下記。長いパスと改行は「Windows と Git Bash で使う」を参照                                                                                                                                           | Git Bash で `npx specdojo doctor`。tmux は使わない                                                                                                              |
+| Linux・WSL          | Linux 側の Node.js と npm、Git、agent CLI。セッションを保つ場合は tmux                                                                                                  | Ubuntu・Debian の例は `sudo apt install git`、tmux を使う場合は `sudo apt install tmux`。ほかのディストリビューションは対応するパッケージ管理を使う。Git の設定と agent CLI も Linux 側で行う                                                                                                                            | Linux・WSL の端末で `npx specdojo doctor`。tmux を使う場合は `npx specdojo doctor --tmux`                                                                       |
+| Dev Container       | 初期導入・doctor 用のホストの Node.js と npm・Git・agent CLI、Docker。コンテナ内の Node.js と npm・Git・agent CLI。ホストで tmux を使う場合は tmux と Dev Container CLI | macOS・Windows は Docker Desktop（WSL では WSL 連携を有効化）、Linux は Docker Engine を導入する（<https://docs.docker.com/get-docker/>）。Dev Container CLI は `npm install -g @devcontainers/cli`。VS Code で開くだけなら CLI は省略できる。`init` が生成するコンテナには Node.js・Git と選んだ provider の CLI が入る | ホストで `npx specdojo doctor --devcontainer`、ホストの tmux も使うなら `npx specdojo doctor --devcontainer --tmux`。コンテナに入った後は `npx specdojo doctor` |
+
+Dev Container のホスト用 tmux は macOS・Linux・WSL で使います。導入例は各 OS の行を参照してください。CLI の詳細は <https://github.com/devcontainers/cli>、コンテナの構成と入り方は [[specdojo:remote-host-development-guide|常時稼働ホストでの開発ガイド]] を参照してください。コンテナ内でも、次の Git 設定と agent のログインを確かめます。
+
+### Git の名前とメール
+
+commit を作る利用者が、作業する環境の端末で設定します。例の名前とメールは自分の値に置き換えてください。
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+### agent CLI の導入とログイン
+
+オーケストレーターと executor に選ぶ provider の CLI を、実行する環境に少なくとも 1 つ導入します。別の provider を割り当てる場合は、その CLI も必要です。次は doctor の案内に合わせた npm での導入例です（公式手順を 2026-12-04 に確認）。
+
+| CLI         | 導入例                                     | ログイン                                                                                           | 公式手順                                                                                                       |
+| ----------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Claude Code | `npm install -g @anthropic-ai/claude-code` | `claude` を起動し、初回の案内に従ってブラウザーでログインする。再ログインはセッション内の `/login` | <https://code.claude.com/docs/en/setup#install-with-npm>、<https://code.claude.com/docs/en/quickstart>         |
+| Codex       | `npm install -g @openai/codex`             | `codex` を起動して「Sign in with ChatGPT」を選び、案内に従ってログインする                         | <https://github.com/openai/codex#installing-and-running-codex-cli>、<https://developers.openai.com/codex/cli/> |
+| OpenCode    | `npm install -g opencode-ai`               | `opencode` を起動し、`/connect` で provider を選んで、その認証手順（API キーの入力など）に従う     | <https://opencode.ai/docs/>                                                                                    |
+
+`doctor` は Node.js の版、Git の名前とメール、agent CLI の `--version` などを確かめます。agent のログイン状態や API の利用可否までは確かめないため、利用者が選んだ CLI を起動して認証を済ませてください。
+
 ## 1. 導入とオーケストレーターの起動
 
-Node.js 22.17 以上と Git を用意します。SpecDojo は、成果物の更新、登録簿の状態遷移、実行記録をプロダクトの Git 履歴に混ぜないため、**別リポジトリ構成（Detached Unit）** を基本とします。
+SpecDojo は、成果物の更新、登録簿の状態遷移、実行記録をプロダクトの Git 履歴に混ぜないため、**別リポジトリ構成（Detached Unit）** を基本とします。
 
 ```text
 landing-page-workspace/
@@ -53,11 +89,16 @@ landing-page-workspace/
 
 ### 1.1. ワークスペースの準備と導入
 
+Windows では clone 先と exec の worktree の配置を浅くし（例: `C:\ws\app`）、長いユーザー名・app 名も含めた絶対パスを確かめてください。実行記録の相対パスは160文字以内を目安に検査しますが、過去の長い記録は残ります。計算と除外条件は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+
+Git for Windows の長いパスの扱いは、利用者の権限で `git config --global core.longpaths true` を設定できます（[Git for Windows FAQ](https://github.com/git-for-windows/git-for-windows.github.io/blob/main/content/faq.md)）。既存リポジトリを clone する前に設定してください。古い実行記録の名前は変更しないため、それらを含む prj-0001 の exec worktree を Windows で作る場合にも、この設定が必要です。
+
+OS 側の設定は管理者の権限が必要です。レジストリ `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem` の `LongPathsEnabled`（DWORD）を `1` にするか、グループポリシーの「コンピューターの構成 → 管理用テンプレート → システム → ファイルシステム → Win32 の長いパスを有効にする」を有効にします。再起動が必要な場合があります。アプリ側も長いパスへの対応が必要なので、Git で取得できてもエディターや他の道具が開けない場合があります（[Microsoft のパス長の説明](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation)）。管理者の権限がない場合は、浅い配置と ID の短縮を使ってください。
+
 #### 前提
 
 - ワークスペースディレクトリに既存のプロダクトリポジトリ `landing-page/` があること。
-- Node.js 22.17 以上、npm、Git が利用可能であること。
-- オーケストレーターに使う AI provider（Claude Code、Codex、OpenCode など）の CLI が導入・ログイン済みであること。
+- 冒頭の「前提」に従い、使う OS の準備・Git の設定・agent CLI のログインを済ませていること。SpecDojo 導入後に同節の doctor コマンドで確かめます。
 
 #### 導入と起動コマンド（本文）
 
@@ -126,7 +167,7 @@ provider に応じて `npm run orch:sonnet`、`npm run orch:sol`、`npm run orch
 - `package.json` に `orch:<provider>` スクリプトが追加されます。
 - オーケストレーターが対話可能になります。
 
-SpecDojo の版を上げるときは、`npm install` ではなく `npx specdojo update` を使います。版の比較、その間の `CHANGELOG.md` の表示、lockfile に合わせた package manager での更新、`config scaffold` で配ったファイルの差分の確かめと対話での手直しを 1 回で行います。先に `npx specdojo update --dry-run` で、するはずのことを確かめられます。`update` を持たない版（0.9.2 まで）では `npx specdojo update` が `unknown command 'update'` で止まるため、そこから上げる最初の 1 回は `npx specdojo@latest update`（版を指定する場合は `npx specdojo@<版> update`）で呼びます。詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] の `update` を参照してください。
+SpecDojo の版を上げるときは、`npm install` ではなく `npx specdojo update` を使います。版の比較、その間の `CHANGELOG.md` の表示、lockfile に合わせた package manager での更新、`config scaffold` や `init` で配ったファイル（agent 定義・skill に加え、`lefthook.yml`・GitHub の workflow・`.devcontainer/`）の差分の確かめと対話での手直しを 1 回で行います。先に `npx specdojo update --dry-run` で、するはずのことを確かめられます。`update` を持たない版（0.9.2 まで）では `npx specdojo update` が `unknown command 'update'` で止まるため、そこから上げる最初の 1 回は `npx specdojo@latest update`（版を指定する場合は `npx specdojo@<版> update`）で呼びます。詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] の `update` を参照してください。
 
 #### 折りたたんだコマンドと設定差分
 
@@ -163,29 +204,44 @@ landing-page-specdojo/
 
 ### 1.2. 使う環境のパターン
 
-`init` では、Dev Container を使うかと、tmux でセッションを保つかを選びます。組み合わせは次の 6 つです。最初に `npx specdojo doctor` で前提（Node.js・Git の名前とメール・agent の CLI、パターンに応じて Docker・Dev Container CLI・tmux）を確かめ、足りないものは表示される入れ方で入れます。
+`init` では、Dev Container を使うかと、tmux でセッションを保つかを選びます。組み合わせは次の 7 つです。必要な道具の導入と doctor による確認は、冒頭の「前提」を参照してください。
 
-| パターン              | `init` の答え・オプション                            | 前提の確かめ                                | 作られるもの・入り方                                                                                                                                           |
-| --------------------- | ---------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dev Container         | `--devcontainer --devcontainer-preset minimal`       | `npx specdojo doctor --devcontainer`        | `.devcontainer/`。VS Code の「Dev Containers: Reopen in Container」で開く                                                                                      |
-| Dev Container ＋ tmux | `--devcontainer`（recommended と full は tmux 込み） | `npx specdojo doctor --devcontainer --tmux` | `.devcontainer/` と `.specdojo/host/devcontainer-tmux.sh`。常時稼働ホストでの使い方は [[specdojo:remote-host-development-guide\|常時稼働ホストでの開発ガイド]] |
-| macOS                 | 既定（Dev Container・tmux とも使わない）             | `npx specdojo doctor`                       | 手元の端末でそのまま使う                                                                                                                                       |
-| macOS ＋ tmux         | `--tmux`                                             | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
-| WSL                   | 既定                                                 | `npx specdojo doctor`                       | WSL の端末でそのまま使う                                                                                                                                       |
-| WSL ＋ tmux           | `--tmux`                                             | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
+| パターン              | `init` の答え・オプション                            | 作られるもの・入り方                                                                                                                                           |
+| --------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dev Container         | `--devcontainer --devcontainer-preset minimal`       | `.devcontainer/`。VS Code の「Dev Containers: Reopen in Container」で開く                                                                                      |
+| Dev Container ＋ tmux | `--devcontainer`（recommended と full は tmux 込み） | `.devcontainer/` と `.specdojo/host/devcontainer-tmux.sh`。常時稼働ホストでの使い方は [[specdojo:remote-host-development-guide\|常時稼働ホストでの開発ガイド]] |
+| macOS                 | 既定（Dev Container・tmux とも使わない）             | 手元の端末でそのまま使う                                                                                                                                       |
+| macOS ＋ tmux         | `--tmux`                                             | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
+| WSL                   | 既定                                                 | WSL の端末でそのまま使う                                                                                                                                       |
+| WSL ＋ tmux           | `--tmux`                                             | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
+| Windows ＋ Git Bash   | `--no-tmux`                                          | Git Bash の端末でそのまま使う。手順と注意は「Windows と Git Bash で使う」                                                                                      |
 
 どのパターンでも、最初の 10 分の目標は「最初の todo を起票し、agent に 1 件流す」ことです。
 
 ```bash
-npx specdojo doctor --tmux          # パターンに合わせてオプションを変える
 npx specdojo init --tmux            # 対話で答えてもよい
 bash .specdojo/host/local-tmux.sh   # tmux のパターンだけ。抜けるときは Ctrl-b d
 npm run orch:opus                   # オーケストレーターに「最初の todo を起票して流して」と頼む
 ```
 
 - tmux のパターンでは、端末を閉じたり接続が切れたりしても、セッションの中で流したオーケストレーターや `exec run` が続きます。入り直すときは同じスクリプトを流します。
-- WSL では、作業ツリーを Windows 側（`/mnt/c` の下）ではなく Linux 側のホーム（例: `~/src`）に置きます。`/mnt/c` の下は遅く、ファイルの権限で詰まりやすいためです。`doctor` はこれを警告します。Dev Container を使う場合は、Docker Desktop の WSL 連携を有効にします。
-- macOS で tmux を入れるには `brew install tmux`、WSL・Linux では `sudo apt install tmux` を使います。
+- WSL では、作業ツリーを Windows 側（`/mnt/c` の下）ではなく Linux 側のホーム（例: `~/src`）に置きます。`/mnt/c` の下は遅く、ファイルの権限で詰まりやすいためです。`doctor` はこれを警告します。
+
+### 1.3. Windows と Git Bash で使う
+
+WSL を入れずに、Git for Windows に付く Git Bash で使えます。導入する道具と確かめ方は、冒頭の「前提」の Windows の行を参照してください。
+
+```bash
+git config --global core.longpaths true   # clone の前に 1 回だけ
+git config --global core.autocrlf false   # 改行は .gitattributes に任せる
+npx specdojo init --yes --no-tmux         # tmux は Git Bash に無いため使わない
+```
+
+- `init`（と `config init`）は、作業ツリーの改行を LF にそろえる `.gitattributes` を置きます（`*.cmd`・`*.bat`・`*.ps1` だけ CRLF）。すでに CRLF で checkout したファイルがある場合は、表示に従って `git add --renormalize .` を 1 回流して commit します。
+- 長いパスに備えて、clone 先と worktree の置き場は浅くします（「ワークスペースの準備と導入」を参照）。
+- SpecDojo が `npm`・`specdojo`・`markdownlint` などの `.cmd` を起動するときは、Windows では `cmd.exe` を介します。改行を含む引数は `cmd.exe` で渡せないため、複数行の本文は `register add --section-file` などでファイルから渡します。
+- agent の `command_template`、job と routine の段は、Windows では `cmd.exe` で動きます。配っている claude・codex・opencode の `command_template` はそのまま動きますが、copilot の `command_template` は `"$(cat)"` と一重引用符に頼るため、Windows では使えません。段の書き方の注意は [[specdojo:job-sequence-guide|ジョブシーケンスガイド]] を参照してください。
+- Claude Code と codex の sandbox の効き方は、Windows では Linux・macOS と違います。agent に任せる前に、実機で `npx specdojo exec run --register <id>` を 1 件流し、agent が作業ツリーの外へ書けないことと、検証が通ることを確かめます。
 
 ## 2. 管理対象リポジトリと Git flow の設定
 
@@ -643,46 +699,52 @@ npx specdojo register close \
 
 </details>
 
-## 5. 発展: 成果物カタログからscheduleへ展開する
+## 5. 発展: epic から schedule へ展開する
 
-個別の todo / issue 管理から進み、LP の仕様書・設計書群（要件定義、画面設計、運用手順など）を体系的に計画し、依存関係に沿って段階的に作成する経路です。
+個別の todo / issue 管理から進み、LP の仕様書・設計書群（要件定義、画面設計、運用手順など）を体系的に計画し、依存関係に沿って段階的に作成する経路です。起点は epic で、成果物カタログも strategy も、epic の子 todo として登録簿の流れで作ります。epic を経ずに `schedule strategy generate` を流すと、範囲と `approach_rules` が決まらず止まります。
 
-### 5.1. 成果物カタログを作成する
+流れは次のとおりです。
+
+1. 5.1 で track と範囲を持つ epic を起票する。
+2. 5.2 で子 todo の `catalog-planning` が成果物カタログを作る。
+3. 5.3 で子 todo の `strategy-planning` が strategy（`approach_rules` を含む）を作る。
+4. 5.4 で `schedule build` により track を生成し、Ready タスクを確かめる。
+5. 5.5 で `exec run --auto --track` により Ready タスクを実行する。
+
+### 5.1. epic を起票する
 
 #### 前提
 
-- 仕様書・設計書群を体系的に管理したい。
-- `.specdojo/specdojo.config.json` に `catalog_path`（例: `010-deliverables-catalog`）が設定されていること。
+- `.specdojo/specdojo.config.json` の `projects.prj-0001` に `catalog_path`（例: `010-deliverables-catalog`）、`schedule_path`、`execution_path`、`roles_path`、`members_path` が設定されていること。
+- `pm-roles.yaml` に ROLE code `BA` があり、`pm-members.yaml` の担当者（nickname `owner`）の `roles` に `BA` が割り当てられていること。利用者の承認を得て割り当て、設定の変更を commit してから進めます。
+  - `pm-members.yaml` は `init` が作ります（`roles` は空）。`pm-roles.yaml` は `deliverable scaffold` で雛形から作ります。どちらも `title`・`rulebook` が必須で、雛形から作れば入ります。
+- epic の範囲（domain）は、カタログの雛形がある domain から選びます。雛形の無い domain では、5.2 の `exec plan` が「No catalog template found for domain」で止まります。この例では `glossary`（用語集）を使います。
 
 #### 具体的対話
 
 ```chat
-あなた: LP の仕様書や設計ドキュメントを体系的に揃えたいです。成果物カタログを作って進めるにはどうすればよいですか？
+あなた: LP の仕様書や設計ドキュメントを体系的に揃えたいです。何から始めればよいですか？
 
-オーケストレーター: 現在の設定を調べます。`catalog_path` が未設定のため、成果物カタログ（dct-*.yaml）の保存先 `010-deliverables-catalog` を提案します。Schedule / execution の出力先、名簿と role 対応、routine / Job の置き場所も次の段階に必要です。設定差分を確認してください。
-  以下のカタログ内容も確認させてください:
-  ・規模（size）: 最小限の基本構成が揃う small サイズで生成しますか？（後から成果物の追加や削除が可能です）
-  ・配置場所: .specdojo/specdojo.config.json の catalog_path（010-deliverables-catalog）に配置します。
-  まず small サイズのカタログ雛形を生成し、構文を検証してよろしいですか？
+オーケストレーター: まず track ごとに epic を起票します。epic は全体計画の正本で、範囲（domain）と期間を持ちます。確認事項です:
+  ・track 名: 立ち上げの launch でよろしいですか？
+  ・範囲（domain）: カタログの雛形がある domain から選びます。まず用語集の glossary の 1 つでよろしいですか？
+  ・予定開始日と期限: 未定なら省略できます。
+  設定（`catalog_path` など）と pm-roles.yaml が未作成の場合は、差分を示してから追加します。
 
-あなた: まず `catalog_path` が未設定なら追加し、`roles_path`・`schedule_path`・`execution_path`・`routines_path`・`jobs_path` と名簿・役割ファイルを準備します。差分と初期生成物を確認してから、small サイズのカタログを生成してください。
+あなた: track は launch、domain は glossary で、期限は 2026-12-31 です。設定と名簿の準備も進めてください。
 
-オーケストレーター: 成果物カタログの生成、検証、および成果物雛形の生成を実行しました。
-  ・dct-project-definition.yaml（プロジェクト定義カタログ）を作成しました。
-  ・カタログが参照する成果物ファイル（docs/ja/projects/prj-0001/010-deliverables/ 配下）を生成しました。
-  プロジェクトのスコープに合わせてカタログ内の成果物定義を調整できます。
+オーケストレーター: epic PJR-AB12 を起票しました。続けて、子 todo としてカタログ作成と strategy 作成を起票してよろしいですか？
 ```
 
 #### 得られる結果と確認先
 
-- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-project-definition.yaml` が作成されます。
-- `docs/ja/projects/prj-0001/010-deliverables/` 配下に成果物 Markdown 雛形が生成されます。
-- `docs/ja/projects/prj-0001/010-deliverables-catalog/generated/` にカタログ派生ビューが出力されます。
+- 登録簿に epic の項目と個票が追加されます。
+- `generated/pjr-epic-items.md` で epic と子項目を、`execution/generated/` の全体計画で epic の範囲を確かめられます。
 
 #### 折りたたんだコマンドと設定差分
 
 <details>
-<summary>カタログ操作と project 設定差分（クリックで展開）</summary>
+<summary>epic の起票コマンドと project 設定差分（クリックで展開）</summary>
 
 `projects.prj-0001` に追加する設定キーの例です。`base_path` からの相対パスで解決されます。
 
@@ -698,80 +760,142 @@ npx specdojo register close \
 }
 ```
 
-初期化後に `030-project-management/pm-members.yaml` と `pm-roles.yaml` を用意します。`pm-roles.yaml` に ROLE code `BA` があることを確認し、利用者の承認を得て `pm-members.yaml` の担当者（例: nickname が `owner` の人）の `roles` に `BA` を割り当てます。strategy の担当引数には ROLE code `BA`、実行時の `--by` には人の nickname（この例では `owner`）を指定します。実行設定を変更したらプロジェクトリポジトリへ commit してから exec を始めます。
-
 ```bash
-# 規模別テンプレートからカタログを生成
-npx specdojo catalog scaffold --project prj-0001 --size small
+# 雛形のある domain を確かめる（template の domain 項目が domain 名）
+npx specdojo kata list --kind template | grep dct-
+npx specdojo kata show specdojo:dct-glossary-template | grep '^domain:'
 
-# カタログの構造と依存関係を検証
-npx specdojo catalog validate --project prj-0001
+# pm-roles.yaml を雛形から作る（pm-members.yaml は init が作成済み）
+npx specdojo deliverable scaffold --project prj-0001 --target prj-0001:pm-roles \
+  --target-path docs/ja/projects/prj-0001/030-project-management/pm-roles.yaml \
+  --target-rulebook specdojo:pm-roles-rulebook
+# 採用しないロールを pm-roles.yaml から削り、pm-members.yaml の owner の roles に BA を足す
 
-# カタログが指す成果物ファイル本体を生成
-npx specdojo deliverable scaffold --project prj-0001
+# track と範囲（domain）を持つ epic を起票する
+npx specdojo register add --type epic --title "用語集の整備" --topic launch-glossary \
+  --track launch --domain glossary --due 2026-12-31
 
-# カタログの Markdown 派生ビューをビルド
-npx specdojo build --only catalog --project prj-0001
+# 全体計画を更新して確認する
+npx specdojo build --only register
+npx specdojo build --only dashboard
 ```
+
+`PJR-AB12` は起票した epic の ID に置き換えます。
 
 </details>
 
-### 5.2. トラック戦略を作成する
+### 5.2. 成果物カタログを作成する
 
 #### 前提
 
-- カタログの成果物をどのようなフェーズ、担当ロール、所要日数で作成するかを定めるトラック戦略 `sch-strategy-<track>.yaml` を作成すること。
-- `members_path` の名簿（`030-project-management/pm-members.yaml`）と `roles_path` の役割（`030-project-management/pm-roles.yaml`）が準備されていること。
+- epic が起票されていること。
+- agent で実行する場合は `.specdojo/exec-defaults.yaml` などの実行設定が整っていること。
 
 #### 具体的対話
 
 ```chat
-あなた: カタログの成果物を作成するためのスケジュール戦略を作りたいです。
+あなた: epic の範囲のカタログを作ってください。
 
-オーケストレーター: トラック戦略（sch-strategy-launch.yaml）を生成します。確認事項です:
-  ・トラック名: 立ち上げトラックの launch でよろしいですか？
-  ・作成担当（default-owner）: pm-roles.yaml の ROLE code BA を指定しますか？
-  ・ゲート・マイルストーン担当: 同じく ROLE code BA に設定しますか？
-  ・担当者: pm-members.yaml の nickname が owner の人の roles に BA が割り当てられていることを確認します。
+オーケストレーター: epic PJR-AB12 の子 todo として、`catalog-planning`（対象 domain glossary）を起票し、`exec run --register` で実行します。実行の中で入力文書から成果物の判定計画を作り、`catalog scaffold --plan` でカタログ（dct-glossary.yaml）を生成し、`dct-index.yaml` に登録して `catalog validate` を通します。起票してよろしいですか？
 
-あなた: トラックは launch、作成・ゲート・マイルストーン担当のロールは BA でお願いします。担当者は owner で、roles に BA を割り当て済みです。
+あなた: はい、進めてください。
 
-オーケストレーター: sch-strategy-launch.yaml を生成しました。
-  生成したファイルとタスク定義を確認し、task ID・成果物パス・依存関係・owner・execution mode を実際の出力から読み取ります。
+オーケストレーター: 子 todo PJR-AB13 を実行しました。dct-glossary.yaml と判定計画を確認してください。問題なければ close します。
+```
+
+#### 得られる結果と確認先
+
+- `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-glossary.yaml` が作成されます。
+- 子 todo は review になり、確認後に `register close` します。カタログ計画の todo がすべて `done` になると、その track が `catalog_status: primary` になります。
+
+#### 折りたたんだコマンドと設定差分
+
+<details>
+<summary>カタログ作成の子 todo のコマンド（クリックで展開）</summary>
+
+```bash
+# epic の子 todo としてカタログ計画を起票する
+npx specdojo register add --type todo --title "用語集のカタログを作成する" \
+  --topic glossary-catalog --from PJR-AB12 \
+  --approach catalog-planning --target domain:glossary
+
+# agent で実行する（個票の完了条件が基準になる）
+npx specdojo exec run --register PJR-AB13
+
+# 確認後に close する
+npx specdojo register close --id PJR-AB13 --conclusion "カタログを作成し検証済み"
+```
+
+</details>
+
+### 5.3. strategy を作成する
+
+#### 前提
+
+- カタログ計画の子 todo が `done` であること。
+- 担当ロール `BA` が名簿で人に割り当てられていること。
+
+#### 具体的対話
+
+```chat
+あなた: カタログの成果物を作るための strategy を作りたいです。
+
+オーケストレーター: 子 todo として `strategy-planning`（対象 track launch）を起票します。実行の中で `sch-strategy-launch.yaml` に `scope.catalogs`・`include_kinds`・`approach_rules` を宣言し、主担当を決めてから `schedule strategy generate` を流します。確認事項です:
+  ・作成担当（default-owner）: ROLE code BA を指定しますか？
+  ・ゲート・マイルストーン担当: 同じく BA に設定しますか？
+
+あなた: 担当ロールはすべて BA でお願いします。
+
+オーケストレーター: 主担当は個票の入力に「--default-owner BA を渡す」と書いて起票します。書かないと、agent の流す `schedule strategy generate` が主担当のロールを決められず止まります。
+  子 todo PJR-AB14 を実行しました。sch-strategy-launch.yaml の内容（task ID・成果物パス・依存・owner）を確認してください。
 ```
 
 #### 得られる結果と確認先
 
 - `docs/ja/projects/prj-0001/schedule/sch-strategy-launch.yaml` が生成されます。
+- 先に `scope`・`approach_rules` を書いた `sch-strategy-launch.yaml` があるため、`--force` を付けない `schedule strategy generate` は「already exists; use --force to overwrite」で書きません。`--dry-run` で差分を確かめてから `--force` で書きます。
+- 手順の途中で `schedule strategy generate` が `approach_rules` の不足で止まったときは、不足する成果物の `local_id` を `approach_rules` に宣言します。「主担当ロールを決定できない成果物がある」で止まったときは、担当を `owner_rules` か `--owner <local_id>=<ROLE>`・`--default-owner <ROLE>` で補います。
 
 #### 折りたたんだコマンドと設定差分
 
 <details>
-<summary>トラック戦略生成コマンド（クリックで展開）</summary>
+<summary>strategy 作成の子 todo のコマンド（クリックで展開）</summary>
 
 ```bash
-npx specdojo schedule strategy generate \
-  --project prj-0001 \
-  --track launch \
-  --default-owner BA \
-  --gate-owner BA \
-  --milestone-owner BA
+# epic の子 todo として strategy 計画を起票する
+npx specdojo register add --type todo --title "launch の strategy を作成する" \
+  --topic launch-strategy --from PJR-AB12 --depends-on PJR-AB13 \
+  --approach strategy-planning --target track:launch \
+  --input "主担当は ROLE code BA。schedule strategy generate に --default-owner BA --gate-owner BA --milestone-owner BA を渡す"
+
+# agent で実行する
+npx specdojo exec run --register PJR-AB14
+
+# 子 todo の中で流す strategy の生成
+# scope と approach_rules を先に書いた strategy があるため、--dry-run で差分を確かめてから --force で書く
+npx specdojo schedule strategy generate --project prj-0001 --track launch \
+  --default-owner BA --gate-owner BA --milestone-owner BA --dry-run
+npx specdojo schedule strategy generate --project prj-0001 --track launch \
+  --default-owner BA --gate-owner BA --milestone-owner BA --force
+
+# 確認後に close する
+npx specdojo register close --id PJR-AB14 --conclusion "strategy を作成し検証済み"
 ```
 
 </details>
 
-### 5.3. Scheduleを生成する
+### 5.4. Schedule を生成する
 
 #### 前提
 
-- カタログとトラック戦略が存在すること。
+- カタログと strategy（`approach_rules` を含む）が存在すること。
 
 #### 具体的対話
 
 ```chat
 あなた: スケジュールを生成して、今すぐ着手できるタスクを確認したいです。
 
-オーケストレーター: track launch の内容と出力先（`schedule_path` の既定は docs/ja/projects/prj-0001/schedule）を確認しました。build --only schedule と exec refresh を実行してよろしいですか？
+オーケストレーター: track launch の strategy を確認しました。`schedule build` と `exec refresh` を実行してよろしいですか？
 
 あなた: はい、実行してください。
 
@@ -790,8 +914,8 @@ npx specdojo schedule strategy generate \
 <summary>スケジュールビルドの CLI コマンド（クリックで展開）</summary>
 
 ```bash
-# スケジュールのビルド
-npx specdojo build --only schedule --project prj-0001 --track launch --force
+# track の生成
+npx specdojo schedule build --project prj-0001 --track launch --force
 
 # Ready タスクと CPM の更新
 npx specdojo exec refresh --project prj-0001
@@ -799,54 +923,52 @@ npx specdojo exec refresh --project prj-0001
 
 </details>
 
-### 5.4. 1タスクを実行する
+### 5.5. Ready タスクを実行する
 
 #### 前提
 
-- `exec refresh` 後に実際の Ready タスクがあること。カタログ / schedule に登録した task ID と成果物の配置先を確認します。
+- `exec refresh` 後に実際の Ready タスクがあること。task ID と成果物の配置先は生成結果で確認します。
+- agent の名簿（`.specdojo/agent-members.yaml`）に executor と reporter の agent が居ること。居ないと `exec run --auto` は「No agents found」で実行に進みません。名簿は `init` で `Delegate work to agents (exec)?` に `y` と答えたとき（`--yes` で流す場合は `--exec --provider claude` のように provider を渡したとき）に、選んだ provider の agent で作られます。`init --yes` だけでは作られません。
+- `init` を後から流し直すと、既にあるファイル（`.specdojo/specdojo.config.json` など）は「Skipped (already exists)」で書き換えません。先に `npx specdojo init --exec --provider claude --dry-run` で書かれるファイルを確かめます。オプションは `npx specdojo init --help` で確かめます。
 
 #### 具体的対話
 
 ```chat
-あなた: 最初の Ready タスクを進めたいです。
+あなた: Ready のタスクを進めたいです。まず何が実行されるか確認させてください。
 
-オーケストレーター: Ready 一覧の task ID・成果物パス・owner・execution mode・入力要件を提示します。タスクの owner は ROLE code BA です。名簿で roles に BA を持つ人の nickname は owner と確認しました。内容を確認してください。
-  ・このタスクを --by owner で claim しますか？
+オーケストレーター: `exec run --auto --track launch --dry-run` で、選ばれるタスクの task ID・成果物パス・owner・execution mode を示します。内容を確認してください。
+  ・このまま実行してよろしいですか？
 
-あなた: はい、提示された情報を確認したので claim してください。
+あなた: はい、実行してください。
 
-オーケストレーター: claim を完了しました。表示された成果物ファイルと生成された result の場所を確認してください。
-  完了条件を満たしたら「完了にして」とお知らせください。
-
-あなた: 成果物の編集が終わりました。完了にしてください。
-
-オーケストレーター: 表示された task ID を完了として記録し、次の Ready タスクを更新しました。
+オーケストレーター: 実行しました。成果物ファイルと `result.md` の場所を示します。後続のタスクは `exec refresh` で Ready に繰り上がります。1 件だけ実行する場合は `--task <task-id>` を使います。
 ```
 
 #### 得られる結果と確認先
 
 - 成果物ファイルおよび `<execution_path>/runs/schedule/<task-id>/<run-id>/` の `result.md` が記録されます。
-- `exec refresh` により後続のタスクが Ready に繰り上がります。
+- 後続のタスクが Ready に繰り上がります。
 
 #### 折りたたんだコマンドと設定差分
 
-`<task-id>` は Ready 一覧に表示された実際の task ID、`<nickname>` は `pm-members.yaml` で担当ロール `BA` を持つ人の nickname（この例では `owner`）に、山括弧ごと置き換えて実行します。`BA` は strategy の担当引数に使う ROLE code であり、`--by owner` の `owner` は人の nickname です。
+`<task-id>` は Ready 一覧に表示された実際の task ID に、山括弧ごと置き換えて実行します。人が担当するタスクは、`exec claim` で着手し、成果物を編集してから `exec complete` で完了を記録します。`--by` には `pm-members.yaml` の nickname（この例では `owner`）を指定します。担当ロール `BA` は strategy の担当引数に使う ROLE code です。
 
 <details>
 <summary>タスク実行の CLI コマンド（クリックで展開）</summary>
 
 ```bash
-# 次のタスクを確認
-npx specdojo exec scheduler --project prj-0001 --by owner --dry-run
+# 実行されるタスクを確認
+npx specdojo exec run --project prj-0001 --auto --track launch --dry-run
 
-# タスクを claim
-npx specdojo exec claim --project prj-0001 --task <task-id> --by <nickname>
+# Ready 順に自動実行
+npx specdojo exec run --project prj-0001 --auto --track launch
 
-# 成果物と result を編集後、完了を記録
-npx specdojo exec complete --project prj-0001 --task <task-id> --by <nickname>
+# 1 件だけ実行する場合
+npx specdojo exec run --project prj-0001 --task <task-id>
 
-# Ready タスクを更新
-npx specdojo exec refresh --project prj-0001
+# 人が担当するタスクの着手と完了
+npx specdojo exec claim --project prj-0001 --task <task-id> --by owner
+npx specdojo exec complete --project prj-0001 --task <task-id> --by owner
 ```
 
 </details>

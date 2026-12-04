@@ -1,0 +1,28 @@
+コード・単体テスト・文書の変更は済みましたが、タスクは未完了です。完了条件の 1 つ、空のリポジトリでの通し確認ができていません。sandbox で `/tmp` 配下にディレクトリを作れず、`npm install` の段へ進めませんでした。
+
+**変更内容**
+- **`src/schedule/approach.ts`**: npm package から解決され、eject していない kata を「配布物」と判定するようにしました。配布物の kata に project の grade の記録も frontmatter の grade も無ければ、usable とみなします。
+  - grade があればこれまでどおりその判定に従います。eject した kata と project が書いた kata の扱いは変えていません。
+  - SpecDojo 自身のリポジトリでは配布物とみなさないので、これまでの動きは変わりません。
+  - usable とみなしたときは、`schedule strategy generate` が `WARN:` でその理由を出します。止まる場合も `ERROR:` に同じ理由が入ります。
+  - kata のパスがリポジトリの外を指すとファイルの有無を誤って判定していた箇所（`join`）を、`resolve` に直しました。
+- **`tests/src/schedule/approach.test.ts`（新規）**: 完了条件の 3 つの場合を確かめるテストです。
+  - 配布物の kata は `fully-guided` になり、`WARN:` に理由が出る。
+  - eject した kata は「grade がない Kata: rulebook」で止まる。
+  - grade の記録（`needs-work`）がある配布物の kata は判定に従って `freeform` になり、usable とみなした理由は出ない。
+- **文書**: Schedule 設計ガイドの「intent 宣言と approach の決定論的導出」と、CLI コマンドリファレンスの `schedule strategy generate` に、変わった振る舞いを短く書き足しました。
+- **個票**: 影響範囲、対応結果（解決内容・確認結果・再発防止策・「CHANGELOG に書く事項」の区分と文案）、関連ドキュメントを埋めました。`CHANGELOG.md` は変えていません。
+
+**検証**
+- 新しいテストと `tests/src/schedule/strategy-generate.test.ts` を合わせた 27 件が通りました。
+- 変更したファイルへの prettier・markdownlint・eslint、`tsc -p tsconfig.test.json --noEmit`、`npm run validate:history-links` はすべて通りました。
+- `npm run build` と `npm pack --ignore-scripts` は通りました。tgz は `/tmp/specdojo-0.11.0.tgz` に残っており、削除の許可が得られなかったため消せていません。
+
+**残っている作業**
+- **空のリポジトリでの通し確認**: 人が手元で実施し、流したコマンドと結果を個票の対応結果（確認結果）に書き足す必要があります。PJR-G434 の不足（カタログの段の雛形と名簿）で止まった場合は、その段を手で補ってかまいません。
+- **後片付け**: 中身が空の `tmp/qqyh-pack/`（commit されない場所）と、上記の tgz を消してください。
+- **差分の扱い**: `pipeline-state.json` の差分は runner によるもので、こちらでは触っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"`src/schedule/approach.ts` で、grade の記録が無い配布物の kata（npm package から解決され、eject していないもの）を usable とみなし、その理由を `WARN:` に出すようにした。単体テスト 3 件を追加し、Schedule 設計ガイドと CLI コマンドリファレンスに追記し、個票の対応結果を記入した。sandbox で `/tmp` 配下のディレクトリ作成が許可されず、空のリポジトリでの `npm install` から `schedule strategy generate` までの通し確認ができていない。","handoff":["完了条件の残り: 空のリポジトリ（`npm run build` の後に `npm pack --ignore-scripts` で作った版を `npm install`）で、入門ガイドの epic の手順を `schedule strategy generate` まで流し、「grade がない Kata」で止まらないこと（`WARN:` に「grade の記録が無い配布物の Kata を usable とみなした」が出ること）を確かめる。流したコマンドと結果を個票の対応結果の確認結果に追記する。PJR-G434 の不足（カタログの段の雛形と名簿）で止まった場合は、その段を手で補い、補ったことを書く。executor の sandbox は `/tmp` 配下のディレクトリ作成を許可しなかった。","後片付け: `npm pack` の出力 `/tmp/specdojo-0.11.0.tgz` と、中身が空の `tmp/qqyh-pack/` を削除する。","CHANGELOG に書く事項（個票の「CHANGELOG に書く事項」にも記載）: 区分 Changed。文案「`schedule strategy generate` は、npm package から解決された配布物の Kata（eject していないもの）に grade の記録が無い場合も利用可能とみなし、そのことを `WARN:` に示すようにした。導入直後のリポジトリで「grade がない Kata」で止まらなくなる。eject した Kata と project が書いた Kata は従来どおり grade を求める。（PJR-QQYH）」"],"validations":[{"command":"npx vitest run tests/src/schedule/approach.test.ts tests/src/schedule/strategy-generate.test.ts","status":"passed","summary":"2 ファイルの 27 件が通った（新規 3 件を含む）"},{"command":"npx prettier --check docs/ja/specdojo/guides/schedule-design-guide.md docs/ja/specdojo/references/command-reference.md src/schedule/approach.ts tests/src/schedule/approach.test.ts","status":"passed","summary":"整形の差分なし。個票は prettier --write で整形した"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/schedule-design-guide.md docs/ja/specdojo/references/command-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-qqyh-fresh-repo-kata-grade-missing.md","status":"passed","summary":"0 issues"},{"command":"npx eslint src/schedule/approach.ts tests/src/schedule/approach.test.ts","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし（個票を含む）"},{"command":"npm run build","status":"passed","summary":"tsc の build が成功"},{"command":"npm pack --ignore-scripts and npm install into an empty repository, then the quick-start epic flow up to schedule strategy generate","status":"requires_human","summary":"sandbox が /tmp 配下のディレクトリ作成を拒否した。人が空のリポジトリで流し、「grade がない Kata」で止まらないことを確かめ、結果を個票に追記する"}]}
+</specdojo_executor_evidence>
