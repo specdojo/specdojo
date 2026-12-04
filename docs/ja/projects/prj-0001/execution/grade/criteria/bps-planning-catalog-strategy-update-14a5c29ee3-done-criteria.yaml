@@ -2,12 +2,12 @@
 id: bps-planning-catalog-strategy-update-grade-criteria
 document: bps-planning-catalog-strategy-update
 path: docs/ja/product/010-business-specs/030-business-model/bps-planning-catalog-strategy-update.md
-graded_at: "2026-12-03T16:29:50.845Z"
-graded_by: opus-review-executor
-content_hash: 7cc0f88a9d4573338f9f24e708ca8c26424d14dfa00327c9b59111282246ed4e
+graded_at: "2026-12-04T16:40:23.371Z"
+graded_by: sol-review-executor
+content_hash: 004c510e71d7c0bb1e42a0832192b96f0d1470ffb3aea79694431476087d0f4e
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 3
+  unsatisfied: 2
   total: 5
 criteria:
   - id: DC-001
@@ -15,7 +15,8 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: 対象範囲に含まれる除外について、管理対象から外す処理、残存依存の補正範囲、完了状態が具体化されていない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -33,7 +34,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 除外時の入力条件・期待する業務成果・確認可能な記録を対応付けた受入ケースがない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
