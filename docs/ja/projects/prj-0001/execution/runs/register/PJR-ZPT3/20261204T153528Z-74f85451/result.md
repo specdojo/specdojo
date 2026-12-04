@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-ZPT3
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-ZPT3/20261204T153528Z-74f85451/plan.md
   started_at: "2026-12-04T15:35:35.479Z"
-  completed_at: "2026-12-04T15:44:03.806Z"
+  completed_at: "2026-12-04T15:49:13.053Z"
   agent: sol-executor
-  block_reason: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md; integrated repositories: none; not integrated…"
 ---
 
 # Edit Result

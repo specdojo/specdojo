@@ -96,6 +96,12 @@ describe("resultMarkdownlintValidator", () => {
       rules: ["MD061"],
       line: "- 一个の確認をした。",
     },
+    {
+      name: "a line that ends with braces read as docs site attributes",
+      overrides: { summary: ["期待値は { kind: 'limited' }"] },
+      rules: ["MD062"],
+      line: "- 期待値は { kind: 'limited' }",
+    },
   ])("reports the rule and rendered line for $name", async ({ overrides, rules, line }) => {
     const message = await validate(output(overrides));
 
