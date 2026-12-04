@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_82f59fe0db31462496411719ac44ad75
+  ts: "2026-12-04T10:39:39Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 定期実行の復旧の方針の決定を、業務仕様と CDFD に反映する
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["利用者の決定（2026-12-04）: stsd-routine-run の検討項目は、当面は今の動きを正式な方針とする。M-01（開始後の例外で試行中が残ったとき）は人が確かめて再実行する。M-02（重複起動）は今のまま lock が取れなければ止める。M-03（結果値がない古い記録や壊れた記録）は判定できないものとして人の確認へ回す。自動化（失敗への自動の補正など）は必要になったときに別の項目で扱う","利用者の決定（2026-12-04）: 定期実行の状態と履歴を手元の端末に置く今の作りを、当面の正式な方針とする","利用者の決定（2026-12-04）: routine の定義を無効にしても開始済みの実行が続く動きと、schedule で後続の着手に承認待ちが無い今の動きは、受け入れて文書に書く。仕組みが要る場合は別の項目にする","利用者の決定（2026-12-04）: cdfd-uc-register は RB0E で通常の流れから P-08 を外すなど意味の変わる直しが入ったため、draft に戻し、CDFD の確定のときにほかの文書と一緒に確かめ直す","担当 BA・期限 2026-12-17 は、元の RB0E にそろえたオーケストレーターの推奨"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-RB0E"]'
