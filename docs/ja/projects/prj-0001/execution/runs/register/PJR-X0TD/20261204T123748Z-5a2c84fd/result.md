@@ -41,7 +41,7 @@ specdojo:
 - 統合後、オーケストレーターが neon-executor で小さな項目を流し、読み取り・検索・検査、executor evidence、親検証、reporter、統合まで確認する。実 agy は認証・利用枠を伴うため executor では未起動。
 - 権限の根拠は <https://antigravity.google/docs/permissions/?tab=cli>。&lt;/です。deny &gt; ask &gt; allow と POSIX の単語単位の前方一致を確認した。独自の ask に `command(*)` がある場合は利用者による調整が必要。
 - 保護設定・`result`・登録簿の状態・CHANGELOG は変更していない。既存の保護設定復元案は個票に保持し、今回追加の設定変更案はない。
-- 権限の根拠は [公式 Permissions の CLI 節](https://antigravity.google/docs/permissions/?tab=cli)。deny &gt; ask &gt; allow と POSIX の単語単位の前方一致を確認した。独自の ask に `command(*)` がある場合は利用者による調整が必要。
+- 権限の根拠は 公式 Permissions の CLI 節（<https://antigravity.google/docs/permissions/?tab=cli>）。deny &gt; ask &gt; allow と POSIX の単語単位の前方一致を確認した。独自の ask に `command(*)` がある場合は利用者による調整が必要。
 - 保護設定・result・登録簿の状態・CHANGELOG は変更していない。既存の保護設定復元案は個票に保持し、今回追加の設定変更案はない。
 - CHANGELOG の Fixed 文案を個票に追加：Antigravity edit の headless 実行で読み取り・検索・検査に必要な command 許可を既存プロファイルにも補完し、config scaffold のヘルプの provider 一覧に antigravity を追加。
 - 適用外の検証: `npm run validate:schema:file`（今回の変更に YAML／YML ファイルがない。）
