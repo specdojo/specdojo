@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-cjnv-routine-resume-timing
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: DEV
   registered_at: "2026-11-28T13:23:20Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-04T23:22:24Z"
+  conclusion: dashboard-refresh・exec-watch-scan・nightly-integration-tests だけ再開し、night-approved-register と exec-cycle は止めたまま orchestrator night で代える
 ---
 
 # PJR-CJNV 止めた routine をいつ、どれから再開するか
