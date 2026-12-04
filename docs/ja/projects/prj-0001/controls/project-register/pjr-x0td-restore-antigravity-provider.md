@@ -40,6 +40,7 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md`・`npm run validate:schema` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 2 回目の実行（2026-12-04）: 1 回目は親の検証の `test-unit` で、`tests/src/shared/specdojo-config.test.ts` の「accepts an antigravity member」2 件が、テストの名簿の member に schema が必須とする `capabilities`・`proficiency`・`priority` が無く落ちた。テストの名簿は、ほかの member のテストと同じく必須のキーを持つ形で書く。再開の後の統合で、runner の実行の記録と個票が統合先とぶつかって止まったため、今の develop から作り直す。1 回目の対応結果（個票に移した記録）を参考にしてよい。
+- 3 回目の実行（2026-12-04）: `config scaffold --help`（と、provider の一覧を示すほかのヘルプ・エラーの文）の provider の一覧に `antigravity` が出ていない。動き（`config scaffold --provider antigravity`）は正しいので、一覧の文だけを直し、ヘルプの出力を確かめるテストを足す。ほかは変えない。この回は、prj-0001 に戻した agy の member（`neon-executor`・`hydrogen-reporter`）で流し、実機での起動の確かめを兼ねる。
 
 ## 4. 作業内容
 
