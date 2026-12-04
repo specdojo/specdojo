@@ -1,32 +1,7 @@
 {
   "toolPermission": "request-review",
   "permissions": {
-    "allow": [
-      "command(pwd)",
-      "command(ls)",
-      "command(cat)",
-      "command(sed)",
-      "command(head)",
-      "command(tail)",
-      "command(rg)",
-      "command(grep)",
-      "command(find)",
-      "command(wc)",
-      "command(sort)",
-      "command(uniq)",
-      "command(cut)",
-      "command(diff)",
-      "command(git status)",
-      "command(git diff)",
-      "command(git log)",
-      "command(git show)",
-      "command(npm run)",
-      "command(npm -s run)",
-      "command(npm test)",
-      "command(npx prettier)",
-      "command(npx markdownlint)",
-      "command(specdojo catalog validate)"
-    ],
+    "allow": ["command(*)"],
     "deny": [
       "command(git add)",
       "command(git commit)",
