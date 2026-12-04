@@ -71,6 +71,8 @@ specdojo:
 - 7bf71a1e50 の直前の 03EC の個票に流すと、ビルドを止めた行（`StringContaining{…}`）を含む 5 件を見つけて非 0 で終わることを確かめた。
 - 単体テスト: `tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts`（表の行・箇条書き・インラインコードの直後を見つけ、インラインコード・コードブロックの中と後ろに文字が続くものは見つけない）と、`tests/src/exec/result-markdownlint.test.ts` に MD062 の例を足した。
 
+- 2 回目の実行（20261204T153528Z-74f85451）: 1 回目の実行の統合が個票の競合で止まり、実装（MD062 のルール・入口・テスト）は統合先に残っていなかった。同じ設計で作り直し、`**/*.md` で 03EC の 3 行だけが見つかること、7bf71a1e50 の直前の 03EC の個票で 5 件見つかることを確かめ直した。
+
 ### 5.3. CHANGELOG に書く事項
 
 区分は「追加」。行の文案は次のとおり。
@@ -85,4 +87,5 @@ specdojo:
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-03ec-windows-unit-tests|PJR-03EC]]: ビルドが止まったきっかけの個票。
+- [[specdojo:exec-operation-guide|exec運用ガイド]]: result の書く前の検査に MD062 を足した記述。
