@@ -102,3 +102,16 @@
       from: "executor reported incomplete: Added edit-role deny rules for in-place rewrites (`sed -i` / `sed --in-place` / `sed -Ei` and similar, `sort -o` / `sort --output`) and for git subcommands that write Git…"
       to: "-"
   previous_event_id: reg_6d1f816b5ed341e795ee5f2ad1463722
+- v: 1
+  id: reg_c107da5b636548cbbe11386f635b37d4
+  ts: "2026-12-04T15:19:31Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T15:16:23.065Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_e25e0e5e5296461e96d97f8a3b209eef
