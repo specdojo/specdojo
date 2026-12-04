@@ -12,7 +12,7 @@ specdojo:
   difficulty: hard
   owner: BA
   registered_at: "2026-11-15T09:55:07Z"
-  due_on: "2026-12-17"
+  due_on: null
 ---
 
 # PJR-AK5V BPS を作った後に、sf-index と bes-index の業務プロセスとの対応を照合する
