@@ -70,3 +70,19 @@
       from: "-"
       to: "executor reported incomplete: Added edit-role deny rules for in-place rewrites (`sed -i` / `sed --in-place` / `sed -Ei` and similar, `sort -o` / `sort --output`) and for git subcommands that write Git…"
   previous_event_id: reg_2e173f9429d449f5b7b0275ded148258
+- v: 1
+  id: reg_6d1f816b5ed341e795ee5f2ad1463722
+  ts: "2026-12-04T15:08:31Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_be2316a16d8843b19a34fbec682869ea

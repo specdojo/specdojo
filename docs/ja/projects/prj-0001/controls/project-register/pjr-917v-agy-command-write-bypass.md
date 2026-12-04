@@ -41,13 +41,48 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                              | 担当 | 状態 | メモ                                                                                       |
+| --- | ----------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------ |
+| 1   | 書き換えうる使い方の洗い出しと方針の決定                          | DEV  | done | 対応結果の表と方針                                                                         |
+| 2   | edit の deny への追加（`src/exec/antigravity-session.ts`）        | DEV  | done | `ANTIGRAVITY_WRITE_COMMAND_DENY`・`ANTIGRAVITY_GIT_WRITE_ACTIONS`                          |
+| 3   | 単体テスト・統合テストの追加                                      | DEV  | done | deny の内容と、command で書いた保護設定の検出                                              |
+| 4   | 設計書と配布原本の README の更新                                  | DEV  | done | [[sysd-antigravity-agent-settings]]、`templates/antigravity/README.md`                     |
+| 5   | 手元の agy 1.5.19 での前方一致と `--sandbox` の書き込み範囲の確認 | DEV  | open | 実 agy は認証と使用枠を伴い executor の sandbox で起動できないため、利用者の実機確認に残す |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 書き換えうる使い方
+
+edit は `command(*)` を許すため、PJR-X0TD の 4 回目で足した読み取りのコマンドに限らず全コマンドが通る。前方一致の列は、agy の `command(...)`（単語単位のリテラル前方一致）で止められるかを示す。
+
+| コマンド                                                                      | 書き換えうる使い方                                                                                                                                                                        | 前方一致で止められるか                                                                 | 対応                                                                               |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `sed`                                                                         | `-i`・`--in-place`・`-Ei` など                                                                                                                                                            | 先頭に来る書き方だけ（`sed -e s/a/b/ -i f`・`--in-place=.bak`・`-i.bak` は止まらない） | deny を足す。残りは runner の検出                                                  |
+| `sort`                                                                        | `-o`・`--output`                                                                                                                                                                          | 先頭に来る書き方だけ（`sort f -o f` は止まらない）                                     | deny を足す。残りは runner の検出                                                  |
+| `find`                                                                        | `-exec`・`-execdir`・`-ok`・`-delete`・`-fprint`                                                                                                                                          | 止められない（起点のパスの後ろに来る）                                                 | deny しない。runner の検出                                                         |
+| `cat`・`head`・`tail`・`cut`・`uniq`・`diff`・`grep`・`rg`・`wc`・`ls`・`pwd` | シェルのリダイレクト（`>`）、`uniq in out`（2 つ目の引数へ書く）                                                                                                                          | リダイレクトは command の単語ではない                                                  | runner の検出                                                                      |
+| `npm run`・`npm -s run`・`npm test`・`npx prettier`                           | script の中の書き込み（`--write`・`lint:*:fix` など）                                                                                                                                     | 止められない                                                                           | script は `package.json`（保護設定）にあり変えられない。書き込み先は runner の検出 |
+| `git`                                                                         | `update-ref`・`tag`・`stash`・`checkout`・`switch`・`rebase`・`merge`・`cherry-pick`・`revert`・`am`・`worktree`・`gc`・`prune`・`branch -f`・`-d`・`-D`・`-m`・`-M`・`-c`・`-C` と長い形 | サブコマンドが先頭の書き方だけ（`git -C . commit`・`git -c k=v ...` は止まらない）     | deny を足す。HEAD と local config は runner の検出                                 |
+| 任意のコマンド                                                                | `cp`・`mv`・`tee`・`perl -i`・`node -e`・`python3 -c`・`bash -c` など                                                                                                                     | 列挙しきれない                                                                         | runner の検出                                                                      |
+
+### 5.2. 方針
+
+- 書き換えのオプションが先頭に来る `sed`・`sort` の書き方と、Git metadata を書き換える git のサブコマンドを deny で止める。どちらも書き方を変えれば通るため境界ではなく、モデルを早めに止める補助とする。`sed` と `sort` は読み取りで使われるため、コマンドごと deny や許可から外すことはしない。headless では allow の無いコマンドで作業全体が打ち切られ、`command(*)` の代わりに許可を列挙する形へ戻すと PJR-X0TD の問題が再発するため。
+- `find -exec`・`-delete` は前方一致で止められず、`find` ごと deny すると読み取りに使えなくなるため、deny しない。
+- orchestrator は利用者の承認で操作する役割なので、これらの deny を足さない。review・report は `command(*)` を deny 済み。
+- 境界は runner の検査とする。保護設定は、agent の終了直後（`src/exec/run/agent.ts` の `captureAgentProtectedConfigAcrossRepos` と `changedAgentProtectedConfigAcrossRepos`）と統合の前の再検査（`src/exec/worktree-ops-commit.ts` の `assertNoAgentProtectedConfigChanges`）で、ファイル内容と未 commit・commit 済みの差分を比べて block する。書いた手段によらないため、command の経路で書かれた保護設定も統合されない。統合テストで `sed -e ... -i`・`sed --in-place=.bak`・`sort f -o f`・`find -delete`・`find -exec sed -i` による変更が検出されることを確かめた。
+- `.git` は、HEAD と local config の変更を Git 状態の検査（`src/exec/agent-git-state.ts`）で block する。linked worktree の `.git` ファイル（gitdir の指し先）を書き換えた場合も HEAD の解決結果が変わるため block される。
+
+### 5.3. 残る範囲（実機確認の申し送り）
+
+- 前方一致で止めきれない書き方は上の表のとおり。agy の単語の区切り（`-i.bak`・`--in-place=.bak` が `sed -i`・`sed --in-place` に一致するか）、deny に一致したときに headless の作業全体が打ち切られるかは、手元の agy 1.5.19 で確かめていない。
+- Git 状態の検査は HEAD と local config だけを見る。共通の gitdir の hooks・ほかの branch の refs・`info/exclude`、task worktree の外のファイル（統合先の main の worktree など）へ command で書けるかは、agy の `--sandbox` の書き込み範囲に依存し、runner は検出しない。手元の agy で `--sandbox` の書き込み範囲を確かめ、書ける場合は Git 状態の検査に hooks と refs を足す todo を起票する。
+- 確認の手順は [[sysd-antigravity-agent-settings]] の実機確認の申し送りに足した。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Security
+- 行の文案: agy（Antigravity）の edit で、`sed -i`・`sort -o` などの書き換えと、branch・tag・stash など Git metadata を書き換える git のサブコマンドを deny するようにした。前方一致で止めきれない書き方は、保護設定と Git 状態の runner の検査で引き続き block する（PJR-917V）。
 
 ## 6. 関連ドキュメント
 
