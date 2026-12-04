@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-53tk-merge-kata-column-into-index-build
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   registered_at: "2026-12-04T14:36:42Z"
+  completed_at: "2026-12-04T15:39:02Z"
+  conclusion: index kata-column（--check なし）は受け付けたまま、index build で同じ結果になることを示す非推奨の警告を出す。--check は鮮度の検査として残し、警告を出さない（統合後の CLI で終了コード 0・警告なしを確かめた）。コマンドリファレンスの書き込みの案内を index build に替えた
   derived_from:
     - PJR-DWN5
 ---
