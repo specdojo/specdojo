@@ -1,0 +1,38 @@
+2 回目の実行（PJR-ZPT3）の停止を統合テストで再現し、直しました。修正前は新しいテストが ZPT3 と同じ「Concurrent register ticket edits conflict」で失敗し、修正後は成功します。作業内容の 6 行目（`typecheck`・`lint:ts`・`test:unit` と親の検証）は、親 runner が実行するため `open` のままです。
+
+**原因:** `--resume` の再開が、worktree を develop と同期した後で、登録簿の専用ブランチを develop へ取り込んでいました。ZPT3 の exec のブランチでは、次の順になっていました。
+
+1. worktree を develop と同期する merge commit（bd12ced6b5、00:09:05）
+2. オーケストレーターが登録簿へ移した個票の記録（dcfac051c0）を develop へ取り込む merge commit（ee693dc0e0、00:09:10）
+
+このため exec の HEAD の個票は、移した記録を含みませんでした。統合の段で個票を合わせるときの基準がこの HEAD です。
+
+**誰が個票を書いたか:** 3 者です。
+- オーケストレーター: 登録簿の専用ブランチに対応結果を書いた。
+- runner: 登録簿の専用ブランチに状態の欄（start）を書いた。状態の欄は合わせる前に揃えるので、衝突の原因ではありません。
+- executor: 古い個票の作業内容と対応結果を書き直した。
+
+衝突したのは、オーケストレーターと executor が同じ節を書いたためです。
+
+**変更したファイル:**
+- `src/exec/run/register-resume.ts`: どの段から再開する場合も、worktree を同期する前に登録簿の専用ブランチを develop へ取り込みます（`intakeRegisterBranchBeforeResume`、lifecycle のロックの中）。取り込めないときは状態を変えずに再開を拒否します。
+- `tests/src/exec/register-resume-register-sync.integration.test.ts`: ZPT3 の経路のテストを足しました。waiting の間に個票の記録を登録簿へ移して worktree の個票を戻し、executor から再開します。
+- `tests/src/exec/register-pipeline-e2e.integration.test.ts`: 修正で動きが変わった分に期待値を合わせました。
+  - 再開の前の取り込みで、merge commit が 1 件増えます。
+  - exec のブランチが登録簿の取り込みを含むようになったため、exec 側の変更は develop との分岐点から見ます。
+- `docs/ja/specdojo/guides/exec-operation-guide.md`: 同期の前に登録簿を取り込むことを書き足しました。
+- 個票: 作業内容の 7・8 行、原因 3、実施内容・検証・判断と残課題、CHANGELOG の文案を更新しました。
+
+**検証:**
+- 関連する統合テスト 10 ファイル（82 件）、`register-resume-register-sync`（7 件）、登録簿の専用ブランチの統合テスト（59 件）、`register-resume.test.ts`（63 件）が成功しました。
+- `tsc -b` は成功しました。
+- 変更ファイルの Prettier・markdownlint は問題なし、ESLint はエラーなしです。警告が 1 件あり、`resumeSingleRegisterItemWorktree` の関数が長すぎるというもので、修正の前からあります。
+- `validate:history-links` は成功しました。
+
+**残っていること:** 準備の段の再開も同じ取り込みを通りますが、準備の段で止める統合テストは作っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-ZPT3 の 2 回目の停止（統合の段の「Concurrent register ticket edits conflict」）を統合テストで再現し、直した。原因: `--resume` が worktree を統合先と同期した後で、登録簿の専用ブランチを統合先へ取り込んでいた。このため exec の HEAD の個票は、登録簿へ移した記録を含まなかった。修正: `register-resume.ts` で、どの段の再開でも、同期の前に登録簿の専用ブランチを取り込む（`intakeRegisterBranchBeforeResume`）。テスト・exec 運用ガイド・個票も更新した。","handoff":["準備の段の再開（`target.stage === \"prepare\"`）も、新しい取り込みを worktree の同期より前に通る。ただし準備の段で止める統合テストは作っていない。追加したテストは executor からの再開で確かめた。","CHANGELOG の文案（区分 Fixed、未反映）は個票の「CHANGELOG に書く事項」に追記した。`--resume` が worktree を統合先と同期する前に登録簿の専用ブランチを取り込み、waiting の間に登録簿へ入った個票の記録と executor の編集が統合の段で衝突しなくなったこと。","個票の作業内容の 6 行目（`typecheck`・`lint:ts`・`test:unit` と親の検証）は、親 runner が実行するため `open` のまま残した。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/register-resume-register-sync.integration.test.ts","status":"passed","summary":"7 件成功。追加したテストは修正前に Concurrent register ticket edits conflict で失敗することを確かめた"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/register-pipeline-e2e-recovery.integration.test.ts tests/src/exec/register-pipeline-e2e-repos.integration.test.ts tests/src/exec/register-pipeline-e2e-runs.integration.test.ts tests/src/exec/register-pipeline-e2e.integration.test.ts tests/src/exec/register-resume-guard.integration.test.ts tests/src/exec/register-resume-sync.integration.test.ts tests/src/exec/register-resume.integration.test.ts tests/src/exec/register-wait-records.integration.test.ts tests/src/exec/register-worktree.integration.test.ts tests/src/exec/run/register-ticket-merge.integration.test.ts","status":"passed","summary":"82 件成功。e2e の期待値は、再開の前の取り込みの merge commit 1 件と、統合先との分岐点からの差分に合わせた"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/register-pipeline-e2e.integration.test.ts tests/src/register/register-branch-merge.integration.test.ts tests/src/register/register-branch.integration.test.ts","status":"passed","summary":"59 件成功"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/exec/register-resume.test.ts","status":"passed","summary":"63 件成功"},{"command":"npx tsc -b","status":"passed","summary":"型エラーなし"},{"command":"npx eslint src/exec/run/register-resume.ts tests/src/exec/register-resume-register-sync.integration.test.ts tests/src/exec/register-pipeline-e2e.integration.test.ts","status":"passed","summary":"エラー 0。警告 1 件は `resumeSingleRegisterItemWorktree` の関数の長さで、修正の前からある"},{"command":"npx prettier --write src/exec/run/register-resume.ts tests/src/exec/register-resume-register-sync.integration.test.ts tests/src/exec/register-pipeline-e2e.integration.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-xqhg-resume-ticket-run-record-conflict.md","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xqhg-resume-ticket-run-record-conflict.md docs/ja/specdojo/guides/exec-operation-guide.md","status":"passed","summary":"0 issues"},{"command":"npm run -s validate:history-links","status":"passed","summary":"履歴ファイルはすべて valid"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

@@ -29,6 +29,7 @@ const SHARED_MERGED = SHARED_EXECUTOR.replace("last line", "other item line");
 const TICKET = `${REGISTER_REL}/pjr-ab12-pipeline-test.md`;
 const BRANCH = "project/test/register";
 const RESPONSE = "Validated executor response";
+const EARLIER = "Earlier executor response moved to the register";
 
 type SyncFixture = {
   root: string;
@@ -79,7 +80,10 @@ function fakeAgent(fixture: Omit<SyncFixture, "root" | "remote" | "args">): stri
       const path = ${JSON.stringify(TICKET)};
       const ticket = readFileSync(path, "utf8");
       if (!ticket.includes(${JSON.stringify(RESPONSE)})) {
-        writeFileSync(path, ticket.replace("## 4. 対応結果\\n\\n-\\n", "## 4. 対応結果\\n\\n- ${RESPONSE}\\n"));
+        // 対応結果が空なら置き換え、前の記録があればその前に足す。
+        writeFileSync(path, ticket.includes("## 4. 対応結果\\n\\n-\\n")
+          ? ticket.replace("## 4. 対応結果\\n\\n-\\n", "## 4. 対応結果\\n\\n- ${RESPONSE}\\n")
+          : ticket.replace("## 4. 対応結果\\n\\n", "## 4. 対応結果\\n\\n- ${RESPONSE}\\n"));
       }
       if (prompt.includes("incomplete lower bound, not an upper bound")) {
         process.stdout.write("<specdojo_executor_evidence>" + JSON.stringify({
@@ -231,6 +235,52 @@ describe("exec run --register --resume with register_sync (PJR-XQHG)", () => {
         ]);
 
         expectIntegrated(fixture, output);
+      });
+    },
+  );
+
+  // 2 回目の観測（PJR-ZPT3）: waiting の間にオーケストレーターが worktree の個票の記録を登録簿の
+  // 専用ブランチへ移し、worktree の個票を HEAD へ戻した。develop はまだそのブランチを取り込んで
+  // いない。再開の前の同期が登録簿の取り込みより先だと、exec branch の個票は移した記録を含まず、
+  // executor が同じ節を書き直すと、統合の段の個票の公開が古い基準で 3 方向に合わせて止まっていた。
+  it(
+    "resumes from the executor after the ticket record was moved to the register branch",
+    { timeout: 180_000 },
+    async () => {
+      await withRepo(async ({ root, worktreeBase }) => {
+        const fixture = await prepareRegisterSync(root, worktreeBase);
+        const output = captureOutput();
+        await runUntilWaiting(fixture, "reporter", "during the run");
+        const worktree = execWorktreePath(root) ?? "";
+        const moved = join(worktreeBase, "move-ticket-record");
+        git(root, "fetch", "origin", BRANCH);
+        git(root, "worktree", "add", "--detach", moved, "FETCH_HEAD");
+        const registerTicket = readFileSync(join(moved, TICKET), "utf8");
+        expect(registerTicket).toContain("## 4. 対応結果\n\n-\n");
+        writeFileSync(
+          join(moved, TICKET),
+          registerTicket.replace("## 4. 対応結果\n\n-\n", `## 4. 対応結果\n\n- ${EARLIER}\n`),
+          "utf8",
+        );
+        git(
+          moved,
+          "commit",
+          "--no-verify",
+          "-m",
+          "docs(register PJR-AB12): move record",
+          "--",
+          TICKET,
+        );
+        git(moved, "push", "origin", `HEAD:refs/heads/${BRANCH}`);
+        git(root, "worktree", "remove", "--force", moved);
+        git(worktree, "checkout", "HEAD", "--", TICKET);
+
+        output.length = 0;
+        await runExec([...fixture.args, "--resume", "--resume-from", "executor"]);
+
+        expectIntegrated(fixture, output);
+        const published = git(fixture.remote, "show", `${BRANCH}:${TICKET}`);
+        expect(published).toContain(`- ${RESPONSE}\n- ${EARLIER}\n`);
       });
     },
   );
