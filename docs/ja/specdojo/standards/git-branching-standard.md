@@ -54,8 +54,8 @@ SpecDojo Unit を管理するリポジトリで、プロジェクト単位の変
 
 - **配置と対象ブランチ**: 最初の project は本体の作業ツリー（`<repo>`）を使い、2 つ目以降の project は `../<repo>-<project-id>` に配置して `project/<project-id>/develop` を checkout します。
 - **命名**: 隣に置く別のリポジトリ（例: `<repo>-lp` など）と区別するため、ディレクトリ名の末尾は必ず `<project-id>` とします。
-- **対話型 agent の常設 worktree との違い**: `3.1. 対話型 agent の常設 worktree` はエージェント隔離用の `worktree/<name>` ブランチを `../worktrees/<name>` に置くものであり、project の統合先 `project/<project-id>/develop` を常設する本節の作業ツリーとは目的・ブランチ・配置が異なります。
-- **`../worktrees/` に置かない理由**: `../worktrees/` は feature・exec など作っては消す worktree 専用とします。devcontainer の構成（`src/devcontainer/scaffold.ts` の mount 設定）では、リポジトリの親ディレクトリ（`..`）を bind mount する一方、`worktree_base`（既定 `../worktrees`）は名前付きの volume に mount されるため、ホストから見えず volume を削除すると中身も消えます。常設する project の作業ツリーは bind mount 範囲の `../<repo>-<project-id>` に置きます。
+- **対話型 agent の常設 worktree との違い**: 「対話型 agent の常設 worktree」はエージェント隔離用の `worktree/<name>` ブランチを `../worktrees/<name>` に置くものであり、project の統合先 `project/<project-id>/develop` を常設する本節の作業ツリーとは目的・ブランチ・配置が異なります。
+- **`../worktrees/` に置かない理由**: `../worktrees/` は feature・exec など作っては消す worktree 専用とします。SpecDojo が作る Dev Container の構成（`init --devcontainer`・`devcontainer scaffold` が書く `devcontainer.json` の mount）では、リポジトリの親ディレクトリ（`..`）を bind mount する一方、`worktree_base`（既定 `../worktrees`）は名前付きの volume に mount されるため、ホストから見えず volume を削除すると中身も消えます。常設する project の作業ツリーは bind mount 範囲の `../<repo>-<project-id>` に置きます。
 
 ## 4. 分岐・統合の規範
 
