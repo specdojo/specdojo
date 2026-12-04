@@ -41,6 +41,10 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 - 2 回目の実行（2026-12-04）: 1 回目は親の検証の `test-unit` で、`tests/src/shared/specdojo-config.test.ts` の「accepts an antigravity member」2 件が、テストの名簿の member に schema が必須とする `capabilities`・`proficiency`・`priority` が無く落ちた。テストの名簿は、ほかの member のテストと同じく必須のキーを持つ形で書く。再開の後の統合で、runner の実行の記録と個票が統合先とぶつかって止まったため、今の develop から作り直す。1 回目の対応結果（個票に移した記録）を参考にしてよい。
 - 3 回目の実行（2026-12-04）: `config scaffold --help`（と、provider の一覧を示すほかのヘルプ・エラーの文）の provider の一覧に `antigravity` が出ていない。動き（`config scaffold --provider antigravity`）は正しいので、一覧の文だけを直し、ヘルプの出力を確かめるテストを足す。ほかは変えない。この回は、prj-0001 に戻した agy の member（`neon-executor`・`hydrogen-reporter`）で流し、実機での起動の確かめを兼ねる。
+- 4 回目の実行（2026-12-04）: 3 回目は agy の `neon-executor` で流したが、26 秒で終了コード 0 を返し、出力も変更も無かった（3 回目の完了条件のヘルプの直しは済んでいない）。オーケストレーターが同じ plan を使い捨ての worktree で `specdojo agent launch --provider antigravity --role edit -- --sandbox --model gemini-4-neon-medium -p` に渡すと、stderr に「jetski: no output produced — a tool required the "command" permission that headless mode cannot prompt for, so it was auto-denied. Add an allow-rule under permissions.allow in settings.json」と出た。短い指示やファイルを作るだけの指示は通る。
+  - edit の役割の agy が、headless で plan の作業（ファイルを読む・探すコマンド、完了条件にある検査の `npm run` など）を、許可の確認なしに流せるように、`templates/antigravity/settings.edit.json` と `src/exec/antigravity-session.ts` の許可を見直す。agy の許可の決まり（allow と deny の優先、`command(...)` の照合の仕方）は、公式の情報か、手元の agy 1.5.19 での試しで確かめ、根拠を個票の対応結果に書く。git の commit・push・設定の変更、保護された設定への書き込みなど、今の deny は保つ。
+  - 3 回目の完了条件（ヘルプの provider の一覧に `antigravity` を足す）もこの回で行う。
+  - この回の executor は sol で流す（agy が直るまで agy では直せないため）。統合の後、オーケストレーターが agy の `neon-executor` で小さな項目を流して確かめる。
 
 ## 4. 作業内容
 

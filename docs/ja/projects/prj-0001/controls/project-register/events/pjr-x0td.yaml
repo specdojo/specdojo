@@ -263,3 +263,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_f2f12956f45d4d989f90816635a1f60d
+- v: 1
+  id: reg_0bdeb5aed08c4610abfd26b16fcab9e7
+  ts: "2026-12-04T12:37:21Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: agy の headless で command の権限が拒まれる原因を 4 回目として足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_e918b00639d5405c886b2e036ae43e5a
