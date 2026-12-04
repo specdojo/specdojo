@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-03T15:28:11Z"
   due_on: "2026-12-31"
+  block_reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md; resolve and resume No register b…"
   derived_from:
     - PJR-03EC
 ---
