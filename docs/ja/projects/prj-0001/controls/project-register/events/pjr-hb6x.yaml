@@ -38,3 +38,44 @@
     - field: derived_from
       from: ""
       to: '["PJR-5V0T","PJR-DEF1"]'
+- v: 1
+  id: reg_777714d8cfe745158c485788d7f5e932
+  ts: "2026-12-04T10:50:32Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 選択肢・承認・影響を書き、担当と期限を利用者の指定にした
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+    - field: section
+      from: ""
+      to: 承認
+    - field: section
+      from: ""
+      to: 影響範囲とフォローアップ
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_ece6b2a39e564917a3490d7bc6928217
+- v: 1
+  id: reg_9c251a78ea1b4cb3bea7cc50a3e46404
+  ts: "2026-12-04T10:50:41Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: 利用者が agy を再び有効にすると決めた（2026-12-04）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: 案 A。FAQ の変化を受け、SpecDojo から改変していない agy を利用者自身のログインで起動する対応を戻し、prj-0001 の antigravity の設定を再び有効にする
+  previous_event_id: reg_777714d8cfe745158c485788d7f5e932
