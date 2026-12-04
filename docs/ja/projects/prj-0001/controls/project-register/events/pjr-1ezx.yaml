@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-NYHF"]'
+- v: 1
+  id: reg_3ca96315588c4c6784eaf8c11c7ec26b
+  ts: "2026-12-04T23:54:07Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_31548bd3354e44519692eaf19887bb4a
