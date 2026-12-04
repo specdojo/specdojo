@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-nyhf-product-pending-approvals-untracked
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-11-22T00:10:02Z"
+  completed_at: "2026-12-04T23:52:42Z"
+  conclusion: "候補 B: cpd-specdojo-cli は解消済みとして外し、残りを辞書の作成（PJR-1EZX）と判断の案（PJR-GYAW）の 2 件の todo で追う"
   derived_from:
     - PJR-RS2P
 ---
