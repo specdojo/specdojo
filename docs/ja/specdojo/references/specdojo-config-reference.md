@@ -131,12 +131,13 @@ v0.10.0 から、コード・文書などを読むだけのディレクトリを
 
 `orchestrator launch` は次の指定を加えます。
 
-| provider   | 参照先の扱い                                                                                                                                                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `claude`   | `--add-dir` で読み取り範囲を追加し、`--disallowedTools 'Edit(//<path>/**)'` で編集を拒否します。`Edit` のパス規則は Write・NotebookEdit にも適用されます。                                                                            |
-| `codex`    | `--sandbox workspace-write` を指定し、既存の外部読み取り範囲を使います。書き込みを許す `--add-dir` に参照先を渡しません。追加の `sandbox_workspace_write.writable_roots` と、一時ディレクトリの暗黙の書き込み許可も起動時に外します。 |
-| `copilot`  | `--add-dir` と `--deny-tool 'write(<path>/**)'` を指定します。パスの glob を扱える CLI が必要です。                                                                                                                                   |
-| `opencode` | 既存の V1 権限注入と同じ形式で、選択 agent の `external_directory` に参照先を追加し、相対パスの `edit` を `deny` にします。                                                                                                           |
+| provider      | 参照先の扱い                                                                                                                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `claude`      | `--add-dir` で読み取り範囲を追加し、`--disallowedTools 'Edit(//<path>/**)'` で編集を拒否します。`Edit` のパス規則は Write・NotebookEdit にも適用されます。                                                                            |
+| `codex`       | `--sandbox workspace-write` を指定し、既存の外部読み取り範囲を使います。書き込みを許す `--add-dir` に参照先を渡しません。追加の `sandbox_workspace_write.writable_roots` と、一時ディレクトリの暗黙の書き込み許可も起動時に外します。 |
+| `copilot`     | `--add-dir` と `--deny-tool 'write(<path>/**)'` を指定します。パスの glob を扱える CLI が必要です。                                                                                                                                   |
+| `antigravity` | セッションの `read_file(<path>/)` と `write_file(<path>/)` の deny を生成し、参照先を読み取り専用にします。                                                                                                                           |
+| `opencode`    | 既存の V1 権限注入と同じ形式で、選択 agent の `external_directory` に参照先を追加し、相対パスの `edit` を `deny` にします。                                                                                                           |
 
 Claude Code・Copilot・OpenCode の編集拒否は provider のファイルツールの規則です。任意の shell・MCP 経由の書き込みを OS レベルで隔離するものではありません。参照先の変更を許可する追加設定や、sandbox を解除するオプションを併用しないでください。厳密な隔離が必要な環境では参照先を読み取り専用でマウントします。規則の詳細は [Claude Code の権限](https://code.claude.com/docs/en/permissions)と [Copilot CLI の権限](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)を参照してください。
 
@@ -396,12 +397,13 @@ agent には、各 worktree の絶対パスを次の環境変数で渡します�
 
 agent の起動コマンドには、provider ごとにプロダクト worktree への書き込み許可を runner が付け足します。`exec-defaults.yaml` の `command_template` を変える必要はありません。
 
-| provider   | 付け足す引数                                                     | 制約                                                                                             |
-| ---------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `claude`   | `--add-dir <path>...` と `--allowedTools 'Edit(//<path>/**)'...` | mode 別 settings の `Edit` 許可は作業ディレクトリ相対のため、絶対パスの許可を別に渡す            |
-| `codex`    | `--add-dir <path>`（リポジトリの数だけ）                         | `--sandbox workspace-write` の書き込みルートに加わる。`.git` は codex の仕様で読み取り専用のまま |
-| `copilot`  | `--add-dir <path>`（リポジトリの数だけ）                         | 書き込みはテンプレートの `--allow-tool write` に従う                                             |
-| `opencode` | なし（`OPENCODE_CONFIG_CONTENT` を起動コマンドの前に付ける）     | 下記の inline config で許可する。`command_template` に `--agent <name>` が無いと起動前に止まる   |
+| provider      | 付け足す引数                                                     | 制約                                                                                                           |
+| ------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `claude`      | `--add-dir <path>...` と `--allowedTools 'Edit(//<path>/**)'...` | mode 別 settings の `Edit` 許可は作業ディレクトリ相対のため、絶対パスの許可を別に渡す                          |
+| `codex`       | `--add-dir <path>`（リポジトリの数だけ）                         | `--sandbox workspace-write` の書き込みルートに加わる。`.git` は codex の仕様で読み取り専用のまま               |
+| `antigravity` | `--add-dir <path>` と単一の `--settings` JSON                    | `agent launch` が役割と宣言済み worktree から生成する。review / report は書き込みと command / MCP を拒否する。 |
+| `copilot`     | `--add-dir <path>`（リポジトリの数だけ）                         | 書き込みはテンプレートの `--allow-tool write` に従う                                                           |
+| `opencode`    | なし（`OPENCODE_CONFIG_CONTENT` を起動コマンドの前に付ける）     | 下記の inline config で許可する。`command_template` に `--agent <name>` が無いと起動前に止まる                 |
 
 OpenCode は起動引数に追加ルートの指定を持たないため、runner は `OPENCODE_CONFIG_CONTENT` で、起動コマンドの `--agent` が選ぶ agent の `permission.external_directory` を「全拒否、プロダクト worktree だけ許可」に差し替え、同じ worktree の `permission.edit` を許可に加えます。`external_directory` は絶対パス（`<path>/**`）、`edit` は作業ディレクトリ（プロジェクトの worktree）からの相対パス（`../<name>/**`）で照合されるため、それぞれの形で渡します。inline config は agent 定義の frontmatter より後に読まれるため上書きされません。継承した `OPENCODE_CONFIG_CONTENT` の他項目は保持します。
 

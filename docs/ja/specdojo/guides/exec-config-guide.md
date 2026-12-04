@@ -998,3 +998,19 @@ executor / reporter pipelineのexecutor promptは、commitとrepository設定を
 新しい作業要件を追加する場合は、まず `sch-strategy-<track>.yaml` の phase に `capabilities` / `proficiency` を追加します。必要な能力を持つ agent が `.specdojo/agent-members.yaml` に存在しない場合だけ、保護設定を変更できる人間または orchestrator が追加します。
 
 `approach: rulebook-maintenance` のような進め方の違いも phase に直接定義します。実践の型メンテナンスを通常成果物作業に暗黙で混ぜず、必要な phase として明示します。
+
+## Antigravity（agy）provider
+
+`config scaffold --provider antigravity` は役割別設定とスニペットをリポジトリへ配置します。`init --provider antigravity --exec` は名簿と次の起動設定も用意します。`--global` は対応しません。
+
+```yaml
+providers:
+  antigravity:
+    command_template: 'specdojo agent launch --provider antigravity --role {mode} -- --sandbox --model {model} -p "$(cat)"'
+    rate_limit_detection:
+      stderr_patterns: [rate limit, "429", quota, RESOURCE_EXHAUSTED]
+```
+
+`agent launch` は edit / review / report のプロファイルへ宣言済み worktree の権限を加え、単一の `--settings` JSON で公式 `agy` を起動します。review / report は command・MCP と書き込みを拒否するため、検証は親 runner に委ねます。`rate limit` の相対 reset 時刻も共通の limit 処理で再開時刻へ変換します。
+
+利用条件と移行は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]、権限の制約と実機確認は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] を参照してください。

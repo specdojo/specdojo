@@ -21,6 +21,12 @@ export const ORCHESTRATOR_NPM_SCRIPTS: Record<string, Record<string, string>> = 
     "orch:luna":
       'specdojo orchestrator launch --provider codex -- -m gpt-6-luna "$(cat .specdojo/codex/orchestrator.md)"',
   },
+  antigravity: {
+    "orch:argon":
+      'specdojo orchestrator launch --provider antigravity -- --model gemini-4-argon-medium -i "$(cat .specdojo/antigravity/orchestrator.md)"',
+    "orch:flash":
+      'specdojo orchestrator launch --provider antigravity -- --model gemini-3.8-flash-high -i "$(cat .specdojo/antigravity/orchestrator.md)"',
+  },
   opencode: {
     "orch:opencode":
       "specdojo orchestrator launch --provider opencode -- --agent specdojo-orchestrator",
@@ -58,6 +64,7 @@ export const SKILL_PROVIDERS: ReadonlySet<string> = new Set([
   "codex",
   "copilot",
   "opencode",
+  "antigravity",
 ]);
 
 export interface ProviderScaffoldEntry {
@@ -214,7 +221,7 @@ export async function runProviderScaffold(
   opts: RunProviderScaffoldOptions,
 ): Promise<void> {
   // --global merged Antigravity's user-level settings, the only provider that defined them.
-  // Refuse it before writing repository files now that no provider supports it.
+  // Keep user-level settings generation unsupported, including for Antigravity.
   if (opts.global) {
     throw new Error(GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE);
   }

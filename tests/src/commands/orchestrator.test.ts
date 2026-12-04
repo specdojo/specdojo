@@ -43,6 +43,25 @@ afterEach(() => {
 });
 
 describe("buildOrchestratorLaunch", () => {
+  it("launches agy with one session profile and read-only references", () => {
+    const launch = buildOrchestratorLaunch({
+      provider: "antigravity",
+      providerArgs: ["--model", "fixture", "-i", "prompt"],
+      cwd: "/workspace/project",
+      repoRoots: ["/workspace/app"],
+      referenceRoots: ["/reference/library"],
+      env: {},
+    });
+    expect(launch.command).toBe("agy");
+    expect(launch.args.slice(0, 4)).toEqual(["--model", "fixture", "-i", "prompt"]);
+    expect(launch.args.filter((arg) => arg === "--settings")).toHaveLength(1);
+    const settings = JSON.parse(launch.args.at(-1)!);
+    expect(settings.permissions.allow).toContain("write_file(/workspace/app/)");
+    expect(settings.permissions.allow).toContain("read_file(/reference/library/)");
+    expect(settings.permissions.deny).toContain("write_file(/reference/library/)");
+    expect(settings.permissions.deny).toContain("read_file(/reference/library/.env)");
+  });
+
   const repoRoots = ["/workspace/app1", "/workspace/admin-ui"];
 
   it("adds Claude references with an explicit edit deny and keeps product write access", () => {

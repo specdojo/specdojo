@@ -46,7 +46,7 @@ import {
   writeLocalTmuxScript,
 } from "../init/environment.js";
 
-const PROVIDERS = ["claude", "codex", "opencode", "copilot"] as const;
+const PROVIDERS = ["claude", "codex", "opencode", "copilot", "antigravity"] as const;
 type InitProvider = (typeof PROVIDERS)[number];
 
 const PARENT_VALIDATION_SCRIPTS = {
@@ -888,7 +888,9 @@ export async function runInit(
       ? "orch:opus"
       : firstProvider === "codex"
         ? "orch:sol"
-        : `orch:${firstProvider}`;
+        : firstProvider === "antigravity"
+          ? "orch:flash"
+          : `orch:${firstProvider}`;
   process.stdout.write(
     "Next steps:\n" +
       (firstProvider
