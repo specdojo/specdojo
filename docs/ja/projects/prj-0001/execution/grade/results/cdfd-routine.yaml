@@ -4,11 +4,11 @@ document: cdfd-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 84
-graded_at: "2026-12-03T22:38:30.289Z"
+verdict: pass
+score: 93
+graded_at: "2026-12-04T10:51:08.081Z"
 graded_by: sol-review-executor
-content_hash: 4418922bab3626987fc3ff8322e9ff312b4bd8a2db794f81b2a5a3150bbe3ff8
+content_hash: b9357f45bc8308fefd38295c366459ac24e38441b2aba7250ab112951d1d22f1
 source_hashes:
   catalog-entry: c0e5f9fa25a2f085f04761406d839daf136b3642e2cb913eb985f1fc32e354b3
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -21,7 +21,7 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 75
+    score: 100
   planning:
     score: 100
   business:
@@ -31,11 +31,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 88
+    score: 94
   implementation:
     score: 88
   quality:
-    score: 63
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -86,11 +86,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-qe-verifiability:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -101,14 +101,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -116,11 +116,11 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 5
+  major: 0
   minor: 10
   note: 0
 findings:
@@ -208,15 +208,32 @@ findings:
       type: document
   - id: F006
     severity: minor
+    rule: vp-arc-conciseness
+    line: 305
+    anchor: >-
+      `E-05-05` の流し直し規則は、同じ定義について集約結果が busy によるスキップとなった試行を初回から連続して 1 回ずつ数える（段数は数えない）。周期の条件、および取りこぼしの扱いが「最新の 1
+      回」「全回」の暦の条件では、1〜24 回目は待ち、25
+      回目はその回を済みにして上限超過の理由を残し、待ち回数を消す。待ちの場合、周期は経過を待たず、暦は処理済みの予定時刻を進めず取りこぼしの扱いに従って再選択する。取りこぼしの扱いが「流さない」の暦の条件は初回から済みとし、busy
+      以外の結果で連続回数を消す。次回判定の状態と遷移は [[stsd-routine-run|定期処理の実行結果のステータス定義]] 第 3.1 節・`T-05` を参照する。
+    message: >-
+      E-05-05 の補足は、stsd-routine-run
+      第3.1節にある連続試行の数え方、1〜24回と25回目の扱い、周期・暦別の再選択、待ち回数の消去条件を再掲している。例外表に検出・停止範囲・次の起動への接続を残し、詳細規則は既存の正本参照へまとめれば判断情報を保ったまま二重管理を減らせる。
+    message_ja: >-
+      E-05-05 の補足は、stsd-routine-run
+      第3.1節にある連続試行の数え方、1〜24回と25回目の扱い、周期・暦別の再選択、待ち回数の消去条件を再掲している。例外表に検出・停止範囲・次の起動への接続を残し、詳細規則は既存の正本参照へまとめれば判断情報を保ったまま二重管理を減らせる。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
     rule: vp-dev-implementation-readiness
     line: 301
     anchor: >-
       | `E-05-06` | `P-05-03`                       | `E-05-05` の流し直し対象ではなく、Job が前提条件を満たさずにスキップされた（処理の対象なし）、または同じ機会の job
       run が完了済みだった                          | なし（その回の要求は終わる）                                             |
       スキップまたは成功として、その回を済みにして記録する。同じ機会の Job
-      を二重に実行しない                                                                                                                                                                                                                                                                                                 
+      を二重に実行しない                                                                                                                                                                                                                                    
       |
-      次の機会で判定する                                                                                                                                            
+      次の機会で判定する                                                                                                                                                                                                      
       |
     message: >-
       E-05-06 は完了済み job run を照合した場合も「スキップまたは成功」とするが、既存結果が部分成功だった場合の扱いを示していない。部分成功を受け取ったときの routine の結果と、処理不要・事前スキップとの対応を
@@ -224,59 +241,29 @@ findings:
     message_ja: >-
       E-05-06 は完了済み job run を照合した場合も「スキップまたは成功」とするが、既存結果が部分成功だった場合の扱いを示していない。部分成功を受け取ったときの routine の結果と、処理不要・事前スキップとの対応を
       STSD の正本への参照で明確にし、実装者が独自に成功へ読み替えないようにする。
-    cause:
-      type: document
-  - id: F007
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 303
-    anchor: >-
-      | `E-05-08` | `P-05-02`、`P-05-03`            |
-      試行開始の記録後に処理が中断して結果が確定しない、または結果更新後に実行履歴・失敗記録の記録が失敗した                                                           |
-      今回の起動で未実施の要求と未完の記録。確定済みの結果は戻さない           | 試行中や結果と履歴の不一致が残り、自動で失敗へ補正しない。復旧判断は
-      [[stsd-routine-run\|定期処理の実行結果のステータス定義]] の `M-01`
-      と「未決事項」に接続する                                                                                                                                                                                                                        
-      | 現行は前回の試行中や履歴不一致だけでは次回判定を拒否せず、通常の時期・重複起動条件で進む。手動復旧を安全に行える条件は未決                                     |
-    message: >-
-      DC-003 が求める主要例外の再開条件について、E-05-08
-      は通常の次回判定を続ける現行動作だけを示し、生存不明時の再実行・結果補正・履歴補完の許可条件を未決としている。これらの可否を判断する証跡と承認条件を確定し、取りこぼしの探索上限・超過時の扱いと合わせて条件を満たす必要がある。
-    message_ja: >-
-      DC-003 が求める主要例外の再開条件について、E-05-08
-      は通常の次回判定を続ける現行動作だけを示し、生存不明時の再実行・結果補正・履歴補完の許可条件を未決としている。これらの可否を判断する証跡と承認条件を確定し、取りこぼしの探索上限・超過時の扱いと合わせて条件を満たす必要がある。
     cause:
       type: document
   - id: F008
     severity: minor
     rule: vp-qe-verifiability
-    line: 298
+    line: 301
     anchor: >-
-      | `E-05-03` | `P-05-02`                       |
-      暦の条件で、処理済みの予定時刻の後に複数の予定時刻が過ぎている（停止期間などによる取りこぼし）                                                                  
-      | 取りこぼしの扱いで流さないとした予定時刻の要求                           | 定義の取りこぼしの扱いに従い、流さない（起動時刻が予定時刻と一致する場合だけ流す）、最新の 1
-      回だけ流す、または遡れる範囲の全回を古い順に流すのいずれかで機会を確定する。探索は最大 366 日とし、処理済み時刻以後の一致が 1000 件を超えると「最新の 1
-      回」「全回」とも実行前に異常終了し、試行開始・状態更新・要求を行わない                                                              |
-      流さなかった予定時刻は再び判定しない。上限超過時は人間が取りこぼしの扱いと補完対象を判断し、定義の修正または即時実行を指示する。範囲外の補完を自動では決めない |
+      | `E-05-06` | `P-05-03`                       | `E-05-05` の流し直し対象ではなく、Job が前提条件を満たさずにスキップされた（処理の対象なし）、または同じ機会の job
+      run が完了済みだった                          | なし（その回の要求は終わる）                                             |
+      スキップまたは成功として、その回を済みにして記録する。同じ機会の Job
+      を二重に実行しない                                                                                                                                                                                                                                    
+      |
+      次の機会で判定する                                                                                                                                                                                                      
+      |
     message: >-
-      E-05-03 の「遡れる範囲の全回を古い順に流す」は範囲が定義されず、stsd-routine-run
-      第3.1節の探索上限（最大366日、一致1000件超で実行前に異常終了）や処理済み時刻がない場合の直近1件の規則が示されていないため、長期停止後の期待結果を判定できない。上限と超過時の扱い（異常終了と次回判定）を明示するか正本を参照する。
+      E-05-06 は完了済み job run の結果を「スキップまたは成功」に限定する一方、E-05-07 は部分完了の返却を扱っている。完了済みの部分成功を返す試験で適用する例外と期待する routine
+      の結果が一意にならないため、既存結果からの対応と適用する行を明示する。
     message_ja: >-
-      E-05-03 の「遡れる範囲の全回を古い順に流す」は範囲が定義されず、stsd-routine-run
-      第3.1節の探索上限（最大366日、一致1000件超で実行前に異常終了）や処理済み時刻がない場合の直近1件の規則が示されていないため、長期停止後の期待結果を判定できない。上限と超過時の扱い（異常終了と次回判定）を明示するか正本を参照する。
+      E-05-06 は完了済み job run の結果を「スキップまたは成功」に限定する一方、E-05-07 は部分完了の返却を扱っている。完了済みの部分成功を返す試験で適用する例外と期待する routine
+      の結果が一意にならないため、既存結果からの対応と適用する行を明示する。
     cause:
       type: document
   - id: F009
-    severity: major
-    rule: vp-qe-verifiability
-    line: 325
-    anchor: >-
-      | _UNDECIDED_: `E-05-08` の復旧判断（STSD の `M-01`）。_ASSUMPTION_: 確認担当は OPS
-      とし、試行の生存、予定・開始時刻、委譲先の通知、結果と履歴を照合する案。生存不明時の再実行・結果補正・履歴補完の可否と承認条件は未確定                                                     
-      | `P-05-02`、`P-05-03`、`E-05-08`    | PM・OPS・ARC・QE | 自動運転の復旧方針を確定する前に確認担当・証跡・再開条件を決める          |
-    message: E-05-08 の復旧案は確認する証跡を列挙するだけで、生存不明時に再実行・結果補正・履歴補完を許可する条件が未確定である。同じ証跡から担当者が同じ可否を判定できる条件と、確認不能時の扱いを正本で定めて参照する。
-    message_ja: E-05-08 の復旧案は確認する証跡を列挙するだけで、生存不明時に再実行・結果補正・履歴補完を許可する条件が未確定である。同じ証跡から担当者が同じ可否を判定できる条件と、確認不能時の扱いを正本で定めて参照する。
-    cause:
-      type: document
-  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 301
@@ -284,9 +271,9 @@ findings:
       | `E-05-06` | `P-05-03`                       | `E-05-05` の流し直し対象ではなく、Job が前提条件を満たさずにスキップされた（処理の対象なし）、または同じ機会の job
       run が完了済みだった                          | なし（その回の要求は終わる）                                             |
       スキップまたは成功として、その回を済みにして記録する。同じ機会の Job
-      を二重に実行しない                                                                                                                                                                                                                                                                                                 
+      を二重に実行しない                                                                                                                                                                                                                                    
       |
-      次の機会で判定する                                                                                                                                            
+      次の機会で判定する                                                                                                                                                                                                      
       |
     message: >-
       E-05-06 の「同じ機会の job run
@@ -298,7 +285,7 @@ findings:
       は部分成功を含む記録済みの結果を返し、stsd-job-run 第5章も部分成功を成功へ読み替えないとしている。完了済みの部分成功を受け取る経路を追加し、既存結果を保持した集約に揃える。
     cause:
       type: document
-  - id: F011
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 247
@@ -311,76 +298,16 @@ findings:
       から発行される形で、人間と指定した定義を渡す経路がない。人間からの即時実行の指示と対象定義を渡す線を示すか、Orchestrator が仲介する条件を明示し、表と図の起動元を揃える。
     cause:
       type: document
-  - id: F012
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 324
-    anchor: >-
-      | _UNDECIDED_: `E-05-04` の重複起動の扱い（STSD の `M-02`）。現行は今回の起動を失敗とし、作成から 1 時間を超えた進行中の印を引き継ぐが、失敗とスキップのどちらで記録するかと、先行の実行が
-      1 時間を超えて続く場合の重複処理を許すかは未確定                                     | `P-05-02`、`P-05-03`、`E-05-04`    | PM・OPS・ARC・QE |
-      `M-01` と合わせ、自動運転の復旧方針を確定する前に採用案と時間条件を決める |
-    message: >-
-      E-05-04 の行は M-02 の選択肢を「停止とスキップの選択」、未決事項の行は「失敗とスキップのどちらで記録するか」と書き分けており、STSD の
-      M-02（停止／スキップ）とも語が揃わない。現行の扱いを示す語（失敗として記録するのか、記録せず停止するのか）を一つに決めて両行と STSD に揃える。
-    message_ja: >-
-      E-05-04 の行は M-02 の選択肢を「停止とスキップの選択」、未決事項の行は「失敗とスキップのどちらで記録するか」と書き分けており、STSD の
-      M-02（停止／スキップ）とも語が揃わない。現行の扱いを示す語（失敗として記録するのか、記録せず停止するのか）を一つに決めて両行と STSD に揃える。
-    cause:
-      type: document
-  - id: F013
-    severity: major
-    rule: vp-ops-release-readiness
-    line: 325
-    anchor: >-
-      | _UNDECIDED_: `E-05-08` の復旧判断（STSD の `M-01`）。_ASSUMPTION_: 確認担当は OPS
-      とし、試行の生存、予定・開始時刻、委譲先の通知、結果と履歴を照合する案。生存不明時の再実行・結果補正・履歴補完の可否と承認条件は未確定                                                     
-      | `P-05-02`、`P-05-03`、`E-05-08`    | PM・OPS・ARC・QE | 自動運転の復旧方針を確定する前に確認担当・証跡・再開条件を決める          |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    cause:
-      type: document
-  - id: F014
-    severity: major
-    rule: vp-ops-operability
-    line: 303
-    anchor: >-
-      | `E-05-08` | `P-05-02`、`P-05-03`            |
-      試行開始の記録後に処理が中断して結果が確定しない、または結果更新後に実行履歴・失敗記録の記録が失敗した                                                           |
-      今回の起動で未実施の要求と未完の記録。確定済みの結果は戻さない           | 試行中や結果と履歴の不一致が残り、自動で失敗へ補正しない。復旧判断は
-      [[stsd-routine-run\|定期処理の実行結果のステータス定義]] の `M-01`
-      と「未決事項」に接続する                                                                                                                                                                                                                        
-      | 現行は前回の試行中や履歴不一致だけでは次回判定を拒否せず、通常の時期・重複起動条件で進む。手動復旧を安全に行える条件は未決                                     |
-    message: >-
-      E-05-08
-      は試行中や履歴不一致を残したまま次回判定を進めるが、先行処理の生存を確認できない場合の停止・再実行・記録修復の手順と承認条件が未決である。確認担当、照合する証跡、実行を再開できる条件、確認できない場合の判断先を確定した手順へ接続する。
-    message_ja: >-
-      E-05-08
-      は試行中や履歴不一致を残したまま次回判定を進めるが、先行処理の生存を確認できない場合の停止・再実行・記録修復の手順と承認条件が未決である。確認担当、照合する証跡、実行を再開できる条件、確認できない場合の判断先を確定した手順へ接続する。
-    cause:
-      type: document
-  - id: F015
-    severity: major
-    rule: vp-qe-config-validity
-    line: 325
-    anchor: >-
-      | _UNDECIDED_: `E-05-08` の復旧判断（STSD の `M-01`）。_ASSUMPTION_: 確認担当は OPS
-      とし、試行の生存、予定・開始時刻、委譲先の通知、結果と履歴を照合する案。生存不明時の再実行・結果補正・履歴補完の可否と承認条件は未確定                                                     
-      | `P-05-02`、`P-05-03`、`E-05-08`    | PM・OPS・ARC・QE | 自動運転の復旧方針を確定する前に確認担当・証跡・再開条件を決める          |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 2
+  satisfied: 3
   total: 3
-  unsatisfied:
-    DC-003:
-      - QE
   detail_ref: cdfd-routine-grade-criteria
 size_metrics:
-  characters: 11311
+  characters: 11018
   sample: specdojo:cdfd-sample
   sample_characters: 8915
-  sample_ratio: 1.27
-  previous_characters: 10695
-  growth_ratio: 1.06
-  operations_characters: 652
-  operations_ratio: 0.06
+  sample_ratio: 1.24
+  previous_characters: 11311
+  growth_ratio: 0.97
+  operations_characters: 0
+  operations_ratio: 0

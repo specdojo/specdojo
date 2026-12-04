@@ -2,12 +2,12 @@
 id: cdfd-routine-grade-criteria
 document: cdfd-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md
-graded_at: "2026-12-03T22:38:30.289Z"
+graded_at: "2026-12-04T10:51:08.081Z"
 graded_by: sol-review-executor
-content_hash: 4418922bab3626987fc3ff8322e9ff312b4bd8a2db794f81b2a5a3150bbe3ff8
+content_hash: b9357f45bc8308fefd38295c366459ac24e38441b2aba7250ab112951d1d22f1
 summary:
-  satisfied: 2
-  unsatisfied: 1
+  satisfied: 3
+  unsatisfied: 0
   total: 3
 criteria:
   - id: DC-001
@@ -27,5 +27,4 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: E-05-08 の生存不明時の再実行・結果補正・履歴補完について、証跡から可否を判断する条件と承認条件が未確定である。
+    status: satisfied
