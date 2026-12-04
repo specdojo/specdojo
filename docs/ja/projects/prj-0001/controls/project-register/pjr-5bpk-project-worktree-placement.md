@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5bpk-project-worktree-placement
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-04T23:37:11Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T23:56:58Z"
+  conclusion: Git ブランチ運用標準に「project ごとの常設の作業ツリー」の節（置き場は ../`<repo>-<project-id>`、checkout は project/`<project-id>`/develop、最初の project は本体の作業ツリー、名前の末尾は `<project-id>`、../worktrees/ は作っては消すもの専用とその理由）を足し、ブランチ運用ガイドの「複数projectを並行する」に作り方と external_projects の設定の例を足した。章番号での参照と、配らない src のパスを根拠に挙げた 2 か所は、オーケストレーターが feature ブランチで直した（11c8c7e20d）
 ---
 
 # PJR-5BPK project ごとの常設の作業ツリーの置き場を規範とガイドに書く
