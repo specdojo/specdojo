@@ -369,3 +369,19 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_2f2e4beae78a476387688460b1f7afb5
+- v: 1
+  id: reg_48b1330c874a498eb138f70ba5a80ba7
+  ts: "2026-12-04T13:01:02Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: provider 一覧のテストを antigravity の包含だけを確認する形へ修正し、個票を更新した。全体の履歴リンク検査は既存 result.md のリンク表記で失敗しており、reporter／runner の修正が必要。"
+      to: "-"
+  previous_event_id: reg_347aec352e2e454a95214a214e1a4a57
