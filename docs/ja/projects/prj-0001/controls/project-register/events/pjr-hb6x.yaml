@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ece6b2a39e564917a3490d7bc6928217
+  ts: "2026-12-04T10:49:55Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: SpecDojo から Antigravity（agy）を再び起動できるようにするか
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["0.10.0 で agy の起動を外した理由（PJR-5V0T・PJR-N6FQ）は、当時の Antigravity の FAQ が consumer plan で他社の agent や application の中に agy を包むことを対象外としていたこと","オーケストレーターの調べ直し（2026-12-04）: Antigravity の FAQ（<https://antigravity.google/docs/faq>）は今、改変していない agy の headless の利用（agy -p）と、別の harness から tool や subagent として呼ぶことを許すと明記する。禁じるのは、資格情報を第三者のソフトで直接使うこと、runtime の改変・迂回、raw model backend としての利用、共有・転売","利用者の決定（2026-12-04）: antigravity の agent の設定を再び有効にする"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: PO
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-5V0T","PJR-DEF1"]'
