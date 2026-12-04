@@ -2,9 +2,9 @@
 id: sf-index-grade-criteria
 document: sf-index
 path: docs/ja/product/010-business-specs/050-system-functions/sf-index.md
-graded_at: "2026-11-22T14:59:22.187Z"
+graded_at: "2026-12-04T14:45:03.358Z"
 graded_by: opus-review-executor
-content_hash: 177155a75c4351579aff18e727d183c4bdbec7ef47b8ce608fc2540e356da169
+content_hash: f9ab77691050b8722172d14ab33a0f3411dd57f00641b728f1bab15e782ff95b
 summary:
   satisfied: 2
   unsatisfied: 3
@@ -16,9 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: >-
-      The BPS body check is still "未" for every row and `SF-ORCH-01` is a mismatch, so the mapping to the business specs
-      and full coverage of scope are not confirmed.
+    reason: 照合表の「BPS 本文との照合」が全行「未」で、SF-ORCH-01 が不一致のため、機能一覧と業務仕様の対応が確認されていない。
   - id: DC-002
     text: システム化機能のスコープを承認できること
     roles:
@@ -37,15 +35,11 @@ criteria:
       - QE
     viewpoint: vp-qe-omissions-consistency
     status: unsatisfied
-    reason: >-
-      The `ORCH` dependency gap and the unchecked BPS bodies mean the function list may have gaps, so full coverage of
-      functions to test cannot be confirmed.
+    reason: SF-ORCH-01 の代表の BPS が「なし」で不一致のままのうえ、BPS 照合も未了で、テスト対象機能の網羅性を確定できない。
   - id: DC-005
     text: 実装スコープ・機能境界の参照として使えること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
     status: unsatisfied
-    reason: >-
-      The boundary between `SF-REG-01` and `SF-EXEC-01`/`SF-ROUT-02` for recording state transitions is unclear, so the
-      document cannot yet serve as the reference for that function boundary.
+    reason: P-14 の状態遷移の記録を SF-REG-01 に割り当てていて、実行記録（SF-EXEC-01・SF-ROUT-02・SF-ROUT-01）との機能境界が曖昧である。
