@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-smmn-routine-recovery-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: medium
   owner: PM
   registered_at: "2026-12-02T11:07:39Z"
+  completed_at: "2026-12-04T23:51:16Z"
+  conclusion: "候補 A: 試行の生存が不明なときは OPS が stsd-routine-run の第 6.1 節で確かめて再実行を判断し、自動で失敗へ補正しない（PJR-5G05 の決定）"
   derived_from:
     - PJR-3GT6
 ---
