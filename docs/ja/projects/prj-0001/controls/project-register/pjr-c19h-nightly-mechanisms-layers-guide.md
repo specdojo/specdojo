@@ -39,14 +39,23 @@ PJR-Y7FF の決定（B'）に沿って、routine はいつ流すか、job は何
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                 | 担当 | 状態 | メモ                                                                                        |
+| --- | ------------------------------------ | ---- | ---- | ------------------------------------------------------------------------------------------- |
+| 1   | 夜間実行の層と使い分けをガイドに反映 | ARC  | done | Job 定義と実装・設計を確認し、登録簿運用ガイドを正本として routine 運用ガイドから参照した。 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 登録簿運用ガイドに 3 層の関係表と、手動の `orchestrator night`・`exec queue`、定期実行の使い分けを追加した。routine 運用ガイドには正本への参照を追加した。
+- `job-night-approved-register.yaml` の `task.command` と `src/commands/night-orchestrator.ts`、Job 実行設計を照合した。CLI・設定・routine 定義は変更していない。
+- 残課題なし。Markdown と Mermaid の全体検査は親 runner が実行する。
+
+### CHANGELOG に書く事項
+
+- 区分: Changed
+- 文案: 夜間実行の routine・Job・`orchestrator night` の役割と、手動実行・定期実行の使い分けをガイドに追加。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]
+- [[specdojo:routine-operation-guide|routine運用ガイド]]
+- [[sysd-job-execution|Job実行設計]]
