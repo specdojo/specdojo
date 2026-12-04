@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-config-change-apply-verify
+path: docs/ja/product/010-business-specs/030-business-model/bps-config-change-apply-verify.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 87
+graded_at: "2026-12-03T16:05:23.747Z"
+graded_by: opus-review-executor
+content_hash: 8b24408f6f652bf216509d425c450fa822d50ace4d25b8f201d3006cabc584bc
+source_hashes:
+  catalog-entry: 69955ff44dc2c231d17267177c6f0e63d8d0a17e6a2e5781dcce104a92f926c4
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bps-config-change-proposal-approval: 1257495423b99a509d0443a5a7e27904c69fc1efbf4cfb411a954d826710891a
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 92
+  consistency:
+    score: 63
+  architecture:
+    score: 100
+  usability:
+    score: 88
+  implementation:
+    score: 100
+  quality:
+    score: 75
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 3
+    score: 75
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 11
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 81
+    anchor: >-
+      | `E-02`  | `S-03`         |
+      反映後の検証のどれかが通らない                                                                                                                                        
+      | `S-04` 以降 | 人、または対話型 Orchestrator | 止まった実行を再開させず、失敗した検証と原因を登録簿に記録する                   | 直す変更を新しい変更要求として
+      [[bps-config-change-evaluation\|構成変更・変更要件評価]] へ回し、検証が通った後に `S-04` へ進む |
+    message: E-02 の再開条件で、直す変更を別の変更要求として評価へ回した後、本流れのどのステップ（S-03 の再検証から再開するのか）へ戻るのかを明示し、開始から代替成果までの経路を途切れさせないようにする。
+    message_ja: E-02 の再開条件で、直す変更を別の変更要求として評価へ回した後、本流れのどのステップ（S-03 の再検証から再開するのか）へ戻るのかを明示し、開始から代替成果までの経路を途切れさせないようにする。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 58
+    anchor: >-
+      | `S-01`      | `P-12-02`     | 人、または対話型 Orchestrator | 承認済み構成案、申し送りの提案差分、新しい版の配布内容 |
+      反映する差分を表示し、承認した範囲と一致すること、保護された設定だけを対象にしていること（申し送りの適用の経路）を確かめ、反映を明示に確認する                                                                        
+      | 反映する差分が承認の範囲と一致し、反映の確認が得られている。確認がなければ何も変えずに終える | `E-01` |
+    message: >-
+      cdfd-project-config の「稼働構成管理（P-12）」は P-12-02 を構成案作成、P-12-04 を変更反映、P-12-05 を反映検証・記録と定めているのに、本書は S-01〜S-04 をすべて
+      P-12-02 に対応付けているため、S-01・S-02 を P-12-04、S-03・S-04 を P-12-05 に直し、未決事項の「P-12-02 は CDFD にない」とする _ASSUMPTION_ 行と概要の
+      _ASSUMPTION_ を削除する。
+    message_ja: >-
+      cdfd-project-config の「稼働構成管理（P-12）」は P-12-02 を構成案作成、P-12-04 を変更反映、P-12-05 を反映検証・記録と定めているのに、本書は S-01〜S-04 をすべて
+      P-12-02 に対応付けているため、S-01・S-02 を P-12-04、S-03・S-04 を P-12-05 に直し、未決事項の「P-12-02 は CDFD にない」とする _ASSUMPTION_ 行と概要の
+      _ASSUMPTION_ を削除する。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 13
+    anchor: >-
+      - 対象外:
+      変更の評価と承認（[[bps-config-change-evaluation|構成変更・変更要件評価]]・[[bps-config-change-proposal-approval|構成案作成・承認]]）、再開した実行の遂行（`P-07`）、成果物カタログの内容の変更（`P-03`）、導入時の初期化（`P-01`）
+    message: >-
+      dct-business-model-bps.yaml の overview「承認済み変更を稼働構成・Kata・成果物カタログへ反映」と、本書の対象外「成果物カタログの内容の変更（P-03）」が相反しているため、カタログ
+      overview の修正を登録簿で起票するなどして一致させる。
+    message_ja: >-
+      dct-business-model-bps.yaml の overview「承認済み変更を稼働構成・Kata・成果物カタログへ反映」と、本書の対象外「成果物カタログの内容の変更（P-03）」が相反しているため、カタログ
+      overview の修正を登録簿で起票するなどして一致させる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 61
+    anchor: >-
+      | `S-04`      | `P-12-02`     | PM                            | `S-03` の結果、止まった実行の位置                      |
+      反映した変更と検証の結果を登録簿に記録する。止まった実行があれば、止まった位置からの再開を要求する                                                                                                                    
+      | 反映の記録、検証の結果、再開の要求（止まった実行がある場合）が登録簿で確認できる             | -      |
+    message: >-
+      S-04 の担当が PM になっているが、cdfd-project-config の P-12-05（反映検証・記録）の担当は「人・対話型 Orchestrator（管理責任: ARC）」であり食い違うため、CDFD
+      に合わせるか、PM とする根拠を示して CDFD 側の更新を起票する。
+    message_ja: >-
+      S-04 の担当が PM になっているが、cdfd-project-config の P-12-05（反映検証・記録）の担当は「人・対話型 Orchestrator（管理責任: ARC）」であり食い違うため、CDFD
+      に合わせるか、PM とする根拠を示して CDFD 側の更新を起票する。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 23
+    anchor: "_ASSUMPTION_: CDFD プロセス ID は [[bps-config-change-evaluation|構成変更・変更要件評価]] の概要と同じ置き方で `P-12-02` とした。"
+    message: P-12-02 の置き方の _ASSUMPTION_ が未決事項の表（本文98行目）の _ASSUMPTION_ 行と同じ判断の言い直しになっているため、どちらか一方にまとめる。
+    message_ja: P-12-02 の置き方の _ASSUMPTION_ が未決事項の表（本文98行目）の _ASSUMPTION_ 行と同じ判断の言い直しになっているため、どちらか一方にまとめる。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 63
+    anchor: >-
+      経路による違いは `S-01`・`S-02` だけにある。版の更新の経路では、`S-01` で版の間の変更履歴と配布ファイルの差分を一つずつ確かめ、差し替えを選んだファイルだけを反映する。`S-04` の後、再開した実行は
+      `P-07` の [[bps-task-selection-preparation|実行受入]] から進む。
+    message: 版の更新の経路で差分を一つずつ確かめる説明が、概要の経路の表（本文20行目）の「反映の仕方」と二重になっているため、表の参照に置き換えるか片方を削る。
+    message_ja: 版の更新の経路で差分を一つずつ確かめる説明が、概要の経路の表（本文20行目）の「反映の仕方」と二重になっているため、表の参照に置き換えるか片方を削る。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 設定変更・検証"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,222 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,222 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F008
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 58
+    anchor: >-
+      | `S-01`      | `P-12-02`     | 人、または対話型 Orchestrator | 承認済み構成案、申し送りの提案差分、新しい版の配布内容 |
+      反映する差分を表示し、承認した範囲と一致すること、保護された設定だけを対象にしていること（申し送りの適用の経路）を確かめ、反映を明示に確認する                                                                        
+      | 反映する差分が承認の範囲と一致し、反映の確認が得られている。確認がなければ何も変えずに終える | `E-01` |
+    message: 処理表の CDFD プロセス列が CDFD の構成案作成（P-12-02）を指しており、システム設計の入力として CDFD 経由で追跡できず DC-003 を満たさないため、P-12-04・P-12-05 へ対応付けを直す。
+    message_ja: 処理表の CDFD プロセス列が CDFD の構成案作成（P-12-02）を指しており、システム設計の入力として CDFD 経由で追跡できず DC-003 を満たさないため、P-12-04・P-12-05 へ対応付けを直す。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 92
+    anchor: >-
+      | 検証の失敗（`E-02`）         | 反映後にリポジトリの検査が失敗した                       |
+      止まった実行が再開されず、失敗した検証と新しい変更要求が記録される                        | 登録簿、検査の記録                     |
+    message: 止まった実行がない場合（再開の要求を出さずに終了する条件付き終了）と、反映先が作業場所で開始しない前提条件不成立の行がないため、検証・受入観点にそれぞれの入力条件・期待成果・記録を追加する。
+    message_ja: 止まった実行がない場合（再開の要求を出さずに終了する条件付き終了）と、反映先が作業場所で開始しない前提条件不成立の行がないため、検証・受入観点にそれぞれの入力条件・期待成果・記録を追加する。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 100
+    anchor: >-
+      | _UNDECIDED_:
+      検証が失敗したときに反映を戻すかどうかが定まっていない。現行の仕組みは反映を記録した後に検証し、自動では戻さない（`src/exec/handoff.ts`、`src/update/run.ts`）                                              
+      | `E-02`                 | 反映は残し、直す変更を新しい変更要求として扱う                                 |
+    message: >-
+      未決事項の論点に実装ファイル名（src/exec/handoff.ts、src/update/run.ts）を根拠として書いており、rulebook
+      の禁止事項「実装クラス…を記載しません」の趣旨に触れるため、業務上の振る舞い（反映を記録した後に検証し、自動では戻さない）だけを残し、実装の参照は復元の根拠に寄せるか削る。
+    message_ja: >-
+      未決事項の論点に実装ファイル名（src/exec/handoff.ts、src/update/run.ts）を根拠として書いており、rulebook
+      の禁止事項「実装クラス…を記載しません」の趣旨に触れるため、業務上の振る舞い（反映を記録した後に検証し、自動では戻さない）だけを残し、実装の参照は復元の根拠に寄せるか削る。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 98
+    anchor: >-
+      | _ASSUMPTION_: `P-12-02` の個別プロセス ID は CDFD にない。根拠はカタログ `dct-business-model-bps.yaml`
+      の概要                                                                                                             |
+      処理の CDFD プロセス列 | 仮の ID で対応付ける                                                           |
+    message: 未決事項の「P-12-02 の個別プロセス ID は CDFD にない」は、cdfd-project-config が P-12-01〜05 を定義した現状と矛盾するため、行を削除して CDFD の ID に合わせる。
+    message_ja: 未決事項の「P-12-02 の個別プロセス ID は CDFD にない」は、cdfd-project-config が P-12-01〜05 を定義した現状と矛盾するため、行を削除して CDFD の ID に合わせる。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 8
+    anchor: "- プロセス領域: Action の稼働構成管理（`P-12`）のうち、変更の反映と検証。領域の境界は [[cdfd-overview|概念データフロー図（全体概要）]] を正本とする。"
+    message: >-
+      プロセス領域の正本参照が cdfd-overview だけで、個別プロセス P-12-04・P-12-05 を定義するプロセスグループ別
+      CDFD（cdfd-project-config）への参照がないため、照合先として追記する。
+    message_ja: >-
+      プロセス領域の正本参照が cdfd-overview だけで、個別プロセス P-12-04・P-12-05 を定義するプロセスグループ別
+      CDFD（cdfd-project-config）への参照がないため、照合先として追記する。
+    cause:
+      type: document
+  - id: F013
+    severity: major
+    rule: vp-qe-config-validity
+    line: 23
+    anchor: "_ASSUMPTION_: CDFD プロセス ID は [[bps-config-change-evaluation|構成変更・変更要件評価]] の概要と同じ置き方で `P-12-02` とした。"
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-003:
+      - ARC
+  detail_ref: bps-config-change-apply-verify-grade-criteria
+size_metrics:
+  characters: 5381
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.41
+  previous_characters: 5381
+  growth_ratio: 1
+  operations_characters: 1222
+  operations_ratio: 0.23

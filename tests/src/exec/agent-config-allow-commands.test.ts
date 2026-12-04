@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { resolveMemberCommand, type ExecDefaultsConfig } from "../../../src/exec/agent-config.js";
 import { opencodeAllowCommandsConfig } from "../../../src/exec/opencode-permissions.js";
 import { withAgentExtraRoots } from "../../../src/exec/task-repos.js";
+import { resolvedSlashPath } from "../../helpers/platform-path.js";
 
 const config: ExecDefaultsConfig = {
   providers: {
@@ -95,7 +96,9 @@ describe("providers.opencode.allow_commands", () => {
       agent: { worker: { permission: Record<string, Record<string, string>> } };
     };
     expect(parsed.agent.worker.permission.bash).toEqual({ "npx playwright test *": "allow" });
-    expect(parsed.agent.worker.permission.external_directory["/repo/app1/**"]).toBe("allow");
+    expect(
+      parsed.agent.worker.permission.external_directory[`${resolvedSlashPath("/repo/app1")}/**`],
+    ).toBe("allow");
   });
 
   it("leaves review-mode commands unchanged", () => {

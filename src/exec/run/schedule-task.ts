@@ -101,8 +101,8 @@ import { resultMarkdownlintValidator } from "../result-markdownlint.js";
 
 // 統合の段（commit・merge・記帳）は root の index と HEAD を書き換える。register ... --commit と
 // specdojo git -- commit は project の lifecycle ロックの下で stage・commit（hook を含む）を行う。
-// 統合も同じロックを取り、記帳の commit の途中に stage 済みのファイルを stagedMergeBlocker で
-// 拒否しない（PJR-Y3XS）。プロセス内の直列化（schedule の準備との排他）は外側の lock が担う。
+// grade run --commit も同じロックで反映と commit を行う。統合の間は他の記帳による index の
+// 更新を防ぎ、無関係な stage の一時保存・復元を守る。process 内の準備との排他は外側が担う。
 export function withExecLifecycleMutex(
   inner: AsyncLock | undefined,
   executionPath: string,
@@ -863,6 +863,8 @@ export async function runPreparedTask(
                   worktree: prepared.worktree,
                   taskId: prepared.task.id,
                   message: mergeMessage,
+                  // prepare の checkpoint・成果物・統合段の state の commit を 1 件に畳む（PJR-SX7G）。
+                  foldMessage: mergeMessage,
                   releaseRootPaths: prepared.checkpointPaths,
                   // 失敗・延期の後の記帳 commit が root の作業コピーを先に統合ブランチへ入れている
                   // 場合、同じ run の記録は両側の追加として競合する。exec branch 側を最新とする。

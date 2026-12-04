@@ -1,0 +1,22 @@
+Windows CI で残っていた 20 ファイルは、すべて 4 つの分類のどれかに分けて手当てしました。ただし Windows では一度も流していないので、通るかどうかはまだ分かりません。確かめるのは、統合と push の後の CI の `windows-git-bash` ジョブです。Linux では、手当てした 17 ファイルを含む 47 ファイル（1000 件）を流して全部通りました。
+
+**製品の不具合（Windows の利用者にも起きるもの）**
+- **plan の成果物の情報が `_MISSING_` になる（6 ファイル）:** `src/exec/plans-core.ts` の `findDeliverableInfo` がカタログのファイル名を `split("/")` で切り出していました。そのため Windows では `dct-*.yaml` を 1 件も拾えていませんでした。`basename()` に直したことで、plans・deliverable・draft-plan・plan-implementation-evidence・plans-generated-kata・review-kata の 6 ファイルが同時に直る見込みです。
+- **`catalog plan scaffold` が止まる（plan-command）:** `src/catalog/scaffold.ts` の `deriveProjectId` が `/projects/` を `/` 区切りでしか照合していませんでした。Windows に限り `\` を `/` に揃えてから照合するようにしました。
+- **後片付けの `EBUSY`（register-scope・track-filter・grade/run）:** lock の heartbeat の子プロセスが、リポジトリを cwd にしたまま起動していました。Windows ではプロセスの cwd にあるディレクトリを消せません。kill は非同期なので、すぐ後の削除とぶつかっていました。利用者の環境でも worktree の削除を妨げうるので、`src/shared/cross-process-lock.ts` を直しました。heartbeat は Node の導入先のディレクトリから起動し、lock のディレクトリは絶対パスで渡します。
+
+**テストの書き方（期待値が `/` 区切りを前提にしていた）**
+- devcontainer/scaffold、plan-conventions、noop、playbook、grade、grade-per-document の 6 ファイルです。`/` に揃えてから照合する形に直しました。
+
+**Windows では意味の無いもの**
+- `inplace.test.ts` のうち、POSIX の sh の構文（`printf`・`touch`・`>&2`・複数行の `exit`）に頼る 4 つのテストです。Windows では Job の手順が `cmd.exe` で動くため、Windows では外し、理由をコメントに書きました。
+
+**CI の環境（docs-site の依存が入っていない）**
+- `chat.test.ts`・`gen-mermaid-svg.test.ts`・`lint-mermaid.test.ts` の 3 件です。依存を静的に import しているので、テストの中では外せません。そこで `vitest.unit.config.ts` で除外しました。除外が効くのは Windows で `packages/docs-site/node_modules` が無いときだけで、Linux ではこれまでどおり流れます。
+- CI の変更の案（`windows-git-bash` ジョブに `npm --prefix packages/docs-site ci` を足す）は、1 回目の個票に書いたとおりです。`.github/workflows/` は変えていません。
+
+個票 `pjr-03ec-windows-unit-tests.md` には次のものを足しました。作業内容の表の 6 行目（`done`）、2 回目の対応結果の表、heartbeat の補足（E）、CHANGELOG の文案です。`npm run validate:history-links` と markdownlint はこのファイルで通りました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の 20 ファイルを分類して直した。製品の不具合は 3 つ（plans-core のカタログのファイル名の切り出しで成果物の情報が `_MISSING_` になる、deriveProjectId が `\\` 区切りのパスで照合できない、lock の heartbeat がリポジトリを cwd にして EBUSY を起こす）。テストの書き方の 6 ファイルを直し、POSIX の sh に頼る inplace の 4 テストを Windows で外し、docs-site の依存の無い Windows では 3 ファイルを vitest の設定で除外した。Linux では関係する 47 ファイルが通った。Windows では確かめていない。","handoff":["Windows で通るかは executor では確かめていない。統合と push の後に、onboarding の windows-git-bash ジョブで 2 回目の 20 ファイルが通るかを確かめる（個票の作業内容の 5 行目は open のまま）。","docs-site の 3 ファイル（chat・gen-mermaid-svg・lint-mermaid）は、Windows で `packages/docs-site/node_modules` が無いときだけ `vitest.unit.config.ts` で除外した。CI の変更の案（windows-git-bash ジョブで `npm ci` の後に `npm --prefix packages/docs-site ci` を足す）は個票の 5.1 の B のとおり。`.github/workflows/` は保護された設定のため変えていない。","CHANGELOG.md は変えていない。個票の「CHANGELOG に書く事項」（5.3）に不具合修正の行の文案を 1 行足した。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts <affected 47 files>","status":"passed","summary":"変更した 17 件のテストを含む 47 ファイル・1000 件が Linux で通った"},{"command":"npx eslint <changed ts files>","status":"passed","summary":"エラー 0（vitest.unit.config.ts は ESLint の対象外という警告だけ）"},{"command":"npx prettier --check <changed files>","status":"passed","summary":"変更したファイルはすべて整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"個票を含めて invalid なし"}]}
+</specdojo_executor_evidence>

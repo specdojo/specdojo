@@ -131,12 +131,13 @@ v0.10.0 から、コード・文書などを読むだけのディレクトリを
 
 `orchestrator launch` は次の指定を加えます。
 
-| provider   | 参照先の扱い                                                                                                                                                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `claude`   | `--add-dir` で読み取り範囲を追加し、`--disallowedTools 'Edit(//<path>/**)'` で編集を拒否します。`Edit` のパス規則は Write・NotebookEdit にも適用されます。                                                                            |
-| `codex`    | `--sandbox workspace-write` を指定し、既存の外部読み取り範囲を使います。書き込みを許す `--add-dir` に参照先を渡しません。追加の `sandbox_workspace_write.writable_roots` と、一時ディレクトリの暗黙の書き込み許可も起動時に外します。 |
-| `copilot`  | `--add-dir` と `--deny-tool 'write(<path>/**)'` を指定します。パスの glob を扱える CLI が必要です。                                                                                                                                   |
-| `opencode` | 既存の V1 権限注入と同じ形式で、選択 agent の `external_directory` に参照先を追加し、相対パスの `edit` を `deny` にします。                                                                                                           |
+| provider      | 参照先の扱い                                                                                                                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `claude`      | `--add-dir` で読み取り範囲を追加し、`--disallowedTools 'Edit(//<path>/**)'` で編集を拒否します。`Edit` のパス規則は Write・NotebookEdit にも適用されます。                                                                            |
+| `codex`       | `--sandbox workspace-write` を指定し、既存の外部読み取り範囲を使います。書き込みを許す `--add-dir` に参照先を渡しません。追加の `sandbox_workspace_write.writable_roots` と、一時ディレクトリの暗黙の書き込み許可も起動時に外します。 |
+| `copilot`     | `--add-dir` と `--deny-tool 'write(<path>/**)'` を指定します。パスの glob を扱える CLI が必要です。                                                                                                                                   |
+| `antigravity` | セッションの `read_file(<path>/)` と `write_file(<path>/)` の deny を生成し、参照先を読み取り専用にします。                                                                                                                           |
+| `opencode`    | 既存の V1 権限注入と同じ形式で、選択 agent の `external_directory` に参照先を追加し、相対パスの `edit` を `deny` にします。                                                                                                           |
 
 Claude Code・Copilot・OpenCode の編集拒否は provider のファイルツールの規則です。任意の shell・MCP 経由の書き込みを OS レベルで隔離するものではありません。参照先の変更を許可する追加設定や、sandbox を解除するオプションを併用しないでください。厳密な隔離が必要な環境では参照先を読み取り専用でマウントします。規則の詳細は [Claude Code の権限](https://code.claude.com/docs/en/permissions)と [Copilot CLI の権限](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)を参照してください。
 
@@ -156,7 +157,7 @@ Claude Code・Copilot・OpenCode の編集拒否は provider のファイルツ�
 | `timeline_path`         | `timeline`                                           | 非推奨。旧 timeline の互換読み込み・生成物の配置先             | 旧 `timeline *` と範囲解決の互換処理                         |
 | `members_path`          | なし                                                 | 人間と対応 Role code を定義する `pm-members.yaml`              | actor 検証、owner 検証、合成名簿の project 側入力            |
 | `roles_path`            | なし                                                 | role 定義ファイルの配置先                                      | `schedule strategy generate`、owner を解決する `exec plan`   |
-| `viewpoints_path`       | なし                                                 | review / grade 観点ファイルの配置先                            | `grade *`、review plan、`exec scaffold --project`            |
+| `viewpoints_path`       | なし                                                 | review / grade 観点ファイルの配置先                            | `grade *`、review plan、`config scaffold --viewpoints`       |
 | `routines_path`         | なし                                                 | `rtn-*.yaml` と routine 状態の配置先                           | `routine *`、routine を集約する `dashboard build`            |
 | `jobs_path`             | なし                                                 | `job-*.yaml` の配置先                                          | `job *`、`exec run --job`                                    |
 | `playbook_path`         | `030-project-management/pm-orchestrator-playbook.md` | オーケストレーター運用メモのファイル（`base_path` からの相対） | `where playbook`、`playbook scaffold`                        |
@@ -207,11 +208,11 @@ project の `integration_branch` は、`repos[].integration_branch` とは別の
 
 有効時は `integration_branch` よりこの同期先を優先します。`external_projects` 経由の起票も、相手の CLI と project の設定に従います。相手も v0.10.0 以上に更新してください。`--commit` のない register 操作は現在の worktree に書き、`--dry-run --commit` は同期しません。
 
-各ブランチは自分の範囲だけを変えます。register のブランチは `project_register_path`、exec-events のブランチは `execution_path/exec/events/` です。`exec run --register` の状態遷移と検証済みの個票編集は register のブランチへ同期し、exec の commit から個票・イベントを除きます。run の記録・成果物は従来の実行先に残ります。専用 worktree は既存のものを再利用し、無ければ Git 共通ディレクトリの `specdojo/sync/<種類>/<識別子>/worktree`（ローカル設定の `sync_worktree_root` があればその下。「同期ブランチの専用 worktree の置き場」を参照）に作成します。どのブランチへの同期も 1 つのロックで直列にします。設定とパスはブランチ上でも解決できる状態にしてください。schedule のイベント読み取りは exec-events のブランチを更新して参照するため、通信が必要です。初期ブランチの作成と push、競合の復旧は `specdojo register branch-push --project <project-id>`（1 本だけなら `--sync <種類>`）で行い、push の先はこの `remote` と `branches` のブランチだけです。手順、develop への取り込み、`register_sync` からの移し替えは [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
+各ブランチは自分の範囲だけを変えます。register のブランチは `project_register_path`、exec-events のブランチは `execution_path/exec/events/` です。`exec run --register` の状態遷移と検証済みの個票編集は register のブランチへ同期し、exec の commit から個票・イベントを除きます。run の記録・成果物は従来の実行先に残ります。専用 worktree は既存のものを再利用し、無ければ `<worktree_base>/.sync/` の下（ローカル設定の `sync_worktree_root` があればその下。「同期ブランチの専用 worktree の置き場」を参照）に作成します。どのブランチへの同期も 1 つのロックで直列にします。設定とパスはブランチ上でも解決できる状態にしてください。schedule のイベント読み取りは exec-events のブランチを更新して参照するため、通信が必要です。初期ブランチの作成と push、競合の復旧は `specdojo register branch-push --project <project-id>`（1 本だけなら `--sync <種類>`）で行い、push の先はこの `remote` と `branches` のブランチだけです。手順、develop への取り込み、`register_sync` からの移し替えは [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
 
 ### 4.2. `register_sync` のキー（互換）
 
-`projects.<project-id>.register_sync` は `sync` の前の形で、登録簿の記帳と schedule の実行イベントを 1 本の専用ブランチへ同期します。動作は `sync` と同じで、範囲が両方になる点と、専用 worktree の置き場が `specdojo/register/<識別子>/worktree` である点だけが違います。新しく有効にする project は `sync` を使ってください。`sync` と `register_sync` を同時に書くと設定の読み込みでエラーになります。
+`projects.<project-id>.register_sync` は `sync` の前の形で、登録簿の記帳と schedule の実行イベントを 1 本の専用ブランチへ同期します。動作は `sync` と同じで、範囲が両方になる点と、専用 worktree の置き場の `sync/<種類>/` が `register/` になる点だけが違います。新しく有効にする project は `sync` を使ってください。`sync` と `register_sync` を同時に書くと設定の読み込みでエラーになります。
 
 | キー      | 既定値                          | 役割                                                                                     |
 | --------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -223,14 +224,14 @@ project の `integration_branch` は、`repos[].integration_branch` とは別の
 
 `projects.<project-id>.run` に指定します。これらのパスは `base_path` の影響を受けず、リポジトリルート基準です。
 
-| キー                         | 既定値         | 役割・利用箇所                                                                                                               |
-| ---------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `exec_defaults`              | なし           | provider、権限、リトライなどを定義する exec defaults ファイルです。agent を起動する `exec run` が参照します。                |
-| `agent_config`               | なし           | `exec_defaults` の旧キーです。互換目的でのみ利用し、新しい設定では `exec_defaults` を使います。                              |
-| `parent_validations`         | `[]`           | この project だけで追加する親 runner の検証です。`exec_defaults` の `pipeline.parent_validations` の後ろへ指定順に加えます。 |
-| `parent_validations_exclude` | `[]`           | 共有の `pipeline.parent_validations` から除外する ID と実行先の組です。除外後に `parent_validations` を追記します。          |
-| `worktree_base`              | `../worktrees` | `exec run --worktree` / `--auto` と `exec trial` が作る worktree の親です。リポジトリ外を指定します。                        |
-| `register_date_timezone`     | `UTC`          | 登録簿の「登録日」「完了日」を日時から暦日へ変換する IANA タイムゾーン名です。例は `Asia/Tokyo` です。                       |
+| キー                         | 既定値         | 役割・利用箇所                                                                                                                                                          |
+| ---------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `exec_defaults`              | なし           | provider、権限、リトライなどを定義する exec defaults ファイルです。agent を起動する `exec run` が参照します。                                                           |
+| `agent_config`               | なし           | `exec_defaults` の旧キーです。互換目的でのみ利用し、新しい設定では `exec_defaults` を使います。                                                                         |
+| `parent_validations`         | `[]`           | この project だけで追加する親 runner の検証です。`exec_defaults` の `pipeline.parent_validations` の後ろへ指定順に加えます。                                            |
+| `parent_validations_exclude` | `[]`           | 共有の `pipeline.parent_validations` から除外する ID と実行先の組です。除外後に `parent_validations` を追記します。                                                     |
+| `worktree_base`              | `../worktrees` | `exec run --worktree` / `--auto` と `exec trial` が作る worktree の親です。リポジトリ外を指定します。同期ブランチの専用 worktree も既定でその下の `.sync/` に置きます。 |
+| `register_date_timezone`     | `UTC`          | 登録簿の「登録日」「完了日」を日時から暦日へ変換する IANA タイムゾーン名です。例は `Asia/Tokyo` です。                                                                  |
 
 `exec_defaults` のファイルには、provider ごとの `providers.<provider>.agent_timeout_seconds` で agent の CLI の 1 回の起動の時間の上限（秒）を書けます。未指定なら上限はありません。上限に達すると、runner は CLI のプロセスグループを SIGTERM、10 秒後に SIGKILL で止め、run を block にして理由にこのキーを残します。書き方と動きは [[specdojo:exec-config-guide|exec設定ガイド]] の「exec-defaults」を参照してください。
 
@@ -396,12 +397,13 @@ agent には、各 worktree の絶対パスを次の環境変数で渡します�
 
 agent の起動コマンドには、provider ごとにプロダクト worktree への書き込み許可を runner が付け足します。`exec-defaults.yaml` の `command_template` を変える必要はありません。
 
-| provider   | 付け足す引数                                                     | 制約                                                                                             |
-| ---------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `claude`   | `--add-dir <path>...` と `--allowedTools 'Edit(//<path>/**)'...` | mode 別 settings の `Edit` 許可は作業ディレクトリ相対のため、絶対パスの許可を別に渡す            |
-| `codex`    | `--add-dir <path>`（リポジトリの数だけ）                         | `--sandbox workspace-write` の書き込みルートに加わる。`.git` は codex の仕様で読み取り専用のまま |
-| `copilot`  | `--add-dir <path>`（リポジトリの数だけ）                         | 書き込みはテンプレートの `--allow-tool write` に従う                                             |
-| `opencode` | なし（`OPENCODE_CONFIG_CONTENT` を起動コマンドの前に付ける）     | 下記の inline config で許可する。`command_template` に `--agent <name>` が無いと起動前に止まる   |
+| provider      | 付け足す引数                                                     | 制約                                                                                                           |
+| ------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `claude`      | `--add-dir <path>...` と `--allowedTools 'Edit(//<path>/**)'...` | mode 別 settings の `Edit` 許可は作業ディレクトリ相対のため、絶対パスの許可を別に渡す                          |
+| `codex`       | `--add-dir <path>`（リポジトリの数だけ）                         | `--sandbox workspace-write` の書き込みルートに加わる。`.git` は codex の仕様で読み取り専用のまま               |
+| `antigravity` | `--add-dir <path>` と単一の `--settings` JSON                    | `agent launch` が役割と宣言済み worktree から生成する。review / report は書き込みと command / MCP を拒否する。 |
+| `copilot`     | `--add-dir <path>`（リポジトリの数だけ）                         | 書き込みはテンプレートの `--allow-tool write` に従う                                                           |
+| `opencode`    | なし（`OPENCODE_CONFIG_CONTENT` を起動コマンドの前に付ける）     | 下記の inline config で許可する。`command_template` に `--agent <name>` が無いと起動前に止まる                 |
 
 OpenCode は起動引数に追加ルートの指定を持たないため、runner は `OPENCODE_CONFIG_CONTENT` で、起動コマンドの `--agent` が選ぶ agent の `permission.external_directory` を「全拒否、プロダクト worktree だけ許可」に差し替え、同じ worktree の `permission.edit` を許可に加えます。`external_directory` は絶対パス（`<path>/**`）、`edit` は作業ディレクトリ（プロジェクトの worktree）からの相対パス（`../<name>/**`）で照合されるため、それぞれの形で渡します。inline config は agent 定義の frontmatter より後に読まれるため上書きされません。継承した `OPENCODE_CONFIG_CONTENT` の他項目は保持します。
 
@@ -492,14 +494,18 @@ exec worktree の中で設定を読む場合（agent が worktree で `specdojo`
 
 ### 7.1. 同期ブランチの専用 worktree の置き場
 
-`sync_worktree_root` を設定すると、`sync`・`register_sync` の専用 worktree を、Git 共通ディレクトリの代わりに `<sync_worktree_root>/<リポジトリの識別子>/sync/<種類>/<識別子>/worktree`（`register_sync` では `<sync_worktree_root>/<リポジトリの識別子>/register/<識別子>/worktree`）に作ります。リポジトリの識別子は Git 共通ディレクトリのパスから作るので、同じディレクトリを複数のリポジトリで共有できます。省略すると今までどおり Git 共通ディレクトリの下に作ります。
+`sync`・`register_sync` の専用 worktree は、既定では project の `run.worktree_base` の下の `<worktree_base>/.sync/<リポジトリの識別子>/sync/<種類>/<識別子>/worktree`（`register_sync` では `<worktree_base>/.sync/<リポジトリの識別子>/register/<識別子>/worktree`）に作ります。ローカル設定の `sync_worktree_root` を設定すると、`<worktree_base>/.sync` の代わりに `<sync_worktree_root>` の下に作ります。リポジトリの識別子は Git 共通ディレクトリのパスから作るので、同じディレクトリを複数のリポジトリで共有できます。
+
+- exec の worktree は `<worktree_base>/<task-id>/` に作り、`.sync` という名前の task ID は受け付けません。exec の worktree の片付け（`exec worktree remove`・統合の後の撤去・`exec worktree prune`）は exec のブランチの worktree だけを消すため、`.sync/` の下の専用 worktree は消しません。
+- 既にブランチを checkout している worktree があれば、置き場が変わってもそれを使い続け、同じブランチを 2 か所で checkout しません。以前の既定の置き場（Git 共通ディレクトリの `specdojo/sync/<種類>/<識別子>/worktree`、`register_sync` では `specdojo/register/<識別子>/worktree`）の worktree も同じです。新しい置き場へ移す手順は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
+
+`sync_worktree_root` の扱いは次のとおりです。
 
 - ローカル設定だけで受け付けます。速い置き場はマシンのファイルシステムで決まり、共有の設定に書くと別の環境（CI・ほかの開発者）にも同じパスを強いるためです。
 - 絶対パスだけを受け付けます。主の作業ツリーの中は、主の作業ツリーに未追跡のファイルとして現れるためエラーにします。
 - ロックは置き場にかかわらず Git 共通ディレクトリの下に残します。ローカル設定の読み違いがあっても、同じリポジトリのプロセスは同じロックを取ります。
-- 既にブランチを checkout している worktree があれば、置き場が変わってもそれを使い続け、同じブランチを 2 か所で checkout しません。新しい置き場へ移す手順は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
 
-Dev Container でリポジトリがホストの bind mount の上にあるとき、コンテナの中のディレクトリ（例: `/home/node/.cache/specdojo-sync`）を指すと、専用 worktree での `git status` などのファイル走査が bind mount を通らなくなります。オブジェクトと worktree の管理情報は Git 共通ディレクトリに残ります。コンテナを作り直すと置き場は消えますが、次の同期がブランチから作り直します。
+`specdojo init --devcontainer` が配る Dev Container は `worktree_base` を named volume に置くため、既定の置き場のままで専用 worktree のファイル走査が bind mount を通りません。`worktree_base` を volume に置かない Dev Container でリポジトリがホストの bind mount の上にあるときは、コンテナの中のディレクトリ（例: `/home/node/.cache/specdojo-sync`）を `sync_worktree_root` に指すと、専用 worktree での `git status` などのファイル走査が bind mount を通らなくなります。オブジェクトと worktree の管理情報は Git 共通ディレクトリに残ります。コンテナを作り直すと置き場は消えますが、次の同期がブランチから作り直します。
 
 ```json
 {

@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-register-resume-audit
+path: docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 91
+graded_at: "2026-12-03T16:35:43.420Z"
+graded_by: opus-review-executor
+content_hash: 910a69ff65fa3d2fd97ea26b78c8e00689f0dcd0ed6ad9283159686c69ef63be
+source_hashes:
+  catalog-entry: 8214c40e801b596e041ded2250d101d9884c743e6d33f983e551366b226d4c6a
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 83
+  business:
+    score: 92
+  consistency:
+    score: 75
+  architecture:
+    score: 92
+  usability:
+    score: 88
+  implementation:
+    score: 100
+  quality:
+    score: 100
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 3
+    score: 75
+  vp-pm-control-reporting:
+    level: 3
+    score: 75
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 3
+    score: 75
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 9
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 55
+    anchor: >-
+      監査だけなら `S-01` → `S-05`、識別復旧は `S-02` を追加し、終了済み項目の再開は `S-03` → `S-04`、活動中の中断実行は `S-03` を省いて `S-04` へ進む。再開しない判断でも
+      `S-05` へ進む。実行再開では最新 run の必要記録が欠けても古い run へ遡って代用せず、記録の復旧を求める。個別番号の対応は [[bps-register-required|登録簿・必須プロセス]] の `U-01`
+      と同じく未確定である。
+    message: >-
+      カタログ dct-business-model-bps は本流れを P-02-01 とするが本文は P-02 を使い、個別番号の未確定を bps-register-required の U-01
+      へ委ねる一文だけで本書の未決事項に載せていないため、影響するステップ（5章の CDFD プロセス列）と当面の扱いを本書の未決事項にも記す。
+    message_ja: >-
+      カタログ dct-business-model-bps は本流れを P-02-01 とするが本文は P-02 を使い、個別番号の未確定を bps-register-required の U-01
+      へ委ねる一文だけで本書の未決事項に載せていないため、影響するステップ（5章の CDFD プロセス列）と当面の扱いを本書の未決事項にも記す。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-pm-control-reporting
+    line: 90
+    anchor: >-
+      - `U-01` _UNDECIDED_: ID の重複時にどちらの事項を移すかは `src/register/renumber.ts` と
+      [[specdojo:register-operation-guide|登録簿運用ガイド]] だけでは決まらない。`S-02` では担当者が根拠を確認して対象を一意に選べるまで変更せず、`E-03` とする。CLI
+      が実行できることを対象選定の承認とみなさない。判断後に対象・旧新 ID・参照範囲を復旧記録へ補う。
+    message: U-01 は決定の担当と期限を登録簿で追う前提だが、引き継ぎ先の PJR 個票が示されておらず、bps-register-required の U-01 が PJR-AK5V を示すのと揃っていないため、追跡先の項目を明記する。
+    message_ja: U-01 は決定の担当と期限を登録簿で追う前提だが、引き継ぎ先の PJR 個票が示されておらず、bps-register-required の U-01 が PJR-AK5V を示すのと揃っていないため、追跡先の項目を明記する。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 50
+    anchor: >-
+      | `S-02`      | `P-02`        | PM                            | 不整合と復旧案               |
+      識別復旧が必要な場合、対象と移動先・参照への影響を事前確認し、個票と履歴・参照を整合させる               | 旧 ID と新 ID の対応が履歴に残り、対象と参照を一意に追える | `E-03` |
+    message: S-02 は担当を PM としているが、U-01（90行）では対象選定を「担当者」が判断するとしており、ID 重複時の移動対象を誰が判断し誰が記帳するかが区別されていないため、判断主体を明記する。
+    message_ja: S-02 は担当を PM としているが、U-01（90行）では対象選定を「担当者」が判断するとしており、ID 重複時の移動対象を誰が判断し誰が記帳するかが区別されていないため、判断主体を明記する。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 26
+    anchor: >-
+      [[bes-index|業務イベント一覧]] の `bes-register-item-found`・`bes-decision-made` に由来する既存項目への処理であり、本書固有の BES
+      イベントは追加しない。両起点とも追跡可能性の確認結果へ収束し、再開・再採番は必要時だけ行う。
+    message: >-
+      bes-index は bes-register-item-found
+      の前提を「同じ事項の登録項目がまだない」とするが、本書は既存項目への処理をこのイベントに由来するとしており相反するため、既存項目の受け渡し（bps-register-required の T-01
+      不成立時の扱い）を経由する旨を明記する。
+    message_ja: >-
+      bes-index は bes-register-item-found
+      の前提を「同じ事項の登録項目がまだない」とするが、本書は既存項目への処理をこのイベントに由来するとしており相反するため、既存項目の受け渡し（bps-register-required の T-01
+      不成立時の扱い）を経由する旨を明記する。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-single-responsibility
+    line: 26
+    anchor: >-
+      [[bes-index|業務イベント一覧]] の `bes-register-item-found`・`bes-decision-made` に由来する既存項目への処理であり、本書固有の BES
+      イベントは追加しない。両起点とも追跡可能性の確認結果へ収束し、再開・再採番は必要時だけ行う。
+    message: 項目再開と ID・参照の復旧は確定する成果と変更理由が独立しうるのに、両起点が一つの確認結果へ収束する根拠が一文だけのため、一文書にまとめる理由を補うか、境界候補（再開と識別復旧）をカタログの見直し材料として残す。
+    message_ja: 項目再開と ID・参照の復旧は確定する成果と変更理由が独立しうるのに、両起点が一つの確認結果へ収束する根拠が一文だけのため、一文書にまとめる理由を補うか、境界候補（再開と識別復旧）をカタログの見直し材料として残す。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 17
+    anchor: >-
+      [[specdojo:register-operation-guide|登録簿運用ガイド]] の再開・履歴・ID 復旧と [[specdojo:exec-operation-guide|exec運用ガイド]]
+      の実行再開を、`src/register/transition-commands.ts`、`src/register/history.ts`、`src/register/renumber.ts`、`src/register/events.ts`、`src/exec/register-resume.ts`、`src/exec/run/register-resume.ts`
+      と照合した。[[prj-0001:pjr-ewzg-register-resume-ticket-edits-lost|PJR-EWZG]] と
+      [[prj-0001:xer-pjr-ewzg-20261116t112739z-1829802f|実行記録]] は、再開時に対応結果を保持する必要と、個票本文・状態・履歴を分けて照合する根拠である。
+    message: >-
+      本文に `src/register/renumber.ts` などの実装ファイル名を列挙しており rulebook 禁止事項の実装名記載に近接するため、根拠の出典は運用ガイドや PJR
+      の参照に留めるか、実装照合は実行記録側へ移す。
+    message_ja: >-
+      本文に `src/register/renumber.ts` などの実装ファイル名を列挙しており rulebook 禁止事項の実装名記載に近接するため、根拠の出典は運用ガイドや PJR
+      の参照に留めるか、実装照合は実行記録側へ移す。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 90
+    anchor: >-
+      - `U-01` _UNDECIDED_: ID の重複時にどちらの事項を移すかは `src/register/renumber.ts` と
+      [[specdojo:register-operation-guide|登録簿運用ガイド]] だけでは決まらない。`S-02` では担当者が根拠を確認して対象を一意に選べるまで変更せず、`E-03` とする。CLI
+      が実行できることを対象選定の承認とみなさない。判断後に対象・旧新 ID・参照範囲を復旧記録へ補う。
+    message: 未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）でなく箇条書きであり、影響する章・ステップの欄が分かれていないため、template の表に揃える。
+    message_ja: 未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）でなく箇条書きであり、影響する章・ステップの欄が分かれていないため、template の表に揃える。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-readability
+    line: 73
+    anchor: >-
+      | `E-02`  | `S-04`                 | 最新実行の記録・保持成果が不足、統合先との同期が競合、または再開した実行が再び失敗した       | 実行の再開またはその後の統合          
+      | runner、PM | 成果と記録を保持し、不足・競合を復旧先へ渡す。実行再開の拒否と再開後の待機を区別する             | 必要記録・整合性を回復した後に同じ対象を再確認する。再開後失敗は待機理由を残す |
+    message: E-02 は記録不足・同期競合・再開後の再失敗の三事象を一行に混在させ、処置と再開条件も「拒否と待機を区別する」と併記しているため、事象ごとに停止範囲と再開条件の対応が読み取りにくく、行を分けるか対応を明示する。
+    message_ja: E-02 は記録不足・同期競合・再開後の再失敗の三事象を一行に混在させ、処置と再開条件も「拒否と待機を区別する」と併記しているため、事象ごとに停止範囲と再開条件の対応が読み取りにくく、行を分けるか対応を明示する。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 82
+    anchor: >-
+      | 中断実行の再開   | 活動中項目に最新 run と保持成果がある      | 項目の reopen を重ねず、既存の結果を保持して該当段へ渡す                       |
+      実行記録、保持成果、状態の履歴             |
+    message: >-
+      「再開」と「reopen」、「実行」と「run」（52・55・82・85行）、「イベント」と「event」（66行）が混在し、業務文書で run・runner
+      の意味が定義されていないため、日本語の業務用語に統一するか初出で定義する。
+    message_ja: >-
+      「再開」と「reopen」、「実行」と「run」（52・55・82・85行）、「イベント」と「event」（66行）が混在し、業務文書で run・runner
+      の意味が定義されていないため、日本語の業務用語に統一するか初出で定義する。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-register-resume-audit-grade-criteria
+size_metrics:
+  characters: 4603
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.21
+  previous_characters: 4603
+  growth_ratio: 1
+  operations_characters: 740
+  operations_ratio: 0.16

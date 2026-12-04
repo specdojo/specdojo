@@ -289,6 +289,59 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe("exec archive", () => {
+  it.each([
+    ["--task", false],
+    ["--deliverable", false],
+    ["--plan", false],
+    ["--task", true],
+    ["--deliverable", true],
+    ["--plan", true],
+  ] as const)(
+    "%s with delete=%s preserves behavior and warns only for retention",
+    async (target, deletePlan) => {
+      const { repo, executionPath } = setupRepository();
+      const records = taskRecordPaths(executionPath, "doc");
+      mkdirSync(records.directory, { recursive: true });
+      writeFileSync(records.plan, "# Plan\n", "utf8");
+      writeFileSync(records.result, "# Result\n", "utf8");
+      const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      try {
+        process.chdir(repo);
+        await runExec([
+          "archive",
+          "--project",
+          "test",
+          target,
+          target === "--plan" ? records.plan : "doc",
+          ...(deletePlan ? ["--delete"] : []),
+        ]);
+
+        expect(process.exitCode).toBe(0);
+        expect(readFileSync(records.result, "utf8")).toBe("# Result\n");
+        expect(stdout.mock.calls.map(([chunk]) => String(chunk)).join("")).toBe(
+          deletePlan
+            ? `Deleted: ${records.plan}\n`
+            : `Archived: ${records.plan} -> ${records.plan}\n`,
+        );
+        if (deletePlan) {
+          expect(existsSync(records.plan)).toBe(false);
+          expect(stderr).not.toHaveBeenCalled();
+        } else {
+          expect(readFileSync(records.plan, "utf8")).toBe("# Plan\n");
+          expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toBe(
+            "WARN: exec archive without --delete is deprecated and has no effect. Run records remain in their run directory without this command.\n",
+          );
+        }
+      } finally {
+        process.chdir(originalCwd);
+        rmSync(repo, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
 describe("exec run (in-place, default)", () => {
   it("reports an agent registry schema error instead of replacing it with nickname not found", async () => {
     const { repo } = setupRepository();
@@ -336,357 +389,379 @@ describe("exec run (in-place, default)", () => {
     }
   });
 
-  it("returns routine skip without creating Job artifacts when the precondition output is empty", async () => {
-    const { repo, executionPath } = setupRepository();
-    writeFileSync(
-      join(repo, "jobs", "job-command-empty.yaml"),
-      [
-        "id: job-command-empty",
-        "name: Empty command selection",
-        "task:",
-        "  mode: command",
-        "  precondition:",
-        "    command: \"printf '  \\\\n'\"",
-        "    skip_when: empty-output",
-        "  command: touch command-ran.txt",
-        "run:",
-        '  idempotency_key: "{{job_id}}"',
-        "",
-      ].join("\n"),
-      "utf8",
-    );
-    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
-    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
-    try {
-      process.chdir(repo);
-      await runExec([
-        "run",
-        "--project",
-        "test",
-        "--job",
-        "job-command-empty",
-        "--job-trigger",
-        "routine",
-      ]);
+  // The command uses POSIX sh syntax (printf, touch); on Windows job steps run in cmd.exe.
+  it.skipIf(process.platform === "win32")(
+    "returns routine skip without creating Job artifacts when the precondition output is empty",
+    async () => {
+      const { repo, executionPath } = setupRepository();
+      writeFileSync(
+        join(repo, "jobs", "job-command-empty.yaml"),
+        [
+          "id: job-command-empty",
+          "name: Empty command selection",
+          "task:",
+          "  mode: command",
+          "  precondition:",
+          "    command: \"printf '  \\\\n'\"",
+          "    skip_when: empty-output",
+          "  command: touch command-ran.txt",
+          "run:",
+          '  idempotency_key: "{{job_id}}"',
+          "",
+        ].join("\n"),
+        "utf8",
+      );
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      try {
+        process.chdir(repo);
+        await runExec([
+          "run",
+          "--project",
+          "test",
+          "--job",
+          "job-command-empty",
+          "--job-trigger",
+          "routine",
+        ]);
 
-      expect(process.exitCode).toBe(75);
-      expect(existsSync(join(repo, "command-ran.txt"))).toBe(false);
-      expect(existsSync(join(executionPath, "jobs", "runs"))).toBe(false);
-      expect(existsSync(join(executionPath, "exec", "plans"))).toBe(false);
-      expect(existsSync(join(executionPath, "exec", "results"))).toBe(false);
-      expect(existsSync(join(executionPath, "exec", "evidence", "JBR-command-empty"))).toBe(false);
-    } finally {
-      process.chdir(originalCwd);
-      rmSync(repo, { recursive: true, force: true });
-    }
-  });
+        expect(process.exitCode).toBe(75);
+        expect(existsSync(join(repo, "command-ran.txt"))).toBe(false);
+        expect(existsSync(join(executionPath, "jobs", "runs"))).toBe(false);
+        expect(existsSync(join(executionPath, "exec", "plans"))).toBe(false);
+        expect(existsSync(join(executionPath, "exec", "results"))).toBe(false);
+        expect(existsSync(join(executionPath, "exec", "evidence", "JBR-command-empty"))).toBe(
+          false,
+        );
+      } finally {
+        process.chdir(originalCwd);
+        rmSync(repo, { recursive: true, force: true });
+      }
+    },
+  );
 
-  it("executes a command Job in the runner and records separate stream evidence", async () => {
-    const { repo, executionPath } = setupRepository();
-    writeFileSync(
-      join(repo, "jobs", "job-command.yaml"),
-      [
-        "id: job-command",
-        "name: Command",
-        "task:",
-        "  mode: command",
-        "  command: |",
-        "    printf 'command stdout\\n'",
-        "    printf 'api_key=super-secret-value\\n'",
-        "    printf 'command stderr\\n' >&2",
-        "    printf 'done\\n' > command-artifact.txt",
-        "  paths: [command-artifact.txt]",
-        "run:",
-        '  idempotency_key: "{{job_id}}"',
-        "",
-      ].join("\n"),
-      "utf8",
-    );
-    vi.spyOn(execWorktree, "gitOutput").mockImplementation((_repoRoot, args) =>
-      args[0] === "status" ? "?? command-artifact.txt\0" : " command-artifact.txt | 1 +\n",
-    );
-    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
-    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
-    try {
-      process.chdir(repo);
-      await runExec(["run", "--project", "test", "--job", "job-command"]);
+  // The command uses POSIX sh syntax (printf, >&2, >); on Windows job steps run in cmd.exe.
+  it.skipIf(process.platform === "win32")(
+    "executes a command Job in the runner and records separate stream evidence",
+    async () => {
+      const { repo, executionPath } = setupRepository();
+      writeFileSync(
+        join(repo, "jobs", "job-command.yaml"),
+        [
+          "id: job-command",
+          "name: Command",
+          "task:",
+          "  mode: command",
+          "  command: |",
+          "    printf 'command stdout\\n'",
+          "    printf 'api_key=super-secret-value\\n'",
+          "    printf 'command stderr\\n' >&2",
+          "    printf 'done\\n' > command-artifact.txt",
+          "  paths: [command-artifact.txt]",
+          "run:",
+          '  idempotency_key: "{{job_id}}"',
+          "",
+        ].join("\n"),
+        "utf8",
+      );
+      vi.spyOn(execWorktree, "gitOutput").mockImplementation((_repoRoot, args) =>
+        args[0] === "status" ? "?? command-artifact.txt\0" : " command-artifact.txt | 1 +\n",
+      );
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      try {
+        process.chdir(repo);
+        await runExec(["run", "--project", "test", "--job", "job-command"]);
 
-      expect(readFileSync(join(repo, "command-artifact.txt"), "utf8")).toBe("done\n");
-      const runs = readdirSync(join(executionPath, "jobs", "runs"));
-      const run = JSON.parse(
-        readFileSync(join(executionPath, "jobs", "runs", runs[0]), "utf8"),
-      ) as {
-        state: string;
-        task: { mode: string; command: string };
-        attempts: Array<{ exit_code: number; evidence_ref: string }>;
-      };
-      expect(run.state).toBe("succeeded");
-      expect(run.task).toMatchObject({ mode: "command" });
-      expect(run.attempts[0].exit_code).toBe(0);
-      const evidence = JSON.parse(
-        readFileSync(join(repo, run.attempts[0].evidence_ref), "utf8"),
-      ) as {
-        command: {
-          value: string;
-          exit_code: number;
-          stdout_ref: string;
-          stderr_ref: string;
-          stdout: string;
-          stderr: string;
+        expect(readFileSync(join(repo, "command-artifact.txt"), "utf8")).toBe("done\n");
+        const runs = readdirSync(join(executionPath, "jobs", "runs"));
+        const run = JSON.parse(
+          readFileSync(join(executionPath, "jobs", "runs", runs[0]), "utf8"),
+        ) as {
+          state: string;
+          task: { mode: string; command: string };
+          attempts: Array<{ exit_code: number; evidence_ref: string }>;
         };
-        log_refs: Array<{ kind: string }>;
-      };
-      expect(evidence.command.value).toContain("command-artifact.txt");
-      expect(evidence.command.exit_code).toBe(0);
-      expect(evidence.command.stdout).toContain("command stdout");
-      expect(evidence.command.stdout).toContain("api_key=[REDACTED]");
-      expect(evidence.command.stdout).not.toContain("super-secret-value");
-      expect(evidence.command.stderr).toContain("command stderr");
-      expect(readFileSync(join(repo, evidence.command.stdout_ref), "utf8")).toContain(
-        "command stdout",
-      );
-      expect(readFileSync(join(repo, evidence.command.stderr_ref), "utf8")).toContain(
-        "command stderr",
-      );
-      expect(evidence.log_refs.map((ref) => ref.kind)).toEqual([
-        "command-stdout",
-        "command-stderr",
-      ]);
-      expect(process.exitCode).toBeUndefined();
-    } finally {
-      process.chdir(originalCwd);
-      rmSync(repo, { recursive: true, force: true });
-    }
-  });
+        expect(run.state).toBe("succeeded");
+        expect(run.task).toMatchObject({ mode: "command" });
+        expect(run.attempts[0].exit_code).toBe(0);
+        const evidence = JSON.parse(
+          readFileSync(join(repo, run.attempts[0].evidence_ref), "utf8"),
+        ) as {
+          command: {
+            value: string;
+            exit_code: number;
+            stdout_ref: string;
+            stderr_ref: string;
+            stdout: string;
+            stderr: string;
+          };
+          log_refs: Array<{ kind: string }>;
+        };
+        expect(evidence.command.value).toContain("command-artifact.txt");
+        expect(evidence.command.exit_code).toBe(0);
+        expect(evidence.command.stdout).toContain("command stdout");
+        expect(evidence.command.stdout).toContain("api_key=[REDACTED]");
+        expect(evidence.command.stdout).not.toContain("super-secret-value");
+        expect(evidence.command.stderr).toContain("command stderr");
+        expect(readFileSync(join(repo, evidence.command.stdout_ref), "utf8")).toContain(
+          "command stdout",
+        );
+        expect(readFileSync(join(repo, evidence.command.stderr_ref), "utf8")).toContain(
+          "command stderr",
+        );
+        expect(evidence.log_refs.map((ref) => ref.kind)).toEqual([
+          "command-stdout",
+          "command-stderr",
+        ]);
+        expect(process.exitCode).toBeUndefined();
+      } finally {
+        process.chdir(originalCwd);
+        rmSync(repo, { recursive: true, force: true });
+      }
+    },
+  );
 
-  it("fails directly on a non-zero command without starting the analysis reporter", async () => {
-    const { repo, executionPath } = setupRepository();
-    const reporterOutput = JSON.stringify({
-      schema_version: 1,
-      mode: "edit",
-      summary: ["reporter should not run"],
-      changed_files: [],
-      handoff: [],
-      approach: "unexpected reporter invocation",
-    });
-    const reporterOutputBase64 = Buffer.from(reporterOutput, "utf8").toString("base64");
-    configurePipeline(
-      repo,
-      `node -e "const fs=require('node:fs');fs.writeFileSync('reporter-ran.txt','yes');` +
-        `fs.writeSync(1,Buffer.from('${reporterOutputBase64}','base64'))"`,
-    );
-    writeFileSync(
-      join(repo, "jobs", "job-command-failure.yaml"),
-      [
-        "id: job-command-failure",
-        "name: Command failure",
-        "task:",
-        "  mode: command",
-        "  command: |",
-        "    printf 'before failure\\n'",
-        "    printf 'failure detail\\n' >&2",
-        "    exit 7",
-        "  analysis:",
-        "    agent: pipeline-reporter",
-        "    description: command evidence から実行結果を報告する。",
-        "run:",
-        '  idempotency_key: "{{job_id}}"',
-        "",
-      ].join("\n"),
-      "utf8",
-    );
-    vi.spyOn(execWorktree, "gitOutput").mockReturnValue("");
-    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
-    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
-    try {
-      process.chdir(repo);
-      await runExec(["run", "--project", "test", "--job", "job-command-failure"]);
-
-      expect(existsSync(join(repo, "reporter-ran.txt"))).toBe(false);
-      const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
-      const run = JSON.parse(
-        readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
-      ) as {
-        run_id: string;
-        state: string;
-        attempts: Array<{ exit_code: number; evidence_ref: string }>;
-      };
-      expect(run.state).toBe("failed");
-      expect(run.attempts[0].exit_code).toBe(7);
-      const evidence = JSON.parse(
-        readFileSync(join(repo, run.attempts[0].evidence_ref), "utf8"),
-      ) as { command: { stdout_ref: string; stderr_ref: string } };
-      expect(readFileSync(join(repo, evidence.command.stdout_ref), "utf8")).toContain(
-        "before failure",
-      );
-      expect(readFileSync(join(repo, evidence.command.stderr_ref), "utf8")).toContain(
-        "failure detail",
-      );
-      const result = readFileSync(recordPathForRead(executionPath, "result", run.run_id), "utf8");
-      expect(result).toContain("status: blocked");
-      expect(result).toContain("command exited with code 7");
-      expect(process.exitCode).toBe(7);
-    } finally {
-      process.chdir(originalCwd);
-      rmSync(repo, { recursive: true, force: true });
-    }
-  });
-
-  it("runs the analysis reporter and records partial for its configured exit code", async () => {
-    const { repo, executionPath } = setupRepository();
-    const reporterOutput = JSON.stringify({
-      schema_version: 1,
-      mode: "edit",
-      summary: ["完了分と再試行対象を確認した。"],
-      changed_files: [],
-      handoff: ["失敗した対象は次の Run で再試行する。"],
-      approach: "部分成功の command evidence を確認した。",
-    });
-    const reporterOutputBase64 = Buffer.from(reporterOutput, "utf8").toString("base64");
-    configurePipeline(
-      repo,
-      `node -e "const fs=require('node:fs');const prompt=fs.readFileSync(0,'utf8');` +
-        `fs.writeFileSync('partial-reporter-prompt.txt',prompt);` +
-        `fs.writeSync(1,Buffer.from('${reporterOutputBase64}','base64'))"`,
-    );
-    writeFileSync(
-      join(repo, "jobs", "job-command-partial.yaml"),
-      [
-        "id: job-command-partial",
-        "name: Command partial",
-        "task:",
-        "  mode: command",
-        "  partial_exit_code: 2",
-        "  command: |",
-        "    printf 'one passed, one failed\\n'",
-        "    exit 2",
-        "  analysis:",
-        "    agent: pipeline-reporter",
-        "    description: command evidence から完了分と失敗分を報告する。",
-        "run:",
-        '  idempotency_key: "{{job_id}}"',
-        "",
-      ].join("\n"),
-      "utf8",
-    );
-    vi.spyOn(execWorktree, "gitOutput").mockReturnValue("");
-    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
-    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
-    try {
-      process.chdir(repo);
-      await runExec(["run", "--project", "test", "--job", "job-command-partial"]);
-
-      const prompt = readFileSync(join(repo, "partial-reporter-prompt.txt"), "utf8");
-      expect(prompt).toContain('"exit_code": 2');
-      expect(prompt).toContain('"stdout": "one passed, one failed\\n"');
-      const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
-      const run = JSON.parse(
-        readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
-      ) as {
-        run_id: string;
-        state: string;
-        attempts: Array<{ exit_code: number; evidence_ref: string }>;
-      };
-      expect(run.state).toBe("partial");
-      expect(run.attempts[0].exit_code).toBe(2);
-      const evidence = JSON.parse(
-        readFileSync(join(repo, run.attempts[0].evidence_ref), "utf8"),
-      ) as {
-        stage: { status: string; exit_code: number };
-        validations: Array<{ status: string; summary: string }>;
-        command: { exit_code: number };
-      };
-      expect(evidence.stage).toMatchObject({ status: "succeeded", exit_code: 0 });
-      expect(evidence.validations[0]).toMatchObject({
-        status: "passed",
-        summary: "exit 2 (accepted)",
+  // The command uses POSIX sh syntax (printf, >&2, multi-line exit); on Windows job steps run in cmd.exe.
+  it.skipIf(process.platform === "win32")(
+    "fails directly on a non-zero command without starting the analysis reporter",
+    async () => {
+      const { repo, executionPath } = setupRepository();
+      const reporterOutput = JSON.stringify({
+        schema_version: 1,
+        mode: "edit",
+        summary: ["reporter should not run"],
+        changed_files: [],
+        handoff: [],
+        approach: "unexpected reporter invocation",
       });
-      expect(evidence.command.exit_code).toBe(2);
-      expect(process.exitCode).toBeUndefined();
-    } finally {
-      process.chdir(originalCwd);
-      rmSync(repo, { recursive: true, force: true });
-    }
-  });
+      const reporterOutputBase64 = Buffer.from(reporterOutput, "utf8").toString("base64");
+      configurePipeline(
+        repo,
+        `node -e "const fs=require('node:fs');fs.writeFileSync('reporter-ran.txt','yes');` +
+          `fs.writeSync(1,Buffer.from('${reporterOutputBase64}','base64'))"`,
+      );
+      writeFileSync(
+        join(repo, "jobs", "job-command-failure.yaml"),
+        [
+          "id: job-command-failure",
+          "name: Command failure",
+          "task:",
+          "  mode: command",
+          "  command: |",
+          "    printf 'before failure\\n'",
+          "    printf 'failure detail\\n' >&2",
+          "    exit 7",
+          "  analysis:",
+          "    agent: pipeline-reporter",
+          "    description: command evidence から実行結果を報告する。",
+          "run:",
+          '  idempotency_key: "{{job_id}}"',
+          "",
+        ].join("\n"),
+        "utf8",
+      );
+      vi.spyOn(execWorktree, "gitOutput").mockReturnValue("");
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      try {
+        process.chdir(repo);
+        await runExec(["run", "--project", "test", "--job", "job-command-failure"]);
 
-  it("runs only analysis reporter after a successful command that starts a nested process", async () => {
-    const { repo, executionPath } = setupRepository();
-    const reporterOutput = JSON.stringify({
-      schema_version: 1,
-      mode: "edit",
-      summary: ["成果物を更新し、検証を完了した。"],
-      changed_files: [
-        {
-          path: "nested-agent.txt",
-          summary: "runner command の実行後に検出した変更を記録した。",
-        },
-      ],
-      handoff: [],
-      approach: "command evidence の stdout と stderr を確認した。",
-    });
-    const reporterOutputBase64 = Buffer.from(reporterOutput, "utf8").toString("base64");
-    configurePipeline(
-      repo,
-      `node -e "const fs=require('node:fs');const prompt=fs.readFileSync(0,'utf8');` +
-        `fs.writeFileSync('reporter-prompt.txt',prompt);` +
-        `fs.writeSync(1,Buffer.from('${reporterOutputBase64}','base64'))"`,
-    );
-    writeFileSync(
-      join(repo, "jobs", "job-command-analysis.yaml"),
-      [
-        "id: job-command-analysis",
-        "name: Command analysis",
-        "task:",
-        "  mode: command",
-        "  command: |",
-        "    node -e \"require('node:fs').writeFileSync('nested-agent.txt', 'nested process ran\\\\n')\"",
-        "    printf 'analysis input\\n'",
-        "    printf 'analysis warning\\n' >&2",
-        "  analysis:",
-        "    agent: pipeline-reporter",
-        "    description: command evidence から実行結果を報告する。",
-        "  paths: [nested-agent.txt]",
-        "run:",
-        '  idempotency_key: "{{job_id}}"',
-        "",
-      ].join("\n"),
-      "utf8",
-    );
-    vi.spyOn(execWorktree, "gitOutput").mockImplementation((_repoRoot, args) =>
-      args[0] === "status" ? "?? nested-agent.txt\0" : " nested-agent.txt | 1 +\n",
-    );
-    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
-    vi.spyOn(process.stderr, "write").mockImplementation(() => true);
-    try {
-      process.chdir(repo);
-      await runExec(["run", "--project", "test", "--job", "job-command-analysis"]);
+        expect(existsSync(join(repo, "reporter-ran.txt"))).toBe(false);
+        const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
+        const run = JSON.parse(
+          readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
+        ) as {
+          run_id: string;
+          state: string;
+          attempts: Array<{ exit_code: number; evidence_ref: string }>;
+        };
+        expect(run.state).toBe("failed");
+        expect(run.attempts[0].exit_code).toBe(7);
+        const evidence = JSON.parse(
+          readFileSync(join(repo, run.attempts[0].evidence_ref), "utf8"),
+        ) as { command: { stdout_ref: string; stderr_ref: string } };
+        expect(readFileSync(join(repo, evidence.command.stdout_ref), "utf8")).toContain(
+          "before failure",
+        );
+        expect(readFileSync(join(repo, evidence.command.stderr_ref), "utf8")).toContain(
+          "failure detail",
+        );
+        const result = readFileSync(recordPathForRead(executionPath, "result", run.run_id), "utf8");
+        expect(result).toContain("status: blocked");
+        expect(result).toContain("command exited with code 7");
+        expect(process.exitCode).toBe(7);
+      } finally {
+        process.chdir(originalCwd);
+        rmSync(repo, { recursive: true, force: true });
+      }
+    },
+  );
 
-      expect(readFileSync(join(repo, "nested-agent.txt"), "utf8")).toBe("nested process ran\n");
-      expect(existsSync(join(repo, "pipeline-artifact.md"))).toBe(false);
-      const reporterPrompt = readFileSync(join(repo, "reporter-prompt.txt"), "utf8");
-      expect(reporterPrompt).toContain('"stdout_ref"');
-      expect(reporterPrompt).toContain('"stderr_ref"');
-      expect(reporterPrompt).toContain('"stdout": "analysis input\\n"');
-      expect(reporterPrompt).toContain('"stderr": "analysis warning\\n"');
-      const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
-      const run = JSON.parse(
-        readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
-      ) as { run_id: string; state: string };
-      expect(run.state).toBe("succeeded");
-      const result = readFileSync(recordPathForRead(executionPath, "result", run.run_id), "utf8");
-      expect(result).toContain("status: complete");
-      expect(result).toContain("成果物を更新し、検証を完了した。");
-      const state = JSON.parse(
-        readFileSync(taskRecordPaths(executionPath, run.run_id, run.run_id, "job").state, "utf8"),
-      ) as { stages: { executor: { actor: string }; reporter: { status: string } } };
-      expect(state.stages.executor.actor).toBe("specdojo-runner");
-      expect(state.stages.reporter.status).toBe("succeeded");
-      expect(process.exitCode).toBeUndefined();
-    } finally {
-      process.chdir(originalCwd);
-      rmSync(repo, { recursive: true, force: true });
-    }
-  });
+  // The command uses POSIX sh syntax (printf, multi-line exit); on Windows job steps run in cmd.exe.
+  it.skipIf(process.platform === "win32")(
+    "runs the analysis reporter and records partial for its configured exit code",
+    async () => {
+      const { repo, executionPath } = setupRepository();
+      const reporterOutput = JSON.stringify({
+        schema_version: 1,
+        mode: "edit",
+        summary: ["完了分と再試行対象を確認した。"],
+        changed_files: [],
+        handoff: ["失敗した対象は次の Run で再試行する。"],
+        approach: "部分成功の command evidence を確認した。",
+      });
+      const reporterOutputBase64 = Buffer.from(reporterOutput, "utf8").toString("base64");
+      configurePipeline(
+        repo,
+        `node -e "const fs=require('node:fs');const prompt=fs.readFileSync(0,'utf8');` +
+          `fs.writeFileSync('partial-reporter-prompt.txt',prompt);` +
+          `fs.writeSync(1,Buffer.from('${reporterOutputBase64}','base64'))"`,
+      );
+      writeFileSync(
+        join(repo, "jobs", "job-command-partial.yaml"),
+        [
+          "id: job-command-partial",
+          "name: Command partial",
+          "task:",
+          "  mode: command",
+          "  partial_exit_code: 2",
+          "  command: |",
+          "    printf 'one passed, one failed\\n'",
+          "    exit 2",
+          "  analysis:",
+          "    agent: pipeline-reporter",
+          "    description: command evidence から完了分と失敗分を報告する。",
+          "run:",
+          '  idempotency_key: "{{job_id}}"',
+          "",
+        ].join("\n"),
+        "utf8",
+      );
+      vi.spyOn(execWorktree, "gitOutput").mockReturnValue("");
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      try {
+        process.chdir(repo);
+        await runExec(["run", "--project", "test", "--job", "job-command-partial"]);
+
+        const prompt = readFileSync(join(repo, "partial-reporter-prompt.txt"), "utf8");
+        expect(prompt).toContain('"exit_code": 2');
+        expect(prompt).toContain('"stdout": "one passed, one failed\\n"');
+        const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
+        const run = JSON.parse(
+          readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
+        ) as {
+          run_id: string;
+          state: string;
+          attempts: Array<{ exit_code: number; evidence_ref: string }>;
+        };
+        expect(run.state).toBe("partial");
+        expect(run.attempts[0].exit_code).toBe(2);
+        const evidence = JSON.parse(
+          readFileSync(join(repo, run.attempts[0].evidence_ref), "utf8"),
+        ) as {
+          stage: { status: string; exit_code: number };
+          validations: Array<{ status: string; summary: string }>;
+          command: { exit_code: number };
+        };
+        expect(evidence.stage).toMatchObject({ status: "succeeded", exit_code: 0 });
+        expect(evidence.validations[0]).toMatchObject({
+          status: "passed",
+          summary: "exit 2 (accepted)",
+        });
+        expect(evidence.command.exit_code).toBe(2);
+        expect(process.exitCode).toBeUndefined();
+      } finally {
+        process.chdir(originalCwd);
+        rmSync(repo, { recursive: true, force: true });
+      }
+    },
+  );
+
+  // The command uses POSIX sh syntax (printf, >&2); on Windows job steps run in cmd.exe.
+  it.skipIf(process.platform === "win32")(
+    "runs only analysis reporter after a successful command that starts a nested process",
+    async () => {
+      const { repo, executionPath } = setupRepository();
+      const reporterOutput = JSON.stringify({
+        schema_version: 1,
+        mode: "edit",
+        summary: ["成果物を更新し、検証を完了した。"],
+        changed_files: [
+          {
+            path: "nested-agent.txt",
+            summary: "runner command の実行後に検出した変更を記録した。",
+          },
+        ],
+        handoff: [],
+        approach: "command evidence の stdout と stderr を確認した。",
+      });
+      const reporterOutputBase64 = Buffer.from(reporterOutput, "utf8").toString("base64");
+      configurePipeline(
+        repo,
+        `node -e "const fs=require('node:fs');const prompt=fs.readFileSync(0,'utf8');` +
+          `fs.writeFileSync('reporter-prompt.txt',prompt);` +
+          `fs.writeSync(1,Buffer.from('${reporterOutputBase64}','base64'))"`,
+      );
+      writeFileSync(
+        join(repo, "jobs", "job-command-analysis.yaml"),
+        [
+          "id: job-command-analysis",
+          "name: Command analysis",
+          "task:",
+          "  mode: command",
+          "  command: |",
+          "    node -e \"require('node:fs').writeFileSync('nested-agent.txt', 'nested process ran\\\\n')\"",
+          "    printf 'analysis input\\n'",
+          "    printf 'analysis warning\\n' >&2",
+          "  analysis:",
+          "    agent: pipeline-reporter",
+          "    description: command evidence から実行結果を報告する。",
+          "  paths: [nested-agent.txt]",
+          "run:",
+          '  idempotency_key: "{{job_id}}"',
+          "",
+        ].join("\n"),
+        "utf8",
+      );
+      vi.spyOn(execWorktree, "gitOutput").mockImplementation((_repoRoot, args) =>
+        args[0] === "status" ? "?? nested-agent.txt\0" : " nested-agent.txt | 1 +\n",
+      );
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      try {
+        process.chdir(repo);
+        await runExec(["run", "--project", "test", "--job", "job-command-analysis"]);
+
+        expect(readFileSync(join(repo, "nested-agent.txt"), "utf8")).toBe("nested process ran\n");
+        expect(existsSync(join(repo, "pipeline-artifact.md"))).toBe(false);
+        const reporterPrompt = readFileSync(join(repo, "reporter-prompt.txt"), "utf8");
+        expect(reporterPrompt).toContain('"stdout_ref"');
+        expect(reporterPrompt).toContain('"stderr_ref"');
+        expect(reporterPrompt).toContain('"stdout": "analysis input\\n"');
+        expect(reporterPrompt).toContain('"stderr": "analysis warning\\n"');
+        const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
+        const run = JSON.parse(
+          readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
+        ) as { run_id: string; state: string };
+        expect(run.state).toBe("succeeded");
+        const result = readFileSync(recordPathForRead(executionPath, "result", run.run_id), "utf8");
+        expect(result).toContain("status: complete");
+        expect(result).toContain("成果物を更新し、検証を完了した。");
+        const state = JSON.parse(
+          readFileSync(taskRecordPaths(executionPath, run.run_id, run.run_id, "job").state, "utf8"),
+        ) as { stages: { executor: { actor: string }; reporter: { status: string } } };
+        expect(state.stages.executor.actor).toBe("specdojo-runner");
+        expect(state.stages.reporter.status).toBe("succeeded");
+        expect(process.exitCode).toBeUndefined();
+      } finally {
+        process.chdir(originalCwd);
+        rmSync(repo, { recursive: true, force: true });
+      }
+    },
+  );
 
   it("runs executor and reporter stages and renders the result from validated JSON", async () => {
     const { repo, executionPath } = setupRepository();
@@ -834,7 +909,9 @@ describe("exec run (in-place, default)", () => {
       // A scheduled task retains a separate run directory even without worktree or events.
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
-      expect(planFiles[0]).toMatch(/\/runs\/schedule\/T-TEST-doc-010\/[^/]+\/plan\.md$/);
+      expect(planFiles[0]).toMatch(
+        /[\\/]runs[\\/]schedule[\\/]T-TEST-doc-010[\\/][^\\/]+[\\/]plan\.md$/,
+      );
       expect(readdirSync(join(executionPath, "exec", "events"))).toHaveLength(0);
       expect(process.exitCode).toBeUndefined();
 
@@ -873,7 +950,7 @@ describe("exec run (in-place, default)", () => {
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
       expect(planFiles[0]).toMatch(
-        /\/runs\/schedule\/doc\/doc-\d{8}T\d{6}Z-[0-9a-f]{8}\/plan\.md$/,
+        /[\\/]runs[\\/]schedule[\\/]doc[\\/]\d{8}T\d{6}Z-[0-9a-f]{8}[\\/]plan\.md$/,
       );
     } finally {
       process.chdir(originalCwd);
@@ -884,6 +961,7 @@ describe("exec run (in-place, default)", () => {
   it("accumulates a distinct plan+result per lightweight run (audit trail)", async () => {
     const { repo, executionPath } = setupRepository();
     vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     try {
       process.chdir(repo);
       await runExec([
@@ -911,6 +989,7 @@ describe("exec run (in-place, default)", () => {
       expect(planFiles).toHaveLength(2);
       expect(resultFiles).toHaveLength(2);
       expect(new Set(resultFiles).size).toBe(2);
+      expect(stderr).not.toHaveBeenCalled();
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
@@ -920,6 +999,7 @@ describe("exec run (in-place, default)", () => {
   it("keeps the plan in its run with --archive-on-success", async () => {
     const { repo, executionPath } = setupRepository();
     vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     try {
       process.chdir(repo);
       await runExec([
@@ -936,8 +1016,13 @@ describe("exec run (in-place, default)", () => {
       // Run records remain together; completed plans no longer move to done/.
       const remaining = listRunRecords(executionPath, "plan");
       expect(remaining).toHaveLength(1);
-      expect(remaining[0]).toMatch(/\/runs\/schedule\/doc\/[^/]+\/plan\.md$/);
+      expect(remaining[0]).toMatch(/[\\/]runs[\\/]schedule[\\/]doc[\\/][^\\/]+[\\/]plan\.md$/);
       expect(existsSync(join(executionPath, "exec", "plans", "done"))).toBe(false);
+      expect(process.exitCode).toBeUndefined();
+      expect(listRunRecords(executionPath, "result")).toHaveLength(1);
+      expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toBe(
+        "WARN: exec run --archive-on-success is deprecated and has no effect. Run records remain in their run directory without this option.\n",
+      );
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
@@ -1116,7 +1201,9 @@ describe("exec plan (command naming)", () => {
       // The latest task run can be found by claim/complete without renaming its records.
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
-      expect(planFiles[0]).toMatch(/\/runs\/schedule\/T-TEST-doc-010\/[^/]+\/plan\.md$/);
+      expect(planFiles[0]).toMatch(
+        /[\\/]runs[\\/]schedule[\\/]T-TEST-doc-010[\\/][^\\/]+[\\/]plan\.md$/,
+      );
       expect(process.exitCode).toBe(0);
     } finally {
       process.chdir(originalCwd);
@@ -1134,7 +1221,7 @@ describe("exec plan (command naming)", () => {
       const planFiles = listRunRecords(executionPath, "plan");
       expect(planFiles).toHaveLength(1);
       expect(planFiles[0]).toMatch(
-        /\/runs\/schedule\/doc\/doc-\d{8}T\d{6}Z-[0-9a-f]{8}\/plan\.md$/,
+        /[\\/]runs[\\/]schedule[\\/]doc[\\/]\d{8}T\d{6}Z-[0-9a-f]{8}[\\/]plan\.md$/,
       );
       expect(process.exitCode).toBe(0);
     } finally {

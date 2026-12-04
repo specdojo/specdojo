@@ -1,0 +1,16 @@
+parent validation: typecheck
+exit code: 2
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.11.0 typecheck
+> tsc -b --noEmit
+
+tests/packages/docs-site/kata-staging.test.ts(159,39): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+tests/packages/docs-site/kata-staging.test.ts(161,39): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+
+
+--- stderr ---

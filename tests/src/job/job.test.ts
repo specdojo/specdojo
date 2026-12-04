@@ -571,7 +571,8 @@ describe("Job Definition", () => {
   });
 });
 
-describe("Job command execution", () => {
+// The commands use POSIX sh syntax (printf, false, >&2); on Windows job steps run in cmd.exe.
+describe.skipIf(process.platform === "win32")("Job command execution", () => {
   it("uses fail-fast shell semantics and captures stdout and stderr", async () => {
     const repo = mkdtempSync(join(tmpdir(), "specdojo-job-command-"));
     try {

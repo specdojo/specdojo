@@ -5,10 +5,10 @@ path: docs/ja/specdojo/rulebooks/trc-requirements-to-tests-rulebook.md
 target: kata
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-11-30T01:53:29.724Z"
+score: 96
+graded_at: "2026-11-30T15:26:25.703Z"
 graded_by: opus-review-executor
-content_hash: 6c5ce7d61713aa671daaacf223067db1409f6fffe0bcd1f5130fbc6053bc717b
+content_hash: ceaf71aef57cecba0a673a591c39c6506f50721bc50efe28b882194753d6b750
 categories:
   purpose:
     score: 100
@@ -23,7 +23,7 @@ categories:
   usability:
     score: 92
   implementation:
-    score: 75
+    score: 88
   quality:
     score: 92
   consistency:
@@ -69,8 +69,8 @@ viewpoints:
     level: 3
     score: 75
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 4
     score: 100
@@ -104,7 +104,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 5
+  minor: 4
   note: 0
 findings:
   - id: F001
@@ -133,17 +133,6 @@ findings:
       と書いているため、手作業の生成と結果が揃うよう対応テストがないときの値（コマンドに合わせて `-`）を明記してください。
   - id: F003
     severity: minor
-    rule: vp-dev-change-impact
-    line: 50
-    anchor: "1. 母集団を決める: 対象の要求文書を選び、各文書の項目 ID をすべて列挙する。項目 ID のない項目は、要求文書の不備としてサマリの参照の件数と別に「ギャップと対応方針」へ記録する。"
-    message: >-
-      手順 1 は項目 ID のない項目を要求文書の不備として記録するとし、48 行目で `specdojo test-docs generate` がこの手順を実行するとしているが、`requirements.ts` は ID
-      を持つ見出し・表の行だけを集め、検査の種別（`FINDING_KINDS`）にも該当がなく、コマンドでは検出されないため、この確認を作成者が要求文書を見て行うと明記するか、コマンドに検査を加える変更として扱ってください。
-    message_ja: >-
-      手順 1 は項目 ID のない項目を要求文書の不備として記録するとし、48 行目で `specdojo test-docs generate` がこの手順を実行するとしているが、`requirements.ts` は ID
-      を持つ見出し・表の行だけを集め、検査の種別（`FINDING_KINDS`）にも該当がなく、コマンドでは検出されないため、この確認を作成者が要求文書を見て行うと明記するか、コマンドに検査を加える変更として扱ってください。
-  - id: F004
-    severity: minor
     rule: vp-qe-kata-conformance
     line: 26
     anchor: >-
@@ -159,7 +148,7 @@ findings:
       sample のギャップと対応方針（sample 88 行目）が自動化しないケースの要求列に「SC-07 を入れる」と書き、本書が必須とする `@req:＜要求文書ID＞:＜項目ID＞` の書式（省くと
       `readManualCases` が読まない）と食い違うため、sample を `@req:prj-success-criteria-and-acceptance-criteria-sample:SC-07`
       を書く形に直してください。
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-qe-kata-conformance
     line: 106
@@ -173,8 +162,8 @@ findings:
       本書は優先する要求項目と理由をギャップと対応方針に書きサマリは件数だけとした（42・106 行目）が、sample は生成される充足状況サマリ（sample 77〜81
       行目）に優先する要求項目と理由を残しており、再生成で消える箇所を手書きする例になっているため、sample の優先の理由をギャップと対応方針へ移してください。
 size_metrics:
-  characters: 6352
-  previous_characters: 6272
+  characters: 6407
+  previous_characters: 6352
   growth_ratio: 1.01
   operations_characters: 0
   operations_ratio: 0

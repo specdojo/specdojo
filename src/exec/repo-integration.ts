@@ -32,7 +32,7 @@ import {
   type ProductWorktree,
 } from "./worktree.js";
 import { resolveRepoQualifiedRef } from "../shared/specdojo-config.js";
-import { stagedMergeBlocker } from "../shared/git.js";
+import { suspendStagedChanges } from "./merge-staged-changes.js";
 import {
   PROJECT_REPO_NAME,
   branchExists,
@@ -409,8 +409,6 @@ export function productMergeBlockers(product: ProductWorktree): RepoIntegrationB
   }
   const checkout = checkoutOfBranch(product.repoRoot, target);
   if (checkout) {
-    const stagedBlocker = stagedMergeBlocker(checkout);
-    if (stagedBlocker) blockers.push(block(stagedBlocker));
     if (mergeInProgress(checkout)) {
       blockers.push(block(`a merge is in progress in ${checkout}`));
     } else {
@@ -456,8 +454,6 @@ export function projectMergeBlockers(params: {
   if (mergeInProgress(repoRoot)) return [block(`a merge is in progress in ${repoRoot}`)];
 
   const blockers: RepoIntegrationBlocker[] = [];
-  const stagedBlocker = stagedMergeBlocker(repoRoot);
-  if (stagedBlocker) blockers.push(block(stagedBlocker));
   const uncommitted = commitTargetPaths(context, worktree, params.taskId);
   if (uncommitted.length > 0) {
     blockers.push(block(`uncommitted commit-target changes: ${uncommitted.join(", ")}`));
@@ -499,13 +495,33 @@ export async function mergeProductIntoTarget(params: {
   message: string;
   failureLogPath?: string;
 }): Promise<string> {
+  const { product } = params;
+  const checkout = checkoutOfBranch(product.repoRoot, productIntegrationTarget(product));
+  if (!checkout) return mergeProductIntoTargetUnlocked(params);
+  const changed = mergeChangedPaths(
+    product.repoRoot,
+    productIntegrationTarget(product),
+    product.branch,
+  );
+  const overlap = [...dirtyPaths(checkout)].filter((path) => changed.has(path));
+  if (overlap.length)
+    throw new Error(`uncommitted changes overlap merge paths: ${overlap.join(", ")}`);
+  const restoreStaged = suspendStagedChanges(checkout);
+  try {
+    return await mergeProductIntoTargetUnlocked(params);
+  } finally {
+    restoreStaged();
+  }
+}
+
+async function mergeProductIntoTargetUnlocked(params: {
+  product: ProductWorktree;
+  message: string;
+  failureLogPath?: string;
+}): Promise<string> {
   const { product, message } = params;
   const target = productIntegrationTarget(product);
   const checkout = checkoutOfBranch(product.repoRoot, target);
-  if (checkout) {
-    const stagedBlocker = stagedMergeBlocker(checkout);
-    if (stagedBlocker) throw new Error(stagedBlocker);
-  }
   const header = `=== ${new Date().toISOString()} ${product.name}: merge ${product.branch} into ${target} ===`;
   if (product.integrationStrategy === "ff") {
     const parent = gitOutput(product.repoRoot, ["rev-parse", `refs/heads/${target}`]).trim();

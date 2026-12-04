@@ -13,6 +13,7 @@ import {
   hasMarkdownlintConfig,
 } from "../shared/markdownlint-config.js";
 import { specdojoPackageRootDir } from "../shared/package-paths.js";
+import { binShimName, platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
 import { load } from "../shared/yaml.js";
 import {
   agentProtectedConfigPaths,
@@ -671,7 +672,7 @@ const MARKDOWNLINT_EXIT_LINT_ERRORS = 1;
 // worktree または SpecDojo package の node_modules から markdownlint-cli を探す。
 // markdownlint-cli は devDependency のため、配布先の利用プロジェクトでは存在しないことがある。
 function findMarkdownlintExecutable(worktreePath: string): string | undefined {
-  const executableName = process.platform === "win32" ? "markdownlint.cmd" : "markdownlint";
+  const executableName = binShimName("markdownlint");
   const candidates = [
     join(worktreePath, "node_modules", ".bin", executableName),
     join(specdojoPackageRootDir(), "node_modules", ".bin", executableName),
@@ -722,8 +723,10 @@ export function assertResultMarkdownlint(
   const args = hasMarkdownlintConfig(worktree.path)
     ? [resultRel]
     : ["--disable", ...Object.keys(DEFAULT_MARKDOWNLINT_CONFIG), "--", resultRel];
-  const result = spawnSync(executable, args, {
+  const invocation = platformSpawn(executable, args);
+  const result = spawnSync(invocation.command, invocation.args, {
     cwd: worktree.path,
+    ...platformSpawnOptions(invocation),
     encoding: "utf8",
     env: gitEnvironment(),
     stdio: ["ignore", "pipe", "pipe"],

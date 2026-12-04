@@ -14,6 +14,7 @@ import {
   GITIGNORE_HEADER,
 } from "../../../src/shared/specdojo-gitignore.js";
 
+// Each finally returns here before removing its directory: Windows cannot remove the current directory.
 const originalCwd = process.cwd();
 
 async function runConfigCommand(args: string[]): Promise<void> {
@@ -49,6 +50,7 @@ describe("config onboarding commands", () => {
       expect(readFileSync(join(repo, filename), "utf8")).toBe(original);
       expect(existsSync(join(repo, ".markdownlint.yaml"))).toBe(filename === ".markdownlint.yaml");
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -103,6 +105,7 @@ describe("config onboarding commands", () => {
         SPECDOJO_CONFIG_REFERENCE_URL,
       );
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -120,6 +123,7 @@ describe("config onboarding commands", () => {
       expect(existsSync(join(repo, ".prettierrc"))).toBe(false);
       expect(existsSync(join(repo, ".markdownlintignore"))).toBe(false);
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -170,6 +174,7 @@ describe("config onboarding commands", () => {
         expect(readFileSync(join(repo, ".markdownlint-cli2.yaml"), "utf8")).toBe(cli2);
         expect(output.join("")).toContain("Merge the overrides above manually");
       } finally {
+        process.chdir(originalCwd);
         rmSync(repo, { recursive: true, force: true });
       }
     },
@@ -196,6 +201,7 @@ describe("config onboarding commands", () => {
       expect(output.join("")).toContain("Written: .specdojo/copilot/agent-members-snippet.yaml");
       expect(output.join("")).toContain("Define agent members in .specdojo/agent-members.yaml");
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -232,6 +238,7 @@ describe("config onboarding commands", () => {
       expect(existsSync(join(repo, "lefthook.yml"))).toBe(true);
       expect(existsSync(join(repo, "tools/specdojo-pre-commit.mjs"))).toBe(true);
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -263,6 +270,7 @@ describe("config init .gitignore", () => {
       expect(output.join("")).toContain("Added: docs/**/generated/*");
       expect(output.join("")).toContain("git rm -r --cached");
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -294,6 +302,7 @@ describe("config init .gitignore", () => {
         MD013: false,
       });
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -314,6 +323,7 @@ describe("config init .gitignore", () => {
       expect(output.join("")).toContain("Would add: node_modules/");
       expect(output.join("")).toContain("Would add: docs/**/generated/*");
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });
@@ -333,6 +343,7 @@ describe("config init .gitignore", () => {
       );
       expect(output.join("")).toContain("Added: node_modules/");
     } finally {
+      process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
   });

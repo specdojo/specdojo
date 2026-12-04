@@ -2,29 +2,30 @@
 id: cdfd-orchestrator-grade-criteria
 document: cdfd-orchestrator
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md
-graded_at: "2026-11-01T16:18:41.087Z"
-graded_by: flash-high-executor
-content_hash: 1c0c4356f655ccdaf485fcbbbe8c03b97b6d604f8864da1574caddcdcfe6a814
+graded_at: "2026-12-03T15:31:20.871Z"
+graded_by: sol-review-executor
+content_hash: 12e9b57c33a37b5c57539fb4fee4c51ac12e6cb0eab489129cd986392c857c4f
 summary:
-  satisfied: 3
-  unsatisfied: 0
+  satisfied: 2
+  unsatisfied: 1
   total: 3
 criteria:
   - id: DC-001
-    text: 全体概要の P-14 の主要入力・主要出力・データストアが「プロセス領域」章で矛盾なく詳細化され、対話型運転と自動運転が同じ要求発行のプロセスで説明できること
+    text: 全体概要の P-14 の起点イベント・業務目的が「プロセス領域」章で矛盾なく詳細化され、対話型運転と自動運転が同じ要求発行のプロセスで説明できること
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: satisfied
   - id: DC-002
-    text: 稼働構成、成果物カタログ、スケジュール戦略、定期実行定義、実行計画、実行記録への読み書きと、Plan・Do・Check・Action への要求がグループ外委譲として識別できること
+    text: 稼働構成、登録簿、実行記録への直接の読み書きと、6 つのプロセスグループへの要求がグループ外委譲として識別できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: satisfied
   - id: DC-003
-    text: 実行ロックの競合、定期実行の取りこぼし、要求先の失敗など、サイクルの継続を変える主要例外の検出条件と再開条件が判定できること
+    text: 実行ロックの競合、要求先の失敗、承認待ちなど、サイクルの継続を変える主要例外の検出条件と再開条件が判定できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: E-14-03 の対象に直接記帳する P-14-01・P-14-04 が含まれず、運転開始・引き継ぎ時の記帳競合に適用する停止・再開条件を確定できない。

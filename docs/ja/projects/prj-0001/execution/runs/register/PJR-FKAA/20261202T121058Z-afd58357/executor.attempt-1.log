@@ -1,0 +1,18 @@
+`syncFile` を直しました。実行中の run のロックのファイルは閲覧用のツリーへ写さなくなり、写す前に元のファイルが消えても開発サーバは落ちません。対象のテスト 7 件と docs-site の型検査は通りましたが、`docs:dev` での実機の確かめはまだです（統合の後にオーケストレーターが行う予定です）。
+
+- **写さないファイル**: `syncFile` の先頭で、起動時の一括の複製と同じ除外の規則 `isStagingSkippedFile` を当てました。`execution/` の下の `.json`・`.log`・plan・result などは写しません。
+- **消えたファイル**: ファイルがあるか確かめてから写すやり方をやめ、新しい `copyUnlessMissing` でまず写してみるようにしました。`ENOENT` が出たら消えたものとして扱い、同梱文書、入口のページの順に戻します。どちらも無ければ閲覧用のツリーからも消します。`ENOENT` 以外のエラーはそのまま投げます。
+- **監視の経路**: mermaid と d2 の監視は、どちらも `config.mts` から同じ `kataStaging.syncFile` を呼んでいます。直したのは 1 か所で、両方に効きます。
+- **テスト**: `owner.json` を写さないこと、消えたファイルで落ちず閲覧用のツリーからも消えること、ふつうの `.md` は写すことを確かめるケースを 1 つ足しました。
+- **個票**: 作業内容の表と対応結果を書き、「CHANGELOG に書く事項」の小節に区分（Fixed）と文案を入れました。`docs:dev` の確かめの行だけ、理由をメモに書いて `open` のまま残しています。
+
+`npm --prefix packages/docs-site run typecheck` は sandbox の許可が出ず起動できませんでした。そのため、同じ中身の `tsc -p packages/docs-site/.vitepress/tsconfig.json --noEmit` を直接実行して通しています。ほかに markdownlint、`validate:history-links`、prettier も通りました。
+
+変更したファイル:
+- `packages/docs-site/.vitepress/kata-staging.ts`
+- `tests/packages/docs-site/kata-staging.test.ts`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-fkaa-docs-dev-lock-file-crash.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"kata-staging の syncFile に isStagingSkippedFile の除外を当て、写すときの ENOENT は消えたものとして扱うようにした（ENOENT 以外は投げ直す）。単体テストを足し、個票の作業内容・対応結果・CHANGELOG の文案を書いた。","handoff":["`docs:dev` での確かめ（実行中の run のロックのファイルで落ちないこと）は、統合の後にオーケストレーターが行う。個票の作業内容 No 5 は open のまま残した。","CHANGELOG に書く事項（区分: Fixed）: `docs:dev` の実行中に、実行中の run のロックなど一時ファイルが写す前に消えると、開発サーバが `ENOENT` で落ちる問題を直した。実行の記録やロックのファイルは、起動時と同じく閲覧用のツリーへ写さない。"],"validations":[{"command":"npx vitest run tests/packages/docs-site/kata-staging.test.ts","status":"passed","summary":"7 tests passed"},{"command":"npx tsc -p packages/docs-site/.vitepress/tsconfig.json --noEmit","status":"passed","summary":"no type errors (same as npm --prefix packages/docs-site run typecheck, whose npm invocation was not permitted in the sandbox)"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-fkaa-docs-dev-lock-file-crash.md","status":"passed","summary":"0 issues"},{"command":"npm run -s validate:history-links","status":"passed","summary":"all history files valid, including pjr-fkaa"},{"command":"npx prettier --write (changed files)","status":"passed","summary":"formatted; ts files unchanged"}]}
+</specdojo_executor_evidence>

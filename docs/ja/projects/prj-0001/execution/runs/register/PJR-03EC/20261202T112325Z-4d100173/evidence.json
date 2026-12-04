@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-03EC",
+  "run_id": "pjr-03ec-20261202T112325Z-4d100173",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-02T11:24:30.859Z",
+    "completed_at": "2026-12-02T11:38:01.686Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-lint/bin/specdojo-docs-lint.js",
+      "status": "M"
+    },
+    {
+      "path": "src/commands/orchestrator.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/limit.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/register-resume.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/task-repos.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/register/deliverable-target.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/review/plan.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/dist-freshness.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/plan-conventions.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/specdojo-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/helpers/parent-validation-reporter.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/docs-lint/rulebook-schema-enums.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/commands/build-command.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/commands/orchestrator.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/devcontainer/host-script-docker.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/devcontainer/host-script.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/devcontainer/scaffold.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/docs/template-resolution.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/agent-config-allow-commands.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/deliverable.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/opencode-permissions.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/plan-conventions.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/run/inplace.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/task-repos.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/validate-records.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/watch-control.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/worktree.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/grade/grade.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/init/environment.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/job/job.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/register/catalogless-target.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/register/external-project.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/shared/reference-directories.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/shared/specdojo-config-command.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/shared/workspace-scaffold.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/tools/grade-per-document.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tools/check-src-imports-in-dependencies.mjs",
+      "status": "M"
+    },
+    {
+      "path": "tests/helpers/platform-path.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-lint/bin/specdojo-docs-lint.js",
+      "status": "M"
+    },
+    {
+      "path": "src/commands/orchestrator.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/limit.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/register-resume.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/task-repos.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/register/deliverable-target.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/review/plan.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/dist-freshness.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/plan-conventions.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/specdojo-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/helpers/parent-validation-reporter.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/docs-lint/rulebook-schema-enums.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/commands/build-command.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/commands/orchestrator.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/devcontainer/host-script-docker.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/devcontainer/host-script.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/devcontainer/scaffold.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/docs/template-resolution.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/agent-config-allow-commands.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/deliverable.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/opencode-permissions.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/plan-conventions.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/run/inplace.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/task-repos.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/validate-records.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/watch-control.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/worktree.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/grade/grade.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/init/environment.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/job/job.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/register/catalogless-target.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/register/external-project.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/shared/reference-directories.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/shared/specdojo-config-command.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/shared/workspace-scaffold.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/tools/grade-per-document.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tools/check-src-imports-in-dependencies.mjs",
+      "status": "M"
+    },
+    {
+      "path": "tests/helpers/platform-path.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 39,
+    "summary": ".../pjr-03ec-windows-unit-tests.md                 |  81 ++++++++-\n .../20261202T112325Z-4d100173/pipeline-state.json  |  10 +-\n packages/docs-lint/bin/specdojo-docs-lint.js       |  26 ++-\n src/commands/orchestrator.ts                       |  11 +-\n src/exec/limit.ts                                  |  26 ++-\n src/exec/register-resume.ts                        |   8 +-\n src/exec/task-repos.ts                             |  14 +-\n src/register/deliverable-target.ts                 |  17 +-\n src/review/plan.ts                                 |   4 +-\n src/shared/dist-freshness.ts                       |   3 +-\n src/shared/plan-conventions.ts                     |   9 +-\n src/shared/specdojo-config.ts                      |   3 +-\n tests/helpers/parent-validation-reporter.ts        |   3 +-\n .../docs-lint/rulebook-schema-enums.test.ts        |   5 +-\n tests/src/commands/build-command.test.ts           |   3 +-\n tests/src/commands/orchestrator.test.ts            |  33 ++--\n tests/src/devcontainer/host-script-docker.test.ts  |   3 +-\n tests/src/devcontainer/host-script.test.ts         |   7 +-\n tests/src/devcontainer/scaffold.test.ts            | 193 +++++++++++----------\n tests/src/docs/template-resolution.test.ts         |   7 +-\n tests/src/exec/agent-config-allow-commands.test.ts |   5 +-\n tests/src/exec/deliverable.test.ts                 |   3 +-\n tests/src/exec/opencode-permissions.test.ts        |   5 +-\n tests/src/exec/plan-conventions.test.ts            |   3 +-\n tests/src/exec/run/inplace.test.ts                 | 154 ++++++++--------\n tests/src/exec/task-repos.test.ts                  |  93 ++++++----\n tests/src/exec/validate-records.test.ts            |  44 +++--\n tests/src/exec/watch-control.test.ts               |   9 +-\n tests/src/exec/worktree.test.ts                    |  14 +-\n tests/src/grade/grade.test.ts                      |   5 +-\n tests/src/init/environment.test.ts                 |   3 +-\n tests/src/job/job.test.ts                          |   3 +-\n tests/src/register/catalogless-target.test.ts      |  31 ++--\n tests/src/register/external-project.test.ts        |  20 ++-\n tests/src/shared/reference-directories.test.ts     |   3 +-\n tests/src/shared/specdojo-config-command.test.ts   |  11 ++\n tests/src/shared/workspace-scaffold.test.ts        |  10 ++\n tests/tools/grade-per-document.test.ts             |   3 +-\n tools/check-src-imports-in-dependencies.mjs        |   3 +-\n 39 files changed, 576 insertions(+), 312 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts <changed test files and related tests>",
+      "status": "passed",
+      "summary": "Linux で 46 ファイル・1031 件が通った。npm run test:unit の全件は親の runner が流す"
+    },
+    {
+      "source": "executor",
+      "command": "TZ=UTC npx vitest run --config vitest.unit.config.ts tests/src/exec/limit.test.ts",
+      "status": "passed",
+      "summary": "修正前は 1 件が落ちて再現し、修正後は 16 件が通った。TZ=America/New_York でも通った"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write <changed files>",
+      "status": "passed",
+      "summary": "変更したファイルを整形した"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "個票を含めて valid"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-03EC/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-03EC/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1128). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-03EC/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-03EC/src/shared/specdojo-config.ts\n  1277:1  warning  File has too many lines (1281). Maximum allowed is 1000  max-lines\n\n✖ 48 problems (0 errors, 48 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-03ec-windows-unit-tests\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: high\n  difficulty: hard\n  owner: DEV\n  registered_at: \"2026-12-02T11:17:33Z\"\n  derived_from:\n    - PJR-4RG8\n---\n\n# PJR-03EC Windows の単体テストの失敗を直すか、POSIX に頼るものを外す\n\n## 1. 概要\n\nwindows-latest と Git Bash の CI（Ac\n… output omitted …\nema`・`history-links` などの検査と、`markdownlint`・`remark` が起動しない不具合を直しました。`register add` の `--target-path` が区切りの `\\` を受け付けない不具合、設定のパス（`base_path` との結合）が `\\` 区切りで返る不具合、一時ディレクトリなど別のドライブにある plan の規約の参照が検証で落ちる不具合も直しました。Claude へ渡す追加のディレクトリの編集の許可は、Claude が照合する `//c/...` の形で渡すようにしました（PJR-03EC）。\n- agent の利用上限の通知にある `resets 2:20am (Asia/Tokyo)` のような IANA のタイムゾーン名を読み、host のタイムゾーンによらず解除時刻を求めるようにしました（PJR-03EC）。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-4rg8-windows-git-bash]]: Windows と Git Bash の CI を足した派生元。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md\n> node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm\n> node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/**/*.{md,mdx}\" --quiet --frail"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: tests/helpers/parent-validation-reporter.ts, tests/helpers/platform-path.ts): exit 0: > specdojo@0.11.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-03EC\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/register-branch.integration.test.ts\"}\n\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register i…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: tests/helpers/parent-validation-reporter.ts, tests/helpers/platform-path.ts"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-03EC/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-03EC/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: tests/helpers/parent-validation-reporter.ts, tests/helpers/platform-path.ts): exit 0: > specdojo@0.11.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-03EC\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/reporter.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/results.test.ts\"}\n ✓ tests/src/exec/reporter.test.ts (136 tests) 74ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/exec/reporter.test.ts\",\"duration_ms\":74}\n[\n… output omitted …\nroject). Operations using this external project will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to re…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: tests/helpers/parent-validation-reporter.ts, tests/helpers/platform-path.ts"
+      }
+    }
+  ],
+  "final_message": "Windows で落ちた 49 ファイルのうち 46 件を分類して直し、3 件は原因を特定できず個票に残した。製品の修正は docs-lint の起動（tsx を file URL で渡す、remark・markdownlint の bin を Node で直接起動）、--target-path が Windows で `\\` を受け付けるようにしたこと、base_path との結合を posix.join にしたこと、ドライブをまたぐ plan の規約の参照、Claude の編集の許可の Windows の形（`claudeRulePath`）、利用上限の通知の IANA のタイムゾーン名、resume の ref・viewpoints の出力先・dist の案内・tools の報告のパスの区切り。POSIX のパスを決め打ちしたテストは書き方を直し、symlink・実行ビット・POSIX の sh に頼るテストは理由を付けて Windows で外し、EBUSY 2 件は後片付けの順序を直した。Linux では変更したテストと関連するテスト（46 ファイル・1031 件）が通る。Windows では確かめていない。個票に分類の表・補足・CHANGELOG の文案を書いた。",
+  "completion_status": "complete",
+  "handoff": [
+    "Windows で通ったかは確かめていない。統合と push の後に、onboarding の windows-git-bash ジョブで npm run test:unit の結果を確かめる。CI のログは読めず、原因は個票の表の最初のエラーから推定したため、同じファイルの中に別の失敗が残っていることはありうる。",
+    "原因を特定できなかった 3 件: tests/src/catalog/plan-command.test.ts、tests/src/exec/review-kata.test.ts、tests/src/exec/run/track-filter.test.ts（EBUSY）。上の修正で直っている可能性もあり、次の Windows の CI のログで残っていれば別の項目で調べる。",
+    "保護された設定の変更の案: .github/workflows/onboarding.yml の windows-git-bash ジョブで、npm ci の後に `npm --prefix packages/docs-site ci` を足す（deploy.yml と同じ手順）。必要ならその段に PUPPETEER_SKIP_DOWNLOAD: \"true\" を付ける。docs-site の chat・gen-mermaid-svg と tools の lint-mermaid の 3 件が対象。",
+    "src/exec/limit.ts の修正で、`(Asia/Tokyo)` のように IANA の名前の付いた解除時刻は、Linux でも host のタイムゾーンによらずその名前の時差で読むようになる。host が JST ならこれまでと同じ結果になる。",
+    "CHANGELOG.md は変えていない。区分（不具合修正）と行の文案は個票の「CHANGELOG に書く事項」にある。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-03EC/20261202T112325Z-4d100173/executor.log",
+      "bytes": 7404,
+      "truncated": false
+    }
+  ]
+}

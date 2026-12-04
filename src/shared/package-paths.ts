@@ -19,6 +19,20 @@ export function specdojoPackageRootDir(): string {
   return moduleRelativePackageRoot();
 }
 
+// 配布物の Kata は、利用リポジトリに同じパスの eject が無いときだけ package 側へ解決される。
+// SpecDojo 自身のリポジトリでは package root と repository root が一致するため、配布物とみなさない。
+// `targetPath` は repository root からの相対パスか絶対パス。
+export function isBundledPackagePath(
+  repoRoot: string,
+  targetPath: string,
+  packageRoot: string = specdojoPackageRootDir(),
+): boolean {
+  const resolvedPackageRoot = path.resolve(packageRoot);
+  if (resolvedPackageRoot === path.resolve(repoRoot)) return false;
+  const fromPackage = path.relative(resolvedPackageRoot, path.resolve(repoRoot, targetPath));
+  return fromPackage !== "" && !fromPackage.startsWith("..") && !path.isAbsolute(fromPackage);
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

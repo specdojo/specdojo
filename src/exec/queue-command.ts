@@ -2,6 +2,7 @@ import type { Command } from "commander";
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { gitEnvironment } from "../shared/git-environment.js";
+import { spawnInvocation } from "../shared/platform-spawn.js";
 import { selfRunArgs } from "../shared/spawn-self.js";
 import { exitQuietlyOnClosedStdout } from "../shared/stdout-epipe.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
@@ -39,9 +40,10 @@ import {
 
 /** Spawn the specdojo CLI without a shell and resolve when that process exits. */
 function runSpecdojoStep(argv: string[], queueId: string): Promise<QueueStepOutcome> {
-  const [executable, args] = selfRunArgs(argv);
+  const invocation = spawnInvocation(...selfRunArgs(argv));
   return new Promise((resolveOutcome) => {
-    const child = spawn(executable, args, {
+    const child = spawn(invocation.command, invocation.args, {
+      ...invocation.options,
       cwd: specdojoRootDir(),
       // The queue id lets an `exec run --auto` step honor `exec stop --queue <queueId>`.
       env: { ...gitEnvironment(), [EXEC_QUEUE_ID_ENV]: queueId },

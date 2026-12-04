@@ -41,6 +41,8 @@ exec が扱う関心事、タスクの出どころによる実行経路の選び
 
 既定の `exec run --task` はカレントリポジトリで単発実行し、状態イベントや worktree を作りません。
 
+実行記録は通常の run ディレクトリにそのまま残ります。保存のための `exec run --archive-on-success` と `exec archive`（`--delete` なし）は非推奨で、受け付けますが無作用であることを警告します。`exec archive --delete` は従来どおり plan だけを削除し、この警告を出しません。保存先と再実行時の扱いは [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+
 ### 1.2. 実行経路の使い分け
 
 agent にタスクを実行させる経路には、業務の起点・着手承認・完了判断を担う register と、成果物カタログに基づく途中の進み具合を担う schedule があります。両者は同格の 2 経路ではなく、register を親、schedule を子とする階層関係にあります。routine はそれらを時刻条件で発火させるトリガー層で、それ自体は実行機構を持ちません。「何を実行するか」（register の項目 / schedule のタスク）と「いつ実行するか」（人が起動する / routine が定期起動する）は独立に選べます。
@@ -96,7 +98,9 @@ worktree の checkpoint 作成時に root の index に staged 変更がある�
 
 grade の結果・完了条件・未完了段のサイドカー（`execution_path/grade/results/`、`criteria/`、`pipeline/`）の未コミット変更も checkpoint に含めます。worktree は分岐前の評価結果を読み取り、更新したサイドカーを統合します。分岐後に root で同じサイドカーが更新された場合は、古い評価で上書きしないよう統合を止めます。両側の評価対象と内容を照合してから再開してください。
 
-schedule の review 前の評価は、同じ package の `grade run` を起動します。最新の評価結果は再利用し、必要な評価では選択済み review agent の実体名と起動設定を引き継ぎます。開発用スクリプトの配置は不要です。失敗時は対象文書と理由を review plan に示し、review が評価結果の鮮度・利用可否を判断します。`viewpoints_path` がない project では同梱の `specdojo:pm-review-viewpoints` を参照し、固有の差分が必要なら設定したパスへ `exec scaffold --project <id>` で雛形を生成します。
+register・schedule の worktree 統合は、merge 対象と重ならない root の変更を commit に含めず、stage 済み・未 stage の内容を保持します。run と並べて grade を流し、結果と criteria も記録する場合は `grade run --commit` を指定します。評価の実行中は統合を待たせず、反映と commit の区間だけ登録簿の記帳・統合と同じ lifecycle の枠を取ります。同じサイドカーの更新が重なる場合は、上記の照合が必要です。詳しくは [[specdojo:command-reference|コマンドリファレンス]] の「grade」を参照してください。
+
+schedule の review 前の評価は、同じ package の `grade run` を起動します。最新の評価結果は再利用し、必要な評価では選択済み review agent の実体名と起動設定を引き継ぎます。開発用スクリプトの配置は不要です。失敗時は対象文書と理由を review plan に示し、review が評価結果の鮮度・利用可否を判断します。`viewpoints_path` がない project では同梱の `specdojo:pm-review-viewpoints` を参照し、固有の差分が必要なら設定したパスへ `config scaffold --viewpoints --project <id>` で雛形を生成します。
 
 register 実行の場所は `run.register_execution` か CLI の `--worktree` / `--in-place` で選びます。設定の既定と優先順位は [[specdojo:exec-config-guide|exec設定ガイド]] の「register の難易度別振り分け」にある `run.register_execution` の説明を正本とします。
 
@@ -196,11 +200,13 @@ register の worktree 実行（同じ run の `--parallel` と別 run の `--joi
 | 入力                                               | 推定する範囲                                                                                                                                                                                                                                                                                                                                                      |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 個票・既存 plan の `targets`、個票の `target_path` | doc ID を文書索引、未作成の成果物はカタログからパスへ解決する。`target_path` は作成前でも使う                                                                                                                                                                                                                                                                     |
-| 個票・既存 plan の本文                             | バッククォート内のファイル・ディレクトリと、本文に書かれた `src/exec/run.ts` のような相対パス。個票は対応結果・関連ドキュメント以降を除く。plan は対象・入力・完了条件・作業内容など項目固有の節と finding だけを使い、共通の進め方・完了手順・異常終了条件・規約は除く。項目固有の実行記録パスも除外する                                                         |
+| 個票・既存 plan の本文                             | バッククォート内のファイル・ディレクトリ（Git の ref 名とコードの語は除く）と、本文に書かれた `src/exec/run.ts` のような相対パス。個票は対応結果・関連ドキュメント以降を除く。plan は対象・入力・完了条件・作業内容など項目固有の節と finding だけを使い、共通の進め方・完了手順・異常終了条件・規約は除く。項目固有の実行記録パスも除外する                      |
 | schedule の成果物                                  | `local_id` / `target_local_ids` と approach から導出する plan の対象文書                                                                                                                                                                                                                                                                                          |
 | approach の既定                                    | 通常は対象成果物。bootstrap・bootstrap-finalize・maintenance は `targets` から解決した個別の kata ファイルも含む。authoring の `targets` は先頭の出力だけを使い、後続の参考資料は含めない。変更許可用の kata ディレクトリ全体は自動追加しない。catalog-planning は共有索引を含むカタログディレクトリ、strategy-planning は対象 track の strategy / track ファイル |
 
 ディレクトリは `src/exec/` のように書きます。`app:src/main.ts` は宣言済み product repo を表し、無修飾のパスは project repo として区別します。`./` と `..` を正規化し、行番号・`#関数名` はファイル単位へ広げます。glob は最初のワイルドカードより前のディレクトリ全体を予約します。本文の参照パスも安全側に含めるため、読み取り専用の資料が共通して待機する場合があります。宣言にない変更や別名パスまで静的に予測するものではありません。
+
+バッククォート内の語が project repo の Git の ref（ローカルのブランチ、remote の追跡ブランチ（remote 名の有無を問わない）、タグ）の名前に一致する場合は、範囲に含めません。ref を一覧できない場合は従来どおり含めます。`/` を含まないルートの `名前.拡張子` は、ファイルが実在するか、拡張子がよく使うソース・文書・設定などのもの（`md`・`ts`・`json`・`yaml`・`sh` など）である場合だけ含め、`it.fails`・`vi.mock` のようなコードの語は含めません。
 
 本文の `docs/`・`src/` のような上位ディレクトリだけの語と、repo のルート `./` は範囲から除き、予約前に `[scope] warning: ignored broad prose path ...` を出します。repo 修飾や `..` の正規化後も同じ規則で判定し、併記された個別ファイル・下位ディレクトリは残します。上位ディレクトリ全体を変更する場合は `targets` / `target_path` に明示するか、`docs/**/*.md` のような glob を書きます。これらの広い範囲は維持し、`[scope] warning: broad change scope ... retained ...` で他の項目が待機し得ることを知らせます。上位ディレクトリだけを除外して範囲が空になった場合は、次の不明範囲の方針に従います。
 
@@ -546,6 +552,8 @@ SpecDojo package 自身の `src/`・`tools/`・`package.json`・lock file を変
 
 ### 2.8. register実行の再開
 
+親検証や統合で止まって `waiting` になった run は、保存済みの `evidence.json` も plan・result・`pipeline-state.json` とともに統合先の wait commit に含めます。これにより、waiting の間もほかの commit の push が記録不足で止まりません。CI と push hook は同じ `exec validate --records-only` の条件で記録の配置と揃いを検査し、統合後も必須記録の欠落をエラーにします。この検査の合格は run の完了を意味せず、再開する段は state と evidence で判断します。
+
 複数の register 項目を worktree で並列実行するときは、`--executor-by` に `PJR-ID=nickname` をカンマ区切りで渡すと、項目ごとに executor を固定できます。従来の `--executor-by <nickname>` は引き続き全項目への共通指定です。項目別指定は起動対象をすべて指定する必要があり、起動対象外の ID や指定漏れがあると、状態遷移や worktree 作成の前にエラーになります。`--dry-run` では各項目について解決した executor とコマンドを確認できます。
 
 ```bash
@@ -660,6 +668,8 @@ specdojo exec run --project <project-id> --register <PJR-ID> --worktree --resume
 | 再開した段が再び失敗した                              | worktree と成果を保持したまま `waiting` へ戻す               |
 
 再開可能な run が残っている項目を `--resume` なしで再実行しようとした場合は、worktree を破棄する手前で中断します（未統合の成果を失わないための保護）。破棄したうえで最初からやり直す場合は `--force-restart` を明示します。
+
+`--force-restart` は、統合先で必須記録が欠けている同じ項目の旧 run を、worktree の破棄前に `exec(register <PJR-ID>): discard incomplete run records` の commit で外します。wait commit に plan・result・pipeline-state だけが入っていた場合も、再作成後の `exec validate --records-only` を妨げません。揃っている過去 run は保持し、外した記録の以前の版は Git 履歴に残ります。対象記録に統合先の未 commit 変更がある場合や、削除の commit が失敗した場合は、worktree を破棄せずに停止します。worktree にだけある evidence・ログなど、破棄する実行記録のパスは破棄前に警告へ列挙します。必要な調査・退避は先に行ってください。
 
 ```bash
 # executor の成果ごと破棄して、plan 生成からやり直す

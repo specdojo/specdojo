@@ -126,9 +126,7 @@ export const DEFAULT_ITEM_TYPE_COMMIT_TYPE_MAP: Record<string, string> = {
 
 export const TERMINAL_STATUSES_SET = new Set(["done", "decided", "rejected", "deferred"]);
 
-// PJR-ID の乱数部分に使う 32 文字セット。曖昧文字（`I` / `L` / `O` / `U`）を除いた
-// 英大文字（単一ケース）と数字で構成し、目視・手入力時の誤読を避ける。
-export const PJR_ID_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+export { SHORT_ID_ALPHABET as PJR_ID_ALPHABET } from "../shared/id-alphabet.js";
 
 // PJR-ID の書式。旧来の数字4桁（例: `PJR-0163`）も 0-9 が集合に含まれるため引き続き一致する。
 export const PJR_ID_RE = /^PJR-[0-9ABCDEFGHJKMNPQRSTVWXYZ]{4}$/;

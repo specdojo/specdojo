@@ -32,7 +32,7 @@ BR は業務プロセスから呼び出される判断の正本である。BPS �
 ## 3. ファイル命名・ID規則
 
 - ファイル名は判断の意味を表す `br-<subject>.md` を推奨する。連番や特定プロジェクトの管理番号を必須にしない。
-- 成果物の ID はプロジェクト内で一意にし、文書参照では `<project-id>:br-<subject>` のように project 修飾する。
+- 成果物の ID は [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]] に従い、文書参照では参照先の `specdojo.id` をそのまま使う。product の文書は `br-<subject>`、project の文書は `<project-id>:br-<subject>` とする。
 - 配置は対象プロジェクトの成果物カタログに従う。ディレクトリと ID の共通規則は [[specdojo:docs-structure-guide|ドキュメント構造ガイド]] を正とする。
 
 ## 4. 推奨 Frontmatter 項目

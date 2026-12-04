@@ -1,0 +1,24 @@
+CDFD の template 3 つと recipe 3 つを、確定した rulebook の描き方にそろえました。個票の作業内容と対応結果も更新済みです。ただし、型の grade と親の検証（`lint:d2` など）はまだ流していません。
+
+`lint:md:changed` は出力なしで終わりました。prettier は変更した 7 ファイルに掛けています。`lint:d2` を含む親の検証は runner が実行します。`d2` は入っていましたが、書き換えた図には個別に掛けていません。
+
+食い違いと直し方は次のとおりです。個票の対応結果にも同じ表を書いています。
+
+| 対象 | 食い違い | 直し方 |
+| --- | --- | --- |
+| `cdfd-overview-template` の図 5 | 業務のまとまりの囲み（`area`）がない | `area` class と、代表ノード 2 つとストアを囲むコンテナの例を追加。更新の線と `<-` の使い分けもコメントに追加 |
+| `cdfd-overview-template` の凡例 | 囲みの見本がない。ストアの置き場所と順序の表し方の説明がない | `area`・`lane` の見本ノードと表の 2 行、ストアの置き場所と順序の説明を追加 |
+| `cdfd-template` の図 5.1 | 担当のレーンも手順番号もない | `lane` class、担当ごとのレーン、番号付きラベルの例と約束を追加。注記に経路ごとの番号の範囲を追加 |
+| `cdfd-uc-template` の図 5.1・5.2 | `direction: down` の通常の図で、戻りを `<-` で書いていた | `shape: sequence_diagram` に変更し、縦の線を宣言順に並べ替えた。戻りは `->` に直した |
+| 3 つの recipe | 上記の描き方が反映されていない | 作成手順、問いとコツ、良い例／悪い例、仕上げチェックに追加 |
+
+`CHANGELOG.md` と保護された設定は変えていません。
+
+**残っていること**
+- 型の grade は agent を起動するため流していません。統合後にオーケストレーターが opus の評価者で流してください。個票の作業内容の行 3・4 は、その理由を書いて `open` のままです。
+- 3 つの sample（`cdfd-overview-sample`・`cdfd-sample`・`cdfd-uc-sample`）は対象外でした。template の変更後の描き方にそろっているかは未確認です。
+- 個票の対応結果に「CHANGELOG に書く事項」の小節を作りました。区分は Changed です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"CDFD の template 3 つと recipe 3 つを rulebook の描き方（業務のまとまりの囲み、担当のレーンと手順番号、ユースケース別のシーケンス図、共通凡例の見本）にそろえ、個票へ食い違いの表・CHANGELOG 事項を記載した。","handoff":["型の grade は agent を起動するため executor では流していない。統合後にオーケストレーターが opus の評価者で流す。","cdfd-overview-sample・cdfd-sample・cdfd-uc-sample は本 todo の対象外で、template の変更後の描き方にそろっているかは未確認。必要なら別 todo を起票する。","CHANGELOG に書く事項（Changed）: CDFD の template（全体概要・プロセスグループ別・ユースケース別）と recipe を、rulebook の描き方（業務のまとまりの囲み、担当のレーンと手順の番号、ユースケース別のシーケンス図、共通凡例の見本）にそろえた。","決めた点: 全体概要 template の図 5 は area コンテナ入りの例にし、囲まない場合は外す旨をコメントで案内した。ユースケース別 template は Mermaid 宣言時の置き換え先を sequenceDiagram としてコメントで示した。"],"validations":[{"command":"npx prettier --write (変更した 6 成果物と個票)","status":"passed","summary":"対象ファイルを整形した"},{"command":"npm run lint:md:changed","status":"passed","summary":"出力なしで終了した"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: bps-deprecation-process-grade-criteria
+document: bps-deprecation-process
+path: docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md
+graded_at: "2026-12-03T16:10:29.940Z"
+graded_by: opus-review-executor
+content_hash: 7d792bf5f63b6ed20c532da07c1d738f0da0fd349b6e5104bf1eb249fb6192c9
+summary:
+  satisfied: 4
+  unsatisfied: 1
+  total: 5
+criteria:
+  - id: DC-001
+    text: トリガー・前提・入力・処理・出力が業務観点で正確に記述されていること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: satisfied
+  - id: DC-002
+    text: プロセスのスコープと業務的妥当性を承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-purpose-alignment
+    status: satisfied
+  - id: DC-003
+    text: システム設計・機能設計の入力として参照できること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: unsatisfied
+    reason: 処理表の CDFD プロセス列が cdfd-deprecation の P-13-01（非推奨化の判断）・P-13-02（保管庫への移動）と食い違い、存在しない P-13-03 を使っている
+  - id: DC-004
+    text: テストシナリオ設計・受入条件との対応が確認できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: satisfied
+  - id: DC-005
+    text: 実装設計（サービス・ユースケース）の基礎として参照できること
+    roles:
+      - DEV
+    viewpoint: vp-dev-implementation-readiness
+    status: satisfied

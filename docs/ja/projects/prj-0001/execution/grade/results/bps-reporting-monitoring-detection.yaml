@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-reporting-monitoring-detection
+path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 87
+graded_at: "2026-12-03T16:40:47.701Z"
+graded_by: opus-review-executor
+content_hash: 59a5c69d8294afa0c7666d7e345534cb25c87b334fcb8257da10496cf3ac0e5f
+source_hashes:
+  catalog-entry: d7e50aa99859e1b95502045566acf1bff69d1b47dbf989907639eb8da4620028
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 88
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 92
+  consistency:
+    score: 63
+  architecture:
+    score: 100
+  usability:
+    score: 88
+  implementation:
+    score: 100
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 3
+    score: 75
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 9
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 87
+    anchor: >-
+      | _UNDECIDED_: 現行 CDFD に `P-09-01`・`P-09-02` の個別定義がない                                          | 第 5
+      章              | ID と対象の対応だけを `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`
+      に従わせる。CDFD との個別プロセス照合済みとはしない。PJR-AK5V へ引き継ぐ |
+    message: >-
+      未決事項の「現行 CDFD に `P-09-01`・`P-09-02` の個別定義がない」は、cdfd-schedule の「進捗可視化報告（P-09）」に両プロセスが定義済みの現状と食い違い、PO
+      が解消済みの論点を未決と誤認するため、CDFD との照合結果に合わせて論点を閉じるか、残る差異（ステップとの対応など）へ書き換える。
+    message_ja: >-
+      未決事項の「現行 CDFD に `P-09-01`・`P-09-02` の個別定義がない」は、cdfd-schedule の「進捗可視化報告（P-09）」に両プロセスが定義済みの現状と食い違い、PO
+      が解消済みの論点を未決と誤認するため、CDFD との照合結果に合わせて論点を閉じるか、残る差異（ステップとの対応など）へ書き換える。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 50
+    anchor: >-
+      | `S-01`      | `P-09-01`     | PM     | 報告要求、対象の構成           |
+      対象・時点・期間・含める記録と不要な記録を定める                                 | 集計の範囲と根拠を一意に示せる                               |
+      `E-01`         |
+    message: >-
+      S-01（対象・時点の決定）を `P-09-01`、S-02（集計）を `P-09-02` に対応付けているが、cdfd-schedule では `P-09-01` が「実行・登録状況集約」、`P-09-02`
+      が「進捗報告作成」と定義されており、ステップと CDFD プロセスの対応が業務内容とずれるため、CDFD の定義に合わせて対応を見直す。
+    message_ja: >-
+      S-01（対象・時点の決定）を `P-09-01`、S-02（集計）を `P-09-02` に対応付けているが、cdfd-schedule では `P-09-01` が「実行・登録状況集約」、`P-09-02`
+      が「進捗報告作成」と定義されており、ステップと CDFD プロセスの対応が業務内容とずれるため、CDFD の定義に合わせて対応を見直す。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 87
+    anchor: >-
+      | _UNDECIDED_: 現行 CDFD に `P-09-01`・`P-09-02` の個別定義がない                                          | 第 5
+      章              | ID と対象の対応だけを `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`
+      に従わせる。CDFD との個別プロセス照合済みとはしない。PJR-AK5V へ引き継ぐ |
+    message: >-
+      未決事項は「現行 CDFD に `P-09-01`・`P-09-02` の個別定義がない」として照合を保留しているが、cdfd-schedule.md の「進捗可視化報告（P-09）」は
+      `P-09-01`「実行・登録状況集約」・`P-09-02`「進捗報告作成」を定義しており、処理表の S-01→`P-09-01`・S-02→`P-09-02` の対応も CDFD の業務目的とずれるため、CDFD
+      と照合してステップ対応・未決事項・`P-09-01` の「同じ時点」の完了条件との関係を直す。
+    message_ja: >-
+      未決事項は「現行 CDFD に `P-09-01`・`P-09-02` の個別定義がない」として照合を保留しているが、cdfd-schedule.md の「進捗可視化報告（P-09）」は
+      `P-09-01`「実行・登録状況集約」・`P-09-02`「進捗報告作成」を定義しており、処理表の S-01→`P-09-01`・S-02→`P-09-02` の対応も CDFD の業務目的とずれるため、CDFD
+      と照合してステップ対応・未決事項・`P-09-01` の「同じ時点」の完了条件との関係を直す。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 91
+    anchor: "## 10. 復元の根拠"
+    message: 「復元の根拠」はソースファイル・朝報告などの作成根拠の列挙で業務判断に寄与せず、55 行・89 行の実装言及と重複するため、個票（PJR-NRTZ 等）へ移して本文から削る。
+    message_ja: 「復元の根拠」はソースファイル・朝報告などの作成根拠の列挙で業務判断に寄与せず、55 行・89 行の実装言及と重複するため、個票（PJR-NRTZ 等）へ移して本文から削る。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 報告対象確定・進捗集計"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 20%（960 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 20%（960 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F006
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 50
+    anchor: >-
+      | `S-01`      | `P-09-01`     | PM     | 報告要求、対象の構成           |
+      対象・時点・期間・含める記録と不要な記録を定める                                 | 集計の範囲と根拠を一意に示せる                               |
+      `E-01`         |
+    message: >-
+      完了条件 DC-001（処理を業務観点で正確に記述）が、処理表の CDFD プロセス対応（S-01→`P-09-01`、S-02→`P-09-02`）が cdfd-schedule の定義とずれているため満たされておらず、対応を
+      CDFD に合わせて直す。
+    message_ja: >-
+      完了条件 DC-001（処理を業務観点で正確に記述）が、処理表の CDFD プロセス対応（S-01→`P-09-01`、S-02→`P-09-02`）が cdfd-schedule の定義とずれているため満たされておらず、対応を
+      CDFD に合わせて直す。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 71
+    anchor: >-
+      | `E-02`  | `S-02`、`S-03` | 古い派生表示、参照中の更新、正本との不一致がある | その集計を確認済みとして扱うこと   | PM   | 正本の更新担当へ確認し、必要な再生成・再集計を依頼する |
+      同じ範囲と参照時点を確認して `S-02`。未解消なら不一致記録を報告確定へ渡す |
+    message: "`E-02` の検出条件と受入観点の「古い派生表示」「古い評価しかない」は、比べる基準（正本の更新時点・評価対象の現在内容など）が書かれておらず、第三者が pass / fail を判定しにくいので、比べる対象を明記する。"
+    message_ja: "`E-02` の検出条件と受入観点の「古い派生表示」「古い評価しかない」は、比べる基準（正本の更新時点・評価対象の現在内容など）が書かれておらず、第三者が pass / fail を判定しにくいので、比べる対象を明記する。"
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 55
+    anchor: >-
+      対応候補がなくても `S-04` へ進み、確認できた範囲の「該当なし」と入力未取得を区別する。生成物の出力成功だけでは `S-03` を完了としない。現行 dashboard は取得失敗を空の表示にする箇所があり、grade
+      の集計も現在内容との一致を保証しない（第 10 章）。
+    message: >-
+      「現行 dashboard は取得失敗を空の表示にする」や第 10 章の `src/dashboard/dashboard.ts`・`src/exec/watch-scan.ts` などは実装の詳細で、rulebook
+      の禁止事項（実装クラスなどを記載しない）と業務観点の方針に抵触するおそれがあるため、業務上の制約として言い換えるか、実装の根拠は個票やシステム設計側へ移す。
+    message_ja: >-
+      「現行 dashboard は取得失敗を空の表示にする」や第 10 章の `src/dashboard/dashboard.ts`・`src/exec/watch-scan.ts` などは実装の詳細で、rulebook
+      の禁止事項（実装クラスなどを記載しない）と業務観点の方針に抵触するおそれがあるため、業務上の制約として言い換えるか、実装の根拠は個票やシステム設計側へ移す。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 91
+    anchor: "## 10. 復元の根拠"
+    message: template の章構成（9 章の未決事項まで）にない「10. 復元の根拠」を追加しており、本文要件にない章で構成が揃わないため、章を削除して根拠は個票へ移す。
+    message_ja: template の章構成（9 章の未決事項まで）にない「10. 復元の根拠」を追加しており、本文要件にない章で構成が揃わないため、章を削除して根拠は個票へ移す。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 8
+    anchor: "- プロセス領域: schedule 系の進捗可視化報告（`P-09`）。対象はカタログ上の `P-09-01`・`P-09-02`（個別 ID の留保は第 9 章）。"
+    message: 「第 9 章」「第 10 章」のように章番号だけで参照しており、章タイトルで参照する規約に反し、章を足すと参照が古くなるため、「未決事項」「復元の根拠」のように章タイトルで参照する。
+    message_ja: 「第 9 章」「第 10 章」のように章番号だけで参照しており、章タイトルで参照する規約に反し、章を足すと参照が古くなるため、「未決事項」「復元の根拠」のように章タイトルで参照する。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 51
+    anchor: >-
+      | `S-02`      | `P-09-02`     | runner | 計画、実行、登録簿、評価の記録 | 進捗、待機・中断、人の対応が要る事項、評価の状況を集計する                       |
+      生成時点と根拠をたどれる集計を PM が参照できる               | `E-01`、`E-02` |
+    message: >-
+      処理表の担当に Role code の `PM` と実行主体の `runner` が混在し、対象者には `Orchestrator` と書かれていて担当の表記基準が統一されていないため、Role code
+      か実行主体のどちらに揃えるかを決めて統一する。
+    message_ja: >-
+      処理表の担当に Role code の `PM` と実行主体の `runner` が混在し、対象者には `Orchestrator` と書かれていて担当の表記基準が統一されていないため、Role code
+      か実行主体のどちらに揃えるかを決めて統一する。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+  detail_ref: bps-reporting-monitoring-detection-grade-criteria
+size_metrics:
+  characters: 4886
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.28
+  previous_characters: 5003
+  growth_ratio: 0.98
+  operations_characters: 960
+  operations_ratio: 0.2

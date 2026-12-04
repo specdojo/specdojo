@@ -8,6 +8,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import type { Command } from "commander";
 import { detectHostOs, hostOsLabel, type HostOs } from "../init/environment.js";
+import { platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
 
 export type CheckStatus = "ok" | "missing" | "warn" | "info";
 
@@ -35,10 +36,15 @@ export type DoctorContext = {
 };
 
 const MIN_NODE = [22, 17] as const;
-const AGENT_CLIS = ["claude", "codex", "opencode", "copilot"] as const;
+const AGENT_CLIS = ["claude", "codex", "opencode", "copilot", "agy"] as const;
 
 const defaultRunner: CommandRunner = (command, args) => {
-  const result = spawnSync(command, args, { encoding: "utf8", timeout: 15_000 });
+  const invocation = platformSpawn(command, args);
+  const result = spawnSync(invocation.command, invocation.args, {
+    encoding: "utf8",
+    timeout: 15_000,
+    ...platformSpawnOptions(invocation),
+  });
   if (result.error || result.status !== 0) return undefined;
   return `${result.stdout ?? ""}`.trim() || `${result.stderr ?? ""}`.trim();
 };

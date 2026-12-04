@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-5QQ1",
+  "run_id": "T-CDFD-PROCESS-GROUPS-5QQ1-20261201T181059Z-98d2ee1d",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T18:11:59.588Z",
+    "completed_at": "2026-12-01T18:12:39.766Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md | 4 +---\n 1 file changed, 1 insertion(+), 3 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "履歴ファイルを変更していない",
+      "reason": "変更したのはプロダクト文書 cdfd-orchestrator.md だけで、plan・result・個票は変更していない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: cdfd-orchestrator\n  type: flow\n  status: draft\n  rulebook: specdojo:cdfd-rulebook\n  based_on:\n    - cdfd-overview\n  supersedes: []\n---\n\n# 概念データフロー図（プロセスグループ別）: Orchestrator\n\n本書は、\\[\\[cdfd-overview|概念データフロー図（全体概要）]] の Orchestrator グループ（`P-14`）を詳細化した文書である。\n\n## 1. 目的\n\nプロジェクトの開始や PDCA の各サイクルの到来から、運転の範囲を確定し、6 つのプロセスグループのどこへ何を要求するかを決めて結果を受け取り、次の運転へ引き継ぐまでの内部フローと、サイクルの継続を変える主要例外、委譲境界を合意し、後続のシステム設計と検証\n… output omitted …\nは定時の起動の発行に限るが、`cdfd-uc-routine` は Orchestrator に委ねている | `P-14-03`、`E-14-03`、`cdfd-routine` の `P-05-02` | PM・ARC | 本書の確定時 |\n| *UNDECIDED*: 全体概要の「Orchestrator による PDCA の調整」の図が示す稼働構成への「承認済構成」の書き込みを本グループの責務とするか。本書は `cdfd-project-config` の `P-12-04`（担当: 人・対話型 Orchestrator）に従い、稼働構成を参照だけとした | データストアの稼働構成、`cdfd-project-config` の `P-12-04` | ARC | 全体概要の改訂時 |\n| *UNDECIDED*: 定時の起動を発行する主体（外部のスケジューラか、夜間の運転を担う Orchestrator か）と、その起動周期・停止・再開の定め方 | `P-14-01`、`P-14-03`、`E-14-05` | PM・OPS | 自動運転の構成の確定時 |"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8510 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8510 file(s), 56 diagram(s), 56 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nrulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-5QQ1/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-5QQ1/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "condense_records": [
+    {
+      "location": "5. 概念データフロー の冒頭の 2 文目（運転の開始から要求の発行・結果の受け取りまでを対話型と自動運転で共有し、対話型だけが要求の決定と引き継ぎの記録を通る。）",
+      "category": "figure-prose",
+      "action": "delete",
+      "reason": "図の後の注記に、対話型と自動運転がたどる番号つきで同じことが書かれている。図の流れと P-14-02・P-14-04 の必須性の列とも重なるため、削っても意味は変わらない",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "6.1 運転の開始から引き継ぎまで の冒頭（運転の開始から要求の発行、結果の受け取り、引き継ぎの記録までを扱う。）",
+      "category": "repetition",
+      "action": "delete",
+      "reason": "節の見出しの言い換えで、範囲は表と 3. プロセス領域 に書かれている。rulebook の 6.5 も入出力の表だけを求めている",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "冒頭の正本関係の文（本書は全体概要の Orchestrator グループを詳細化した文書である）",
+      "category": "canonical-restatement",
+      "action": "retain",
+      "reason": "rulebook が求める、全体概要との位置づけを示す冒頭の文。frontmatter の based_on だけでは本文から読み取れない",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "1. 目的 の末尾の文（対話型の運転と自動運転を同じ要求発行のプロセスで説明する）",
+      "category": "repetition",
+      "action": "retain",
+      "reason": "owner の狙いそのもので、文書の目的を判断するのに必要",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "3. プロセス領域 の冒頭の正本関係の文",
+      "category": "canonical-restatement",
+      "action": "retain",
+      "reason": "rulebook 6.2 の要求（冒頭でグループ名・領域数・全体概要との正本関係を示す）に当たり、全体概要の内容を書き写した文ではない",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "4. データストア の冒頭の文（各グループが読み書きするデータストアは含めない）",
+      "category": "unneeded-background",
+      "action": "retain",
+      "reason": "直接の読み書きと 6 グループへの委譲を分ける境界で、ARC が見分けるのに必要",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "5. 概念データフロー の図の後の注記",
+      "category": "figure-prose",
+      "action": "retain",
+      "reason": "rulebook 6.4 が定める図の後の注記（凡例の参照元・線種・省いた流れ）で、1〜2 文に収まっている。両方の運転のたどり方は図だけでは読み取れない",
+      "cause": {
+        "type": "document"
+      }
+    },
+    {
+      "location": "7. 状態遷移の参照 の表の後の文（タスク実行などの状態は各グループが変え、本グループは読むだけである）",
+      "category": "table-prose",
+      "action": "retain",
+      "reason": "表に載っていない状態をなぜ扱わないかを示す、委譲の境界の文。データストアの表の「参照」だけでは状態を変える主体が読み取れない",
+      "cause": {
+        "type": "document"
+      }
+    }
+  ],
+  "final_message": "cdfd-orchestrator.md の冗長な説明を 2 件削り（図をなぞる文 1 件、見出しの言い換え 1 件）、6 件は理由を付けて残した。内容と必須情報は変えていない。prettier --check は通過。",
+  "completion_status": "complete",
+  "handoff": [
+    "8.2 グループ外への委譲の表で、[[cdfd-uc-register]] へのリンクの表示名が「register 系の CDFD」になっており、cdfd-register の行と重なる。表示名の誤りと思われる。冗長さの整理の範囲外なので、別タスクで直すかどうかの判断が必要。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-5QQ1/20261201T181059Z-98d2ee1d/executor.log",
+      "bytes": 6305,
+      "truncated": false
+    }
+  ]
+}

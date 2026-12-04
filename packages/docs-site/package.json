@@ -1,6 +1,6 @@
 {
   "name": "@specdojo/docs-site",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "VitePress documentation site and Mermaid renderer for SpecDojo projects.",
   "license": "MIT",
   "author": "naoji3x",
@@ -44,7 +44,7 @@
   "dependencies": {
     "@mermaid-js/mermaid-cli": "^12.0.0",
     "markdown-it": "^14.3.3",
-    "puppeteer": "^25.12.0",
+    "puppeteer": "^25.19.0",
     "tsx": "^4.22.4",
     "vitepress": "^1.6.4",
     "vitepress-sidebar": "^1.36.1"

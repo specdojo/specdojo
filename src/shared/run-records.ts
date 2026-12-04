@@ -25,16 +25,88 @@ export function runRecordsDirectory(executionPath: string): string {
   return join(executionPath, "runs");
 }
 
-/** Accept only an exact origin/item/run directory produced by the path policy. */
+/**
+ * Accept only an exact origin/item/run directory produced by the path policy. Both the short
+ * run directory (`<UTC>-<rand>`) and the legacy one that repeats the item ID are accepted.
+ */
 export function runRecordLocation(executionPath: string, directory: string) {
   const parts = relative(runRecordsDirectory(executionPath), directory).split(/[\\/]/);
   if (parts.length !== 3 || !RUN_ORIGINS.includes(parts[0] as RunOrigin)) return undefined;
   try {
-    const paths = runRecordPaths(executionPath, parts[0] as RunOrigin, parts[1], parts[2]);
-    return resolve(paths.directory) === resolve(directory) ? paths : undefined;
+    if (parts.some((part) => pathSegment(part) !== part)) return undefined;
   } catch {
     return undefined;
   }
+  const paths = recordPathsIn(join(runRecordsDirectory(executionPath), ...parts));
+  return resolve(paths.directory) === resolve(directory) ? paths : undefined;
+}
+
+// The part of a run ID that follows the item ID: `<UTC>-<rand>[-<sequence>]`
+// (`buildInPlaceStem` uses seconds, the pipeline run ID also keeps milliseconds).
+const SHORT_RUN_DIRECTORY = /^\d{8}T\d{6}(?:\d{3})?Z-[A-Za-z0-9]+(?:-\d+)?$/;
+
+/**
+ * Directory name of a run below its item directory (PJR-ZXC8). A run ID that starts with the
+ * item ID (`pjr-ab12-<UTC>-<rand>` under `PJR-AB12/`) drops the repeated item ID so the path
+ * stays within the Windows 260-character limit. Other run IDs are kept as they are.
+ */
+export function runDirectoryName(itemId: string, runId: string): string {
+  const item = pathSegment(itemId);
+  const run = pathSegment(runId);
+  const prefix = `${item}-`;
+  if (
+    run.length <= prefix.length ||
+    run.slice(0, prefix.length).toLowerCase() !== prefix.toLowerCase()
+  )
+    return run;
+  const rest = run.slice(prefix.length);
+  return SHORT_RUN_DIRECTORY.test(rest) ? rest : run;
+}
+
+/** Whether a run directory below `itemId` holds the run `runId` (short or legacy name). */
+export function isRunDirectoryOf(itemId: string, runId: string, directoryName: string): boolean {
+  if (runId === directoryName) return true;
+  try {
+    return runDirectoryName(itemId, runId) === directoryName;
+  } catch {
+    return false;
+  }
+}
+
+const RUN_REF_IN_PATH =
+  /^(.*[\\/]runs[\\/](?:register|schedule|job)[\\/]([^\\/]+)[\\/])([^\\/]+)((?:[\\/].*)?)$/;
+
+/**
+ * Resolve a path recorded before `exec shorten-run-dirs` (PJR-ZXC8). Exec events are
+ * append-only and keep the legacy run directory (`<item>/<item>-<UTC>-<rand>/`); when that
+ * path is gone, the same file in the short directory is returned. Otherwise the path is
+ * returned unchanged.
+ */
+export function resolveRunRecordRef(path: string): string {
+  if (existsSync(path)) return path;
+  const match = RUN_REF_IN_PATH.exec(path);
+  if (!match) return path;
+  const [, itemDirectory = "", item = "", run = "", rest = ""] = match;
+  let short: string;
+  try {
+    short = runDirectoryName(item, run);
+  } catch {
+    return path;
+  }
+  if (short === run) return path;
+  const candidate = `${itemDirectory}${short}${rest}`;
+  return existsSync(candidate) ? candidate : path;
+}
+
+function recordPathsIn(directory: string) {
+  return {
+    directory,
+    plan: join(directory, "plan.md"),
+    result: join(directory, "result.md"),
+    evidence: join(directory, "evidence.json"),
+    state: join(directory, "pipeline-state.json"),
+    log: (name: string) => join(directory, basename(name)),
+  };
 }
 
 export function planConventionsDirectory(executionPath: string): string {
@@ -46,7 +118,11 @@ export function planConventionsPath(executionPath: string, hash: string): string
   return join(planConventionsDirectory(executionPath), `${hash}.txt`);
 }
 
-/** All managed execution record paths. */
+/**
+ * All managed execution record paths. New runs use the short directory from
+ * `runDirectoryName`; a run that already exists under its legacy name (the full run ID)
+ * keeps that directory so in-flight and resumed runs stay in one place.
+ */
 export function runRecordPaths(
   executionPath: string,
   origin: RunOrigin,
@@ -54,15 +130,11 @@ export function runRecordPaths(
   runId: string,
 ) {
   if (!RUN_ORIGINS.includes(origin)) throw new Error(`Invalid run origin: ${origin}`);
-  const directory = join(runItemDirectory(executionPath, origin, itemId), pathSegment(runId));
-  return {
-    directory,
-    plan: join(directory, "plan.md"),
-    result: join(directory, "result.md"),
-    evidence: join(directory, "evidence.json"),
-    state: join(directory, "pipeline-state.json"),
-    log: (name: string) => join(directory, basename(name)),
-  };
+  const itemDirectory = runItemDirectory(executionPath, origin, itemId);
+  const short = join(itemDirectory, runDirectoryName(itemId, runId));
+  const legacy = join(itemDirectory, pathSegment(runId));
+  const directory = short !== legacy && !existsSync(short) && existsSync(legacy) ? legacy : short;
+  return recordPathsIn(directory);
 }
 
 export function recordIdentity(taskId: string, origin?: RunOrigin) {
@@ -137,7 +209,7 @@ export class RunRecordIndex {
     const matches = scope
       .filter((path) => basename(path) === `${kind}.md`)
       .filter(
-        (path) => recordStem(path) === taskOrStem || this.namespace(path)?.task_id === taskOrStem,
+        (path) => matchesRunName(path, taskOrStem) || this.namespace(path)?.task_id === taskOrStem,
       );
     return matches
       .sort((a, b) => this.time(kind, a) - this.time(kind, b) || a.localeCompare(b))
@@ -193,7 +265,7 @@ export function findRunRecord(
     existsSync(itemDirectory) ? itemDirectory : join(executionPath, "runs"),
   ).filter((path) => basename(path) === `${kind}.md`);
   const matches = newFiles.filter((path) => {
-    if (recordStem(path) === taskOrStem) return true;
+    if (matchesRunName(path, taskOrStem)) return true;
     try {
       return readSpecdojoNamespace(readFileSync(path, "utf8")).task_id === taskOrStem;
     } catch {
@@ -235,10 +307,27 @@ export function recordPathForRead(
 export function isRunRecordPath(path: string): boolean {
   return /(?:^|\/)runs\/(?:register|schedule|job)\/[^/]+\/[^/]+\//.test(path.replaceAll("\\", "/"));
 }
+/**
+ * Run ID of a record. A short run directory (`<UTC>-<rand>`) gets its item ID back
+ * (`pjr-ab12-<UTC>-<rand>` for register, `<task ID>-<UTC>-<rand>` otherwise), so the stem
+ * keeps the doc id unique and maps back to the same directory through `runRecordPaths`.
+ */
 export function recordStem(path: string): string {
-  return isRunRecordPath(path)
-    ? basename(dirname(path))
-    : basename(path).replace(/-(plan|result)\.md$/, "");
+  if (!isRunRecordPath(path)) return basename(path).replace(/-(plan|result)\.md$/, "");
+  const run = basename(dirname(path));
+  if (!SHORT_RUN_DIRECTORY.test(run)) return run;
+  const item = basename(dirname(dirname(path)));
+  const origin = basename(dirname(dirname(dirname(path))));
+  return `${origin === "register" ? item.toLowerCase() : item}-${run}`;
+}
+
+/** Whether a record under runs/ belongs to a run named by a stem or a run ID. */
+function matchesRunName(path: string, name: string): boolean {
+  if (recordStem(path) === name) return true;
+  return (
+    isRunRecordPath(path) &&
+    isRunDirectoryOf(basename(dirname(dirname(path))), name, basename(dirname(path)))
+  );
 }
 export function resultForPlan(planPath: string): string {
   return isRunRecordPath(planPath)

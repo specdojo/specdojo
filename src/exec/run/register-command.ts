@@ -22,6 +22,7 @@ import {
 } from "./shared.js";
 import { withTrailingRunRecords } from "./trailing-records.js";
 import { parseUnknownScopePolicy } from "./change-scope.js";
+import { warnDeprecated } from "../../shared/deprecation.js";
 
 export function registerRunCommand(exec: Command): void {
   const rcmd = exec
@@ -107,7 +108,7 @@ export function registerRunCommand(exec: Command): void {
   );
   rcmd.option(
     "--archive-on-success",
-    "Keep the completed plan in its run directory after a successful in-place run",
+    "Deprecated; has no effect (run records remain in their run directory)",
     false,
   );
   rcmd.option(
@@ -186,6 +187,17 @@ export function registerRunCommand(exec: Command): void {
 
   rcmd.action(async (opts: RunOpts) => {
     try {
+      if (opts.archiveOnSuccess) {
+        process.stderr.write(
+          "WARN: exec run --archive-on-success is deprecated and has no effect. Run records remain in their run directory without this option.\n",
+        );
+      }
+      if (opts.agentConfig !== undefined) {
+        warnDeprecated(
+          "exec run --agent-config",
+          "Use --exec-defaults instead (e.g. `specdojo exec run --exec-defaults .specdojo/exec-defaults.yaml ...`). --exec-defaults takes precedence when both are given.",
+        );
+      }
       parseUnknownScopePolicy(opts.unknownScope);
       const isAuto = !!opts.auto;
       const hasTask = !!opts.task;

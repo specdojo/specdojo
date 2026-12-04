@@ -1,5 +1,8 @@
 import { Command } from "commander";
-import { describe, expect, it } from "vitest";
+import { mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it, vi } from "vitest";
 import { registerCatalogCommands } from "../../src/catalog/catalog.js";
 import { registerDeliverableCommands } from "../../src/deliverable/deliverable.js";
 import { registerExecCommands } from "../../src/exec/exec.js";
@@ -56,6 +59,57 @@ describe("CLI generation verb taxonomy", () => {
 
     expect(subcommandNames(program, "config")).toEqual(["init", "show", "scaffold"]);
     expect(subcommandNames(program, "exec")).toContain("scaffold");
+    for (const name of ["config", "exec"]) {
+      const scaffold = program.commands
+        .find((command) => command.name() === name)!
+        .commands.find((command) => command.name() === "scaffold")!;
+      expect(scaffold.helpInformation()).not.toContain("--global");
+      expect(scaffold.helpInformation()).toContain("--provider");
+      expect(scaffold.helpInformation()).toContain("--dry-run");
+    }
+  });
+
+  it.each(
+    ["config", "exec"].flatMap((command) =>
+      [
+        [],
+        ["--workspace"],
+        ...["claude", "codex", "copilot", "opencode", "antigravity"].map((provider) => [
+          "--provider",
+          provider,
+        ]),
+      ]
+        .filter((args) => command === "config" || !args.includes("--workspace"))
+        .map((args) => ({ command, args })),
+    ),
+  )("rejects $command scaffold --global with $args before writing", async ({ command, args }) => {
+    const previousCwd = process.cwd();
+    const previousExitCode = process.exitCode;
+    const root = mkdtempSync(join(tmpdir(), "specdojo-scaffold-global-"));
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+    const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    try {
+      process.chdir(root);
+      process.exitCode = 0;
+      const program = new Command();
+      program.exitOverride();
+      registerConfigCommands(program);
+      registerExecCommands(program);
+      await program.parseAsync([command, "scaffold", ...args, "--global"], { from: "user" });
+      expect(process.exitCode).toBe(1);
+      expect(stderr.mock.calls.map(([text]) => String(text)).join("")).toBe(
+        "--global is not supported: user-level settings generation is not supported for any provider. " +
+          "To generate repository settings, run: specdojo config scaffold --provider <name> (without --global).\n",
+      );
+      expect(stdout).not.toHaveBeenCalled();
+      expect(readdirSync(root)).toEqual([]);
+    } finally {
+      process.chdir(previousCwd);
+      process.exitCode = previousExitCode;
+      stderr.mockRestore();
+      stdout.mockRestore();
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("registers deliverable scaffold and removes catalog generate", () => {
@@ -121,7 +175,7 @@ describe("CLI generation verb taxonomy", () => {
       expect(visible(find("exec"))).not.toContain(name);
     }
     expect(visible(find("exec"))).toEqual(expect.arrayContaining(["run", "status", "claim"]));
-    expect(subcommandNames(program, "agent")).toEqual(["run"]);
+    expect(subcommandNames(program, "agent")).toEqual(["launch", "run"]);
     expect(visible(find("agent"))).toEqual(["help"]);
     expect(visible(program)).not.toContain("agent");
   });

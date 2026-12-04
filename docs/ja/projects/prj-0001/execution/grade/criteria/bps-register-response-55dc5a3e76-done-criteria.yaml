@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: bps-register-response-grade-criteria
+document: bps-register-response
+path: docs/ja/product/010-business-specs/030-business-model/bps-register-response.md
+graded_at: "2026-12-03T16:34:21.882Z"
+graded_by: opus-review-executor
+content_hash: b821198f7db9db5d42980ba1754982cfcc23c6df939ed7b87e13e315a318b50f
+summary:
+  satisfied: 5
+  unsatisfied: 0
+  total: 5
+criteria:
+  - id: DC-001
+    text: トリガー・前提・入力・処理・出力が業務観点で正確に記述されていること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: satisfied
+  - id: DC-002
+    text: プロセスのスコープと業務的妥当性を承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-purpose-alignment
+    status: satisfied
+  - id: DC-003
+    text: システム設計・機能設計の入力として参照できること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: satisfied
+  - id: DC-004
+    text: テストシナリオ設計・受入条件との対応が確認できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: satisfied
+  - id: DC-005
+    text: 実装設計（サービス・ユースケース）の基礎として参照できること
+    roles:
+      - DEV
+    viewpoint: vp-dev-implementation-readiness
+    status: satisfied

@@ -14,7 +14,7 @@ specdojo:
     - pjr-index-rulebook
   translated_from:
     locale: ja
-    commit: f3f8d8a59c8e0cde079c58a013d2442be3a13978
+    commit: c48c3df0d6fd2e051902fee4157d6f33aad41e96
 ---
 
 # Project Register Rulebook

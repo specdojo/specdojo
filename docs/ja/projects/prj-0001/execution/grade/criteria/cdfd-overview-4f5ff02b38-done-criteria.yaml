@@ -2,9 +2,9 @@
 id: cdfd-overview-grade-criteria
 document: cdfd-overview
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md
-graded_at: "2026-11-10T16:04:43.193Z"
-graded_by: flash-high-executor
-content_hash: 0aecdaca4ce0a56ed8f672e9882bce4023abc8d4b6ec7cb5645fc181ca6ede74
+graded_at: "2026-12-03T22:34:43.054Z"
+graded_by: sol-review-executor
+content_hash: 457ea3495c665ec701758f31b6ab9e362f84b01a9fd6c42ca8a099d1815f047b
 summary:
   satisfied: 4
   unsatisfied: 0

@@ -3,7 +3,11 @@ import { constants as osConstants } from "node:os";
 import { resolve } from "node:path";
 import { type Command } from "commander";
 import { resolveReferences, validateReferences } from "../shared/reference-directories.js";
-import { agentExtraRootArguments, resolveProductRepos } from "../exec/task-repos.js";
+import {
+  agentExtraRootArguments,
+  claudeRulePath,
+  resolveProductRepos,
+} from "../exec/task-repos.js";
 import {
   OPENCODE_CONFIG_CONTENT_ENV,
   opencodeAgentNameFromArguments,
@@ -16,6 +20,7 @@ import {
   type AgentProvider,
   type SpecDojoConfig,
 } from "../shared/specdojo-config.js";
+import { antigravitySessionArguments } from "../exec/antigravity-session.js";
 import { registerNightOrchestratorCommand } from "./night-orchestrator.js";
 import { registerOrchestratorHandoffCommand } from "./orchestrator-handoff.js";
 import { registerNightlyIntegrationTestsCommand } from "./nightly-integration-tests.js";
@@ -26,6 +31,7 @@ export type OrchestratorProvider = Exclude<AgentProvider, "custom">;
 const ORCHESTRATOR_EXECUTABLES: Readonly<Record<OrchestratorProvider, string>> = {
   claude: "claude",
   codex: "codex",
+  antigravity: "agy",
   copilot: "copilot",
   opencode: "opencode",
 };
@@ -84,7 +90,16 @@ export function buildOrchestratorLaunch(options: {
   env?: NodeJS.ProcessEnv;
 }): OrchestratorLaunch {
   const env = { ...(options.env ?? process.env) };
-  const args = [...options.providerArgs];
+  const args =
+    options.provider === "antigravity"
+      ? antigravitySessionArguments({
+          role: "orchestrator",
+          cwd: options.cwd,
+          repoRoots: options.repoRoots,
+          referenceRoots: options.referenceRoots,
+          providerArgs: options.providerArgs,
+        })
+      : [...options.providerArgs];
   const references = [...new Set(options.referenceRoots ?? [])];
   if (options.provider === "opencode" && (options.repoRoots.length > 0 || references.length > 0)) {
     env[OPENCODE_CONFIG_CONTENT_ENV] = opencodeExtraRootConfig(
@@ -95,7 +110,7 @@ export function buildOrchestratorLaunch(options: {
       "write",
       references,
     );
-  } else {
+  } else if (options.provider !== "antigravity") {
     args.push(...agentExtraRootArguments(options.provider, options.repoRoots));
     if (references.length > 0) {
       switch (options.provider) {
@@ -105,7 +120,10 @@ export function buildOrchestratorLaunch(options: {
             ...references,
             "--disallowedTools",
             ...references.map(
-              (root) => `Edit(/${root.replaceAll("\\", "/").replace(/[?*[\]]/g, "\\$&")}/**)`,
+              (root) =>
+                `Edit(/${claudeRulePath(root)
+                  .replaceAll("\\", "/")
+                  .replace(/[?*[\]]/g, "\\$&")}/**)`,
             ),
           );
           break;
@@ -250,7 +268,7 @@ export function registerOrchestratorCommands(program: Command): void {
   orchestrator
     .command("launch")
     .description("Launch a provider CLI and allow only repositories declared by the project")
-    .requiredOption("--provider <name>", "Provider CLI (claude|codex|copilot|opencode)")
+    .requiredOption("--provider <name>", "Provider CLI (claude|codex|antigravity|copilot|opencode)")
     .option("--project <projectId>", "Project id in specdojo.config.json")
     .argument("[providerArgs...]", "Provider arguments; put them after --")
     .action(async (providerArgs: string[], opts: { provider: string; project?: string }) => {

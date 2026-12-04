@@ -1,0 +1,17 @@
+英語版 3 件を直しました。`specdojo index stale-translations --strict` は、この 3 件を出さなくなりました。ただし、別件の `docs/en/specdojo/guides/quick-start-guide.md` がまだ古く、同コマンドは `--strict` では引き続き失敗します。
+
+- **`civic-tech-starter-guide`:** 日本語版の手直しに合わせて訳し直し、`translated_from` を `eff0b0e530` にしました。直した点は次の 4 つです。
+  - 用語表を足しました。
+  - 理解の負債の定義を置き換えました。
+  - 最初は todo を 1 件起票する流れにし、対話例もそれに合わせて直しました。
+  - epic でまとめて作る流れを、節 `Creating several kata together` に移しました。
+- **`pjr-rulebook`:** 本文は日本語版の `note` の終端の変更を、すでに反映していました。そのため `translated_from` の commit を `c48c3df0d6` に更新しただけです。
+- **`docs/en/index.md`:** `translated_from`（`2e517bd24d`）だけを持つ frontmatter を追加しました。日本語版の `docs/ja/index.md` にも frontmatter はありません。
+
+個票の作業内容と対応結果は更新済みです。「CHANGELOG に書く事項」の小節に区分と文案も書きました。`CHANGELOG.md` と保護された設定は変えていません。
+
+`prettier` で整形し、`npm run -s lint:md` はエラーなしで通りました。`validate:history-links` は、末尾に表示された `result.md` と `plan.md` の行がすべて valid でした。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"英語版 3 件（civic-tech-starter-guide の訳し直しと translated_from 更新、pjr-rulebook の translated_from 更新、docs/en/index.md への translated_from 追加）を直した。対象 3 件は stale-translations に出なくなった。別件の quick-start-guide が 1 件 stale のまま残り、--strict は失敗する。個票の作業内容・対応結果・CHANGELOG 案を更新済み。","handoff":["`quick-start-guide` の英語版が日本語版より古く、`specdojo index stale-translations --strict` が 1 件の stale を出す。本 todo の範囲外のため直していない。別 todo の起票を推奨する。","`docs/en/index.md` には `docs/ja/index.md` に frontmatter がないため、`specdojo.translated_from` のみの frontmatter を追加した。`lint:fm` が id・type・status を求める場合は、追加の判断が要る。","`pjr-rulebook` の英語版は本文が既に日本語版に合っていたため、`translated_from` の commit のみ更新した。","CHANGELOG に書く事項: 区分 Documentation。文案「英語版の civic-tech-starter-guide・pjr-rulebook を日本語版に合わせて更新し、docs/en/index.md に翻訳元の情報を追加した。」"],"validations":[{"command":"npx specdojo index stale-translations --strict","status":"passed","summary":"対象 3 件は出なくなった。別件 quick-start-guide が 1 件 stale のまま残る。"},{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし。"},{"command":"npm run validate:history-links","status":"passed","summary":"出力の末尾は valid のみ。"},{"command":"npx prettier --write docs/en/specdojo/guides/civic-tech-starter-guide.md docs/en/index.md docs/en/specdojo/rulebooks/pjr-rulebook.md docs/ja/projects/prj-0001/controls/project-register/pjr-v1yb-stale-translations-fix.md","status":"passed","summary":"整形済み。"}]}
+</specdojo_executor_evidence>

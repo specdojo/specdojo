@@ -781,6 +781,18 @@ export function withProductRepoPrompt(
   return section ? `${prompt.trimEnd()}\n${section}` : prompt;
 }
 
+/**
+ * An absolute path in the form Claude Code matches permission rules against. Claude normalizes
+ * Windows paths to POSIX form (`C:\Users\alice` becomes `/c/Users/alice`) before matching, so a
+ * rule built from the native path would never match. POSIX paths are returned unchanged.
+ */
+export function claudeRulePath(path: string, platform: NodeJS.Platform = process.platform): string {
+  if (platform !== "win32") return path;
+  const slashed = path.replaceAll("\\", "/");
+  const drive = /^([a-z]):(?:\/|$)(.*)$/i.exec(slashed);
+  return drive ? `/${drive[1].toLowerCase()}/${drive[2]}`.replace(/\/$/, "") : slashed;
+}
+
 function shellQuote(value: string): string {
   return `'${value.replaceAll("'", `'\\''`)}'`;
 }
@@ -807,9 +819,10 @@ export function agentExtraRootArguments(
         "--add-dir",
         ...absolute,
         "--allowedTools",
-        ...absolute.map((dir) => `Edit(/${dir}/**)`),
+        ...absolute.map((dir) => `Edit(/${claudeRulePath(dir)}/**)`),
       ];
     case "codex":
+    case "antigravity":
     case "copilot":
       // 起動の引数に読み取り専用の追加ディレクトリはない。review でも `--add-dir` は書き込みを
       // 許すため、runner が review 後のプロダクトの変更を検出して止める。

@@ -117,6 +117,24 @@ describe("D2 SVG generation", () => {
     expect(readdirSync(outDir)).toEqual(["user.svg"]);
   });
 
+  it("renders only the changed diagram and keeps the SVGs of unchanged diagrams", () => {
+    document("a -> b", "first.md");
+    const second = document("c -> d", "second.md");
+    generateD2Svgs({ rootDir, outDir });
+    cli.mockClear();
+
+    writeFileSync(second, "```d2\nc -> e\n```\n");
+    generateD2Svgs({ rootDir, outDir });
+
+    const rendered = cli.mock.calls
+      .filter(([, args]) => args?.[0] !== "version")
+      .map(([, , options]) => (options as { input?: string }).input);
+    expect(rendered).toEqual(["c -> e"]);
+    expect(readdirSync(outDir).sort()).toEqual(
+      [`${d2SvgId("a -> b")}.svg`, `${d2SvgId("c -> e")}.svg`].sort(),
+    );
+  });
+
   it("reports invalid diagrams with document and fence line, retries after correction", () => {
     const bad = document(invalid);
     document(valid, "valid.md");

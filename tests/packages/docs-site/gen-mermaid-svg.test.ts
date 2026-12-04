@@ -5,6 +5,7 @@ import {
   readFileSync,
   rmSync,
   statSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -372,6 +373,32 @@ describe("Mermaid SVG generation cache", () => {
     mod2.generateMermaidSvgs({ rootDir, outDir });
     expect(fixture.readManifest().files["ja/test.md"]).toEqual(first);
     expect(fixture.renderedSvgs).toHaveLength(1);
+  });
+
+  it("redraws only the changed diagram and keeps unchanged diagrams and documents", async () => {
+    fixture = await setupMermaidCacheFixture();
+    const { rootDir, outDir, mdPath, attemptedCodes } = fixture;
+    const otherPath = join(rootDir, "ja/other.md");
+    writeFileSync(mdPath, "```mermaid\ngraph TD; A-->B;\n```\n```mermaid\ngraph TD; C-->D;\n```\n");
+    writeFileSync(otherPath, "```mermaid\ngraph TD; E-->F;\n```\n");
+    const mod = await fixture.loadModule();
+    mod.generateMermaidSvgs({ rootDir, outDir });
+    expect(attemptedCodes).toHaveLength(3);
+    attemptedCodes.length = 0;
+
+    writeFileSync(mdPath, "```mermaid\ngraph TD; A-->B;\n```\n```mermaid\ngraph TD; C-->G;\n```\n");
+    // 大きさが同じ書き換えでも更新時刻の違いとして確実に見せる。
+    const later = new Date("2030-01-01T00:00:00Z");
+    utimesSync(mdPath, later, later);
+    mod.generateMermaidSvgs({ rootDir, outDir });
+
+    expect(attemptedCodes).toEqual(["graph TD; C-->G;"]);
+    expect(fixture.readManifest().files["ja/test.md"].hashes).toEqual([
+      mod.mermaidSvgId("graph TD; A-->B;"),
+      mod.mermaidSvgId("graph TD; C-->G;"),
+    ]);
+    expect(existsSync(join(outDir, `${mod.mermaidSvgId("graph TD; E-->F;")}.svg`))).toBe(true);
+    expect(existsSync(join(outDir, `${mod.mermaidSvgId("graph TD; C-->D;")}.svg`))).toBe(false);
   });
 
   it("redraws despite a matching manifest entry when the config changes", async () => {

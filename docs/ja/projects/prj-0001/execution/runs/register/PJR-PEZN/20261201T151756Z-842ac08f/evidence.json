@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-PEZN",
+  "run_id": "pjr-pezn-20261201T151756Z-842ac08f",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T15:18:59.471Z",
+    "completed_at": "2026-12-01T15:25:55.176Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-pezn-project-repo-split-survey.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-pezn-project-repo-split-survey.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ".../pjr-pezn-project-repo-split-survey.md          | 108 ++++++++++++++++++++-\n .../20261201T151756Z-842ac08f/pipeline-state.json  |  10 +-\n 2 files changed, 108 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-pezn-project-repo-split-survey.md",
+      "status": "passed",
+      "summary": "変更個票を整形した。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-pezn-project-repo-split-survey.md",
+      "status": "passed",
+      "summary": "整形済みであることを確認した。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "終了コード0。既存カタログの未作成文書・re-export等の警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "履歴リンク検査が終了コード0で成功した。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts register build --project prj-0001",
+      "status": "passed",
+      "summary": "個票・参照・eventを検証し、非追跡の登録簿ビューを生成した。"
+    },
+    {
+      "source": "executor",
+      "command": "git diff --check",
+      "status": "passed",
+      "summary": "差分の空白エラーなし。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "個別YAMLスキーマ検査は非適用。",
+      "reason": "executorの変更は個票Markdownのみで、YAMLファイルを変更していない。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-pezn-project-repo-split-survey\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  difficulty: hard\n  owner: DEV\n  registered_at: \"2026-12-01T13:53:20Z\"\n  due_on: \"2026-12-10\"\n---\n\n# PJR-PEZN 記録をプロジェクトリポジトリへ分けたときに壊れるものを洗い出す\n\n## 1. 概要\n\nprj-0001 の登録簿・実行記録・定義の文書を記録用のプロジェクトリポ\n… output omitted …\n repo の統合とトレース。\n- \\[\\[specdojo:specdojo-config-reference|設定リファレンス]] — `repos`、外部 project、親検証の実行先。\n- \\[\\[specdojo:project-move-guide|プロジェクト移行ガイド]] — 履歴の切出し、設定・同期の移行。\n- \\[\\[specdojo:review-guide|レビューガイド]] — grade のサイドカーと hash による現在品質の判定。\n- \\[\\[prj-0001:pm-orchestrator-playbook|オーケストレーター運用メモ]] — 本体の起動方法、統合後検証、保護設定と同期の運用。\n- \\[\\[cpd-specdojo-cli|SpecDojo CLI コンポーネント図]] — 参照・実行管理の責務境界。\n- \\[\\[prj-0001:dct-kata|実践の型の成果物カタログ]]、\\[\\[prj-0001:dct-data-flow|データフローの成果物カタログ]] — repo root を前提とする配置の実例。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8454 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8454 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-PEZN/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-PEZN/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "PJR-PEZN 個票に24項目の影響・必要実装・難しさ・期限、移行手順、todo案8件を記載しました。作業表は全行 done、プレースホルダは解消済みです。検査は成功しました。result は後段へ引き継ぎます。",
+  "completion_status": "complete",
+  "handoff": [
+    "個票の5.3に判断と理由を記録した。プロジェクト文書全体を移し、IDと相対配置を維持する。本体は新側の `repos` に `core` 等の名前で宣言し、プロダクト文書・配布用Kata・schemaは本体に残す案とした。",
+    "共通resolver、外部成果物のcatalog/schedule/exec/grade、開発中Kataの参照を移行前に整備する。CLIは版固定とし、開発中の型は宣言済み本体worktreeへ解決する。npm同梱型を編集しない。",
+    "古い共有履歴は書き換えず、subtreeで対象履歴を抽出する。旧SHAは元repoの証跡として保持し、未完了runは元側で解決する。最新gradeと稼働用checkpointは別途移設・初期化する。文書別履歴には既存 `index history` を使う。",
+    "保護設定の変更候補は個票R09〜R19とtodo案E/F/Gに記載した。本調査では変更していない。実移行・agent起動試験・公開は後続todoで行う。todoの起票はしていない。",
+    "独立サイトとrepo横断履歴の一体表示は移行後でもよいと判断した。当面はGitHubで閲覧し、本体サイトの入口・外部リンクは移行前に整える。opencodeの外部書込みについて構成ガイドと現行実装に差があり、採用providerでの確認をtodo案Cへ含めた。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-PEZN/20261201T151756Z-842ac08f/executor.log",
+      "bytes": 2998,
+      "truncated": false
+    }
+  ]
+}

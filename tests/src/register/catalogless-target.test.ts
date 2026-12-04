@@ -212,20 +212,25 @@ describe("catalog-less deliverable resolution and plans", { timeout: 30_000 }, (
     ).toThrow(/occupied/);
   });
 
-  it.each(["../outside.md", "/tmp/outside.md", "C:\\outside.md", "docs\\outside.md", "."])(
-    "rejects invalid target path %s",
-    (targetPath) => {
-      expect(() =>
-        validate("freeform", {
-          targets: ["new"],
-          targetPath,
-          targetRulebook: "customer:note-rulebook",
-        }),
-      ).toThrow(/target-path/);
-    },
-  );
+  // `\\` separates directories on Windows, so docs\\outside.md is a valid path there.
+  it.each([
+    "../outside.md",
+    "/tmp/outside.md",
+    "C:\\outside.md",
+    ...(process.platform === "win32" ? [] : ["docs\\outside.md"]),
+    ".",
+  ])("rejects invalid target path %s", (targetPath) => {
+    expect(() =>
+      validate("freeform", {
+        targets: ["new"],
+        targetPath,
+        targetRulebook: "customer:note-rulebook",
+      }),
+    ).toThrow(/target-path/);
+  });
 
-  it("rejects symlink escapes", () => {
+  // Creating a symbolic link needs administrator rights or developer mode on Windows.
+  it.skipIf(process.platform === "win32")("rejects symlink escapes", () => {
     symlinkSync(tmpdir(), join(root, "escape"));
     expect(() =>
       validate("freeform", {

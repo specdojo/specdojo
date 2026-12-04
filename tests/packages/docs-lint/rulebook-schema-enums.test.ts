@@ -73,9 +73,10 @@ describe("rulebook schema enum coverage", () => {
     );
 
     expect(findReadyRulebookSchemaPairs(schemaDir, rulebookDir)).toEqual([
+      // The pairs use `/` separators on every platform.
       {
-        rulebookPath: join(rulebookDir, "ready-rulebook.md"),
-        schemaPath: join(schemaDir, "ready.schema.yaml"),
+        rulebookPath: join(rulebookDir, "ready-rulebook.md").replaceAll("\\", "/"),
+        schemaPath: join(schemaDir, "ready.schema.yaml").replaceAll("\\", "/"),
       },
     ]);
   });

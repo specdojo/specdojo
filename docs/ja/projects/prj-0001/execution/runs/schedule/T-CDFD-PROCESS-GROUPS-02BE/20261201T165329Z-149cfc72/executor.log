@@ -1,0 +1,32 @@
+`docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md` が存在しなかったため、新設しました。章立てはカタログと `cdfd-rulebook` に従い、`status` は `draft` のままです。markdownlint は 0 件でした。D2 の構文検査（`lint:d2`）を含む lint・テストは親 runner が実行するため、まだ結果は出ていません。
+
+**成果物の内容**
+- **プロセス（8 個）:** 全体概要の3領域を引き継ぎ、Schedule task・登録項目・Job のどの要求も同じプロセスで扱います。
+  - タスク実行は `P-07-01`〜`P-07-04`（着手、作業実施、実行結果の検証、統合・作業完了記録）です。
+  - 成果物評価は `P-08-01` 成果物評価と、選択の `P-08-02` Kata 評価です。
+  - タスク完了は `P-11-01` 完了照合と `P-11-02` 完了確定です。
+- **完了の確定:** `P-11-02` の担当は人間の PO に限りました。runner が記録する作業完了は「受入承認ではない」と明記しています。
+- **データストア:** マスタ5種とトランザクション7種を、全体概要と同じ名前・区分で載せ、参照か更新かを分けました。
+- **図:** 領域ごとに3枚の D2 図を描き、担当のレーンと手順の番号を付けました。
+- **主要例外（10 件）:** 着手の拒否、利用制限、保護対象の変更、作業未完了、検証失敗、統合失敗、評価不能、評価の陳腐化、照合中の変更、差し戻しの拒否です。それぞれ検出条件と再開条件を書きました。
+- **状態遷移:** `stsd-task-execution`・`stsd-register-entry`・`stsd-deliverable` への参照だけを置き、状態の定義は書いていません。
+- **委譲と未決事項:** 他の5グループとユースケース別 CDFD への委譲表を置きました。未決事項は1件です。
+
+**実装との照合**
+- 一致した点:
+  - `events.ts` の着手・作業完了・差し戻しの可否判定（差し戻しは人間だけ、後続タスクが進行中なら拒否）。
+  - `agent-pipeline.ts` の executor・reporter の段ごとの中断と再開位置。
+  - `review-completion.ts` の保留 verdict（`grade-stale`・`grade-unavailable`・`changed-during-review`）と、評価失敗時の中断。
+  - `grade/core.ts` の観点ごとの grade・finding と `done_criteria` の判定。
+- 乖離の候補（文書には意図した仕様を残しました）:
+  - `commands.ts` では、登録項目の plan を `exec plan --register` が生成します。一方 `cdfd-uc-register` は、計画の生成・補完を P-04 の責務としています。
+  - 保留以外の verdict になると、人間の承認を挟まずに runner が review タスクの作業完了を記録します。人間の判断を実行記録にも残すかは、未決事項（決定者 PO・ARC）にしました。
+- 未確認の範囲（evidence の外で、今回は読んでいません）:
+  - 統合の処理そのもの。
+  - 保護対象の変更を検出する処理の中身。
+  - 登録項目の状態遷移の実装。
+  - これらは、全体概要・STSD に書かれた意図した仕様に沿って記述しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cdfd-exec-cycle.md` を新設した（判断: 新設）。P-07・P-08・P-11 の 8 プロセス、データストアの読み書き、領域ごとの D2 図 3 枚、プロセスごとの入出力、STSD 参照、主要例外 10 件、委譲、未決事項 1 件を rulebook の章構成で記述した。完了の確定は人間（PO）だけが行うと明記した。prettier と markdownlint は通過した。","handoff":["乖離の候補: `src/exec/commands.ts` では `exec plan --register` が実行サイクル側の入口で登録項目の plan を生成するが、`cdfd-uc-register` は計画の生成・補完を P-04 の責務としている。文書と実装のどちらに合わせるかを BA・ARC が判断する必要がある（PJR 候補）。","乖離の候補: `src/exec/review-completion.ts` では、保留以外の verdict のとき runner が人間の承認を挟まずに review タスクの complete を記録する。全体概要の P-11 は人間（PO・PM）が完了可否を確定するとしている。本書では人間の判断を P-11-02（成果物の `ready`・登録項目の完了）として表し、実行記録にも状態遷移として残すかを未決事項（決定者 PO・ARC）にした。","未確認の範囲: 統合の処理（統合失敗の検出と競合時の扱い）、保護対象の変更を検出する処理（`protectionBlock` の判定内容）、登録項目の状態遷移の実装（`src/register/` 配下）は evidence の外のため読んでいない。E-07-03・E-07-06 と、状態遷移の参照の登録項目の行は、`stsd-task-execution` の T-06 と `stsd-register-entry` の T-05〜T-07 に書かれた意図した仕様から記述した。","後続の整合確認: `cdfd-uc-routine` の未決事項（実行サイクル内部の正本文書が未作成）と、`cdfd-uc-schedule`・`cdfd-uc-register` で「実行サイクルの内部は全体概要を正本とする」とある記述は、本書の作成によって見直しの対象になる。対象成果物の外なので変更していない。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴蓄積ファイルを変更していない","reason":"変更は product 成果物 1 件だけで、plan・result・個票などの履歴蓄積ファイルを変更していないため"},{"command":"npm run validate:catalog","status":"not_applicable","summary":"カタログ配下を変更していない","reason":"変更は docs/ja/product/ 配下だけで、docs/ja/projects/ 配下の成果物を変更していないため"}]}
+</specdojo_executor_evidence>

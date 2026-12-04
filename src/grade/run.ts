@@ -6,10 +6,17 @@ import { getProjectExecutionPath, specdojoRootDir } from "../shared/specdojo-con
 import { delay, LOCK_POLL_MS, tryAcquireLock, releaseLock } from "../shared/cross-process-lock.js";
 import { applyGradeSubmission, buildGradeSubmissionFromAnalysis } from "./apply.js";
 import { type GradeTarget, type GradeTargetFilters } from "./core.js";
-import { readGradePipelineState, recordGradePipelineStage } from "./pipeline-state.js";
+import {
+  gradePipelineStatePath,
+  readGradePipelineState,
+  recordGradePipelineStage,
+} from "./pipeline-state.js";
 import { writeGradePlans } from "./plan.js";
 import { gradeContentHash, gradeFindingCount, readGradeResultForDocument } from "./result.js";
 import { discoverGradeTargets } from "./target-discovery.js";
+import { CrossProcessMutex } from "../shared/cross-process-lock.js";
+import { registerLifecyclePoolPath } from "../register/lifecycle-lock.js";
+import { commitGradePaths } from "./commit.js";
 import {
   loadViewpoints,
   repoRelativePath,
@@ -35,6 +42,7 @@ export type GradeRunOptions = GradeTargetFilters & {
   workDir?: string;
   isolatePipelineState?: boolean;
   ifBusy?: "fail" | "wait";
+  commit?: boolean;
   reference?: string;
   /** Kata only: compare each document with the same-kind prj-overview document. */
   referencePerKind?: boolean;
@@ -53,6 +61,7 @@ type DocumentRun = {
   error?: string;
   resultHash?: string;
   appliedAt?: string;
+  commitPaths?: string[];
 };
 type RunState = { version: 1; request: string; documents: DocumentRun[] };
 
@@ -204,7 +213,9 @@ async function runGradeUnlocked(
     ? join(directory, "pipeline")
     : undefined;
   const requestOptions = Object.fromEntries(
-    Object.entries(opts).filter(([key]) => key !== "dryRun" && key !== "ifBusy"),
+    Object.entries(opts).filter(
+      ([key]) => key !== "dryRun" && key !== "ifBusy" && key !== "commit",
+    ),
   );
   const request = digest({ ...requestOptions, project: projectId });
   let state: RunState;
@@ -266,6 +277,21 @@ async function runGradeUnlocked(
       opts.referencePerKind ? perKindReference(document.path) : opts.reference,
     ]),
   );
+  const assertCurrentContext = (document: DocumentRun, reference: string | undefined) => {
+    const path = resolveSafeMarkdownPath(document.path, specdojoRootDir(), projectId);
+    const fingerprint = digest({
+      content: gradeContentHash(readFileSync(path, "utf8")),
+      reference: referenceHash(reference, projectId),
+      viewpoints: loadViewpoints(projectId),
+      criteria:
+        opts.target === "deliverable"
+          ? resolveDeliverableDoneCriteria([document.path], projectId).get(document.path)
+          : undefined,
+      sources: resolveGradeSourceHashes({ path, target: opts.target, project: projectId }),
+    });
+    if (fingerprint !== document.fingerprint)
+      throw new Error("grading context changed during agent execution; use a new --run-id");
+  };
   // Validate all subjects before starting any agent or writing run files.
   for (const document of state.documents) {
     const path = resolveSafeMarkdownPath(document.path, specdojoRootDir(), projectId);
@@ -331,13 +357,26 @@ async function runGradeUnlocked(
     return { documents: state.documents };
   }
   writeState(statePath, state);
+  const lifecycle = new CrossProcessMutex(
+    resolveSafeRepositoryPath(registerLifecyclePoolPath(executionPath), "grade lifecycle lock"),
+    {
+      actor: "grade",
+      label: opts.runId,
+    },
+    {
+      onWait: () => process.stdout.write("grade commit: waiting for the register lifecycle lock\n"),
+    },
+  );
   const failures: string[] = [];
   let rateLimited = false;
   let rateLimitedActor: string | undefined;
   let currentActor = actor;
   for (const [index, document] of state.documents.entries()) {
     const reference = references.get(document.path);
-    if (document.status === "complete") {
+    const pipelinePath = repoRelativePath(
+      gradePipelineStatePath(document.path, projectId, specdojoRootDir(), pipelineStateDirectory),
+    );
+    const completePipeline = () =>
       recordGradePipelineStage({
         directory: pipelineStateDirectory,
         target: opts.target,
@@ -349,6 +388,27 @@ async function runGradeUnlocked(
         maxFailures,
         status: "complete",
       });
+    if (document.status === "complete") {
+      if (opts.commit) {
+        await lifecycle.runExclusive(async () => {
+          assertCurrentContext(document, reference);
+          const result = readGradeResultForDocument({
+            documentPath: document.path,
+            project: projectId,
+          });
+          if (!result || digest(result) !== document.resultHash)
+            throw new Error(
+              `${document.path}: completed grade was replaced or removed; use a new --run-id`,
+            );
+          // Include older run records whose pending paths only listed the sidecars.
+          document.commitPaths = [...new Set([...(document.commitPaths ?? []), pipelinePath])];
+          writeState(statePath, state);
+          completePipeline();
+          await commitGradePaths(specdojoRootDir(), document.commitPaths, opts.runId);
+          delete document.commitPaths;
+          writeState(statePath, state);
+        });
+      } else completePipeline();
       process.stdout.write(`resumed complete: ${document.path}\n`);
       continue;
     }
@@ -442,71 +502,61 @@ async function runGradeUnlocked(
         throw new Error(
           `agent ${actualActor}: ${execution.result} exit=${execution.exitCode ?? "null"}`,
         );
-      // Refuse output if the agent (or another process) changed the grading context while running.
-      const currentPath = resolveSafeMarkdownPath(document.path, specdojoRootDir(), projectId);
-      const currentFingerprint = digest({
-        content: gradeContentHash(readFileSync(currentPath, "utf8")),
-        reference: referenceHash(reference, projectId),
-        viewpoints: loadViewpoints(projectId),
-        criteria:
-          opts.target === "deliverable"
-            ? resolveDeliverableDoneCriteria([document.path], projectId).get(document.path)
-            : undefined,
-        sources: resolveGradeSourceHashes({
-          path: currentPath,
+      const apply = async () => {
+        // Check again after acquiring the lifecycle lock: integration may have changed the subject
+        // while grade waited. Never publish an evaluation for the previous subject revision.
+        assertCurrentContext(document, reference);
+        const converted = buildGradeSubmissionFromAnalysis({
+          executorOutput: execution.stdout,
+          viewpoints,
           target: opts.target,
+          expectedPath: document.path,
+          doneCriteria: criteria?.get(document.path),
+        });
+        if (!converted.submission)
+          throw new Error(
+            converted.issues.map((issue) => `${issue.path}: ${issue.message}`).join("\n"),
+          );
+        document.appliedAt = new Date().toISOString();
+        const application = {
+          submission: converted.submission,
+          viewpoints,
+          target: opts.target,
+          gradedBy: actualActor,
+          reference,
+          doneCriteriaByPath: criteria,
+          criteriaDirectory: join(executionPath, "grade", "criteria"),
+          resultsDirectory: join(executionPath, "grade", "results"),
           project: projectId,
-        }),
-      });
-      if (currentFingerprint !== document.fingerprint)
-        throw new Error("grading context changed during agent execution; use a new --run-id");
-      const converted = buildGradeSubmissionFromAnalysis({
-        executorOutput: execution.stdout,
-        viewpoints,
-        target: opts.target,
-        expectedPath: document.path,
-        doneCriteria: criteria?.get(document.path),
-      });
-      if (!converted.submission)
-        throw new Error(
-          converted.issues.map((issue) => `${issue.path}: ${issue.message}`).join("\n"),
+          now: new Date(document.appliedAt),
+        };
+        // Persist sidecars and this document's state deletion before applying them, so an
+        // interruption cannot strand an output or deletion outside the resumed commit.
+        const changed = await applyGradeSubmission({ ...application, dryRun: true });
+        document.commitPaths = [
+          ...new Set([...(document.commitPaths ?? []), ...changed, pipelinePath]),
+        ];
+        writeState(statePath, state);
+        await applyGradeSubmission(application);
+        completePipeline();
+        if (opts.commit) {
+          await commitGradePaths(specdojoRootDir(), document.commitPaths, opts.runId);
+          delete document.commitPaths;
+        }
+        const result = readGradeResultForDocument({
+          documentPath: document.path,
+          project: projectId,
+        });
+        if (!result) throw new Error("grade result missing after apply");
+        document.status = "complete";
+        document.resultHash = digest(result);
+        writeState(statePath, state);
+        process.stdout.write(
+          `graded: ${document.path} actor=${actualActor} verdict=${result.verdict} score=${result.score} findings=${gradeFindingCount(result)}\n`,
         );
-      document.appliedAt = new Date().toISOString();
-      writeState(statePath, state);
-      applyGradeSubmission({
-        submission: converted.submission,
-        viewpoints,
-        target: opts.target,
-        gradedBy: actualActor,
-        reference,
-        doneCriteriaByPath: criteria,
-        criteriaDirectory: join(executionPath, "grade", "criteria"),
-        resultsDirectory: join(executionPath, "grade", "results"),
-        project: projectId,
-        now: new Date(document.appliedAt),
-      });
-      const result = readGradeResultForDocument({
-        documentPath: document.path,
-        project: projectId,
-      });
-      if (!result) throw new Error("grade result missing after apply");
-      document.status = "complete";
-      document.resultHash = digest(result);
-      writeState(statePath, state);
-      recordGradePipelineStage({
-        directory: pipelineStateDirectory,
-        target: opts.target,
-        project: projectId,
-        path: document.path,
-        runId: opts.runId,
-        stage: 1,
-        stageTotal: 1,
-        maxFailures,
-        status: "complete",
-      });
-      process.stdout.write(
-        `graded: ${document.path} actor=${actualActor} verdict=${result.verdict} score=${result.score} findings=${gradeFindingCount(result)}\n`,
-      );
+      };
+      if (opts.commit) await lifecycle.runExclusive(apply);
+      else await apply();
     } catch (error) {
       if (error instanceof GradeRunIncompleteError) throw error;
       document.status = "failed";

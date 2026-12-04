@@ -28,6 +28,16 @@ describe("runDevcontainerScaffold", () => {
     return call;
   }
 
+  function bashHomePath(home: string): string {
+    // Git Bash converts HOME to its own POSIX path (for example /tmp/...), unlike node:path.
+    const result = spawnSync("bash", ["-c", 'printf "%s" "$HOME"'], {
+      encoding: "utf8",
+      env: { ...process.env, HOME: home },
+    });
+    expect(result.status, result.stderr).toBe(0);
+    return result.stdout;
+  }
+
   beforeEach(() => {
     vi.resetAllMocks();
     stdoutWrite.mockImplementation(() => true);
@@ -176,6 +186,164 @@ describe("runDevcontainerScaffold", () => {
     expect(json.remoteEnv).toEqual({
       PATH: "/home/node/.local/bin:${containerEnv:PATH}",
     });
+  });
+
+  it("puts the default worktree_base and node_modules on repository-prefixed named volumes", async () => {
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      providers: [],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+
+    const json = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+    expect(json.mounts).toEqual(
+      expect.arrayContaining([
+        "source=repo-specdojo-worktrees,target=/workspaces/app1-workspace/worktrees,type=volume",
+        "source=repo-specdojo-node-modules,target=/workspaces/app1-workspace/${localWorkspaceFolderBasename}/node_modules,type=volume",
+      ]),
+    );
+  });
+
+  it("mounts the configured worktree_base and passes its container path to post-create.sh", async () => {
+    readFileMock.mockImplementation(async (p) => {
+      const file = String(p);
+      if (file.endsWith("devcontainer.json")) {
+        return JSON.stringify({ features: {}, mounts: [], containerEnv: {} });
+      }
+      if (file.endsWith("post-create.sh")) return 'WORKTREE_DIR="__SPECDOJO_WORKTREE_DIR__"\n';
+      return "";
+    });
+
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      worktreeBase: "../repo-worktrees",
+      providers: [],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+
+    const json = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+    expect(json.mounts).toContain(
+      "source=repo-specdojo-worktrees,target=/workspaces/app1-workspace/repo-worktrees,type=volume",
+    );
+    expect(String(findWriteCall("post-create.sh")[1])).toBe(
+      'WORKTREE_DIR="/workspaces/app1-workspace/repo-worktrees"\n',
+    );
+  });
+
+  it.each(["/srv/worktrees", "../../outside"])(
+    "does not put worktree_base %s on a volume when it is outside the mounted workspace parent",
+    async (worktreeBase) => {
+      readFileMock.mockImplementation(async (p) => {
+        const file = String(p);
+        if (file.endsWith("devcontainer.json")) {
+          return JSON.stringify({ features: {}, mounts: [], containerEnv: {} });
+        }
+        if (file.endsWith("post-create.sh")) return 'WORKTREE_DIR="__SPECDOJO_WORKTREE_DIR__"\n';
+        return "";
+      });
+
+      await runDevcontainerScaffold({
+        packageRoot,
+        repoRoot,
+        worktreeBase,
+        providers: [],
+        editors: [],
+        ollama: false,
+        cron: false,
+        tmux: false,
+        force: false,
+        dryRun: false,
+      });
+
+      const json = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+      expect(json.mounts.some((mount: string) => mount.includes("-specdojo-worktrees,"))).toBe(
+        false,
+      );
+      expect(String(findWriteCall("post-create.sh")[1])).toBe('WORKTREE_DIR=""\n');
+      expect(stdoutWrite).toHaveBeenCalledWith(
+        expect.stringContaining(`Warning: worktree_base ${worktreeBase} is not under`),
+      );
+    },
+  );
+
+  it("reads worktree_base of the current project from the repository config", async () => {
+    existsSyncMock.mockImplementation((p) => {
+      const file = String(p);
+      if (file.endsWith(path.join(".specdojo", "specdojo.config.json"))) return true;
+      return file.includes("templates");
+    });
+    readFileMock.mockImplementation(async (p) => {
+      const file = String(p);
+      if (file.endsWith("specdojo.config.json")) {
+        return JSON.stringify({
+          current_project: "prj-0001",
+          projects: { "prj-0001": { run: { worktree_base: "../shared-worktrees" } } },
+        });
+      }
+      if (file.endsWith("devcontainer.json")) {
+        return JSON.stringify({ features: {}, mounts: [], containerEnv: {} });
+      }
+      return "";
+    });
+
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      providers: [],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+
+    const json = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+    expect(json.mounts).toContain(
+      "source=repo-specdojo-worktrees,target=/workspaces/app1-workspace/shared-worktrees,type=volume",
+    );
+  });
+
+  it("inserts provider installers before the workspace volume and dependency step", async () => {
+    readFileMock.mockImplementation(async (p) => {
+      const file = String(p);
+      if (file.endsWith("devcontainer.json")) {
+        return JSON.stringify({ features: {}, mounts: [], containerEnv: {} });
+      }
+      if (file.endsWith("post-create.sh")) {
+        return "git config --global core.autocrlf input\n\n# Workspace volumes and dependencies.\nnpm ci\n";
+      }
+      return "";
+    });
+
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      providers: ["claude"],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+
+    const script = String(findWriteCall("post-create.sh")[1]);
+    const installer = script.indexOf("https://claude.ai/install.sh");
+    expect(installer).toBeGreaterThan(script.indexOf("core.autocrlf"));
+    expect(installer).toBeLessThan(script.indexOf("# Workspace volumes and dependencies."));
   });
 
   it.each([
@@ -485,107 +653,112 @@ describe("runDevcontainerScaffold", () => {
     expect(writeFileMock).not.toHaveBeenCalled();
   });
 
-  it("should link tmux.conf to ~/.tmux.conf in post-create.sh only when missing or a symlink", async () => {
-    await runDevcontainerScaffold({
-      packageRoot,
-      repoRoot,
-      providers: [],
-      editors: [],
-      ollama: false,
-      cron: false,
-      tmux: true,
-      force: false,
-      dryRun: false,
-    });
+  // post-create.sh は Dev Container（Linux）の中で symlink を作り、偽の npm を実行ビットで PATH に置く。
+  // Windows の Git Bash では ln -s が既定でコピーになり、PATH の区切りも違うため外す。
+  it.skipIf(process.platform === "win32")(
+    "should link tmux.conf to ~/.tmux.conf in post-create.sh only when missing or a symlink",
+    async () => {
+      await runDevcontainerScaffold({
+        packageRoot,
+        repoRoot,
+        providers: [],
+        editors: [],
+        ollama: false,
+        cron: false,
+        tmux: true,
+        force: false,
+        dryRun: false,
+      });
 
-    const script = String(findWriteCall("post-create.sh")[1]);
-    const actualFs = await vi.importActual<typeof fs>("node:fs");
-    const temporaryRoot = actualFs.mkdtempSync(path.join(os.tmpdir(), "specdojo-tmux-home-"));
-    const fakeBin = path.join(temporaryRoot, "bin");
-    actualFs.mkdirSync(fakeBin);
-    actualFs.writeFileSync(path.join(fakeBin, "npm"), "#!/usr/bin/env bash\nexit 0\n", {
-      mode: 0o755,
-    });
+      const script = String(findWriteCall("post-create.sh")[1]);
+      const actualFs = await vi.importActual<typeof fs>("node:fs");
+      const temporaryRoot = actualFs.mkdtempSync(path.join(os.tmpdir(), "specdojo-tmux-home-"));
+      const fakeBin = path.join(temporaryRoot, "bin");
+      actualFs.mkdirSync(fakeBin);
+      actualFs.writeFileSync(path.join(fakeBin, "npm"), "#!/usr/bin/env bash\nexit 0\n", {
+        mode: 0o755,
+      });
 
-    const cases = [
-      {
-        name: "empty home",
-        prepare: (_home: string) => undefined,
-        hasBundledConf: true,
-        expectLinked: true,
-      },
-      {
-        name: "existing symlink",
-        prepare: (home: string) => {
-          const dummyTarget = path.join(home, "other-tmux.conf");
-          actualFs.writeFileSync(dummyTarget, "dummy");
-          actualFs.symlinkSync(dummyTarget, path.join(home, ".tmux.conf"));
+      const cases = [
+        {
+          name: "empty home",
+          prepare: (_home: string) => undefined,
+          hasBundledConf: true,
+          expectLinked: true,
         },
-        hasBundledConf: true,
-        expectLinked: true,
-      },
-      {
-        name: "existing regular file",
-        prepare: (home: string) => {
-          actualFs.writeFileSync(path.join(home, ".tmux.conf"), "user regular tmux config");
+        {
+          name: "existing symlink",
+          prepare: (home: string) => {
+            const dummyTarget = path.join(home, "other-tmux.conf");
+            actualFs.writeFileSync(dummyTarget, "dummy");
+            actualFs.symlinkSync(dummyTarget, path.join(home, ".tmux.conf"));
+          },
+          hasBundledConf: true,
+          expectLinked: true,
         },
-        hasBundledConf: true,
-        expectLinked: false,
-      },
-      {
-        name: "missing bundled tmux.conf",
-        prepare: (_home: string) => undefined,
-        hasBundledConf: false,
-        expectLinked: false,
-      },
-    ];
+        {
+          name: "existing regular file",
+          prepare: (home: string) => {
+            actualFs.writeFileSync(path.join(home, ".tmux.conf"), "user regular tmux config");
+          },
+          hasBundledConf: true,
+          expectLinked: false,
+        },
+        {
+          name: "missing bundled tmux.conf",
+          prepare: (_home: string) => undefined,
+          hasBundledConf: false,
+          expectLinked: false,
+        },
+      ];
 
-    try {
-      for (const testCase of cases) {
-        const home = path.join(temporaryRoot, testCase.name.replaceAll(" ", "-"));
-        const workspace = path.join(home, "workspace");
-        const devcontainerDir = path.join(workspace, ".devcontainer");
-        actualFs.mkdirSync(devcontainerDir, { recursive: true });
-        const bundledContent = "set -g mouse on\n";
-        if (testCase.hasBundledConf) {
-          actualFs.writeFileSync(path.join(devcontainerDir, "tmux.conf"), bundledContent);
-        }
-        testCase.prepare(home);
+      try {
+        for (const testCase of cases) {
+          const home = path.join(temporaryRoot, testCase.name.replaceAll(" ", "-"));
+          const workspace = path.join(home, "workspace");
+          const devcontainerDir = path.join(workspace, ".devcontainer");
+          actualFs.mkdirSync(devcontainerDir, { recursive: true });
+          const bundledContent = "set -g mouse on\n";
+          if (testCase.hasBundledConf) {
+            actualFs.writeFileSync(path.join(devcontainerDir, "tmux.conf"), bundledContent);
+          }
+          testCase.prepare(home);
 
-        const postCreatePath = path.join(devcontainerDir, "post-create.sh");
-        actualFs.writeFileSync(
-          postCreatePath,
-          `#!/usr/bin/env bash\nset -euo pipefail\n${script}`,
-          { mode: 0o755 },
-        );
-
-        const result = spawnSync("bash", [postCreatePath], {
-          cwd: workspace,
-          encoding: "utf8",
-          env: { ...process.env, HOME: home, PATH: `${fakeBin}:${process.env.PATH ?? ""}` },
-        });
-
-        expect(result.status, `${testCase.name}: ${result.stderr}`).toBe(0);
-        const targetPath = path.join(home, ".tmux.conf");
-        if (testCase.expectLinked) {
-          const lstat = actualFs.lstatSync(targetPath);
-          expect(lstat.isSymbolicLink(), `${testCase.name} should be a symbolic link`).toBe(true);
-          const linkTarget = actualFs.readlinkSync(targetPath);
-          expect(linkTarget).toBe(path.join(devcontainerDir, "tmux.conf"));
-        } else if (testCase.name === "existing regular file") {
-          const lstat = actualFs.lstatSync(targetPath);
-          expect(lstat.isSymbolicLink(), `${testCase.name} should not be a symbolic link`).toBe(
-            false,
+          const postCreatePath = path.join(devcontainerDir, "post-create.sh");
+          actualFs.writeFileSync(
+            postCreatePath,
+            `#!/usr/bin/env bash\nset -euo pipefail\n${script}`,
+            { mode: 0o755 },
           );
-          expect(actualFs.readFileSync(targetPath, "utf8")).toBe("user regular tmux config");
-        } else {
-          expect(actualFs.existsSync(targetPath)).toBe(false);
+
+          const result = spawnSync("bash", [postCreatePath], {
+            cwd: workspace,
+            encoding: "utf8",
+            env: { ...process.env, HOME: home, PATH: `${fakeBin}:${process.env.PATH ?? ""}` },
+          });
+
+          expect(result.status, `${testCase.name}: ${result.stderr}`).toBe(0);
+          const targetPath = path.join(home, ".tmux.conf");
+          if (testCase.expectLinked) {
+            const lstat = actualFs.lstatSync(targetPath);
+            expect(lstat.isSymbolicLink(), `${testCase.name} should be a symbolic link`).toBe(true);
+            const linkTarget = actualFs.readlinkSync(targetPath);
+            expect(linkTarget).toBe(path.join(devcontainerDir, "tmux.conf"));
+          } else if (testCase.name === "existing regular file") {
+            const lstat = actualFs.lstatSync(targetPath);
+            expect(lstat.isSymbolicLink(), `${testCase.name} should not be a symbolic link`).toBe(
+              false,
+            );
+            expect(actualFs.readFileSync(targetPath, "utf8")).toBe("user regular tmux config");
+          } else {
+            expect(actualFs.existsSync(targetPath)).toBe(false);
+          }
         }
+      } finally {
+        actualFs.rmSync(temporaryRoot, { recursive: true, force: true });
       }
-    } finally {
-      actualFs.rmSync(temporaryRoot, { recursive: true, force: true });
-    }
-  });
+    },
+  );
 
   it("should pass shellcheck on post-create.sh link handling when tmux is enabled", async () => {
     await runDevcontainerScaffold({
@@ -670,6 +843,30 @@ describe("runDevcontainerScaffold", () => {
     expect(shCall[1]).toContain("sudo npm install -g @openai/codex@latest");
     expect(shCall[1]).toContain("sudo npm install -g opencode-ai@latest");
     expect(shCall[1]).not.toContain("antigravity.google/cli/install.sh");
+  });
+
+  it("installs Antigravity with persistent configuration only when selected", async () => {
+    await runDevcontainerScaffold({
+      packageRoot,
+      repoRoot,
+      providers: ["antigravity"],
+      editors: [],
+      ollama: false,
+      cron: false,
+      tmux: false,
+      force: false,
+      dryRun: false,
+    });
+    const container = JSON.parse(String(findWriteCall("devcontainer.json")[1]));
+    expect(container.mounts).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("target=/home/node/.config/antigravity,type=volume"),
+        expect.stringContaining("target=/home/node/.gemini,type=volume"),
+      ]),
+    );
+    expect(findWriteCall("post-create.sh")[1]).toContain(
+      "https://antigravity.google/cli/install.sh",
+    );
   });
 
   it("should add Emacs tools, setup, and init template only when requested", async () => {
@@ -772,15 +969,16 @@ describe("runDevcontainerScaffold", () => {
   });
 
   it("should preserve existing VS Code extension recommendations and add only missing ones", async () => {
+    // Windows では製品が `\\` 区切りのパスを渡すため、`/` に揃えてから照合する。
     existsSyncMock.mockImplementation((p) => {
-      const file = String(p);
+      const file = String(p).replaceAll("\\", "/");
       if (file.endsWith(".vscode/extensions.json")) return true;
       if (file.includes("/repo/.devcontainer")) return false;
       return file.includes("templates");
     });
     const originalReadFile = readFileMock.getMockImplementation();
     readFileMock.mockImplementation(async (p) => {
-      if (String(p).endsWith(".vscode/extensions.json")) {
+      if (String(p).replaceAll("\\", "/").endsWith(".vscode/extensions.json")) {
         return JSON.stringify({ recommendations: ["existing.extension", "mhutchie.git-graph"] });
       }
       return originalReadFile?.(p) ?? "";
@@ -902,7 +1100,9 @@ describe("runDevcontainerScaffold", () => {
         if (testCase.installedPath) {
           const installedPath = path.join(home, testCase.installedPath);
           expect(actualFs.readFileSync(installedPath, "utf8")).toBe(";;; bundled Emacs defaults");
-          expect(result.stdout).toContain(`Installed Emacs init: ${installedPath}`);
+          expect(result.stdout).toContain(
+            `Installed Emacs init: ${path.posix.join(bashHomePath(home), testCase.installedPath)}`,
+          );
         } else {
           expect(actualFs.existsSync(configInit)).toBe(false);
           expect(actualFs.existsSync(legacyInit)).toBe(false);
@@ -964,7 +1164,9 @@ describe("runDevcontainerScaffold", () => {
         const vimrc = path.join(home, ".vimrc");
         if (testCase.expectInstalled) {
           expect(actualFs.readFileSync(vimrc, "utf8")).toBe("bundled");
-          expect(result.stdout).toContain(`Installed Vim config: ${vimrc}`);
+          expect(result.stdout).toContain(
+            `Installed Vim config: ${path.posix.join(bashHomePath(home), ".vimrc")}`,
+          );
         } else if (testCase.existingPath === ".vimrc") {
           expect(actualFs.readFileSync(vimrc, "utf8")).toBe("user config");
         } else {

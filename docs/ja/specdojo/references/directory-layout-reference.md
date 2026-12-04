@@ -157,7 +157,7 @@ docs/
 │   │   │   │
 │   │   │   ├── execution/                        # 実行管理 ※成果物カタログ管理対象外
 │   │   │   │   ├── runs/                         # 実行記録（1 run = 1 ディレクトリ）
-│   │   │   │   │   └── <出どころ>/<項目 ID>/<run ID>/ # 出どころは register / schedule / job
+│   │   │   │   │   └── <出どころ>/<項目 ID>/<run ID>/ # 出どころは register / schedule / job。<run ID> の段は <UTC>-<rand>
 │   │   │   │   │       ├── plan.md               # 実行プラン
 │   │   │   │   │       ├── result.md             # 実行結果
 │   │   │   │   │       ├── evidence.json         # 検証の証跡

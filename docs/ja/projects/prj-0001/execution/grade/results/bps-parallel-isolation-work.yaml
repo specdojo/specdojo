@@ -1,0 +1,262 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-parallel-isolation-work
+path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 88
+graded_at: "2026-12-03T16:23:32.729Z"
+graded_by: opus-review-executor
+content_hash: e7c39cc8c78f7cf4b5a3c845263a8f7d9b5661435fd1d60c9ba7b15c322c9b82
+source_hashes:
+  catalog-entry: 316c9ec69b1a46fecd8622f6ee5091110765008c35cb803ba3248ff5053bc47a
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bps-parallel-required: 10c570c654c4c54c895d2ff91a7f13d6dcb561e99029b6aa6474080b33720597
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 92
+  consistency:
+    score: 63
+  architecture:
+    score: 100
+  usability:
+    score: 81
+  implementation:
+    score: 100
+  quality:
+    score: 88
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
+    level: 3
+    score: 75
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 8
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 24
+    anchor: "`T-02` は [[bps-parallel-required|並行実行受入]] の `S-03` からの再判定を経て、`T-01` と同じ作業場所の用意へ合流する。どちらも、作業場所ごとの成果候補へ収束する。"
+    message: >-
+      T-02 は発生元を並行成果の検証・統合としているが、本行では並行実行受入の S-03 で再判定してから T-01 と合流するとしており、本書が待ち解除を直接受領するのか、並行実行受入から T-01
+      として受け直すのかが判別できない。T-02 の発生元・受領情報・開始条件をどちらかの経路に合わせて書き直す必要がある。
+    message_ja: >-
+      T-02 は発生元を並行成果の検証・統合としているが、本行では並行実行受入の S-03 で再判定してから T-01 と合流するとしており、本書が待ち解除を直接受領するのか、並行実行受入から T-01
+      として受け直すのかが判別できない。T-02 の発生元・受領情報・開始条件をどちらかの経路に合わせて書き直す必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 8
+    anchor: "- プロセス領域: 実行サイクルのタスク実行（`P-07`）のうち、並行実行の分離と作業（`P-07-02`）"
+    message: >-
+      本書は P-07-02 を「並行実行の分離と作業」と呼ぶが、bps-task-edit の概要は同じ P-07-02 を「タスク遂行」と呼んでおり、同じ個別プロセス ID に二つの名称が付いている。CDFD
+      側の名称が決まるまで、両文書の呼び方を同じにするか、同じプロセスの一部であることを明記する必要がある。
+    message_ja: >-
+      本書は P-07-02 を「並行実行の分離と作業」と呼ぶが、bps-task-edit の概要は同じ P-07-02 を「タスク遂行」と呼んでおり、同じ個別プロセス ID に二つの名称が付いている。CDFD
+      側の名称が決まるまで、両文書の呼び方を同じにするか、同じプロセスの一部であることを明記する必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 55
+    anchor: "- `S-04` の作業の担当は、結果の記述、状態の変更、変更の確定を行わない（[[bps-task-edit|タスク遂行]] と同じ）。"
+    message: S-04 は既に bps-task-edit に従うと定めているため、同文書にある結果記述・状態変更・変更確定の禁止を再掲する本行は削除するか S-04 の参照に集約できる。共通の担当境界を二重に維持せずに判断情報を保てる。
+    message_ja: S-04 は既に bps-task-edit に従うと定めているため、同文書にある結果記述・状態変更・変更確定の禁止を再掲する本行は削除するか S-04 の参照に集約できる。共通の担当境界を二重に維持せずに判断情報を保てる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 51
+    anchor: >-
+      | `S-05`      | `P-07-02`     | runner       | 遂行報告、作業場所                                                       |
+      [[bps-task-edit\|タスク遂行]] の `S-04`
+      に従い証跡と停止の条件を判定する。止める条件があれば、作業場所と作業用の枝を保持し、当該タスクだけを止める。ほかのタスクの作業は続ける                                                  
+      | 作業場所ごとに、成果の検証へ渡すか、保持して止めるかが決まっている                       | `E-03` |
+    message: S-05 の活動欄と E-03 の処置欄が「作業場所と作業用の枝を保持し当該タスクだけを止め、ほかのタスクの作業は続ける」を重ねて述べている。S-05 は判定と E-03 への分岐だけを書き、処置は E-03 に一本化できる。
+    message_ja: S-05 の活動欄と E-03 の処置欄が「作業場所と作業用の枝を保持し当該タスクだけを止め、ほかのタスクの作業は続ける」を重ねて述べている。S-05 は判定と E-03 への分岐だけを書き、処置は E-03 に一本化できる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 分離と作業"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.68 倍（6,431 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.68 倍（6,431 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 分離と作業"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,832 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 28%（1,832 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F007
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 93
+    anchor: >-
+      | _ASSUMPTION_: CDFD プロセス `P-07-02`
+      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
+      `overview` に従った。既存の [[bps-task-edit\|タスク遂行]] と同じ扱いである | 処理                 | `P-07-02` として対応付ける。全体概要または詳細 CDFD
+      が個別プロセスを定めたら、ID と名称を照合して直す                         |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-readability
+    line: 49
+    anchor: >-
+      | `S-03`      | `P-07-02`     | runner       | 実行計画、着手の記録、作業場所                                           |
+      実行計画・結果の雛形・着手の記録を作業場所へ写し、作業用の枝へ確定する。統合先の作業ツリーには写しを未確定のまま残し、ほかのタスクと利用者の変更を含めない                                                                      
+      | 作業用の枝に当該タスクの実行の記録だけが確定し、統合先の作業の経路には確定が増えていない | `E-02` |
+    message: 「統合先の作業の経路には確定が増えていない」の「作業の経路」が未定義で、統合先の枝の履歴を指すのか作業ツリーを指すのか読み取れない。「統合先の枝の履歴」など判定対象が分かる語に置き換える必要がある。
+    message_ja: 「統合先の作業の経路には確定が増えていない」の「作業の経路」が未定義で、統合先の枝の履歴を指すのか作業ツリーを指すのか読み取れない。「統合先の枝の履歴」など判定対象が分かる語に置き換える必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 95
+    anchor: >-
+      | _ASSUMPTION_: 1 件の隔離実行も、[[bps-task-selection-preparation\|実行受入]] の `S-05` と [[bps-task-edit\|タスク遂行]] の `S-01`
+      の間に本書の用意（`S-01`〜`S-03`）を適用するとみなした                                                            | 概要の対象外、`S-01` |
+      用意の正本は本書とする。1 件ずつの BPS が用意を定めたら境界を合わせる                                                         |
+    message: >-
+      1 件の隔離実行にも S-01〜S-03 を適用するとしているが、トリガー表には並行実行の受入と順番待ち解除しかなく、T-01
+      は変更範囲の予約も要求する。実行受入から来た単独タスクが必要な準備へ進めるよう、単独実行の入口と適用する前提・入力をトリガー付近に示す必要がある。
+    message_ja: >-
+      1 件の隔離実行にも S-01〜S-03 を適用するとしているが、トリガー表には並行実行の受入と順番待ち解除しかなく、T-01
+      は変更範囲の予約も要求する。実行受入から来た単独タスクが必要な準備へ進めるよう、単独実行の入口と適用する前提・入力をトリガー付近に示す必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: major
+    rule: vp-qe-config-validity
+    line: 93
+    anchor: >-
+      | _ASSUMPTION_: CDFD プロセス `P-07-02`
+      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
+      `overview` に従った。既存の [[bps-task-edit\|タスク遂行]] と同じ扱いである | 処理                 | `P-07-02` として対応付ける。全体概要または詳細 CDFD
+      が個別プロセスを定めたら、ID と名称を照合して直す                         |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-parallel-isolation-work-grade-criteria
+size_metrics:
+  characters: 6431
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.68
+  previous_characters: 6431
+  growth_ratio: 1
+  operations_characters: 1832
+  operations_ratio: 0.28

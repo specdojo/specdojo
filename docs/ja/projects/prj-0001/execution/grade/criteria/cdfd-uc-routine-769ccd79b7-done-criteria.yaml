@@ -2,34 +2,37 @@
 id: cdfd-uc-routine-grade-criteria
 document: cdfd-uc-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
-graded_at: "2026-11-10T16:10:33.795Z"
-graded_by: flash-high-executor
-content_hash: 0c4a8a759404cfb6e1290b8e1323352946970687d25bc0108661082e6f914a94
+graded_at: "2026-12-04T10:57:33.022Z"
+graded_by: sol-review-executor
+content_hash: 40bec914234190dff769c9d371e967c94d27b11f89c3faea79ffa42a9898f031
 summary:
-  satisfied: 4
-  unsatisfied: 0
+  satisfied: 1
+  unsatisfied: 3
   total: 4
 criteria:
   - id: DC-001
     text: >-
-      Orchestrator のサイクル到来イベントから routine 定義判定、Job Run 生成、register/schedule への委譲、自動実行、状態記録までの routine
+      Orchestrator のサイクル到来イベントから routine 定義判定、job run 生成、register/schedule への委譲、自動実行、状態記録までの routine
       系の流れが、プロセス領域の単位で表と図で確認できること
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: job run の生成を担う参加単位の責務と生成の受け渡しが、役割表と図に明示されていない。
   - id: DC-002
-    text: 各プロセス領域とデータストア（定期実行定義、ジョブ定義、Job Run、実行記録、稼働構成など）の読み書き、および委譲先（register/schedule）との境界が識別できること
+    text: 各プロセス領域とデータストア（定期実行定義、ジョブ定義、job run、実行記録、稼働構成など）の読み書き、および委譲先（register/schedule）との境界が識別できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: satisfied
+    status: unsatisfied
+    reason: P-05 が実行記録から今回の機会に対応する job run を読み取って照合する利用と線が不足している。
   - id: DC-003
     text: busy 時のスキップ、利用制限、重複実行防止、取りこぼし検知などの分岐と次回判定の記録が確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
-    status: satisfied
+    status: unsatisfied
+    reason: 取りこぼし検知と既存 job run による重複実行防止について、要求の採否と次回判定への接続が本文に示されていない。
   - id: DC-004
     text: 自動運転の許容範囲、人間による停止・再開介入の境界が承認できること
     roles:

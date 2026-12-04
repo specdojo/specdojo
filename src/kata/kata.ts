@@ -24,6 +24,7 @@ const MISSING = "_MISSING_";
 // 解決できなかった実践の型を表すマーカー。呼び出し側が解決結果を判定できるよう公開する。
 export const KATA_MISSING = MISSING;
 const DOCS_BASE = "docs/ja/specdojo";
+const DOCS_BASE_EN = "docs/en/specdojo";
 export type KataKind = "recipe" | "sample" | "template";
 
 export type KataRefs = {
@@ -68,8 +69,8 @@ function rulebookFsPath(rulebookId: string): string {
 // 実践の型種別 → repo ルート相対ディレクトリ。commit 許可リスト（maintenance / bootstrap 系
 // approach で実践の型の変更を許可する範囲）の導出に使う。
 export function kataDirsForKinds(kinds: readonly (keyof KataRefs)[]): string[] {
-  return kinds.map((kind) =>
-    kind === "rulebook" ? `${DOCS_BASE}/rulebooks` : `${DOCS_BASE}/${KIND_DIR[kind]}`,
+  return [DOCS_BASE, DOCS_BASE_EN].flatMap((base) =>
+    kinds.map((kind) => (kind === "rulebook" ? `${base}/rulebooks` : `${base}/${KIND_DIR[kind]}`)),
   );
 }
 

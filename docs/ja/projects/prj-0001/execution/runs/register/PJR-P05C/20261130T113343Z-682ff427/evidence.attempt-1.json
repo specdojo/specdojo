@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-P05C",
+  "run_id": "pjr-p05c-20261130T113343Z-682ff427",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T11:35:19.720Z",
+    "completed_at": "2026-11-30T11:41:51.442Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-p05c-sync-worktree-location.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/register-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/specdojo-config-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/register/branch-push.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/local-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/register-branch.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/specdojo-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/shared/local-config.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/register/sync-worktree-root.integration.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-p05c-sync-worktree-location.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/register-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/specdojo-config-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/register/branch-push.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/local-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/register-branch.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/specdojo-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/shared/local-config.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/register/sync-worktree-root.integration.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 10,
+    "summary": ".../pjr-p05c-sync-worktree-location.md             | 47 +++++++++++++++++++---\n .../pipeline-state.json                            | 10 ++---\n .../ja/specdojo/guides/register-operation-guide.md | 13 +++++-\n docs/ja/specdojo/references/command-reference.md   |  2 +-\n .../references/specdojo-config-reference.md        | 23 ++++++++++-\n src/register/branch-push.ts                        | 13 ++++++\n src/shared/local-config.ts                         | 36 ++++++++++++++---\n src/shared/register-branch.ts                      | 36 ++++++++++++++---\n src/shared/specdojo-config.ts                      |  3 ++\n tests/src/shared/local-config.test.ts              | 28 +++++++++++++\n 10 files changed, 185 insertions(+), 26 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/register/sync-worktree-root.integration.test.ts",
+      "status": "passed",
+      "summary": "新規の統合テスト 6 件が通過"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/register/ tests/src/shared/local-config.integration.test.ts tests/templates/lefthook",
+      "status": "passed",
+      "summary": "関連する統合テスト 13 ファイル・126 件が通過"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/shared/local-config.test.ts",
+      "status": "passed",
+      "summary": "22 件が通過（`sync_worktree_root` の 3 件を追加）"
+    },
+    {
+      "source": "executor",
+      "command": "npx eslint src/register/branch-push.ts src/shared/local-config.ts src/shared/register-branch.ts src/shared/specdojo-config.ts tests/src/shared/local-config.test.ts tests/src/register/sync-worktree-root.integration.test.ts",
+      "status": "passed",
+      "summary": "エラー 0。警告 1 件は `specdojo-config.ts` が元から 1000 行を超えている `max-lines`"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write (changed md/ts files)",
+      "status": "passed",
+      "summary": "変更した Markdown と TypeScript に適用済み"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint (changed md files)",
+      "status": "passed",
+      "summary": "変更した Markdown 4 ファイルでエラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "終了コード 0（変更した個票を含む）"
+    },
+    {
+      "source": "executor",
+      "command": "time npx specdojo register update --commit (real Dev Container environment, before/after sync_worktree_root)",
+      "status": "requires_human",
+      "summary": "保護された `.specdojo/specdojo.local.config.json` の書き込みと本物の登録簿への記帳・push が必要なため、ホスト側で indie かオーケストレーターが測る"
+    }
+  ],
+  "final_message": "ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレンス・個票を更新した。完了条件のうち、本物の環境での変更前後の `register update --commit` の測定は、保護された `.specdojo/` のローカル設定の書き込みと本物の登録簿への記帳・push が要るため executor からは行えず、残っている。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "残作業: 本物の環境（Dev Container で bind mount 上の prj-0001）で、置き場を変えた後の `register update --commit` 1 件の時間を測り、個票の対応結果「本物の環境の測定（未実施）」と作業内容の表の 5 行目に書く。変更前は 2026-11-30 に 1 件 33〜42 秒。手順: (1) 主の作業ツリーの `.specdojo/specdojo.local.config.json` に `\"sync_worktree_root\": \"/home/node/.cache/specdojo-sync\"` を足す (2) `specdojo register branch-push --project prj-0001 --dry-run` で未公開の記帳が無いことを確かめ、`project/prj-0001/sync/register` と `project/prj-0001/sync/exec-events` の古い専用 worktree を `git worktree remove` で消す (3) `time npx specdojo register update ... --commit` を数件流し、初回（worktree の作成を含む）と 2 件目以降を分けて記録する。",
+    "prj-0001 で置き場を変える案（保護された設定のため executor は変えていない）: 主の作業ツリーの `.specdojo/specdojo.local.config.json` に `\"sync_worktree_root\": \"/home/node/.cache/specdojo-sync\"` を足す。コンテナを作り直すと置き場は消えるが、次の同期がブランチから作り直す。",
+    "決めたこと: キーはローカル設定のトップレベル `sync_worktree_root`（絶対パスだけ）とした。速い置き場はマシンのファイルシステムで決まり、共有の設定に書くと CI やほかの環境にも同じパスを強いるため。主の作業ツリーの中は未追跡ファイルとして現れるためエラーにする。ロックは Git 共通ディレクトリに残す。同じ root を複数リポジトリで共有できるよう、Git 共通ディレクトリのパスの sha256 先頭 16 桁で分ける。移す手順は `git worktree move` ではなく remove して作り直す方式とした（ファイルシステムをまたぐ move は失敗するため）。`config show` には表示するが、executor evidence の `local_config_overrides` には記録しない（スキーマの変更が要り、run の成果物に影響しない値のため）。",
+    "CHANGELOG に書く事項（区分 Added）: `.specdojo/specdojo.local.config.json` の `sync_worktree_root` で、登録簿・exec-events の専用ブランチの専用 worktree をコンテナの中など速い場所へ置けるようにした。ロックは Git 共通ディレクトリに残り、既存の worktree は `git worktree remove` するまで使い続ける。`register branch-push` は古い置き場の worktree に移し方を添える（PJR-P05C）。"
+  ],
+  "block_reason": "executor reported incomplete: ローカル設定 `sync_worktree_root` で同期ブランチの専用 worktree の置き場を変えられるようにした（ロックは Git 共通ディレクトリに残し、既存の worktree は `git worktree remove` まで使い続ける）。統合テスト・単体テスト・設定リファレンス・登録簿運用ガイド・コマンドリファレンス・個票を更新した。完了条件のうち、本物の環境での変更前後の `register update --commit` の測定は、保護された `.specdojo/` のローカル設定の書き込みと本物の登録簿への記帳・push が要るため executor からは行えず、残っている。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-P05C/20261130T113343Z-682ff427/executor.attempt-1.log",
+      "bytes": 9188,
+      "truncated": false
+    }
+  ]
+}

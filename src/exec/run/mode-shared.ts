@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { relative, sep } from "node:path";
+import { spawnInvocation } from "../../shared/platform-spawn.js";
 import { selfRunArgs } from "../../shared/spawn-self.js";
 import { specdojoRootDir } from "../../shared/specdojo-config.js";
 import {
@@ -15,8 +16,12 @@ import {
 import { runLogPath } from "../run-records.js";
 
 export function spawnSelf(args: string[], cwd = specdojoRootDir()): boolean {
-  const [exe, fullArgs] = selfRunArgs(args);
-  const result = spawnSync(exe, fullArgs, { stdio: "inherit", cwd });
+  const invocation = spawnInvocation(...selfRunArgs(args));
+  const result = spawnSync(invocation.command, invocation.args, {
+    ...invocation.options,
+    stdio: "inherit",
+    cwd,
+  });
   return result.status === 0;
 }
 

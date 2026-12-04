@@ -1,0 +1,19 @@
+冗長さの整理が終わりました。`cdfd-project-config.md` で実際に変えたのは 1 文の削除だけです。それ以外の候補は、rulebook か template が求めている記述なので残しました。
+
+**削除したもの**
+- 「プロセス領域」章の冒頭にあった「プロジェクト構成の構築・管理グループは、全体概要の 2 領域を引き継ぐ。」を削りました。H1 直後の導入文の「`P-01`・`P-12` を詳細化した」と同じことを言っているためです。
+- 同じ段落の続き（全体概要と概念データフローのどちらを正本とするか）はそのまま残しています。
+
+**残したもの**
+- **図の直後の注記（2 か所）**：どちらも「凡例は全体概要の…線は `->`・`<-` だけを使う」で始まり、言い回しが重なっています。ただし rulebook の「概念データフロー」の記述ガイドが、図ごとに凡例の適用元と使う線種を 1〜2 文で書くよう定めています。
+- **「個別プロセス主要入出力」の各節の 1 文の要約**：template の「個別プロセス主要入出力」の雛形が、節ごとに一文の要約を置くよう指示しています。
+- **「データストア」表の成果物カタログ行の「中身の整備は `P-03`」**：適用範囲の「対象外」と範囲は重なりますが、責任を持つプロセス（`P-03`）との対応はここにしか書かれていません。
+- **「状態遷移の参照」章の「稼働構成・Kata を対象とする STSD はない」**：該当がないときも事実と確認の根拠を書くことを、rulebook の本文構成が必須にしています。
+
+削った文はほかの箇所と同じ内容だったので、意味も必須の情報も変わっていません。
+
+**検証**：対象ファイルに `npx prettier --check` と `npx markdownlint-cli2` をかけ、どちらも問題は出ませんでした。`lint:md`・`lint:fm`・`lint:d2` は、このあと親の runner が実行します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Removed one sentence from the opening of the プロセス領域 chapter in cdfd-project-config.md because it repeated the H1 lead sentence (delete). Kept the figure notes, the one-sentence summaries in 個別プロセス主要入出力, the P-03 note in the データストア table, and the no-STSD statement in 状態遷移の参照, because the rulebook or template requires them or they carry information found nowhere else. Meaning and required content are unchanged.","handoff":[],"validations":[{"command":"npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md","status":"passed","summary":"0 issues in 0 files"}],"condense_records":[{"location":"プロセス領域 章の冒頭段落 1 文目「プロジェクト構成の構築・管理グループは、全体概要の 2 領域を引き継ぐ。」","category":"repetition","action":"delete","reason":"H1 直後の導入文が、全体概要の当グループ（P-01・P-12）を詳細化すると既に述べているため削除した。同じ段落にある正本の区分の説明は残したので、意味は変わらない。","cause":{"type":"document"}},{"location":"概念データフロー 章の 2 つの図の直後の注記「凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は ->・<- だけを使う。」","category":"repetition","action":"retain","reason":"rulebook が、図ごとの直後の注記に凡例の適用元と使う線種を 1〜2 文で書くよう定めている。各注記には、それぞれの図の経路番号と共有ノードの説明も含まれる。","cause":{"type":"document"}},{"location":"個別プロセス主要入出力 章の 6.1・6.2 の 1 文の要約","category":"table-prose","action":"retain","reason":"template が節ごとに表の範囲を一文で要約するよう求めており、表の列は言い換えていない。","cause":{"type":"document"}},{"location":"データストア 章、マスタ・構成データ表の成果物カタログ行「（中身の整備は P-03）」","category":"repetition","action":"retain","reason":"適用範囲の対象外と範囲は重なるが、責任を持つプロセス P-03 との対応を示しているのはこの箇所だけである。","cause":{"type":"document"}},{"location":"状態遷移の参照 章「稼働構成・Kata を対象とする STSD はなく」","category":"unneeded-background","action":"retain","reason":"rulebook が、該当がない場合も事実と確認の根拠を書くよう必須にしている。","cause":{"type":"document"}}]}
+</specdojo_executor_evidence>

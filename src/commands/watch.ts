@@ -12,6 +12,7 @@ import {
   loadEnv,
   specdojoRootDir,
 } from "../shared/specdojo-config.js";
+import { spawnInvocation } from "../shared/platform-spawn.js";
 import { selfRunArgs } from "../shared/spawn-self.js";
 import { isDctPlanFileName } from "../catalog/plan.js";
 
@@ -168,8 +169,11 @@ function runBuild(
   log(`running: ${build.label}`);
 
   const start = Date.now();
-  const [cmd, spawnArgs] = selfRunArgs(build.subArgs);
-  const child = spawn(cmd, spawnArgs, { stdio: ["ignore", "pipe", "pipe"] });
+  const invocation = spawnInvocation(...selfRunArgs(build.subArgs));
+  const child = spawn(invocation.command, invocation.args, {
+    stdio: ["ignore", "pipe", "pipe"],
+    ...invocation.options,
+  });
 
   child.stdout.on("data", (chunk: Buffer) => process.stdout.write(chunk));
   child.stderr.on("data", (chunk: Buffer) => process.stderr.write(chunk));

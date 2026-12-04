@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-37Z0",
+  "run_id": "pjr-37z0-20261129T135739Z-94acb798",
+  "updated_at": "2026-11-29T21:06:09.551Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-11-29T21:02:50.158Z",
+      "completed_at": "2026-11-29T21:03:05.249Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37Z0/20261129T135739Z-94acb798/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "gemma-reporter",
+      "attempts": 1,
+      "started_at": "2026-11-29T21:03:20.355Z",
+      "completed_at": "2026-11-29T21:06:09.551Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37Z0/20261129T135739Z-94acb798/result.md"
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37Z0/20261129T135739Z-94acb798/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-37Z0/20261129T135739Z-94acb798/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-11-29T21:02:50.138Z",
+      "notes": [
+        "npm run build と npm start の確かめは、オーケストレーターがこの worktree で行って通った（2026-11-30）。src/specdojo.ts の説明に目印を一時的に入れて build すると、npm start -- --help には目印が出て、PATH の specdojo --help には出なかった。目印は戻して build し直した。この結果を個票の対応結果に書き、npm run build は executor の検証に挙げない（sandbox で流せないため、オーケストレーターの確かめで代える）。ほかの作業は前回で済んでいるので、文書を見直して完了する。"
+      ]
+    }
+  ]
+}

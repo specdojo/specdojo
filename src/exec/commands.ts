@@ -1,15 +1,19 @@
+import { scheduleTaskContext } from "../shared/schedule-task-id.js";
 import { type Command, Option } from "commander";
 import { existsSync } from "node:fs";
 import { join, resolve as pathResolve } from "node:path";
 import { validateCatalogLocalIds, validateRulebookKata } from "../catalog/build.js";
 import { resolveRegisterPaths } from "../register/core.js";
 import { loadRegisterItemDocs } from "../register/item.js";
-import { commonViewpointsPath, scaffoldViewpoints } from "../review/plan.js";
-import { runProviderScaffold, specdojoPackageRootDir } from "../shared/provider-scaffold.js";
+import { runViewpointsScaffold } from "../shared/viewpoints-scaffold.js";
+import {
+  GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE,
+  runProviderScaffold,
+  specdojoPackageRootDir,
+} from "../shared/provider-scaffold.js";
 import {
   assertValidExecActor,
   getProjectRegisterPath,
-  getProjectViewpointsPath,
   getProjectRoutinesPath,
   loadConfig,
   specdojoRootDir,
@@ -76,6 +80,7 @@ import {
   registerSlotsCommand,
 } from "./run/run.js";
 import { readReadySnapshot } from "./schedule/ready.js";
+import { registerShortenRunDirsCommand } from "./shorten-run-dirs.js";
 import {
   buildScheduleIndex,
   computeCpm,
@@ -120,6 +125,14 @@ export function printExecPaths(opts: { project?: string }): void {
   } catch (error) {
     printCommandError(error, false);
   }
+}
+
+/** Point the deprecated exec scaffold entry at the config scaffold option that replaces it. */
+export function execScaffoldDeprecationMessage(provider: unknown): string {
+  const replacement = provider
+    ? `specdojo config scaffold --provider ${String(provider)}`
+    : "specdojo config scaffold --viewpoints";
+  return `WARN: exec scaffold is deprecated. Use: ${replacement}`;
 }
 
 export function registerExecCommands(program: Command): void {
@@ -244,6 +257,11 @@ export function registerExecCommands(program: Command): void {
       .conflicts("recordsOnly"),
   );
   vcmd.option(
+    "--list-historical-events",
+    "List each event whose task is not in the current sch-*.yaml, instead of one summary warning",
+    false,
+  );
+  vcmd.option(
     "--commit <rev>",
     "With --records-only, check the run records in the tree of <rev> instead of the working tree",
   );
@@ -275,7 +293,9 @@ export function registerExecCommands(program: Command): void {
         exitWithCode(layoutIssues.length === 0);
         return;
       }
-      const res = validateAll(schedulePath);
+      const res = validateAll(schedulePath, {
+        listHistoricalEvents: opts.listHistoricalEvents === true,
+      });
       for (const issue of layoutIssues) {
         const message = `${issue.path}: [${issue.reason}] ${issue.message}`;
         if (issue.reason !== "missing") res.errors.push(message);
@@ -441,7 +461,7 @@ export function registerExecCommands(program: Command): void {
 
   const archiveCmd = exec
     .command("archive")
-    .description("Keep a completed run plan in its run directory, or delete it");
+    .description("Delete a run plan with --delete; retaining it is deprecated and has no effect");
   addProjectOptions(archiveCmd);
   archiveCmd.option("--task <taskId>", "Scheduled task ID whose plan to archive");
   archiveCmd.option(
@@ -465,6 +485,11 @@ export function registerExecCommands(program: Command): void {
           ? (opts.task as string).trim()
           : resolveDeliverableTarget(catalogPath ?? "", (opts.deliverable as string).trim()).slug;
 
+      if (!opts.delete) {
+        process.stderr.write(
+          "WARN: exec archive without --delete is deprecated and has no effect. Run records remain in their run directory without this command.\n",
+        );
+      }
       const result = archivePlan({ executionPath, slug, delete: !!opts.delete });
       process.stdout.write(
         result.deleted ? `Deleted: ${result.from}\n` : `Archived: ${result.from} -> ${result.to}\n`,
@@ -474,6 +499,8 @@ export function registerExecCommands(program: Command): void {
       printCommandError(error, false);
     }
   });
+
+  registerShortenRunDirsCommand(exec);
 
   const scmd = exec
     .command("scheduler", { hidden: true })
@@ -664,11 +691,11 @@ export function registerExecCommands(program: Command): void {
   registerExecWorktreeCommands(exec);
   registerExecTrialCommands(exec);
 
-  // exec scaffold: creates project setup files (viewpoints etc.) or provider templates
+  // exec scaffold: deprecated compatibility entry for config scaffold --provider / --viewpoints
   const scaffoldCmd = exec
     .command("scaffold")
     .description(
-      "Scaffold project setup files (pm-review-viewpoints.yaml) or provider templates (--provider)",
+      "(deprecated) Use config scaffold --viewpoints or config scaffold --provider <name>",
     );
   addProjectOptions(scaffoldCmd);
   scaffoldCmd.option("--force", "Overwrite existing files", false);
@@ -677,16 +704,17 @@ export function registerExecCommands(program: Command): void {
     "Copy the provider's agent/settings templates (templates/<name>) into the repository",
   );
   scaffoldCmd.option("--dry-run", "Show planned files without writing", false);
-  scaffoldCmd.option(
-    "--global",
-    "Merge provider permissions into user-level settings (no provider currently supports it)",
-    false,
+  scaffoldCmd.addOption(
+    new Option("--global", "Unsupported user-level settings option").default(false).hideHelp(),
   );
   scaffoldCmd.action(async (opts) => {
+    if (opts.global) {
+      process.stderr.write(`${GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    process.stderr.write(`${execScaffoldDeprecationMessage(opts.provider)}\n`);
     try {
-      if (opts.global && !opts.provider) {
-        throw new Error("--global requires --provider <name>");
-      }
       if (opts.provider) {
         await runProviderScaffold(String(opts.provider), {
           packageRoot: specdojoPackageRootDir(),
@@ -698,42 +726,12 @@ export function registerExecCommands(program: Command): void {
         return;
       }
 
-      const { config } = loadConfig();
-      if (!config) throw new Error("specdojo.config.json not found. Run: specdojo config init");
-
-      const projectId =
-        opts.project?.trim() ||
-        process.env.SPECDOJO_PROJECT?.trim() ||
-        config.current_project?.trim() ||
-        Object.keys(config.projects)[0] ||
-        "";
-      if (!projectId) throw new Error("No project specified. Use --project <id>.");
-
-      const project = config.projects[projectId];
-      if (!project) throw new Error(`Unknown project: ${projectId}`);
-
-      const baseDir = specdojoRootDir();
-      const commonPath = commonViewpointsPath();
-
-      const viewpointsRel = getProjectViewpointsPath(project);
-      if (viewpointsRel) {
-        const outputPath = pathResolve(baseDir, viewpointsRel);
-        const result = scaffoldViewpoints({
-          commonPath,
-          projectId,
-          outputPath,
-          force: !!opts.force,
-        });
-        if (result.written) {
-          process.stdout.write(`Written: ${outputPath}\n`);
-        } else {
-          process.stdout.write(`Skipped (already exists): ${outputPath}\n`);
-        }
-      } else {
-        process.stdout.write(
-          `viewpoints_path not set for project '${projectId}'; using specdojo:pm-review-viewpoints (${commonPath}).\n`,
+      if (opts.dryRun) {
+        process.stderr.write(
+          "WARN: exec scaffold ignores --dry-run without --provider and writes files; config scaffold --viewpoints --dry-run does not write.\n",
         );
       }
+      runViewpointsScaffold({ projectId: opts.project, force: !!opts.force, dryRun: false });
     } catch (error) {
       printCommandError(error, false);
     }
@@ -780,7 +778,7 @@ export function registerExecCommands(program: Command): void {
       process.stdout.write(`${filterState} tasks${byMsg}:\n\n`);
 
       const rows = entries.map(([taskId, cs]) => ({
-        taskId,
+        taskId: `${taskId} (${scheduleTaskContext(schedule.nodes.get(taskId))})`,
         name: schedule.nodes.get(taskId)?.name ?? "-",
         by: claimOwnerOf(cs) ?? "-",
         ts: cs.last_ts ?? "-",

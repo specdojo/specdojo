@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "task_id": "T-CDFD-PROCESS-GROUPS-6JS1",
+  "run_id": "T-CDFD-PROCESS-GROUPS-6JS1-20261201T173529Z-f90ab02f",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T17:37:32.468Z",
+    "completed_at": "2026-12-01T17:38:24.883Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": "docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-deprecation.md",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "履歴蓄積ファイルを変更していない",
+      "reason": "変更したのは product 成果物 `cdfd-deprecation.md` だけで、plan・result・個票は変更していない"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "`docs/ja/projects/` 配下の変更なし",
+      "reason": "変更は `docs/ja/product/` 配下だけで、`docs/ja/projects/` には及んでいない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: cdfd-deprecation\n  type: flow\n  status: draft\n  rulebook: specdojo:cdfd-rulebook\n  based_on:\n    - cdfd-overview\n  supersedes: []\n---\n\n# 概念データフロー図（プロセスグループ別）: 文書の廃棄（非推奨化・保管）\n\n本書は、\\[\\[cdfd-overview|概念データフロー図（全体概要）]] の文書の廃棄グループ（`P-13`）を詳細化した文書である。\n\n## 1. 目的\n\n役割を終えた、または新 ID へ引き継がれた文書を、人間の判断で非推奨化し、`local_id` を変えずに保管庫へ移すまでの内部フローと、移動を止める主要例外、委譲境界を合意する。恒久的な削除と復元を含めない承認境界を確かめ、後続のシステム設計と検証の入力にするための文書\n… output omitted …\n| 移動の結果、停止した場合の例外と対象 | 保管庫への移動が指示された |\n| \\[\\[cdfd-project-config\\|プロジェクト構成の構築・管理の CDFD]] | 成果物カタログの置き場所の設定 | 置き場所を解決できなかった対象プロジェクト | 承認済みの変更が適用された |\n\n## 9. 未決事項\n\n| 論点 | 影響する領域・プロセス・例外・委譲 | 決定者 | 決定時期 |\n| - | - | - | - |\n| *UNDECIDED*: 状態が廃止でない文書の移動を止めるか。全体概要は人間の非推奨化判断を前提とするが、現在の移動は警告だけで続く | `P-13-02`、`E-13-07` | PO・ARC | `stsd-deliverable` の確定前 |\n| *UNDECIDED*: 後継文書を伴わない廃止（継続利用しないと判断された場合）の扱い。全体概要の起点イベントは含むが、状態定義の遷移は文書置換だけを定めている | `P-13-01`、`E-13-01` | PO・PM | `stsd-deliverable` の確定前 |"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8496 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8496 file(s), 56 diagram(s), 56 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nrulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-6JS1/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-T-CDFD-PROCESS-GROUPS-6JS1/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "`cdfd-deprecation.md` を rulebook・recipe・D2 記法・全体概要・実装と照合した。既存の草案が完了の狙いを満たしていたため、既存の `cdfd-orchestrator` へのバッククォート仮置き 2 か所を wikilink に置き換えただけにとどめた。",
+  "completion_status": "complete",
+  "handoff": [
+    "加筆・修正の根拠: 既存の `cdfd-orchestrator` を指すバッククォート仮置きが、適用範囲の対象外とグループ外への委譲の表に 1 か所ずつあった。共通規約（既存文書は `[[id|title]]` で書く）に従い、ほかの委譲先と同じ wikilink に置き換えた。表のセルでは `|` をエスケープした。ほかの記述は rulebook の必須要素と禁止事項に照らして不備がなく、`done_criteria`（BA・ARC・QE・PO）も満たしていたため変えていない。削除・統合した記述はない。",
+    "実践の型の適用: `cdfd-rulebook` を構造の基準とし、`cdfd-d2-rulebook`（レーン・手順の番号・データストアをレーン外に置くこと・注記）、`cdfd-recipe`（仕上げチェック・レビュー観点）、`cdfd-sample`（形式の参照のみ）を読んで照合した。`cdfd-mermaid-rulebook` は、全体概要の凡例が D2 を採っているため適用外とした。",
+    "実装エビデンス（`src/deliverable/trash.ts`・`src/deliverable/deliverable.ts`）と照合した結果: `E-13-02`〜`E-13-06`（カタログに `local_id` がない・文書がない・移動先が既にある・対象外の配置・`path` を書き換えた後の確認に失敗）と `E-13-07`（status が deprecated でなければ警告して続行）は、現在の動作と食い違わない。",
+    "未決事項は 2 件とも残した（決定者の判断が要るため）: `E-13-07` で状態が廃止でない文書の移動を止めるか（PO・ARC）、後継文書のない廃止の扱い（PO・PM）。どちらも `stsd-deliverable` の確定前に決める。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/schedule/T-CDFD-PROCESS-GROUPS-6JS1/20261201T173529Z-f90ab02f/executor.log",
+      "bytes": 5326,
+      "truncated": false
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-EPYS",
+  "run_id": "pjr-epys-20261130T183630Z-4de96172",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T18:37:28.388Z",
+    "completed_at": "2026-11-30T18:44:07.800Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-epys-bps-derived.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-epys-bps-derived.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../bps-derived-document-wide.md                   | 28 ++++++-----\n .../bps-derived-project-scoped.md                  | 56 +++++++++++----------\n .../project-register/pjr-epys-bps-derived.md       | 58 +++++++++++++++++++---\n .../20261130T183630Z-4de96172/pipeline-state.json  | 10 ++--\n 4 files changed, 100 insertions(+), 52 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx --no-install prettier --write docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md docs/ja/projects/prj-0001/controls/project-register/pjr-epys-bps-derived.md",
+      "status": "passed",
+      "summary": "変更した Markdown 3 ファイルを整形。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
+      "status": "passed",
+      "summary": "終了コード 0。BPS カタログも検証成功。変更範囲外の既存警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "終了コード 0。履歴リンク検査成功。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts register build --project prj-0001",
+      "status": "passed",
+      "summary": "個票・関連参照・イベントの検証と Git 管理外の派生表示生成が成功。"
+    },
+    {
+      "source": "executor",
+      "command": "git diff --check",
+      "status": "passed",
+      "summary": "差分の空白検査成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "ファイル単位の YAML schema 検査は非適用。",
+      "reason": "executor が変更した成果物は Markdown のみで、変更した YAML ファイルがない。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts grade run --project prj-0001 --target deliverable --path docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md --path docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md --path docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md --by sol-review-executor",
+      "status": "requires_human",
+      "summary": "agent 起動を伴うため個票の指示に従い executor では実行せず、統合後にオーケストレーターが再評価する。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8409 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8409 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-EPYS/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-EPYS/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "BPS 2 文書と個票を更新。YAML ゼロ件時の索引生成を明確化し、project 構成依存 BPS の運用・検証記述を 32% から 27% に削減。executor 担当の検証は成功。",
+  "completion_status": "complete",
+  "handoff": [
+    "YAML 表示と索引は独立した生成区分と判断した。コマンドリファレンス第 10・11 章と src/commands/build.ts に合わせ、YAML ゼロ件時に省略するのは S-02 のページ生成だけとし、索引要求は S-03 の保存後に結果を返す。完了条件と受入観点も修正した。",
+    "project 構成依存 BPS は未設定区分の除外判断を第 3 章に集約。受入表・未決事項の判断情報を残し、重複を参照へ置換した。同じ計測 API による本文は 5,005 → 4,650 字、運用・検証は 1,577 → 1,237 字（32% → 27%）。文書全体対象 BPS は必要な分岐・受入条件の追加により 4,707 → 4,991 字、運用・検証比率は 29%。",
+    "project-scoped F004 は明らかな本文内の矛盾として修正した。一括生成の失敗をすべて E-03 とせず、原因別に第 7 章の例外を適用する。検査不適合は E-02 を維持した。",
+    "CDFD の個別プロセス ID に関する `_ASSUMPTION_` は個票の指示どおり残した。document-wide F009、project-scoped F005、standalone F003 の major は未解消。人が詳細 CDFD を定義した後に ARC が照合する。grade の pass は主張しない。",
+    "見送りは document-wide F003（note）・F005（minor）、project-scoped F003（minor）、standalone F001・F002（minor）。major と明らかな誤りに修正範囲を限定するため、追加受入ケースや範囲外の圧縮は行わず、次回の扱いはオーケストレーターが判断する。document-wide F007 は major と同じ受入行の修正で対応した。",
+    "親 runner が指定の lint・schema・test を実施し、統合後にオーケストレーターが 3 文書を再 grade する。result は reporter・runner が記入する。保護された設定の変更案はなく、CHANGELOG に書く事項は「なし」。",
+    "PJR-AK5V への照合材料は個票第 5.3 節を維持。SF-VIEW-02 と 3 BPS の対応、カタログ・登録簿表示の機能境界、要求の重なりの件数・識別規則、実際の閲覧の証跡は引き続き照合対象とする。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-EPYS/20261130T183630Z-4de96172/executor.log",
+      "bytes": 4582,
+      "truncated": false
+    }
+  ]
+}

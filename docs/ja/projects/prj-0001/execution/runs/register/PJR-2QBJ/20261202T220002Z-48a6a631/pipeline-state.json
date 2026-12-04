@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-2QBJ",
+  "run_id": "pjr-2qbj-20261202T220002Z-48a6a631",
+  "updated_at": "2026-12-02T22:24:23.939Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T22:20:14.619Z",
+      "completed_at": "2026-12-02T22:21:03.619Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T220002Z-48a6a631/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-02T22:24:07.695Z",
+      "completed_at": "2026-12-02T22:24:07.695Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T220002Z-48a6a631/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 2,
+      "started_at": "2026-12-02T22:19:24.266Z",
+      "completed_at": "2026-12-02T22:20:14.607Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-02T22:24:07.711Z",
+      "completed_at": "2026-12-02T22:24:23.939Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T220002Z-48a6a631/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-2QBJ/20261202T220002Z-48a6a631/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-02T22:19:09.550Z",
+      "notes": [
+        "親の検証の lint-ts で error が 1 件（mergeProductIntoTarget が定義されているが使われていない、@typescript-eslint/no-unused-vars）。使わないなら消し、使うべきなら使う形に直す。npm run lint:ts を通す。worktree の個票は統合先の版に戻してあり、これまでの記録は登録簿へ移した。個票は書き換えず、記録は handoff に書く。"
+      ]
+    }
+  ]
+}

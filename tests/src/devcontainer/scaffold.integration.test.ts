@@ -350,6 +350,7 @@ exit 1`,
       mkdirSync(dir, { recursive: true });
     }
 
+    writeFileSync(join(fixture.repo, "package.json"), "{}\n", "utf8");
     writeExecutable(join(fakeBin, "sudo"), fakeCommandBody("sudo"));
     writeExecutable(join(fakeBin, "npm"), fakeCommandBody("npm"));
     writeExecutable(
@@ -395,7 +396,56 @@ exit 0`,
       true,
     );
     expect(calls).toContain("curl-state\tlocal-bin-present");
-    expect(calls).toContain("npm\tinstall");
+    expect(calls).toContain("npm\tinstall\t--no-audit\t--no-fund");
+  });
+
+  it("hands the worktree and node_modules volumes to the user and runs npm ci on an empty volume", async () => {
+    const fixture = await createScaffoldFixture();
+    const fakeBin = join(fixture.root, "fake-bin");
+    const commandLog = join(fixture.root, "commands.log");
+    mkdirSync(fakeBin);
+    writeFileSync(join(fixture.repo, "package.json"), "{}\n", "utf8");
+    writeFileSync(join(fixture.repo, "package-lock.json"), "{}\n", "utf8");
+    writeExecutable(join(fakeBin, "sudo"), fakeCommandBody("sudo"));
+    writeExecutable(join(fakeBin, "npm"), fakeCommandBody("npm"));
+    writeExecutable(
+      join(fakeBin, "git"),
+      fakeCommandBody(
+        "git",
+        `if [ "$1" = "rev-parse" ]; then
+  printf '%s\\n' "$FAKE_REPO"
+  exit 0
+fi
+if [ "$1" = "config" ] && [ "$2" = "--global" ] && [ "$3" = "--get-all" ]; then
+  exit 1
+fi
+exit 0`,
+      ),
+    );
+
+    const result = runScript(fixture.postCreateScript, fixture.repo, {
+      COMMAND_LOG: commandLog,
+      FAKE_REPO: fixture.repo,
+      HOME: fixture.home,
+      PATH: `${fakeBin}:${REMOTE_COMMAND_PATH}`,
+    });
+
+    expect(result.status, result.stderr).toBe(0);
+    const calls = readFileSync(commandLog, "utf8").trim().split("\n");
+    // The container path of the default worktree_base ../worktrees under /workspaces/<parent>.
+    const worktrees = "/workspaces/workspace/worktrees";
+    const nodeModules = join(fixture.repo, "node_modules");
+    for (const dir of [worktrees, nodeModules]) {
+      expect(calls).toContain(`sudo\tmkdir\t-p\t${dir}`);
+      expect(
+        calls.some((call) => call.startsWith("sudo\tchown\t") && call.endsWith(`\t${dir}`)),
+      ).toBe(true);
+    }
+    expect(calls).toContain(
+      `git\t-C\t${fixture.repo}\tconfig\t--local\tgc.worktreePruneExpire\tnever`,
+    );
+    expect(calls).toContain("npm\tci\t--no-audit\t--no-fund");
+    expect(calls).not.toContain("npm\tinstall\t--no-audit\t--no-fund");
   });
 
   it("passes bash syntax checks for both generated scripts", async () => {

@@ -57,7 +57,7 @@ v0.3.0 の `grade` は試験的な機能です。npm package では `grade list`
 
 ### npm で導入する
 
-Node.js 22.13 以上と Git を用意します。オーケストレーターに Claude Code を使う場合は、Claude Code も導入してログインしておきます。ほかの provider も選べます。
+Node.js 22.17 以上と npm、Git、使う agent の CLI を用意します。OS ごとの導入例、Git の名前とメールの設定、CLI のログインと確認は [Quick Start ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/quick-start-guide.html) の「前提」を参照してください。
 
 既定では、SpecDojo の記録をプロダクトの Git 履歴に混ぜないため、次の **別リポジトリ構成**で始めます。
 
@@ -88,7 +88,9 @@ SpecDojo は開発時に使う文書・実行管理ツールなので、`--save-
 
 `specdojo init` の質問に答えると、`prj-0001` の設定、登録簿、人と AI の名簿、AI に実行させる設定、オーケストレーターを起動する npm script がまとめて作られます。Claude Code で AI に作業を任せる例では、provider に `claude`、exec の質問に「はい」を選びます。既存ファイルは上書きせず、作成内容は `--dry-run` で先に確認できます。
 
-あわせて、`node_modules/` と SpecDojo の生成物（`docs/**/generated/*`、`.specdojo/doc-index.json` など）を Git の管理から外す行が `.gitignore` に用意されます。すでに `node_modules/` や生成物を Git で管理している場合は、表示される案内に従って管理から外し、コミットします。
+Windows では WSL のほかに、Git for Windows の Git Bash でも使えます。clone の前に `git config --global core.longpaths true` を設定し、`npx specdojo init --no-tmux` で導入します。改行・agent の sandbox の確かめ方などの注意は [Quick Start ガイド](docs/ja/specdojo/guides/quick-start-guide.md)の「Windows と Git Bash で使う」を参照してください。
+
+あわせて、`node_modules/` と SpecDojo の生成物（`docs/**/generated/*`、`.specdojo/doc-index.json` など）を Git の管理から外す行が `.gitignore` に用意されます。作業ツリーの改行を LF にそろえる `.gitattributes` も用意されます。すでに `node_modules/` や生成物を Git で管理している場合は、表示される案内に従って管理から外し、コミットします。
 
 版を上げるときは `npx specdojo update` を使います。今の版と上げる先の版の間の `CHANGELOG.md` を示してから更新し、`config scaffold` で配ったファイルが新しい版と違うときは、差分を示して適用するかを聞きます。`--dry-run` で先に確かめられます。`update` を持たない版（0.9.2 まで）から上げる最初の 1 回は、`npx specdojo@latest update`（版を指定する場合は `npx specdojo@<版> update`）で呼びます。
 
@@ -104,15 +106,16 @@ npm run orch:opus
 
 `orch:sonnet` も追加されます。これらの script は `specdojo orchestrator launch --provider claude` を経由して Claude Code を起動します。provider ごとの詳しい設定は [オーケストレーター運用ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) を参照してください。
 
-| provider   | 配置先                                      | 起動（`package.json` がある場合） |
-| ---------- | ------------------------------------------- | --------------------------------- |
-| `claude`   | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` ほか          |
-| `opencode` | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`           |
-| `codex`    | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` ほか           |
+| provider      | 配置先                                      | 起動（`package.json` がある場合） |
+| ------------- | ------------------------------------------- | --------------------------------- |
+| `claude`      | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` ほか          |
+| `opencode`    | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`           |
+| `antigravity` | `.specdojo/antigravity/orchestrator.md`     | `npm run orch:flash`              |
+| `codex`       | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` ほか           |
 
 各設定を個別に管理したい場合は、後述の「設定を個別に行う場合」にある `config init` と `config scaffold` を使います。
 
-0.10.0 で、SpecDojo から Antigravity CLI（`agy`）を起動する対応を外しました。[Antigravity の FAQ](https://antigravity.google/docs/faq) が consumer plan の対象外としているのは、他社の agent や application の中に agy を包むこと（wrapping）です。利用者が agy を直接起動し、対話のオーケストレーターとして SpecDojo を操作することはできます。手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] の「agy を利用者が直接起動する」を参照してください。`.specdojo/agent-members.yaml` に provider が `antigravity` の member があるとエラーになるため、その member と向き先の別名を消し、`exec-defaults.yaml` の参照をほかの member へ替え、SpecDojo から agy を起動する npm script を消してください。
+0.10.0 で外した Antigravity CLI（`agy`）provider の対応を復元しました。[Antigravity の FAQ](https://antigravity.google/docs/faq)（2026-12-04 確認）は、利用者自身のログインで改変していない公式 CLI の `agy -p` を使い、別の harness から tool・subagent として呼ぶことを認めています。資格情報・利用権の第三者ソフト内での直接利用、runtime の改変・迂回、外部 agent loop 向けの生のモデル proxy 化、利用権の共有・プール・転売は禁止されています。 `init --provider antigravity --exec` または `config scaffold --provider antigravity` でリポジトリ内の設定を作れます。user-level 設定生成（`--global`）には対応しません。移行と起動は [オーケストレーター運用ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) を参照してください。
 
 #### Dev Container を使う場合（任意）
 

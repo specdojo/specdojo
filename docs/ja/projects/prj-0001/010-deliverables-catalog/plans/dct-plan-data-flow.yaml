@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=../../../../../specdojo/schemas/v1/dct-plan.schema.yaml
+id: prj-0001:dct-plan-data-flow
+type: project
+status: draft
+title: 成果物カタログ判定計画（データフロー）
+rulebook: none
+schema_version: 1
+project_id: prj-0001
+domain: data-flow
+template:
+  id: specdojo:dct-data-flow-template
+  path: docs/ja/specdojo/templates/dct-data-flow-template.yaml
+inputs:
+  - kind: data-flow
+    id: cdfd-overview
+    path: docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md
+    note: 「プロセス領域」章の 7 区分（P-01〜P-14）をプロセスグループ別 CDFD の単位とした
+  - kind: data-flow
+    id: cdfd-uc-register
+    path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-register.md
+  - kind: data-flow
+    id: cdfd-uc-schedule
+    path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-schedule.md
+  - kind: data-flow
+    id: cdfd-uc-routine
+    path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
+  - kind: existing-catalog
+    id: prj-0001:dct-data-flow
+    path: docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml
+    note: 全体概要・ユースケース別の項目と旧グループ分けのアーカイブ項目を基準線として維持した
+  - kind: template
+    id: specdojo:dct-data-flow-template
+    path: docs/ja/specdojo/templates/dct-data-flow-template.yaml
+iteration_pattern: pattern-b
+deliverables:
+  - local_id: cdfd-project-config
+    name: 概念データフロー図（プロジェクト構成の構築・管理）
+    kind: work
+    template_local_id: cdfd-_TERM_
+    depends_on:
+      - cdfd-overview
+    evidence:
+      - cdfd-overview
+    rationale: 全体概要の区分「プロジェクト構成の構築・管理（P-01・P-12）」を 1 グループ 1 文書で詳細化する
+    confidence: high
+  - local_id: cdfd-register
+    name: 概念データフロー図（register 系）
+    kind: work
+    template_local_id: cdfd-_TERM_
+    depends_on:
+      - cdfd-overview
+    evidence:
+      - cdfd-overview
+    rationale: 全体概要の区分「register 系（P-02）」を詳細化する
+    confidence: high
+  - local_id: cdfd-schedule
+    name: 概念データフロー図（schedule 系）
+    kind: work
+    template_local_id: cdfd-_TERM_
+    depends_on:
+      - cdfd-overview
+    evidence:
+      - cdfd-overview
+    rationale: 全体概要の区分「schedule 系（P-03〜P-04・P-09〜P-10）」を詳細化する
+    confidence: high
+  - local_id: cdfd-routine
+    name: 概念データフロー図（routine 系）
+    kind: work
+    template_local_id: cdfd-_TERM_
+    depends_on:
+      - cdfd-overview
+    evidence:
+      - cdfd-overview
+    rationale: 全体概要の区分「routine 系（P-05〜P-06）」を詳細化する。同じ責務の旧項目 cdfd-routine を同じ local_id で置き換える
+    confidence: high
+  - local_id: cdfd-exec-cycle
+    name: 概念データフロー図（実行サイクル）
+    kind: work
+    template_local_id: cdfd-_TERM_
+    depends_on:
+      - cdfd-overview
+    evidence:
+      - cdfd-overview
+    rationale: 全体概要の区分「実行サイクル（実行・評価・完了）（P-07〜P-08・P-11）」を詳細化する
+    confidence: high
+  - local_id: cdfd-deprecation
+    name: 概念データフロー図（文書の廃棄）
+    kind: work
+    template_local_id: cdfd-_TERM_
+    depends_on:
+      - cdfd-overview
+    evidence:
+      - cdfd-overview
+    rationale: 全体概要の区分「文書の廃棄（非推奨化・保管）（P-13）」を詳細化する。同じ責務の旧項目 cdfd-deprecation を同じ local_id で置き換える
+    confidence: high
+  - local_id: cdfd-orchestrator
+    name: 概念データフロー図（Orchestrator）
+    kind: work
+    template_local_id: cdfd-_TERM_
+    depends_on:
+      - cdfd-project-config
+      - cdfd-register
+      - cdfd-schedule
+      - cdfd-routine
+      - cdfd-exec-cycle
+      - cdfd-deprecation
+    evidence:
+      - cdfd-overview
+    rationale: 全体概要の区分「Orchestrator（P-14）」を詳細化する。6 区分へ要求を発行するため他の 6 文書に依存する。同じ責務の旧項目 cdfd-orchestrator を同じ local_id で置き換える
+    confidence: high
+exclusions:
+  - candidate: 旧グループ分けのアーカイブ項目（cdfd-init・cdfd-register-operation・cdfd-register-lifecycle・cdfd-catalog-planning・cdfd-task-execution・cdfd-multi-project・cdfd-agent-config-operation・cdfd-derived-content・cdfd-reporting・cdfd-onboarding・cdfd-plan・cdfd-do・cdfd-check・cdfd-action）
+    template_local_id: cdfd-_TERM_
+    reason: >-
+      新しい 7 区分と 1 対 1 に対応せず新規に作らない。完了済み strategy の scope.local_ids・過去タスク ID・ユースケース別 CDFD の depends_on
+      が参照するため、カタログでは「旧グループ分け（アーカイブ）」群にアーカイブのまま残す
+open_questions: []
+confidence: high
+notes: >-
+  カタログの全体概要・ユースケース別・アーカイブの項目は既存カタログを基準線として維持し、本計画はプロセスグループ別 CDFD の 7 項目の判定を記録する。カタログは既存の構造を保つため scaffold --force
+  で上書きせず手で更新した

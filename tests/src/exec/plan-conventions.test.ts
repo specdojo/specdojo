@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative, sep } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { archivePlan, loadPlan } from "../../../src/exec/plans-storage.js";
 import { readAgentPlan } from "../../../src/exec/agent-plan.js";
@@ -170,7 +170,8 @@ describe("stored plan conventions", () => {
     rmSync(f.root, { recursive: true, force: true });
     expect(readPlanFile(target.planPath)).toBe(f.full);
     expect(taskRecordPrefixes(target.executionPath, "T-TEST")).toContain(
-      `${planConventionsDirectory(target.executionPath)}/`,
+      // The prefixes use `/` separators on every platform.
+      `${planConventionsDirectory(target.executionPath).replaceAll("\\", "/")}/`,
     );
   });
 
@@ -242,7 +243,7 @@ describe("stored plan conventions", () => {
     );
     const [version] = planConventionsFiles(ref, dirname(f.planPath));
     const encoded = relative(dirname(f.planPath), version)
-      .split("/")
+      .split(sep)
       .map((part) =>
         encodeURIComponent(part).replace(/[()]/g, (char) => `%${char.charCodeAt(0).toString(16)}`),
       )
@@ -265,7 +266,7 @@ describe("stored plan conventions", () => {
     const reference =
       format === "new"
         ? storePlanConventions(readFileSync(f.version, "utf8"), f.executionPath, f.planPath)
-        : `[共通規約 sha256:${hash}](${relative(dirname(f.planPath), f.version).split("/").map(encodeURIComponent).join("/")})`;
+        : `[共通規約 sha256:${hash}](${relative(dirname(f.planPath), f.version).split(sep).map(encodeURIComponent).join("/")})`;
     expect(expandPlanConventions(reference, dirname(f.planPath))).toBe(
       readFileSync(f.version, "utf8").trimEnd(),
     );
@@ -315,6 +316,44 @@ describe("stored plan conventions", () => {
     expect(rebasePlanConventions(f.stored, f.planPath, moved)).toBe(f.stored);
     expect(expandPlanConventions(f.stored, dirname(moved))).toBe(f.full);
   });
+
+  it.each(["new", "legacy", "legacy-encoded"])(
+    "accepts Windows separators only on Windows for %s references without bypassing validation",
+    (format) => {
+      const f = save();
+      const hash = basename(f.version, ".txt");
+      const nativePath = relative(
+        format === "new" ? f.root : dirname(f.planPath),
+        f.version,
+      ).replaceAll("/", "\\");
+      const reference =
+        format === "new"
+          ? `\`共通規約 sha256:${hash}\` \`${nativePath}\``
+          : `[共通規約 sha256:${hash}](${format === "legacy-encoded" ? encodeURIComponent(nativePath) : nativePath})`;
+      if (process.platform !== "win32") {
+        expect(() => expandPlanConventions(reference, dirname(f.planPath))).toThrow(
+          "Invalid plan conventions reference",
+        );
+        return;
+      }
+      expect(planConventionsFiles(reference, dirname(f.planPath))).toEqual([f.version]);
+      expect(expandPlanConventions(reference, dirname(f.planPath))).toBe(
+        readFileSync(f.version, "utf8").trimEnd(),
+      );
+      const absoluteReference = `\`共通規約 sha256:${hash}\` \`${f.version}\``;
+      expect(() => planConventionsFiles(absoluteReference, dirname(f.planPath))).toThrow(
+        "Invalid plan conventions reference",
+      );
+      writeFileSync(f.version, "corrupted\n");
+      expect(() => expandPlanConventions(reference, dirname(f.planPath))).toThrow(
+        "SHA-256 mismatch",
+      );
+      rmSync(f.version);
+      expect(() => expandPlanConventions(reference, dirname(f.planPath))).toThrow(
+        "version not found",
+      );
+    },
+  );
 
   it("retains convention references when archiving a run plan", () => {
     const f = fixture();

@@ -1,0 +1,20 @@
+4 つの要望を CSS と config だけで直しました。ただし `npm --prefix packages/docs-site run typecheck` はサンドボックスの権限で拒まれ、実行できていません。文書サイトのビルドと画面での確認もまだです（完了条件により統合の後にオーケストレーターが行います）。
+
+変えたのは `packages/docs-site/.vitepress/config.mts` と `packages/docs-site/.vitepress/theme/custom.css` だけです。VitePress の版（1.6.4）と Vue の部品はそのままです。
+
+- **目次**: config に `aside: false` を足し、右の目次を既定で出さないようにしました。VitePress は 1280px 以上でドロップダウンを隠すので、CSS でその幅でも出るようにしました。
+  - frontmatter で `aside` を指定したページは、その指定が優先されます。目次が出るページでは、二重にならないよう 1280px 以上でドロップダウンを隠します。
+  - ドロップダウンの一覧は 960px 以上でボタンの真下に開くようにしました。元の位置のままだと、1440px 以上やサイドバーの折りたたみ中にボタンとずれるためです。折りたたみ中は左の余白も外します。開発中の版の帯の規則には触れていません。
+- **本文の幅**: 900px から 1080px に広げ、レイアウト全体の最大の幅の計算も直しました。1080px は、以前の本文と目次を合わせた幅の範囲で、1 行が全角およそ 65 字になる値です。
+- **表**: 見出しのセルは折り返さず、中身のセルは最小 5em（全角 5 文字ほど）、行間 1.6 にしました。収まらない表は今の横スクロールのままです。
+- **字**: 日本語のページで端末の日本語フォントを OS ごとに明示し、Web フォントは読み込みません。欧文は VitePress に同梱の Inter をそのまま使います。
+  - 本文は行間 1.85・字間 0.02em にしました。見出しは `palt` で約物を詰め、既定の負の字間は 0 に戻しました。
+- **モバイル（960px 未満）**: 効くのは字と表の規則だけです。ドロップダウンは VitePress の既定のままです。
+
+値と理由、確認してほしい点、CHANGELOG の文案（区分 Changed）は個票の対応結果に書きました。個票の作業内容のうち、typecheck の実行（No.5）と統合後のビルド・表示の確認（No.6）は理由を添えて `open` のまま残しています。
+
+確認できたのは、prettier の整形（3 ファイル）、個票の markdownlint（0 件）、`npm run -s validate:history-links`（終了コード 0）です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"右の目次をやめて本文の上の「On this page」のドロップダウン（local nav）を全幅で出し、本文の最大幅を 1080px に広げ、表のセルの最小幅と見出しの折り返し禁止、日本語のフォント・行間・字間・見出しの約物の詰めを config.mts と custom.css で整えた。値と理由、CHANGELOG の文案は個票の対応結果に記載。docs-site の typecheck はサンドボックスの権限で実行できなかった。","handoff":["`npm --prefix packages/docs-site run typecheck` は executor のサンドボックスで拒否され実行できなかった。オーケストレーターが実行すること（変更は themeConfig への `aside: false` 追加のみ）。","統合の後、文書サイトをビルドして表示を確かめること: 1280px 以上でのドロップダウン表示、960〜1279px、960px 未満、サイドバー折りたたみ中の一覧の位置、開発中の版の帯（NextChannelBanner）があるときの local nav の位置、frontmatter で `aside` を指定したページで目次と local nav が二重にならないこと。","CHANGELOG に書く事項（区分 Changed）の文案は個票の対応結果「CHANGELOG に書く事項」に記載した。CHANGELOG.md は変更していない。"],"validations":[{"command":"npm --prefix packages/docs-site run typecheck","status":"requires_human","summary":"executor サンドボックスで実行権限が拒否された。オーケストレーターが実行する"},{"command":"npx prettier --check packages/docs-site/.vitepress/theme/custom.css packages/docs-site/.vitepress/config.mts","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-ekej-docs-site-readability.md","status":"passed","summary":"0 issues"},{"command":"npm run -s validate:history-links","status":"passed","summary":"終了コード 0、変更した個票は valid"}]}
+</specdojo_executor_evidence>

@@ -60,6 +60,8 @@ SpecDojoで扱うドキュメントの全体構成について、以下のガイ
 
 別リポジトリ構成の配置と現行実装の制約は `別リポジトリ構成` を参照してください。
 
+翻訳を作成・更新するときは、確認した正本のファイル全体の SHA-256 と翻訳日を `translated_from` に記録します。古さの一覧と確認方法は [[specdojo:command-reference|コマンドリファレンス]] の `index stale-translations` を参照してください。
+
 ## 2. ドキュメントの分類
 
 ドキュメントは、プロダクトドキュメントとプロジェクトドキュメントの2種類に分類されます。
@@ -235,7 +237,7 @@ flowchart TB
 | 実行イベント        | claim / complete / block などの実行履歴を表す                        | `execution/exec/events/`                                 |
 | 実行生成物          | Ready、状態スナップショット、クリティカルパスなどを表す              | `execution/generated/`                                   |
 
-実行記録は次の配置で保持します。出どころは `register`・`schedule`・`job` です。項目 ID と run ID の決め方は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+実行記録は次の配置で保持します。出どころは `register`・`schedule`・`job` です。`<run ID>` の段は項目 ID を繰り返さない `<UTC>-<rand>` で、リポジトリの根から 200 文字以内を目安にします。項目 ID と run ID の決め方、長さの目安と旧名のディレクトリの移し方は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ```text
 execution/

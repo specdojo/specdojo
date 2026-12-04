@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-planning-schedule-event-update
+path: docs/ja/product/010-business-specs/030-business-model/bps-planning-schedule-event-update.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 94
+graded_at: "2026-12-03T16:31:14.467Z"
+graded_by: opus-review-executor
+content_hash: 72377cea3ec3bc3111de5a33756e6356d39281090661b9112a882941315b40ca
+source_hashes:
+  catalog-entry: 6329c408846206f497b5780b3fb664c19554bf859991838bff3b184eb04c2b3d
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bps-planning-catalog-strategy-update: 7cc0f88a9d4573338f9f24e708ca8c26424d14dfa00327c9b59111282246ed4e
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 88
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 75
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 100
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 3
+    score: 75
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 6
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 95
+    anchor: >-
+      | `Q-01` | _UNDECIDED_: CDFD 本文に領域 `P-04` はあるが、個別プロセス `P-04-01`〜`P-04-03` の定義がない | 第 5 章              |
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` が示す戦略定義・Schedule
+      展開・実行計画生成の順に対応付けた。領域間の境界は CDFD を維持し、個別プロセスの対応は [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]] で確認する |
+    message: >-
+      Q-01 はカタログに基づく暫定対応と確認先を示しているが、CDFD との照合前に採用・引き渡しを認める範囲が明確でない。業務フローの利用と個別プロセス ID の確定を区別し、PO
+      が承認または保留する対象を判断できるようにする。
+    message_ja: >-
+      Q-01 はカタログに基づく暫定対応と確認先を示しているが、CDFD との照合前に採用・引き渡しを認める範囲が明確でない。業務フローの利用と個別プロセス ID の確定を区別し、PO
+      が承認または保留する対象を判断できるようにする。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 95
+    anchor: >-
+      | `Q-01` | _UNDECIDED_: CDFD 本文に領域 `P-04` はあるが、個別プロセス `P-04-01`〜`P-04-03` の定義がない | 第 5 章              |
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` が示す戦略定義・Schedule
+      展開・実行計画生成の順に対応付けた。領域間の境界は CDFD を維持し、個別プロセスの対応は [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]] で確認する |
+    message: >-
+      Q-01 は「CDFD 本文に個別プロセス `P-04-01`〜`P-04-03` の定義がない」としているが、cdfd-schedule.md（40〜42行・441〜443行）は3つとも名称・担当
+      PM・出力付きで定義しており、記述が食い違う。照合結果に合わせて Q-01 を閉じるか、論点を改める。
+    message_ja: >-
+      Q-01 は「CDFD 本文に個別プロセス `P-04-01`〜`P-04-03` の定義がない」としているが、cdfd-schedule.md（40〜42行・441〜443行）は3つとも名称・担当
+      PM・出力付きで定義しており、記述が食い違う。照合結果に合わせて Q-01 を閉じるか、論点を改める。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 99
+    anchor: "- 領域・正本・イベント: [[cdfd-overview|CDFD 全体概要]]、[[cdfd-uc-schedule|schedule 系の横断フロー]]、[[bes-index|業務イベント一覧]]。"
+    message: 第10章の「領域・正本・イベント」は本文8・19・67行で示した参照先の再掲であり、103行末の責務制限も概要の対象外と重複している。第10章には復元時に確認した固有の実装根拠・実績・機能対応を残し、既出の参照列挙と責務制限の言い直しを省く。
+    message_ja: 第10章の「領域・正本・イベント」は本文8・19・67行で示した参照先の再掲であり、103行末の責務制限も概要の対象外と重複している。第10章には復元時に確認した固有の実装根拠・実績・機能対応を残し、既出の参照列挙と責務制限の言い直しを省く。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# スケジュール計画展開"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（5,810 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（5,810 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 95
+    anchor: >-
+      | `Q-01` | _UNDECIDED_: CDFD 本文に領域 `P-04` はあるが、個別プロセス `P-04-01`〜`P-04-03` の定義がない | 第 5 章              |
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` が示す戦略定義・Schedule
+      展開・実行計画生成の順に対応付けた。領域間の境界は CDFD を維持し、個別プロセスの対応は [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]] で確認する |
+    message: Q-01 は確認先を示しているが、照合結果が暫定対応と異なった場合に、処理表の CDFD プロセス列と関連する参照のどこを見直すかが記載されていない。未決事項の当面の扱いに、対応確定後の改訂対象と改訂する条件を明示する。
+    message_ja: Q-01 は確認先を示しているが、照合結果が暫定対応と異なった場合に、処理表の CDFD プロセス列と関連する参照のどこを見直すかが記載されていない。未決事項の当面の扱いに、対応確定後の改訂対象と改訂する条件を明示する。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 56
+    anchor: >-
+      `S-06` は全タスクを一括生成する段ではなく、対象タスクの計画が必要になった時に実施する。実装では `exec refresh` は plan を作らず、`exec plan` または `exec run`
+      が必要時に生成する。human タスクは着手時の result に作業案内を持つ。これらの着手記録と実行処理は `P-07` に属する。
+    message: >-
+      `exec refresh`・`exec plan`・`exec run` のコマンド名で plan の生成時点を説明しており、rulebook の禁止事項（CLI
+      コマンド列や実装を処理として記載しない）に触れる。業務上の生成時点（対象タスクの実行準備が求められた時点）として書き、実装の根拠は復元の根拠の章に寄せる。
+    message_ja: >-
+      `exec refresh`・`exec plan`・`exec run` のコマンド名で plan の生成時点を説明しており、rulebook の禁止事項（CLI
+      コマンド列や実装を処理として記載しない）に触れる。業務上の生成時点（対象タスクの実行準備が求められた時点）として書き、実装の根拠は復元の根拠の章に寄せる。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-planning-schedule-event-update-grade-criteria
+size_metrics:
+  characters: 5810
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.52
+  previous_characters: 5909
+  growth_ratio: 0.98
+  operations_characters: 1018
+  operations_ratio: 0.18

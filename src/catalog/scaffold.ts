@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { dump, load } from "../shared/yaml.js";
 import type { DctDeliverableItem, DctDoc, DctKind, DctSection, DctTemplateDoc } from "./types.js";
 import { practiceLocalId } from "../shared/practice-id.js";
@@ -222,7 +222,9 @@ export function catalogFileNameFromTemplate(templateFileName: string): string {
 
 // Extract project_id from resolved catalog path (e.g. .../projects/prj-0001/...)
 export function deriveProjectId(catalogPath: string): string | null {
-  const m = catalogPath.match(/\/projects\/([^/]+)\//);
+  // Windows のパスは `\` 区切りで届くため、`/` に揃えてから照合する（PJR-03EC）。
+  const normalized = sep === "\\" ? catalogPath.replaceAll("\\", "/") : catalogPath;
+  const m = normalized.match(/\/projects\/([^/]+)\//);
   return m ? m[1] : null;
 }
 

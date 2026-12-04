@@ -1,0 +1,28 @@
+再開の指示に沿って、未解消だった F002・F003 を文書の該当箇所に `_UNDECIDED_` を付けて残し、このタスクを完了として報告します。直せる major 6 件（F001・F005・F006・F007・F008・F010）は前回の作業で直してあり、今回は対応の記録を更新しました。新しい grade は起動していないため、再評価で pass になるかはまだ分かりません。
+
+**残した 2 件と、決める人**
+
+| 指摘 | 業務判断が要る理由 | 決める人 |
+| --- | --- | --- |
+| F002 | 実行機会を判定する責務を routine と Orchestrator のどちらに置くか。routine 系の横断 CDFD とずれているが、業務の決定であり実装や関連文書では確かめられない | PM・ARC |
+| F003 | busy と対象なしを区別するか。STSD は区別しておらず、STSD はこのタスクの変更対象外 | BA・ARC・QE |
+
+F010 の復旧判断（確認担当・証跡・再開条件）も、未決事項として PM・OPS・ARC・QE に引き継ぎます。横断 CDFD と STSD は変更していません。
+
+**変更したファイル**
+- `docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md`
+  - 第 2 章の冒頭（責務境界）と、`E-05-05` の流し直し規則の段落（STSD との整合）に `_UNDECIDED_` を付け、「未決事項」で決めることにしました。
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-3gt6-cdfd-routine-rework.md`（個票）
+  - 作業内容の 4 行目を、業務判断の要る指摘を `_UNDECIDED_` で残したことに合わせて `done` にしました。
+  - 対応結果の F002・F003 の行に、残した場所と理由を書きました。
+  - 残課題の結びを「完了として報告する」に改めました。
+  - 関連ドキュメントの `_TODO_` を、`cdfd-routine`・`cdfd-uc-routine`・`stsd-routine-run` への wikilink に置き換えました。
+
+**検証**
+- Prettier で 2 ファイルを整形しました。
+- `npm run validate:history-links` は違反なしで通りました。
+- `npm run lint:md` などの検査は、この後 runner が実行します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"直せる major 6 件（F001・F005・F006・F007・F008・F010）は前回の作業で直してある。業務判断の要る F002・F003 は、再開の指示に従って CDFD の該当箇所と未決事項に `_UNDECIDED_` を付けて残し、個票の対応結果の表に理由を書いた。新しい grade は起動しておらず、再評価で pass になるかは未確認。","handoff":["F002: 実行機会を判定する責務を routine と Orchestrator のどちらに置くかを PM・ARC が決め、cdfd-routine と cdfd-uc-routine の本文・図・委譲を揃える（どちらも `_UNDECIDED_` で残してある）。","F003: busy と対象なしを区別するかを BA・ARC・QE が決め、STSD（stsd-routine-run の第 3.1 節・`T-05`）と整合させる。","F010: 復旧判断（STSD の `M-01`）の確認担当・証跡・再開条件を PM・OPS・ARC・QE が決める。","major 全件が解消したかは、grade の再評価で確かめる必要がある。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md docs/ja/projects/prj-0001/controls/project-register/pjr-3gt6-cdfd-routine-rework.md","status":"passed","summary":"2 ファイルを整形した"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし"}]}
+</specdojo_executor_evidence>

@@ -1,6 +1,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
-import { type Command } from "commander";
+import { type Command, Option } from "commander";
+import { warnDeprecated } from "../shared/deprecation.js";
 import { load } from "../shared/yaml.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import {
@@ -538,6 +539,13 @@ function printCopyResult(result: KataCopyResult, dryRun: boolean): void {
   );
 }
 
+function warnReadOnlyDryRun(command: string): void {
+  warnDeprecated(
+    `kata ${command} --dry-run`,
+    `This option has no effect and will be removed in the next breaking release. Use kata ${command} without --dry-run.`,
+  );
+}
+
 export function registerKataCommands(program: Command): void {
   const kata = program.command("kata").description("Inspect and copy SpecDojo kata resources");
 
@@ -546,8 +554,9 @@ export function registerKataCommands(program: Command): void {
     .description("List resolved kata resources and their source")
     .option("--kind <kind>", `Filter by kind (${ALL_LIST_KINDS.join(" | ")})`)
     .option("--all", "Include exec-template and schema, which cannot be ejected", false)
-    .option("--dry-run", "Read-only compatibility option", false)
+    .addOption(new Option("--dry-run", "Read-only compatibility option").default(false).hideHelp())
     .action((opts) => {
+      if (opts.dryRun) warnReadOnlyDryRun("list");
       try {
         process.stdout.write("KIND\tSOURCE\tEJECTABLE\tID\tPATH\tLOCALE\n");
         for (const resource of listKataResources({ kind: opts.kind, all: opts.all })) {
@@ -565,8 +574,9 @@ export function registerKataCommands(program: Command): void {
     .description("Show a kata resource using repository-first resolution")
     .argument("<id>", "Kata document ID")
     .option("--kind <kind>", `Limit lookup to one kind (${KATA_RESOURCE_KINDS.join(" | ")})`)
-    .option("--dry-run", "Read-only compatibility option", false)
+    .addOption(new Option("--dry-run", "Read-only compatibility option").default(false).hideHelp())
     .action((id, opts) => {
+      if (opts.dryRun) warnReadOnlyDryRun("show");
       try {
         const resource = findKataResource(id, { kind: opts.kind });
         const content = readFileSync(resource.resolvedPath, "utf8");
@@ -580,8 +590,9 @@ export function registerKataCommands(program: Command): void {
     .command("status")
     .description("Show referenced/ejected state and package differences")
     .option("--kind <kind>", `Filter by kind (${KATA_RESOURCE_KINDS.join(" | ")})`)
-    .option("--dry-run", "Read-only compatibility option", false)
+    .addOption(new Option("--dry-run", "Read-only compatibility option").default(false).hideHelp())
     .action((opts) => {
+      if (opts.dryRun) warnReadOnlyDryRun("status");
       try {
         process.stdout.write("KIND\tSTATUS\tDIFF\tID\tPATH\n");
         for (const resource of listKataResources({ kind: opts.kind })) {

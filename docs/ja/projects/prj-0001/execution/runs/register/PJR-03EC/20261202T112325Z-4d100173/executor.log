@@ -1,0 +1,30 @@
+概要の表の 49 ファイルのうち 46 件は原因を分けて直しました。残る 3 件は原因を特定できていません。Linux では、変更したテストと関連するテスト（46 ファイル・1031 件）が通ります。Windows では流せないため、Windows で通るかはまだ確かめていません。CI のログも読めなかったので、原因は個票の表にある最初のエラーとコードから推定しました。1 つのファイルで、最初のエラーの後ろに別の失敗が残っていることはありえます。
+
+**直した製品の不具合**
+- **docs-lint の起動:** Windows で tsx の絶対パスを `--import` に渡していたため、検査が起動しませんでした。file URL にして渡します。`markdownlint`・`remark` は `.cmd` の shim をシェルなしで起動して失敗していたので、パッケージの bin を Node で直接起動します。
+- **`--target-path`:** Windows に限り `\` を区切りとして受け付けます。POSIX ではこれまでどおり拒みます。索引から得たパスも `/` に揃えました。
+- **設定のパス:** `base_path` との結合に `posix.join` を使い、`\` 区切りで返らないようにしました。
+- **plan の規約の参照:** CI ではリポジトリが D:、一時ディレクトリが C: にあり、相対の参照を作れませんでした。ドライブをまたぐときだけ plan のドライブの直下を起点にします。Linux の動きは変わりません。
+- **Claude の編集の許可:** Windows のパスを Claude が照合する `//d/...` の形にする関数 `claudeRulePath` を足しました。
+- **利用上限の解除時刻:** `(Asia/Tokyo)` のようなタイムゾーン名を読めず、host の時差で代用していました。手元（JST）では通り、UTC の CI で落ちていたものです。`TZ=UTC` で再現し、直ったことを確かめました。このため Linux でも、host が JST でなければ解除時刻の読み方が変わります。
+- **ほかに `/` 区切りへ揃えたもの:** resume の ref、viewpoints の出力先ディレクトリ（`/` だけで切り出していたため Windows で作られなかった）、dist が古いときの案内、`tools/check-src-imports-in-dependencies.mjs` の報告。
+
+**テスト側**
+- **書き方を直したもの:** POSIX のパスを決め打ちしていた期待値を `resolve()` などで組み直しました。そのための補助として `tests/helpers/platform-path.ts` を新しく足しました。
+- **`EBUSY`:** 一時ディレクトリへ `chdir` したまま消していた 2 ファイルは、先に元のディレクトリへ戻してから消すようにしました。
+- **Windows で外したもの:** symlink・実行ビット・POSIX の sh の構文に頼るテストです。外した理由はそれぞれコメントに書きました。
+
+**未特定の 3 件**
+- `tests/src/catalog/plan-command.test.ts`
+- `tests/src/exec/review-kata.test.ts`
+- `tests/src/exec/run/track-filter.test.ts`（`EBUSY`。後片付けの順序は既に正しく、開いたままのファイルか子プロセスが残っているとみています）
+
+上の修正で直っている可能性もあります。Windows の CI のログを見て判断してください。
+
+**CI の変更の案:** docs-site の 3 件は CI で依存が入っていないためです。`onboarding.yml` の `windows-git-bash` ジョブで、`npm ci` の後に `npm --prefix packages/docs-site ci` を足す案を個票に書きました。ワークフローは変えていません。
+
+個票には、49 ファイルの分類の表、補足、CHANGELOG の文案を書きました。親の検証（`typecheck`・`lint:ts`・`test:unit` の全件など）は、指示に従ってここでは流していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Windows で落ちた 49 ファイルのうち 46 件を分類して直し、3 件は原因を特定できず個票に残した。製品の修正は docs-lint の起動（tsx を file URL で渡す、remark・markdownlint の bin を Node で直接起動）、--target-path が Windows で `\\` を受け付けるようにしたこと、base_path との結合を posix.join にしたこと、ドライブをまたぐ plan の規約の参照、Claude の編集の許可の Windows の形（`claudeRulePath`）、利用上限の通知の IANA のタイムゾーン名、resume の ref・viewpoints の出力先・dist の案内・tools の報告のパスの区切り。POSIX のパスを決め打ちしたテストは書き方を直し、symlink・実行ビット・POSIX の sh に頼るテストは理由を付けて Windows で外し、EBUSY 2 件は後片付けの順序を直した。Linux では変更したテストと関連するテスト（46 ファイル・1031 件）が通る。Windows では確かめていない。個票に分類の表・補足・CHANGELOG の文案を書いた。","handoff":["Windows で通ったかは確かめていない。統合と push の後に、onboarding の windows-git-bash ジョブで npm run test:unit の結果を確かめる。CI のログは読めず、原因は個票の表の最初のエラーから推定したため、同じファイルの中に別の失敗が残っていることはありうる。","原因を特定できなかった 3 件: tests/src/catalog/plan-command.test.ts、tests/src/exec/review-kata.test.ts、tests/src/exec/run/track-filter.test.ts（EBUSY）。上の修正で直っている可能性もあり、次の Windows の CI のログで残っていれば別の項目で調べる。","保護された設定の変更の案: .github/workflows/onboarding.yml の windows-git-bash ジョブで、npm ci の後に `npm --prefix packages/docs-site ci` を足す（deploy.yml と同じ手順）。必要ならその段に PUPPETEER_SKIP_DOWNLOAD: \"true\" を付ける。docs-site の chat・gen-mermaid-svg と tools の lint-mermaid の 3 件が対象。","src/exec/limit.ts の修正で、`(Asia/Tokyo)` のように IANA の名前の付いた解除時刻は、Linux でも host のタイムゾーンによらずその名前の時差で読むようになる。host が JST ならこれまでと同じ結果になる。","CHANGELOG.md は変えていない。区分（不具合修正）と行の文案は個票の「CHANGELOG に書く事項」にある。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts <changed test files and related tests>","status":"passed","summary":"Linux で 46 ファイル・1031 件が通った。npm run test:unit の全件は親の runner が流す"},{"command":"TZ=UTC npx vitest run --config vitest.unit.config.ts tests/src/exec/limit.test.ts","status":"passed","summary":"修正前は 1 件が落ちて再現し、修正後は 16 件が通った。TZ=America/New_York でも通った"},{"command":"npx prettier --write <changed files>","status":"passed","summary":"変更したファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"個票を含めて valid"}]}
+</specdojo_executor_evidence>

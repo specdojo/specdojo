@@ -5,6 +5,7 @@ import { join, relative } from "node:path";
 import type { Command } from "commander";
 import { resolveProjectPaths } from "../exec/project.js";
 import { gitEnvironment } from "../shared/git-environment.js";
+import { npmExecutable, platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 
 export type FailedIntegrationTest = {
@@ -203,8 +204,10 @@ async function runIntegrationSuite(
   jsonPath: string,
 ): Promise<{ code: number; outputTail: string }> {
   return await new Promise((resolveRun, reject) => {
-    const child = spawn("npm", integrationTestArgs(jsonPath), {
+    const invocation = platformSpawn(npmExecutable(), integrationTestArgs(jsonPath));
+    const child = spawn(invocation.command, invocation.args, {
       cwd: specdojoRootDir(),
+      ...platformSpawnOptions(invocation),
       env: gitEnvironment(),
       stdio: "pipe",
     });
