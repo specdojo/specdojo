@@ -55,24 +55,10 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
 | 2   | 回帰テストと再開時の名簿修正             | DEV    | done | antigravity の一律拒否を削除。起動 argv・scaffold・名簿のテストを追加し、失敗した名簿に必須キーを補った。親 runner が単体テストを再実行する。 |
 | 3   | 保護設定・CHANGELOG の申し送り           | DEV    | done | 下記に未適用案と文案を記録した。                                                                                                              |
 | 4   | 実 agy の検証                            | 利用者 | open | ログインと利用枠を伴うため executor では実行できない。使い捨て環境での確認を申し送る。                                                        |
-| 5   | headless の command 許可の修正           | DEV    | done | edit の読み取り・検索・検査の allow を配布原本と既存プロファイルの起動時に補う。既存 deny / ask を保持する回帰テストを追加した。              |
-| 6   | provider 一覧のヘルプ修正                | DEV    | done | config scaffold の一覧へ antigravity を追加し、実際の help 出力と不明 provider のエラーを確認するテストを追加した。                           |
+| 5   | headless 権限と provider の一覧の修正    | DEV    | done | 読み取り・検索・検査の allow を配布設定と既存 edit プロファイルの起動時に補完し、deny／ask を保持。scaffold のヘルプと回帰テストも追加した。  |
+| 6   | 再開時の provider 一覧テストの修正       | DEV    | done | 一覧全体の固定を外し、Available 欄に antigravity が含まれることを検査する形に修正。単体テストは親 runner が再実行する。                       |
 
 ## 5. 対応結果
-
-### 4 回目の修正（2026-12-04）
-
-3 回目の実 agy の無出力終了を受け、`templates/antigravity/settings.edit.json` に `pwd`・`ls`・`cat`・`rg`・`grep`・`sed -n`・`head`・`tail`・`wc`、読み取り用 Git コマンド、`npm -s run` と catalog validate の各起動方法を追加した。既存の `npm run`・整形用許可は保ち、`command(*)` や汎用 shell・interpreter の許可は追加していない。
-
-`src/exec/antigravity-session.ts` は edit のローカル設定がある場合にも配布原本の allow を補う。scaffold が上書きしない既存設定にも起動時に適用でき、ローカルファイルは変更しない。deny / ask は保持する。Git の add・commit・push・config・reset、秘密情報・保護設定への固定 deny は維持し、review / report の全 command 拒否も維持した。orchestrator には edit 用の許可を足していない。
-
-根拠は公式 Permissions の CLI 節 <https://antigravity.google/docs/permissions/?tab=cli>（2026-12-04 確認）。優先順位は `deny > ask > allow`、POSIX の `command(...)` は単語単位のリテラル前方一致である。したがって `command(npm run)` は完了条件の `npm run -s lint:md` に一致し、`npm -s run` は別の許可が必要になる。利用者独自の `ask: [command(*)]` は allow を足しても優先されるため、必要な制限を保ちながら利用者が調整する。公式情報を根拠とし、この executor では認証・利用枠を伴う実 agy を起動していない。
-
-`config scaffold --help` の provider 一覧に `antigravity` を追加した。init・orchestrator のヘルプと scaffold の不明 provider エラーには既に含まれている。help の実出力、不明 provider の一覧、古いローカル設定での allow 補完・deny / ask 保持・設定ファイル無変更、配布設定と起動 argv の回帰テストを追加した。テスト実行と型検査・TS lint・schema・全体の文書検査は親 runner が行う。
-
-executor 内では整形、変更 Markdown の検査、履歴リンクの全件検査、カタログ検証、help の実出力、差分空白の検査が成功した。履歴リンク検査で検出した今回追加の外部リンク表記は autolink に直した。カタログは再エクスポート参照・参照文書不在などの既存警告を伴うが終了コード 0 だった。
-
-統合後、オーケストレーターが `neon-executor` で小さな項目を実行し、読み取り・検索・検査、executor evidence、親検証、reporter、統合まで確認する。保護設定の追加変更は不要であり、この executor は名簿・exec-defaults・起動 script・result・登録簿の状態・CHANGELOG を変更していない。
 
 ### 実装と再開時の修正
 
@@ -83,6 +69,18 @@ executor 内では整形、変更 Markdown の検査、履歴リンクの全件�
 起動 argv、役割別権限、scaffold と init、Dev Container、名簿読込の回帰テストを追加した。前回失敗した2件のテスト名簿には `capabilities: [exec]`・`proficiency: expert`・`priority: 1` を含め、`disabled: false / true` の両方で受け付ける期待値とした。現行の `references` に対しては読み取りの allow と書き込みの deny を同時に生成する。run のパス生成は既存の短いディレクトリ名の実装をそのまま使う。
 
 指定の型検査・TS lint・単体テスト・Markdown 検査・schema 検査などは親 runner が実行するため、executor 内で重複実行していない。executor 内の整形、変更 Markdown、4つの配布 YAML の schema、履歴リンク、カタログ、shell 構文、差分空白の検査は成功した。カタログには再エクスポート参照・参照文書不在などの既存警告がある。result・登録簿の状態・保護設定・CHANGELOG は変更していない。
+
+### headless 権限・ヘルプの修正と再開
+
+`settings.edit.json` に読み取り・検索用の command と検査コマンドの許可を追加した。scaffold が既存ファイルを保持するため、`buildAntigravitySession()` でも edit の配布原本の allow を既存プロファイルへ補い、ローカルファイルと deny／ask は保持する。Git の commit・push・設定変更、秘密情報・保護設定への固定 deny は維持し、review／report／orchestrator へ edit の allow は追加しない。回帰テストは新規・既存プロファイルの許可、独自 deny／ask とファイル内容の保持、起動 argv を確かめる。
+
+根拠は 2026-12-04 に確認した公式 Permissions の CLI 節（<https://antigravity.google/docs/permissions/?tab=cli>）。ルールは `deny > ask > allow` の順で優先され、POSIX の `command(...)` は単語単位のリテラル前方一致で照合される。`command(npm run)` と `command(npm -s run)` は別に許可する。独自の `ask: [command(*)]` 等がある場合は headless で引き続き拒否されるため、利用者が制限を確認して調整する。設計書と配布 README にもこの扱いを記載した。
+
+`config scaffold --help` の provider 一覧に `antigravity` を追加し、ヘルプ出力と不明な provider のエラーの回帰テストを追加した。再開前の親検証では、エラーの一覧に `devcontainer`・`host`・`lefthook` も含まれ、一覧全体を固定した期待値が失敗した。再開後は Available 欄に `antigravity` が含まれることだけを検査し、他のテンプレートの追加や順序に依存しない形に修正した。`npm run test:unit` を含む指定の親検証は runner が再実行する。
+
+再開時の整形、ヘルプ表示、カタログ検証、差分空白検査と個票単体の履歴リンク検査は成功した。全体の `npm run validate:history-links` は、この run の既存 `result.md` 44 行目のラベル付き外部リンクで失敗している。executor は result を編集できないため、reporter／runner が申し送りの重複を整理し、外部 URL を autolink に直して全体検査を再実行する必要がある。
+
+実 agy の起動は認証・利用枠を伴うため未実施。統合後、オーケストレーターが `neon-executor` で小さな項目を流し、読み取り・検索・検査から executor evidence、親検証、reporter、統合までを確かめる。保護された設定には今回の追加変更案はなく、下記の既存案を保持する。
 
 ### 保護された設定の反映案
 

@@ -353,3 +353,19 @@
       from: "-"
       to: "executor reported incomplete: provider 一覧のテストを antigravity の包含だけを確認する形へ修正し、個票を更新した。全体の履歴リンク検査は既存 result.md のリンク表記で失敗しており、reporter／runner の修正が必要。"
   previous_event_id: reg_fbd0db283cc640b7a0a6e9a2941d6932
+- v: 1
+  id: reg_347aec352e2e454a95214a214e1a4a57
+  ts: "2026-12-04T13:00:31Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_2f2e4beae78a476387688460b1f7afb5
