@@ -42,6 +42,7 @@ specdojo:
 - 回避の手順（記録を登録簿へ移す、同じ中身の記録を戻す）が要らなくなったことを、統合テストで確かめる。
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 2 回目の実行（2026-12-05）: 1 回目の統合の後（dist も新しい版）、PJR-ZPT3 を統合の段から再開すると（`--resume`）、再開の前の同期で「Your local changes to the following files would be overwritten by merge: …/pjr-zpt3-lint-docs-site-breaking-markdown.md」と出て同期できず、統合の段が「Concurrent register ticket edits conflict」で止まった（2026-12-05 0 時台、オーケストレーターは再開の前に個票の記録を登録簿へ移し、develop と同じ中身の実行の記録を戻していた）。観測 2 と同じく、再開のとき runner が worktree の個票へ書き込み、それが develop の取り込みを妨げていると見られる。この経路（executor からではなく統合の段からの再開）を統合テストで再現し、止まらないように直す。
 
 ## 4. 作業内容
 
