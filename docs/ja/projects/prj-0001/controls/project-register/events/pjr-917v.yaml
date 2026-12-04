@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_523f3f6337ad44a7b39ff60867899efb
+  ts: "2026-12-04T13:24:02Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: agy の edit の許可の sed などで、保護された設定への書き込みの禁止をすり抜けられる
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["PJR-X0TD の 4 回目（2026-12-04）で、agy の edit の許可（templates/antigravity/settings.edit.json と src/exec/antigravity-session.ts）に、headless で plan の作業ができるよう読み取りのコマンド（pwd・ls・cat・sed・head・tail・rg・grep・find・wc・sort・uniq・cut・diff）と npm -s run などを足した","オーケストレーターの指摘: sed は -i でファイルを書き換えられる。保護された設定と .git への書き込みは `write_file` の deny で止めているが、command の経路では `write_file` の deny が効かないおそれがある。find -exec・-delete、sort -o、npm run の中のスクリプトなども同じ経路になりうる","利用者の判断（2026-12-04）: todo を起票する。担当 DEV、期限 2026-12-17"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-X0TD"]'
