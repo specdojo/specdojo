@@ -3,7 +3,7 @@ import { unescapeMarkdownCell } from "../../shared/text.js";
 import { readPlanFile } from "../../shared/plan-conventions.js";
 import { executorStageResumeHint } from "../evidence.js";
 import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { registerDependencyBlockReason } from "../../register/dependency.js";
 import { type PjrItem, type RegisterPaths } from "../../register/register.js";
 import { loadConfig, type MemberRoster } from "../../shared/specdojo-config.js";
@@ -33,6 +33,7 @@ import {
   syncTaskWorktreesWithIntegrationTargets,
   type IntegrationConflictResolver,
   type IntegrationTargetSync,
+  type UncommittedChangeResolver,
 } from "../repo-integration.js";
 import { readResultFrontmatterSnapshot } from "../results.js";
 import { qualifyTaskId } from "../shared.js";
@@ -59,6 +60,7 @@ import {
 } from "./register-core.js";
 import {
   copyRepoPaths,
+  mergeRegisterTicketEdits,
   overlayRegisterTicketLifecycle,
   rebuildRootRegisterViews,
   registerBookkeepingPaths,
@@ -157,25 +159,43 @@ export function resolveRegisterResumeExecutor(
 // ただし個票は、wait の commit が結果なしでやり直されたり失敗したりして統合先に executor の
 // 本文が無い場合も、exec branch の本文（executor が書いた対応結果など）を保ち、frontmatter の
 // 状態の欄だけを統合先に揃える。
+// PJR-XQHG: wait の後の同期が止まると、worktree には wait の commit と同じ中身の実行の記録と、
+// runner が状態の欄を書いた個票が未 commit で残る。runRecordRelPaths（run のディレクトリと plan /
+// result）の未 commit の内容は取り込みの外へ避けて戻し、個票の未 commit の内容は取り込み後の個票と
+// 3 方向で合わせる。executor の成果物は従来どおり stash で守り、衝突すれば理由を示して止まる。
 export function registerResumeConflictPaths(
   repoRoot: string,
   bookkeepingPaths: readonly string[],
   ticketRelPath: string | null,
+  runRecordRelPaths: readonly string[] = [],
 ): {
   projectTheirsPaths: string[];
   projectResolvedPaths: Map<string, IntegrationConflictResolver>;
+  projectRunnerOwnedPaths: string[];
+  projectUncommittedResolvers: Map<string, UncommittedChangeResolver>;
 } {
   const relPaths = bookkeepingPaths.map((path) => repoRelativePath(repoRoot, path));
   const projectResolvedPaths = new Map<string, IntegrationConflictResolver>();
+  const projectUncommittedResolvers = new Map<string, UncommittedChangeResolver>();
   if (ticketRelPath) {
     projectResolvedPaths.set(ticketRelPath, (execContent, targetContent) =>
       overlayRegisterTicketLifecycle(execContent, targetContent, ticketRelPath),
+    );
+    projectUncommittedResolvers.set(ticketRelPath, (contents) =>
+      mergeRegisterTicketEdits({ cwd: repoRoot, ticketRelPath, ...contents }),
     );
   }
   return {
     projectTheirsPaths: relPaths.filter((path) => path !== ticketRelPath),
     projectResolvedPaths,
+    projectRunnerOwnedPaths: [...runRecordRelPaths],
+    projectUncommittedResolvers,
   };
+}
+
+// 再開する run の実行の記録（run のディレクトリ、plan、result）の repo 相対パス。
+function runRecordRelPaths(stateRef: string, planRef: string, resultRef: string): string[] {
+  return [...new Set([dirname(stateRef), planRef, resultRef])];
 }
 
 // 統合段だけの再開。executor と reporter が成功済みで、commit → merge → worktree 撤去のいずれかが
@@ -412,6 +432,7 @@ export async function resumeSingleRegisterItemWorktree(
               ...registerTransitionPaths(registerPaths, ticketPath),
             ],
             ticketPath ? repoRelativePath(repoRoot, ticketPath) : null,
+            runRecordRelPaths(target.stateRef, artifacts.planRef, artifacts.resultRef),
           ),
         });
       } catch (error) {
@@ -613,6 +634,7 @@ export async function resumeSingleRegisterItemWorktree(
           repoRoot,
           bookkeepingPaths(),
           ticketPath ? repoRelativePath(repoRoot, ticketPath) : null,
+          runRecordRelPaths(target.stateRef, artifacts.planRef, artifacts.resultRef),
         ),
         integratedProducts: integratedRepoNames(target.state),
       });
