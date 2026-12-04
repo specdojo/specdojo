@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5g05-routine-recovery-decision
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-04T10:39:37Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T11:30:38Z"
+  conclusion: 定期実行の復旧の方針（M-01〜M-03 は当面の今の動き、状態と履歴は手元に置く）を stsd-routine-run と cdfd-routine に反映し、uc-routine・uc-schedule に受け入れた動きを書いた。cdfd-uc-register は draft に戻した。カタログの cdfd-uc-schedule の DC-004 を決定に合わせて改めた。grade は cdfd-routine 93・uc-register 96・uc-routine 91・uc-schedule 93 が pass。stsd-routine-run（91）の major 1 件は未作成の bdd-routine-definition への依存（M-04）で残る
   derived_from:
     - PJR-RB0E
 ---
