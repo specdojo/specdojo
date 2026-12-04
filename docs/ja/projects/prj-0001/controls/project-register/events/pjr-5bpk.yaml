@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_daef7377ea224ed4aa3dfa54208bf7ee
+  ts: "2026-12-04T23:37:13Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: project ごとの常設の作業ツリーの置き場を規範とガイドに書く
+    - field: description
+      from: ""
+      to: 同じリポジトリで複数の project を並べるときの、project ごとの作業ツリー（../`<repo>-<project-id>` に置き project の develop を checkout する）を、Git ブランチ運用標準とブランチ運用ガイドに書く
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: project ごとの作業ツリーの置き場を ../`<repo>-<project-id>` として規範とガイドに書く todo を起票する。担当は ARC、期限は 12/17","今は prj-0001 の運用メモ（pm-orchestrator-playbook）に ../specdojo-prj-0002 として書かれているだけで、git-branching-standard と branch-workflow-guide には、feature・exec・対話型 agent の常設の worktree の置き方しかない","exec run は今 checkout しているブランチを統合先にするため、同じリポジトリで 2 つの project の run を並べるには、project ごとにその develop を checkout した作業ツリーが要る","devcontainer の scaffold（src/devcontainer/scaffold.ts）は、リポジトリの親を bind で mount し、../worktrees を名前付きの volume にする。volume の中はホストから見えず、volume を消すと消える","会話で確かめた形: 最初の project は本体の作業ツリー（`<repo>`）を使い、2 つ目からを ../`<repo>-<project-id>` に置く。隣の別のリポジトリ（specdojo-lp など）と見分けるため、名前の後ろは必ず `<project-id>` にする。../worktrees/ は作っては消すもの専用とする"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
