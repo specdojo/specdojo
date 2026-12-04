@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-ZPT3
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-ZPT3/20261204T143602Z-95439695/plan.md
   started_at: "2026-12-04T14:36:20.809Z"
-  completed_at: "2026-12-04T15:14:21.889Z"
+  completed_at: "2026-12-04T15:35:35.479Z"
   agent: sol-executor
-  block_reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md; resolve and resume No register b…"
 ---
 
 # Edit Result

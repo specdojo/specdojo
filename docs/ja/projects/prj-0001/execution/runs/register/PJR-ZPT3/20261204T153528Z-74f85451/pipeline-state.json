@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-ZPT3",
+  "run_id": "pjr-zpt3-20261204T153528Z-74f85451",
+  "updated_at": "2026-12-04T15:44:09.798Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-04T15:36:47.025Z",
+      "completed_at": "2026-12-04T15:41:57.774Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T153528Z-74f85451/evidence.json",
+      "rate_limit_events": [
+        {
+          "action": "fallback",
+          "trigger": "rate_limit",
+          "from_actor": "sol-executor",
+          "to_actor": "opus-executor",
+          "resumed_at": "2026-12-04T15:36:49.824Z"
+        }
+      ]
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-04T15:44:03.803Z",
+      "completed_at": "2026-12-04T15:44:03.803Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T153528Z-74f85451/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T15:35:52.341Z",
+      "completed_at": "2026-12-04T15:36:47.020Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "failed",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T15:44:03.812Z",
+      "completed_at": "2026-12-04T15:44:09.798Z",
+      "artifact_ref": null,
+      "repos": {
+        "project": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T153528Z-74f85451/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T153528Z-74f85451/result.md"
+  }
+}
