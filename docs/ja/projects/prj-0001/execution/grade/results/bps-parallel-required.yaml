@@ -5,16 +5,16 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-require
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 83
-graded_at: "2026-12-03T16:26:46.708Z"
-graded_by: opus-review-executor
-content_hash: 10c570c654c4c54c895d2ff91a7f13d6dcb561e99029b6aa6474080b33720597
+score: 84
+graded_at: "2026-12-04T16:32:11.149Z"
+graded_by: sol-review-executor
+content_hash: 550488debed917253d5ffeeaa0b8b22c065990d653c40454c697344a132fa0ac
 source_hashes:
   catalog-entry: 2e9e37e1f87eda05b064ad55bd226ec6fa9c0115b44046c8647b5866d249da11
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
-  dependency:bps-planning-schedule-event-update: 72377cea3ec3bc3111de5a33756e6356d39281090661b9112a882941315b40ca
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bps-planning-schedule-event-update: 8fb9471f01ca179e3ca78def4e97ccd40b059feabcff23e363a20f7554a551d0
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
@@ -28,13 +28,13 @@ categories:
   business:
     score: 92
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
     score: 75
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 69
 viewpoints:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -121,8 +121,8 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 4
-  minor: 10
+  major: 3
+  minor: 13
   note: 0
 findings:
   - id: F001
@@ -135,63 +135,76 @@ findings:
     cause:
       type: document
   - id: F002
-    severity: major
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 8
-    anchor: "- プロセス領域: 実行サイクルのタスク実行（`P-07`）のうち、並行実行の受入（`P-07-01`）"
-    message: "`cdfd-exec-cycle`は`P-07-01`を「着手」と定義しているが、本書は「並行実行の受入（`P-07-01`）」と呼び、96行目のASSUMPTIONは「全体概要に定義がない」としたままである。詳細CDFDが個別プロセスを定めたので、名称を`cdfd-exec-cycle`と照合し、15行目の根拠参照に`cdfd-exec-cycle`を加えてASSUMPTIONを解消する必要がある。"
-    message_ja: "`cdfd-exec-cycle`は`P-07-01`を「着手」と定義しているが、本書は「並行実行の受入（`P-07-01`）」と呼び、96行目のASSUMPTIONは「全体概要に定義がない」としたままである。詳細CDFDが個別プロセスを定めたので、名称を`cdfd-exec-cycle`と照合し、15行目の根拠参照に`cdfd-exec-cycle`を加えてASSUMPTIONを解消する必要がある。"
+    line: 96
+    anchor: >-
+      | _UNDECIDED_: 成果物カタログの `overview` は本書の範囲を「実行主体とworktree隔離の要否を確定する」としているが、現行の並行実行は隔離を前提としており、要否を判断する場面は 1 件ずつの
+      [[bps-task-selection-preparation\|実行受入]] の `S-05` にある。本書は隔離を前提条件とし、変更範囲の予約と順番待ちを中心に置いた | 概要、前提条件       | 隔離しない並行を
+      `E-03` として扱う。PJR-AK5V の照合では、実装と CDFD に合う本書の範囲を正とし、カタログの `overview` を本書に合わせて直す要があると判断した。カタログを直すまで本行を残す |
+    message: >-
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` の
+      `bps-parallel-required.overview`
+      は「実行主体とworktree隔離の要否を確定する」と定めるが、本書28行は隔離を前提とし、13行では隔離方式の判断を実行受入へ委譲している。96行で示した修正方針をカタログへ反映し、成果物の責務を一致させる必要がある。
+    message_ja: >-
+      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` の
+      `bps-parallel-required.overview`
+      は「実行主体とworktree隔離の要否を確定する」と定めるが、本書28行は隔離を前提とし、13行では隔離方式の判断を実行受入へ委譲している。96行で示した修正方針をカタログへ反映し、成果物の責務を一致させる必要がある。
     cause:
       type: document
   - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 55
-    anchor: "- `S-02` の照合は 1 件ずつ [[bps-task-selection-preparation|実行受入]] の `S-01`〜`S-05` に従う。本書は照合の規則を変えない。"
-    message: S-02の単件照合への委譲は49行の処理表と55行の補足で二重に説明されている。55行にある参照範囲「S-01〜S-05」を49行へまとめて補足を削除すれば、判断情報を保持したまま説明を短くできる。
-    message_ja: S-02の単件照合への委譲は49行の処理表と55行の補足で二重に説明されている。55行にある参照範囲「S-01〜S-05」を49行へまとめて補足を削除すれば、判断情報を保持したまま説明を短くできる。
-    cause:
-      type: document
-  - id: F004
     severity: major
     rule: vp-arc-conciseness
-    line: 15
+    line: 24
     anchor: >-
-      本書は [[cdfd-overview|概念データフロー図（全体概要）]] の `P-07` のうち、複数のタスクを同時に受け入れるときに 1 件ずつの受入へ加わる判断を具体化する。内容は現行の SpecDojo
-      の動きから復元した。根拠は [[specdojo:exec-operation-guide|exec運用ガイド]] の「project単位の実行ロック」「実行中の register worktree
-      実行へ後から合流する」「変更範囲が重なる項目の順番待ち」、[[specdojo:schedule-operation-guide|Schedule実行運用ガイド]] の auto
-      実行の節、[[specdojo:exec-config-guide|exec設定ガイド]] の並列数と provider の同時実行の上限、[[sf-task-execution|システム化機能（タスク実行）]] である。1
-      件ずつの照合は [[bps-task-selection-preparation|実行受入]] を正本とし、本書は並行に固有の判断だけを置く。
+      `T-01` で範囲を示した場合は、着手可能な候補から上限件数まで対象を確定し（[[bes-task-ready-selected|業務イベント: 実行可能タスクの選択]] の並列）、`S-02` で 1
+      件ずつ照合する。`T-02` は `S-01` で合流として受け付けた 1 件を、`T-01` と同じく `S-02` から扱う。どちらも、並行して着手するタスクの集まりと、順番を待つタスクの記録へ収束する。
     message: 「1件ずつの照合・着手の記録は実行受入に従い、本書は並行に固有の判断だけを置く」という同じ判断を、13行（対象外）・15行・24行・49行・53行末尾・55行・57行で繰り返している。対象外と15行の一文に集約し、S-06末尾と57行の重複（着手の記録を1件ずつ行う）は片方を削除すべきである。
     message_ja: 「1件ずつの照合・着手の記録は実行受入に従い、本書は並行に固有の判断だけを置く」という同じ判断を、13行（対象外）・15行・24行・49行・53行末尾・55行・57行で繰り返している。対象外と15行の一文に集約し、S-06末尾と57行の重複（着手の記録を1件ずつ行う）は片方を削除すべきである。
     cause:
       type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 並行実行受入"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.03 倍（7,738 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.03 倍（7,738 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 並行実行受入"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.11 倍（8,064 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,760 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.11 倍（8,064 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,760 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F006
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 並行実行受入"
+    rule: vp-dev-implementation-readiness
+    line: 22
+    anchor: >-
+      | `T-02`      | 実行中の実行へ別の対象を合流させる実行指示が出された（同上の合流の指定） | 人（PM、task owner）、Orchestrator |
+      合流させる対象、待機の扱い                                                       | 対象が登録項目で、作業場所を隔離する方式の実行どうしの合流である | `E-01`
+      とする（合流ではない別の実行と同じ競合の扱い） |
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,991 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      `T-02` は「作業場所を隔離する方式の実行どうし」という開始条件の不成立を一律に `E-01` へ送るが、73行の `E-03` は隔離方式でない実行への合流を検出条件としている。合流先が非隔離の場合は
+      `E-03`、実行枠の競合の場合は `E-01` と分け、実装時の分岐を一意にする必要がある。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,991 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      `T-02` は「作業場所を隔離する方式の実行どうし」という開始条件の不成立を一律に `E-01` へ送るが、73行の `E-03` は隔離方式でない実行への合流を検出条件としている。合流先が非隔離の場合は
+      `E-03`、実行枠の競合の場合は `E-01` と分け、実装時の分岐を一意にする必要がある。
+    cause:
+      type: document
   - id: F007
     severity: minor
     rule: vp-dev-testability
-    line: 82
+    line: 81
     anchor: >-
       | 重なるタスクの順番待ち   | 同じ文書を変える 2
       件を同時に指示する                                                                                                 | 1
@@ -203,7 +216,7 @@ findings:
   - id: F008
     severity: minor
     rule: vp-qe-done-criteria
-    line: 82
+    line: 81
     anchor: >-
       | 重なるタスクの順番待ち   | 同じ文書を変える 2
       件を同時に指示する                                                                                                 | 1
@@ -214,8 +227,21 @@ findings:
       type: document
   - id: F009
     severity: minor
+    rule: vp-qe-done-criteria
+    line: 49
+    anchor: >-
+      | `S-02`      | `P-07-01`     | PM（runner が支援） | 実行指示、受入済みタスク                                   |
+      明示された対象、または範囲から確定した対象を、上限件数の内で [[bps-task-selection-preparation\|実行受入]]
+      の照合に通す。照合に通らない対象は同書の例外として扱い、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+      | 上限件数の内で、1 件ずつ照合に通った対象の集まりが確定している。範囲内に候補がなければ着手せずに終える                                       | -              |
+    message: DC-001について、64行の統合後再判定を起動する受領情報・開始条件と、S-02の候補なし終了に対応する成果・受け手・確定条件がない。開始から条件付き終了までの業務定義を補完する必要がある。
+    message_ja: DC-001について、64行の統合後再判定を起動する受領情報・開始条件と、S-02の候補なし終了に対応する成果・受け手・確定条件がない。開始から条件付き終了までの業務定義を補完する必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
     rule: vp-qe-verifiability
-    line: 90
+    line: 89
     anchor: >-
       | 範囲の不明（`E-04`）     |
       変更範囲を推定できない対象を、順に進める扱いで指示する                                                                                |
@@ -225,20 +251,32 @@ findings:
     message_ja: E-04の受入観点は「順に進める」扱いだけで、「推定できた範囲だけで判定する」扱い、S-06の名前の指名とschedule再開に上限を当てはめない経路、S-02の候補なしの終了には判定行がない。条件付き経路ごとに入力条件・期待成果・記録の行を追加する必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 49
     anchor: >-
       | `S-02`      | `P-07-01`     | PM（runner が支援） | 実行指示、受入済みタスク                                   |
       明示された対象、または範囲から確定した対象を、上限件数の内で [[bps-task-selection-preparation\|実行受入]]
-      の照合に通す。照合に通らない対象は同書の例外として扱い、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+      の照合に通す。照合に通らない対象は同書の例外として扱い、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
       | 上限件数の内で、1 件ずつ照合に通った対象の集まりが確定している。範囲内に候補がなければ着手せずに終える                                       | -              |
     message: S-02の「範囲内に候補がなければ着手せずに終える」条件付き終了が、終了点（12行）と出力表に対応する成果・記録として定義されていない。rulebookの「業務成果と引き渡し」に従い、候補なしで終えた記録と受け手を出力に追加する必要がある。
     message_ja: S-02の「範囲内に候補がなければ着手せずに終える」条件付き終了が、終了点（12行）と出力表に対応する成果・記録として定義されていない。rulebookの「業務成果と引き渡し」に従い、候補なしで終えた記録と受け手を出力に追加する必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 22
+    anchor: >-
+      | `T-02`      | 実行中の実行へ別の対象を合流させる実行指示が出された（同上の合流の指定） | 人（PM、task owner）、Orchestrator |
+      合流させる対象、待機の扱い                                                       | 対象が登録項目で、作業場所を隔離する方式の実行どうしの合流である | `E-01`
+      とする（合流ではない別の実行と同じ競合の扱い） |
+    message: T-02の開始条件不成立時はE-01とされる一方、E-03には隔離方式でない実行への合流が明記されている。非隔離への合流と実行枠の競合で適用する例外を分け、トリガー表と例外表の対応をそろえる必要がある。
+    message_ja: T-02の開始条件不成立時はE-01とされる一方、E-03には隔離方式でない実行への合流が明記されている。非隔離への合流と実行枠の競合で適用する例外を分け、トリガー表と例外表の対応をそろえる必要がある。
+    cause:
+      type: document
+  - id: F013
     severity: minor
     rule: vp-ux-readability
     line: 53
@@ -247,16 +285,16 @@ findings:
       実行主体の種類ごとに、同時に動いている数が上限に達していないかを確かめる。自動の選択では、担当中の実行主体を候補の後ろへ回し、上限に達した種類の候補を外して別の種類の候補へ繰り上げる。すべての候補が上限に達していれば、着手を記録せず作業場所も用意せずに当該タスクを次の機会へ繰り延べ、runner
       がその時点で `S-05` の予約を取り消す。繰り延べたタスクは次の機会に `S-03`
       から再判定し、予約を取り直す。登録項目の隔離した実行では、実行主体を名前で指名した場合も含め、作業の段と記録の段ごとに空きを待つ。それ以外の経路での名前の指名（schedule
-      の段の実行主体の指定、実行主体を指名する実行の指示）と、schedule のタスクの再開には上限を当てはめない。着手の記録は [[bps-task-selection-preparation\|実行受入]] に従い 1
-      件ずつ順に行う | 並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残り、予約を持たない | -              |
+      の段の実行主体の指定、実行主体を指名する実行の指示）と、schedule のタスクの再開には上限を当てはめない。着手の記録は `S-06` の後の注記に従う |
+      並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残り、予約を持たない | -              |
     message: S-06の活動・判断セルに、枠の確認・自動選択の並べ替え・繰り延べと予約取り消し・再判定・名前指名時の待ち・上限の適用除外・着手記録の直列化が1セルに詰め込まれ、分岐を読み取りにくい。分岐条件と行き先を表の後の箇条書きへ分けるべきである。
     message_ja: S-06の活動・判断セルに、枠の確認・自動選択の並べ替え・繰り延べと予約取り消し・再判定・名前指名時の待ち・上限の適用除外・着手記録の直列化が1セルに詰め込まれ、分岐を読み取りにくい。分岐条件と行き先を表の後の箇条書きへ分けるべきである。
     cause:
       type: document
-  - id: F012
+  - id: F014
     severity: minor
     rule: vp-ux-language-consistency
-    line: 56
+    line: 55
     anchor: >-
       - `S-05` の予約は、作業主体の終了や変更の確定では外れず、先行タスクの成果の統合（[[bps-parallel-sync-integration|並行成果の検証・統合]]）で外れる。例外は、`S-06`
       の繰り延べでの取り消し、準備中の失敗での解放（[[bps-parallel-isolation-work|分離と作業]] の `E-01`）、`S-04`
@@ -267,45 +305,45 @@ findings:
     message_ja: 本文全体で「実行主体」と書いているのに、56行だけ「作業主体の終了」と表記しており、同じ概念か別の概念かが読み取れない。「実行主体」に統一するか、違いを定義する必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F015
     severity: major
     rule: vp-ops-release-readiness
-    line: 96
+    line: 95
     anchor: >-
-      | _ASSUMPTION_: CDFD プロセス `P-07-01`
-      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
-      `overview` に従った。既存の [[bps-task-selection-preparation\|実行受入]]
-      と同じ扱いである                                                   | 処理                 | `P-07-01` として対応付ける。全体概要または詳細
-      CDFD が個別プロセスを定めたら、ID と名称を照合して直す                        |
+      | _ASSUMPTION_: 合流（`T-02`）は登録項目の隔離した実行どうしに限った。現行では合流できるのは register の worktree 実行どうしだけで、schedule の自動実行は 1
+      つの実行の中の並行だけを持つ（`docs/ja/specdojo/guides/exec-operation-guide.md` の「実行中の register worktree
+      実行へ後から合流する」）                    | トリガー、`S-01`     | schedule 系の並行は `T-01` だけで受ける。合流できる実行の種類が広がったら `T-02`
+      の開始条件を直す                                                                                         |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     cause:
       type: document
-  - id: F014
+  - id: F016
     severity: major
     rule: vp-qe-config-validity
-    line: 96
+    line: 95
     anchor: >-
-      | _ASSUMPTION_: CDFD プロセス `P-07-01`
-      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
-      `overview` に従った。既存の [[bps-task-selection-preparation\|実行受入]]
-      と同じ扱いである                                                   | 処理                 | `P-07-01` として対応付ける。全体概要または詳細
-      CDFD が個別プロセスを定めたら、ID と名称を照合して直す                        |
+      | _ASSUMPTION_: 合流（`T-02`）は登録項目の隔離した実行どうしに限った。現行では合流できるのは register の worktree 実行どうしだけで、schedule の自動実行は 1
+      つの実行の中の並行だけを持つ（`docs/ja/specdojo/guides/exec-operation-guide.md` の「実行中の register worktree
+      実行へ後から合流する」）                    | トリガー、`S-01`     | schedule 系の並行は `T-01` だけで受ける。合流できる実行の種類が広がったら `T-02`
+      の開始条件を直す                                                                                         |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 4
+  satisfied: 3
   total: 5
   unsatisfied:
+    DC-001:
+      - BA
     DC-004:
       - QE
   detail_ref: bps-parallel-required-grade-criteria
 size_metrics:
-  characters: 8064
+  characters: 7738
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 2.11
+  sample_ratio: 2.03
   previous_characters: 8064
-  growth_ratio: 1
-  operations_characters: 1991
-  operations_ratio: 0.25
+  growth_ratio: 0.96
+  operations_characters: 1760
+  operations_ratio: 0.23
