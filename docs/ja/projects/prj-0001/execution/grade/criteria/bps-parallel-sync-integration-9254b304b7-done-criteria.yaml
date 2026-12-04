@@ -2,12 +2,12 @@
 id: bps-parallel-sync-integration-grade-criteria
 document: bps-parallel-sync-integration
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-integration.md
-graded_at: "2026-12-03T16:28:10.825Z"
-graded_by: opus-review-executor
-content_hash: ca555a7a765fa7f8e6f55fcaeca8f9cb9e2ebe18a61035814b377cb5e10eec2f
+graded_at: "2026-12-04T16:36:11.956Z"
+graded_by: sol-review-executor
+content_hash: 3c34dc61c50b4e3587e6b6bd29614097d2e862d5b047be3c29079d199a063e96
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 3
+  unsatisfied: 2
   total: 5
 criteria:
   - id: DC-001
@@ -15,7 +15,8 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: 統合先にある確定待ちの変更について、統合対象と重ならない変更を保持して続行できる現行条件が前提・処理に反映されていない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -33,7 +34,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: E-04の公開失敗・成果統合後の停止・取り込み停止に対し、保持対象・予約・再開後の成果を確認する受入行が不足している。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
