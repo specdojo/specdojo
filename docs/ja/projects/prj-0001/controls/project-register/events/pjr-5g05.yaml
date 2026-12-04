@@ -41,3 +41,29 @@
     - field: derived_from
       from: ""
       to: '["PJR-RB0E"]'
+- v: 1
+  id: reg_c0104161ca9948ddae00acb3928c8674
+  ts: "2026-12-04T10:40:24Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_82f59fe0db31462496411719ac44ad75
+- v: 1
+  id: reg_a06b289c43ba4700bde9b99276914aab
+  ts: "2026-12-04T10:47:36Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_c0104161ca9948ddae00acb3928c8674
