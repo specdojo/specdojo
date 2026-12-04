@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-04T15:39:28.941Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の報告で残した点（照合で答えが出ない _ASSUMPTION_ 9 件と、その major 8 件、bes-index の事実データとデータモデル・schema の照合の留保）は、完了条件で「直さないものは理由と扱う先を表に書く」「解けないものは留保に残し、理由と判断に要る点を書く」と認めている。表に書いてあれば、それで完了条件を満たす。残りの検査を流して、満たしていれば完了として報告する
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
