@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_4392e03e4a274e83845d33b1213b4ab2
+- v: 1
+  id: reg_9fa8cd8b59cf481fa3f2c80f08d34230
+  ts: "2026-12-04T23:47:32Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit f13de5bdda の差分で、job-night-approved-register が orchestrator night を呼ぶ関係、exec queue との違い、片方を参照にする書き方を確認。親の検証は統合で通った。executor は codex terra）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 登録簿運用ガイドに、routine（いつ）・Job（何を・記録と統合）・orchestrator night（承認済み項目の実行と朝報告）の 3 層と呼び出しの関係の表と、手で流すときの orchestrator night と exec queue、定期の実行の使い分けを足した。routine 運用ガイドは登録簿運用ガイドを正本として参照する。CLI・設定・routine の定義は変えていない
+  previous_event_id: reg_c65be6f942b04a44a12a461e7f211de4
