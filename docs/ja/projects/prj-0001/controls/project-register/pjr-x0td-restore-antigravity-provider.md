@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-04T10:51:10Z"
   due_on: "2026-12-17"
-  block_reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
   derived_from:
     - PJR-HB6X
 ---
@@ -56,8 +55,8 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
 | 2   | 回帰テストと再開時の名簿修正             | DEV    | done | antigravity の一律拒否を削除。起動 argv・scaffold・名簿のテストを追加し、失敗した名簿に必須キーを補った。親 runner が単体テストを再実行する。 |
 | 3   | 保護設定・CHANGELOG の申し送り           | DEV    | done | 下記に未適用案と文案を記録した。                                                                                                              |
 | 4   | 実 agy の検証                            | 利用者 | open | ログインと利用枠を伴うため executor では実行できない。使い捨て環境での確認を申し送る。                                                        |
-| 5   | headless 権限と provider の一覧の修正    | DEV    | done | 読み取り・検索・検査の allow を配布設定と既存 edit プロファイルの起動時に補完し、deny／ask を保持。scaffold のヘルプと回帰テストも追加した。  |
-| 6   | 再開時の provider 一覧テストの修正       | DEV    | done | 一覧全体の固定を外し、Available 欄に antigravity が含まれることを検査する形に修正。単体テストは親 runner が再実行する。                       |
+| 5   | headless 権限と provider の一覧の修正    | DEV    | done | 今回の worktree に読み取り・検索・検査の allow 補完とヘルプ修正を実装。既存 edit プロファイルの独自設定・deny／ask・ファイル内容は保持する。  |
+| 6   | 再開時の provider 一覧テストの修正       | DEV    | done | ヘルプの改行を許容し、エラーは Available 欄に antigravity が含まれることを検査する形で追加。単体テストは親 runner が実行する。                |
 
 ## 5. 対応結果
 
@@ -71,15 +70,15 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
 
 指定の型検査・TS lint・単体テスト・Markdown 検査・schema 検査などは親 runner が実行するため、executor 内で重複実行していない。executor 内の整形、変更 Markdown、4つの配布 YAML の schema、履歴リンク、カタログ、shell 構文、差分空白の検査は成功した。カタログには再エクスポート参照・参照文書不在などの既存警告がある。result・登録簿の状態・保護設定・CHANGELOG は変更していない。
 
-### headless 権限・ヘルプの修正と再開
+### headless 権限・ヘルプの修正（今回の実行）
 
-`settings.edit.json` に読み取り・検索用の command と検査コマンドの許可を追加した。scaffold が既存ファイルを保持するため、`buildAntigravitySession()` でも edit の配布原本の allow を既存プロファイルへ補い、ローカルファイルと deny／ask は保持する。Git の commit・push・設定変更、秘密情報・保護設定への固定 deny は維持し、review／report／orchestrator へ edit の allow は追加しない。回帰テストは新規・既存プロファイルの許可、独自 deny／ask とファイル内容の保持、起動 argv を確かめる。
+今回の開始時点で provider の基本実装は復元済みだった。`templates/antigravity/settings.edit.json` に `cat`・`sed`・`rg`・`find` 等の読み取り・検索コマンドと `npm -s run` の allow を追加した。scaffold が既存ファイルを保持するため、`buildAntigravitySession()` でも edit の配布原本の allow を既存プロファイルへ補い、ローカルファイルと独自の deny／ask は保持する。Git の commit・push・設定変更、秘密情報・保護設定への固定 deny は維持し、review／report／orchestrator へ edit の allow は追加しない。新規・既存プロファイルの許可、独自設定とファイル内容の保持、重複除去、他の役割への非適用を単体テストに追加した。
 
 根拠は 2026-12-04 に確認した公式 Permissions の CLI 節（<https://antigravity.google/docs/permissions/?tab=cli>）。ルールは `deny > ask > allow` の順で優先され、POSIX の `command(...)` は単語単位のリテラル前方一致で照合される。`command(npm run)` と `command(npm -s run)` は別に許可する。独自の `ask: [command(*)]` 等がある場合は headless で引き続き拒否されるため、利用者が制限を確認して調整する。設計書と配布 README にもこの扱いを記載した。
 
-`config scaffold --help` の provider 一覧に `antigravity` を追加し、ヘルプ出力と不明な provider のエラーの回帰テストを追加した。再開前の親検証では、エラーの一覧に `devcontainer`・`host`・`lefthook` も含まれ、一覧全体を固定した期待値が失敗した。再開後は Available 欄に `antigravity` が含まれることだけを検査し、他のテンプレートの追加や順序に依存しない形に修正した。`npm run test:unit` を含む指定の親検証は runner が再実行する。
+`config scaffold --help` の provider 一覧に `antigravity` を追加し、実際のヘルプ表示を確認した。ヘルプ出力と不明な provider のエラーの回帰テストを追加した。ヘルプの改行を許容し、エラーは Available 欄に `antigravity` が含まれることを検査するため、他のテンプレートの追加や順序に依存しない。ほかの provider 一覧は既に `antigravity` を含んでいた。`npm run test:unit` を含む指定の親検証は runner が実行する。
 
-再開時の整形、ヘルプ表示、カタログ検証、差分空白検査と個票単体の履歴リンク検査は成功した。全体の `npm run validate:history-links` は、この run の既存 `result.md` 44 行目のラベル付き外部リンクで失敗している。executor は result を編集できないため、reporter／runner が申し送りの重複を整理し、外部 URL を autolink に直して全体検査を再実行する必要がある。
+今回の整形、変更 Markdown の検査、ヘルプ表示、カタログ検証、全体の `npm run validate:history-links` と差分空白検査は成功した。カタログの再エクスポート参照・参照文書不在の警告は既存のもの。今回 YAML の変更はなく、ファイル単位の YAML schema 検査は適用外。result は reporter／runner が記入する。保護設定、CHANGELOG、登録簿の状態は変更していない。
 
 実 agy の起動は認証・利用枠を伴うため未実施。統合後、オーケストレーターが `neon-executor` で小さな項目を流し、読み取り・検索・検査から executor evidence、親検証、reporter、統合までを確かめる。保護された設定には今回の追加変更案はなく、下記の既存案を保持する。
 
