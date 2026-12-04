@@ -48,3 +48,38 @@
       from: '["kata-wave-1 で sf-index と bes-index を確定するとき、BPS が未作成のため照合できない項目を期限付きの留保とした（indie が 2026-11-15 に承認、PJR-TN43）","sf-index: Q-01（BPS・clis-index との対応が暫定）、Q-03（非推奨化の反映をシステムが担う範囲）。bes-index: 主体（誰が／何が）の推定、事実データと正本のデータモデル・schema の照合、bes-routine-due と P-14 の対応"]'
       to: '["kata-wave-1 で sf-index と bes-index を確定するとき、BPS が未作成のため照合できない項目を期限付きの留保とした（indie が 2026-11-15 に承認、PJR-TN43）","sf-index: Q-01（BPS・clis-index との対応が暫定）、Q-03（非推奨化の反映をシステムが担う範囲）。bes-index: 主体（誰が／何が）の推定、事実データと正本のデータモデル・schema の照合、bes-routine-due と P-14 の対応","利用者の判断（2026-12-04）: BPS の 10 件（26JZ・7HJC・AV2X・C816・EPYS・F0C7・MP91・NRTZ・PBKP・XXHP）の 29 文書の grade（run id bps-2026-12-04、pass 6・needs-work 23、major 1〜4 件）の指摘は、この照合とまとめて扱う"]'
   previous_event_id: reg_04061612b8c04fb7ae00ca64454fc26e
+- v: 1
+  id: reg_65ce89fa2c494981a00a3e73ac1cfd8d
+  ts: "2026-12-04T14:35:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者の判断（今晩流す）で対応方針と完了条件を書いた
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: difficulty
+      from: "-"
+      to: hard
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_d5b0422224614317b89389e9c85bccbc
+- v: 1
+  id: reg_60a11a148ad947619af6dbd37539ac01
+  ts: "2026-12-04T14:36:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が決めていない期限を書いていたため外した
+  changes:
+    - field: due
+      from: "2026-12-17"
+      to: "-"
+  previous_event_id: reg_65ce89fa2c494981a00a3e73ac1cfd8d
