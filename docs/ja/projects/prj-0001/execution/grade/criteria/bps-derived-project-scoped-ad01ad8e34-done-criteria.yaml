@@ -2,12 +2,12 @@
 id: bps-derived-project-scoped-grade-criteria
 document: bps-derived-project-scoped
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md
-graded_at: "2026-12-04T16:10:47.193Z"
+graded_at: "2026-12-04T23:11:29.033Z"
 graded_by: sol-review-executor
-content_hash: d32d96f2b06ff8868dd2184dde3592f835c9d87583d1bb60fdfa092c7dde44d0
+content_hash: 859f03db5b635985daebc7a037bc3d05bfffc1402a00fa3cea2e80735e455d83
 summary:
-  satisfied: 3
-  unsatisfied: 2
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -27,15 +27,14 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: 登録簿ビュー生成の CDFD 対応が本文では P-10-02、参照先では P-09-01 となっており、システム・機能設計で採用する責務境界を確定できない。
+    status: satisfied
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 鮮度判定による再生成条件の受入観点がなく、変更なしと予定確認も分岐別の期待成果に対応付けられていない。
+    reason: 鮮度判定による入力変更・出力欠落・判定不能・依存する前段の再生成の経路に受入観点がなく、変更なしと予定確認の期待成果も分岐別に確定していない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
