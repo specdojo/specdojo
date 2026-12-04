@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_31548bd3354e44519692eaf19887bb4a
+  ts: "2026-12-04T23:52:04Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 実行と定期実行の業務データ辞書 7 件を作る（cdsd-execution・stsd-routine-run の先行依存）
+    - field: description
+      from: ""
+      to: cdsd-execution が参照する業務データ辞書 7 件（bdd-exec-event・bdd-exec-state・bdd-exec-plan-result・bdd-exec-evidence・bdd-worktree-branch・bdd-routine-definition・bdd-job-run）を作り、stsd-routine-run の M-04 の先行依存を解く
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: NYHF は案 B とし、辞書の作成が要るものを 1 件、判断の案が要るものを 1 件の todo にまとめる。担当は BA、期限は 12/17","cdsd-execution（draft）は業務データ辞書 7 件の作成が残る。stsd-routine-run（draft）の M-04 は、未作成の bdd-routine-definition が先行依存であることが残る（M-01〜M-03 は PJR-5G05 で決定済み）","2026-12-05 時点で 7 件はどれも未作成。成果物カタログ dct-data-model-bdd.yaml に `local_id`・path（yaml）・rulebook（specdojo:bdd-rulebook）・`evidence_refs` が宣言済み"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-NYHF"]'
