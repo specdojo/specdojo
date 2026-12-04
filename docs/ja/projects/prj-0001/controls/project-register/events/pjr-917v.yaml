@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-X0TD"]'
+- v: 1
+  id: reg_2e173f9429d449f5b7b0275ded148258
+  ts: "2026-12-04T14:29:39Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_523f3f6337ad44a7b39ff60867899efb
