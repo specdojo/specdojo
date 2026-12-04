@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-X0TD/20261204T123748Z-5a2c84fd/plan.md
   started_at: "2026-12-04T12:38:01.935Z"
-  completed_at: "2026-12-04T12:50:03.775Z"
+  completed_at: "2026-12-04T12:57:07.486Z"
   agent: sol-executor
-  block_reason: "parent validation failed: test-unit"
+  block_reason: "executor reported incomplete: provider 一覧のテストを antigravity の包含だけを確認する形へ修正し、個票を更新した。全体の履歴リンク検査は既存 result.md のリンク表記で失敗しており、reporter／runner の修正が必要。"
 ---
 
 # Edit Result

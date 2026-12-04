@@ -2,35 +2,35 @@
   "schema_version": 1,
   "task_id": "PJR-X0TD",
   "run_id": "pjr-x0td-20261204T123748Z-5a2c84fd",
-  "updated_at": "2026-12-04T12:50:03.771Z",
+  "updated_at": "2026-12-04T12:57:02.425Z",
   "stages": {
     "executor": {
-      "status": "succeeded",
+      "status": "blocked",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-04T12:39:01.233Z",
-      "completed_at": "2026-12-04T12:45:21.816Z",
+      "started_at": "2026-12-04T12:53:07.537Z",
+      "completed_at": "2026-12-04T12:57:02.425Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T123748Z-5a2c84fd/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "pending",
       "actor": "gemma26-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-04T12:48:25.848Z",
-      "completed_at": "2026-12-04T12:50:03.771Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T123748Z-5a2c84fd/result.md"
-    },
-    "prepare": {
-      "status": "succeeded",
-      "actor": "sol-executor",
-      "attempts": 1,
-      "started_at": "2026-12-04T12:38:21.656Z",
-      "completed_at": "2026-12-04T12:39:01.230Z",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T123748Z-5a2c84fd/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T123748Z-5a2c84fd/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-04T12:53:07.509Z",
+      "notes": [
+        "親の検証の test-unit で tests/src/shared/provider-scaffold.test.ts の「includes antigravity in the available-provider error」が落ちた。実際のエラーの文は「Unknown provider template: unknown-provider. Available: antigravity, claude, codex, copilot, devcontainer, host, lefthook, opencode (looked in ...)」で、期待値の正規表現 /Available: antigravity, claude, codex, copilot, opencode/ と合わない。テストは antigravity が一覧に含まれることを確かめる形に直し（一覧の全体を固定しない）、npm run test:unit を通す"
+      ]
+    }
+  ]
 }
