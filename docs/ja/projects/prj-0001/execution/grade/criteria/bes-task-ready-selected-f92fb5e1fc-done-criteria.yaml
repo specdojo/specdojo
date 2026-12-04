@@ -2,9 +2,9 @@
 id: bes-task-ready-selected-grade-criteria
 document: bes-task-ready-selected
 path: docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md
-graded_at: "2026-11-22T14:57:28.857Z"
+graded_at: "2026-12-04T14:42:12.172Z"
 graded_by: opus-review-executor
-content_hash: 0c1794a635e8b5c9d9a7bd1507d056e84b3facd873259ef197263a6fc706e6af
+content_hash: 1d2a65142d3788d552cf1836d20907dc966c1cc21a17301b0006cfafab4312d3
 summary:
   satisfied: 0
   unsatisfied: 5
@@ -16,32 +16,32 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 自動選択の発生境界（対象確定か着手宣言か）が未確定で、register・routine 系への適用範囲も未判定である。
+    reason: 自動選択で対象の確定と着手宣言のどちらを発生境界とするかが未決定で、register・routine 系への適用範囲も未判定のため、発生条件とタイミングが確定していない。
   - id: DC-002
     text: イベント仕様の業務的妥当性を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
     status: unsatisfied
-    reason: 対象系統の適用範囲と自動選択の境界が未決のままで、本書は ready 条件を満たしていないと自ら明記しているため、全体の業務的妥当性を承認できる状態にない。
+    reason: 対象系統の適用範囲と自動選択の境界が未決のままで、本書自身も ready 条件を満たしていないと明記しているため、業務的妥当性を承認できる状態にない。
   - id: DC-003
     text: イベント処理実装・メッセージ設計の基礎として参照できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: unsatisfied
-    reason: 並列選択要求識別子を実行記録モデルと照合しておらず、メッセージ設計の確定入力にできない。
+    reason: 並列選択要求識別子が実行記録モデル（bdd-exec-event）の何に当たるかが未確定で、メッセージ設計の基礎として参照できない。
   - id: DC-004
     text: イベントテスト設計への活用が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 確認例はあるが、相関項目の確定までテスト設計への引き継ぎが保留されている。
+    reason: 確認例はあるが、相関項目と正本モデルの対応が確定するまでテスト設計への引き継ぎを保留すると本文に書かれている。
   - id: DC-005
     text: イベントハンドラ・パブリッシャー実装の参照として使えること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
     status: unsatisfied
-    reason: 自動選択の発行時点と相関項目が未確定で、パブリッシャーとハンドラの実装参照として確定していない。
+    reason: 自動選択の発行時点と並列の相関項目が未確定で、パブリッシャーとハンドラが共有する境界とデータを決められない。
