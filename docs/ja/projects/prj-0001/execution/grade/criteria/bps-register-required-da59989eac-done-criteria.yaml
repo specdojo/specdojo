@@ -2,12 +2,12 @@
 id: bps-register-required-grade-criteria
 document: bps-register-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-register-required.md
-graded_at: "2026-12-03T16:32:57.425Z"
-graded_by: opus-review-executor
-content_hash: 6a1a11ef5fa634b30229252241005a5ebfdf884f9b56b3611803ae16a8aac4de
+graded_at: "2026-12-04T16:53:35.328Z"
+graded_by: sol-review-executor
+content_hash: 9c81fefbe14bf1eceb32e166afcfbdc18452b4080f5c259729c76ed4ef4bfb44
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 2
+  unsatisfied: 3
   total: 5
 criteria:
   - id: DC-001
@@ -15,7 +15,8 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: トリガー・前提・入力・出力は示されているが、選択した type に応じた note の正常終了と epic・decision・実行対象項目の処理分岐が不足している。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -33,10 +34,12 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 承認済み対応要求および計画側への正常な引き渡しを、入力条件・期待成果・確認記録で検証する受入観点がない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: satisfied
+    status: unsatisfied
+    reason: type ごとのステップ適用条件と終了・委譲先が未定義であり、サービス・ユースケースの経路を確定できない。
