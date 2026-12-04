@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b0tv-empty-executor-run-success
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-04T12:45:05Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T15:51:16Z"
+  conclusion: edit の executor が終了コード 0 でも、変更が 0 件で最後のメッセージも空なら waiting にし、理由を block_reason に書くようにした。executor と reporter の stderr を終了コードによらず記録に残す。単体テストと統合テストで確かめ、統合後の実際の run（ZPT3・AK5V・XQHG・53TK）が今までどおり成功で進むことを確かめた
   derived_from:
     - PJR-X0TD
 ---
