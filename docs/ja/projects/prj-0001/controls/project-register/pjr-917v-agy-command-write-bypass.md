@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-917v-agy-command-write-bypass
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-04T13:23:59Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T15:21:53Z"
+  conclusion: agy の edit の役割の deny に、ファイルを書き換えうる使い方（sed -i・sed --in-place・sort -o など）と、runner が見ない git のメタデータを書く操作（update-ref・tag・stash・checkout・rebase・worktree など）を足した。前方一致では、オプションの順序を変えた sed -e … -i などは止めきれず、--sandbox も作業の場所の中の保護された設定への書き込みを止めない（オーケストレーターが agy 1.5.24 で確かめた）。守りの要は runner の統合の前の保護された設定の検査で、command の経路で書かれた変更もそこで止まることを統合テストで確かめた
   derived_from:
     - PJR-X0TD
 ---

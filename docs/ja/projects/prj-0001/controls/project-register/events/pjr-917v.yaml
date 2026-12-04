@@ -115,3 +115,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_e25e0e5e5296461e96d97f8a3b209eef
+- v: 1
+  id: reg_0bab6a9d01dc418f8cc0b4fed2c3cbac
+  ts: "2026-12-04T15:21:53Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・個票・統合テスト・オーケストレーターの agy 1.5.24 での試しで確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: agy の edit の役割の deny に、ファイルを書き換えうる使い方（sed -i・sed --in-place・sort -o など）と、runner が見ない git のメタデータを書く操作（update-ref・tag・stash・checkout・rebase・worktree など）を足した。前方一致では、オプションの順序を変えた sed -e … -i などは止めきれず、--sandbox も作業の場所の中の保護された設定への書き込みを止めない（オーケストレーターが agy 1.5.24 で確かめた）。守りの要は runner の統合の前の保護された設定の検査で、command の経路で書かれた変更もそこで止まることを統合テストで確かめた
+  previous_event_id: reg_c107da5b636548cbbe11386f635b37d4
