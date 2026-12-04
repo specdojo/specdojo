@@ -195,3 +195,32 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_e75a34845d524f6baa2cfe6cec9b65fa
+- v: 1
+  id: reg_42e4ebbf76ec4a018a92a94f11af6c9a
+  ts: "2026-12-04T11:42:52Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+      to: "-"
+  previous_event_id: reg_c4ef5467d2f74c9ca74d1939eb13ff80
+- v: 1
+  id: reg_ee83c02055664b6b9530736d2f610b23
+  ts: "2026-12-04T11:55:55Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_42e4ebbf76ec4a018a92a94f11af6c9a

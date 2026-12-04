@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-04T10:51:10Z"
   due_on: "2026-12-17"
-  block_reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
   derived_from:
     - PJR-HB6X
 ---
@@ -22,7 +21,7 @@ specdojo:
 
 ## 1. 概要
 
-_TODO_: 実施すべき作業と、その作業が必要になった理由を 1〜3 文で記載する。
+PJR-HB6X の決定に従い、利用者自身のログインで改変していない公式 agy を SpecDojo から起動する対応を復元する。現行の scaffold・権限・run 配置に合わせ、prj-0001 の保護設定は適用案を申し送る。
 
 ## 2. 入力
 
@@ -55,11 +54,13 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ### 実装と再開時の修正
 
-Antigravity provider のセッション権限、agent／orchestrator 起動、init・scaffold・Dev Container、schema、配布雛形を復元した。user-level 設定生成と `--global` は復元せず、手動移行手順を配布 README に記載した。日英 README・設計・ガイドを更新し、起動 argv、権限、scaffold、名簿読込の回帰テストを追加した。
+今の develop を基に Antigravity provider のセッション権限、agent／orchestrator 起動、init・scaffold・Dev Container、schema、配布雛形を復元した。`REMOVED_ANTIGRAVITY_PROVIDER` による名簿の一律拒否を削除し、既存の limit の相対 reset 時刻の解析を agy のテストで確認する構成にした。`config scaffold` の共通実装と skill の配布を使い、user-level 設定生成（`--global`）は戻していない。
 
-2026-12-04 の親検証で失敗した `tests/src/shared/specdojo-config.test.ts` の2件は、テスト名簿の必須キー不足だった。`capabilities: [exec]`・`proficiency: expert`・`priority: 1` を既存 member と同じ形で補い、`disabled: false / true` の双方で antigravity member を受け付ける期待値は維持した。
+日英 README・設計・ガイド・配布 README は、2026-12-04 に確認した Antigravity FAQ（<https://antigravity.google/docs/faq>） に合わせた。改変していない `agy -p` の tool／subagent 呼出しを扱い、資格情報の直接利用、runtime の改変・迂回、生のモデル proxy 化、利用権の共有・プール・転売の禁止と、user-level 設定の手動手順を記載した。
 
-前回の evidence では親 runner の型検査・TS lint・変更 Markdown/frontmatter lint・図検査・docs/integration テスト・schema 検査は成功し、単体テストの上記2件が失敗した。修正後の `npm run test:unit` は pipeline の指定に従い親 runner が実行する。result・登録簿の状態・保護設定は executor では変更していない。
+起動 argv、役割別権限、scaffold と init、Dev Container、名簿読込の回帰テストを追加した。前回失敗した2件のテスト名簿には `capabilities: [exec]`・`proficiency: expert`・`priority: 1` を含め、`disabled: false / true` の両方で受け付ける期待値とした。現行の `references` に対しては読み取りの allow と書き込みの deny を同時に生成する。run のパス生成は既存の短いディレクトリ名の実装をそのまま使う。
+
+指定の型検査・TS lint・単体テスト・Markdown 検査・schema 検査などは親 runner が実行するため、executor 内で重複実行していない。executor 内の整形、変更 Markdown、4つの配布 YAML の schema、履歴リンク、カタログ、shell 構文、差分空白の検査は成功した。カタログには再エクスポート参照・参照文書不在などの既存警告がある。result・登録簿の状態・保護設定・CHANGELOG は変更していない。
 
 ### 保護された設定の反映案
 
@@ -334,4 +335,6 @@ providers:
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]]
+- [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]
+- [[specdojo:exec-config-guide|exec設定ガイド]]
