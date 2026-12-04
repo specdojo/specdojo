@@ -165,6 +165,9 @@ docs だけの項目や、runner の通らないコード（kata、docs-site な
   - 専用ブランチの worktree（`../worktrees/register-prj-0001`）には `node_modules` のリンクを置き、commit の hook が動くようにしてある。
 - prj-0002 の作業ツリーを新しい版に合わせるときは、prj-0002 の develop に main を取り込み、その作業ツリーで `npm ci` と `npm run build` をしてから使う。
 
+- project ID の範囲（2026-12-04 の利用者の判断）: SpecDojo 本体の project ID は `prj-0001`〜`prj-0099` とし、本体だけが使う。本体の項目を記録の中で指す（`--from`・`--depends-on`・wikilink など）ほかのリポジトリの project は、この範囲を使わない。specdojo に起票するだけで、起票先の ID を記録に残さないリポジトリは、`prj-0001` から振ってよい。
+- 本体の外のプロジェクトリポジトリの名前と配置は、それぞれのリポジトリの運用メモで決める。この public のリポジトリの設定（`external_projects` を含む）と記録には、private のリポジトリの名前・パス・内容を書かない。
+
 ## 9. リリースの手順
 
 リリースの todo を起票・実行するときは、skill `prj-0001-release`（`.agents/skills/prj-0001-release/SKILL.md`）に従う。
