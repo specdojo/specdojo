@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-04T14:37:33.757Z",
-    "completed_at": "2026-12-04T14:44:03.303Z",
+    "started_at": "2026-12-04T15:10:11.022Z",
+    "completed_at": "2026-12-04T15:12:09.572Z",
     "exit_code": 0,
     "attempts": 2
   },
@@ -47,72 +47,38 @@
   ],
   "attempt_changes": [
     {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md",
-      "status": "M"
-    },
-    {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md",
       "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/guides/exec-operation-guide.md",
-      "status": "M"
-    },
-    {
-      "path": "packages/docs-lint/bin/specdojo-docs-lint.js",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/result-markdownlint.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/exec/result-markdownlint.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs",
-      "status": "??"
-    },
-    {
-      "path": "tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts",
-      "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 8,
-    "summary": ".../pjr-03ec-windows-unit-tests.md                 |  6 +--\n .../pjr-zpt3-lint-docs-site-breaking-markdown.md   | 46 +++++++++++++++++++---\n .../20261204T143602Z-95439695/pipeline-state.json  | 10 ++---\n docs/ja/specdojo/guides/exec-operation-guide.md    |  2 +-\n packages/docs-lint/bin/specdojo-docs-lint.js       |  7 +++-\n src/exec/result-markdownlint.ts                    | 29 +++++++-------\n tests/src/exec/result-markdownlint.test.ts         |  8 +++-\n 7 files changed, 78 insertions(+), 30 deletions(-)"
+    "summary": ".../pjr-03ec-windows-unit-tests.md                 |  6 ++---\n .../pjr-zpt3-lint-docs-site-breaking-markdown.md   | 30 ++++++++++++++++++----\n .../20261204T143602Z-95439695/pipeline-state.json  | 10 ++++----\n docs/ja/specdojo/guides/exec-operation-guide.md    |  2 +-\n packages/docs-lint/bin/specdojo-docs-lint.js       |  7 ++++-\n src/exec/result-markdownlint.ts                    | 29 +++++++++++----------\n tests/src/exec/result-markdownlint.test.ts         |  8 +++++-\n 7 files changed, 62 insertions(+), 30 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx vitest run --config vitest.unit.config.ts tests/src/exec/result-markdownlint.test.ts tests/packages/docs-lint",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts tests/src/exec/result-markdownlint.test.ts",
       "status": "passed",
-      "summary": "14 files / 158 tests passed（新しい MD062 のテストを含む）"
+      "summary": "2 files, 16 tests passed"
     },
     {
       "source": "executor",
       "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'",
       "status": "passed",
-      "summary": "MD062 を足した状態でリポジトリ全体が終了コード 0。7bf71a1e50 の直前の 03EC の個票では `StringContaining{…}` の行を含む 5 件を検出し、0 以外の終了コードになった"
+      "summary": "No violations repo-wide, including the new MD062"
     },
     {
       "source": "executor",
-      "command": "npx prettier --check src/exec/result-markdownlint.ts tests/src/exec/result-markdownlint.test.ts packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md docs/ja/specdojo/guides/exec-operation-guide.md",
       "status": "passed",
-      "summary": "整形のずれなし"
-    },
-    {
-      "source": "executor",
-      "command": "npx eslint src/exec/result-markdownlint.ts tests/src/exec/result-markdownlint.test.ts tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts",
-      "status": "passed",
-      "summary": "エラーなし"
+      "summary": "Formatted; only the PJR-ZPT3 ticket changed"
     },
     {
       "source": "executor",
       "command": "npm run -s validate:history-links",
       "status": "passed",
-      "summary": "終了コード 0"
+      "summary": "All history files valid"
     },
     {
       "id": "lint-ts",
@@ -139,8 +105,8 @@
       "id": "lint-md",
       "source": "runner",
       "command": "npm run lint:md",
-      "status": "failed",
-      "summary": "exit 1: > specdojo@0.12.0 lint:md\n> node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'\n\n\ntmp/03ec-before.md:45:147 error MD062/no-trailing-attribute-braces Detects `{...}` outside code spans that the docs site reads as markdown-it-attrs attributes. ['{ kind: 'session_limit', …(2) }' は文書サイトで属性として読まれ、ビルドを壊すか文字が消えます。コードの書式（`...`）で囲むか、波括弧の後ろに文字を続けてください。] [Context: \"{ kind: 'session_limit', …(2) }\"]\ntmp/03ec-before.md:52:116 error MD062/no-trailing-attribute-braces Det\n… output omitted …\nmd:62:142 error MD062/no-trailing-attribute-braces Detects `{...}` outside code spans that the docs site reads as markdown-it-attrs attributes. ['{…}' は文書サイトで属性として読まれ、ビルドを壊すか文字が消えます。コードの書式（`...`）で囲むか、波括弧の後ろに文字を続けてください。] [Context: \"{…}\"]\ntmp/03ec-before.md:115:120 error MD062/no-trailing-attribute-braces Detects `{...}` outside code spans that the docs site reads as markdown-it-attrs attributes. ['{…}' は文書サイトで属性として読まれ、ビルドを壊すか文字が消えます。コードの書式（`...`）で囲むか、波括弧の後ろに文字を続けてください。] [Context: \"{…}\"]"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:md\n> node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'"
     },
     {
       "id": "lint-fm",
@@ -154,31 +120,31 @@
       "source": "runner",
       "command": "npm run lint:mermaid",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8731 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8736 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
     },
     {
       "id": "lint-d2",
       "source": "runner",
       "command": "npm run lint:d2",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8731 file(s), 49 diagram(s), 49 passed, 0 error"
+      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8736 file(s), 49 diagram(s), 49 passed, 0 error"
     },
     {
       "id": "test-docs",
       "source": "runner",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 6ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1591}\n\n Test Files  19 passed (19)\n      Tests  533 passed (533)\n   Start at  23:44:46\n   Duration  2.65s (transform 5.56s, setup 734ms, import 8.17s, tests 6.01s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 6ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1591}\n\n Test Files  19 passed (19)\n      Tests  533 passed (533)\n   Start at  00:12:53\n   Duration  2.59s (transform 5.21s, setup 702ms, import 7.69s, tests 5.92s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
     },
     {
       "id": "test-integration",
       "source": "runner",
       "command": "npm run test:integration",
       "status": "passed",
-      "summary": "related tests only (35 of 75 test files depend on the changed files; no test depends on: packages/docs-lint/bin/specdojo-docs-lint.js, packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs): exit 0: > specdojo@0.12.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/src/commands/git.integration.test.ts tests/src/commands/guarded-push.integration.test.ts tests/src/commands/where.integration.test.ts tests/src/exec/catalogless-register.integration.test.ts tests/src/exec/cycle.integration.test.ts tests/src/exec/job-sequence.integration.test.ts tests/src/exec/pipeline-e2e-resume-integrate.integration.test.ts tests/src/exec/pipeline-e2e-resume-merged.inte\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatt…",
+      "summary": "related tests only (37 of 77 test files depend on the changed files; no test depends on: packages/docs-lint/bin/specdojo-docs-lint.js, packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs): exit 0: > specdojo@0.12.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/src/commands/git.integration.test.ts tests/src/commands/guarded-push.integration.test.ts tests/src/commands/where.integration.test.ts tests/src/exec/catalogless-register.integration.test.ts tests/src/exec/cycle.integration.test.ts tests/src/exec/job-sequence.integration.test.ts tests/src/exec/pipeline-e2e-resume-integrate.integration.test.ts tests/src/exec/pipeline-e2e-resume-merged.inte\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatt…",
       "test_selection": {
         "mode": "related",
-        "reason": "35 of 75 test files depend on the changed files; no test depends on: packages/docs-lint/bin/specdojo-docs-lint.js, packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs",
+        "reason": "37 of 77 test files depend on the changed files; no test depends on: packages/docs-lint/bin/specdojo-docs-lint.js, packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs",
         "selected_tests": [
           "tests/src/commands/git.integration.test.ts",
           "tests/src/commands/guarded-push.integration.test.ts",
@@ -199,12 +165,14 @@
           "tests/src/exec/register-pipeline-e2e-runs.integration.test.ts",
           "tests/src/exec/register-pipeline-e2e.integration.test.ts",
           "tests/src/exec/register-resume-guard.integration.test.ts",
+          "tests/src/exec/register-resume-register-sync.integration.test.ts",
           "tests/src/exec/register-resume-sync.integration.test.ts",
           "tests/src/exec/register-resume.integration.test.ts",
           "tests/src/exec/register-wait-records.integration.test.ts",
           "tests/src/exec/register-worktree.integration.test.ts",
           "tests/src/exec/release-reset-worktree.integration.test.ts",
           "tests/src/exec/run/auto-run-stop.integration.test.ts",
+          "tests/src/exec/run/register-ticket-merge.integration.test.ts",
           "tests/src/exec/task-repos.integration.test.ts",
           "tests/src/exec/worktree-command.integration.test.ts",
           "tests/src/exec/worktree-ops.integration.test.ts",
@@ -279,7 +247,7 @@
       "source": "runner",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "related tests only (48 of 299 test files depend on the changed files): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/packages/docs-lint/history-links.test.ts tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts tests/packages/docs-lint/yaml-deliverable-type.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/commands/deprecated-options.test.ts tests/src/exec/event-msg-default.test.ts tests/src/exec/exec.test.ts tests/src/exec/fro\n… output omitted …\n resolved to /tmp/missing-external). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-7kZGee/target). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-registe…",
+      "summary": "related tests only (48 of 299 test files depend on the changed files): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/packages/docs-lint/history-links.test.ts tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts tests/packages/docs-lint/yaml-deliverable-type.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/commands/deprecated-options.test.ts tests/src/exec/event-msg-default.test.ts tests/src/exec/exec.test.ts tests/src/exec/fro\n… output omitted …\n resolved to /tmp/missing-external). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-L6LG8u/target). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-registe…",
       "test_selection": {
         "mode": "related",
         "reason": "48 of 299 test files depend on the changed files",
@@ -595,27 +563,20 @@
       "trigger": "rate_limit",
       "from_actor": "sol-executor",
       "to_actor": "opus-executor",
-      "resumed_at": "2026-12-04T14:37:37.978Z"
+      "resumed_at": "2026-12-04T15:10:14.044Z"
     }
   ],
-  "final_message": "markdownlint の独自ルール MD062（`no-trailing-attribute-braces`）を足した。文書サイト（VitePress が既定の設定で組み込む markdown-it-attrs）が属性と読む、コードの書式の外の行末の `{...}` を見つけ、直し方を示して終了コード 1 で止まる。`lint:md`・`lint:md:changed`・pre-commit の markdown・runner の result の書く前の検査で流れる。03EC の個票に残っていた 3 行をコードの書式にして直し、リポジトリ全体で検出 0 件を確かめた。単体テストを足し、個票の作業内容・対応結果（対象と根拠、CHANGELOG の文案）を埋めた。",
+  "final_message": "Added markdownlint rule MD062 (`no-trailing-attribute-braces`), which detects trailing `{...}` outside code spans that the docs site reads as markdown-it-attrs attributes. It is wired into the `specdojo-docs-lint` markdownlint entry used by `lint:md`, `lint:md:changed`, and the pre-commit `markdown` hook, which also runs on register sync-branch commits, and into the runner's pre-write result check. Fixed the 3 offending rows in the PJR-03EC ticket, added unit tests, and updated the exec operation guide and the PJR-ZPT3 ticket (work rows, results, CHANGELOG draft). The earlier lint-md failure came only from a leftover scratch file `tmp/03ec-before.md`, which was already gone when this attempt started.",
   "completion_status": "complete",
   "handoff": [
-    "03EC の個票（`docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md`）の表の 3 行を MD062 に合わせてコードの書式にした。別の項目の個票を変えたため、統合の段で衝突や許可リストの問題が出ないかを確かめる。統合で個票を exec ブランチへ commit しない運用なら、この 3 行を登録簿の専用ブランチ側で直す。直さないと統合のあとの `lint:md` で MD062 が出る。",
-    "_ASSUMPTION_: 登録簿の専用ブランチの commit は `--no-verify` を付けず pre-commit の markdown hook を通るため、MD062 で個票も見る。ただし専用 worktree が自分の checkout の `packages/docs-lint` を使うかは確かめていない。統合のあとで MD062 が流れるかを見て、古ければ `register branch-refresh` で作り直す。`lefthook.yml` は変えていない。",
-    "CHANGELOG は変えていない。区分「追加」と行の文案は ZPT3 の個票の対応結果の「CHANGELOG に書く事項」に書いた。"
+    "Register sync branches only get the new MD062 rule after they merge develop. After that merge, recreate the sync worktree with `register branch-refresh`.",
+    "CHANGELOG entry (not applied): Added — `lint:md` and the pre-commit check now detect trailing `{...}` outside code spans that the docs site reads as attributes and that break the build, as MD062 (PJR-ZPT3)."
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T143602Z-95439695/executor.log",
-      "bytes": 6833,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T143602Z-95439695/parent-validation-attempt-1-lint-md.log",
-      "bytes": 2172,
+      "bytes": 5561,
       "truncated": false
     }
   ]
