@@ -17,6 +17,8 @@ routineは、既存の未完了Schedule/Register項目を探索するほか、�
 
 `grade run` は選んだ文書を単段の pipeline で通しで評価し、定期実行は `job-grade-kata` / `job-grade-deliverable` を routine から起動して行います。`grade list` / `plan` / `apply` / `validate` / `result` などの部品も個別に使えます。成果物の grade には project の `catalog_path` が必要です。1 文書の最小手順は [CLI コマンドリファレンス](../references/command-reference.md#81-npm-package-で-1-文書を評価する)を参照してください。
 
+夜間実行での routine・Job・`orchestrator night` の役割と手動実行との使い分けは [[specdojo:register-operation-guide|登録簿運用ガイド]] の「完了条件を承認して夜間 queue に入れる」を参照してください。
+
 **対象読者**
 
 - 日次スイープや夜間バッチなど、時刻条件で繰り返す作業を運用する開発者、運用者
