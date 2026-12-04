@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c19h-nightly-mechanisms-layers-guide
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: ARC
   registered_at: "2026-12-04T23:37:13Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T23:47:31Z"
+  conclusion: 登録簿運用ガイドに、routine（いつ）・Job（何を・記録と統合）・orchestrator night（承認済み項目の実行と朝報告）の 3 層と呼び出しの関係の表と、手で流すときの orchestrator night と exec queue、定期の実行の使い分けを足した。routine 運用ガイドは登録簿運用ガイドを正本として参照する。CLI・設定・routine の定義は変えていない
   derived_from:
     - PJR-Y7FF
 ---
