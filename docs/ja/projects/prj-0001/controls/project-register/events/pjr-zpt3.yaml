@@ -163,3 +163,19 @@
       from: "-"
       to: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md; integrated repositories: none; not integrated…"
   previous_event_id: reg_939945a2762c406fb0a6cb7133c0a47c
+- v: 1
+  id: reg_b98e9a52458b4ac2b17402632bd66a20
+  ts: "2026-12-04T15:45:59Z"
+  action: start
+  actor: gemma26-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: integration resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md; integrated repositories: none; not integrated…"
+      to: "-"
+  previous_event_id: reg_b3b10f64671f479f88dfb6dd2ff21162
