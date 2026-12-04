@@ -83,3 +83,16 @@
       from: "parent validation failed: lint-ts"
       to: "-"
   previous_event_id: reg_fa1b0ff7880745bf863f614e855c6346
+- v: 1
+  id: reg_f88cd95c957d4ddfb9f2894515a09541
+  ts: "2026-12-04T23:12:19Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d119f8ef776149ed949bac25cc5df892

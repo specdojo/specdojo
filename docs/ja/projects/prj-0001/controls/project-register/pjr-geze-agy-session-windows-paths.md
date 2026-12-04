@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: medium
   owner: DEV
@@ -40,14 +40,45 @@ Windows の CI で antigravity-session と orchestrator の agy のテスト 9 �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                             | 担当 | 状態 | メモ                                                                      |
+| --- | ------------------------------------------------ | ---- | ---- | ------------------------------------------------------------------------- |
+| 1   | Windows の権限仕様と生成結果を確認する           | DEV  | done | 公式 CLI 仕様のパス正規化と生成例を下記に記録した。                       |
+| 2   | 権限ルールと作業ディレクトリの引数を修正する     | DEV  | done | 権限対象だけドライブを除き、引数・ファイル探索はドライブを保持する。      |
+| 3   | OS 共通の期待値と Windows の回帰テストを整備する | DEV  | done | パス解決の差し替えで Windows の生成結果を全ホストの単体テスト対象にした。 |
+| 4   | 対応結果・設計・CHANGELOG 文案を記録する         | DEV  | done | 親 runner の検査と統合後の Windows CI 確認の分担も記録した。              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実装と根拠
+
+公式 CLI 権限仕様の「CLI cross-platform path normalization」（2026-12-05 確認、<https://antigravity.google/docs/permissions?tab=cli>）は、Windows では照合前にドライブ文字を除き、`\` を `/` に変換すると定める。生成する `read_file`・`write_file` の allow / deny をこの形にそろえた。区切りの異なる同一ルートは正規化して重複を除き、参照対象の write deny も同じ変換を使う。別ドライブでも正規化後の権限対象が一致する場合は deny が優先する。
+
+`--add-dir` と保護設定の探索には、ドライブを含む実体の絶対パスを使い続ける。追加ディレクトリの宣言照合もドライブを区別する。ドライブ直下の末尾 `/` を除くと `C:` という相対指定になるため、`C:/` のまま渡すよう修正した。POSIX の権限と引数の生成結果は維持した。
+
+| 入力（役割・ルート）                        | 作業ディレクトリの引数              | 許可の例                                                  | deny の例                                                                           |
+| ------------------------------------------- | ----------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| edit、`C:\work\project`                     | `--add-dir C:/work/project`         | `read_file(/work/project/)`、`write_file(/work/project/)` | `read_file(/work/project/.env)`、`write_file(/work/project/package.json)`           |
+| edit、`D:\work\product` / `D:/work/product` | `--add-dir D:/work/product`（1 件） | `write_file(/work/product/)`                              | `read_file(/work/product/secrets/)`、`write_file(/work/product/.github/workflows/)` |
+| 参照、`E:\reference\library`                | `--add-dir E:/reference/library`    | `read_file(/reference/library/)`                          | `write_file(/reference/library/)`、`read_file(/reference/library/.env)`             |
+| orchestrator、`C:\`                         | `--add-dir C:/`                     | `read_file(/)`、`write_file(/)`                           | `read_file(/.env)`、`write_file(/.git)`                                             |
+| edit、`/task/app`（POSIX）                  | `--add-dir /task/app`               | `write_file(/task/app/)`                                  | `read_file(/task/app/.env)`、`write_file(/task/app/package.json)`                   |
+
+### 変更と検証の分担
+
+- `src/exec/antigravity-session.ts` で権限対象の変換とドライブ直下の引数を修正した。
+- `tests/src/exec/antigravity-session.test.ts` と `tests/src/commands/orchestrator.test.ts` は、共通の `antigravityPermissionPath` を通じて `node:path` と実体パスから期待値を作る。リンクの試験は junction を指定し、Windows の権限不足を避ける。
+- `node:path` の `resolve` と `sep` を差し替える回帰テストを追加した。ドライブ文字の大小・両区切り・重複排除・複数ドライブ・秘密 / 保護設定 / 参照の deny・ドライブ直下・未宣言ドライブの拒否・権限対象が一致した参照の deny を全ホストで検証する。
+- 再開時に、親の TS lint が指摘したテストの `import()` 型注釈を、ファイル先頭の `import type` に置き換えた。
+- 設計は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] に反映した。保護された設定の変更は不要である。
+- 単体テスト・型・TS / Markdown lint など指定済みの検査は親 runner が実行し、結果を evidence へ追記する。executor の Prettier 整形、`node --import tsx tools/catalog-validate-if-configured.mjs`、`npm run validate:history-links`、`git diff --check` は成功した。catalog は参照先の未検出・re-export の警告を出したが終了コードは 0 だった。
+- 統合後の Windows Onboarding CI の成功はオーケストレーターが確認する。実 agy の起動は認証・使用枠を伴うため executor では行わず、Windows のパス照合は公開仕様を根拠とする。
+
+### CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: agy セッションの Windows 権限パスを公式の照合規則にそろえ、ドライブ直下の作業ディレクトリ指定と Windows / POSIX 共通のパステストを修正した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]]
+- [[sysd-orchestrator-agent-settings|オーケストレーター エージェント設定]]
