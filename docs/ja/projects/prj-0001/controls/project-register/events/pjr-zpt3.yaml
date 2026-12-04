@@ -83,3 +83,19 @@
       from: "-"
       to: "parent validation failed: lint-md; rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:37:37.978Z"
   previous_event_id: reg_a2e9f5b01dc7476c94ed72ccf6ac99c6
+- v: 1
+  id: reg_f22fc2a2e6144f3c9aaaf33fed9f9d79
+  ts: "2026-12-04T15:08:45Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_caeab0acbc314989be3a30d8fce944fa
