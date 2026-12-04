@@ -1416,7 +1416,10 @@ export function registerConfigCommands(program: Command): void {
     .description(
       "Scaffold provider settings, review viewpoints, a VS Code multi-root workspace, Git hooks, a GitHub Actions workflow, or Slidev",
     )
-    .option("--provider <name>", "Provider template to copy (claude|codex|copilot|opencode)")
+    .option(
+      "--provider <name>",
+      "Provider template to copy (claude|codex|copilot|opencode|antigravity)",
+    )
     .option(
       "--viewpoints",
       "Generate the project's review viewpoints overlay at viewpoints_path (extends specdojo:pm-review-viewpoints)",

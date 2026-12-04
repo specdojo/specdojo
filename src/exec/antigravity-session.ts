@@ -40,9 +40,13 @@ export function buildAntigravitySession(options: {
   const { role, cwd } = options;
   const roots = [...new Set([cwd, ...options.repoRoots].map(canonicalRoot))];
   const localProfile = join(cwd, ".specdojo", "antigravity", `settings.${role}.json`);
-  const profilePath = existsSync(localProfile)
-    ? localProfile
-    : join(specdojoPackageRootDir(), "templates", "antigravity", `settings.${role}.json`);
+  const templatePath = join(
+    specdojoPackageRootDir(),
+    "templates",
+    "antigravity",
+    `settings.${role}.json`,
+  );
+  const profilePath = existsSync(localProfile) ? localProfile : templatePath;
   const profile: unknown = JSON.parse(readFileSync(profilePath, "utf8"));
   if (!profile || typeof profile !== "object" || Array.isArray(profile)) {
     throw new Error(`Invalid Antigravity settings: ${profilePath}`);
@@ -64,6 +68,15 @@ export function buildAntigravitySession(options: {
       }
       permissions[name] = [...rules];
     }
+  }
+
+  if (role === "edit" && profilePath !== templatePath) {
+    // Scaffold preserves existing profiles. Supply current headless command grants
+    // at launch without changing local files or removing their deny/ask rules.
+    const defaults = JSON.parse(readFileSync(templatePath, "utf8")) as {
+      permissions: Permissions;
+    };
+    permissions.allow.push(...defaults.permissions.allow);
   }
 
   const references = [...new Set((options.referenceRoots ?? []).map(canonicalRoot))];
