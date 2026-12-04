@@ -108,6 +108,57 @@ export function executorOutcomeFailure(params: {
   );
 }
 
+/** Marker at the head of the block reason for an edit executor that did nothing (PJR-B0TV). */
+export const EMPTY_EXECUTOR_RUN_MARKER = "executor produced no changes and no output";
+
+// provider が「出力が無い」ことを示す既知の stderr の文言。
+const NO_OUTPUT_STDERR_PATTERNS: readonly RegExp[] = [
+  // agy（jetski）: headless で確認できない権限が自動で拒否され、何も出力しなかった。
+  /no output produced/iu,
+];
+
+/** Stderr lines that a provider prints when it produced no output, in order of appearance. */
+export function knownNoOutputLines(stderr: string): string[] {
+  const seen = new Set<string>();
+  for (const line of stderr.split("\n")) {
+    const trimmed = line.trim();
+    if (trimmed && NO_OUTPUT_STDERR_PATTERNS.some((pattern) => pattern.test(trimmed))) {
+      seen.add(trimmed);
+    }
+  }
+  return [...seen];
+}
+
+/**
+ * Why an edit executor that exited 0 must not be treated as successful because it changed no
+ * file and left no final message, or undefined. A run without changes whose final message
+ * explains that nothing needed to change still goes to the reporter.
+ */
+export function emptyExecutorRunFailure(params: {
+  mode: string | undefined;
+  evidence: {
+    changes: ReadonlyArray<unknown>;
+    attempt_changes?: ReadonlyArray<unknown>;
+    final_message: string;
+  };
+  stderr: string;
+  resumeHint: string;
+}): string | undefined {
+  if ((params.mode ?? "edit") !== "edit") return undefined;
+  const changes = params.evidence.attempt_changes ?? params.evidence.changes;
+  if (changes.length > 0 || params.evidence.final_message.trim()) return undefined;
+  const known = knownNoOutputLines(params.stderr);
+  const detail =
+    known.length > 0
+      ? `; provider stderr: ${bounded(known[0]!, MAX_REASON_LENGTH / 2)}`
+      : "; no known provider stderr";
+  return bounded(
+    `${EMPTY_EXECUTOR_RUN_MARKER} (0 changed files, empty final_message)${detail}; ` +
+      `next: ${params.resumeHint}`,
+    MAX_REASON_LENGTH,
+  );
+}
+
 /** Whether a block reason records the missing product changes, for status warnings. */
 export function isNoProductChangesReason(reason: string | undefined): boolean {
   return typeof reason === "string" && reason.includes(NO_PRODUCT_CHANGES_MARKER);

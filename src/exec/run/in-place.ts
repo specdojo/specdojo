@@ -34,8 +34,10 @@ import {
   executorStageResumeHint,
   recordExecutorEvidence,
   recordReporterFailureOutput,
+  recordReporterStderrOutput,
   writeExecutorEvidence,
 } from "../evidence.js";
+import { emptyExecutorRunFailure } from "../executor-outcome-checks.js";
 import {
   createPipelineState,
   pipelineStateLocation,
@@ -610,14 +612,30 @@ export async function runInPlaceMode(opts: RunOpts): Promise<void> {
     }
     failedStageActor = outcome.actor ?? actor;
     // PJR-1GCD: a missing approach-required field is an executor failure, not a reporter failure.
+    // PJR-B0TV: an edit executor that exited 0 without changes or a final message did nothing.
+    const emptyRunFailure =
+      outcome.result === "success"
+        ? emptyExecutorRunFailure({
+            mode: task.mode,
+            evidence: recorded.evidence,
+            stderr: outcome.stderr,
+            resumeHint: executorStageResumeHint({ kind: "schedule", taskId: task.id }),
+          })
+        : undefined;
+    if (emptyRunFailure) {
+      recorded.evidence.completion_status = "incomplete";
+      recorded.evidence.block_reason = emptyRunFailure;
+      writeExecutorEvidence(recorded.evidencePath, recorded.evidence);
+    }
     const contractFailure =
       outcome.result === "success"
-        ? enforceExecutorReportContract({
+        ? (emptyRunFailure ??
+          enforceExecutorReportContract({
             evidence: recorded.evidence,
             evidencePath: recorded.evidencePath,
             contract: { approach: task.approach, mode: task.mode ?? "edit" },
             resumeHint: executorStageResumeHint({ kind: "schedule", taskId: task.id }),
-          })
+          }))
         : undefined;
     if (contractFailure) {
       const blockedAt = new Date().toISOString();
@@ -704,6 +722,14 @@ export async function runInPlaceMode(opts: RunOpts): Promise<void> {
         ];
         reporterEvidence.rate_limit_events = recorded.evidence.rate_limit_events;
         writeExecutorEvidence(recorded.evidencePath, recorded.evidence);
+      }
+      if (reporter.result === "success") {
+        recorded.evidence = recordReporterStderrOutput({
+          worktreePath: repoRoot,
+          evidencePath: recorded.evidencePath,
+          evidence: recorded.evidence,
+          invocationOutputs: reporter.invocationOutputs,
+        });
       }
       if (reporter.result === "success" && resultPath) {
         try {

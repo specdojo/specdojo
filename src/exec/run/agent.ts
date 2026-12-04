@@ -633,7 +633,9 @@ export async function executeAgent(
   if (exitCode !== 0) {
     return { result: "failure", exitCode, stdout, stderr };
   }
-  return { result: "success", exitCode: 0, stdout, stderr: "" };
+  // PJR-B0TV: 終了コード 0 でも stderr を返す。出力の無い実行の理由（agy の
+  // 「no output produced」など）は stderr にしか出ず、捨てると実行の記録に残らない。
+  return { result: "success", exitCode: 0, stdout, stderr };
 }
 
 // Run the task's agent command, falling back through the remaining candidates on rate limit.

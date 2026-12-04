@@ -1,0 +1,30 @@
+PJR-B0TV の対応を終えました。何もしなかった edit の executor の実行は、成功とせず waiting にします。executor と reporter の stderr は、終了コードによらず実行の記録に残します。ここで流した単体テストと統合テストは通りました。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run test:integration` そのものは、このあと親の runner が実行します。
+
+**原因:** `executeAgent`（`src/exec/run/agent.ts`）が、終了コード 0 のとき stderr を空にして返していました。そのため agy の「no output produced」が `executor.log` に残りませんでした。既存の権限拒否の検出も、成功時には stderr を見ていませんでした。
+
+**変更内容:**
+- **stderr を返す:** `executeAgent` が成功時も stderr を返すようにしました。
+- **空の実行の判定:** `src/exec/executor-outcome-checks.ts` に `emptyExecutorRunFailure` と `knownNoOutputLines` を追加しました。
+  - edit の実行で、今回の試行で変わったファイルが 0 件、かつ `final_message` が空のときに失敗とします。
+  - 理由は `executor produced no changes and no output` で始まります。agy の「no output produced」の行が stderr にあれば、その行も理由に含めます。
+  - `final_message` で「変える必要が無かった」と報告した場合は、今までどおり reporter へ進みます。
+- **判定を入れた経路:** register の pipeline、schedule の worktree 実行、in-place 実行の 3 つです。どれも evidence を `completion_status: incomplete` にして `block_reason` を書き、executor を blocked（register の項目は waiting）にします。
+- **reporter の stderr:** 成功した回も、空でない stderr を `reporter-attempt-<n>.stderr.log` に保存します。秘匿処理と大きさの上限は既存の evidence と同じです。
+- **テスト:**
+  - 単体テスト: 判定の各ケースと、成功時の stderr の記録・秘匿処理を追加しました。
+  - 統合テスト: 何も変えず出力も無く終了コード 0 で終わる fixture の executor `exec-silent` を加えました。項目が waiting になり、`executor.log` に agy の stderr が残ることを確かめます。
+- **ガイド:** `docs/ja/specdojo/guides/exec-config-guide.md` に、この挙動を 2 項目追記しました。
+- **個票:** 概要・作業内容の表（全行 done）・対応結果・関連ドキュメントを埋めました。対応結果には「CHANGELOG に書く事項」の小節（区分 Fixed と文案）を入れました。`CHANGELOG.md` は変えていません。
+
+**ここで確かめたこと:**
+- `tests/src/exec` と `tests/src/grade` の単体テストは 124 ファイル 2292 件すべて通りました。
+- 統合テスト `register-pipeline-e2e-repos` は、追加した 1 件を含む関係の 4 件を絞って流し、通りました。
+- `src` の型検査（`tsc -p tsconfig.build.json --noEmit`）、変更ファイルの Prettier、ガイドと個票の markdownlint、`npm run validate:history-links` も通りました。
+
+**残る点:**
+- `exec trial` の reporter 経路（`trial-commands.ts`）は、成功時の stderr を記録しないままです。試行用のため対象から外しました。
+- 「出力が無い」ことを示す既知の stderr は、agy の 1 件しか登録していません。ほかの provider の文言は、見つけた時点で `NO_OUTPUT_STDERR_PATTERNS` に足してください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"edit の executor が終了コード 0・変更 0 件・`final_message` 空で終わった実行を、成功とせず waiting にした（register・schedule の worktree・in-place の 3 経路）。理由は `executor produced no changes and no output` で始まり、agy の「no output produced」の行があれば含む。`executeAgent` が成功時も stderr を返すようにし、`executor.log` に残るようにした。成功した reporter の空でない stderr は `reporter-attempt-<n>.stderr.log` に保存する。単体テストと統合テスト（`exec-silent` の fixture）を追加し、exec 設定ガイドと個票を更新した。","handoff":["`exec trial` の reporter 経路（`src/exec/trial-commands.ts`）は成功時の reporter の stderr を記録しない。試行用のため対象外とした。必要なら別の項目で扱う。","既知の「出力が無い」stderr は agy の `no output produced` の 1 件だけを `NO_OUTPUT_STDERR_PATTERNS` に登録した。ほかの provider の文言は、観測した時点で足す。","CHANGELOG に書く事項（個票の対応結果「CHANGELOG に書く事項」にも記載）: 区分 Fixed。文案「`exec run` で、edit の executor が何も変えず最後のメッセージも空のまま終了コード 0 で終わった実行を成功とせず、項目を waiting にして理由（agy の「no output produced」など既知の stderr を含む）を `block_reason` に記録するようにした。executor と reporter の stderr は終了コードによらず実行の記録に残す。」"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/exec tests/src/grade","status":"passed","summary":"124 files, 2292 tests passed"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/register-pipeline-e2e-repos.integration.test.ts -t \"waits when|reaches review\"","status":"passed","summary":"4 passed（追加した exec-silent の waiting と executor.log の stderr 確認を含む）"},{"command":"npx tsc -p tsconfig.build.json --noEmit","status":"passed","summary":"src の型エラーなし"},{"command":"npx prettier --check (changed ts and md files)","status":"passed","summary":"変更した TS 11 ファイル・ガイド・個票がすべて Prettier 準拠"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/guides/exec-config-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-b0tv-empty-executor-run-success.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし（個票を含む）"}]}
+</specdojo_executor_evidence>
