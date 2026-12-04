@@ -2,23 +2,39 @@
   "schema_version": 1,
   "task_id": "PJR-X0TD",
   "run_id": "pjr-x0td-20261204T123748Z-5a2c84fd",
-  "updated_at": "2026-12-04T12:57:02.425Z",
+  "updated_at": "2026-12-04T13:06:09.377Z",
   "stages": {
     "executor": {
-      "status": "blocked",
+      "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-04T12:53:07.537Z",
-      "completed_at": "2026-12-04T12:57:02.425Z",
+      "started_at": "2026-12-04T13:01:20.782Z",
+      "completed_at": "2026-12-04T13:03:50.423Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T123748Z-5a2c84fd/evidence.json"
     },
     "reporter": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
       "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
+      "started_at": "2026-12-04T13:06:03.368Z",
+      "completed_at": "2026-12-04T13:06:03.368Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T123748Z-5a2c84fd/result.md"
+    },
+    "integrate": {
+      "status": "failed",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T13:06:07.708Z",
+      "completed_at": "2026-12-04T13:06:09.377Z",
+      "artifact_ref": null,
+      "repos": {
+        "project": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume\nNo register bookkeeping was left in worktree /home/node/.cache/specdojo-sync/c27251a17ae48a5a/sync/register/58dcb83dc5fcd08e/worktree or branch project/prj-0001/sync/register; nothing was committed or pushed. If the remote branch is missing, create it from the project develop branch with specdojo register branch-push --project prj-0001 --sync register. Otherwise fix the cause above and run the command again."
+        }
+      }
     }
   },
   "artifacts": {
@@ -30,6 +46,12 @@
       "at": "2026-12-04T12:53:07.509Z",
       "notes": [
         "親の検証の test-unit で tests/src/shared/provider-scaffold.test.ts の「includes antigravity in the available-provider error」が落ちた。実際のエラーの文は「Unknown provider template: unknown-provider. Available: antigravity, claude, codex, copilot, devcontainer, host, lefthook, opencode (looked in ...)」で、期待値の正規表現 /Available: antigravity, claude, codex, copilot, opencode/ と合わない。テストは antigravity が一覧に含まれることを確かめる形に直し（一覧の全体を固定しない）、npm run test:unit を通す"
+      ]
+    },
+    {
+      "at": "2026-12-04T13:01:20.762Z",
+      "notes": [
+        "前回 incomplete と報告した原因の、全体の validate:history-links の失敗（4 回目の result の外部リンク）は develop で直した。統合先を取り込んだうえで残りの検査を流し、完了条件を満たしていれば完了として報告する"
       ]
     }
   ]
