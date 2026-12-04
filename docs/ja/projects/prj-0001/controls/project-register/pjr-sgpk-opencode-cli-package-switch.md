@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sgpk-opencode-cli-package-switch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-04T10:33:33Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-04T14:27:59Z"
+  conclusion: OpenCode は今は切り替えない。@opencode/cli（2.4.4）は同じ製品の 2 系で、公式の導入手順が案内している。opencode-ai（1.19.6）に deprecated の印は無い。2 系は権限を順序付きの配列で書くが、V1 の設定の形も引き続き使える。ローカルの DB の移行は公式の情報で確かめられなかった。切り替えるときは、隔離した環境で 2 系の起動・権限・Ollama への接続を確かめてから、別の項目で Dev Container の雛形・テスト・ガイド・手順書をそろえる
   derived_from:
     - PJR-G6Y7
 ---
