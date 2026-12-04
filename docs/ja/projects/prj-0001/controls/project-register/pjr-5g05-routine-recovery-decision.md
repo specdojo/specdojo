@@ -52,9 +52,10 @@ specdojo:
 | 1   | 復旧・保存方針を業務仕様へ反映   | BA                 | done | STSD の `M-01`〜`M-03` を決定事項にし、OPS の確認手順と PM への判断依頼、端末の引き継ぎを記載。関連 BPS の復旧・重複起動の未決表示も整合させた。`M-04` は維持 |
 | 2   | routine・schedule の CDFD へ反映 | BA                 | done | routine の例外・確認担当、無効化後の継続、schedule の後続着手と P-11 の責務を整合                                                                             |
 | 3   | register の CDFD を draft へ戻す | BA                 | done | 利用者の決定に従い `cdfd-uc-register` の状態だけを変更                                                                                                        |
-| 4   | 整形と executor の検査           | BA                 | done | Prettier、catalog validate、履歴リンク検査、register build と差分確認に成功。詳細は検証結果を参照                                                             |
+| 4   | 整形と executor の検査           | BA                 | done | Prettier、catalog validate、履歴リンク検査、register build と差分確認に成功。2 回目は YAML schema 検査と catalog build も成功。詳細は検証結果を参照           |
 | 5   | 親 runner の検証                 | runner             | open | `npm run lint:md`・`npm run lint:d2` を含む指定の親検証は executor 終了後に runner が実行する                                                                 |
 | 6   | 修正文書の再 grade               | オーケストレーター | open | 個票の指定により executor は起動しない。統合後に再評価し、CDFD 確定時に register の CDFD もほかの文書と照合する                                               |
+| 7   | schedule の DC-004 を決定に整合  | BA                 | done | 2 回目の実行で、先行タスクの完了による充足判定、個別承認なしの後続着手、人間の結果確認と成果物の完成確定を区別。他の完了条件は維持                            |
 
 ## 5. 対応結果
 
@@ -66,8 +67,11 @@ specdojo:
 - [[cdfd-uc-routine|定期処理・自動運転]]: 無効化が次回の一括判定からの除外であり、開始済みの後続要求が続く動作を受け入れた方針として記載。
 - [[cdfd-uc-schedule|スケジュール計画から完了まで]]: 後続着手に人間の承認待ちを設けない方針を記載。P-04 の依存計画、P-09 の充足状況の報告と、P-11 の完成・完了・差し戻しの確定を区別し、grade の F003 の責務不一致に対応した。図のラベルもこの分担にそろえ、形と色は変更していない。
 - [[cdfd-uc-register|登録簿起票から完了まで]]: 利用者の決定どおり `specdojo.status` を `ready` から `draft` に戻した。ほかの文書の状態、実装、CHANGELOG は変更していない。
+- 2 回目の実行: [[prj-0001:dct-data-flow|成果物カタログ（データフロー）]] の `cdfd-uc-schedule` の DC-004 だけを改訂した。先行タスクの完了からマイルストーン・ゲートの充足を判定し、後続着手に人間の個別承認を設けず、人間は判定結果の確認と成果物の完成確定を担う条件とした。本文第 5.3 節・第 6 章との不整合（grade の F002・F005）に対応し、他の完了条件・依存・本文は変更していない。
 
 ### 検証結果
+
+#### 1 回目
 
 - 変更した Markdown 7 ファイルを `npx prettier --write <対象ファイル>` で整形した。
 - `node --import tsx tools/catalog-validate-if-configured.mjs`: 成功。未変更のカタログに再エクスポートだけの `evidence_refs` や未作成文書に関する警告が出たが、エラーはなかった。
@@ -76,10 +80,19 @@ specdojo:
 - `git diff --check`: 成功。差分照合でも、図の形と色、個票のメタ情報を維持し、状態変更は `cdfd-uc-register` のみに限定したことを確認した。
 - YAML の変更はないため `npm run validate:schema:file` は適用外。`npm run lint:md`・`npm run lint:d2` を含む指定の親検証は、重複実行せず executor 終了後の runner に委ねる。
 
+#### 2 回目
+
+- カタログ YAML と個票の 2 ファイルを `npx prettier --write <対象ファイル>` で整形した。
+- `npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/dct.schema.yaml --data docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml`: 成功。
+- `node --import tsx tools/catalog-validate-if-configured.mjs`: 成功。既存の再エクスポートだけの参照や未作成文書の警告は残るが、エラーはなかった。
+- `npm run validate:history-links`、`node --import tsx src/specdojo.ts catalog build --project prj-0001`、`node --import tsx src/specdojo.ts register build --project prj-0001`: いずれも成功。
+- `git diff --check`: 成功。カタログの差分は DC-004 の本文 1 件だけであり、他の完了条件とメタ情報、個票の状態を維持した。指定の親検証は runner に委ねる。
+
 ### 申し送り
 
 - オーケストレーターは変更した業務仕様・CDFD を再 grade し、復旧の判断待ちと P-11 の責務の指摘が解消したか確認する。`cdfd-uc-register` は draft とし、CDFD の確定時にほかの文書と照合し直す。grade result サイドカーは直接変更していない。
 - `stsd-routine-run` の `M-04`（未作成の `bdd-routine-definition` との照合）は決定対象外のため残した。辞書の作成後に整合を確認する。
+- 2 回目の実行でも、`stsd-routine-run` のカタログの `depends_on` が未作成の `bdd-routine-definition` を指す major は `M-04` と同じ未決の依存として変更していない。オーケストレーターは DC-004 の改訂後に `cdfd-uc-schedule` を再 grade し、F002・F005 の解消を確認する。grade result サイドカーは変更していない。
 - 復旧の自動化、端末間の自動共有、無効化時の開始済み要求の遮断、schedule の後続着手の承認待ちの制御は、必要になったときに別の登録項目で扱う。
 - result の実施内容・変更ファイル・検証結果と本節の申し送りは reporter／runner が記入し、親検証と登録簿の状態遷移も runner と人間が行う。
 
