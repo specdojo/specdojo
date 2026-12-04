@@ -5,15 +5,15 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-require
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 84
-graded_at: "2026-12-04T16:32:11.149Z"
+score: 86
+graded_at: "2026-12-04T23:15:11.509Z"
 graded_by: sol-review-executor
-content_hash: 550488debed917253d5ffeeaa0b8b22c065990d653c40454c697344a132fa0ac
+content_hash: 12bcaf885971e8f026832bf05bde340db989b0863fde13cf35fe98edfed8223a
 source_hashes:
   catalog-entry: 2e9e37e1f87eda05b064ad55bd226ec6fa9c0115b44046c8647b5866d249da11
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-planning-schedule-event-update: 8fb9471f01ca179e3ca78def4e97ccd40b059feabcff23e363a20f7554a551d0
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
@@ -32,7 +32,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 75
+    score: 88
   implementation:
     score: 88
   quality:
@@ -72,8 +72,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -121,9 +121,9 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 3
+  major: 2
   minor: 13
-  note: 0
+  note: 2
 findings:
   - id: F001
     severity: minor
@@ -153,29 +153,31 @@ findings:
     cause:
       type: document
   - id: F003
-    severity: major
-    rule: vp-arc-conciseness
-    line: 24
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 49
     anchor: >-
-      `T-01` で範囲を示した場合は、着手可能な候補から上限件数まで対象を確定し（[[bes-task-ready-selected|業務イベント: 実行可能タスクの選択]] の並列）、`S-02` で 1
-      件ずつ照合する。`T-02` は `S-01` で合流として受け付けた 1 件を、`T-01` と同じく `S-02` から扱う。どちらも、並行して着手するタスクの集まりと、順番を待つタスクの記録へ収束する。
-    message: 「1件ずつの照合・着手の記録は実行受入に従い、本書は並行に固有の判断だけを置く」という同じ判断を、13行（対象外）・15行・24行・49行・53行末尾・55行・57行で繰り返している。対象外と15行の一文に集約し、S-06末尾と57行の重複（着手の記録を1件ずつ行う）は片方を削除すべきである。
-    message_ja: 「1件ずつの照合・着手の記録は実行受入に従い、本書は並行に固有の判断だけを置く」という同じ判断を、13行（対象外）・15行・24行・49行・53行末尾・55行・57行で繰り返している。対象外と15行の一文に集約し、S-06末尾と57行の重複（着手の記録を1件ずつ行う）は片方を削除すべきである。
+      | `S-02`      | `P-07-01`     | PM（runner が支援） | 実行指示、受入済みタスク                                   |
+      個別受入を通過した対象を上限件数まで集める。不受理の対象があっても、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+      | 上限件数内の対象の集まりが確定している。範囲内に候補がなければ着手せずに終える                                                               |
+      -              |
+    message: S-02は「個別受入を通過した対象」を受け取るが、参照先の`docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md`のS-06は着手を記録して遂行へ渡す一方、本書S-06は枠不足なら着手を記録せず繰り延べるとしている。個別受入から受け取るのは着手記録前の照合結果であることと、予約・枠の判定後に同書S-06へ戻す順序を明記し、枠判定前に着手が記録される読み方を除く必要がある。
+    message_ja: S-02は「個別受入を通過した対象」を受け取るが、参照先の`docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md`のS-06は着手を記録して遂行へ渡す一方、本書S-06は枠不足なら着手を記録せず繰り延べるとしている。個別受入から受け取るのは着手記録前の照合結果であることと、予約・枠の判定後に同書S-06へ戻す順序を明記し、枠判定前に着手が記録される読み方を除く必要がある。
     cause:
       type: document
   - id: F004
-    severity: minor
+    severity: note
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 並行実行受入"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.03 倍（7,738 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.98 倍（7,546 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.03 倍（7,738 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.98 倍（7,546 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
-    severity: minor
+    severity: note
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 並行実行受入"
@@ -231,9 +233,9 @@ findings:
     line: 49
     anchor: >-
       | `S-02`      | `P-07-01`     | PM（runner が支援） | 実行指示、受入済みタスク                                   |
-      明示された対象、または範囲から確定した対象を、上限件数の内で [[bps-task-selection-preparation\|実行受入]]
-      の照合に通す。照合に通らない対象は同書の例外として扱い、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
-      | 上限件数の内で、1 件ずつ照合に通った対象の集まりが確定している。範囲内に候補がなければ着手せずに終える                                       | -              |
+      個別受入を通過した対象を上限件数まで集める。不受理の対象があっても、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+      | 上限件数内の対象の集まりが確定している。範囲内に候補がなければ着手せずに終える                                                               |
+      -              |
     message: DC-001について、64行の統合後再判定を起動する受領情報・開始条件と、S-02の候補なし終了に対応する成果・受け手・確定条件がない。開始から条件付き終了までの業務定義を補完する必要がある。
     message_ja: DC-001について、64行の統合後再判定を起動する受領情報・開始条件と、S-02の候補なし終了に対応する成果・受け手・確定条件がない。開始から条件付き終了までの業務定義を補完する必要がある。
     cause:
@@ -253,18 +255,33 @@ findings:
       type: document
   - id: F011
     severity: minor
+    rule: vp-qe-verifiability
+    line: 85
+    anchor: >-
+      | 回収しない予約           | 待機・実行中・停止中の先行タスク、lock の残る先行タスク、または状態を確かめられない先行タスクの予約が残る状態で、重なる対象を指示する | 予約は外れず、対象は `E-02`
+      または順番待ちとなる                                                                   | 予約した変更範囲、並行を受け付けない記録 |
+    message: >-
+      「回収しない予約」の期待結果が一律に「E-02
+      または順番待ち」となっており、正常に実行中の先行を誤って不受理にする場合や、応答停止・状態不明の先行を待ち続ける場合も合格できてしまう。正常稼働中の予約では順番待ち、応答停止・状態確認不能などE-02の条件では不受理となるよう、入力条件と期待結果を分ける必要がある。
+    message_ja: >-
+      「回収しない予約」の期待結果が一律に「E-02
+      または順番待ち」となっており、正常に実行中の先行を誤って不受理にする場合や、応答停止・状態不明の先行を待ち続ける場合も合格できてしまう。正常稼働中の予約では順番待ち、応答停止・状態確認不能などE-02の条件では不受理となるよう、入力条件と期待結果を分ける必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
     rule: vp-qe-omissions-consistency
     line: 49
     anchor: >-
       | `S-02`      | `P-07-01`     | PM（runner が支援） | 実行指示、受入済みタスク                                   |
-      明示された対象、または範囲から確定した対象を、上限件数の内で [[bps-task-selection-preparation\|実行受入]]
-      の照合に通す。照合に通らない対象は同書の例外として扱い、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
-      | 上限件数の内で、1 件ずつ照合に通った対象の集まりが確定している。範囲内に候補がなければ着手せずに終える                                       | -              |
+      個別受入を通過した対象を上限件数まで集める。不受理の対象があっても、ほかの対象の受入は続ける                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+      | 上限件数内の対象の集まりが確定している。範囲内に候補がなければ着手せずに終える                                                               |
+      -              |
     message: S-02の「範囲内に候補がなければ着手せずに終える」条件付き終了が、終了点（12行）と出力表に対応する成果・記録として定義されていない。rulebookの「業務成果と引き渡し」に従い、候補なしで終えた記録と受け手を出力に追加する必要がある。
     message_ja: S-02の「範囲内に候補がなければ着手せずに終える」条件付き終了が、終了点（12行）と出力表に対応する成果・記録として定義されていない。rulebookの「業務成果と引き渡し」に従い、候補なしで終えた記録と受け手を出力に追加する必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 22
@@ -276,7 +293,7 @@ findings:
     message_ja: T-02の開始条件不成立時はE-01とされる一方、E-03には隔離方式でない実行への合流が明記されている。非隔離への合流と実行枠の競合で適用する例外を分け、トリガー表と例外表の対応をそろえる必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F014
     severity: minor
     rule: vp-ux-readability
     line: 53
@@ -285,13 +302,13 @@ findings:
       実行主体の種類ごとに、同時に動いている数が上限に達していないかを確かめる。自動の選択では、担当中の実行主体を候補の後ろへ回し、上限に達した種類の候補を外して別の種類の候補へ繰り上げる。すべての候補が上限に達していれば、着手を記録せず作業場所も用意せずに当該タスクを次の機会へ繰り延べ、runner
       がその時点で `S-05` の予約を取り消す。繰り延べたタスクは次の機会に `S-03`
       から再判定し、予約を取り直す。登録項目の隔離した実行では、実行主体を名前で指名した場合も含め、作業の段と記録の段ごとに空きを待つ。それ以外の経路での名前の指名（schedule
-      の段の実行主体の指定、実行主体を指名する実行の指示）と、schedule のタスクの再開には上限を当てはめない。着手の記録は `S-06` の後の注記に従う |
+      の段の実行主体の指定、実行主体を指名する実行の指示）と、schedule のタスクの再開には上限を当てはめない。 |
       並行して着手する対象ごとに、実行主体と着手の記録がそろい、隔離した作業場所の用意へ渡せる。繰り延べた対象は着手可能のまま残り、予約を持たない | -              |
     message: S-06の活動・判断セルに、枠の確認・自動選択の並べ替え・繰り延べと予約取り消し・再判定・名前指名時の待ち・上限の適用除外・着手記録の直列化が1セルに詰め込まれ、分岐を読み取りにくい。分岐条件と行き先を表の後の箇条書きへ分けるべきである。
     message_ja: S-06の活動・判断セルに、枠の確認・自動選択の並べ替え・繰り延べと予約取り消し・再判定・名前指名時の待ち・上限の適用除外・着手記録の直列化が1セルに詰め込まれ、分岐を読み取りにくい。分岐条件と行き先を表の後の箇条書きへ分けるべきである。
     cause:
       type: document
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-ux-language-consistency
     line: 55
@@ -305,7 +322,7 @@ findings:
     message_ja: 本文全体で「実行主体」と書いているのに、56行だけ「作業主体の終了」と表記しており、同じ概念か別の概念かが読み取れない。「実行主体」に統一するか、違いを定義する必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F016
     severity: major
     rule: vp-ops-release-readiness
     line: 95
@@ -318,7 +335,7 @@ findings:
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     cause:
       type: document
-  - id: F016
+  - id: F017
     severity: major
     rule: vp-qe-config-validity
     line: 95
@@ -339,11 +356,11 @@ done_criteria:
       - QE
   detail_ref: bps-parallel-required-grade-criteria
 size_metrics:
-  characters: 7738
+  characters: 7546
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 2.03
-  previous_characters: 8064
-  growth_ratio: 0.96
+  sample_ratio: 1.98
+  previous_characters: 7738
+  growth_ratio: 0.98
   operations_characters: 1760
   operations_ratio: 0.23
