@@ -276,3 +276,128 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_e918b00639d5405c886b2e036ae43e5a
+- v: 1
+  id: reg_8887bb38b2764d9988080628d6c4f505
+  ts: "2026-12-04T12:38:11Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_0bdeb5aed08c4610abfd26b16fcab9e7
+- v: 1
+  id: reg_b47989215a8b4a26b0baa5ec06a6bb8b
+  ts: "2026-12-04T12:50:06Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-unit"
+  previous_event_id: reg_8887bb38b2764d9988080628d6c4f505
+- v: 1
+  id: reg_3098080fbe2a4bc8b8f608e3b28913f9
+  ts: "2026-12-04T12:52:25Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_b47989215a8b4a26b0baa5ec06a6bb8b
+- v: 1
+  id: reg_fbd0db283cc640b7a0a6e9a2941d6932
+  ts: "2026-12-04T12:52:48Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-unit"
+      to: "-"
+  previous_event_id: reg_3098080fbe2a4bc8b8f608e3b28913f9
+- v: 1
+  id: reg_2f2e4beae78a476387688460b1f7afb5
+  ts: "2026-12-04T12:57:10Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: provider 一覧のテストを antigravity の包含だけを確認する形へ修正し、個票を更新した。全体の履歴リンク検査は既存 result.md のリンク表記で失敗しており、reporter／runner の修正が必要。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: provider 一覧のテストを antigravity の包含だけを確認する形へ修正し、個票を更新した。全体の履歴リンク検査は既存 result.md のリンク表記で失敗しており、reporter／runner の修正が必要。"
+  previous_event_id: reg_fbd0db283cc640b7a0a6e9a2941d6932
+- v: 1
+  id: reg_347aec352e2e454a95214a214e1a4a57
+  ts: "2026-12-04T13:00:31Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_2f2e4beae78a476387688460b1f7afb5
+- v: 1
+  id: reg_48b1330c874a498eb138f70ba5a80ba7
+  ts: "2026-12-04T13:01:02Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: provider 一覧のテストを antigravity の包含だけを確認する形へ修正し、個票を更新した。全体の履歴リンク検査は既存 result.md のリンク表記で失敗しており、reporter／runner の修正が必要。"
+      to: "-"
+  previous_event_id: reg_347aec352e2e454a95214a214e1a4a57
+- v: 1
+  id: reg_8c65e35a72254df18c0979706ad8e9ad
+  ts: "2026-12-04T13:06:12Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+  previous_event_id: reg_48b1330c874a498eb138f70ba5a80ba7
