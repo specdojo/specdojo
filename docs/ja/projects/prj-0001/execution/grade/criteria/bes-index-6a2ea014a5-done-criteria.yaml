@@ -2,9 +2,9 @@
 id: bes-index-grade-criteria
 document: bes-index
 path: docs/ja/product/010-business-specs/030-business-model/bes-index.md
-graded_at: "2026-11-22T14:55:50.162Z"
+graded_at: "2026-12-04T14:39:13.077Z"
 graded_by: opus-review-executor
-content_hash: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+content_hash: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
 summary:
   satisfied: 3
   unsatisfied: 1
@@ -34,4 +34,4 @@ criteria:
       - QE
     viewpoint: vp-qe-omissions-consistency
     status: unsatisfied
-    reason: 本文はテスト設計の観点で網羅を確かめていないと記しており、QE がイベントベースのテスト設計への網羅性を確認した根拠がない。
+    reason: 「網羅の確認」は領域との照合にとどまり、テスト設計の観点として使えるかの確認がまだ行われていない（行 92）。

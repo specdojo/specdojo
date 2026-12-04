@@ -3,20 +3,20 @@ version: 1
 document: bes-index
 path: docs/ja/product/010-business-specs/030-business-model/bes-index.md
 target: deliverable
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: needs-work
 score: 87
-graded_at: "2026-11-22T14:55:50.162Z"
+graded_at: "2026-12-04T14:39:13.077Z"
 graded_by: opus-review-executor
-content_hash: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+content_hash: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
 source_hashes:
   catalog-entry: 20a6eeaef490660be85081e564dcf588a9c6eac756e00dc654bd54c8a6d9e49b
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdfd-overview: 0aecdaca4ce0a56ed8f672e9882bce4023abc8d4b6ec7cb5645fc181ca6ede74
+  dependency:cdfd-overview: 457ea3495c665ec701758f31b6ab9e362f84b01a9fd6c42ca8a099d1815f047b
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: fb0bbc56d951bd5d6e1534e575585cf9dcf66efc5aabbff416c2534f99161cac
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 88
@@ -118,7 +118,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 10
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -207,6 +207,26 @@ findings:
     cause:
       type: document
   - id: F008
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 77
+    anchor: "- 未確認として残るのは、上記の個別仕様側の点、主体と事実データの留保、およびテスト設計の観点としての確認である（「未決事項」）。"
+    message: 「網羅の確認」の末尾の箇条は、直前の箇条と第4章の表で示した未確認事項を並べ直しているため、「未決事項」への参照だけにまとめてください。
+    message_ja: 「網羅の確認」の末尾の箇条は、直前の箇条と第4章の表で示した未確認事項を並べ直しているため、「未決事項」への参照だけにまとめてください。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 業務イベント一覧: SpecDojo"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bes-index-sample）の 2.04 倍（7,982 字、sample は 3,922 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bes-index-sample）の 2.04 倍（7,982 字、sample は 3,922 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F010
     severity: major
     rule: vp-qe-done-criteria
     line: 92
@@ -215,7 +235,7 @@ findings:
     message_ja: 宣言された完了条件が満たされたとマークする前に、ソースドメインのマッピング、PO のスコープ承認、および QE のカバレッジチェックを確認するレビューのエビデンスを追加してください。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 76
@@ -230,7 +250,7 @@ findings:
       の対応と同様に管理対象へ追加し、第3章の未確認事項と一致させてください。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
     line: 7
@@ -239,7 +259,7 @@ findings:
     message_ja: 冒頭で参照する章名「未決事項と承認条件」が実際の章名「未決事項」および本文の他の参照と一致しないため、章名か参照のどちらかに統一してください。
     cause:
       type: document
-  - id: F011
+  - id: F013
     severity: minor
     rule: vp-ops-release-readiness
     line: 94
@@ -255,3 +275,10 @@ done_criteria:
     DC-004:
       - QE
   detail_ref: bes-index-grade-criteria
+size_metrics:
+  characters: 7982
+  sample: specdojo:bes-index-sample
+  sample_characters: 3922
+  sample_ratio: 2.04
+  operations_characters: 967
+  operations_ratio: 0.12
