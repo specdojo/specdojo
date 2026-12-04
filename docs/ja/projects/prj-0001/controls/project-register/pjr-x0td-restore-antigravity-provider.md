@@ -47,6 +47,12 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
   - 3 回目の完了条件（ヘルプの provider の一覧に `antigravity` を足す）もこの回で行う。
   - この回の executor は sol で流す（agy が直るまで agy では直せないため）。統合の後、オーケストレーターが agy の `neon-executor` で小さな項目を流して確かめる。
   - 4 回目の 1 度目の作業で分かったこと（2026-12-04）: agy の許可は deny > ask > allow の順で効き、`command(...)` は単語単位の前方一致で照合する（公式の Permissions の CLI 節、<https://antigravity.google/docs/permissions/?tab=cli>）。provider の一覧のエラーの文には `devcontainer`・`host`・`lefthook` も並ぶため、テストは `antigravity` が含まれることだけを確かめる。4 回目は再開の後の統合で runner の個票とぶつかって止まったため（PJR-XQHG）、今の develop から作り直す。
+- 5 回目の実行（2026-12-04）: 4 回目の後も、agy（1.5.24）の executor は何もせずに終わった。オーケストレーターが `--log-file` と会話の記録で確かめると、9 番目の手順の `git status -s && git branch --show-current` が、`git branch` が許可に無いため headless で拒まれ（`Print mode: soft-denying tool confirmation "Bash"`）、作業全体が打ち切られていた（`CancelCascadeInvocation`）。1.5.9 では同じ許可の設定で動いていた（利用者の報告）。許可の一覧を広げる形では、モデルが選ぶコマンドが回ごとに変わるため追いつけない。利用者の判断（2026-12-04）で、次の形に改める。
+  - edit の役割の agy では、コマンドを広く許し（`command(*)`）、危ないものを deny で止める。deny は allow より優先される（公式の Permissions の CLI 節、<https://antigravity.google/docs/permissions/?tab=cli>）。今の deny（git の push・commit・add・config・reset、gh、`rm -rf`、sudo、保護された設定・`.git` への書き込みなど）は保ち、`sed -i` など書き換えうる使い方の洗い出しは PJR-917V で行う。
+  - `templates/antigravity/settings.edit.json` と `src/exec/antigravity-session.ts` をこの形に直し、手元の `.specdojo/antigravity/settings.edit.json` がある場合も、起動のときに `command(*)` を足すかを決めて理由を書く（手元の deny と ask は保つ）。
+  - review・report の役割の禁止（コマンドと書き込みをすべて止める）は変えない。
+  - 動きを確かめた agy の版（1.5.24）を、文書（exec 設定ガイドか雛形の README）に書く。
+  - 統合の後、オーケストレーターが agy の `neon-executor` で PJR-SGPK を流して確かめる。
 
 ## 4. 作業内容
 
