@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-x0td-restore-antigravity-provider
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-04T10:51:10Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T14:21:33Z"
+  conclusion: 0.10.0 で外した agy の対応（provider の実装、agent launch・orchestrator launch・init・config scaffold、雛形、Dev Container、schema、テスト、文書）を今のコードに合わせて戻し、名簿の antigravity の member を受け付けるようにした。agy 1.5.24 は headless で許可に無いコマンドを 1 つ選ぶと作業全体を打ち切るため、edit の役割はコマンドを広く許して（command(*)）危ないものを deny で止める形にした。prj-0001 の名簿・設定・起動のスクリプトは利用者の承認のもとで戻した。agy の neon-executor で PJR-SGPK を流し、5 分で個票の対応結果を書いて最後のメッセージを返すことを確かめた。書き換えうるコマンドの deny は PJR-917V、何もしない executor を成功とする件は PJR-B0TV で扱う
   derived_from:
     - PJR-HB6X
 ---
