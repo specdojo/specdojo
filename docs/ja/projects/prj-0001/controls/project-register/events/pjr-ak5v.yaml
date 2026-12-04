@@ -83,3 +83,16 @@
       from: "2026-12-17"
       to: "-"
   previous_event_id: reg_65ce89fa2c494981a00a3e73ac1cfd8d
+- v: 1
+  id: reg_fedc675b7fbe4098b1534dae5943781e
+  ts: "2026-12-04T15:11:29Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_60a11a148ad947619af6dbd37539ac01
