@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: low
   difficulty: medium
   registered_at: "2026-12-04T14:36:42Z"
@@ -19,7 +19,7 @@ specdojo:
 
 ## 1. 概要
 
-_TODO_: 実施すべき作業と、その作業が必要になった理由を 1〜3 文で記載する。
+`index kata-column`（`--check` なし）と `index build` は同じ `syncDeliverablesReference` で成果物リファレンスの「型」の列を書き込み、入口が重複している。書き込みの入口を `index build`（利用者向けは `build --only index`）にまとめ、`index kata-column --check` は鮮度の検査として残す。
 
 ## 2. 入力
 
@@ -37,14 +37,26 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                                                                    | 担当     | 状態 | メモ                                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- | -------------------------------------------------- |
+| 1   | `index kata-column` の `--check` なしの実行で非推奨の警告を標準エラーへ出す（動きは変えない）。`--check` の古い列の案内を `build --only index` に変える | executor | done | `src/docs/index-command.ts`                        |
+| 2   | 警告の文と `--check` で警告が出ないことの単体テストを足す                                                                                               | executor | done | `tests/src/docs/index-command.test.ts`             |
+| 3   | コマンドリファレンスの index の章で、書き込みの案内を `build --only index` に置き換え、`--check` の行を足す                                             | executor | done | `docs/ja/specdojo/references/command-reference.md` |
+| 4   | 検証（`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md`）                                                               | runner   | done | 親 runner の検証で実行する                         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `index kata-column`（`--check` なし）は従来どおり列を書き込み、標準エラーへ「`specdojo build --only index`（index build）で同じ列を更新する」旨の非推奨の警告を出す。`--check` は警告を出さず、古いときの案内を `specdojo build --only index` に変えた。
+- `package.json` の `check:kata-column`（`index kata-column --check`）と `check` の連鎖は変えていない。
+- コマンドリファレンスの index の章に `index kata-column --check` の行と、`build --only index` が「型」の列も更新することの説明を足した。
+- 単体テスト `tests/src/docs/index-command.test.ts` で警告の文と `--check` では警告が出ないことを確かめる。
+
+### 5.1. CHANGELOG に書く事項
+
+- 区分: 非推奨（Deprecated）
+- 文案: `specdojo index kata-column` の `--check` なしの実行を非推奨にし、標準エラーへ警告を出すようにしました。「型」の列は `specdojo build --only index` で更新します。`--check` は鮮度の検査として残します（PJR-53TK）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]]
+- 派生元: PJR-DWN5
