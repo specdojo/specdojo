@@ -5,10 +5,10 @@ path: docs/ja/product/010-business-specs/030-business-model/bes-index.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 87
-graded_at: "2026-12-04T14:39:13.077Z"
-graded_by: opus-review-executor
-content_hash: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+score: 79
+graded_at: "2026-12-04T15:45:05.749Z"
+graded_by: sol-review-executor
+content_hash: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
 source_hashes:
   catalog-entry: 20a6eeaef490660be85081e564dcf588a9c6eac756e00dc654bd54c8a6d9e49b
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -23,17 +23,17 @@ categories:
   operations:
     score: 94
   planning:
-    score: 83
-  business:
-    score: 92
-  consistency:
     score: 75
+  business:
+    score: 75
+  consistency:
+    score: 50
   architecture:
     score: 88
   usability:
-    score: 88
+    score: 81
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 88
 viewpoints:
@@ -47,8 +47,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
     level: 3
     score: 75
@@ -59,23 +59,23 @@ viewpoints:
     level: 3
     score: 75
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 3
     score: 75
   vp-arc-conciseness:
+    level: 2
+    score: 50
+  vp-dev-implementation-readiness:
     level: 3
     score: 75
-  vp-dev-implementation-readiness:
-    level: 4
-    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -89,8 +89,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
@@ -117,27 +117,37 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 12
+  major: 5
+  minor: 13
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-po-decision-readiness
-    line: 60
+    line: 59
     anchor: >-
       | `bes-derived-content-requested` | `P-10`「派生成果物の生成が要求された」 | 生成元の正本がない | 正本の更新と明示の要求のどちらの系統でも、要求の時点で成立する |
       行の全体を詳細化する。正本の更新と明示の要求を別の系統として、系統ごとに要求 1
-      回で成立する場合と、生成元の正本がなく成立しない場合を確かめる。両系統が同じ生成対象で重なったときの数え方は個別仕様の定めに従い、個別仕様で系統が増えたら同じ観点を加える |
-      対応あり。重なりの数え方は個別仕様の作成待ち。主体は留保 |
+      回で成立する場合と、生成元の正本がなく成立しない場合を確かめる。両系統が同じ生成対象で重なったときの数え方は個別仕様の定めに従い、個別仕様で系統が増えたら同じ観点を加える | 対応あり。重なりの数え方は個別仕様の作成待ち |
     message: "`bes-derived-content-requested` の系統が重なった場合の数え方について、判断者・確認担当・判断期限・記録先を第4章に追加し、PO が解消待ちか制限事項としての受入れかを判断できるようにしてください。"
     message_ja: "`bes-derived-content-requested` の系統が重なった場合の数え方について、判断者・確認担当・判断期限・記録先を第4章に追加し、PO が解消待ちか制限事項としての受入れかを判断できるようにしてください。"
     cause:
       type: document
   - id: F002
     severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 85
+    anchor: >-
+      | 立ち上げと開始の境界 | 別の出来事とする。`bes-project-launched`（`P-01`）はプロジェクトの立ち上げ、`bes-project-started`（`P-14`）は PDCA
+      のサイクルの開始で、概念データフロー図でも別の領域にあたる | 個別仕様の作成時に、両者の発生条件が重ならないことを確かめる |
+    message: 立ち上げと開始の境界確認を実行可能な作業へ落とすため、詳細化なしの2イベントについて、既存の対応 BPS との照合など実施できる確認作業と完了時点を記載してください。
+    message_ja: 立ち上げと開始の境界確認を実行可能な作業へ落とすため、詳細化なしの2イベントについて、既存の対応 BPS との照合など実施できる確認作業と完了時点を記載してください。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
     rule: vp-pm-dependency-risk
-    line: 86
+    line: 85
     anchor: >-
       | 立ち上げと開始の境界 | 別の出来事とする。`bes-project-launched`（`P-01`）はプロジェクトの立ち上げ、`bes-project-started`（`P-14`）は PDCA
       のサイクルの開始で、概念データフロー図でも別の領域にあたる | 個別仕様の作成時に、両者の発生条件が重ならないことを確かめる |
@@ -149,10 +159,10 @@ findings:
       対応する BPS の作成時）と記録先を実際に到来するものへ改めてください。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-pm-control-reporting
-    line: 91
+    line: 90
     anchor: >-
       | 成果物カタログとの範囲の差 | `dct-business-model-bes.yaml` の本書の概要は 10 領域と記しており、承認された 14 領域と一致しない |
       カタログの記述を本書の範囲に合わせる。確定の段（T-KATA-WAVE-1 の 140）の前に直す |
@@ -160,7 +170,7 @@ findings:
     message_ja: 「成果物カタログとの範囲の差」と「テスト設計の観点としての確認」は留保ではなく PJR-AK5V の追跡範囲にも含まれないため、確定の段の前に解消を追う登録簿項目などの追跡先を記載してください。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-ba-business-value
     line: 5
@@ -171,10 +181,42 @@ findings:
     message_ja: BPS 作成者・イベント設計者・QE が発生時点や出来事の単位を共有できないことで生じる業務上の問題と、本一覧によって防ぎたい取りこぼし・重複判断などの期待効果を、導入に具体的に記載してください。
     cause:
       type: document
-  - id: F005
+  - id: F006
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 22
+    anchor: >-
+      | `bes-routine-need-identified` | 定期的に確認・実行する事項が判明した | `P-05` | 時期または条件を定めて繰り返す確認・実行の必要が分かった。 | 必要が判明した時点。 |
+      PM、OPS | 繰り返す時期または条件を示せる。 | 確認・実行の対象、時期または条件、判明者、判明時点 |
+    message: >-
+      現行の `docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md` 第3.4節で P-05
+      の起点となっている「定時の起動が発行された」「人間が即時実行を指示した」と、第3.5節の P-11 にある grade
+      を要しない登録項目の完了照合経路を一覧へ反映してください。現在の16行では定期実行の起動と登録項目の完了条件を網羅できません。
+    message_ja: >-
+      現行の `docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md` 第3.4節で P-05
+      の起点となっている「定時の起動が発行された」「人間が即時実行を指示した」と、第3.5節の P-11 にある grade
+      を要しない登録項目の完了照合経路を一覧へ反映してください。現在の16行では定期実行の起動と登録項目の完了条件を網羅できません。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 69
+    anchor: 照合の結果は次のとおりである。[[cdfd-overview|概念データフロー図（全体概要）]] の 2026-11-03 の版（コミット `dbe099f29`）の「プロセス領域」と照合した。
+    message: >-
+      `docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md` 第3.4節の P-05
+      は「事項の判明」に加えて「定時の起動」「人間の即時実行指示」を起点とし、第3.5節の P-11 は登録項目を grade なしの照合材料で完了判定します。本書は P-05 を事項の判明だけ、P-11 を最新の
+      grade・finding が必須の出来事としているため、対応行と第3章の引用・照合結果を現行の正本に合わせて更新してください。
+    message_ja: >-
+      `docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md` 第3.4節の P-05
+      は「事項の判明」に加えて「定時の起動」「人間の即時実行指示」を起点とし、第3.5節の P-11 は登録項目を grade なしの照合材料で完了判定します。本書は P-05 を事項の判明だけ、P-11 を最新の
+      grade・finding が必須の出来事としているため、対応行と第3章の引用・照合結果を現行の正本に合わせて更新してください。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 91
+    line: 90
     anchor: >-
       | 成果物カタログとの範囲の差 | `dct-business-model-bes.yaml` の本書の概要は 10 領域と記しており、承認された 14 領域と一致しない |
       カタログの記述を本書の範囲に合わせる。確定の段（T-KATA-WAVE-1 の 140）の前に直す |
@@ -186,62 +228,96 @@ findings:
       whose bes-index overview still specifies ten process domains, and record the agreed scope.
     cause:
       type: document
-  - id: F006
+  - id: F009
     severity: minor
     rule: vp-arc-technical-constraints
-    line: 88
-    anchor: "| 事実データの照合 | 留保。正本のデータモデル・schema と未照合であり、照合までは事実データ列を設計の確定入力にしない | イベント処理・メッセージング設計への引き渡し前。結果を本書に記録する |"
+    line: 87
+    anchor: >-
+      | 事実データの照合 | 留保。正本のデータモデル・schema と未照合であり、照合までは事実データ列を設計の確定入力にしない。PJR-AK5V は BPS との照合だけを行い、データモデル・schema
+      との照合は行っていない | イベント処理・メッセージング設計への引き渡し前。データモデルと schema の照合の担当を決めて PJR に起票し、結果を本書に記録する |
     message: fact-data フィールドを確定した設計入力として扱う前に、データモデルまたはスキーマのマッピングレビューを記録してください。
     message_ja: fact-data フィールドを確定した設計入力として扱う前に、データモデルまたはスキーマのマッピングレビューを記録してください。
     cause:
       type: document
-  - id: F007
-    severity: minor
+  - id: F010
+    severity: major
     rule: vp-arc-conciseness
-    line: 42
+    line: 75
     anchor: >-
-      - `bes-routine-due` が `P-14` の「PDCA
-      の各サイクルが到来した」の一部を詳細化するという対応は、定期実行の期限到来がサイクルの区切りの一つにあたるとみなした仮置きであり、「未決事項」の留保に含める。個別仕様の作成時に対応を確かめる。
-    message: "`bes-routine-due` と `P-14` の対応が仮置きである旨を詳細化表の補足・網羅の確認・未決事項で重ねて説明しているため、詳細化表の補足は「未決事項」への参照だけにまとめてください。"
-    message_ja: "`bes-routine-due` と `P-14` の対応が仮置きである旨を詳細化表の補足・網羅の確認・未決事項で重ねて説明しているため、詳細化表の補足は「未決事項」への参照だけにまとめてください。"
+      - 16 行すべてに一覧の側の観点（不成立の典型・境界・詳細化の対応の確かめ方）を定めた。未作成の個別仕様 1 件に残るのは、`bes-derived-content-requested`
+      の系統の重なりの数え方である。`bes-routine-due` と `P-14` の対応は PJR-AK5V で否定し、詳細化表から外した。
+    message: >-
+      `bes-routine-due` を `bes-cycle-arrived`
+      の詳細化とせず発生回数に含めない判断が、41行・67行・75行・88行で繰り返されています。第2章の判断理由と第3章の検証条件を残し、75行は参照へ置き換え、88行はカタログ側に残る対応だけにまとめてください。
+    message_ja: >-
+      `bes-routine-due` を `bes-cycle-arrived`
+      の詳細化とせず発生回数に含めない判断が、41行・67行・75行・88行で繰り返されています。第2章の判断理由と第3章の検証条件を残し、75行は参照へ置き換え、88行はカタログ側に残る対応だけにまとめてください。
     cause:
       type: document
-  - id: F008
+  - id: F011
     severity: minor
     rule: vp-arc-conciseness
-    line: 77
-    anchor: "- 未確認として残るのは、上記の個別仕様側の点、主体と事実データの留保、およびテスト設計の観点としての確認である（「未決事項」）。"
+    line: 76
+    anchor: "- 未確認として残るのは、上記の個別仕様側の点、事実データの留保、およびテスト設計の観点としての確認である（「未決事項」）。"
     message: 「網羅の確認」の末尾の箇条は、直前の箇条と第4章の表で示した未確認事項を並べ直しているため、「未決事項」への参照だけにまとめてください。
     message_ja: 「網羅の確認」の末尾の箇条は、直前の箇条と第4章の表で示した未確認事項を並べ直しているため、「未決事項」への参照だけにまとめてください。
     cause:
       type: document
-  - id: F009
+  - id: F012
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 業務イベント一覧: SpecDojo"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bes-index-sample）の 2.04 倍（7,982 字、sample は 3,922 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bes-index-sample）の 2.16 倍（8,478 字、sample は 3,922 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bes-index-sample）の 2.04 倍（7,982 字、sample は 3,922 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bes-index-sample）の 2.16 倍（8,478 字、sample は 3,922 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F010
+  - id: F013
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 40
+    anchor: >-
+      - `bes-task-execution-requested` は指示が出された時点で指示 1 回につき 1 回発生する。`bes-task-ready-selected`
+      は指示を受けて依存の充足を再判定し、対象が確定した時点で確定 1 件ごとに発生し、候補がなければ発生しない。両者の発生時点と回数は一致しないため、下流は互いを置き換えて数えない。
+    message: >-
+      `docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md` 第1.1節では schedule 系への適用が前提で
+      register・routine 系は未判定、第2章では自動選択と claim の境界も未決です。本書の詳細化対応にもその利用制限を参照で示し、3系統へ確定済みの定義として適用する誤用を防いでください。
+    message_ja: >-
+      `docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md` 第1.1節では schedule 系への適用が前提で
+      register・routine 系は未判定、第2章では自動選択と claim の境界も未決です。本書の詳細化対応にもその利用制限を参照で示し、3系統へ確定済みの定義として適用する誤用を防いでください。
+    cause:
+      type: document
+  - id: F014
     severity: major
     rule: vp-qe-done-criteria
-    line: 92
+    line: 91
     anchor: "| テスト設計の観点としての確認 | 「網羅の確認」は領域との照合であり、テスト設計の観点として使えるかは確認していない | 確定の段（T-KATA-WAVE-1 の 140）の前に確認する |"
     message: 宣言された完了条件が満たされたとマークする前に、ソースドメインのマッピング、PO のスコープ承認、および QE のカバレッジチェックを確認するレビューのエビデンスを追加してください。
     message_ja: 宣言された完了条件が満たされたとマークする前に、ソースドメインのマッピング、PO のスコープ承認、および QE のカバレッジチェックを確認するレビューのエビデンスを追加してください。
     cause:
       type: document
-  - id: F011
+  - id: F015
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 71
+    anchor: "- 14 領域のすべてに 1 行以上が対応する。`P-02` と `P-14` は起点イベントが「、」で 2 件並ぶため 2 行とした。"
+    message: >-
+      「14領域すべてに1行以上」「有効な16行」という確認だけでは起点イベントの欠落を検出できていません。現行 `cdfd-overview` の P-05 に追加された定時起動・即時実行指示と P-11
+      の登録項目の完了経路を含め、領域ごとの全起点と一覧行を再照合し、欠落件数と照合結果を更新してください。
+    message_ja: >-
+      「14領域すべてに1行以上」「有効な16行」という確認だけでは起点イベントの欠落を検出できていません。現行 `cdfd-overview` の P-05 に追加された定時起動・即時実行指示と P-11
+      の登録項目の完了経路を含め、領域ごとの全起点と一覧行を再照合し、欠落件数と照合結果を更新してください。
+    cause:
+      type: document
+  - id: F016
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 76
+    line: 75
     anchor: >-
-      - 16 行すべてに一覧の側の観点（不成立の典型・境界・詳細化の対応の確かめ方）を定めた。未作成の個別仕様 2 件に残るのは、`bes-derived-content-requested`
-      の系統の重なりの数え方と、`bes-routine-due` と `P-14` の対応の確定である。
+      - 16 行すべてに一覧の側の観点（不成立の典型・境界・詳細化の対応の確かめ方）を定めた。未作成の個別仕様 1 件に残るのは、`bes-derived-content-requested`
+      の系統の重なりの数え方である。`bes-routine-due` と `P-14` の対応は PJR-AK5V で否定し、詳細化表から外した。
     message: >-
       未作成の個別仕様に残る2点のうち、`bes-derived-content-requested` の系統の重なりの数え方が第4章の論点表から抜けているため、`bes-routine-due`
       の対応と同様に管理対象へ追加し、第3章の未確認事項と一致させてください。
@@ -250,7 +326,7 @@ findings:
       の対応と同様に管理対象へ追加し、第3章の未確認事項と一致させてください。
     cause:
       type: document
-  - id: F012
+  - id: F017
     severity: minor
     rule: vp-ux-language-consistency
     line: 7
@@ -259,26 +335,34 @@ findings:
     message_ja: 冒頭で参照する章名「未決事項と承認条件」が実際の章名「未決事項」および本文の他の参照と一致しないため、章名か参照のどちらかに統一してください。
     cause:
       type: document
-  - id: F013
+  - id: F018
     severity: minor
     rule: vp-ops-release-readiness
-    line: 94
+    line: 93
     anchor: 本書をイベント駆動設計・テスト設計への確定入力として扱う条件は、上表の論点が解消または制限事項として扱われていることである。残る前提は、成果物カタログとの範囲の差の解消とテスト設計の観点としての確認である。確定後も、留保した論点は解消するまで制限事項として扱う。
     message: 確定の残条件に、派生生成要求の系統が重なった場合の数え方の確定、または人間の PO による明示的な制限事項承認を加え、未作成の個別仕様を待つ範囲を確定後に利用できる範囲と区別してください。
     message_ja: 確定の残条件に、派生生成要求の系統が重なった場合の数え方の確定、または人間の PO による明示的な制限事項承認を加え、未作成の個別仕様を待つ範囲を確定後に利用できる範囲と区別してください。
     cause:
       type: document
 done_criteria:
-  satisfied: 3
+  satisfied: 0
   total: 4
   unsatisfied:
+    DC-001:
+      - BA
+    DC-002:
+      - PO
+    DC-003:
+      - ARC
     DC-004:
       - QE
   detail_ref: bes-index-grade-criteria
 size_metrics:
-  characters: 7982
+  characters: 8478
   sample: specdojo:bes-index-sample
   sample_characters: 3922
-  sample_ratio: 2.04
-  operations_characters: 967
-  operations_ratio: 0.12
+  sample_ratio: 2.16
+  previous_characters: 7982
+  growth_ratio: 1.06
+  operations_characters: 1414
+  operations_ratio: 0.17
