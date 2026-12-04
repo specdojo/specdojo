@@ -2,12 +2,12 @@
 id: sf-index-grade-criteria
 document: sf-index
 path: docs/ja/product/010-business-specs/050-system-functions/sf-index.md
-graded_at: "2026-12-04T17:28:46.341Z"
-graded_by: opus-review-executor
-content_hash: 05523695b51955cb1442b8816ef52aca3b554500fde447869183fdec0d31ddb2
+graded_at: "2026-12-04T23:27:10.556Z"
+graded_by: sol-review-executor
+content_hash: b0a221cdc21500c1f5dabacc63f036ce4fc239caaa513e68f04df968f24490fe
 summary:
-  satisfied: 3
-  unsatisfied: 2
+  satisfied: 1
+  unsatisfied: 4
   total: 5
 criteria:
   - id: DC-001
@@ -16,15 +16,14 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: >-
-      トップレベルのコマンド test-docs・trace・where・doctor・playbook・git・guarded-push が機能行に割り当てられていない。SF-ORCH-01（Q-02）と
-      SF-EXEC-02（Q-04）は BPS との照合が未了で、スコープの網羅を確認できない。
+    reason: Q-02 の BPS 不在と Q-04 の業務仕様の不整合が残り、停滞検知・監視制御の機能割当ても確認できない。
   - id: DC-002
     text: システム化機能のスコープを承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: satisfied
+    status: unsatisfied
+    reason: ORCH の BPS 対象範囲と評価 BPS の対応が未決であり、本文100行でも採用範囲と制限の確定を残している。
   - id: DC-003
     text: 機能分割・コンポーネント設計の入力として参照できること
     roles:
@@ -37,10 +36,11 @@ criteria:
       - QE
     viewpoint: vp-qe-omissions-consistency
     status: unsatisfied
-    reason: SF-ORCH-01 の照合が不一致（Q-02 は未解決）のまま。CLI のコマンドの一部が機能にもテスト対象にも対応付けられておらず、テスト対象の網羅を確認できない。
+    reason: 14機能のテスト対象表はあるが、BPS 依存の未解決と監視機能の割当て漏れがあり、機能 ID 別のテスト仕様との照合も未実施である。
   - id: DC-005
     text: 実装スコープ・機能境界の参照として使えること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: satisfied
+    status: unsatisfied
+    reason: 停滞検知・再開支援・監視制御の所属機能が示されず、要求先別の状態記録の責務も分け切れていない。
