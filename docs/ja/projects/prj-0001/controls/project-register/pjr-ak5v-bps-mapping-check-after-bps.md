@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ak5v-bps-mapping-check-after-bps
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-15T09:55:07Z"
   due_on: null
+  completed_at: "2026-12-04T17:32:03Z"
+  conclusion: BPS の 29 文書と sf-index・bes-index を CDFD と実装に照らして対応表を作り、食い違いと grade の major を直した。grade し直し（run id ak5v-after-2026-12-05 と -r2）で、BPS は pass 6・needs-work 23 から pass 16・needs-work 13 に、major は 49 件から 23 件に減った。sf-index の major は 7 件から 4 件に減り、bes-index は 1 件から 5 件に増えた。増えた分は、更新後の cdfd-overview の P-05（定時の起動・即時実行の指示）と P-11（登録項目の完了照合）が起点の一覧に入っていないという新しい指摘で、別の項目で扱う
 ---
 
 # PJR-AK5V BPS を作った後に、sf-index と bes-index の業務プロセスとの対応を照合する
