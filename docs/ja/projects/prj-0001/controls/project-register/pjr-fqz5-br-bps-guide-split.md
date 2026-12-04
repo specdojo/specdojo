@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-11-08T00:03:35Z"
+  completed_at: "2026-12-04T23:50:55Z"
+  conclusion: "選択肢 A: 利用者が従う規則と手順は配る文書（rulebook・standard・guide）を正本とし、br・bps は規則の ID・条件・結果・根拠と業務の流れを書いて、細かい手順は配る文書を参照する"
   derived_from:
     - PJR-3APD
 ---

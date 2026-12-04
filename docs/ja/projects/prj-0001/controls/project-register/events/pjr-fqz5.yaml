@@ -76,3 +76,22 @@
       from: ""
       to: 影響範囲とフォローアップ
   previous_event_id: reg_bccb9925e515426783f9ad6ab1da4770
+- v: 1
+  id: reg_8de11c989e584a0d81f5846a63d1cca3
+  ts: "2026-12-04T23:50:55Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: indie が会話で決めた（2026-12-05）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "選択肢 A: 利用者が従う規則と手順は配る文書（rulebook・standard・guide）を正本とし、br・bps は規則の ID・条件・結果・根拠と業務の流れを書いて、細かい手順は配る文書を参照する"
+  previous_event_id: reg_2ff02bb706844e2693e494875865dcfc
