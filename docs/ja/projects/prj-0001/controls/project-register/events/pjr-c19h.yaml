@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f329cdd464834d1eafdc97b2d4690bed
+  ts: "2026-12-04T23:37:15Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 夜間の仕組み（routine・job・orchestrator night）の層と使い分けをガイドに書く
+    - field: description
+      from: ""
+      to: PJR-Y7FF の決定（B'）に沿って、routine はいつ流すか、job は何を流し記録と統合をどうするか、orchestrator night は承認済みの項目を流して朝報告を書く中身、という層と使い分けを利用者向けのガイドに書く
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: Y7FF は B'' で決め、ガイドへの反映の todo を起票する。担当は ARC、期限は 12/17","Y7FF の回答: 3 つとも残す。routine はいつ流すか、job は何を流すかと記録・commit・review・統合、orchestrator night は承認済みの todo・issue を流して朝報告を書く中身で、job（job-night-approved-register）から呼ばれ、手で直接使うこともできる。手で一晩流すときは orchestrator night か exec queue、定期の実行は routine を使う"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-Y7FF"]'
