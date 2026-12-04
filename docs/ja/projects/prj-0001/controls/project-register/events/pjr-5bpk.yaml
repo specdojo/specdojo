@@ -38,3 +38,16 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_f79225a2b9f64cd98b5d722e114b276a
+  ts: "2026-12-04T23:41:11Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_daef7377ea224ed4aa3dfa54208bf7ee
