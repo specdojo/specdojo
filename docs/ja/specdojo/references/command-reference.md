@@ -1377,13 +1377,16 @@ specdojo exec worktree prune --project prj-0001
 
 `index` は frontmatter の `id` とファイルパスのインデックスを扱います。
 
-| コマンド                   | 用途                                              | 例                                                      |
-| -------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
-| `build --only index`       | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                           |
-| `index lookup`             | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook`  |
-| `index replace`            | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`      |
-| `index stale-translations` | 正本より古くなった翻訳を一覧にする                | `specdojo index stale-translations`                     |
-| `index history`            | doc id から文書の変更の履歴を出す                 | `specdojo index history specdojo:prj-overview-rulebook` |
+| コマンド                    | 用途                                              | 例                                                      |
+| --------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
+| `build --only index`        | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                           |
+| `index kata-column --check` | 成果物リファレンスの「型」の列の鮮度を検査する    | `specdojo index kata-column --check`                    |
+| `index lookup`              | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook`  |
+| `index replace`             | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`      |
+| `index stale-translations`  | 正本より古くなった翻訳を一覧にする                | `specdojo index stale-translations`                     |
+| `index history`             | doc id から文書の変更の履歴を出す                 | `specdojo index history specdojo:prj-overview-rulebook` |
+
+`build --only index` は索引と合わせて、成果物リファレンス（`docs/ja/specdojo/references/deliverables-reference.md`）の「型」の列を rulebook の frontmatter から更新します。`index kata-column --check` は列を書き換えず、古ければ終了コード 1 で `build --only index` の実行を案内します（`npm run check:kata-column`）。`--check` なしの `index kata-column` は従来どおり列を書き込みますが非推奨で、標準エラーへ警告を出します。
 
 `index history <id>` は、doc id の文書について `git log --follow` で名前の変更をたどり、commit の日付・短縮 hash・subject・commit の文の `Refs:` にある登録簿の項目 ID（例 `PJR-TTVM`）を新しい順に出します。名前を変えた commit には変更前のパスも出します。登録簿の記帳の commit（`start`・`review`・`close` などの状態遷移、応答の公開、`chore(register)` の専用ブランチからの merge）は既定で除き、`--include-register` で含めます。`--limit <n>` で件数を絞り、`--json` で機械可読の出力にします。履歴は git から都度作り、生成物は保存しません。ID が索引に無ければ終了コード 1 です。
 
