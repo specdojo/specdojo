@@ -305,3 +305,19 @@
       from: "-"
       to: "parent validation failed: test-unit"
   previous_event_id: reg_8887bb38b2764d9988080628d6c4f505
+- v: 1
+  id: reg_3098080fbe2a4bc8b8f608e3b28913f9
+  ts: "2026-12-04T12:52:25Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_b47989215a8b4a26b0baa5ec06a6bb8b
