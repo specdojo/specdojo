@@ -54,3 +54,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_523f3f6337ad44a7b39ff60867899efb
+- v: 1
+  id: reg_be2316a16d8843b19a34fbec682869ea
+  ts: "2026-12-04T14:34:54Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Added edit-role deny rules for in-place rewrites (`sed -i` / `sed --in-place` / `sed -Ei` and similar, `sort -o` / `sort --output`) and for git subcommands that write Git…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Added edit-role deny rules for in-place rewrites (`sed -i` / `sed --in-place` / `sed -Ei` and similar, `sort -o` / `sort --output`) and for git subcommands that write Git…"
+  previous_event_id: reg_2e173f9429d449f5b7b0275ded148258

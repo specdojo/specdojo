@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-04T13:23:59Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: Added edit-role deny rules for in-place rewrites (`sed -i` / `sed --in-place` / `sed -Ei` and similar, `sort -o` / `sort --output`) and for git subcommands that write Git…"
   derived_from:
     - PJR-X0TD
 ---
