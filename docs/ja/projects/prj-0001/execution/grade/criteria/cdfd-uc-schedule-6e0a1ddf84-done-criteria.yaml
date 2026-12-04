@@ -2,12 +2,12 @@
 id: cdfd-uc-schedule-grade-criteria
 document: cdfd-uc-schedule
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-schedule.md
-graded_at: "2026-12-03T23:27:39.179Z"
-graded_by: opus-review-executor
-content_hash: 4c5ad1f9b4c86ec348cb1da9986584d200a281e830557241d3249105ca662f3c
+graded_at: "2026-12-04T11:02:03.392Z"
+graded_by: sol-review-executor
+content_hash: 2c9a9b516cab57ea01b5fa20fab60422462e6040d92e8a48f9218c7b93c0e2b1
 summary:
-  satisfied: 4
-  unsatisfied: 0
+  satisfied: 3
+  unsatisfied: 1
   total: 4
 criteria:
   - id: DC-001
@@ -33,4 +33,5 @@ criteria:
     roles:
       - PO
     viewpoint: vp-po-decision-readiness
-    status: satisfied
+    status: unsatisfied
+    reason: 成果物の完成確定は人間が担うが、マイルストーン判定・ゲート通過は先行タスクの完了から判定し個別承認を設けないため、人間が担う境界という条件を満たさない。
