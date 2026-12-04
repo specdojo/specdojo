@@ -44,6 +44,7 @@ import {
   withProductWorktrees,
   type ProductRepo,
 } from "../task-repos.js";
+import { mergeRegisterBranch } from "../../shared/register-merge.js";
 import { currentBranch, isExecBranchMergedIntoCurrent } from "../worktree-ops.js";
 import { findExecWorktree, type ExecWorktree } from "../worktree.js";
 import {
@@ -191,6 +192,30 @@ export function registerResumeConflictPaths(
     projectRunnerOwnedPaths: [...runRecordRelPaths],
     projectUncommittedResolvers,
   };
+}
+
+// 登録簿の専用ブランチ（register → exec-events）を統合先へ取り込む。sync を使わない project では
+// 何もしない。取り込めない場合は理由を返し、呼び出し側は状態を変えずに再開を拒否する。
+async function intakeRegisterBranchBeforeResume(
+  projectId: string,
+  lifecycleLock?: AsyncLock,
+): Promise<string | null> {
+  const intake = (): string | null => {
+    try {
+      const outcome = mergeRegisterBranch(projectId);
+      for (const entry of outcome.status === "checked" ? outcome.branches : []) {
+        if (entry.status === "merged") {
+          process.stdout.write(
+            `  [resume] merged sync branch ${entry.source}: ${entry.commit.slice(0, 12)}\n`,
+          );
+        }
+      }
+      return null;
+    } catch (error) {
+      return `register branch merge failed before resume: ${error instanceof Error ? error.message : String(error)}`;
+    }
+  };
+  return lifecycleLock ? lifecycleLock.runExclusive(intake) : intake();
 }
 
 // 再開する run の実行の記録（run のディレクトリ、plan、result）の repo 相対パス。
@@ -370,6 +395,11 @@ export async function resumeSingleRegisterItemWorktree(
       foundWorktree ? lookup.reason : `no exec worktree to resume for ${item.id}; ${lookup.reason}`,
     );
   const target = lookup.target;
+  // PJR-XQHG: worktree を統合先と同期する前に、登録簿の専用ブランチを統合先へ取り込む。後回しに
+  // すると、waiting の間に登録簿へ入った個票の記録が exec branch に届かない。executor は古い個票を
+  // 書き直し、統合の段の個票の公開が古い基準で 3 方向に合わせて衝突する。
+  const intakeFailure = await intakeRegisterBranchBeforeResume(projectId, lifecycleLock);
+  if (intakeFailure) return refuse(intakeFailure);
   if (target.stage === "prepare") {
     const artifacts = resolveRegisterResumeArtifacts({
       repoRoot,

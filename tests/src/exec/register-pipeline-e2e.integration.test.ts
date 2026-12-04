@@ -276,15 +276,17 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
         if (mode === "--worktree") {
           // PJR-SX7G: develop で作る commit は、畳んだ 1 件・merge commit・登録簿の取り込みの
           // merge commit の 3 件。遷移と応答の公開は登録簿の専用ブランチにだけ積まれ、取り込みで
-          // まとめて入る。止まった実行の再開では、止まったときの wait の 1 件が加わる。
+          // まとめて入る。止まった実行の再開では、止まったときの wait の 1 件と、再開の前の
+          // 登録簿の取り込みの merge commit 1 件（PJR-XQHG）が加わる。
           const remoteHead = git(remote, "rev-parse", branch);
+          const intake = `chore(register): merge ${branch} into ${git(root, "branch", "--show-current")}`;
           expect(
             git(root, "log", "--format=%s", `${base}..HEAD`, "--not", remoteHead).split("\n"),
           ).toEqual([
-            `chore(register): merge ${branch} into ${git(root, "branch", "--show-current")}`,
+            intake,
             "exec(register PJR-AB12): pipeline test item",
             "exec(register PJR-AB12): pipeline test item",
-            ...(retryReporter ? ["exec(register PJR-AB12): wait"] : []),
+            ...(retryReporter ? [intake, "exec(register PJR-AB12): wait"] : []),
           ]);
           const integration = git(
             root,
@@ -294,8 +296,10 @@ describe("exec run --register executor/reporter pipeline (E2E)", () => {
             "--grep=^exec(register PJR-AB12):",
           ).split("\n")[0]!;
           const execHead = git(root, "rev-parse", `${integration}^2`);
+          // 再開の前の同期で exec branch は登録簿を取り込んだ統合先を含むため、統合先との分岐点
+          // からの exec 側の変更だけを見る。
           expect(
-            git(root, "diff", "--name-only", `${base}..${execHead}`)
+            git(root, "diff", "--name-only", `${integration}^1...${execHead}`)
               .split("\n")
               .some((path) => path.startsWith(`${REGISTER_REL}/`)),
           ).toBe(false);
