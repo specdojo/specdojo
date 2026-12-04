@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 96
-graded_at: "2026-12-03T22:43:44.516Z"
+graded_at: "2026-12-04T10:54:38.273Z"
 graded_by: sol-review-executor
-content_hash: 033de79a877b53753215568e937ecda3314980246ae63fc0127dc36f3cc0afc6
+content_hash: 10803107db459db6a5e12d526f811ba369be0b6891eefa9e1c3e2fb051209953
 source_hashes:
   catalog-entry: d9534928f5a04a937777795b2541516b5ccf52be65d6e16a4784b55bc4cd6283
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -213,7 +213,7 @@ size_metrics:
   sample: specdojo:cdfd-uc-sample
   sample_characters: 4767
   sample_ratio: 1.93
-  previous_characters: 9080
-  growth_ratio: 1.01
+  previous_characters: 9180
+  growth_ratio: 1
   operations_characters: 0
   operations_ratio: 0

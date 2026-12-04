@@ -2,9 +2,9 @@
 id: cdfd-uc-register-grade-criteria
 document: cdfd-uc-register
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-register.md
-graded_at: "2026-12-03T22:43:44.516Z"
+graded_at: "2026-12-04T10:54:38.273Z"
 graded_by: sol-review-executor
-content_hash: 033de79a877b53753215568e937ecda3314980246ae63fc0127dc36f3cc0afc6
+content_hash: 10803107db459db6a5e12d526f811ba369be0b6891eefa9e1c3e2fb051209953
 summary:
   satisfied: 4
   unsatisfied: 0
