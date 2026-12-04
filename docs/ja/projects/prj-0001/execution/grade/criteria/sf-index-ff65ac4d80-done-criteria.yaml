@@ -2,12 +2,12 @@
 id: sf-index-grade-criteria
 document: sf-index
 path: docs/ja/product/010-business-specs/050-system-functions/sf-index.md
-graded_at: "2026-12-04T14:45:03.358Z"
+graded_at: "2026-12-04T17:28:46.341Z"
 graded_by: opus-review-executor
-content_hash: f9ab77691050b8722172d14ab33a0f3411dd57f00641b728f1bab15e782ff95b
+content_hash: 05523695b51955cb1442b8816ef52aca3b554500fde447869183fdec0d31ddb2
 summary:
-  satisfied: 2
-  unsatisfied: 3
+  satisfied: 3
+  unsatisfied: 2
   total: 5
 criteria:
   - id: DC-001
@@ -16,7 +16,9 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 照合表の「BPS 本文との照合」が全行「未」で、SF-ORCH-01 が不一致のため、機能一覧と業務仕様の対応が確認されていない。
+    reason: >-
+      トップレベルのコマンド test-docs・trace・where・doctor・playbook・git・guarded-push が機能行に割り当てられていない。SF-ORCH-01（Q-02）と
+      SF-EXEC-02（Q-04）は BPS との照合が未了で、スコープの網羅を確認できない。
   - id: DC-002
     text: システム化機能のスコープを承認できること
     roles:
@@ -35,11 +37,10 @@ criteria:
       - QE
     viewpoint: vp-qe-omissions-consistency
     status: unsatisfied
-    reason: SF-ORCH-01 の代表の BPS が「なし」で不一致のままのうえ、BPS 照合も未了で、テスト対象機能の網羅性を確定できない。
+    reason: SF-ORCH-01 の照合が不一致（Q-02 は未解決）のまま。CLI のコマンドの一部が機能にもテスト対象にも対応付けられておらず、テスト対象の網羅を確認できない。
   - id: DC-005
     text: 実装スコープ・機能境界の参照として使えること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: unsatisfied
-    reason: P-14 の状態遷移の記録を SF-REG-01 に割り当てていて、実行記録（SF-EXEC-01・SF-ROUT-02・SF-ROUT-01）との機能境界が曖昧である。
+    status: satisfied
