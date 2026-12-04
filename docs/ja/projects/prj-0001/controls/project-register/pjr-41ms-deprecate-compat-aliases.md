@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-41ms-deprecate-compat-aliases
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-03T21:45:02Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T10:28:01Z"
+  conclusion: 互換の別名と古い指定（exec run --agent-config、register wait --conclusion、build --scope、grade run --stage-1-executor、init --devcontainer-preset none と -、register の --target に参照元を並べる旧入力）に、置き換え先を示す非推奨の警告を足した。受理と動きは変えていない。統合後の CLI で grade run --stage-1-executor の警告と、--by との両方指定の拒否が保たれていることを確かめた
   derived_from:
     - PJR-DWN5
 ---
