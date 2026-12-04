@@ -54,3 +54,16 @@
       from: "-"
       to: medium
   previous_event_id: reg_a10bb9d7e0d64803b78bb0d995edc1b9
+- v: 1
+  id: reg_a2e9f5b01dc7476c94ed72ccf6ac99c6
+  ts: "2026-12-04T14:36:33Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_b574a6350c7148efa9f959397f42ae59
