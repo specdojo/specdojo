@@ -67,3 +67,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_b574a6350c7148efa9f959397f42ae59
+- v: 1
+  id: reg_caeab0acbc314989be3a30d8fce944fa
+  ts: "2026-12-04T14:47:58Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-md; rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:37:37.978Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-md; rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:37:37.978Z"
+  previous_event_id: reg_a2e9f5b01dc7476c94ed72ccf6ac99c6

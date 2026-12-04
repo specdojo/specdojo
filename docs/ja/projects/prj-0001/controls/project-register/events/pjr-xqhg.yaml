@@ -41,3 +41,29 @@
     - field: derived_from
       from: ""
       to: '["PJR-41MS","PJR-C67R","PJR-X0TD"]'
+- v: 1
+  id: reg_5ad7d36bb0fe46dc9f76d50add8132af
+  ts: "2026-12-04T14:43:48Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a51d7338d5d246c4bcb3f50162762521
+- v: 1
+  id: reg_c8ebcd94617b4021b6eaa5a1b4d5cd33
+  ts: "2026-12-04T15:04:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:44:46.358Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5ad7d36bb0fe46dc9f76d50add8132af
