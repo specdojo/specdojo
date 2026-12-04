@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-geze-agy-session-windows-paths
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-04T22:55:14Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-04T23:35:32Z"
+  conclusion: agy に渡す許可・deny の read_file・write_file のパスを、公式の照合の規則（ドライブ文字を除き、区切りを / にそろえる）に合わせ、ドライブ直下の作業の場所の引数を C:/ のまま渡すよう直した。テストは OS によらず通る形に直し、Windows の形を Linux の上でも確かめる回帰テストを足した。push 後の Onboarding（run 47447479299、develop の 2bdd73ae9a）で、windows-git-bash を含む 5 つの job がすべて通った。照合の規則のため、別のドライブの同じパス（C:\work と D:\work）は agy の上で同じ指定になる
 ---
 
 # PJR-GEZE agy のセッションの設定を Windows のパスで正しく組み立て、テストを Windows で通す
