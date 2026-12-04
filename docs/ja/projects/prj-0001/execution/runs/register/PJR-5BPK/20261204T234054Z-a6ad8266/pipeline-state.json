@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-5BPK",
+  "run_id": "pjr-5bpk-20261204T234054Z-a6ad8266",
+  "updated_at": "2026-12-04T23:45:51.535Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "neon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T23:42:08.260Z",
+      "completed_at": "2026-12-04T23:44:49.008Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5BPK/20261204T234054Z-a6ad8266/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "hydrogen-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-04T23:45:08.815Z",
+      "completed_at": "2026-12-04T23:45:08.815Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5BPK/20261204T234054Z-a6ad8266/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "neon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T23:41:22.046Z",
+      "completed_at": "2026-12-04T23:42:08.257Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "neon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T23:45:32.455Z",
+      "completed_at": "2026-12-04T23:45:51.535Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5BPK/20261204T234054Z-a6ad8266/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5BPK/20261204T234054Z-a6ad8266/result.md"
+  }
+}
