@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-04T11:27:02.262Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の test-unit で tests/src/shared/specdojo-config.test.ts の「accepts an antigravity member (disabled: false / true)」2 件が、テストの名簿の member に schema が必須とする capabilities・proficiency・priority が無く、Schema validation failed で落ちた。テストの名簿を、ほかの member のテストと同じく必須のキーを持つ形に直し（期待する結果は antigravity の member が受け付けられること）、npm run test:unit を通す
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

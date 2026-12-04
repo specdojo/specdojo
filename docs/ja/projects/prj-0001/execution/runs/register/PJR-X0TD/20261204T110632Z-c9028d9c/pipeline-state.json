@@ -2,35 +2,59 @@
   "schema_version": 1,
   "task_id": "PJR-X0TD",
   "run_id": "pjr-x0td-20261204T110632Z-c9028d9c",
-  "updated_at": "2026-12-04T11:25:25.762Z",
+  "updated_at": "2026-12-04T11:34:20.817Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-04T11:07:34.147Z",
-      "completed_at": "2026-12-04T11:21:31.113Z",
+      "started_at": "2026-12-04T11:27:53.823Z",
+      "completed_at": "2026-12-04T11:31:46.311Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T110632Z-c9028d9c/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "gemma26-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-04T11:23:59.017Z",
-      "completed_at": "2026-12-04T11:25:25.762Z",
+      "attempts": 0,
+      "started_at": "2026-12-04T11:34:18.939Z",
+      "completed_at": "2026-12-04T11:34:18.939Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T110632Z-c9028d9c/result.md"
     },
     "prepare": {
       "status": "succeeded",
       "actor": "sol-executor",
-      "attempts": 1,
-      "started_at": "2026-12-04T11:06:54.043Z",
-      "completed_at": "2026-12-04T11:07:34.145Z",
+      "attempts": 2,
+      "started_at": "2026-12-04T11:27:15.826Z",
+      "completed_at": "2026-12-04T11:27:53.820Z",
       "artifact_ref": null
+    },
+    "integrate": {
+      "status": "failed",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T11:34:18.951Z",
+      "completed_at": "2026-12-04T11:34:20.817Z",
+      "artifact_ref": null,
+      "repos": {
+        "project": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume\nNo register bookkeeping was left in worktree /home/node/.cache/specdojo-sync/c27251a17ae48a5a/sync/register/58dcb83dc5fcd08e/worktree or branch project/prj-0001/sync/register; nothing was committed or pushed. If the remote branch is missing, create it from the project develop branch with specdojo register branch-push --project prj-0001 --sync register. Otherwise fix the cause above and run the command again."
+        }
+      }
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T110632Z-c9028d9c/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-X0TD/20261204T110632Z-c9028d9c/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-04T11:27:02.262Z",
+      "notes": [
+        "親の検証の test-unit で tests/src/shared/specdojo-config.test.ts の「accepts an antigravity member (disabled: false / true)」2 件が、テストの名簿の member に schema が必須とする capabilities・proficiency・priority が無く、Schema validation failed で落ちた。テストの名簿を、ほかの member のテストと同じく必須のキーを持つ形に直し（期待する結果は antigravity の member が受け付けられること）、npm run test:unit を通す"
+      ]
+    }
+  ]
 }
