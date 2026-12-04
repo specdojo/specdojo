@@ -240,6 +240,19 @@ providers:
         - "quota"
         - "premium request"
 
+  antigravity:
+    # PJR-HB6X で再び有効にした（2026-12-04）。セッションの権限は agent launch が作る。
+    max_concurrency: 1
+    command_template: >-
+      specdojo agent launch --provider antigravity --role {mode} -- --sandbox --model {model} -p
+      "$(cat)"
+    rate_limit_detection:
+      stderr_patterns:
+        - rate limit
+        - "429"
+        - quota
+        - RESOURCE_EXHAUSTED
+
   codex:
     # 1 回の起動の上限（PJR-K8F1、2026-11-23 indie の決定）。
     agent_timeout_seconds: 7200
