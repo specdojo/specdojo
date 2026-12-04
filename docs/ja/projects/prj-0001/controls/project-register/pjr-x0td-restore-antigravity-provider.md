@@ -28,6 +28,7 @@ PJR-HB6X の決定に従い、利用者自身のログインで改変してい�
 - 利用者の決定（2026-12-04、PJR-HB6X）: SpecDojo から改変していない agy を利用者自身のログインで起動する対応を戻し、prj-0001 の antigravity の agent の設定を再び有効にする
 - 0.10.0 で agy の対応を外した commit は f1071c571d（PJR-N6FQ）、prj-0001 の名簿・設定・起動のスクリプトを消した commit は c811d4c742
 - 外した後に、config scaffold と exec scaffold の --global は外した（PJR-1J3X）。--global は agy の user-level の設定のための指定だった
+- オーケストレーターの確かめ（2026-12-04）: 4 回目の作り直しの統合の後、PJR-SGPK を agy の neon-executor で流すと、47 秒で終了コード 0、変更 0 件、最後のメッセージと executor.log が空で終わった。同じ plan を使い捨ての worktree で渡すと、stderr に再び「a tool required the "command" permission that headless mode cannot prompt for, so it was auto-denied」と出た。どのコマンドが拒まれたかは agy の出力に出ない。読み取りのコマンドを足した後も、別のコマンド（npm view・curl・node・npx など）が許可に無いと見られる。X0TD は close せず review のまま残す
 
 ## 3. 完了条件
 
