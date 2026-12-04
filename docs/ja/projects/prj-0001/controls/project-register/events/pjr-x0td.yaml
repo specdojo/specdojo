@@ -150,3 +150,19 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_f07c12dc82a04ebb97efe61e98ea62a9
+- v: 1
+  id: reg_b34f88a8c9ef4f6495927e92456139e4
+  ts: "2026-12-04T11:35:55Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-x0td-restore-antigravity-provider.md; resolve and resume No register bookk…"
+      to: "-"
+  previous_event_id: reg_b8b96f046e884ad691282ae74e36ef63
