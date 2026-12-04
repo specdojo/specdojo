@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-04T15:12:24.766Z",
-    "completed_at": "2026-12-04T15:31:03.422Z",
+    "started_at": "2026-12-04T15:39:28.956Z",
+    "completed_at": "2026-12-04T15:40:38.689Z",
     "exit_code": 0,
     "attempts": 2
   },
@@ -141,164 +141,307 @@
       "status": "M"
     }
   ],
-  "attempt_changes": [
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bes-index.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-apply-verify.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-evaluation.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-proposal-approval.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-init-required.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-integration.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-planning-catalog-strategy-update.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-planning-schedule-event-update.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-required.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-response.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-conditional.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-edit.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-judgment-integration.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/product/010-business-specs/050-system-functions/sf-index.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ak5v-bps-mapping-check-after-bps.md",
-      "status": "M"
-    }
-  ],
+  "attempt_changes": [],
   "diff_summary": {
     "files_changed": 32,
-    "summary": ".../030-business-model/bes-index.md                |  19 ++-\n .../bps-config-change-apply-verify.md              |  25 ++--\n .../bps-config-change-evaluation.md                |  18 ++-\n .../bps-config-change-proposal-approval.md         |  21 ++--\n .../030-business-model/bps-deprecation-process.md  |  25 ++--\n .../030-business-model/bps-deprecation-storage.md  |  38 +++---\n .../bps-derived-document-wide.md                   |  11 +-\n .../bps-derived-project-scoped.md                  |  15 ++-\n .../030-business-model/bps-derived-standalone.md   |  12 +-\n .../030-business-model/bps-init-optional.md        |  31 +++--\n .../030-business-model/bps-init-required.md        |  40 +++----\n .../bps-parallel-isolation-work.md                 |  15 ++-\n .../bps-parallel-main-promotion.md                 |  34 +++---\n .../030-business-model/bps-parallel-required.md    |  34 +++---\n .../bps-parallel-sync-integration.md               |  25 ++--\n .../bps-planning-catalog-strategy-update.md        |  28 ++---\n .../bps-planning-schedule-event-update.md          |   6 +-\n .../030-business-model/bps-register-required.md    |  14 +--\n .../030-business-model/bps-register-response.md    |  13 +-\n .../bps-register-resume-audit.md                   |  13 +-\n .../bps-reporting-conditional.md                   |  13 +-\n .../bps-reporting-consistency-delegation.md        |  21 ++--\n .../bps-reporting-monitoring-detection.md          |  31 +++--\n .../030-business-model/bps-routine-job-run.md      |   9 +-\n .../bps-routine-register-schedule-cycle.md         |  47 ++++----\n .../030-business-model/bps-routine-required.md     |   5 +-\n .../030-business-model/bps-task-edit.md            |  12 +-\n .../bps-task-judgment-integration.md               |  26 ++--\n .../bps-task-selection-preparation.md              |  15 ++-\n .../030-business-model/bps-task-verification.md    |  30 +++--\n .../050-system-functions/sf-index.md               |  83 ++++++-------\n .../pjr-ak5v-bps-mapping-check-after-bps.md        | 132 ++++++++++++++++++++-\n .../20261204T151109Z-968e3252/pipeline-state.json  |  10 +-\n 33 files changed, 483 insertions(+), 388 deletions(-)"
+    "summary": ".../030-business-model/bes-index.md                |  19 ++-\n .../bps-config-change-apply-verify.md              |  25 ++--\n .../bps-config-change-evaluation.md                |  18 ++-\n .../bps-config-change-proposal-approval.md         |  21 ++--\n .../030-business-model/bps-deprecation-process.md  |  25 ++--\n .../030-business-model/bps-deprecation-storage.md  |  38 +++---\n .../bps-derived-document-wide.md                   |  11 +-\n .../bps-derived-project-scoped.md                  |  15 ++-\n .../030-business-model/bps-derived-standalone.md   |  12 +-\n .../030-business-model/bps-init-optional.md        |  31 +++--\n .../030-business-model/bps-init-required.md        |  40 +++----\n .../bps-parallel-isolation-work.md                 |  15 ++-\n .../bps-parallel-main-promotion.md                 |  34 +++---\n .../030-business-model/bps-parallel-required.md    |  34 +++---\n .../bps-parallel-sync-integration.md               |  25 ++--\n .../bps-planning-catalog-strategy-update.md        |  28 ++---\n .../bps-planning-schedule-event-update.md          |   6 +-\n .../030-business-model/bps-register-required.md    |  14 +--\n .../030-business-model/bps-register-response.md    |  13 +-\n .../bps-register-resume-audit.md                   |  13 +-\n .../bps-reporting-conditional.md                   |  13 +-\n .../bps-reporting-consistency-delegation.md        |  21 ++--\n .../bps-reporting-monitoring-detection.md          |  31 +++--\n .../030-business-model/bps-routine-job-run.md      |   9 +-\n .../bps-routine-register-schedule-cycle.md         |  47 ++++----\n .../030-business-model/bps-routine-required.md     |   5 +-\n .../030-business-model/bps-task-edit.md            |  12 +-\n .../bps-task-judgment-integration.md               |  26 ++--\n .../bps-task-selection-preparation.md              |  15 ++-\n .../030-business-model/bps-task-verification.md    |  30 +++--\n .../050-system-functions/sf-index.md               |  83 ++++++-------\n .../pjr-ak5v-bps-mapping-check-after-bps.md        | 132 ++++++++++++++++++++-\n .../20261204T151109Z-968e3252/pipeline-state.json  |  41 +++----\n .../PJR-AK5V/20261204T151109Z-968e3252/plan.md     |   6 +\n 34 files changed, 500 insertions(+), 408 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
       "command": "npm run -s validate:history-links",
       "status": "passed",
-      "summary": "exit 0"
+      "summary": "全件 valid。PJR-AK5V の個票も含む。"
     },
     {
       "source": "executor",
-      "command": "npx prettier --write (changed markdown)",
+      "command": "npx prettier --check docs/ja/product/010-business-specs/030-business-model/ docs/ja/product/010-business-specs/050-system-functions/sf-index.md docs/ja/projects/prj-0001/controls/project-register/pjr-ak5v-bps-mapping-check-after-bps.md",
       "status": "passed",
-      "summary": "変更した Markdown を整形した"
+      "summary": "All matched files use Prettier code style"
     },
     {
-      "source": "executor",
-      "command": "python3 tmp/ak5v/check_ids.py",
-      "status": "passed",
-      "summary": "29 文書の CDFD 列の ID はすべて CDFD に定義あり（対象外の bps-deliverable-evaluation の P-08-03 だけが誤り）"
-    },
-    {
-      "source": "executor",
-      "command": "npm run -s lint:md",
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
       "status": "not_applicable",
-      "summary": "親 runner の検証（lint-md）に任せ、executor では実行していない",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8742 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8742 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.12.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AK5V/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AK5V/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.12.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bes-index.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bes-index.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-apply-verify.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-apply-verify.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-evaluation.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-evaluation.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-proposal-approval.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-config-change-proposal-approval.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-init-required.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-init-required.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-integration.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-integration.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-planning-catalog-strategy-update.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-planning-catalog-strategy-update.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-planning-schedule-event-update.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-planning-schedule-event-update.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-register-required.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-required.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-register-response.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-response.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-conditional.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-conditional.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-task-edit.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-edit.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-task-judgment-integration.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-judgment-integration.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/050-system-functions/sf-index.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/050-system-functions/sf-index.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-ak5v-bps-mapping-check-after-bps.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ak5v-bps-mapping-check-after-bps.md",
       "reason": ""
     }
   ],
@@ -308,17 +451,23 @@
       "trigger": "rate_limit",
       "from_actor": "sol-executor",
       "to_actor": "opus-executor",
-      "resumed_at": "2026-12-04T15:12:27.385Z"
+      "resumed_at": "2026-12-04T15:39:31.846Z"
     }
   ],
-  "final_message": "BPS の 29 文書を CDFD・src と照合し、29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新した。CDFD 列の ID はすべて CDFD に定義のある ID になった。sf-index の Q-03 と、bes-index の主体の推定と bes-routine-due の留保は解消した。Q-01 と Q-02 は理由を更新し、Q-04 を追加した。照合では答えが出ない _ASSUMPTION_ が 6 文書に 9 件あり、その major 8 件は理由と扱う先を個票に書いて残した。bes-index の事実データとデータモデル・schema の照合は留保のまま。status・カタログ・CHANGELOG・BPS の 10 件の個票は変えていない。",
-  "completion_status": "incomplete",
-  "block_reason": "executor reported incomplete: BPS の 29 文書を CDFD・src と照合し、29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新した。CDFD 列の ID はすべて CDFD に定義のある ID になった。sf-index の Q-03 と、bes-index の主体の推定と bes-routine-due の留保は解消した。Q-01 と Q-02 は理由を更新し、Q-04 を追加した。照合では答えが出ない _ASSUMPTION_ が 6 文書に 9 件あり、その major 8 件は理由と扱う先を個票に書いて残した。bes-index の事実データとデータモデル・schema の照合は留保のまま。status・カタログ・CHANGELOG・BPS の 10 件の個票は変えていない。",
+  "final_message": "前回の試行で、BPS の 29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新済みである。再開の指示に従い、残りの検査（validate:history-links、prettier、`_TODO_` の確認）を流してすべて通った。照合で答えが出ない `_ASSUMPTION_` 9 件と major 8 件、bes-index の事実データとデータモデル・schema の照合は、個票の表に理由と扱う先を書いて残しており、完了条件を満たす。status・CHANGELOG・カタログ・BPS の 10 件の個票は変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "照合で答えが出ない `_ASSUMPTION_` 9 件（major 8 件、6 文書）は、個票の「grade の major の扱い」の表に理由と扱う先（PM・ARC・BA）を書いた。オーケストレーターが登録簿へ起票して追う。",
+    "bes-index の事実データとデータモデル・schema の照合は留保に残した。イベント処理・メッセージング設計に引き渡す前に、担当を決めて照合する必要がある。",
+    "sf-index の `Q-01`（`clis-index` が未作成のため CLI 列）、`Q-02`（対話型の起動を書く BPS がない）、`Q-04`（`bps-deliverable-evaluation` の `P-08-03`、本タスクの対象外）は留保に残した。",
+    "成果物カタログ `dct-business-model-bps.yaml` の概要と `bes-routine-due` の定義、`bps-routine-register-schedule-cycle` の `depends_on` は照合の結果と合わない。カタログは本タスクで変えていない。",
+    "直した BPS の 29 文書は、オーケストレーターが grade し直す。"
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AK5V/20261204T151109Z-968e3252/executor.log",
-      "bytes": 6908,
+      "bytes": 11582,
       "truncated": false
     }
   ]

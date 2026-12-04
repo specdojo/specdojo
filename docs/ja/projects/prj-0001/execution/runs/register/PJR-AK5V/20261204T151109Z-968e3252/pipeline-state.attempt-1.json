@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-AK5V",
+  "run_id": "pjr-ak5v-20261204T151109Z-968e3252",
+  "updated_at": "2026-12-04T15:31:03.648Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-04T15:12:24.766Z",
+      "completed_at": "2026-12-04T15:31:03.648Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AK5V/20261204T151109Z-968e3252/evidence.json",
+      "rate_limit_events": [
+        {
+          "action": "fallback",
+          "trigger": "rate_limit",
+          "from_actor": "sol-executor",
+          "to_actor": "opus-executor",
+          "resumed_at": "2026-12-04T15:12:27.385Z"
+        }
+      ]
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T15:11:40.683Z",
+      "completed_at": "2026-12-04T15:12:24.761Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AK5V/20261204T151109Z-968e3252/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AK5V/20261204T151109Z-968e3252/result.md"
+  }
+}
