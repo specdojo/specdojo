@@ -43,221 +43,273 @@ _TODO_: 実施すべき作業と、その作業が必要になった理由を 1�
 
 ## 4. 作業内容
 
-| No  | 作業                                          | 担当 | 状態 | メモ                                                                                                                   |
-| --- | --------------------------------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------------------- |
-| 1   | 関連設計・削除差分・現行 FAQ の確認           | DEV  | done | f1071c571d、c811d4c742 と削除前の起動実装を比較した                                                                    |
-| 2   | provider・起動・scaffold・雛形・schema の復元 | DEV  | done | shared skill 配布、参照先の読み取り制御を現行に合わせた。旧 run 配置と user-level 設定生成は戻さない                   |
-| 3   | テストと利用者向け文書の更新                  | DEV  | done | argv・権限・名簿・init・scaffold・Dev Container・limit を対象にした                                                    |
-| 4   | 保護設定の反映案とリリース記載案              | DEV  | done | 以下に記録。保護設定と CHANGELOG.md は未変更                                                                           |
-| 5   | 整形・追加検査                                | DEV  | done | 結果は executor evidence に記録。指定された型・lint・単体／統合テスト・schema の全件検査は親 runner が終了後に実行する |
+| No  | 作業                                     | 担当   | 状態 | メモ                                                                                                                                          |
+| --- | ---------------------------------------- | ------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | provider・起動・scaffold・配布雛形の復元 | DEV    | done | セッション権限・limit 検出、CLI、Dev Container、schema、README・設計・ガイドを更新した。                                                      |
+| 2   | 回帰テストと再開時の名簿修正             | DEV    | done | antigravity の一律拒否を削除。起動 argv・scaffold・名簿のテストを追加し、失敗した名簿に必須キーを補った。親 runner が単体テストを再実行する。 |
+| 3   | 保護設定・CHANGELOG の申し送り           | DEV    | done | 下記に未適用案と文案を記録した。                                                                                                              |
+| 4   | 実 agy の検証                            | 利用者 | open | ログインと利用枠を伴うため executor では実行できない。使い捨て環境での確認を申し送る。                                                        |
 
 ## 5. 対応結果
 
-### 実施内容
+### 実装と再開時の修正
 
-- `antigravity-session.ts` を復元し、役割別権限を一つの JSON で渡す。宣言済み task worktree だけを追加し、秘密情報・保護設定・Git 操作の拒否を保つ。現在の `references` へは読み取り許可と書き込み拒否を渡す。
-- `agent launch`・`orchestrator launch`・`init`・`config scaffold`・Dev Container・CLI 更新に agy を戻した。名簿の一律拒否を外し、schema の enum、配布用の名簿・exec-defaults・役割別設定を復元した。shared skill と難易度別 routing は現行コードを利用し、run 配置は変更していない。
-- README（日英）、設定・起動ガイド、コマンド／設定リファレンス、provider 設計と雛形説明を更新した。現行 FAQ（<https://antigravity.google/docs/faq>）（2026-12-04 確認）に合わせ、改変していない `agy -p` の tool／subagent 起動の許可と、資格情報の直接流用・runtime 改変／迂回・raw model proxy 化・共有／プール／転売の禁止を反映した。
-- `--global` と `settings.global.json` は復元しない。必要な user-level 設定のバックアップ・手動追加・拒否動作確認を `templates/antigravity/README.md` に記載した。
+Antigravity provider のセッション権限、agent／orchestrator 起動、init・scaffold・Dev Container、schema、配布雛形を復元した。user-level 設定生成と `--global` は復元せず、手動移行手順を配布 README に記載した。日英 README・設計・ガイドを更新し、起動 argv、権限、scaffold、名簿読込の回帰テストを追加した。
 
-### 保護された設定の反映案（未適用）
+2026-12-04 の親検証で失敗した `tests/src/shared/specdojo-config.test.ts` の2件は、テスト名簿の必須キー不足だった。`capabilities: [exec]`・`proficiency: expert`・`priority: 1` を既存 member と同じ形で補い、`disabled: false / true` の双方で antigravity member を受け付ける期待値は維持した。
 
-以下は利用者の承認後に対話型オーケストレーターが反映する。executor は `.specdojo/agent-members.yaml`・`.specdojo/exec-defaults.yaml`・`package.json`・agent 指示を変更していない。既存 routing は維持する。モデル ID は削除前の値なので、適用前に利用者自身の `agy models` で利用可能性を確認する。
+前回の evidence では親 runner の型検査・TS lint・変更 Markdown/frontmatter lint・図検査・docs/integration テスト・schema 検査は成功し、単体テストの上記2件が失敗した。修正後の `npm run test:unit` は pipeline の指定に従い親 runner が実行する。result・登録簿の状態・保護設定は executor では変更していない。
 
-`.specdojo/agent-members.yaml` の既存 `members` へ以下を追記する。`disabled` は省略して有効にし、reporter に `mode: report` を明示する。古い note の effort 指定や削除理由は戻さない。
+### 保護された設定の反映案
+
+以下は未適用の追加案であり、対話型オーケストレーターが利用者の承認後に反映する。既存の名簿要素・別名・routing は維持する。モデル ID は履歴の値なので、適用前に利用者自身の `agy models` で利用可否を確認する。
+
+`.specdojo/agent-members.yaml` の `members` に追加する11件（c811d4c742 の削除前を基に有効化し、reporter に `mode: report` を明示。古い effort・無効化理由の note は戻さない）:
 
 ```yaml
 members:
-  - {
-      "nickname": "flash-executor",
-      "display_name": "Antigravity Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "gemini-3.8-flash-medium",
-      "mode": "edit",
-      "stage_role": "executor",
-      "proficiency": "normal",
-      "priority": 4,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "critical-first",
-      "persona": "task-executor",
-    }
-  - {
-      "nickname": "flash-high-executor",
-      "display_name": "Antigravity Expert Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "gemini-3.8-flash-high",
-      "mode": "edit",
-      "stage_role": "executor",
-      "proficiency": "expert",
-      "priority": 5,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "critical-first",
-      "persona": "task-executor",
-    }
-  - {
-      "nickname": "argon-executor",
-      "display_name": "Antigravity Argon Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "gemini-4-argon-high",
-      "mode": "edit",
-      "stage_role": "executor",
-      "proficiency": "expert",
-      "priority": 4,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "critical-first",
-      "persona": "task-executor",
-    }
-  - {
-      "nickname": "flash-high-review-executor",
-      "display_name": "Antigravity Expert Review Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "gemini-3.8-flash-high",
-      "mode": "review",
-      "stage_role": "executor",
-      "proficiency": "expert",
-      "priority": 5,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "fifo",
-      "persona": "multi-viewpoint-reviewer",
-    }
-  - {
-      "nickname": "hydrogen-executor",
-      "display_name": "Antigravity Hydrogen Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "gemini-4-hydrogen-medium",
-      "mode": "edit",
-      "stage_role": "executor",
-      "proficiency": "normal",
-      "priority": 4,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "critical-first",
-      "persona": "task-executor",
-    }
-  - {
-      "nickname": "hydrogen-review-executor",
-      "display_name": "Antigravity Hydrogen Review Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "gemini-4-hydrogen-medium",
-      "mode": "review",
-      "stage_role": "executor",
-      "proficiency": "normal",
-      "priority": 4,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "fifo",
-      "persona": "multi-viewpoint-reviewer",
-    }
-  - {
-      "nickname": "flash-reporter",
-      "display_name": "Antigravity Reporter",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "gemini-3.8-flash-medium",
-      "mode": "report",
-      "stage_role": "reporter",
-      "proficiency": "normal",
-      "priority": 4,
-      "capabilities": [],
-      "scheduler_strategy": "fifo",
-      "persona": "execution-reporter",
-    }
-  - {
-      "nickname": "agy-sonnet-executor",
-      "display_name": "Antigravity Claude Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "claude-sonnet-5-5-medium",
-      "mode": "edit",
-      "stage_role": "executor",
-      "proficiency": "normal",
-      "priority": 4,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "critical-first",
-      "persona": "task-executor",
-    }
-  - {
-      "nickname": "agy-opus-executor",
-      "display_name": "Antigravity Claude Expert Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "claude-opus-5-5-high",
-      "mode": "edit",
-      "stage_role": "executor",
-      "proficiency": "expert",
-      "priority": 6,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "critical-first",
-      "persona": "task-executor",
-    }
-  - {
-      "nickname": "agy-opus-review-executor",
-      "display_name": "Antigravity Claude Expert Review Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "claude-opus-5-5-high",
-      "mode": "review",
-      "stage_role": "executor",
-      "proficiency": "expert",
-      "priority": 6,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "fifo",
-      "persona": "multi-viewpoint-reviewer",
-    }
-  - {
-      "nickname": "agy-gpt-oss-executor",
-      "display_name": "Antigravity GPT Executor",
-      "email": null,
-      "roles": [],
-      "type": "agent",
-      "provider": "antigravity",
-      "model": "gpt-oss-120b-medium",
-      "mode": "edit",
-      "stage_role": "executor",
-      "proficiency": "normal",
-      "priority": 4,
-      "capabilities": ["web_search"],
-      "scheduler_strategy": "critical-first",
-      "persona": "task-executor",
-    }
+  - nickname: flash-executor
+    priority: 4
+    display_name: Antigravity Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-3.8-flash-medium
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: flash-high-executor
+    priority: 5
+    display_name: Antigravity Expert Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-3.8-flash-high
+    mode: edit
+    stage_role: executor
+    proficiency: expert
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+      - complex-analysis
+      - architecture-judgment
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: argon-executor
+    priority: 4
+    display_name: Antigravity Argon Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-argon-high
+    mode: edit
+    stage_role: executor
+    proficiency: expert
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+      - complex-analysis
+      - architecture-judgment
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: flash-high-review-executor
+    priority: 5
+    display_name: Antigravity Expert Review Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-3.8-flash-high
+    mode: review
+    stage_role: executor
+    proficiency: expert
+    persona: multi-viewpoint-reviewer
+    focus:
+      - done-criteria-verification
+      - cross-viewpoint-consistency
+      - quality-assurance
+      - complex-analysis
+    capabilities:
+      - web_search
+    scheduler_strategy: fifo
+  - nickname: hydrogen-executor
+    priority: 4
+    display_name: Antigravity Hydrogen Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-hydrogen-medium
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: hydrogen-review-executor
+    priority: 4
+    display_name: Antigravity Hydrogen Review Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-hydrogen-medium
+    mode: review
+    stage_role: executor
+    proficiency: normal
+    persona: multi-viewpoint-reviewer
+    focus:
+      - done-criteria-verification
+      - cross-viewpoint-consistency
+      - quality-assurance
+    capabilities:
+      - web_search
+    scheduler_strategy: fifo
+  - nickname: flash-reporter
+    priority: 4
+    display_name: Antigravity Reporter
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-3.8-flash-medium
+    stage_role: reporter
+    proficiency: normal
+    persona: execution-reporter
+    focus:
+      - evidence-summarization
+      - structured-result-generation
+    capabilities: []
+    scheduler_strategy: fifo
+    mode: report
+  - nickname: agy-sonnet-executor
+    priority: 4
+    display_name: Antigravity Claude Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: claude-sonnet-5-5-medium
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: agy-opus-executor
+    priority: 6
+    display_name: Antigravity Claude Expert Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: claude-opus-5-5-high
+    mode: edit
+    stage_role: executor
+    proficiency: expert
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+      - complex-analysis
+      - architecture-judgment
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
+  - nickname: agy-opus-review-executor
+    priority: 6
+    display_name: Antigravity Claude Expert Review Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: claude-opus-5-5-high
+    mode: review
+    stage_role: executor
+    proficiency: expert
+    persona: multi-viewpoint-reviewer
+    focus:
+      - done-criteria-verification
+      - cross-viewpoint-consistency
+      - quality-assurance
+      - complex-analysis
+    capabilities:
+      - web_search
+    scheduler_strategy: fifo
+  - nickname: agy-gpt-oss-executor
+    priority: 4
+    display_name: Antigravity GPT Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gpt-oss-120b-medium
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    focus:
+      - task-execution
+      - document-creation
+      - implementation
+      - verification
+    capabilities:
+      - web_search
+    scheduler_strategy: critical-first
 ```
 
-`.specdojo/exec-defaults.yaml` の既存 `providers` に以下を追加する。並列度は 1 から再開し、旧 permission bypass は使わない。
+`.specdojo/exec-defaults.yaml` の `providers` に追加する節（セッション権限を作る `agent launch` 経由）:
 
 ```yaml
 providers:
   antigravity:
-    max_concurrency: 1
-    command_template: 'specdojo agent launch --provider antigravity --role {mode} -- --sandbox --model {model} -p "$(cat)"'
+    command_template: >-
+      specdojo agent launch --provider antigravity --role {mode} -- --sandbox --model {model} -p
+      "$(cat)"
     rate_limit_detection:
-      stderr_patterns: [rate limit, "429", quota, RESOURCE_EXHAUSTED]
+      stderr_patterns:
+        - rate limit
+        - "429"
+        - quota
+        - RESOURCE_EXHAUSTED
+    max_concurrency: 1
 ```
 
-`package.json` の既存 `scripts` に以下を追加する。現存する固定 worktree の起動ツールと SSOT を参照する。ローカルプロファイルがなければ配布原本へフォールバックする。配置する場合は承認後に scaffold の差分を確認して追加する。
+`package.json` の `scripts` に追加する4件（現在の `orchestrator launch` と共通指示を使う）:
 
 ```json
 {
@@ -270,16 +322,14 @@ providers:
 }
 ```
 
+### 実機確認の申し送り
+
+実 agy は認証・利用枠を伴うため未起動。秘密情報のない使い捨て project／product repository と task worktree で、設定の優先順位、edit・review・report・orchestrator の編集／command／MCP 制限、参照先・未宣言ルート・秘密情報・保護設定の拒否を確認する。続いて register pipeline の executor・親検証・reporter・統合の証跡を個票と result に記録する。具体的な確認項目は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] の実機確認手順に従う。
+
 ### CHANGELOG に書く事項
 
 - 区分: Added
 - 文案: Antigravity（agy）provider のセッション別権限、agent／orchestrator 起動、init・scaffold・Dev Container と配布雛形を復元。利用者自身のログインで改変していない公式 CLI を使い、user-level 設定生成（`--global`）は復元しない。
-
-### 検証と申し送り
-
-- 整形・履歴リンク・カタログ・配布データの個別 schema 検査は executor evidence に記録する。親 runner は指定された型・lint・単体／統合テスト・schema 検査を実行し、実績を result に追記する。executor は result を編集しない。
-- 実 agy は認証と利用枠を伴うため起動していない。承認後に秘密情報のない使い捨て project／product worktree で、CLI の argv 受け入れ、設定の優先順位、edit の書き込み、review／report の書き込み・command・MCP 拒否、参照先・未宣言ルート・秘密情報・保護設定の拒否を確認する。
-- 実機検証後に agy を指定した register pipeline の executor・親検証・reporter・統合までの証跡を記録する。利用可能なモデルと制限文言もこの時点で確認する。
 
 ## 6. 関連ドキュメント
 
