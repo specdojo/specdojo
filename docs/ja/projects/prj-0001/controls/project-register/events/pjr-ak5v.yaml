@@ -128,3 +128,16 @@
       from: "executor reported incomplete: BPS の 29 文書を CDFD・src と照合し、29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新した。CDFD 列の ID はすべて CDFD に定義のある ID になった。sf-index の Q-03 と、bes-index の主体の推定と bes-routine-due の留…"
       to: "-"
   previous_event_id: reg_8384cce77d39483696a715c3e401066d
+- v: 1
+  id: reg_33e5a6d023f2471d829ea6dfccddd6e5
+  ts: "2026-12-04T15:41:14Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T15:39:31.846Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_71cb279c3be44ede8e706e33a026617a
