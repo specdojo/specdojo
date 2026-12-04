@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_5e5f6ba17fc646e39b10951b0a2b4886
+- v: 1
+  id: reg_b032ca658979432ca5feaada0d63b3bf
+  ts: "2026-12-04T15:39:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・単体テスト・統合後の CLI の --check で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: index kata-column（--check なし）は受け付けたまま、index build で同じ結果になることを示す非推奨の警告を出す。--check は鮮度の検査として残し、警告を出さない（統合後の CLI で終了コード 0・警告なしを確かめた）。コマンドリファレンスの書き込みの案内を index build に替えた
+  previous_event_id: reg_802807f2cf9d4365bcdd9cf49c945f4e
