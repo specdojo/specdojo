@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: in-progress
   priority: low
   difficulty: medium
   registered_at: "2026-12-04T14:36:42Z"
