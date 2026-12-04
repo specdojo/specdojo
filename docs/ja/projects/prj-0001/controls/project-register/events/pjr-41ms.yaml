@@ -192,3 +192,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_bbe146a5667e4a1085e26d4005dc1a0a
+- v: 1
+  id: reg_9d6a6f96d64c4f9d9028f230b2e4b435
+  ts: "2026-12-04T10:28:01Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・統合後の CLI の出力で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: 互換の別名と古い指定（exec run --agent-config、register wait --conclusion、build --scope、grade run --stage-1-executor、init --devcontainer-preset none と -、register の --target に参照元を並べる旧入力）に、置き換え先を示す非推奨の警告を足した。受理と動きは変えていない。統合後の CLI で grade run --stage-1-executor の警告と、--by との両方指定の拒否が保たれていることを確かめた
+  previous_event_id: reg_a8fcdd443dd04be5a358286af85c3a33
