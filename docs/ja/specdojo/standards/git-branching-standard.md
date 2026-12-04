@@ -48,6 +48,15 @@ SpecDojo Unit を管理するリポジトリで、プロジェクト単位の変
 - 起動スクリプトは、既存 worktree の実際のブランチが `worktree/<name>` と一致することを確認します。不一致の場合は agent を起動せず、先に未コミット変更と独自 commit を確認して移行します。
 - Claude Code の `--worktree` は、ブランチを `worktree-<name>`、配置を `.claude/worktrees/<name>` に固定して他の agent と揃えられないため使用しません。全 agent で `git worktree add` を使用します。
 
+### 3.2. project ごとの常設の作業ツリー
+
+同じリポジトリで複数の project の run を並べて実行するときは、project ごとに常設の作業ツリーを用意します。`exec run` は実行時に checkout しているブランチを統合先とするため、project ごとにその `develop` を checkout した作業ツリーが必要になります。
+
+- **配置と対象ブランチ**: 最初の project は本体の作業ツリー（`<repo>`）を使い、2 つ目以降の project は `../<repo>-<project-id>` に配置して `project/<project-id>/develop` を checkout します。
+- **命名**: 隣に置く別のリポジトリ（例: `<repo>-lp` など）と区別するため、ディレクトリ名の末尾は必ず `<project-id>` とします。
+- **対話型 agent の常設 worktree との違い**: `3.1. 対話型 agent の常設 worktree` はエージェント隔離用の `worktree/<name>` ブランチを `../worktrees/<name>` に置くものであり、project の統合先 `project/<project-id>/develop` を常設する本節の作業ツリーとは目的・ブランチ・配置が異なります。
+- **`../worktrees/` に置かない理由**: `../worktrees/` は feature・exec など作っては消す worktree 専用とします。devcontainer の構成（`src/devcontainer/scaffold.ts` の mount 設定）では、リポジトリの親ディレクトリ（`..`）を bind mount する一方、`worktree_base`（既定 `../worktrees`）は名前付きの volume に mount されるため、ホストから見えず volume を削除すると中身も消えます。常設する project の作業ツリーは bind mount 範囲の `../<repo>-<project-id>` に置きます。
+
 ## 4. 分岐・統合の規範
 
 標準の変更経路は次のとおりです。
