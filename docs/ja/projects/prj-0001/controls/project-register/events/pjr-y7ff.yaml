@@ -73,3 +73,22 @@
       from: ""
       to: 承認
   previous_event_id: reg_0f64b1ccbdad4f069e7340fbc6a94534
+- v: 1
+  id: reg_344a9f1334a342d7b7a4306a2a3cc84d
+  ts: "2026-12-04T23:22:50Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: indie が会話で決めた（2026-12-05）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "候補 B': 3 つとも残し、routine（いつ）・job（何を・記録と統合）・orchestrator night（承認済み項目の実行と朝報告）の層として決め、ガイドに書く"
+  previous_event_id: reg_d71cd6e67504421aa5f727041f66d94b

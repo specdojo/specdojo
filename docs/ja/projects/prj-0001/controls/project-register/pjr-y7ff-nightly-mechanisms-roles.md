@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-y7ff-nightly-mechanisms-roles
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: question
-  item_status: open
+  item_status: decided
   priority: low
   owner: DEV
   registered_at: "2026-11-16T11:00:25Z"
   due_on: null
+  completed_at: "2026-12-04T23:22:50Z"
+  conclusion: "候補 B': 3 つとも残し、routine（いつ）・job（何を・記録と統合）・orchestrator night（承認済み項目の実行と朝報告）の層として決め、ガイドに書く"
   derived_from:
     - PJR-C5AF
   commit_type: docs
