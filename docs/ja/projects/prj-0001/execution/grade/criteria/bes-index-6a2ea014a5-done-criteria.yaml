@@ -2,12 +2,12 @@
 id: bes-index-grade-criteria
 document: bes-index
 path: docs/ja/product/010-business-specs/030-business-model/bes-index.md
-graded_at: "2026-12-04T15:45:05.749Z"
+graded_at: "2026-12-04T23:04:32.397Z"
 graded_by: sol-review-executor
-content_hash: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+content_hash: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
 summary:
-  satisfied: 0
-  unsatisfied: 4
+  satisfied: 2
+  unsatisfied: 2
   total: 4
 criteria:
   - id: DC-001
@@ -15,26 +15,24 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: P-05 の定時起動・即時実行指示と、P-11 の登録項目の完了照合経路が一覧に反映されていない。
+    status: satisfied
   - id: DC-002
     text: イベント一覧のスコープを承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: unsatisfied
-    reason: 14領域という範囲は明示されるが、起点イベントの欠落とカタログの10領域表記との不一致が残り、現行一覧の範囲を承認する材料が揃っていない。
+    status: satisfied
   - id: DC-003
     text: イベント駆動設計・メッセージング設計の入力として参照できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: unsatisfied
-    reason: 本文87行で事実データを設計の確定入力から除外しており、データモデル・schema との照合結果がない。
+    reason: 事実データとデータモデル・schema の照合、および派生生成要求の重なり方の確定または明示的な利用制限が不足している。
   - id: DC-004
     text: イベントベースのテスト設計への網羅性が確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
     status: unsatisfied
-    reason: 本文91行でテスト設計の観点としての確認を未実施と明示し、起点イベントの欠落と派生要求の重複回数も未解決である。
+    reason: 18行の発生・不成立・境界をテスト仕様と照合した QE の確認証跡と、派生生成要求が重なる場合の期待回数が不足している。
