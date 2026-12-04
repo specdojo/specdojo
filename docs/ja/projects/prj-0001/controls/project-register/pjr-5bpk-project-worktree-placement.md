@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: ARC
@@ -40,14 +40,28 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                       | 担当 | 状態 | メモ                                                                          |
+| --- | ------------------------------------------------------------------------------------------ | ---- | ---- | ----------------------------------------------------------------------------- |
+| 1   | `git-branching-standard` に project ごとの常設の作業ツリーと `../worktrees/` の規範を追記  | ARC  | done | 3.2 節を追加し、`src/devcontainer/scaffold.ts` の mount 設定を根拠として明記  |
+| 2   | `branch-workflow-guide` の「複数projectを並行する」に作成手順と `external_projects` を追記 | ARC  | done | `git worktree add` の例と `external_projects` の `path` / `project_id` を追記 |
+| 3   | `pm-orchestrator-playbook` の該当箇所との整合を確認し、CHANGELOG 案を対応結果へ記録        | ARC  | done | 運用メモに食い違いなし（変更不要）。CHANGELOG に書く事項を第 5 節へ記録       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容・成果物:
+  - `docs/ja/specdojo/standards/git-branching-standard.md`: 「3.2. project ごとの常設の作業ツリー」を追加した。同じリポジトリで複数 project の run を並べるときの配置（最初の project は本体 `<repo>`、2 つ目以降は `../<repo>-<project-id>`）、checkout 対象（`project/<project-id>/develop`）、末尾を `<project-id>` とする命名規則、対話型 agent の常設 worktree（`worktree/<name>`）との違い、`../worktrees/` を feature・exec など作っては消す worktree 専用とする理由（`src/devcontainer/scaffold.ts` の mount 設定で親ディレクトリ `..` が bind mount、`worktree_base`（既定 `../worktrees`）が名前付き volume に置かれてホストから見えないこと）を明記した。
+  - `docs/ja/specdojo/guides/branch-workflow-guide.md`: 「8. 複数projectを並行する」に、`git worktree add ../<repo>-<project-id> project/<project-id>/develop` の作成例と、`.specdojo/specdojo.config.json` の `external_projects`（`path`・`project_id`）がその置き場を指す設定例を追記した。
+  - `docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md`: `../specdojo-prj-0002`、`external_projects`、`../worktrees` の named volume の記述を確認し、今回の規範・ガイドとの食い違いがないため変更していない。
+- 残課題: なし。
+
+### CHANGELOG に書く事項
+
+- 区分: `型と文書`
+- 文案: `git-branching-standard` と `branch-workflow-guide` に、同じリポジトリで複数の project を並行するときの project ごとの常設の作業ツリー（`../<repo>-<project-id>`）の置き場・作成手順・`external_projects` の設定と、`../worktrees/` を一時 worktree 専用とする理由を追記しました（PJR-5BPK）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:git-branching-standard|Git ブランチ運用標準]]
+- [[specdojo:branch-workflow-guide|ブランチワークフローガイド]]
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]
+- [[prj-0001:pm-orchestrator-playbook|prj-0001 のオーケストレーター運用メモ]]
