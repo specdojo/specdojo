@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { specdojoPackageRootDir } from "../shared/package-paths.js";
 import {
   isAgentProtectedConfigPath,
@@ -80,6 +80,13 @@ function canonicalRoot(root: string): string {
   return normalized.replace(/\/$/u, "") + "/";
 }
 
+function permissionRoot(root: string): string {
+  // agy normalizes Windows permission targets by removing the drive and using `/`.
+  // Keep the drive in workspace arguments and filesystem lookups.
+  // https://antigravity.google/docs/permissions?tab=cli
+  return sep === "\\" ? root.replace(/^[A-Za-z]:/u, "") : root;
+}
+
 /** One settings object per launch: never read or modify the user's global settings. */
 export function buildAntigravitySession(options: {
   role: AntigravityRole;
@@ -128,9 +135,10 @@ export function buildAntigravitySession(options: {
   }
 
   const references = [...new Set((options.referenceRoots ?? []).map(canonicalRoot))];
-  for (const root of [...new Set([...roots, ...references])]) {
+  for (const workspaceRoot of [...new Set([...roots, ...references])]) {
+    const root = permissionRoot(workspaceRoot);
     permissions.allow.push(`read_file(${root})`);
-    if (references.includes(root)) permissions.deny.push(`write_file(${root})`);
+    if (references.includes(workspaceRoot)) permissions.deny.push(`write_file(${root})`);
     else if (role === "edit" || role === "orchestrator")
       permissions.allow.push(`write_file(${root})`);
     for (const secret of [
@@ -160,8 +168,8 @@ export function buildAntigravitySession(options: {
     }
     permissions.deny.push(`write_file(${root}.git)`);
     if (role !== "orchestrator") {
-      const discovered = existsSync(root)
-        ? readdirSync(root).filter(isAgentProtectedConfigPath)
+      const discovered = existsSync(workspaceRoot)
+        ? readdirSync(workspaceRoot).filter(isAgentProtectedConfigPath)
         : [];
       for (const protectedPath of new Set([
         ...PROTECTED_DIRECTORY_PREFIXES,
@@ -261,7 +269,10 @@ export function antigravitySessionArguments(options: {
   }
   return [
     ...args,
-    ...roots.flatMap((root) => ["--add-dir", root.replace(/\/$/u, "") || "/"]),
+    ...roots.flatMap((root) => [
+      "--add-dir",
+      sep === "\\" && root.endsWith(":/") ? root : root.replace(/\/$/u, "") || "/",
+    ]),
     "--settings",
     JSON.stringify(settings),
   ];

@@ -8,8 +8,10 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { join, win32 } from "node:path";
+import type * as NodePath from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { antigravityPermissionPath, resolvedSlashPath } from "../../helpers/platform-path.js";
 import {
   antigravityRole,
   antigravitySessionArguments,
@@ -20,8 +22,22 @@ import {
   PROTECTED_EXACT_PATHS,
 } from "../../../src/exec/agent-protected-config.js";
 
+const platform = vi.hoisted(() => ({ windows: false }));
+vi.mock("node:path", async (importOriginal) => {
+  const actual = await importOriginal<typeof NodePath>();
+  return {
+    ...actual,
+    resolve: (...paths: string[]) =>
+      platform.windows ? actual.win32.resolve(...paths) : actual.resolve(...paths),
+    get sep() {
+      return platform.windows ? "\\" : actual.sep;
+    },
+  };
+});
+
 const fixtures: string[] = [];
 afterEach(() => {
+  platform.windows = false;
   for (const root of fixtures.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 
@@ -55,8 +71,8 @@ describe("Antigravity session permissions", () => {
         "command(gh)",
         "command(rm -rf)",
         "command(sudo)",
-        `write_file(${cwd}/package.json)`,
-        `read_file(${cwd}/.env)`,
+        `write_file(${antigravityPermissionPath(cwd, "package.json")})`,
+        `read_file(${antigravityPermissionPath(cwd, ".env")})`,
       ]),
     );
     if (local) {
@@ -142,8 +158,12 @@ describe("Antigravity session permissions", () => {
       cwd: "/project",
       repoRoots: ["/task/app", "/task/app"],
     });
-    expect(roots).toEqual(["/project/", "/task/app/"]);
-    for (const root of roots) {
+    expect(roots).toEqual([
+      `${resolvedSlashPath("/project")}/`,
+      `${resolvedSlashPath("/task/app")}/`,
+    ]);
+    for (const workspaceRoot of roots) {
+      const root = `${antigravityPermissionPath(workspaceRoot)}/`;
       expect(settings.permissions.allow).toContain(`write_file(${root})`);
       expect(settings.permissions.deny).toContain(`read_file(${root}.env)`);
       expect(settings.permissions.deny).toContain(`read_file(${root}secrets/)`);
@@ -170,7 +190,9 @@ describe("Antigravity session permissions", () => {
       expect(settings.permissions.deny).toEqual(
         expect.arrayContaining(["write_file(*)", "command(*)", "mcp(*)", "unsandboxed(*)"]),
       );
-      expect(settings.permissions.allow).toContain("read_file(/product/)");
+      expect(settings.permissions.allow).toContain(
+        `read_file(${antigravityPermissionPath("/product")}/)`,
+      );
     },
   );
 
@@ -180,9 +202,15 @@ describe("Antigravity session permissions", () => {
       cwd: "/project",
       repoRoots: ["/product"],
     });
-    expect(settings.permissions.allow).toContain("write_file(/product/)");
-    expect(settings.permissions.deny).not.toContain("write_file(/product/package.json)");
-    expect(settings.permissions.deny).toContain("read_file(/product/.env)");
+    expect(settings.permissions.allow).toContain(
+      `write_file(${antigravityPermissionPath("/product")}/)`,
+    );
+    expect(settings.permissions.deny).not.toContain(
+      `write_file(${antigravityPermissionPath("/product", "package.json")})`,
+    );
+    expect(settings.permissions.deny).toContain(
+      `read_file(${antigravityPermissionPath("/product", ".env")})`,
+    );
     expect(settings.permissions.deny).toContain("command(git push)");
   });
 
@@ -190,7 +218,7 @@ describe("Antigravity session permissions", () => {
     const cwd = mkdtempSync(join(tmpdir(), "specdojo-agy-session-"));
     fixtures.push(cwd);
     mkdirSync(join(cwd, "product"));
-    symlinkSync(join(cwd, "product"), join(cwd, "alias"));
+    symlinkSync(join(cwd, "product"), join(cwd, "alias"), "junction");
     writeFileSync(join(cwd, "product", "commitlint.config.cts"), "");
     const { roots, settings } = buildAntigravitySession({
       role: "edit",
@@ -198,7 +226,9 @@ describe("Antigravity session permissions", () => {
       repoRoots: [join(cwd, "product"), join(cwd, "alias")],
     });
     expect(roots).toHaveLength(2);
-    expect(settings.permissions.deny).toContain(`write_file(${cwd}/product/commitlint.config.cts)`);
+    expect(settings.permissions.deny).toContain(
+      `write_file(${antigravityPermissionPath(cwd, "product", "commitlint.config.cts")})`,
+    );
   });
 
   it.each(['{"permissions":{"deny":"all"}}', '{"permissions":[]}', "[]", "invalid JSON"])(
@@ -269,7 +299,92 @@ describe("Antigravity session permissions", () => {
     });
     expect(args.slice(0, 2)).toEqual(["-p", prompt]);
     expect(args.filter((arg) => arg === "--settings")).toHaveLength(1);
-    expect(args.filter((arg) => arg === "/product")).toHaveLength(1);
+    expect(args.filter((arg) => arg === resolvedSlashPath("/product"))).toHaveLength(1);
     expect(JSON.parse(args.at(-1)!)).toHaveProperty("permissions");
+  });
+
+  describe("Windows path resolution on every host", () => {
+    it.each(["C:\\work\\project", "C:/work/project", "c:\\work\\project"])(
+      "uses drive-free permission targets for %s and retains workspace drives",
+      (cwd) => {
+        platform.windows = true;
+        const args = antigravitySessionArguments({
+          role: "edit",
+          cwd,
+          repoRoots: ["D:\\work\\product", "D:/work/product"],
+          referenceRoots: ["E:\\reference\\library"],
+          providerArgs: ["--add-dir", "D:\\work\\product"],
+        });
+        expect(args.slice(0, -2)).toEqual([
+          "--add-dir",
+          win32.resolve(cwd).replaceAll("\\", "/"),
+          "--add-dir",
+          "D:/work/product",
+          "--add-dir",
+          "E:/reference/library",
+        ]);
+        const { permissions } = JSON.parse(args.at(-1)!);
+        expect(permissions.allow).toEqual(
+          expect.arrayContaining([
+            "read_file(/work/project/)",
+            "write_file(/work/project/)",
+            "read_file(/work/product/)",
+            "write_file(/work/product/)",
+            "read_file(/reference/library/)",
+          ]),
+        );
+        expect(permissions.allow).not.toContain("write_file(/reference/library/)");
+        expect(permissions.deny).toEqual(
+          expect.arrayContaining([
+            "read_file(/work/project/.env)",
+            "read_file(/work/product/secrets/)",
+            "write_file(/work/product/package.json)",
+            "write_file(/work/product/.github/workflows/)",
+            "write_file(/work/product/.git)",
+            "write_file(/reference/library/)",
+            "read_file(/reference/library/.env)",
+          ]),
+        );
+        expect(
+          permissions.allow.filter((rule: string) => rule === "write_file(/work/product/)"),
+        ).toHaveLength(1);
+      },
+    );
+
+    it.each(["C:\\", "C:/"])("preserves an absolute drive root in --add-dir: %s", (cwd) => {
+      platform.windows = true;
+      const args = antigravitySessionArguments({
+        role: "orchestrator",
+        cwd,
+        repoRoots: [],
+        providerArgs: [],
+      });
+      expect(args.slice(0, 2)).toEqual(["--add-dir", "C:/"]);
+      expect(JSON.parse(args.at(-1)!).permissions.deny).toContain("read_file(/.env)");
+    });
+
+    it("does not accept an undeclared drive with the same path", () => {
+      platform.windows = true;
+      expect(() =>
+        antigravitySessionArguments({
+          role: "edit",
+          cwd: "C:\\work\\project",
+          repoRoots: ["D:\\work\\product"],
+          providerArgs: ["--add-dir=E:/work/product"],
+        }),
+      ).toThrow(/Undeclared/);
+    });
+
+    it("keeps reference deny rules when drive-free permission targets coincide", () => {
+      platform.windows = true;
+      const { settings } = buildAntigravitySession({
+        role: "orchestrator",
+        cwd: "C:\\work\\project",
+        repoRoots: ["D:\\work\\product"],
+        referenceRoots: ["E:/work/product"],
+      });
+      expect(settings.permissions.allow).toContain("write_file(/work/product/)");
+      expect(settings.permissions.deny).toContain("write_file(/work/product/)");
+    });
   });
 });

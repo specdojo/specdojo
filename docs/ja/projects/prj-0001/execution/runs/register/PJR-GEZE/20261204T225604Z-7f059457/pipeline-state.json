@@ -2,35 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-GEZE",
   "run_id": "pjr-geze-20261204T225604Z-7f059457",
-  "updated_at": "2026-12-04T23:05:12.716Z",
+  "updated_at": "2026-12-04T23:12:27.235Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-04T22:57:19.739Z",
-      "completed_at": "2026-12-04T23:02:13.331Z",
+      "started_at": "2026-12-04T23:07:06.131Z",
+      "completed_at": "2026-12-04T23:08:22.881Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-04T23:05:03.958Z",
-      "completed_at": "2026-12-04T23:05:12.716Z",
+      "attempts": 0,
+      "started_at": "2026-12-04T23:11:30.569Z",
+      "completed_at": "2026-12-04T23:11:30.569Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-04T22:56:32.908Z",
-      "completed_at": "2026-12-04T22:57:19.736Z",
+      "started_at": "2026-12-04T23:12:05.205Z",
+      "completed_at": "2026-12-04T23:12:27.235Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-04T23:07:06.115Z",
+      "notes": [
+        "親の検証の lint-ts が error 1 件で落ちた。tests/src/exec/antigravity-session.test.ts の 26 行目付近の import() 型注釈（@typescript-eslint/consistent-type-imports）を、ファイルの先頭の import type に置き換える。ほかの変更は前回のままでよい。直したら完了として報告する"
+      ]
+    }
+  ]
 }
