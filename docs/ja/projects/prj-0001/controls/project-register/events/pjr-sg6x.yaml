@@ -79,3 +79,16 @@
       from: grade run を exec run と同じく既定で worktree で流し、結果を worktree のブランチに commit して run の最後に統合先へ 1 回で取り込む。流している間、本体の作業ツリーを clean に保つ。--no-worktree で今の動き（本体で文書ごとに commit）を選べる
       to: grade run に exec run と同じ --worktree・--in-place と exec-defaults の設定を足し、worktree のときは結果を worktree のブランチに commit して run の最後に統合先へ 1 回で取り込む。流している間、本体の作業ツリーを clean に保つ。prj-0001 は設定で worktree を既定にする
   previous_event_id: reg_b1e49238da4d40e99e5a3c6b370f8fda
+- v: 1
+  id: reg_8d1566a774574d2a9637dbaf5f1393ee
+  ts: "2026-12-05T23:17:49Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_d60974d76f3c46da8755158376ab3f0a
