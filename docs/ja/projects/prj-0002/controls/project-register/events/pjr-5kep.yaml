@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_7d3d4925ad4f4973ac76dbb3d0517bfa
+  ts: "2026-12-05T09:59:13Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: evidence.json のない 2 つの run の記録を直し、prj-0002 の記録の検査を通す
+    - field: description
+      from: ""
+      to: v0.13.0 の取り込みの後、exec validate --project prj-0002 --records-only が、途中で止まって統合されなかった AEDP と TC7V の run の evidence.json がないことで失敗する
+    - field: input
+      from: ""
+      to: '["v0.13.0 を prj-0002 の develop に取り込んだ（74d11451d8、2026-12-05）後、exec validate --project prj-0002 --records-only が 2 件の ERROR（[missing] required run record is missing or not a regular file）で失敗する。対象は PJR-AEDP/pjr-aedp-20261129T031017Z-6c618af1/evidence.json と PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/evidence.json。","どちらも途中で止まって統合されなかった run の記録で、plan.md・result.md・pipeline-state.json だけがある。AEDP の run は executor が package.json を編集できずに止まり、orchestrator が直接直して close した。TC7V の 1 回目の run は 2 回目で流し直した。","v0.13.0 で記録の配置の検査が厳しくなった（prj-0001 の PJR-1ZQK など）ため、前は通っていた古い記録が引っかかるようになったと見ている。push の hook と CI は --project prj-0001 で検査するため、今は push を止めない。","担当は DEV、期限は 2026-12-17（indie の判断、2026-12-05）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
