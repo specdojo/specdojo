@@ -98,3 +98,6 @@ prj-0002 の作業ツリーは specdojo 本体のリポジトリにあるが、p
 - prj-0001 で直した本体の変更は、prj-0001 の develop を prj-0002 の develop へ取り込んで受け取る。
 - `specdojo.config.json` の prj-0002 の `repos` に specdojo-assets が残っていても、prj-0002 では specdojo-assets を変えない。`repos` から外すかは、specdojo-assets の project を作るときに決める。
 - 本体の修正にあたる項目を prj-0002 で起票していたら、prj-0001 に起票し直し、prj-0002 の項目は移した先を書いて reject する。
+- prj-0002 の develop の設定は、prj-0002 を主（`current_project`）にし、prj-0001 を `external_projects.prj-0001`（既定の置き場 `../specdojo-prj-0001`）として宣言する（PJR-7QR8、2026-12-05）。`--project` を付けないコマンドは prj-0002 を相手に動く。
+- 本体の作業ツリー（`../specdojo`）が prj-0001、linked worktree の `specdojo-prj-0002` が prj-0002 を扱う端末では、prj-0002 の worktree の `.specdojo/specdojo.local.config.json`（git の管理外）で `external_projects.prj-0001.path` を `.` に差し替える。外部の project の置き場は、linked worktree でも主の作業ツリーから解決されるためである。本体の作業ツリーが prj-0002 の端末では、手元の設定は要らない。
+- prj-0001 の develop を取り込むときに `.specdojo/specdojo.config.json` が衝突したら、prj-0002 を主にする形を保って解く。
