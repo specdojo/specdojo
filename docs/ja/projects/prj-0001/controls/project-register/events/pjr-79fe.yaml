@@ -90,3 +90,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ebb9959e70be473a9c0b61869beb57b2
+- v: 1
+  id: reg_e81ad32a60c24e9d892bea54b753eb0f
+  ts: "2026-12-05T08:45:46Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 版の反映・リリース前の検査・配布物の確かめの結果を記録
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 検査（オーケストレーターが確かめる）
+    - field: section
+      from: ""
+      to: 配布物を確かめる手順
+  previous_event_id: reg_e716ca823fd145668add8dac58791bd6
