@@ -54,3 +54,16 @@
       from: "-"
       to: '["PJR-QTTK"]'
   previous_event_id: reg_0e3adb09ee484eeeb94dc63bdcd6c2dd
+- v: 1
+  id: reg_919e96f1f3bd4746a16b6443ee6bc3d8
+  ts: "2026-12-05T05:30:59Z"
+  action: start
+  actor: carbon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f82a070da837461d8e2e3c2fceada414
