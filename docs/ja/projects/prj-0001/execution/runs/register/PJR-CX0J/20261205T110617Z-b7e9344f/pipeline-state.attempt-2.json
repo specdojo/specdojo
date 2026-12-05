@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-CX0J",
+  "run_id": "pjr-cx0j-20261205T110617Z-b7e9344f",
+  "updated_at": "2026-12-05T11:23:43.313Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T11:17:12.039Z",
+      "completed_at": "2026-12-05T11:20:13.784Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-CX0J/20261205T110617Z-b7e9344f/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-05T11:23:30.734Z",
+      "completed_at": "2026-12-05T11:23:43.313Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-CX0J/20261205T110617Z-b7e9344f/result.md"
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-CX0J/20261205T110617Z-b7e9344f/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-CX0J/20261205T110617Z-b7e9344f/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T11:17:12.025Z",
+      "notes": [
+        "前回の agy の executor は、雛形・init・provider-scaffold・ガイド・README・テスト・個票を Gemini 4 と gemini-pro-orchestrator 系へ書き換えたが、sandbox でコマンドを起動できず（connecting to sandbox の失敗）、検査も result も済んでいない。worktree に残った変更を完了条件に照らして確かめ、足りないところを直し、grep での確認と指定の検査を流して result と個票の対応結果を仕上げる。"
+      ]
+    }
+  ]
+}

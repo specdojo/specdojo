@@ -1,0 +1,59 @@
+parent validation: test-integration
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.13.0 test:integration
+> vitest run --config vitest.integration.config.ts tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts
+
+
+ RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+
+[parent-validation:test-file] {"event":"start","file":"tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts"}
+ ❯ tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts (11 tests | 1 failed) 908ms
+   ❯ specdojo-docs-lint dependency discovery (11)
+     × runs real markdownlint from an external linked worktree using its files and config 377ms
+     ✓ falls back to the main checkout for markdownlint 70ms
+     ✓ falls back to the main checkout for remark 64ms
+     ✓ prefers a package in a linked worktree's ancestors over the main checkout 63ms
+     ✓ keeps ordinary parent discovery working without Git 39ms
+     ✓ resolves this package's repository despite foreign hook Git environment variables 90ms
+     ✓ retains the missing-package error for unavailable Git 46ms
+     ✓ retains the missing-package error for non-Git directory 25ms
+     ✓ retains the missing-package error for missing main dependency 47ms
+     ✓ does not hide an invalid local bin declaration with the main checkout dependency 47ms
+     ✓ retains the missing-package error when a separate Git directory cannot locate a main checkout 39ms
+[parent-validation:test-file] {"event":"end","file":"tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts","duration_ms":908}
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  20:14:21
+   Duration  1.07s (tests 91%, transform 7%, setup 1%, import 1%)
+
+
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts > specdojo-docs-lint dependency discovery > runs real markdownlint from an external linked worktree using its files and config
+AssertionError: expected 'input.md:3 error MD001/heading-increm…' to contain 'input.md:3 MD001'
+
+- Expected
++ Received
+
+- input.md:3 MD001
++ input.md:3 error MD001/heading-increment Heading levels should only increment by one level at a time [Expected: h2; Actual: h3]
++
+
+ ❯ tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts:91:29
+     89|     const rejected = runLint(worktree);
+     90|     expect(rejected.status).toBe(1);
+     91|     expect(rejected.stderr).toContain("input.md:3 MD001");
+       |                             ^
+     92|     expect(existsSync(join(worktree, "node_modules"))).toBe(false);
+     93|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

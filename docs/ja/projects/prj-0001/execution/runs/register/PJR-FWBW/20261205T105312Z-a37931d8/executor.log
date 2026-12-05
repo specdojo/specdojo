@@ -1,0 +1,29 @@
+PJR-FWBW の修正を入れました。止まって統合されなかった run の記録は、`exec validate --records-only` でも pre-push の検査でも、記録の欠けとして扱われなくなります。evidence がない成功した run は今までどおり ERROR になります。編集した単体テストと commit tree の統合テストは通りました。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` の全件実行は、この後の親 runner に任せています。
+
+- **除外の条件**: `plan.md`・`result.md`・`pipeline-state.json` が通常のファイルとしてあり、`evidence.json` がない run が対象です。さらに、state のいずれかの段が `blocked` か `failed` で、`running` の段がないことを条件にしています。state が読めない場合や、`stages` がない・空の場合は除外せず、今までどおり欠けとします。
+- **`--commit <rev>` の検査**: `src/exec/validate-records-commit.ts` で、`result.md` に加えて `pipeline-state.json` の中身も commit の tree から書き出すようにしました。作業ツリーと同じ判定になり、作業ツリー側の state は読みません。
+- **文書**: コマンドリファレンスの `exec validate` の除外条件の段落に、止まった run の条件を足しました。条件を並べている一覧が `plan-result-lifecycle-guide.md` にもあったので、同じ条件を足しています。
+- **テスト**: prj-0002 の PJR-AEDP・PJR-TC7V と同じ形（prepare `succeeded`・executor `blocked`・reporter `pending`・evidence なし）と、`failed` で止まった記録は通ることを確かめました。段がすべて `succeeded`、`running` の段が残る、state が壊れている、`stages` がない記録は欠けになります。`exec validate --records-only` と、commit の tree を使う経路の両方で同じ結果です。
+- **個票**: 対応結果に、解決内容・確認結果・再発防止策と「CHANGELOG に書く事項」（区分は不具合修正、行の文案つき）を書きました。関連ドキュメントも埋めました。`CHANGELOG.md` 本体は変えていません。
+
+**決めてほしいこと**: 除外は `acceptStoppedRuns` という指定を付けたときだけ働くようにし、付けているのは `exec validate` と pre-push の検査が通る経路だけです。trailing records の commit（`trailing-records.ts`）と強制再開の片付け（`register-restart.ts`）は、Git 上にファイルがあるかで判定していて state の中身を読めないため、今までどおりの判定のままです。こちらも止まった run を受け入れるかどうかは、別の項目で決めてください。
+
+**検証の結果**
+- 単体テスト `tests/src/exec/validate-records.test.ts`：36 件すべて通過
+- 統合テスト `tests/src/exec/validate-records-commit.integration.test.ts`：8 件すべて通過
+- 変更した TypeScript への ESLint：通過
+- 変更した Markdown 3 件への markdownlint：問題 0 件
+- `npm run validate:history-links`：通過
+
+変更したファイル：
+- `src/exec/validate-records.ts`
+- `src/exec/validate-records-commit.ts`
+- `tests/src/exec/validate-records.test.ts`
+- `tests/src/exec/validate-records-commit.integration.test.ts`
+- `docs/ja/specdojo/references/command-reference.md`
+- `docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-fwbw-stopped-run-records-block-push.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`missingRunRecords` に止まった run（plan・result・state あり、evidence なし、いずれかの段が `blocked` か `failed` で `running` の段がない）の除外を足した。読めない・形の違う state は除外しない。除外は `acceptStoppedRuns` 指定時だけ働き、`validateRunRecordLayout` だけが付ける。`--commit` の検査は `pipeline-state.json` の中身を commit の tree から書き出すようにした。コマンドリファレンスとライフサイクルガイドに条件を足し、単体テストと commit tree の統合テストを追加し、個票の対応結果（CHANGELOG の文案つき）と関連ドキュメントを埋めた。確認済みの成果物: src/exec/validate-records.ts、src/exec/validate-records-commit.ts、2 つのテストファイル、docs/ja/specdojo/references/command-reference.md、docs/ja/specdojo/guides/plan-result-lifecycle-guide.md、個票。未確認: 親 runner が流すリポジトリ全件の検査。","handoff":["`acceptStoppedRuns` は `validateRunRecordLayout` だけが付ける（`exec validate` の通常・`--records-only`・`--commit` と pre-push の検査）。`src/exec/trailing-records.ts` と `src/exec/run/register-restart.ts` は Git 上の有無で判定し state の中身を読めないため、今までどおりの判定のままにした。これらでも止まった run を受け入れるかは別の項目で決める。","CHANGELOG に書く事項（個票の対応結果にも記載）: 区分は「不具合修正」。文案: `exec validate`（通常・`--records-only`・`--commit`）と pre-push の検査が、段が `blocked` か `failed` で止まって統合されなかった run（plan・result・pipeline-state があり evidence がない記録）を記録の欠けとして止めないようにしました。段がすべて成功した run の evidence の欠けと、読めない pipeline-state の run は今までどおり報告します（PJR-FWBW）。","prj-0002 への取り込み（直しの commit を prj-0002 の develop へ入れること）は prj-0002 のオーケストレーターが行う。"],"validations":[{"command":"npx vitest run tests/src/exec/validate-records.test.ts","status":"passed","summary":"36 tests passed (stopped-run cases and the `--records-only` CLI case included)"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/validate-records-commit.integration.test.ts","status":"passed","summary":"8 tests passed (commit-tree stopped-run case included)"},{"command":"npx eslint src/exec/validate-records.ts src/exec/validate-records-commit.ts tests/src/exec/validate-records.test.ts tests/src/exec/validate-records-commit.integration.test.ts","status":"passed","summary":"no lint errors in the changed TypeScript files"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-fwbw-stopped-run-records-block-push.md docs/ja/specdojo/guides/plan-result-lifecycle-guide.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"0 issues in 3 files"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-fwbw-stopped-run-records-block-push.md","status":"passed","summary":"formatted"},{"command":"npm run validate:history-links","status":"passed","summary":"no Markdown links in history files"}]}
+</specdojo_executor_evidence>

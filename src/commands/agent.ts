@@ -1,5 +1,9 @@
 import { type Command } from "commander";
 import { antigravityRole, antigravitySessionArguments } from "../exec/antigravity-session.js";
+import {
+  probeAntigravitySandbox,
+  resolveAntigravitySandboxArguments,
+} from "../exec/antigravity-sandbox.js";
 import { productRootsFromEnvironment } from "../exec/task-repos.js";
 import { runOrchestratorLaunch } from "./orchestrator.js";
 import {
@@ -35,11 +39,16 @@ export function registerAgentCommands(program: Command): void {
           );
         }
         const cwd = process.cwd();
+        const sandbox = resolveAntigravitySandboxArguments(providerArgs, {
+          env: process.env,
+          probe: () => probeAntigravitySandbox(),
+        });
+        if (sandbox.notice) process.stderr.write(`${sandbox.notice}\n`);
         const args = antigravitySessionArguments({
           role: antigravityRole(options.role),
           cwd,
           repoRoots: productRootsFromEnvironment(process.env).map((repo) => repo.path),
-          providerArgs,
+          providerArgs: sandbox.args,
         });
         process.exitCode = await runOrchestratorLaunch({
           command: "agy",

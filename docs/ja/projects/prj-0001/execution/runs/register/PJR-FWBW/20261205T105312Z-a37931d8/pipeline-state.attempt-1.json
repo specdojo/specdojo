@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-FWBW",
+  "run_id": "pjr-fwbw-20261205T105312Z-a37931d8",
+  "updated_at": "2026-12-05T10:59:36.222Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "carbon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T10:55:49.029Z",
+      "completed_at": "2026-12-05T10:59:36.222Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FWBW/20261205T105312Z-a37931d8/evidence.json"
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "luna-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "carbon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T10:54:40.638Z",
+      "completed_at": "2026-12-05T10:55:49.025Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FWBW/20261205T105312Z-a37931d8/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FWBW/20261205T105312Z-a37931d8/result.md"
+  }
+}
