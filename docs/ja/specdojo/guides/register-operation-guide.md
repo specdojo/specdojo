@@ -112,7 +112,7 @@ specdojo register add --project customer --type todo \
 
 SpecDojo 自身のリポジトリへ起票する場合も、同じように別名を宣言できます。相手で `npm install` と `npm run build` を実行しておきます。相手に `node_modules/.bin/specdojo` がなく、`package.json` の `name` が `specdojo` なら、呼び出し元と同じ Node.js で `node <相手>/dist/specdojo.js` を起動します。未ビルドの場合は `npm run build` を案内して停止し、版の条件（0.4.2 以上）も引き続き確認します。
 
-タイトルが日本語の場合は、内容を表す英語の `--topic` を小文字・ハイフン区切りで指定します。省略して `item` や日本語タイトル中の英単語だけが topic になった場合、`register add` は作成を続けたうえで警告します。警告後も、`register update --topic` で個票名と文書 ID を変更できます。成果物や kata（実践の型）を作成・修正する todo では、`--approach <approach> --target <doc-id>` を指定して進め方と対象を宣言できます（詳細は [[specdojo:exec-operation-guide|exec運用ガイド]] の「register の todo から approach で成果物・kata を作る・直す手順」を参照してください）。
+タイトルが日本語の場合は、内容を表す英語の `--topic` を小文字・ハイフン区切りで指定します。省略して `item` や日本語タイトル中の英単語だけが topic になった場合、`register add` は作成を続けたうえで警告します。警告後も、`register update --topic` で個票名と文書 ID を変更できます。成果物や kata（型）を作成・修正する todo では、`--approach <approach> --target <doc-id>` を指定して進め方と対象を宣言できます（詳細は [[specdojo:exec-operation-guide|exec運用ガイド]] の「register の todo から approach で成果物・kata を作る・直す手順」を参照してください）。
 
 複数の項目を起票・更新するときは、項目を 1 件ずつ記帳せず `--batch <file>`（YAML）で 1 回の記帳と 1 件の commit にまとめます。起票と更新のたびに commit が増えず、履歴が記帳で埋まりません。1 件でも検査に落ちた場合はどの項目も書きません。書式は [[specdojo:command-reference|コマンドリファレンス]] の `register add --batch` を参照してください。
 
@@ -579,6 +579,16 @@ specdojo exec run --project <project-id> --register PJR-0012 PJR-0013 --worktree
 実行フローの詳細は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照します。
 
 ### 3.2. 完了条件を承認して夜間 queue に入れる
+
+夜間実行の層と呼び出しの関係は次のとおりです。
+
+| 層                   | 役割と呼び出し                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| routine              | いつ実行するかを定め、定期起動時に Job を呼ぶ。                                                                            |
+| Job                  | 何を実行するかと記録・commit・review・統合を扱う。`job-night-approved-register` のコマンドは `orchestrator night` を呼ぶ。 |
+| `orchestrator night` | 承認済みの登録項目を選んで実行し、朝報告を書く。Job を介さず手動でも起動できる。                                           |
+
+手で一晩流す場合、承認済み項目の選択と朝報告が必要なら `orchestrator night`、実行したい段を自分で指定して順に予約するなら `exec queue` を使います。`exec queue` は許可されたコマンドの段を順に実行し、停止した段から再開できます。定期的に実行する場合は routine を使います。予約の手順は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照してください。
 
 人が個票の完了条件と変更範囲を確認した todo または issue だけ、次のコマンドで夜間実行を承認します。個票を手編集せず、event に承認者と理由を残します。
 

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "queue_id": "night-a-2026-12-05",
+  "project_id": "prj-0001",
+  "created_at": "2026-12-04T14:28:28.148Z",
+  "updated_at": "2026-12-04T14:49:35.114Z",
+  "state": "completed_with_failures",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "failed",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-917V",
+        "--worktree",
+        "--join",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--executor-by",
+        "sol-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-12-04T14:29:13.168Z",
+      "completed_at": "2026-12-04T14:35:47.128Z",
+      "exit_code": 1,
+      "summary": "exit code 1"
+    },
+    {
+      "index": 2,
+      "on_failure": "continue",
+      "status": "failed",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-ZPT3",
+        "--worktree",
+        "--join",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--executor-by",
+        "sol-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-12-04T14:35:47.131Z",
+      "completed_at": "2026-12-04T14:49:35.110Z",
+      "exit_code": 1,
+      "summary": "exit code 1"
+    }
+  ]
+}

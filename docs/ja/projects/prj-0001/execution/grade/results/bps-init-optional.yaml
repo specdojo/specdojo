@@ -5,15 +5,15 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 95
-graded_at: "2026-12-03T16:19:29.749Z"
-graded_by: opus-review-executor
-content_hash: 7c3bc5efc6972cbc18dae245e4b9a10549b7963ca88ac66d1cb8b7763b3f9a40
+score: 91
+graded_at: "2026-12-04T16:18:07.866Z"
+graded_by: sol-review-executor
+content_hash: 8bbb3144b3cd0266f4b3528a2e4ee5e9509f6093e1a22fa3609655bab57cc831
 source_hashes:
   catalog-entry: c7f336c700867842e8e25a8e5dbaa8b256b4b1e36c29faf442a96c1618bea90c
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
@@ -27,7 +27,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 75
+    score: 63
   architecture:
     score: 100
   usability:
@@ -35,7 +35,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -86,14 +86,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -120,27 +120,26 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 5
+  major: 2
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: major
     rule: vp-arc-cross-document-consistency
-    line: 79
+    line: 105
     anchor: >-
-      | `E-01`  | `S-01`         | 委譲に provider がない、Dev Container なしでプリセットを指定、Git hook なしで main
-      保護を指定                                                                            | 流れ全体。何も書き込まない           | ARC 
-      | 委譲に provider がない場合だけ、対話では provider を問い直す。ほかは理由を示して停止する                             | 条件を直して必須プロセスの `S-02`
-      からやり直す                                                                         |
+      | `U-04` _UNDECIDED_: [[cdfd-project-config\|プロジェクト構成の構築・管理の CDFD]] は開発環境そのもの（Dev Container・tmux・Git
+      hook・CI・Slidev の構成）を対象外とし、`S-06`・`S-07` に当たる個別プロセスがない。実装は初期化で配置する（`src/commands/init.ts`） | `S-06`・`S-07`       |
+      CDFD プロセスを対応付けずに記述する。CDFD に配置を加えるか、本書から外すかを ARC が決める |
     message: >-
-      条件どうしの整合を確かめる場所と、その扱いが bps-init-required と食い違っている。bps-init-required は S-02 で「値の形式と条件どうしの整合を、何も書き込む前にすべて確かめる」とし、同書
-      E-01 は不整合も含めて「対話では同じ質問を再提示する」と定める。本書は29行で必須側の S-02 を「形式の確かめ」に限り、S-01（51行）と E-01（79行）で整合を確かめ、対話で問い直すのは provider
-      がない場合だけとしている。整合チェックの責務をどちらか一方に置き、対話時の扱いを src/commands/init.ts に合わせて揃える必要がある。
+      docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md の「2. 適用範囲」は Dev Container・tmux・Git
+      hook・CI・Slidev の構成を対象外とする一方、本書56〜57行はそれらの配置を P-01 の処理として定義している。U-04 は不整合を記録しているが、CDFD
+      に配置を加えるか本書から外すかは未決であり、後続設計が採用する責務境界を確定できない。両文書の対象範囲と対応する処理を揃える必要がある。
     message_ja: >-
-      条件どうしの整合を確かめる場所と、その扱いが bps-init-required と食い違っている。bps-init-required は S-02 で「値の形式と条件どうしの整合を、何も書き込む前にすべて確かめる」とし、同書
-      E-01 は不整合も含めて「対話では同じ質問を再提示する」と定める。本書は29行で必須側の S-02 を「形式の確かめ」に限り、S-01（51行）と E-01（79行）で整合を確かめ、対話で問い直すのは provider
-      がない場合だけとしている。整合チェックの責務をどちらか一方に置き、対話時の扱いを src/commands/init.ts に合わせて揃える必要がある。
+      docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md の「2. 適用範囲」は Dev Container・tmux・Git
+      hook・CI・Slidev の構成を対象外とする一方、本書56〜57行はそれらの配置を P-01 の処理として定義している。U-04 は不整合を記録しているが、CDFD
+      に配置を加えるか本書から外すかは未決であり、後続設計が採用する責務境界を確定できない。両文書の対象範囲と対応する処理を揃える必要がある。
     cause:
       type: document
   - id: F002
@@ -163,7 +162,7 @@ findings:
     rule: vp-arc-conciseness
     line: 55
     anchor: >-
-      | `S-05`      | `P-01`        | ARC  | カタログの規模                   |
+      | `S-05`      | `P-01-04`     | ARC  | カタログの規模                   |
       作る場合、共通構成に登録したカタログの場所へ索引と規模別の雛形を置く。未解決の識別子を含む成果物は除外して警告を示す                                              |
       索引と規模に応じた各領域の雛形が作成済みまたは既存保持となり、生成エラーがない。警告だけなら除外対象を示して `S-06` へ進む。作らない場合は後から整える案内を受ける | `E-03`、`E-04`、`E-05` |
     message: >-
@@ -196,10 +195,10 @@ findings:
     line: 1
     anchor: "# 初期セットアップ・条件付きプロセス"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.89 倍（7,217 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.94 倍（7,407 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.89 倍（7,217 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.94 倍（7,407 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F006
     severity: minor
@@ -207,21 +206,53 @@ findings:
     line: 1
     anchor: "# 初期セットアップ・条件付きプロセス"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 21%（1,520 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,567 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 21%（1,520 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,567 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F007
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 105
+    anchor: >-
+      | `U-04` _UNDECIDED_: [[cdfd-project-config\|プロジェクト構成の構築・管理の CDFD]] は開発環境そのもの（Dev Container・tmux・Git
+      hook・CI・Slidev の構成）を対象外とし、`S-06`・`S-07` に当たる個別プロセスがない。実装は初期化で配置する（`src/commands/init.ts`） | `S-06`・`S-07`       |
+      CDFD プロセスを対応付けずに記述する。CDFD に配置を加えるか、本書から外すかを ARC が決める |
+    message: >-
+      DC-002 が求める「プロセスのスコープと業務的妥当性を承認できること」について、U-04 は S-06・S-07 を上位の CDFD
+      に追加するか本書から外すかを未決としている。スコープの採否を決定し、その結果を概要・処理表・参照先へ反映してから、本条件の充足を確認する必要がある。
+    message_ja: >-
+      DC-002 が求める「プロセスのスコープと業務的妥当性を承認できること」について、U-04 は S-06・S-07 を上位の CDFD
+      に追加するか本書から外すかを未決としている。スコープの採否を決定し、その結果を概要・処理表・参照先へ反映してから、本条件の充足を確認する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 3
+    anchor: 立ち上げたプロジェクトの初期化で条件付きの導入条件が選ばれたことを受け、条件どうしの整合を確かめて追加の構成を配置し、既存の構成を上書きせずに必須プロセスの記録へ合流させる。
+    message: >-
+      導入文は本流れが「条件どうしの整合を確かめて」配置すると説明する一方、29行は必須プロセスの S-02
+      で確認済みであり「本書では確かめ直さない」と定めている。前回指摘された処理・例外の責務分担は解消しているため重大な手順不整合は残らないが、導入文も「整合を確認済みの導入条件を受けて」などに直し、本文と責務を揃える必要がある。
+    message_ja: >-
+      導入文は本流れが「条件どうしの整合を確かめて」配置すると説明する一方、29行は必須プロセスの S-02
+      で確認済みであり「本書では確かめ直さない」と定めている。前回指摘された処理・例外の責務分担は解消しているため重大な手順不整合は残らないが、導入文も「整合を確認済みの導入条件を受けて」などに直し、本文と責務を揃える必要がある。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 5
+  satisfied: 4
   total: 5
+  unsatisfied:
+    DC-002:
+      - PO
   detail_ref: bps-init-optional-grade-criteria
 size_metrics:
-  characters: 7217
+  characters: 7407
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.89
+  sample_ratio: 1.94
   previous_characters: 7217
-  growth_ratio: 1
-  operations_characters: 1520
+  growth_ratio: 1.03
+  operations_characters: 1567
   operations_ratio: 0.21

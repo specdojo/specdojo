@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-AK5V",
+  "run_id": "pjr-ak5v-20261204T151109Z-968e3252",
+  "updated_at": "2026-12-04T15:41:21.234Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-04T15:39:28.956Z",
+      "completed_at": "2026-12-04T15:40:38.900Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AK5V/20261204T151109Z-968e3252/evidence.json",
+      "rate_limit_events": [
+        {
+          "action": "fallback",
+          "trigger": "rate_limit",
+          "from_actor": "sol-executor",
+          "to_actor": "opus-executor",
+          "resumed_at": "2026-12-04T15:39:31.846Z"
+        }
+      ]
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-04T15:40:56.247Z",
+      "completed_at": "2026-12-04T15:40:56.247Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AK5V/20261204T151109Z-968e3252/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T15:41:00.075Z",
+      "completed_at": "2026-12-04T15:41:21.234Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AK5V/20261204T151109Z-968e3252/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AK5V/20261204T151109Z-968e3252/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-04T15:39:28.941Z",
+      "notes": [
+        "前回の報告で残した点（照合で答えが出ない _ASSUMPTION_ 9 件と、その major 8 件、bes-index の事実データとデータモデル・schema の照合の留保）は、完了条件で「直さないものは理由と扱う先を表に書く」「解けないものは留保に残し、理由と判断に要る点を書く」と認めている。表に書いてあれば、それで完了条件を満たす。残りの検査を流して、満たしていれば完了として報告する"
+      ]
+    }
+  ]
+}

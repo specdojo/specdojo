@@ -327,7 +327,7 @@ export function buildStrategyDocument(input: BuildStrategyInput): BuildStrategyR
         crossDeps.push({
           dependent: deliverable.local_id,
           requires: bootstrapId,
-          note: "代表成果物の初期整備（bootstrap）で整った実践の型を前提にする",
+          note: "代表成果物の初期整備（bootstrap）で整った型を前提にする",
         });
       }
     }

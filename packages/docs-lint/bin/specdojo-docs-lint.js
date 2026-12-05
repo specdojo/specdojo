@@ -81,7 +81,12 @@ if (command === "--help" || command === "-h") {
     PATH: [executableDirectory, process.env.PATH].filter(Boolean).join(path.delimiter),
   };
   if (command === "markdownlint") {
-    args.unshift("-r", path.join(packageRoot, "src", "markdownlint-rule-no-chinese-glyphs.cjs"));
+    args.unshift(
+      "-r",
+      path.join(packageRoot, "src", "markdownlint-rule-no-chinese-glyphs.cjs"),
+      "-r",
+      path.join(packageRoot, "src", "markdownlint-rule-no-trailing-attribute-braces.cjs"),
+    );
   } else if (command === "remark") {
     if (!args.includes("--silently-ignore")) {
       args.unshift("--silently-ignore");

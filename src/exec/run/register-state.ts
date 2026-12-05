@@ -1,5 +1,14 @@
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { basename, dirname, resolve } from "node:path";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, dirname, join, resolve } from "node:path";
 import {
   applyRegisterItemFields,
   CELL_NONE,
@@ -255,6 +264,44 @@ export function overlayRegisterTicketLifecycle(
   });
 }
 
+// PJR-XQHG: 再開の前の同期で、worktree に未 commit で残る個票（executor の対応結果など）を、
+// 取り込み後の HEAD の個票と 3 方向で合わせる。状態の欄は 3 つとも HEAD の値へ揃えてから合わせる
+// ため、runner が worktree の個票に書いた状態の欄（waiting・block_reason など）は衝突しない。本文が
+// 重なって合わせられない場合は、対象の個票と直し方を示す例外を投げる。
+export function mergeRegisterTicketEdits(params: {
+  cwd: string;
+  ticketRelPath: string;
+  base: string | undefined;
+  head: string | undefined;
+  worktree: string;
+}): string {
+  const { cwd, ticketRelPath, head, worktree } = params;
+  if (head === undefined) return worktree;
+  if (params.base === undefined)
+    return overlayRegisterTicketLifecycle(worktree, head, ticketRelPath);
+  const scratch = mkdtempSync(join(tmpdir(), "specdojo-ticket-resume-"));
+  try {
+    const files = ["head", "base", "worktree"].map((name) => join(scratch, name));
+    [head, params.base, worktree].forEach((content, index) =>
+      writeFileSync(
+        files[index]!,
+        overlayRegisterTicketLifecycle(content, head, ticketRelPath),
+        "utf8",
+      ),
+    );
+    const merged = gitResult(cwd, ["merge-file", "-p", ...files]);
+    if (merged.status !== 0) {
+      throw new Error(
+        `register ticket edits in the worktree conflict with the integration target: ` +
+          `${ticketRelPath}; merge the ticket by hand in the worktree and resume again`,
+      );
+    }
+    return String(merged.stdout);
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
 // wait commit の個票は検証済みの root 本文を使う一方、exec branch には agent が編集した本文を
 // 残す。root の frontmatter から lifecycle フィールドだけを重ね、resume 後も waiting 状態と
 // 未統合の作業内容の両方を保持する。
@@ -486,7 +533,17 @@ export function syncExecBranchAfterWait(params: {
     const targetBranch = currentBranch(repoRoot);
     // The same content is already durable in the root wait commit. Releasing these working copies
     // is what lets a normal merge start; all other dirty paths remain untouched.
-    releaseRootWorkingCopies(worktree.path, bookkeepingPaths);
+    // PJR-XQHG: the worktree ticket is released too. Its content is held in preservedTicket and
+    // written back below; with register_sync the ticket is not a bookkeeping path, and its dirty
+    // copy made the merge stop ("Your local changes … would be overwritten by merge") once the
+    // integration target had taken in the register branch.
+    const preservedTicketRel = params.preservedTicket
+      ? repoRelativePath(repoRoot, params.preservedTicket.path)
+      : undefined;
+    releaseRootWorkingCopies(worktree.path, [
+      ...bookkeepingPaths,
+      ...(preservedTicketRel ? [preservedTicketRel] : []),
+    ]);
     const mergeMessage = `exec(register ${item.id}): merge ${targetBranch} after wait`;
     const mergeResult = gitResult(worktree.path, [
       "merge",

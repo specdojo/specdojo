@@ -2,9 +2,9 @@
 id: br-task-selection-strategy-grade-criteria
 document: br-task-selection-strategy
 path: docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md
-graded_at: "2026-11-10T07:24:33.204Z"
-graded_by: sol-review-executor
-content_hash: 188364f124359427d2f8c0cd4e2d8a3af4f5844eea9cf1a267f742dbca47387a
+graded_at: "2026-12-05T01:14:55.841Z"
+graded_by: neon-review-executor
+content_hash: 5848cdec5c11bd2b49f9eded07d96115eef18cdd8a4f86afa4766d9c42b01421
 summary:
   satisfied: 2
   unsatisfied: 3
@@ -16,16 +16,13 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: Partial-field ranking and overlapping-exception outcomes remain undefined in U-05 and U-07.
+    reason: 3.1.3 の fifo 順位付けで参照する Ready になった時刻・phase_suffix・track の中の並びが 2 章の入力表と欠損時の扱いに記載されていない。
   - id: DC-002
     text: ルールの業務的妥当性と適用範囲を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: unsatisfied
-    reason: >-
-      U-01 leaves the application boundary provisional, and line 120 requires unresolved policies and supporting
-      evidence before PO approval can be requested.
+    status: satisfied
   - id: DC-003
     text: ルール実装（バリデーション・ドメインロジック）の基礎として参照できること
     roles:
@@ -37,13 +34,12 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 3.2 の判定例に ES のみ欠損するケース、文字コード順の差が出るケース、および例外が重複するケース（E-01 と E-03 の重複など）が不足している。
   - id: DC-005
     text: ビジネスロジック実装の参照として使えること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
     status: unsatisfied
-    reason: >-
-      U-03 through U-07 leave validation compatibility, route-specific defaults, missing-field comparison, ID collation,
-      and exception precedence unresolved for the affected implementation.
+    reason: 3.1.3 の fifo 同順位決着（phase_suffix・track の中の並び）の比較仕様と、U-03・U-04 に対応する具体的な変更対象（schema・実装ファイル）および検証参照が不足している。

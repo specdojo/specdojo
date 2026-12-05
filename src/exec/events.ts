@@ -347,7 +347,7 @@ function readEventFilesFromDirectory(dir: string): { path: string; event: ExecEv
     const orderA = typeOrder[a.event.type] ?? 99;
     const orderB = typeOrder[b.event.type] ?? 99;
     if (orderA !== orderB) return orderA - orderB;
-    return a.path.localeCompare(b.path);
+    return a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
   });
   orderSameTimestampEventsByState(items);
 

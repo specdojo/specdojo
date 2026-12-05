@@ -171,6 +171,8 @@ $defs:
         description: >
           Canonical repository-root-relative file or narrowly scoped directory path.
           Absolute paths, dot segments, backslashes, duplicate separators, and whitespace are forbidden.
+          Prefix "<repo>:" (a name declared in projects.<project-id>.repos) to point inside that
+          repository; catalog validate checks existence and re-exports there.
       purpose:
         type: string
         minLength: 1

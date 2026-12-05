@@ -20,7 +20,7 @@ SpecDojo のリファレンス文書を、一貫して検索・参照できる�
 
 リファレンスは、成果物、コマンド、設定項目などを一覧・比較・確認するための文書です。読者が特定の項目を素早く引けることを目的とし、背景から順に理解させる guide や、遵守事項を定める standard とは役割を分けます。
 
-exec plan における「実践の型」は rulebook / recipe / sample / template を指します。本標準の `reference` は文書種別であり、exec plan が参照する資料種別を追加・変更するものではありません。
+exec plan が型の適用で基準にするのは rulebook / recipe / sample / template の 4 種です。本標準の `reference` は文書種別であり、exec plan が参照する資料種別を追加・変更するものではありません。
 
 ## 2. 基本方針
 
@@ -69,7 +69,7 @@ H1 と概要文の直下、最初の `##` 見出しより前に、次の3ブロ�
 
 **詳細の参照先**
 
-- CLI 全体の流れは [遂行の技活用ガイド](../guides/waza-guide.md) を参照してください。
+- CLI 全体の流れは [[specdojo:waza-guide|技の全体ガイド]] を参照してください。
 ```
 
 機械検証は [reference-content.schema.yaml](../schemas/v1/reference-content.schema.yaml) を SSOT とし、`npm run lint:fm` で検証します。

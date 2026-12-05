@@ -1,0 +1,52 @@
+PJR-AK5V の照合は終わりました。完了条件のうち 2 つは一部しか満たしていません。29 文書の grade の major の一部と、bes-index の事実データの照合の留保が残っています。`npm run -s lint:md` は親 runner の検証に任せ、こちらでは実行していません。
+
+**直した文書**（すべて `docs/ja/product/010-business-specs/` 配下。`status` とカタログは変えていません）
+- **BPS の 29 文書**
+  - 処理の表の CDFD 列を、プロセスグループ別の CDFD に定義のある個別プロセス ID に直しました。`P-07-05`・`P-10-03`・`P-13-03`・`P-09-03` のような CDFD にない ID は消しています。
+  - 担当も CDFD に合わせました（検証・統合は PM、保管は ARC など）。
+  - 照合で答えが出た `_ASSUMPTION_` と `_UNDECIDED_` は、本文を直して印を外しました。
+- **sf-index**
+  - `SF-SETUP-02`・`SF-ROUT-01`・`SF-DEPR-01`・`SF-ORCH-01` の行を直し、`P-14`・`P-12`・`SF-EXEC-01`・`SF-DEPR-01` の注記を足しました。
+  - 照合表の「BPS 本文との照合」列を全行更新しました。
+  - `Q-03`（非推奨化の反映をシステムが担う範囲）は解消しました。反映は editor の手作業で、`src/deliverable/deliverable.ts` は警告を出すだけでした。
+  - `Q-01`・`Q-02` は残る理由を書き直し、`Q-04` を足しました。
+- **bes-index**
+  - 主体の推定の留保は、BPS と一致したので解消しました。
+  - `bes-routine-due` は `bes-cycle-arrived` の詳細化ではないと判断し、詳細化表から外しました。定時の起動 1 回に対して、定期実行の期日の到来は `P-05-02` の中で 0 件以上起きる事実だからです。
+  - 事実データとデータモデル・schema の照合は、今回行っていないため留保に残しました。
+
+**個票**（`pjr-ak5v-bps-mapping-check-after-bps.md`）の「対応結果」に書いた内容は次のとおりです。
+- 29 文書と sf-index の機能の行・bes-index のイベントの行の照合表（一致・食い違い・対応なしの別）
+- 2 つの一覧の留保の結果
+- BPS の 10 件の個票の食い違いのうち、直したものと残したもの
+- major の扱いの表
+- 「CHANGELOG に書く事項」は「なし」
+
+**直していない major**は 6 文書の 8 件です。どれも CDFD・データモデルに定めがなく、照合では答えが出ない `_ASSUMPTION_` が残っているためです（6 文書・9 件）。理由と扱う先は個票の 5.5 に書きました。
+- `bps-parallel-required` F013・F014
+- `bps-parallel-isolation-work` F007・F010
+- `bps-parallel-main-promotion` F009
+- `bps-parallel-sync-integration` F008
+- `bps-routine-job-run` F007・F008
+- `bps-task-selection-preparation` F012
+
+**検証**
+- 29 文書の CDFD 列の ID は、すべて CDFD に定義のある ID でした。誤りは対象外の `bps-deliverable-evaluation` の `P-08-03` だけです。
+- `npm run -s validate:history-links` は終了コード 0、変更した Markdown は Prettier で整形しました。
+
+**判断や対応が要ること**
+- **範囲外で見つけたこと**（直していません）
+  - `bps-deliverable-evaluation` が CDFD にない `P-08-03` を使っています（sf-index の `Q-04`）。
+  - 成果物カタログ `dct-business-model-bps.yaml` の概要と、`bes-routine-due` の扱いが照合の結果と合いません。
+  - sf-index の CLI 列に、トップレベルのコマンドの一部が割り当てられていません。
+- **判断が要ること**
+  - PO: register 系の自動 close と、`P-11-02` の人による完了の確定との食い違いをどうするか。
+  - PO・BA: `SF-ORCH-01` に当たる BPS を作るか、対象外とするか。
+  - CDFD: 定時の起動を誰が発行するか（`cdfd-orchestrator` の未決事項）。
+- **grade し直し**: 直した 29 文書と sf-index・bes-index は、オーケストレーターの grade し直しが要ります。
+
+<specdojo_executor_evidence>
+{"completion_status":"partial","final_message":"BPS の 29 文書を CDFD・src と照合し、29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新した。CDFD 列の ID はすべて CDFD に定義のある ID になった。sf-index の Q-03 と、bes-index の主体の推定と bes-routine-due の留保は解消した。Q-01 と Q-02 は理由を更新し、Q-04 を追加した。照合では答えが出ない _ASSUMPTION_ が 6 文書に 9 件あり、その major 8 件は理由と扱う先を個票に書いて残した。bes-index の事実データとデータモデル・schema の照合は留保のまま。status・カタログ・CHANGELOG・BPS の 10 件の個票は変えていない。","handoff":"1) 直した 29 文書と sf-index・bes-index を grade し直す（オーケストレーター）。2) 残る _ASSUMPTION_ 9 件（parallel-required・parallel-isolation-work・parallel-main-promotion・parallel-sync-integration・task-selection-preparation・routine-job-run）を、個票の 5.5 の扱う先ごとに登録簿へ起票する。3) 範囲外: bps-deliverable-evaluation が CDFD にない P-08-03 を使う（sf-index の Q-04）。dct-business-model-bps.yaml の概要と、bes-routine-due の定義・depends_on が照合の結果と合わない。sf-index の CLI 列にトップレベルのコマンドの一部がない。4) PO の判断: register 系の自動 close と P-11-02 の人の確定の食い違い、SF-ORCH-01 に当たる BPS を作るか対象外とするか（sf-index の Q-02）、定時の起動を発行する主体（cdfd-orchestrator の未決事項）。5) bes-index の事実データとデータモデル・schema の照合の担当を決めて起票する。6) result の記入と lint-md などの親の検証は runner・reporter に任せる。","validations":[{"name":"validate-history-links","command":"npm run -s validate:history-links","status":"passed","summary":"exit 0"},{"name":"prettier","command":"npx prettier --write (changed markdown)","status":"passed","summary":"変更した Markdown を整形した"},{"name":"cdfd-id-check","command":"python3 tmp/ak5v/check_ids.py","status":"passed","summary":"29 文書の CDFD 列の ID はすべて CDFD に定義あり（対象外の bps-deliverable-evaluation の P-08-03 だけが誤り）"},{"name":"lint-md","command":"npm run -s lint:md","status":"not_applicable","summary":"親 runner の検証（lint-md）に任せ、executor では実行していない"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

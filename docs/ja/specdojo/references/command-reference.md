@@ -23,7 +23,7 @@ CLI Command Reference
 
 **詳細の参照先**
 
-- CLI 全体の流れは [遂行の技活用ガイド](../guides/waza-guide.md)、運用上の判断と手順は各コマンド節からリンクした専門ガイドを参照してください。
+- CLI 全体の流れは [[specdojo:waza-guide|技の全体ガイド]]、運用上の判断と手順は各コマンド節からリンクした専門ガイドを参照してください。
 
 ## 1. 共通オプション
 
@@ -35,7 +35,7 @@ CLI Command Reference
 | `--only <区分>`   | build の対象区分を絞る                             | `build`                                    |
 | `--scope <scope>` | watch の対象範囲を絞る                             | `watch`                                    |
 
-project の解決順序と設定は [遂行の技活用ガイド](../guides/waza-guide.md) を参照します。
+project の解決順序と設定は [[specdojo:waza-guide|技の全体ガイド]] を参照します。
 
 ### 1.1. 保存先の確認（where）
 
@@ -200,7 +200,7 @@ overrides:
 
 テーマと活動固有のコンポーネント・素材は利用者が用意します。kata の sample を
 `./node_modules/.bin/slidev build <sample.md> --out "$PWD/tmp/slidev-dist"` で検証する手順と、
-テーマ・部品の配置方法は [[specdojo:kata-guide|実践の型活用ガイド]] の「Slidev の kata を検証する」を参照してください。
+テーマ・部品の配置方法は [[specdojo:kata-guide|型の活用ガイド]] の「Slidev の kata を検証する」を参照してください。
 
 `config scaffold --lefthook`（`init --lefthook` も同様）は、利用リポジトリに `lefthook.yml`、
 `.markdownlintrc`、`.markdownlint-cli2.yaml`、`.markdownlintignore`、
@@ -276,7 +276,7 @@ repository-local 環境変数を除いてから staged files を調べます。
    VS Code でスライドと通常の文書を開き、hook と result 検査でも基本設定が効くことを確認してください。
 
 scaffold は `--force` でもこの移行を自動実行しません。Slidev のビルド・表示の検証手順は
-[[specdojo:kata-guide|実践の型活用ガイド]] を参照してください。
+[[specdojo:kata-guide|型の活用ガイド]] を参照してください。
 
 `config scaffold --workspace` は、`.specdojo/specdojo.config.json` の `repos` 宣言から VS Code のマルチルートワークスペース（`<project-id>.code-workspace`）をリポジトリルートに生成します。`folders` にはプロジェクトリポジトリ（`.`）と各プロダクトリポジトリ（`repos[].path`）を宣言順に並べ、別リポジトリ構成でも 1 つの VS Code ウィンドウでプロジェクトとプロダクトを同時に開けます。`--project <id>` で対象 project を指定でき、省略時は `current_project` を使います。既存のファイルは `--force` を指定しない限り上書きしません。`repos` が宣言されていない project ではエラーになります。`--dry-run` は書き込まず予定の内容だけを表示します。
 
@@ -341,7 +341,7 @@ rulebook / standard / recipe / sample / template は、設定の `kata_locale` �
 
 付属ファイルは一覧の kata に数えず、`eject`・`install --all` で本体と一緒にコピーします。
 付属ファイルだけの差分も、eject 済みの親 kata の `modified` に含めます。対象形式と付属ファイルの
-命名・配置・dry-run の詳細は [[specdojo:kata-guide|実践の型活用ガイド]] の「kata の付属ファイル」を参照してください。
+命名・配置・dry-run の詳細は [[specdojo:kata-guide|型の活用ガイド]] の「kata の付属ファイル」を参照してください。
 
 ## 3. catalog / deliverable
 
@@ -416,7 +416,7 @@ specdojo deliverable scaffold --project prj-0001 --target my-spec \
   --target-rulebook specdojo:cdfd-rulebook
 ```
 
-`deliverable scaffold` の生成方針と `specdojo build` に含めない理由は [遂行の技活用ガイド](../guides/waza-guide.md) の `deliverable scaffold の生成方針`、生成系動詞の使い分けは同ガイドの `生成系動詞の標準`、成果物カタログから Schedule への展開は [Schedule設計ガイド](../guides/schedule-design-guide.md) の `成果物カタログとの責務分担` を参照します。
+`deliverable scaffold` の生成方針と `specdojo build` に含めない理由は [[specdojo:waza-guide|技の全体ガイド]] の `deliverable scaffold の生成方針`、生成系動詞の使い分けは同ガイドの `生成系動詞の標準`、成果物カタログから Schedule への展開は [Schedule設計ガイド](../guides/schedule-design-guide.md) の `成果物カタログとの責務分担` を参照します。
 
 ### 3.1. catalog plan（成果物インスタンスの判定）
 
@@ -821,7 +821,7 @@ schedule の `exec resume --task <task-id> --resume-from executor` は、executo
 | `--exec-defaults <path>`                | 読む exec-defaults を指定する。旧 `--agent-config` は非推奨（併用時はこちらを優先）                      | `run`                                                                                               |
 | `--edit-by <nickname>`                  | `--auto` バッチで edit タスクに使う agent nickname                                                       | `run --auto` / `resume`                                                                             |
 | `--review-by <nickname>`                | `--auto` の review タスク、または register の統合後 review に使う agent nickname                         | `run --auto` / `run --register --post-review` / `resume`                                            |
-| `--strategy <name>`                     | 選択戦略を切り替える（`critical-first` 既定 / `fifo`）                                                   | `scheduler` / `run --auto`                                                                          |
+| `--strategy <name>`                     | 選択戦略を切り替える（`critical-first` 既定 / Ready になった順の `fifo`）                                | `scheduler` / `run --auto`                                                                          |
 | `--auto` / `--loop`                     | Ready タスクを自動選択する / Ready がなくなるまで繰り返す                                                | `run`                                                                                               |
 | `--track <track>`                       | `--auto` の選択を 1 つの track に限定する。存在しない track は claim 前にエラー。省略時は全 track が対象 | `run --auto`（`--parallel` / `--loop` / `--dry-run` と併用可能）                                    |
 | `--parallel <n>`                        | 同時に走らせる agent 数の上限を指定する                                                                  | `run --auto` / register の worktree モード                                                          |
@@ -1256,7 +1256,7 @@ finding の任意項目 `cause` は原因を表します。成果物の grade pl
 | この文書 | `{"type":"document"}`                                                          | Kata の問題箇所を示せない場合も含む                          |
 | Kata     | `{"type":"kata","kind":"recipe","location":"## 2. 深掘りの問い、3行目の引用"}` | 宣言された Kata の見出し・行・引用で原因箇所を示せる場合だけ |
 
-`kind` は `rulebook` / `recipe` / `sample` / `template` のいずれかで、`location` は空にできません。原因のない旧結果は `document` として扱います。原因は冗長さに限らず全観点で付け、score・verdict・severity による level 上限・前の指摘の引き継ぎ・日本語訳には影響しません。reporter 経由でも原因の追加・省略・変更を検査します。手入れの edit plan は、宣言された該当 Kata が原因の指摘を、成果物が評価後に変わっていない最新サイドカーから展開します。`fully-guided` の plan は原因を添えてすべての指摘を残します。運用は [[specdojo:ryu-guide]] の「実践の型メンテナンスの進め方」を参照してください。
+`kind` は `rulebook` / `recipe` / `sample` / `template` のいずれかで、`location` は空にできません。原因のない旧結果は `document` として扱います。原因は冗長さに限らず全観点で付け、score・verdict・severity による level 上限・前の指摘の引き継ぎ・日本語訳には影響しません。reporter 経由でも原因の追加・省略・変更を検査します。手入れの edit plan は、宣言された該当 Kata が原因の指摘を、成果物が評価後に変わっていない最新サイドカーから展開します。`fully-guided` の plan は原因を添えてすべての指摘を残します。運用は [[specdojo:ryu-guide]] の「型メンテナンスの進め方」を参照してください。
 
 ### 8.1. npm package で 1 文書を評価する
 
@@ -1377,13 +1377,18 @@ specdojo exec worktree prune --project prj-0001
 
 `index` は frontmatter の `id` とファイルパスのインデックスを扱います。
 
-| コマンド                   | 用途                                              | 例                                                      |
-| -------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
-| `build --only index`       | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                           |
-| `index lookup`             | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook`  |
-| `index replace`            | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`      |
-| `index stale-translations` | 正本より古くなった翻訳を一覧にする                | `specdojo index stale-translations`                     |
-| `index history`            | doc id から文書の変更の履歴を出す                 | `specdojo index history specdojo:prj-overview-rulebook` |
+| コマンド                    | 用途                                              | 例                                                      |
+| --------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
+| `build --only index`        | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                           |
+| `index kata-column --check` | 成果物リファレンスの「型」の列の鮮度を検査する    | `specdojo index kata-column --check`                    |
+| `index lookup`              | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook`  |
+| `index replace`             | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`      |
+| `index stale-translations`  | 正本より古くなった翻訳を一覧にする                | `specdojo index stale-translations`                     |
+| `index history`             | doc id から文書の変更の履歴を出す                 | `specdojo index history specdojo:prj-overview-rulebook` |
+
+`build --only index` は索引と合わせて、成果物リファレンス（`docs/ja/specdojo/references/deliverables-reference.md`）の「型」の列を rulebook の frontmatter から更新します。`index kata-column --check` は列を書き換えず、古ければ終了コード 1 で `build --only index` の実行を案内します（`npm run check:kata-column`）。`--check` なしの `index kata-column` は従来どおり列を書き込みますが非推奨で、標準エラーへ警告を出します。
+
+`index lookup <id>` は、索引に無い ID を project の `repos` で宣言したリポジトリの `docs/` から探し、`<repo>:<path>` で返します（`--project <id>` で project を選びます）。修飾しない ID が 2 つ以上のリポジトリにある場合は曖昧として誤りにし、`<repo>:<id>` で書くよう案内します。手元に無いリポジトリを `<repo>:<id>` で指した場合も誤りです。
 
 `index history <id>` は、doc id の文書について `git log --follow` で名前の変更をたどり、commit の日付・短縮 hash・subject・commit の文の `Refs:` にある登録簿の項目 ID（例 `PJR-TTVM`）を新しい順に出します。名前を変えた commit には変更前のパスも出します。登録簿の記帳の commit（`start`・`review`・`close` などの状態遷移、応答の公開、`chore(register)` の専用ブランチからの merge）は既定で除き、`--include-register` で含めます。`--limit <n>` で件数を絞り、`--json` で機械可読の出力にします。履歴は git から都度作り、生成物は保存しません。ID が索引に無ければ終了コード 1 です。
 
@@ -1936,7 +1941,7 @@ context:
 
 | 詳細                     | 参照先                                                                      |
 | ------------------------ | --------------------------------------------------------------------------- |
-| CLI全体像と初期設定      | [遂行の技活用ガイド](../guides/waza-guide.md)                               |
+| CLI全体像と初期設定      | [[specdojo:waza-guide\|技の全体ガイド]]                                     |
 | Schedule設計             | [Schedule設計ガイド](../guides/schedule-design-guide.md)                    |
 | exec運用（経路の選び方） | [exec運用ガイド](../guides/exec-operation-guide.md)                         |
 | Schedule実行運用         | [Schedule実行運用ガイド](../guides/schedule-operation-guide.md)             |

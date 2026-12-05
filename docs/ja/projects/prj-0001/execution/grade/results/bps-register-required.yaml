@@ -4,45 +4,45 @@ document: bps-register-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-register-required.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 90
-graded_at: "2026-12-03T16:32:57.425Z"
-graded_by: opus-review-executor
-content_hash: 6a1a11ef5fa634b30229252241005a5ebfdf884f9b56b3611803ae16a8aac4de
+verdict: pass
+score: 91
+graded_at: "2026-12-04T23:18:17.798Z"
+graded_by: sol-review-executor
+content_hash: b98b6618e918fa3a77f1c916afb0e008ddb3ac4725b5b7798e801dacdd7eefa8
 source_hashes:
   catalog-entry: 32ab78d4a24a36381c6edd095e613db5cdaaf5769fd0efa613fe18815219c9b8
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 88
+    score: 100
   operations:
     score: 100
   planning:
-    score: 92
+    score: 100
   business:
     score: 100
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
     score: 88
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -50,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -80,14 +80,14 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -120,77 +120,26 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 7
+  major: 0
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-po-decision-readiness
-    line: 82
+    rule: vp-arc-cross-document-consistency
+    line: 94
     anchor: >-
-      - `U-01` _UNDECIDED_: カタログ `dct-business-model-bps` は本流れを `P-02-01` とするが、現在の [[cdfd-overview|全体概要]] と
-      [[cdfd-uc-register|登録簿系 CDFD]] には領域 `P-02` までしかない。5章は確認できる領域 ID を使う。個別番号の確定は
-      [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]] の照合材料とし、CDFD を根拠とする個別番号の確定を留保する。登録業務の記録は継続できる。
+      未決事項はない。5章の CDFD プロセスは [[cdfd-register|register 系の CDFD]]
+      の「登録簿定義（P-02）」と照合した（[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]）。
     message: >-
-      U-01 は「CDFD には領域 P-02 までしかない」ことを留保の根拠にしているが、処理群 CDFD cdfd-register が P-02-01 登録項目起票・P-02-03
-      対応方針決定などの個別番号を既に定義している。PO が誤った前提で留保を承認しないよう、cdfd-register を確認した結果に合わせて論点を書き直すか、未決事項から外す。
+      本書は U-01 を削除して「未決事項はない」としたが、bps-register-response.md の「処理」末尾は「登録簿・必須プロセス」の U-01
+      と同じく個別番号が未確定としている。参照先のない留保と確定状況の食い違いを残さないよう、後続文書の参照と番号対応の説明を更新する。
     message_ja: >-
-      U-01 は「CDFD には領域 P-02 までしかない」ことを留保の根拠にしているが、処理群 CDFD cdfd-register が P-02-01 登録項目起票・P-02-03
-      対応方針決定などの個別番号を既に定義している。PO が誤った前提で留保を承認しないよう、cdfd-register を確認した結果に合わせて論点を書き直すか、未決事項から外す。
+      本書は U-01 を削除して「未決事項はない」としたが、bps-register-response.md の「処理」末尾は「登録簿・必須プロセス」の U-01
+      と同じく個別番号が未確定としている。参照先のない留保と確定状況の食い違いを残さないよう、後続文書の参照と番号対応の説明を更新する。
     cause:
       type: document
   - id: F002
-    severity: minor
-    rule: vp-pm-dependency-risk
-    line: 8
-    anchor: >-
-      - プロセス領域: Plan の登録簿定義（`P-02`）。領域の境界は [[cdfd-overview|概念データフロー図（全体概要）]]、系統間の受け渡しは [[cdfd-uc-register|登録簿起票から完了まで]]
-      を正本とする。
-    message: >-
-      プロセス領域の正本に処理群 CDFD cdfd-register（P-02-01〜P-02-04 と例外 E-02-01〜E-02-08 を定義）が挙がっていない。cdfd-register
-      が変わったときに本書へ与える影響を追えないため、正本の参照に cdfd-register を加える。
-    message_ja: >-
-      プロセス領域の正本に処理群 CDFD cdfd-register（P-02-01〜P-02-04 と例外 E-02-01〜E-02-08 を定義）が挙がっていない。cdfd-register
-      が変わったときに本書へ与える影響を追えないため、正本の参照に cdfd-register を加える。
-    cause:
-      type: document
-  - id: F003
-    severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 82
-    anchor: >-
-      - `U-01` _UNDECIDED_: カタログ `dct-business-model-bps` は本流れを `P-02-01` とするが、現在の [[cdfd-overview|全体概要]] と
-      [[cdfd-uc-register|登録簿系 CDFD]] には領域 `P-02` までしかない。5章は確認できる領域 ID を使う。個別番号の確定は
-      [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]] の照合材料とし、CDFD を根拠とする個別番号の確定を留保する。登録業務の記録は継続できる。
-    message: >-
-      成果物カタログ dct-business-model-bps.yaml の bps-register-required の overview
-      は「必須フロー（P-02-01）」とするが、cdfd-uc-register・cdfd-overview は領域 P-02 までしか定義しておらず、本文 5章も P-02 を使うため、U-01 で留保したままカタログと CDFD
-      の番号の不整合が残っている。PJR-AK5V の照合でどちらかに揃える必要がある。
-    message_ja: >-
-      成果物カタログ dct-business-model-bps.yaml の bps-register-required の overview
-      は「必須フロー（P-02-01）」とするが、cdfd-uc-register・cdfd-overview は領域 P-02 までしか定義しておらず、本文 5章も P-02 を使うため、U-01 で留保したままカタログと CDFD
-      の番号の不整合が残っている。PJR-AK5V の照合でどちらかに揃える必要がある。
-    cause:
-      type: document
-  - id: F004
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 47
-    anchor: >-
-      | `S-01`      | `P-02`        | 起票者 | 記録要求または決定、既存項目   | 追跡の要否と重複を確認し、事項の目的に合う type
-      を選ぶ                                   | 新規起票する対象、または既存項目へ渡す補足を特定した                           | `E-01` |
-    message: >-
-      cdfd-register.md は個別プロセス P-02-01（登録項目起票）・P-02-03（対応方針決定）・P-02-04（終了・再開判断）を定義している。それなのに、本書 5章の CDFD プロセス列は
-      S-01〜S-03 をすべて P-02 とし、U-01 は「個別番号がない」としていて事実と食い違う。S-01・S-02 を P-02-01 に、S-03 を P-02-03（保留・却下の確定は
-      P-02-04）に対応付け、U-01 を見直す。
-    message_ja: >-
-      cdfd-register.md は個別プロセス P-02-01（登録項目起票）・P-02-03（対応方針決定）・P-02-04（終了・再開判断）を定義している。それなのに、本書 5章の CDFD プロセス列は
-      S-01〜S-03 をすべて P-02 とし、U-01 は「個別番号がない」としていて事実と食い違う。S-01・S-02 を P-02-01 に、S-03 を P-02-03（保留・却下の確定は
-      P-02-04）に対応付け、U-01 を見直す。
-    cause:
-      type: document
-  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 17
@@ -207,13 +156,39 @@ findings:
       などの照合対象ファイルと記録例を列挙しているが本書の流れの判断には寄与しないため、正本（登録簿運用ガイド・pjr-rulebook）への参照1文に縮めるか、作成記録（登録簿の個票）へ移す。
     cause:
       type: document
-  - id: F006
+  - id: F003
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 94
+    anchor: >-
+      未決事項はない。5章の CDFD プロセスは [[cdfd-register|register 系の CDFD]]
+      の「登録簿定義（P-02）」と照合した（[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]）。
+    message: >-
+      U-01 の削除と個別プロセス番号の確定が、U-01 を参照している bps-register-response.md
+      の「処理」へ伝播していない。参照元にも確定結果を反映し、後続の設計変更が削除済み論点を前提に進まないようにする。
+    message_ja: >-
+      U-01 の削除と個別プロセス番号の確定が、U-01 を参照している bps-register-response.md
+      の「処理」へ伝播していない。参照元にも確定結果を反映し、後続の設計変更が削除済み論点を前提に進まないようにする。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 87
+    anchor: >-
+      | 実行対象の分岐       | 対象の 5 type が承認済み、待機、または終了の判断を受けた | `S-05` の該当する経路だけを通り、要求または理由が残る       | 個票、判断・引き渡し記録          
+      |
+    message: DC-004 に対し、承認済み対応要求を受け手が参照できる状態で引き渡したことを確認する受入観点がない。承認済みの入力条件、引き渡し先別の期待成果、確認記録を追加する。
+    message_ja: DC-004 に対し、承認済み対応要求を受け手が参照できる状態で引き渡したことを確認する受入観点がない。承認済みの入力条件、引き渡し先別の期待成果、確認記録を追加する。
+    cause:
+      type: document
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
-    line: 72
+    line: 87
     anchor: >-
-      | 観点                 | 入力条件                                               |
-      期待する業務成果                                       | 確認可能な記録                     |
+      | 実行対象の分岐       | 対象の 5 type が承認済み、待機、または終了の判断を受けた | `S-05` の該当する経路だけを通り、要求または理由が残る       | 個票、判断・引き渡し記録          
+      |
     message: >-
       6章の出力「承認済み対応要求」と S-03 の正常経路（人間が承認した単発対応を対応・調査へ、epic と計画に関わる決定を P-04
       へ渡す）を確認する受入観点の行がなく、引き渡しの成立を判定できないため、入力条件（承認済み）・期待成果（受け手が対象と方針・承認を参照できる）・記録を持つ行を追加する。
@@ -222,39 +197,58 @@ findings:
       へ渡す）を確認する受入観点の行がなく、引き渡しの成立を判定できないため、入力条件（承認済み）・期待成果（受け手が対象と方針・承認を参照できる）・記録を持つ行を追加する。
     cause:
       type: document
+  - id: F006
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 84
+    anchor: >-
+      | 意思決定の記録       | 内容・判断者・根拠を特定できる決定がある                 | 決定と記帳の主体を区別でき、判断時点を追える                | 決定個票、承認証跡、項目別イベント
+      |
+    message: >-
+      「意思決定の記録」の期待成果は主体の区別と判断時点の追跡に限られ、S-04 が定める結論・完了日時の確定と、計画に関わる決定の schedule
+      系への引き渡しを確認できない。決定個票・イベントで確認する確定結果と、計画連携が必要な場合の受領確認を受入条件へ追加する。
+    message_ja: >-
+      「意思決定の記録」の期待成果は主体の区別と判断時点の追跡に限られ、S-04 が定める結論・完了日時の確定と、計画に関わる決定の schedule
+      系への引き渡しを確認できない。決定個票・イベントで確認する確定結果と、計画連携が必要な場合の受領確認を受入条件へ追加する。
+    cause:
+      type: document
   - id: F007
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 82
-    anchor: >-
-      - `U-01` _UNDECIDED_: カタログ `dct-business-model-bps` は本流れを `P-02-01` とするが、現在の [[cdfd-overview|全体概要]] と
-      [[cdfd-uc-register|登録簿系 CDFD]] には領域 `P-02` までしかない。5章は確認できる領域 ID を使う。個別番号の確定は
-      [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]] の照合材料とし、CDFD を根拠とする個別番号の確定を留保する。登録業務の記録は継続できる。
-    message: 9章「未決事項」が template 指定の表（論点／影響する章・ステップ／当面の扱い）ではなく箇条書きの文章で、影響ステップと当面の扱いが一文に混在しているため、template の表形式へ揃える。
-    message_ja: 9章「未決事項」が template 指定の表（論点／影響する章・ステップ／当面の扱い）ではなく箇条書きの文章で、影響ステップと当面の扱いが一文に混在しているため、template の表形式へ揃える。
+    line: 92
+    anchor: "## 9. 未決事項"
+    message: >-
+      「未決事項」は「未決事項はない」と照合履歴だけを記載しているが、bps-rulebook の「未決事項」と bps-template は未決事項がある場合だけ章を置くと定めている。未決事項がないなら章を削除し、照合履歴は
+      PJR-AK5V の作成・確認記録へ集約する。
+    message_ja: >-
+      「未決事項」は「未決事項はない」と照合履歴だけを記載しているが、bps-rulebook の「未決事項」と bps-template は未決事項がある場合だけ章を置くと定めている。未決事項がないなら章を削除し、照合履歴は
+      PJR-AK5V の作成・確認記録へ集約する。
     cause:
       type: document
   - id: F008
     severity: minor
     rule: vp-ux-language-consistency
-    line: 51
+    line: 66
     anchor: >-
-      `S-01` で既存項目が見つかった場合は `S-02` の新規起票を行わず、補足を既存項目の更新へ引き渡して終了する。`S-03` で人間が承認した単発対応は対応・調査へ、epic と計画に関わる決定は `P-04`
-      へ引き渡す。個別プロセス番号の留保は9章に示す。
+      | 登録項目・決定記録 | PM、対応担当者           | 対象・入力・根拠と、起票または判断の主体を確認できる                       | 登録簿 / register | note
+      は記録のみ、その他は第 5 章の type 別経路 |
     message: 「個別プロセス番号の留保は9章に示す」、82行目「5章は確認できる領域 ID を使う」と章を番号だけで参照しており、Markdown 規約（章参照は章タイトルで記載）に反するため「未決事項」「処理」のように章タイトルで参照する。
     message_ja: 「個別プロセス番号の留保は9章に示す」、82行目「5章は確認できる領域 ID を使う」と章を番号だけで参照しており、Markdown 規約（章参照は章タイトルで記載）に反するため「未決事項」「処理」のように章タイトルで参照する。
     cause:
       type: document
 done_criteria:
-  satisfied: 5
+  satisfied: 4
   total: 5
+  unsatisfied:
+    DC-004:
+      - QE
   detail_ref: bps-register-required-grade-criteria
 size_metrics:
-  characters: 3678
+  characters: 4708
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 0.96
-  previous_characters: 3678
-  growth_ratio: 1
-  operations_characters: 675
-  operations_ratio: 0.18
+  sample_ratio: 1.23
+  previous_characters: 3666
+  growth_ratio: 1.28
+  operations_characters: 774
+  operations_ratio: 0.16

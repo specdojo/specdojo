@@ -535,7 +535,7 @@ export function writeGeneratedCore(
   writeJson(join(genDir, "state.json"), snapshot);
 
   const ready = computeReadyIds(schedule, snapshot);
-  const readySnapshot = buildReadySnapshot(projectPath, schedule, ready, cpm);
+  const readySnapshot = buildReadySnapshot(projectPath, schedule, ready, cpm, events, initialTasks);
   const phaseModeIndex = buildPhaseModeIndex(projectPath);
   for (const task of readySnapshot.tasks) {
     task.mode = resolveTaskMode(

@@ -4,16 +4,16 @@ document: bps-derived-standalone
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 81
-graded_at: "2026-12-03T16:17:58.723Z"
-graded_by: opus-review-executor
-content_hash: 15fef81db1870956cf0782373367ced0b30ea0463a5add0568abc63efaba3dc1
+verdict: pass
+score: 89
+graded_at: "2026-12-04T16:14:41.495Z"
+graded_by: sol-review-executor
+content_hash: 33323eca73ea519cf679887bb2e205fce2a6ab1d7dbe02534d25e291bf985726
 source_hashes:
   catalog-entry: e0e16c81aef5e3e36b5f12ed5aed39eaa44290195cf4848702a843dd2cf4a8f5
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
@@ -21,21 +21,21 @@ categories:
   purpose:
     score: 88
   operations:
-    score: 88
+    score: 100
   planning:
-    score: 92
+    score: 100
   business:
     score: 100
   consistency:
-    score: 50
+    score: 75
   architecture:
     score: 92
   usability:
-    score: 81
+    score: 75
   implementation:
-    score: 88
+    score: 100
   quality:
-    score: 81
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -50,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -77,8 +77,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -92,20 +92,20 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 3
     score: 75
   vp-ux-user-flow:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-language-consistency:
     level: 3
     score: 75
   vp-ops-release-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -116,200 +116,171 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 4
+  major: 0
   minor: 11
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-po-decision-readiness
-    line: 100
-    anchor: ""
+    line: 90
+    anchor: >-
+      | _UNDECIDED_: サイト生成（`S-04`）と変更監視の通知集約（`S-02`）は、CDFD の `P-10-01`・`P-10-02`
+      の主要入出力にない。全体概要はサイトビルド出力をデータストア「派生ビュー・索引」に含める | `S-02`、`S-04`           | `S-02` を `P-10-01`、`S-04` を `P-10-02`
+      に対応付ける。CDFD の `P-10-02` の主要出力にサイトを足すかを ARC が決める |
     message: >-
-      CDFD（cdfd-schedule の「派生生成閲覧提供（P-10）」）は P-10-01・P-10-02 を定義済みであるが、本書の未決事項は ID
-      が未定義である前提の兄弟文書へ扱いを委ねたままである。照合できる状態になったことと、決定後に直す処理表の行（S-01〜S-05）を当面の扱いに明記する。
+      サイト生成を P-10-02 に含めるかという判断と影響する S-04 は識別されているが、決定後に何を更新するかが示されていない。CDFD
+      にサイト出力を追加する場合と追加しない場合について、本書のプロセス対応・対象範囲・出力を見直す条件を当面の扱いに記す。
     message_ja: >-
-      CDFD（cdfd-schedule の「派生生成閲覧提供（P-10）」）は P-10-01・P-10-02 を定義済みであるが、本書の未決事項は ID
-      が未定義である前提の兄弟文書へ扱いを委ねたままである。照合できる状態になったことと、決定後に直す処理表の行（S-01〜S-05）を当面の扱いに明記する。
+      サイト生成を P-10-02 に含めるかという判断と影響する S-04 は識別されているが、決定後に何を更新するかが示されていない。CDFD
+      にサイト出力を追加する場合と追加しない場合について、本書のプロセス対応・対象範囲・出力を見直す条件を当面の扱いに記す。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-pm-dependency-risk
-    line: 18
-    anchor: ""
+    rule: vp-arc-cross-document-consistency
+    line: 49
+    anchor: >-
+      | `S-04`      | `P-10-02`     | サイト生成処理           | 文書、既存表示、Kata     |
+      サイト要求の場合、閲覧用に文書を重ねて配置し、ページ・図を生成する。利用側にある文書を優先し、正本を上書きしない    | 閲覧用サイト、または開発中の表示と警告が得られる               |
+      `E-03`         |
     message: >-
-      個別プロセス ID の正本である cdfd-schedule への参照がないため、P-10-01・P-10-02 の定義変更が処理表へ及ぼす影響を追えない。プロセス領域の行に cdfd-schedule
-      の「派生生成閲覧提供（P-10）」を参照として追加する。
+      S-04 のサイト生成を P-10-02 に対応付けているが、cdfd-schedule の P-10-02 の出力はカタログのビュー・YAML の閲覧ページ・文書索引であり、サイトを含まない。CDFD
+      の範囲との対応を確認し、本文か CDFD のどちらかを合わせる。
     message_ja: >-
-      個別プロセス ID の正本である cdfd-schedule への参照がないため、P-10-01・P-10-02 の定義変更が処理表へ及ぼす影響を追えない。プロセス領域の行に cdfd-schedule
-      の「派生生成閲覧提供（P-10）」を参照として追加する。
+      S-04 のサイト生成を P-10-02 に対応付けているが、cdfd-schedule の P-10-02 の出力はカタログのビュー・YAML の閲覧ページ・文書索引であり、サイトを含まない。CDFD
+      の範囲との対応を確認し、本文か CDFD のどちらかを合わせる。
     cause:
       type: document
   - id: F003
-    severity: major
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 60
+    line: 8
     anchor: >-
-      | 個別生成の結果     | 要求元、関係者           | 委譲先の確定条件を満たし、生成先を特定できる          | 各領域の正本。表示は派生ビュー・索引       |
-      閲覧、必要な別区分の生成               |
+      - プロセス領域: schedule 系の派生生成閲覧提供（`P-10`）の生成対象確定（`P-10-01`）と派生ビュー・索引生成（`P-10-02`）。境界と主要入出力は [[cdfd-overview|CDFD
+      全体概要]]・[[cdfd-uc-schedule|スケジュール計画から完了まで]]、個別プロセスは [[cdfd-schedule|概念データフロー図（プロセスグループ別）: schedule 系]]
+      の「派生生成閲覧提供（P-10）」に従う。
     message: >-
-      S-05 の CDFD プロセス「P-10-03」は cdfd-schedule（「派生生成閲覧提供（P-10）」の表は P-10-01・P-10-02 のみ）に存在しないため、CDFD に合わせて対応を直すか、先に CDFD
-      側へプロセスを追加する。
+      本書は P-10-01・P-10-02 を対象とする一方、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の
+      bps-derived-standalone の overview は「P-10-01〜03」を対象としている。本書で解消した未定義 P-10-03 がカタログ側に残っているため、カタログの対応範囲も現行 CDFD に合わせる。
     message_ja: >-
-      S-05 の CDFD プロセス「P-10-03」は cdfd-schedule（「派生生成閲覧提供（P-10）」の表は P-10-01・P-10-02 のみ）に存在しないため、CDFD に合わせて対応を直すか、先に CDFD
-      側へプロセスを追加する。
+      本書は P-10-01・P-10-02 を対象とする一方、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の
+      bps-derived-standalone の overview は「P-10-01〜03」を対象としている。本書で解消した未定義 P-10-03 がカタログ側に残っているため、カタログの対応範囲も現行 CDFD に合わせる。
     cause:
       type: document
   - id: F004
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 59
+    rule: vp-arc-technical-constraints
+    line: 49
     anchor: >-
-      | ------------------ | ------------------------ | ----------------------------------------------------- |
-      ------------------------------------------ | -------------------------------------- |
+      | `S-04`      | `P-10-02`     | サイト生成処理           | 文書、既存表示、Kata     |
+      サイト要求の場合、閲覧用に文書を重ねて配置し、ページ・図を生成する。利用側にある文書を優先し、正本を上書きしない    | 閲覧用サイト、または開発中の表示と警告が得られる               |
+      `E-03`         |
     message: >-
-      S-04 のサイト生成を P-10-02 に対応付けているが、cdfd-schedule の P-10-02 の出力はカタログのビュー・YAML の閲覧ページ・文書索引であり、サイトを含まない。CDFD
-      の範囲との対応を確認し、本文か CDFD のどちらかを合わせる。
+      処理表の CDFD プロセス列が cdfd-schedule の P-10-01・P-10-02 の定義（「古い・欠けたものだけを作り直す」など）と照合されていない。設計の入力として使えるよう、各ステップがどの CDFD
+      プロセスの責務を担うかを確定する。
     message_ja: >-
-      S-04 のサイト生成を P-10-02 に対応付けているが、cdfd-schedule の P-10-02 の出力はカタログのビュー・YAML の閲覧ページ・文書索引であり、サイトを含まない。CDFD
-      の範囲との対応を確認し、本文か CDFD のどちらかを合わせる。
+      処理表の CDFD プロセス列が cdfd-schedule の P-10-01・P-10-02 の定義（「古い・欠けたものだけを作り直す」など）と照合されていない。設計の入力として使えるよう、各ステップがどの CDFD
+      プロセスの責務を担うかを確定する。
     cause:
       type: document
   - id: F005
     severity: minor
-    rule: vp-arc-technical-constraints
-    line: 56
-    anchor: "## 6. 出力"
+    rule: vp-arc-conciseness
+    line: 93
+    anchor: >-
+      復元根拠: [[specdojo:command-reference|CLI コマンドリファレンス]] の「watch /
+      build」、`src/commands/watch.ts`、`src/commands/build.ts`、`packages/docs-site/bin/specdojo-docs-site.js`、`packages/docs-site/README.md`。サイト生成と
+      SpecDojo の一括生成は別の入口である。`package.json` の `docs:dev`・`docs:build` は両者を順に呼ぶが、それをすべての個別起動の前提にはしない。
     message: >-
-      処理表の CDFD プロセス列が cdfd-schedule の P-10-01・P-10-02 の定義（「古い・欠けたものだけを作り直す」など）と照合されていない。設計の入力として使えるよう、各ステップがどの CDFD
-      プロセスの責務を担うかを確定する。
+      「サイト生成と SpecDojo の一括生成は別の入口である」と「それをすべての個別起動の前提にはしない」は30・52行で示した生成範囲と前提補完方針に重なるため、説明を前提条件または処理節へ集約し、末尾には復元根拠の参照と
+      docs:dev・docs:build 固有の呼び出し関係を残す。
     message_ja: >-
-      処理表の CDFD プロセス列が cdfd-schedule の P-10-01・P-10-02 の定義（「古い・欠けたものだけを作り直す」など）と照合されていない。設計の入力として使えるよう、各ステップがどの CDFD
-      プロセスの責務を担うかを確定する。
+      「サイト生成と SpecDojo の一括生成は別の入口である」と「それをすべての個別起動の前提にはしない」は30・52行で示した生成範囲と前提補完方針に重なるため、説明を前提条件または処理節へ集約し、末尾には復元根拠の参照と
+      docs:dev・docs:build 固有の呼び出し関係を残す。
     cause:
       type: document
   - id: F006
     severity: minor
     rule: vp-arc-conciseness
-    line: 103
-    anchor: ""
-    message: >-
-      「サイト生成と SpecDojo の一括生成は別の入口である」と「それをすべての個別起動の前提にはしない」は30・52行で示した生成範囲と前提補完方針に重なるため、説明を前提条件または処理節へ集約し、末尾には復元根拠の参照と
-      docs:dev・docs:build 固有の呼び出し関係を残す。
-    message_ja: >-
-      「サイト生成と SpecDojo の一括生成は別の入口である」と「それをすべての個別起動の前提にはしない」は30・52行で示した生成範囲と前提補完方針に重なるため、説明を前提条件または処理節へ集約し、末尾には復元根拠の参照と
-      docs:dev・docs:build 固有の呼び出し関係を残す。
-    cause:
-      type: document
-  - id: F007
-    severity: minor
-    rule: vp-arc-conciseness
     line: 1
     anchor: "# 一括再生成の外で起動する派生生成"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 27%（1,220 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 26%（1,218 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 27%（1,220 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 26%（1,218 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F008
-    severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 58
-    anchor: >-
-      | 出力               | 受け手                   | 確定条件                                              |
-      正本                                       | 後続処理                               |
-    message: S-03 と S-04 はどちらも P-10-02、S-05 は未定義の P-10-03 に対応している。CDFD の定義どおりのプロセス単位で、実装設計のユースケースの境界を読み取れるようにする。
-    message_ja: S-03 と S-04 はどちらも P-10-02、S-05 は未定義の P-10-03 に対応している。CDFD の定義どおりのプロセス単位で、実装設計のユースケースの境界を読み取れるようにする。
-    cause:
-      type: document
-  - id: F009
+  - id: F007
     severity: minor
     rule: vp-qe-done-criteria
-    line: 60
+    line: 49
     anchor: >-
-      | 個別生成の結果     | 要求元、関係者           | 委譲先の確定条件を満たし、生成先を特定できる          | 各領域の正本。表示は派生ビュー・索引       |
-      閲覧、必要な別区分の生成               |
+      | `S-04`      | `P-10-02`     | サイト生成処理           | 文書、既存表示、Kata     |
+      サイト要求の場合、閲覧用に文書を重ねて配置し、ページ・図を生成する。利用側にある文書を優先し、正本を上書きしない    | 閲覧用サイト、または開発中の表示と警告が得られる               |
+      `E-03`         |
     message: done_criteria の DC-003 を満たすには、処理表の CDFD プロセス対応を cdfd-schedule の定義と一致させる必要がある。
     message_ja: done_criteria の DC-003 を満たすには、処理表の CDFD プロセス対応を cdfd-schedule の定義と一致させる必要がある。
     cause:
       type: document
-  - id: F010
-    severity: major
+  - id: F008
+    severity: minor
     rule: vp-qe-omissions-consistency
-    line: 60
+    line: 54
     anchor: >-
-      | 個別生成の結果     | 要求元、関係者           | 委譲先の確定条件を満たし、生成先を特定できる          | 各領域の正本。表示は派生ビュー・索引       |
-      閲覧、必要な別区分の生成               |
+      現行の `watch` の起動対象は、実行情報、カタログ、登録簿、索引である。実行情報は Schedule と実行イベント、カタログは計画判定用を除くカタログ定義、登録簿は `pjr-index.md`、索引は文書群の
+      Markdown・YAML の変更で起動する。個票だけの変更で登録簿の再生成が必ず動くとは扱わない。YAML 表示ページ・ダッシュボード・サイト生成は `watch`
+      の起動区分に含まれない。区分間の実行順や待ち合わせは保証されず、一括生成と同じ順序にはならない。
     message: >-
-      CDFD（cdfd-schedule）に存在しない P-10-03 を処理表で使っており、rulebook の禁止事項「CDFD のプロセス領域、プロセス ID、データストア名を BPS
-      だけで追加、削除、改名しません」に抵触する。
+      「現行の `watch` の起動対象」と `pjr-index.md` の記述は CLI コマンド名やファイル名に依存する。rulebook の禁止事項（CLI
+      コマンド列・実装の記載）に沿って、業務上の監視区分と起動条件の表現に置き換える。
     message_ja: >-
-      CDFD（cdfd-schedule）に存在しない P-10-03 を処理表で使っており、rulebook の禁止事項「CDFD のプロセス領域、プロセス ID、データストア名を BPS
-      だけで追加、削除、改名しません」に抵触する。
+      「現行の `watch` の起動対象」と `pjr-index.md` の記述は CLI コマンド名やファイル名に依存する。rulebook の禁止事項（CLI
+      コマンド列・実装の記載）に沿って、業務上の監視区分と起動条件の表現に置き換える。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-ux-readability
+    line: 52
+    anchor: >-
+      個別要求は `S-02` を省く。サイト要求は `S-01` から `S-04`、その他は `S-03`
+      へ進む。文書・索引の個別生成は前提となる別区分を自動生成しない。全段の生成を先に必要とする要求は、一括生成へ渡した後にサイト提供へ進む。
+    message: >-
+      「サイト要求は `S-01` から `S-04`、その他は `S-03` へ進む」は、サイト要求が S-03 を飛ばすのか、両経路が S-05 で合流するのかが読み取れない。分岐ごとの経路（例:
+      S-01→S-04→S-05）を明記する。
+    message_ja: >-
+      「サイト要求は `S-01` から `S-04`、その他は `S-03` へ進む」は、サイト要求が S-03 を飛ばすのか、両経路が S-05 で合流するのかが読み取れない。分岐ごとの経路（例:
+      S-01→S-04→S-05）を明記する。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 91
+    anchor: >-
+      | _UNDECIDED_:
+      要求の重なりと実際の閲覧の証跡は未確定                                                                                                                                     
+      | トリガー、`S-05`、終了点 | 同文書第 9 章に従う。監視内の通知集約を業務イベントの一意性と同一視しない                                          |
+    message: 当面の扱いの「同文書第 9 章」は、本書第9章への自己参照とも読め、要求の重なりと閲覧証跡の具体的な扱いに到達できない。共通留保を記載する bps-derived-project-scoped への文書リンクと第9章を明記する。
+    message_ja: 当面の扱いの「同文書第 9 章」は、本書第9章への自己参照とも読め、要求の重なりと閲覧証跡の具体的な扱いに到達できない。共通留保を記載する bps-derived-project-scoped への文書リンクと第9章を明記する。
     cause:
       type: document
   - id: F011
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 64
-    anchor: ""
-    message: >-
-      「現行の `watch` の起動対象」と `pjr-index.md` の記述は CLI コマンド名やファイル名に依存する。rulebook の禁止事項（CLI
-      コマンド列・実装の記載）に沿って、業務上の監視区分と起動条件の表現に置き換える。
-    message_ja: >-
-      「現行の `watch` の起動対象」と `pjr-index.md` の記述は CLI コマンド名やファイル名に依存する。rulebook の禁止事項（CLI
-      コマンド列・実装の記載）に沿って、業務上の監視区分と起動条件の表現に置き換える。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-ux-readability
-    line: 62
-    anchor: >-
-      | 警告を伴う開発表示 | 文書利用者、文書の担当者 | 表示を続ける範囲と失敗した図などを区別できる          | 生成処理の出力、対象文書                   |
-      文書修正後の再生成                     |
-    message: >-
-      「サイト要求は `S-01` から `S-04`、その他は `S-03` へ進む」は、サイト要求が S-03 を飛ばすのか、両経路が S-05 で合流するのかが読み取れない。分岐ごとの経路（例:
-      S-01→S-04→S-05）を明記する。
-    message_ja: >-
-      「サイト要求は `S-01` から `S-04`、その他は `S-03` へ進む」は、サイト要求が S-03 を飛ばすのか、両経路が S-05 で合流するのかが読み取れない。分岐ごとの経路（例:
-      S-01→S-04→S-05）を明記する。
-    cause:
-      type: document
-  - id: F013
-    severity: minor
     rule: vp-ux-language-consistency
-    line: 13
-    anchor: "- 対象外: 成果物本体の初期材料化と計画展開は `P-03`・`P-04`、進捗表示は `P-09`、評価は `P-08`、完了承認は `P-11` に委ねる。公開先への配備や公開承認は本書に含めない。"
+    line: 40
+    anchor: >-
+      | 既存の派生表示・索引     | 先行する生成            | 参照・サイト表示に利用する             | 条件付き。選択した生成が必要とするとき必須、欠落は委譲先の例外または `E-03` |
+      派生ビュー・索引。内容の正本は各領域                                           |
     message: 「表示・索引」「既存の派生表示」と、データストア名の「派生ビュー・索引」が混在している。CDFD のデータストア名に用語をそろえる。
     message_ja: 「表示・索引」「既存の派生表示」と、データストア名の「派生ビュー・索引」が混在している。CDFD のデータストア名に用語をそろえる。
     cause:
       type: document
-  - id: F014
-    severity: major
-    rule: vp-ops-release-readiness
-    line: 100
-    anchor: ""
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    cause:
-      type: document
-  - id: F015
-    severity: major
-    rule: vp-qe-config-validity
-    line: 90
-    anchor: >-
-      | _ASSUMPTION_: 個別プロセス ID の対応はカタログの概要に基づく仮定。根拠は
-      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` | 処理の CDFD プロセス列   |
-      共通の留保と対応確定後の扱いは [[bps-derived-project-scoped\|project 構成依存の派生生成]] 第 9 章に従う |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
   satisfied: 4
   total: 5
@@ -318,11 +289,11 @@ done_criteria:
       - ARC
   detail_ref: bps-derived-standalone-grade-criteria
 size_metrics:
-  characters: 4556
+  characters: 4667
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.19
-  previous_characters: 4610
-  growth_ratio: 0.99
-  operations_characters: 1220
-  operations_ratio: 0.27
+  sample_ratio: 1.22
+  previous_characters: 4556
+  growth_ratio: 1.02
+  operations_characters: 1218
+  operations_ratio: 0.26

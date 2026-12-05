@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-GEZE",
+  "run_id": "pjr-geze-20261204T225604Z-7f059457",
+  "updated_at": "2026-12-04T23:05:12.716Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T22:57:19.739Z",
+      "completed_at": "2026-12-04T23:02:13.331Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-04T23:05:03.958Z",
+      "completed_at": "2026-12-04T23:05:12.716Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T22:56:32.908Z",
+      "completed_at": "2026-12-04T22:57:19.736Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GEZE/20261204T225604Z-7f059457/result.md"
+  }
+}

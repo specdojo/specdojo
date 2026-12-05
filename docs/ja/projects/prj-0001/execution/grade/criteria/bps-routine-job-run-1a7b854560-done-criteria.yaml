@@ -2,12 +2,12 @@
 id: bps-routine-job-run-grade-criteria
 document: bps-routine-job-run
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md
-graded_at: "2026-12-03T16:42:25.254Z"
-graded_by: opus-review-executor
-content_hash: 4bf5457c956b49b2d3e9111597286ab083ae2cc078ac3238f75e4386c28418d5
+graded_at: "2026-12-04T17:12:34.156Z"
+graded_by: sol-review-executor
+content_hash: acadaff818745a85038c5ba1c6087c4571d80d090aa1eeb18f18c2095cda55e9
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 2
+  unsatisfied: 3
   total: 5
 criteria:
   - id: DC-001
@@ -16,13 +16,14 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: CDFD が示す実行サイクルから P-06 への定義不足の戻りがトリガーに含まれず、トリガーの記述が CDFD と一致していない。
+    reason: 実行サイクルから P-06 へ返される定義不足の要求がトリガーに含まれていない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: satisfied
+    status: unsatisfied
+    reason: register 系・schedule 系への要求を含むジョブの定義範囲と委譲境界が明示されていない。
   - id: DC-003
     text: システム設計・機能設計の入力として参照できること
     roles:
@@ -34,7 +35,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: T-02 起点と主要例外 E-02 に対応する受入観点がなく、各経路のテストシナリオとの対応を確認できない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

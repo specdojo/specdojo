@@ -340,9 +340,9 @@ terms:
     relatedTerms: [tm-register-source]
     source: "`docs/specdojo/schemas/v1/register-item-frontmatter.schema.yaml` の `approach`・`targets`・`target_path`・`target_rulebook`、`src/register/approach.ts`、`src/register/deliverable-target.ts`"
   - id: tm-register-source
-    term: 実践の型の手本参照
+    term: 型の手本参照
     englishName: authoring source
-    definition: 登録項目で実践の型を新規作成するときに参照する、読み取り専用の具体例。
+    definition: 登録項目で型を新規作成するときに参照する、読み取り専用の具体例。
     notes: "`sources` を `--source` で指定する。文書 ID、プロジェクト内パス、宣言済みリポジトリのパスを参照し、編集対象とは分ける。新規作成の進め方との関係は schema を正本とする。"
     category: tm-register-entry
     relatedTerms: [tm-register-target]

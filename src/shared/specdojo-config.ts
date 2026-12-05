@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, posix, resolve } from "node:path";
 import dotenv from "dotenv";
 import { validateBranchTemplate } from "./branch-template.js";
+import { parseRepoRef, REPO_NAME_PATTERN, type RepoQualifiedRef } from "./repo-ref.js";
 import { VALID_COMMIT_TYPES } from "./commit-types.js";
 import { validateCommitMessageTemplate } from "./commit-message-template.js";
 import { load } from "./yaml.js";
@@ -170,7 +171,7 @@ export type SpecDojoExternalProjectConfig = {
 /** A directory made available only for reference, outside the managed repositories. */
 export type SpecDojoReferenceConfig = { path: string };
 
-export const REPO_NAME_PATTERN = /^[a-z0-9-]+$/;
+export { REPO_NAME_PATTERN };
 
 /**
  * Directory name of the project repository worktree under `<worktree_base>/<task-id>/` when the
@@ -836,44 +837,20 @@ function warnMissingProjectRepos(
   }
 }
 
-/**
- * A `targets` / `paths` value split by repository. `repo` means the value had the
- * `<repo>:<path>` form with a declared repository name; `project` means the value is unchanged
- * (a doc id for targets, a project-repository path for paths).
- */
-export type RepoQualifiedRef =
-  { kind: "repo"; repo: string; path: string } | { kind: "project"; value: string };
+export type { RepoQualifiedRef };
 
 /**
- * Resolve a `targets` / `paths` value. The value is a repository path only when the prefix
- * before the first `:` is a declared repository name; any other value (including doc ids such as
- * `prj-0001:foo` and un-prefixed values) is returned unchanged as `project`.
+ * Resolve a `targets` / `paths` value. Delegates to the shared parser in repo-ref.ts so exec,
+ * catalog and authoring sources apply one `<repo>:<path>` rule.
  */
 export function resolveRepoQualifiedRef(
   value: string,
   repos: readonly Pick<SpecDojoRepoConfig, "name">[],
 ): RepoQualifiedRef {
-  const trimmed = value.trim();
-  const separator = trimmed.indexOf(":");
-  if (separator <= 0) return { kind: "project", value: trimmed };
-
-  const prefix = trimmed.slice(0, separator);
-  if (!repos.some((repo) => repo.name === prefix)) return { kind: "project", value: trimmed };
-
-  const rawPath = trimmed.slice(separator + 1).replaceAll("\\", "/");
-  if (rawPath.trim().length === 0) {
-    throw new Error(`Invalid repository path "${value}": the path after "${prefix}:" is empty`);
-  }
-  if (posix.isAbsolute(rawPath) || /^[A-Za-z]:\//.test(rawPath)) {
-    throw new Error(
-      `Invalid repository path "${value}": the path must be relative to repository "${prefix}"`,
-    );
-  }
-  const normalized = posix.normalize(rawPath).replace(/\/+$/, "");
-  if (normalized === ".." || normalized.startsWith("../")) {
-    throw new Error(`Invalid repository path "${value}": the path escapes repository "${prefix}"`);
-  }
-  return { kind: "repo", repo: prefix, path: normalized === "" ? "." : normalized };
+  return parseRepoRef(
+    value,
+    repos.map((repo) => repo.name),
+  );
 }
 
 /**
@@ -1416,7 +1393,10 @@ export function registerConfigCommands(program: Command): void {
     .description(
       "Scaffold provider settings, review viewpoints, a VS Code multi-root workspace, Git hooks, a GitHub Actions workflow, or Slidev",
     )
-    .option("--provider <name>", "Provider template to copy (claude|codex|copilot|opencode)")
+    .option(
+      "--provider <name>",
+      "Provider template to copy (claude|codex|copilot|opencode|antigravity)",
+    )
     .option(
       "--viewpoints",
       "Generate the project's review viewpoints overlay at viewpoints_path (extends specdojo:pm-review-viewpoints)",

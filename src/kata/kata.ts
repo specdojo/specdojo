@@ -17,11 +17,11 @@ import {
 } from "../docs/template-resolution.js";
 import { readYamlSchemaModelineRef } from "./yaml-schema-modeline.js";
 
-// 実践の型（rulebook / recipe / sample / template）の解決を 1 か所に集約する。
+// 型（rulebook / recipe / sample / template）の解決を 1 か所に集約する。
 // plan 生成（明示パスの注入）と validate（参照先の存在確認）の両方から使う。
 
 const MISSING = "_MISSING_";
-// 解決できなかった実践の型を表すマーカー。呼び出し側が解決結果を判定できるよう公開する。
+// 解決できなかった型を表すマーカー。呼び出し側が解決結果を判定できるよう公開する。
 export const KATA_MISSING = MISSING;
 const DOCS_BASE = "docs/ja/specdojo";
 const DOCS_BASE_EN = "docs/en/specdojo";
@@ -66,8 +66,8 @@ function rulebookFsPath(rulebookId: string): string {
   );
 }
 
-// 実践の型種別 → repo ルート相対ディレクトリ。commit 許可リスト（maintenance / bootstrap 系
-// approach で実践の型の変更を許可する範囲）の導出に使う。
+// 型種別 → repo ルート相対ディレクトリ。commit 許可リスト（maintenance / bootstrap 系
+// approach で型の変更を許可する範囲）の導出に使う。
 export function kataDirsForKinds(kinds: readonly (keyof KataRefs)[]): string[] {
   return [DOCS_BASE, DOCS_BASE_EN].flatMap((base) =>
     kinds.map((kind) => (kind === "rulebook" ? `${base}/rulebooks` : `${base}/${KIND_DIR[kind]}`)),
@@ -219,7 +219,7 @@ function resolveRef(
 
 // 成果物の rulebook ID を起点に、recipe / sample / template の repo 相対パスを解決する。
 // 要否と所在は rulebook frontmatter だけを正本とし、成果物カタログの宣言は参照しない。
-// kind: generated は実践の型を適用しないため、rulebook 宣言の有無にかかわらず全項目を MISSING にする。
+// kind: generated は型を適用しないため、rulebook 宣言の有無にかかわらず全項目を MISSING にする。
 // 該当なしの項目は MISSING を返し、表示構造はテンプレート側に委ねる。
 export function resolveKataRefs(
   rulebookId: string | undefined,

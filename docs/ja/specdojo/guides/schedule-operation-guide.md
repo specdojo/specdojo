@@ -135,6 +135,12 @@ git worktree add ../specdojo-edit -b <edit-branch>
 
 選択戦略は `--strategy` で切り替えます（`critical-first` 既定 / `fifo`）。選択結果の確認だけを行う場合は `--dry-run` を付けます。
 
+`fifo` は Ready になった時刻が早い順です。先行があるタスクは最後の先行の `complete`、完了から戻ったタスクは `reopen` の実行イベントを使います。両方ある場合は遅いほうを使います。同じ時刻なら `phase_suffix`、track 内の並び、ID の文字コード順（UTF-16 コード単位順）で決めます。`critical-first` の同順位の ID 比較も同じ文字コード順です。工程計算ができないときは `fifo` の順位で選びます。
+
+先行がないタスクは最初から Ready とみなし、先行の完了を待って Ready になったタスクより先に、計画の順で並べます。`reopen` で戻った場合はその時刻を使います。track に入った時刻の記録は不要で、`schedule build` と `exec refresh` は実行イベントを追加しません。`ready.json` の `fifo_rank` はこの順位の 1 始まりの番号で、未順位付けでは 0 です。
+
+`exec run --auto` も `--strategy` を検証します。判定の優先順は戦略の誤り、利用する Ready 派生ビューの未作成・破損、候補なし、工程計算不能時の代替順位です。`critical-first`・`fifo` 以外を指定すると選択せず、指定可能な値を示して失敗します。
+
 ```bash
 # 1. Ready と CPM を最新化する
 specdojo exec refresh --project <project-id>

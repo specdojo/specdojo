@@ -2,9 +2,9 @@
 id: bps-derived-project-scoped-grade-criteria
 document: bps-derived-project-scoped
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md
-graded_at: "2026-12-03T16:16:11.449Z"
-graded_by: opus-review-executor
-content_hash: f0b8f5ef72bce33e9b68262245a759162230e21495d1239dd68a5f88726538ed
+graded_at: "2026-12-04T23:11:29.033Z"
+graded_by: sol-review-executor
+content_hash: 859f03db5b635985daebc7a037bc3d05bfffc1402a00fa3cea2e80735e455d83
 summary:
   satisfied: 4
   unsatisfied: 1
@@ -34,7 +34,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 第5章の鮮度判定で定める再生成経路（入力変更・出力欠落・判定不能・前段の再生成）に対応する受入行がなく、テストシナリオとの対応を確認できない。
+    reason: 鮮度判定による入力変更・出力欠落・判定不能・依存する前段の再生成の経路に受入観点がなく、変更なしと予定確認の期待成果も分岐別に確定していない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

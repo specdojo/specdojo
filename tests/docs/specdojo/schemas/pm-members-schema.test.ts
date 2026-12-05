@@ -77,6 +77,25 @@ describe("member registry schemas", () => {
   const validateHumans = compileSchema("pm-members.schema.yaml");
   const validateAgents = compileSchema("agent-members.schema.yaml");
 
+  it.each(["critical-first", "fifo", "dependency-first", "manual", "unknown"])(
+    "accepts only implemented scheduler strategy: %s",
+    (strategy) => {
+      const expected = strategy === "critical-first" || strategy === "fifo";
+      expect(
+        validateHumans({
+          ...human,
+          members: [{ ...human.members[0], scheduler_strategy: strategy }],
+        }),
+      ).toBe(expected);
+      expect(
+        validateAgents({
+          ...agent,
+          members: [{ ...agent.members[0], scheduler_strategy: strategy }],
+        }),
+      ).toBe(expected);
+    },
+  );
+
   it("accepts human and agent registries in their respective schemas", () => {
     expect(validateHumans(human), JSON.stringify(validateHumans.errors)).toBe(true);
     expect(validateAgents(agent), JSON.stringify(validateAgents.errors)).toBe(true);

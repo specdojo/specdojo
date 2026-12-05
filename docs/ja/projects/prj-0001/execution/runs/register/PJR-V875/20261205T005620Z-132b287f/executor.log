@@ -1,0 +1,24 @@
+`bes-task-ready-selected` と `br-task-selection-strategy` に、9 件の決定を反映しました。`_UNDECIDED_` と `_ASSUMPTION_` の印は両方とも外してあります。`npm run -s lint:md` はエラーなしで通りました。他の親の検証は実行していません。
+
+- **`bes-task-ready-selected` の 3 件**:
+  - 適用範囲は schedule 系に限ると確定し、節の見出しを「適用範囲と決定事項」に改めました。
+  - 選択と claim は別のイベント・別の発生時点と書きました。
+  - 並列選択の識別子は `bdd-exec-event` の `run_id` を候補としました。辞書を見ると `run_id` は task を 1 回実行した単位で、一括要求の単位ではありません。そのため対応は取れず、制限事項として残ると書きました。
+- **`br-task-selection-strategy`**:
+  - `fifo` を「Ready になった順」に直しました。
+  - Ready になった時刻の決め方と、同時刻のときの並べ方（計画の順、最後に ID の文字コード順）を 3.1.3 に書きました。
+  - 判定例 5・6 を新しい `fifo` に合わせて直しました。
+  - `U-03`〜`U-07` と例外の優先順も反映しました。
+  - 「辞書順」の記述は残していません。
+  - 未決事項の表は、2026-12-05 に indie が決定した記録の表に差し替えました。
+- **個票**: 作業内容の表を `done` にし、対応結果を書きました。CHANGELOG に書く事項は「なし」です。
+
+実装と食い違う点は、決定の内容を正として書きました。実装の直しは別の todo で行います。
+
+2 文書の `status` と `CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bes-task-ready-selected と br-task-selection-strategy に 9 件の決定を反映し印を外した。個票の作業内容・対応結果を更新した。","handoff":["並列選択要求識別子: bdd-exec-event の run_id は task の 1 回の run の識別子で一括要求の単位ではないため対応は取れず、制限事項として残した。辞書側で要求単位を定義するか新規項目を設けるかは辞書の変更要求で判断する。","実装の直し（fifo の並べ方、schema の戦略の値、比べ方、戦略の検証）は別の todo で行う。","直した 2 文書の grade し直しはオーケストレーターが行う。"],"validations":[{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし"},{"command":"npx prettier --write","status":"passed","summary":"変更した 3 ファイルを整形"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

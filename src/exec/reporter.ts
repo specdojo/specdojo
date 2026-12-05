@@ -1280,7 +1280,14 @@ export async function runReporterWithFormatRetry(opts: {
    */
   fallbackInvoke?: ReporterInvocation;
 }): Promise<
-  | { result: "success"; output: ReporterOutput; formatAttempts: number; usedFormatFallback?: true }
+  | {
+      result: "success";
+      output: ReporterOutput;
+      formatAttempts: number;
+      usedFormatFallback?: true;
+      /** Raw streams of every invocation, kept so the runner can record stderr (PJR-B0TV). */
+      invocationOutputs: ReporterInvocationOutput[];
+    }
   | {
       result: "failure" | "rate_limit";
       reason: string;
@@ -1310,7 +1317,9 @@ export async function runReporterWithFormatRetry(opts: {
       };
     }
     const checked = await checkReporterAttempt(attempt.stdout, opts);
-    if (checked.output) return { result: "success", output: checked.output, formatAttempts };
+    if (checked.output) {
+      return { result: "success", output: checked.output, formatAttempts, invocationOutputs };
+    }
     validationError = checked.error;
   }
   if (opts.fallbackInvoke) {
@@ -1338,6 +1347,7 @@ export async function runReporterWithFormatRetry(opts: {
         output: checked.output,
         formatAttempts: maxAttempts + 1,
         usedFormatFallback: true,
+        invocationOutputs,
       };
     }
     validationError = checked.error;

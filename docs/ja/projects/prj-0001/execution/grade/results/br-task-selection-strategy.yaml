@@ -3,38 +3,39 @@ version: 1
 document: br-task-selection-strategy
 path: docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md
 target: deliverable
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: needs-work
-score: 90
-graded_at: "2026-11-10T07:24:33.204Z"
-graded_by: sol-review-executor
-content_hash: 188364f124359427d2f8c0cd4e2d8a3af4f5844eea9cf1a267f742dbca47387a
+score: 86
+graded_at: "2026-12-05T01:14:55.841Z"
+graded_by: neon-review-executor
+content_hash: 5848cdec5c11bd2b49f9eded07d96115eef18cdd8a4f86afa4766d9c42b01421
 source_hashes:
   catalog-entry: 06967746e3f53eed01b7b2dbb62c00bebe1df11f8c2a76ad9a42cbb0245bf25d
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bps-task-selection-preparation: 20fd17242666788f9267c8afa59c0ed0277c1e7467bc969bd1fb1ed1e5cbd1b0
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 04012afc4200d6818182c8456f8de807ea5bbe3f4471aa1ad474356633280281
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 88
   planning:
     score: 92
   business:
     score: 92
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 81
   implementation:
     score: 75
   quality:
-    score: 75
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -70,8 +71,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -85,14 +86,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -100,11 +101,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-operability:
     level: 3
     score: 75
@@ -115,24 +116,22 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
   major: 1
-  minor: 9
+  minor: 16
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-control-reporting
-    line: 110
+    line: 111
     anchor: >-
-      | ID     |
-      論点                                                                                                                                                                   
-      | 判断依頼先                                         | 判断時点                           |
-      下流への影響・必要な根拠                                                                                                                     
-      |
+      | ID     | 論点                                       |
+      決定                                                                                       |
+      下流への影響                                                           |
     message: >-
       U-01 through U-07 identify decision recipients and timing but no reporting destination or role responsible for
       recording their disposition; link the relevant project-register or decision records and assign responsibility for
@@ -146,16 +145,18 @@ findings:
   - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
-    line: 48
-    anchor: 余裕日数と最早開始日のいずれも持たないタスクは、両方を持つタスクすべての後ろに置き、その中ではタスク ID の辞書順に並べる。一方の項目だけがない場合の扱いは未決であり、この草案では期待順位を確定しない（`U-05`）。
+    line: 22
+    anchor: >-
+      | 候補タスク集合         | Ready なタスクのタスク ID の集合（同一確認時点、担当・mode による絞り込み後）                                     |
+      順位付けと着手選択の対象                           | 直接判定する経路では必須。空集合なら
+      `E-03`                                                                                                                         
+      |
     message: >-
-      The rule does not define how to compare tasks that have a slack value but no earliest start (ES), although the
-      code compares ES with a non-null assertion; the "has no calculation result" condition needs to be defined per
-      field.
+      3.1.3 の fifo の順位付けで参照する「Ready になった時刻（最後の先行タスクの complete 時刻・track 投入時点・reopen
+      時刻）」および同時刻の決着に使う「計画の順（phase_suffix・track の中の並び）」が 2 章の入力表に記載されておらず欠損時の扱いも未定義であるため、入力表へ追加して適用条件・欠損時の扱いを明記する。
     message_ja: >-
-      The rule does not define how to compare tasks that have a slack value but no earliest start (ES), although the
-      code compares ES with a non-null assertion; the "has no calculation result" condition needs to be defined per
-      field.
+      3.1.3 の fifo の順位付けで参照する「Ready になった時刻（最後の先行タスクの complete 時刻・track 投入時点・reopen
+      時刻）」および同時刻の決着に使う「計画の順（phase_suffix・track の中の並び）」が 2 章の入力表に記載されておらず欠損時の扱いも未定義であるため、入力表へ追加して適用条件・欠損時の扱いを明記する。
     cause:
       type: document
   - id: F003
@@ -163,10 +164,8 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 114
     anchor: >-
-      | `U-03` | _UNDECIDED_:
-      メンバー定義側の許容値と本ルールの許容範囲との差をそろえるか、追加戦略の意味を定めるか                                                                     |
-      PO（ARC が定義間の整合を整理）                     | 設定と選択規則の整合を承認する前   | DEV の入力検証と `E-01`
-      の受入条件に影響。現行の許容範囲を推測で広げない                                                                      |
+      | `U-03` | メンバー定義側の許容値との差               | schema から `dependency-first`・`manual` を外し、許容値を `critical-first` / `fifo`
+      に限る | DEV の入力検証と `E-01` の受入条件                                     |
     message: >-
       Section 3.1.1 accepts only critical-first and fifo and rejects other adopted defaults through E-01, while
       docs/specdojo/schemas/v1/pm-members.schema.yaml and docs/specdojo/schemas/v1/agent-members.schema.yaml also allow
@@ -181,27 +180,71 @@ findings:
       type: document
   - id: F004
     severity: minor
-    rule: vp-dev-implementation-readiness
-    line: 46
-    anchor: 3. それも同じなら、タスク ID の辞書順で先のほうを先にする（実行環境に依存しない照合方法の確定は `U-06`）。
+    rule: vp-arc-conciseness
+    line: 68
+    anchor: "#### 3.1.6. Ready 一覧の派生ビューを使う経路"
     message: >-
-      The spec says task IDs are ordered by "dictionary order" but the pseudo-code uses localeCompare, which is
-      locale-dependent; the comparison (for example code-point order) should be stated so implementations produce the
-      same ranking.
+      3.1.6（本文 65〜67 行目）の内容は 2 章の「Ready 一覧の派生ビュー」（本文 27 行目）と 5 章の `E-04`（本文 102 行目）の重複であり、「代替順位（`E-02`）へ切り替えず」の一点を
+      `E-04` に統合して節を削れる。
     message_ja: >-
-      The spec says task IDs are ordered by "dictionary order" but the pseudo-code uses localeCompare, which is
-      locale-dependent; the comparison (for example code-point order) should be stated so implementations produce the
-      same ranking.
+      3.1.6（本文 65〜67 行目）の内容は 2 章の「Ready 一覧の派生ビュー」（本文 27 行目）と 5 章の `E-04`（本文 102 行目）の重複であり、「代替順位（`E-02`）へ切り替えず」の一点を
+      `E-04` に統合して節を削れる。
     cause:
       type: document
   - id: F005
     severity: minor
+    rule: vp-arc-conciseness
+    line: 57
+    anchor: "#### 3.1.4. 工程計算ができない場合"
+    message: 3.1.4（本文 57〜59 行目）と 5 章の E-02（本文 101 行目）で工程計算不能時に着手を止めず fifo と同じ代替順位へ切り替える同一規則が重複しているため、どちらかを正として片方を参照に簡略化する。
+    message_ja: 3.1.4（本文 57〜59 行目）と 5 章の E-02（本文 101 行目）で工程計算不能時に着手を止めず fifo と同じ代替順位へ切り替える同一規則が重複しているため、どちらかを正として片方を参照に簡略化する。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 111
+    anchor: >-
+      | ID     | 論点                                       |
+      決定                                                                                       |
+      下流への影響                                                           |
+    message: >-
+      6 章の決定表（本文 111〜118 行目）に 2〜5 章へ反映済みの規則詳細（文字コード順の具体例、欠損時の後方配置、例外優先順など）が再掲されているため、仕様の記述は本文を正本とし、6
+      章は決定記録と後続作業の参照へ要約する。
+    message_ja: >-
+      6 章の決定表（本文 111〜118 行目）に 2〜5 章へ反映済みの規則詳細（文字コード順の具体例、欠損時の後方配置、例外優先順など）が再掲されているため、仕様の記述は本文を正本とし、6
+      章は決定記録と後続作業の参照へ要約する。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# タスク選択戦略"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:br-sample）の 2.92 倍（5,221 字、sample は 1,786 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:br-sample）の 2.92 倍（5,221 字、sample は 1,786 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F008
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 55
+    anchor: >-
+      - 同じ時刻のときは計画の順（`phase_suffix` → track の中の並び → タスク ID の文字コード順）で並べる。schedule のタスク ID は末尾がランダムな 4 文字のため、ID
+      の順は到着順にも計画の順にもならず、同じ時刻の最後の決め手にだけ使う。
+    message: 3.1.3 の fifo 同順位決着で用いる phase_suffix の比較規則（昇順・未設定時の扱い）と「track の中の並び」の定義元・順序基準が明記されていないため、実装が一意に定まるように比較仕様を具体化する。
+    message_ja: 3.1.3 の fifo 同順位決着で用いる phase_suffix の比較規則（昇順・未設定時の扱い）と「track の中の並び」の定義元・順序基準が明記されていないため、実装が一意に定まるように比較仕様を具体化する。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
     rule: vp-dev-change-impact
     line: 115
     anchor: >-
-      | `U-04` | _ASSUMPTION_: 自動 claim は実行主体の既定戦略を参照し、エージェント実行の自動選択は参照しないと仮置きしている。差の確認と、統一するか意図的な差として残すかの判断が必要 |
-      PO（PM・Orchestrator に利用経路の確認を依頼）      | 自動選択の適用方針の承認前         | 経路ごとの選択結果・着手記録の根拠・QE
-      の期待値に影響。差の確認根拠と採用方針が必要                                                           |
+      | `U-04` | 起動経路による既定戦略の参照有無           | `exec run --auto` が実行者の既定の戦略を見ない差は、意図した差として残す                   |
+      経路ごとの選択結果と着手記録の根拠。QE は経路別に期待値を持つ          |
     message: >-
       U-03 and U-04 describe affected behavior but do not identify the corresponding change targets; link the member
       schemas and the strategy-resolution consumers in src/exec/core.ts and src/exec/run/schedule-mode.ts so an approved
@@ -212,10 +255,10 @@ findings:
       decision can be propagated consistently.
     cause:
       type: document
-  - id: F006
+  - id: F010
     severity: minor
     rule: vp-dev-testability
-    line: 69
+    line: 72
     anchor: "### 3.2. 判定例"
     message: >-
       The decision examples are not linked to an implementation verification specification or test suite, so developers
@@ -227,11 +270,26 @@ findings:
       comparator, strategy resolution, and derived-view consumer, including the relevant test commands.
     cause:
       type: document
-  - id: F007
+  - id: F011
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 109
+    anchor: 以下は 2026-12-05 に indie が決定した事項である。実装は決定の内容に合わせて別の todo で直す。
+    message: >-
+      完了条件のうち DC-001（fifo 入力項目の 2 章未記載）・DC-004（片側欠損・文字コード順・例外重複の判定例不足）・DC-005（fifo 同順位比較規則と変更対象の具体化不足）が未充足であり、6
+      章にも承認可能となる条件が明記されていないため、不足事項を補うか承認条件を明示する。
+    message_ja: >-
+      完了条件のうち DC-001（fifo 入力項目の 2 章未記載）・DC-004（片側欠損・文字コード順・例外重複の判定例不足）・DC-005（fifo 同順位比較規則と変更対象の具体化不足）が未充足であり、6
+      章にも承認可能となる条件が明記されていないため、不足事項を補うか承認条件を明示する。
+    cause:
+      type: document
+  - id: F012
     severity: minor
     rule: vp-qe-verifiability
-    line: 71
-    anchor: 一方の項目のみ欠損する場合（`U-05`）および ID の照合方法に依存する場合（`U-06`）の期待結果は、各判断後に確定する。
+    line: 79
+    anchor: >-
+      | 4   | `critical-first`、`T-A`（余裕日数・最早開始日ともになし）、`T-B`（3 / 9） | 3.1.2（計算結果なしは後方）         | `T-B` → `T-A`、着手は
+      `T-B`        |
     message: >-
       Test-case design is ambiguous where ES is missing or where the dictionary-order comparison is locale-dependent;
       add a decision example for these cases.
@@ -240,11 +298,13 @@ findings:
       add a decision example for these cases.
     cause:
       type: document
-  - id: F008
+  - id: F013
     severity: minor
     rule: vp-qe-verifiability
-    line: 104
-    anchor: 例外条件が同時に成立する場合の優先順位は未決である。個別の例外規則から優先順を推測せず、`U-07` の判断後に判定規則と判定例へ反映する。
+    line: 105
+    anchor: >-
+      例外条件が同時に成立する場合は、戦略の誤り（`E-01`）→ 派生ビューの異常（`E-04`）→ 候補なし（`E-03`）→
+      工程の計算ができない（`E-02`）の順に判定し、最初に成立したものを結果とする（`U-07`）。たとえば戦略の誤りと候補なしが重なれば `E-01`（失敗）とする。
     message: >-
       Overlapping exception conditions have no expected outcome, including an invalid strategy with an empty candidate
       set; after U-07 is approved, specify the precedence and add decision examples that distinguish selection failure
@@ -255,10 +315,51 @@ findings:
       from normal absence.
     cause:
       type: document
-  - id: F009
+  - id: F014
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 22
+    anchor: >-
+      | 候補タスク集合         | Ready なタスクのタスク ID の集合（同一確認時点、担当・mode による絞り込み後）                                     |
+      順位付けと着手選択の対象                           | 直接判定する経路では必須。空集合なら
+      `E-03`                                                                                                                         
+      |
+    message: >-
+      3.1.3 の fifo 順位付けで参照する Ready になった時刻・phase_suffix・track の中の並びが 2 章の入力表に抜け落ちており、br-rulebook.md 6.2
+      の「条件式と例外が参照する情報を全件たどれること」を満たしていないため、入力表へ追加する。
+    message_ja: >-
+      3.1.3 の fifo 順位付けで参照する Ready になった時刻・phase_suffix・track の中の並びが 2 章の入力表に抜け落ちており、br-rulebook.md 6.2
+      の「条件式と例外が参照する情報を全件たどれること」を満たしていないため、入力表へ追加する。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 8
+    anchor: "- 参照する業務プロセス: [[bps-task-selection-preparation|実行受入]]（`P-07-01`）の範囲指示（`T-02`）を受け、`S-01` で実行対象の候補を絞り込んだ後の着手順の決定に使う。"
+    message: >-
+      Frontmatter の `based_on`（`prj-0001:bps-task-selection-preparation`）と本文 8・11・119
+      行目の参照（`[[bps-task-selection-preparation|実行受入]]`）で文書 ID の接頭辞表記が不統一であるため、参照先の `specdojo.id` に合わせて統一する。
+    message_ja: >-
+      Frontmatter の `based_on`（`prj-0001:bps-task-selection-preparation`）と本文 8・11・119
+      行目の参照（`[[bps-task-selection-preparation|実行受入]]`）で文書 ID の接頭辞表記が不統一であるため、参照先の `specdojo.id` に合わせて統一する。
+    cause:
+      type: document
+  - id: F016
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 120
+    anchor: >-
+      `U-01` は作成済みの [[bps-task-selection-preparation|実行受入]] の概要・`T-02`・`S-01`・未決事項と照合して解消済みである。`U-02`〜`U-07`
+      は上記のとおり決定済みで、入力・規則・判定例へ反映した。
+    message: status が draft のままであるが、6 章に本書を ready へ昇格させるための承認条件・公開前確認事項が明記されていないため、ready 化の前提条件を 6 章へ追記する。
+    message_ja: status が draft のままであるが、6 章に本書を ready へ昇格させるための承認条件・公開前確認事項が明記されていないため、ready 化の前提条件を 6 章へ追記する。
+    cause:
+      type: document
+  - id: F017
     severity: minor
     rule: vp-ops-operability
-    line: 102
+    line: 103
     anchor: >-
       | `E-04` | Ready 一覧の派生ビューを使う経路で、派生ビューが存在しない、または内容が壊れている |
       選択しない。再生成を求めて失敗とする                                                                   | PM・Orchestrator
@@ -273,25 +374,23 @@ findings:
       selection.
     cause:
       type: document
-  - id: F010
-    severity: major
-    rule: vp-qe-config-validity
-    line: 112
-    anchor: >-
-      | `U-01` | _ASSUMPTION_: 依存先 `bps-task-selection-preparation`
-      が未作成のため、適用場面と対象外の境界を既存記述のまま仮置きしている                                              | PM に先行仕様の整備を依頼し、PO に境界の判断を依頼 |
-      先行仕様の作成後、本書の業務承認前 | BPS
-      の手順と本書の適用範囲・対象外の対応が必要。実行受入との接続を確定できない                                                                |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
   satisfied: 2
   total: 5
   unsatisfied:
     DC-001:
       - BA
-    DC-002:
-      - PO
+    DC-004:
+      - QE
     DC-005:
       - DEV
   detail_ref: br-task-selection-strategy-grade-criteria
+size_metrics:
+  characters: 5221
+  sample: specdojo:br-sample
+  sample_characters: 1786
+  sample_ratio: 2.92
+  previous_characters: 5195
+  growth_ratio: 1.01
+  operations_characters: 0
+  operations_ratio: 0

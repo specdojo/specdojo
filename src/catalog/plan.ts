@@ -13,6 +13,12 @@ import Ajv2020Module from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
 import { collectResolvedDeliverables, loadCatalogDocs } from "./build.js";
 import { isTrashedPath, resolveBasePath } from "./paths.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import {
+  repoResolverContextForProject,
+  resolveCatalogFilePath,
+  type RepoResolverContext,
+} from "../shared/repo-resolver.js";
 import type {
   DctDeliverableItem,
   DctSection,
@@ -268,8 +274,11 @@ export function resolvePlanInputs(opts: {
   repoRoot: string;
   domain: string;
   extraInputs?: string[];
+  // Declared repositories for `<repo>:<path>` data-flow documents; defaults to the config.
+  repoContext?: RepoResolverContext;
 }): PlanInputResolution {
   const { catalogPath, repoRoot, domain } = opts;
+  let repoContext = opts.repoContext;
   const warnings: string[] = [];
   const errors: string[] = [];
   const inputs: DctPlanInput[] = [];
@@ -286,7 +295,18 @@ export function resolvePlanInputs(opts: {
       // Deprecated documents keep their catalog entry but move under trash/;
       // they must not become judgment evidence.
       if (isTrashedPath(resolvedPath)) continue;
-      if (!existsSync(join(repoRoot, resolvedPath))) {
+      let filePath = join(repoRoot, resolvedPath);
+      if (isRepoQualifiedPath(resolvedPath)) {
+        // A data-flow document of a declared repository is checked inside that repository.
+        try {
+          repoContext ??= repoResolverContextForProject(repoRoot, undefined);
+          filePath = resolveCatalogFilePath(repoContext, resolvedPath);
+        } catch (error) {
+          errors.push(error instanceof Error ? error.message : String(error));
+          continue;
+        }
+      }
+      if (!existsSync(filePath)) {
         warnings.push(`data-flow document not found on disk (skipped): ${resolvedPath}`);
         continue;
       }

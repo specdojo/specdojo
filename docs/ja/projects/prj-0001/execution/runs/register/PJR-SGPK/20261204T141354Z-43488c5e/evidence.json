@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-SGPK",
+  "run_id": "pjr-sgpk-20261204T141354Z-43488c5e",
+  "stage": {
+    "role": "executor",
+    "actor": "neon-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-04T14:15:01.951Z",
+    "completed_at": "2026-12-04T14:19:52.219Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-sgpk-opencode-cli-package-switch.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-sgpk-opencode-cli-package-switch.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ".../pjr-sgpk-opencode-cli-package-switch.md        | 79 ++++++++++++++++++++--\n .../20261204T141354Z-43488c5e/pipeline-state.json  | 10 +--\n 2 files changed, 78 insertions(+), 11 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-sgpk-opencode-cli-package-switch.md",
+      "status": "requires_human",
+      "summary": "`run_command` が sandbox サーバー接続エラー（connection reset by peer）のため sandbox 内で実行不可。親側または pre-commit での整形・検査が必要。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "requires_human",
+      "summary": "`run_command` が sandbox サーバー接続エラー（connection reset by peer）のため sandbox 内で実行不可。親側または pre-commit での確認が必要。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "requires_human",
+      "summary": "`run_command` が sandbox サーバー接続エラー（connection reset by peer）のため sandbox 内で実行不可。親側または pre-commit での確認が必要。"
+    },
+    {
+      "source": "executor",
+      "command": "opencode --version",
+      "status": "requires_human",
+      "summary": "ネットワーク遮断および `run_command` の sandbox 接続エラーにより @opencode/cli 2.4.x の導入・--version・最小起動の実機試行は不可。既存 volume と分離した環境での実機検証が必要。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-sgpk-opencode-cli-package-switch\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: review\n  priority: low\n  difficulty: medium\n  owner: DEV\n  registered_at: \"2026-12-04T10:33:33Z\"\n  due_on: \"2026-12-31\"\n  derived_from:\n    - PJR-G6Y7\n---\n\n# PJR-SGPK OpenCode の npm のパッケージを @opencode/cli へ切り替えられるか\n… output omitted …\nbagent` 記法や `reasoningEffort`、Ollama 接続に修正が要る場合のみ併せて更新 |\n\n※ `tools/update-agent-clis.mjs` は `opencode upgrade` を呼び出しており、2 系導入後の挙動（npm global 導入時に自己更新できるか）も切り替え前の実機検証で確認する。\n\n### CHANGELOG に書く事項\n\nなし\n\n## 6. 関連ドキュメント\n\n- \\[\\[specdojo:quick-start-guide|Quick Start ガイド]]\n- \\[\\[opr-agent-cli-update|運用手順: 外部エージェントCLI更新]]\n- \\[\\[sysd-opencode-agent-settings|OpenCode エージェント設定（Ollama）]]\n- \\[\\[tsd-ollama-opencode|Ollama の opencode 接続定義]]\n- \\[\\[ifx-cmd-ai-provider-cli|AI provider CLI 非対話起動のコマンド連携仕様]]"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.12.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SGPK/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SGPK/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.12.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "個票 pjr-sgpk-opencode-cli-package-switch.md の概要・作業内容・対応結果・関連ドキュメントを更新し、@opencode/cli（2 系）と opencode-ai（1 系）の関係、2 系の変更点、現行設定との照合表、「今は切り替えない」案と理由、切り替え時の修正対象ファイル一覧を記録した。コード・文書・設定および CHANGELOG.md は変更していない。",
+  "completion_status": "complete",
+  "handoff": [
+    "切り替え案は「今は切り替えない」。切り替えを行う場合は、既存の specdojo-opencode-data volume を触らない隔離環境で @opencode/cli 2.4.x を導入し、opencode --version、opencode run --agent {agent} --model {model} の stdin 非対話実行、.opencode/agents/*.md の権限境界（permission の bash / task / edit / read / external_directory）、opencode.json の Ollama 接続、opencode upgrade の挙動を実機検証してから別項目で切り替えること。",
+    "本実行環境では `run_command` が sandbox サーバー接続エラー（connection reset by peer）で実行できなかったため、sandbox 内での prettier 整形・validate:catalog・validate:history-links は親検証または人の確認へ委ねる。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-SGPK/20261204T141354Z-43488c5e/executor.log",
+      "bytes": 4592,
+      "truncated": false
+    }
+  ]
+}
