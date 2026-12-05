@@ -7,8 +7,8 @@
 id: rtn-trace-stale-report
 name: 根拠が変わった文書の一覧を朝報告に出す
 description: 毎朝 6 時（Asia/Tokyo）に trace stale を流し、根拠が変わった文書と記録のない文書の件数を朝報告（execution/reports/trace-stale/）に書く。
-# 有効にするかは人が決める（PJR-3D3D）。
-enabled: false
+# 利用者の判断で有効にした（2026-12-05、PJR-3D3D）。
+enabled: true
 trigger:
   cron: "0 6 * * *"
   timezone: Asia/Tokyo
