@@ -467,6 +467,99 @@ describe("validateDctDoc", () => {
       expect(result.errors.some((error) => error.includes("path does not exist"))).toBe(true);
     });
 
+    describe("宣言したリポジトリの <repo>:<path>", () => {
+      function validateRepoEvidence(path: string, withApp1 = true) {
+        const parent = mkdtempSync(join(tmpdir(), "specdojo-evidence-repo-"));
+        try {
+          const root = join(parent, "main");
+          mkdirSync(root);
+          if (withApp1) {
+            mkdirSync(join(parent, "app1", "src"), { recursive: true });
+            writeFileSync(join(parent, "app1", "src", "core.ts"), "export const a = 1;\n", "utf8");
+            writeFileSync(
+              join(parent, "app1", "src", "index.ts"),
+              'export * from "./core.js";\n',
+              "utf8",
+            );
+          }
+          const item = makeWorkItem({
+            evidence_refs: [{ kind: "implementation", path, purpose: "プロダクトの実装" }],
+          });
+          return validateDctDoc(
+            makeDoc({ groups: [makeSection({ deliverables: [item] })] }),
+            "catalog/dct-test.yaml",
+            undefined,
+            root,
+            { repos: [{ name: "app1", path: "../app1" }] },
+          );
+        } finally {
+          rmSync(parent, { recursive: true, force: true });
+        }
+      }
+
+      it("宣言したリポジトリの中で存在を確かめる", () => {
+        const result = validateRepoEvidence("app1:src/core.ts");
+
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toEqual([]);
+      });
+
+      it("宣言したリポジトリの中で re-export だけのファイルを警告する", () => {
+        const result = validateRepoEvidence("app1:src/index.ts");
+
+        expect(result.ok).toBe(true);
+        expect(result.warnings[0]).toContain("app1:src/index.ts");
+        expect(result.warnings[0]).toContain("re-export だけ");
+      });
+
+      it("宣言したリポジトリに無いパスを拒否する", () => {
+        const result = validateRepoEvidence("app1:src/missing.ts");
+
+        expect(result.errors).toEqual([
+          "catalog/dct-test.yaml: item-1: evidence_refs path does not exist: app1:src/missing.ts",
+        ]);
+      });
+
+      it("宣言していないリポジトリを拒否する", () => {
+        const result = validateRepoEvidence("app9:src/core.ts");
+
+        expect(result.ok).toBe(false);
+        expect(result.errors[0]).toContain('Undeclared repository "app9"');
+      });
+
+      it("手元に無いリポジトリを、存在しないパスと区別して拒否する", () => {
+        const result = validateRepoEvidence("app1:src/core.ts", false);
+
+        expect(result.ok).toBe(false);
+        expect(result.errors[0]).toContain(
+          'repository "app1" for "app1:src/core.ts" is not available',
+        );
+      });
+
+      it("リポジトリの外へ出るパスを拒否する", () => {
+        const result = validateRepoEvidence("app1:../main/x.ts");
+
+        expect(result.ok).toBe(false);
+        expect(result.errors[0]).toContain('escapes repository "app1"');
+      });
+    });
+
+    it("宣言していないリポジトリの base_path と path を拒否する", () => {
+      const item = makeWorkItem({ path: "app9:docs/a.md" });
+      const doc = makeDoc({
+        base_path: "app1:docs",
+        groups: [makeSection({ deliverables: [item] })],
+      });
+
+      const result = validateDctDoc(doc, "/dummy/dct.yaml", undefined, undefined, {
+        repos: [{ name: "app1", path: "../app1" }],
+      });
+
+      expect(result.errors).toEqual([
+        expect.stringContaining('item-1: path: Undeclared repository "app9"'),
+      ]);
+    });
+
     it("重複パスと過度に広い参照を拒否する", () => {
       const item = makeWorkItem({
         evidence_refs: [

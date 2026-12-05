@@ -526,6 +526,11 @@ function readDocIndex(indexPath: string): DocIndex | null {
   return JSON.parse(readFileSync(indexPath, "utf8")) as DocIndex;
 }
 
+/** The id → path entries of a built index file, or an empty map when the file is absent. */
+export function readDocIndexEntries(indexPath: string): Record<string, string> {
+  return readDocIndex(indexPath)?.entries ?? {};
+}
+
 function replacementForResolvedRef(
   id: string,
   title: string | undefined,

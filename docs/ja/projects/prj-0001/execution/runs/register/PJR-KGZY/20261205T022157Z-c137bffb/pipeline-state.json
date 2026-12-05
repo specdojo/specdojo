@@ -2,35 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-KGZY",
   "run_id": "pjr-kgzy-20261205T022157Z-c137bffb",
-  "updated_at": "2026-12-05T02:31:13.519Z",
+  "updated_at": "2026-12-05T02:43:54.325Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "opus-executor",
-      "attempts": 1,
-      "started_at": "2026-12-05T02:23:03.992Z",
-      "completed_at": "2026-12-05T02:31:13.519Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KGZY/20261205T022157Z-c137bffb/evidence.json"
-    },
-    "reporter": {
-      "status": "pending",
-      "actor": "luna-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
-    },
-    "prepare": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T02:22:21.554Z",
-      "completed_at": "2026-12-05T02:23:03.990Z",
+      "started_at": "2026-12-05T02:33:05.754Z",
+      "completed_at": "2026-12-05T02:40:41.505Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KGZY/20261205T022157Z-c137bffb/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "luna-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T02:43:20.419Z",
+      "completed_at": "2026-12-05T02:43:20.419Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KGZY/20261205T022157Z-c137bffb/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T02:43:34.774Z",
+      "completed_at": "2026-12-05T02:43:54.325Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KGZY/20261205T022157Z-c137bffb/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KGZY/20261205T022157Z-c137bffb/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T02:33:05.739Z",
+      "notes": [
+        "前回の報告の残り（作業内容の 4〜6）を続けて完了させる。(4) doc の索引・wikilink・exec の doc id の targets を resolveDocIdAcrossRepos に寄せ、複数のプロダクトリポジトリにある同名の id を拒否する。docs-site の product-repos.ts の project 優先の規則との違いは、合わせるか、違いを個票に書く。(5) resolveBasePath・resolveDeliverablePath でファイルを確かめる呼び出し元（dashboard・deliverable/trash・exec/plans-core・catalog/plan）を resolveRepoPathValue に通す。(6) 実際の Git リポジトリと worktree を作る統合テスト（*.integration.test.ts）を足す。リポジトリが手元に無いときの扱い（requireAvailable）は前回の決定のままでよい。#symbol は BEQ7 の決定待ちとして、今回は実装せず個票に書いたままでよい。作業用の tmp/extract_evidence.py は消してよい"
+      ]
+    }
+  ]
 }

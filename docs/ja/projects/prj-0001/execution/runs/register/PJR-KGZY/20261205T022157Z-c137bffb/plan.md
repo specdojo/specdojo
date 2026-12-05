@@ -68,4 +68,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-05T02:33:05.739Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の報告の残り（作業内容の 4〜6）を続けて完了させる。(4) doc の索引・wikilink・exec の doc id の targets を resolveDocIdAcrossRepos に寄せ、複数のプロダクトリポジトリにある同名の id を拒否する。docs-site の product-repos.ts の project 優先の規則との違いは、合わせるか、違いを個票に書く。(5) resolveBasePath・resolveDeliverablePath でファイルを確かめる呼び出し元（dashboard・deliverable/trash・exec/plans-core・catalog/plan）を resolveRepoPathValue に通す。(6) 実際の Git リポジトリと worktree を作る統合テスト（*.integration.test.ts）を足す。リポジトリが手元に無いときの扱い（requireAvailable）は前回の決定のままでよい。#symbol は BEQ7 の決定待ちとして、今回は実装せず個票に書いたままでよい。作業用の tmp/extract_evidence.py は消してよい
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

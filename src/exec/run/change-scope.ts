@@ -16,6 +16,15 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import { TICKET_EXCLUDED_PLAN_TITLES } from "../../register/ticket-headings.js";
 import { collectDocIndexEntries } from "../../docs/doc-index.js";
+import {
+  collectRepoDocIndexes,
+  resolveDocIdPath,
+  type RepoDocIndexes,
+} from "../../docs/repo-doc-ids.js";
+import {
+  repoResolverContextForProject,
+  type RepoResolverContext,
+} from "../../shared/repo-resolver.js";
 import { authoredKataPath, authoringKind, isAuthoringApproach } from "../../kata/authoring.js";
 import type { Approach } from "../../shared/agent-types.js";
 import { readSpecdojoNamespace } from "../../docs/frontmatter-namespace.js";
@@ -203,6 +212,8 @@ export function inferChangeScope(params: {
   catalogPath?: string;
   schedulePath?: string;
   documentPaths?: Record<string, string>;
+  // Declared repositories for doc ids outside the project; defaults to the project's config.
+  repoContext?: RepoResolverContext;
   // Git boundary for ref lookup; defaults to listing the repository's refs.
   gitRefNames?: (repoRoot: string) => ReadonlySet<string> | undefined;
 }): ChangeScope {
@@ -223,6 +234,8 @@ export function inferChangeScope(params: {
   };
   const configPath = (path: string) => (isAbsolute(path) ? relative(params.repoRoot, path) : path);
   let index = params.documentPaths;
+  let repoContext = params.repoContext;
+  let repoIndexes: RepoDocIndexes | undefined;
   const targets = isAuthoringApproach(params.approach)
     ? params.targets?.slice(0, 1)
     : params.targets;
@@ -260,6 +273,23 @@ export function inferChangeScope(params: {
     if (indexed) {
       add(indexed);
       continue;
+    }
+    // Doc ids of declared repositories resolve through the same rule as wikilinks; an ambiguous
+    // id or an unavailable repository leaves the scope unknown instead of guessing a checkout.
+    repoContext ??= repoResolverContextForProject(params.repoRoot, params.projectId);
+    if (repoContext.repos.length > 0) {
+      let repoPath: string | undefined;
+      try {
+        repoIndexes ??= collectRepoDocIndexes(repoContext);
+        repoPath = resolveDocIdPath(target, index, repoContext, repoIndexes);
+      } catch {
+        unresolved = true;
+        continue;
+      }
+      if (repoPath) {
+        add(repoPath.replace(/:\d+$/, ""));
+        continue;
+      }
     }
     const kind = authoringKind(params.approach);
     if (kind) {

@@ -7,10 +7,13 @@ import {
   buildDocIndex,
   collectDocIndexEntries,
   lookupDocIndex,
+  readDocIndexEntries,
   replaceDocIndexRefs,
   type DocIndexMissingMode,
   type DocIndexReplaceFormat,
 } from "./doc-index.js";
+import { resolveDocIdPath } from "./repo-doc-ids.js";
+import { repoResolverContextForProject } from "../shared/repo-resolver.js";
 import { collectDocHistory, formatDocHistory } from "./doc-history.js";
 import {
   DELIVERABLES_REFERENCE_PATH,
@@ -97,11 +100,20 @@ export function registerIndexCommands(program: Command): void {
     .command("lookup <id>")
     .description("Look up a document path by ID")
     .option("--index <path>", "Index file path", ".specdojo/doc-index.json")
+    .option("--project <id>", "Project whose declared repositories are searched")
     .action((id: string, opts) => {
       try {
         loadEnv();
-        const indexPath = resolve(specdojoRootDir(), opts.index as string);
-        const path = lookupDocIndex(id, indexPath);
+        const repoRoot = specdojoRootDir();
+        const indexPath = resolve(repoRoot, opts.index as string);
+        // Ids absent from the project index resolve in the declared repositories as `<repo>:<path>`.
+        const path =
+          lookupDocIndex(id, indexPath) ??
+          resolveDocIdPath(
+            id,
+            readDocIndexEntries(indexPath),
+            repoResolverContextForProject(repoRoot, opts.project as string | undefined),
+          );
         if (path) {
           process.stdout.write(path + "\n");
         } else {

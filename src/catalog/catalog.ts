@@ -5,6 +5,7 @@ import { dirname } from "node:path";
 import { load } from "../shared/yaml.js";
 import {
   getProjectCatalogPath,
+  getProjectRepos,
   loadConfig,
   loadEnv,
   SPECDOJO_CONFIG_REFERENCE_URL,
@@ -51,6 +52,27 @@ import {
 function readSizeFromDeclaration(catalogPath: string): ProjectSize | null {
   const size = loadDctIndex(catalogPath)?.size;
   return size === "small" || size === "medium" || size === "large" ? size : null;
+}
+
+/**
+ * Repositories a catalog of the selected project may name in `<repo>:<path>` (evidence_refs,
+ * base_path, path). Projects without `repos` get an empty list, so single-repository catalogs
+ * validate exactly as before.
+ */
+export function resolveCatalogRepoContext(opts: { project?: string }): {
+  repos: ReturnType<typeof getProjectRepos>;
+  externalProjects: NonNullable<ReturnType<typeof loadConfig>["config"]>["external_projects"];
+} {
+  const { config } = loadConfig();
+  const projectId =
+    opts.project?.trim() ||
+    process.env.SPECDOJO_PROJECT?.trim() ||
+    (config ? Object.keys(config.projects)[0] : "");
+  const project = config?.projects[projectId ?? ""];
+  return {
+    repos: project ? getProjectRepos(project) : [],
+    externalProjects: config?.external_projects,
+  };
 }
 
 export function resolveCatalogPath(opts: { project?: string }): string {
@@ -266,6 +288,7 @@ function runPlanScaffold(opts: {
       projectId,
       size,
       plan,
+      repoContext: resolveCatalogRepoContext({ project: projectId }),
     });
     for (const warning of warnings) process.stdout.write(`WARN:  ${warning}\n`);
     for (const err of errors) process.stdout.write(`ERROR: ${err}\n`);
@@ -328,13 +351,14 @@ export function registerCatalogCommands(program: Command): void {
 
       const knownLocalIds = collectCatalogLocalIds(catalogPath);
       const repoRoot = specdojoRootDir();
+      const repoContext = resolveCatalogRepoContext(opts);
       let allOk = true;
       for (const f of files) {
         const filePath = `${catalogPath}/${f}`;
         try {
           const raw = readFileSync(filePath, "utf8");
           const doc = load(raw) as DctDoc;
-          const result = validateDctDoc(doc, filePath, knownLocalIds, repoRoot);
+          const result = validateDctDoc(doc, filePath, knownLocalIds, repoRoot, repoContext);
           for (const err of result.errors) {
             process.stdout.write(`ERROR: ${err}\n`);
           }

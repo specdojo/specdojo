@@ -48,3 +48,21 @@ describe("resolveDeliverablePath", () => {
     );
   });
 });
+
+describe("repository-qualified catalog paths", () => {
+  it("keeps a <repo>: base and appends relative children inside that repository", () => {
+    expect(resolveBasePath("", "app1:docs/ja/product")).toBe("app1:docs/ja/product");
+    expect(resolveBasePath("app1:docs/ja", "product")).toBe("app1:docs/ja/product");
+    expect(resolveDeliverablePath("app1:docs", "spec.md")).toBe("app1:docs/spec.md");
+  });
+
+  it("anchors a child at the repository root when the base is the repository root", () => {
+    expect(resolveDeliverablePath("app1:", "spec.md")).toBe("app1:spec.md");
+    expect(resolveDeliverablePath("app1:.", "spec.md")).toBe("app1:spec.md");
+  });
+
+  it("re-anchors a <repo>: child and a leading slash child regardless of the parent", () => {
+    expect(resolveBasePath("docs/ja", "app1:docs")).toBe("app1:docs");
+    expect(resolveDeliverablePath("app1:docs", "/docs/ja/x.md")).toBe("docs/ja/x.md");
+  });
+});
