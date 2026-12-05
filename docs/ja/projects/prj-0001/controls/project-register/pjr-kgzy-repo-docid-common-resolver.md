@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-kgzy-repo-docid-common-resolver
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-05T02:21:20Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T02:45:32Z"
+  conclusion: "repo の識別・参照する版・読み書きの権限を返す共通の解決（src/shared/repo-ref.ts・repo-resolver.ts）を作り、カタログの base_path・path、evidence_refs、doc の索引と wikilink（index lookup・文書サイト）、exec の doc id の targets を同じ `<repo>`:`<path>` の規則に寄せた。宣言していないリポジトリ・範囲外・同名の id の曖昧さ・手元に無いリポジトリ（requireAvailable）を拒否し、単一リポジトリの構成の動きは変えない。実際のリポジトリと worktree を作る統合テストを足した。据え置き: 宣言したリポジトリの文書の grade の結果の参照、index replace。BEQ7 に残る判断: #symbol の区切り（最後の # で分けるか）"
   derived_from:
     - PJR-PEZN
 ---
