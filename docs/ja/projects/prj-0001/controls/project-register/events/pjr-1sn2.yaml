@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_3120fae32c0d43adbd413ef94b79a6a0
+  ts: "2026-12-05T00:03:09Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 「実践の型」「遂行の技」「実践の進め方」の語と雛形の見出しをそろえ、runner に新旧の見出しを読ませる（SV58 の 3）
+    - field: description
+      from: ""
+      to: 文書・src の書き出しの文言・用語集・exec-templates の見出しを「型」「技」「流（進め方）」にそろえ、見出し「進め方と実践の型の適用」を「進め方と型の適用」に変える。runner は新旧どちらの見出しも読む
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: SV58 は案 B。担当は BA、期限は 12/17","2026-12-05 の数: docs/ja/specdojo の約 56 ファイルに「実践の型」、48 か所に「遂行の技」「実践の進め方」。見出し「進め方と実践の型の適用」は docs/ja/specdojo/exec-templates の 11 ファイル。src の書き出しの文言は 6 ファイル（src/exec/plans-core.ts・src/exec/results.ts・src/exec/review-kata.ts・src/catalog/build.ts・src/schedule/strategy-profiles.ts・src/schedule/strategy-generate-document.ts）","src/exec/results.ts は 265・351・918 行付近で見出し「## 4. 進め方と実践の型の適用」を文字列で書き出し・探している","PJR-T2X5 の決定: v1.0 まで破壊的な変更をしない。消す・変えるときは先に非推奨にして少なくとも 1 つの minor の版のあいだ残す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-SV58"]'
