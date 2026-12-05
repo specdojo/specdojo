@@ -1889,6 +1889,8 @@ trace:
 
 ## 20. trace
 
+### 20.1. trace specs
+
 `trace specs` は、仕様の文書の frontmatter の `relations.satisfies` と、本文に書いた要求の項目 ID（`@req:<要求文書ID>:<項目ID>`）から、要求→仕様のトレース（`trc-requirements-to-specs`）を生成します。生成する文書の章と列、対応の書き方は `trc-requirements-to-specs-rulebook` に従います。
 
 ```bash
@@ -1938,6 +1940,46 @@ context:
 | `undeclared-relation` | 本文の `@req:` の要求文書が `relations.satisfies` にない（数えない）  | -            |
 | `document-only`       | 要求文書を宣言したが、本文にその文書の項目 ID を書いていない仕様      | -            |
 | `unmapped-spec`       | どの母集団の要求項目にも対応しない仕様                                | -            |
+
+### 20.2. trace stale / trace confirm
+
+成果物カタログの `evidence_refs` で実装を根拠にした文書について、照らした版の記録（baseline）と今の実装を比べ、根拠が変わった文書を一覧にします。`evidence_refs` と `symbol` の書き方は `dct-rulebook` に従います。
+
+```bash
+npx specdojo trace stale
+npx specdojo trace stale --json
+npx specdojo trace confirm docs/ja/product/040-system-design/sysd-job-execution.md --by naoji --reason "変わったのはログの文言だけで、設計の記述に影響しない"
+```
+
+baseline は文書の grade の結果（`<execution_path>/grade/results/` の YAML）の `evidence_baseline` に持ちます。照らした時点の判定と同じ場所に置き、文書ごとのファイルを増やさないためです。
+
+| 項目           | 内容                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| `recorded_at`  | 照らした時刻                                                                                       |
+| `method`       | `grade`（grade の `pass`）か `confirm`（人の確認）                                                 |
+| `run_id`・`by` | grade の run id と評価者、または確認した人                                                         |
+| `reason`       | 文書を直さなくてよい理由（`confirm` で必須）                                                       |
+| `content_hash` | 照らしたときの文書の `content_hash`                                                                |
+| `refs[]`       | `evidence_refs` ごとの `path`・`symbol` と根拠のハッシュ（`<repo>:<path>` はそのリポジトリで取る） |
+
+- grade が `pass` を出すと、その時点の根拠で baseline を記録します。`pass` 以外では前の baseline を残します。根拠のリポジトリが手元に無いときは警告を出して前の baseline を残し、grade の結果は書きます。
+- `trace confirm <path>` は、根拠が変わっても文書を直さなくてよいと人が判断したときに、理由と確認した人を残して baseline を今の根拠で更新します。`<path>` はカタログの `path`（宣言したリポジトリの文書は `<repo>:<path>`）です。grade の結果が無い文書は、先に grade します。
+- 根拠のハッシュは、`symbol` があればその宣言だけ、TypeScript・JavaScript のファイルは構文木、ディレクトリは配下のファイルごと、それ以外のファイルは全体（改行を LF にそろえる）から取ります。構文木で比べるため、空白・改行・コメント・引用符・末尾のカンマ・セミコロン・余分な括弧の違いだけでは一覧に出ません。
+
+`trace stale` の出力は、文書ごとに次を示します。
+
+- 変わった根拠（`changed`）、baseline の後にカタログへ足した根拠（`added`）、カタログから外した根拠（`removed`）を、ファイルと `symbol` で示します。
+- baseline の時刻と手段、その後に根拠のファイルを変えた commit（根拠のリポジトリの `git log --since`）を示します。commit はファイルの単位で、`symbol` に関係しない commit も含みます。commit が無ければ、変更が未 commit であることを示します。
+- `Summary` の行に、比べた文書（`checked`）、根拠が変わった文書（`stale`）、baseline の無い文書（`no-baseline`）、まだ書かれていない文書（`not-created`）、根拠や文書のリポジトリが手元に無く比べられない文書（`unavailable`）を数えます。
+
+| オプション        | 用途                                                  |
+| ----------------- | ----------------------------------------------------- |
+| `--project <id>`  | 対象の project（既定は `current_project`）            |
+| `--json`          | 一覧を JSON で出す（baseline の無い文書の一覧を含む） |
+| `--verbose`       | baseline の無い文書も一覧にする                       |
+| `--fail-on-stale` | 根拠が変わった文書があれば終了コード 1 にする         |
+
+`trace confirm` は `--reason <text>`（理由）と `--by <name>`（確認した人）が必須です。`--project <id>` も使えます。
 
 ## 21. 関連ガイド
 

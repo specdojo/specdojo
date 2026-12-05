@@ -1,0 +1,27 @@
+PJR-QTTK の完了条件を一通り実装しました。私が流した関連部分のテスト（単体 509 件、統合 4 件）と、テスト側の型検査・ESLint・新しい schema への照合は通っています。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run validate:schema`・`npm run -s lint:md` は sandbox では流さない規約のため未実行で、親の runner の結果で確かめる必要があります。
+
+**できたこと**
+- **`symbol`**: `evidence_refs` に任意の `symbol` を足しました。書けるのは関数・クラス・interface・type・enum・変数・export の名前と `Class.member` です。`catalog validate` は、宣言の無いもの、re-export だけのもの、ディレクトリに書いたものをエラーにします。同じファイルを `symbol` 違いで並べることはできます。
+- **TypeScript 以外のファイルの `symbol`**: エラーにすると決めました。それらのファイルはファイル全体を根拠にします。
+- **ハッシュの取り方**: TypeScript・JavaScript は構文木から取るので、空白・コメント・引用符・末尾カンマ・セミコロンの違いだけでは変わりません。prettier の TypeScript パーサーを使ったので、依存は足していません（`typescript` は devDependency のため使えませんでした）。
+- **記録（baseline）**: grade の結果に `evidence_baseline` として置きました。grade の `pass` で更新し、それ以外では前の記録を残します。根拠のリポジトリが手元に無いときは、警告を出して前の記録を残し、grade の結果は書きます。
+- **新しいコマンド**:
+  - `trace confirm <path> --reason --by`: 人が「文書は直さなくてよい」と判断したときに、理由を残して記録を更新します。grade の結果が無い文書はエラーにし、先に grade するよう求めます。
+  - `trace stale`: 根拠が変わった文書、変わった根拠（ファイルと `symbol`）、記録の時刻、その後の commit を出します。記録の無い文書・まだ書かれていない文書・比べられない文書は別に数えます。
+- **テスト**: 単一リポジトリと宣言したリポジトリの両方で、実際の Git の変更で一覧に出ること、整形だけの変更では出ないことを統合テストで確かめました。
+- **文書**: コマンドリファレンスの「trace」、dct rulebook、レビューガイドに使い方を書きました。個票には作業内容・対応結果・「CHANGELOG に書く事項」を記入しました。`CHANGELOG.md` は変えていません。
+
+**このリポジトリで試した結果**
+`trace stale --project prj-0001` は `checked=0 stale=0 no-baseline=66 not-created=54 unavailable=1` でした。記録はこれからの grade の `pass` と `trace confirm` で溜まります。比べられない 1 件は `specdojo.id` の無い `.github/instructions/typescript.instructions.md` で、grade の結果を持てないためです。
+
+**注意点**
+- `trace stale` が出す commit はファイル単位で、`symbol` に関係しない commit も含みます。
+- `applyGradeSubmission` の関数の長さの警告は以前からあり、215 行が 216 行になりました。記録の処理は別の関数に出してあります。
+- 保護された設定の変更は要りませんでした。
+- 個票の作業内容 No.7（親の検証）は、親の runner の結果を待つため `open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`evidence_refs` に `symbol` を追加し、`catalog validate` で検査するようにした。grade の結果の `evidence_baseline`（grade の pass・`trace confirm` で更新）と `trace stale` を実装した。単体テスト・統合テストとコマンドリファレンス・dct rulebook・レビューガイドを更新し、個票の作業内容と対応結果（CHANGELOG に書く事項を含む）を記入した。","handoff":["個票の作業内容 No.7（`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run validate:schema`・`npm run -s lint:md` と親の検証）は、executor が sandbox で流さない規約のため `open` のまま残した。親の runner の結果で確かめる。","TypeScript 以外のファイルに `symbol` を書いた場合は `catalog validate` のエラーにすると決めた（範囲を絞れない根拠を絞ったように見せないため）。それらのファイルはファイル全体のハッシュを使う。","baseline の置き場は grade の結果（`evidence_baseline`）とした。人の確認のコマンドは `trace confirm <path> --reason --by` とし、grade の結果が無い文書は先に grade するよう求めてエラーにする。","`trace stale` が出す commit はファイルの単位で、`symbol` に関係しない commit も含む（`git log -L` で絞る案は重いため採らなかった）。","CHANGELOG に書く事項は個票の「CHANGELOG に書く事項」の小節に区分（追加）と文案を記載した。`CHANGELOG.md` は変えていない。","`src/grade/apply.ts` の `applyGradeSubmission` は以前から `max-lines-per-function` の警告（215 行）があり、今回 216 行になった（警告のみで、エラーではない）。","保護された設定の変更は要らなかった。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"個票の変更を含む履歴ファイルがすべて valid（exit 0）"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/grade-result.schema.yaml --data tmp/grade-result-baseline.yaml","status":"passed","summary":"`evidence_baseline` を含む grade の結果の例が新しい schema で valid"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

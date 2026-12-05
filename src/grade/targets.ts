@@ -6,6 +6,7 @@ import { load } from "../shared/yaml.js";
 import { collectResolvedDeliverables, loadCatalogDocs } from "../catalog/build.js";
 import { isTrashedPath, resolveBasePath } from "../catalog/paths.js";
 import { listFilesRecursive } from "../shared/fs.js";
+import type { EvidenceRef } from "../shared/catalog-render.js";
 import { gradeContentHash } from "./result.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import { resolveAuthoredKataPathIfExists, type AuthoringKind } from "../kata/authoring.js";
@@ -412,6 +413,8 @@ export type DeliverableCatalogEntry = {
   localId: string;
   doneCriteria: GradeDoneCriterion[];
   dependsOn?: string[];
+  /** Implementation evidence the document is checked against (catalog evidence_refs). */
+  evidenceRefs?: EvidenceRef[];
   /** SHA-256 of the catalog entry definition; the catalog-entry comparison source. */
   entryHash: string;
 };
@@ -448,6 +451,7 @@ export function loadDeliverableCatalog(
         path,
         localId: item.item.local_id,
         dependsOn: item.item.depends_on,
+        ...(item.item.evidence_refs ? { evidenceRefs: item.item.evidence_refs } : {}),
         entryHash: gradeContentHash(stableJson(item.item)),
         doneCriteria: (item.item.done_criteria ?? []).map((criterion, index) => ({
           id: criterionId(index),
@@ -533,6 +537,14 @@ function sourceCatalog(context: GradeSourceContext): {
     );
   }
   return { catalog: context.catalog, localIdToPath: context.localIdToPath };
+}
+
+/** Catalog entry of a document (absolute path), loading the catalog once per context. */
+export function sourceCatalogEntry(
+  context: GradeSourceContext,
+  documentPath: string,
+): DeliverableCatalogEntry | undefined {
+  return sourceCatalog(context).catalog.get(documentPath);
 }
 
 function hashSourceFile(path: string | undefined): string {
