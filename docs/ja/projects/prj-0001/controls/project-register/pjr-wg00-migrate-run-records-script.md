@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -45,14 +45,37 @@ execution/exec/plans・results・evidence に残る古い置き場の実行記�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                       | 担当 | 状態 | メモ                                                                                            |
+| --- | -------------------------- | ---- | ---- | ----------------------------------------------------------------------------------------------- |
+| 1   | 移行スクリプトの実装       | DEV  | done | 本体のパス生成を使用。事前確認後に `git mv` し、構造化された参照を更新する                      |
+| 2   | 単体・Git 統合テストの追加 | DEV  | done | 短いパス、組・evidence のみ・human result のみ、衝突・worktree・index・再実行を検証する fixture |
+| 3   | 使い方と配布物の確認手順   | DEV  | done | ライフサイクルガイドに移行手順と tarball を空リポジトリへ導入する手順を追記                     |
+| 4   | build と executor 側の確認 | DEV  | done | 配布先 JS の生成と `--help`、旧記録のない prj-0001 の `--dry-run` を確認                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容と成果物
+
+- `src/migrations/migrate-run-records.ts` を追加した。build で `dist/migrations/migrate-run-records.js` となり、既存の npm 配布範囲に入る。CLI の登録と `package.json` の変更はない。
+- 削除前の `3feda73539^:src/exec/migrate-records.ts` とテストを参照し、checkpoint の参照優先、共有する組を最新の checkpoint に寄せる規則、参照フィールドだけの書き換え、共通規約のリンクの付け替えを踏襲した。保存先は `src/shared/run-records.ts` の `taskRecordPaths` を使用し、PJR-ZXC8 の短いパスにも従う。
+- `--project`・`--help`・`--dry-run` を用意した。判定できない記録は `skipped` に理由を記載し、バッチ全体の移動を止める。行き先、残存 worktree、全移行元の追跡状態、index の書き込み可否を移動前に調べる。計画後に作られた run ディレクトリも本実行直前に検出し、全件を動かさず止める。既存の index lock は消さない。
+- `tests/src/migrations/` に単体・統合テストを追加した。prj-0002 と同じ階層の fixture を実際の Git で移し、通常の記録取得・dashboard の一覧と `exec validate --records-only`、参照・ログ・本文の保存、移動しない dry-run、再実行時の移動 0 件を確かめる構成とした。
+- 既存の [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] が旧配置と短い run 名の移行を説明しているため、ここに使い方と tarball の導入確認手順をまとめた。新しいガイドは作っていない。
+
+### 検証と申し送り
+
+- 再開後に既存変更を完了条件と削除前の実装・テストに照合した。executor では build、配布先 JS の `--help`、prj-0001 の `--dry-run`（移動・更新・判定できない記録がすべて 0 件）、npm pack の dry-run による配布先 JS の収録、整形、Markdown、履歴リンク、カタログの検査を確認した。検証結果は executor evidence に記録する。
+- `typecheck`・`lint:ts`・`test:unit`・`test:integration`・Markdown など指定済みの親検証は、pipeline の指定に従い runner が実行する。executor では重ねて実行しない。result の記入も reporter と runner が行う。
+- 個票で指定された tarball の導入確認は、ガイドの「npm tarball からの導入確認（オーケストレーター）」に従ってオーケストレーターが実施する。executor では npm install を伴う配布物の導入は行っていない。
+- 不完全な元記録を補う処理は行わない。孤立した evidence や、human 以外の result だけの記録を移した場合は、既存の配置検査が欠落を報告する。元の記録を確認して補うか、対象外として保管するかを判断する。
+
+### CHANGELOG に書く事項
+
+- 区分: Added
+- 行の文案: npm 配布物に旧実行記録を移す独立スクリプト `dist/migrations/migrate-run-records.js` を追加した。`--dry-run` と `--project` で対象を確認し、`execution/exec/plans`・`results`・`evidence` を本体と同じ短い `execution/runs/` の配置へ `git mv` できる。使い方は plan/resultライフサイクルガイドを参照。
+- 移行の注意の文案: 0.10.0 の「代わるコマンドはなく、旧記録は `git mv` で移す」に対し、npm 導入先で `node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run` を使える。`exec migrate-records` は復活させない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]
+- [[bdd-exec-plan-result|業務データ辞書（実行計画・実行結果）]]
