@@ -1,0 +1,28 @@
+grade の指摘 14 件を 1 件ずつ確かめ、`bps-task-selection-preparation` だけを直しました。12 件は直し、2 件（F008・F009）は対応を途中で止めています。止めた理由は下に書きます。対象ファイル 2 件の markdownlint と `validate:history-links` は通りました。`lint:md`・`lint:mermaid` の全体と型の grade はまだ流していません。
+
+**変更ファイル**
+- `docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md`（作業内容に 10・11 行目を足し、対応結果に「2026-12-06 の実行」の小節を加えた）
+
+**指摘への対応**
+- **major の F013・F014（register 系の実行計画の仮定）:** 「`P-04` が作るとみなす」という仮定をやめました。今の動き（runner が実行の開始時に作る）を `S-02` に書きました。どのプロセスが作るかは CDFD に定めがないため、`_UNDECIDED_` として残しています。人が決める点で、PJR-AK5V の照合で食い違い 6 と一緒に扱います。
+  - grade は `_TODO_` と `_ASSUMPTION_` を major の対象にしています。今回の書き換えで major でなくなる見込みですが、狙いは「仮定」ではなく「CDFD が未決」という実態に合わせることです。
+- **直した minor:**
+  - F001: 主担当を cdfd-exec-cycle に合わせて「PM（自動実行は runner）」にし、受入の判断者の `_UNDECIDED_` を閉じた
+  - F002: 実行指示に mode・実行方式・状態追跡の有無を加えた
+  - F003: job run の照合・生成・再利用を加えた
+  - F004: owner ロールの照合を `S-03` と `E-01` に加えた
+  - F005: job 系の非起動の経路（`E-07-07`〜`E-07-09`）を対応付けた
+  - F006・F007: 二重の説明を削った
+  - F010: 記録の名前を出力の表に合わせた
+  - F011: 根拠のない「人の承認の確認」を `E-02` から外した
+  - F012: 「task owner」を「owner ロール」にそろえた
+- **途中で止めた minor:**
+  - F008（本文が sample の 1.63 倍）: 本文はわずかに減っただけです。1.5 倍を下回るには受入観点や例外の行を削る必要があり、ほかの指摘の対応と両立しないため止めました。
+  - F009（運用・検証の章が 24%）: 私の概算で約 20% になりました。grade と同じ数え方ではないため、20% を下回ったかは grade を流し直して確かめる必要があります。
+
+段（`S-01`〜`S-06`）と例外（`E-01`〜`E-04`）の番号と意味は変えていません。PJR-AV2X の parallel の文書が参照する `S-05` などへの影響はありません。frontmatter の `status` は `draft` のままです。grade の結果のファイル、pass した BPS、成果物カタログ・sf-index・bes-index も変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bps-task-selection-preparation の型の grade の指摘 F001〜F014 を 1 件ずつ確かめた。major の F013・F014 は register 系の実行計画の仮定をやめ、今の動きを書いたうえで、CDFD が未決の境界を `_UNDECIDED_` に置き換えた。minor は 10 件を直し、F009 は一部直し、F008 は直さなかった。理由と直した箇所は個票の対応結果の表に書いた。段と例外の番号は変えていない。","handoff":["直した `bps-task-selection-preparation` の型の grade は、統合の後にオーケストレーターが流す（作業内容の 11 行目、状態は open）。","register 系の実行計画をどのプロセスが作るかは CDFD が定めていないため、`bps-task-selection-preparation` の未決事項に `_UNDECIDED_` として残した。CDFD の側で決める必要があり、個票の食い違い 6 と同じ論点として PJR-AK5V で扱う。","F008（本文が sample の 1.63 倍）は直していない。F009（運用・検証の章の割合）は executor の概算で 24% から約 20% になったが、grade と同じ数え方ではないため、20% を下回ったかは再 grade で確かめる。","F011 では、人の承認の確認を `E-02` の検出条件から外した。cdfd-exec-cycle の `E-07-01` にも今の動きにも根拠が読み取れないためである。承認が必要な対象を設けるなら、受入の段へ戻す判断が要る。","段 `S-01`〜`S-06` と例外 `E-01`〜`E-04` の番号と意味は変えておらず、PJR-AV2X の parallel の文書への影響はない（個票に表で記録した）。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md","status":"passed","summary":"整形済み"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0。変更した個票を含め、全件 valid"},{"command":"npx specdojo grade run (型の grade)","status":"requires_human","summary":"agent を起動するため、統合の後にオーケストレーターが流す"}]}
+</specdojo_executor_evidence>
