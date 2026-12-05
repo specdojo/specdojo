@@ -119,3 +119,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_e4245e27936b49df99adf708f3fd9321
+- v: 1
+  id: reg_a0d6dd3949fa4997a2d97c97bc21f362
+  ts: "2026-12-05T23:05:48Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 型の grade の needs-work の指摘に対応する 2 回目の完了条件を足す（利用者の判断）
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_1d32b3bf70ad4f06b2a4a10262cb8d76
