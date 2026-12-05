@@ -150,3 +150,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_6ac519bfbae04f87847309452816bab0
+- v: 1
+  id: reg_79879f2464da46b892e0dc58e6bdccc1
+  ts: "2026-12-05T11:35:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 1 回目の agy の executor は sandbox の接続が切れて未完了、opus で再開し、統合テストの alias の期待を直して親の検証が通った。雛形・src・docs・README に gemini-3.8・gemini-4-argon が残らないことを grep で確かめ、雛形の model と scaffold の scripts を実物で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 配る雛形・init の名簿・exec-defaults の例・設計書を Gemini 4（neon・carbon・hydrogen）にし、scaffold の scripts を orch:agy（gemini-pro-orchestrator）・orch:agy-neon に替えた。旧い flash-* の alias は残さない
+  previous_event_id: reg_3b39ffd83776497dbe25c6e6606eb980
