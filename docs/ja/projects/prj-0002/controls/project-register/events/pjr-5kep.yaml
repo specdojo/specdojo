@@ -54,3 +54,19 @@
       from: '["v0.13.0 を prj-0002 の develop に取り込んだ（74d11451d8、2026-12-05）後、exec validate --project prj-0002 --records-only が 2 件の ERROR（[missing] required run record is missing or not a regular file）で失敗する。対象は PJR-AEDP/pjr-aedp-20261129T031017Z-6c618af1/evidence.json と PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/evidence.json。","どちらも途中で止まって統合されなかった run の記録で、plan.md・result.md・pipeline-state.json だけがある。AEDP の run は executor が package.json を編集できずに止まり、orchestrator が直接直して close した。TC7V の 1 回目の run は 2 回目で流し直した。","v0.13.0 で記録の配置の検査が厳しくなった（prj-0001 の PJR-1ZQK など）ため、前は通っていた古い記録が引っかかるようになったと見ている。push の hook と CI は --project prj-0001 で検査するため、今は push を止めない。","担当は DEV、期限は 2026-12-17（indie の判断、2026-12-05）。"]'
       to: '["v0.13.0 を prj-0002 の develop に取り込んだ（74d11451d8、2026-12-05）後、exec validate --project prj-0002 --records-only が 2 件の ERROR（[missing] required run record is missing or not a regular file）で失敗する。対象は PJR-AEDP/pjr-aedp-20261129T031017Z-6c618af1/evidence.json と PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/evidence.json。","どちらも途中で止まって統合されなかった run の記録で、plan.md・result.md・pipeline-state.json だけがある。AEDP の run は executor が package.json を編集できずに止まり、orchestrator が直接直して close した。TC7V の 1 回目の run は 2 回目で流し直した。","v0.13.0 で記録の配置の検査が厳しくなった（prj-0001 の PJR-1ZQK など）ため、前は通っていた古い記録が引っかかるようになったと見ている。push の hook と CI は --project prj-0001 で検査するため、今は push を止めない。","担当は DEV、期限は 2026-12-17（indie の判断、2026-12-05）。","v0.13.0 の pre-push の hook は prj-0002 の記録も検査し、2 つの記録で guarded-push が止まった（2026-12-05）。push できないのは v0.13.0 の取り込み（74d11451d8）より後の commit すべて。v0.13.0 の CLI に記録を直すコマンドはない","indie の判断（2026-12-05）: 記録を外さず（案 A は採らない）、本体の検査が止まった run を受け入れるのを待つ（案 C）。prj-0001 に PJR-FWBW を起票した。FWBW が prj-0001 の develop に入ったら prj-0002 へ取り込み、検査が通ることを確かめて close する。それまで prj-0002 の develop は push しない"]'
   previous_event_id: reg_7d3d4925ad4f4973ac76dbb3d0517bfa
+- v: 1
+  id: reg_bea6f29635d246c6a8589e9e550cbb21
+  ts: "2026-12-05T10:20:38Z"
+  action: wait
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: waiting
+  reason: prj-0001 の PJR-FWBW（止まった run の記録を検査が受け入れる）が prj-0001 の develop に入るのを待つ（indie の判断、2026-12-05）
+  changes:
+    - field: status
+      from: open
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: prj-0001 の PJR-FWBW（止まった run の記録を検査が受け入れる）が prj-0001 の develop に入るのを待つ（indie の判断、2026-12-05）
+  previous_event_id: reg_1f17056860d04bc984f2fc01a2aa37e7
