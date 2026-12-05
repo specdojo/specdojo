@@ -51,6 +51,151 @@ describe("toolPermissionDenials", () => {
 
     expect(toolPermissionDenials(output)).toEqual([]);
   });
+
+  it("ignores grep results quoting documentation or source lines (PJR-WG00 regression)", () => {
+    const output = [
+      "docs/ja/specdojo/guides/exec-config-guide.md:704:- edit の executor が `complete` と報告しても、2 つ目は、ツールの権限による拒否（opencode の permission rule の `deny`、Claude Code の `Permission to use ... has been denied` など）がある場合です。",
+      "docs/ja/specdojo/guides/exec-config-guide.md:704:Permission to use Edit has been denied.",
+      "src/exec/executor-outcome-checks.ts:24:3:  /Permission to use Edit has been denied/iu,",
+      "README.md:12-Permission to use Bash has been denied.",
+    ].join("\n");
+
+    expect(toolPermissionDenials(output)).toEqual([]);
+  });
+
+  it("ignores fenced code blocks, inline code, numbered file content, blockquotes, diff hunks, and echoed codex prompts", () => {
+    const output = [
+      "```text",
+      OPENCODE_DENIAL,
+      "Permission to use Edit has been denied.",
+      "```",
+      "~~~",
+      "Claude requested permissions to write to /tmp/x, but you haven't granted it yet.",
+      "~~~",
+      'ガイドの説明: Claude Code の `Permission to use Edit has been denied` や opencode の `"permission":"external_directory","action":"deny"` を検出する。',
+      "704→Permission to use Edit has been denied.",
+      "704 | Permission to use Edit has been denied.",
+      "704\tPermission to use Edit has been denied.",
+      "704: Permission to use Edit has been denied.",
+      "> Permission to use Edit has been denied.",
+      "@@ -10,2 +10,3 @@",
+      "+Permission to use Edit has been denied.",
+      "OpenAI Codex v0.174.0",
+      "--------",
+      "workdir: /tmp/work",
+      "--------",
+      "user",
+      "Permission to use Edit has been denied.",
+      "codex",
+      "done",
+    ].join("\n");
+
+    expect(toolPermissionDenials(output)).toEqual([]);
+  });
+
+  it("still detects real denials with bare opencode json, timestamps, command backticks, or after an unclosed fence", () => {
+    const bareOpencode = '{"permission":"external_directory","action":"deny","pattern":"*"}';
+    const timestamped = "12:34:56 Permission to use Edit has been denied.";
+    const withCommandBackticks = "Permission to use Bash with command `git push` has been denied.";
+    const output = [
+      "```text",
+      "unclosed fence does not hide real denials below",
+      bareOpencode,
+      timestamped,
+      withCommandBackticks,
+    ].join("\n");
+
+    expect(toolPermissionDenials(output)).toEqual([
+      bareOpencode,
+      timestamped,
+      withCommandBackticks,
+    ]);
+  });
+
+  it("extracts only structured denials from JSON / JSONL provider streams", () => {
+    const claudeStream = [
+      JSON.stringify({
+        type: "assistant",
+        message: {
+          content: [{ type: "text", text: "Docs say: Permission to use Edit has been denied." }],
+        },
+      }),
+      JSON.stringify({
+        type: "user",
+        message: {
+          content: [
+            {
+              type: "tool_result",
+              is_error: false,
+              content: "docs/guide.md:704:Permission to use Edit has been denied.",
+            },
+          ],
+        },
+      }),
+      JSON.stringify({
+        type: "user",
+        message: {
+          content: [
+            {
+              type: "tool_result",
+              is_error: true,
+              content: "Permission to use Write has been denied.",
+            },
+          ],
+        },
+      }),
+      JSON.stringify({
+        type: "result",
+        permission_denials: [{ tool_name: "Bash" }],
+      }),
+    ].join("\n");
+
+    expect(toolPermissionDenials(claudeStream)).toEqual([
+      "Permission to use Write has been denied.",
+      "Permission to use Bash has been denied",
+    ]);
+
+    const opencodeStream = [
+      JSON.stringify({
+        type: "tool_use",
+        part: {
+          type: "tool",
+          tool: "grep",
+          state: { status: "completed", output: OPENCODE_DENIAL },
+        },
+      }),
+      JSON.stringify({
+        type: "tool_use",
+        part: {
+          type: "tool",
+          tool: "edit",
+          state: { status: "error", error: OPENCODE_DENIAL },
+        },
+      }),
+    ].join("\n");
+
+    expect(toolPermissionDenials(opencodeStream)).toEqual([OPENCODE_DENIAL]);
+
+    const codexStream = [
+      JSON.stringify({
+        type: "item.completed",
+        item: {
+          type: "command_execution",
+          status: "completed",
+          aggregated_output: "Permission to use Edit has been denied.",
+        },
+      }),
+      JSON.stringify({
+        type: "item.completed",
+        item: {
+          type: "error",
+          message: "Permission to use Edit has been denied.",
+        },
+      }),
+    ].join("\n");
+
+    expect(toolPermissionDenials(codexStream)).toEqual(["Permission to use Edit has been denied."]);
+  });
 });
 
 describe("targetedProductRepos", () => {
