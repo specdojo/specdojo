@@ -115,6 +115,7 @@ export function buildOrchestratorLaunch(options: {
     if (references.length > 0) {
       switch (options.provider) {
         case "claude":
+          // Normalize every backslash before glob escaping; none remain to cancel an escape (#20).
           args.push(
             "--add-dir",
             ...references,

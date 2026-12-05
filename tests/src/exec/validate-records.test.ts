@@ -242,6 +242,124 @@ describe("run record layout audit", () => {
     expect(f.check()).toHaveLength(3);
   });
 
+  // The shape of prj-0002 PJR-AEDP / PJR-TC7V: the executor stopped and the run was never integrated.
+  const stoppedState = (statuses: Record<string, string>) =>
+    JSON.stringify({
+      schema_version: 1,
+      stages: Object.fromEntries(
+        Object.entries(statuses).map(([stage, status]) => [stage, { status }]),
+      ),
+    });
+
+  it.each([
+    {
+      name: "executor blocked",
+      stages: { prepare: "succeeded", executor: "blocked", reporter: "pending" },
+    },
+    {
+      name: "reporter failed",
+      stages: { prepare: "succeeded", executor: "succeeded", reporter: "failed" },
+    },
+  ])("accepts a stopped run without evidence when $name", ({ stages }) => {
+    const f = fixture();
+    const paths = runRecordPaths(f.executionPath, "register", "PJR-STOP", "run-1");
+    f.write(paths.plan);
+    f.write(paths.result);
+    f.write(paths.state, stoppedState(stages));
+
+    expect(f.check()).toEqual([]);
+  });
+
+  it.each([
+    {
+      name: "every stage succeeded",
+      state: stoppedState({ executor: "succeeded", reporter: "succeeded" }),
+    },
+    {
+      name: "a stage is still running",
+      state: stoppedState({ executor: "blocked", reporter: "running" }),
+    },
+    { name: "the state is not JSON", state: "{ broken" },
+    { name: "the state has no stages", state: "{}" },
+  ])("still reports missing evidence when $name", ({ state }) => {
+    const f = fixture();
+    const paths = runRecordPaths(f.executionPath, "register", "PJR-STOP", "run-1");
+    f.write(paths.plan);
+    f.write(paths.result);
+    f.write(paths.state, state);
+
+    expect(f.check()).toEqual([
+      {
+        path: slashRelative(f.repoRoot, paths.evidence),
+        reason: "missing",
+        message: "required run record is missing or not a regular file",
+      },
+    ]);
+  });
+
+  it("does not exempt a stopped state when plan or result is missing", () => {
+    const f = fixture();
+    const paths = runRecordPaths(f.executionPath, "register", "PJR-STOP", "run-1");
+    f.write(paths.plan);
+    f.write(paths.state, stoppedState({ executor: "blocked" }));
+
+    expect(f.check().map((issue) => issue.path)).toEqual(
+      [paths.evidence, paths.result].map((path) => slashRelative(f.repoRoot, path)),
+    );
+  });
+
+  it("exec validate --records-only accepts a stopped run and rejects a succeeded run without evidence", async () => {
+    const f = fixture();
+    for (const key of envKeys) delete process.env[key];
+    f.write(
+      join(f.repoRoot, ".specdojo/specdojo.config.json"),
+      JSON.stringify({
+        version: 1,
+        current_project: "test",
+        projects: { test: { execution_path: "execution" } },
+      }),
+    );
+    const paths = runRecordPaths(f.executionPath, "register", "PJR-STOP", "run-1");
+    f.write(paths.plan);
+    f.write(paths.result);
+    f.write(
+      paths.state,
+      stoppedState({ prepare: "succeeded", executor: "blocked", reporter: "pending" }),
+    );
+    process.chdir(f.repoRoot);
+    let output = "";
+    vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      output += String(chunk);
+      return true;
+    });
+    vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    const run = async () => {
+      const program = new Command();
+      registerExecCommands(program);
+      await program.parseAsync([
+        "node",
+        "specdojo",
+        "exec",
+        "validate",
+        "--project",
+        "test",
+        "--records-only",
+      ]);
+    };
+
+    await run();
+    expect(process.exitCode).toBe(0);
+    expect(output).not.toContain("ERROR:");
+
+    f.write(paths.state, stoppedState({ executor: "succeeded", reporter: "succeeded" }));
+    output = "";
+    await run();
+    expect(process.exitCode).toBe(1);
+    expect(output).toContain(
+      "ERROR: execution/runs/register/PJR-STOP/run-1/evidence.json: [missing]",
+    );
+  });
+
   it("exempts explicit human results, but not missing or malformed metadata", () => {
     const f = fixture();
     const paths = runRecordPaths(f.executionPath, "schedule", "T-HUMAN", "run-1");

@@ -46,10 +46,21 @@ function run(executable, args, env = process.env) {
   return result.status ?? 1;
 }
 
+function* packageDirectories() {
+  for (let directory = packageRoot; ; directory = path.dirname(directory)) {
+    yield directory;
+    if (path.dirname(directory) === directory) break;
+  }
+  // Keep ordinary installs first. External linked worktrees cannot reach the main
+  // checkout's node_modules by walking their parents (PJR-NTWB uses the same fallback).
+  const mainRoot = mainWorktreeRoot();
+  if (mainRoot) yield mainRoot;
+}
+
 // Run a dependency's CLI with this Node instead of through node_modules/.bin, whose Windows
 // shims (.cmd) cannot be spawned without a shell.
 function packageBin(packageName, binName) {
-  for (let directory = packageRoot; ; directory = path.dirname(directory)) {
+  for (const directory of packageDirectories()) {
     const manifestPath = path.join(directory, "node_modules", packageName, "package.json");
     if (existsSync(manifestPath)) {
       const { bin } = JSON.parse(readFileSync(manifestPath, "utf8"));
@@ -57,10 +68,41 @@ function packageBin(packageName, binName) {
       if (!relativeBin) throw new Error(`${packageName} does not declare the ${binName} command`);
       return path.join(path.dirname(manifestPath), relativeBin);
     }
-    if (path.dirname(directory) === directory) {
-      throw new Error(`${packageName} is not installed (needed for ${binName})`);
-    }
   }
+  throw new Error(`${packageName} is not installed (needed for ${binName})`);
+}
+
+function mainWorktreeRoot() {
+  const env = { ...process.env };
+  // A hook may export paths relative to its own cwd. Resolve the repository that
+  // contains this package, independent of those paths or an invoking repository.
+  for (const name of [
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_COMMON_DIR",
+    "GIT_DIR",
+    "GIT_GRAFT_FILE",
+    "GIT_IMPLICIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_NAMESPACE",
+    "GIT_NO_REPLACE_OBJECTS",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_PREFIX",
+    "GIT_QUARANTINE_PATH",
+    "GIT_REPLACE_REF_BASE",
+    "GIT_SHALLOW_FILE",
+    "GIT_WORK_TREE",
+  ]) {
+    delete env[name];
+  }
+  const result = spawnSync("git", ["rev-parse", "--git-common-dir"], {
+    cwd: packageRoot,
+    env,
+    encoding: "utf8",
+  });
+  if (result.error || result.status !== 0 || !result.stdout.trim()) return undefined;
+  const commonDir = path.resolve(packageRoot, result.stdout.trim());
+  // Bare repositories and separate git directories do not identify a main checkout.
+  return path.basename(commonDir) === ".git" ? path.dirname(commonDir) : undefined;
 }
 
 const [command, ...args] = process.argv.slice(2);

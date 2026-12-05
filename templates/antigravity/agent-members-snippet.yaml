@@ -16,60 +16,90 @@
 
 version: 1
 members:
-  - nickname: flash-executor
+  - nickname: hydrogen-executor
     disabled: true
     priority: 4
-    display_name: Antigravity Flash Executor
+    display_name: Antigravity Hydrogen Executor
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-medium
+    model: gemini-4-hydrogen-high
     mode: edit
     stage_role: executor
     proficiency: normal
     persona: task-executor
     capabilities: []
 
-  - nickname: flash-high-executor
+  - nickname: neon-executor
     disabled: true
-    priority: 3
-    display_name: Antigravity Flash High Executor
+    priority: 4
+    display_name: Antigravity Neon Executor
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-high
+    model: gemini-4-neon-medium
+    mode: edit
+    stage_role: executor
+    proficiency: normal
+    persona: task-executor
+    capabilities: []
+
+  - nickname: carbon-executor
+    disabled: true
+    priority: 5
+    display_name: Antigravity Carbon Expert Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-carbon-high
     mode: edit
     stage_role: executor
     proficiency: expert
     persona: task-executor
     capabilities: []
 
-  - nickname: flash-high-review-executor
+  - nickname: neon-review-executor
     disabled: true
-    priority: 3
-    display_name: Antigravity Flash High Review Executor
+    priority: 4
+    display_name: Antigravity Neon Review Executor
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-high
+    model: gemini-4-neon-medium
+    mode: review
+    stage_role: executor
+    proficiency: normal
+    persona: multi-viewpoint-reviewer
+    capabilities: []
+
+  - nickname: carbon-review-executor
+    disabled: true
+    priority: 5
+    display_name: Antigravity Carbon Expert Review Executor
+    email: null
+    roles: []
+    type: agent
+    provider: antigravity
+    model: gemini-4-carbon-medium
     mode: review
     stage_role: executor
     proficiency: expert
     persona: multi-viewpoint-reviewer
     capabilities: []
 
-  - nickname: flash-reporter
+  - nickname: hydrogen-reporter
     disabled: true
     priority: 4
-    display_name: Antigravity Flash Reporter
+    display_name: Antigravity Hydrogen Reporter
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-medium
+    model: gemini-4-hydrogen-medium
     mode: report
     stage_role: reporter
     proficiency: normal
@@ -122,36 +152,23 @@ members:
     persona: multi-viewpoint-reviewer
     capabilities: []
 
-  - nickname: agy-gpt-oss-executor
-    disabled: true
-    priority: 5
-    display_name: Antigravity GPT OSS Executor
-    email: null
-    roles: []
-    type: agent
-    provider: antigravity
-    model: gpt-oss-120b-medium
-    mode: edit
-    stage_role: executor
-    proficiency: normal
-    persona: task-executor
-    capabilities: []
-
 # 別名の例（従来の名前 -> 実体）。向き先の member を有効にしたものだけを写す。
+# 旧名（flash-*）は旧 model 系統の実体名のため既定には含めない。既存名簿の移行期間中だけ
+# 一時的に flash-executor -> neon-executor 等を aliases へ足し、参照先を切り替えてから削除する。
 # aliases:
 #   - nickname: agy-executor
-#     alias_of: flash-executor
+#     alias_of: neon-executor
 #   - nickname: agy-expert-executor
-#     alias_of: flash-high-executor
+#     alias_of: carbon-executor
+#   - nickname: agy-review-executor
+#     alias_of: neon-review-executor
 #   - nickname: agy-expert-review-executor
-#     alias_of: flash-high-review-executor
+#     alias_of: carbon-review-executor
 #   - nickname: agy-reporter
-#     alias_of: flash-reporter
+#     alias_of: hydrogen-reporter
 #   - nickname: agy-claude-executor
 #     alias_of: agy-sonnet-executor
 #   - nickname: agy-claude-expert-executor
 #     alias_of: agy-opus-executor
 #   - nickname: agy-claude-expert-review-executor
 #     alias_of: agy-opus-review-executor
-#   - nickname: agy-gpt-executor
-#     alias_of: agy-gpt-oss-executor

@@ -111,7 +111,7 @@ npm run orch:opus
 | ------------- | ------------------------------------------- | ----------------------------------- |
 | `claude`      | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` and others      |
 | `opencode`    | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`             |
-| `antigravity` | `.specdojo/antigravity/orchestrator.md`     | `npm run orch:flash`                |
+| `antigravity` | `.specdojo/antigravity/orchestrator.md`     | `npm run orch:agy` and others       |
 | `codex`       | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` and others       |
 
 To manage each setting separately, use `config init` and `config scaffold` described in "Configure settings individually" below.

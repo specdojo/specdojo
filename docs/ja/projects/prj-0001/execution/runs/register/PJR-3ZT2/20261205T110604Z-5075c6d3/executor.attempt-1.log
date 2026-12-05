@@ -1,0 +1,441 @@
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"docs-lint に主作業ツリーの依存探索を追加し、実 Git を使う回帰テスト 11 件を追加しました。個票に hook の調査結果と CHANGELOG 文案を記録しました。統合テスト等の指定済み検証は親 runner に委ねています。","handoff":["PJR-NTWB の実装を確認した。配布用 hook と独立配布される docs-lint の相互 import は避け、主作業ツリーの特定方法と Git 環境変数の除去方針をそろえた。","Prettier・Mermaid・D2 の入口にも依存探索の課題が残る。個票の対応結果に一覧と対策案を記録した。オーケストレーターが別項目の起票・範囲を判断する。保護対象の lefthook.yml は変更していない。"],"validations":[{"command":"npx --no-install prettier --write packages/docs-lint/bin/specdojo-docs-lint.js tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md","status":"passed","summary":"変更した 3 ファイルを整形済み。"},{"command":"node --check packages/docs-lint/bin/specdojo-docs-lint.js","status":"passed","summary":"構文エラーなし。"},{"command":"node --check tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts","status":"passed","summary":"構文エラーなし。"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴リンク検査が終了コード 0。"},{"command":"node --import tsx tools/catalog-validate-if-configured.mjs","status":"passed","summary":"終了コード 0。未変更の参照先に関する警告あり。"},{"command":"node --import tsx src/specdojo.ts register build","status":"passed","summary":"登録簿生成に成功。tsx CLI の IPC 制限を規約指定の起動方法で回避。"},{"command":"git diff --check","status":"passed","summary":"差分の空白エラーなし。"},{"command":"npm run validate:schema:file","status":"not_applicable","summary":"個別 schema 検査は対象外。","reason":"executor が変更した YAML / YML ファイルがないため。"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a245e3-3ff6-7fd2-b502-3265fac75f4c
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-3zt2-20261205t110604z-5075c6d3
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-3ZT2
+  name: "登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-3ZT2 登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-3ZT2「登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる」に対応する。
+
+外部の project から本家の prj-0001 へ `register add --commit` で起票すると、同期用の worktree での commit が `markdownlint-cli is not installed (needed for markdownlint)` で止まる。`specdojo-docs-lint.js` の `packageBin` が自分の置き場所から上の階層だけを探し、リポジトリの外の `<worktree_base>/.sync/` にある worktree では `node_modules` が見つからない
+
+## 2. 対象項目
+
+- `id`: PJR-3ZT2
+- `type`: issue
+- `priority`: medium
+- `owner`: DEV
+- `due`: 2026-12-17
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- 利用側（coderdojo-lessons-specdojo、specdojo 0.13.0）から、`external_projects` で本家の prj-0001 へ `register add --project specdojo --commit` を流した（2026-12-05）。個票とイベントは `/workspaces/coderdojo-lessons-workspace/worktrees/.sync/<hash>/sync/register/<hash>/worktree` に書かれたが、commit が失敗し、`Register commit failed for PJR-CX0J: git commit failed: … Error: markdownlint-cli is not installed (needed for markdownlint)` と出た。
+- 失敗したのは本家の `lefthook.yml` の Markdown の段（`node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint {staged_files}`）。`packageBin` は `packageRoot` から親の階層へ `node_modules/<package>/package.json` を探し、ルートまで見つからないと例外にする。本家の主の作業ツリー（`../specdojo`）には `node_modules/markdownlint-cli` がある。
+- 0.12.0（PJR-37YQ）で同期用の worktree の既定の置き場が `<worktree_base>/.sync/` へ移り、リポジトリの外になったため、親をたどっても主の作業ツリーの `node_modules` に届かない。0.11.0（PJR-NTWB）で利用者に配る pre-commit の入口には主の作業ツリーの `node_modules` を探す修正が入ったが、本家自身の hook の `specdojo-docs-lint.js` には当たっていない。
+- 利用側は、同期用の worktree に本家の `node_modules` への symlink を置いて commit し、`register branch-push --project prj-0001 --sync register` で送って回避した。手当てをしない間は、止まった記帳の復旧を終えるまで次の `register add` も `A previous register sync failed with unpublished bookkeeping` で拒まれる。
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は docs/ja/specdojo/defaults/pm-review-viewpoints.yaml の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: lint-ts, lint-md-changed, lint-fm-changed, lint-md, lint-fm, lint-mermaid, lint-d2, test-docs, test-integration, validate-schema, typecheck, test-unit (npm run lint:ts, npm run lint:md:changed, npm run lint:fm:changed, npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:d2, npm run test:docs, npm run test:integration, npm run validate:schema, npm run typecheck, npm run test:unit). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}]}
+</specdojo_executor_evidence>
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票と共通規約、関連設計を確認して、同期用 worktree での依存ツール探索を修正します。result の記入と Git 操作は親 runner に委ね、変更と検証結果を報告します。
+exec
+/bin/bash -lc pwd in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ succeeded in 0ms:
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+
+exec
+/bin/bash -lc 'npx specdojo where playbook --project prj-0001' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ exited 254 in 74ms:
+npm error code ENOENT
+npm error syscall mkdir
+npm error path /home/node/.npm/_npx/c3305d80b2a9265a
+npm error errno -2
+npm error enoent ENOENT: no such file or directory, mkdir '/home/node/.npm/_npx/c3305d80b2a9265a'
+npm error enoent This is related to npm not being able to find a file.
+npm error enoent
+npm error Log files were not written due to an error writing to the directory: /home/node/.npm/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
+
+exec
+/bin/bash -lc 'git status --short' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ succeeded in 0ms:
+ M docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/pipeline-state.json
+
+exec
+/bin/bash -lc 'cat docs/ja/specdojo/exec-templates/xp-common-conventions-template.md docs/ja/specdojo/exec-templates/xep-common-conventions-template.md docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+---
+specdojo:
+  id: prj-0001:pjr-3zt2-sync-worktree-docs-lint-bin
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: issue
+  item_status: open
+  priority: medium
+  difficulty: medium
+  owner: DEV
+  registered_at: "2026-12-05T10:52:24Z"
+  due_on: "2026-12-17"
+---
+
+# PJR-3ZT2 登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる
+
+## 1. 課題内容
+
+外部の project から本家の prj-0001 へ `register add --commit` で起票すると、同期用の worktree での commit が `markdownlint-cli is not installed (needed for markdownlint)` で止まる。`specdojo-docs-lint.js` の `packageBin` が自分の置き場所から上の階層だけを探し、リポジトリの外の `<worktree_base>/.sync/` にある worktree では `node_modules` が見つからない
+
+## 2. 入力
+
+- 利用側（coderdojo-lessons-specdojo、specdojo 0.13.0）から、`external_projects` で本家の prj-0001 へ `register add --project specdojo --commit` を流した（2026-12-05）。個票とイベントは `/workspaces/coderdojo-lessons-workspace/worktrees/.sync/<hash>/sync/register/<hash>/worktree` に書かれたが、commit が失敗し、`Register commit failed for PJR-CX0J: git commit failed: … Error: markdownlint-cli is not installed (needed for markdownlint)` と出た。
+- 失敗したのは本家の `lefthook.yml` の Markdown の段（`node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint {staged_files}`）。`packageBin` は `packageRoot` から親の階層へ `node_modules/<package>/package.json` を探し、ルートまで見つからないと例外にする。本家の主の作業ツリー（`../specdojo`）には `node_modules/markdownlint-cli` がある。
+- 0.12.0（PJR-37YQ）で同期用の worktree の既定の置き場が `<worktree_base>/.sync/` へ移り、リポジトリの外になったため、親をたどっても主の作業ツリーの `node_modules` に届かない。0.11.0（PJR-NTWB）で利用者に配る pre-commit の入口には主の作業ツリーの `node_modules` を探す修正が入ったが、本家自身の hook の `specdojo-docs-lint.js` には当たっていない。
+- 利用側は、同期用の worktree に本家の `node_modules` への symlink を置いて commit し、`register branch-push --project prj-0001 --sync register` で送って回避した。手当てをしない間は、止まった記帳の復旧を終えるまで次の `register add` も `A previous register sync failed with unpublished bookkeeping` で拒まれる。
+
+## 3. 影響範囲
+
+| 観点         | 影響                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| スコープ     | `packages/docs-lint/bin/specdojo-docs-lint.js` の `packageBin` と、本家の `lefthook.yml` の pre-commit から呼ぶ docs-lint の段 |
+| スケジュール | 期限 12/17。外の project からの起票のたびに止まるため、早めに直す。v0.13.1 に含める見込み                                      |
+| コスト       | 道具の探し方の追加と統合テスト                                                                                                 |
+| 品質         | 同期用の worktree（リポジトリの外の `<worktree_base>/.sync/`）でも、本家の pre-commit が止まらない                             |
+| 関係者       | DEV、外の project のオーケストレーター（coderdojo-lessons-specdojo など）                                                      |
+
+## 4. 対応方針
+
+| 項目     | 内容                                                                                                                                                                                                                        |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | `packageBin` が自分の置き場所から親の階層だけを探す。0.12.0（PJR-37YQ）で同期用の worktree がリポジトリの外へ移り、主の作業ツリーの `node_modules` に届かなくなった。0.11.0（PJR-NTWB）の直しは利用者に配る入口だけに入った |
+| 対応策   | 親の階層で見つからないとき、Git の共通ディレクトリ（`git rev-parse --git-common-dir`）から主の作業ツリーを求め、その `node_modules` を探す。PJR-NTWB と同じ考え方にそろえる                                                 |
+| 依存事項 | なし                                                                                                                                                                                                                        |
+| 完了条件 | 下の一覧                                                                                                                                                                                                                    |
+
+完了条件:
+
+- `packages/docs-lint/bin/specdojo-docs-lint.js` の `packageBin` が、親の階層で見つからないとき、主の作業ツリーの `node_modules` を探すようにする。入口は Node 標準だけで動く形（TypeScript 実装ルールの「hook や `prepare` の入口」）を保ち、Git が使えない・主の作業ツリーが求まらないときは今と同じ誤りを出す。PJR-NTWB で入れた直しの実装を探し、共通にできるかを確かめて、判断を書く。
+- 同じ問題を持つほかの hook の入口（`lefthook.yml` の pre-commit から呼ぶ道具）が無いかを洗い出し、表にして対応結果に書く。直せる小さなものは直す。
+- リポジトリの外に置いた linked worktree（同期用の worktree と同じ形）から docs-lint の markdownlint を呼ぶと道具が見つかることを、実際の Git の統合テストで確かめる。`node_modules` が親の階層にある通常の場合の動きは変わらないことも確かめる。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+
+## 5. 対応結果
+
+_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+
+exec
+/bin/bash -lc 'cat docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ succeeded in 0ms:
+---
+specdojo:
+  id: prj-0001:pm-orchestrator-playbook
+  type: project
+  status: ready
+  rulebook: none
+---
+
+# prj-0001 のオーケストレーター運用メモ
+
+## 1. 目的と適用範囲
+
+本書は、prj-0001（SpecDojo 本体の開発）を扱う対話型オーケストレーター（`specdojo-orchestrator`）が、この環境で作業を進めるときの運用メモである。配布するオーケストレーターの本文（`.agents/specdojo-orchestrator.agent.md`）に入れない、この環境ならではの事情と、実際の運用で分かった手順・落とし穴をまとめる。
+
+- 一般的な進め方（承認の聞き方、close の前の確かめ方など）は配布する本文に従う。本書はその上で、prj-0001 に固有の事柄だけを書く。
+- 書いてある内容は 0.4.1 から 0.10.0 までの運用で実際に起きたことに基づき、2026-11-25 に今の運用へ合わせた（PJR-69ZX）。状況が変わったら書き直す。
+- どの利用者のオーケストレーターにも効く知見は配布する本文へ移し、本書には残さない。
+
+### 1.1. 本体の checkout での CLI 起動
+
+本体の checkout / worktree では、対象のルートで `npm run build` の後、`npm start -- <コマンドと引数>` を使う（既存 script は `node dist/specdojo.js`）。`src/` の変更・merge・ブランチ切り替え後は再度 build する。導入から起動先の確認までの手順は `CONTRIBUTING.md` の「本体の checkout で CLI を起動する」に従う。
+
+配布する本文の「提示するコマンドは `npx specdojo` で統一する」は、SpecDojo を依存として導入した利用リポジトリ向けである。本体では `npx specdojo` が別 checkout や npx の複製を起動し得るため、提示・実行とも `npm start --` を使う。運用メモを引く最初のコマンドも `npm start -- where playbook --project prj-0001` とする（PJR-37Z0）。
+
+## 2. 登録簿項目の完了条件の書き方（CHANGELOG を個票の申し送りでまとめる）
+
+prj-0001 の CHANGELOG の決まりは、PJR-EPQ3 の決定どおり、skill `specdojo-criteria-writing` にある推奨の方式（項目では `CHANGELOG.md` を変えず、個票の対応結果の「CHANGELOG に書く事項」の小節に区分と行の文案を書き、リリースで集める）とする。見出しの形の文字列を完了条件に書かないことも同じ skill に従う。prj-0001 では次を加える。
+
+- 影響がなければ小節に『なし』と書かせる。利用者に影響する変更がある項目は必ずこの節に書いておく。空欄や「_TODO_」のまま `close` しない。
+- 個票を道具で直すときは、行頭の見出し（行頭が `###` で始まる行）に合わせる。2026-11-22 の PJR-86BN・PJR-MS7X では、完了条件の中の文字列を見出しと取り違えて記録を差し込んだ。
+- 旧方（未公開の版の節へ直接書く）で書かれた行がまだ残っている間は、その行をそのまま残してリリース時に集める。新方に切り替えた項目と旧方の行を混ぜて集めてもよい。
+
+### 2.1. grade の指摘への手直しの範囲と止め方
+
+prj-0001 の手直しでは、起票時に次を完了条件へ書く（[[prj-0001:pjr-0t83-grade-rework-bloats-documents|PJR-0T83]]）。
+
+- **直す範囲**: 対象文書、満たすカタログの `done_criteria`、対応する finding の ID と観点を指定する。その範囲の major と明らかな誤りを直し、その他の minor は言い換え・統合を優先する。完了条件の外の指摘は重大度にかかわらず個票の対応結果へ記録し、本文を足さない。記録には指摘 ID・観点、範囲外とする理由、次に誰が扱いを決めるかを書く。完了条件の判定を覆す誤りが判明した場合は、orchestrator が利用者と範囲を見直してから再実行する。
+- **大きさ**: 文書ごとに修正前の値、数値の上限、測り方を書く。バイト数なら `wc -c` のファイル全体、文字数なら本文などの計測範囲と空白・表の区切り行の扱いを固定し、修正後も同じ方法で測る。上限は修正前と sample を参考に、必要な追加・削減量を見込んで決める。上限を超えたら追記を止め、重複を削る・まとめる・正本への参照にする。判断に要る背景・制約・例外・完了条件を削らないと収まらない場合は、理由と必要な量を記録し、利用者が上限を見直すまで再実行しない。
+- **読みやすさ**: 結論、理由、例外をどこで読めるかを確認し、同じ判断の言い直しや、表と本文の二重の説明を除く。列・区分・章を増やす前に、既存の記述の置き換えを試す。読みやすさを直す項目では、利用者がその文書で行う判断を一つ指定し、修正後の文書から判断と根拠を読み取れるか確かめてもらう。大きさと grade だけで確認済みにしない。
+- **止める条件**: 指定した完了条件、静的検査、大きさ、必要な利用者確認がそろったら、その手直しを終える。範囲外の major だけを理由に再実行しない。「統合後の確認と自分で確かめること」で定めた型の合否（rulebook・sample 両方の `pass`）を求める項目では、その条件も満たす必要がある。範囲外の指摘で満たせないときは記録して利用者の判断へ戻し、条件を満たしたことにしない。
+
+grade の大きさの指標と冗長さの判定は [[specdojo:review-guide|レビューガイド]] の「成果物 grade と review result の責務境界」と [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` に従う。手直しの前後の値は個票に残す。旧 grade に指標がなくても、この計測を省略しない。共通の運用の記述を外す境界と参照の形は [[prj-0001:pjr-8s4t-sld-kata-slim-pilot|PJR-8S4T]] の「他の型へ広げるときの一覧」を使う。
+
+## 3. 実行の列の組み方
+
+登録簿の項目は `exec run --register` で流す。夜間や複数件をまとめて流すときは、次の形で「列」を組む。
+
+```bash
+npm start -- exec run --project prj-0001 --register <PJR-ID> --worktree \
+  --join --if-busy wait --on-rate-limit fallback
+```
+
+- executor と reporter は、指定しなければ `.specdojo/exec-defaults.yaml` の `routing` で個票の `difficulty` から決まる（第 4 節）。routing と違う agent を使うときだけ `--executor-by`・`--fallback-executor-by` を足す。reporter は routing の既定（gemma26、代わりは sonnet-reporter）のままでよい。形式のやり直しが尽きると、代わりの reporter で 1 回やり直す（PJR-Q723）。
+
+- 列は 2 本までにする（codex の列と Claude の列など）。`.specdojo/exec-defaults.yaml` の設定（`providers.codex.max_concurrency: 2`、`providers.claude.max_concurrency: 3`）で並べられる本数は決まるが、親の検証（lint-ts・lint-fm・lint-md・typecheck・test-unit・test-integration・validate-schema）は `pipeline.parent_validation_concurrency: 1` により run をまたいで 1 件ずつ流れるため、列を増やしても速くならず、待ちと負荷が増える。エージェントの選定順は `priority` で制御する。
+- 文書サイトのビルド（`npm run docs:build`）はメモリを多く使うため、並べた run と重ねず、直列に流す。複数の run や grade、build を順に流す仕組みの整備（回避策: [[prj-0001:pjr-v0fq-exec-sequential-batch|PJR-V0FQ]]）までは、`exec queue` や単独の実行で分離する。
+  - 型の schedule では、gate（例: `G-KATA-WAVE-3-first-pass`）の前と release の前に、`exec queue` の 1 段として `npm run docs:build` を 1 回流す。並べた run と重ねない。sample の executor にはタスクごとに流させない。
+  - 失敗したら、出力の対象ファイルから原因のタスクを特定し、同じ型の todo か新しい項目で直す。
+- grade は一度に 1 本しか流せない。別の grade が流れていると busy で即座に断られるため、終了を待ってから流す（回避策: [[prj-0001:pjr-36pw-grade-run-if-busy-wait|PJR-36PW]]）。型の一覧をまとめて grade したい場合は、`grade run --target kata --kata <name>` を繰り返して 1 回で流せる（[[prj-0001:pjr-sw7t-grade-kata-batch|PJR-SW7T]]）。rate limit の後も続けるのは `--kata` のときだけで、代わりの agent への切り替えはない（PJR-XA6Y）。
+- 0:00 の夜間の routine は、別の run が lock を持っていると skip され、流し直されない。夜に手で長い run を流すときは、routine とぶつからないかを先に確かめる（回避策: [[prj-0001:pjr-kvwh-routine-busy-skip-not-retried|PJR-KVWH]]）。
+- 新方（PJR-EPQ3）では項目ごとに `CHANGELOG.md` を変えない。実装の範囲が重なる項目は runner が先行項目の統合まで待たせる。個票の入力・完了条件に対象の相対パスを書き、推定できない項目も直列化したい列には `--unknown-scope serialize` を付ける。推定と再開の規則は [[specdojo:exec-operation-guide|exec運用ガイド]] の「変更範囲が重なる項目の順番待ち」に従う。
+- 旧方の行（未公開の版の節へ直接書いた `CHANGELOG.md`）が残っている間は、その項目は新方と混ぜて並べる場合、まだ `CHANGELOG.md` を書くため衝突の可能性が残る。リリースまでに旧方の行を集めて `## [Unreleased]` へまとめた後（skill `prj-0001-release`）に列を組むのが安全である。
+- 統合の commit のときにも検査が走る。並行の検証と重なると、`tests/src/exec/pipeline-e2e.integration.test.ts` などの E2E が時間切れで落ちることがある。落ちた場合は、負荷が下がってから `--resume` で統合からやり直す。
+- 列は本体の checkout のルートから `nohup setsid node dist/specdojo.js exec queue run <queue-id> --project prj-0001` で流す。`npx` で流すと、統合の後の dist の作り直しの間に npx の置き場が作り直され、次の段が `MODULE_NOT_FOUND` で始まらないことがある。
+- `exec resume --task`（schedule のタスクの再開）は列の段にできない。列には `exec run` だけを並べ、再開は単独で流す。
+- `exec queue status` の出力を `head` で途中で切ると EPIPE で落ちる。状態を読むときは `awk` などで最後まで読む。
+- 列の終わりを待って次を流すときは、待機のスクリプトを書かず `exec queue` で予約する（[[specdojo:command-reference|コマンドリファレンス]] の「実行の予約（exec queue）」）。予約ファイル（`execution/queues/<queue-id>.json`）は記帳と同じく commit する。どうしても待機を書く場合も、相手のプロセスを `pgrep -f` のパターンで探さない（`落とし穴` を参照）。
+
+## 4. agent の使い分けと癖
+
+難しさごとの既定の振り分けは `.specdojo/exec-defaults.yaml` の `routing` にある（hard は opus で代わりは sonnet、medium は sonnet で代わりは opus、easy はローカルの qwen で代わりは sonnet、reporter は gemma26 で代わりは sonnet-reporter）。routing に加えて、次のように選ぶ。
+
+- codex の sol（`sol-executor`）は hard、terra（`terra-executor`）は medium の作業に使える。routing には入れず、使うときは `--executor-by` で指定する（sol は 2026-11-21 に routing から外し、2026-11-24 から再び使えるようにした）。
+- SpecDojo から agy（Antigravity）は起動しない（PJR-5V0T・PJR-N6FQ）。consumer plan の FAQ が対象外とするのは他社の agent や application の中に agy を包むこと（wrapping）のため、利用者が agy を直接起動し、対話のオーケストレーターとして使う手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] に従う（PJR-D5RS）。
+- easy でも、ローカルの qwen は、検査やファイルの削除を伴わない文書の作業だけに使う。それ以外は sonnet で流す。
+
+次の癖も踏まえる。
+
+| agent                   | 癖・制約                                                                                                                                                                                                  | 対応                                                                                                                                                                                     |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| codex（sol-executor）   | 使用量の上限に当たると、解除の時刻（例: 「try again at 1:39 AM」）が出る                                                                                                                                  | 実行のログで時刻を確かめ、待つか代わりの opus へ切り替える（sol → opus）。review 段の上限時の代わりは opus-review。解除の後に `--resume --resume-from executor` で途中の変更を引き継げる |
+| opencode（qwen・gemma） | executor が編集できるのは docs・src・tests の下だけ。`templates/` や `.devcontainer/` は触れない                                                                                                          | easy でもこれらの下を触る項目は sonnet で流す                                                                                                                                            |
+| opencode（qwen・gemma） | パイプ（`\|`）や `&&`・`;` でつないだコマンドは、つないだ部分のどれかが許されていないと全体が拒まれる（PJR-SZCR、2026-11-22）。`git rm` は `docs/`・`src/`・`tests/` の下に限って許されている（PJR-YS9M） | 完了条件では、検証のコマンドを 1 つずつ流すように書く。出力を `head` などで絞る書き方をさせない                                                                                          |
+| gemma                   | 実際には変えていないのに「適用済み」と報告することがある                                                                                                                                                  | result と差分を必ず照らす                                                                                                                                                                |
+| ローカル LLM（Ollama）  | 母艦の Ollama が止まっていると reporter が「Cannot connect to API」で止まる                                                                                                                               | `--fallback-reporter-by claude-reporter` を付けておく（PJR-DKD8 で切り替わる）                                                                                                           |
+| claude（sonnet・opus）  | セッションの上限に当たると、解除の時刻が出る                                                                                                                                                              | JSEY は claude-executor で流すため、上限の時刻を見て順番を決める                                                                                                                         |
+
+## 5. 止まったときの再開の使い分け
+
+| 止まり方                                           | 原因の例                                                   | 再開の仕方                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 親の検証で、executor の実装の誤りで落ちた          | import の抜け、依存の欄の読み違え、lint の違反             | `--resume --resume-from executor`。`--resume-from` は `--resume` と一緒に使う                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 親の検証や統合で、負荷や偶然で落ちた               | E2E の時間切れ、乱数の衝突                                 | 負荷で統合テストが時間切れになったら、手元で同じテストを流し直して偶然かを確かめ、`--resume`（自動見張り・自動復旧の回避策: [[prj-0001:pjr-52ee-exec-watch-auto-recover\|PJR-52EE]]）                

@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { load } from "js-yaml";
 import {
   ORCHESTRATOR_NPM_SCRIPTS,
   applyProviderScaffoldPlan,
@@ -296,9 +297,52 @@ describe("buildProviderScaffoldPlan", () => {
     expect(paths).toContain(".specdojo/antigravity/agent-members-snippet.yaml");
     expect(paths).toContain(".agents/skills/specdojo-close-check/SKILL.md");
     expect(paths.some((file) => file.includes("settings.global.json"))).toBe(false);
-    expect(ORCHESTRATOR_NPM_SCRIPTS.antigravity["orch:flash"]).toContain(
-      "orchestrator launch --provider antigravity",
+    expect(ORCHESTRATOR_NPM_SCRIPTS.antigravity["orch:agy"]).toContain(
+      "orchestrator launch --provider antigravity -- --model gemini-pro-orchestrator ",
     );
+    expect(ORCHESTRATOR_NPM_SCRIPTS.antigravity["orch:agy-neon"]).toContain(
+      "orchestrator launch --provider antigravity -- --model gemini-pro-orchestrator-neon ",
+    );
+    expect(ORCHESTRATOR_NPM_SCRIPTS.antigravity["orch:flash"]).toBeUndefined();
+    expect(ORCHESTRATOR_NPM_SCRIPTS.antigravity["orch:argon"]).toBeUndefined();
+  });
+
+  it("ships Antigravity snippets with Gemini 4 and Claude 5.5 models and no retired models", async () => {
+    const packageRoot = specdojoPackageRootDir();
+    const snippetRaw = await readFile(
+      path.join(packageRoot, "templates", "antigravity", "agent-members-snippet.yaml"),
+      "utf8",
+    );
+    const defaultsRaw = await readFile(
+      path.join(packageRoot, "templates", "antigravity", "exec-defaults-snippet.yaml"),
+      "utf8",
+    );
+    const snippet = load(snippetRaw) as {
+      members: Array<{ nickname: string; model: string }>;
+    };
+
+    const modelsByNickname = Object.fromEntries(
+      snippet.members.map((member) => [member.nickname, member.model]),
+    );
+    expect(modelsByNickname).toEqual({
+      "hydrogen-executor": "gemini-4-hydrogen-high",
+      "neon-executor": "gemini-4-neon-medium",
+      "carbon-executor": "gemini-4-carbon-high",
+      "neon-review-executor": "gemini-4-neon-medium",
+      "carbon-review-executor": "gemini-4-carbon-medium",
+      "hydrogen-reporter": "gemini-4-hydrogen-medium",
+      "agy-sonnet-executor": "claude-sonnet-5-5-medium",
+      "agy-opus-executor": "claude-opus-5-5-high",
+      "agy-opus-review-executor": "claude-opus-5-5-high",
+    });
+
+    for (const content of [snippetRaw, defaultsRaw]) {
+      expect(content).not.toMatch(/gemini-3\.8-flash/u);
+      expect(content).not.toMatch(/gemini-4-argon/u);
+      expect(content).not.toMatch(/gpt-oss-120b/u);
+    }
+    expect(defaultsRaw).toContain("gemini-4-neon-medium");
+    expect(defaultsRaw).toContain("gemini-4-carbon-high");
   });
 
   it("copies provider agent member snippets under their agent registry name", async () => {
@@ -623,6 +667,16 @@ describe("runProviderScaffold", () => {
           'specdojo orchestrator launch --provider codex -- -m gpt-6-luna "$(cat .specdojo/codex/orchestrator.md)"',
       },
       legacy: "orch:codex",
+    },
+    {
+      provider: "antigravity",
+      scripts: {
+        "orch:agy":
+          'specdojo orchestrator launch --provider antigravity -- --model gemini-pro-orchestrator -i "$(cat .specdojo/antigravity/orchestrator.md)"',
+        "orch:agy-neon":
+          'specdojo orchestrator launch --provider antigravity -- --model gemini-pro-orchestrator-neon -i "$(cat .specdojo/antigravity/orchestrator.md)"',
+      },
+      legacy: "orch:flash",
     },
     {
       provider: "opencode",

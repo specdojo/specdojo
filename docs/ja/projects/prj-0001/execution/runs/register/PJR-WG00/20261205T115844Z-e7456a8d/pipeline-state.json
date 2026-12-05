@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-WG00",
+  "run_id": "pjr-wg00-20261205T115844Z-e7456a8d",
+  "updated_at": "2026-12-05T12:51:11.873Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T12:45:28.895Z",
+      "completed_at": "2026-12-05T12:48:38.361Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T115844Z-e7456a8d/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T12:50:37.752Z",
+      "completed_at": "2026-12-05T12:50:37.752Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T115844Z-e7456a8d/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T12:50:52.381Z",
+      "completed_at": "2026-12-05T12:51:11.873Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T115844Z-e7456a8d/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T115844Z-e7456a8d/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T12:45:28.877Z",
+      "notes": [
+        "親の検証の統合テスト tests/src/migrations/migrate-run-records.integration.test.ts の「moves a result and evidence with a missing plan and preserves the validation finding」だけが落ちた。exec validate の結果の path はリポジトリからの相対パス（execution/runs/register/PJR-G4QN/20261011T082829Z-0c63/plan.md）で返るが、テストは一時ディレクトリからの絶対パスを期待している。期待を相対パスに直し、この統合テストを手元で流して通ることを確かめる。ほかの作業は済んでいる。"
+      ]
+    }
+  ]
+}
