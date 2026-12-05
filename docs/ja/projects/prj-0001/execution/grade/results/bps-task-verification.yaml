@@ -5,17 +5,17 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-task-verificatio
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-12-04T17:25:36.092Z"
+score: 94
+graded_at: "2026-12-05T15:23:49.293Z"
 graded_by: opus-review-executor
 content_hash: 7f9558c6d1c9d6e56d308cb9275119531900e748e817fb9052e5482702bc3a81
 source_hashes:
   catalog-entry: 3b3de179dbd1b4b4d63a1d48b56bc421f83f21b4d045d8f325126c88ab9b8c4e
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-task-edit: 10d84fbd08bc8fd7a86bad8cbf6c2875aeab2eb1832d358bfecfcbdd962bdf76
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -26,7 +26,7 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   consistency:
     score: 88
   architecture:
@@ -60,8 +60,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
@@ -122,10 +122,21 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 6
+  minor: 7
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 79
+    anchor: >-
+      | 再開で統合先を取り込んだ     | 統合先の変更を取り込んだ後に検証を再開する                    | 以前の成功を再利用せず、すべての検査を流し直す         | 証跡（再開後の検査の結果）  
+      |
+    message: T-02 の再開で統合先の変更を取り込んでおらず失敗もない場合に保存済みの検査の結果を再利用する経路（24行目）に対応する受入の行がないため、再利用が採用され証跡に出どころが残ることを確かめる行を追加する。
+    message_ja: T-02 の再開で統合先の変更を取り込んでおらず失敗もない場合に保存済みの検査の結果を再利用する経路（24行目）に対応する受入の行がないため、再利用が採用され証跡に出どころが残ることを確かめる行を追加する。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 15
@@ -138,7 +149,7 @@ findings:
     message_ja: 「成果物の品質は P-08 が一度だけ評価し、本書では評価しない」は概要の対象外（13行目）で成果物評価を除外済みのため、同じ判断の言い直しを削るか対象外の項目に統合する。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 52
@@ -147,7 +158,7 @@ findings:
     message_ja: 保存済みの検査の結果を再利用しない条件（統合先の変更を取り込んだ場合）は24行目でも述べており、同じ判断を2か所で言い直しているため、どちらか一方に集約する。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-qe-verifiability
     line: 79
@@ -158,7 +169,7 @@ findings:
     message_ja: T-02 の再開で統合先の変更を取り込んでおらず失敗もない場合に保存済みの検査の結果を再利用する経路（24行目）に対応する受入の行がないため、再利用が採用され証跡に出どころが残ることを確かめる行を追加する。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 77
@@ -169,7 +180,7 @@ findings:
     message_ja: 受入観点は適用外の理由が申し送りに残ると期待しているが、出力（62行目）と S-03 の申し送りは人の確認が要る検査だけを対象としており、適用外の理由の記録先が一致しないため、出力の確定条件か受入の記録のどちらかを揃える。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 13
@@ -185,7 +196,7 @@ findings:
       の「同じ領域にある他の流れとの境界を説明」する要件を満たさないため、並行に固有の順番・枠・同期は同書が扱う旨を対象外に加える。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-ux-readability
     line: 69
@@ -210,7 +221,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.16
-  previous_characters: 4776
-  growth_ratio: 0.93
+  previous_characters: 4425
+  growth_ratio: 1
   operations_characters: 829
   operations_ratio: 0.19
