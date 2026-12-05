@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v6sp-kata-waza-ryu-guides-restructure
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-05T00:03:04Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T00:18:22Z"
+  conclusion: 全体概要ガイドの「型の役割」に型・型の適用・技・流の定義を集め、kata-guide を「型の活用ガイド」（4 種の使い分けと型を作る・直す条件）、ryu-guide を「流（進め方）ガイド」（approach の選び方と一覧、型メンテナンス、参照分担の表を移した）、waza-guide を「技の全体ガイド」（技ごとのガイドへの案内の表、初期設定は Quick Start を参照）に改めた。ガイドの id は変えず、題名と章名を参照する箇所（exec-templates の章名の参照 9 か所を含む）を新しい名前に直した。雛形の見出し「進め方と実践の型の適用」と本文の一括の置き換えは PJR-1SN2 で行う
   derived_from:
     - PJR-SV58
 ---
