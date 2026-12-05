@@ -56,7 +56,53 @@ export type GradeResult = {
   done_criteria?: Record<string, unknown>;
   /** Size metrics measured without an LLM. Omitted by results recorded before PJR-2Q0G. */
   size_metrics?: GradeSizeMetrics;
+  /** Evidence the document was last checked against. Omitted until a pass or a confirm. */
+  evidence_baseline?: EvidenceBaseline;
 };
+
+export type EvidenceBaselineRef = {
+  /** `evidence_refs[].path` as written in the catalog (`<repo>:<path>` included). */
+  path: string;
+  symbol?: string;
+  hash: string;
+};
+
+export type EvidenceBaseline = {
+  recorded_at: string;
+  method: "grade" | "confirm";
+  run_id?: string;
+  by?: string;
+  reason?: string;
+  content_hash: string;
+  refs: EvidenceBaselineRef[];
+};
+
+const SHA256_RE = /^[a-f0-9]{64}$/;
+
+function isEvidenceBaseline(value: unknown): value is EvidenceBaseline {
+  if (!isRecord(value)) return false;
+  const optionalText = (key: string) =>
+    value[key] === undefined || (typeof value[key] === "string" && value[key] !== "");
+  return (
+    typeof value.recorded_at === "string" &&
+    (value.method === "grade" || value.method === "confirm") &&
+    optionalText("run_id") &&
+    optionalText("by") &&
+    optionalText("reason") &&
+    (value.method !== "confirm" || typeof value.reason === "string") &&
+    typeof value.content_hash === "string" &&
+    SHA256_RE.test(value.content_hash) &&
+    Array.isArray(value.refs) &&
+    value.refs.every(
+      (ref) =>
+        isRecord(ref) &&
+        typeof ref.path === "string" &&
+        (ref.symbol === undefined || typeof ref.symbol === "string") &&
+        typeof ref.hash === "string" &&
+        SHA256_RE.test(ref.hash),
+    )
+  );
+}
 
 export type GradeSizeMetrics = {
   /** Non-whitespace characters of the body, excluding table separator rows and finding comments. */
@@ -213,6 +259,9 @@ export function parseGradeResult(content: string, path: string): GradeResult {
       ))
   ) {
     throw new Error(`${path}: size_metrics must record numeric size metrics`);
+  }
+  if (result.evidence_baseline !== undefined && !isEvidenceBaseline(result.evidence_baseline)) {
+    throw new Error(`${path}: invalid evidence_baseline`);
   }
   for (const finding of result.findings) {
     if (finding.cause !== undefined && !isFindingCause(finding.cause)) {

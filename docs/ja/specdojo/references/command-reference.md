@@ -641,7 +641,7 @@ specdojo exec run --project prj-0001 --register <PJR-ID> --worktree
 - `sections`: 章名（番号を除く）を key、本文（`###` 以外の見出しを含まない Markdown）を値にする対応表。`add` では起票時の章、`update` では章の置き換えになります。
 - `add` の項目は `type` と `title` が必須で、`status` 以外の単体指定と同じ既定値が付きます。`update` の項目は `id` が必須で、同じ `id` の重複は拒否します。`update` だけ `conclusion`・`block_reason`・`autopilot` を書けます。
 - 同じ batch の別項目は参照できません（`depends_on` と `from` が同じ batch の `id` を指すとエラー）。先に起票してから参照します。
-- `--batch` と項目ごとの単体オプション（`--title` など）の併用は拒否します。`--project`・`--by`・`--reason`・`--dry-run`・`--commit`・`-m` は全項目に共通です。外部 project への `--batch` は対象外です。
+- `--batch` と項目ごとの単体オプション（`--title` など）の併用は拒否します。`--project`・`--by`・`--reason`・`--dry-run`・`--commit`・`-m` は全項目に共通です。
 
 `--commit` の commit の subject と `Refs:` の `{id}` には、対象のすべての項目 ID がカンマ区切りで入ります。登録簿の専用ブランチ（`sync`）を有効にした project でも 1 件の commit です。`--commit` なしでも、先に全項目を dry-run で検査してから書き込みます。`--dry-run` では項目ごとに、振る ID（仮）と生成する個票を表示します。
 
@@ -693,6 +693,8 @@ specdojo register update --project prj-0001 --id PJR-AB12 \
 
 `external_projects` に宣言した別名を `register add --project <別名> --commit` へ渡すと、相手のリポジトリの `node_modules/.bin/specdojo` を起動し、宣言した実 project ID で起票します。相手の登録簿の形式、名簿、`integration_branch`、commit は相手の CLI に任せ、呼び出し元は相手のファイルを直接変更しません。`--from <別名>:PJR-XXXX` は相手へ `<実 project ID>:PJR-XXXX` として渡すため、相手の CLI が存在を検証し、`derived_from` にも実 project ID が残ります。別 project への起票で `--source` を使う場合、相手の SpecDojo は 0.4.5 以上である必要があります。
 
+外部 project への `register add --batch` は `--commit` と相手側の SpecDojo 0.12.0 以上が必要です。呼び出し元で YAML を検証し、各項目の `from` と `depends_on` の対象の別名を実 project ID に直して一括委譲します。相手側で 1 件の commit にまとめ、`-m` の `{id}` を全項目の ID に置き換えます。
+
 カタログ・strategy を作る register 専用の approach は、文書 ID の代わりに作業単位を指定します。実行時の project を対象範囲とするため、未作成の文書や物理分割された domain も一つの todo で扱えます。`--source`・`--target-path`・`--target-rulebook` は使用しません。
 
 ```bash
@@ -729,6 +731,8 @@ kata authoring は register 専用です。Schedule の task は対象成果物�
 `sync.enabled: true` の project では、`--commit` は register のブランチ（既定は `project/<project-id>/sync/register`）を別 worktree で更新して push します。別 project への起票と `external_projects` 経由の起票も対象 project の設定に従います。schedule の実行イベントは exec-events のブランチ（既定は `project/<project-id>/sync/exec-events`）へ同じ経路で同期し、読み取りもそのブランチを参照します。互換の `register_sync.enabled: true` では、両方を 1 本のブランチ（既定は `project/<project-id>/register`）へ同期します。以下、この 1 本も専用ブランチと呼びます。同期のロックは専用ブランチごとに分かれ、register のブランチへの記帳は exec-events のブランチの記帳を待ちません。専用ブランチへの `--commit` は root の作業ツリーの `register lifecycle` 枠を取らず、run の統合を待ちません。元の worktree の `FETCH_HEAD` への fetch と、ブランチ・専用 worktree の作成の間だけ、リポジトリに 1 つの共通のロックを持ちます。`register branch-push` はブランチのロックと共通のロックを最後まで持ち、`register branch-merge` は fetch の間だけ共通のロックを持ちます。non-fast-forward は `pull --rebase` 後に再 push し、最大 3 回で停止します。通信・権限・衝突などの失敗時は記帳をローカルに残し、復旧先を標準エラー出力へ表示して終了コード 1 を返します。`--commit` のない register 操作と `--dry-run --commit` は同期しません。設定は [[specdojo:specdojo-config-reference|設定リファレンス]]、初期作成・復旧は `register branch-push` と [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
 
 `register branch-merge` は、`sync`（または `register_sync`）を有効にした project で、リモートの専用ブランチを register、exec-events の順に fetch し、現在のブランチへ 1 本ずつ `--no-ff` で merge します（件名は `chore(register): merge <sync-branch> into <branch>`）。出力はブランチごとに 1 行です。取り込み済みのブランチは何もしません。staged の変更・進行中の merge・そのブランチの範囲のファイルの未 commit 変更があるとき、HEAD が detached のとき、専用ブランチが自分の範囲の外のファイルを変えているときは、merge せずに終了コード 1 で止まり、後のブランチは取り込みません。衝突したときは merge を中止し、develop で同期するファイルを直接変えたことを原因として案内します。どれかの専用ブランチ上と、同期が未設定のときは何もしません。`exec run --register --worktree` も、worktree を作る前に同じ取り込みを行います。
+
+`register branch-guard --all-projects --staged`（または `--range <range>`）は、設定の `projects` のうち `sync.enabled` または互換の `register_sync.enabled` が `true` の project を順に検査します。`external_projects` は対象外です。`--project` との併用はできません。
 
 `register branch-guard` は、専用ブランチの外で同期するファイル（`project_register_path` と `execution_path/exec/events/` の配下）を直接変えた変更を検出し、終了コード 1 で一覧を出します。`--staged` は index を（pre-commit 向け）、`--range <range>` は範囲の commit を（pre-push・CI 向け）調べます。変更は、merge で取り込んだ親が専用ブランチから受け取った内容と一致する場合だけ許します。専用ブランチ自身の commit と、develop を経由して feature に入った取り込みも許します。どれかの専用ブランチ上での `--staged` は何もせず、範囲は `register branch-check` が調べます。同期が未設定の project では検査しません。
 
@@ -790,6 +794,8 @@ kata authoring は register 専用です。Schedule の task は対象成果物�
 | `exec scheduler` | 次のタスクを自動選択して claim する（`--dry-run` で選択のみ）                                   | `specdojo exec scheduler --project prj-0001 --by agent-1`                          |
 | `exec slots`     | 同じ project の exec run が共有する枠（`--join`・provider・親検証など）の上限と使用数を表示する | `specdojo exec slots --project prj-0001`                                           |
 | `exec trial`     | 同一planを複数agentで隔離試行し、比較・評価・採否を管理する                                     | `specdojo exec trial run --project prj-0001 --plan <path> --agent agent-a agent-b` |
+
+`exec validate --all-projects --records-only` は、設定の `projects` を順に検査し、いずれかに違反があれば終了コード 1 を返します。`--commit <rev>` も指定できます。`external_projects` は対象外で、`--project` との併用はできません。
 
 `exec validate` は、一部だけの run 記録を通常は `WARN:` で報告し、欠落だけなら終了コード 0 を返します。`--records-only` は同じ欠落を `ERROR:` と終了コード 1 にします。両モードとも、plan・result がそろい state・evidence のない evidence 導入前の run、state・evidence のみがあり同じ出どころ・項目の別 run に plan・result の対がある移行後の先行試行、旧 `exec/plans/`・`results/`・`evidence/` の記録はエラー・警告にしません。`execution/grade/generated/` と空の lock のディレクトリも配置の検査から外します。これら以外の配置違反、Git に無視されない lock、Git 確認失敗は通常時もエラーです。`--schedule-only` は従来どおり schedule・event だけを検査します。`--records-only --commit <rev>` は作業ツリーではなく `<rev>` の tree の記録を検査し、未 commit の run や空のディレクトリを対象にしません（pre-push の検査で使います）。
 
@@ -1377,6 +1383,8 @@ specdojo exec worktree prune --project prj-0001
 
 `index` は frontmatter の `id` とファイルパスのインデックスを扱います。
 
+`.specdojo/index-config.yaml` の `nested_id_files[].file` は、リポジトリルートからの相対パスまたは glob を受け付けます。例: `docs/ja/projects/*/030-project-management/pm-review-viewpoints.yaml`。一致する各ファイルへ同じ `collect_from` を適用し、一致するファイルが無ければ収集しません。
+
 | コマンド                    | 用途                                              | 例                                                      |
 | --------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
 | `build --only index`        | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                           |
@@ -1745,6 +1753,8 @@ specdojo git -- status --short
 
 この拒否はコマンドの入口に対する制限です。許可した commit などから起動する hook、pager、外部 diff、通信 helper などの設定されたプログラムは隔離しません。それらの設定・実行権限は別途管理してください。
 
+`specdojo git --all-projects --warn-unlocked` は、設定の `projects` 全件の実行中の run を調べます。`external_projects` と `SPECDOJO_PROJECT` による絞り込みは適用せず、`--project` との併用はできません。`--all-projects` は警告チェック専用です。
+
 `specdojo git --project <id> --warn-unlocked` は pre-commit 用の警告チェックです。選択 project の primary / join run が実行中で、Git に渡された token が有効な lifecycle ロックと一致しない場合に警告します。commit は止めません。runner と `specdojo git` は保持中の token を Git 子プロセスへ渡すため警告対象になりません。新規の lefthook scaffold はこのチェックを含みます。既存リポジトリでは pre-commit への追加が必要です。生の Git コマンドや別 project のロックとは直列化されません。
 
 ### 17.1. guarded-push（範囲を守る push）
@@ -1887,6 +1897,8 @@ trace:
 
 ## 20. trace
 
+### 20.1. trace specs
+
 `trace specs` は、仕様の文書の frontmatter の `relations.satisfies` と、本文に書いた要求の項目 ID（`@req:<要求文書ID>:<項目ID>`）から、要求→仕様のトレース（`trc-requirements-to-specs`）を生成します。生成する文書の章と列、対応の書き方は `trc-requirements-to-specs-rulebook` に従います。
 
 ```bash
@@ -1936,6 +1948,68 @@ context:
 | `undeclared-relation` | 本文の `@req:` の要求文書が `relations.satisfies` にない（数えない）  | -            |
 | `document-only`       | 要求文書を宣言したが、本文にその文書の項目 ID を書いていない仕様      | -            |
 | `unmapped-spec`       | どの母集団の要求項目にも対応しない仕様                                | -            |
+
+### 20.2. trace stale / trace confirm
+
+成果物カタログの `evidence_refs` で実装を根拠にした文書について、照らした版の記録（baseline）と今の実装を比べ、根拠が変わった文書を一覧にします。`evidence_refs` と `symbol` の書き方は `dct-rulebook` に従います。
+
+```bash
+npx specdojo trace stale
+npx specdojo trace stale --json
+npx specdojo trace confirm docs/ja/product/040-system-design/sysd-job-execution.md --by naoji --reason "変わったのはログの文言だけで、設計の記述に影響しない"
+```
+
+baseline は文書の grade の結果（`<execution_path>/grade/results/` の YAML）の `evidence_baseline` に持ちます。照らした時点の判定と同じ場所に置き、文書ごとのファイルを増やさないためです。
+
+| 項目           | 内容                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| `recorded_at`  | 照らした時刻                                                                                       |
+| `method`       | `grade`（grade の `pass`）か `confirm`（人の確認）                                                 |
+| `run_id`・`by` | grade の run id と評価者、または確認した人                                                         |
+| `reason`       | 文書を直さなくてよい理由（`confirm` で必須）                                                       |
+| `content_hash` | 照らしたときの文書の `content_hash`                                                                |
+| `refs[]`       | `evidence_refs` ごとの `path`・`symbol` と根拠のハッシュ（`<repo>:<path>` はそのリポジトリで取る） |
+
+- grade が `pass` を出すと、その時点の根拠で baseline を記録します。`pass` 以外では前の baseline を残します。根拠のリポジトリが手元に無いときは警告を出して前の baseline を残し、grade の結果は書きます。
+- `trace confirm <path>` は、根拠が変わっても文書を直さなくてよいと人が判断したときに、理由と確認した人を残して baseline を今の根拠で更新します。`<path>` はカタログの `path`（宣言したリポジトリの文書は `<repo>:<path>`）です。grade の結果が無い文書は、先に grade します。
+- 根拠のハッシュは、`symbol` があればその宣言だけ、TypeScript・JavaScript のファイルは構文木、ディレクトリは配下のファイルごと、それ以外のファイルは全体（改行を LF にそろえる）から取ります。構文木で比べるため、空白・改行・コメント・引用符・末尾のカンマ・セミコロン・余分な括弧の違いだけでは一覧に出ません。
+
+`trace stale` の出力は、文書ごとに次を示します。
+
+- 変わった根拠（`changed`）、baseline の後にカタログへ足した根拠（`added`）、カタログから外した根拠（`removed`）を、ファイルと `symbol` で示します。
+- baseline の時刻と手段、その後に根拠のファイルを変えた commit（根拠のリポジトリの `git log --since`）を示します。commit はファイルの単位で、`symbol` に関係しない commit も含みます。commit が無ければ、変更が未 commit であることを示します。
+- `Summary` の行に、比べた文書（`checked`）、根拠が変わった文書（`stale`）、baseline の無い文書（`no-baseline`）、まだ書かれていない文書（`not-created`）、根拠や文書のリポジトリが手元に無く比べられない文書（`unavailable`）を数えます。
+
+| オプション        | 用途                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `--project <id>`  | 対象の project（既定は `current_project`）                                               |
+| `--json`          | 一覧を JSON で出す（baseline の無い文書の一覧を含む）                                    |
+| `--verbose`       | baseline の無い文書も一覧にする                                                          |
+| `--fail-on-stale` | 根拠が変わった文書があれば終了コード 1 にする                                            |
+| `--report`        | 一覧を朝報告として `<execution_path>/reports/trace-stale/trace-stale-<時刻>.md` にも書く |
+
+`trace confirm` は `--reason <text>`（理由）と `--by <name>`（確認した人）が必須です。`--project <id>` も使えます。
+
+### 20.3. trace touched
+
+変更が `status: ready` の文書の根拠（`evidence_refs` のファイルと `symbol`）に触れるとき、どの文書の根拠かを警告します。commit の hook と CI から呼び、警告だけで止めません（コマンドが失敗したときだけ終了コード 1）。
+
+```bash
+npx specdojo trace touched --staged
+npx specdojo trace touched --base origin/project/prj-0001/develop --format github
+```
+
+- `--staged` は index と `HEAD` を、`--base <rev>` は `<rev>` と `HEAD` の merge base と `HEAD` を比べます。どちらか 1 つを指定します。
+- 比べ方は `trace stale` の根拠のハッシュと同じです。整形だけの変更や、`symbol` の宣言に届かない変更は警告しません。ファイルを消した変更は警告します。
+- 対象は、実行したリポジトリにある根拠だけです。宣言したリポジトリ（`<repo>:<path>`）の根拠は、そのリポジトリで実行したときに確かめます。
+- `--format github` は GitHub Actions の注記（`::warning file=...::`）を変更したファイルごとに出します。`--json` は結果を JSON で出します。
+
+警告が出たら、文書を読み、次のどちらかで記録を更新します。
+
+1. 文書を直す必要があれば、直して grade します。grade の `pass` で baseline が今の根拠に更新されます。
+2. 直さなくてよければ、commit の後に `trace confirm <path> --reason <text> --by <name>` で理由を残します。
+
+記録を更新するまで、その文書は `trace stale` の一覧（dashboard の「Grade」の小節と朝報告）に残ります。
 
 ## 21. 関連ガイド
 

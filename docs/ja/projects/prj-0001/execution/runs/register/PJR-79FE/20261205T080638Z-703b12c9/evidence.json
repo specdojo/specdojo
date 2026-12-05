@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-79FE",
+  "run_id": "pjr-79fe-20261205T080638Z-703b12c9",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-05T08:07:41.457Z",
+    "completed_at": "2026-12-05T08:11:24.207Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "CHANGELOG.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-79fe-release-v0-13-0.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "CHANGELOG.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-79fe-release-v0-13-0.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": "CHANGELOG.md                                       |  55 +++++++\n .../project-register/pjr-79fe-release-v0-13-0.md   | 166 ++++++++++++++++++++-\n .../20261205T080638Z-703b12c9/pipeline-state.json  |  10 +-\n 3 files changed, 221 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write CHANGELOG.md docs/ja/projects/prj-0001/controls/project-register/pjr-79fe-release-v0-13-0.md",
+      "status": "passed",
+      "summary": "2 ファイルを整形した（CHANGELOG.md は変化なし、個票は表の幅をそろえた）"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 CHANGELOG.md docs/ja/projects/prj-0001/controls/project-register/pjr-79fe-release-v0-13-0.md",
+      "status": "passed",
+      "summary": "0 issues in 0 files"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "変えた個票を含め、誤りは出なかった"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "YAML を変えていない",
+      "reason": "変更したファイルに *.yaml / *.yml が無い"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "not_applicable",
+      "summary": "成果物カタログの対象を変えていない",
+      "reason": "変更は CHANGELOG.md と登録簿の個票だけで、成果物カタログが扱う成果物を変えていない"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-79fe-release-v0-13-0\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: high\n  difficulty: medium\n  owner: DEV\n  registered_at: \"2026-12-05T04:58:56Z\"\n  due_on: \"2026-12-17\"\n  depends_on:\n    - PJR-QX7H\n    - PJR-6ZXW\n    - PJR-SS31\n    - PJR-QTTK\n    - PJR-3D3D\n    - PJR-BPYT\n--\n… output omitted …\n2）\n- npm の公開・タグ（v0.13.0・docs-site-v0.9.0・docs-lint-v0.6.0）の push・main への merge は利用者が行う\n```\n\n### 5.6. 残課題\n\n- 作業内容の 4〜6（版の反映・検査・配布物の確かめ）はオーケストレーター、8 は利用者が行う。\n- PR の本文の「確かめたこと」には、検査の結果を入れてから使う。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-0rmv-release-v0-12-0|PJR-0RMV v0.12.0 をリリースする]]: 前回の手順。\n- `CHANGELOG.md`: 0.13.0 の節を書いた。\n- \\[\\[prj-0001:pjr-qx7h-local-config-per-worktree|PJR-QX7H]]・\\[\\[prj-0001:pjr-qttk-trace-stale-baseline|PJR-QTTK]]・\\[\\[prj-0001:pjr-3d3d-trace-stale-notify|PJR-3D3D]]: 先行の項目。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.12.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-79FE/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-79FE/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.12.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "CHANGELOG.md に 0.13.0 の節を作り、v0.12.0 の後に close した項目の事項を項目の ID 付きで区分に分けた（PJR-T8EP を含む）。個票に、集めた 49 項目の表・版の変更の案・検査の手順・npm pack の確かめの手順・main への PR の本文の案を書いた。保護された package.json と lock の版の反映、検査と配布物の確かめはオーケストレーター、公開は利用者が行う。",
+  "completion_status": "complete",
+  "handoff": [
+    "版の変更の案（package.json は保護された設定のため executor は変えていない）: ルートの `package.json` と `package-lock.json` を 0.12.0 から 0.13.0 へ。`packages/docs-site/package.json` と lock を 0.8.0 から 0.9.0 へ（markdown-it 15・曖昧な doc id・worktree ごとの手元の設定・サイドバーの見出し）。`packages/docs-lint/package.json` と lock を 0.5.2 から 0.6.0 へ（MD062）。`npm version <ver> --no-git-tag-version` で package.json と lock を一度に変えられる。CHANGELOG の不具合修正の節の最後の行は、この版を前提に書いた。",
+    "CHANGELOG の節の日付は executor が書いた日（2026-12-05）にした。リリースの日が違う場合はオーケストレーターが `## [0.13.0] - <日>` を直す。",
+    "オーケストレーターが確かめる: release の作業ツリーで `npm ci`・`npm run check:release`・`npm audit --omit=dev --audit-level=high`・`npm run docs:build` を流す。npm pack の tarball を空のリポジトリで確かめる手順（init・register add・kata list・exec plan --register・config show の手元の設定の表示）は個票の「配布物を確かめる手順」に書いた。",
+    "PR の本文の案は個票の「main への PR の本文の案」にある。「確かめたこと」には検査の結果を入れてから使う。npm の公開・タグ（v0.13.0・docs-site-v0.9.0・docs-lint-v0.6.0）の push・main への merge は利用者が行う。",
+    "区分の判断: PJR-C19H（個票の区分は Changed）と PJR-G6Y7（個票の区分は 不具合修正）は、ガイドと README の直しのため「型と文書」に入れた。PJR-BPYT の `--all-projects` の追加の行は、個票の文案ではなく対応結果の記述をもとに足した。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-79FE/20261205T080638Z-703b12c9/executor.log",
+      "bytes": 6111,
+      "truncated": false
+    }
+  ]
+}

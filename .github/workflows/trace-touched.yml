@@ -1,0 +1,38 @@
+name: Warn on ready document evidence changes
+on:
+  push:
+    branches:
+      - "**"
+      # 登録簿の専用ブランチは個票とイベントだけで、実装の根拠を変えない。
+      - "!project/*/sync/**"
+      - "!project/*/register"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace-touched:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Warn when a change touches the evidence of a ready document
+        # 警告だけで失敗にしない（PJR-3D3D・BEQ7）。
+        continue-on-error: true
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            BASE="$(git rev-parse --verify --quiet HEAD~1 || true)"
+          fi
+          if [ -z "$BASE" ]; then
+            echo "trace touched: no base commit; skipped"
+            exit 0
+          fi
+          node --import tsx src/specdojo.ts trace touched --base "$BASE" --format github

@@ -1,8 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveCrossProjectMutationTarget } from "../../../src/register/cross-project.js";
+import { load } from "../../../src/shared/yaml.js";
 import {
   buildExternalRegisterAddArgs,
   delegateExternalRegisterAdd,
@@ -14,6 +15,23 @@ import {
   platformSpawn,
   platformSpawnOptions,
 } from "../../../src/shared/platform-spawn.js";
+
+/**
+ * The arguments the target specdojo receives. On Windows the specdojo.cmd shim is started as
+ * `cmd.exe /d /s /c "<command line>"`, so split that line back into the quoted arguments
+ * (undoing the two levels of `^` escaping and the MSVCRT escaping of `"` and trailing `\` by platformSpawn).
+ */
+function spawnedArguments(args: readonly string[]): string[] {
+  if (args.length !== 4 || args[0] !== "/d" || args[1] !== "/s" || args[2] !== "/c") {
+    return [...args];
+  }
+  const line = args[3].slice(1, -1).replace(/\^(.)/g, "$1").replace(/\^(.)/g, "$1");
+  return [...line.matchAll(/"((?:\\.|[^"\\])*)"/g)].map((match) =>
+    match[1]
+      .replace(/(\\+)$/, (slashes) => slashes.slice(slashes.length / 2))
+      .replace(/(\\*)\\"/g, (_all, slashes: string) => `${slashes.slice(slashes.length / 2)}"`),
+  );
+}
 
 const baseOptions: ExternalRegisterAddOptions = {
   project: "customer",
@@ -43,6 +61,31 @@ const baseOptions: ExternalRegisterAddOptions = {
 };
 
 describe("buildExternalRegisterAddArgs", () => {
+  it("builds batch arguments without individual flags and preserves message placeholders", () => {
+    const args = buildExternalRegisterAddArgs(
+      "customer",
+      { path: "../target", project_id: "target" },
+      {
+        ...baseOptions,
+        batch: "/tmp/items.yaml",
+        message: ["Refs: {id}"],
+      },
+    );
+    expect(args).toContain("--batch");
+    expect(args).not.toContain("--type");
+    expect(args).toContain("--commit");
+    expect(args).toContain("Refs: {id}");
+  });
+
+  it("rejects missing required single item fields", () => {
+    expect(() =>
+      buildExternalRegisterAddArgs(
+        "customer",
+        { path: "../target", project_id: "target" },
+        { ...baseOptions, type: "" },
+      ),
+    ).toThrow("--type and --title");
+  });
   it("外部への起票でも入力を反復オプションとして渡す", () => {
     const args = buildExternalRegisterAddArgs(
       "customer",
@@ -251,6 +294,66 @@ describe("delegateExternalRegisterAdd preconditions", () => {
       stderr: "",
     }));
   }
+
+  it("validates and forwards every batch item with rewritten references, then removes the temporary file", () => {
+    const source = createFixture();
+    writeFileSync(
+      join(source, "items.yaml"),
+      "items:\n  - type: todo\n    title: first\n    from: [customer:PJR-AB12]\n    depends_on: [customer:PJR-CD34, other:PJR-EF56]\n    sections:\n      入力: text\n  - type: issue\n    title: second\n",
+    );
+    let file = "";
+    let data: unknown;
+    const run = vi.fn((_command: string, spawnArgs: readonly string[]) => {
+      const args = spawnedArguments(spawnArgs);
+      if (args.includes("--batch")) {
+        file = args[args.indexOf("--batch") + 1];
+        data = load(readFileSync(file, "utf8"));
+        expect(args).toContain("Refs: {id}");
+      }
+      return {
+        status: 0,
+        signal: null,
+        output: [null, "0.12.0", ""],
+        pid: 1,
+        stdout: "0.12.0",
+        stderr: "",
+      };
+    });
+    expect(
+      delegateExternalRegisterAdd(
+        { ...baseOptions, batch: "items.yaml", message: ["Refs: {id}"] },
+        run,
+      ),
+    ).toBe(true);
+    expect(data).toEqual({
+      items: [
+        {
+          type: "todo",
+          title: "first",
+          from: ["target:PJR-AB12"],
+          depends_on: ["target:PJR-CD34", "other:PJR-EF56"],
+          sections: { 入力: "text" },
+        },
+        { type: "issue", title: "second" },
+      ],
+    });
+    expect(existsSync(file)).toBe(false);
+  });
+
+  it("rejects an invalid batch before launching the target and rejects old target versions", () => {
+    const source = createFixture();
+    writeFileSync(join(source, "items.yaml"), "items:\n  - title: missing type\n");
+    const run = successfulRun("0.11.0");
+    expect(() => delegateExternalRegisterAdd({ ...baseOptions, batch: "items.yaml" }, run)).toThrow(
+      "required property 'type'",
+    );
+    expect(run).not.toHaveBeenCalled();
+    writeFileSync(join(source, "items.yaml"), "items:\n  - type: todo\n    title: valid\n");
+    expect(() => delegateExternalRegisterAdd({ ...baseOptions, batch: "items.yaml" }, run)).toThrow(
+      "0.12.0 or newer",
+    );
+    expect(run).toHaveBeenCalledTimes(1);
+  });
 
   it("rejects a missing external repository with alias, project id and both paths before spawning", () => {
     createFixture();

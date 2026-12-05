@@ -164,6 +164,12 @@ action:
 
 Job Definition を持たないため、job run と evidence は作られません。成功時の実行履歴は端末側の `routine-runs.jsonl` にだけ残ります。失敗時の保存先は次節の規則に従います。agent を呼ぶ処理や成果物を変更する処理には使わず、`kind: job` を使います。
 
+#### 1.3.1. 根拠が変わった文書の朝報告
+
+`rtn-trace-stale-report` は同じ形で毎朝 6 時に `trace stale --report` を起動し、根拠（`evidence_refs`）が変わった文書の一覧を `<execution_path>/reports/trace-stale/` の朝報告に書きます。5 時の `rtn-grade-recheck` の後に置き、夜の grade の `pass` で更新した記録を反映します。定義は `enabled: false` で置いてあり、有効にするかは人が決めます。
+
+朝報告の「根拠が変わった文書」に出た文書は、変わった根拠と commit を見て、直すなら edit と grade で、直さなくてよいなら `trace confirm <path> --reason <text> --by <name>` で記録を更新します。手順の詳細は [[specdojo:command-reference|コマンドリファレンス]] の「trace touched」を参照します。
+
 ### 1.4. grade の単段評価
 
 Kata と成果物の定期評価は、SpecDojo 本体リポジトリ内で executor の単段により実行します。GradeSubmission は LLM の reporter を通さず、`grade apply` が executor の marker から機械的に生成します。executor は判定根拠と finding を日本語で書き、その文が正本になります。正本の grade result を保存した後、旧結果から再掲された英語の正本など英語 finding が1件以上ある場合だけ `gemma26-translator` が日本語へ翻訳し、表示用の `message_ja` を更新します。0件なら翻訳の段を流しません。モデルには英語文だけの配列を渡し、件数、各訳文の仮名、元の文と訳文のインラインコードの多重集合の一致をコードで検証します。元にないインラインコードが増えた項目も不合格とし、不合格項目だけを1件ずつ1回再翻訳します。それでも不合格なら正本の英語を表示に使います。翻訳は判定値を変えません。`job-grade-kata` と `job-grade-deliverable` は `grade run` を起動し、条件付きの後続段は持ちません。`job-grade-kata` は `--reference-per-kind` で各文書を同じ種別の `prj-overview` 文書と比較します。`grade run` は翻訳の段を持たないため、上記の英語 finding の翻訳は定期 Job では流れません。変更済み・未評価・段未完了・旧 rubric を横断的に再評価する `rtn-grade-recheck` は `kind: all`、`changed_only: true`、`ungraded: true`、`incomplete: true`、`rubric_outdated: true`、`limit: 15` を入力します。

@@ -1,7 +1,10 @@
 import { spawnSync, type SpawnSyncReturns } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { binShimName, platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
+import { dump } from "../shared/yaml.js";
+import { loadRegisterBatch } from "./batch.js";
 import {
   isProjectSyncEnabled,
   loadConfig,
@@ -13,9 +16,11 @@ import {
 export const MINIMUM_EXTERNAL_REGISTER_VERSION = "0.4.2";
 export const MINIMUM_EXTERNAL_SOURCE_VERSION = "0.4.5";
 export const MINIMUM_EXTERNAL_REGISTER_SYNC_VERSION = "0.10.0";
+export const MINIMUM_EXTERNAL_BATCH_VERSION = "0.12.0";
 
 export type ExternalRegisterAddOptions = {
   project?: string;
+  batch?: string;
   type: string;
   track?: string;
   domain?: string[];
@@ -70,51 +75,64 @@ export function buildExternalRegisterAddArgs(
   externalProject: SpecDojoExternalProjectConfig,
   opts: ExternalRegisterAddOptions,
 ): string[] {
+  if (!opts.batch && (!opts.type || !opts.title)) {
+    throw new Error("External register add requires --type and --title (or --batch).");
+  }
   const args = [
     "register",
     "add",
     "--project",
     externalProject.project_id,
-    "--type",
-    opts.type,
-    "--title",
-    opts.title,
-    "--description",
-    opts.description,
-    "--priority",
-    opts.priority,
-    "--status",
-    opts.status,
-    "--owner",
-    opts.owner,
-    "--due",
-    opts.due,
-    "--completed",
-    opts.completed,
-    "--conclusion",
-    opts.conclusion,
+    ...(opts.batch
+      ? ["--batch", opts.batch]
+      : [
+          "--type",
+          opts.type,
+          "--title",
+          opts.title,
+          "--description",
+          opts.description,
+          "--priority",
+          opts.priority,
+          "--status",
+          opts.status,
+          "--owner",
+          opts.owner,
+          "--due",
+          opts.due,
+          "--completed",
+          opts.completed,
+          "--conclusion",
+          opts.conclusion,
+        ]),
   ];
-  addValue(args, "--track", opts.track);
-  for (const domain of opts.domain ?? []) addValue(args, "--domain", domain);
-  addValue(args, "--difficulty", opts.difficulty);
-  addValue(args, "--registered", opts.registered);
-  addValue(args, "--start-on", opts.startOn);
-  addValue(args, "--approach", opts.approach);
-  for (const input of opts.input ?? []) addValue(args, "--input", input);
-  for (const target of opts.target ?? []) addValue(args, "--target", target);
-  for (const source of opts.source ?? []) addValue(args, "--source", source);
-  for (const source of opts.from ?? []) {
-    addValue(args, "--from", rewriteExternalDerivedFrom(source, alias, externalProject.project_id));
+  if (!opts.batch) {
+    addValue(args, "--track", opts.track);
+    for (const domain of opts.domain ?? []) addValue(args, "--domain", domain);
+    addValue(args, "--difficulty", opts.difficulty);
+    addValue(args, "--registered", opts.registered);
+    addValue(args, "--start-on", opts.startOn);
+    addValue(args, "--approach", opts.approach);
+    for (const input of opts.input ?? []) addValue(args, "--input", input);
+    for (const target of opts.target ?? []) addValue(args, "--target", target);
+    for (const source of opts.source ?? []) addValue(args, "--source", source);
+    for (const source of opts.from ?? []) {
+      addValue(
+        args,
+        "--from",
+        rewriteExternalDerivedFrom(source, alias, externalProject.project_id),
+      );
+    }
+    for (const predecessor of opts.dependsOn ?? []) {
+      addValue(
+        args,
+        "--depends-on",
+        rewriteExternalDerivedFrom(predecessor, alias, externalProject.project_id),
+      );
+    }
+    addValue(args, "--id", opts.id);
+    addValue(args, "--topic", opts.topic);
   }
-  for (const predecessor of opts.dependsOn ?? []) {
-    addValue(
-      args,
-      "--depends-on",
-      rewriteExternalDerivedFrom(predecessor, alias, externalProject.project_id),
-    );
-  }
-  addValue(args, "--id", opts.id);
-  addValue(args, "--topic", opts.topic);
   addValue(args, "--by", opts.by);
   addValue(args, "--reason", opts.reason);
   if (opts.force) args.push("--force");
@@ -208,6 +226,12 @@ export function delegateExternalRegisterAdd(
     );
   }
 
+  // Validate the caller's file before starting even the target version probe.
+  const batchItems = opts.batch ? loadRegisterBatch("add", opts.batch, process.cwd()) : undefined;
+  if (!opts.batch && (!opts.type || !opts.title)) {
+    throw new Error("External register add requires --type and --title (or --batch).");
+  }
+
   const repoRoot = requireExternalProjectRoot(rootDir, alias, externalProject);
   const executable = targetSpecdojoExecutable(repoRoot);
   const runTarget = (args: readonly string[]): SpawnSyncReturns<string> => {
@@ -233,6 +257,11 @@ export function delegateExternalRegisterAdd(
     );
   }
   const version = `${versionResult.stdout ?? ""}`.trim();
+  if (batchItems && !versionAtLeast(version, MINIMUM_EXTERNAL_BATCH_VERSION)) {
+    throw new Error(
+      `External project ${alias} requires SpecDojo ${MINIMUM_EXTERNAL_BATCH_VERSION} or newer for --batch.`,
+    );
+  }
   if (!supportsExternalRegister(version)) {
     throw new Error(
       `External project ${alias} uses SpecDojo ${version || "with an unknown version"}; ` +
@@ -256,7 +285,37 @@ export function delegateExternalRegisterAdd(
     );
   }
 
-  const result = runTarget(buildExternalRegisterAddArgs(alias, externalProject, opts));
+  let tempDir: string | undefined;
+  let result: SpawnSyncReturns<string>;
+  try {
+    let forwarded = opts;
+    if (batchItems) {
+      const items = batchItems.map(({ sectionContents, ...item }) => {
+        const raw: Record<string, unknown> = {};
+        for (const [key, value] of Object.entries(item)) {
+          const name = key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+          raw[name] =
+            key === "from" || key === "dependsOn"
+              ? (value as string[]).map((ref) =>
+                  rewriteExternalDerivedFrom(ref, alias, externalProject.project_id),
+                )
+              : value;
+        }
+        if (sectionContents)
+          raw.sections = Object.fromEntries(
+            sectionContents.map(({ name, content }) => [name, content]),
+          );
+        return raw;
+      });
+      tempDir = mkdtempSync(join(tmpdir(), "specdojo-external-batch-"));
+      const batch = join(tempDir, "batch.yaml");
+      writeFileSync(batch, dump({ items }), { mode: 0o600 });
+      forwarded = { ...opts, batch };
+    }
+    result = runTarget(buildExternalRegisterAddArgs(alias, externalProject, forwarded));
+  } finally {
+    if (tempDir) rmSync(tempDir, { recursive: true, force: true });
+  }
   if (result.error) {
     throw new Error(`Failed to run SpecDojo in external project ${alias}: ${result.error.message}`);
   }

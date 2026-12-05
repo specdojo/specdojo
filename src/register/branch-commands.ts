@@ -1,5 +1,6 @@
-import type { Command } from "commander";
-import { SYNC_BRANCH_KINDS, type SyncBranchKind } from "../shared/specdojo-config.js";
+import { type Command, Option } from "commander";
+import { SYNC_BRANCH_KINDS, loadConfig, type SyncBranchKind } from "../shared/specdojo-config.js";
+import { localProjectIds } from "../shared/local-projects.js";
 import {
   checkRegisterGuard,
   mergeRegisterBranch,
@@ -55,36 +56,50 @@ export function registerBranchCommands(
       "Fail when register files or exec events are changed directly outside the sync branches (sync / register_sync)",
     );
   addProjectOption(guardCmd);
+  guardCmd.addOption(
+    new Option("--all-projects", "Check every local project with sync enabled").conflicts(
+      "project",
+    ),
+  );
   guardCmd.option("--staged", "Check the staged changes (pre-commit)", false);
   guardCmd.option("--range <range>", "Check commits in a revision range (pre-push / CI)");
-  guardCmd.action((opts: { project?: string; staged?: boolean; range?: string }) => {
-    try {
-      const range = opts.range?.trim();
-      if (Boolean(opts.staged) === Boolean(range)) {
-        throw new Error("Specify exactly one of --staged or --range <range>.");
+  guardCmd.action(
+    (opts: { project?: string; staged?: boolean; range?: string; allProjects?: boolean }) => {
+      try {
+        const range = opts.range?.trim();
+        if (Boolean(opts.staged) === Boolean(range)) {
+          throw new Error("Specify exactly one of --staged or --range <range>.");
+        }
+        const projects = opts.allProjects
+          ? localProjectIds(loadConfig().config, true)
+          : [resolveRegisterPaths(opts).projectId];
+        const violations: string[] = [];
+        for (const projectId of projects) {
+          const result = checkRegisterGuard(
+            projectId,
+            range ? { kind: "range", range } : { kind: "staged" },
+          );
+          if (result.status === "disabled") {
+            process.stdout.write(`register_sync is not enabled for ${projectId}; skipped.\n`);
+            continue;
+          }
+          if (result.violations.length === 0) {
+            process.stdout.write("No direct register file changes found.\n");
+            continue;
+          }
+          violations.push(...result.violations.map((violation) => `  ${projectId}: ${violation}`));
+        }
+        if (violations.length === 0) return;
+        throw new Error(
+          "Register files must be changed only on the register branch and merged with " +
+            "`specdojo register branch-merge`:\n" +
+            violations.join("\n"),
+        );
+      } catch (error) {
+        printCommandError(error);
       }
-      const { projectId } = resolveRegisterPaths(opts);
-      const result = checkRegisterGuard(
-        projectId,
-        range ? { kind: "range", range } : { kind: "staged" },
-      );
-      if (result.status === "disabled") {
-        process.stdout.write(`register_sync is not enabled for ${projectId}; skipped.\n`);
-        return;
-      }
-      if (result.violations.length === 0) {
-        process.stdout.write("No direct register file changes found.\n");
-        return;
-      }
-      throw new Error(
-        "Register files must be changed only on the register branch and merged with " +
-          "`specdojo register branch-merge`:\n" +
-          result.violations.map((violation) => `  ${violation}`).join("\n"),
-      );
-    } catch (error) {
-      printCommandError(error);
-    }
-  });
+    },
+  );
 
   const checkCmd = reg
     .command("branch-check")

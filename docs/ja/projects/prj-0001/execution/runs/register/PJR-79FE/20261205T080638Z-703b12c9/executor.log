@@ -1,0 +1,35 @@
+0.13.0 の節と個票の記入は終えました。完了条件のうち、版の反映、検査、`npm pack` の確かめ、公開はまだ残っています。版の反映・検査・`npm pack` はオーケストレーター、公開は利用者の作業なので、個票の作業内容の表では状態を `open` のままにしています。
+
+**変えたファイル**
+- `CHANGELOG.md`: `## [0.13.0] - 2026-12-05` の節を作り、`[Unreleased]` は空にしました。v0.12.0 の後に close した項目の個票から「CHANGELOG に書く事項」を集め、項目の ID を付けて既存の区分に分けました。区分は 追加・利用者から見て動きが変わる点・セキュリティ・型と文書・非推奨・不具合修正・依存関係 です。
+  - PJR-T8EP は v0.12.0 の前に close しましたが、0.12.0 に入れず次回に回していたので、今回の節に入れました。
+  - PJR-C19H と PJR-G6Y7 は、個票ではそれぞれ Changed と不具合修正でしたが、ガイドと README の直しなので「型と文書」に入れました。
+  - PJR-BPYT の `--all-projects` の行は、個票の文案ではなく対応結果の記述をもとに足しました。
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-79fe-release-v0-13-0.md`: 作業内容の表と対応結果を書きました。
+  - 集めた 49 項目の表
+  - 版の変更の案
+  - 検査の手順
+  - `npm pack` の tarball を空のリポジトリで確かめる手順と、確かめる項目
+  - main への PR の本文の案
+
+**版の判断**
+v0.12.0 のタグからの `packages/` の差分を見て決めました。`package.json` と lock は保護された設定なので変えていません。案は個票と handoff に書きました。
+
+| package | 今 | 案 | 理由 |
+| --- | --- | --- | --- |
+| `specdojo` | 0.12.0 | 0.13.0 | 完了条件のとおり |
+| `@specdojo/docs-site` | 0.8.0 | 0.9.0 | markdown-it 15、曖昧な doc id の扱いの変更、worktree ごとの手元の設定、サイドバーの見出し |
+| `@specdojo/docs-lint` | 0.5.2 | 0.6.0 | MD062 の規則を足した |
+
+**確かめたこと**
+- 2 ファイルの Prettier による整形と markdownlint は、誤り 0 件でした。
+- `npm run validate:history-links` は、誤りが出ませんでした。
+- 手順に書いたコマンドの指定と、wikilink の ID は実在しました。
+
+**気をつけてほしい点**
+- 節の日付は 2026-12-05 にしました。リリースの日が違う場合は直してください。
+- PR の本文の案の「確かめたこと」は、検査の結果を入れてから使ってください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"CHANGELOG.md に 0.13.0 の節を作り、v0.12.0 の後に close した項目の事項を項目の ID 付きで区分に分けた（PJR-T8EP を含む）。個票に、集めた 49 項目の表・版の変更の案・検査の手順・npm pack の確かめの手順・main への PR の本文の案を書いた。保護された package.json と lock の版の反映、検査と配布物の確かめはオーケストレーター、公開は利用者が行う。","handoff":["版の変更の案（package.json は保護された設定のため executor は変えていない）: ルートの `package.json` と `package-lock.json` を 0.12.0 から 0.13.0 へ。`packages/docs-site/package.json` と lock を 0.8.0 から 0.9.0 へ（markdown-it 15・曖昧な doc id・worktree ごとの手元の設定・サイドバーの見出し）。`packages/docs-lint/package.json` と lock を 0.5.2 から 0.6.0 へ（MD062）。`npm version <ver> --no-git-tag-version` で package.json と lock を一度に変えられる。CHANGELOG の不具合修正の節の最後の行は、この版を前提に書いた。","CHANGELOG の節の日付は executor が書いた日（2026-12-05）にした。リリースの日が違う場合はオーケストレーターが `## [0.13.0] - <日>` を直す。","オーケストレーターが確かめる: release の作業ツリーで `npm ci`・`npm run check:release`・`npm audit --omit=dev --audit-level=high`・`npm run docs:build` を流す。npm pack の tarball を空のリポジトリで確かめる手順（init・register add・kata list・exec plan --register・config show の手元の設定の表示）は個票の「配布物を確かめる手順」に書いた。","PR の本文の案は個票の「main への PR の本文の案」にある。「確かめたこと」には検査の結果を入れてから使う。npm の公開・タグ（v0.13.0・docs-site-v0.9.0・docs-lint-v0.6.0）の push・main への merge は利用者が行う。","区分の判断: PJR-C19H（個票の区分は Changed）と PJR-G6Y7（個票の区分は 不具合修正）は、ガイドと README の直しのため「型と文書」に入れた。PJR-BPYT の `--all-projects` の追加の行は、個票の文案ではなく対応結果の記述をもとに足した。"],"validations":[{"command":"npx prettier --write CHANGELOG.md docs/ja/projects/prj-0001/controls/project-register/pjr-79fe-release-v0-13-0.md","status":"passed","summary":"2 ファイルを整形した（CHANGELOG.md は変化なし、個票は表の幅をそろえた）"},{"command":"npx markdownlint-cli2 CHANGELOG.md docs/ja/projects/prj-0001/controls/project-register/pjr-79fe-release-v0-13-0.md","status":"passed","summary":"0 issues in 0 files"},{"command":"npm run validate:history-links","status":"passed","summary":"変えた個票を含め、誤りは出なかった"},{"command":"npm run validate:schema:file","status":"not_applicable","summary":"YAML を変えていない","reason":"変更したファイルに *.yaml / *.yml が無い"},{"command":"npm run validate:catalog","status":"not_applicable","summary":"成果物カタログの対象を変えていない","reason":"変更は CHANGELOG.md と登録簿の個票だけで、成果物カタログが扱う成果物を変えていない"}]}
+</specdojo_executor_evidence>
