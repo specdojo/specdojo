@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: high
   registered_at: "2026-12-05T04:50:28Z"
+  completed_at: "2026-12-05T05:07:12Z"
+  conclusion: prj-0001 のオーケストレーターの操作（main の取り込み、collab-a の追加、NS33 の close、7QR8 の起票と実行）を受け取った。7QR8 の確認・close・設定の反映は prj-0002 で続ける
 ---
 
 # PJR-F7HY prj-0001 のオーケストレーターが prj-0002 で行った操作の引き継ぎ（2026-12-05）
