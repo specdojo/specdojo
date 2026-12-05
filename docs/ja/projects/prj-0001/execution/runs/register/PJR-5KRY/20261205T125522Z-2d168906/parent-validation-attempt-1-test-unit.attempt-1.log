@@ -1,0 +1,84 @@
+parent validation: test-unit
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.13.0 test:unit
+> vitest run --config vitest.unit.config.ts tests/tools/release-publish.test.ts
+
+
+ RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-5KRY
+
+[parent-validation:test-file] {"event":"start","file":"tests/tools/release-publish.test.ts"}
+ ❯ tests/tools/release-publish.test.ts (11 tests | 3 failed) 13ms
+   ✓ tools/release/publish.mjs pure helpers (6)
+     ✓ parses CLI arguments and normalizes optional leading v 2ms
+     ✓ parses remote tags and prefers peeled SHAs for annotated tags 0ms
+     ✓ resolves release packages, skipping unbumped packages and supporting resume 0ms
+     ✓ classifies non-blocking checks (CodeQL, trace-touched, report-only) vs blocking checks 1ms
+     ✓ extracts stage ID from workflow logs including ANSI codes and timestamps 0ms
+     ✓ selects the latest matching workflow run by tag or mergeCommit 0ms
+   ❯ tools/release/publish.mjs orchestration (5)
+     × runs all 8 steps end-to-end with mocked external commands 7ms
+     × does not mutate anything in --dry-run mode and prints planned commands 1ms
+     × resumes from step 8 when PR is merged, tags are pushed, and npm latest is already updated 0ms
+     ✓ stops on wrong branch, dirty working tree, declined confirmation, or blocking CI failure 1ms
+     ✓ prints usage and returns { help: true } on --help 0ms
+[parent-validation:test-file] {"event":"end","file":"tests/tools/release-publish.test.ts","duration_ms":13}
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  22:04:58
+   Duration  150ms (transform 62%, tests 15%, setup 15%, import 6%, worker 2%)
+
+
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tools/release-publish.test.ts > tools/release/publish.mjs orchestration > runs all 8 steps end-to-end with mocked external commands
+Error: unexpected command: npm view @specdojo/docs-site dist-tags.latest
+ ❯ execCommand tests/tools/release-publish.test.ts:458:13
+    456|         return { status: 0, stdout: "https://slsa.dev/provenance/v1\n"…
+    457|       }
+    458|       throw new Error(`unexpected command: ${key}`);
+       |             ^
+    459|     };
+    460|
+ ❯ queryNpmLatest tools/release/publish.mjs:402:18
+ ❯ runPublish tools/release/publish.mjs:701:38
+ ❯ tests/tools/release-publish.test.ts:462:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/tools/release-publish.test.ts > tools/release/publish.mjs orchestration > does not mutate anything in --dry-run mode and prints planned commands
+Error: unexpected command in dry-run: npm view @specdojo/docs-site dist-tags.latest
+ ❯ execCommand tests/tools/release-publish.test.ts:521:13
+    519|         return { status: 0, stdout: "0.13.0\n", stderr: "" };
+    520|       }
+    521|       throw new Error(`unexpected command in dry-run: ${key}`);
+       |             ^
+    522|     };
+    523|
+ ❯ queryNpmLatest tools/release/publish.mjs:402:18
+ ❯ runPublish tools/release/publish.mjs:701:38
+ ❯ tests/tools/release-publish.test.ts:524:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/tools/release-publish.test.ts > tools/release/publish.mjs orchestration > resumes from step 8 when PR is merged, tags are pushed, and npm latest is already updated
+Error: unexpected command on resume: git fetch origin main --tags
+ ❯ execCommand tests/tools/release-publish.test.ts:613:13
+    611|         };
+    612|       }
+    613|       throw new Error(`unexpected command on resume: ${key}`);
+       |             ^
+    614|     };
+    615|
+ ❯ runPublish tools/release/publish.mjs:675:7
+ ❯ tests/tools/release-publish.test.ts:616:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

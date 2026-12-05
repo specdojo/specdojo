@@ -4,10 +4,10 @@
   "run_id": "pjr-5kry-20261205T125522Z-2d168906",
   "stage": {
     "role": "executor",
-    "actor": "neon-executor",
+    "actor": "terra-executor",
     "status": "succeeded",
-    "started_at": "2026-12-05T12:56:36.799Z",
-    "completed_at": "2026-12-05T13:03:09.262Z",
+    "started_at": "2026-12-05T13:09:28.460Z",
+    "completed_at": "2026-12-05T13:10:55.807Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -39,48 +39,38 @@
       "status": "??"
     },
     {
-      "path": "tools/release/publish.d.mts",
-      "status": "??"
-    },
-    {
       "path": "tools/release/publish.mjs",
       "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 4,
-    "summary": ".../pjr-5kry-release-publish-script.md             | 67 ++++++++++++++++++++--\n .../20261205T125522Z-2d168906/pipeline-state.json  | 10 ++--\n 2 files changed, 67 insertions(+), 10 deletions(-)"
+    "summary": ".../pjr-5kry-release-publish-script.md             | 69 ++++++++++++++++++++--\n .../20261205T125522Z-2d168906/pipeline-state.json  | 42 ++++++-------\n .../PJR-5KRY/20261205T125522Z-2d168906/plan.md     |  6 ++\n 3 files changed, 90 insertions(+), 27 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "node --check tools/release/publish.mjs",
+      "command": "npx prettier --write tests/tools/release-publish.test.ts tools/release/publish.mjs tools/release/publish.d.mts docs/ja/projects/prj-0001/controls/project-register/pjr-5kry-release-publish-script.md",
       "status": "passed",
-      "summary": "Syntax check passed for tools/release/publish.mjs"
+      "summary": "対象ファイルの整形を確認"
     },
     {
       "source": "executor",
-      "command": "node tools/release/publish.mjs --help",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-5kry-release-publish-script.md",
       "status": "passed",
-      "summary": "Printed usage text and exited with code 0"
-    },
-    {
-      "source": "executor",
-      "command": "npx prettier --write tools/release/publish.mjs tools/release/publish.d.mts tests/tools/release-publish.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-5kry-release-publish-script.md",
-      "status": "passed",
-      "summary": "Formatted all 4 changed files with Prettier"
-    },
-    {
-      "source": "executor",
-      "command": "npm run validate:history-links",
-      "status": "passed",
-      "summary": "All history links validated with exit code 0"
+      "summary": "個票の Markdown 検査に成功"
     },
     {
       "source": "executor",
       "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
       "status": "passed",
-      "summary": "Project catalog validation passed with exit code 0"
+      "summary": "カタログ検査に成功、既存の警告あり"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "履歴リンク検査に成功"
     },
     {
       "id": "lint-ts",
@@ -101,7 +91,7 @@
       "source": "runner",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.13.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-5kry-release-publish-script\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  difficulty: medium\n  owner: OPS\n  registered_at: \"2026-12-05T11:46:41Z\"\n  due_on: \"2026-12-17\"\n---\n\n# PJR-5KRY リリースの PR から公開の後の確かめまでを流すスクリプトを用意する\n\n## 1. 概要\n\n利用者が毎回手で行っている main への PR の作成・CI の待ち\n… output omitted …\nx specdojo register add --project prj-0001 --type todo --title \"WSL check\"` を実行する。\n- [ ] tmux: 別の空リポジトリで `npx specdojo doctor --tmux`、`npx specdojo init --yes --provider claude --tmux`、同じ `register add` を実行する。`tmux new -s specdojo-check` で入り、`Ctrl-b`、`d` で離脱し、`tmux attach -t specdojo-check` で再接続できることを確かめる。\n- [ ] 両方で各コマンドが成功し、生成された個票に指定したタイトルがあることを確かめる。WSL の版、package の版、実施日と結果をリリースの個票に記録し、失敗時は直して流し直す。\n```\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pm-orchestrator-playbook|prj-0001 のオーケストレーター運用メモ]]"
+      "summary": "exit 0: > specdojo@0.13.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
     },
     {
       "id": "lint-md",
@@ -148,7 +138,7 @@
       "source": "runner",
       "command": "npm run test:integration",
       "status": "passed",
-      "summary": "full run (no related test found for the changed files): exit 0: > specdojo@0.13.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-5KRY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integrat\n… output omitted …\nject/test/register -> project/test/register\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id …",
+      "summary": "full run (no related test found for the changed files): exit 0: > specdojo@0.13.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-5KRY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/local-project-hooks.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id …",
       "test_selection": {
         "mode": "full",
         "reason": "no related test found for the changed files"
@@ -172,8 +162,8 @@
       "id": "test-unit",
       "source": "runner",
       "command": "npm run test:unit",
-      "status": "failed",
-      "summary": "related tests only (1 of 311 test files depend on the changed files; no test depends on: tools/release/publish.d.mts): exit 1: > specdojo@0.13.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/tools/release-publish.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-5KRY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/release-publish.test.ts\"}\n ❯ tests/tools/release-publish.test.ts (11 tests | 3 failed) 13ms\n   ✓ tools/release/publish.mjs pure helpers (6)\n     ✓ parses CLI arguments and normalizes optional leading v 2ms\n     ✓ parses remote tags \n… output omitted …\nmes from step 8 when PR is merged, tags are pushed, and npm latest is already updated\nError: unexpected command on resume: git fetch origin main --tags\n ❯ execCommand tests/tools/release-publish.test.ts:613:13\n    611|         };\n    612|       }\n    613|       throw new Error(`unexpected command on resume: ${key}`);\n       |             ^\n    614|     };\n    615|\n ❯ …",
+      "status": "passed",
+      "summary": "related tests only (1 of 311 test files depend on the changed files; no test depends on: tools/release/publish.d.mts): exit 0: > specdojo@0.13.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/tools/release-publish.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-5KRY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/release-publish.test.ts\"}\n ✓ tests/tools/release-publish.test.ts (11 tests) 7ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/tools/release-publish.test.ts\",\"duration_ms\":7}\n\n Test Files  1 passed (1)\n      Tests  11 passed (11)\n   Start at  22:12:31\n   Duration  120ms (transform 64%, setup 16%, tests 10%, import 7%, worker 2%)",
       "test_selection": {
         "mode": "related",
         "reason": "1 of 311 test files depend on the changed files; no test depends on: tools/release/publish.d.mts",
@@ -493,29 +483,43 @@
       }
     }
   ],
-  "final_message": "Created tools/release/publish.mjs (with publish.d.mts) and unit tests in tests/tools/release-publish.test.ts, updated ticket PJR-5KRY with results and full proposed text for .agents/skills/prj-0001-release/SKILL.md.",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-5kry-release-publish-script.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-5kry-release-publish-script.md",
+      "reason": ""
+    },
+    {
+      "target": "tests/tools/release-publish.test.ts",
+      "status": "changed",
+      "path": "tests/tools/release-publish.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tools/release/publish.d.mts",
+      "status": "changed",
+      "path": "tools/release/publish.d.mts",
+      "reason": ""
+    },
+    {
+      "target": "tools/release/publish.mjs",
+      "status": "changed",
+      "path": "tools/release/publish.mjs",
+      "reason": ""
+    }
+  ],
+  "final_message": "公開スクリプトのテスト差し替えを修正し、dry-run の読み取り動作を明記した。単体テストは親 runner が実行する。",
   "completion_status": "complete",
   "handoff": [
-    "保護された設定 .agents/skills/prj-0001-release/SKILL.md の変更全文案（手順 8〜10 を tools/release/publish.mjs 利用に更新。オーケストレーターが利用者の承認を得て feature ブランチで反映する）:\n\n---\nname: prj-0001-release\ndescription: パッケージ specdojo（prj-0001）の新しい版を公開するリリースの手順。リリースの todo を起票・実行するときに使う。CHANGELOG の事項の集め方、版の更新、検査、npm pack と WSL での導入確認、develop への取り込み、利用者による PR・タグ・npm stage の承認、公開後の確かめまでを扱う。prj-0001 だけで使い、配布しない。\n---\n\n# prj-0001 のリリース\n\nこの skill は、パッケージ `specdojo`（prj-0001）の新しい版を公開するときの手順である。0.4.1 から使ってきた手順を、prj-0001 のオーケストレーター運用メモから移した。CHANGELOG の決まり、依存とコードのセキュリティ検査、文書サイトの 2 つの版は、運用メモ（`npx specdojo where playbook --project prj-0001` で引く）を正とし、ここに再掲しない。\n\n## 前提\n\n- 書き込みを伴う git 操作は `npx specdojo git --project prj-0001 -- <git の引数>` で流す。\n- `package.json`・`package-lock.json` は保護された設定のため、版の更新は agent の run に渡さず、オーケストレーターが feature ブランチで行う。\n- PR の作成と merge、タグの push、npm の公開の承認は利用者が行う。オーケストレーターが feature ブランチを送るときは、`npx specdojo guarded-push --project prj-0001 --dry-run` で範囲を示し、承認を得てから送る。\n\n## 手順\n\nPJR-EPQ3 以降は、各項目が `CHANGELOG.md` を書かず、個票の対応結果の「CHANGELOG に書く事項」から集める。旧方の行は `## [Unreleased]` に書かれたまま残り、リリースでそのまま版の節へ移す。\n\n1. 範囲の項目がすべて close されていることを確かめ、リリースの todo を `register add` で起票する。\n2. 集める範囲を決める。前のリリースの `## [<直近の版>] - <日付>` の日時から、このリリースの todo が `close` される直前までに `close`（register event で `close` / `complete` が記録）された項目をすべて対象とする。登録簿の一覧または register event を日時の順で読み、close の記録から項目を引く。\n3. 各対象の個票の対応結果から、見出しの文言「CHANGELOG に書く事項」（連番付きで `### <n>.<m>. CHANGELOG に書く事項` のように書かれている）を探して集め、区分（追加・変更・不具合修正など）と行の文案を、CHANGELOG の `## [<版>] - <日付>` の節へまとめる。『なし』の項目は外す。`## [Unreleased]` に書かれていた行（旧方）もここへ取り込み、取り込んだ分は `## [Unreleased]` から消す。\n4. 漏れを確かめる。手順 2 の範囲について、register event の `close` 件数と集めた個票の件数を照合し、未確認の項目が残っていないかを確かめる。『なし』以外の文案がすべて手順 3 の節に取り込まれたことを確かめてから手順 5 へ進む。\n5. feature ブランチ（`feature/prj-0001/release-v<版>`）で `npm version <版> --no-git-tag-version --ignore-scripts` と、手順 3 の節を commit する。docs-lint に変更があれば、その版も上げる。\n6. そのブランチで `npm ci`（`packages/*` も）をしてから `npm run check:release` を流す。`npm run check` と同じ検査を、静的な検査は並べて（11 段で、docs-site の型検査 `docs-site:typecheck` を含む）、`npm test` は並列 4 で流す（PJR-5RAY）。`npm test` が unit と integration の両方を流すため、`npm run test:integration` は重ねて流さない。`npm audit --omit=dev --audit-level=high` も流し、公開の workflow の関門で止まらないことを先に確かめる（運用メモの「依存とコードのセキュリティ検査」）。文書の公開前の確認が要る場合は `npm run docs:build` を流す。\n7. `npm pack` した tarball を空のリポジトリに入れ、`init` と、その版で変えた機能（lefthook、名簿の雛形など）、`register add` と `exec run --register` を確かめる。WSL では「WSL の導入確認」に従う。\n8. feature ブランチを develop へ `--no-ff` で取り込み、PR の本文ファイル（例: `tmp/release-v<版>-pr.md`）を作って、`project/prj-0001/develop` の push（`npx specdojo guarded-push --project prj-0001 --dry-run` で範囲を示して承認後に送る）と、利用者向けの公開スクリプト実行コマンド（`node tools/release/publish.mjs --version <版> --body <PR本文ファイル>`、先に `--dry-run` で確認可）を利用者に渡す。\n9. 利用者が `project/prj-0001/develop` で `node tools/release/publish.mjs --version <版> --body <PR本文ファイル>` を流す（段ごとの確認は `--yes` で省略でき、途中で止まっても同じコマンドで再開できる）。スクリプトは PR 作成・必須 CI 待機（CodeQL 等の止めない扱いの確認を除く）・merge commit でのマージ・版を上げた package の軽量タグ作成と push・公開 workflow の完了待機とログからの `stage-id` 抽出までを進める。利用者は表示された `stage-id` を使い、2FA を通した経路で公開を承認する（npmjs.com、または別端末で `npx -y npm@^11.15.0 login` の後に `npx -y npm@^11.15.0 stage approve <stage-id>`。npm 11.15 より前には `npm stage` が無く、2FA を迂回する token では 401 になる）。\n10. 承認後、スクリプトが npm の `latest` 反映・`provenance`・GitHub Pages の deploy 完了までを確かめて終了する。続いて npm から入れた版での導入を確かめ、リリースの todo を `register close` で close する。\n\n## WSL の導入確認\n\n手順 7 で、WSL2 の Linux 側のホーム配下に空の Git リポジトリを 2 つ作り、その版の `npm pack` の tarball をそれぞれ `npm install --save-dev` で導入する。Node.js 22.17 以上、Git の名前・メールと agent CLI を用意する。Dev Container も試す場合は Docker Desktop の WSL 連携を有効にする。実際の agent の認証情報は記録に残さない。\n\n- [ ] 手元: `npx specdojo doctor`、`npx specdojo init --yes --provider claude --no-tmux`、`npx specdojo register add --project prj-0001 --type todo --title \"WSL check\"` を実行する。\n- [ ] tmux: 別の空リポジトリで `npx specdojo doctor --tmux`、`npx specdojo init --yes --provider claude --tmux`、同じ `register add` を実行する。`tmux new -s specdojo-check` で入り、`Ctrl-b`、`d` で離脱し、`tmux attach -t specdojo-check` で再接続できることを確かめる。\n- [ ] …"
+    "保護された skill `.agents/skills/prj-0001-release/SKILL.md` の手順 8〜10 の変更全文案（個票の対応結果にも全文を記載）:\n8. feature ブランチを develop へ `--no-ff` で取り込み、PR の本文ファイル（例: `tmp/release-v<版>-pr.md`）を作って、`project/prj-0001/develop` の push（`npx specdojo guarded-push --project prj-0001 --dry-run` で範囲を示して承認後に送る）と、利用者向けの公開スクリプト実行コマンド（`node tools/release/publish.mjs --version <版> --body <PR本文ファイル>`、先に `--dry-run` で確認可）を利用者に渡す。\n9. 利用者が `project/prj-0001/develop` で `node tools/release/publish.mjs --version <版> --body <PR本文ファイル>` を流す（段ごとの確認は `--yes` で省略でき、途中で止まっても同じコマンドで再開できる）。スクリプトは PR 作成・必須 CI 待機（CodeQL 等の止めない扱いの確認を除く）・merge commit でのマージ・版を上げた package の軽量タグ作成と push・公開 workflow の完了待機とログからの `stage-id` 抽出までを進める。利用者は表示された `stage-id` を使い、2FA を通した経路で公開を承認する（npmjs.com、または別端末で `npx -y npm@^11.15.0 login` の後に `npx -y npm@^11.15.0 stage approve <stage-id>`。npm 11.15 より前には `npm stage` が無く、2FA を迂回する token では 401 になる）。\n10. 承認後、スクリプトが npm の `latest` 反映・`provenance`・GitHub Pages の deploy 完了までを確かめて終了する。続いて npm から入れた版での導入を確かめ、リリースの todo を `register close` で close する。"
   ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5KRY/20261205T125522Z-2d168906/executor.log",
-      "bytes": 10572,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5KRY/20261205T125522Z-2d168906/parent-validation-attempt-1-test-unit.log",
-      "bytes": 3889,
-      "truncated": false
-    },
-    {
-      "kind": "agent-output-excerpt",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5KRY/20261205T125522Z-2d168906/reporter-attempt-1.stderr.log",
-      "bytes": 54260,
-      "truncated": false
+      "bytes": 65536,
+      "truncated": true
     }
   ]
 }
