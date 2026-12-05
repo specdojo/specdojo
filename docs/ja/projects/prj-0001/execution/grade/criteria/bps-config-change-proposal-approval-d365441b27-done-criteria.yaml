@@ -2,8 +2,8 @@
 id: bps-config-change-proposal-approval-grade-criteria
 document: bps-config-change-proposal-approval
 path: docs/ja/product/010-business-specs/030-business-model/bps-config-change-proposal-approval.md
-graded_at: "2026-12-04T15:55:11.403Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:42:50.437Z"
+graded_by: opus-review-executor
 content_hash: f29270818f72e6aae63c67b236131e8d779755f2d30fbb9920f113b133a8163c
 summary:
   satisfied: 3
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: トリガーと前提条件の開始条件が一致せず、開始前の承認者不明からの再開が未実施の構成案作成・境界確認を飛ばす。
+    reason: T-01 の開始条件（承認範囲だけ）が前提条件の 4 項目と一致せず、開始前の E-03 の再開先が S-01・S-02 を飛ばして S-03 になっている。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -35,7 +35,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 不採用理由と止まった実行の扱いを確認する受入条件がなく、境界違反時の修正要求と不採用を条件別に判定できない。
+    reason: 出力「不採用の判断」を確かめる受入観点の行がなく、出力と受入条件の対応が一部確認できない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
