@@ -6,23 +6,23 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-04T17:18:45.321Z"
+graded_at: "2026-12-05T15:16:03.611Z"
 graded_by: opus-review-executor
 content_hash: b1634973663d3aaf1e62fa6e60a86fca6d9b6da6d5d0aebcb1868acf0b2ee60c
 source_hashes:
   catalog-entry: e030a36e186c06fde822950df4671823d980e97735ab6f3b8e9be415647d63af
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-routine-job-run: acadaff818745a85038c5ba1c6087c4571d80d090aa1eeb18f18c2095cda55e9
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
@@ -108,8 +108,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 9
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -265,12 +265,19 @@ findings:
       は1ステップに一つの責任主体を求めているので、主責任の役割を一つに定めるか、承認・引き渡しでステップを分ける。
     cause:
       type: document
+  - id: F010
+    severity: minor
+    rule: vp-ops-operability
+    line: 27
+    anchor: "- 同じ対象・同じ時期の定期実行定義が既にあるかを確認できる。ある場合は新しい定義を作らず、既存の定義の変更として扱う。"
+    message: 前提条件で同じ対象・時期の定義を「既存の定義の変更として扱う」とし、開始点も作成または変更を含めているが、処理（S-01〜S-05）は新規作成の流れだけを記述しており、変更時に再開するステップや、時期・取りこぼしの扱いを変えたときの次回判定への影響の扱いが読み取れないため、変更時の経路を処理または分岐の補足に明記する。
+    message_ja: 前提条件で同じ対象・時期の定義を「既存の定義の変更として扱う」とし、開始点も作成または変更を含めているが、処理（S-01〜S-05）は新規作成の流れだけを記述しており、変更時に再開するステップや、時期・取りこぼしの扱いを変えたときの次回判定への影響の扱いが読み取れないため、変更時の経路を処理または分岐の補足に明記する。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 3
+  satisfied: 4
   total: 5
   unsatisfied:
-    DC-001:
-      - BA
     DC-004:
       - QE
   detail_ref: bps-routine-required-grade-criteria
@@ -279,7 +286,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.02
-  previous_characters: 3984
-  growth_ratio: 0.98
+  previous_characters: 3904
+  growth_ratio: 1
   operations_characters: 770
   operations_ratio: 0.2
