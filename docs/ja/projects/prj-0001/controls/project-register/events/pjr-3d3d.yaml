@@ -99,3 +99,16 @@
       from: "executor reported incomplete: `trace touched`（`--staged`・`--base <rev>`・`--format github`）、`trace stale --report` の朝報告、dashboard の「根拠が変わった文書」の小節、`rtn-trace-stale-report`（`enabled: false`）、単体テスト 11 件、ガ…"
       to: "-"
   previous_event_id: reg_7bbe364395444a2299d9204265d3bc4a
+- v: 1
+  id: reg_1b6dc36a407c406d86da5646e754ca31
+  ts: "2026-12-05T05:58:13Z"
+  action: review
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: carbon-executor -> opus-executor at 2026-12-05T05:55:12.139Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3a190c0566bf4322910010288640502b
