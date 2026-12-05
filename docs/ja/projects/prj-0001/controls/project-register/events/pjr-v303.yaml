@@ -73,3 +73,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_0e0f007a4e6d4f49b58e8f73cbcc08e1
+- v: 1
+  id: reg_9dc1a997581842bfb0a8ec7b334322e1
+  ts: "2026-12-05T14:02:13Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3cc4481c02d44518a17a3f0c4f7dcfb9
