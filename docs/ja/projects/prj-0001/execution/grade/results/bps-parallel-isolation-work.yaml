@@ -4,17 +4,17 @@ document: bps-parallel-isolation-work
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 85
-graded_at: "2026-12-05T15:28:49.015Z"
+verdict: pass
+score: 93
+graded_at: "2026-12-05T23:49:52.093Z"
 graded_by: opus-review-executor
-content_hash: d450b341560c854aff8bdee9b20da708edabb43a92313c04ec92fb2c40598e12
+content_hash: 406f42114f39dae1d713965d144701ad667cc04808101bce1ddd8fe3a1083e6b
 source_hashes:
   catalog-entry: 316c9ec69b1a46fecd8622f6ee5091110765008c35cb803ba3248ff5053bc47a
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
-  dependency:bps-parallel-required: ee1eb6821c2438828208008c02896eca450f66a70f2fe5912a8593023d5e756c
+  dependency:bps-parallel-required: fa837f5f54a06738e67389b6e1b4f2fee60fcd5e525cf0f0560ceacdd01ad621
   members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
@@ -22,21 +22,21 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 94
+    score: 100
   planning:
     score: 100
   business:
     score: 92
   consistency:
-    score: 63
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 81
+    score: 88
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 75
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -78,8 +78,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -87,20 +87,20 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
     level: 3
     score: 75
-  vp-qe-omissions-consistency:
-    level: 2
-    score: 50
   vp-ux-readability:
     level: 3
     score: 75
   vp-ux-user-flow:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -108,8 +108,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -117,25 +117,27 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 11
+  major: 0
+  minor: 8
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-ba-requirements-completeness
-    line: 24
-    anchor: "`T-02` は [[bps-parallel-required|並行実行受入]] の `S-03` からの再判定を経て、`T-01` と同じ作業場所の用意へ合流する。どちらも、作業場所ごとの成果候補へ収束する。"
+    line: 22
+    anchor: >-
+      | `T-02`      | 隔離して 1 件ずつ実行するタスクが引き渡された | [[bps-task-selection-preparation\|実行受入]] | 受入済みタスク（対象、実行計画、実行主体、隔離方法）  
+      | 隔離方法が、隔離した作業場所である                                   | 開始しない。実行受入へ差し戻す     |
     message: >-
-      T-02 は発生元を並行成果の検証・統合としているが、本行では並行実行受入の S-03 で再判定してから T-01 と合流するとしており、本書が待ち解除を直接受領するのか、並行実行受入から T-01
-      として受け直すのかが判別できない。T-02 の発生元・受領情報・開始条件をどちらかの経路に合わせて書き直す必要がある。
+      `S-03` は「着手の記録」を写して確定するが、`T-02` の受領情報には着手の記録がなく、実行受入の `S-06` では状態を追跡しない単発の実行に着手の記録がない。`T-02`
+      の受領情報へ着手の記録（状態を追跡する実行だけ）を加え、`S-03` に記録がない場合の扱いを条件として示す必要がある。
     message_ja: >-
-      T-02 は発生元を並行成果の検証・統合としているが、本行では並行実行受入の S-03 で再判定してから T-01 と合流するとしており、本書が待ち解除を直接受領するのか、並行実行受入から T-01
-      として受け直すのかが判別できない。T-02 の発生元・受領情報・開始条件をどちらかの経路に合わせて書き直す必要がある。
+      `S-03` は「着手の記録」を写して確定するが、`T-02` の受領情報には着手の記録がなく、実行受入の `S-06` では状態を追跡しない単発の実行に着手の記録がない。`T-02`
+      の受領情報へ着手の記録（状態を追跡する実行だけ）を加え、`S-03` に記録がない場合の扱いを条件として示す必要がある。
     cause:
       type: document
   - id: F002
@@ -143,167 +145,114 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 22
     anchor: >-
-      | `T-02`      | 先行タスクの統合を待っていた待ちが解けた | [[bps-parallel-sync-integration\|並行成果の検証・統合]] |
-      待っていた対象、先行タスクの統合後の統合先             | 先行タスクの成果が統合先へ統合されている                             | 開始しない。待ちを続ける           |
+      | `T-02`      | 隔離して 1 件ずつ実行するタスクが引き渡された | [[bps-task-selection-preparation\|実行受入]] | 受入済みタスク（対象、実行計画、実行主体、隔離方法）  
+      | 隔離方法が、隔離した作業場所である                                   | 開始しない。実行受入へ差し戻す     |
     message: >-
-      T-02 の発生元を並行成果の検証・統合（bps-parallel-sync-integration）としているが、bps-parallel-required の出力表は順番待ちの記録の後続を「先行タスクの統合後に S-03
-      から再判定」とし、再判定後に並行して着手するタスクとして本書へ渡す構成になっているため、T-02 の発生元を並行実行受入に揃えるか、bps-parallel-required 側の後続処理を本書の T-02
-      に合わせて書き換える必要がある。
+      本書の `T-02` は発生元を実行受入とするが、bps-task-selection-preparation
+      の出力表では受入済みタスクの後続処理が「[[bps-task-edit|タスク遂行]]」だけで、隔離する場合に本書へ渡す経路がない。実行受入の出力の後続処理へ「隔離する場合は分離と作業」を加えるか、本書の `T-02`
+      を実行受入の記述に合わせる必要がある。
     message_ja: >-
-      T-02 の発生元を並行成果の検証・統合（bps-parallel-sync-integration）としているが、bps-parallel-required の出力表は順番待ちの記録の後続を「先行タスクの統合後に S-03
-      から再判定」とし、再判定後に並行して着手するタスクとして本書へ渡す構成になっているため、T-02 の発生元を並行実行受入に揃えるか、bps-parallel-required 側の後続処理を本書の T-02
-      に合わせて書き換える必要がある。
+      本書の `T-02` は発生元を実行受入とするが、bps-task-selection-preparation
+      の出力表では受入済みタスクの後続処理が「[[bps-task-edit|タスク遂行]]」だけで、隔離する場合に本書へ渡す経路がない。実行受入の出力の後続処理へ「隔離する場合は分離と作業」を加えるか、本書の `T-02`
+      を実行受入の記述に合わせる必要がある。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-conciseness
-    line: 55
-    anchor: "- `S-04` の作業の担当は、結果の記述、状態の変更、変更の確定を行わない（[[bps-task-edit|タスク遂行]] と同じ）。"
-    message: S-04 は既に bps-task-edit に従うと定めているため、同文書にある結果記述・状態変更・変更確定の禁止を再掲する本行は削除するか S-04 の参照に集約できる。共通の担当境界を二重に維持せずに判断情報を保てる。
-    message_ja: S-04 は既に bps-task-edit に従うと定めているため、同文書にある結果記述・状態変更・変更確定の禁止を再掲する本行は削除するか S-04 の参照に集約できる。共通の担当境界を二重に維持せずに判断情報を保てる。
+    line: 24
+    anchor: >-
+      順番待ちが解けたタスクは、[[bps-parallel-required|並行実行受入]] の `T-03` で判定し直された後に `T-01` で届く。`T-02` は実行受入の `S-05` で隔離すると決めた 1
+      件で、予約した変更範囲を前提にしない。用意（`S-01`〜`S-03`）は 1 件ずつの隔離実行でも同じ処理であり（[[specdojo:exec-worktree-guide|exec worktree運用ガイド]]
+      の「prepare」）、本書を用意の正本とする。どちらも、作業場所ごとの成果候補へ収束する。
+    message: >-
+      「用意は 1 件ずつの隔離実行でも同じ処理であり、本書を用意の正本とする」という判断を、本文 24 行目と未決事項（94 行目）で言い直している。24 行目は `T-02`
+      の流れ（予約を前提にしない）だけを残し、正本の置き場の判断は未決事項に一本化できる。
+    message_ja: >-
+      「用意は 1 件ずつの隔離実行でも同じ処理であり、本書を用意の正本とする」という判断を、本文 24 行目と未決事項（94 行目）で言い直している。24 行目は `T-02`
+      の流れ（予約を前提にしない）だけを残し、正本の置き場の判断は未決事項に一本化できる。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
-    line: 51
-    anchor: >-
-      | `S-05`      | `P-07-02`     | runner       | 遂行報告、作業場所                                                       |
-      [[bps-task-edit\|タスク遂行]] の `S-04`
-      に従い証跡と停止の条件を判定する。止める条件があれば、作業場所と作業用の枝を保持し、当該タスクだけを止める。ほかのタスクの作業は続ける                                                  
-      | 作業場所ごとに、成果の検証へ渡すか、保持して止めるかが決まっている                       | `E-03` |
-    message: S-05 の活動欄と E-03 の処置欄が「作業場所と作業用の枝を保持し当該タスクだけを止め、ほかのタスクの作業は続ける」を重ねて述べている。S-05 は判定と E-03 への分岐だけを書き、処置は E-03 に一本化できる。
-    message_ja: S-05 の活動欄と E-03 の処置欄が「作業場所と作業用の枝を保持し当該タスクだけを止め、ほかのタスクの作業は続ける」を重ねて述べている。S-05 は判定と E-03 への分岐だけを書き、処置は E-03 に一本化できる。
-    cause:
-      type: document
+    line: 1
+    anchor: "# 分離と作業"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.66 倍（6,337 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.66 倍（6,337 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 分離と作業"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.64 倍（6,250 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 22%（1,418 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.64 倍（6,250 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 22%（1,418 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F006
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 分離と作業"
+    rule: vp-dev-implementation-readiness
+    line: 50
+    anchor: >-
+      | `S-04`      | `P-07-02`     | owner ロール | 実行計画、作業場所                                                       |
+      割り当てられた作業場所の中だけで [[bps-task-edit\|タスク遂行]]
+      の作業を行う。ほかのタスクの作業と同時に進むが、作業場所の外と統合先には書かない                                                                                 
+      | 作業場所の中に当該タスクの成果候補と遂行報告がある                                     | `E-03` |
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,585 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      `S-04` が「タスク遂行の作業を行う」とだけ書いているため、本書の `S-03` で実行計画を置いた後に、タスク遂行の
+      `S-01`（実行計画の配置と作業前の変更の状況の記録）を行うのかが不明である。タスク遂行のどのステップから始めるかと、作業前の変更の状況をどこで記録するかを明示する必要がある。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,585 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      `S-04` が「タスク遂行の作業を行う」とだけ書いているため、本書の `S-03` で実行計画を置いた後に、タスク遂行の
+      `S-01`（実行計画の配置と作業前の変更の状況の記録）を行うのかが不明である。タスク遂行のどのステップから始めるかと、作業前の変更の状況をどこで記録するかを明示する必要がある。
+    cause:
+      type: document
   - id: F007
     severity: minor
-    rule: vp-qe-done-criteria
+    rule: vp-qe-omissions-consistency
     line: 24
-    anchor: "`T-02` は [[bps-parallel-required|並行実行受入]] の `S-03` からの再判定を経て、`T-01` と同じ作業場所の用意へ合流する。どちらも、作業場所ごとの成果候補へ収束する。"
-    message: DC-001 が求めるトリガーの正確性について、T-02 の直接受領と並行実行受入での再判定後の受領との関係が確定していない。再判定後に必要な予約・実行主体・着手情報がどの入口でそろうかを本文で確定する必要がある。
-    message_ja: DC-001 が求めるトリガーの正確性について、T-02 の直接受領と並行実行受入での再判定後の受領との関係が確定していない。再判定後に必要な予約・実行主体・着手情報がどの入口でそろうかを本文で確定する必要がある。
+    anchor: >-
+      順番待ちが解けたタスクは、[[bps-parallel-required|並行実行受入]] の `T-03` で判定し直された後に `T-01` で届く。`T-02` は実行受入の `S-05` で隔離すると決めた 1
+      件で、予約した変更範囲を前提にしない。用意（`S-01`〜`S-03`）は 1 件ずつの隔離実行でも同じ処理であり（[[specdojo:exec-worktree-guide|exec worktree運用ガイド]]
+      の「prepare」）、本書を用意の正本とする。どちらも、作業場所ごとの成果候補へ収束する。
+    message: >-
+      未決事項の _UNDECIDED_（用意をどの BPS に置くか）に対応する本文 24 行目が、「本書を用意の正本とする」と確定した書き方でラベルがない。rulebook
+      の「未決事項」の節は本文の未確定ラベルとの対応を求めているため、24 行目にラベルを付けるか、未決事項への参照に置き換える必要がある。
+    message_ja: >-
+      未決事項の _UNDECIDED_（用意をどの BPS に置くか）に対応する本文 24 行目が、「本書を用意の正本とする」と確定した書き方でラベルがない。rulebook
+      の「未決事項」の節は本文の未確定ラベルとの対応を求めているため、24 行目にラベルを付けるか、未決事項への参照に置き換える必要がある。
     cause:
       type: document
   - id: F008
     severity: minor
-    rule: vp-qe-verifiability
-    line: 64
-    anchor: >-
-      | 保持した作業場所と停止の記録 | PM、owner ロール、Orchestrator   | 止めたタスク、段、理由、保持した作業場所と作業用の枝を確認でき、ほかのタスクは続いている | 実行記録             |
-      [[bps-parallel-main-promotion\|並行成果の記録・後片付け]] で状態を記録 |
-    message: >-
-      停止の出力は保持した作業場所と作業用の枝を確認できることを必須としているが、E-01
-      には両方を作成できない場合も含まれる。未作成の場合は未作成の事実と理由を記録すれば終了できる条件を示し、第8章にもその受入ケースを追加する必要がある。
-    message_ja: >-
-      停止の出力は保持した作業場所と作業用の枝を確認できることを必須としているが、E-01
-      には両方を作成できない場合も含まれる。未作成の場合は未作成の事実と理由を記録すれば終了できる条件を示し、第8章にもその受入ケースを追加する必要がある。
-    cause:
-      type: document
-  - id: F009
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 93
-    anchor: >-
-      | _ASSUMPTION_: 作業場所の用意（`S-01`〜`S-03`）の担当は [[specdojo:exec-worktree-guide\|exec worktree運用ガイド]] の「prepare」に従い
-      runner とした。人が判断する記録はない                                                                      | 概要、処理の担当     | PM
-      は例外時だけ判断する。用意に人の判断を要する条件が決まったら担当を見直す                                                   |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    cause:
-      type: document
-  - id: F010
-    severity: minor
     rule: vp-ux-readability
-    line: 49
+    line: 54
     anchor: >-
-      | `S-03`      | `P-07-02`     | runner       | 実行計画、着手の記録、作業場所                                           |
-      実行計画・結果の雛形・着手の記録を作業場所へ写し、作業用の枝へ確定する。統合先の作業ツリーには写しを未確定のまま残し、ほかのタスクと利用者の変更を含めない                                                                      
-      | 作業用の枝に当該タスクの実行の記録だけが確定し、統合先の作業の経路には確定が増えていない | `E-02` |
-    message: 「統合先の作業の経路には確定が増えていない」の「作業の経路」が未定義で、統合先の枝の履歴を指すのか作業ツリーを指すのか読み取れない。「統合先の枝の履歴」など判定対象が分かる語に置き換える必要がある。
-    message_ja: 「統合先の作業の経路には確定が増えていない」の「作業の経路」が未定義で、統合先の枝の履歴を指すのか作業ツリーを指すのか読み取れない。「統合先の枝の履歴」など判定対象が分かる語に置き換える必要がある。
-    cause:
-      type: document
-  - id: F011
-    severity: minor
-    rule: vp-ux-user-flow
-    line: 94
-    anchor: >-
-      | _ASSUMPTION_: 1 件の隔離実行も、[[bps-task-selection-preparation\|実行受入]] の `S-05` と [[bps-task-edit\|タスク遂行]] の `S-01`
-      の間に本書の用意（`S-01`〜`S-03`）を適用するとみなした                                                        | 概要の対象外、`S-01` |
-      用意の正本は本書とする。1 件ずつの BPS が用意を定めたら境界を合わせる                                                         |
+      - `S-02` の依存と生成物の用意は、ほかのタスクの統合の処理を止めずに待つ。`S-02` の失敗は準備の失敗として扱う（[[specdojo:exec-worktree-guide|exec worktree運用ガイド]]
+      の「prepare」）。
     message: >-
-      1 件の隔離実行にも S-01〜S-03 を適用するとしているが、トリガー表には並行実行の受入と順番待ち解除しかなく、T-01
-      は変更範囲の予約も要求する。実行受入から来た単独タスクが必要な準備へ進めるよう、単独実行の入口と適用する前提・入力をトリガー付近に示す必要がある。
+      「`S-02`
+      の依存と生成物の用意は、ほかのタスクの統合の処理を止めずに待つ」では、何を何の完了まで待つのかが読み取れない。待つ対象（たとえば同時に行われる依存の用意）と、待っている間もほかのタスクの統合を止めないことを分けて書く必要がある。
     message_ja: >-
-      1 件の隔離実行にも S-01〜S-03 を適用するとしているが、トリガー表には並行実行の受入と順番待ち解除しかなく、T-01
-      は変更範囲の予約も要求する。実行受入から来た単独タスクが必要な準備へ進めるよう、単独実行の入口と適用する前提・入力をトリガー付近に示す必要がある。
+      「`S-02`
+      の依存と生成物の用意は、ほかのタスクの統合の処理を止めずに待つ」では、何を何の完了まで待つのかが読み取れない。待つ対象（たとえば同時に行われる依存の用意）と、待っている間もほかのタスクの統合を止めないことを分けて書く必要がある。
     cause:
       type: document
-  - id: F012
-    severity: minor
-    rule: vp-ops-operability
-    line: 71
-    anchor: >-
-      | `E-02`  | `S-03`         | 統合先の作業ツリーで、実行の記録と重なる変更が確定待ちになっている、または記録の確定が失敗した                                 |
-      当該タスクの遂行     | PM     | 作業を始めず、当該タスクの記録だけを確定待ちから外して利用者の確定待ちの変更は変えない。重なりでは重なるパスと解除の方法を、確定の失敗では失敗した段（hook
-      など）と最初のエラーを示す                                | 重なりでは、利用者が確定待ちを確定するか解除した後に `S-03`
-      から再開する。重なりがなく確定だけが失敗した場合は、失敗の原因（hook・検査など）を直した後に同じ指示で再実行し、起点が一致する作業場所を `S-01` で使い直して `S-03`
-      の確定をやり直す。利用者の確定待ちを触ることを復旧の条件にしない |
-    message: >-
-      前提条件の確認時に stage 済み変更の重なりを検出すると、S-01〜S-02 を実施する前に E-02 へ進めるが、本行は重なりの解消後に一律 S-03 から再開するとしている。作業場所と依存が未準備なら S-01
-      から、準備済みなら S-03 から再開するよう条件を分ける必要がある。
-    message_ja: >-
-      前提条件の確認時に stage 済み変更の重なりを検出すると、S-01〜S-02 を実施する前に E-02 へ進めるが、本行は重なりの解消後に一律 S-03 から再開するとしている。作業場所と依存が未準備なら S-01
-      から、準備済みなら S-03 から再開するよう条件を分ける必要がある。
-    cause:
-      type: document
-  - id: F013
-    severity: major
-    rule: vp-qe-config-validity
-    line: 93
-    anchor: >-
-      | _ASSUMPTION_: 作業場所の用意（`S-01`〜`S-03`）の担当は [[specdojo:exec-worktree-guide\|exec worktree運用ガイド]] の「prepare」に従い
-      runner とした。人が判断する記録はない                                                                      | 概要、処理の担当     | PM
-      は例外時だけ判断する。用意に人の判断を要する条件が決まったら担当を見直す                                                   |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 4
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-001:
-      - BA
   detail_ref: bps-parallel-isolation-work-grade-criteria
 size_metrics:
-  characters: 6250
+  characters: 6337
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.64
+  sample_ratio: 1.66
   previous_characters: 6250
-  growth_ratio: 1
-  operations_characters: 1585
-  operations_ratio: 0.25
+  growth_ratio: 1.01
+  operations_characters: 1418
+  operations_ratio: 0.22

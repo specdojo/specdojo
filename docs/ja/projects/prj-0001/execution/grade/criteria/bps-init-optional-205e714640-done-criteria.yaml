@@ -2,12 +2,12 @@
 id: bps-init-optional-grade-criteria
 document: bps-init-optional
 path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
-graded_at: "2026-12-05T15:06:03.737Z"
+graded_at: "2026-12-05T23:48:15.454Z"
 graded_by: opus-review-executor
-content_hash: 8bbb3144b3cd0266f4b3528a2e4ee5e9509f6093e1a22fa3609655bab57cc831
+content_hash: 57e229580eaa460345d580a298f95960e228e01b11cee791bd8cbaaa9f89f665
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -21,8 +21,7 @@ criteria:
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: unsatisfied
-    reason: U-04 で S-06・S-07 を上位の CDFD に加えるか本書から外すかが未決で、上位 CDFD と整合したスコープを承認できる状態になっていない。
+    status: satisfied
   - id: DC-003
     text: システム設計・機能設計の入力として参照できること
     roles:

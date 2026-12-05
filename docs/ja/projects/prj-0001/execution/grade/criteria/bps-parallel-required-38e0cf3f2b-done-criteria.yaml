@@ -2,12 +2,12 @@
 id: bps-parallel-required-grade-criteria
 document: bps-parallel-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md
-graded_at: "2026-12-05T15:27:15.838Z"
+graded_at: "2026-12-05T23:53:09.228Z"
 graded_by: opus-review-executor
-content_hash: ee1eb6821c2438828208008c02896eca450f66a70f2fe5912a8593023d5e756c
+content_hash: fa837f5f54a06738e67389b6e1b4f2fee60fcd5e525cf0f0560ceacdd01ad621
 summary:
-  satisfied: 3
-  unsatisfied: 2
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -15,8 +15,7 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: 待ちが統合で解けたときに `S-03` から再判定する起点（受領情報・開始条件）と、`S-02` で候補なしとして終えるときの成果・受け手・確定条件が定義されていない。
+    status: satisfied
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -34,8 +33,7 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: 統合後の再判定と後続の着手、`E-04` の「推定できた範囲で判定する」扱い、候補なしで終える経路に対応する受入ケースがない。
+    status: satisfied
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

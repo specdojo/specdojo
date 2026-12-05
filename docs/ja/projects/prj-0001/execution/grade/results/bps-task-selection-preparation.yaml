@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 88
-graded_at: "2026-12-05T15:20:44.104Z"
+graded_at: "2026-12-05T23:58:14.745Z"
 graded_by: opus-review-executor
-content_hash: 20fd17242666788f9267c8afa59c0ed0277c1e7467bc969bd1fb1ed1e5cbd1b0
+content_hash: a9ddf52fd61673aeb3ae88ee92bbddce2f85dd0c938db0941553a9553c7c0862
 source_hashes:
   catalog-entry: 9d2413bdf85b02e2c655874561c72c16608d06d78658798804a3380778160701
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -122,186 +122,161 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 2
-  minor: 12
+  minor: 10
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-po-decision-readiness
-    line: 100
+    line: 98
     anchor: >-
-      | _UNDECIDED_: 受入の判断者を PM とした根拠は CDFD の主な担当だけで、現行の動きでは runner
-      が機械的に照合し、人が受入を判断する記録はない（`docs/ja/specdojo/guides/exec-operation-guide.md`）                                                                                                                                                          
-      | 概要、処理の担当       | runner の照合結果を PM の受入とみなす。人の判断を要する受入の条件が決まったら、`S-04` の担当と記録を分ける                                
-      |
+      | _ASSUMPTION_: 範囲指示による選択（`T-02`）は schedule 系だけに当てはめた。[[bes-task-ready-selected\|業務イベント: 実行可能タスクの選択]] が適用を
+      schedule 系に限っており、register 系は複数の項目を明示して指示する                                                           |
+      トリガー、`S-01`     | register 系と job 系は `T-01` だけで受ける。業務イベントが適用範囲を広げたら `T-02` の発生元を直す                   |
     message: >-
-      未決事項の _ASSUMPTION_（P-07-01 の定義なし）は、見直し条件の「詳細 CDFD が個別プロセスを定めたら」がすでに成り立っている（cdfd-exec-cycle の 3.1 節が P-07-01
-      を定義）ため、照合して行を閉じるか当面の扱いを更新してください。101行目の _UNDECIDED_ も cdfd-exec-cycle の主な担当「PM（自動実行は runner）」に照らして決められるか見直してください。
+      未決事項の register 系の実行計画の生成主体の行は、影響する章・ステップに `S-02` だけを挙げていますが、14行目の概要の対象外（「register
+      系は未決事項」）もこの論点に依存するため、影響する章に「概要」を加えてください。
     message_ja: >-
-      未決事項の _ASSUMPTION_（P-07-01 の定義なし）は、見直し条件の「詳細 CDFD が個別プロセスを定めたら」がすでに成り立っている（cdfd-exec-cycle の 3.1 節が P-07-01
-      を定義）ため、照合して行を閉じるか当面の扱いを更新してください。101行目の _UNDECIDED_ も cdfd-exec-cycle の主な担当「PM（自動実行は runner）」に照らして決められるか見直してください。
+      未決事項の register 系の実行計画の生成主体の行は、影響する章・ステップに `S-02` だけを挙げていますが、14行目の概要の対象外（「register
+      系は未決事項」）もこの論点に依存するため、影響する章に「概要」を加えてください。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
-    line: 37
+    line: 36
     anchor: >-
-      | 実行指示                             | 指示者               | 対象または範囲、起点の系統、指示時点を固定する                       |
-      ○                                                  | 実行指示             |
-    message: S-05 の実行方式、S-06 の状態を追跡するかどうか、S-01 の mode の入手元が入力の表と T-01 の受領情報にないため、実行指示の行に実行方式と状態追跡の有無を加えるか、稼働構成の行の利用目的に含めてください。
-    message_ja: S-05 の実行方式、S-06 の状態を追跡するかどうか、S-01 の mode の入手元が入力の表と T-01 の受領情報にないため、実行指示の行に実行方式と状態追跡の有無を加えるか、稼働構成の行の利用目的に含めてください。
+      | タスク・担当・依存                   | Schedule（track）    | schedule 系の対象、owner ロール、先行依存を確認する                           
+      | 条件付き。schedule 系で必須                        | Schedule（track）    |
+    message: E-04 の処置は指示された競合時の扱い（終える・待つ・不受理）に従うと定めていますが、実行指示の利用目的と T-01 の受領情報に競合時（busy 時）の扱いがないため、実行指示の行と T-01 の受領情報に加えてください。
+    message_ja: E-04 の処置は指示された競合時の扱い（終える・待つ・不受理）に従うと定めていますが、実行指示の利用目的と T-01 の受領情報に競合時（busy 時）の扱いがないため、実行指示の行と T-01 の受領情報に加えてください。
     cause:
       type: document
   - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 60
-    anchor: "- job 系の着手の記録は、ジョブの実行記録（[[stsd-job-run|ステータス定義（job run）]]）の開始として残す。"
+    line: 51
+    anchor: >-
+      | `S-03`      | `P-07-01`     | PM（runner が支援） | 対象、実行計画、メンバー定義・agent 名簿・実行既定値     | 対象の実行区分（人か agent か）を判定し、agent
+      の場合は難易度と作業要件から作業の担当と記録の担当を割り当てる。割り当てた主体が必要な操作の権限を持ち、利用制限にかかっていないこと、タスクの owner ロールと一致するか一致しないことが明示に許可されていることを確認する |
+      実行主体（人、または作業の担当と記録の担当の組）が確定し、権限を確認できる                                              | `E-01`         |
     message: >-
-      cdfd-exec-cycle の P-07-01 完了条件にある Job の job run の照合・生成と、失敗・実行中の job run への試行の追加・再利用が S-01〜S-06 と注記にないため、job
-      系の着手の扱いを処理に加えるか、遂行側への委譲を明記してください。
+      cdfd-exec-cycle は実行計画のデータストアについて「Job の要求では Job 計画を記録する」と P-07-01 に Job 計画の記録を置いていますが、S-02 は実行計画の特定だけで概要の対象外も計画の生成を
+      P-04 と未決事項に振り分けているため、job 系では S-02 で Job 計画を記録することを明記してください。
     message_ja: >-
-      cdfd-exec-cycle の P-07-01 完了条件にある Job の job run の照合・生成と、失敗・実行中の job run への試行の追加・再利用が S-01〜S-06 と注記にないため、job
-      系の着手の扱いを処理に加えるか、遂行側への委譲を明記してください。
+      cdfd-exec-cycle は実行計画のデータストアについて「Job の要求では Job 計画を記録する」と P-07-01 に Job 計画の記録を置いていますが、S-02 は実行計画の特定だけで概要の対象外も計画の生成を
+      P-04 と未決事項に振り分けているため、job 系では S-02 で Job 計画を記録することを明記してください。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 53
+    line: 52
     anchor: >-
-      | `S-03`      | `P-07-01`     | PM（runner が支援） | 対象、実行計画、メンバー定義・agent 名簿・実行既定値     | 対象の実行区分（人か agent か）を判定し、agent
-      の場合は難易度と作業要件から作業の担当と記録の担当を割り当てる。割り当てた主体が必要な操作の権限を持ち、利用制限にかかっていないことを確認する      |
-      実行主体（人、または作業の担当と記録の担当の組）が確定し、権限を確認できる                  | `E-01`         |
+      | `S-04`      | `P-07-01`     | PM（runner が支援） | 対象、タスクの現在状態、登録項目、先行依存               |
+      先行依存がすべて完了していること、対象が着手可能な状態であること、同じ対象が実行中でないこと、同じプロジェクトの別の実行と競合しないことを確かめる                                                                                                                      
+      | 開始条件がすべて成立している                                                                                            |
+      `E-02`、`E-04` |
     message: >-
-      cdfd-exec-cycle の E-07-01 は「タスクと実行者のロールが明示の許可なく一致しない」場合に着手を拒否すると定めるが、S-03 の活動と E-01・E-02 の検出条件にロールの照合がないため、S-03
-      にロール一致（または明示の許可）の確認を加え、不一致時の例外を対応付けてください。
+      stsd-task-execution の T-05 は「ロール一致を必須とせず、タスクと実行者の双方でロールを指定した場合は照合する」と定めていますが、S-03 と E-01（75行目）は owner
+      ロールとの一致を無条件に求めているため、双方がロールを指定した場合だけ照合する条件に揃えてください。
     message_ja: >-
-      cdfd-exec-cycle の E-07-01 は「タスクと実行者のロールが明示の許可なく一致しない」場合に着手を拒否すると定めるが、S-03 の活動と E-01・E-02 の検出条件にロールの照合がないため、S-03
-      にロール一致（または明示の許可）の確認を加え、不一致時の例外を対応付けてください。
+      stsd-task-execution の T-05 は「ロール一致を必須とせず、タスクと実行者の双方でロールを指定した場合は照合する」と定めていますが、S-03 と E-01（75行目）は owner
+      ロールとの一致を無条件に求めているため、双方がロールを指定した場合だけ照合する条件に揃えてください。
     cause:
       type: document
   - id: F005
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 78
-    anchor: >-
-      | `E-04`  | `S-04`、`S-05` | 同じプロジェクトで別の実行が進んでいて合流できない、または隔離した作業場所を用意できない                           |
-      指示全体               | PM   | 指示された扱いに従い、着手せずに終える、空くまで待つ、または不受理として記録するのどれかを選ぶ | 競合が解消し、作業場所を用意できた後に `S-01`
-      から再開する。着手せずに終えた場合は次の指示を代替成果とする |
+    rule: vp-arc-conciseness
+    line: 25
+    anchor: ""
     message: >-
-      cdfd-exec-cycle の E-07-08（Job の処理の対象なし）と E-07-09（同じ実行機会の job run が成功・部分成功・処理不要で記録済み）は P-07-01
-      で着手せずに要求元へ返す経路だが、本書の例外の表と正常な非起動の説明に対応がないため、job 系の非起動の経路として追加するか、委譲先を明記してください。
+      25行目の「候補がない場合は着手せずに正常に終える。これは例外ではない。」は S-01
+      の出力・出力の「対象なしの記録」・検証の「候補なし」と同じ判断を言い直しているため、出力の表への参照にまとめてください（13行目の終了点も出力の表の確定条件の書き直しなので、「出力」のいずれかが確定した時点という参照に置き換えられます）。
     message_ja: >-
-      cdfd-exec-cycle の E-07-08（Job の処理の対象なし）と E-07-09（同じ実行機会の job run が成功・部分成功・処理不要で記録済み）は P-07-01
-      で着手せずに要求元へ返す経路だが、本書の例外の表と正常な非起動の説明に対応がないため、job 系の非起動の経路として追加するか、委譲先を明記してください。
+      25行目の「候補がない場合は着手せずに正常に終える。これは例外ではない。」は S-01
+      の出力・出力の「対象なしの記録」・検証の「候補なし」と同じ判断を言い直しているため、出力の表への参照にまとめてください（13行目の終了点も出力の表の確定条件の書き直しなので、「出力」のいずれかが確定した時点という参照に置き換えられます）。
     cause:
       type: document
   - id: F006
     severity: minor
     rule: vp-arc-conciseness
-    line: 29
-    anchor: "- 対象に対応する実行計画を特定できるか、出どころの定義から実行計画を作れる。どちらもできない場合は `E-03` とする。"
-    message: 前提条件の実行計画の特定（29行目）と実行の競合（31行目）は、S-02・S-04 の判断と E-03・E-04 の検出条件の言い直しで、処理と例外の表で同じ判断をしているため、前提条件からは外すか参照だけにまとめてください。
-    message_ja: 前提条件の実行計画の特定（29行目）と実行の競合（31行目）は、S-02・S-04 の判断と E-03・E-04 の検出条件の言い直しで、処理と例外の表で同じ判断をしているため、前提条件からは外すか参照だけにまとめてください。
-    cause:
-      type: document
+    line: 1
+    anchor: "# 実行受入"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.62 倍（6,191 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.62 倍（6,191 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F007
     severity: minor
     rule: vp-arc-conciseness
-    line: 56
-    anchor: >-
-      | `S-06`      | `P-07-01`     | runner              | 受入済みタスク                                           |
-      状態を追跡する実行では、着手を記録する。schedule 系は着手宣言、register
-      系は対応中への遷移とする。状態を追跡しない単発の実行では記録しない                                                         |
-      状態を追跡する実行では、着手の記録と実行主体を確認できる。受入済みタスクが遂行へ渡っている  | -              |
+    line: 1
+    anchor: "# 実行受入"
     message: >-
-      S-06 の活動にある「schedule 系は着手宣言、register 系は対応中への遷移とする」は 59行目の注記（stsd-task-execution の T-05、stsd-register-entry
-      の対応中への遷移）と同じ対応を二重に説明しているため、どちらか一方にまとめてください。
+      大きさの指標: 文書の運用・検証の章が本文の 20%（1,257 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      S-06 の活動にある「schedule 系は着手宣言、register 系は対応中への遷移とする」は 59行目の注記（stsd-task-execution の T-05、stsd-register-entry
-      の対応中への遷移）と同じ対応を二重に説明しているため、どちらか一方にまとめてください。
-    cause:
-      type: document
+      大きさの指標: 文書の運用・検証の章が本文の 20%（1,257 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F008
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 実行受入"
+    rule: vp-qe-verifiability
+    line: 60
+    anchor: ""
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.63 倍（6,227 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      job 系の job run の照合・生成・試行の追加による再利用と、処理の対象なし・記録済みの結果を返す正常な非起動に対応する検証・受入観点の行がないため、入力条件・期待する業務成果・確認可能な記録（job
+      run）を持つ行を加えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.63 倍（6,227 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      job 系の job run の照合・生成・試行の追加による再利用と、処理の対象なし・記録済みの結果を返す正常な非起動に対応する検証・受入観点の行がないため、入力条件・期待する業務成果・確認可能な記録（job
+      run）を持つ行を加えてください。
+    cause:
+      type: document
   - id: F009
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 実行受入"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 24%（1,511 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 24%（1,511 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    rule: vp-qe-omissions-consistency
+    line: 68
+    anchor: >-
+      | 不受理の記録と判断依頼 | PM、指示者                   | 不成立の条件、対象、必要な判断（代替の実行主体、承認、入力の補完）を確認できる | 実行記録、登録簿 / register | 判断後に
+      `S-01` から再開             |
+    message: job 系の正常な非起動（処理の対象なし、同じ実行機会の記録済みの結果を返す）で要求元へ返る成果が出力の表にないため、出力の行を加えるか「対象なしの記録」の確定条件に job 系の非起動を含めてください。
+    message_ja: job 系の正常な非起動（処理の対象なし、同じ実行機会の記録済みの結果を返す）で要求元へ返る成果が出力の表にないため、出力の行を加えるか「対象なしの記録」の確定条件に job 系の非起動を含めてください。
+    cause:
+      type: document
   - id: F010
     severity: minor
-    rule: vp-qe-verifiability
-    line: 85
+    rule: vp-ux-language-consistency
+    line: 50
     anchor: >-
-      | 範囲指示の選択             | 範囲内に着手可能な候補が複数ある                          | 選択戦略の順位どおりに指示件数だけ対象が確定し、確定した 1
-      件ごとに受入済みタスクができる     | 選択の記録、着手の記録         |
-    message: 確認可能な記録に挙げた「選択の記録」は出力の表にも S-01 の出力・完了条件にもないため、S-01 の出力に選択結果（順位と選んだ対象）の記録を加えるか、記録名を出力の表の記録に合わせてください。
-    message_ja: 確認可能な記録に挙げた「選択の記録」は出力の表にも S-01 の出力・完了条件にもないため、S-01 の出力に選択結果（順位と選んだ対象）の記録を加えるか、記録名を出力の表の記録に合わせてください。
+      | `S-02`      | `P-07-01`     | PM（runner が支援） | 対象、実行計画、ジョブ定義と入力、適用する Kata          | 対象に対応する実行計画（register 系は
+      runner が開始時に生成したもの）を特定し、作業対象・手順・完了条件と、適用する Kata
+      を対応付ける                                                                                                                                   
+      | 対象と実行計画が 1 対 1 で対応し、完了条件と適用する Kata を確認できる                                                  | `E-03`         |
+    message: S-01〜S-05 の担当「PM（runner が支援）」は 11行目の主担当「PM（自動実行は runner）」と表記と意味が異なり、自動実行時に誰が完了を判断するか迷うため、どちらかの表記に揃えてください。
+    message_ja: S-01〜S-05 の担当「PM（runner が支援）」は 11行目の主担当「PM（自動実行は runner）」と表記と意味が異なり、自動実行時に誰が完了を判断するか迷うため、どちらかの表記に揃えてください。
     cause:
       type: document
   - id: F011
-    severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 54
-    anchor: >-
-      | `S-04`      | `P-07-01`     | PM（runner が支援） | 対象、タスクの現在状態、登録項目、先行依存               |
-      先行依存がすべて完了していること、対象が着手可能な状態であること、同じ対象が実行中でないこと、同じプロジェクトの別の実行と競合しないことを確かめる                                                
-      | 開始条件がすべて成立している                                                                | `E-02`、`E-04` |
-    message: E-02 の検出条件にある「人の承認が要る対象で承認を確認できない」に対応する承認の確認が S-04 の活動・判断にないため、S-04 に承認の確認を加えるか、E-02 の検出条件から外してください。
-    message_ja: E-02 の検出条件にある「人の承認が要る対象で承認を確認できない」に対応する承認の確認が S-04 の活動・判断にないため、S-04 に承認の確認を加えるか、E-02 の検出条件から外してください。
-    cause:
-      type: document
-  - id: F012
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 21
-    anchor: >-
-      | `T-01`      | 実行指示された（`bes-task-execution-requested`）       | 人（PM、task owner）、Orchestrator、または計画を持つ系統 |
-      指示の対象（タスク、登録項目、ジョブと入力、または実行計画）、起点の系統 | 対象を一つ以上特定できる               | 開始しない。指示者へ対象の特定を求める |
-    message: T-01 の発生元「task owner」は概要と出力の「owner ロール」と表記が違い、同じ役割か読み手が迷うため、「owner ロール」に揃えてください。
-    message_ja: T-01 の発生元「task owner」は概要と出力の「owner ロール」と表記が違い、同じ役割か読み手が迷うため、「owner ロール」に揃えてください。
-    cause:
-      type: document
-  - id: F013
     severity: major
     rule: vp-ops-release-readiness
     line: 98
     anchor: >-
-      | _ASSUMPTION_: register 系の実行計画は `P-04` が生成する入力として扱った。CDFD は schedule 系の実行計画を `P-04-03`、Job 計画を `P-07-01`
-      が記録すると定めるが、register 系の実行計画を作るプロセスを定めていない。現行の runner は register
-      系では実行の開始時に実行計画を生成する（`docs/ja/specdojo/guides/exec-operation-guide.md` の「plan生成」） | 前提条件、入力、`S-02` | register
-      系の開始時の生成も `P-04` の計画生成を呼ぶものとみなす。CDFD が register 系の計画生成の境界を定めたら `S-02` の担当と入手元を直す |
+      | _ASSUMPTION_: 範囲指示による選択（`T-02`）は schedule 系だけに当てはめた。[[bes-task-ready-selected\|業務イベント: 実行可能タスクの選択]] が適用を
+      schedule 系に限っており、register 系は複数の項目を明示して指示する                                                           |
+      トリガー、`S-01`     | register 系と job 系は `T-01` だけで受ける。業務イベントが適用範囲を広げたら `T-02` の発生元を直す                   |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     cause:
       type: document
-  - id: F014
+  - id: F012
     severity: major
     rule: vp-qe-config-validity
     line: 98
     anchor: >-
-      | _ASSUMPTION_: register 系の実行計画は `P-04` が生成する入力として扱った。CDFD は schedule 系の実行計画を `P-04-03`、Job 計画を `P-07-01`
-      が記録すると定めるが、register 系の実行計画を作るプロセスを定めていない。現行の runner は register
-      系では実行の開始時に実行計画を生成する（`docs/ja/specdojo/guides/exec-operation-guide.md` の「plan生成」） | 前提条件、入力、`S-02` | register
-      系の開始時の生成も `P-04` の計画生成を呼ぶものとみなす。CDFD が register 系の計画生成の境界を定めたら `S-02` の担当と入手元を直す |
+      | _ASSUMPTION_: 範囲指示による選択（`T-02`）は schedule 系だけに当てはめた。[[bes-task-ready-selected\|業務イベント: 実行可能タスクの選択]] が適用を
+      schedule 系に限っており、register 系は複数の項目を明示して指示する                                                           |
+      トリガー、`S-01`     | register 系と job 系は `T-01` だけで受ける。業務イベントが適用範囲を広げたら `T-02` の発生元を直す                   |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
@@ -309,11 +284,11 @@ done_criteria:
   total: 5
   detail_ref: bps-task-selection-preparation-grade-criteria
 size_metrics:
-  characters: 6227
+  characters: 6191
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.63
+  sample_ratio: 1.62
   previous_characters: 6227
-  growth_ratio: 1
-  operations_characters: 1511
-  operations_ratio: 0.24
+  growth_ratio: 0.99
+  operations_characters: 1257
+  operations_ratio: 0.2

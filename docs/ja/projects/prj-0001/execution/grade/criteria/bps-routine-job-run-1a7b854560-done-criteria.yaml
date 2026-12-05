@@ -2,12 +2,12 @@
 id: bps-routine-job-run-grade-criteria
 document: bps-routine-job-run
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md
-graded_at: "2026-12-05T15:17:31.833Z"
+graded_at: "2026-12-05T23:56:24.034Z"
 graded_by: opus-review-executor
-content_hash: acadaff818745a85038c5ba1c6087c4571d80d090aa1eeb18f18c2095cda55e9
+content_hash: e33082932824db07608bb685bdaf19ed41f03ecee865138da6f0523716194788
 summary:
-  satisfied: 2
-  unsatisfied: 3
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -15,15 +15,13 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: 実行サイクルから P-06 へ定義の不足が返る起点がトリガーにない。
+    status: satisfied
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: unsatisfied
-    reason: cdfd-uc-routine の P-06 が含める register 系・schedule 系への要求を、本書が扱うのか対象外とするのかが確定していない。
+    status: satisfied
   - id: DC-003
     text: システム設計・機能設計の入力として参照できること
     roles:
@@ -35,8 +33,7 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: unsatisfied
-    reason: T-02 起点と E-02 に対応する受入観点の行がない。
+    status: satisfied
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

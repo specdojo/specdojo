@@ -2,12 +2,12 @@
 id: bps-parallel-isolation-work-grade-criteria
 document: bps-parallel-isolation-work
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md
-graded_at: "2026-12-05T15:28:49.015Z"
+graded_at: "2026-12-05T23:49:52.093Z"
 graded_by: opus-review-executor
-content_hash: d450b341560c854aff8bdee9b20da708edabb43a92313c04ec92fb2c40598e12
+content_hash: 406f42114f39dae1d713965d144701ad667cc04808101bce1ddd8fe3a1083e6b
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -15,8 +15,7 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: T-02 の発生元と受領経路（直接受領か、並行実行受入での再判定を経るか）が確定しておらず、1 件だけの隔離実行の入口もトリガーにないため、トリガーを正確に記述しているとは言えない。
+    status: satisfied
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
