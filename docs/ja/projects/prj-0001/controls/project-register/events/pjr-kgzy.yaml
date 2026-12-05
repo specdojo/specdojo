@@ -86,3 +86,16 @@
       from: "executor reported incomplete: Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_…"
       to: "-"
   previous_event_id: reg_c4d4da9ac53a4a18ae7c1d251eced4ed
+- v: 1
+  id: reg_c8b974c5db4e443a8e2262c6b219f2f2
+  ts: "2026-12-05T02:43:47Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_cf3d9659abe84b7eaa13fe0207eadc6f

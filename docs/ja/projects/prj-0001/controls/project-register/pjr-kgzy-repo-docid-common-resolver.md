@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: ARC
@@ -45,14 +45,65 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                                 | 担当 | 状態 | メモ                                                                                                                                                                      |
+| --- | -------------------------------------------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 共通の解決（`repo-ref.ts`・`repo-resolver.ts`）を作り、`resolveRepoQualifiedRef` を寄せる                            | ARC  | done | 設計は対応結果の「共通の解決の設計」                                                                                                                                      |
+| 2   | カタログの `base_path`・`path`・`evidence_refs[].path` を共通の解決に通す                                            | ARC  | done | `catalog validate`・`catalog plan` の生成時の検証が project の `repos` を渡す                                                                                             |
+| 3   | doc id の解決規則（`resolveDocIdAcrossRepos`）を作る                                                                 | ARC  | done | 曖昧さの拒否と project 優先を単体テストで確認                                                                                                                             |
+| 4   | doc の索引・文書サイトの wikilink・exec の doc id の `targets` を `resolveDocIdAcrossRepos` に通す                   | ARC  | done | `src/docs/repo-doc-ids.ts` で宣言済みリポジトリの `docs/` の doc id を集め、`index lookup` と exec の変更範囲（`inferChangeScope`）が使う。文書サイトは同じ規則へ合わせた |
+| 5   | `<repo>:` の解決済みパスをカタログの利用側（dashboard・trash・plans-core など）で実パスへ解決する                    | ARC  | done | `resolveCatalogFilePath` を plans-core・catalog/plan で使い、trash は拒否、dashboard はリンクにしない                                                                     |
+| 6   | 複数のリポジトリを実際に作る統合テスト                                                                               | ARC  | done | `tests/src/shared/repo-resolver.integration.test.ts`（実 Git のリポジトリ 3 つと task worktree）                                                                          |
+| 7   | 設定リファレンスの `repos` の節と `dct.schema.yaml` の `evidence_refs` の説明を更新する                              | ARC  | done | -                                                                                                                                                                         |
+| 8   | 検証（`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run validate:schema`・`npm run -s lint:md`） | ARC  | open | executor の sandbox では親の検証を実行しない取り決めのため、親 runner の結果で確かめる。手元では `tsc`・`eslint`・関連の `vitest` を通した                                |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+共通の解決を作り、カタログのパス・`evidence_refs`・doc id の索引と wikilink・exec の `targets` をこの解決に寄せた。作業内容の 8（親の検証）は親 runner の結果で確かめる。
+
+### 5.1. 共通の解決の設計
+
+- `src/shared/repo-ref.ts`（設定・ファイルに依存しない解析）
+  - `parseRepoRef(value, repoNames, { pathOnly })`: 接頭辞が宣言済みのリポジトリ名なら `{ kind: "repo", repo, path }`、それ以外は `{ kind: "project", value }`。空・絶対・外へ出るパスは誤り。`pathOnly`（カタログのパス・`evidence_refs` など doc id を書かない場所）では、宣言していない `[a-z0-9-]` の接頭辞を誤りにする。
+  - `resolveDocIdAcrossRepos(id, { project, repos })`: `<repo>:<id>` はそのリポジトリだけを引く。それ以外はプロジェクトの索引を先に引き、単一リポジトリの解決を変えない。プロジェクトに無く、2 つ以上の宣言済みリポジトリにある id は曖昧として誤りにする。
+  - `specdojo-config.ts` の `resolveRepoQualifiedRef` は `parseRepoRef` へ委ねる薄い入口にした（exec の `productTargetPaths`・`authoring-sources` はそのまま同じ規則を使う）。
+- `src/shared/repo-resolver.ts`（置き場・版・権限）
+  - 返す値: `identity`（`project`・`repo`・`external`）、`revision`（`task-worktree`・`working-tree`）、`access`（`read`・`write`）、`root`、`path`、`absolutePath`、`available`。
+  - 版: プロジェクトは linked worktree なら `task-worktree`。宣言済みリポジトリは、複数リポジトリの project worktree からは隣の task worktree（`task-worktree`）、それ以外は `repos[].path` の本体（`working-tree`）。`external_projects` は常に本体。
+  - 権限: 読む参照は `write` に上がらない。`write` はプロジェクトと、本体からの実行、または複数リポジトリの project worktree から隣の task worktree への場合だけ許す。単一リポジトリの task worktree から宣言済みリポジトリへの `write` は本体を指すため拒否する。`external_projects` への `write` は常に拒否する。
+  - 範囲: `relative` と、実在する場合は `realpath` で symlink を辿った結果の両方で、ルートの外へ出るパスを拒否する。
+- 単一リポジトリの構成（prj-0001 を含む）は `repos` が空のため `parseRepoRef` が常に `project` を返し、カタログのパスに `:` が無いため、動きと出力は変わらない。
+
+### 5.2. リポジトリが手元に無いときの扱い
+
+- `resolveRepoLocation` は `available: false` を返し、ファイルを読む・確かめる操作は `requireAvailable` でリポジトリ名と解決先を示す誤りにする。`evidence_refs` では「パスが無い」と区別して報告する。
+- 理由: 確かめられない参照を警告で通すと、実装を指さない根拠を見逃す。既存の `requireRepoRoot`（使う操作で止める）と同じ方針にそろえた。設定の読み込み（警告だけ）と、そのリポジトリを使わない操作は止めない。
+
+### 5.3. PJR-BEQ7 との整合
+
+- `<repo>:<path>` の書き方と解決規則は、個票・job の `targets`・`paths` と同じ `parseRepoRef` を通る。`dct.schema.yaml` の `evidence_refs[].path` の pattern は既に `:` を許すため、説明だけを更新した。
+- BEQ7 の決定に要る点: `#symbol` は未対応で、今は `#` もパスの一部として扱う。`<repo>:<path>#<symbol>` を実装するときは、解決の前に最後の `#` で分けるか（`#` を含むファイル名を書けなくなる）を決める必要がある。照らした版のハッシュは `ResolvedRepoLocation.absolutePath`（`revision` が `working-tree` の本体）で取れば、task worktree と混同しない。
+
+### 5.4. doc id の解決と利用側への適用
+
+- `src/docs/repo-doc-ids.ts`: `collectRepoDocIndexes` が、手元にある宣言済みリポジトリの `docs/` を `collectDocIndexEntries`（同梱の型を除く）で集める。`resolveDocIdPath` は `resolveDocIdAcrossRepos` で解決し、プロジェクトの id はそのパス、宣言済みリポジトリの id は `<repo>:<path>` を返す。手元に無いリポジトリを `<repo>:<id>` で指すと `requireAvailable` の誤りにする。
+- `src/shared/repo-resolver.ts` に `repoResolverContextForProject`（設定から project の `repos` を読む。project を選ばないときは全 project の `repos` を合わせ、同じ名前が別の `path` で宣言されていれば誤り）と `resolveCatalogFilePath`（`<repo>:<path>` を読む権限で解決し、手元に無ければ誤り）を足した。
+- exec の `targets`: `inferChangeScope` は、プロジェクトの索引に無い doc id を宣言済みリポジトリで引き、`<repo>:<path>` を変更範囲として予約する。曖昧な id と手元に無いリポジトリは変更範囲を不明として扱い、別の checkout を推測しない。
+- `index lookup`: プロジェクトの索引に無い id を同じ規則で引き、`<repo>:<path>` を返す（`--project` を追加）。`index replace` はプロジェクトの索引だけを使うまま据え置いた（展開した `<repo>:<path>` を Markdown リンクにできないため）。
+- 文書サイトの wikilink（`packages/docs-site/.vitepress/product-repos.ts`）: project 優先と `<name>:<id>` の別名は CLI と同じ。違っていた「修飾しない同じ id が 2 つのリポジトリにあると先に出た方を使う」を、CLI と同じく曖昧として引かない（警告し、`<name>:<id>` だけ引ける）に合わせた。
+- カタログの利用側: `exec/plans-core` の依存の未作成判定と `based_on` の読み取り、`catalog/plan` の data-flow 文書の存在の確認は `resolveCatalogFilePath` を通す。`deliverable trash` は宣言済みリポジトリの文書を拒否する（プロジェクトリポジトリから別の checkout を動かさないため）。dashboard は `<repo>:<path>` の文書を生成物からの相対リンクにせず、コード表記にする。
+- 据え置き: `plans-core` の grade の評価結果（`gradeFindingsText`・`gradeResultRef`）は、宣言済みリポジトリの文書を「評価結果なし」として扱う。評価結果のサイドカーの置き場が未定のため、宣言済みリポジトリの文書の grade は別の項目で扱う。
+- 統合テスト `tests/src/shared/repo-resolver.integration.test.ts`: 実 Git のプロジェクト・`app1`・`app2` と、複数リポジトリの task worktree・単一リポジトリの task worktree を作り、本体と task worktree の取り違えが無いこと、単一リポジトリの task worktree から本体への書き込みの拒否、未宣言・範囲外・手元に無いリポジトリ、doc id の曖昧さ、exec の `targets` の予約を確かめた。
+- 保護された設定の変更は不要。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Added
+  - 成果物カタログの `evidence_refs[].path`・`base_path`・`path` で、`targets`・`paths` と同じ `<repo>:<path>` を使えるようにした。`catalog validate` は宣言したリポジトリの中で存在と re-export を確かめ、宣言していないリポジトリ・リポジトリの外へ出るパス・手元に無いリポジトリを誤りにする。
+  - `index lookup` と exec の doc id の `targets` が、`repos` で宣言したリポジトリの `docs/` の doc id を `<repo>:<path>` に解決するようにした。`<repo>:<id>` でリポジトリを選べ、修飾しない id が 2 つ以上のリポジトリにある場合は曖昧として誤りにする。
+- 区分: Changed
+  - 文書サイトは、修飾しない同じ doc id が 2 つ以上の取り込んだリポジトリにある場合、先に出た文書へ解決せず、曖昧として警告し `<name>:<id>` だけで引くようにした。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 経緯: [[prj-0001:pjr-pezn-project-repo-split-survey|PJR-PEZN]]、[[prj-0001:pjr-beq7-doc-impl-staleness-detection|PJR-BEQ7]]
+- 影響先: [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]
