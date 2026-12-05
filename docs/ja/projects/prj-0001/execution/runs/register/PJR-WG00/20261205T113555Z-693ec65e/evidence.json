@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-WG00",
+  "run_id": "pjr-wg00-20261205T113555Z-693ec65e",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-05T11:37:07.372Z",
+    "completed_at": "2026-12-05T11:47:02.280Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-wg00-migrate-run-records-script.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/plan-result-lifecycle-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "src/migrations/migrate-run-records.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/migrations/migrate-run-records.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/migrations/migrate-run-records.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-wg00-migrate-run-records-script.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/plan-result-lifecycle-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "src/migrations/migrate-run-records.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/migrations/migrate-run-records.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/migrations/migrate-run-records.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": ".../pjr-wg00-migrate-run-records-script.md         | 33 +++++++++++---\n .../20261205T113555Z-693ec65e/pipeline-state.json  | 10 ++---\n .../specdojo/guides/plan-result-lifecycle-guide.md | 50 +++++++++++++++++++++-\n 3 files changed, 82 insertions(+), 11 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "dist/migrations/migrate-run-records.js の生成に成功。"
+    },
+    {
+      "source": "executor",
+      "command": "node dist/migrations/migrate-run-records.js --help",
+      "status": "passed",
+      "summary": "独立スクリプトの使い方とオプションを表示。"
+    },
+    {
+      "source": "executor",
+      "command": "node dist/migrations/migrate-run-records.js --project prj-0001 --dry-run",
+      "status": "passed",
+      "summary": "旧記録のない project で moves・updates・missing・skipped がすべて空、終了コード 0。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check src/migrations/migrate-run-records.ts tests/src/migrations/migrate-run-records.test.ts tests/src/migrations/migrate-run-records.integration.test.ts docs/ja/specdojo/guides/plan-result-lifecycle-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-wg00-migrate-run-records-script.md",
+      "status": "passed",
+      "summary": "変更した全成果物の整形確認に成功。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
+      "status": "passed",
+      "summary": "カタログ検証に成功。既存の根拠文書未検出の警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "個票更新後の履歴リンク検査に成功。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts register build",
+      "status": "passed",
+      "summary": "登録簿の派生ビュー生成に成功。"
+    },
+    {
+      "source": "executor",
+      "command": "node tools/check-evidence-secrets.mjs --staged",
+      "status": "passed",
+      "summary": "stage 対象 0 ファイル、検出 0 件。"
+    },
+    {
+      "source": "executor",
+      "command": "git diff --check",
+      "status": "passed",
+      "summary": "空白エラーなし。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file",
+      "status": "not_applicable",
+      "summary": "個別 YAML schema 検査の対象なし。",
+      "reason": "executor が変更した YAML・YML ファイルはない。"
+    }
+  ],
+  "final_message": "独立した旧実行記録の移行スクリプトを実装し、テスト・利用ガイド・個票を更新した。build と起動確認は成功。指定済みの親検証は runner に委ねる。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "オーケストレーターは plan/resultライフサイクルガイドの「npm tarball からの導入確認」に従い、npm pack の tarball を空リポジトリへ導入して確認する。手順は個票の対応結果にも記載済み。",
+    "元の記録が不完全な場合は不足ファイルを生成せず移動するため、孤立した evidence や human 以外の result のみの run は移行後も配置検査で欠落となる。元記録を補うか、対象外として保管するかを判断する。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T113555Z-693ec65e/executor.log",
+      "bytes": 65536,
+      "truncated": true
+    }
+  ],
+  "block_reason": "1 tool permission denial(s) in executor output (first: docs/ja/specdojo/guides/exec-config-guide.md:704:- edit の executor が `complete` と報告しても、runner は次のどちらかに当たる場合は成功とせず、同じく e…); executor reported complete; next: specdojo exec run --register PJR-WG00 --worktree --resume --resume-from executor (add --executor-by <nickname> to switch the executor agent)"
+}
