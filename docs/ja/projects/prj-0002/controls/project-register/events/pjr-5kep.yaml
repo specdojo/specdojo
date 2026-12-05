@@ -70,3 +70,16 @@
       from: "-"
       to: prj-0001 の PJR-FWBW（止まった run の記録を検査が受け入れる）が prj-0001 の develop に入るのを待つ（indie の判断、2026-12-05）
   previous_event_id: reg_1f17056860d04bc984f2fc01a2aa37e7
+- v: 1
+  id: reg_ffa3eae5e9f84808a4fe0a141adf5935
+  ts: "2026-12-05T13:30:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_bea6f29635d246c6a8589e9e550cbb21
