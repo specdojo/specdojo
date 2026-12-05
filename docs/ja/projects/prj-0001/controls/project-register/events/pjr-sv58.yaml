@@ -73,3 +73,22 @@
       from: ""
       to: 影響範囲とフォローアップ
   previous_event_id: reg_daabd464ca9f4a608db1159d80eb0d94
+- v: 1
+  id: reg_ae40031bfeb64140af81f084c747fe9c
+  ts: "2026-12-05T00:02:55Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: indie が会話で決めた（2026-12-05）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "案 B: 語の定義を全体概要ガイドに決め（型は 8 種の全体、4 種を基準にすることを型の適用、技は回し方、流は進め方）、型・技・流のガイドの担当を整理し、語と雛形の見出しをそろえて runner は新旧の見出しを読む"
+  previous_event_id: reg_eb543cc2c71c41e69d399781c0067e5d

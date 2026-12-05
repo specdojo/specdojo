@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   registered_at: "2026-11-29T02:57:05Z"
+  completed_at: "2026-12-05T00:02:55Z"
+  conclusion: "案 B: 語の定義を全体概要ガイドに決め（型は 8 種の全体、4 種を基準にすることを型の適用、技は回し方、流は進め方）、型・技・流のガイドの担当を整理し、語と雛形の見出しをそろえて runner は新旧の見出しを読む"
 ---
 
 # PJR-SV58 「実践の型」の言い方を「型」にそろえるか、範囲と移行の仕方を決める
