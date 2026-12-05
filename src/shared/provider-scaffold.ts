@@ -22,10 +22,10 @@ export const ORCHESTRATOR_NPM_SCRIPTS: Record<string, Record<string, string>> = 
       'specdojo orchestrator launch --provider codex -- -m gpt-6-luna "$(cat .specdojo/codex/orchestrator.md)"',
   },
   antigravity: {
-    "orch:argon":
-      'specdojo orchestrator launch --provider antigravity -- --model gemini-4-argon-medium -i "$(cat .specdojo/antigravity/orchestrator.md)"',
-    "orch:flash":
-      'specdojo orchestrator launch --provider antigravity -- --model gemini-3.8-flash-high -i "$(cat .specdojo/antigravity/orchestrator.md)"',
+    "orch:agy":
+      'specdojo orchestrator launch --provider antigravity -- --model gemini-pro-orchestrator -i "$(cat .specdojo/antigravity/orchestrator.md)"',
+    "orch:agy-neon":
+      'specdojo orchestrator launch --provider antigravity -- --model gemini-pro-orchestrator-neon -i "$(cat .specdojo/antigravity/orchestrator.md)"',
   },
   opencode: {
     "orch:opencode":
