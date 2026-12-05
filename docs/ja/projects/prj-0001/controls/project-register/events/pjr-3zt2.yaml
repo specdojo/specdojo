@@ -105,3 +105,16 @@
       from: "parent validation failed: test-integration"
       to: "-"
   previous_event_id: reg_b5aaf7a24e864c3c863af04877f5eecc
+- v: 1
+  id: reg_79710b86a7554bd481213076a1d55930
+  ts: "2026-12-05T11:20:55Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_0df914ae75924ddc8c007e6736021546
