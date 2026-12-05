@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: bdd-routine-definition-grade-criteria
+document: bdd-routine-definition
+path: docs/ja/product/010-business-specs/020-data-model/bdd-routine-definition.yaml
+graded_at: "2026-12-05T00:32:40.626Z"
+graded_by: neon-review-executor
+content_hash: d81a7f5cbbc69c81659180a8f5f6fc3b91a6074adda73ce6a2855b0c5f2ba415
+summary:
+  satisfied: 4
+  unsatisfied: 1
+  total: 5
+criteria:
+  - id: DC-001
+    text: エンティティ・属性の業務的定義が正確に記述されていること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: satisfied
+  - id: DC-002
+    text: データスコープとエンティティ境界を承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-purpose-alignment
+    status: unsatisfied
+    reason: >-
+      `routine_run_history` の `skip_reason`・`retry_pending` を履歴スキーマに含めるかが 130 行目で `_UNDECIDED_`
+      のまま未確定であり、データスコープを確定・承認できる状態になっていない。
+  - id: DC-003
+    text: DB設計・システム設計の入力として参照できること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: satisfied
+  - id: DC-004
+    text: データ検証ルール・制約が確認できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: satisfied
+  - id: DC-005
+    text: 実装（テーブル設計・モデル定義）の基礎として参照できること
+    roles:
+      - DEV
+    viewpoint: vp-dev-implementation-readiness
+    status: satisfied
