@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4dbf8968408842759511536fd37fa30f
+  ts: "2026-12-05T09:27:49Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CodeQL の開いた警告 11 件を確かめ、直すか理由を付けて閉じる
+    - field: description
+      from: ""
+      to: "code scanning に開いたままの CodeQL の警告 11 件（js/incomplete-sanitization 2 件・js/shell-command-injection-from-environment 9 件）を 1 件ずつ確かめ、直すか、誤検知・想定どおりとして理由を付けて閉じる。v0.13.0 の PR #50 で CodeQL の確認が失敗として出た"
+    - field: input
+      from: ""
+      to: "[\"利用者の判断（2026-12-05）: v0.13.0 は CodeQL の警告を開いたままリリースし、警告は別の issue で 1 件ずつ確かめる。担当は DEV、期限は 12/17\",\"オーケストレーターの調べ（2026-12-05）: PR #50（develop → main）で CodeQL の確認が「10 new alerts including 1 high」で失敗した。開いた警告は #9・#11〜#20 の 11 件で、いずれも最新の検出は refs/heads/main にあり、12-03 以前から main にある。PR の差分で行が動いたため新しいものとして数えられたと見ている\",\"警告の一覧: #9 js/incomplete-sanitization src/commands/nightly-integration-tests.ts:105、#20 js/incomplete-sanitization src/commands/orchestrator.ts:113、#11 doctor.ts:43、#12 nightly-integration-tests.ts:208、#13 exec/parent-validation.ts:630、#14 exec/worktree-ops-commit.ts:727、#15 exec/worktree-process.ts:55、#16 register/external-project.ts:215、#17 shared/dist-freshness.ts:163、#18 update/system.ts:17、#19 update/system.ts:125（#11〜#19 は js/shell-command-injection-from-environment）\",\"オーケストレーターの見立て（確かめていない）: #20 は glob の特殊文字を逃がす前に \\\\ を / へ置き換えており、誤検知の見込み。#11〜#19 は手元の CLI が環境変数や手元のパスからコマンドを組んで起動するもので、多くは想定どおりの見込み。Windows で cmd.exe を介す platformSpawn の経路を含む\",\"運用メモの「依存とコードのセキュリティ検査」では CodeQL は止めない扱いで、結果は Security タブの code scanning に出る\"]"
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
