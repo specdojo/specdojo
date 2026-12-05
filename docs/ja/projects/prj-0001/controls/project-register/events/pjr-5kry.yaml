@@ -109,3 +109,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_8691426957dd414ea142206bb0337297
+- v: 1
+  id: reg_04b9c4ff172d45ab9f901978e9a3f7cc
+  ts: "2026-12-05T13:19:21Z"
+  action: start
+  actor: terra-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_f736acc7d11b41d588e8a33bbc393dfe
