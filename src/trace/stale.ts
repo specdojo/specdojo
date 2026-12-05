@@ -63,7 +63,7 @@ type EvidenceDocument = {
   refs: EvidenceRef[];
 };
 
-function selectProjectId(rootDir: string, projectOption: string | undefined): string {
+export function selectProjectId(rootDir: string, projectOption: string | undefined): string {
   const { config } = loadConfig(rootDir);
   if (!config) throw new Error("trace requires .specdojo/specdojo.config.json");
   const id =

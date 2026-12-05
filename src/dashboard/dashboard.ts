@@ -65,6 +65,7 @@ import { buildScheduleIndex } from "../exec/schedule/schedule.js";
 import { type ScheduleNode } from "../shared/schedule-index.js";
 import { readReadySnapshot } from "../exec/schedule/ready.js";
 import { findRunRecord, RunRecordIndex } from "../shared/run-records.js";
+import { renderTraceStaleLines } from "./trace-stale.js";
 
 // ================================
 // Types
@@ -955,6 +956,7 @@ function renderGradeSection(paths: DashboardPaths): string[] {
     .join(", ");
   lines.push(`- verdict 別件数: \`${verdictSummary}\``);
   lines.push("");
+  lines.push(...renderTraceStaleLines({ rootDir: paths.repoRoot, projectId: paths.projectId }));
 
   const lowest5 = [...results]
     .sort((a, b) => a.score - b.score || a.document.localeCompare(b.document))

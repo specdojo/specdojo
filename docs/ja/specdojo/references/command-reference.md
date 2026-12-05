@@ -1980,14 +1980,36 @@ baseline は文書の grade の結果（`<execution_path>/grade/results/` の YA
 - baseline の時刻と手段、その後に根拠のファイルを変えた commit（根拠のリポジトリの `git log --since`）を示します。commit はファイルの単位で、`symbol` に関係しない commit も含みます。commit が無ければ、変更が未 commit であることを示します。
 - `Summary` の行に、比べた文書（`checked`）、根拠が変わった文書（`stale`）、baseline の無い文書（`no-baseline`）、まだ書かれていない文書（`not-created`）、根拠や文書のリポジトリが手元に無く比べられない文書（`unavailable`）を数えます。
 
-| オプション        | 用途                                                  |
-| ----------------- | ----------------------------------------------------- |
-| `--project <id>`  | 対象の project（既定は `current_project`）            |
-| `--json`          | 一覧を JSON で出す（baseline の無い文書の一覧を含む） |
-| `--verbose`       | baseline の無い文書も一覧にする                       |
-| `--fail-on-stale` | 根拠が変わった文書があれば終了コード 1 にする         |
+| オプション        | 用途                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| `--project <id>`  | 対象の project（既定は `current_project`）                                               |
+| `--json`          | 一覧を JSON で出す（baseline の無い文書の一覧を含む）                                    |
+| `--verbose`       | baseline の無い文書も一覧にする                                                          |
+| `--fail-on-stale` | 根拠が変わった文書があれば終了コード 1 にする                                            |
+| `--report`        | 一覧を朝報告として `<execution_path>/reports/trace-stale/trace-stale-<時刻>.md` にも書く |
 
 `trace confirm` は `--reason <text>`（理由）と `--by <name>`（確認した人）が必須です。`--project <id>` も使えます。
+
+### 20.3. trace touched
+
+変更が `status: ready` の文書の根拠（`evidence_refs` のファイルと `symbol`）に触れるとき、どの文書の根拠かを警告します。commit の hook と CI から呼び、警告だけで止めません（コマンドが失敗したときだけ終了コード 1）。
+
+```bash
+npx specdojo trace touched --staged
+npx specdojo trace touched --base origin/project/prj-0001/develop --format github
+```
+
+- `--staged` は index と `HEAD` を、`--base <rev>` は `<rev>` と `HEAD` の merge base と `HEAD` を比べます。どちらか 1 つを指定します。
+- 比べ方は `trace stale` の根拠のハッシュと同じです。整形だけの変更や、`symbol` の宣言に届かない変更は警告しません。ファイルを消した変更は警告します。
+- 対象は、実行したリポジトリにある根拠だけです。宣言したリポジトリ（`<repo>:<path>`）の根拠は、そのリポジトリで実行したときに確かめます。
+- `--format github` は GitHub Actions の注記（`::warning file=...::`）を変更したファイルごとに出します。`--json` は結果を JSON で出します。
+
+警告が出たら、文書を読み、次のどちらかで記録を更新します。
+
+1. 文書を直す必要があれば、直して grade します。grade の `pass` で baseline が今の根拠に更新されます。
+2. 直さなくてよければ、commit の後に `trace confirm <path> --reason <text> --by <name>` で理由を残します。
+
+記録を更新するまで、その文書は `trace stale` の一覧（dashboard の「Grade」の小節と朝報告）に残ります。
 
 ## 21. 関連ガイド
 
