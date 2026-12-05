@@ -1,0 +1,748 @@
+期待値を `input.md:3` と `MD001` の個別確認に修正し、個票へ記録しました。整形・構文・履歴リンク・カタログ検査は通過しました。統合テストの再実行は親 runner に引き継ぎます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"markdownlint の診断形式に依存した期待値を修正し、個票の対応結果を更新した。sandbox 側の検査は通過。","handoff":["統合テストの期待値を `input.md:3` と `MD001` の個別確認へ修正した。終了コード 1 の検査は維持した。統合テストおよび設定済みの親検証は runner が再実行し、その結果を正とする。","個票 5.3 のとおり、Prettier・Mermaid・D2 の残る依存探索への対策は、オーケストレーターが別項目として起票し範囲を確定する。保護対象の `lefthook.yml` の起動先変更を伴う案は未実施。"],"validations":[{"command":"node node_modules/prettier/bin/prettier.cjs --write docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md packages/docs-lint/bin/specdojo-docs-lint.js tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts","status":"passed","summary":"成果物 3 ファイルの整形を確認。"},{"command":"node --check packages/docs-lint/bin/specdojo-docs-lint.js","status":"passed","summary":"JS の構文検査通過。"},{"command":"node --check tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts","status":"passed","summary":"TS の構文検査通過。"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴リンク検査通過。"},{"command":"node --import tsx tools/catalog-validate-if-configured.mjs","status":"passed","summary":"カタログ検査通過。未変更の参照先に関する警告あり。"},{"command":"node --import tsx src/specdojo.ts register build","status":"passed","summary":"登録簿の派生文書生成通過。"},{"command":"git diff --check","status":"passed","summary":"差分の空白検査通過。"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md"},{"target":"packages/docs-lint/bin/specdojo-docs-lint.js","status":"changed","path":"packages/docs-lint/bin/specdojo-docs-lint.js"},{"target":"tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts","status":"changed","path":"tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a245ec-bae6-7401-b7e2-2b1a393d1ff0
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-3zt2-20261205t110604z-5075c6d3
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-3ZT2
+  name: "登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-3ZT2 登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-3ZT2「登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる」に対応する。
+
+外部の project から本家の prj-0001 へ `register add --commit` で起票すると、同期用の worktree での commit が `markdownlint-cli is not installed (needed for markdownlint)` で止まる。`specdojo-docs-lint.js` の `packageBin` が自分の置き場所から上の階層だけを探し、リポジトリの外の `<worktree_base>/.sync/` にある worktree では `node_modules` が見つからない
+
+## 2. 対象項目
+
+- `id`: PJR-3ZT2
+- `type`: issue
+- `priority`: medium
+- `owner`: DEV
+- `due`: 2026-12-17
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- 利用側（coderdojo-lessons-specdojo、specdojo 0.13.0）から、`external_projects` で本家の prj-0001 へ `register add --project specdojo --commit` を流した（2026-12-05）。個票とイベントは `/workspaces/coderdojo-lessons-workspace/worktrees/.sync/<hash>/sync/register/<hash>/worktree` に書かれたが、commit が失敗し、`Register commit failed for PJR-CX0J: git commit failed: … Error: markdownlint-cli is not installed (needed for markdownlint)` と出た。
+- 失敗したのは本家の `lefthook.yml` の Markdown の段（`node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint {staged_files}`）。`packageBin` は `packageRoot` から親の階層へ `node_modules/<package>/package.json` を探し、ルートまで見つからないと例外にする。本家の主の作業ツリー（`../specdojo`）には `node_modules/markdownlint-cli` がある。
+- 0.12.0（PJR-37YQ）で同期用の worktree の既定の置き場が `<worktree_base>/.sync/` へ移り、リポジトリの外になったため、親をたどっても主の作業ツリーの `node_modules` に届かない。0.11.0（PJR-NTWB）で利用者に配る pre-commit の入口には主の作業ツリーの `node_modules` を探す修正が入ったが、本家自身の hook の `specdojo-docs-lint.js` には当たっていない。
+- 利用側は、同期用の worktree に本家の `node_modules` への symlink を置いて commit し、`register branch-push --project prj-0001 --sync register` で送って回避した。手当てをしない間は、止まった記帳の復旧を終えるまで次の `register add` も `A previous register sync failed with unpublished bookkeeping` で拒まれる。
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 再開の指示（2026-12-05T11:17:51.466Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の統合テストで tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts の「runs real markdownlint from an external linked worktree using its files and config」だけが落ちた。markdownlint-cli の実際の出力は 'input.md:3 error MD001/heading-increment Heading levels should only increment by one level at a time [Expected: h2; Actual: h3]' で、期待値 'input.md:3 MD001' を含まない。実装（道具の探し方）は動いているので、期待値を出力の形に依存しすぎない確かめ方（例: 'input.md:3' と 'MD001' をそれぞれ含む、または正規表現）に直す。ほかの 10 件は通っている。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は docs/ja/specdojo/defaults/pm-review-viewpoints.yaml の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: lint-ts, lint-md-changed, lint-fm-changed, lint-md, lint-fm, lint-mermaid, lint-d2, test-docs, test-integration, validate-schema, typecheck, test-unit (npm run lint:ts, npm run lint:md:changed, npm run lint:fm:changed, npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:d2, npm run test:docs, npm run test:integration, npm run validate:schema, npm run typecheck, npm run test:unit). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+This executor invocation resumes an interrupted attempt. Existing worktree changes may represent
+only a partial implementation; they are not proof that the plan is complete. Re-read the entire
+plan before reporting success. The plan declares no `targets`. The paths below were materially changed by the first
+executor attempt and are an incomplete lower bound, not an upper bound on the work required.
+Inspect the entire plan and any additional artifacts it requires. For each lower-bound path,
+include one `target_coverage` entry and use the path exactly as the entry's `target` value:
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md`
+- `packages/docs-lint/bin/specdojo-docs-lint.js`
+- `tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts`
+
+The previous attempt left these failure details. Address them before reporting success:
+- parent validation test-integration failed: related tests only (1 of 83 test files depend on the changed files): exit 1: > specdojo@0.13.0 test:integration
+> vitest run --config vitest.integration.config.ts tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts
+
+
+ RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+
+[parent-validation:test-file] {"event":"start","file":"tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts"}
+ ❯ tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts (11 tests | 1 failed) 908ms
+   ❯ specdojo-
+… output omitted …
+ levels should only increment by one level at a time [Expected: h2; Actual: h3]
++
+
+ ❯ tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts:91:29
+     89|     const rejected = runLint(worktree);
+     90|     expect(rejected.status).toBe(1);
+     91|     expect(rejected.stderr).toContain("input.md:3 MD001");
+       |                             ^
+     92|     expect(existsSync(join(worktree, "node_m…
+
+
+A changed target must use status `changed`, provide its
+repository-relative `path`, and actually be present in the cumulative worktree diff. A target
+that legitimately needs no change must use status `unchanged` and provide a concrete `reason`;
+the runner will preserve that reason in the result. If you cannot account for every target, exit
+non-zero instead of claiming completion.
+
+Changes already present when this resumed invocation started:
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/pipeline-state.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/plan.md`
+- `packages/docs-lint/bin/specdojo-docs-lint.js`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/evidence.attempt-1.json`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/executor.attempt-1.log`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/parent-validation-attempt-1-test-integration.attempt-1.log`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/parent-validation-metrics.jsonl`
+- `docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/pipeline-state.attempt-1.json`
+- `tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts`
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}],"target_coverage":[{"target":"exact declared target id or lower-bound path","status":"changed|unchanged","path":"repo-relative path for changed targets","reason":"required when unchanged"}]}
+</specdojo_executor_evidence>
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+再開指示に沿って、失敗したテストの期待値を修正します。先に運用メモ・共通規約・既存差分を確認し、result の記入と親 runner の検査は runner に引き継ぎます。
+
+exec
+/bin/bash -lc 'npx specdojo where playbook --project prj-0001' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ exited 254 in 146ms:
+npm error code ENOENT
+npm error syscall mkdir
+npm error path /home/node/.npm/_npx/c3305d80b2a9265a
+npm error errno -2
+npm error enoent ENOENT: no such file or directory, mkdir '/home/node/.npm/_npx/c3305d80b2a9265a'
+npm error enoent This is related to npm not being able to find a file.
+npm error enoent
+npm error Log files were not written due to an error writing to the directory: /home/node/.npm/_logs
+npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
+
+exec
+/bin/bash -lc 'git status --short' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ succeeded in 0ms:
+ M docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md
+ M docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/pipeline-state.json
+ M docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/plan.md
+ M packages/docs-lint/bin/specdojo-docs-lint.js
+?? docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/evidence.attempt-1.json
+?? docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/executor.attempt-1.log
+?? docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/parent-validation-attempt-1-test-integration.attempt-1.log
+?? docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/parent-validation-metrics.jsonl
+?? docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/pipeline-state.attempt-1.json
+?? tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts
+
+exec
+/bin/bash -lc 'cat docs/ja/specdojo/exec-templates/xp-common-conventions-template.md docs/ja/specdojo/exec-templates/xep-common-conventions-template.md' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+exec
+/bin/bash -lc 'cat tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ succeeded in 0ms:
+import { spawnSync } from "node:child_process";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { gitEnvironment } from "../../../src/shared/git-environment.js";
+
+const sourceRoot = resolve("packages/docs-lint");
+const tempDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tempDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
+function git(cwd: string, ...args: string[]): void {
+  const result = spawnSync("git", args, { cwd, env: gitEnvironment(), encoding: "utf8" });
+  expect(result.status, result.stderr).toBe(0);
+}
+
+function createCheckout(): string {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "specdojo-docs-lint-")));
+  tempDirs.push(root);
+  const checkout = join(root, "main");
+  mkdirSync(checkout);
+  writeFileSync(join(checkout, "package.json"), '{"type":"module"}\n', "utf8");
+  const lintRoot = join(checkout, "packages/docs-lint");
+  cpSync(join(sourceRoot, "bin"), join(lintRoot, "bin"), { recursive: true });
+  mkdirSync(join(lintRoot, "src"));
+  for (const rule of [
+    "markdownlint-rule-no-chinese-glyphs.cjs",
+    "markdownlint-rule-no-trailing-attribute-braces.cjs",
+  ]) {
+    cpSync(join(sourceRoot, "src", rule), join(lintRoot, "src", rule));
+  }
+  writeFileSync(join(checkout, "input.md"), "# Main checkout\n", "utf8");
+  return checkout;
+}
+
+function createLinkedWorktree(): { main: string; worktree: string } {
+  const main = createCheckout();
+  git(main, "init", "-q");
+  git(main, "add", ".");
+  git(main, "commit", "-q", "-m", "fixture");
+  const worktree = join(dirname(main), ".sync/hash/sync/register/hash/worktree");
+  git(main, "worktree", "add", "-q", "--detach", worktree);
+  return { main, worktree: realpathSync(worktree) };
+}
+
+function runLint(cwd: string, command = "markdownlint", env = gitEnvironment()) {
+  return spawnSync(
+    process.execPath,
+    [join(cwd, "packages/docs-lint/bin/specdojo-docs-lint.js"), command, "input.md"],
+    { cwd, env, encoding: "utf8" },
+  );
+}
+
+function fakeTool(root: string, command: string, marker: string, stringBin = false): void {
+  const name = command === "markdownlint" ? "markdownlint-cli" : "remark-cli";
+  const packageDir = join(root, "node_modules", name);
+  mkdirSync(packageDir, { recursive: true });
+  writeFileSync(
+    join(packageDir, "package.json"),
+    JSON.stringify({ bin: stringBin ? "cli.cjs" : { [command]: "cli.cjs" } }),
+    "utf8",
+  );
+  writeFileSync(join(packageDir, "cli.cjs"), `console.log(${JSON.stringify(marker)});\n`, "utf8");
+}
+
+describe("specdojo-docs-lint dependency discovery", () => {
+  it("runs real markdownlint from an external linked worktree using its files and config", () => {
+    const { main, worktree } = createLinkedWorktree();
+    symlinkSync(resolve("node_modules"), join(main, "node_modules"), "junction");
+    writeFileSync(join(worktree, "input.md"), "# Worktree\n\n### Skipped heading\n", "utf8");
+    writeFileSync(join(worktree, ".markdownlint.json"), '{"MD001":false}\n', "utf8");
+
+    const accepted = runLint(worktree);
+    expect(accepted.status, accepted.stderr).toBe(0);
+
+    writeFileSync(join(worktree, ".markdownlint.json"), '{"MD001":true}\n', "utf8");
+    const rejected = runLint(worktree);
+    expect(rejected.status).toBe(1);
+    expect(rejected.stderr).toContain("input.md:3 MD001");
+    expect(existsSync(join(worktree, "node_modules"))).toBe(false);
+  });
+
+  it.each(["markdownlint", "remark"])("falls back to the main checkout for %s", (command) => {
+    const { main, worktree } = createLinkedWorktree();
+    fakeTool(main, command, "MAIN");
+    mkdirSync(join(worktree, "node_modules/unrelated-package"), { recursive: true });
+
+    const actual = runLint(worktree, command);
+
+    expect(actual.status, actual.stderr).toBe(0);
+    expect(actual.stdout.trim()).toBe("MAIN");
+  });
+
+  it("prefers a package in a linked worktree's ancestors over the main checkout", () => {
+    const { main, worktree } = createLinkedWorktree();
+    fakeTool(main, "markdownlint", "MAIN");
+    fakeTool(worktree, "markdownlint", "LOCAL", true);
+
+    const actual = runLint(worktree);
+
+    expect(actual.status, actual.stderr).toBe(0);
+    expect(actual.stdout.trim()).toBe("LOCAL");
+  });
+
+  it("keeps ordinary parent discovery working without Git", () => {
+    const checkout = createCheckout();
+    fakeTool(checkout, "markdownlint", "PARENT");
+
+    const actual = runLint(checkout, "markdownlint", { ...gitEnvironment(), PATH: "" });
+
+    expect(actual.status, actual.stderr).toBe(0);
+    expect(actual.stdout.trim()).toBe("PARENT");
+  });
+
+  it("resolves this package's repository despite foreign hook Git environment variables", () => {
+    const { main, worktree } = createLinkedWorktree();
+    fakeTool(main, "markdownlint", "MAIN");
+    const foreign = createLinkedWorktree();
+    fakeTool(foreign.main, "markdownlint", "FOREIGN");
+
+    const actual = runLint(worktree, "markdownlint", {
+      ...gitEnvironment(),
+      GIT_DIR: join(foreign.main, ".git"),
+      GIT_WORK_TREE: foreign.main,
+      GIT_COMMON_DIR: join(foreign.main, ".git"),
+    });
+
+    expect(actual.status, actual.stderr).toBe(0);
+    expect(actual.stdout.trim()).toBe("MAIN");
+  });
+
+  it.each(["unavailable Git", "non-Git directory", "missing main dependency"])(
+    "retains the missing-package error for %s",
+    (scenario) => {
+      const checkout =
+        scenario === "non-Git directory" ? createCheckout() : createLinkedWorktree().worktree;
+      const env = gitEnvironment();
+      if (scenario === "unavailable Git") env.PATH = "";
+
+      const actual = runLint(checkout, "markdownlint", env);
+
+      expect(actual.status).toBe(1);
+      expect(actual.stderr).toContain(
+        "markdownlint-cli is not installed (needed for markdownlint)",
+      );
+    },
+  );
+
+  it("does not hide an invalid local bin declaration with the main checkout dependency", () => {
+    const { main, worktree } = createLinkedWorktree();
+    fakeTool(main, "markdownlint", "MAIN");
+    const localDir = join(worktree, "node_modules/markdownlint-cli");
+    mkdirSync(localDir, { recursive: true });
+    writeFileSync(join(localDir, "package.json"), "{}\n", "utf8");
+
+    const actual = runLint(worktree);
+
+    expect(actual.status).toBe(1);
+    expect(actual.stderr).toContain("markdownlint-cli does not declare the markdownlint command");
+  });
+
+  it("retains the missing-package error when a separate Git directory cannot locate a main checkout", () => {
+    const checkout = createCheckout();
+    const external = join(dirname(checkout), "external");
+    mkdirSync(external);
+    git(checkout, "init", "-q", "--separate-git-dir", join(external, "metadata"));
+    // The parent of an arbitrary Git directory must not be treated as a checkout.
+    fakeTool(external, "markdownlint", "UNRELATED");
+
+    const actual = runLint(checkout);
+
+    expect(actual.status).toBe(1);
+    expect(actual.stderr).toContain("markdownlint-cli is not installed (needed for markdownlint)");
+  });
+});
+
+exec
+/bin/bash -lc 'cat package.json .specdojo/specdojo.config.json lefthook.yml' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2
+ succeeded in 0ms:
+{
+  "name": "specdojo",
+  "version": "0.13.0",
+  "description": "A dojo for Continuous Specification Engineering (CSpE), the discipline of keeping specifications and designs current: record decisions with a register, author specs with kata, verify them through grading, and keep sharpening them with AI.",
+  "license": "MIT",
+  "author": "naoji3x",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "specdojo": "dist/specdojo.js"
+  },
+  "files": [
+    "dist",
+    "docs/ja/specdojo",
+    "!docs/ja/specdojo/**/generated/**",
+    "docs/en/specdojo",
+    "!docs/en/specdojo/**/generated/**",
+    "docs/specdojo",
+    "!docs/specdojo/**/generated/**",
+    "templates",
+    ".github/agents/specdojo-orchestrator.md",
+    "README.md",
+    "README.ja.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/specdojo/specdojo.git"
+  },
+  "homepage": "https://specdojo.org",
+  "bugs": {
+    "url": "https://github.com/specdojo/specdojo/issues"
+  },
+  "keywords": [
+    "specdojo",
+    "cli",
+    "specification",
+    "project-management",
+    "workflow"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepare": "node tools/install-lefthook.mjs",
+    "pre-commit": "lefthook run pre-commit",
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && node -e \"require('node:fs').chmodSync('dist/specdojo.js', 0o755)\"",
+    "build:if-stale": "node tools/build-if-stale.mjs",
+    "test": "vitest run",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:agent": "npm run build && vitest run --config vitest.agent.config.ts",
+    "test:docs": "vitest run --config vitest.docs.config.ts",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && tsx tools/e2e/exec-run-e2e.ts",
+    "dev": "tsx src/specdojo.ts",
+    "start": "node dist/specdojo.js",
+    "prepack": "npm run build",
+    "specdojo:build": "npm run build",
+    "vscode:install": "npm --prefix packages/vscode-specdojo ci",
+    "update:agents": "node tools/update-agent-clis.mjs",
+    "vscode:build": "npm --prefix packages/vscode-specdojo run compile",
+    "vscode:package": "npm --prefix packages/vscode-specdojo run package",
+    "exec:watch-claude-log": "tools/exec/watch-claude-log.sh",
+    "worktree:sync": "tools/worktree/sync.sh",
+    "orch:sonnet": "tsx src/specdojo.ts orchestrator launch --provider claude -- --agent specdojo-orchestrator --model sonnet",
+    "orch:sonnet:work": "tools/worktree/open-agent-worktree.sh claude-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider claude -- --agent specdojo-orchestrator --model sonnet",
+    "orch:opus": "tsx src/specdojo.ts orchestrator launch --provider claude -- --agent specdojo-orchestrator --model opus",
+    "orch:opus:work": "tools/worktree/open-agent-worktree.sh claude-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider claude -- --agent specdojo-orchestrator --model opus",
+    "orch:luna": "tsx src/specdojo.ts orchestrator launch --provider codex -- -m gpt-6-luna \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:luna:work": "tools/worktree/open-agent-worktree.sh codex-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider codex -- -m gpt-6-luna \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:agy": "tsx src/specdojo.ts orchestrator launch --provider antigravity -- --add-dir \"$(pwd)\" --model gemini-pro-orchestrator -i \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:agy:work": "tools/worktree/open-agent-worktree.sh agy-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider antigravity -- --add-dir . --model gemini-pro-orchestrator -i \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:agy-neon": "tsx src/specdojo.ts orchestrator launch --provider antigravity -- --add-dir \"$(pwd)\" --model gemini-pro-orchestrator-neon -i \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:agy-neon:work": "tools/worktree/open-agent-worktree.sh agy-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider antigravity -- --add-dir . --model gemini-pro-orchestrator-neon -i \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:sol": "tsx src/specdojo.ts orchestrator launch --provider codex -- -m gpt-6.1-sol \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:sol:work": "tools/worktree/open-agent-worktree.sh codex-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider codex -- -m gpt-6.1-sol \"$(cat .agents/specdojo-orchestrator.agent.md)\"",
+    "orch:copilot": "tsx src/specdojo.ts orchestrator launch --provider copilot -- --agent specdojo-orchestrator",
+    "orch:copilot:work": "tools/worktree/open-agent-worktree.sh copilot-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider copilot -- --agent specdojo-orchestrator",
+    "orch:qwen": "tsx src/specdojo.ts orchestrator launch --provider opencode -- --agent qwen-orchestrator",
+    "orch:qwen:work": "tools/worktree/open-agent-worktree.sh qwen-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider opencode -- --agent qwen-orchestrator",
+    "orch:gemma": "tsx src/specdojo.ts orchestrator launch --provider opencode -- --agent gemma-orchestrator",
+    "orch:gemma:work": "tools/worktree/open-agent-worktree.sh gemma-work tsx \"$(pwd)/src/specdojo.ts\" orchestrator launch --provider opencode -- --agent gemma-orchestrator",
+    "code:red": "tools/vscode/open-worktree-workspace.sh red",
+    "code:blue": "tools/vscode/open-worktree-workspace.sh blue",
+    "code:green": "tools/vscode/open-worktree-workspace.sh green",
+    "typecheck": "tsc -b --noEmit",
+    "lint:ts": "eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'",
+    "lint:ts:fix": "eslint --fix 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'",
+    "lint:orchestrator-sync": "node tools/validate-orchestrator-sync.mjs",
+    "orchestrator:sync": "node tools/generate-orchestrator-wrappers.mjs",
+    "lint:md": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'",
+    "lint:md:changed": "node tools/lint-changed.mjs md",
+    "lint:md:fix": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint --fix '**/*.md'",
+    "format": "prettier --write '**/*.{ts,js,mjs,cjs,json,yaml,yml,md}'",
+    "format:check": "prettier --check '**/*.{ts,js,mjs,cjs,json,yaml,yml,md}'",
+    "docs:generate": "node --import tsx src/specdojo.ts build",
+    "docs:generate:fresh": "node packages/docs-site/bin/specdojo-docs-site.js generate . --skip-if-fresh",
+    "docs:dev": "npm run docs:generate:fresh && npm --prefix packages/docs-site run docs:dev",
+    "docs:build:mermaid": "npm --prefix packages/docs-site run docs:build:mermaid",
+    "docs:rebuild:mermaid": "rm -f .vitepress/mermaid/*.svg && npm run docs:build:mermaid",
+    "docs:build": "npm run docs:generate && NODE_OPTIONS=--max-old-space-size=8192 npm --prefix packages/docs-site run docs:build",
+    "lint:fm": "node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/**/*.{md,mdx}\" --quiet --frail",
+    "lint:fm:changed": "node tools/lint-changed.mjs fm",
+    "lint:mermaid": "node tools/lint-mermaid.mjs",
+    "lint:d2": "node tools/lint-d2.mjs",
+    "validate:schema:job-run": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --schema docs/specdojo/schemas/v1/job-run.schema.yaml --data \"docs/ja/**/execution/jobs/runs/*.json\" --allow-empty",
+    "validate:schema:grade-pipeline": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --schema docs/specdojo/schemas/v1/grade-pipeline-state.schema.yaml --data \"docs/ja/**/execution/grade/pipeline/*.json\" --allow-empty",
+    "validate:schema:pipeline-state": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --schema docs/specdojo/schemas/v1/pipeline-state.schema.yaml --data \"docs/ja/**/execution/runs/**/pipeline-state.json\" --allow-empty",
+    "validate:schema:file": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema",
+    "validate:schema": "npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary",
+    "validate:schema:rulebook-enums": "node packages/docs-lint/bin/specdojo-docs-lint.js rulebook-schema-enums",
+    "validate:schema:glossary": "node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references",
+    "validate:catalog": "tsx src/specdojo.ts catalog validate",
+    "check:kata-column": "tsx src/specdojo.ts index kata-column --check",
+    "validate:history-links": "node packages/docs-lint/bin/specdojo-docs-lint.js history-links",
+    "check": "npm run typecheck && npm --prefix packages/docs-site run typecheck && npm run lint:ts && npm run check:src-imports && npm run lint:md && npm run lint:fm && npm run lint:mermaid && npm run lint:d2 && npm run validate:schema && npm run validate:catalog && npm run check:kata-column && npm run validate:history-links && npm test",
+    "check:fast": "node tools/run-checks-parallel.mjs --test",
+    "check:release": "node tools/run-checks-parallel.mjs --test --max-workers 4",
+    "check:src-imports": "node tools/check-src-imports-in-dependencies.mjs",
+    "dc:ps": "docker ps --format \"table {{.Names}}\\t{{.Image}}\\t{{.Status}}\"",
+    "dc:name": "bash -lc 'docker ps --format \"{{.Names}}\\t{{.Image}}\" | awk \"\\$2 ~ /^vsc-specdojo/ {print \\$1; exit}\"'",
+    "dc:bash": "bash -lc 'name=$(docker ps --format \"{{.Names}}\\t{{.Image}}\" | awk \"\\$2 ~ /^vsc-specdojo/ {print \\$1; exit}\"); [ -n \"$name\" ] && docker exec -it --detach-keys=\"ctrl-]\" -e LANG=C.UTF-8 -e LC_ALL=C.UTF-8 -u node \"$name\" bash -lc \"cd /workspaces/specdojo-workspace/specdojo && exec bash\" || echo \"matching container not found\"'",
+    "vscode:ps": "bash .devcontainer/kill-stale-vscode.sh --list",
+    "vscode:kill-stale": "bash .devcontainer/kill-stale-vscode.sh",
+    "specdojo:exec:opencode": "specdojo exec run --auto --loop --parallel 1 --edit-by opencode-edit-agent --review-by opencode-review-agent > logs/exec-opencode.stdout.log 2> logs/exec-opencode.stderr.log",
+    "specdojo:exec:auto": "specdojo exec run --auto --loop --parallel 1 > logs/exec-auto.stdout.log 2> logs/exec-auto.stderr.log",
+    "specdojo:exec:auto2": "specdojo exec run --auto --loop --parallel 2 > logs/exec-auto.stdout.log 2> logs/exec-auto.stderr.log",
+    "specdojo:exec:auto3": "specdojo exec run --auto --loop --parallel 3 > logs/exec-auto.stdout.log 2> logs/exec-auto.stderr.log",
+    "validate:schema:yaml": "node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline"
+  },
+  "engines": {
+    "node": ">=22.17"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.10",
+    "js-yaml": "^5.4.3",
+    "prettier": "^3.10.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@types/node": "^25.9.12",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "ajv-formats": "^3.0.1",
+    "cloc": "^2.11.0",
+    "eslint-config-prettier": "^10.1.8",
+    "gray-matter": "^4.0.3",
+    "lefthook": "^2.2.4",
+    "markdownlint-cli": "^0.50.1",
+    "remark": "^15.0.1",
+    "remark-cli": "^12.0.1",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-lint": "^10.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-stringify": "^11.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "fast-uri": "^3.1.9",
+    "vite": "^8.3.8",
+    "source-map-js": "^1.2.2",
+    "minimatch": "^11.0.1",
+    "glob": "^14.0.2",
+    "katex": "^0.18.2"
+  }
+}
+{
+  "version": 1,
+  "current_project": "prj-0001",
+  "external_projects": {
+    "prj-0002": {
+      "path": "../specdojo-prj-0002",
+      "project_id": "prj-0002"
+    }
+  },
+  "projects": {
+    "prj-0001": {
+      "base_path": "docs/ja/projects/prj-0001",
+      "catalog_path": "010-deliverables-catalog",
+      "schedule_path": "schedule",
+      "execution_path": "execution",
+      "members_path": "030-project-management/pm-members.yaml",
+      "roles_path": "030-project-management/pm-roles.yaml",
+      "viewpoints_path": "030-project-management/pm-review-viewpoints.yaml",
+      "project_register_path": "controls/project-register",
+      "routines_path": "routines",
+      "jobs_path": "jobs",
+      "project_context": ["prj-overview"],
+      "run": {
+        "register_date_timezone": "Asia/Tokyo",
+        "exec_defaults": ".specdojo/exec-defaults.yaml"
+      },
+      "sync": {
+        "enabled": true
+      }
+    }
+  }
+}
+# Git hooks for development work

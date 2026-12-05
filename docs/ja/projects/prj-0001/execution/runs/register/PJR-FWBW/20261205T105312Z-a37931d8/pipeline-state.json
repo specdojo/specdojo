@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-FWBW",
+  "run_id": "pjr-fwbw-20261205T105312Z-a37931d8",
+  "updated_at": "2026-12-05T11:09:04.426Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T11:01:59.690Z",
+      "completed_at": "2026-12-05T11:04:51.206Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FWBW/20261205T105312Z-a37931d8/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "luna-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T11:06:55.667Z",
+      "completed_at": "2026-12-05T11:06:55.667Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FWBW/20261205T105312Z-a37931d8/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T11:08:44.993Z",
+      "completed_at": "2026-12-05T11:09:04.426Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FWBW/20261205T105312Z-a37931d8/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-FWBW/20261205T105312Z-a37931d8/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T11:01:59.666Z",
+      "notes": [
+        "前回の agy の executor は何も変えず出力も空で終わった（no output produced）。作業は何も入っていないので、完了条件のとおり最初から行う。"
+      ]
+    }
+  ]
+}
