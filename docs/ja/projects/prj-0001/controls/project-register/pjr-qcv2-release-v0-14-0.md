@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qcv2-release-v0-14-0
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T13:43:34Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T15:02:16Z"
+  conclusion: "v0.14.0 を公開した（specdojo 0.14.0・@specdojo/docs-site 0.9.1・@specdojo/docs-lint 0.6.1。PR #55 を main に merge し 5a83130ffc にタグ）。初めて tools/release/publish.mjs で公開した"
 ---
 
 # PJR-QCV2 v0.14.0 をリリースする
