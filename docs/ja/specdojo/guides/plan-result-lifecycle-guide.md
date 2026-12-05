@@ -66,10 +66,11 @@ execution/
 specdojo exec validate --project <project-id> --records-only
 ```
 
-次の過去の世代の記録は、通常の検査でも `--records-only` でもエラー・警告にしません。
+次の記録は、通常の検査でも `--records-only` でもエラー・警告にしません。
 
 - evidence 導入前: `plan.md` と `result.md` がそろい、`pipeline-state.json` と `evidence.json` がない run。
 - 移行で plan・result を集約した先行試行: `pipeline-state.json` と `evidence.json` があり、plan・result が両方なく、同じ出どころ・項目の別 run に plan・result の対がある run。
+- 止まって統合されなかった run: `plan.md`・`result.md`・`pipeline-state.json` がそろい、`evidence.json` がなく、`pipeline-state.json` のいずれかの段が `blocked` か `failed` で、`running` の段がない run。state が読めない・形が違う場合は除外しません。
 - 旧配置: `execution/exec/plans/`・`results/`・`evidence/` 配下。evidence や対になる記録がなくても検査対象から外します。
 
 このほか `execution: human` を明記した result は単独で正常とします。それ以外で `plan.md`・`result.md`・`evidence.json` が欠けた run は、通常は警告、`--records-only` では `ERROR:` と終了コード 1 で報告します。生成直後の plan 単独や中断中の run も含みます。ログと checkpoint は実行段に応じた任意の記録で、退避した試行も同じ run に保持できます。
