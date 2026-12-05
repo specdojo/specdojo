@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-c816-bps-config
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-30T14:34:45Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-05T23:04:24Z"
+  conclusion: BPS の文書（config-change-proposal-approval・config-change-evaluation・config-change-apply-verify）を作り、型の grade がすべて pass した
   derived_from:
     - PJR-AK5V
 ---
