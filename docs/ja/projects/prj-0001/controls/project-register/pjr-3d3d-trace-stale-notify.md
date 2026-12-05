@@ -15,6 +15,8 @@ specdojo:
   due_on: "2026-12-17"
   derived_from:
     - PJR-BEQ7
+  depends_on:
+    - PJR-QTTK
 ---
 
 # PJR-3D3D 古くなった文書を commit の hook・CI・dashboard・夜の routine で知らせる（BEQ7 の 2）

@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-BEQ7"]'
+- v: 1
+  id: reg_f82a070da837461d8e2e3c2fceada414
+  ts: "2026-12-05T04:58:46Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 照らした版の記録と一覧を使うため
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-QTTK"]'
+  previous_event_id: reg_0e3adb09ee484eeeb94dc63bdcd6c2dd
