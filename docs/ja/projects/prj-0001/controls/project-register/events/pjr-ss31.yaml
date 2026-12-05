@@ -64,3 +64,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_73601c582805463ca2d6d8a5d212ef4b
+- v: 1
+  id: reg_ee5da194f5db438aba8e6733c2d9f4f8
+  ts: "2026-12-05T05:00:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit ddcf641bae の差分、委譲の組み立て・誤り・一時ファイルの後始末の単体テスト 4 件。親の検証は統合で通った。executor は codex terra）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 外部の project への register add --batch で、呼び出し元が YAML を検証し、各項目の from・depends_on の別名を書き換えた一時ファイルを相手の CLI の --batch に渡すようにした。--type・--title の無い単体の起票と、不正な batch・古い相手の CLI は、相手を起動する前に誤りで止める。コマンドリファレンスに --batch の扱いを書いた
+  previous_event_id: reg_9f7f07c24d004fe3bbc7ef0802f3be96
