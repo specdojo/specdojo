@@ -83,3 +83,19 @@
       from: "-"
       to: "1 tool permission denial(s) in executor output (first: docs/ja/specdojo/guides/exec-config-guide.md:704:- edit の executor が `complete` と報告しても、runner は次のどちらかに当たる場合は成功とせず、同じく e…); executor reported comp…"
   previous_event_id: reg_c8df1c4e19ca459195bfaaf391f2e03e
+- v: 1
+  id: reg_87b10d2f14704c6584d103dbd987671f
+  ts: "2026-12-05T11:50:09Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "1 tool permission denial(s) in executor output (first: docs/ja/specdojo/guides/exec-config-guide.md:704:- edit の executor が `complete` と報告しても、runner は次のどちらかに当たる場合は成功とせず、同じく e…); executor reported comp…"
+      to: "-"
+  previous_event_id: reg_09e2b9fda1814d1cbd33bb772fb59796

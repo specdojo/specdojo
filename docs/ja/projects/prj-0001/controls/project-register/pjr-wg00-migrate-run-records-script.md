@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T11:00:09Z"
   due_on: "2026-12-17"
-  block_reason: "1 tool permission denial(s) in executor output (first: docs/ja/specdojo/guides/exec-config-guide.md:704:- edit の executor が `complete` と報告しても、runner は次のどちらかに当たる場合は成功とせず、同じく e…); executor reported comp…"
   derived_from:
     - PJR-FWBW
 ---
