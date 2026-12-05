@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: high
   registered_at: "2026-12-05T11:11:08Z"
+  completed_at: "2026-12-05T13:33:21Z"
+  conclusion: パスを限らず prj-0001 の develop をまるごと取り込み（9bcfde7a28）、FWBW の直しを受け取った。records-only の検査は通った
   derived_from:
     - prj-0001:PJR-FWBW
 ---

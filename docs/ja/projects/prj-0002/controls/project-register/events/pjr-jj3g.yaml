@@ -38,3 +38,22 @@
     - field: derived_from
       from: ""
       to: '["prj-0001:PJR-FWBW"]'
+- v: 1
+  id: reg_774c2ee03d6c4e1f95902d6b02f6ca2e
+  ts: "2026-12-05T13:33:21Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: indie の判断（案 B）で、QX7H・BPYT なども一緒に受け取るため develop をまるごと取り込んだ
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: パスを限らず prj-0001 の develop をまるごと取り込み（9bcfde7a28）、FWBW の直しを受け取った。records-only の検査は通った
+  previous_event_id: reg_51a3bbe8a0e8428496def088d5014c16
