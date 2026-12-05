@@ -2,8 +2,8 @@
 id: bps-init-optional-grade-criteria
 document: bps-init-optional
 path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
-graded_at: "2026-12-04T16:18:07.866Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:06:03.737Z"
+graded_by: opus-review-executor
 content_hash: 8bbb3144b3cd0266f4b3528a2e4ee5e9509f6093e1a22fa3609655bab57cc831
 summary:
   satisfied: 4
@@ -22,7 +22,7 @@ criteria:
       - PO
     viewpoint: vp-po-purpose-alignment
     status: unsatisfied
-    reason: U-04 で S-06・S-07 をプロセスの対象範囲に含めるかが未決であり、上位 CDFD と整合したスコープを承認できる状態に至っていない。
+    reason: U-04 で S-06・S-07 を上位の CDFD に加えるか本書から外すかが未決で、上位 CDFD と整合したスコープを承認できる状態になっていない。
   - id: DC-003
     text: システム設計・機能設計の入力として参照できること
     roles:
