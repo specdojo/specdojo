@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_8457e6cbebec472aa39e9fd9665eccc3
+- v: 1
+  id: reg_a438a5fd49a14063a86416d8695bb41f
+  ts: "2026-12-05T02:07:52Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit e35fe2e812 の差分と単体テスト、yaml-pages を作り直した後の検索で docs/ja/specdojo・templates・.agents は 0 件、src は互換の 3 か所。親の検証は統合で通った。executor は claude opus）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: docs/ja/specdojo・用語集・src の書き出しの文言の「実践の型」「遂行の技」「実践の進め方」を「型」「技」「流（進め方）」にそろえ、exec-templates の見出しを「進め方と型の適用」に変えた。runner は新旧の見出しを読み、古い見出しは非推奨（外す版は _UNDECIDED_）。executor が保護された設定のため残したオーケストレーターの本文の 2 か所は、オーケストレーターが feature ブランチで直し orchestrator:sync で wrapper と雛形を作り直した（bd73e77fb8）。置き換え後に残るのは src の互換の読み取りと非推奨の説明の 3 か所だけ
+  previous_event_id: reg_af98daf80e9a4562b03cab9ce9a9c261
