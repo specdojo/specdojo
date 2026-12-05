@@ -27,6 +27,10 @@ prj-0002 の develop の .specdojo/specdojo.config.json が current_project を 
 - オーケストレーターの調べ（2026-12-05）: prj-0002 の develop の設定は projects に prj-0001 と prj-0002 の両方を定義し、`current_project` が prj-0001、`external_projects` は無い。prj-0001 の develop の設定は projects に prj-0001 だけを定義し、`external_projects.prj-0002`（path ../specdojo-prj-0002）を宣言している。prj-0002 の作業ツリーで --project を付け忘れると prj-0001 を対象に動き、prj-0002 の作業ツリーにある古い prj-0001 の記録を相手にするおそれがある
 - オーケストレーターの確認（2026-12-05）: prj-0002 の develop の設定に、手元の設定で `external_projects.prj-0001` を足すと「`external_projects.prj-0001` collides with local project id prj-0001」で止まった
 - prj-0001 の側では、手元の設定を worktree ごとに持てるようにする todo（prj-0001:PJR-QX7H）を起票した
+- このマシンの前提（indie、2026-12-05）: 本体の作業ツリー（`../specdojo`）が prj-0001、linked worktree の `specdojo-prj-0002` が prj-0002 を扱う。CLI は linked worktree でも `external_projects` の `path` を主の作業ツリーから解決するため、案の `../specdojo-prj-0001` はこのマシンでは存在しない置き場になる。このマシンでは手元の設定で `external_projects.prj-0001.path` を `.`（主の作業ツリー）に差し替える
+- 今の CLI は linked worktree でも主の作業ツリーの手元の設定を読み、prj-0001 の作業ツリーと共有になる。そこに `external_projects.prj-0001` を足すと prj-0001 の側で local project id と衝突するため、worktree ごとの手元の設定（prj-0001:PJR-QX7H）が prj-0002 の develop に入るまで差し替えられない
+- `lefthook.yml` などが `--project prj-0001` を決め打ちしており、`projects.prj-0001` を外すと pre-push の hook が止まるおそれがある。本体のファイルのため prj-0001:PJR-BPYT で直す（2026-12-05 起票）
+- 設定の反映は、PJR-QX7H と PJR-BPYT が prj-0002 の develop に入ってから行う（indie の判断、2026-12-05）
 
 ## 3. 完了条件
 
