@@ -73,3 +73,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_3747be7598ff4e06a44beaef2e021936
+- v: 1
+  id: reg_4f3f44b0b84f40d3bd4834d4b2b8665a
+  ts: "2026-12-05T10:59:38Z"
+  action: wait
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
+  previous_event_id: reg_073c266f919846a9bda1fc2d6cfd4670
