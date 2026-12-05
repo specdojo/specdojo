@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-vzpf-bes-task-ready-selected-capacity-boundary
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-05T02:08:32Z"
+  completed_at: "2026-12-05T02:25:17Z"
+  conclusion: major 6 件のうち 5 件を直し、F016（並列選択の識別子）は bdd-exec-event に一括の要求の単位の項目が無いため、根拠を明記して制限事項に残した。実行枠不足は、今の実装（稼働枠による延期は対象を確定する前）に合わせて、確定前の見送りと確定後の繰り延べを分け、bes-task-ready-selected と bps-parallel-required の境界をそろえた
   derived_from:
     - PJR-V875
 ---
