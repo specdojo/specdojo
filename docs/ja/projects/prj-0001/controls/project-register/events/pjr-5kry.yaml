@@ -83,3 +83,16 @@
       from: "parent validation failed: test-unit"
       to: "-"
   previous_event_id: reg_94a7c51608df490393fe4885b6d08a49
+- v: 1
+  id: reg_8691426957dd414ea142206bb0337297
+  ts: "2026-12-05T13:12:48Z"
+  action: review
+  actor: terra-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_648d90ce39ef42428a82be0d26973a5b
