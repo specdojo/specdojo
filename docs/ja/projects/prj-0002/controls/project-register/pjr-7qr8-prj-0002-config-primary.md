@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: OPS
   registered_at: "2026-12-05T04:35:37Z"
   due_on: "2026-12-17"
-  block_reason: "executor validation failed or not run: npx specdojo config show"
 ---
 
 # PJR-7QR8 prj-0002 の develop の設定を、prj-0002 を主にし prj-0001 を外部の project とする形に直す
@@ -41,14 +40,113 @@ prj-0002 の develop の .specdojo/specdojo.config.json が current_project を 
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                          | 担当 | 状態 | メモ                                                                                         |
+| --- | ----------------------------------------------------------------------------- | ---- | ---- | -------------------------------------------------------------------------------------------- |
+| 1   | prj-0001 の定義に頼るものを洗い出し、表にする                                 | OPS  | done | 対応結果の 5.1. に記載                                                                       |
+| 2   | `.specdojo/specdojo.config.json` の変更の全文の案を書く                       | OPS  | done | 対応結果の 5.2. に記載。保護された設定のため executor は直さず、報告の `handoff` にも書いた  |
+| 3   | 直した後の確認（`config show` など）の手順を書く                              | OPS  | done | 対応結果の 5.3. に記載。設定を直す前の executor では実行できないため、反映後の確認として残す |
+| 4   | 設定の反映と反映後の確認（承認のもとオーケストレーターが feature ブランチで） | OPS  | open | executor は `.specdojo/` を変更できないため open のまま。反映は利用者の承認のもとで行う      |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. prj-0001 の定義に頼っているものの洗い出し
+
+prj-0002 の作業ツリーで prj-0001 の定義（`projects.prj-0001`）に頼る箇所を `grep` で調べた結果。`docs/` 配下の文書内の言及と `tests/` は対象外とした。
+
+| 箇所                                                                              | 頼り方                                                                       | 外した後の影響                            | 直し方の案                                                                                                    |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `lefthook.yml`（`git`・`register branch-guard`・push 検査）                       | `--project prj-0001` を固定で渡す                                            | あり（prj-0001 を解決できず失敗）         | `prj-0002` に直す。prj-0001 の記録も守る場合は prj-0001 側の作業ツリーの hook に任せる                        |
+| `.github/workflows/deploy.yml`                                                    | prj-0001 の統合ブランチを手元に作る（`derived_from` の確認用）               | 設定には頼らない                          | 変更なし。外部の project の参照に直した後で不要になるかは別に確かめる                                         |
+| `.github/workflows/onboarding.yml`                                                | `register add --project prj-0001` と `exec validate --project prj-0001`      | あり                                      | CI は onboarding 用の新規リポジトリでの検証であり、本体の設定に頼らないか確認し、頼るなら `prj-0002` に直す   |
+| `.devcontainer/specdojo-routine.cron`                                             | `routine run --project prj-0001 --due`                                       | あり（prj-0002 に routine は無い）        | prj-0001 の routine は prj-0001 の作業ツリーで動かす。prj-0002 の側では cron を外すか対象を変える             |
+| `.specdojo/index-config.yaml`                                                     | `docs/ja/projects/prj-0001/030-project-management/pm-review-viewpoints.yaml` | あり（ファイルが無ければ index が止まる） | prj-0001 の作業ツリーに依存するため、prj-0002 の viewpoints へ置き換えるか、外部の project の参照に直す       |
+| `tools/grade/run-per-document.sh`                                                 | `--project` の既定が prj-0001                                                | あり                                      | 既定を `prj-0002` にするか、`--project` を必須にする                                                          |
+| `AGENTS.md`・`CLAUDE.md`                                                          | prj-0001 のオーケストレーターが運用メモを読む記述                            | なし（記述のみ）                          | prj-0001 の記述として残す。prj-0002 用の記述の要否は別途判断する                                              |
+| `package.json` の scripts                                                         | `prj-0001` を指す記述は無い                                                  | なし                                      | 変更なし                                                                                                      |
+| 文書サイトのビルド・型の参照                                                      | `prj-0001` の指定を持つ scripts・設定は見つからなかった                      | なし                                      | 変更なし                                                                                                      |
+| `.specdojo/exec-defaults.yaml`・`.specdojo/index-config.yaml` 以外の `.specdojo/` | `prj-0001` の指定は無い                                                      | なし                                      | 変更なし                                                                                                      |
+| `.claude/`・`.agents/`・`.codex/`・`.opencode/` の agent・skill・rules            | prj-0001 のオーケストレーター・release skill が prj-0001 を前提にしている    | prj-0002 では使わない                     | 変更なし（prj-0001 専用）                                                                                     |
+| `docs/ja/projects/prj-0001/`（作業ツリー内の古い記録）                            | `projects.prj-0001` の `base_path` が指す                                    | 外すと参照されなくなる                    | develop から prj-0001 の記録を取り除く扱いは別項目で判断する。外部の project は `../specdojo-prj-0001` を指す |
+
+_ASSUMPTION_: 上の表は文字列検索による洗い出しで、`src/` が `current_project` の既定を暗黙に使う箇所までは追っていない。反映後の確認（5.3.）で `--project` 省略時の動作を確かめる。
+
+### 5.2. `.specdojo/specdojo.config.json` の変更の案
+
+`current_project` を `prj-0002` に変え、`external_projects` を足し、`projects.prj-0001` を外す。全文の案は次のとおり。
+
+```json
+{
+  "version": 1,
+  "current_project": "prj-0002",
+  "external_projects": {
+    "prj-0001": {
+      "path": "../specdojo-prj-0001",
+      "project_id": "prj-0001"
+    }
+  },
+  "projects": {
+    "prj-0002": {
+      "base_path": "docs/ja/projects/prj-0002",
+      "members_path": "030-project-management/pm-members.yaml",
+      "project_register_path": "controls/project-register",
+      "project_context": ["prj-overview"],
+      "repos": [
+        {
+          "name": "specdojo-lp",
+          "path": "../specdojo-lp",
+          "integration_branch": "develop"
+        },
+        {
+          "name": "specdojo-assets",
+          "path": "../specdojo-assets",
+          "integration_branch": "develop"
+        }
+      ],
+      "run": {
+        "register_date_timezone": "Asia/Tokyo",
+        "exec_defaults": ".specdojo/exec-defaults.yaml",
+        "parent_validations": [
+          { "id": "format-check", "repo": "specdojo-lp" },
+          { "id": "lint-md", "repo": "specdojo-lp" },
+          { "id": "lint-ts", "repo": "specdojo-lp" },
+          { "id": "typecheck", "repo": "specdojo-lp" },
+          { "id": "build", "repo": "specdojo-lp" }
+        ]
+      }
+    }
+  }
+}
+```
+
+注意点は次のとおり。
+
+- `external_projects.prj-0001` は `projects.prj-0001` と同じ名前だと「collides with local project id」で止まるため、`projects` から prj-0001 を外すことが前提になる。
+- prj-0001 側の develop の設定は `external_projects.prj-0002`（`../specdojo-prj-0002`）を宣言している。本設定の `path` は完了条件の既定の置き場 `../specdojo-prj-0001` とした。
+- 外した後の設定では、5.1. の表で「あり」とした `lefthook.yml`・`index-config.yaml`・cron などが prj-0001 を解決できなくなる。反映と同じ feature ブランチで、表の「直し方の案」に従って直す。
+- prj-0001 の `catalog_path`・`schedule_path`・`routines_path` などは prj-0002 の側では不要になる。
+
+### 5.3. 反映後の確認手順
+
+設定の反映後、prj-0002 の作業ツリーで次を実行し、いずれも通ること、`--project` を付けないときに prj-0002 が対象になることを確かめる。
+
+```sh
+npx specdojo config show
+npx specdojo register build --project prj-0002
+npx specdojo register add --project prj-0002 --dry-run --type todo --title "確認"
+npx specdojo register build
+```
+
+`../specdojo-prj-0001` が無い環境では、外部の project の警告（WARN）が出るが、prj-0002 の操作は通る想定。
+
+### 5.4. 残課題
+
+- 設定の反映は executor では行えない（`.specdojo/` は保護）。利用者の承認のもとオーケストレーターが feature ブランチで反映し、続けて 5.1. の「あり」の箇所を直す。
+- 5.3. の確認は反映後に行う。
+
+### 5.5. CHANGELOG に書く事項
+
+なし
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0002:pjr-index]]
