@@ -57,3 +57,16 @@
       from: ""
       to: 対応方針
   previous_event_id: reg_4f50858a160243ebb6aaa658b99d5e3f
+- v: 1
+  id: reg_fd41073bf9784731bf8314b8b92ab153
+  ts: "2026-12-05T12:40:27Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: オーケストレーターの再現の結果と、利用者が選んだ案 A で対応方針と完了条件を書き直す
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_1b31d4c3fa544601b231974076ae33c6
