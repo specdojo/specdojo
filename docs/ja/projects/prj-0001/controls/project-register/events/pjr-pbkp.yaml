@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_50c3c5e48ee7493a96c05626d7805316
+- v: 1
+  id: reg_c35eb66d69184ef88548ebe6ce454ba1
+  ts: "2026-12-05T23:03:33Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "文書の作成は 2026-11-30 の exec run で親の検証を通っている。統合の後にオーケストレーターが流す型の grade（2026-12-05 夜、opus-review-executor、列 q-bps-grade-20261205）で全文書が pass した: bps-register-required=91(draft) bps-register-response=92(draft) bps-register-resume-audit=90(draft)。照合の食い違いは PJR-AK5V で扱った"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: BPS の文書（register-required・register-response・register-resume-audit）を作り、型の grade がすべて pass した
+  previous_event_id: reg_dd2e38aeff1742a385bce397ac764524

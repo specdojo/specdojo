@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_c4964bce7b0640349ded054debd0bcaa
+- v: 1
+  id: reg_5cce02c724c541d1b5fc4f4c498f1aa9
+  ts: "2026-12-05T23:03:45Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "文書の作成は 2026-11-30 の exec run で親の検証を通っている。統合の後にオーケストレーターが流す型の grade（2026-12-05 夜、opus-review-executor、列 q-bps-grade-20261205）で全文書が pass した: bps-planning-catalog-strategy-update=90(draft) bps-planning-schedule-event-update=95(draft)。照合の食い違いは PJR-AK5V で扱った"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: BPS の文書（planning-catalog-strategy-update・planning-schedule-event-update）を作り、型の grade がすべて pass した
+  previous_event_id: reg_f3952ed2483d4b63a3fe4287b9495d2d

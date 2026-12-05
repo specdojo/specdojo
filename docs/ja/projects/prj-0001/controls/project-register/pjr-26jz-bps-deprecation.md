@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-26jz-bps-deprecation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: BA
   registered_at: "2026-11-30T14:31:17Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-05T23:04:34Z"
+  conclusion: BPS の文書（deprecation-process・deprecation-storage）を作り、型の grade がすべて pass した
   derived_from:
     - PJR-AK5V
 ---
