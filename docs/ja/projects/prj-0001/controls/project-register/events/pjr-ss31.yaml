@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_5eae3d559a474bf79d4252fb8794f669
+  ts: "2026-12-05T04:52:18Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 外部の project への register add --batch が type を渡さず pjr-undefined-template で落ちる
+    - field: description
+      from: ""
+      to: register add --project `<外部の project>` --batch を使うと、外部の project への委譲が --batch の中身を渡さず、type が undefined のまま相手の CLI が起動されて pjr-undefined-template.md が見つからないとして落ちる
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: 外部の project への --batch の委譲の不具合を起票する。担当は DEV、期限は 12/17","再現（2026-12-05、オーケストレーター）: prj-0001 の作業ツリーで npx specdojo register add --project prj-0002 --batch `<YAML>` --commit を流すと「Template not found: pjr-undefined-template.md」で落ちた。同じ内容を --type などのフラグで 1 件ずつ渡すと起票できた（prj-0002:PJR-F7HY）","原因の見立て: src/register/external-project.ts の buildExternalRegisterAddArgs は opts.type・title などの個々のフラグだけから相手の CLI の引数を組み立て、--batch を扱わない。--batch のときは opts.type が undefined のまま --type に渡る"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
