@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: OPS
   registered_at: "2026-12-05T04:35:37Z"
   due_on: "2026-12-17"
+  block_reason: "executor validation failed or not run: npx specdojo config show"
 ---
 
 # PJR-7QR8 prj-0002 の develop の設定を、prj-0002 を主にし prj-0001 を外部の project とする形に直す

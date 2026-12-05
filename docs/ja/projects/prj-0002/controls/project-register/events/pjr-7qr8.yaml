@@ -38,3 +38,32 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_3dc70935358b479aafaf5628cfdce8c2
+  ts: "2026-12-05T04:36:26Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_c2ca78a142e74e3da48ecdb1e41fe197
+- v: 1
+  id: reg_43d59be82b03449fb1744505bf90c64d
+  ts: "2026-12-05T04:39:35Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: npx specdojo config show"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: npx specdojo config show"
+  previous_event_id: reg_3dc70935358b479aafaf5628cfdce8c2
