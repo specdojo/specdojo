@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qttk-trace-stale-baseline
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-05T04:58:09Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T05:30:06Z"
+  conclusion: evidence_refs に任意の symbol（トップレベルの関数・クラスなど、TypeScript・JavaScript だけ）を足し、prettier の typescript-estree で整形を除いた構文の単位のハッシュを取る。照らした版の記録（evidence_baseline）を grade の結果に置き、grade の pass と trace confirm（理由と --by を残す）で更新する。trace stale が、変わった・足した・外した根拠と、その後に根拠を変えた commit を一覧にする。今のリポジトリでは記録はまだ 0 件（no-baseline 66）
   derived_from:
     - PJR-BEQ7
 ---
