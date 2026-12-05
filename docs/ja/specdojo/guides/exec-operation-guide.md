@@ -98,7 +98,7 @@ worktree の checkpoint 作成時に root の index に staged 変更がある�
 
 grade の結果・完了条件・未完了段のサイドカー（`execution_path/grade/results/`、`criteria/`、`pipeline/`）の未コミット変更も checkpoint に含めます。worktree は分岐前の評価結果を読み取り、更新したサイドカーを統合します。分岐後に root で同じサイドカーが更新された場合は、古い評価で上書きしないよう統合を止めます。両側の評価対象と内容を照合してから再開してください。
 
-register・schedule の worktree 統合は、merge 対象と重ならない root の変更を commit に含めず、stage 済み・未 stage の内容を保持します。run と並べて grade を流し、結果と criteria も記録する場合は `grade run --commit` を指定します。評価の実行中は統合を待たせず、反映と commit の区間だけ登録簿の記帳・統合と同じ lifecycle の枠を取ります。同じサイドカーの更新が重なる場合は、上記の照合が必要です。詳しくは [[specdojo:command-reference|コマンドリファレンス]] の「grade」を参照してください。
+register・schedule の worktree 統合は、merge 対象と重ならない root の変更を commit に含めず、stage 済み・未 stage の内容を保持します。run と並べて grade を流し、結果と criteria も記録する場合は `grade run --commit` を指定します。作業ツリーに grade の結果を書きたくない場合は `grade run --worktree`（または `run.grade_execution: worktree`）で、専用の worktree で評価して最後に 1 回で取り込みます。夜の列で複数の文書を評価するときは、文書ごとに段を並べず、`--path` を繰り返した 1 回の `grade run --worktree` にします。評価の実行中は統合を待たせず、反映と commit の区間だけ登録簿の記帳・統合と同じ lifecycle の枠を取ります。同じサイドカーの更新が重なる場合は、上記の照合が必要です。詳しくは [[specdojo:command-reference|コマンドリファレンス]] の「grade」を参照してください。
 
 schedule の review 前の評価は、同じ package の `grade run` を起動します。最新の評価結果は再利用し、必要な評価では選択済み review agent の実体名と起動設定を引き継ぎます。開発用スクリプトの配置は不要です。失敗時は対象文書と理由を review plan に示し、review が評価結果の鮮度・利用可否を判断します。`viewpoints_path` がない project では同梱の `specdojo:pm-review-viewpoints` を参照し、固有の差分が必要なら設定したパスへ `config scaffold --viewpoints --project <id>` で雛形を生成します。
 

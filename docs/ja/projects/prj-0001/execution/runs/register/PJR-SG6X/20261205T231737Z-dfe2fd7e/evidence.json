@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-SG6X",
+  "run_id": "pjr-sg6x-20261205T231737Z-dfe2fd7e",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-05T23:18:43.209Z",
+    "completed_at": "2026-12-05T23:29:57.650Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-sg6x-grade-commit-batch.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/jobs/job-grade-deliverable.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/jobs/job-grade-kata.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/exec-config-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/exec-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/specdojo/schemas/v1/exec-defaults.schema.yaml",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/agent-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/grade/command-run.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/grade/command-shared.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/grade/run.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/review/grade.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/agent-plan.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/specdojo.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/agent-config.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/review/grade.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/grade-worktree.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/grade/integration-message.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/grade/run-worktree.integration.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-sg6x-grade-commit-batch.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/jobs/job-grade-deliverable.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/jobs/job-grade-kata.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/exec-config-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/exec-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/specdojo/schemas/v1/exec-defaults.schema.yaml",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/agent-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/grade/command-run.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/grade/command-shared.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/grade/run.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/review/grade.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/agent-plan.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/specdojo.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/agent-config.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/review/grade.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/grade-worktree.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/grade/integration-message.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/grade/run-worktree.integration.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 19,
+    "summary": ".../pjr-sg6x-grade-commit-batch.md                 |  88 +++++++-\n .../20261205T231737Z-dfe2fd7e/pipeline-state.json  |  10 +-\n .../prj-0001/jobs/job-grade-deliverable.yaml       |   4 +-\n docs/ja/projects/prj-0001/jobs/job-grade-kata.yaml |   4 +-\n docs/ja/specdojo/guides/exec-config-guide.md       |   2 +\n docs/ja/specdojo/guides/exec-operation-guide.md    |   2 +-\n docs/ja/specdojo/references/command-reference.md   |  14 ++\n docs/specdojo/schemas/v1/exec-defaults.schema.yaml |   8 +\n src/exec/agent-config.ts                           |  15 ++\n src/grade/command-run.ts                           |  16 +-\n src/grade/command-shared.ts                        |   2 +-\n src/grade/run.ts                                   | 234 +++++++++++++++++++--\n src/review/grade.ts                                |   3 +\n src/shared/agent-plan.ts                           |  29 +++\n src/specdojo.ts                                    |   3 +\n tests/src/exec/agent-config.test.ts                |  14 ++\n tests/src/review/grade.test.ts                     |   1 +\n 17 files changed, 416 insertions(+), 33 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/grade/run-worktree.integration.test.ts",
+      "status": "passed",
+      "summary": "6 tests passed（worktree での 1 回の取り込み、設定 worktree、途中で止まったときの取り込みと再開、統合先とぶつかったとき、--in-place と設定なしのとき）"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/grade",
+      "status": "passed",
+      "summary": "3 files / 18 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/grade/integration-message.test.ts tests/src/exec/agent-config.test.ts tests/src/grade/run.test.ts",
+      "status": "passed",
+      "summary": "93 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/review/grade.test.ts tests/src/routine/routine.test.ts tests/src/dashboard/dashboard.test.ts tests/src/exec/agent-config.test.ts",
+      "status": "passed",
+      "summary": "147 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc -b",
+      "status": "passed",
+      "summary": "型エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/exec-config-guide.md docs/ja/specdojo/guides/exec-operation-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-sg6x-grade-commit-batch.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run -s validate:history-links",
+      "status": "passed",
+      "summary": "変更した個票を含め exit 0"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/jobs/*.yaml",
+      "status": "passed",
+      "summary": "整形済み"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 52 problems (0 errors, 52 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8881 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8881 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 9ms\n[parent-validation:test-file] \n… output omitted …\n\"file\":\"tests/src/exec/register-plan-escape.test.ts\",\"duration_ms\":1572}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  08:30:26\n   Duration  2.69s (transform 47%, tests 38%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/exec-defaults.schema.yaml): exit 0: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integrat\n… output omitted …\neration\":\"fixture\",\"duration_ms\":15,\"event_loop_delay_max_ms\":0}\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nTo /tmp/specdojo-register-pipeline-e2e-wt-l7rEot/remote.git\n * [new branch]      project/test/register -> project/test/register\nInvalid register item files:\npjr-ab12-pipel…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/exec-defaults.schema.yaml"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/exec-defaults.schema.yaml): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-SG6X\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/reporter.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/exec/reporter.test.ts (136 tests) 73ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/exec/reporter.test.ts\",\"duration_ms\":7\n… output omitted …\n, resolved to /tmp/specdojo-repo-resolver-dU2gb8/app2). Operations using this repository will fail.\nWARN: projects.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-repo-resolver-N7ipco/other). Operations using this repository will fail.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN: …",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/exec-defaults.schema.yaml"
+      }
+    }
+  ],
+  "final_message": "grade run に --worktree / --in-place と exec-defaults の run.grade_execution（未設定は in-place）を追加した。worktree では文書ごとに worktree のブランチへ commit し、run の最後に 1 件へ畳んで現在のブランチへ 1 回で取り込む（件名に run id と文書数、本文に一覧）。途中で止まっても済んだ分を取り込み、同じ run id で再開できる。統合先とぶつかったときは取り込まずに worktree を残して止まる。exec の worktree の中で動く review 前の grade と job-grade-kata / job-grade-deliverable には --in-place を付けた。--path のヘルプを繰り返しの指定と分かる説明にした。統合テスト・単体テスト、コマンドリファレンス・exec 設定ガイド・exec 運用ガイド、個票の対応結果（使い回した部品の表、入口の表、CHANGELOG の文案）を更新した。",
+  "completion_status": "complete",
+  "handoff": [
+    "保護された設定の案（反映はオーケストレーター）: .specdojo/exec-defaults.yaml の run を次の全文にする。\n# register 項目は失敗時の変更と再開用 checkpoint を隔離するため、既定で task worktree\n# を使う。短時間の軽微な作業を現在の作業ツリーで行う場合だけ --in-place を明示する。\n# grade run も既定で worktree で評価し、結果を run の最後に 1 回で取り込む（PJR-SG6X）。\nrun:\n  register_execution: worktree\n  grade_execution: worktree\n個票の作業内容 No 7 はこのため open のまま残した。",
+    "`grade run` は `exec stop` などの中断の合図を見ていない（in-place も同じ）。強制終了の後は、同じ `--run-id` の再実行で残った worktree から取り込む。この経路は統合テストでは確かめていない。",
+    "CHANGELOG の文案は個票の「CHANGELOG に書く事項」にある（区分は主に「追加」、review 前の grade・job の --in-place と --path のヘルプは「変更」）。CHANGELOG.md は変えていない。",
+    "job-grade-kata / job-grade-deliverable の run.idempotency_key（command-v10）は上げていない。--in-place は設定が無い今の動きと同じで、同じ Run の再試行の結果を変えないため。",
+    "tmp/run-worktree-append.ts（作業用のファイル）は削除の承認が要ったため残っている。tmp/ 配下なので commit には入らない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-SG6X/20261205T231737Z-dfe2fd7e/executor.log",
+      "bytes": 9147,
+      "truncated": false
+    }
+  ]
+}

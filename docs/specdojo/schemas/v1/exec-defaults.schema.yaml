@@ -342,6 +342,14 @@ $defs:
           Default execution location for `exec run --register`. `--worktree` and `--in-place`
           override this value. When omitted, the historical `in-place` behavior is retained for
           compatibility with existing repositories.
+      grade_execution:
+        type: string
+        enum: [in-place, worktree]
+        description: >
+          Default execution location for `grade run`, named after `register_execution`.
+          `--worktree` and `--in-place` override this value. With `worktree`, grade results are
+          committed on a dedicated worktree branch and integrated into the current branch once at
+          the end of the run. When omitted, the historical `in-place` behavior is retained.
       register_post_review:
         type: boolean
         default: false

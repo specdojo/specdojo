@@ -432,6 +432,8 @@ pipeline:
 
 `run.register_execution` は、`exec run --register` の既定の実行場所です。`worktree` または `in-place` を指定します。省略時は既存リポジトリとの互換性のため `in-place` です。CLI の `--worktree` / `--in-place` は設定を上書きし、同時指定はエラーになります。
 
+`run.grade_execution` は、`grade run` の既定の実行場所です。`run.register_execution` と同じく `worktree` または `in-place` を指定し、省略時は従来どおり `in-place` です。CLI の `--worktree` / `--in-place` が設定を上書きします。`worktree` では、結果を専用の worktree のブランチへ commit し、run の最後に現在のブランチへ 1 回で取り込むため、流している間も作業ツリーが clean のまま保たれます。exec の worktree の中で動く入口（review 前の grade、`job-grade-kata`・`job-grade-deliverable`）は `--in-place` を明示しており、この設定に影響されません。取り込みの詳細は [[specdojo:command-reference|CLI コマンドリファレンス]] の `grade run` を参照してください。
+
 `run.register_post_review` は、register の worktree 統合後に読み取り専用 review pipeline を実行し、todo / issue を verdict に応じて自動 close または `waiting` へ遷移するかを指定する boolean です。既定は `false` です。CLI の `--post-review` でもその run だけ有効にできます。review executor の既定は `claude-expert-review-executor` で、`--review-by` が優先されます。詳しい判定と、runner 自身を変更した項目を自動 close しない規則は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照してください。
 
 `run.max_concurrent_runs` は、同じ project で同時に動かせる `exec run` プロセスの数の上限です。最初の run と、register の worktree 実行へ `--join` で合流する run の合計で数えます。正の整数だけを指定でき、省略時や不正な値の場合は `4` です。`1` を指定すると `--join` は無効になります。現在の使用数は `exec slots --project <project-id>` で確認できます。

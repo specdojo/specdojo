@@ -1193,6 +1193,20 @@ specdojo grade validate --target kata --project prj-0001
 specdojo grade run --target deliverable --project prj-0001 --path <document.md> --run-id quality-check --commit
 ```
 
+`grade run` の実行場所は、`exec run --register` と同じく `--worktree` / `--in-place` で選びます。どちらも付けないときは `.specdojo/exec-defaults.yaml` の `run.grade_execution`（`worktree` / `in-place`）に従い、未設定時は従来どおり `in-place` です。同時指定はエラーになります。`--dry-run` は選んだ実行場所を `[dry-run] execution=<mode>` で表示し、worktree を作りません。
+
+worktree のときは、現在のブランチから `exec/<project-id>-grade-<run-id>` の worktree を `run.worktree_base` 配下に作り（同じ run ID の再開では残っている worktree を使います）、その中で評価します。`--commit` の有無にかかわらず、文書ごとの結果・criteria・pipeline の記録を worktree のブランチへ commit します。commit しないと worktree を消したときに結果が失われるためです。run の最後に、ブランチの commit を 1 件に畳んで現在のブランチへ 1 回で取り込みます。件名は `chore(grade): record <run-id> (<件数> documents)` で、本文に評価した文書の一覧（20 件を超える分は件数だけ）を書きます。現在のブランチが worktree を作った時点から進んでいなければ fast-forward、進んでいれば同じメッセージの `--no-ff` merge です。流している間、現在の作業ツリーには Git の管理外の run 記録（`run.json` など）と lock 以外を書きません。
+
+途中で止まった場合（agent の失敗・連続失敗の上限・rate limit）も、済んだ文書の分を取り込んでから元の終了コードで止まり、失敗した文書の pipeline の記録も同じ取り込みに含めます。取り込みの後は worktree とブランチを消し、run 記録を現在の作業ツリーに写すため、同じ `--run-id` の再実行で残りから再開できます。統合先で同じ結果が先に変わっていて取り込めない場合や、process が強制終了された場合は、取り込まずに worktree を残します。前者は残した worktree とブランチ、片付けのコマンド（`git worktree remove --force <path> && git branch -D <branch>`）を標準エラーに出して終了コード 1 で止まります。原因を解いてから同じ `--run-id` で再実行すると、残した worktree から取り込みます。
+
+夜の列で複数の文書を評価するときは、文書ごとに `grade run` を並べず、`--path` を繰り返して 1 回の run で流します。
+
+```bash
+specdojo grade run --target kata --worktree --run-id bps-nightly \
+  --path docs/ja/specdojo/rulebooks/bps-rulebook.md \
+  --path docs/ja/specdojo/samples/bps-sample.md
+```
+
 ネイティブ経路は `--stages 1` と機械 reporter を扱います。`--reference` と `--embed-documents` は plan に反映し、`--kind` は kata の `rulebook` / `recipe` / `sample` / `template` / `all`（既定）を選びます。失敗した文書と理由は run 記録に残し、終了コード 1 を返します。`--max-stage-failures`（既定 3）に達するまでは未完了段を再開できます。`grade run` は翻訳の段を持ちません。finding は日本語の正本で書かれるため通常は翻訳が要らず、旧結果の英語の正本が再掲された場合だけ、必要に応じて `translation-plan` / `localize` で表示用の `message_ja` を作ります。開発用シェルの実験的な 3 段構成は CLI の対象外です。
 
 宣言済み `project.repos` 配下の Markdown は、プロジェクトリポジトリから `../product/docs/document.md` のように指定できます。宣言外のリポジトリや symlink による範囲外への参照は拒否します。

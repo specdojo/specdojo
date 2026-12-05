@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import type { GradeAgentRuntime } from "../shared/agent-plan.js";
+import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import type { GradeAgentRuntime, GradeExecution } from "../shared/agent-plan.js";
+import { gitResult } from "../shared/git.js";
 import { getProjectExecutionPath, specdojoRootDir } from "../shared/specdojo-config.js";
 import { delay, LOCK_POLL_MS, tryAcquireLock, releaseLock } from "../shared/cross-process-lock.js";
 import { applyGradeSubmission, buildGradeSubmissionFromAnalysis } from "./apply.js";
@@ -51,6 +52,11 @@ export type GradeRunOptions = GradeTargetFilters & {
   limit?: number;
   dryRun?: boolean;
   execDefaultsPath?: string;
+  /**
+   * Where to grade. Omitted follows `run.grade_execution` in exec-defaults, then in-place.
+   * Worktree runs always commit on the worktree branch and integrate once at the end.
+   */
+  execution?: GradeExecution;
 };
 
 type DocumentRun = {
@@ -101,6 +107,51 @@ function perKindReference(documentPath: string): string | undefined {
   return undefined;
 }
 
+// The execution location does not change what is graded: a run id resumes in either mode.
+const REQUEST_EXCLUDED_OPTIONS = new Set([
+  "dryRun",
+  "ifBusy",
+  "commit",
+  "execution",
+  "worktree",
+  "inPlace",
+]);
+
+type ProjectConfig = ReturnType<typeof resolveProject>["project"];
+
+function gradeExecDefaultsPath(opts: GradeRunOptions, project: ProjectConfig): string | undefined {
+  return (
+    opts.execDefaultsPath ??
+    (project.run?.exec_defaults ? resolve(specdojoRootDir(), project.run.exec_defaults) : undefined)
+  );
+}
+
+/** Absolute run state directory under the current repository root. */
+function gradeRunDirectory(opts: GradeRunOptions, project: ProjectConfig): string {
+  return resolveSafeRepositoryPath(
+    opts.workDir ??
+      join(getProjectExecutionPath(project), "grade", "generated", "runs", opts.runId),
+    "--work-dir",
+  );
+}
+
+function resolveGradeExecutionMode(
+  opts: GradeRunOptions,
+  runtime: GradeAgentRuntime,
+): GradeExecution {
+  if (opts.execution !== undefined) {
+    if (opts.execution !== "in-place" && opts.execution !== "worktree")
+      throw new Error("Invalid execution; expected in-place or worktree");
+    return opts.execution;
+  }
+  if (!runtime.resolveExecution) return "in-place";
+  const { id, project } = resolveProject(opts.project);
+  return runtime.resolveExecution({
+    project: id,
+    execDefaultsPath: gradeExecDefaultsPath(opts, project),
+  });
+}
+
 const digest = (value: unknown): string =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
@@ -126,8 +177,12 @@ export async function runGrade(
 ): Promise<{ documents: DocumentRun[] }> {
   if (opts.ifBusy !== undefined && opts.ifBusy !== "fail" && opts.ifBusy !== "wait")
     throw new Error("Invalid --if-busy; expected fail or wait");
+  const execution = resolveGradeExecutionMode(opts, runtime);
   // Serialize all runs for a project: different run ids still write the same canonical sidecars.
-  if (opts.dryRun) return runGradeUnlocked(opts, runtime);
+  if (opts.dryRun) {
+    process.stdout.write(`[dry-run] execution=${execution}\n`);
+    return runGradeUnlocked(opts, runtime);
+  }
   const { project } = resolveProject(opts.project);
   const lockPath = resolveSafeRepositoryPath(
     join(getProjectExecutionPath(project), "grade", "generated", "run.lock"),
@@ -146,7 +201,9 @@ export async function runGrade(
   if (!lock)
     throw new Error("grade run is busy for this project; retry after the active run finishes");
   try {
-    return await runGradeUnlocked(opts, runtime);
+    return execution === "worktree"
+      ? await runGradeInWorktree(opts, runtime)
+      : await runGradeUnlocked(opts, runtime);
   } finally {
     releaseLock(lock);
   }
@@ -155,6 +212,7 @@ export async function runGrade(
 async function runGradeUnlocked(
   opts: GradeRunOptions,
   runtime: GradeAgentRuntime,
+  requestOptionsSource: GradeRunOptions = opts,
 ): Promise<{ documents: DocumentRun[] }> {
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(opts.runId)) throw new Error("Invalid --run-id");
   const kind = opts.kind ?? "all";
@@ -197,15 +255,8 @@ async function runGradeUnlocked(
   const { id: projectId, project } = resolveProject(opts.project);
   const viewpoints = loadViewpoints(projectId);
   const executionPath = getProjectExecutionPath(project);
-  const execDefaultsPath =
-    opts.execDefaultsPath ??
-    (project.run?.exec_defaults
-      ? resolve(specdojoRootDir(), project.run.exec_defaults)
-      : undefined);
-  const directory = resolveSafeRepositoryPath(
-    opts.workDir ?? join(executionPath, "grade", "generated", "runs", opts.runId),
-    "--work-dir",
-  );
+  const execDefaultsPath = gradeExecDefaultsPath(opts, project);
+  const directory = gradeRunDirectory(opts, project);
   const statePath = join(directory, "run.json");
   // Review preparation runs in the integration worktree. Its failures must never mutate
   // shared retry state that another task may already have included in its checkpoint.
@@ -213,9 +264,7 @@ async function runGradeUnlocked(
     ? join(directory, "pipeline")
     : undefined;
   const requestOptions = Object.fromEntries(
-    Object.entries(opts).filter(
-      ([key]) => key !== "dryRun" && key !== "ifBusy" && key !== "commit",
-    ),
+    Object.entries(requestOptionsSource).filter(([key]) => !REQUEST_EXCLUDED_OPTIONS.has(key)),
   );
   const request = digest({ ...requestOptions, project: projectId });
   let state: RunState;
@@ -617,4 +666,155 @@ async function runGradeUnlocked(
     );
   }
   return { documents: state.documents };
+}
+
+const INTEGRATION_MESSAGE_LISTED = 20;
+// commitlint の body-max-line-length（100）に収める。
+const INTEGRATION_MESSAGE_LINE_MAX = 100;
+
+/** Message of the single integration commit: run id, document count, and a bounded list. */
+export function gradeIntegrationMessage(runId: string, paths: string[]): string {
+  const noun = paths.length === 1 ? "document" : "documents";
+  const subject = `chore(grade): record ${runId} (${paths.length} ${noun})`;
+  if (paths.length === 0) return subject;
+  const line = (text: string) => {
+    const chars = [...text];
+    return chars.length <= INTEGRATION_MESSAGE_LINE_MAX
+      ? text
+      : `${chars.slice(0, INTEGRATION_MESSAGE_LINE_MAX - 1).join("")}…`;
+  };
+  const listed = paths.slice(0, INTEGRATION_MESSAGE_LISTED).map((path) => line(`- ${path}`));
+  const rest = paths.length - listed.length;
+  return [subject, "", ...listed, ...(rest > 0 ? [`- … and ${rest} more`] : [])].join("\n");
+}
+
+function readRunDocuments(statePath: string): DocumentRun[] {
+  if (!existsSync(statePath)) return [];
+  const stored: unknown = JSON.parse(readFileSync(statePath, "utf8"));
+  if (!stored || typeof stored !== "object" || !("documents" in stored)) return [];
+  return Array.isArray(stored.documents) ? (stored.documents as DocumentRun[]) : [];
+}
+
+function isIgnoredInRepository(repoRoot: string, path: string): boolean {
+  return gitResult(repoRoot, ["check-ignore", "-q", "--", relative(repoRoot, path)]).status === 0;
+}
+
+/**
+ * Grade in a dedicated worktree (PJR-SG6X). Documents are committed one by one on the worktree
+ * branch so an interrupted run keeps the finished ones, and the branch is integrated into the
+ * current branch once at the end, also when the run stopped early. The current working tree only
+ * receives the ignored run state, so it stays clean while the run is in progress.
+ */
+async function runGradeInWorktree(
+  opts: GradeRunOptions,
+  runtime: GradeAgentRuntime,
+): Promise<{ documents: DocumentRun[] }> {
+  const worktreeRuntime = runtime.worktree;
+  if (!worktreeRuntime) throw new Error("grade run --worktree is not available in this runtime");
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(opts.runId)) throw new Error("Invalid --run-id");
+  const repoRoot = specdojoRootDir();
+  const { id: projectId, project } = resolveProject(opts.project);
+  const runDirectory = relative(repoRoot, gradeRunDirectory(opts, project));
+  const rootRunDirectory = resolve(repoRoot, runDirectory);
+  const canKeepRootState = isIgnoredInRepository(repoRoot, join(rootRunDirectory, "run.json"));
+  const worktree = await worktreeRuntime.prepare({
+    repoRoot,
+    project: projectId,
+    runId: opts.runId,
+  });
+  const setup = worktree.created ? "setup" : "reuse";
+  process.stdout.write(`grade run: ${setup} worktree ${worktree.path} (${worktree.branch})\n`);
+  const worktreeRunDirectory = resolve(worktree.path, runDirectory);
+  // A run integrated earlier left its state only in the current working tree; resume from it.
+  if (
+    existsSync(join(rootRunDirectory, "run.json")) &&
+    !existsSync(join(worktreeRunDirectory, "run.json"))
+  ) {
+    mkdirSync(worktreeRunDirectory, { recursive: true });
+    cpSync(join(rootRunDirectory, "run.json"), join(worktreeRunDirectory, "run.json"));
+  }
+  // Paths given on the command line keep their meaning after moving into the worktree.
+  const worktreeOptions: GradeRunOptions = {
+    ...opts,
+    commit: true,
+    execDefaultsPath: gradeExecDefaultsPath(opts, project),
+  };
+  let outcome: { documents: DocumentRun[] } | undefined;
+  let failure: unknown;
+  // grade resolves every path from the working directory; the CLI runs one command per process.
+  process.chdir(worktree.path);
+  try {
+    try {
+      outcome = await runGradeUnlocked(worktreeOptions, runtime, opts);
+    } catch (error) {
+      failure = error;
+    }
+    // Keep the consecutive-failure count of failed documents with the integrated results.
+    const failedPipelinePaths = readRunDocuments(join(worktreeRunDirectory, "run.json"))
+      .filter((document) => document.status === "failed")
+      .map((document) =>
+        repoRelativePath(
+          gradePipelineStatePath(
+            document.path,
+            projectId,
+            worktree.path,
+            opts.isolatePipelineState ? join(runDirectory, "pipeline") : undefined,
+          ),
+        ),
+      );
+    if (failedPipelinePaths.length > 0)
+      await commitGradePaths(worktree.path, failedPipelinePaths, opts.runId);
+  } finally {
+    process.chdir(repoRoot);
+  }
+  if (canKeepRootState && existsSync(worktreeRunDirectory))
+    cpSync(worktreeRunDirectory, rootRunDirectory, { recursive: true, force: true });
+  const graded = readRunDocuments(join(worktreeRunDirectory, "run.json"))
+    .filter((document) => document.status === "complete")
+    .map((document) => document.path);
+  const lifecycle = new CrossProcessMutex(
+    resolveSafeRepositoryPath(
+      registerLifecyclePoolPath(getProjectExecutionPath(project)),
+      "grade lifecycle lock",
+    ),
+    { actor: "grade", label: opts.runId },
+    {
+      onWait: () =>
+        process.stdout.write("grade integrate: waiting for the register lifecycle lock\n"),
+    },
+  );
+  try {
+    await lifecycle.runExclusive(() =>
+      worktreeRuntime.integrate({
+        repoRoot,
+        project: projectId,
+        worktree,
+        message: gradeIntegrationMessage(opts.runId, graded),
+      }),
+    );
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    const prior = failure instanceof Error ? `${failure.message}\n` : "";
+    throw new GradeRunIncompleteError(
+      [
+        `${prior}grade run: could not integrate ${worktree.branch}: ${reason}`,
+        `grade run: kept worktree ${worktree.path}; resolve the cause and rerun with --run-id ${opts.runId} to integrate`,
+        `grade run: to discard it instead: git worktree remove --force ${worktree.path} && git branch -D ${worktree.branch}`,
+      ].join("\n"),
+      1,
+    );
+  }
+  const noun = graded.length === 1 ? "document" : "documents";
+  process.stdout.write(`grade integrate: ${worktree.branch} (${graded.length} ${noun})\n`);
+  // Without the run state in the current working tree, the worktree is the only resume point.
+  if (canKeepRootState || !failure) {
+    try {
+      worktreeRuntime.remove({ repoRoot, worktree });
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      process.stderr.write(`grade run: kept worktree ${worktree.path}: ${reason}\n`);
+    }
+  }
+  if (failure) throw failure;
+  return outcome ?? { documents: [] };
 }

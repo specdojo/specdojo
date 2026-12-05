@@ -130,6 +130,9 @@ export type ExecDefaultsConfig = {
     // Default execution location for register items. Omitted keeps the historical in-place
     // behavior so existing repositories do not start creating worktrees after an upgrade.
     register_execution?: "in-place" | "worktree";
+    // Default execution location for `grade run` (PJR-SG6X). Named after register_execution and
+    // takes the same values; omitted keeps grading in the current working tree.
+    grade_execution?: "in-place" | "worktree";
     // Run a read-only completion review after a register worktree has been integrated. Disabled by
     // default because it can invoke additional agents and automatically close todo/issue items.
     register_post_review?: boolean;
@@ -492,6 +495,18 @@ export function resolveRegisterExecution(config: ExecDefaultsConfig): RegisterEx
   if (raw !== "in-place" && raw !== "worktree") {
     throw new Error(
       `run.register_execution in exec-defaults must be "in-place" or "worktree": ${String(raw)}`,
+    );
+  }
+  return raw;
+}
+
+// `grade run` follows the same rule as register items: omitted means in-place.
+export function resolveGradeExecution(config: ExecDefaultsConfig): RegisterExecution {
+  const raw = config.run?.grade_execution;
+  if (raw === undefined) return DEFAULT_REGISTER_EXECUTION;
+  if (raw !== "in-place" && raw !== "worktree") {
+    throw new Error(
+      `run.grade_execution in exec-defaults must be "in-place" or "worktree": ${String(raw)}`,
     );
   }
   return raw;

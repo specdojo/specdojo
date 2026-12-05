@@ -168,6 +168,7 @@ describe("reviewGradeArgs", () => {
       "grade",
       "run",
       "--isolate-pipeline-state",
+      "--in-place",
       "--if-busy",
       "wait",
       "--run-id",
