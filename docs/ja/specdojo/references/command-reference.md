@@ -641,7 +641,7 @@ specdojo exec run --project prj-0001 --register <PJR-ID> --worktree
 - `sections`: 章名（番号を除く）を key、本文（`###` 以外の見出しを含まない Markdown）を値にする対応表。`add` では起票時の章、`update` では章の置き換えになります。
 - `add` の項目は `type` と `title` が必須で、`status` 以外の単体指定と同じ既定値が付きます。`update` の項目は `id` が必須で、同じ `id` の重複は拒否します。`update` だけ `conclusion`・`block_reason`・`autopilot` を書けます。
 - 同じ batch の別項目は参照できません（`depends_on` と `from` が同じ batch の `id` を指すとエラー）。先に起票してから参照します。
-- `--batch` と項目ごとの単体オプション（`--title` など）の併用は拒否します。`--project`・`--by`・`--reason`・`--dry-run`・`--commit`・`-m` は全項目に共通です。外部 project への `--batch` は対象外です。
+- `--batch` と項目ごとの単体オプション（`--title` など）の併用は拒否します。`--project`・`--by`・`--reason`・`--dry-run`・`--commit`・`-m` は全項目に共通です。
 
 `--commit` の commit の subject と `Refs:` の `{id}` には、対象のすべての項目 ID がカンマ区切りで入ります。登録簿の専用ブランチ（`sync`）を有効にした project でも 1 件の commit です。`--commit` なしでも、先に全項目を dry-run で検査してから書き込みます。`--dry-run` では項目ごとに、振る ID（仮）と生成する個票を表示します。
 
@@ -692,6 +692,8 @@ specdojo register update --project prj-0001 --id PJR-AB12 \
 `register add` / `update` の `--depends-on <ID>` は、起票の由来を示す `derived_from` と区別して、先行項目を `depends_on` に記録します。反復指定で一覧を設定・置換し、`--depends-on -` 単独で削除します。書式と別 project の存在確認は `--from` と同じです。存在しない ID、自己参照、project 間を含む循環を記帳前と `register build` で拒否し、変更を event に記録します。実行はすべての先行項目が `done` / `decided` の場合だけ許可し、`rejected` / `deferred` では進めません。直接の `exec run --register` は未完了の先行 ID と状態を表示して停止し、routine の sweep（`--register-filter`）と夜間 queue は対象を飛ばして理由を出力します。夜間の理由は朝報告にも残し、状態を自動で `waiting` に変えません。スキップは件数上限に数えません。先行完了後の再選択は次回の実行で行います。`generated/pjr-index.md` の `depends_on` 列と、逆引きビュー `generated/pjr-dependent-items.md` で関係を確認できます。
 
 `external_projects` に宣言した別名を `register add --project <別名> --commit` へ渡すと、相手のリポジトリの `node_modules/.bin/specdojo` を起動し、宣言した実 project ID で起票します。相手の登録簿の形式、名簿、`integration_branch`、commit は相手の CLI に任せ、呼び出し元は相手のファイルを直接変更しません。`--from <別名>:PJR-XXXX` は相手へ `<実 project ID>:PJR-XXXX` として渡すため、相手の CLI が存在を検証し、`derived_from` にも実 project ID が残ります。別 project への起票で `--source` を使う場合、相手の SpecDojo は 0.4.5 以上である必要があります。
+
+外部 project への `register add --batch` は `--commit` と相手側の SpecDojo 0.12.0 以上が必要です。呼び出し元で YAML を検証し、各項目の `from` と `depends_on` の対象の別名を実 project ID に直して一括委譲します。相手側で 1 件の commit にまとめ、`-m` の `{id}` を全項目の ID に置き換えます。
 
 カタログ・strategy を作る register 専用の approach は、文書 ID の代わりに作業単位を指定します。実行時の project を対象範囲とするため、未作成の文書や物理分割された domain も一つの todo で扱えます。`--source`・`--target-path`・`--target-rulebook` は使用しません。
 
