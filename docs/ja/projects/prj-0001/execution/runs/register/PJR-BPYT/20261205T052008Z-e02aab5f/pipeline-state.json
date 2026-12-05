@@ -2,35 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-BPYT",
   "run_id": "pjr-bpyt-20261205T052008Z-e02aab5f",
-  "updated_at": "2026-12-05T05:39:40.036Z",
+  "updated_at": "2026-12-05T05:47:46.990Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T05:21:17.697Z",
-      "completed_at": "2026-12-05T05:36:43.407Z",
+      "started_at": "2026-12-05T05:41:35.788Z",
+      "completed_at": "2026-12-05T05:44:47.938Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BPYT/20261205T052008Z-e02aab5f/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-05T05:39:28.118Z",
-      "completed_at": "2026-12-05T05:39:40.036Z",
+      "attempts": 0,
+      "started_at": "2026-12-05T05:47:23.333Z",
+      "completed_at": "2026-12-05T05:47:23.333Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BPYT/20261205T052008Z-e02aab5f/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T05:20:34.268Z",
-      "completed_at": "2026-12-05T05:21:17.694Z",
+      "started_at": "2026-12-05T05:47:27.435Z",
+      "completed_at": "2026-12-05T05:47:46.990Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BPYT/20261205T052008Z-e02aab5f/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BPYT/20261205T052008Z-e02aab5f/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T05:41:35.773Z",
+      "notes": [
+        "親の検証の test-integration で、足した tests/tools/local-project-hooks.integration.test.ts の 3 件（preserves checks in the original single-project checkout・checks local projects with prj-0001 current・checks local projects with prj-0002 current）が落ちた。pre-commit の guard の hook が「Register remote origin is not configured; add a named remote before enabling sync.」で exit 1 になっている。テストの一時的なリポジトリで sync を有効にするなら、bare の remote を作って origin として足し、必要なブランチを push してから hook を流す（tests/src/register/*.integration.test.ts の既存の準備に合わせる）。hook の動きそのものの誤りでなければ、実装は変えずにテストの準備だけを直す。直したら完了として報告する"
+      ]
+    }
+  ]
 }

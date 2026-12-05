@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sol-executor",
     "status": "succeeded",
-    "started_at": "2026-12-05T05:21:17.697Z",
-    "completed_at": "2026-12-05T05:36:43.202Z",
+    "started_at": "2026-12-05T05:41:35.788Z",
+    "completed_at": "2026-12-05T05:44:47.733Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -83,143 +83,81 @@
       "status": "M"
     },
     {
-      "path": "docs/ja/specdojo/references/command-reference.md",
-      "status": "M"
-    },
-    {
-      "path": "src/commands/git.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/docs/doc-index.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/commands.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/register/branch-commands.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/docs/doc-index.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/tools/grade-per-document.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tools/check-register-push.mjs",
-      "status": "M"
-    },
-    {
-      "path": "tools/check-run-record-layout-push.mjs",
-      "status": "M"
-    },
-    {
-      "path": "tools/grade/run-per-document.sh",
-      "status": "M"
-    },
-    {
-      "path": "src/shared/local-projects.ts",
-      "status": "??"
-    },
-    {
-      "path": "tests/src/shared/local-projects.test.ts",
-      "status": "??"
-    },
-    {
       "path": "tests/tools/local-project-hooks.integration.test.ts",
-      "status": "??"
-    },
-    {
-      "path": "tools/grade/resolve-project.mjs",
-      "status": "??"
-    },
-    {
-      "path": "tools/push-projects.mjs",
       "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 16,
-    "summary": ".../pjr-bpyt-hardcoded-prj-0001-in-hooks.md        | 126 ++++++++++++++++++++-\n .../20261205T052008Z-e02aab5f/pipeline-state.json  |  10 +-\n docs/ja/specdojo/references/command-reference.md   |   8 ++\n src/commands/git.ts                                |  50 +++++---\n src/docs/doc-index.ts                              |  19 +++-\n src/exec/commands.ts                               |  60 +++++++---\n src/register/branch-commands.ts                    |  73 +++++++-----\n tests/src/docs/doc-index.test.ts                   |   9 +-\n tests/tools/grade-per-document.test.ts             |  32 ++++++\n tools/check-register-push.mjs                      |  17 +--\n tools/check-run-record-layout-push.mjs             |  15 +--\n tools/grade/run-per-document.sh                    |  11 +-\n 12 files changed, 334 insertions(+), 96 deletions(-)"
+    "summary": ".../pjr-bpyt-hardcoded-prj-0001-in-hooks.md        | 127 ++++++++++++++++++++-\n .../20261205T052008Z-e02aab5f/pipeline-state.json  |  38 +++---\n .../PJR-BPYT/20261205T052008Z-e02aab5f/plan.md     |   6 +\n docs/ja/specdojo/references/command-reference.md   |   8 ++\n src/commands/git.ts                                |  50 +++++---\n src/docs/doc-index.ts                              |  19 ++-\n src/exec/commands.ts                               |  60 +++++++---\n src/register/branch-commands.ts                    |  73 +++++++-----\n tests/src/docs/doc-index.test.ts                   |   9 +-\n tests/tools/grade-per-document.test.ts             |  32 ++++++\n tools/check-register-push.mjs                      |  17 +--\n tools/check-run-record-layout-push.mjs             |  15 +--\n tools/grade/run-per-document.sh                    |  11 +-\n 13 files changed, 355 insertions(+), 110 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npm run build",
+      "command": "node node_modules/prettier/bin/prettier.cjs --write tests/tools/local-project-hooks.integration.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-bpyt-hardcoded-prj-0001-in-hooks.md",
       "status": "passed",
-      "summary": "変更後のソースをコンパイルし、dist を生成できました。"
+      "summary": "再開時の変更ファイルを整形しました。"
     },
     {
       "source": "executor",
-      "command": "npx prettier --check src/commands/git.ts src/docs/doc-index.ts src/exec/commands.ts src/register/branch-commands.ts src/shared/local-projects.ts tests/src/shared/local-projects.test.ts tests/src/docs/doc-index.test.ts tests/tools/grade-per-document.test.ts tests/tools/local-project-hooks.integration.test.ts tools/push-projects.mjs tools/check-register-push.mjs tools/check-run-record-layout-push.mjs tools/grade/resolve-project.mjs docs/ja/specdojo/references/command-reference.md docs/ja/projects…",
+      "command": "node node_modules/prettier/bin/prettier.cjs --check src/commands/git.ts src/docs/doc-index.ts src/exec/commands.ts src/register/branch-commands.ts src/shared/local-projects.ts tests/src/shared/local-projects.test.ts tests/src/docs/doc-index.test.ts tests/tools/grade-per-document.test.ts tests/tools/local-project-hooks.integration.test.ts tools/push-projects.mjs tools/check-register-push.mjs tools/check-run-record-layout-push.mjs tools/grade/resolve-project.mjs docs/ja/specdojo/references/comman…",
       "status": "passed",
-      "summary": "変更対象を整形し、書式検査を通過しました。"
+      "summary": "累積変更の対象ファイルは書式検査に合格しました。"
     },
     {
       "source": "executor",
       "command": "bash -n tools/grade/run-per-document.sh",
       "status": "passed",
-      "summary": "shell 構文エラーはありません。"
+      "summary": "shell 構文検査に合格しました。"
     },
     {
       "source": "executor",
       "command": "node --check tools/push-projects.mjs",
       "status": "passed",
-      "summary": "構文検査を通過しました。"
+      "summary": "構文検査に合格しました。"
     },
     {
       "source": "executor",
       "command": "node --check tools/grade/resolve-project.mjs",
       "status": "passed",
-      "summary": "構文検査を通過しました。"
+      "summary": "構文検査に合格しました。"
     },
     {
       "source": "executor",
       "command": "node --check tools/check-register-push.mjs",
       "status": "passed",
-      "summary": "構文検査を通過しました。"
+      "summary": "構文検査に合格しました。"
     },
     {
       "source": "executor",
       "command": "node --check tools/check-run-record-layout-push.mjs",
       "status": "passed",
-      "summary": "構文検査を通過しました。"
+      "summary": "構文検査に合格しました。"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "passed",
-      "summary": "履歴リンクの検査を通過しました。"
+      "summary": "履歴リンク検査は終了コード0でした。"
     },
     {
       "source": "executor",
       "command": "node --import tsx src/specdojo.ts catalog validate --project prj-0001",
       "status": "passed",
-      "summary": "catalog 検査を通過しました。参照先文書などに関する警告がありますが、エラーはありません。"
+      "summary": "終了コード0。参照先文書などの既存警告がありますが、エラーはありません。"
     },
     {
       "source": "executor",
       "command": "git diff --check",
       "status": "passed",
-      "summary": "差分の空白検査を通過しました。"
-    },
-    {
-      "source": "executor",
-      "command": "git apply --check tmp/bpyt-protected.patch",
-      "status": "passed",
-      "summary": "個票に記載した保護設定4件の提案差分が適用可能と確認しました。設定への適用は行わず、一時ファイルは削除しました。"
+      "summary": "差分の空白検査に合格しました。"
     },
     {
       "source": "executor",
       "command": "npm run validate:schema:file",
       "status": "not_applicable",
-      "summary": "対象となる YAML ファイルの変更はありません。",
-      "reason": "YAML 設定は個票と handoff に差分を提案しただけで、実ファイルは変更していません。"
+      "summary": "対象となる YAML の変更はありません。",
+      "reason": "保護された YAML 設定は変更案を記録しただけで、実ファイルは変更していません。"
     },
     {
       "id": "lint-ts",
@@ -277,14 +215,14 @@
       "source": "runner",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BPYT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 9ms\n[parent-validation:test-file] \n… output omitted …\n\"file\":\"tests/src/exec/register-plan-escape.test.ts\",\"duration_ms\":1643}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  14:37:11\n   Duration  3.13s (transform 52%, tests 32%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BPYT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-site/kata-staging.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/rulebook-schema-enums.test.ts\"}\n ✓ tests\n… output omitted …\n{\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":1724}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  14:45:12\n   Duration  2.09s (tests 59%, import 22%, transform 16%, setup 3%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
     },
     {
       "id": "test-integration",
       "source": "runner",
       "command": "npm run test:integration",
-      "status": "failed",
-      "summary": "full run (non-code file changed under a source root: tools/grade/run-per-document.sh): exit 1: > specdojo@0.12.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BPYT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.ts\"}\n[\n… output omitted …\n+ Received\n\n- 0\n+ 1\n\n ❯ tests/tools/local-project-hooks.integration.test.ts:136:57\n    134|       const head = f.git(\"rev-parse\", \"HEAD\");\n    135|       const first = f.precommit();\n    136|       expect(first.status, first.stdout + first.stderr).toBe(0);\n       |                                                         ^\n    137|       const locks = join(f.root, \"docs/ja/projects/secondary/executio…",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: tools/grade/run-per-document.sh): exit 0: > specdojo@0.12.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BPYT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/local-project-hooks.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-…",
       "test_selection": {
         "mode": "full",
         "reason": "non-code file changed under a source root: tools/grade/run-per-document.sh"
@@ -309,23 +247,122 @@
       "source": "runner",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "full run (non-code file changed under a source root: tools/grade/run-per-document.sh): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BPYT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (74 tests) 352ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":352}\n[p\n… output omitted …\nts.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-repo-resolver-6vxTJK/other). Operations using this repository will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN: tml-index.yaml is…",
+      "summary": "full run (non-code file changed under a source root: tools/grade/run-per-document.sh): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-BPYT\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/grade-per-document.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/catalogless-target.test.ts\"}\n ✓ tests/src/register/catalogless-target.test.ts (27 tests) 3016ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/regist\n… output omitted …\ne dashboard build.\n[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed\n[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed\nWARN: external_projects.customer.path \"external-project\" does not exist (project_id \"remote\", resolved to /tmp/specdojo-orchestrator-external-tnEsbk/external-project). Operations using this external project will fail.\nWARN: tml-index.yaml is…",
       "test_selection": {
         "mode": "full",
         "reason": "non-code file changed under a source root: tools/grade/run-per-document.sh"
       }
     }
   ],
-  "final_message": "全ローカル project の検査、grade の既定解決、index の glob 対応と回帰テストを追加しました。個票に変更要否・検証結果・保護設定の差分を記録しました。ビルド等は成功し、unit・integration・lint・型検査は親 runner に委ねています。",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-bpyt-hardcoded-prj-0001-in-hooks.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-bpyt-hardcoded-prj-0001-in-hooks.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/references/command-reference.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "reason": ""
+    },
+    {
+      "target": "src/commands/git.ts",
+      "status": "changed",
+      "path": "src/commands/git.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/docs/doc-index.ts",
+      "status": "changed",
+      "path": "src/docs/doc-index.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/commands.ts",
+      "status": "changed",
+      "path": "src/exec/commands.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/register/branch-commands.ts",
+      "status": "changed",
+      "path": "src/register/branch-commands.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/docs/doc-index.test.ts",
+      "status": "changed",
+      "path": "tests/src/docs/doc-index.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/tools/grade-per-document.test.ts",
+      "status": "changed",
+      "path": "tests/tools/grade-per-document.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tools/check-register-push.mjs",
+      "status": "changed",
+      "path": "tools/check-register-push.mjs",
+      "reason": ""
+    },
+    {
+      "target": "tools/check-run-record-layout-push.mjs",
+      "status": "changed",
+      "path": "tools/check-run-record-layout-push.mjs",
+      "reason": ""
+    },
+    {
+      "target": "tools/grade/run-per-document.sh",
+      "status": "changed",
+      "path": "tools/grade/run-per-document.sh",
+      "reason": ""
+    },
+    {
+      "target": "src/shared/local-projects.ts",
+      "status": "changed",
+      "path": "src/shared/local-projects.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/shared/local-projects.test.ts",
+      "status": "changed",
+      "path": "tests/src/shared/local-projects.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/tools/local-project-hooks.integration.test.ts",
+      "status": "changed",
+      "path": "tests/tools/local-project-hooks.integration.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tools/grade/resolve-project.mjs",
+      "status": "changed",
+      "path": "tools/grade/resolve-project.mjs",
+      "reason": ""
+    },
+    {
+      "target": "tools/push-projects.mjs",
+      "status": "changed",
+      "path": "tools/push-projects.mjs",
+      "reason": ""
+    }
+  ],
+  "final_message": "失敗した3構成に共通するテスト準備を修正しました。hook 起動前に使い捨てのローカル bare remote を origin に登録し、develop と必要な同期ブランチを作成・push します。個票も更新しました。本体実装は維持し、統合テストの再実行は親 runner に委ねています。",
   "completion_status": "complete",
   "handoff": [
-    "保護された設定は未変更です。承認後、以下の4件をオーケストレーターが feature ブランチへ反映し、CLI を再ビルドしてください。差分は `git apply --check` で確認済みです。反映後は実際の hook・CI・cron を確認し、cron の設置先も更新してください。統合テストは一時 checkout で提案の pre-commit・pre-push を lefthook から起動します。result と登録簿の状態は executor では変更していません。",
+    "再開時の変更は `tests/tools/local-project-hooks.integration.test.ts` の準備と個票の対応結果です。初回の3件の失敗原因は同期を有効にしながら `origin` を用意していなかったことでした。修正後の統合テストとその他の親検証の合否は runner が確定してください。",
+    "保護された設定は未変更です。以下の変更案は個票にも全文を記載しています。承認後にオーケストレーターが反映し、CLI を再ビルドして実際の hook・CI・cron を確認してください。cron はコンテナ内の設置先も更新してください。result と登録簿の状態は変更していません。",
     "`lefthook.yml` の変更案全文:\n```diff\n--- a/lefthook.yml\n+++ b/lefthook.yml\n@@ -7,11 +7,11 @@\n     # hook の入口を devDependency に頼らせないため、tsx ではなく build 済みの dist を使い、無ければ何もしない。\n     git-lock-warning:\n-      run: \"[ -f dist/specdojo.js ] && node dist/specdojo.js git --project prj-0001 --warn-unlocked || true\"\n+      run: \"[ -f dist/specdojo.js ] && node dist/specdojo.js git --all-projects --warn-unlocked || true\"\n\n     # register_sync を有効にしたため、develop などで個票・イベントを直接変える commit を止める。\n     # 登録簿の専用ブランチの上では通す。hook の入口を devDependency に頼らせないため dist を使い、無ければ何もしない。\n     register-branch-guard:\n-      glob: \"docs/ja/projects/prj-0001/{controls/project-register,execution/exec/events}/**\"\n-      run: \"[ ! -f dist/specdojo.js ] || node dist/specdojo.js register branch-guard --project prj-0001 --staged\"\n+      glob: \"docs/ja/projects/*/{controls/project-register,execution/exec/events}/**\"\n+      run: \"[ ! -f dist/specdojo.js ] || node dist/specdojo.js register branch-guard --all-projects --staged\"\n\n     # docs-build（vitepress build）は rendering pages 時にメモリを大量消費し、\n@@ -104,5 +104,5 @@\n     # push の検査（PJR-FBP0、CI の Check register branch push と同じ）を 1 つにまとめる。\n     protect-main:\n-      run: input=\"$(cat)\"; printf '%s\\n' \"$input\" | node tools/protect-main-push.mjs && printf '%s\\n' \"$input\" | node tools/check-run-record-layout-push.mjs --project prj-0001 && printf '%s\\n' \"$input\" | node tools/check-register-push.mjs --project prj-0001\n+      run: input=\"$(cat)\"; printf '%s\\n' \"$input\" | node tools/protect-main-push.mjs && printf '%s\\n' \"$input\" | node tools/check-run-record-layout-push.mjs --all-projects && printf '%s\\n' \"$input\" | node tools/check-register-push.mjs --all-projects\n       use_stdin: true\n\n```",
     "`.specdojo/index-config.yaml` の変更案全文:\n```diff\n--- a/.specdojo/index-config.yaml\n+++ b/.specdojo/index-config.yaml\n@@ -9,5 +9,5 @@\n # ネストされた id フィールドもインデックス対象にするファイル。\n #\n-# - file          : リポジトリルートからの相対パス\n+# - file          : リポジトリルートからの相対パスまたは glob\n # - collect_from  : 収集対象を定義するオブジェクトのリスト\n #   - field       : id を収集するフィールドパス（ドット区切りでネスト可、配列は自動展開）\n@@ -24,5 +24,5 @@\n\n nested_id_files:\n-  - file: docs/ja/projects/prj-0001/030-project-management/pm-review-viewpoints.yaml\n+  - file: docs/ja/projects/*/030-project-management/pm-review-viewpoints.yaml\n     collect_from:\n       - field: viewpoints\n```",
     "`.devcontainer/specdojo-routine.cron` の変更案全文:\n```diff\n--- a/.devcontainer/specdojo-routine.cron\n+++ b/.devcontainer/specdojo-routine.cron\n@@ -12,3 +12,3 @@\n # cron 自体の停止を routine の実行結果と区別できるよう、5分ごとに生存時刻を更新する。\n */5 * * * * node /usr/bin/date -u +\\%Y-\\%m-\\%dT\\%H:\\%M:\\%SZ > __WORKSPACE_DIR__/logs/routine-cron-heartbeat.log\n-0 * * * * node cd __WORKSPACE_DIR__ && /usr/local/bin/node dist/specdojo.js routine run --project prj-0001 --due >> logs/routine-exec-cycle.log 2>&1\n+0 * * * * node cd __WORKSPACE_DIR__ && /usr/local/bin/node dist/specdojo.js routine run --due >> logs/routine-exec-cycle.log 2>&1\n```",
     "`.github/workflows/check-run-record-layout.yml` の変更案全文:\n```diff\n--- a/.github/workflows/check-run-record-layout.yml\n+++ b/.github/workflows/check-run-record-layout.yml\n@@ -23,5 +23,5 @@\n       - run: npm ci\n       - name: Check execution record layout and locks\n-        run: node --import tsx src/specdojo.ts exec validate --project prj-0001 --records-only\n+        run: node --import tsx src/specdojo.ts exec validate --all-projects --records-only\n       - name: Check guide trees and layout regressions\n         run: npm run test:unit -- tests/src/exec/run-records.test.ts tests/src/exec/validate-records.test.ts\n```",
-    "`--all-projects` は `--project` と排他的な指定です。`projects` 全件を選び、`external_projects` と環境変数による絞り込みは適用しません。登録簿の検査は `sync.enabled` または互換の `register_sync.enabled` が有効なものに限ります。onboarding は新規初期化の既定 project、deploy は公開文書セットの履歴、orchestrator-sync は配布 skill の接頭辞を扱うため維持しました。詳しい洗い出し表は個票に記録済みです。",
-    "CHANGELOG に書く事項: 区分 Fixed。文案「本体 checkout の hook・実行記録の CI 検査・routine・grade が prj-0001 の固定指定に依存しないようにし、別の project を主にして prj-0001 を外部に置く構成へ対応した。」保護設定の反映と検証後のリリースで採用してください。この run では `CHANGELOG.md` を変更していません。"
+    "`--all-projects` は `--project` と排他的です。`projects` 全件を選び、`external_projects` と環境変数による絞り込みは適用しません。登録簿の検査は `sync.enabled` または互換の `register_sync.enabled` が有効なものに限ります。onboarding は新規初期化の既定 project、deploy は公開文書セットの履歴、orchestrator-sync は配布 skill の接頭辞を扱うため維持しています。",
+    "CHANGELOG に書く事項: 区分 Fixed。文案「本体 checkout の hook・実行記録の CI 検査・routine・grade が prj-0001 の固定指定に依存しないようにし、別の project を主にして prj-0001 を外部に置く構成へ対応した。」保護設定の反映と検証後のリリースで採用してください。`CHANGELOG.md` は変更していません。"
   ],
   "log_refs": [
     {
@@ -333,12 +370,6 @@
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BPYT/20261205T052008Z-e02aab5f/executor.log",
       "bytes": 65536,
       "truncated": true
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BPYT/20261205T052008Z-e02aab5f/parent-validation-attempt-1-test-integration.log",
-      "bytes": 581938,
-      "truncated": false
     }
   ]
 }
