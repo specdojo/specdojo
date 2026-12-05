@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-05T11:17:12.025Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の agy の executor は、雛形・init・provider-scaffold・ガイド・README・テスト・個票を Gemini 4 と gemini-pro-orchestrator 系へ書き換えたが、sandbox でコマンドを起動できず（connecting to sandbox の失敗）、検査も result も済んでいない。worktree に残った変更を完了条件に照らして確かめ、足りないところを直し、grep での確認と指定の検査を流して result と個票の対応結果を仕上げる。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
