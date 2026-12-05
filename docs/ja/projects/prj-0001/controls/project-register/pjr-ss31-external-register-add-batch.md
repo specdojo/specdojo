@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T04:52:17Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T05:00:06Z"
+  conclusion: 外部の project への register add --batch で、呼び出し元が YAML を検証し、各項目の from・depends_on の別名を書き換えた一時ファイルを相手の CLI の --batch に渡すようにした。--type・--title の無い単体の起票と、不正な batch・古い相手の CLI は、相手を起動する前に誤りで止める。コマンドリファレンスに --batch の扱いを書いた
 ---
 
 # PJR-SS31 外部の project への register add --batch が type を渡さず pjr-undefined-template で落ちる
