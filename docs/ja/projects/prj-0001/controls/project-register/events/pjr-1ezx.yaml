@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_3ca96315588c4c6784eaf8c11c7ec26b
+- v: 1
+  id: reg_9fc287019926429eb1511168b5b62442
+  ts: "2026-12-05T00:07:04Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit bff8f816a6 の差分で 7 件の作成と 2 文書の改訂、status は draft のまま。executor が 7 件の validate:schema:file と validate:catalog を確認し、親の検証は統合で通った。executor は claude opus）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 業務データ辞書 7 件（bdd-exec-event・bdd-exec-state・bdd-exec-plan-result・bdd-exec-evidence・bdd-worktree-branch・bdd-routine-definition・bdd-job-run）を draft で作り、cdsd-execution の参照と stsd-routine-run の M-04 を辞書を参照する形に直した（M-04 は照合で食い違いがなく解消）。実装と schema の食い違い 3 点（plan・result の配置の説明、plan の paths、routine の実行履歴の skip_reason・retry_pending）は _UNDECIDED_ として残した
+  previous_event_id: reg_8c947709ebbd471496c061e042d3b66b

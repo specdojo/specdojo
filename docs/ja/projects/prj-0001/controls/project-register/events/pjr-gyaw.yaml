@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_64186cc842444ffbb6fe8a00cb8de862
+- v: 1
+  id: reg_cd5a5aafc9064e58af2723c13c6f5f33
+  ts: "2026-12-05T00:06:54Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の 10 件の表と根拠、統合 commit 1aed327078 の差分は br-task-selection-strategy の U-01 だけで status は変えていない。親の検証は統合で通った。executor は agy neon）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: bes-task-ready-selected の 3 件と br-task-selection-strategy の U-01〜U-07 の 10 件に、選択肢・推奨・根拠の表を作った。作成済みの bps-task-selection-preparation との照合で答えが出た U-01 は、br-task-selection-strategy を直して印を外した。残る 9 件は人の判断待ち
+  previous_event_id: reg_896b643d01cd474593991813cce7b00a

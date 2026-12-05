@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1ezx-execution-business-data-dictionaries
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-04T23:52:01Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T00:07:04Z"
+  conclusion: 業務データ辞書 7 件（bdd-exec-event・bdd-exec-state・bdd-exec-plan-result・bdd-exec-evidence・bdd-worktree-branch・bdd-routine-definition・bdd-job-run）を draft で作り、cdsd-execution の参照と stsd-routine-run の M-04 を辞書を参照する形に直した（M-04 は照合で食い違いがなく解消）。実装と schema の食い違い 3 点（plan・result の配置の説明、plan の paths、routine の実行履歴の skip_reason・retry_pending）は _UNDECIDED_ として残した
   derived_from:
     - PJR-NYHF
 ---

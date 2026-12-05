@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gyaw-task-selection-pending-options
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-04T23:52:04Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T00:06:54Z"
+  conclusion: bes-task-ready-selected の 3 件と br-task-selection-strategy の U-01〜U-07 の 10 件に、選択肢・推奨・根拠の表を作った。作成済みの bps-task-selection-preparation との照合で答えが出た U-01 は、br-task-selection-strategy を直して印を外した。残る 9 件は人の判断待ち
   derived_from:
     - PJR-NYHF
 ---
