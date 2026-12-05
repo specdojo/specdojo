@@ -126,8 +126,9 @@ export function generateCatalogsFromPlan(opts: {
   projectId: string;
   size: ProjectSize;
   plan: DctPlan;
+  repoContext?: Parameters<typeof validateDctDoc>[4];
 }): GenerateCatalogResult {
-  const { catalogPath, templatesPath, repoRoot, projectId, size, plan } = opts;
+  const { catalogPath, templatesPath, repoRoot, projectId, size, plan, repoContext } = opts;
   const errors: string[] = [...collectPlanBlockers(plan)];
   const warnings: string[] = [];
 
@@ -286,7 +287,7 @@ export function generateCatalogsFromPlan(opts: {
 
   const knownLocalIds = new Set([...otherDomainLocalIds, ...seen.keys()]);
   for (const file of files) {
-    const result = validateDctDoc(file.doc, file.path, knownLocalIds, repoRoot);
+    const result = validateDctDoc(file.doc, file.path, knownLocalIds, repoRoot, repoContext);
     errors.push(...result.errors);
     warnings.push(...result.warnings);
   }

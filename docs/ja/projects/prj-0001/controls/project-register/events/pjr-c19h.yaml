@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f329cdd464834d1eafdc97b2d4690bed
+  ts: "2026-12-04T23:37:15Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 夜間の仕組み（routine・job・orchestrator night）の層と使い分けをガイドに書く
+    - field: description
+      from: ""
+      to: PJR-Y7FF の決定（B'）に沿って、routine はいつ流すか、job は何を流し記録と統合をどうするか、orchestrator night は承認済みの項目を流して朝報告を書く中身、という層と使い分けを利用者向けのガイドに書く
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: Y7FF は B'' で決め、ガイドへの反映の todo を起票する。担当は ARC、期限は 12/17","Y7FF の回答: 3 つとも残す。routine はいつ流すか、job は何を流すかと記録・commit・review・統合、orchestrator night は承認済みの todo・issue を流して朝報告を書く中身で、job（job-night-approved-register）から呼ばれ、手で直接使うこともできる。手で一晩流すときは orchestrator night か exec queue、定期の実行は routine を使う"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-Y7FF"]'
+- v: 1
+  id: reg_4392e03e4a274e83845d33b1213b4ab2
+  ts: "2026-12-04T23:42:27Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f329cdd464834d1eafdc97b2d4690bed
+- v: 1
+  id: reg_c65be6f942b04a44a12a461e7f211de4
+  ts: "2026-12-04T23:44:59Z"
+  action: review
+  actor: terra-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_4392e03e4a274e83845d33b1213b4ab2
+- v: 1
+  id: reg_9fa8cd8b59cf481fa3f2c80f08d34230
+  ts: "2026-12-04T23:47:32Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit f13de5bdda の差分で、job-night-approved-register が orchestrator night を呼ぶ関係、exec queue との違い、片方を参照にする書き方を確認。親の検証は統合で通った。executor は codex terra）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 登録簿運用ガイドに、routine（いつ）・Job（何を・記録と統合）・orchestrator night（承認済み項目の実行と朝報告）の 3 層と呼び出しの関係の表と、手で流すときの orchestrator night と exec queue、定期の実行の使い分けを足した。routine 運用ガイドは登録簿運用ガイドを正本として参照する。CLI・設定・routine の定義は変えていない
+  previous_event_id: reg_c65be6f942b04a44a12a461e7f211de4

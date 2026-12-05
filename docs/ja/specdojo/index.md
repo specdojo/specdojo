@@ -30,4 +30,4 @@ SpecDojo が提供する型（Kata）の入口です。ここには成果物そ�
 | `samples/`        | 成果物の記述例                   |
 | `exec-templates/` | plan / result 生成用の内部雛形   |
 
-種別ごとに答える問いの違い、責務分担、exec plan からの参照方法は [実践の型活用ガイド](./guides/kata-guide.md) を参照します。
+種別ごとに答える問いの違い、責務分担、exec plan からの参照方法は [[specdojo:kata-guide|型の活用ガイド]] を参照します。

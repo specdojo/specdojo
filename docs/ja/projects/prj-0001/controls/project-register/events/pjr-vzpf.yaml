@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e0c32a39a6004315b3b011b4d6a2073f
+  ts: "2026-12-05T02:08:34Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: bes-task-ready-selected の実行枠不足で繰り延べるときの境界を bps-parallel-required とそろえる
+    - field: description
+      from: ""
+      to: V875 の後の grade（run id v875-after-2026-12-05）で bes-task-ready-selected に出た major 6 件（実行枠不足の見送りと繰り延べの境界、判断の繰り返し、並列選択の識別子）を直す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: 新しい major を直す todo を推奨どおり起票する。期限は決めていない","grade の結果（run id v875-after-2026-12-05、needs-work 81、major 6 件）: F006・F009・F014・F017 は、対象を確定する前に実行枠不足で見送る場合と、確定した後に枠不足で繰り延べる場合の境界がなく、bps-parallel-required の第 2 章・S-06・第 8 章（確定した対象を枠不足で繰り延べる）と選択のイベントを数える境界が合わないという指摘。F011 は「実装・テスト設計への確定入力にしない」という同じ判断の繰り返し。F016 は並列選択の識別子を実行記録のモデルと照らすこと","V875 で、並列選択の識別子は業務データ辞書で要求単位を定義するまで制限事項として残すとした。業務データ辞書 bdd-exec-event は PJR-1EZX で作成済み"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-V875"]'
+- v: 1
+  id: reg_e1c19b25976c4e2c8fd011db75b8e2f8
+  ts: "2026-12-05T02:16:00Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e0c32a39a6004315b3b011b4d6a2073f
+- v: 1
+  id: reg_be847322ad76473ea41615ab5c40e59c
+  ts: "2026-12-05T02:23:18Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_e1c19b25976c4e2c8fd011db75b8e2f8
+- v: 1
+  id: reg_52125280f24d44af93a42bf191af4e9a
+  ts: "2026-12-05T02:25:17Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の 6 件の扱いの表、統合 commit 2849b90ed0 の差分、両文書の status は draft のまま。親の検証は統合で通った。executor は agy neon）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: major 6 件のうち 5 件を直し、F016（並列選択の識別子）は bdd-exec-event に一括の要求の単位の項目が無いため、根拠を明記して制限事項に残した。実行枠不足は、今の実装（稼働枠による延期は対象を確定する前）に合わせて、確定前の見送りと確定後の繰り延べを分け、bes-task-ready-selected と bps-parallel-required の境界をそろえた
+  previous_event_id: reg_be847322ad76473ea41615ab5c40e59c

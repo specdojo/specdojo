@@ -1,0 +1,36 @@
+PJR-XQHG の修正が終わりました。runner を直したので、オーケストレーターが記録を手で移したり戻したりしなくても、waiting の項目の再開が統合まで通ります。ただし、観測 2 の「Concurrent register ticket edits conflict」そのものはテストで再現できていません（後述）。
+
+**原因**
+- **wait の後の同期が止まっていた:** run の間に登録簿の専用ブランチが develop に取り込まれると、wait の後の同期が worktree の未 commit の個票で「Your local changes … would be overwritten by merge」となって止まっていました。登録簿の専用ブランチが有効な project では、個票が取り込みの前に戻されていなかったためです。
+- **その結果、再開の前の同期でも止まった（観測 1）:** worktree には wait の commit と同じ中身の実行の記録と、runner が状態の欄を書いた個票が未 commit で残ります。このまま再開すると、`pipeline-state.json` が commit の段で衝突し、個票は stash を戻す段で衝突していました。
+
+**変更**
+- `src/exec/run/register-state.ts`:
+  - wait の後の同期で、取り込みの前に worktree の個票も HEAD へ戻し、取り込みの後に書き戻すようにしました。
+  - 個票を 3 方向で合わせる `mergeRegisterTicketEdits` を追加しました。状態の欄は統合先の値に揃えてから合わせるので、runner が書いた `block_reason` などでは衝突しません。本文が重なって合わせられないときは、その個票と直し方を示して止まります。
+- `src/exec/repo-integration-sync.ts`:
+  - 引数に `runnerOwnedPaths` と `uncommittedResolvers` を加えました。実行の記録は stash と取り込みの外に置いておき、取り込みの後にそのまま戻します。個票は resolver で取り込み後の内容と合わせます。
+  - 失敗したときは、元の HEAD・stash・避けておいた内容をすべて元に戻します。
+  - stash を戻すときの衝突では、これまで `exit 1` しか出なかった理由に、衝突したファイル名を出すようにしました。
+- `src/exec/run/register-resume.ts`: 再開の前の同期（準備の段の再開を含む）に、再開する run のディレクトリ・plan・result と、個票の resolver を渡すようにしました。
+- `src/exec/repo-integration.ts`: 型を re-export するだけの変更です。
+- `docs/ja/specdojo/guides/exec-operation-guide.md`: 再開の前の同期の説明に、実行の記録と個票の扱いを追記しました。
+- テスト:
+  - 新規の `tests/src/exec/register-resume-register-sync.integration.test.ts` は、登録簿の専用ブランチを有効にした project で 6 件を確かめます（executor・reporter からの再開、統合だけの再開、別の項目の統合が run の間と wait の後の両方、解けない衝突）。どれも回避の手順なしで流れます。
+  - 新規の `tests/src/exec/run/register-ticket-merge.integration.test.ts` で個票の合わせ方を、`tests/src/exec/register-resume.test.ts` への追記で再開時の引数の組み立てを確かめます。
+- 個票の 概要・作業内容・対応結果・関連ドキュメントを埋め、対応結果に「CHANGELOG に書く事項」（区分 Fixed と行の文案）を書きました。`CHANGELOG.md` は変えていません。
+
+**検証**
+- 修正前の src で新しい統合テストを流すと、6 件中 4 件（executor からの再開 2 件、reporter からの再開、解けない衝突）が失敗しました。修正後は 6 件とも成功します。
+- 関連する統合テストと単体テスト（16 ファイル、406 件）、`npx tsc -b`、変更した TS の ESLint（エラーなし）と Prettier、変更した Markdown の markdownlint と Prettier、`npm run validate:history-links` はすべて通りました。
+- 作業の途中で `git checkout -- src` を実行したとき、先に取るつもりだった退避が許可されず、修正を一度消してしまいました。手で同じ内容を入れ直し、上の検証はすべて入れ直した後のコードで行っています。
+- 個票の作業内容 No.6 は `open` のままです。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` は親 runner が流すためです。
+
+**未確認の点**
+観測 2（統合の段の公開で止まる）は再現できていません。統合だけの再開の 2 件は修正前から成功していました。原因は wait の後の同期の失敗で exec のブランチの個票が古いまま残ったことだと判断し、個票には _ASSUMPTION_ として残しました。もし同じ停止がまた起きたら、そのときの個票・`pipeline-state.json`・exec のブランチの履歴を添えて別の項目にしてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-XQHG: wait の後の同期で worktree の個票を取り込み前に戻すようにし、再開の前の同期では実行の記録を stash・取り込みの外に置いてそのまま戻し、個票は状態の欄を統合先に揃えて 3 方向で合わせるようにした。解けない衝突は衝突ファイル名を示して止まる。登録簿の専用ブランチを有効にした統合テスト 6 件で再現と修正を確認（修正前 4 件失敗、修正後 6 件成功）、関連テスト 406 件成功。exec 運用ガイドと個票（CHANGELOG 文案を含む）を更新。","handoff":["個票の作業内容 No.6 は open のまま: `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` と親の検証は親 runner の結果を正とする。","_ASSUMPTION_: 観測 2 の「Concurrent register ticket edits conflict」は、wait の後の同期が個票で止まって exec のブランチの個票が古いまま残ったことが原因と判断した。統合だけの再開のテストは修正前も成功しており、統合の段の公開での衝突そのものは再現できていない。再発時は個票・`pipeline-state.json`・exec のブランチの履歴を添えて別項目で扱う。","CHANGELOG.md は変更していない。区分 Fixed と行の文案は個票の「CHANGELOG に書く事項」に記載した。"],"validations":[{"command":"npx vitest run --config vitest.config.ts tests/src/exec/register-resume-register-sync.integration.test.ts tests/src/exec/run/register-ticket-merge.integration.test.ts tests/src/exec/register-resume.test.ts (+ related register resume / wait / task-repos / worktree-ops / pipeline E2E files, 16 files)","status":"passed","summary":"406 件成功。修正前の src では新規統合テスト 6 件中 4 件が失敗することを確認した。"},{"command":"npx tsc -b","status":"passed","summary":"型エラーなし。"},{"command":"npx eslint src/exec/repo-integration-sync.ts src/exec/run/register-resume.ts src/exec/run/register-state.ts tests/src/exec/register-resume-register-sync.integration.test.ts tests/src/exec/run/register-ticket-merge.integration.test.ts","status":"passed","summary":"エラー 0。既存の max-lines-per-function warning 1 件のみ。"},{"command":"npx prettier --check (changed ts/md files)","status":"passed","summary":"整形済み。"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xqhg-resume-ticket-run-record-conflict.md docs/ja/specdojo/guides/exec-operation-guide.md","status":"passed","summary":"0 issues。"},{"command":"npm run validate:history-links","status":"passed","summary":"すべて valid。"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

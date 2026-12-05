@@ -279,6 +279,8 @@ const DOC_ID_PATTERN = /^[a-z][a-z0-9:_-]+$/;
 //   表示用ページ（generated/<name>.md、同じ id を持つ）を取り込んだ場合だけ引ける。
 // - 宣言どおりの id に加え、`:` を含まない id には `<リポジトリ名>:<id>` の別名も付ける。
 // - project の doc index（reserved）にある id は project 側を優先し、取り込んだ側を警告して捨てる。
+// - 修飾しない id が 2 つ以上のリポジトリにある場合は曖昧として引かない（`<リポジトリ名>:<id>` だけ
+//   引ける）。CLI の resolveDocIdAcrossRepos（src/shared/repo-ref.ts）と同じ規則。
 export function collectProductDocIndex(
   stagingRoot: string,
   stagedRepos: readonly StagedProductRepo[],
@@ -286,25 +288,40 @@ export function collectProductDocIndex(
   warn: Warn = defaultWarn,
 ): Record<string, string> {
   const entries: Record<string, string> = {};
-  const add = (id: string, entry: string): void => {
-    if (!DOC_ID_PATTERN.test(id)) return;
+  const owners = new Map<string, string>();
+  const ambiguous = new Set<string>();
+  const add = (id: string, entry: string, repoName: string): void => {
+    if (!DOC_ID_PATTERN.test(id) || ambiguous.has(id)) return;
     if (reserved.has(id)) {
       warn(`doc id "${id}" of ${entry} is already in the project doc index; keeping the project's`);
       return;
     }
-    if (entries[id]) {
-      warn(`doc id "${id}" of ${entry} duplicates ${entries[id]}; keeping the first`);
+    const existing = entries[id];
+    if (existing) {
+      const owner = owners.get(id);
+      if (owner !== undefined && owner !== repoName) {
+        const repoNames = [owner, repoName].sort().join(", ");
+        warn(
+          `doc id "${id}" is ambiguous: found in repositories ${repoNames}; ` +
+            `write "<repo>:${id}" to choose one`,
+        );
+        delete entries[id];
+        ambiguous.add(id);
+        return;
+      }
+      warn(`doc id "${id}" of ${entry} duplicates ${existing}; keeping the first`);
       return;
     }
     entries[id] = entry;
+    owners.set(id, repoName);
   };
   for (const repo of stagedRepos) {
     const files = repo.files.map((file) => file.split(path.sep).join("/")).sort();
     for (const file of files.filter((candidate) => candidate.endsWith(".md"))) {
       const id = readMarkdownDocId(readTextOrUndefined(path.join(stagingRoot, file)) ?? "");
       if (!id) continue;
-      add(id, file);
-      if (!id.includes(":")) add(`${repo.name}:${id}`, file);
+      add(id, file, repo.name);
+      if (!id.includes(":")) add(`${repo.name}:${id}`, file, repo.name);
     }
   }
   return entries;

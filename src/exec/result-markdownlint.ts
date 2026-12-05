@@ -7,14 +7,12 @@ import type { ReporterOutput } from "./reporter-output.js";
 import { markdownlintApi, planLintConfig } from "./plan-markdownlint.js";
 import { renderReporterResultContent } from "./results.js";
 
-// The repository's lint:md adds this rule to markdownlint-cli. The commit check does not load
-// it, but the parent lint-md validation does, so the pre-write check applies it when present.
-const CHINESE_GLYPHS_RULE_PATH = join(
-  "packages",
-  "docs-lint",
-  "src",
-  "markdownlint-rule-no-chinese-glyphs.cjs",
-);
+// The repository's lint:md adds these rules to markdownlint-cli. The commit check does not load
+// them, but the parent lint-md validation does, so the pre-write check applies them when present.
+const CUSTOM_RULE_PATHS = [
+  join("packages", "docs-lint", "src", "markdownlint-rule-no-chinese-glyphs.cjs"),
+  join("packages", "docs-lint", "src", "markdownlint-rule-no-trailing-attribute-braces.cjs"),
+];
 
 export type ResultLintIssue = {
   lineNumber: number;
@@ -34,8 +32,10 @@ export function normalizeResultWhitespaceContent(content: string): string {
 function repositoryCustomRules(
   repoRoot: string,
 ): { customRules: Rule[]; markdownItFactory: MarkdownItFactory } | undefined {
-  const rulePath = join(repoRoot, CHINESE_GLYPHS_RULE_PATH);
-  if (!existsSync(rulePath)) return undefined;
+  const rulePaths = CUSTOM_RULE_PATHS.map((rulePath) => join(repoRoot, rulePath)).filter(
+    (rulePath) => existsSync(rulePath),
+  );
+  if (rulePaths.length === 0) return undefined;
   for (const require of [
     createRequire(join(repoRoot, "package.json")),
     createRequire(import.meta.url),
@@ -44,8 +44,8 @@ function repositoryCustomRules(
       const markdownIt = require("markdown-it") as (options: {
         html: boolean;
       }) => Awaited<ReturnType<MarkdownItFactory>>;
-      const rule = require(rulePath) as Rule;
-      return { customRules: [rule], markdownItFactory: () => markdownIt({ html: true }) };
+      const customRules = rulePaths.map((rulePath) => require(rulePath) as Rule);
+      return { customRules, markdownItFactory: () => markdownIt({ html: true }) };
     } catch {
       // Try the next installation.
     }
@@ -94,7 +94,7 @@ export function formatResultLintIssues(issues: ResultLintIssue[]): string {
     return `line ${issue.lineNumber} ${issue.rule} ${issue.description}${detail}: ${JSON.stringify(issue.line.slice(0, 200))}`;
   });
   if (issues.length > listed.length) listed.push(`... ${issues.length - listed.length} more`);
-  return `result Markdown notation violation before writing (fix the JSON prose that produced these rendered lines; do not put Markdown headings, code fences, escaped backticks, or Chinese simplified glyphs in free-text fields; write a URL as an autolink such as <https://example.com/page> instead of a bare URL; do not start or end inline code with a space, and describe a separator such as a comma and a space in words instead of putting it in inline code):\n${listed.join("\n")}`;
+  return `result Markdown notation violation before writing (fix the JSON prose that produced these rendered lines; do not put Markdown headings, code fences, escaped backticks, or Chinese simplified glyphs in free-text fields; put text that ends with braces such as {...} in inline code because the docs site reads it as attributes; write a URL as an autolink such as <https://example.com/page> instead of a bare URL; do not start or end inline code with a space, and describe a separator such as a comma and a space in words instead of putting it in inline code):\n${listed.join("\n")}`;
 }
 
 /**

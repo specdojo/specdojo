@@ -3,7 +3,7 @@ import { unescapeMarkdownCell } from "../../shared/text.js";
 import { readPlanFile } from "../../shared/plan-conventions.js";
 import { executorStageResumeHint } from "../evidence.js";
 import { existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { registerDependencyBlockReason } from "../../register/dependency.js";
 import { type PjrItem, type RegisterPaths } from "../../register/register.js";
 import { loadConfig, type MemberRoster } from "../../shared/specdojo-config.js";
@@ -33,6 +33,7 @@ import {
   syncTaskWorktreesWithIntegrationTargets,
   type IntegrationConflictResolver,
   type IntegrationTargetSync,
+  type UncommittedChangeResolver,
 } from "../repo-integration.js";
 import { readResultFrontmatterSnapshot } from "../results.js";
 import { qualifyTaskId } from "../shared.js";
@@ -43,6 +44,7 @@ import {
   withProductWorktrees,
   type ProductRepo,
 } from "../task-repos.js";
+import { mergeRegisterBranch } from "../../shared/register-merge.js";
 import { currentBranch, isExecBranchMergedIntoCurrent } from "../worktree-ops.js";
 import { findExecWorktree, type ExecWorktree } from "../worktree.js";
 import {
@@ -59,6 +61,7 @@ import {
 } from "./register-core.js";
 import {
   copyRepoPaths,
+  mergeRegisterTicketEdits,
   overlayRegisterTicketLifecycle,
   rebuildRootRegisterViews,
   registerBookkeepingPaths,
@@ -157,25 +160,67 @@ export function resolveRegisterResumeExecutor(
 // ただし個票は、wait の commit が結果なしでやり直されたり失敗したりして統合先に executor の
 // 本文が無い場合も、exec branch の本文（executor が書いた対応結果など）を保ち、frontmatter の
 // 状態の欄だけを統合先に揃える。
+// PJR-XQHG: wait の後の同期が止まると、worktree には wait の commit と同じ中身の実行の記録と、
+// runner が状態の欄を書いた個票が未 commit で残る。runRecordRelPaths（run のディレクトリと plan /
+// result）の未 commit の内容は取り込みの外へ避けて戻し、個票の未 commit の内容は取り込み後の個票と
+// 3 方向で合わせる。executor の成果物は従来どおり stash で守り、衝突すれば理由を示して止まる。
 export function registerResumeConflictPaths(
   repoRoot: string,
   bookkeepingPaths: readonly string[],
   ticketRelPath: string | null,
+  runRecordRelPaths: readonly string[] = [],
 ): {
   projectTheirsPaths: string[];
   projectResolvedPaths: Map<string, IntegrationConflictResolver>;
+  projectRunnerOwnedPaths: string[];
+  projectUncommittedResolvers: Map<string, UncommittedChangeResolver>;
 } {
   const relPaths = bookkeepingPaths.map((path) => repoRelativePath(repoRoot, path));
   const projectResolvedPaths = new Map<string, IntegrationConflictResolver>();
+  const projectUncommittedResolvers = new Map<string, UncommittedChangeResolver>();
   if (ticketRelPath) {
     projectResolvedPaths.set(ticketRelPath, (execContent, targetContent) =>
       overlayRegisterTicketLifecycle(execContent, targetContent, ticketRelPath),
+    );
+    projectUncommittedResolvers.set(ticketRelPath, (contents) =>
+      mergeRegisterTicketEdits({ cwd: repoRoot, ticketRelPath, ...contents }),
     );
   }
   return {
     projectTheirsPaths: relPaths.filter((path) => path !== ticketRelPath),
     projectResolvedPaths,
+    projectRunnerOwnedPaths: [...runRecordRelPaths],
+    projectUncommittedResolvers,
   };
+}
+
+// 登録簿の専用ブランチ（register → exec-events）を統合先へ取り込む。sync を使わない project では
+// 何もしない。取り込めない場合は理由を返し、呼び出し側は状態を変えずに再開を拒否する。
+async function intakeRegisterBranchBeforeResume(
+  projectId: string,
+  lifecycleLock?: AsyncLock,
+): Promise<string | null> {
+  const intake = (): string | null => {
+    try {
+      const outcome = mergeRegisterBranch(projectId);
+      for (const entry of outcome.status === "checked" ? outcome.branches : []) {
+        if (entry.status === "merged") {
+          process.stdout.write(
+            `  [resume] merged sync branch ${entry.source}: ${entry.commit.slice(0, 12)}\n`,
+          );
+        }
+      }
+      return null;
+    } catch (error) {
+      return `register branch merge failed before resume: ${error instanceof Error ? error.message : String(error)}`;
+    }
+  };
+  return lifecycleLock ? lifecycleLock.runExclusive(intake) : intake();
+}
+
+// 再開する run の実行の記録（run のディレクトリ、plan、result）の repo 相対パス。
+function runRecordRelPaths(stateRef: string, planRef: string, resultRef: string): string[] {
+  return [...new Set([dirname(stateRef), planRef, resultRef])];
 }
 
 // 統合段だけの再開。executor と reporter が成功済みで、commit → merge → worktree 撤去のいずれかが
@@ -350,6 +395,11 @@ export async function resumeSingleRegisterItemWorktree(
       foundWorktree ? lookup.reason : `no exec worktree to resume for ${item.id}; ${lookup.reason}`,
     );
   const target = lookup.target;
+  // PJR-XQHG: worktree を統合先と同期する前に、登録簿の専用ブランチを統合先へ取り込む。後回しに
+  // すると、waiting の間に登録簿へ入った個票の記録が exec branch に届かない。executor は古い個票を
+  // 書き直し、統合の段の個票の公開が古い基準で 3 方向に合わせて衝突する。
+  const intakeFailure = await intakeRegisterBranchBeforeResume(projectId, lifecycleLock);
+  if (intakeFailure) return refuse(intakeFailure);
   if (target.stage === "prepare") {
     const artifacts = resolveRegisterResumeArtifacts({
       repoRoot,
@@ -412,6 +462,7 @@ export async function resumeSingleRegisterItemWorktree(
               ...registerTransitionPaths(registerPaths, ticketPath),
             ],
             ticketPath ? repoRelativePath(repoRoot, ticketPath) : null,
+            runRecordRelPaths(target.stateRef, artifacts.planRef, artifacts.resultRef),
           ),
         });
       } catch (error) {
@@ -613,6 +664,7 @@ export async function resumeSingleRegisterItemWorktree(
           repoRoot,
           bookkeepingPaths(),
           ticketPath ? repoRelativePath(repoRoot, ticketPath) : null,
+          runRecordRelPaths(target.stateRef, artifacts.planRef, artifacts.resultRef),
         ),
         integratedProducts: integratedRepoNames(target.state),
       });

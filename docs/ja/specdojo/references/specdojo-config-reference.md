@@ -374,11 +374,18 @@ GitHub flow などで PR レビューを必須にするリポジトリには、`
 }
 ```
 
-`targets`（個票・job）と `paths`（job）では、`<repo>:<path>`（例: `app1:src/auth/token.ts`）でプロダクトリポジトリ内のパスを指定します。値の区別は次の規則に従います。
+`targets`（個票・job）、`paths`（job）、成果物カタログの `base_path`・`path`・`evidence_refs[].path` では、`<repo>:<path>`（例: `app1:src/auth/token.ts`）でプロダクトリポジトリ内のパスを指定します。どれも同じ解決（`src/shared/repo-resolver.ts`）を通り、値の区別は次の規則に従います。
 
-- `:` より前の接頭辞が宣言済みのリポジトリ名なら、そのリポジトリのルートからの相対パスとして扱います。空のパス、絶対パス、リポジトリの外へ出るパス（`..` を含むもの）はエラーです。
+- `:` より前の接頭辞が宣言済みのリポジトリ名なら、そのリポジトリのルートからの相対パスとして扱います。空のパス、絶対パス、リポジトリの外へ出るパス（`..` を含むもの、symlink でリポジトリの外を指すもの）はエラーです。
 - それ以外の値は従来どおりです。`targets` では doc id（例: `prj-0001:pjr-index`、`ifx-cmd`）、`paths` ではプロジェクトリポジトリ内のパスとして扱います。
-- プロダクトリポジトリの文書は doc id では引けません。パスで指定します。
+- カタログの `base_path`・`path`・`evidence_refs[].path` は doc id を書く場所ではないため、宣言していないリポジトリ名（`[a-z0-9-]` の接頭辞）を `<name>:` で書くと `catalog validate` のエラーになります。
+- カタログの `<repo>:` の `base_path` の下にある相対の `base_path`・`path` は、同じリポジトリの中に解決します。先頭が `/` の値は従来どおりプロジェクトリポジトリのルートに戻ります。
+- `evidence_refs[].path` の存在と re-export だけのファイルの検査は、宣言したリポジトリの中で行います。
+- プロダクトリポジトリの文書の doc id は `.specdojo/doc-index.json` に入りません。`index lookup` と exec の doc id の `targets` は、プロジェクトの索引に無い id を宣言したリポジトリの `docs/` から探し、`<repo>:<path>` に解決します。`<repo>:<id>` はそのリポジトリだけを探します。プロジェクトの索引にある id はプロジェクト側を優先します。修飾しない id が 2 つ以上のリポジトリにある場合は曖昧としてエラーにし（exec では変更範囲を不明として扱います）、`<repo>:<id>` で書くよう求めます。文書サイトの wikilink も同じ規則です（「文書サイトへの取り込み」を参照）。
+
+解決は、リポジトリの識別（プロジェクトリポジトリ・`repos`・`external_projects`）、参照する版（実行中の exec の task worktree か、統合先の本体の作業ツリーか）、読み書きの権限（読むだけか、exec が変えてよいか）を返します。カタログ・wikilink・`evidence_refs` の参照は読むだけで、別の checkout を変えません。exec が変えてよいのは、プロジェクトリポジトリと、実行中のタスクの worktree に含まれる宣言済みリポジトリ（worktree を使わない実行では本体）だけです。`external_projects` は常に読むだけです。
+
+リポジトリが手元に無い（clone していない、`path` が違う）場合、その中のファイルを読む・確かめる操作は、リポジトリ名と解決先を示してエラーにします。`evidence_refs` では「パスが無い」とは別の「手元に無い」として報告します。確かめられない参照を通すと、実装を指さない根拠を見逃すためです。設定の読み込みと、そのリポジトリを使わない操作は止めません。
 
 `setup` の `install` は追跡済みの `package-lock.json` ごとの `npm ci`、`build` はリポジトリに `.specdojo/specdojo.config.json` がある場合の `specdojo build` です。対象が無いリポジトリでは、`true` でも何も実行しません。
 
@@ -435,7 +442,7 @@ exec worktree の中で設定を読む場合（agent が worktree で `specdojo`
 
 - `path` は CLI と同じ規則で解決します。ローカル設定の `repos[]` の差し替えと追加を反映し、複数リポジトリの exec の project worktree では隣の `<worktree_base>/<task-id>/<name>/` を使います。
 - 同じ `name` を複数の project が宣言した場合は、project ID の順で先に出た宣言を使います。
-- 取り込んだ文書の id は `.specdojo/doc-index.json` に入れず、サイトのビルド時に取り込んだ Markdown の frontmatter から読みます。宣言どおりの id に加え、`:` を含まない id は `<name>:<id>` でも引けます。project の索引に同じ id がある場合は project 側を優先し、警告します。
+- 取り込んだ文書の id は `.specdojo/doc-index.json` に入れず、サイトのビルド時に取り込んだ Markdown の frontmatter から読みます。宣言どおりの id に加え、`:` を含まない id は `<name>:<id>` でも引けます。project の索引に同じ id がある場合は project 側を優先し、警告します。修飾しない同じ id が 2 つ以上のリポジトリにある場合は曖昧として修飾しない id では引かず、警告します（`<name>:<id>` では引けます）。
 - `docs/ja/product/` に `index.md` が無いリポジトリには、節の入口のページを閲覧用ツリーにだけ置きます。
 
 次の場合は警告を出してそのリポジトリを飛ばし、ビルドは続けます。設定の読み込みの検証（前述）と違い、文書サイトは checkout していないリポジトリがあっても止めません。

@@ -6,6 +6,7 @@ import {
   executorStageResumeHint,
   recordExecutorEvidence,
   recordReporterFailureOutput,
+  recordReporterStderrOutput,
   writeExecutorEvidence,
 } from "../evidence.js";
 import { integrationCommitSkipHooks } from "../commit-hook-skips.js";
@@ -45,6 +46,7 @@ import {
   snapshotRunAttempt,
   taskRecordPaths,
 } from "../run-records.js";
+import { emptyExecutorRunFailure } from "../executor-outcome-checks.js";
 import { withProductRepoPrompt } from "../task-repos.js";
 import { branchOwnedRunRecordPaths } from "../trailing-records.js";
 import { type AgentStageRole } from "../types.js";
@@ -386,6 +388,25 @@ export async function runPreparedTask(
       stderr = coverageFailure;
       pipelineBlockReason = coverageFailure;
     }
+    // PJR-B0TV: an edit executor that exited 0 without changes or a final message did nothing.
+    const emptyRunFailure =
+      result === "success"
+        ? emptyExecutorRunFailure({
+            mode: prepared.task.mode,
+            evidence: recorded.evidence,
+            stderr,
+            resumeHint: executorStageResumeHint({ kind: "schedule", taskId: prepared.task.id }),
+          })
+        : undefined;
+    if (emptyRunFailure) {
+      recorded.evidence.completion_status = "incomplete";
+      recorded.evidence.block_reason = emptyRunFailure;
+      writeExecutorEvidence(recorded.evidencePath, recorded.evidence);
+      process.stdout.write(`  Warning: ${emptyRunFailure}\n`);
+      result = "failure";
+      stderr = emptyRunFailure;
+      pipelineBlockReason = emptyRunFailure;
+    }
     const executorCompletedAt = new Date().toISOString();
     pipelineState = updatePipelineStage(
       pipelineState,
@@ -394,7 +415,7 @@ export async function runPreparedTask(
         status:
           result === "success"
             ? "succeeded"
-            : executorOutcome.protectionBlock || coverageFailure
+            : executorOutcome.protectionBlock || coverageFailure || emptyRunFailure
               ? "blocked"
               : result === "rate_limit"
                 ? "rate_limited"
@@ -531,6 +552,14 @@ export async function runPreparedTask(
         writeExecutorEvidence(executorEvidencePath, executorEvidence);
       }
       if (reporter.result === "success") {
+        if (executorEvidencePath) {
+          executorEvidence = recordReporterStderrOutput({
+            worktreePath: prepared.worktree.path,
+            evidencePath: executorEvidencePath,
+            evidence: executorEvidence,
+            invocationOutputs: reporter.invocationOutputs,
+          });
+        }
         try {
           await renderReporterResult(worktreeResultPath, reporter.output, reporterEvidence);
           const facts = deriveReporterFacts(reporterEvidence, {

@@ -41,3 +41,100 @@
     - field: derived_from
       from: ""
       to: '["PJR-41MS","PJR-C67R","PJR-X0TD"]'
+- v: 1
+  id: reg_5ad7d36bb0fe46dc9f76d50add8132af
+  ts: "2026-12-04T14:43:48Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a51d7338d5d246c4bcb3f50162762521
+- v: 1
+  id: reg_c8ebcd94617b4021b6eaa5a1b4d5cd33
+  ts: "2026-12-04T15:04:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:44:46.358Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5ad7d36bb0fe46dc9f76d50add8132af
+- v: 1
+  id: reg_8231fb18c2514fceb7fb81a5f06e68f3
+  ts: "2026-12-04T15:20:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 統合の段からの再開で同じぶつかりが残ったため 2 回目を足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c8ebcd94617b4021b6eaa5a1b4d5cd33
+- v: 1
+  id: reg_9fa7cdd278674e73ac35a8f38e636779
+  ts: "2026-12-04T15:21:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 2 回目の観測に、ログに無い文言を書いていたため事実だけに直した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8231fb18c2514fceb7fb81a5f06e68f3
+- v: 1
+  id: reg_baf6238df7b749ceae8a9215a97866d4
+  ts: "2026-12-04T15:22:14Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_9fa7cdd278674e73ac35a8f38e636779
+- v: 1
+  id: reg_0f604a8891da48439c5e17db13cb3345
+  ts: "2026-12-04T15:33:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T15:23:07.685Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_baf6238df7b749ceae8a9215a97866d4
+- v: 1
+  id: reg_7fa194233acb45d0976049210521efc7
+  ts: "2026-12-04T15:51:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分と、統合後の実際の再開（AK5V の executor からの再開、ZPT3 の統合の段からの再開）で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: waiting の項目の再開で、runner が worktree に残る実行の記録と個票を統合先とそろえてから同期・統合するようにした。統合後、AK5V を executor から、ZPT3 を統合の段から、どちらも回避の手順（個票の記録を登録簿へ移す、同じ中身の記録を戻す）を使わずに再開し、ぶつからずに統合まで通った
+  previous_event_id: reg_0f604a8891da48439c5e17db13cb3345

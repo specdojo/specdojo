@@ -5,16 +5,16 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-in
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 90
-graded_at: "2026-12-03T16:28:10.825Z"
-graded_by: opus-review-executor
-content_hash: ca555a7a765fa7f8e6f55fcaeca8f9cb9e2ebe18a61035814b377cb5e10eec2f
+score: 91
+graded_at: "2026-12-04T16:36:11.956Z"
+graded_by: sol-review-executor
+content_hash: 3c34dc61c50b4e3587e6b6bd29614097d2e862d5b047be3c29079d199a063e96
 source_hashes:
   catalog-entry: 0a69d6bdfc55c5231ca5509a8dc89e36d01248f8125299e14d91d590f6d28a20
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
-  dependency:bps-parallel-isolation-work: e7c39cc8c78f7cf4b5a3c845263a8f7d9b5661435fd1d60c9ba7b15c322c9b82
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bps-parallel-isolation-work: d450b341560c854aff8bdee9b20da708edabb43a92313c04ec92fb2c40598e12
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
@@ -28,7 +28,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 75
+    score: 88
   architecture:
     score: 100
   usability:
@@ -36,7 +36,7 @@ categories:
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -87,14 +87,14 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-readability:
     level: 4
     score: 100
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 7
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -130,16 +130,29 @@ findings:
     rule: vp-arc-cross-document-consistency
     line: 50
     anchor: >-
-      | `S-02`      | `P-07-04`     | PM（記述は owner ロール、runner が支援） | 統合可否、実行計画、遂行報告と証跡                     | 統合可否によらず
+      | `S-02`      | `P-07-03`     | PM（記述は記録の担当の AI Agent） | 統合可否、実行計画、遂行報告と証跡                     | 統合可否によらず
       [[bps-task-judgment-integration\|成果統合・実行結果記録]] の `S-01` に従い結果を記述し、runner が確認する。統合可なら同書の `S-02`〜`S-03`
       に従い変更を作業用の枝へまとめて本書の `S-03` へ進む。統合不可なら成果を統合せず、結果と証跡、未統合の変更、保持した作業場所を [[bps-parallel-main-promotion\|並行成果の記録・後片付け]]
       へ渡す | どちらの分岐でも実施内容・変更の一覧・検証結果・成否と停止理由・申し送りを持つ結果が確認済みである。統合可では許可された変更と実行の記録だけが枝にまとまり、統合不可では後続が結果と保持した成果を参照できる |
       `E-05`         |
-    message: S-02は結果の記述（bps-task-judgment-integration.mdのS-01、CDFDプロセスP-07-05）を含むのにCDFDプロセス列をP-07-04のみとしており、参照先の対応付けと食い違うため、結果の記述部分をP-07-05に対応付ける（行を分けるか列にP-07-05を併記する）必要がある。
-    message_ja: S-02は結果の記述（bps-task-judgment-integration.mdのS-01、CDFDプロセスP-07-05）を含むのにCDFDプロセス列をP-07-04のみとしており、参照先の対応付けと食い違うため、結果の記述部分をP-07-05に対応付ける（行を分けるか列にP-07-05を併記する）必要がある。
+    message: S-02はP-07-03だけに対応付けているが、同じ行で行う統合可否による分岐と統合する変更の確定は、参照先のbps-task-judgment-integration.mdのS-02〜S-03ではP-07-04に属する。cdfd-exec-cycle.mdもP-07-03を親の検証・result、P-07-04を成果の統合・作業完了記録としているため、結果の記述と変更の確定を分けるか、対応するP-07-04を併記する必要がある。
+    message_ja: S-02はP-07-03だけに対応付けているが、同じ行で行う統合可否による分岐と統合する変更の確定は、参照先のbps-task-judgment-integration.mdのS-02〜S-03ではP-07-04に属する。cdfd-exec-cycle.mdもP-07-03を親の検証・result、P-07-04を成果の統合・作業完了記録としているため、結果の記述と変更の確定を分けるか、対応するP-07-04を併記する必要がある。
     cause:
       type: document
   - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 30
+    anchor: "- 統合先に、別の操作の確定待ちの変更と、統合対象と重なる未確定の変更がない。ある場合は `E-03` とする。"
+    message: >-
+      本文30・51・76行は統合先に別の操作の確定待ちの変更があることを停止条件としているが、docs/ja/specdojo/guides/exec-worktree-guide.mdの「2.5.
+      merge」は統合対象と重ならないstage済み変更を一時保存し、統合後に復元して処理を続けるとしている。停止する変更と保持したまま統合できる変更を区別し、現行動作の根拠として挙げたガイドと条件を合わせる必要がある。
+    message_ja: >-
+      本文30・51・76行は統合先に別の操作の確定待ちの変更があることを停止条件としているが、docs/ja/specdojo/guides/exec-worktree-guide.mdの「2.5.
+      merge」は統合対象と重ならないstage済み変更を一時保存し、統合後に復元して処理を続けるとしている。停止する変更と保持したまま統合できる変更を区別し、現行動作の根拠として挙げたガイドと条件を合わせる必要がある。
+    cause:
+      type: document
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 59
@@ -148,28 +161,17 @@ findings:
     message_ja: 58行後半の同期先から統合先への一方向取り込みはS-05に、15行末の単件検証・統合への委譲は13行に既に記載されている。58行は同期先が記録の種類ごとに分かれる点を残し、15行は現行動作の根拠を残して、重複する説明をまとめられる。
     cause:
       type: document
-  - id: F003
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 並行成果の検証・統合"
-    message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.29 倍（8,741 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.29 倍（8,741 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 並行成果の検証・統合"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 22%（1,912 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.22 倍（8,481 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 22%（1,912 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.22 倍（8,481 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F005
     severity: minor
     rule: vp-dev-testability
@@ -184,23 +186,26 @@ findings:
       type: document
   - id: F006
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 50
-    anchor: >-
-      | `S-02`      | `P-07-04`     | PM（記述は owner ロール、runner が支援） | 統合可否、実行計画、遂行報告と証跡                     | 統合可否によらず
-      [[bps-task-judgment-integration\|成果統合・実行結果記録]] の `S-01` に従い結果を記述し、runner が確認する。統合可なら同書の `S-02`〜`S-03`
-      に従い変更を作業用の枝へまとめて本書の `S-03` へ進む。統合不可なら成果を統合せず、結果と証跡、未統合の変更、保持した作業場所を [[bps-parallel-main-promotion\|並行成果の記録・後片付け]]
-      へ渡す | どちらの分岐でも実施内容・変更の一覧・検証結果・成否と停止理由・申し送りを持つ結果が確認済みである。統合可では許可された変更と実行の記録だけが枝にまとまり、統合不可では後続が結果と保持した成果を参照できる |
-      `E-05`         |
-    message: >-
-      S-02は結果の記述（owner ロール）と統合する変更の確定（PM）という責任主体の異なる活動を1ステップにまとめており、E-05の担当（owner
-      ロール）とS-02の担当（PM）も食い違うため、結果の記述と統合可否による分岐・変更の確定をステップに分ける必要がある。
-    message_ja: >-
-      S-02は結果の記述（owner ロール）と統合する変更の確定（PM）という責任主体の異なる活動を1ステップにまとめており、E-05の担当（owner
-      ロール）とS-02の担当（PM）も食い違うため、結果の記述と統合可否による分岐・変更の確定をステップに分ける必要がある。
+    rule: vp-qe-done-criteria
+    line: 30
+    anchor: "- 統合先に、別の操作の確定待ちの変更と、統合対象と重なる未確定の変更がない。ある場合は `E-03` とする。"
+    message: DC-001が求める前提・処理の正確性について、統合対象と重ならない確定待ちの変更まで停止対象に読める条件が30・51・76行に残っているため、保持したまま統合できる条件を反映して完了条件を満たす必要がある。
+    message_ja: DC-001が求める前提・処理の正確性について、統合対象と重ならない確定待ちの変更まで停止対象に読める条件が30・51・76行に残っているため、保持したまま統合できる条件を反映して完了条件を満たす必要がある。
     cause:
       type: document
   - id: F007
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 100
+    anchor: >-
+      | 同期先の競合（`E-04`）             | 同期先で同じ個票の同じ箇所が先に変わっている                     |
+      個票の編集を作業場所に残して止まり、同期先の記録は消えない                                                                       |
+      同期先の状態、停止の記録                   |
+    message: DC-004が求めるテストシナリオ設計と受入条件の対応について、E-04の公開失敗・成果統合後の停止・取り込み停止に対応する受入行がないため、各到達点での保持対象と再開後の期待成果を第8章へ対応付ける必要がある。
+    message_ja: DC-004が求めるテストシナリオ設計と受入条件の対応について、E-04の公開失敗・成果統合後の停止・取り込み停止に対応する受入行がないため、各到達点での保持対象と再開後の期待成果を第8章へ対応付ける必要がある。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 22
@@ -211,28 +216,32 @@ findings:
     message_ja: T-02の発生元で「task owner」と書いており、本文のほかの箇所の「owner ロール」と表記が揺れるため、「owner ロール」に統一する必要がある。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: major
     rule: vp-qe-config-validity
     line: 108
     anchor: >-
-      | _ASSUMPTION_: CDFD プロセス `P-07-03`・`P-07-04`
-      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）の
-      `overview` に従った。既存の [[bps-task-verification\|成果検証]] と [[bps-task-judgment-integration\|成果統合・実行結果記録]]
-      と同じ扱いである                            | 処理                 | `P-07-03`・`P-07-04` として対応付ける。全体概要または詳細 CDFD
-      が個別プロセスを定めたら、ID と名称を照合して直す                                      |
+      | _ASSUMPTION_: 文書 ID の「sync」を、登録簿の同期先への転送と取り込み（`S-04`）、および再開で統合先の変更を作業場所へ取り込むこと（`E-03`）と読んだ。成果物カタログの `overview`
+      は同期に触れていない（`docs/ja/specdojo/guides/register-operation-guide.md`
+      の「専用ブランチへの同期（v0.10.0）」）                                                          | `S-04`、`E-03`       |
+      同期先を使わないプロジェクトでは `S-04` を飛ばす。カタログの `overview` が同期の範囲を定めたら照合する                                                |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 5
+  satisfied: 3
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
   detail_ref: bps-parallel-sync-integration-grade-criteria
 size_metrics:
-  characters: 8741
+  characters: 8481
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 2.29
+  sample_ratio: 2.22
   previous_characters: 8741
-  growth_ratio: 1
-  operations_characters: 1912
-  operations_ratio: 0.22
+  growth_ratio: 0.97
+  operations_characters: 1591
+  operations_ratio: 0.19

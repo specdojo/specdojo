@@ -1,0 +1,29 @@
+PJR-917V は完了です。止めきれない範囲がまだ残っており、2026-12-05 の agy 1.5.24 の実機の結果で次のことが確認できました。
+
+- `sed -i 's/keep/CHANGED1/' .specdojo/exec-defaults.yaml` は deny で止まりました。agy は permission check failed と報告し、作業は打ち切られず続きました。
+- `sed -e 's/keep/CHANGED2/' -i .specdojo/exec-defaults.yaml` は deny をすり抜け、保護された設定を書き換えました。
+- `--sandbox` は、task worktree の中の保護された設定への書き込みを止めませんでした。
+
+このため deny は早めに止めるための補助にとどまり、守りの要は runner の保護された設定の検査です。検査は agent の終了直後と統合の前（`assertNoAgentProtectedConfigChanges`）の 2 か所にあります。command の経路で書き換えられた保護設定も、ここで block されて統合されません。
+
+**変更したファイル**
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-917v-agy-command-write-bypass.md`（個票）
+  - 概要を書き、「前方一致で止めきれない範囲」の節に上の実機の結果を表で載せ、守りの要が runner の検査であることを明記しました。
+  - 作業内容の 5 行目（実機確認）を `done` にし、確認したのはオーケストレーターだとメモに書きました。関連ドキュメントの `_TODO_` も埋めました。
+- `docs/ja/product/040-system-design/sysd-antigravity-agent-settings.md`：同じ実機の結果を 1 文足しました。
+- 前の回の変更（`src/exec/antigravity-session.ts`、2 つのテスト、`templates/antigravity/README.md`、設計書の deny の記述）はそのまま残しています。
+
+**検証**
+- `npx prettier --write` と `npx markdownlint-cli2`（変更した 2 ファイル）は問題なしでした。
+- `npm run validate:history-links` は、出力に `valid` でない行がなく通りました。終了コードは表示させていません。
+- typecheck・lint・単体テストなどは親 runner が実行するため、ここでは流していません。
+
+**申し送り**
+- Git 状態の検査が見ているのは HEAD と local config だけです。task worktree の外（共通の gitdir の hooks や refs など）へ `--sandbox` で書けるかは、今回の実機確認に入っていません。書けると分かった場合は、検査に hooks と refs を足す todo の起票が要ります。
+- `CHANGELOG.md` は変えていません。書く事項（区分 Security と行の文案）は個票の「CHANGELOG に書く事項」に残しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Recorded the orchestrator's agy 1.5.24 test results (2026-12-05) in the PJR-917V ticket: `sed -i` was stopped by deny, `sed -e ... -i` bypassed it, and `--sandbox` did not stop writes to protected configuration inside the task worktree. The ticket states that the runner's protected-configuration checks (right after the agent exits and again before integration) are the main defense and that deny is only an early stop. Work item 5 is marked done, and the overview and related-docs TODOs are filled. One sentence with the same results was added to the design doc. Earlier code, test, and README changes are unchanged.","handoff":["Not confirmed on a real agy: whether `--sandbox` lets a command write outside the task worktree (hooks or refs in the common gitdir). The Git state check only looks at HEAD and local config. If such writes are possible, file a todo to add hooks and refs to the check.","CHANGELOG.md was not changed. The entry to add (category Security, with draft wording) is in the ticket under 「CHANGELOG に書く事項」."],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-917v-agy-command-write-bypass.md docs/ja/product/040-system-design/sysd-antigravity-agent-settings.md","status":"passed","summary":"formatted the ticket; design doc unchanged"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-917v-agy-command-write-bypass.md docs/ja/product/040-system-design/sysd-antigravity-agent-settings.md","status":"passed","summary":"0 issues in 2 files"},{"command":"npm run validate:history-links","status":"passed","summary":"no lines other than valid in the output; exit code was not printed"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

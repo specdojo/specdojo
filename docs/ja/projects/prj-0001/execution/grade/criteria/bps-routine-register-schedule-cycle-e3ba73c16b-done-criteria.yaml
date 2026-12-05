@@ -2,12 +2,12 @@
 id: bps-routine-register-schedule-cycle-grade-criteria
 document: bps-routine-register-schedule-cycle
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md
-graded_at: "2026-12-03T16:44:54.739Z"
-graded_by: opus-review-executor
-content_hash: 46a1be51585d716bc25f38b0e98136d8180bb3ebf8ef2771f6fb0299e713b395
+graded_at: "2026-12-04T23:22:29.665Z"
+graded_by: sol-review-executor
+content_hash: 2406f010b86a44ed5d0f9aa9c33c8c2864c220300077f9d4c81e8bedbc946b5a
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 2
+  unsatisfied: 3
   total: 5
 criteria:
   - id: DC-001
@@ -15,13 +15,15 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: 前提条件が先行判定の進行中を一律に非起動とし、正本の1時間超の lock 再取得条件を正確に反映していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: satisfied
+    status: unsatisfied
+    reason: 概要のプロセス領域を P-14 とする宣言と、主要処理を P-05 に属させる対応の境界が統一されていない。
   - id: DC-003
     text: システム設計・機能設計の入力として参照できること
     roles:
@@ -34,7 +36,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: E-01 と E-02 の上限到達の経路に対応する受入観点がなく、上限の値も正本もないため、テストシナリオとの対応を確認できない
+    reason: Run を作らない直接操作の起動記録と、結果確定後の履歴記録失敗について受入観点との対応が不足している。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

@@ -44,8 +44,8 @@ _DONE_CRITERIA_ROWS_
 
 ## 5. 進め方
 
-- exec plan frontmatter の `approach` を確認し、このタスクが何を求めたかを把握する。実践の型（rulebook / recipe / sample / template）との整合は grade が評価済みであり、review で照合し直さない。
-- `approach` が `rulebook-maintenance` / `recipe-maintenance` / `sample-maintenance` / `template-maintenance` の場合、評価対象は実践の型そのものである。見直しの動機となった finding が、最新の評価結果で解消しているかを確認する。
+- exec plan frontmatter の `approach` を確認し、このタスクが何を求めたかを把握する。型（rulebook / recipe / sample / template）との整合は grade が評価済みであり、review で照合し直さない。
+- `approach` が `rulebook-maintenance` / `recipe-maintenance` / `sample-maintenance` / `template-maintenance` の場合、評価対象は型そのものである。見直しの動機となった finding が、最新の評価結果で解消しているかを確認する。
 - `approach` が `retrofit` の場合は、成果物と実装の対応記録（一致・乖離・確認不能・未確認）と、乖離ごとの修正対象候補が実行記録に残っているかを確認する。
 - それ以外の場合は、フェーズ説明と完了条件が求めた作成・更新が行われたかを確認する。
 - 確認に用いてよい文書は、この plan に記載されたものに限る。具体的には、評価結果、対象成果物、`depends_on` 成果物、プロジェクトコンテキスト、実行記録である。plan に列挙されていない他のプロジェクト文書を独自に探索・参照しない。

@@ -1,0 +1,21 @@
+`PJR-VZPF` の対応を完了しました。
+
+### 実施内容
+
+1. **実装の確認**: `src/exec/run/schedule-mode.ts`（L230-311）と `src/exec/run/schedule-prepare.ts`（L472-480）を確認し、schedule 系の並列自動実行における実行主体の稼働枠不足による延期（`"deferred"`）は、仮予約の取り消し（`lease.cancelPreparation()`）を伴い `claim`・作業場所用意・`preparedTasks` 確定・並行上限（`limit` / `batchBudget`）消費の前に起きる（対象確定前）ことを確かめました。
+2. **[bes-task-ready-selected.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-VZPF/docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md) の更新**:
+   - 第 4 章「発生条件」と 5.1「相関と発生の確認例」で、対象確定前の見送り（稼働枠不足による繰り延べを含み 0 回、空きができて確定した時点で 1 回）と、対象確定後の繰り延べ・後続準備失敗（確定時の 1 回を保ち、次の機会に再判定して確定した場合は改めて 1 回）を明示的に分けました（`F006`・`F009`・`F014`・`F017`）。
+   - 「実装・テスト設計への確定入力にしない」という判断を 1.1 の表（`並列選択要求識別子` 行）へ集約し、重複段落・5.1・5.2 の言い直しを削って 1.1 への参照に置き換えました（`F011`）。
+   - [bdd-exec-event.yaml](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-VZPF/docs/ja/product/010-business-specs/020-data-model/bdd-exec-event.yaml) の全項目と照合した結果、`run_id` は task 1 回実行の単位であり一括要求単位の項目がないため、制限事項（`_UNDECIDED_`）として残す理由を 1.1・5.2 に明記し、`prj-0001:bdd-exec-event` の ID 誤記を `bdd-exec-event` に直しました（`F016`）。
+3. **[bps-parallel-required.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-VZPF/docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md) の更新**:
+   - 実装と `bes-task-ready-selected` に合わせ、第 2 章・`S-06`・第 8 章「実行主体の枠」で、稼働枠不足や変更範囲の重なりによる繰り延べは上限件数を消費せず対象未確定（選択イベント 0 回）であることを明記しました（`F009`・`F017`）。
+4. **[pjr-vzpf-bes-task-ready-selected-capacity-boundary.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-VZPF/docs/ja/projects/prj-0001/controls/project-register/pjr-vzpf-bes-task-ready-selected-capacity-boundary.md) の更新**:
+   - 作業内容の表、major 6 件の扱いと根拠の表、残課題・申し送り、「CHANGELOG に書く事項: なし」、関連ドキュメントを記入しました。`status`（`draft`）および `CHANGELOG.md` は変更していません。
+
+### 検証について
+
+エージェント sandbox のコマンド実行基盤が `connecting to sandbox server: read unix @->@: recvmsg: connection reset by peer` で応答しなかったため、親 runner 検証以外のコマンド（`npx prettier --write`、`npm run validate:catalog`、`npm run validate:history-links`）は `requires_human` として報告します。親 runner が実行する `lint:md`・`lint:fm` 等とあわせて確認してください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bes-task-ready-selected の major 6 件（F006・F009・F011・F014・F016・F017）に対応し、実装（schedule-mode.ts・schedule-prepare.ts）に合わせて bes-task-ready-selected と bps-parallel-required の実行枠不足の境界を整合させ、個票の作業内容・対応結果（major 6 件の表と CHANGELOG に書く事項: なし）を更新した。","handoff":["完了条件どおり、修正した bes-task-ready-selected と bps-parallel-required の再 grade はオーケストレーターが実行する。","並列選択要求識別子（F016）は bdd-exec-event に一括要求単位の項目がないため `_UNDECIDED_` の制限事項として残した。解消には bdd-exec-event 側で要求単位の項目を新設するか `run_id` の定義を改める変更要求の判断が要る。","エージェント sandbox のコマンド実行基盤が connection reset by peer で接続できなかったため、親検証に含まれない `npx prettier --write`、`npm run validate:catalog`、`npm run validate:history-links` はホスト側で確認する。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md docs/ja/projects/prj-0001/controls/project-register/pjr-vzpf-bes-task-ready-selected-capacity-boundary.md","status":"requires_human","summary":"Agent sandbox command server returned connection reset by peer; run Prettier on the 3 modified Markdown files on the host."},{"command":"npm run validate:catalog","status":"requires_human","summary":"Agent sandbox command server returned connection reset by peer; run catalog validation on the host."},{"command":"npm run validate:history-links","status":"requires_human","summary":"Agent sandbox command server returned connection reset by peer; run history-links validation on the host."}]}
+</specdojo_executor_evidence>

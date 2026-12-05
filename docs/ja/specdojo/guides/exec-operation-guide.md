@@ -489,7 +489,7 @@ specdojo exec run --project <project-id> --plan <execution_path>/runs/<出どこ
 
 agent ログは人が調査するための参照先で、reporter には渡りません。reporter が受け取るのは plan、runner 管理記録を除いた `evidence.json` の変更一覧、文章項目と対応づけ用パスだけの出力スキーマです。result の変更パス・`outcome`・`block_reason` は runner が evidence から機械生成し、executor または親 runner の検証に failed / `not_run` があれば blocked です。`not_run`・`not_applicable`・`requires_human` の判定（親 runner の結果で満たす場合、適用外と確定する条件、申し送りへの追記）と reporter に渡す情報は、[[specdojo:exec-config-guide|exec設定ガイド]] の「evidence とログの引き渡し方針」を正本とします。変更ファイルの種類による適用条件は共通規約の検査表に従います。
 
-runner は、形式の検査を通った reporter の出力から result を描画し、書き込む前に統合の前の検査（`Result Markdown notation violation before commit`）と同じ markdownlint の規則で検査します。規則はリポジトリの markdownlint の設定、なければ SpecDojo の既定です。リポジトリに `packages/docs-lint` の中国語の字体の規則（MD061）があれば、`lint:md` と同じくそれも加えます。違反があれば、描画した行・規則・内容を示して reporter に書き直させます。書き直しは出力形式エラーの再実行と同じ枠（最大3回）で数え、上限まで直らなければ reporter を `failed` にし、違反の行と規則を理由に残します。markdownlint がない環境では、統合の前の検査と同じくこの検査を省きます。
+runner は、形式の検査を通った reporter の出力から result を描画し、書き込む前に統合の前の検査（`Result Markdown notation violation before commit`）と同じ markdownlint の規則で検査します。規則はリポジトリの markdownlint の設定、なければ SpecDojo の既定です。リポジトリに `packages/docs-lint` の独自の規則（中国語の字体の MD061、文書サイトが属性と読む行末の `{...}` の MD062）があれば、`lint:md` と同じくそれも加えます。違反があれば、描画した行・規則・内容を示して reporter に書き直させます。書き直しは出力形式エラーの再実行と同じ枠（最大3回）で数え、上限まで直らなければ reporter を `failed` にし、違反の行と規則を理由に残します。markdownlint がない環境では、統合の前の検査と同じくこの検査を省きます。
 
 失敗理由の要約だけでは原因が分からない場合は、記録済み `evidence.json` の `log_refs` から stdout / stderr を個別に確認します。ログは Git 管理対象の evidence ディレクトリにありますが、失敗中の worktree では未コミットのため、`--force-restart` などで破棄する前に確認します（詳細は [[specdojo:exec-config-guide|exec設定ガイド]] の `evidence とログの引き渡し方針`）。
 
@@ -615,7 +615,7 @@ specdojo exec run \
 
 executor のプロセス結果は、親 runner 検証を始める前に `executor.log` と `evidence.json` へ保存し、`pipeline-state.json` の executor を `succeeded` へ更新します。親検証中にプロセスが中断した場合、`--resume` は保存済みの executor evidence を再利用し、不足している親検証を実行してから reporter へ進みます。agent 実行中の中断で executor が `running` のまま残った場合は、未コミット成果を含む既存 worktree を破棄せず、同じ plan/result を入力に executor から再実行します。`--executor-by` / `--reporter-by` を省略した場合は state に記録された各 agent を引き継ぎます。
 
-どの段から再開する場合も、runner は親検証または agent の起動より前に、統合先ブランチの最新を exec branch と worktree へ merge commit で取り込みます。複数リポジトリの project では、宣言順に各プロダクトの統合先（`integration_branch`、未指定なら現在のブランチ）を取り込み、最後にプロジェクトの統合先を取り込みます。`pipeline-state.json` の `integrate.repos` で統合済み（`merged` / `unchanged`）のプロダクトは取り込まず、exec branch に merge commit を作りません。worktree に残る executor の未コミット成果は、未追跡ファイルを含めて一時退避し、取り込み後に index を復元せず戻します。同じファイルでも hunk が競合しなければ統合先と executor の変更を両方保持して再開します。取り込みで新しい commit が入った場合は、記録済みの親検証が成功していても検証し直します。これにより、wait の後に統合先で直した不具合や、人が統合先へ適用した保護対象設定が再開時の executor／親検証へ反映されます。`integrate` 段の再開で親検証が失敗した場合は、統合せずに `waiting` へ戻します。commit 済み変更の競合、または退避した成果を戻す際の競合が起きた場合は、同期用の merge commit を巻き戻して元の worktree へ executor の成果を戻し、register の状態を変えずに再開を拒否して理由を表示します。merge 済みで worktree の撤去だけが残っている統合再開では取り込みを行いません。
+どの段から再開する場合も、runner は親検証または agent の起動より前に、統合先ブランチの最新を exec branch と worktree へ merge commit で取り込みます。登録簿の専用ブランチ（`register_sync`）を有効にした project では、その前に専用ブランチを統合先へ取り込みます。waiting の間に専用ブランチへ入った個票の記録も exec branch に届くため、executor は最新の個票を編集し、統合の段の個票の公開も最新の個票を基準に 3 方向で合わせます。取り込めない場合は、状態を変えずに再開を拒否します。複数リポジトリの project では、宣言順に各プロダクトの統合先（`integration_branch`、未指定なら現在のブランチ）を取り込み、最後にプロジェクトの統合先を取り込みます。`pipeline-state.json` の `integrate.repos` で統合済み（`merged` / `unchanged`）のプロダクトは取り込まず、exec branch に merge commit を作りません。worktree に残る executor の未コミット成果は、未追跡ファイルを含めて一時退避し、取り込み後に index を復元せず戻します。同じファイルでも hunk が競合しなければ統合先と executor の変更を両方保持して再開します。再開する run の実行の記録（run のディレクトリと plan・result）に未コミットの変更があれば、退避の対象から外し、取り込みの後にそのまま戻します。個票の未コミットの変更は、状態の欄を統合先に揃えたうえで取り込み後の個票と 3 方向で合わせ、本文が重なって合わせられない場合はその個票を示して再開を拒否します。取り込みで新しい commit が入った場合は、記録済みの親検証が成功していても検証し直します。これにより、wait の後に統合先で直した不具合や、人が統合先へ適用した保護対象設定が再開時の executor／親検証へ反映されます。`integrate` 段の再開で親検証が失敗した場合は、統合せずに `waiting` へ戻します。commit 済み変更の競合、または退避した成果を戻す際の競合が起きた場合は、同期用の merge commit を巻き戻して元の worktree へ executor の成果を戻し、register の状態を変えずに再開を拒否して理由を表示します。merge 済みで worktree の撤去だけが残っている統合再開では取り込みを行いません。
 
 中断した executor を再実行するとき、runner は再開前から worktree に存在する変更パスを prompt へ添え、既存差分を完了の証拠とみなさず plan 全体と全 `targets` を確認するよう指示します。再開後の executor evidence は各 target について `target_coverage` を持ち、変更した target は repo 相対 `path` が累積 worktree 差分に実在すること、変更不要の target は具体的な `reason` があることを runner が検査します。target の欠落、差分にない変更申告、理由のない未変更申告が一つでもあれば、runner は executor の報告を未完了（`completion_status: incomplete`）として executor 段を `blocked` にし、reporter と統合へ進みません。register 項目は `waiting` に戻り、足りない対象と再開コマンドが `block_reason` に残ります。worktree と未コミット成果は保持されるため、`--force-restart` で破棄せず、`--resume --resume-from executor` で executor を再開できます。この検査は rate limit、crash、手動停止のいずれから executor 段を再開した場合も同じです。
 
@@ -698,7 +698,7 @@ run は新しいタスクを claim せず、走っているタスクを統合と
 
 human task の plan は生成しません。対象タスクを claim すると、`exec claim` が `execution: human`、`approach`、`targets` を持つ result を scaffold します。この result が作業指示と確認記録の正本です。確定手順は [[specdojo:exec-human-finalize-recipe|Human Finalize 実行レシピ]]、共通規約は [[specdojo:exec-human-finalize-standard|Human Finalize 実行標準]]を参照します。
 
-確定作業のスコープは `approach` で明示します。`finalize` は成果物のみを確定し、`bootstrap-finalize` は bootstrap と対になり、成果物と実践の型（rulebook / recipe / sample / template）をまとめて確定します。claim が scaffold する result には、done_criteria の確認チェックリストと確定対象のチェックリストが焼き込まれます。確認・昇格の記録はこの result のチェックリストに残します。
+確定作業のスコープは `approach` で明示します。`finalize` は成果物のみを確定し、`bootstrap-finalize` は bootstrap と対になり、成果物と型（rulebook / recipe / sample / template）をまとめて確定します。claim が scaffold する result には、done_criteria の確認チェックリストと確定対象のチェックリストが焼き込まれます。確認・昇格の記録はこの result のチェックリストに残します。
 
 実行者に依らず、進捗（Ready・phase gate・CPM）へ反映するため状態イベントを記録します。
 
@@ -732,7 +732,7 @@ specdojo exec refresh --project <project-id>
 
 ## 4. register の todo から approach で成果物・kata を作る・直す手順
 
-プロジェクト登録簿（register）の `todo` 個票に進め方（`approach`）と対象（`targets`）を指定し、成果物や kata（実践の型: rulebook / recipe / sample / template）を agent に作成・修正させる手順を説明します。
+プロジェクト登録簿（register）の `todo` 個票に進め方（`approach`）と対象（`targets`）を指定し、成果物や kata（型: rulebook / recipe / sample / template）を agent に作成・修正させる手順を説明します。
 
 ### 4.1. register 経路と exec run --deliverable の違い
 
@@ -810,12 +810,12 @@ specdojo:
 - **対象（`targets`）**: 成果物カタログ（DCT）に定義されている成果物の文書 ID（doc id）を指定します（例: `prj-0001:cxd-specdojo`、`specdojo:exec-config-guide`）。プロダクト成果物の場合は `local_id` の canonical 形式（`<project-id>:<local_id>`）も受け付けます。まだ文書ファイルが作成されていない成果物であっても、カタログに定義されていればカタログで解決され、起票・実行できます。
 - **進め方（`approach`）**: 成果物を作成・修正する進め方（`draft`（文脈を調べて下書き）、`fully-guided`（既存成果物の磨き込み）、`recipe-guided`、`freeform`、`bootstrap`、`retrofit`、`cross-deliverable-dedup` など）から目的に応じて選びます。
 
-`draft`・`fully-guided`・`recipe-guided` の edit plan は、カタログの `evidence_refs` を「実装エビデンスと未作成の依存」節へ展開します。列挙された実装は読み取り専用で、変更許可範囲と commit 対象には入りません。`evidence_refs` がない場合やカタログなしの場合も、それだけでは停止しません。未作成の `depends_on` はインラインコードと「未作成」で示し、内容を推測せず _TODO_ / _ASSUMPTION_ と次のアクションを残して進めます。資料が食い違うときの根拠の使い分けは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+`draft`・`fully-guided`・`recipe-guided` の edit plan は、カタログの `evidence_refs` を「実装エビデンスと未作成の依存」節へ展開します。列挙された実装は読み取り専用で、変更許可範囲と commit 対象には入りません。`evidence_refs` がない場合やカタログなしの場合も、それだけでは停止しません。未作成の `depends_on` はインラインコードと「未作成」で示し、内容を推測せず _TODO_ / _ASSUMPTION_ と次のアクションを残して進めます。資料が食い違うときの根拠の使い分けは [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
-#### 4.3.2. kata（実践の型）を対象にする場合
+#### 4.3.2. kata（型）を対象にする場合
 
 - **対象（`targets`）**: kata の文書 ID（doc id）を指定します（例: `specdojo:pjr-rulebook`、`specdojo:exec-human-finalize-recipe` など）。kata は文書索引（doc-index）で解決されます。
-- **進め方（`approach`）の選び方**: 見直したい kata の種別に対応する保守 approach を選びます。kata 保守では、通常の「成果物 → 実践の型」という参照の向きが逆になり、実践の型そのものが改訂・編集の対象になります。
+- **進め方（`approach`）の選び方**: 見直したい kata の種別に対応する保守 approach を選びます。kata 保守では、通常の「成果物 → 型」という参照の向きが逆になり、型そのものが改訂・編集の対象になります。
 
 | kata の種別 | approach               | 対象となる文書                                                    |
 | ----------- | ---------------------- | ----------------------------------------------------------------- |
@@ -882,7 +882,7 @@ specdojo register close \
 | 1. 雛形作成（scaffold） | CLI / 人 | -              | `deliverable scaffold` で成果物のファイル雛形を生成する                                                                                                  |
 | 2. 文脈の記入           | 人       | -              | 成果物内に `_CONTEXT_:` を記入、または個票の `入力`（`--input`）で前提・制約・調査委任の指示を渡す                                                       |
 | 3. 下書き（draft）      | agent    | `draft`        | 文脈で任された範囲を調査・選定して下書きする。選定値を提案として示し、出典と選定理由を result に記録する。反映した `_CONTEXT_:` は削除して result に写す |
-| 4. 磨き込み（refine）   | agent    | `fully-guided` | 既存成果物を実践の型（rulebook / recipe / sample）に照らして構造・用語・整合性を磨き込む（磨き込み専用）。新たな調査や外部情報の追加は行わない           |
+| 4. 磨き込み（refine）   | agent    | `fully-guided` | 既存成果物を型（rulebook / recipe / sample）に照らして構造・用語・整合性を磨き込む（磨き込み専用）。新たな調査や外部情報の追加は行わない                 |
 | 5. 確定（finalize）     | 人       | `finalize`     | `done_criteria` や未反映の文脈指示（`_CONTEXT_:` の残り）がないことを確認し、成果物の `status` を `ready` へ昇格する                                     |
 
 #### 4.7.2. 個票の分割と `depends_on` による連携

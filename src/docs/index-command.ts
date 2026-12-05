@@ -7,16 +7,27 @@ import {
   buildDocIndex,
   collectDocIndexEntries,
   lookupDocIndex,
+  readDocIndexEntries,
   replaceDocIndexRefs,
   type DocIndexMissingMode,
   type DocIndexReplaceFormat,
 } from "./doc-index.js";
+import { resolveDocIdPath } from "./repo-doc-ids.js";
+import { repoResolverContextForProject } from "../shared/repo-resolver.js";
 import { collectDocHistory, formatDocHistory } from "./doc-history.js";
 import {
   DELIVERABLES_REFERENCE_PATH,
   syncDeliverablesReference,
 } from "./deliverables-reference-kata.js";
 import { checkTranslationStaleness, formatTranslationStaleness } from "./translation-staleness.js";
+
+// 型の列の書き込みは index build の段に含まれるため、--check なしの実行は非推奨として案内する。
+export const KATA_COLUMN_WRITE_DEPRECATION =
+  "Deprecated: `specdojo index kata-column` without --check. `specdojo build --only index` (index build) updates the same kata column; keep `index kata-column --check` for the freshness check.";
+
+export function kataColumnDeprecationWarning(check: boolean): string | undefined {
+  return check ? undefined : KATA_COLUMN_WRITE_DEPRECATION;
+}
 
 function printCommandError(error: unknown): void {
   const message = error instanceof Error ? error.message : String(error);
@@ -55,11 +66,15 @@ export function registerIndexCommands(program: Command): void {
 
   idx
     .command("kata-column")
-    .description("Generate the kata column of the deliverables reference from rulebook frontmatter")
+    .description(
+      "Check the kata column of the deliverables reference with --check (writing without --check is deprecated; use build --only index)",
+    )
     .option("--check", "Exit with code 1 when the column is stale instead of writing", false)
     .option("--root <path>", "Root directory to scan", "docs")
     .action((opts: { check: boolean; root: string }) => {
       try {
+        const warning = kataColumnDeprecationWarning(opts.check);
+        if (warning) process.stderr.write(`${warning}\n`);
         loadEnv();
         const repoRoot = specdojoRootDir();
         const entries = collectDocIndexEntries(resolve(repoRoot, opts.root), repoRoot);
@@ -68,7 +83,7 @@ export function registerIndexCommands(program: Command): void {
           process.stdout.write(`Not found (skipped): ${result.path}\n`);
         } else if (opts.check && result.changed) {
           process.stdout.write(
-            `Stale: ${DELIVERABLES_REFERENCE_PATH} (run \`specdojo index kata-column\`)\n`,
+            `Stale: ${DELIVERABLES_REFERENCE_PATH} (run \`specdojo build --only index\`)\n`,
           );
           process.exitCode = 1;
         } else {
@@ -85,11 +100,20 @@ export function registerIndexCommands(program: Command): void {
     .command("lookup <id>")
     .description("Look up a document path by ID")
     .option("--index <path>", "Index file path", ".specdojo/doc-index.json")
+    .option("--project <id>", "Project whose declared repositories are searched")
     .action((id: string, opts) => {
       try {
         loadEnv();
-        const indexPath = resolve(specdojoRootDir(), opts.index as string);
-        const path = lookupDocIndex(id, indexPath);
+        const repoRoot = specdojoRootDir();
+        const indexPath = resolve(repoRoot, opts.index as string);
+        // Ids absent from the project index resolve in the declared repositories as `<repo>:<path>`.
+        const path =
+          lookupDocIndex(id, indexPath) ??
+          resolveDocIdPath(
+            id,
+            readDocIndexEntries(indexPath),
+            repoResolverContextForProject(repoRoot, opts.project as string | undefined),
+          );
         if (path) {
           process.stdout.write(path + "\n");
         } else {

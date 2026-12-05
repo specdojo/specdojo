@@ -30,6 +30,37 @@ afterEach(() => {
 });
 
 describe("config onboarding commands", () => {
+  it("lists antigravity in config scaffold help", async () => {
+    const program = new Command();
+    let output = "";
+    program.exitOverride().configureOutput({
+      writeOut: (chunk) => {
+        output += chunk;
+      },
+    });
+    registerConfigCommands(program);
+    await expect(
+      program.parseAsync(["config", "scaffold", "--help"], { from: "user" }),
+    ).rejects.toMatchObject({ code: "commander.helpDisplayed" });
+    expect(output).toMatch(/Provider template to copy\s+\([^)]*\bantigravity\b/);
+  });
+
+  it("lists antigravity among available templates for an unknown provider", async () => {
+    const errors: string[] = [];
+    const previousExitCode = process.exitCode;
+    vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
+      errors.push(String(chunk));
+      return true;
+    });
+    try {
+      await runConfigCommand(["scaffold", "--provider", "unknown-provider", "--dry-run"]);
+      expect(process.exitCode).toBe(1);
+      expect(errors.join("")).toMatch(/Available:[^\n]*\bantigravity\b/);
+    } finally {
+      process.exitCode = previousExitCode;
+    }
+  });
+
   it.each([
     ".markdownlint.yaml",
     ".markdownlint.yml",

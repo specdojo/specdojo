@@ -4,17 +4,17 @@ document: bps-routine-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 90
-graded_at: "2026-12-03T16:47:13.931Z"
+verdict: pass
+score: 91
+graded_at: "2026-12-04T17:18:45.321Z"
 graded_by: opus-review-executor
-content_hash: 79cedb542276cda58716d987ef00a1b1032b150d1d326f0b4231d6b15675da79
+content_hash: b1634973663d3aaf1e62fa6e60a86fca6d9b6da6d5d0aebcb1868acf0b2ee60c
 source_hashes:
   catalog-entry: e030a36e186c06fde822950df4671823d980e97735ab6f3b8e9be415647d63af
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
-  dependency:bps-routine-job-run: 4bf5457c956b49b2d3e9111597286ab083ae2cc078ac3238f75e4386c28418d5
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bps-routine-job-run: acadaff818745a85038c5ba1c6087c4571d80d090aa1eeb18f18c2095cda55e9
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
@@ -22,7 +22,7 @@ categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
@@ -32,11 +32,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 75
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -72,14 +72,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -105,8 +105,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-release-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -117,13 +117,13 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 6
-  note: 1
+  major: 0
+  minor: 9
+  note: 0
 findings:
   - id: F001
     severity: minor
@@ -177,17 +177,51 @@ findings:
     cause:
       type: document
   - id: F004
-    severity: note
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 15
+    anchor: >-
+      本書は [[cdfd-overview|概念データフロー図（全体概要）]] と [[cdfd-uc-routine|概念データフロー図（定期処理・自動運転）]] の `P-05`
+      のうち、[[cdfd-routine|概念データフロー図（プロセスグループ別）: routine 系]] の定期実行の定義（`P-05-01`）を具体化する。有効・無効の判断は同書の `P-05-01`
+      の主な担当（PM、OPS）に従う。内容は現行の SpecDojo の動きから復元した。根拠は
+      [[specdojo:routine-operation-guide|routine運用ガイド]]、[[stsd-routine-run|ステータス定義（定期処理の実行結果）]]、`docs/specdojo/schemas/v1/routine.schema.yaml`、`docs/ja/projects/prj-0001/routines/rtn-*.yaml`
+      である。
+    message: >-
+      有効・無効の判断を PM・OPS が担う旨が line 9 の対象者と line 10 の主担当に既にあり、line 15 の「有効・無効の判断は同書の P-05-01
+      の主な担当（PM、OPS）に従う」は同じ判断の言い直しのため、根拠（CDFD の P-05-01 の担当）を対象者の項へ寄せて一か所にまとめる。
+    message_ja: >-
+      有効・無効の判断を PM・OPS が担う旨が line 9 の対象者と line 10 の主担当に既にあり、line 15 の「有効・無効の判断は同書の P-05-01
+      の主な担当（PM、OPS）に従う」は同じ判断の言い直しのため、根拠（CDFD の P-05-01 の担当）を対象者の項へ寄せて一か所にまとめる。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 定期実行定義"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 24%（961 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 20%（770 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 24%（961 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 20%（770 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F005
+  - id: F006
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 46
+    anchor: >-
+      | `S-04`      | `P-05-01`     | PM、OPS | `S-01`〜`S-03` の結果、定期実行定義の型 |
+      定義が型の書式に合い、参照するジョブ定義が存在し、入力がジョブ定義の値域に収まることを検証する。期日の判定を試し、実行せずに次回の起動対象として選ばれるかを確かめる     | 検証に合格した定期実行定義が記録され、ID
+      で参照でき、次回の起動を判定できる              | `E-02` |
+    message: >-
+      S-04 と E-02 の検証項目は参照ジョブの存在と入力の値域だけで、routine.schema.yaml が許す specdojoAction
+      の段（読み取りと生成だけの操作に限るなど）を定義する場合の検証項目がないため、実装設計の入力として段の種類ごとの検証条件を補うか、対象外と明記する。
+    message_ja: >-
+      S-04 と E-02 の検証項目は参照ジョブの存在と入力の値域だけで、routine.schema.yaml が許す specdojoAction
+      の段（読み取りと生成だけの操作に限るなど）を定義する場合の検証項目がないため、実装設計の入力として段の種類ごとの検証条件を補うか、対象外と明記する。
+    cause:
+      type: document
+  - id: F007
     severity: minor
     rule: vp-qe-done-criteria
     line: 66
@@ -199,7 +233,7 @@ findings:
     message_ja: 完了条件 DC-004 に対し、検証・受入観点が E-02 と S-03（取りこぼし・重複起動の扱い）を確かめる行を欠き、出力と例外の各経路と受入観点の対応を全数確認できない。
     cause:
       type: document
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 66
@@ -215,7 +249,7 @@ findings:
       で決める取りこぼしの扱い（流さない・最新1回・すべて）と重複起動の見送りを確かめる行もない。これらの行を追加し、第三者が pass / fail を判定できるようにする。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 43
@@ -231,43 +265,21 @@ findings:
       は1ステップに一つの責任主体を求めているので、主責任の役割を一つに定めるか、承認・引き渡しでステップを分ける。
     cause:
       type: document
-  - id: F008
-    severity: major
-    rule: vp-ops-release-readiness
-    line: 79
-    anchor: >-
-      | _ASSUMPTION_: 有効・無効の判断を PM とした。prj-0001 では 2026-11-28
-      に利用者の依頼で全定義を無効にし、理由を定義のコメントに残しているが（`docs/ja/projects/prj-0001/routines/rtn-*.yaml`）、判断者の役割はガイドに定めがない                          
-      | `S-05`               | PM の判断として扱う。判断者が定められたら `S-05`
-      の担当を直す                                                          |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    cause:
-      type: document
-  - id: F009
-    severity: major
-    rule: vp-qe-config-validity
-    line: 79
-    anchor: >-
-      | _ASSUMPTION_: 有効・無効の判断を PM とした。prj-0001 では 2026-11-28
-      に利用者の依頼で全定義を無効にし、理由を定義のコメントに残しているが（`docs/ja/projects/prj-0001/routines/rtn-*.yaml`）、判断者の役割はガイドに定めがない                          
-      | `S-05`               | PM の判断として扱う。判断者が定められたら `S-05`
-      の担当を直す                                                          |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
-  satisfied: 4
+  satisfied: 3
   total: 5
   unsatisfied:
+    DC-001:
+      - BA
     DC-004:
       - QE
   detail_ref: bps-routine-required-grade-criteria
 size_metrics:
-  characters: 3984
+  characters: 3904
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.04
+  sample_ratio: 1.02
   previous_characters: 3984
-  growth_ratio: 1
-  operations_characters: 961
-  operations_ratio: 0.24
+  growth_ratio: 0.98
+  operations_characters: 770
+  operations_ratio: 0.2

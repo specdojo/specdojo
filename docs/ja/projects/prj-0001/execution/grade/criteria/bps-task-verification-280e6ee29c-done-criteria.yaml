@@ -2,9 +2,9 @@
 id: bps-task-verification-grade-criteria
 document: bps-task-verification
 path: docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md
-graded_at: "2026-12-03T16:53:19.506Z"
+graded_at: "2026-12-04T17:25:36.092Z"
 graded_by: opus-review-executor
-content_hash: c4cabb415a2fc5e84ab187ee54aa657fa3995a772c272ae702b81edae4f9d3a5
+content_hash: 7f9558c6d1c9d6e56d308cb9275119531900e748e817fb9052e5482702bc3a81
 summary:
   satisfied: 5
   unsatisfied: 0

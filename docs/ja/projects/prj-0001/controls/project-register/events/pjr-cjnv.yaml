@@ -35,3 +35,47 @@
     - field: due
       from: ""
       to: "2026-12-31"
+- v: 1
+  id: reg_a85c168a4938474f82a3f8fa9d7048e4
+  ts: "2026-12-04T23:22:13Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: indie の回答（2026-12-05）を記録する
+  changes:
+    - field: section
+      from: ""
+      to: 背景
+    - field: section
+      from: ""
+      to: 回答候補
+    - field: section
+      from: ""
+      to: 回答・結論
+    - field: section
+      from: ""
+      to: 承認
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_e3bf2812b2f848c9bab90c9a7c704100
+- v: 1
+  id: reg_d108f1a7f09243068c2b39bc8ff78300
+  ts: "2026-12-04T23:22:24Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: indie が会話で決めた（2026-12-05）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: dashboard-refresh・exec-watch-scan・nightly-integration-tests だけ再開し、night-approved-register と exec-cycle は止めたまま orchestrator night で代える
+  previous_event_id: reg_a85c168a4938474f82a3f8fa9d7048e4

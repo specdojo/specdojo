@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bdd-worktree-branch
+path: docs/ja/product/010-business-specs/020-data-model/bdd-worktree-branch.yaml
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 97
+graded_at: "2026-12-05T00:35:41.035Z"
+graded_by: neon-review-executor
+content_hash: 19b498480dcb7d236ccf4fb7b2e5055d206c1e4912da26bb94288ab2faa4284b
+source_hashes:
+  catalog-entry: a0dc62018ac91d70363962dd36f32c697466891a263916660d93624d8b64ace4
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 88
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 100
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 2
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 66
+    anchor: "label: task 専用ブランチ（`exec/<task-name>`）。タスク作業ツリーと 1 対 1 で、統合後に片付ける"
+    message: >-
+      `operation_branch.fields.branch_kind` の `exec`
+      の説明に「統合後に片付ける」とあるが、`docs/ja/product/010-business-specs/020-data-model/sld-specdojo.md`（56行目・82行目）では `branch-only`
+      の統合方式で作業ツリー撤去後も `exec` ブランチを残す仕様となっているため、例外（または対象が project リポジトリ側のブランチであること）を明記して整合させること。
+    message_ja: >-
+      `operation_branch.fields.branch_kind` の `exec`
+      の説明に「統合後に片付ける」とあるが、`docs/ja/product/010-business-specs/020-data-model/sld-specdojo.md`（56行目・82行目）では `branch-only`
+      の統合方式で作業ツリー撤去後も `exec` ブランチを残す仕様となっているため、例外（または対象が project リポジトリ側のブランチであること）を明記して整合させること。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 15
+    anchor: product リポジトリを宣言した project では、`<task-name>/` の下に project リポジトリ（`project/`）と product リポジトリごとの作業ツリーを並べる。
+    message: >-
+      15行目および36行目で「product リポジトリ」と記述しているが、`related_terms` で参照する
+      `tm-product-repository`（`docs/ja/product/010-business-specs/060-glossary/gl-setup.yaml`
+      35行目）の用語名「プロダクトリポジトリ」に合わせて表記を統一すること。
+    message_ja: >-
+      15行目および36行目で「product リポジトリ」と記述しているが、`related_terms` で参照する
+      `tm-product-repository`（`docs/ja/product/010-business-specs/060-glossary/gl-setup.yaml`
+      35行目）の用語名「プロダクトリポジトリ」に合わせて表記を統一すること。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bdd-worktree-branch-grade-criteria

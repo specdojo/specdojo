@@ -2,12 +2,12 @@
 id: bps-deprecation-storage-grade-criteria
 document: bps-deprecation-storage
 path: docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md
-graded_at: "2026-12-03T16:12:16.625Z"
-graded_by: opus-review-executor
-content_hash: fac0f5c10405f3b5ce90fc34d40c30688b6b48c4f31a84ff9adc32d9c3fc0327
+graded_at: "2026-12-04T16:04:19.797Z"
+graded_by: sol-review-executor
+content_hash: 9ff28ea487e7535a42d1c3eabdcb5cef910c2fed0acb7b3133c67dcda95b72d6
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 3
+  unsatisfied: 2
   total: 5
 criteria:
   - id: DC-001
@@ -15,7 +15,8 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: 出力「保管の記録」を登録簿へ確定する処理と担当がなく、入力・処理・出力の対応が完結していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -33,7 +34,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 探索・評価からの除外を判定する具体的な一覧と確認内容、および受入で使う保管記録の確定ステップが不足している。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

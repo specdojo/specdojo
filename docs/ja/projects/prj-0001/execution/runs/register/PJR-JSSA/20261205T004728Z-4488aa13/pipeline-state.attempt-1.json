@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-JSSA",
+  "run_id": "pjr-jssa-20261205T004728Z-4488aa13",
+  "updated_at": "2026-12-05T01:04:00.642Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T00:49:33.200Z",
+      "completed_at": "2026-12-05T01:00:48.058Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "hydrogen-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-05T01:03:31.198Z",
+      "completed_at": "2026-12-05T01:04:00.642Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T00:48:51.083Z",
+      "completed_at": "2026-12-05T00:49:33.197Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/result.md"
+  }
+}

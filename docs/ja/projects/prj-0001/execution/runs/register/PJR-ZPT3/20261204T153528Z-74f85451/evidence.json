@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-ZPT3",
+  "run_id": "pjr-zpt3-20261204T153528Z-74f85451",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-04T15:36:47.025Z",
+    "completed_at": "2026-12-04T15:41:57.548Z",
+    "exit_code": 0,
+    "attempts": 2
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/exec-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-lint/bin/specdojo-docs-lint.js",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/result-markdownlint.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/result-markdownlint.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs",
+      "status": "??"
+    },
+    {
+      "path": "tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/exec-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-lint/bin/specdojo-docs-lint.js",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/result-markdownlint.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/result-markdownlint.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs",
+      "status": "??"
+    },
+    {
+      "path": "tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 8,
+    "summary": ".../pjr-03ec-windows-unit-tests.md                 |  6 ++---\n .../pjr-zpt3-lint-docs-site-breaking-markdown.md   |  5 ++++-\n .../20261204T153528Z-74f85451/pipeline-state.json  | 10 ++++-----\n docs/ja/specdojo/guides/exec-operation-guide.md    |  2 +-\n packages/docs-lint/bin/specdojo-docs-lint.js       |  7 +++++-\n src/exec/result-markdownlint.ts                    | 26 +++++++++++-----------\n tests/src/exec/result-markdownlint.test.ts         |  6 +++++\n 7 files changed, 38 insertions(+), 24 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts tests/src/exec/result-markdownlint.test.ts tests/packages/docs-lint/markdownlint-rule-no-chinese-glyphs.test.ts",
+      "status": "passed",
+      "summary": "3 ファイル・21 件すべて通過"
+    },
+    {
+      "source": "executor",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'",
+      "status": "passed",
+      "summary": "03EC の 3 行を直したあとは MD062 を含め違反 0 件。修正前の 03EC の個票（7bf71a1e50 の直前）では MD062 を 5 件検出した"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check (変更した md・cjs・js・ts)",
+      "status": "passed",
+      "summary": "整形の差分なし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run -s validate:history-links",
+      "status": "passed",
+      "summary": "変更した個票を含め valid"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1128). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3/src/shared/specdojo-config.ts\n  1271:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 49 problems (0 errors, 49 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: specdojo:exec-operation-guide\n  type: guide\n  status: ready\n---\n\n# exec運用ガイド\n\nExec Operation Guide\n\n`specdojo exec` が扱う3つの実行経路（schedule / register / routine）の関心事と選び方、中断・訂正・再実行、human タスクの扱いを説明します。経路ごとの実行手順は、schedule実行が \\[\\[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、register実行が \\[\\[specdojo:register-operation-guide|登録簿運用ガイド]]、routineによる定期起動が \\[\\[specdojo:routine-operation-guide|routin\n… output omitted …\nxec run --register <REFINE-PJR-ID> --worktree` を実行します。agent は draft で作成された草案を rulebook や recipe に適合するように磨き込みます。この段では外部調査を行わず、既存の草案の構造・記述を整理します。実行完了後に内容を確認し、`register close` します。\n3. **人間による確定（finalize）**:\n   人が成果物を確認し、`done_criteria` を満たしていること、未反映の `_CONTEXT_:` が残っていないことをチェックします。問題がなければ `status` を `ready` へ昇格し、個票を close します。\n\n夜間や自動でまとめて実行する場合は、`exec queue` でこれらを 1 本の列に予約して順に流します（\\[\\[specdojo:command-reference|コマンドリファレンス]] の「実行の予約（exec queue）」）。先行タスクが成功して統合されることで、後続タスクがその成果物を引き継いで実行されます。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:md\n> node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:fm\n> node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/**/*.{md,mdx}\" --quiet --frail"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8744 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8744 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 6ms\n[parent-validation:test-file]\n… output omitted …\nister-plan-escape.test.ts\",\"duration_ms\":1533}\n\n Test Files  19 passed (19)\n      Tests  533 passed (533)\n   Start at  00:46:59\n   Duration  2.46s (transform 4.74s, setup 585ms, import 7.22s, tests 5.70s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (change set is unknown or truncated): exit 0: > specdojo@0.12.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/devcontainer/scaffold.integration.test.ts\"}\nWritten: .devcontainer/devcontainer.json\nWritten: .devcontainer/post-create.sh\nWritten: .devcontainer/tmux.conf\nWritten: .devcontainer/remote-host/specdojo-tmux.sh.sample\nWritten: .devcontainer/remote-host/ssh-c\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "change set is unknown or truncated"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.12.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.12.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (change set is unknown or truncated): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-ZPT3\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/plans.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/exec/plans.test.ts (97 tests) 1725ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":1725}\n ✓\n… output omitted …\n it as a baseline and review the diff before regenerating.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nWARN: tml-index.yaml is deprecated. Move track domains and depe…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "change set is unknown or truncated"
+      }
+    }
+  ],
+  "rate_limit_events": [
+    {
+      "action": "fallback",
+      "trigger": "rate_limit",
+      "from_actor": "sol-executor",
+      "to_actor": "opus-executor",
+      "resumed_at": "2026-12-04T15:36:49.824Z"
+    }
+  ],
+  "final_message": "MD062（`no-trailing-attribute-braces`）を作り直した。1 回目の実装は統合で失われていた。markdownlint の入口と result の書く前の検査に足し、03EC の個票の 3 行をコードの書式にした。単体テストと運用ガイドの記述も足した。リポジトリ全体の検出は 0 件、修正前の 03EC の個票では 5 件を検出した。",
+  "completion_status": "complete",
+  "handoff": [
+    "1 回目の実行（20261204T143602Z-95439695）の実装は、統合が個票の競合で止まったため統合先に残っていなかった。2 回目の実行で同じ設計のまま作り直し、個票の対応結果にその旨を書いた。",
+    "_ASSUMPTION_: 登録簿の専用 worktree（`/home/node/.cache/specdojo-sync`）は、自分の checkout の `packages/docs-lint` を使うと見ている。統合のあと、専用ブランチの commit で MD062 が流れるかを確かめ、古ければ `register branch-refresh` で作り直す。",
+    "CHANGELOG に書く事項（区分は「追加」）: Markdown の lint（`lint:md`・pre-commit・result の書く前の検査）に MD062（`no-trailing-attribute-braces`）を足した。文書サイトが markdown-it-attrs の属性と読んでビルドを壊す行末の `{...}` を、コードの書式の外で見つけて止める（PJR-ZPT3）。",
+    "`tmp/` の作業用ファイル（`tmp/old-03ec.md`・`tmp/dbg.ts`・`tmp/dbg.test.ts`）は削除の権限がなく残った。`tmp/old-03ec.md` は lint に当たらない内容に上書き済み。どれも commit されず、型検査とテストの対象外。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T153528Z-74f85451/executor.log",
+      "bytes": 6407,
+      "truncated": false
+    }
+  ]
+}

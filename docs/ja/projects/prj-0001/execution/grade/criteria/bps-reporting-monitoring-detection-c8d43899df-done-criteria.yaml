@@ -2,12 +2,12 @@
 id: bps-reporting-monitoring-detection-grade-criteria
 document: bps-reporting-monitoring-detection
 path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md
-graded_at: "2026-12-03T16:40:47.701Z"
-graded_by: opus-review-executor
-content_hash: 59a5c69d8294afa0c7666d7e345534cb25c87b334fcb8257da10496cf3ac0e5f
+graded_at: "2026-12-04T17:09:11.012Z"
+graded_by: sol-review-executor
+content_hash: 96ed624c7d2c3b6e1677b03fc93827357f9f47ff225dfcc23dea4f18dac5a82f
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -15,10 +15,7 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: unsatisfied
-    reason: >-
-      処理表の CDFD プロセス対応（S-01→P-09-01、S-02→P-09-02）が cdfd-schedule の
-      P-09-01「実行・登録状況集約」・P-09-02「進捗報告作成」の定義とずれ、処理が正確に記述されていない。
+    status: satisfied
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:

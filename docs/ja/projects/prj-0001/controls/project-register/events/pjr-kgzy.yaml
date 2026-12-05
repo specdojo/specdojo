@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_7d9fbaff91224980ba14c1fac14db2cb
+  ts: "2026-12-05T02:21:23Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: リポジトリと doc id の共通の解決を作る（PEZN の A）
+    - field: description
+      from: ""
+      to: カタログの対象・wikilink・evidence\_refs・exec の対象が、宣言したリポジトリの文書とパスに同じ規則で解決するよう、repo の識別・参照する版・読み書きの権限を返す共通の解決を作る
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: PEZN は調べの判断を受け入れて close し、移行の前の todo の案のうち A だけを先に起票する。担当は ARC、期限は 12/17","PEZN の A: repo と doc id の共通解決（R01/R02/R04）。カタログ、wikilink、未作成対象が同じ repo/文書に解決する。同名 ID の曖昧さ、未宣言 repo、範囲外パスを拒否し、worktree と本体を混同しない。既存の単一リポジトリの構成も通る","PEZN の判断: 閲覧専用の外部 URL 解決を exec の変更許可に流用すると別 checkout を誤って編集しうるため、repo の識別・参照する版・読み書きの権限を返す境界を先に定める","PJR-BEQ7（open の decision）の推奨: 成果物カタログの `evidence_refs` の path で、個票・job の targets・paths と同じ `<repo>`:`<path>` を使えるようにする。この共通の解決と書き方をそろえる","オーケストレーターの調べ（2026-12-05）: src/shared/specdojo-config.ts の resolveRepoQualifiedRef は宣言済み repo 名だけをパスの接頭辞として解釈する。src/docs/doc-index.ts の collectDocIndex はローカルの docs と同梱の型だけを集める。src/shared/catalog-paths.ts は `base_path` の先頭の / を今のリポジトリのルートと解釈する。src/catalog/build.ts の `evidence_refs` の存在の検査は specdojoRootDir() からだけ探す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-PEZN"]'
+- v: 1
+  id: reg_693d85f801b647319ada9304442b922d
+  ts: "2026-12-05T02:22:11Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7d9fbaff91224980ba14c1fac14db2cb
+- v: 1
+  id: reg_c4d4da9ac53a4a18ae7c1d251eced4ed
+  ts: "2026-12-05T02:31:16Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_…"
+  previous_event_id: reg_693d85f801b647319ada9304442b922d
+- v: 1
+  id: reg_cf3d9659abe84b7eaa13fe0207eadc6f
+  ts: "2026-12-05T02:32:48Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_…"
+      to: "-"
+  previous_event_id: reg_c4d4da9ac53a4a18ae7c1d251eced4ed
+- v: 1
+  id: reg_c8b974c5db4e443a8e2262c6b219f2f2
+  ts: "2026-12-05T02:43:47Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_cf3d9659abe84b7eaa13fe0207eadc6f
+- v: 1
+  id: reg_66375a5e05604053ab6d636734d3b6a1
+  ts: "2026-12-05T02:45:32Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の設計と据え置きの記録、統合 commit 6dd962bd22 の差分と単体・統合テスト。親の検証は統合で通った。executor は claude opus、2 回目で完了）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "repo の識別・参照する版・読み書きの権限を返す共通の解決（src/shared/repo-ref.ts・repo-resolver.ts）を作り、カタログの base_path・path、evidence_refs、doc の索引と wikilink（index lookup・文書サイト）、exec の doc id の targets を同じ `<repo>`:`<path>` の規則に寄せた。宣言していないリポジトリ・範囲外・同名の id の曖昧さ・手元に無いリポジトリ（requireAvailable）を拒否し、単一リポジトリの構成の動きは変えない。実際のリポジトリと worktree を作る統合テストを足した。据え置き: 宣言したリポジトリの文書の grade の結果の参照、index replace。BEQ7 に残る判断: #symbol の区切り（最後の # で分けるか）"
+  previous_event_id: reg_c8b974c5db4e443a8e2262c6b219f2f2

@@ -146,6 +146,24 @@ describe("deliverable trash", () => {
     expect(readFileSync(join(catalogDir, "dct-data-flow.yaml"), "utf8")).toBe(before);
   });
 
+  it("refuses to trash a document of a declared repository from the project repository", () => {
+    const repo = createRepo();
+    repos.push(repo);
+    const catalogDir = join(repo, "docs/ja/projects/prj-0001/010-deliverables-catalog");
+    writeFileSync(
+      join(catalogDir, "dct-data-flow.yaml"),
+      CATALOG_YAML.replace(
+        "path: cdfd-register-operation.md",
+        "path: app1:docs/ja/product/cdfd-register-operation.md",
+      ),
+      "utf8",
+    );
+
+    expect(() => planTrash(repo, catalogDir, "cdfd-register-operation")).toThrow(
+      /app1:docs\/ja\/product\/cdfd-register-operation.md is in a declared repository/,
+    );
+  });
+
   it("throws when the local_id is not found in any catalog", () => {
     const repo = createRepo();
     repos.push(repo);

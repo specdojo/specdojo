@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join } from "node:path";
 import { load } from "../shared/yaml.js";
 import type {
+  DctDeliverableItem,
   DctDoc,
   DctIndexDoc,
   DctIndexDomainGroup,
@@ -14,6 +15,12 @@ import { declaredIncludes, declaredKata, resolveKataDocumentPathIfExists } from 
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import { flattenTemplateFrontmatter } from "../docs/template-frontmatter.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
+import { parseRepoRef } from "../shared/repo-ref.js";
+import {
+  requireAvailable,
+  resolveRepoPathValue,
+  type RepoResolverContext,
+} from "../shared/repo-resolver.js";
 import { isBundledPackagePath } from "../shared/package-paths.js";
 import {
   buildMarkdown,
@@ -393,7 +400,7 @@ export function validateRulebookKata(catalogPath: string): DctValidationResult {
   const rulebooksDirs = specdojoDirectoryPaths("docs/ja/specdojo/rulebooks", {
     repositoryRoot: repoRoot,
   });
-  // 実践の型のディレクトリを持たないリポジトリ（テスト用の最小構成など）では、
+  // 型のディレクトリを持たないリポジトリ（テスト用の最小構成など）では、
   // 突き合わせる対象がないため検証を行わない。
   if (rulebooksDirs.length === 0) return { ok: true, errors: [], warnings };
   const seenRulebookFiles = new Set<string>();
@@ -489,6 +496,124 @@ export function validateRulebookKata(catalogPath: string): DctValidationResult {
   return { ok: true, errors: [], warnings };
 }
 
+const OVERLY_BROAD_EVIDENCE_PATHS = new Set([
+  "src",
+  "tools",
+  "docs",
+  "tests",
+  "templates",
+  "public",
+  ".github",
+  ".agents",
+  ".codex",
+  ".specdojo",
+]);
+
+// Validate one item's evidence_refs. A `<repo>:<path>` value names a declared repository and
+// the existence and re-export checks run inside that repository (shared/repo-resolver.ts).
+function validateEvidenceRefs(
+  item: DctDeliverableItem,
+  filePath: string,
+  errors: string[],
+  warnings: string[],
+  repoRoot: string | undefined,
+  repoContext: Pick<RepoResolverContext, "repos" | "externalProjects"> | undefined,
+): void {
+  if (!Array.isArray(item.evidence_refs) || item.evidence_refs.length === 0) {
+    errors.push(`${filePath}: ${item.local_id}: evidence_refs must be a non-empty array`);
+  } else {
+    const evidencePaths = new Set<string>();
+    for (const rawRef of item.evidence_refs as unknown[]) {
+      if (!isRecord(rawRef)) {
+        errors.push(`${filePath}: ${item.local_id}: evidence_refs entries must be objects`);
+        continue;
+      }
+      if (rawRef.kind !== "implementation") {
+        errors.push(`${filePath}: ${item.local_id}: evidence_refs kind must be 'implementation'`);
+      }
+      const evidencePath = typeof rawRef.path === "string" ? rawRef.path : "";
+      // `<repo>:<path>` names a declared repository; the existence and re-export
+      // checks then run inside that repository (repo-resolver.ts).
+      let evidenceRepo: string | undefined;
+      let evidenceRelative = evidencePath;
+      try {
+        const ref = parseRepoRef(
+          evidencePath,
+          (repoContext?.repos ?? []).map((repo) => repo.name),
+          { pathOnly: true },
+        );
+        if (ref.kind === "repo") {
+          evidenceRepo = ref.repo;
+          evidenceRelative = evidencePath.slice(ref.repo.length + 1);
+        }
+      } catch (err) {
+        errors.push(
+          `${filePath}: ${item.local_id}: evidence_refs path ${err instanceof Error ? err.message : String(err)}`,
+        );
+        continue;
+      }
+      const segments = evidenceRelative.split("/");
+      const canonical =
+        evidenceRelative.length > 0 &&
+        !evidenceRelative.startsWith("/") &&
+        !evidenceRelative.includes("\\") &&
+        !evidenceRelative.includes("//") &&
+        !/\s/.test(evidenceRelative) &&
+        segments.every((segment) => segment !== "" && segment !== "." && segment !== "..");
+      if (!canonical) {
+        errors.push(
+          `${filePath}: ${item.local_id}: evidence_refs path must be canonical repo-relative: ${evidencePath || "<missing>"}`,
+        );
+        continue;
+      }
+      if (evidencePaths.has(evidencePath)) {
+        errors.push(`${filePath}: ${item.local_id}: duplicate evidence_refs path: ${evidencePath}`);
+      } else {
+        evidencePaths.add(evidencePath);
+      }
+      if (OVERLY_BROAD_EVIDENCE_PATHS.has(evidenceRelative)) {
+        errors.push(
+          `${filePath}: ${item.local_id}: evidence_refs path is overly broad: ${evidencePath}`,
+        );
+      }
+      let evidenceAbsolute: string | undefined;
+      if (repoRoot) {
+        try {
+          const location = resolveRepoPathValue(
+            {
+              rootDir: repoRoot,
+              repos: repoContext?.repos ?? [],
+              externalProjects: repoContext?.externalProjects,
+            },
+            evidencePath,
+          );
+          if (evidenceRepo) requireAvailable(location, evidencePath);
+          evidenceAbsolute = location.absolutePath;
+        } catch (err) {
+          errors.push(
+            `${filePath}: ${item.local_id}: evidence_refs path ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      }
+      // evidenceAbsolute is unset without repoRoot, or when an error was reported above.
+      if (evidenceAbsolute && !existsSync(evidenceAbsolute)) {
+        errors.push(
+          `${filePath}: ${item.local_id}: evidence_refs path does not exist: ${evidencePath}`,
+        );
+      } else if (evidenceAbsolute && isReExportOnlyFile(evidenceAbsolute)) {
+        warnings.push(
+          `${filePath}: ${item.local_id}: evidence_refs path contains only re-exports (re-export だけ): ${evidencePath}; reference the implementation body`,
+        );
+      }
+      if (typeof rawRef.purpose !== "string" || rawRef.purpose.trim().length === 0) {
+        errors.push(
+          `${filePath}: ${item.local_id}: evidence_refs purpose must be a non-empty string`,
+        );
+      }
+    }
+  }
+}
+
 // When knownLocalIds is provided, depends_on references are resolved against the
 // whole catalog (all dct-*.yaml of the project), so cross-file dependencies do
 // not warn. When omitted, resolution falls back to same-file local_ids only.
@@ -497,24 +622,13 @@ export function validateDctDoc(
   filePath: string,
   knownLocalIds?: Set<string>,
   repoRoot?: string,
+  repoContext?: Pick<RepoResolverContext, "repos" | "externalProjects">,
 ): DctValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
   const localIdPattern = /^[a-z0-9][a-z0-9-]*$/;
   const instanceIdPattern =
     /^(?=.*\{[a-z][a-z0-9-]*\})[a-z0-9]+(?:-(?:[a-z0-9]+|\{[a-z][a-z0-9-]*\}))*$/;
-  const overlyBroadEvidencePaths = new Set([
-    "src",
-    "tools",
-    "docs",
-    "tests",
-    "templates",
-    "public",
-    ".github",
-    ".agents",
-    ".codex",
-    ".specdojo",
-  ]);
 
   if (!doc.id) errors.push(`${filePath}: missing required field: id`);
   if (doc.type !== "project") errors.push(`${filePath}: type must be 'project', got: ${doc.type}`);
@@ -532,11 +646,26 @@ export function validateDctDoc(
   const groups = Array.isArray(doc.groups) ? doc.groups : [];
 
   const localIds = new Set<string>();
+  const repoNames = (repoContext?.repos ?? []).map((repo) => repo.name);
+
+  // base_path / path may name a declared repository as `<repo>:<path>`; an undeclared prefix,
+  // an absolute path after the prefix, or a path that escapes the repository is an error.
+  function checkCatalogPath(value: unknown, where: string): void {
+    if (typeof value !== "string" || !value.includes(":")) return;
+    try {
+      parseRepoRef(value, repoNames, { pathOnly: true });
+    } catch (err) {
+      errors.push(`${filePath}: ${where}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+  checkCatalogPath(doc.base_path, "base_path");
 
   function collectIds(sections: DctSection[]): void {
     for (const section of sections) {
+      checkCatalogPath(section.base_path, "base_path");
       if (section.deliverables) {
         for (const item of section.deliverables) {
+          checkCatalogPath(item.path, `${item.local_id}: path`);
           if (!localIdPattern.test(item.local_id)) {
             errors.push(`${filePath}: invalid local_id: ${item.local_id}`);
           }
@@ -588,67 +717,7 @@ export function validateDctDoc(
             }
           }
           if (item.evidence_refs !== undefined) {
-            if (!Array.isArray(item.evidence_refs) || item.evidence_refs.length === 0) {
-              errors.push(`${filePath}: ${item.local_id}: evidence_refs must be a non-empty array`);
-            } else {
-              const evidencePaths = new Set<string>();
-              for (const rawRef of item.evidence_refs as unknown[]) {
-                if (!isRecord(rawRef)) {
-                  errors.push(
-                    `${filePath}: ${item.local_id}: evidence_refs entries must be objects`,
-                  );
-                  continue;
-                }
-                if (rawRef.kind !== "implementation") {
-                  errors.push(
-                    `${filePath}: ${item.local_id}: evidence_refs kind must be 'implementation'`,
-                  );
-                }
-                const evidencePath = typeof rawRef.path === "string" ? rawRef.path : "";
-                const segments = evidencePath.split("/");
-                const canonical =
-                  evidencePath.length > 0 &&
-                  !evidencePath.startsWith("/") &&
-                  !evidencePath.includes("\\") &&
-                  !evidencePath.includes("//") &&
-                  !/\s/.test(evidencePath) &&
-                  segments.every(
-                    (segment) => segment !== "" && segment !== "." && segment !== "..",
-                  );
-                if (!canonical) {
-                  errors.push(
-                    `${filePath}: ${item.local_id}: evidence_refs path must be canonical repo-relative: ${evidencePath || "<missing>"}`,
-                  );
-                  continue;
-                }
-                if (evidencePaths.has(evidencePath)) {
-                  errors.push(
-                    `${filePath}: ${item.local_id}: duplicate evidence_refs path: ${evidencePath}`,
-                  );
-                } else {
-                  evidencePaths.add(evidencePath);
-                }
-                if (overlyBroadEvidencePaths.has(evidencePath)) {
-                  errors.push(
-                    `${filePath}: ${item.local_id}: evidence_refs path is overly broad: ${evidencePath}`,
-                  );
-                }
-                if (repoRoot && !existsSync(join(repoRoot, evidencePath))) {
-                  errors.push(
-                    `${filePath}: ${item.local_id}: evidence_refs path does not exist: ${evidencePath}`,
-                  );
-                } else if (repoRoot && isReExportOnlyFile(join(repoRoot, evidencePath))) {
-                  warnings.push(
-                    `${filePath}: ${item.local_id}: evidence_refs path contains only re-exports (re-export だけ): ${evidencePath}; reference the implementation body`,
-                  );
-                }
-                if (typeof rawRef.purpose !== "string" || rawRef.purpose.trim().length === 0) {
-                  errors.push(
-                    `${filePath}: ${item.local_id}: evidence_refs purpose must be a non-empty string`,
-                  );
-                }
-              }
-            }
+            validateEvidenceRefs(item, filePath, errors, warnings, repoRoot, repoContext);
           }
         }
       }

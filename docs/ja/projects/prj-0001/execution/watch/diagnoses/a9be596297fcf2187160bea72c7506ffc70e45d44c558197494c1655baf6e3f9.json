@@ -1,0 +1,9 @@
+{
+  "key": "queue:morning-b-2026-11-22:stopped:2026-11-21T23:05:14.720Z",
+  "target": { "kind": "queue", "id": "morning-b-2026-11-22" },
+  "night": "2026-12-04",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-05T00:00:31.278Z",
+  "status": "proposed",
+  "proposal": "**診断:** `morning-b-2026-11-22` は第2段の PJR-BNAV が失敗した時点の `stopped` 記録を残していますが、対象項目そのものはその後に再開・統合され、`done` になっています。対象の止まりを再び解消する必要は、確認した記録からは見当たりません。\n\n**根拠:**\n\n- [列の記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/morning-b-2026-11-22.json)では、第1段は成功、第2段は 2026-11-21 23:05 UTC に終了コード 1 で停止しています。列は全2段です。\n- [PJR-BNAV のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-bnav.yaml)では、当初は sandbox で起動時間の測定と `docs:build` を実施できず待機しました。その後に再開し、親の `lint-md` 失敗も経て、11月22日 02:47 UTC に `done` へ移っています。\n- [実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-BNAV/20261121T230220Z-477f46f8/pipeline-state.json)は executor・reporter・統合の成功を示し、[個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-bnav-faster-docs-dev-startup.md)にも測定と `docs:build` 通過の記録があります。\n\n**次の手の案:** 列の記録だけが古い停止状態として残っているため、人が現在の列と対象の状態を改めて確認したうえで、この列を終了扱いにする方法を選ぶのが妥当です。列を続ける操作が失敗済みの第2段をどう扱うかは、今回確認していないため、実行前にコマンドの仕様を確認してください。\n\n**人が決める点:** 完了済みの PJR-BNAV を含むこの古い列を、キャンセルして整理するか、列の再開仕様を確認したうえで続行するか。診断ではどちらの操作も行っていません。"
+}

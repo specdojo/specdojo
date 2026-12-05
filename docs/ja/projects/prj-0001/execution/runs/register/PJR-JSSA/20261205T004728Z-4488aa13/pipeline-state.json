@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-JSSA",
+  "run_id": "pjr-jssa-20261205T004728Z-4488aa13",
+  "updated_at": "2026-12-05T02:15:05.698Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T02:06:10.315Z",
+      "completed_at": "2026-12-05T02:12:08.321Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "hydrogen-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T02:14:42.048Z",
+      "completed_at": "2026-12-05T02:14:42.048Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T02:14:45.465Z",
+      "completed_at": "2026-12-05T02:15:05.698Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T02:06:10.300Z",
+      "notes": [
+        "利用者の判断（2026-12-05、案 C）: 先行の無いタスクは最初から Ready だったとみなし、そのあいだは計画の順（phase_suffix → track の中の並び → ID の文字コード順）で並べる。track に入った時刻を記録するための note イベント（meta.schedule_entry）は書かない。recordScheduleEntries とその呼び出し（src/exec/commands.ts・src/schedule/schedule.ts）、events.ts の schedule_entry の除外を外し、schedule build と exec refresh が実行イベントを書かない元の動きに戻す。先行のあるタスクは決定どおり最後の先行の complete の時刻（reopen は reopen の時刻）で並べる。親の検証の test-integration は、この note イベントが実行イベントの並びに増えたことで 4 件落ちていた（pipeline-e2e・pipeline-e2e-resume-merged・pipeline-e2e-resume-integrate）。fifo の単体テストと、利用者向けの文書・個票の対応結果も案 C に合わせて直す"
+      ]
+    }
+  ]
+}

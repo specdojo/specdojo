@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { specdojoPackageRootDir } from "../shared/package-paths.js";
 import {
   isAgentProtectedConfigPath,
@@ -8,6 +8,56 @@ import {
 } from "./agent-protected-config.js";
 
 export type AntigravityRole = "edit" | "review" | "report" | "orchestrator";
+
+// PJR-917V: edit は `command(*)` を許すため、write_file の deny を通らずに書き換えうる使い方を
+// command の deny でも止める。agy の `command(...)` は単語単位の前方一致なので、書き換えの
+// オプションが先頭に来る書き方だけを止められる。`find . -delete` のように後ろに来る書き方や
+// 任意のコマンドでの書き込みは止めきれないため、保護設定と Git 状態の runner 側の検出を正とする。
+export const ANTIGRAVITY_WRITE_COMMAND_DENY = [
+  "sed -i",
+  "sed --in-place",
+  "sed -E -i",
+  "sed -Ei",
+  "sed -r -i",
+  "sed -ri",
+  "sed -n -i",
+  "sed -ni",
+  "sort -o",
+  "sort --output",
+] as const;
+
+// HEAD と local config 以外の Git metadata（ほかの branch・tag・stash・worktree・object）は
+// runner の Git 状態の検査が見ないため、それらを書き換える git のサブコマンドを止める。
+export const ANTIGRAVITY_GIT_WRITE_ACTIONS = [
+  "add",
+  "commit",
+  "config",
+  "reset",
+  "update-ref",
+  "tag",
+  "stash",
+  "checkout",
+  "switch",
+  "rebase",
+  "merge",
+  "cherry-pick",
+  "revert",
+  "am",
+  "worktree",
+  "gc",
+  "prune",
+  "branch -f",
+  "branch --force",
+  "branch -d",
+  "branch -D",
+  "branch --delete",
+  "branch -m",
+  "branch -M",
+  "branch --move",
+  "branch -c",
+  "branch -C",
+  "branch --copy",
+] as const;
 type Permissions = { allow: string[]; deny: string[]; ask: string[] };
 
 export function antigravityRole(value: string): AntigravityRole {
@@ -30,6 +80,13 @@ function canonicalRoot(root: string): string {
   return normalized.replace(/\/$/u, "") + "/";
 }
 
+function permissionRoot(root: string): string {
+  // agy normalizes Windows permission targets by removing the drive and using `/`.
+  // Keep the drive in workspace arguments and filesystem lookups.
+  // https://antigravity.google/docs/permissions?tab=cli
+  return sep === "\\" ? root.replace(/^[A-Za-z]:/u, "") : root;
+}
+
 /** One settings object per launch: never read or modify the user's global settings. */
 export function buildAntigravitySession(options: {
   role: AntigravityRole;
@@ -40,9 +97,13 @@ export function buildAntigravitySession(options: {
   const { role, cwd } = options;
   const roots = [...new Set([cwd, ...options.repoRoots].map(canonicalRoot))];
   const localProfile = join(cwd, ".specdojo", "antigravity", `settings.${role}.json`);
-  const profilePath = existsSync(localProfile)
-    ? localProfile
-    : join(specdojoPackageRootDir(), "templates", "antigravity", `settings.${role}.json`);
+  const templatePath = join(
+    specdojoPackageRootDir(),
+    "templates",
+    "antigravity",
+    `settings.${role}.json`,
+  );
+  const profilePath = existsSync(localProfile) ? localProfile : templatePath;
   const profile: unknown = JSON.parse(readFileSync(profilePath, "utf8"));
   if (!profile || typeof profile !== "object" || Array.isArray(profile)) {
     throw new Error(`Invalid Antigravity settings: ${profilePath}`);
@@ -66,10 +127,18 @@ export function buildAntigravitySession(options: {
     }
   }
 
+  if (role === "edit") {
+    // Headless mode denies every command without an allow rule, and models pick
+    // different commands each run. Allow commands broadly and rely on deny rules,
+    // which take precedence over allow. Local profiles keep their own deny/ask.
+    permissions.allow.push("command(*)");
+  }
+
   const references = [...new Set((options.referenceRoots ?? []).map(canonicalRoot))];
-  for (const root of [...new Set([...roots, ...references])]) {
+  for (const workspaceRoot of [...new Set([...roots, ...references])]) {
+    const root = permissionRoot(workspaceRoot);
     permissions.allow.push(`read_file(${root})`);
-    if (references.includes(root)) permissions.deny.push(`write_file(${root})`);
+    if (references.includes(workspaceRoot)) permissions.deny.push(`write_file(${root})`);
     else if (role === "edit" || role === "orchestrator")
       permissions.allow.push(`write_file(${root})`);
     for (const secret of [
@@ -99,8 +168,8 @@ export function buildAntigravitySession(options: {
     }
     permissions.deny.push(`write_file(${root}.git)`);
     if (role !== "orchestrator") {
-      const discovered = existsSync(root)
-        ? readdirSync(root).filter(isAgentProtectedConfigPath)
+      const discovered = existsSync(workspaceRoot)
+        ? readdirSync(workspaceRoot).filter(isAgentProtectedConfigPath)
         : [];
       for (const protectedPath of new Set([
         ...PROTECTED_DIRECTORY_PREFIXES,
@@ -128,8 +197,10 @@ export function buildAntigravitySession(options: {
   for (const bin of ["", "/usr/bin/", "/usr/local/bin/"]) {
     permissions.deny.push(`command(${bin}git push)`, `command(${bin}gh)`);
     if (role !== "orchestrator") {
-      for (const action of ["add", "commit", "config", "reset"])
+      for (const action of ANTIGRAVITY_GIT_WRITE_ACTIONS)
         permissions.deny.push(`command(${bin}git ${action})`);
+      for (const usage of ANTIGRAVITY_WRITE_COMMAND_DENY)
+        permissions.deny.push(`command(${bin}${usage})`);
     }
   }
   for (const name of ["allow", "deny", "ask"] as const)
@@ -198,7 +269,10 @@ export function antigravitySessionArguments(options: {
   }
   return [
     ...args,
-    ...roots.flatMap((root) => ["--add-dir", root.replace(/\/$/u, "") || "/"]),
+    ...roots.flatMap((root) => [
+      "--add-dir",
+      sep === "\\" && root.endsWith(":/") ? root : root.replace(/\/$/u, "") || "/",
+    ]),
     "--settings",
     JSON.stringify(settings),
   ];

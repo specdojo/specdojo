@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bdd-job-run
+path: docs/ja/product/010-business-specs/020-data-model/bdd-job-run.yaml
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 98
+graded_at: "2026-12-05T00:28:01.363Z"
+graded_by: neon-review-executor
+content_hash: f263cc71309f9d65c1662098ca71bff4a958d4bad78961b743f06cc6da5460e0
+source_hashes:
+  catalog-entry: a35b80c867d39adffb9741b5753acc89557d729c869ddc5994de014e1a00a0a1
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 100
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 94
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 2
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 111
+    anchor: Job がレビューを宣言した Run で、成果を確認した記録。判定が受け入れの場合だけ成果を統合する。
+    message: >-
+      `review` の説明にある「判定が受け入れの場合だけ成果を統合する」について、参照先 `job-run.schema.yaml` の `review.verdict` 6
+      値のうちどれが受け入れに当たるか（例：`complete`・`complete-with-findings`）を明記するか正本参照先を示し、辞書とスキーマから統合可否を判定できるようにしてください。
+    message_ja: >-
+      `review` の説明にある「判定が受け入れの場合だけ成果を統合する」について、参照先 `job-run.schema.yaml` の `review.verdict` 6
+      値のうちどれが受け入れに当たるか（例：`complete`・`complete-with-findings`）を明記するか正本参照先を示し、辞書とスキーマから統合可否を判定できるようにしてください。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 41
+    anchor: コマンドの作業は、対象がなければ Run を作らずに見送る前提条件（precondition）を持てる。
+    message: >-
+      用語集 `gl-execution.yaml`（`tm-job-precondition`: 「ジョブ事前判定」、`tm-job-idempotency-key`: 「ジョブ冪等キー」）および
+      `stsd-job-run.md`（「事前判定」「冪等キー」）と比べ、本書では「前提条件」（41・56 行目）と「冪等性キー」（13・42・45・55・66・67
+      行目）を用いているため、用語集の表記へ揃えるか対応関係を明示してください。
+    message_ja: >-
+      用語集 `gl-execution.yaml`（`tm-job-precondition`: 「ジョブ事前判定」、`tm-job-idempotency-key`: 「ジョブ冪等キー」）および
+      `stsd-job-run.md`（「事前判定」「冪等キー」）と比べ、本書では「前提条件」（41・56 行目）と「冪等性キー」（13・42・45・55・66・67
+      行目）を用いているため、用語集の表記へ揃えるか対応関係を明示してください。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bdd-job-run-grade-criteria

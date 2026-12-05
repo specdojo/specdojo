@@ -2,9 +2,9 @@
 id: bps-deprecation-process-grade-criteria
 document: bps-deprecation-process
 path: docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md
-graded_at: "2026-12-03T16:10:29.940Z"
-graded_by: opus-review-executor
-content_hash: 7d792bf5f63b6ed20c532da07c1d738f0da0fd349b6e5104bf1eb249fb6192c9
+graded_at: "2026-12-04T23:08:00.909Z"
+graded_by: sol-review-executor
+content_hash: 3d134f04b3fee001017d8066c59e3ef2c313c0fa61338f537524c364134ea813
 summary:
   satisfied: 4
   unsatisfied: 1
@@ -27,14 +27,14 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: 処理表の CDFD プロセス列が cdfd-deprecation の P-13-01（非推奨化の判断）・P-13-02（保管庫への移動）と食い違い、存在しない P-13-03 を使っている
+    status: satisfied
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: E-02 の判断保留と E-03 の作成依頼について、個別の入力条件・期待結果・確認記録が対応付けられていない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

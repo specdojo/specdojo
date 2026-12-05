@@ -292,6 +292,25 @@ PR の作成者と独立した Code Owner がいない場合、PR 強制 3 ケ�
 
 ## 8. 複数projectを並行する
 
+同じリポジトリで複数の project の run を並べて実行するときは、最初の project は本体の作業ツリーを使い、2 つ目以降の project ごとに常設の作業ツリーを `../<repo>-<project-id>` に作成して `project/<project-id>/develop` を checkout します（規範は [[specdojo:git-branching-standard|Git ブランチ運用標準]] の「project ごとの常設の作業ツリー」を参照）。
+
+```bash
+git worktree add ../<repo>-<project-id> project/<project-id>/develop
+```
+
+別の project の登録簿へ起票したり参照したりする場合は、`.specdojo/specdojo.config.json` のトップレベル `external_projects` に別名を宣言し、`path` にその作業ツリーの相対パス（`../<repo>-<project-id>`）、`project_id` に相手の project ID を指定します（キーの詳細は [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]] の「`external_projects`のキー」を参照）。
+
+```json
+{
+  "external_projects": {
+    "prj-0002": {
+      "path": "../<repo>-prj-0002",
+      "project_id": "prj-0002"
+    }
+  }
+}
+```
+
 複数 project の worktree が同時に存在する場合は、取り込み元を暗黙の現在ブランチに任せず、対象 project の `develop` を毎回明示して merge します。
 
 ```bash

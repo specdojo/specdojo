@@ -3,36 +3,46 @@ version: 1
 document: sf-index
 path: docs/ja/product/010-business-specs/050-system-functions/sf-index.md
 target: deliverable
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: needs-work
-score: 81
-graded_at: "2026-11-22T14:59:22.187Z"
-graded_by: opus-review-executor
-content_hash: 177155a75c4351579aff18e727d183c4bdbec7ef47b8ce608fc2540e356da169
+score: 86
+graded_at: "2026-12-04T23:27:10.556Z"
+graded_by: sol-review-executor
+content_hash: b0a221cdc21500c1f5dabacc63f036ce4fc239caaa513e68f04df968f24490fe
 source_hashes:
   catalog-entry: 7d0c85897daae7539ddd690314acff3d89f6c29253033cfd685580a2595192f4
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bps-config-change-evaluation: c56ce56a8f122c4c6c19f980aa5c4699b64432a858bbea18c3000272753fa463
+  dependency:bps-deprecation-process: 3d134f04b3fee001017d8066c59e3ef2c313c0fa61338f537524c364134ea813
+  dependency:bps-derived-project-scoped: 859f03db5b635985daebc7a037bc3d05bfffc1402a00fa3cea2e80735e455d83
+  dependency:bps-init-required: 9ca675a5e281fc0eda7e4a0ccf90cda254664440117fcf6feda6a79b2e9256f1
+  dependency:bps-parallel-required: 12bcaf885971e8f026832bf05bde340db989b0863fde13cf35fe98edfed8223a
+  dependency:bps-planning-catalog-strategy-update: 004c510e71d7c0bb1e42a0832192b96f0d1470ffb3aea79694431476087d0f4e
+  dependency:bps-register-required: b98b6618e918fa3a77f1c916afb0e008ddb3ac4725b5b7798e801dacdd7eefa8
+  dependency:bps-reporting-monitoring-detection: 96ed624c7d2c3b6e1677b03fc93827357f9f47ff225dfcc23dea4f18dac5a82f
+  dependency:bps-routine-required: b1634973663d3aaf1e62fa6e60a86fca6d9b6da6d5d0aebcb1868acf0b2ee60c
+  dependency:bps-task-selection-preparation: 20fd17242666788f9267c8afa59c0ed0277c1e7467bc969bd1fb1ed1e5cbd1b0
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: fb0bbc56d951bd5d6e1534e575585cf9dcf66efc5aabbff416c2534f99161cac
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
     score: 88
   planning:
-    score: 67
+    score: 83
   business:
     score: 75
   consistency:
-    score: 50
+    score: 63
   architecture:
-    score: 88
+    score: 100
   usability:
     score: 94
   implementation:
-    score: 75
+    score: 88
   quality:
     score: 88
 viewpoints:
@@ -46,11 +56,11 @@ viewpoints:
     level: 3
     score: 75
   vp-pm-plan-feasibility:
-    level: 2
-    score: 50
-  vp-pm-dependency-risk:
     level: 3
     score: 75
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
   vp-pm-control-reporting:
     level: 3
     score: 75
@@ -64,17 +74,17 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
-  vp-arc-technical-constraints:
     level: 3
     score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
   vp-arc-conciseness:
     level: 3
     score: 75
   vp-dev-implementation-readiness:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -116,8 +126,8 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 6
-  minor: 7
+  major: 3
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -130,66 +140,57 @@ findings:
     cause:
       type: document
   - id: F002
-    severity: major
+    severity: minor
     rule: vp-pm-plan-feasibility
-    line: 99
+    line: 96
     anchor: >-
-      | `Q-01` | 留保とする。業務プロセス仕様列の BPS と CLI 仕様 `clis-index` の多くが未作成のため、対応は成果物カタログの定義に基づく暫定とする。BPS
-      が作成された時点で、各行の概要と処理ステップの対応を照合する                                                                                                                                                                                                       
-      | 全機能       | 各 BPS・`clis-index` の作成時                  | 照合表の行ごとに、その行の BPS
-      の作成時に照合し、差異があれば本書を更新する。行ごとの照合作業の順序・期限は追跡先の PJR と Schedule で管理する。照合表の「BPS
-      本文との照合」が全行で一致または改訂済みになれば完了とする。留保の間、照合は確定の範囲から切り出して扱う |
-      [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]]                                |
-    message: BPSとCLIのマッピングレビューを、PMがスケジュールを組み、監視できるように、担当者、完了条件、および決定のタイミングを含む追跡可能な作業に分割してください。
-    message_ja: BPSとCLIのマッピングレビューを、PMがスケジュールを組み、監視できるように、担当者、完了条件、および決定のタイミングを含む追跡可能な作業に分割してください。
+      | `Q-01` | `clis-index` が未作成で CLI 列は実装に基づく暫定                        | CLI
+      仕様の作成時に全コマンドを照合し、対応漏れがないことを記録する                                                                               |
+      BA。[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]] 第 5.6 節、今回の照合は
+      [[prj-0001:pjr-rhy2-bps-regrade-remaining-majors\|PJR-RHY2]] |
+    message: >-
+      BPS との照合は PJR-AK5V で全行を終えたため前回の major は下げるが、Q-01 に残る CLI 列と clis-index の照合には担当 Role code がなく、追跡先の PJR-AK5V（review
+      中）の完了条件にも含まれないため、担当と、この照合を作業として持つ PJR を明記してください。
+    message_ja: >-
+      BPS との照合は PJR-AK5V で全行を終えたため前回の major は下げるが、Q-01 に残る CLI 列と clis-index の照合には担当 Role code がなく、追跡先の PJR-AK5V（review
+      中）の完了条件にも含まれないため、担当と、この照合を作業として持つ PJR を明記してください。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-pm-dependency-risk
-    line: 100
-    anchor: >-
-      | `Q-02` | 成果物カタログ上の本書の `depends_on` に、一覧の各行が参照する BPS
-      の一部（`SF-PLAN-02`・`SF-ROUT-02`・`SF-ROUT-03`・`SF-EXEC-02`・`SF-ORCH-01` などが参照する `P-04`・`P-06`・`P-07`・`P-08`・`P-14` の
-      BPS）が含まれていない。方針: カタログの `depends_on` には、領域ごとに代表の BPS だけを置く。一覧の各行が参照する BPS がすべて依存にあるとは限らない。機能領域 `ORCH` には代表の BPS
-      が依存にない | `SF-ORCH-01` | 本書の確定（`T-KATA-WAVE-1-sf-index-140`）の前 | 代表の選び方の照合は `Q-01` と合わせて行う。`ORCH` の代表の扱いを PJR
-      に起票し、`ORCH` の代表の BPS をカタログの `depends_on` へ加えるか、対象外とするかを決め、照合表の不一致を解消すれば完了とする。未解決の間、`SF-ORCH-01`
-      の照合は確定の範囲から切り出す          | [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]]（`ORCH` の代表の扱いは未起票） |
-    message: 依存関係のギャップの解決と、そのスケジュールまたは下流の成果物への影響を、追跡可能なプロジェクト項目に記録し、影響を受ける作業を管理できるようにしてください。
-    message_ja: 依存関係のギャップの解決と、そのスケジュールまたは下流の成果物への影響を、追跡可能なプロジェクト項目に記録し、影響を受ける作業を管理できるようにしてください。
-    cause:
-      type: document
-  - id: F004
-    severity: minor
     rule: vp-pm-control-reporting
-    line: 99
+    line: 96
     anchor: >-
-      | `Q-01` | 留保とする。業務プロセス仕様列の BPS と CLI 仕様 `clis-index` の多くが未作成のため、対応は成果物カタログの定義に基づく暫定とする。BPS
-      が作成された時点で、各行の概要と処理ステップの対応を照合する                                                                                                                                                                                                       
-      | 全機能       | 各 BPS・`clis-index` の作成時                  | 照合表の行ごとに、その行の BPS
-      の作成時に照合し、差異があれば本書を更新する。行ごとの照合作業の順序・期限は追跡先の PJR と Schedule で管理する。照合表の「BPS
-      本文との照合」が全行で一致または改訂済みになれば完了とする。留保の間、照合は確定の範囲から切り出して扱う |
-      [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]]                                |
+      | `Q-01` | `clis-index` が未作成で CLI 列は実装に基づく暫定                        | CLI
+      仕様の作成時に全コマンドを照合し、対応漏れがないことを記録する                                                                               |
+      BA。[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]] 第 5.6 節、今回の照合は
+      [[prj-0001:pjr-rhy2-bps-regrade-remaining-majors\|PJR-RHY2]] |
     message: 進捗と決定を継続的に報告できるように、オープンなマッピング、依存関係、および廃止事項に対して、PJRとスケジュールの追跡リファレンスを追加してください。
     message_ja: 進捗と決定を継続的に報告できるように、オープンなマッピング、依存関係、および廃止事項に対して、PJRとスケジュールの追跡リファレンスを追加してください。
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: major
     rule: vp-ba-requirements-completeness
-    line: 100
+    line: 57
     anchor: >-
-      | `Q-02` | 成果物カタログ上の本書の `depends_on` に、一覧の各行が参照する BPS
-      の一部（`SF-PLAN-02`・`SF-ROUT-02`・`SF-ROUT-03`・`SF-EXEC-02`・`SF-ORCH-01` などが参照する `P-04`・`P-06`・`P-07`・`P-08`・`P-14` の
-      BPS）が含まれていない。方針: カタログの `depends_on` には、領域ごとに代表の BPS だけを置く。一覧の各行が参照する BPS がすべて依存にあるとは限らない。機能領域 `ORCH` には代表の BPS
-      が依存にない | `SF-ORCH-01` | 本書の確定（`T-KATA-WAVE-1-sf-index-140`）の前 | 代表の選び方の照合は `Q-01` と合わせて行う。`ORCH` の代表の扱いを PJR
-      に起票し、`ORCH` の代表の BPS をカタログの `depends_on` へ加えるか、対象外とするかを決め、照合表の不一致を解消すれば完了とする。未解決の間、`SF-ORCH-01`
-      の照合は確定の範囲から切り出す          | [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]]（`ORCH` の代表の扱いは未起票） |
-    message: 暫定的なBPSマッピングと不足しているカタログの依存関係により、BAが、関数リストが合意されたビジネススコープを網羅していることを確認できなくなっています。ソースマッピングを完了するか、代表的なソースのポリシーを定義して正当化してください。
-    message_ja: 暫定的なBPSマッピングと不足しているカタログの依存関係により、BAが、関数リストが合意されたビジネススコープを網羅していることを確認できなくなっています。ソースマッピングを完了するか、代表的なソースのポリシーを定義して正当化してください。
+      | `SF-ORCH-01`  | 運転調整           | 対話型オーケストレーターを provider CLI
+      で起動し、プロジェクトが宣言したリポジトリだけを許可する                               |
+      なし（`Q-02`）                                                                                          |
+      `orchestrator`                                                | 一覧行で要約                      |
+    message: >-
+      対象を CLI コマンド群と runner の処理としている一方、src/commands/orchestrator.ts が登録する orchestrator
+      watch-scan・watch-pause・watch-resume・watch-status の停滞検知・再開支援・監視制御が機能行に割り当てられていません。SF-ORCH-01 は対話型起動だけ、SF-VIEW-01
+      は集計・表示だけを定義し、bps-reporting-monitoring-detection 第9章も検知の配置を未決としているため、該当責務を既存または新規の機能 ID
+      とテスト対象へ割り当てるか、対象外の理由と未決事項を記してください。
+    message_ja: >-
+      対象を CLI コマンド群と runner の処理としている一方、src/commands/orchestrator.ts が登録する orchestrator
+      watch-scan・watch-pause・watch-resume・watch-status の停滞検知・再開支援・監視制御が機能行に割り当てられていません。SF-ORCH-01 は対話型起動だけ、SF-VIEW-01
+      は集計・表示だけを定義し、bps-reporting-monitoring-detection 第9章も検知の配置を未決としているため、該当責務を既存または新規の機能 ID
+      とテスト対象へ割り当てるか、対象外の理由と未決事項を記してください。
     cause:
       type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-ba-stakeholder-clarity
     line: 14
@@ -198,112 +199,121 @@ findings:
     message_ja: 利用場面は列挙されているが、どの関係者（ARC・DEV・QE・PO など）がどの判断に使うかが書かれていないため、利用場面ごとに利用者を明記してください。
     cause:
       type: document
-  - id: F007
-    severity: major
+  - id: F006
+    severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 64
-    anchor: "- 実行状態の追跡: 状態遷移の記録は `SF-REG-01`、集計表示は `SF-VIEW-01`"
+    line: 54
+    anchor: >-
+      | `SF-VIEW-01`  | 進捗可視化         |
+      報告時点の計画・実行・評価の情報から、ダッシュボードとガントチャートを生成する                                                 |
+      `bps-reporting-monitoring-detection`                                                                    |
+      `dashboard`・`timeline`                                       | 一覧行で要約                      |
     message: >-
-      本書は P-14 の実行状態の状態遷移記録を SF-REG-01
-      に割り当てていますが、docs/ja/product/010-business-specs/050-system-functions/sf-task-execution.md
-      の3.1・4.4は実行段の状態と完了・中断記録をタスク実行の出力とし、docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md
-      の4.2も登録簿の状態と実行記録を区別しています。登録項目の状態は SF-REG-01、タスク・Job Run の実行状態は SF-EXEC-01・SF-ROUT-02 として、記録責務と参照関係を整合させてください。
+      SF-VIEW-01 の CLI 列の timeline は src/specdojo.ts に登録されたコマンドになく（timeline_path の既定値として現れるだけ）、ガントチャートの生成は dashboard
+      側で行われるため、CLI 列から timeline を外すか実際の入口に改めてください。
     message_ja: >-
-      本書は P-14 の実行状態の状態遷移記録を SF-REG-01
-      に割り当てていますが、docs/ja/product/010-business-specs/050-system-functions/sf-task-execution.md
-      の3.1・4.4は実行段の状態と完了・中断記録をタスク実行の出力とし、docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md
-      の4.2も登録簿の状態と実行記録を区別しています。登録項目の状態は SF-REG-01、タスク・Job Run の実行状態は SF-EXEC-01・SF-ROUT-02 として、記録責務と参照関係を整合させてください。
+      SF-VIEW-01 の CLI 列の timeline は src/specdojo.ts に登録されたコマンドになく（timeline_path の既定値として現れるだけ）、ガントチャートの生成は dashboard
+      側で行われるため、CLI 列から timeline を外すか実際の入口に改めてください。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 88
+    anchor: >-
+      2026-12-05 に `src/specdojo.ts` のコマンド登録と各実装を照合し、指摘された 7 コマンドを第 3.1 節へ割り当てた。全 14 領域と 14 機能にテスト対象・検証手段があり、機能 ID
+      の重複はない。BPS との対応は [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]] 第 5.1・5.2 節を証跡とする。全機能の BPS
+      対応の完了は宣言しない。未解決は `SF-ORCH-01`（`Q-02`）と `SF-EXEC-02`（`Q-04`）であり、PO のスコープ判断と QE のテスト仕様による網羅確認も未実施である。
+    message: >-
+      「未解決は SF-ORCH-01（Q-02）と SF-EXEC-02（Q-04）」および PO・QE
+      の確認未実施の記述は、第4章の未決事項と本文100行でも確認できるため、この段落には照合結果と証跡への参照を残し、残課題の説明は第4章への参照にまとめてください。
+    message_ja: >-
+      「未解決は SF-ORCH-01（Q-02）と SF-EXEC-02（Q-04）」および PO・QE
+      の確認未実施の記述は、第4章の未決事項と本文100行でも確認できるため、この段落には照合結果と証跡への参照を残し、残課題の説明は第4章への参照にまとめてください。
     cause:
       type: document
   - id: F008
     severity: minor
-    rule: vp-arc-technical-constraints
-    line: 67
-    anchor: >-
-      - 個別仕様は代表 1
-      件（`sf-task-execution`）だけを作成する方針（[[prj-0001:pjr-2gd6-business-specs-reps|PJR-2GD6]]）とし、その他の機能は一覧行の要約を正とする。個別仕様のない機能の入出力と制約は、行が参照する
-      BPS と CLI 仕様を正本とする。詳細化が必要になった機能は、成果物カタログへ `sf-<term>` を追加してから作成する。
-    message: 個別仕様のない機能の制約の正本を BPS と CLI 仕様としているが、その多くが未作成のため、当面参照できる制約の根拠（実装 `src/specdojo.ts` 等）か、未特定であることと影響を明記してください。
-    message_ja: 個別仕様のない機能の制約の正本を BPS と CLI 仕様としているが、その多くが未作成のため、当面参照できる制約の根拠（実装 `src/specdojo.ts` 等）か、未特定であることと影響を明記してください。
-    cause:
-      type: document
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# システム化機能一覧（全体構成）"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:sf-index-sample）の 2.21 倍（7,374 字、sample は 3,333 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:sf-index-sample）の 2.21 倍（7,374 字、sample は 3,333 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F009
     severity: minor
-    rule: vp-arc-conciseness
-    line: 34
+    rule: vp-dev-implementation-readiness
+    line: 59
     anchor: >-
-      業務プロセス領域 `P-01`〜`P-14` はすべていずれかの機能領域に属し、システム化しない領域はない。ジョブの実行（`SF-ROUT-02`）は業務上 `P-07` に属するが、ジョブ定義と同じ入口で扱うため `ROUT`
-      に置く。分担は「機能一覧」の注記に示す。
-    message: SF-ROUT-02 を ROUT に置く理由が機能一覧の注記（line 60）と重複しているため、機能構成側は注記への参照だけにまとめてください。
-    message_ja: SF-ROUT-02 を ROUT に置く理由が機能一覧の注記（line 60）と重複しているため、機能構成側は注記への参照だけにまとめてください。
+      - `P-14` の定期起点の自動運転は [[bps-routine-register-schedule-cycle|定期起点の PDCA 運転]] に従い、実行機会の判定・発行・結果記録を
+      `SF-ROUT-01`、要求先の起動を `SF-EXEC-01`・`SF-ROUT-02`、状態記録を `SF-REG-01`・`SF-EXEC-01`、集計を `SF-VIEW-01` に割り当てる。`SF-ORCH-01`
+      の対話型起動以降の判断・対話は外部 agent と人間の責務とする。
+    message: >-
+      要求先の状態遷移の記録を SF-REG-01・SF-EXEC-01 と併記したため前回の major は下げるが、登録項目の状態は SF-REG-01、タスクの実行状態は SF-EXEC-01、ジョブの Run は
+      SF-ROUT-02 のように要求先ごとの記録先を分けて書き、line 58 で Run を記録するとした SF-ROUT-02 を記録先に加えてください。
+    message_ja: >-
+      要求先の状態遷移の記録を SF-REG-01・SF-EXEC-01 と併記したため前回の major は下げるが、登録項目の状態は SF-REG-01、タスクの実行状態は SF-EXEC-01、ジョブの Run は
+      SF-ROUT-02 のように要求先ごとの記録先を分けて書き、line 58 で Run を記録するとした SF-ROUT-02 を記録先に加えてください。
     cause:
       type: document
   - id: F010
     severity: major
-    rule: vp-dev-implementation-readiness
-    line: 64
-    anchor: "- 実行状態の追跡: 状態遷移の記録は `SF-REG-01`、集計表示は `SF-VIEW-01`"
-    message: >-
-      タスク・Job Run の実行状態を記録する SF-EXEC-01・SF-ROUT-02 と、登録項目の状態を記録する SF-REG-01 の境界を明示してください。現在は P-14 の状態遷移記録を SF-REG-01
-      にまとめて割り当てているため、DEV が実行記録と登録簿のどちらを変更する責務か判断できません。
-    message_ja: >-
-      タスク・Job Run の実行状態を記録する SF-EXEC-01・SF-ROUT-02 と、登録項目の状態を記録する SF-REG-01 の境界を明示してください。現在は P-14 の状態遷移記録を SF-REG-01
-      にまとめて割り当てているため、DEV が実行記録と登録簿のどちらを変更する責務か判断できません。
-    cause:
-      type: document
-  - id: F011
-    severity: major
     rule: vp-qe-done-criteria
-    line: 100
+    line: 97
     anchor: >-
-      | `Q-02` | 成果物カタログ上の本書の `depends_on` に、一覧の各行が参照する BPS
-      の一部（`SF-PLAN-02`・`SF-ROUT-02`・`SF-ROUT-03`・`SF-EXEC-02`・`SF-ORCH-01` などが参照する `P-04`・`P-06`・`P-07`・`P-08`・`P-14` の
-      BPS）が含まれていない。方針: カタログの `depends_on` には、領域ごとに代表の BPS だけを置く。一覧の各行が参照する BPS がすべて依存にあるとは限らない。機能領域 `ORCH` には代表の BPS
-      が依存にない | `SF-ORCH-01` | 本書の確定（`T-KATA-WAVE-1-sf-index-140`）の前 | 代表の選び方の照合は `Q-01` と合わせて行う。`ORCH` の代表の扱いを PJR
-      に起票し、`ORCH` の代表の BPS をカタログの `depends_on` へ加えるか、対象外とするかを決め、照合表の不一致を解消すれば完了とする。未解決の間、`SF-ORCH-01`
-      の照合は確定の範囲から切り出す          | [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]]（`ORCH` の代表の扱いは未起票） |
+      | `Q-02` | 対話型起動（`SF-ORCH-01`）の BPS がない。定期起点の自動運転は割当て済み | 本書の確定前に、BPS 作成または BPS
+      の対象外とする判断を記録し、必要なカタログ改訂を別途行う。未解決の間は同機能の BPS 照合を確定範囲から切り出す | PO・BA。PJR-AK5V 第 5.2 節の留保を継承し、PJR-RHY2
+      の申し送りで別項目への起票を依頼する                                                              |
     message: すべてのビジネスプロセス領域が、合意されたスコープとテスト対象にマッピングされているという証拠を提供してください。その際、網羅性を主張する前に、`Q-02`に記録された依存関係のギャップを解決してください。
     message_ja: すべてのビジネスプロセス領域が、合意されたスコープとテスト対象にマッピングされているという証拠を提供してください。その際、網羅性を主張する前に、`Q-02`に記録された依存関係のギャップを解決してください。
     cause:
       type: document
-  - id: F012
+  - id: F011
     severity: major
     rule: vp-qe-omissions-consistency
-    line: 100
+    line: 97
     anchor: >-
-      | `Q-02` | 成果物カタログ上の本書の `depends_on` に、一覧の各行が参照する BPS
-      の一部（`SF-PLAN-02`・`SF-ROUT-02`・`SF-ROUT-03`・`SF-EXEC-02`・`SF-ORCH-01` などが参照する `P-04`・`P-06`・`P-07`・`P-08`・`P-14` の
-      BPS）が含まれていない。方針: カタログの `depends_on` には、領域ごとに代表の BPS だけを置く。一覧の各行が参照する BPS がすべて依存にあるとは限らない。機能領域 `ORCH` には代表の BPS
-      が依存にない | `SF-ORCH-01` | 本書の確定（`T-KATA-WAVE-1-sf-index-140`）の前 | 代表の選び方の照合は `Q-01` と合わせて行う。`ORCH` の代表の扱いを PJR
-      に起票し、`ORCH` の代表の BPS をカタログの `depends_on` へ加えるか、対象外とするかを決め、照合表の不一致を解消すれば完了とする。未解決の間、`SF-ORCH-01`
-      の照合は確定の範囲から切り出す          | [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]]（`ORCH` の代表の扱いは未起票） |
+      | `Q-02` | 対話型起動（`SF-ORCH-01`）の BPS がない。定期起点の自動運転は割当て済み | 本書の確定前に、BPS 作成または BPS
+      の対象外とする判断を記録し、必要なカタログ改訂を別途行う。未解決の間は同機能の BPS 照合を確定範囲から切り出す | PO・BA。PJR-AK5V 第 5.2 節の留保を継承し、PJR-RHY2
+      の申し送りで別項目への起票を依頼する                                                              |
     message: 不足しているBPSの依存関係を解決し、関数リストがテスト対象によって網羅されていることを追跡可能な方法で確認できるようにし、漏れを検出できるようにしてください。
     message_ja: 不足しているBPSの依存関係を解決し、関数リストがテスト対象によって網羅されていることを追跡可能な方法で確認できるようにし、漏れを検出できるようにしてください。
     cause:
       type: document
-  - id: F013
+  - id: F012
     severity: minor
     rule: vp-ops-release-readiness
-    line: 100
+    line: 97
     anchor: >-
-      | `Q-02` | 成果物カタログ上の本書の `depends_on` に、一覧の各行が参照する BPS
-      の一部（`SF-PLAN-02`・`SF-ROUT-02`・`SF-ROUT-03`・`SF-EXEC-02`・`SF-ORCH-01` などが参照する `P-04`・`P-06`・`P-07`・`P-08`・`P-14` の
-      BPS）が含まれていない。方針: カタログの `depends_on` には、領域ごとに代表の BPS だけを置く。一覧の各行が参照する BPS がすべて依存にあるとは限らない。機能領域 `ORCH` には代表の BPS
-      が依存にない | `SF-ORCH-01` | 本書の確定（`T-KATA-WAVE-1-sf-index-140`）の前 | 代表の選び方の照合は `Q-01` と合わせて行う。`ORCH` の代表の扱いを PJR
-      に起票し、`ORCH` の代表の BPS をカタログの `depends_on` へ加えるか、対象外とするかを決め、照合表の不一致を解消すれば完了とする。未解決の間、`SF-ORCH-01`
-      の照合は確定の範囲から切り出す          | [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps\|PJR-AK5V]]（`ORCH` の代表の扱いは未起票） |
+      | `Q-02` | 対話型起動（`SF-ORCH-01`）の BPS がない。定期起点の自動運転は割当て済み | 本書の確定前に、BPS 作成または BPS
+      の対象外とする判断を記録し、必要なカタログ改訂を別途行う。未解決の間は同機能の BPS 照合を確定範囲から切り出す | PO・BA。PJR-AK5V 第 5.2 節の留保を継承し、PJR-RHY2
+      の申し送りで別項目への起票を依頼する                                                              |
     message: Q-02 は本書の確定前に解決が必要だが ORCH の代表の扱いが未起票のため、確定前提の解消を確認できるよう起票して追跡先を更新してください。
     message_ja: Q-02 は本書の確定前に解決が必要だが ORCH の代表の扱いが未起票のため、確定前提の解消を確認できるよう起票して追跡先を更新してください。
     cause:
       type: document
 done_criteria:
-  satisfied: 2
+  satisfied: 1
   total: 5
   unsatisfied:
     DC-001:
       - BA
+    DC-002:
+      - PO
     DC-004:
       - QE
     DC-005:
       - DEV
   detail_ref: sf-index-grade-criteria
+size_metrics:
+  characters: 7374
+  sample: specdojo:sf-index-sample
+  sample_characters: 3333
+  sample_ratio: 2.21
+  previous_characters: 9022
+  growth_ratio: 0.82
+  operations_characters: 705
+  operations_ratio: 0.1

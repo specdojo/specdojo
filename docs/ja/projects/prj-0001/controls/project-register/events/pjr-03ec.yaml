@@ -212,3 +212,16 @@
       from: Windows の単体テストの失敗を 49 ファイルから 0 にした（直した 5 ファイルを含め、run 47118301959 で通った）。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れは別の項目で扱い、continue-on-error は Windows が安定して通るまで残す
       to: Windows の単体テストの失敗を 49 ファイルから 1 ファイルに減らした。この項目で直した 48 ファイルは run 47118301959 で通った。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れ（前の run では通っていた）は PJR-TZB4 で扱い、continue-on-error は Windows が安定して通るまで残す
   previous_event_id: reg_7c06b2f8cf99475ab7cfdcb2116b1c8f
+- v: 1
+  id: reg_0a3c17b3baed4abfa3ee273e189fc13e
+  ts: "2026-12-04T15:45:08Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: 文書サイトのビルドを壊す書き方（行末の {…}）を、エラーの文をコードの書式にして直した（PJR-ZPT3 の lint で見つかった）
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+  previous_event_id: reg_70a61e0dc44a4915b43802a888219d76

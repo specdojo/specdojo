@@ -23,7 +23,7 @@ review はタスクの成果を判定する作業です。成果物の品質は�
 
 **次に読む文書**
 
-- レビュー時の実践の型の使い方は [[specdojo:ryu-guide|実践の進め方ガイド]]、plan・result の共通ライフサイクルは [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+- レビュー時の型の使い方は [[specdojo:ryu-guide|流（進め方）ガイド]]、plan・result の共通ライフサイクルは [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 最初に review を実行する場合は、`レビューの位置づけ`、`review plan と review result`、`完了と確定` を読めば実施できます。grade が評価する観点の定義は `grade が評価する観点`、改善指示の転記判断は `レビュー結果の記録`、手動で agent へ依頼する場合の文面は `Agent への指示テンプレート` を参照してください。
 
@@ -170,7 +170,7 @@ viewpoint は継続品質評価 `specdojo grade` の正本です。review plan �
 
 「必要十分」「適切な粒度」のような十分性の語を含む観点でも、`check` が判定規準を書き込んでいれば `referential` です。`discretionary` の観点は、`check` に規準を書き込むことで `referential` へ移せます。`evaluation` は実行主体を表しません。grade はすべての区分の観点を判定し、review はどの区分の観点も判定し直しません。旧値 `agent` / `human` は削除済みで、読み込むと新しい値を示すエラーで失敗します。
 
-文書の種類は Frontmatter の `specdojo.rulebook` を正本とします。rulebook 文書は自身の `specdojo.id`、template 文書は `frontmatter_template.specdojo.rulebook` から種類を解決するため、同じ実践の型に属する rulebook / recipe / sample / template / 成果物は同じ rulebook ID で判定されます。`rulebook: none`、未設定、`undecided`、`not-needed` は未分類です。未分類文書は既定で観点を適用し、`document_kinds.unclassified: exclude` を明示した観点だけ除外します。
+文書の種類は Frontmatter の `specdojo.rulebook` を正本とします。rulebook 文書は自身の `specdojo.id`、template 文書は `frontmatter_template.specdojo.rulebook` から種類を解決するため、同じ型に属する rulebook / recipe / sample / template / 成果物は同じ rulebook ID で判定されます。`rulebook: none`、未設定、`undecided`、`not-needed` は未分類です。未分類文書は既定で観点を適用し、`document_kinds.unclassified: exclude` を明示した観点だけ除外します。
 
 `document_kinds.include` は列挙した種類だけへ適用し、`document_kinds.exclude` は列挙した種類を除外します。二つは同時に指定できません。宣言を省略した観点は全種類へ適用します。`grade_targets` は kata / deliverable という評価経路の大分類、`document_kinds` は rulebook ID による文書種類の細分類であり、両方を指定した場合は双方を満たす文書だけを対象にします。
 
@@ -192,7 +192,7 @@ grade は継続監視の最新スナップショット、review result は完成
 
 review result は特定時点に誰が何を確認し、どの合意を行ったかを残す不変の履歴です。既存 review result は削除・移行せず、最新状態の判定には利用しません。090 の review タスクと `G-*-review-pass` は人の合意形成・最終承認のゲートとして維持し、継続品質の再評価は grade が担います。これにより二つの結果を同じ最新状態として同期させる必要をなくします。
 
-`vp-arc-single-responsibility` は、異なる主題を一つの文書へ同居させている状態を検出します。章を独立して参照・更新できるか、対象読者と利用時点が異なるか、別々の sample・recipe・template に対応するかを組み合わせて判断します。長さや対応する実践の型の数だけでは fail にしません。複数主題の案内自体を責務とする index、catalog、overview は `document_kinds.exclude` で対象外にし、判定文へ例外を混在させません。同じ主張の反復や正本の過剰な再掲は `vp-arc-conciseness` で扱います。
+`vp-arc-single-responsibility` は、異なる主題を一つの文書へ同居させている状態を検出します。章を独立して参照・更新できるか、対象読者と利用時点が異なるか、別々の sample・recipe・template に対応するかを組み合わせて判断します。長さや対応する型の数だけでは fail にしません。複数主題の案内自体を責務とする index、catalog、overview は `document_kinds.exclude` で対象外にし、判定文へ例外を混在させません。同じ主張の反復や正本の過剰な再掲は `vp-arc-conciseness` で扱います。
 
 `vp-arc-conciseness` は、共通の正本にある運用の記述の再掲と、同じ判断の複数の章での言い直しを冗長として扱います。判断情報を失わずに削れる量が本文の約 2 割以上なら major にできます。評価結果を grade result へ反映する段（`grade run` が単段の評価の後に行う。隠しコマンドの `grade apply` も同じ処理を使う）は、LLM を使わずに次の大きさの指標を測り、grade result の `size_metrics` に記録します。文字数は本文の空白・表の区切り行・finding コメントを除いて数えます。
 
@@ -247,8 +247,8 @@ edit plan で観点別の自己レビューを行わないのは、各観点を�
 
 この自動 grade は同じ npm package の `grade run` を使います。開発用スクリプトの配置は不要です。選択した review agent の実体名と起動設定を引き継ぎ、対象 1 件の plan 生成・評価・サイドカー反映を実行します。成果物の grade には project の `catalog_path` が必要です。単独の実行や部品ごとの手順は [[specdojo:command-reference|CLI コマンドリファレンス]] を参照してください。
 
-- 評価対象は成果物です。`approach` が `rulebook-maintenance` / `recipe-maintenance` / `sample-maintenance` / `template-maintenance` の場合は、見直した実践の型そのものが評価対象になります（`--target kata`）。
-- 評価対象が実践の型の文書（`docs/ja/specdojo/` の `rulebooks` / `recipes` / `samples` / `templates` 配下）か、成果物が `domain: kata` の成果物カタログ（`dct-kata` など）にある場合は、`approach` にかかわらず `--target kata` で評価します。review plan の「grade の対象種別」も同じ値になります。評価結果サイドカーは対象種別によらず 1 文書に 1 つのため、同じ文書を `deliverable` と `kata` で評価すると後の評価が上書きし、鮮度の確認が常に最新でないと出るためです。
+- 評価対象は成果物です。`approach` が `rulebook-maintenance` / `recipe-maintenance` / `sample-maintenance` / `template-maintenance` の場合は、見直した型そのものが評価対象になります（`--target kata`）。
+- 評価対象が型の文書（`docs/ja/specdojo/` の `rulebooks` / `recipes` / `samples` / `templates` 配下）か、成果物が `domain: kata` の成果物カタログ（`dct-kata` など）にある場合は、`approach` にかかわらず `--target kata` で評価します。review plan の「grade の対象種別」も同じ値になります。評価結果サイドカーは対象種別によらず 1 文書に 1 つのため、同じ文書を `deliverable` と `kata` で評価すると後の評価が上書きし、鮮度の確認が常に最新でないと出るためです。
 - review の段では、executor が `grade list --changed-only` による鮮度の確認を失敗として記録しても、runner はそれだけでは block にしません。鮮度は review の verdict（`grade-stale` など）で判断します。ほかの検証の失敗は block します。
 - Schedule の intent が `improve-kata` / `bootstrap-kata-set` の場合は、review の `approach` にかかわらず、代表成果物に加えて rulebook と宣言済みの sample・recipe・template も順に grade します。代表成果物が宣言済みの型と同じ文書の場合は、1 回だけ評価します。複数の sample はすべて対象です。sample が `not-needed` なら除外し、未宣言・`undecided` や `bootstrap_scope` の未解決参照は完了を保留します。型すべての最新 grade が `pass` であることを追加完了条件とし、`needs-work` / `fail` は `incomplete`、未評価・古い結果・参照未解決は `grade-stale`、読取不能は `grade-unavailable` にします。`complete-with-findings` による迂回はできません。runner も result の完了判定をこの条件で制限します。
 - 評価対象の `content_hash` が既存の評価結果サイドカーの `content_hash` と一致する場合は、grade を再実行せず既存の評価結果を使います。どちらの場合も評価は 1 回です。
@@ -333,7 +333,7 @@ npx specdojo exec run --project <project-id> --plan <execution_path>/runs/schedu
   --executor-by <executor-nickname> --reporter-by <reporter-nickname>
 ```
 
-review で `approach` に応じて何を確かめるかは、plan の `進め方` と [[specdojo:ryu-guide|実践の進め方ガイド]] に従います。
+review で `approach` に応じて何を確かめるかは、plan の `進め方` と [[specdojo:ryu-guide|流（進め方）ガイド]] に従います。
 
 実行時の原則
 

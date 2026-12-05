@@ -2,6 +2,7 @@ import { type Command } from "commander";
 import { loadExecDefaultsConfig, resolveRegisterPostReview } from "../agent-config.js";
 import { parseProductBranchOverrides } from "../product-branches.js";
 import { resolveProjectPaths } from "../project.js";
+import { resolveSchedulerStrategy } from "../core.js";
 import { isRegisterFailureMode } from "../register.js";
 import { configuredProductRepos } from "../task-repos.js";
 import { runInPlaceMode } from "./in-place.js";
@@ -209,6 +210,8 @@ export function registerRunCommand(exec: Command): void {
       const hasJob = !!opts.job;
       const isManual = hasTask || hasDeliverable || hasPlan || hasRegister || hasJob;
       const isBatch = isAuto;
+      // Fail before orchestration (validate/refresh) can mask an invalid selection strategy.
+      if (isBatch) resolveSchedulerStrategy(opts, "");
 
       if (opts.track !== undefined && !isAuto) {
         process.stdout.write("--track requires --auto.\n");

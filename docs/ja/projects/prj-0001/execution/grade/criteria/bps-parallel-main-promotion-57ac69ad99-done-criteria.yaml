@@ -2,9 +2,9 @@
 id: bps-parallel-main-promotion-grade-criteria
 document: bps-parallel-main-promotion
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md
-graded_at: "2026-12-03T16:24:48.013Z"
-graded_by: opus-review-executor
-content_hash: bd8000689212130670425f1fe1661930151117c7417289400d2acbfb144b6372
+graded_at: "2026-12-04T16:28:20.088Z"
+graded_by: sol-review-executor
+content_hash: 6c4eb13bded905429f0bc29790ac73954a70086705b3fc3aa8852ee499a3ad3e
 summary:
   satisfied: 3
   unsatisfied: 2
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 入力「予約した変更範囲と実行の枠」（40行）と31行の前提条件がT-03にも必須となっており、トリガーごとの入力・前提が正確に記述されていない。
+    reason: T-03が使用しない枠・予約の記録まで必須とされ、トリガー別の前提・入力と処理範囲が一致していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -34,11 +34,11 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: E-04の記録確定拒否と、原因解消後に残した記録を再確定する経路に対応した受入観点が不足している。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
-    status: unsatisfied
-    reason: S-06（T-03）が使わない枠・予約の記録を必須入力・前提としており、実装設計で不要な依存を生む。
+    status: satisfied
