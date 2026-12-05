@@ -2,12 +2,12 @@
 id: br-task-selection-strategy-grade-criteria
 document: br-task-selection-strategy
 path: docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md
-graded_at: "2026-12-05T00:45:00.499Z"
+graded_at: "2026-12-05T01:14:55.841Z"
 graded_by: neon-review-executor
-content_hash: 39be384fcf74691aee45fca4c5666b9c261c90075663195ef506bfb9be80e456
+content_hash: 5848cdec5c11bd2b49f9eded07d96115eef18cdd8a4f86afa4766d9c42b01421
 summary:
-  satisfied: 0
-  unsatisfied: 5
+  satisfied: 2
+  unsatisfied: 3
   total: 5
 criteria:
   - id: DC-001
@@ -16,34 +16,30 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 余裕日数・最早開始日の一方欠損（`U-05`）、ID の照合方法（`U-06`）、例外重複時の優先順位（`U-07`）などのルール・例外が未決のまま残っている。
+    reason: 3.1.3 の fifo 順位付けで参照する Ready になった時刻・phase_suffix・track の中の並びが 2 章の入力表と欠損時の扱いに記載されていない。
   - id: DC-002
     text: ルールの業務的妥当性と適用範囲を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: unsatisfied
-    reason: "`fifo` の意味（`U-02`）、メンバー定義との許容戦略の整合（`U-03`）、起動経路ごとの既定戦略参照の仮置き（`U-04`）が未解消であり、業務的妥当性と適用範囲を承認できる状態にない。"
+    status: satisfied
   - id: DC-003
     text: ルール実装（バリデーション・ドメインロジック）の基礎として参照できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: unsatisfied
-    reason: >-
-      許容戦略の整合方針（`U-03`）、項目ごとの欠損定義（`U-05`）、環境に依存しない ID
-      比較規則（`U-06`）、例外優先順位（`U-07`）が未確定であり、バリデーションやドメインロジック実装の基礎として確定していない。
+    status: satisfied
   - id: DC-004
     text: ルールベースのテストケース設計に活用できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 一方欠損（`U-05`）、ID 照合方法依存ケース（`U-06`）、複数例外重複時（`U-07`）の期待結果と判定例が未確定であり、網羅的なテストケース設計に活用できない。
+    reason: 3.2 の判定例に ES のみ欠損するケース、文字コード順の差が出るケース、および例外が重複するケース（E-01 と E-03 の重複など）が不足している。
   - id: DC-005
     text: ビジネスロジック実装の参照として使えること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
     status: unsatisfied
-    reason: 未決事項 `U-02`〜`U-07` が未解消であり、本文 119 行目でも未解消の間は該当範囲の実装・受入条件を確定しないとしているため、ビジネスロジック実装の参照として確定していない。
+    reason: 3.1.3 の fifo 同順位決着（phase_suffix・track の中の並び）の比較仕様と、U-03・U-04 に対応する具体的な変更対象（schema・実装ファイル）および検証参照が不足している。
