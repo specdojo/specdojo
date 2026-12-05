@@ -154,3 +154,19 @@
       from: "-"
       to: "parent validation failed: test-integration"
   previous_event_id: reg_7061774d19e44941b1c8fc7f2171bd70
+- v: 1
+  id: reg_af8ec59139554a499fec38279303e47e
+  ts: "2026-12-05T12:45:07Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_cff7dad44e524b75a4fd66cc47d2e0ea
