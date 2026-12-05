@@ -105,3 +105,16 @@
       from: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
       to: "-"
   previous_event_id: reg_4f3f44b0b84f40d3bd4834d4b2b8665a
+- v: 1
+  id: reg_4f3838ca405d48b5a05873bd42c6dee2
+  ts: "2026-12-05T11:08:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a886cfd9d28548e5b275028949213f07
