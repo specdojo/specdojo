@@ -5,13 +5,11 @@ specdojo:
   status: draft
 ---
 
-# 実践の進め方ガイド
+# 流（進め方）ガイド
 
 Ryu Guide
 
-タスクの目的と実践の型（rulebook / recipe / sample / template）の整備状況に応じて、成果物の作成・更新・レビューをどの進め方（`approach`）で進めるかを説明します。
-
-SpecDojo は道場のメタファーとして、進め方（`approach`）を「Ryu（流）」と呼びます。「Ryu」は本ガイドで進め方を説明するための愛称・分類であり、`approach` フィールドの名称や値そのもの（`fully-guided` など）を変更するものではありません。実際のフィールド名・値は従来どおりです。
+タスクの目的と型の整備状況に応じた `approach` の選び方と一覧、メンテナンスや review での使い方を説明します。語の定義は [[specdojo:specdojo-overview-guide|全体概要ガイド]] の `型の役割` を参照してください。
 
 **対象読者**
 
@@ -19,14 +17,27 @@ SpecDojo は道場のメタファーとして、進め方（`approach`）を「R
 
 **この文書で分かること**
 
-- `approach` の選び方と一覧、`draft` と `fully-guided` の使い分け、文脈の置き場所の使い分け、参照の共通原則、実践の型メンテナンスの進め方、review への適用
+- `approach` の選び方と一覧、`draft` と `fully-guided` の使い分け、文脈の置き場所の使い分け、参照の共通原則、型メンテナンスの進め方、review への適用
 
 **次に読む文書**
 
-- 実践の型そのものの役割と使い分けは [[specdojo:kata-guide|実践の型活用ガイド]] を参照してください。
+- 型の使い分けと作る・直す条件は [[specdojo:kata-guide|型の活用ガイド]] を参照してください。
 - `approach` をタスクに設定し schedule で実行する方法は [[specdojo:schedule-design-guide|Schedule設計ガイド]] を参照してください。
 
-## 1. 整備状況に応じた進め方（approach）
+## 1. 型の活用との参照分担
+
+本ガイドは流の選択・一覧・メンテナンス・review への適用を担当します。型の活用との参照先は次のように分けます。
+
+| 知りたいこと                                                         | 参照先                                                                    |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| rulebook / recipe / sample / template の使い分け、型を作る・直す条件 | [[specdojo:kata-guide\|型の活用ガイド]]                                   |
+| タスク目的と整備状況に応じた `approach` の選び方と一覧               | 本ガイド `整備状況に応じた進め方（approach）`                             |
+| `approach` にかかわらず適用する参照の共通原則                        | 本ガイド `参照の共通原則`                                                 |
+| 型メンテナンス（`*-maintenance`）の進め方                            | 本ガイド `型メンテナンスの進め方`                                         |
+| review でどこまで型に照らすか                                        | 本ガイド `review への適用`                                                |
+| kata そのものを agent の段でレビューする方法                         | [[specdojo:kata-guide\|型の活用ガイド]] の `kata を agent でレビューする` |
+
+## 2. 整備状況に応じた進め方（approach）
 
 `approach`（進め方）は、タスクの目的と、対象成果物の rulebook / recipe / sample / template がどれだけ整備されているかに応じて選ぶプロファイルです。判断は次のように分担します。手作業でも schedule 実行でも考え方は同じです。
 
@@ -38,9 +49,7 @@ SpecDojo は道場のメタファーとして、進め方（`approach`）を「R
 
 実行時は strategy から生成された `approach` に従います。導出規則は [[specdojo:schedule-design-guide|Schedule設計ガイド]] の `intent 宣言と approach の決定論的導出` を参照してください。
 
-実践の型そのものの役割と使い分けは [[specdojo:kata-guide|実践の型活用ガイド]] を参照してください。本ガイドは、それらを `approach` に応じてどこまで基準にするかという進め方を扱います。
-
-### 1.1. approach の選び方
+### 2.1. approach の選び方
 
 進め方は、まずタスクの目的で分かれ、文脈で任された範囲を調べて下書きする場合は `draft`、既存成果物を磨き込む場合は `fully-guided` を選びます。その他の成果物作成・更新では実践の型の整備状況でさらに分かれます。`fully-guided` / `recipe-guided` / `freeform` は実践の型をどこまで基準にするかを表します。`retrofit` は実装先行時の現在動作調査、`bootstrap` / `cross-deliverable-dedup`・各 `*-authoring`・各 `*-maintenance`・`finalize` 系・`catalog-planning`・`strategy-planning` は、それぞれの目的に応じて選ぶ進め方です。
 
@@ -70,11 +79,11 @@ flowchart TD
 
 `draft` は文脈で任された調査・下書きのための段であり、型の件数からは自動選択しません。整備状況で分岐するのは成果物の作成・更新（`fully-guided` / `recipe-guided` / `freeform`）だけです。`bootstrap` / `retrofit` / `condense` / `cross-deliverable-dedup` / 各 `*-maintenance` / `finalize` 系は目的別のフェーズであり、実践の型が何件そろっているかだけでは選びません。とくに `bootstrap` は「実践の型が1件でも欠ける」ことを理由に選ばず、`undecided` の型を含めてどの型が必要かを作成条件に照らして判断し、成果物と必要な型を一式で初期整備する場合に限って選びます。不要な recipe / sample / template は rulebook frontmatter へ `not-needed` と宣言し、作成対象へ含めません。基準にできる実践の型が無くても、初期整備の対象でなければ `freeform` です。
 
-### 1.2. approach 一覧
+### 2.2. approach 一覧
 
 `approach` は、目的に応じて「成果物の作成・更新」「初期整備・実装反映・横断整理」「実践の型の新規作成」「実践の型のメンテナンス」「human による確定」「計画の作成」の6種に分けられます。以下の表にある edit / review は plan テンプレート、result は実行記録のテンプレートです。テンプレートには各 `approach` で行う具体的な手順が定義されています。mode や execution に対応する専用テンプレートがない場合のフォールバック規則は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
-#### 1.2.1. 成果物の作成・更新
+#### 2.2.1. 成果物の作成・更新
 
 `draft` は下書き、`fully-guided` は磨き込みを担います。基本の流れは、雛形 → 人が文脈を記入 → `draft` → `fully-guided` → `condense` → review → `finalize`（人）です。`recipe-guided` / `freeform` は実践の型をどこまで基準にするかを切り替えます。
 
@@ -187,7 +196,7 @@ flowchart LR
 
   `draft` はこの指示を読んで外部情報を調査し、選定値を「提案」として記述した上で `_CONTEXT_:` を削除し、result に出典・選定理由と元の指示を記録します。続く `fully-guided` が、その草案を tsd の型に合わせて磨き込みます。
 
-#### 1.2.2. 初期整備・実装反映・横断整理
+#### 2.2.2. 初期整備・実装反映・横断整理
 
 成果物と実践の型を一式で立ち上げる場合、既存実装から成果物を補正する場合、または複数成果物の重複を整理する場合に使います。
 
@@ -216,7 +225,7 @@ flowchart LR
 
 `retrofit` では、実装を現在動作（AS-IS）の根拠、既存成果物・決定記録・プロジェクトコンテキストを意図された仕様の根拠、`done_criteria` を成果物が満たすべき目的として扱います。三者が一致すれば成果物へ反映し、実装が意図された仕様と異なる場合は実装へ無条件に合わせず、乖離と修正対象候補を result に記録します。実装から確認できない目的・業務判断・将来方針は推測しません。
 
-#### 1.2.3. 実践の型の新規作成
+#### 2.2.3. 実践の型の新規作成
 
 既存成果物を読み取り専用の手本として、指定した種類の kata だけを新規作成します。`--target` の先頭は新しい kata ID、後続は任意の手本成果物です。
 
@@ -229,7 +238,7 @@ flowchart LR
 
 authoring は register 専用です。Schedule の成果物単位の target では新しい kata ID と複数の手本を区別できないため、strategy profile は用意しません。
 
-#### 1.2.4. 実践の型のメンテナンス
+#### 2.2.4. 実践の型のメンテナンス
 
 通常の成果物作業とは参照の向きを逆にし、成果物や review result を根拠として対象の実践の型を見直します。
 
@@ -256,7 +265,7 @@ flowchart LR
 
 rulebook frontmatter で `not-needed` と宣言された型はメンテナンス対象ではなく、strategy へ対応する `*-maintenance` フェーズを生成しません。作成が必要になった場合は、先に要否判断の根拠と rulebook frontmatter の宣言を更新します。
 
-#### 1.2.5. human による確定
+#### 2.2.5. human による確定
 
 `execution: human` と組み合わせ、確認対象の `status` を `ready` へ昇格する確定プロファイルです。`ready` への昇格は human のみが行えます。
 
@@ -282,7 +291,7 @@ flowchart LR
 | `finalize`           | 免許     | human が `done_criteria` を確認し、必要なら最小限の修正を加え、成果物のみを `ready` へ昇格する                                 | [result](../exec-templates/xer-human-finalize-template.md)           |
 | `bootstrap-finalize` | 皆伝     | `bootstrap` と対になり、human が成果物と rulebook / recipe / sample / template をまとめて確認し、それぞれを `ready` へ昇格する | [result](../exec-templates/xer-human-bootstrap-finalize-template.md) |
 
-#### 1.2.6. 計画の作成
+#### 2.2.6. 計画の作成
 
 カタログと strategy という計画成果物を作るための進め方です。実践の型の参照方針ではなく、既存のカタログ・Schedule を根拠に、判定から生成・検証までの手順を完了条件として plan へ展開します。`register add --approach` で指定します。
 
@@ -297,12 +306,12 @@ flowchart LR
 
 これらの `approach` に沿って作業する plan は、`specdojo exec plan` または `specdojo exec run` で生成できます。plan・result の生成規則は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]、実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]] を参照してください。
 
-### 1.3. 参照の共通原則
+### 2.3. 参照の共通原則
 
 `approach` にかかわらず適用する原則です。
 
 - 書き方の矛盾時の優先: `draft` / `fully-guided` は rulebook（規約）を優先し、template の章構成が食い違っても rulebook を正とします。`recipe-guided` は rulebook を参照範囲に含めないため recipe を優先します。
-- 参照範囲: `fully-guided` は宣言された文書だけを参照します。対象成果物、rulebook / 併せて適用する rulebook / recipe / sample、`depends_on` 成果物、対象成果物 frontmatter の `based_on`、`project_context`、個票の `入力`、カタログの `brief` を含み、未宣言の文書や外部の情報は探索しません。`入力` と `brief` は未指定なら plan に載りません。`draft` はこれらに template・成果物内の文脈・任された調査に必要な出典つき外部情報を加えます。`recipe-guided` および未指定では、対象成果物に紐づく実践の型・`depends_on` 成果物・プロジェクトコンテキスト（→ [[specdojo:waza-guide|遂行の技活用ガイド]]）に限定し、他のプロジェクト文書を独自に探索しません。`freeform` は類似実例やプロジェクト文脈を参照するため対象外です。
+- 参照範囲: `fully-guided` は宣言された文書だけを参照します。対象成果物、rulebook / 併せて適用する rulebook / recipe / sample、`depends_on` 成果物、対象成果物 frontmatter の `based_on`、`project_context`、個票の `入力`、カタログの `brief` を含み、未宣言の文書や外部の情報は探索しません。`入力` と `brief` は未指定なら plan に載りません。`draft` はこれらに template・成果物内の文脈・任された調査に必要な出典つき外部情報を加えます。`recipe-guided` および未指定では、対象成果物に紐づく実践の型・`depends_on` 成果物・プロジェクトコンテキスト（→ [[specdojo:waza-guide|技の全体ガイド]]）に限定し、他のプロジェクト文書を独自に探索しません。`freeform` は類似実例やプロジェクト文脈を参照するため対象外です。
 - edit の実装の根拠: `draft` / `fully-guided` / `recipe-guided` は、plan に展開されたカタログの `evidence_refs` も読み取り専用で参照します。`recipe-guided` では個票の `入力` も参照します。実装は現在動作の事実、rulebook（`recipe-guided` では recipe）は書き方、`depends_on` と個票の `入力` は意図された仕様の根拠です。承認根拠のない乖離は意図された仕様を保持して result に記録し、実装から業務判断や将来方針を推測しません。実装の根拠は `targets`・変更許可範囲・commit 対象に含めません。`evidence_refs` 未指定やカタログなしだけでは異常終了しません。
 - edit の未作成の依存: 上記 3 approach の plan は、未作成の `depends_on` を wikilink ではなくインラインコードと「未作成」で示します。未作成だけでは止めず、内容を推測せず _TODO_ / _ASSUMPTION_ と不足する根拠・次のアクションを残します。review や `condense` など他 approach の参照方針は変わりません。
 - 既存記述の尊重: `fully-guided` / `recipe-guided` および未指定では既存記述を尊重し、`depends_on` の最新の決定と矛盾する箇所、および参照範囲に含む実践の型に適合しない箇所（rulebook を参照範囲に含む `fully-guided` / 未指定では、rulebook の必須要素の欠落・禁止事項への抵触・章構成の不適合）のみ最小限を修正し、不足は加筆・補強します。実践の型への適合は内容の全面書き換えではなく、既存記述を保持したままの章立ての移し替えと必須要素の補完として行います。あわせて、同一成果物内で重複している記述は正本を1箇所に定めて統合し、参照範囲に含む実践の型の必須要素にも `done_criteria` にも寄与しない記述は削除します（rulebook を参照範囲に含む `fully-guided` / 未指定では rulebook の必須要素が基準）。統合・削除は既存記述の尊重の例外であり、判断根拠を result に記録することで担保します。`freeform` は対象外です。上記のいずれにも該当しない場合（完成度・整合性・読みやすさの向上など）は、それだけを理由に修正しません。rulebook が複数の構成を許容している場合（例: 領域単位・グループ単位のいずれの粒度も認める場合）、他章との見た目の整合を理由により詳細な構成へ書き換えません。
@@ -311,7 +320,7 @@ flowchart LR
 - 判定基準の優先: `done_criteria` と grade 結果が判定基準を示す場合はそれらを優先します。本原則は、判定基準だけでは読み取れない「どこまで参照に照らすか」を補います。
 - 前提・概要・判定基準の使い分け: カタログの `overview`（成果物の目的を1文で表す概要）、`brief`（成果物の外から継続して渡す技術スタックや制約などの前提）、`done_criteria`（成果物が満たすべき検証可能な完了条件）を明確に区別します。`brief` は schedule / register 両経路の plan に前提として展開され、未指定なら plan に載りません。複数の成果物で前提を共有する場合は YAML アンカー（`&anchor` / `*anchor`）を活用できます。前提を完了条件に混同せず、検証可能な基準だけを `done_criteria` に記載します。
 
-### 1.4. 成果物カタログなしで進める
+### 2.4. 成果物カタログなしで進める
 
 register からの `draft`・`fully-guided`・`condense`・`recipe-guided`・`freeform`・`retrofit`・`bootstrap`・`finalize`・`bootstrap-finalize` は、カタログなしでも使えます。既存成果物は `--target <doc-id>` を文書索引で引き、frontmatter の `specdojo.rulebook` を起点に kata を辿ります。`condense` は既存成果物に限ります。新規成果物は `register add`・`register update` の `--target-path` と `--target-rulebook` にパスと rulebook ID を明示します。個票へ保存する名前は `target_path` と `target_rulebook` です。既存文書と指定が矛盾した場合は停止します。
 
@@ -323,11 +332,13 @@ register からの `draft`・`fully-guided`・`condense`・`recipe-guided`・`fr
 
 `cross-deliverable-dedup` はカタログの成果物群を対象にするため、引き続きカタログが必要です。カタログ設定済みの対象は従来の宣言を優先し、未登録の対象に限りパスと rulebook を両方明示した場合だけ上記の解決を使います。具体的な起票例は [[specdojo:quick-start-guide]]、オプションは [[specdojo:command-reference]] を参照してください。
 
-## 2. 実践の型メンテナンスの進め方
+## 3. 型メンテナンスの進め方
 
 `rulebook-maintenance` / `recipe-maintenance` / `sample-maintenance` / `template-maintenance` は、通常の成果物作業とは参照の向きが逆になる進め方です。作成・更新かレビューかを `mode`（`edit` / `review`）で表す点は他の `approach` と同じです。
 
-メンテナンスのタスクでは、対象の実践の型を「見直す対象」として扱い、複数の成果物・review result・対象領域の慣行を根拠に、次の観点で妥当性を見直します。対象の実践の型に finding がある場合は、finding の message と同じ viewpoint の判定根拠から指摘の根拠となる規範を特定し、紐づく rulebook / recipe / sample / template や執筆標準も必要な根拠として読みます。たとえば rulebook との構成不整合を指摘する finding では、成果物の有無にかかわらず rulebook を正として照合します。
+型を直す条件は [[specdojo:kata-guide|型の活用ガイド]] の `型を作る・直す条件` を参照してください。以下では、見直しを実行する流の参照方法を説明します。
+
+メンテナンスのタスクでは、対象の型を「見直す対象」として扱い、複数の成果物・review result・対象領域の慣行を根拠に妥当性を見直します。対象の型に finding がある場合は、finding の message と同じ viewpoint の判定根拠から指摘の根拠となる規範を特定し、紐づく rulebook / recipe / sample / template や執筆標準も必要な根拠として読みます。たとえば rulebook との構成不整合を指摘する finding では、成果物の有無にかかわらず rulebook を正として照合します。
 
 成果物の grade は、すべての観点の finding に原因 `cause` を付けます。原因は `document`、または Kata の種類と箇所を持つ `kata` です。Kata の箇所を根拠として示せない場合と、原因を持たない旧結果は `document` として扱います。Kata そのものの grade には原因を付けません。項目の形は [[specdojo:command-reference]] の grade の説明を参照してください。
 
@@ -335,18 +346,11 @@ register からの `draft`・`fully-guided`・`condense`・`recipe-guided`・`fr
 
 同じ節には、宣言済みの Kata が原因の `condense` の記録も取り込みます。成果物ごとに最新の完了済み result を選び、空の記録で古い記録が復活しないようにします。出どころを `source=grade` / `source=condense` で区別し、condense は result ID と修正前の場所・種類・直し方・理由・Kata の箇所を示します。`document` の記録は取り込みません。記録形式は [[specdojo:plan-result-lifecycle-guide]] を参照してください。
 
-| `approach`             | 見直す対象 | 主な見直し観点                                                   |
-| ---------------------- | ---------- | ---------------------------------------------------------------- |
-| `rulebook-maintenance` | rulebook   | 章構成、必須項目、禁止事項、判定基準                             |
-| `recipe-maintenance`   | recipe     | 問い、観点、深掘り手順、レビュー観点                             |
-| `sample-maintenance`   | sample     | 粒度、文体、表の書き方、完成例としての妥当性                     |
-| `template-maintenance` | template   | 章構成の骨組み、プレースホルダの配置・網羅性、雛形としての妥当性 |
-
-根拠の種別を一律に必須化せず、finding ごとに指摘の解消を判定できる資料を使います。成果物または review result がないことだけを理由に根拠不足とは判定しません。finding の message と判定根拠、対象の実践の型から辿れる関連文書、該当する執筆標準、利用可能な成果物・review result・対象領域の慣行を確認しても修正内容を確定できない場合に限り、根拠不足として見送ります。見送る場合は、確認した資料、判断できなかった理由、不足している根拠、次のアクションを result に記録します。
+根拠の種別を一律に必須化せず、finding ごとに指摘の解消を判定できる資料を使います。成果物または review result がないことだけを理由に根拠不足とは判定しません。finding の message と判定根拠、対象の型から辿れる関連文書、該当する執筆標準、利用可能な成果物・review result・対象領域の慣行を確認しても修正内容を確定できない場合に限り、根拠不足として見送ります。見送る場合は、確認した資料、判断できなかった理由、不足している根拠、次のアクションを result に記録します。
 
 `schedule strategy generate` は `bootstrap-kata-set` の初期整備後と、`improve-kata` の `kata_target: rulebook` に、rulebook → recipe → sample → template の見直し段を生成します。`not-needed` の型は省略します。他の型を直接指定した `improve-kata` はその型だけが対象です。手で strategy を組む場合は、`approach: rulebook-maintenance` のように対象を指定した phase / phase_set を記述します（[[specdojo:schedule-design-guide|Schedule設計ガイド]]）。
 
-## 3. review への適用
+## 4. review への適用
 
 review でも「整備状況に応じた進め方（approach）」を使います。ただし、review は grade が行った成果物の品質評価を繰り返しません。approach は、変更内容・plan・実行記録・完了条件を照合するときに参照する文書の範囲として、次のように読み替えます。
 
@@ -356,16 +360,16 @@ review でも「整備状況に応じた進め方（approach）」を使いま�
 - `fully-guided`: 宣言された参照と、edit plan に展開された既存成果物の磨き込み範囲を照合します。品質上の適合性は grade 結果を使い、review が新しい level や finding を付けません。
 - `recipe-guided`: recipe と edit plan に限定して作業範囲を照合し、rulebook / sample / template を新たな判定基準として持ち込みません。
 - `freeform`: カタログの `done_criteria`、対応 schema、edit plan が示した既存の類似成果物やプロジェクト文脈を、完了条件の照合資料として使います。
-- `rulebook-maintenance` / `recipe-maintenance` / `sample-maintenance` / `template-maintenance`: 「実践の型メンテナンスの進め方」に従い、対象の実践の型と edit plan の完了条件を照合します。実践の型そのものの品質評価は、review 前段の kata grade を使います。
+- `rulebook-maintenance` / `recipe-maintenance` / `sample-maintenance` / `template-maintenance`: 「型メンテナンスの進め方」に従い、対象の実践の型と edit plan の完了条件を照合します。実践の型そのものの品質評価は、review 前段の kata grade を使います。
 - `approach` に関わらず、判断根拠は対象成果物・実践の型・plan・実行記録を実際に読んで得た具体的な観察に限ります。実行 agent（executor）の最終メッセージや result の自己申告を、そのまま、または言い換えて根拠として扱いません。対象成果物の内容と executor の報告が一致しない場合は、対象成果物側を優先して未充足事項・改善指示に記録します。
 - 判断の根拠をレビュー結果に残します。
 
-## 4. 関連ドキュメント
+## 5. 関連ドキュメント
 
-- [[specdojo:kata-guide|実践の型活用ガイド]]: rulebook / recipe / sample / template それぞれの役割と使い分け
-- [[specdojo:practice-system-composition-guide|型の構成ガイド]]: 実践の型を含む型（Kata）の種別と役割
+- [[specdojo:kata-guide|型の活用ガイド]]: rulebook / recipe / sample / template それぞれの役割と使い分け
+- [[specdojo:practice-system-composition-guide|型の構成ガイド]]: 型の 8 種の構成と役割
 - [[specdojo:schedule-design-guide|Schedule設計ガイド]]: `approach` をタスクに設定し schedule で実行する方法
 - [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]: `exec plan` / `exec run` による plan・result の生成・命名・再実行
 - [[specdojo:exec-operation-guide|exec運用ガイド]]: exec plan を使った実行フロー
 - [[specdojo:review-guide|レビューガイド]]: レビューの進め方と、実践の型の活用方法
-- [[specdojo:waza-guide|遂行の技活用ガイド]]: プロジェクトコンテキストなど plan 生成時に渡す設定
+- [[specdojo:waza-guide|技の全体ガイド]]: プロジェクトコンテキストなど plan 生成時に渡す設定

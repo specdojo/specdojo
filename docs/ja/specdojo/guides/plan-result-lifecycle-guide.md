@@ -21,7 +21,7 @@ Plan and Result Lifecycle Guide
 
 **次に読む文書**
 
-- 実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]]、plan が参照する資料の使い分けは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+- 実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]]、plan が参照する資料の使い分けは [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
 ## 1. planとresultの基本
 
@@ -217,7 +217,7 @@ register のカタログなしの成果物 plan は、個票の `target_path`・
 
 `draft`・`fully-guided`・`recipe-guided` の edit plan にも `evidence_refs` を読み取り専用で展開します。未指定・カタログなしでは「なし」と示し、生成を拒否しません。これらの plan の `depends_on` は、既存文書を wikilink、未作成文書をインラインコードと「未作成」で表示します。未作成の依存の内容は推測せず _TODO_ / _ASSUMPTION_ として残し、存在しないことだけを理由に実行を止めません。`condense` など他 approach と review の plan は従来のままです。
 
-実践の型の扱いは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照します。
+実践の型の扱いは [[specdojo:ryu-guide|流（進め方）ガイド]] を参照します。
 
 #### 3.2.1. condense の記録
 

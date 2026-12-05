@@ -62,7 +62,7 @@ finding の修正後は、再評価で構造・整合性が劣化していない
 
 見直した rulebook は [[specdojo:rulebook-authoring-standard]]（章立て・記述ルール・禁止事項の正本）に従う。recipe / sample / template と記述が矛盾しないように更新する（構造・必須項目・禁止事項は rulebook を正とする）。
 
-approach 全体の定義は [[specdojo:ryu-guide]] の「実践の型メンテナンスの進め方」を参照する。本タスクの実行に必要な rulebook メンテナンスの進め方は、このセクションで完結する。
+approach 全体の定義は [[specdojo:ryu-guide]] の「型メンテナンスの進め方」を参照する。本タスクの実行に必要な rulebook メンテナンスの進め方は、このセクションで完結する。
 
 ### 4.1. 見直しの根拠が不足する場合
 

@@ -5,11 +5,11 @@ specdojo:
   status: ready
 ---
 
-# 実践の型活用ガイド
+# 型の活用ガイド
 
 Kata Guide
 
-SpecDojo で成果物を作成・更新・レビューするときに、rulebook / recipe / sample / template（実践の型）がそれぞれ何を担い、成果物を書くときにどう使い分けるかを説明します。整備状況に応じてどこまで参照するか（`approach`）の選び方は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+成果物を作成・更新・レビューするときの rulebook / recipe / sample / template の使い分けと、型を作る・直す条件を説明します。語の定義は [[specdojo:specdojo-overview-guide|全体概要ガイド]] の `型の役割` を参照してください。
 
 **対象読者**
 
@@ -18,35 +18,29 @@ SpecDojo で成果物を作成・更新・レビューするときに、rulebook
 **この文書で分かること**
 
 - rulebook・recipe・sample・template それぞれの役割と、成果物を書くときの使い分け
-- kata を確定する前に、agent が人のレビューの流れに沿って段ごとにレビューする方法
+- 型を作る・直す条件と、確定前に agent が段ごとにレビューする方法
 
 **次に読む文書**
 
-- 整備状況に応じた進め方（`approach`）の選び方は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
-- 実践の型そのものの種別と役割は [[specdojo:practice-system-composition-guide|型の構成ガイド]] を参照してください。
+- 整備状況に応じた進め方（`approach`）の選び方は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
+- 型の 8 種の構成と役割は [[specdojo:practice-system-composition-guide|型の構成ガイド]] を参照してください。
 
-## 1. 実践の型の使い分け
+## 1. 型を適用するときの使い分け
 
-実践の型は rulebook / recipe / sample / template の4種です。各種別の役割の正本は [[specdojo:practice-system-composition-guide|型の構成ガイド]] とし、本章では成果物を書くときの使い方を示します。
+各種別の役割は [[specdojo:practice-system-composition-guide|型の構成ガイド]] を正本とし、本章では成果物を書くときに何を確かめるかを示します。
 
-| 種別     | 役割                           | 確認できること                                     |
-| -------- | ------------------------------ | -------------------------------------------------- |
-| rulebook | 成果物として成立するための規約 | 構造、必須項目、禁止事項                           |
-| recipe   | 良い内容を書くための作り方     | 問い、観点、深掘り手順、レビュー観点               |
-| sample   | 完成例                         | 粒度、文体、表の書き方                             |
-| template | 成果物の雛形                   | 章構成の骨組み、記述すべき箇所を示すプレースホルダ |
+| 種別     | 成果物を書くときに確かめること                 |
+| -------- | ---------------------------------------------- |
+| rulebook | 構造・必須項目・禁止事項を確認する             |
+| recipe   | 問い・観点・深掘り手順に沿って内容を組み立てる |
+| sample   | 粒度・文体・表の書き方を合わせる               |
+| template | 雛形を開始点にし、プレースホルダを埋める       |
 
-成果物を書くときは、template があれば雛形として開始し、rulebook で構造・必須項目・禁止事項を確認し、recipe の問いと深掘り手順に沿って内容を組み立て、sample で粒度・文体・表の書き方を合わせます。
+4 種類すべてが揃っているとは限りません。整備状況に応じてどこまで参照するかは、`approach` で切り替えます。型の使い分けと `approach` の参照分担は [[specdojo:ryu-guide|流（進め方）ガイド]] の `型の活用との参照分担` を参照してください。
 
-template は、記述する部分を _TODO_ などのプレースホルダとして配置した雛形です。内容が埋まった完成例である sample と役割を分担し、成果物作成の開始点として使います。
+## 2. 型を作る・直す条件
 
-4 種類すべてが揃っているとは限りません。整備状況に応じてどこまで参照するかは、`approach`（進め方）で切り替えます。詳細は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
-
-ファイルが存在することと、内容を基準にできることは別です。存在・宣言形式・参照切れはコードが判定し、内容品質は `specdojo grade` の共通 rubric で評価します。Schedule は保存済み grade と strategy の intent から approach を都度導出します。詳しくは [[specdojo:schedule-design-guide|Schedule設計ガイド]] の `intent 宣言と approach の決定論的導出` を参照してください。
-
-## 2. 実践の型を作る条件
-
-実践の型は4種すべてを機械的に作るのではなく、成果物種別ごとの方針で要否を判断します。成果物カタログは成果物と rulebook の対応だけを持ち、recipe / sample / template の要否と所在は rulebook frontmatter で次の宣言により区別します。
+rulebook / recipe / sample / template はすべてを機械的に作るのではなく、成果物種別ごとの方針で要否を判断します。成果物カタログは成果物と rulebook の対応だけを持ち、recipe / sample / template の要否と所在は rulebook frontmatter で次の宣言により区別します。
 
 | 要否   | 整備状況 | rulebook frontmatter 宣言                         |
 | ------ | -------- | ------------------------------------------------- |
@@ -76,24 +70,22 @@ template は、記述する部分を _TODO_ などのプレースホルダとし
 
 SpecDojo 同梱の kata は、設定の `kata_locale`（`ja` / `en`、既定 `ja`）で選んだ言語の `docs/<locale>/specdojo/<種類>s/` を先に探し、無ければ `ja` に戻ります。キーと解決順は [[specdojo:specdojo-config-reference|設定リファレンス]] を参照してください。
 
-`kind: generated` の成果物には実践の型を適用しません。成果物ごとの型宣言は置かず、`kind` から非適用を導出します。rulebook を持たない成果物は成果物カタログの `rulebook: not-needed` で表します。
+`kind: generated` の成果物には型を適用しません。成果物ごとの型宣言は置かず、`kind` から非適用を導出します。rulebook を持たない成果物は成果物カタログの `rulebook: not-needed` で表します。
 
-## 3. 進め方（approach）との参照分担
+### 2.1. 型を直す条件
 
-実践の型の「使い分け」と「進め方」は次のように役割を分けます。本ガイドは型の役割・使い分けを扱い、進め方の選択・一覧・メンテナンス・review への適用は [[specdojo:ryu-guide|実践の進め方ガイド]] を正本とします。
+成果物の実績、繰り返されたレビュー指摘、grade の型に原因がある finding、`condense` の型に原因がある記録を材料に、既存の型を見直します。規約・執筆標準との不整合や、次の問題を根拠で確かめられる場合に直します。
 
-| 知りたいこと                                                   | 参照先                                     |
-| -------------------------------------------------------------- | ------------------------------------------ |
-| rulebook / recipe / sample / template それぞれの役割と使い分け | 本ガイド `実践の型の使い分け`              |
-| 整備状況・タスク目的に応じた `approach` の選び方と一覧         | [[specdojo:ryu-guide\|実践の進め方ガイド]] |
-| `approach` にかかわらず適用する参照の共通原則                  | [[specdojo:ryu-guide\|実践の進め方ガイド]] |
-| 実践の型メンテナンス（`*-maintenance`）の進め方                | [[specdojo:ryu-guide\|実践の進め方ガイド]] |
-| review でどこまで実践の型に照らすか                            | [[specdojo:ryu-guide\|実践の進め方ガイド]] |
-| kata そのものを agent の段でレビューする方法                   | 本ガイド `kata を agent でレビューする`    |
+| 対象     | 直す条件                                                                                 |
+| -------- | ---------------------------------------------------------------------------------------- |
+| rulebook | 章構成・必須項目・禁止事項・判定基準が、必要な成果物を表せない、または不要な記述を求める |
+| recipe   | 問い・観点・深掘り手順が不足し、書き手による品質差や同じレビュー指摘が繰り返される       |
+| sample   | 粒度・文体・表の書き方が規約や成果物の実績と合わず、完成例として使えない                 |
+| template | 章構成やプレースホルダに不足・過剰があり、rulebook に沿った書き始めを妨げる              |
 
-型そのものの種別と型全体での位置づけは [[specdojo:practice-system-composition-guide|型の構成ガイド]] を正本とします。
+型の要否が変わる場合は、本章の作成条件に照らして rulebook frontmatter の宣言も更新します。指摘を解消するための根拠や次の変更を確定できない場合は、確認した資料・不足する根拠・次のアクションを result に残します。見直しを流として実行する手順は [[specdojo:ryu-guide|流（進め方）ガイド]] の `型メンテナンスの進め方` を参照してください。
 
-## 4. Slidev の kata を検証する
+## 3. Slidev の kata を検証する
 
 スライドの sample・template を作る場合、SpecDojo を入れたリポジトリにも Slidev の実行環境を
 用意すると、kata をビルドして確かめられます。新規導入は `specdojo init --slidev`、既存リポジトリへの
@@ -137,7 +129,7 @@ markdownlint-cli が JSON として読めません。親ディレクトリの `.
 既存設定は `--force` でも自動移行しないため、表示された例を手で統合します。具体的な設定例と移行手順は
 [[specdojo:command-reference|コマンドリファレンス]] の `config scaffold --lefthook` の説明を参照してください。
 
-### 4.1. sample のビルドと表示
+### 3.1. sample のビルドと表示
 
 テーマの選定とインストールは利用者の作業です。scaffold は `slidev-theme-neversink` などのテーマを
 選びません。sample の先頭の Slidev frontmatter の `theme` に合わせて開発依存を追加します。
@@ -154,7 +146,7 @@ npm install --save-dev @slidev/theme-default
 SSH / Dev Container 越しに開く場合は、開発サーバーのコマンドに `--remote` を加え、ポート 3030 を転送します。
 `tmp/` は検証用の出力先なので、利用者の `.gitignore` に `/tmp/` を追加して管理対象から外してください。
 
-### 4.2. 活動固有の部品と template
+### 3.2. 活動固有の部品と template
 
 `ScratchBlocks.vue` などの活動固有のコンポーネント、`scratchblocks` などの追加依存、画像・
 スタイル・setup は利用者がプロダクトリポジトリから用意します。部品に依存する場合は、sample を
@@ -165,7 +157,7 @@ SSH / Dev Container 越しに開く場合は、開発サーバーのコマンド
 PNG / PDF の書き出しに使う Playwright・Chromium、その OS ライブラリと日本語フォントは scaffold に
 含みません。`slidev export` も行う場合は利用者が追加してください。ビルドとブラウザでの表示確認を先に行います。
 
-## 5. kata の付属ファイル
+## 4. kata の付属ファイル
 
 `kata list` と `kata status` は、ID を読める形式（`.md`・`.mdx`・`.yaml`・`.yml`・`.json`）だけを
 kata として表示します。この形式で ID の宣言がない場合は、従来どおりファイル名を ID とします。
@@ -200,11 +192,11 @@ Slidev の全ページに効かせる CSS は、検証用の `slides.md` の横�
 kata 本体が package にない場合は `package-missing`、package から参照中の場合は `-` です。
 利用者の `kata_authority` に属する独自 kata の差分は、従来どおり `-` です。
 
-## 6. kata を agent でレビューする
+## 5. kata を agent でレビューする
 
 人が kata を確定する前に、agent のレビューで人のレビューの流れ（目的の過不足、構成、読みやすさ、正しさ、ほかの文書との整合）を済ませます。人は agent が直した案を確かめ、採るか戻すかを決めます。grade は観点ごとの採点で品質の水準を示し、この段のレビューは直した案と根拠を示します。sample がひととおりそろった後の横串の確認で使います。
 
-### 6.1. 段と渡す材料
+### 5.1. 段と渡す材料
 
 レビューは次の 5 段を順に行います。各段は前の段が直した版を読み、前の段の指摘を繰り返しません。直すのは対象の kata だけで、ほかの kata に直すべき点は直さずに指摘として残します。
 
@@ -218,7 +210,7 @@ kata 本体が package にない場合は `package-missing`、package から参�
 
 R4 の確かめの表は、主張 1 つを 1 行にし、列を `No`、`主張`（本文の箇所）、`正本`（ファイルのパスまたはコマンド）、`確かめ方`（読み取り・実行したコマンド）、`結果`（一致・不一致・確かめられない）、`根拠`（該当の行や出力）とします。確かめられなかった主張も行に残し、確かめに要るものを根拠の列に書きます。
 
-### 6.2. 文章のチェック項目
+### 5.2. 文章のチェック項目
 
 一文一主張、段落と箇条書きの論点の数、表と本文の分担は [[specdojo:specdojo-philosophy|SpecDojo の考え方]] の `簡潔さと文章量を責務に合わせる` を、ファイル内の用語の統一は [[specdojo:rulebook-authoring-standard|Rulebook 記述標準]] を、曖昧語と表の前の 1 文は [[specdojo:sample-authoring-standard|Sample 記述標準]] を正本とします。R3 では、これらに加えて次を確かめます。
 
@@ -235,7 +227,7 @@ R4 の確かめの表は、主張 1 つを 1 行にし、列を `No`、`主張`�
 | W9  | 表・箇条書き・番号 | 二つ以上の属性を持つ項目を三つ以上並べる場合は表、属性が一つなら箇条書き、順序のある手順は番号付きの箇条書きにする         | 「名前・期限・担当」を並べた箇条書きを表にする                                   |
 | W10 | 文体の統一         | ファイル内で「です・ます」と「である」が混ざっていない（表のセルと箇条書きの体言止めは除く）                               | 本文の文末をファイルの多数の文体へそろえる                                       |
 
-### 6.3. kata の観点の組
+### 5.3. kata の観点の組
 
 段のレビューでは、[[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] のうち、kata に合う次の観点だけを使います。
 
@@ -257,7 +249,7 @@ R4 の確かめの表は、主張 1 つを 1 行にし、列を `No`、`主張`�
 | `vp-ba-business-value`、`vp-ba-requirements-completeness`、`vp-ba-stakeholder-clarity` | sample の業務の中身は rulebook の求めとして R1 と R5 の `vp-qe-kata-conformance` で確かめ、別の観点で重ねないため |
 | `vp-ops-operability`                                                                   | kata の更新と再生成の手順は kata の本文ではなく本ガイドと記述標準が持つため                                       |
 
-### 6.4. 書き手と別のモデルの組み方
+### 5.4. 書き手と別のモデルの組み方
 
 各段は、kata を書いた agent と別の provider の agent に任せます。書き手は、対象の kata を最後に変えた段（`condense` を含む）の executor で判断します。
 
@@ -269,7 +261,7 @@ R4 の確かめの表は、主張 1 つを 1 行にし、列を `No`、`主張`�
 
 agent は strategy の phase の `agent` で指名します。reporter は書き手と同じ provider でもかまいません。
 
-### 6.5. 人への報告の形
+### 5.5. 人への報告の形
 
 各段の result の実施内容に、次の形で報告を書きます。人は R1 から R5 の順に result を読み、段ごとの commit を差分として確かめ、採らない差分を戻します。
 
@@ -289,9 +281,9 @@ agent は strategy の phase の `agent` で指名します。reporter は書き
 | R3-2 | R3 | 4. 範囲 | 「など」の範囲が読めない                 | 対象の 3 品目を言い切った        | W7                  | 要判断 |
 ```
 
-## 7. 関連ドキュメント
+## 6. 関連ドキュメント
 
-- [[specdojo:ryu-guide|実践の進め方ガイド]]: `approach` の選び方・一覧、参照の共通原則、メンテナンス・review への適用
+- [[specdojo:ryu-guide|流（進め方）ガイド]]: `approach` の選び方・一覧、参照の共通原則、メンテナンス・review への適用
 - [[specdojo:practice-system-composition-guide|型の構成ガイド]]: 実践の型を含む型（Kata）の種別と役割
 - [[specdojo:prj-overview-recipe|プロジェクト概要 作成レシピ]]: rulebook / recipe / sample の役割分担の記述例
 - [[specdojo:review-guide|レビューガイド]]: レビューの進め方と、実践の型の活用方法

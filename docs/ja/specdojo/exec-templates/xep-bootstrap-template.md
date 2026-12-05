@@ -46,7 +46,7 @@ _OWNER_ROLE_VIEWPOINTS_
 
 まず実践の型の作成条件に照らして rulebook / recipe / sample / template の要否を判断する。必要な型だけを成果物と相互に矛盾しない一組として作成・整備し、不要な recipe / sample / template は rulebook frontmatter へ `not-needed` と宣言する。rulebook 自体が不要なら成果物カタログへ `rulebook: not-needed` と宣言する。成果物を主対象とし、そこから一般化した規定・作り方・例・雛形を必要な実践の型に反映する。各対象は実際に読み込んだうえで、既存があれば評価し、維持/修正/作り直しを判断する。必要だが既存が無ければ新規作成する。
 
-作成条件は [[specdojo:kata-guide]] の `実践の型を作る条件` を正本とする。`_MISSING_` の参照は、rulebook frontmatter で `not-needed` と宣言済みなら作成しない。`undecided` なら要否を判断し、必要な型を整備して ID を宣言するか、不要として `not-needed` へ更新する。項目省略は必要だが未整備であるため作成対象に含める。
+作成条件は [[specdojo:kata-guide]] の `型を作る・直す条件` を正本とする。`_MISSING_` の参照は、rulebook frontmatter で `not-needed` と宣言済みなら作成しない。`undecided` なら要否を判断し、必要な型を整備して ID を宣言するか、不要として `not-needed` へ更新する。項目省略は必要だが未整備であるため作成対象に含める。
 
 ### grade result から展開された finding
 
