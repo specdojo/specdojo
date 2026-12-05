@@ -8,7 +8,7 @@
 # nested_id_files: YAML ファイルのうち、top-level の id に加えて
 # ネストされた id フィールドもインデックス対象にするファイル。
 #
-# - file          : リポジトリルートからの相対パス
+# - file          : リポジトリルートからの相対パスまたは glob
 # - collect_from  : 収集対象を定義するオブジェクトのリスト
 #   - field       : id を収集するフィールドパス（ドット区切りでネスト可、配列は自動展開）
 #                   例: "viewpoints", "groups.deliverables"
@@ -23,7 +23,7 @@ locales:
   - en
 
 nested_id_files:
-  - file: docs/ja/projects/prj-0001/030-project-management/pm-review-viewpoints.yaml
+  - file: docs/ja/projects/*/030-project-management/pm-review-viewpoints.yaml
     collect_from:
       - field: viewpoints
         id_field: id
