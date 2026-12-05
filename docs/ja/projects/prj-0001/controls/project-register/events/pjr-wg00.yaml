@@ -112,3 +112,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_87b10d2f14704c6584d103dbd987671f
+- v: 1
+  id: reg_26c135c96e82459787158e3fbb28fd75
+  ts: "2026-12-05T11:58:27Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: オーケストレーターの確かめで見つかった ENOBUFS と移せない記録の扱いを 2 回目の完了条件に足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c4f5a94ed8ca4fb79479dd4d0c2684db

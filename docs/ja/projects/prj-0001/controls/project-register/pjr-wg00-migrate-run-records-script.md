@@ -42,6 +42,10 @@ execution/exec/plans・results・evidence に残る古い置き場の実行記�
 - 使い方は移行の手順のガイド（関係するガイドを探し、無ければ置き場を決めて理由を書く）に書く。CHANGELOG の 0.10.0 の「代わるコマンドはなく、旧記録は `git mv` で移す」に対する案内も、対応結果の「CHANGELOG に書く事項」に書く。
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
+- 2 回目の実行（2026-12-05、オーケストレーターの確かめで見つかった点）:
+  - prj-0002 の作業ツリー（prj-0001 の実行記録 18,000 ファイルほどを含む）で `--project prj-0002 --dry-run` を流すと、移す元と先（166 件）を出した後に `git ls-files failed: spawnSync git ENOBUFS` で止まった。`src/migrations/migrate-run-records.ts` の `git ls-files -z` がリポジトリ全体を対象にし、`spawnSync` の既定の `maxBuffer` を超えた。対象を移す元の置き場（その project の `execution/exec/`）に限り、`maxBuffer` を十分に取る（`src/exec/validate-records-commit.ts` の `GIT_MAX_BUFFER` と同じ考え方）。ほかの `git` の呼び出しも同じ点を確かめる。
+  - 出力の長いリポジトリ（`git ls-files` の出力が 1MB を超える量のファイル）で `--dry-run` が終わることを、統合テストで確かめる。
+  - prj-0002 の `pjr-g4qn-20261011T082829Z-0c63`（plan が無い記録）が `missing` として出た。移せない記録をどう扱うか（そのまま残す、result と evidence だけを移す、など）と、利用者がすることをガイドに書く。
 
 ## 4. 作業内容
 
