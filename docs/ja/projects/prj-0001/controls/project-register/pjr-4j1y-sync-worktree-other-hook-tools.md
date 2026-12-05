@@ -31,13 +31,13 @@ PJR-3ZT2 で docs-lint の markdownlint は主の作業ツリーの node_modules
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                        |
+| ------------ | ----------------------------------------------------------- |
+| スコープ     | pre-commit の `format`・`markdown` の道具の起動入口         |
+| スケジュール | 期限 12/17 内に完了                                         |
+| コスト       | 入口 3 ファイルと統合テスト 1 本の追加                      |
+| 品質         | 外の同期用 worktree でも Prettier・Mermaid・D2 の検査が動く |
+| 関係者       | DEV、オーケストレーター（`lefthook.yml` の反映）            |
 
 ## 4. 対応方針
 
@@ -59,8 +59,47 @@ PJR-3ZT2 で docs-lint の markdownlint は主の作業ツリーの node_modules
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 確認結果
+
+外の linked worktree（親の階層に `node_modules` が無く、主の作業ツリーだけに依存がある形）で、`lefthook.yml` の各段の起動方法を確かめた。`lefthook.yml` の起動方法を変えない今の入口は、次のとおり依存を見つけられない。
+
+| 段                     | 今の起動                 | 外の worktree で止まるか | 理由                                                                                    |
+| ---------------------- | ------------------------ | ------------------------ | --------------------------------------------------------------------------------------- |
+| Prettier（`format`）   | `npx prettier`           | 止まる                   | 親の階層に `node_modules` が無く、npx が prettier を見つけられない（ネットワーク取得）  |
+| Prettier（`markdown`） | `npx prettier`           | 止まる                   | 同上                                                                                    |
+| Mermaid（図なし）      | `tools/lint-mermaid.mjs` | 止まる                   | `unified`・`remark-parse` の静的 import が入口で解決できない                            |
+| Mermaid（図あり）      | `tools/lint-mermaid.mjs` | 止まる                   | 上に加え、docs-site の `@mermaid-js/mermaid-cli` の解決も必要                           |
+| D2（図なし・図あり）   | `tools/lint-d2.mjs`      | 止まる                   | `packages/docs-site/src/d2.mjs` の `markdown-it` が入口で解決できない（D2 の CLI は別） |
+
+この表は、依存の置き場と各入口の解決方法のコード上の読みから導いた。実際の Git の統合テストは、直した入口が各段で道具を見つけることを確かめる。直す前の実機での失敗の再現は取っていない。
+
+### 5.2. 対応
+
+- `tools/hook-tool.mjs` を足した。Node 標準だけで動き、`prettier`・`lint-mermaid`・`lint-d2` を受け取る。依存は、この作業ツリーと親の階層を先に、主の作業ツリー（`git rev-parse --git-common-dir`）を最後に探す。PJR-3ZT2 の `packageBin` と同じ順序・同じ git 環境変数の除去である。
+- Mermaid・D2 は `--import` で `tools/hook-tool-fallback-register.mjs` を読み、ESM の bare import が見つからないときだけ主の作業ツリーから解決し直す（`tools/hook-tool-fallback-hooks.mjs`）。`createRequire` による CJS の解決（`markdown-it`・`mermaid-cli`）は `NODE_PATH` に主の `node_modules` と `packages/docs-site/node_modules` を足して補う。通常の作業ツリー（主）では何も足さない。
+- `tests/tools/hook-tool.integration.test.ts` を足した。外の worktree の形で、Prettier の整形、Mermaid の図あり（成功・構文エラー）・図なし、D2 の図なしが道具を見つけること、依存が無いときの明確なエラー、主の作業ツリーでの動きが変わらないことを確かめる。D2 の図ありは CLI を要するため含めない（`tests/tools/d2-cli.integration.test.ts` が担当）。
+
+### 5.3. `lefthook.yml` の変更案（保護された設定）
+
+保護された設定のため、反映は利用者の承認のもとオーケストレーターが行う。変更するのは `format` と `markdown` の `run` の 2 行だけである。
+
+```yaml
+format:
+  glob: "*.{ts,js,mjs,cjs,json,yaml,yml}"
+  run: node tools/hook-tool.mjs prettier --write {staged_files}
+  stage_fixed: true
+
+markdown:
+  glob: "*.md"
+  run: node tools/hook-tool.mjs prettier --write {staged_files} && node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint {staged_files} && node tools/hook-tool.mjs lint-mermaid {staged_files} && node tools/hook-tool.mjs lint-d2 {staged_files}
+  stage_fixed: true
+```
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: pre-commit の Prettier・Mermaid・D2 の検査が、リポジトリの外の同期用 worktree でも主の作業ツリーの依存を見つけて動くようにした（`tools/hook-tool.mjs`）。反映には `lefthook.yml` の `format`・`markdown` の起動先の変更が要る。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- PJR-3ZT2（`packageBin` の探し方の前例）
