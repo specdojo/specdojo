@@ -1015,4 +1015,6 @@ providers:
 
 `agent launch` は edit / review / report のプロファイルへ宣言済み worktree の権限を加え、単一の `--settings` JSON で公式 `agy` を起動します。review / report は command・MCP と書き込みを拒否するため、検証は親 runner に委ねます。`rate limit` の相対 reset 時刻も共通の limit 処理で再開時刻へ変換します。
 
+Dev Container などで agy の `--sandbox` が動かない環境（`/proc` の下が覆われている、user namespace が使えない）では、`agent launch` が起動の前にそれを判定し、`--sandbox` を外して起動します。外したことと理由は標準エラーに出て、executor のログに残ります。許可ルールはそのまま効きます。外さずに止めたい場合は、環境変数 `SPECDOJO_AGY_SANDBOX_FALLBACK=fail` を設定します。
+
 利用条件と移行は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]]、権限の制約と実機確認は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] を参照してください。

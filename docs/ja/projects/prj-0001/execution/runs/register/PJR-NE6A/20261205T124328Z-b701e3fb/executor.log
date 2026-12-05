@@ -1,0 +1,41 @@
+I added a check to `specdojo agent launch --provider antigravity`. Before starting agy, it decides whether agy's terminal sandbox can work in the current environment. If it can't, agy starts without `--sandbox`. The new unit tests pass, but nothing has been run against a real agy yet, and the read-denial failure from FWBW was never reproduced.
+
+**What it does**
+- **When it checks:** only when the launch arguments include `--sandbox`. It doesn't call agy; on Linux it just reads system files:
+  - `/proc/self/mountinfo`: if anything is mounted under `/proc/` (other than `binfmt_misc`), the sandbox is judged unusable. Containers like Docker cover parts of `/proc`, and then the kernel refuses the mount behind the `sbox: mount proc: operation not permitted` error.
+  - user namespaces: if `max_user_namespaces=0`, `unprivileged_userns_clone=0` or `apparmor_restrict_unprivileged_userns=1`, the sandbox is also judged unusable.
+  - If it can't decide (not Linux, or `mountinfo` unreadable), `--sandbox` stays as before.
+- **Result storage:** the result isn't saved. The check only reads files, so it runs on every launch, and a rebuilt container can't reuse a stale answer.
+- **When it drops `--sandbox`:** it writes `dropped --sandbox ... Session permission rules still apply.` to standard error, and the runner keeps that in `executor.log`. Permission rules are passed separately through `--settings`, so the deny rules still apply. A unit test confirms they're still in the launch arguments after the drop.
+- **Opting out:** setting `SPECDOJO_AGY_SANDBOX_FALLBACK=fail` makes it stop before launch instead of dropping the flag. The default is `drop`. I used an environment variable rather than `exec-defaults.yaml` so a per-machine choice doesn't go into shared, protected config.
+- **Tests:** `tests/src/exec/antigravity-sandbox.test.ts` covers the three required cases (sandbox works, sandbox doesn't work, no `--sandbox`), plus `fail`, invalid values and parsing `mountinfo`. I didn't add an `*.agent.test.ts`, because the check never calls agy.
+- **Guides:** added the new behaviour to the agy settings doc (`sysd-antigravity-agent-settings`, new subsection under non-interactive launch) and to the Antigravity section of the exec settings guide.
+
+**Ticket**
+- I filled in the ticket's results section with:
+  - the reproduction table
+  - what was done
+  - the steps to verify with a real agy run
+  - draft `CHANGELOG.md` wording (category Fixed)
+- **Gaps in the table:** the ticket doesn't record the command count, how many runs were started at once, or whether the 1.5.24 agy had been stopped. I marked those cells "未記録" (not recorded) instead of guessing.
+
+**Checks**
+- **Passed:** the new unit tests (12), Prettier, markdownlint on the three changed Markdown files, and `npm run validate:history-links`.
+- **Left to the parent runner:** typecheck, `lint:ts`, `test:unit` and `lint:md`.
+- **Not tried in my session:** I couldn't read `/proc` or run `unshare` here, so the check hasn't been tried in this Dev Container.
+
+**Still to do**
+- With a real agy as executor, run `exec run --register` once. Confirm that:
+  - `executor.log` contains the `dropped --sandbox` line
+  - the run finishes complete
+  - cli.log has no `soft-denying ... "ReadFile"` line (grep only those lines; don't read credentials)
+- Fill in the "未記録" cells in the reproduction table.
+
+Sources:
+- [Terminal sandbox (Antigravity docs)](https://antigravity.google/docs/sandbox?tab=cli)
+- [Antigravity CLI sandbox](https://www.antigravity.google/docs/cli/sandbox)
+- [Can not execute commands when sandbox is enabled](https://discuss.ai.google.dev/t/can-not-execute-commands-when-sandbox-is-enabled/140241.md)
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`specdojo agent launch --provider antigravity` now checks, without calling agy, whether its terminal sandbox can work (Linux: overmounts under `/proc` in `/proc/self/mountinfo`, or user namespaces disabled). If not, it launches without `--sandbox`, writes the reason to standard error (`executor.log`), and keeps the `--settings` permission rules. `SPECDOJO_AGY_SANDBOX_FALLBACK=fail` makes it stop instead; the default is `drop`. Added unit tests and updated the agy settings doc, the exec config guide, and the ticket results section (reproduction table, verification steps, CHANGELOG draft). The check was not exercised in this Dev Container because reading `/proc` and running `unshare` were refused in this session. The FWBW read denial was not reproduced.","handoff":["After the change, the orchestrator should run `exec run --register` once with agy as the executor and confirm that: `executor.log` contains the `dropped --sandbox` line, the run ends with `completion_status: complete`, and cli.log has no `soft-denying tool confirmation \"ReadFile\"` line. Extract only the denial and sandbox lines and do not read credentials. The steps are in the ticket under 直した後の確認手順.","The ticket does not record the command count, the number of concurrent launches, or whether the 1.5.24 agy had been stopped. Those cells in the ticket's reproduction table are marked 未記録, and the orchestrator should fill them in.","Reading `/proc/self/mountinfo` and running `unshare` were refused in this session, so the check has not been tried in this Dev Container. It needs to be confirmed when the real agy run above happens.","CHANGELOG.md was not changed. The category (Fixed) and draft line are in the ticket under CHANGELOG に書く事項."],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/exec/antigravity-sandbox.test.ts","status":"passed","summary":"12 tests passed"},{"command":"npx prettier --write (changed .ts and .md files)","status":"passed","summary":"Formatted; only the ticket changed"},{"command":"npx markdownlint-cli2 (3 changed Markdown files)","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0"},{"command":"specdojo exec run --register with agy as executor (real run)","status":"requires_human","summary":"Requires real agy credentials and usage quota; the orchestrator should run it with the steps in the ticket"}]}
+</specdojo_executor_evidence>

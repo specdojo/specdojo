@@ -41,6 +41,18 @@ providers:
 
 使えるモデル ID は `agy models` で確認する。モデル ID 自体が推論強度を含み、`--effort` と組み合わせると選択が衝突するため `--effort` は指定しない。`--output-format json --json-schema` の出力は `structured_output` を含む envelope であり、reporter schema の生 JSON ではないため、reporter も既定のテキスト出力を使う。
 
+### 2.1. sandbox が動かない環境
+
+Linux の `--sandbox` は kernel namespace（nsjail）でコマンドを隔離し、その中で `/proc` を mount し直す。Dev Container など `/proc` の下を bind mount で覆うコンテナや user namespace を禁じた環境では mount が拒まれる（`sbox: mount proc: operation not permitted`）。agy 1.5.25 ではこのときコマンドがすべて `connecting to sandbox server: … connection reset by peer` で失敗し、executor が検証を流せず止まった（PJR-NE6A）。
+
+`agent launch` は引数に `--sandbox` があるとき、agy を呼ばずに次の値を読んで判定する（`src/exec/antigravity-sandbox.ts`）。
+
+- `/proc/sys/user/max_user_namespaces` が `0`、`/proc/sys/kernel/unprivileged_userns_clone` が `0`、または `/proc/sys/kernel/apparmor_restrict_unprivileged_userns` が `1` のときは動かないとする。
+- `/proc/self/mountinfo` に `/proc/` の下の mount（`binfmt_misc` を除く）があるときは動かないとする。
+- Linux 以外の OS と、`mountinfo` を読めないときは判定できないため `--sandbox` を残す。
+
+判定はファイルの読み取りだけで済むため、起動ごとに行い結果を保存しない。保存しないので、コンテナの作り直しなど環境が変わったときに古い判定を使わない。動かないと判定したときは `--sandbox` を外して起動し、外したことと理由を標準エラーへ出す（runner は executor の標準エラーを `executor.log` へ残す）。許可ルールは `--settings` で `--sandbox` と独立して渡すため、外しても deny はそのまま効く。外して動かすより止めたい利用者は、環境変数 `SPECDOJO_AGY_SANDBOX_FALLBACK=fail` で起動前に止められる。既定は `drop`（外して動かす）とする。`exec-defaults.yaml` に設定を足さないのは、ホストごとの判断を共有の保護設定や schema に持ち込まないためである。
+
 ## 3. member とモデル
 
 | nickname                            | mode     | proficiency | model                      | 用途            |
