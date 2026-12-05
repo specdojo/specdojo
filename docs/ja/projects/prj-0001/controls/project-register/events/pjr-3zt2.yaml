@@ -73,3 +73,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_36de4d4034cf445e92aced11d03dcc65
+- v: 1
+  id: reg_b5aaf7a24e864c3c863af04877f5eecc
+  ts: "2026-12-05T11:15:45Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_04e8ae64923f40f480859b4891ac83d4
