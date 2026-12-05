@@ -64,3 +64,29 @@
       from: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D"]'
       to: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D","PJR-BPYT"]'
   previous_event_id: reg_504125f5418a4aec87b6e180e85bff6e
+- v: 1
+  id: reg_ebb9959e70be473a9c0b61869beb57b2
+  ts: "2026-12-05T08:06:50Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7037dbd74dff4e2ea21d06761ffeae65
+- v: 1
+  id: reg_e716ca823fd145668add8dac58791bd6
+  ts: "2026-12-05T08:11:41Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ebb9959e70be473a9c0b61869beb57b2
