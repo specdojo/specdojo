@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_1581f4d98f484894aeebcb2b96f47d21
+  ts: "2026-12-05T00:46:23Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 実装が変わったときに古くなった文書に気づく仕組みと、文書と実装の対応の書き場所を決める
+    - field: description
+      from: ""
+      to: 文書と実装の対応はカタログの evidence\_refs を正本とし path#symbol で範囲を絞れるようにする案と、照らした版の記録・古くなった文書の一覧・警告の仕組みを決める（PJR-PSXJ の案 C の続き）
+    - field: input
+      from: ""
+      to: '["利用者の依頼（2026-12-05）: 実装が変わったときに古くなった文書に気づきたい。`evidence_refs` に対応を書くやり方が適切か、ソースコードのコメントに埋め込む案もあるが、成果物がソースコードに限られない場合もあるので悩ましい","利用者の判断（2026-12-05）: オーケストレーターの案の方向（書き場所は `evidence_refs` を正本に path#symbol を足し、将来コメントを任意の補助にする。照らした版の記録・一覧・警告を作る）で decision を起票する。担当は ARC、期限は 12/17","これまでの決定: PJR-PSXJ（2026-11-03）は案 A（`evidence_refs` の存在しないパスと re-export を警告、カタログの見直しで本体を確認）を採り、案 B（参照の置き換え）と案 C（照合した版の記録と根拠が変わった文書の一覧）を後に回した。PJR-ABBM・PJR-VEQ4 で A と陳腐化の検知を実装済み。PJR-RJV2 でトレースの表は生成のビューにすると決め、要求→仕様（trace specs）と要求→テスト（test-docs generate）を実装済み","オーケストレーターの調べ（2026-12-05）: `evidence_refs` はカタログで 140 か所、kind は implementation。schema（dct.schema.yaml）では retrofit のタスクが読む根拠として定義され、ファイル単位。文書どうしの関係は frontmatter（`based_on`・relations.satisfies）にある。grade の結果は文書の `content_hash` を持つ"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-PSXJ"]'
