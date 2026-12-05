@@ -100,8 +100,10 @@ pipeline:
 
 # register 項目は失敗時の変更と再開用 checkpoint を隔離するため、既定で task worktree
 # を使う。短時間の軽微な作業を現在の作業ツリーで行う場合だけ --in-place を明示する。
+# grade run も既定で worktree で評価し、結果を run の最後に 1 回で取り込む（PJR-SG6X）。
 run:
   register_execution: worktree
+  grade_execution: worktree
 
 # register 項目の難しさ（個票の difficulty）ごとの agent の振り分け（PJR-5HYP）。
 # exec run --register と orchestrator night が使い、CLI の --executor-by などの指定が優先する。
