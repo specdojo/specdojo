@@ -84,3 +84,22 @@
       from: ""
       to: 関連ドキュメント
   previous_event_id: reg_ede2f48c71ca4511a4c2087ab00a4bcc
+- v: 1
+  id: reg_2268182fd59e48fe9f5d8762ac3c364e
+  ts: "2026-12-05T15:50:08Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: 2026-12-05〜06 のオーケストレーターのセッションが受け取り、新しい handoff に置き換える
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 受け取った。内容は 2026-12-05 のセッションで更新済み（codex の休止は期限切れ、routine は CJNV で一部再開、review の項目の取り決めは新しい handoff に引き継ぐ）
+  previous_event_id: reg_a2e129414e844b2eae54861a97afdade
