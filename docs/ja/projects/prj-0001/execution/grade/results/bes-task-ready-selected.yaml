@@ -5,15 +5,15 @@ path: docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selec
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 79
-graded_at: "2026-12-04T14:42:12.172Z"
-graded_by: opus-review-executor
-content_hash: 1d2a65142d3788d552cf1836d20907dc966c1cc21a17301b0006cfafab4312d3
+score: 81
+graded_at: "2026-12-05T01:06:56.070Z"
+graded_by: sol-review-executor
+content_hash: ea90de8dce93ec61973a5e5057416764226ac09b45a8a7fa1d4317de60767326
 source_hashes:
   catalog-entry: 2584b0d3c9b1e33a54da977a6307eb41c36383ad364e84e7da2a67f44b950134
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: e60e091999d909f900317c74c6bd6359a38ae09cecb18cea9cf5e331400c54c8
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:cdfd-overview: 457ea3495c665ec701758f31b6ab9e362f84b01a9fd6c42ca8a099d1815f047b
   dependency:stsd-task-execution: a86c5d18f63372bb90eaed24eeee98ee87a89086ea7541e274efbc910adf171c
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
@@ -21,7 +21,7 @@ source_hashes:
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 75
+    score: 88
   operations:
     score: 100
   planning:
@@ -29,7 +29,7 @@ categories:
   business:
     score: 83
   consistency:
-    score: 75
+    score: 63
   architecture:
     score: 92
   usability:
@@ -37,11 +37,11 @@ categories:
   implementation:
     score: 75
   quality:
-    score: 63
+    score: 75
 viewpoints:
   vp-po-purpose-alignment:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-decision-readiness:
     level: 3
     score: 75
@@ -67,8 +67,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 3
-    score: 75
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 3
     score: 75
@@ -118,61 +118,62 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 7
+  major: 6
   minor: 13
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-po-purpose-alignment
-    line: 17
-    anchor: >-
-      _ASSUMPTION_: 本書は、[[stsd-task-execution|ステータス定義（タスク実行）]] で発生条件を説明できる schedule 系（スケジュール帳票のタスク）の対象確定に適用する前提で記述する。3
-      系統が共用する実行サイクル全体への適用は、確定の段で判断する。register 系・routine 系は適用未判定とし、本書の条件をそのまま適用しない。恒久的な対象外とはしない。
-    message: 適用範囲を schedule 系に限る前提が「確定の段で判断する」とあるだけで、register・routine 系を含めるかを目的・スコープに照らして誰がいつ判断するかが書かれていないため、判断者と時期を明記する必要がある。
-    message_ja: 適用範囲を schedule 系に限る前提が「確定の段で判断する」とあるだけで、register・routine 系を含めるかを目的・スコープに照らして誰がいつ判断するかが書かれていないため、判断者と時期を明記する必要がある。
-    cause:
-      type: document
-  - id: F002
-    severity: minor
     rule: vp-po-decision-readiness
-    line: 23
+    line: 24
     anchor: >-
-      | 対象系統     | 上記の前提は確定前である。一覧と概念データフロー図では `P-07` を 3 系統が共用するが、本書の状態条件の根拠は schedule 系に限られ、register・routine
-      系の適用条件は未確認 | 一覧の対応行を踏まえ、各系統の起点イベント仕様・状態条件の根拠を参照範囲に宣言して照合し、実装・テスト設計への引き渡し前に適用範囲を判断する |
+      | 一覧との接続 | [[bes-index\|業務イベント一覧]] の「個別仕様への詳細化」に本書へのリンクがあり、本書からも対応イベントを識別できる。成果物カタログ定義との内容の整合は未確認         |
+      一覧の対応と双方向リンクは確認済み。成果物カタログの本イベント定義との内容の整合を、業務仕様の完成判断前に確認する |
     message: 「適用範囲と未決事項」の表に、各論点の決定者・判断時期・記録先がなく、PO が承認・保留を判断する際に誰がいつ決めるかをたどれないため、列または注記で補う必要がある。
     message_ja: 「適用範囲と未決事項」の表に、各論点の決定者・判断時期・記録先がなく、PO が承認・保留を判断する際に誰がいつ決めるかをたどれないため、列または注記で補う必要がある。
     cause:
       type: document
-  - id: F003
+  - id: F002
     severity: minor
     rule: vp-pm-plan-feasibility
     line: 91
     anchor: >-
       実装・テスト設計への引き渡し前に、正本の文書 ID・所在と利用可否を確認し、モデルと対応 schema
-      を参照範囲に宣言して要求単位の識別情報を照合する。同時に、上表の累計件数と省略条件を正本で表せるかを確認し、業務上の単位と対応を整理する。未決事項は「適用範囲と未決事項」で扱う。
+      を参照範囲に宣言して要求単位の識別情報を照合する。同時に、上表の累計件数と省略条件を正本で表せるかを確認し、業務上の単位と対応を整理する。決定事項は「適用範囲と決定事項」で扱う。
     message: 正本モデルとの照合作業を「実装・テスト設計への引き渡し前」とするだけで、担当 Role code と期限・判断のタイミングがないため、タスク化できる粒度に具体化する必要がある。
     message_ja: 正本モデルとの照合作業を「実装・テスト設計への引き渡し前」とするだけで、担当 Role code と期限・判断のタイミングがないため、タスク化できる粒度に具体化する必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F003
     severity: minor
     rule: vp-pm-dependency-risk
-    line: 34
+    line: 7
     anchor: >-
-      _UNDECIDED_: 自動選択で、選択と着手宣言（`claim`）を業務上同一のイベント境界（発生時点）とみなすかは未決定。確認に必要な `bps-task-selection-preparation`
-      は本タスクの参照範囲に含まれず、業務判断も未了であるため、本書では既存の対象確定と `claim`
-      の区別を維持する。同プロセス仕様を依存に宣言して、対象確定と着手宣言の業務境界を確認し、実装・テスト設計への引き渡し前に判断する。
+      候補の順位付けは [[br-task-selection-strategy|タスク選択戦略]]、選択後の担当解決・着手宣言・隔離準備は `bps-task-selection-preparation` と
+      `bps-parallel-required` に委ねる。状態の意味・遷移は上記の状態定義を正本とする。
     message: >-
       自動選択の境界の判断に必要な bps-task-selection-preparation が based_on・カタログの depends_on
       のどちらにも宣言されておらず、依存によるリスクが計画に反映されないため、依存として宣言する必要がある。
     message_ja: >-
       自動選択の境界の判断に必要な bps-task-selection-preparation が based_on・カタログの depends_on
       のどちらにも宣言されておらず、依存によるリスクが計画に反映されないため、依存として宣言する必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 89
+    anchor: >-
+      「並列選択要求識別子」の正本上の対応項目は、実行イベント（`prj-0001:bdd-exec-event`）の実行識別子（`run_id`）を候補とする（2026-12-05 に indie
+      が決定）。辞書と照らした結果、`run_id` は event を生んだ run（task を 1
+      回実行した単位）を指し、一括要求の単位を表す定義はない。このため対応は取れておらず、並列の選択を同じ要求に関連付ける識別子は制限事項として残る。辞書側で `run_id`
+      を一括要求の単位として定義するか、要求単位の項目を新設するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。代用や新規項目の要否は、辞書の変更要求で判断する。
+    message: 相関項目の確定を依存先の変更要求に委ねているが、照合先の bdd-exec-event が based_on・カタログの depends_on に宣言されていないため、辞書の改訂と本書の確定の順序を依存関係として示す必要がある。
+    message_ja: 相関項目の確定を依存先の変更要求に委ねているが、照合先の bdd-exec-event が based_on・カタログの depends_on に宣言されていないため、辞書の改訂と本書の確定の順序を依存関係として示す必要がある。
     cause:
       type: document
   - id: F005
@@ -191,17 +192,10 @@ findings:
   - id: F006
     severity: major
     rule: vp-ba-requirements-completeness
-    line: 34
-    anchor: >-
-      _UNDECIDED_: 自動選択で、選択と着手宣言（`claim`）を業務上同一のイベント境界（発生時点）とみなすかは未決定。確認に必要な `bps-task-selection-preparation`
-      は本タスクの参照範囲に含まれず、業務判断も未了であるため、本書では既存の対象確定と `claim`
-      の区別を維持する。同プロセス仕様を依存に宣言して、対象確定と着手宣言の業務境界を確認し、実装・テスト設計への引き渡し前に判断する。
-    message: >-
-      自動選択について、対象確定と着手宣言を別の発生境界とする本文12・31行の定義が未確定である。bps-task-selection-preparation との照合と人間の PO
-      の判断により発生時点を確定し、発生条件と確認例に反映する必要がある。
-    message_ja: >-
-      自動選択について、対象確定と着手宣言を別の発生境界とする本文12・31行の定義が未確定である。bps-task-selection-preparation との照合と人間の PO
-      の判断により発生時点を確定し、発生条件と確認例に反映する必要がある。
+    line: 55
+    anchor: "- 並列では、指定した上限件数まで、順位の高い順に確定する。実行能力（実行主体の同時実行の上限など）が足りずに見送った候補は、今回は発生しない。後で空きができて確定した時点で発生する。"
+    message: 実行能力が足りない場合を一律に「今回は発生しない」としているが、対象確定後に実行枠不足が判明して繰り延べる場合の扱いがない。対象確定前の見送りと確定後の繰り延べを分け、後者で選択の事実を維持するか、空きができた際に再選択として数えるかを発生条件と確認例に明記する必要がある。
+    message_ja: 実行能力が足りない場合を一律に「今回は発生しない」としているが、対象確定後に実行枠不足が判明して繰り延べる場合の扱いがない。対象確定前の見送りと確定後の繰り延べを分け、後者で選択の事実を維持するか、空きができた際に再選択として数えるかを発生条件と確認例に明記する必要がある。
     cause:
       type: document
   - id: F007
@@ -209,11 +203,10 @@ findings:
     rule: vp-ba-requirements-completeness
     line: 89
     anchor: >-
-      _UNDECIDED_: 「並列選択要求識別子」の正本上の対応項目は未確定である。[[stsd-task-execution|ステータス定義（タスク実行）]]
-      が根拠（`based_on`）に挙げる実行記録モデル（`prj-0001:bdd-exec-event` および
-      `prj-0001:bdd-exec-state`）は、同書の「今後の検討メモ」で未作成とされている。両辞書の本文と対応 schema
-      は本タスクの参照範囲に宣言されていないため、要求単位の項目の有無は確認できていない。正本に対応項目がないと確認したものではない。照合先候補は `prj-0001:bdd-exec-event`（実行イベント）とし、実行 1 回の
-      ID での代用や新規項目の必要性は断定しない。この対応が確定するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。
+      「並列選択要求識別子」の正本上の対応項目は、実行イベント（`prj-0001:bdd-exec-event`）の実行識別子（`run_id`）を候補とする（2026-12-05 に indie
+      が決定）。辞書と照らした結果、`run_id` は event を生んだ run（task を 1
+      回実行した単位）を指し、一括要求の単位を表す定義はない。このため対応は取れておらず、並列の選択を同じ要求に関連付ける識別子は制限事項として残る。辞書側で `run_id`
+      を一括要求の単位として定義するか、要求単位の項目を新設するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。代用や新規項目の要否は、辞書の変更要求で判断する。
     message: >-
       Specify the event-data field that correlates selections made by the same parallel request, based on the
       execution-record model.
@@ -229,7 +222,7 @@ findings:
     anchor: >-
       着手可能なタスクが、1 回の実行の対象として選ばれたという出来事を定義する。[[bes-index|業務イベント一覧]] の `bes-task-execution-requested`（「実行指示された」、起点領域
       `P-07`）の一部を詳細化する個別仕様（`bes-task-ready-selected`）である。指示は指示 1 回につき 1 回、対象の確定は確定 1
-      件ごとに発生するため、両者の発生時点・回数は一致しない。対象範囲と未決事項は「適用範囲と未決事項」に示す。
+      件ごとに発生するため、両者の発生時点・回数は一致しない。対象範囲と決定事項は「適用範囲と決定事項」に示す。
     message: >-
       成果物カタログ（dct-business-model-bes.yaml）の depends_on は bes-index を含むが、本書の based_on は cdfd-overview と
       stsd-task-execution のみで bes-index がない。本文で上位一覧として参照している bes-index を根拠に加えるか、差異の理由を示す必要がある。
@@ -239,15 +232,27 @@ findings:
     cause:
       type: document
   - id: F009
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 55
+    anchor: "- 並列では、指定した上限件数まで、順位の高い順に確定する。実行能力（実行主体の同時実行の上限など）が足りずに見送った候補は、今回は発生しない。後で空きができて確定した時点で発生する。"
+    message: >-
+      本書55・83行は実行能力不足で見送る対象の選択イベントを0回とする一方、bps-parallel-required の第2章は本イベントとして対象を確定してから S-02 へ渡し、S-06
+      と第8章「実行主体の枠」は確定した対象を枠不足で繰り延べる。同じ枠不足の場面で選択を数える境界が一致しないため、確定前の見送りと確定後の繰り延べを区別して両文書の発生有無・回数を整合させる必要がある。
+    message_ja: >-
+      本書55・83行は実行能力不足で見送る対象の選択イベントを0回とする一方、bps-parallel-required の第2章は本イベントとして対象を確定してから S-02 へ渡し、S-06
+      と第8章「実行主体の枠」は確定した対象を枠不足で繰り延べる。同じ枠不足の場面で選択を数える境界が一致しないため、確定前の見送りと確定後の繰り延べを区別して両文書の発生有無・回数を整合させる必要がある。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-arc-technical-constraints
     line: 89
     anchor: >-
-      _UNDECIDED_: 「並列選択要求識別子」の正本上の対応項目は未確定である。[[stsd-task-execution|ステータス定義（タスク実行）]]
-      が根拠（`based_on`）に挙げる実行記録モデル（`prj-0001:bdd-exec-event` および
-      `prj-0001:bdd-exec-state`）は、同書の「今後の検討メモ」で未作成とされている。両辞書の本文と対応 schema
-      は本タスクの参照範囲に宣言されていないため、要求単位の項目の有無は確認できていない。正本に対応項目がないと確認したものではない。照合先候補は `prj-0001:bdd-exec-event`（実行イベント）とし、実行 1 回の
-      ID での代用や新規項目の必要性は断定しない。この対応が確定するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。
+      「並列選択要求識別子」の正本上の対応項目は、実行イベント（`prj-0001:bdd-exec-event`）の実行識別子（`run_id`）を候補とする（2026-12-05 に indie
+      が決定）。辞書と照らした結果、`run_id` は event を生んだ run（task を 1
+      回実行した単位）を指し、一括要求の単位を表す定義はない。このため対応は取れておらず、並列の選択を同じ要求に関連付ける識別子は制限事項として残る。辞書側で `run_id`
+      を一括要求の単位として定義するか、要求単位の項目を新設するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。代用や新規項目の要否は、辞書の変更要求で判断する。
     message: >-
       Resolve the parallel-request correlation field against the execution-record data model so the event payload can be
       represented consistently.
@@ -256,13 +261,13 @@ findings:
       represented consistently.
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: major
     rule: vp-arc-conciseness
     line: 26
     anchor: >-
       本書を完成した業務仕様（`status:
-      ready`）および実装・テスト設計への確定入力として扱う条件は、対象系統の適用範囲・自動選択と着手宣言の境界・並列要求の相関情報が正本と照合され、一覧と双方向に接続され、成果物カタログ定義との内容の整合が確認されていることである。現時点ではこれらを満たしていない。
+      ready`）および実装・テスト設計への確定入力として扱う条件は、並列要求の相関情報が正本と照合され、一覧と双方向に接続され、成果物カタログ定義との内容の整合が確認されていることである。現時点ではこれらを満たしていない。
     message: >-
       「実装・テスト設計への確定入力にしない」という同じ判断を 23・26・34・76・89・91 行で繰り返しているため、26 行の ready 条件の段落と 76・91 行の言い直しを削り、「適用範囲と未決事項」の表と各
       _UNDECIDED_ に集約する必要がある。
@@ -271,7 +276,7 @@ findings:
       _UNDECIDED_ に集約する必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-arc-conciseness
     line: 19
@@ -280,60 +285,41 @@ findings:
     message_ja: 未決事項を登録簿で追跡するという記述は、ドキュメントメタ情報標準にある共通運用の再掲であり、判断情報を持たないため削るか個票 ID の記載に置き換える必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 業務イベント: 実行可能タスクの選択"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bes-sample）の 2.06 倍（4,689 字、sample は 2,279 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bes-sample）の 2 倍（4,549 字、sample は 2,279 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bes-sample）の 2.06 倍（4,689 字、sample は 2,279 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bes-sample）の 2 倍（4,549 字、sample は 2,279 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F013
+  - id: F014
     severity: major
     rule: vp-dev-implementation-readiness
-    line: 34
-    anchor: >-
-      _UNDECIDED_: 自動選択で、選択と着手宣言（`claim`）を業務上同一のイベント境界（発生時点）とみなすかは未決定。確認に必要な `bps-task-selection-preparation`
-      は本タスクの参照範囲に含まれず、業務判断も未了であるため、本書では既存の対象確定と `claim`
-      の区別を維持する。同プロセス仕様を依存に宣言して、対象確定と着手宣言の業務境界を確認し、実装・テスト設計への引き渡し前に判断する。
-    message: 自動選択のイベント発行時点が対象確定時か着手宣言時か未確定であるため、パブリッシャーとハンドラが共有する発生境界を決められない。BPS との照合結果と人間の PO の判断を反映してから実装へ引き渡す必要がある。
-    message_ja: 自動選択のイベント発行時点が対象確定時か着手宣言時か未確定であるため、パブリッシャーとハンドラが共有する発生境界を決められない。BPS との照合結果と人間の PO の判断を反映してから実装へ引き渡す必要がある。
+    line: 55
+    anchor: "- 並列では、指定した上限件数まで、順位の高い順に確定する。実行能力（実行主体の同時実行の上限など）が足りずに見送った候補は、今回は発生しない。後で空きができて確定した時点で発生する。"
+    message: 対象確定後に実行枠不足で繰り延べる場合について、55行の非発生条件と56行の選択事実を維持する条件のどちらを適用するかが分からないため、パブリッシャーの発行有無と再試行時の計数規則を実行受入の境界に合わせて確定する必要がある。
+    message_ja: 対象確定後に実行枠不足で繰り延べる場合について、55行の非発生条件と56行の選択事実を維持する条件のどちらを適用するかが分からないため、パブリッシャーの発行有無と再試行時の計数規則を実行受入の境界に合わせて確定する必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F015
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 89
     anchor: >-
-      _UNDECIDED_: 「並列選択要求識別子」の正本上の対応項目は未確定である。[[stsd-task-execution|ステータス定義（タスク実行）]]
-      が根拠（`based_on`）に挙げる実行記録モデル（`prj-0001:bdd-exec-event` および
-      `prj-0001:bdd-exec-state`）は、同書の「今後の検討メモ」で未作成とされている。両辞書の本文と対応 schema
-      は本タスクの参照範囲に宣言されていないため、要求単位の項目の有無は確認できていない。正本に対応項目がないと確認したものではない。照合先候補は `prj-0001:bdd-exec-event`（実行イベント）とし、実行 1 回の
-      ID での代用や新規項目の必要性は断定しない。この対応が確定するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。
+      「並列選択要求識別子」の正本上の対応項目は、実行イベント（`prj-0001:bdd-exec-event`）の実行識別子（`run_id`）を候補とする（2026-12-05 に indie
+      が決定）。辞書と照らした結果、`run_id` は event を生んだ run（task を 1
+      回実行した単位）を指し、一括要求の単位を表す定義はない。このため対応は取れておらず、並列の選択を同じ要求に関連付ける識別子は制限事項として残る。辞書側で `run_id`
+      を一括要求の単位として定義するか、要求単位の項目を新設するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。代用や新規項目の要否は、辞書の変更要求で判断する。
     message: >-
       Define the parallel-request correlation field against the execution-record model before using this event
       specification as an implementation reference.
     message_ja: >-
       Define the parallel-request correlation field against the execution-record model before using this event
       specification as an implementation reference.
-    cause:
-      type: document
-  - id: F015
-    severity: major
-    rule: vp-qe-done-criteria
-    line: 23
-    anchor: >-
-      | 対象系統     | 上記の前提は確定前である。一覧と概念データフロー図では `P-07` を 3 系統が共用するが、本書の状態条件の根拠は schedule 系に限られ、register・routine
-      系の適用条件は未確認 | 一覧の対応行を踏まえ、各系統の起点イベント仕様・状態条件の根拠を参照範囲に宣言して照合し、実装・テスト設計への引き渡し前に適用範囲を判断する |
-    message: >-
-      Resolve the task-flow scope and obtain business approval of the event’s applicability before claiming the event
-      specification is complete.
-    message_ja: >-
-      Resolve the task-flow scope and obtain business approval of the event’s applicability before claiming the event
-      specification is complete.
     cause:
       type: document
   - id: F016
@@ -341,11 +327,10 @@ findings:
     rule: vp-qe-done-criteria
     line: 89
     anchor: >-
-      _UNDECIDED_: 「並列選択要求識別子」の正本上の対応項目は未確定である。[[stsd-task-execution|ステータス定義（タスク実行）]]
-      が根拠（`based_on`）に挙げる実行記録モデル（`prj-0001:bdd-exec-event` および
-      `prj-0001:bdd-exec-state`）は、同書の「今後の検討メモ」で未作成とされている。両辞書の本文と対応 schema
-      は本タスクの参照範囲に宣言されていないため、要求単位の項目の有無は確認できていない。正本に対応項目がないと確認したものではない。照合先候補は `prj-0001:bdd-exec-event`（実行イベント）とし、実行 1 回の
-      ID での代用や新規項目の必要性は断定しない。この対応が確定するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。
+      「並列選択要求識別子」の正本上の対応項目は、実行イベント（`prj-0001:bdd-exec-event`）の実行識別子（`run_id`）を候補とする（2026-12-05 に indie
+      が決定）。辞書と照らした結果、`run_id` は event を生んだ run（task を 1
+      回実行した単位）を指し、一括要求の単位を表す定義はない。このため対応は取れておらず、並列の選択を同じ要求に関連付ける識別子は制限事項として残る。辞書側で `run_id`
+      を一括要求の単位として定義するか、要求単位の項目を新設するまで、並列のイベントデータを実装・テスト設計への確定入力にはできない。代用や新規項目の要否は、辞書の変更要求で判断する。
     message: >-
       Specify the parallel-request correlation field and verify it against the execution-record model so the event can
       support implementation and test design.
@@ -357,12 +342,14 @@ findings:
   - id: F017
     severity: major
     rule: vp-qe-done-criteria
-    line: 17
-    anchor: >-
-      _ASSUMPTION_: 本書は、[[stsd-task-execution|ステータス定義（タスク実行）]] で発生条件を説明できる schedule 系（スケジュール帳票のタスク）の対象確定に適用する前提で記述する。3
-      系統が共用する実行サイクル全体への適用は、確定の段で判断する。register 系・routine 系は適用未判定とし、本書の条件をそのまま適用しない。恒久的な対象外とはしない。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    line: 55
+    anchor: "- 並列では、指定した上限件数まで、順位の高い順に確定する。実行能力（実行主体の同時実行の上限など）が足りずに見送った候補は、今回は発生しない。後で空きができて確定した時点で発生する。"
+    message: >-
+      実行枠不足で対象を繰り延べる場面の発生有無が bps-parallel-required の対象確定後の処理と整合しておらず、DC-001 の発生条件の正確性と DC-002
+      の業務的妥当性を確認できないため、両文書の境界を照合して条件と確認例を確定する必要がある。
+    message_ja: >-
+      実行枠不足で対象を繰り延べる場面の発生有無が bps-parallel-required の対象確定後の処理と整合しておらず、DC-001 の発生条件の正確性と DC-002
+      の業務的妥当性を確認できないため、両文書の境界を照合して条件と確認例を確定する必要がある。
     cause:
       type: document
   - id: F018
@@ -379,8 +366,8 @@ findings:
     rule: vp-qe-omissions-consistency
     line: 24
     anchor: >-
-      | 一覧との接続 | [[bes-index\|業務イベント一覧]] の「個別仕様への詳細化」に本書へのリンクがあり、本書からも対応イベントを識別できる。成果物カタログ定義との内容の整合は未確認            |
-      一覧の対応と双方向リンクは確認済み。成果物カタログの本イベント定義との内容の整合を、業務仕様の完成判断前に確認する                           |
+      | 一覧との接続 | [[bes-index\|業務イベント一覧]] の「個別仕様への詳細化」に本書へのリンクがあり、本書からも対応イベントを識別できる。成果物カタログ定義との内容の整合は未確認         |
+      一覧の対応と双方向リンクは確認済み。成果物カタログの本イベント定義との内容の整合を、業務仕様の完成判断前に確認する |
     message: >-
       Add the event-index link when the index is created and verify this event’s catalog entry against the
       specification.
@@ -389,19 +376,6 @@ findings:
       specification.
     cause:
       type: document
-  - id: F020
-    severity: major
-    rule: vp-qe-config-validity
-    line: 17
-    anchor: >-
-      _ASSUMPTION_: 本書は、[[stsd-task-execution|ステータス定義（タスク実行）]] で発生条件を説明できる schedule 系（スケジュール帳票のタスク）の対象確定に適用する前提で記述する。3
-      系統が共用する実行サイクル全体への適用は、確定の段で判断する。register 系・routine 系は適用未判定とし、本書の条件をそのまま適用しない。恒久的な対象外とはしない。
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-level_corrections:
-  - viewpoint: vp-qe-done-criteria
-    original_level: 2
-    corrected_level: 1
 done_criteria:
   satisfied: 0
   total: 5
@@ -418,9 +392,11 @@ done_criteria:
       - DEV
   detail_ref: bes-task-ready-selected-grade-criteria
 size_metrics:
-  characters: 4689
+  characters: 4549
   sample: specdojo:bes-sample
   sample_characters: 2279
-  sample_ratio: 2.06
-  operations_characters: 739
-  operations_ratio: 0.16
+  sample_ratio: 2
+  previous_characters: 4689
+  growth_ratio: 0.97
+  operations_characters: 0
+  operations_ratio: 0
