@@ -398,6 +398,39 @@ function readPackageVersions(cwd, readFile) {
   return versions;
 }
 
+export function classifyWorktreeChanges(output, config) {
+  if (!config?.projects || typeof config.projects !== "object") {
+    throw new Error("設定の projects が不正です。");
+  }
+  const roots = Object.values(config.projects).flatMap((project) => {
+    if (typeof project?.base_path !== "string" || !project.base_path) {
+      throw new Error("設定の project に base_path がありません。");
+    }
+    const execution = project.execution_path ?? "execution";
+    if (typeof execution !== "string" || !execution) throw new Error("execution_path が不正です。");
+    return ["watch", "reports"].map(
+      (dir) => path.posix.normalize(`${project.base_path}/${execution}/${dir}`) + "/",
+    );
+  });
+  const records = output.split("\0");
+  const ignored = [];
+  const blocking = [];
+  for (let i = 0; i < records.length; i += 1) {
+    const record = records[i];
+    if (!record) continue;
+    if (record.length < 4 || record[2] !== " ") throw new Error("git status の出力が不正です。");
+    const paths = [record.slice(3)];
+    if (/[RC]/.test(record.slice(0, 2))) {
+      const original = records[++i];
+      if (!original) throw new Error("git status の rename 出力が不正です。");
+      paths.push(original);
+    }
+    const isIgnored = paths.every((file) => roots.some((root) => file.startsWith(root)));
+    (isIgnored ? ignored : blocking).push(...paths);
+  }
+  return { ignored, blocking };
+}
+
 function queryNpmLatest(pkgName, execCommand, cwd) {
   const result = execCommand("npm", ["view", pkgName, "dist-tags.latest"], {
     cwd,
@@ -460,10 +493,24 @@ export async function runPublish(options, deps = {}) {
     );
   }
 
-  const statusOutput = execCommand("git", ["status", "--porcelain"], { cwd }).stdout.trim();
-  if (statusOutput !== "") {
+  const config = parseJsonOrThrow(
+    readFile(path.resolve(cwd, ".specdojo/specdojo.config.json")),
+    "設定",
+  );
+  const statusOutput = execCommand(
+    "git",
+    ["status", "--porcelain", "-z", "--untracked-files=all"],
+    { cwd },
+  ).stdout;
+  const changes = classifyWorktreeChanges(statusOutput, config);
+  if (changes.ignored.length) {
+    log(
+      `clean 確認から ${changes.ignored.length} ファイルを除外しました: ${changes.ignored.join(", ")}`,
+    );
+  }
+  if (changes.blocking.length) {
     throw new Error(
-      `作業ツリーに未コミットの変更があります。clean な状態にしてから実行してください。\n${statusOutput}`,
+      `作業ツリーに未コミットの変更があります。clean な状態にしてから実行してください。\n${changes.blocking.join("\n")}`,
     );
   }
 
