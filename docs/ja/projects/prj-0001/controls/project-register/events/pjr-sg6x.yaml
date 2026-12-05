@@ -60,3 +60,22 @@
       from: medium
       to: hard
   previous_event_id: reg_25ccc7f020374b3ba59a87459c35336d
+- v: 1
+  id: reg_d60974d76f3c46da8755158376ab3f0a
+  ts: "2026-12-05T23:16:17Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: "利用者の判断（2026-12-06）: exec run と同じ --worktree・--in-place と exec-defaults の設定の形にそろえる"
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: title
+      from: grade run を既定で worktree で流し、結果を 1 回で取り込む
+      to: grade run を worktree で流せるようにし、結果を 1 回で取り込む
+    - field: description
+      from: grade run を exec run と同じく既定で worktree で流し、結果を worktree のブランチに commit して run の最後に統合先へ 1 回で取り込む。流している間、本体の作業ツリーを clean に保つ。--no-worktree で今の動き（本体で文書ごとに commit）を選べる
+      to: grade run に exec run と同じ --worktree・--in-place と exec-defaults の設定を足し、worktree のときは結果を worktree のブランチに commit して run の最後に統合先へ 1 回で取り込む。流している間、本体の作業ツリーを clean に保つ。prj-0001 は設定で worktree を既定にする
+  previous_event_id: reg_b1e49238da4d40e99e5a3c6b370f8fda
