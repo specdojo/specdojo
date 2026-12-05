@@ -2,9 +2,9 @@
 id: bps-parallel-required-grade-criteria
 document: bps-parallel-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md
-graded_at: "2026-12-04T23:15:11.509Z"
-graded_by: sol-review-executor
-content_hash: 12bcaf885971e8f026832bf05bde340db989b0863fde13cf35fe98edfed8223a
+graded_at: "2026-12-05T02:29:15.699Z"
+graded_by: opus-review-executor
+content_hash: ee1eb6821c2438828208008c02896eca450f66a70f2fe5912a8593023d5e756c
 summary:
   satisfied: 3
   unsatisfied: 2
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 統合待ち解除から再判定を始める受領情報・開始条件と、候補なし終了の成果・受け手・確定条件が不足している。
+    reason: 待ちが解けた後の再判定の起点（トリガー・受領情報）がなく、S-02 の候補なしの終了に対応する出力が定義されていない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -35,7 +35,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 統合後の予約解放・再判定・後続の一度だけの着手、範囲不明時の並行許可、上限適用除外、候補なし終了に対応する受入条件が不足している。
+    reason: 統合後の再判定と後続の着手、E-04 の推定範囲での判定、上限を当てはめない経路、回収しない予約の分岐に、判定できる受入観点がない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
