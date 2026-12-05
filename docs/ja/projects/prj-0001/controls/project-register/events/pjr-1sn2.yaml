@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-SV58"]'
+- v: 1
+  id: reg_089baa2964f7427c93699532bf03cee2
+  ts: "2026-12-05T00:03:29Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 全体概要ガイドの語の定義を先に書くため
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-V6SP"]'
+  previous_event_id: reg_3120fae32c0d43adbd413ef94b79a6a0

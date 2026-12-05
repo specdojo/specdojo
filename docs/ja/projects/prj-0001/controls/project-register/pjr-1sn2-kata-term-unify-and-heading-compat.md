@@ -15,6 +15,8 @@ specdojo:
   due_on: "2026-12-17"
   derived_from:
     - PJR-SV58
+  depends_on:
+    - PJR-V6SP
 ---
 
 # PJR-1SN2 「実践の型」「遂行の技」「実践の進め方」の語と雛形の見出しをそろえ、runner に新旧の見出しを読ませる（SV58 の 3）
