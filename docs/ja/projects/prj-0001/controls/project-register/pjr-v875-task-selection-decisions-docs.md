@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v875-task-selection-decisions-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: BA
   registered_at: "2026-12-05T00:37:07Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T01:02:19Z"
+  conclusion: bes-task-ready-selected の 3 件と br-task-selection-strategy の U-02〜U-07 を、2026-12-05 の indie の決定どおりに本文へ反映し、両文書の _UNDECIDED_・_ASSUMPTION_ を 0 件にした。fifo は 3.1.3 で Ready になった順（同じ時刻は phase_suffix → track の中の並び → ID の文字コード順）と定義した。並列選択の識別子は制限事項として残した。実装の直しは PJR-JSSA で行う
   derived_from:
     - PJR-GYAW
 ---
