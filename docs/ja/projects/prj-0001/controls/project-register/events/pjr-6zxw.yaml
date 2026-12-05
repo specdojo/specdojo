@@ -38,3 +38,16 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_535e5ec9a8a44c5d905cd53e7c0b0d88
+  ts: "2026-12-05T02:42:33Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0fbb9a847eeb4510b228a687647616c6
