@@ -57,8 +57,42 @@ src/register/derivation.ts の derived_from の確認は config.projects の pro
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- `src/register/derivation.ts` の `configuredItemIds` は、`config.projects` に無い project ID を `external_projects` の alias または `project_id` で探すようにした。見つかった場合は `externalItemIds` が相手の項目 ID を集める。`config.projects` の project の扱い（current は作業ツリー、別 project はローカルの統合ブランチ、ブランチが無ければ誤り）は変えていない。
+- 置き場の解決は、外部の project への `register add` と同じ `requireExternalProjectRoot` を使う。`loadConfig` が重ねた手元の設定の `path` の差し替えも効く。linked worktree の `path: "."` は main の作業ツリーへ解決する。相手の設定は `loadConfig(<相手のルート>)` で読み、`projects[project_id]` から登録簿の置き場と `integration_branch` を求める。
+- 見るブランチ: 相手の `integration_branch` を必ず読む。`sync`（または `register_sync`）が有効なときは、登録簿の専用ブランチ（`refs/heads/<branch>` と `refs/remotes/<remote>/<branch>`）も読み、あるものすべての ID を合わせる。理由は次のとおり。
+  - 作業ツリーは読まない。相手のリポジトリがどのブランチを開いているか分からず、`path: "."` では呼び出し元の main の作業ツリー（別 project のブランチのこともある）になるため。
+  - 専用ブランチも読む。`sync` を有効にした project では、起票はまず専用ブランチへ載り、統合ブランチへの取り込みはその後になる。統合ブランチだけを読むと、取り込み前の項目を指す `--from` が誤りになるため。
+  - 専用ブランチの名前と remote は、`src/shared/register-branch.ts` に足した純粋関数 `registerSyncBranchName` で求める。`resolveSyncBranchTargets` の legacy の既定名もこの関数を使う。
+- 確かめられないとき（相手のリポジトリが無い、設定が読めない、相手の設定に project が無い、登録簿の置き場が無い、読むブランチが 1 本も無い）は例外にせず、`WARN: <項目>: cannot verify derived_from <参照> in external project <id>: <理由>` を stderr に出して続ける。`register build` も `register add` / `update` も止まらない。確かめられて項目が無いときは、今までどおり `Derived-from item not found` で誤りにする。
+- 統合テスト `tests/src/register/derivation-external.integration.test.ts` を足した。PJR-7QR8 と同じ形（`current_project` が prj-0002、prj-0001 は `external_projects` で `path` は `../specdojo-prj-0001`、linked worktree の手元の設定で `path` を `.` に差し替え）で、次の 4 件を確かめる。
+  - `--from prj-0001:PJR-SRC1` の起票と `register build --project prj-0002` が通る。
+  - 無い ID（`prj-0001:PJR-ZZZZ`）は、起票でも build でも誤りになる。
+  - 手元の設定を外して置き場が無いときは、警告を出して build が通る。
+  - 相手が `sync` を有効にしているとき、専用ブランチにしか無い項目も確かめられる。
+- `config.projects` の別の project を指す場合の動きは変えていない。既存の `tests/src/register/cross-project.integration.test.ts`（`--from prj-0001:PJR-SRC1` を別 project の統合ブランチから確かめる）が通ることで確かめた。
+- `docs/ja/specdojo/references/command-reference.md` の `register add --from` の説明に、`external_projects` の項目の確かめ方、読むブランチとその理由、警告の扱いを足した。
+
+### 5.2. 確認結果
+
+- 足した統合テスト 4 件は、修正を当てると通り、`src/register/derivation.ts` を元に戻すと 4 件とも落ちることを、この 1 ファイルだけを流して確かめた。関連する `cross-project.integration.test.ts`・`external-project.integration.test.ts` も通った。
+- 変えた TS ファイルは `npx tsc --noEmit -p tsconfig.json`、`npx eslint`、`npx prettier --check` で問題なし。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run test:integration`・`npm run -s lint:md` は親の検証で流す。
+
+### 5.3. 再発防止策
+
+- `external_projects` を宣言した設定での `derived_from` の確かめ方を、統合テストで固定した。
+
+### 5.4. 残課題
+
+- `src/register/dependency.ts` の `depends_on` の確かめも `config.projects` しか見ず、`external_projects` の project を指すと `depends_on: unknown project` で止まる。この個票の範囲（`derived_from`）の外なので直していない。prj-0002 で `depends_on` が prj-0001 を指す個票があれば同じように止まるため、別の項目で扱うかどうかを決める。
+
+### 5.5. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `register build` / `register add` / `register update` の `derived_from` の確かめで、`external_projects` の project（alias または `project_id`）の項目を、相手のリポジトリの統合ブランチと、`sync` が有効なら登録簿の専用ブランチから確かめるようにした。相手のリポジトリが無いなどで確かめられないときは、止めずに警告を出す（PJR-B0R8）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]: `register add --from` の説明を更新した。
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]: `derived_from` と `external_projects` の運用の前提。
