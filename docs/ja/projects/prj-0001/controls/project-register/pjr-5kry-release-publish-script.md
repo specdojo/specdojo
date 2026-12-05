@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: OPS
@@ -50,6 +50,8 @@ specdojo:
 | 3   | skill `prj-0001-release` の手順 8〜10 を更新する変更全文案を作成                         | OPS  | done | 保護された設定のため対応結果と `handoff` に全文案を記載             |
 
 ## 5. 対応結果
+
+2 回目の対応では、設定の各 project の `execution_path`（未指定時は `execution`）配下の `watch/`・`reports/` の変更を clean 判定から除外し、件数とパスを表示する。その他の変更や除外範囲をまたぐ rename は停止する。未追跡ファイルも個別に判定し、条件と表示を単体テストに追加した。
 
 prj-0001 専用のリリース公開スクリプト `tools/release/publish.mjs`、型定義 `tools/release/publish.d.mts`、および単体テスト `tests/tools/release-publish.test.ts` を作成した。
 
