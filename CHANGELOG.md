@@ -8,7 +8,7 @@ SpecDojo の利用者に影響する変更を記録します。
 
 ### 追加
 
-- npm 配布物に、旧実行記録を移す独立スクリプト `dist/migrations/migrate-run-records.js` を追加しました。`--project` と `--dry-run` で対象を確認し、`execution/exec/plans`・`results`・`evidence` を短い `execution/runs/` の配置へ `git mv` で移せます。使い方は [[specdojo:plan-result-lifecycle-guide|plan・result ライフサイクルガイド]] を参照してください（PJR-WG00）。
+- npm 配布物に、旧実行記録を移す独立スクリプト `dist/migrations/migrate-run-records.js` を追加しました。`--project` と `--dry-run` で対象を確認し、`execution/exec/plans`・`results`・`evidence` を短い `execution/runs/` の配置へ `git mv` で移せます。plan または result が欠けた組は `moves`・`updates` から外して旧配置に残し、残したファイル一覧と理由を `missing` に出します。`--dry-run` と本実行で同じ組を示します。使い方は [[specdojo:plan-result-lifecycle-guide|plan・result ライフサイクルガイド]] を参照してください（PJR-WG00・PJR-V303）。
 
 ### 不具合修正
 
@@ -20,6 +20,7 @@ SpecDojo の利用者に影響する変更を記録します。
 - `exec run --register` が親の検証などで止まった後、統合先の index に整形前の実行記録が残り、次の run や `register branch-merge` が「Register merge requires no staged changes」で止まる不具合を直しました。実行記録だけのずれを片付け、ほかの staged の変更があれば対象と解除のコマンドを示して止まります（PJR-QKZT）。
 - `exec run` のツール権限拒否の検出が、executor の出力に引用された grep 結果やコード・文書の説明行を実際の拒否と誤認し、run を `waiting` にする不具合を直しました。JSON / JSONL はエラー項目と `permission_denials` を判定し、平文はコードや引用などを除いて拒否を検出します（PJR-B9FC）。
 - 夜間の統合テスト報告で、失敗メッセージやテスト名にバックスラッシュとパイプが並ぶと表の列が崩れる不具合を直しました（PJR-FY4Q）。
+- `register build`・`register add`・`register update` の `derived_from` の確認で、`external_projects` の project（alias または `project_id`）の項目を、相手のリポジトリの統合ブランチと、`sync` が有効なら登録簿の専用ブランチから確かめるようにしました。相手のリポジトリがないなどで確かめられないときは、止めずに警告を出します。確かめられて項目がないときは引き続き誤りにします（PJR-B0R8）。
 
 ### 依存関係
 
