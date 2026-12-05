@@ -184,3 +184,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_299a44ded9ff48aebb0f7a0de26bb10a
+- v: 1
+  id: reg_0722ba39ae114f40bf74b10c83628178
+  ts: "2026-12-05T23:09:37Z"
+  action: start
+  actor: neon-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_18a5a9c2db764aafa20f97f7fde0b4fc
