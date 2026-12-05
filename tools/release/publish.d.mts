@@ -125,6 +125,8 @@ export function resolveReleasePackages(input: {
 }): ResolvedReleasePackage[];
 export function isNonBlockingCheck(check: PrCheck): boolean;
 export function evaluatePrChecks(checks: PrCheck[]): PrChecksEvaluation;
+/** gh pr view --json statusCheckRollup の要素を PrCheck の形にする（gh 2.46 でも使える）。 */
+export function checksFromStatusRollup(rollup: unknown[] | null | undefined): PrCheck[];
 export function extractStageId(logText: string): string | null;
 export function selectWorkflowRun(
   runs: WorkflowRun[],
