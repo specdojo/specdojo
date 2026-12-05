@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pcbp-update-post-install-compare
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: rejected
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T10:41:29Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T12:00:48Z"
+  conclusion: 不具合ではなかった。利用側が update の出力を grep -vE '^CHANGELOG|^  - \.' で絞って読み、. で始まるパスの 29 ファイルを隠していた。update は版を上げた後も正しく示していた（利用側と本家の両方の再現で確認）
 ---
 
 # PJR-PCBP 版を上げた後の update が、配ったファイルの差分を見落とす
