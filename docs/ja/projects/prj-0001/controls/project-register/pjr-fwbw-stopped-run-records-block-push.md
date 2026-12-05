@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fwbw-stopped-run-records-block-push
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T10:19:07Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T11:10:46Z"
+  conclusion: 止まった run（plan・result・state があり evidence がなく、段が blocked か failed で終わり running の段が無い）を記録の欠けとしないようにした。exec validate の作業ツリーと --commit の両方に入れ、pre-commit の欠けの判定（trailing-records・register-restart）は今までどおり厳しくした
 ---
 
 # PJR-FWBW 止まって統合されなかった run の記録が、records-only と pre-push の検査で止まる
