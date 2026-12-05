@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-05T10:41:29Z"
   due_on: "2026-12-17"
-  block_reason: "executor reported incomplete: 旧版パッケージをオフラインで取得できず、指定された再現と修正は未完了。個票に試行結果と次の作業を記録した。"
+  block_reason: "executor reported incomplete: 実際の npm 更新はオフライン依存不足で停止し、tarball の展開で代替した試行でも現象を再現できなかったため、修正は未完了。"
 ---
 
 # PJR-PCBP 版を上げた後の update が、配ったファイルの差分を見落とす

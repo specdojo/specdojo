@@ -121,3 +121,32 @@
       from: "-"
       to: "parent validation failed: test-integration"
   previous_event_id: reg_a3616ff77afd49a090bfa9c520136e8e
+- v: 1
+  id: reg_6ac519bfbae04f87847309452816bab0
+  ts: "2026-12-05T11:28:02Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_1653a63d27264e47849b8e1eb20bda00
+- v: 1
+  id: reg_3b39ffd83776497dbe25c6e6606eb980
+  ts: "2026-12-05T11:32:36Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_6ac519bfbae04f87847309452816bab0
