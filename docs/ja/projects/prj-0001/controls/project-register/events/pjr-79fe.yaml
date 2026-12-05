@@ -109,3 +109,22 @@
       from: ""
       to: 配布物を確かめる手順
   previous_event_id: reg_e716ca823fd145668add8dac58791bd6
+- v: 1
+  id: reg_d00cab72f51e47d69d0b3b9c06d97e21
+  ts: "2026-12-05T09:56:51Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "版の反映と検査（check:release・audit・docs:build・tarball の導入）を確かめ、PR #50 の Windows のテストの失敗を直して CI を通した。利用者が merge・タグの push・npm の承認を行った。公開の 3 つの workflow と Pages の deploy は success、npm の latest は 3 つとも新しい版で provenance あり、npm から入れた 0.13.0 で init・register add・kata list・trace touched --help・config show が通った。CodeQL の既存の警告は PJR-FY4Q で扱う"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "v0.13.0 を公開した（specdojo 0.13.0・@specdojo/docs-site 0.9.0・@specdojo/docs-lint 0.6.0。PR #50 を main に merge し 214a645629 にタグ）"
+  previous_event_id: reg_e81ad32a60c24e9d892bea54b753eb0f
