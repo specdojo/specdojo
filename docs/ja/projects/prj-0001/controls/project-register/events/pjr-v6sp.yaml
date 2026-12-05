@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_9c4971576d604dbfadc5deea50a2cf04
+- v: 1
+  id: reg_d1a99db66b0f45008a82fd585ec04378
+  ts: "2026-12-05T00:18:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit f700cdae39 の差分で各ガイドの題名と章、exec-templates の変更が章名の参照だけで見出しは残っていること、src・templates・tests に古い章名の参照が無いことを確認。親の検証は統合で通った。executor は codex sol）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 全体概要ガイドの「型の役割」に型・型の適用・技・流の定義を集め、kata-guide を「型の活用ガイド」（4 種の使い分けと型を作る・直す条件）、ryu-guide を「流（進め方）ガイド」（approach の選び方と一覧、型メンテナンス、参照分担の表を移した）、waza-guide を「技の全体ガイド」（技ごとのガイドへの案内の表、初期設定は Quick Start を参照）に改めた。ガイドの id は変えず、題名と章名を参照する箇所（exec-templates の章名の参照 9 か所を含む）を新しい名前に直した。雛形の見出し「進め方と実践の型の適用」と本文の一括の置き換えは PJR-1SN2 で行う
+  previous_event_id: reg_cbaab93bf7214a119752d6dab290ef3b
