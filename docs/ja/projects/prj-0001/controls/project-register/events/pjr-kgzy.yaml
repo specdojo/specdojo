@@ -70,3 +70,19 @@
       from: "-"
       to: "executor reported incomplete: Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_…"
   previous_event_id: reg_693d85f801b647319ada9304442b922d
+- v: 1
+  id: reg_cf3d9659abe84b7eaa13fe0207eadc6f
+  ts: "2026-12-05T02:32:48Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_…"
+      to: "-"
+  previous_event_id: reg_c4d4da9ac53a4a18ae7c1d251eced4ed
