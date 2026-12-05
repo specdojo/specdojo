@@ -105,3 +105,19 @@
       from: "executor reported incomplete: Antigravity 配布雛形・init テンプレート・provider-scaffold・init コマンド・ガイド・README・単体テスト・個票を Gemini 4 と gemini-pro-orchestrator 系へ更新した。一方、sandbox 内で `run_command` が `connecting to sandb…"
       to: "-"
   previous_event_id: reg_a749166e3585459291f8ecc1276810ed
+- v: 1
+  id: reg_1653a63d27264e47849b8e1eb20bda00
+  ts: "2026-12-05T11:24:16Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_a3616ff77afd49a090bfa9c520136e8e
