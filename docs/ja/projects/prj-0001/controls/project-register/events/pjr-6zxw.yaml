@@ -77,3 +77,22 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_b1b7279ddef14d5f9dcb7b4f99fdb30a
+- v: 1
+  id: reg_f49acd90031041b1afdac1fa41391735
+  ts: "2026-12-05T05:02:03Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit 1f7837ca3e の差分、親の検証の統合テストが通った。executor は codex sol）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: bare の remote と 2 つの clone で、並行の起票と状態遷移の rebase、拒まれた push の branch-push での回復、claim の取り合い、1 つの役割の member の claim と自動選択、develop への push の競合の 5 つの場面を確かめる統合テスト（tests/src/register/multi-developer.integration.test.ts）を足した。不具合は見つからなかった。実際の Windows の端末で確かめる 6 項目の手順の表と、作業ツリーの並び（オーケストレーターが追記）を個票に書いた
+  previous_event_id: reg_ff0f338c04e94ac68dd8e0c6607fbfcf

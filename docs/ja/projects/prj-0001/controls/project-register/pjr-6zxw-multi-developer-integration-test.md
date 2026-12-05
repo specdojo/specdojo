@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6zxw-multi-developer-integration-test
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T02:40:57Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T05:02:03Z"
+  conclusion: bare の remote と 2 つの clone で、並行の起票と状態遷移の rebase、拒まれた push の branch-push での回復、claim の取り合い、1 つの役割の member の claim と自動選択、develop への push の競合の 5 つの場面を確かめる統合テスト（tests/src/register/multi-developer.integration.test.ts）を足した。不具合は見つからなかった。実際の Windows の端末で確かめる 6 項目の手順の表と、作業ツリーの並び（オーケストレーターが追記）を個票に書いた
 ---
 
 # PJR-6ZXW 複数人での開発を、2 つの clone を使う統合テストで自動で確かめる
