@@ -1,0 +1,250 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bdd-exec-state
+path: docs/ja/product/010-business-specs/020-data-model/bdd-exec-state.yaml
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 85
+graded_at: "2026-12-05T00:24:08.576Z"
+graded_by: neon-review-executor
+content_hash: b2ad0dccd0fb90596c6bbfd97ea48a9203b812c84f31ec22a86dfde08d638e3e
+source_hashes:
+  catalog-entry: fea9cd1106678ab0738e572c7d578bfe27e149cfcd8c4440aad8b959cd0b47f9
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 75
+  operations:
+    score: 100
+  planning:
+    score: 92
+  business:
+    score: 75
+  consistency:
+    score: 75
+  architecture:
+    score: 92
+  usability:
+    score: 94
+  implementation:
+    score: 88
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 3
+    score: 75
+  vp-po-decision-readiness:
+    level: 3
+    score: 75
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 3
+    score: 75
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 2
+    score: 50
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 2
+    score: 50
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 9
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-po-purpose-alignment
+    line: 62
+    anchor: >-
+      JSON Schema はなく、TypeScript 型を正本とする。根拠: 型 `src/exec/types.ts`（`CpmNode`・`CpmResult`・`ReadyTaskView`）、算出
+      `src/exec/schedule/cpm.ts`。
+    message: "`cpm_node` の説明で `CpmResult`・`ReadyTaskView` を根拠型として挙げているが、これらを独立エンティティに含めない理由（対象外とする境界や委譲先）を明記すること。"
+    message_ja: "`cpm_node` の説明で `CpmResult`・`ReadyTaskView` を根拠型として挙げているが、これらを独立エンティティに含めない理由（対象外とする境界や委譲先）を明記すること。"
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 5
+    anchor: "status: draft"
+    message: "`status: draft` から承認へ進めるための判断論点や未決前提（`stsd-task-execution` 側の未決事項との照合前提など）が読み取れないため、承認判断に必要な前提・未決事項を明示すること。"
+    message_ja: "`status: draft` から承認へ進めるための判断論点や未決前提（`stsd-task-execution` 側の未決事項との照合前提など）が読み取れないため、承認判断に必要な前提・未決事項を明示すること。"
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 61
+    anchor: クリティカルパス（余裕日数が 0 の連なり）の判定と、Ready の task の並べ替えに使う。実行状態と同じくスケジュールと event からの派生情報であり、直接編集しない。
+    message: Ready タスクの並べ替え規則や plan への引き継ぎ先など後続仕様への参照先が明示されていないため、該当する関連文書 ID を参照として追記すること。
+    message_ja: Ready タスクの並べ替え規則や plan への引き継ぎ先など後続仕様への参照先が明示されていないため、該当する関連文書 ID を参照として追記すること。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 66
+    anchor: "fields:"
+    message: >-
+      `cpm_node` の説明で挙げた「最早・最遅の開始と終了」に対応する `es`・`ef`・`ls`・`lf` が `fields`
+      に定義されておらず、正本型からも業務的意味や基準（稼働日オフセット等）が読み取れないため、これらのフィールドの業務注釈を追加すること。
+    message_ja: >-
+      `cpm_node` の説明で挙げた「最早・最遅の開始と終了」に対応する `es`・`ef`・`ls`・`lf` が `fields`
+      に定義されておらず、正本型からも業務的意味や基準（稼働日オフセット等）が読み取れないため、これらのフィールドの業務注釈を追加すること。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 10
+    anchor: "- logical_name: 実行状態"
+    message: >-
+      `glossary_term_id: tm-task-state` を参照しているが、突き合わせ先の
+      `docs/ja/product/010-business-specs/060-glossary/gl-execution.yaml`（`tm-task-state`）では用語名が「タスク実行状態」であり本書の
+      `logical_name: 実行状態` と一致しないため、用語集と論理名を揃えること。
+    message_ja: >-
+      `glossary_term_id: tm-task-state` を参照しているが、突き合わせ先の
+      `docs/ja/product/010-business-specs/060-glossary/gl-execution.yaml`（`tm-task-state`）では用語名が「タスク実行状態」であり本書の
+      `logical_name: 実行状態` と一致しないため、用語集と論理名を揃えること。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 79
+    anchor: "description: 日程計算に使う作業日数の見込み。"
+    message: "`duration_days` および `slack` の基準単位（稼働日数であること等）が記載されておらず、システム設計・DB設計の入力として解釈の余地が残るため、基準となる日数の前提を明記すること。"
+    message_ja: "`duration_days` および `slack` の基準単位（稼働日数であること等）が記載されておらず、システム設計・DB設計の入力として解釈の余地が残るため、基準となる日数の前提を明記すること。"
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 66
+    anchor: "fields:"
+    message: "`CpmNode` の `es`・`ef`・`ls`・`lf` が `fields` に含まれておらず型定義にも説明がないため、実装・変更時の基礎参照としてこれらの意味と算出基準を補足すること。"
+    message_ja: "`CpmNode` の `es`・`ef`・`ls`・`lf` が `fields` に含まれておらず型定義にも説明がないため、実装・変更時の基礎参照としてこれらの意味と算出基準を補足すること。"
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 66
+    anchor: "fields:"
+    message: >-
+      `done_criteria` のうち `cpm_node` の主要属性（`es`・`ef`・`ls`・`lf`）の業務的定義（DC-001）および `duration_days`・`slack`
+      等のデータ検証ルール・制約（DC-004）が未充足であるため、不足している属性定義と検証制約を補うこと。
+    message_ja: >-
+      `done_criteria` のうち `cpm_node` の主要属性（`es`・`ef`・`ls`・`lf`）の業務的定義（DC-001）および `duration_days`・`slack`
+      等のデータ検証ルール・制約（DC-004）が未充足であるため、不足している属性定義と検証制約を補うこと。
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 77
+    anchor: "- logical_name: 所要日数"
+    message: "`duration_days` や `slack` の許容値条件（0以上の稼働日数、マイルストーン・ゲートの扱い等）および依存関係の循環禁止といった検証制約を明記すること。"
+    message_ja: "`duration_days` や `slack` の許容値条件（0以上の稼働日数、マイルストーン・ゲートの扱い等）および依存関係の循環禁止といった検証制約を明記すること。"
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 59
+    anchor: "description: >-"
+    message: >-
+      `cpm_node` の `description` で言及した「最早・最遅の開始と終了」が `fields`
+      から抜けており、両エンティティとも注釈対象フィールドを絞った選定理由が説明から判断できないため、欠落属性の補完と選定方針の明記を行うこと。
+    message_ja: >-
+      `cpm_node` の `description` で言及した「最早・最遅の開始と終了」が `fields`
+      から抜けており、両エンティティとも注釈対象フィールドを絞った選定理由が説明から判断できないため、欠落属性の補完と選定方針の明記を行うこと。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 13
+    anchor: task ごとの現在の状態と、それを決めた直前の event の要約。実行イベントを日時順に畳み込んで判定のたびに再構成する派生情報であり、直接編集しない。
+    message: 同一説明内で「event」と「イベント」が混在しているため、表記を統一すること（あわせて `tm-task-state` の用語名「タスク実行状態」との差異も整理すること）。
+    message_ja: 同一説明内で「event」と「イベント」が混在しているため、表記を統一すること（あわせて `tm-task-state` の用語名「タスク実行状態」との差異も整理すること）。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 3
+  total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
+  detail_ref: bdd-exec-state-grade-criteria
