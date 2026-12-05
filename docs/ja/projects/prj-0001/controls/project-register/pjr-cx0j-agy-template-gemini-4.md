@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cx0j-agy-template-gemini-4
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-05T10:36:42Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T11:35:06Z"
+  conclusion: 配る雛形・init の名簿・exec-defaults の例・設計書を Gemini 4（neon・carbon・hydrogen）にし、scaffold の scripts を orch:agy（gemini-pro-orchestrator）・orch:agy-neon に替えた。旧い flash-* の alias は残さない
 ---
 
 # PJR-CX0J 配布の雛形の agy の member が、agy で使えない Gemini 3.8 の model を指す
