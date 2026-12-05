@@ -27,6 +27,8 @@ v0.13.0 の取り込みの後、exec validate --project prj-0002 --records-only 
 - どちらも途中で止まって統合されなかった run の記録で、plan.md・result.md・pipeline-state.json だけがある。AEDP の run は executor が package.json を編集できずに止まり、orchestrator が直接直して close した。TC7V の 1 回目の run は 2 回目で流し直した。
 - v0.13.0 で記録の配置の検査が厳しくなった（prj-0001 の PJR-1ZQK など）ため、前は通っていた古い記録が引っかかるようになったと見ている。push の hook と CI は --project prj-0001 で検査するため、今は push を止めない。
 - 担当は DEV、期限は 2026-12-17（indie の判断、2026-12-05）。
+- v0.13.0 の pre-push の hook は prj-0002 の記録も検査し、2 つの記録で guarded-push が止まった（2026-12-05）。push できないのは v0.13.0 の取り込み（74d11451d8）より後の commit すべて。v0.13.0 の CLI に記録を直すコマンドはない
+- indie の判断（2026-12-05）: 記録を外さず（案 A は採らない）、本体の検査が止まった run を受け入れるのを待つ（案 C）。prj-0001 に PJR-FWBW を起票した。FWBW が prj-0001 の develop に入ったら prj-0002 へ取り込み、検査が通ることを確かめて close する。それまで prj-0002 の develop は push しない
 
 ## 3. 完了条件
 
