@@ -296,7 +296,7 @@ export function gradeFindingsText(
   }
 }
 
-// 実践の型を整備する approach。成果物ではなく、成果物が宣言する実践の型そのものを編集対象にする。
+// 型を整備する approach。成果物ではなく、成果物が宣言する型そのものを編集対象にする。
 const KATA_MAINTENANCE_APPROACHES: ReadonlySet<Approach> = new Set<Approach>([
   "rulebook-maintenance",
   "recipe-maintenance",
@@ -304,8 +304,8 @@ const KATA_MAINTENANCE_APPROACHES: ReadonlySet<Approach> = new Set<Approach>([
   "template-maintenance",
 ]);
 
-// 実践の型の参照を解決するときの成果物の kind。kind: generated の成果物は CLI が生成するため
-// 既定では実践の型を参照しないが、型の整備の段はカタログが宣言する rulebook 自体を整備するので、
+// 型の参照を解決するときの成果物の kind。kind: generated の成果物は CLI が生成するため
+// 既定では型を参照しないが、型の整備の段はカタログが宣言する rulebook 自体を整備するので、
 // generated の扱いを外して宣言どおりに解決する（PJR-DM9B）。
 export function kataRefTargetKind(
   kind: DctDeliverableItem["kind"] | undefined,
@@ -316,7 +316,7 @@ export function kataRefTargetKind(
     : kind;
 }
 
-// タスクの approach を踏まえて、成果物が宣言する実践の型の参照を解決する。
+// タスクの approach を踏まえて、成果物が宣言する型の参照を解決する。
 export function deliverableKataRefs(
   deliverable: DeliverableInfo | null | undefined,
   approach: Approach | undefined,
@@ -339,7 +339,7 @@ export function gradeFindingTargetPath(
   return deliverablePath(deliverable);
 }
 
-// grade の --target。実践の型メンテナンス系は実践の型そのものを評価対象にする。
+// grade の --target。型メンテナンス系は型そのものを評価対象にする。
 export function gradeTargetKind(approach: Approach | undefined): "kata" | "deliverable" {
   return approach?.endsWith("-authoring") ||
     approach === "rulebook-maintenance" ||
@@ -439,7 +439,7 @@ export function gradeResultRef(projectId: string, subjectPath: string): string {
   }
 }
 
-// plan に表示する実践の型の状態。宣言からパスを解決できたがファイルが無い場合と、
+// plan に表示する型の状態。宣言からパスを解決できたがファイルが無い場合と、
 // 宣言不足・対象外などでパス自体を解決できない場合を分ける。これにより executor は
 // 既存文書の編集、宣言済みパスへの新規作成、前提確認が必要な状態を推測せず判別できる。
 export function kataRefState(refPath: string): "existing" | "missing" | "unresolved" {
@@ -632,8 +632,8 @@ export function rulebookIncludesText(
   return paths.map((p) => `\`${p}\``).join(", ");
 }
 
-// 実践の型の doc id を正準パス（docs/ja/specdojo/<kind>s/<id>.<ext>）の basename から導出する。
-// 実践の型の frontmatter id はファイル名と一致する規約（specdojo:docs-structure-guide）を前提にする。
+// 型の doc id を正準パス（docs/ja/specdojo/<kind>s/<id>.<ext>）の basename から導出する。
+// 型の frontmatter id はファイル名と一致する規約（specdojo:docs-structure-guide）を前提にする。
 function refDocIdFromPath(refPath: string): string {
   const localId = basename(refPath).replace(/\.(md|yaml|json)$/, "");
   const parts = refPath.split("/");
@@ -644,7 +644,7 @@ function refDocIdFromPath(refPath: string): string {
   return qualifyPracticeId(authority ?? SPECDOJO_PRACTICE_AUTHORITY, localId);
 }
 
-// approach ごとに、成果物に加えて変更・確定の対象になる実践の型の種別。
+// approach ごとに、成果物に加えて変更・確定の対象になる型の種別。
 const TARGET_REF_KINDS: Partial<Record<Approach, readonly (keyof KataRefs)[]>> = {
   bootstrap: ["rulebook", "recipe", "sample", "template"],
   "rulebook-authoring": ["rulebook"],
@@ -663,9 +663,9 @@ function qualifiedDocId(projectId: string, localId: string): string {
 }
 
 // タスクが対象とする文書の doc id リスト。先頭は対象成果物（配置に対応する doc id）、
-// 以降は approach に応じて変更・確定しうる実践の型の doc id。いずれも doc-index で
+// 以降は approach に応じて変更・確定しうる型の doc id。いずれも doc-index で
 // パスへ解決できる id にし、schedule やファイル名の命名規約に依存せず対象を機械的に
-// 取得できるようにする。解決できない実践の型（_MISSING_）は含めない。
+// 取得できるようにする。解決できない型（_MISSING_）は含めない。
 // targets は frontmatter の必須項目のため、catalog で成果物を解決できない場合も
 // fallbackLocalId から成果物の doc id だけは組み立てる。
 export function targetDocIds(
@@ -705,7 +705,7 @@ export function targetDocIdsForTask(
   return targetDocIds(projectId, deliverable, task.approach, task.local_id);
 }
 
-// approach が実践の型の変更を伴う場合に、変更を許可するディレクトリ（repo ルート相対）。
+// approach が型の変更を伴う場合に、変更を許可するディレクトリ（repo ルート相対）。
 // commit 許可リスト（exec-worktree-ops）から使う。
 export function targetReferenceDirsForApproach(approach: Approach | undefined): string[] {
   const kinds = approach ? (TARGET_REF_KINDS[approach] ?? []) : [];
@@ -841,7 +841,7 @@ function doneCriteriaResultChecklist(criteria: CriteriaItem[]): string {
 }
 
 // 確定対象（status を ready へ昇格する対象）のチェックリスト。成果物を先頭に、
-// bootstrap-finalize では解決できた実践の型（_MISSING_ 以外）を続ける。
+// bootstrap-finalize では解決できた型（_MISSING_ 以外）を続ける。
 function finalizeTargetsChecklist(deliverable: DeliverableInfo, approach: Approach): string {
   const lines = [`- [ ] 成果物: \`${deliverablePath(deliverable)}\``];
   if (approach === "bootstrap-finalize") {

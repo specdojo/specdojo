@@ -22,7 +22,7 @@ SpecDojo の概要と、目的に合うガイドやリファレンスへの導�
 | CLI を初期設定し、基本フローを試す       | [Quick Start ガイド](./specdojo/guides/quick-start-guide.md)                              |
 | 設定キーと必要なコマンドを調べる         | [SpecDojo設定リファレンス](./specdojo/references/specdojo-config-reference.md)            |
 | 文書の分類、ライフサイクル、配置を決める | [ドキュメント構成ガイド](./specdojo/guides/docs-structure-guide.md)                       |
-| CLI の役割と代表的な操作を確認する       | [遂行の技活用ガイド](./specdojo/guides/waza-guide.md)                                     |
+| CLI の役割と代表的な操作を確認する       | [技の全体ガイド](./specdojo/guides/waza-guide.md)                                         |
 | 成果物の種類と目的を調べる               | [成果物リファレンス](./specdojo/references/deliverables-reference.md)                     |
 | ファイル単位の配置を調べる               | [ディレクトリレイアウトリファレンス](./specdojo/references/directory-layout-reference.md) |
 

@@ -107,9 +107,10 @@ function scopeInputText(text: string): string {
         include = false;
         break;
       }
+      // 「新しく作る実践の型」は PJR-1SN2 より前の plan の見出し（非推奨。外す版は _UNDECIDED_）。
       include =
         !isPlan ||
-        /^(?:この.*行うこと|対象|個票の(?:入力|追加完了条件)|概要|Overview|入力|Inputs?|完了条件|Completion criteria|完了の狙い|作業内容|Work items|制約|根拠となる成果物と編集対象|新しく作る実践の型)/i.test(
+        /^(?:この.*行うこと|対象|個票の(?:入力|追加完了条件)|概要|Overview|入力|Inputs?|完了条件|Completion criteria|完了の狙い|作業内容|Work items|制約|根拠となる成果物と編集対象|新しく作る(?:実践の)?型)/i.test(
           title,
         );
     } else if (isPlan && heading.depth === 3) {

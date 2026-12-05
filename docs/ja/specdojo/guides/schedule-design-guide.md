@@ -23,7 +23,7 @@ Schedule の役割、`sch-strategy` から `sch-track` への展開、タスク�
 
 **次に読む文書**
 
-- 実行手順は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、exec 設定は [[specdojo:exec-config-guide|exec設定ガイド]]、`approach` による実践の型の参照方針は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
+- 実行手順は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、exec 設定は [[specdojo:exec-config-guide|exec設定ガイド]]、`approach` による型の参照方針は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
 ## 1. Scheduleの基本
 
@@ -336,15 +336,15 @@ phase_sets:
 
 ### 3.3. `bootstrap` と `retrofit` のフェーズ順序
 
-実践の型が未整備で、かつ既存実装から成果物を作成・補正する場合、`bootstrap` と `retrofit` を一つの phase に混在させません。次の順序を推奨します。
+型が未整備で、かつ既存実装から成果物を作成・補正する場合、`bootstrap` と `retrofit` を一つの phase に混在させません。次の順序を推奨します。
 
 1. `bootstrap`: 代表成果物と rulebook / recipe / sample / template を一式で初期整備する。
 2. `retrofit` edit: DCT の `evidence_refs` から各成果物を新設・補正する。
 3. `cross-deliverable-dedup`: 必要な場合だけ、成果物間の正本選択と重複整理を行う。
-4. `fully-guided`: 整備済みの実践の型に沿って内容を磨き込む。
+4. `fully-guided`: 整備済みの型に沿って内容を磨き込む。
 5. `condense`: 意味と判断に要る情報を保ち、1 文書内の冗長さを整理して記録する。
 6. `retrofit` review: 完成版と実装エビデンスの一致・乖離・未確認範囲を判定する。
-7. `finalize` または `bootstrap-finalize`: human が成果物と必要な実践の型を確定する。
+7. `finalize` または `bootstrap-finalize`: human が成果物と必要な型を確定する。
 
 `retrofit` を使う成果物には、事前に DCT の `evidence_refs` を宣言します。実装エビデンスは Schedule の依存関係ではなく調査入力であるため、`depends_on` や `targets` へ複製しません。
 
@@ -365,7 +365,7 @@ sch-track task
 
 ### 3.5. intent 宣言と approach の決定論的導出
 
-phase や owner rule に書く `approach` は、タスクの目的と実践の型が使える状態かどうかで決まります。目的は strategy の `approach_rules`、利用可能性は Kata に保存された grade（配布物の Kata の例外は後述）を正本とし、strategy 生成時に facts を収集して都度導出します。
+phase や owner rule に書く `approach` は、タスクの目的と型が使える状態かどうかで決まります。目的は strategy の `approach_rules`、利用可能性は Kata に保存された grade（配布物の Kata の例外は後述）を正本とし、strategy 生成時に facts を収集して都度導出します。
 
 | 段階     | 正本・担当                             | 出力                                                         |
 | -------- | -------------------------------------- | ------------------------------------------------------------ |
@@ -377,7 +377,7 @@ phase や owner rule に書く `approach` は、タスクの目的と実践の�
 
 - `TaskIntent` 8 種は `author-deliverable`、`draft-with-context`、`bootstrap-kata-set`、`reflect-implementation`、`deduplicate-across-deliverables`、`improve-kata`、`confirm-deliverable`、`confirm-with-kata-set` です。同じ track や owner rule 内でも成果物ごとに別の rule へ分けられます。
 - `author-deliverable` は grade が `pass` の Kata を利用可能とし、`fully-guided` / `recipe-guided` / `freeform` を導出します。npm package から解決された配布物の Kata（eject していないもの）は、project の grade の記録も frontmatter の grade も無ければ利用可能とみなし、そのことを `WARN:` の理由に示します。eject した Kata と project が書いた Kata は grade を必要とします。他の intent は目的別の `bootstrap` / `retrofit` / 横断整理 / maintenance / finalize 系へ一意に写像します。
-- `bootstrap` は `bootstrap_scope`（作成条件から必要と判断し、一式で初期整備する実践の型）と理由の記載が必要です。`not-needed` またはすべて利用可能な型を対象にできません。`retrofit` は解決済みの `evidence_refs` が 1 件以上必要です。
+- `bootstrap` は `bootstrap_scope`（作成条件から必要と判断し、一式で初期整備する型）と理由の記載が必要です。`not-needed` またはすべて利用可能な型を対象にできません。`retrofit` は解決済みの `evidence_refs` が 1 件以上必要です。
 - intent の欠落・重複、必要な grade や追加パラメータの欠落、参照切れがある場合は暫定 approach を使わず生成を停止します。
 - 標準 profile は `bootstrap`、`retrofit`、`draft`、`fully-guided`、`recipe-guided`、`freeform`、4種の maintenance、横断整理、`finalize` / `bootstrap-finalize` を、固定の phase ID・suffix・duration・execution・mode・agent pipeline へ写像します。`not-needed` の型に対応する maintenance は生成せず、成果物ごとに異なる profile は `owner_rules[].phase_sets` で分けます。
 - `bootstrap-kata-set` は初期整備の後、rulebook → recipe → sample → template の見直しを経て、磨き込み・冗長整理・実装照合レビュー・確定へ進みます。`improve-kata` の `kata_target: rulebook` も同じ順で型一式を同期してからレビュー・確定へ進みます。recipe / sample / template を直接指定した場合は、その型だけを見直します。生成時に `not-needed` の段は省略し、実行までに不要と判断された段は変更せず理由を result に残します。型の整備段には Rulebook 記述標準、完成例の厚さ、詳細の正本参照の方針も含めます。

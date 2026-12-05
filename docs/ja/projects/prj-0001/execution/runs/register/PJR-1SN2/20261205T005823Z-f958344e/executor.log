@@ -1,0 +1,25 @@
+作業は終わりました。ただし完了条件のうち 1 つは一部しか満たせていません。配布用の orchestrator の雛形 5 ファイルには「実践の型（kata）」が各 2 か所残っています。正本の `.agents/specdojo-orchestrator.agent.md` と同期する仕組みがあり、同期先に保護された設定（`.github/agents/`・`.claude/` など）が含まれるため、executor では変えられません。一度変えた `.github/agents/specdojo-orchestrator.md` と雛形は元に戻し、同期の検査が通ることを確かめました。単体テストのうち 14 ファイルの 433 件は通りましたが、全体の検証は親 runner に任せています。
+
+**変更した内容**
+- **文書と用語集:** `docs/ja/specdojo` の 45 ファイルと用語集の YAML 5 ファイルで、「実践の型」「遂行の技」「実践の進め方」を全体概要ガイドの定義どおり「型」「技」「流（進め方）」にしました。rulebook など 4 種を指す箇所は「型の適用」や「型（rulebook / recipe / sample / template）」と書き、8 種と区別しています。
+- **雛形の見出し:** `exec-templates` の 11 ファイルで「進め方と実践の型の適用」を「進め方と型の適用」にしました。「新しく作る実践の型」などほかの見出しも同じ語にそろえました。
+- **`src`:**
+  - `results.ts` は新しい見出しを書き出します。古い見出しは非推奨の定数 `LEGACY_APPROACH_SECTION_HEADING` として残し、`findApproachSectionHeading` が新旧どちらの見出しも見つけます。`withoutApproachGuidance` は、approach の無い実行で古い見出しの節も「進め方」の節に直します。
+  - `change-scope.ts` は plan の見出し「新しく作る型」と古い「新しく作る実践の型」の両方を読みます。
+  - ほか 7 ファイルの書き出しの文言とコメントも直しました。
+- **完了条件の外で直した所:** 文書サイトのサイドバーと `docs/ja/index.md` に残っていたガイドの古い題名を、PJR-V6SP で変えた題名にそろえました。
+- **テスト:** 古い見出しの result が記入済みと判定され、新しい見出しで書き直されることを確かめるテストを足しました。見出しの検出と置き換え、古い plan の見出しの読み取りのテストも足し、既存のテストの期待値は新しい語に直しました。
+- **個票:** 作業内容の表、対応結果（残りの件数、申し送り、「CHANGELOG に書く事項」）、関連ドキュメントを書きました。
+- **変えていないもの:** `CHANGELOG.md`、`docs/ja/projects` の履歴、ガイドの `id`、テストの入力に使う `tests/fixtures/yaml-pages` は完了条件どおり残しています。
+
+**残りの件数:** 置き換え前は 264 か所でした。いま `docs/ja/specdojo` は 0 か所、`src` は互換の読み取りと非推奨の説明の 3 か所、`templates` は上の雛形の 10 か所です。
+
+**あなたの判断が必要なこと**
+- `.agents/specdojo-orchestrator.agent.md` の「実践の型（kata）」2 か所を「型（kata）」に直し、`npm run orchestrator:sync` で雛形を作り直してください。保護された設定を含むので、オーケストレーターの作業になります。
+- 古い見出しの読み取りを外す版は未定のままです。PJR-T2X5 の決定により、少なくとも 1 つの minor の版のあいだは残します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"docs/ja/specdojo（45 ファイル）・用語集・src の書き出しの文言の「実践の型」「遂行の技」「実践の進め方」を「型」「技」「流（進め方）」に置き換え、exec-templates 11 ファイルの見出しを「進め方と型の適用」に変えた。results.ts と change-scope.ts は新旧の見出しを読み、古い見出しは非推奨として残した（外す版は _UNDECIDED_）。単体テストを追加・更新し、個票の作業内容・対応結果を記入した。配布用の orchestrator の雛形の「実践の型（kata）」は、保護された wrapper との同期が要るため変えずに申し送った。","handoff":["`.agents/specdojo-orchestrator.agent.md` の「実践の型（kata）」2 か所（コマンドの表の行と見出し「実践の型（kata）の扱い」）を「型（kata）」に直し、`npm run orchestrator:sync` で wrapper と `templates/*` の雛形 5 ファイルを作り直す。同期先に保護された設定（`.github/agents/`・`.claude/`・`.codex/`・`.opencode/`）を含むため、オーケストレーターが行う。個票の作業内容の 5 行目はこのため `open` のまま。","古い見出しの読み取り（`src/exec/results.ts` の `LEGACY_APPROACH_SECTION_HEADING`、`src/exec/run/change-scope.ts` の「新しく作る実践の型」）を外す版は _UNDECIDED_。PJR-T2X5 により少なくとも 1 つの minor の版のあいだ残す。","CHANGELOG に書く事項（区分と行の文案）は個票の対応結果の「CHANGELOG に書く事項」に書いた。","置き換えの件数: 前は docs/ja/specdojo・templates・src・tests で 264 か所。後は docs/ja/specdojo 0 か所、src 3 か所（互換の読み取りと非推奨の説明）、templates 10 か所（上記の orchestrator の雛形）。"],"validations":[{"command":"npx prettier --check <changed files>","status":"passed","summary":"変更したすべての md・ts・yaml ファイルが Prettier の書式に合う"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/pm-review-viewpoints.schema.yaml --data docs/ja/specdojo/defaults/pm-review-viewpoints.yaml","status":"passed","summary":"valid"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/dct.schema.yaml --data docs/ja/specdojo/samples/dct-sample.yaml","status":"passed","summary":"valid"},{"command":"npm run validate:schema:file -- --modeline --data docs/ja/product/010-business-specs/060-glossary/gl-*.yaml","status":"passed","summary":"用語集の 6 ファイルすべて valid"},{"command":"npm run validate:history-links","status":"passed","summary":"終了コード 0（個票を含めすべて valid）"},{"command":"node --import tsx tools/catalog-validate-if-configured.mjs","status":"passed","summary":"OK: dct-index.yaml（変更と関係しない based_on の既存の警告 2 件）"},{"command":"node tools/validate-orchestrator-sync.mjs","status":"passed","summary":"orchestrator body sync: OK (20 targets)"},{"command":"npm run check:kata-column","status":"passed","summary":"Up to date"},{"command":"npm run check:src-imports","status":"passed","summary":"src runtime imports are declared"},{"command":"git diff --check","status":"passed","summary":"空白の誤りなし"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

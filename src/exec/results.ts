@@ -261,10 +261,26 @@ async function supersedePriorResults(
   return supersededPaths;
 }
 
+// approach のある実行で result の第4章に書き出す見出し。
+export const APPROACH_SECTION_HEADING = "## 4. 進め方と型の適用";
+// 非推奨: PJR-1SN2 より前の見出し。書き出さず、既存の result や手元に写した雛形を読むためだけに残す。
+// PJR-T2X5 により少なくとも 1 つの minor の版のあいだ残す。外す版は _UNDECIDED_。
+export const LEGACY_APPROACH_SECTION_HEADING = "## 4. 進め方と実践の型の適用";
+
+// result の本文から第4章の見出し（新旧どちらか）を探す。見つからなければ null。
+export function findApproachSectionHeading(content: string): string | null {
+  const lines = content.split(/\r?\n/);
+  return (
+    [APPROACH_SECTION_HEADING, LEGACY_APPROACH_SECTION_HEADING].find((heading) =>
+      lines.includes(heading),
+    ) ?? null
+  );
+}
+
 const APPROACH_SECTION_WITH_APPROACH = [
-  "## 4. 進め方と実践の型の適用",
+  APPROACH_SECTION_HEADING,
   "",
-  "_TODO_: `approach` に従ってどう進めたか、その進め方の中で実践の型（rulebook / recipe / sample / template）をどう適用したかを記入する（`draft` で任された範囲・提案値ごとの出典と選定理由・反映した元の指示、`fully-guided` で rulebook / recipe / sample に沿って既存成果物をどう磨き込んだか、`recipe-guided` で recipe のみを基準にした内容、`freeform` で実践の型より優先した実例やプロジェクト文脈、`retrofit` で実際に参照した実装パス・抽出した現在動作・反映/新設判断・未反映の乖離・未確認範囲、`rulebook-authoring` などの authoring 系で手本から一般化した内容・変更しなかった手本・参照の付け替えまたは見送り、`rulebook-maintenance` などの maintenance 系で見直した実践の型とその根拠、など）。実践の型を基準にしなかった場合は、その判断と代わりに根拠にした内容も記入する。複数文書間に矛盾があり rulebook を正として判断した箇所、参照範囲から外れていた文書とその代わりに根拠にした内容があれば、あわせて記録する。",
+  "_TODO_: `approach` に従ってどう進めたか、その進め方の中で型（rulebook / recipe / sample / template）をどう適用したかを記入する（`draft` で任された範囲・提案値ごとの出典と選定理由・反映した元の指示、`fully-guided` で rulebook / recipe / sample に沿って既存成果物をどう磨き込んだか、`recipe-guided` で recipe のみを基準にした内容、`freeform` で型より優先した実例やプロジェクト文脈、`retrofit` で実際に参照した実装パス・抽出した現在動作・反映/新設判断・未反映の乖離・未確認範囲、`rulebook-authoring` などの authoring 系で手本から一般化した内容・変更しなかった手本・参照の付け替えまたは見送り、`rulebook-maintenance` などの maintenance 系で見直した型とその根拠、など）。型を基準にしなかった場合は、その判断と代わりに根拠にした内容も記入する。複数文書間に矛盾があり rulebook を正として判断した箇所、参照範囲から外れていた文書とその代わりに根拠にした内容があれば、あわせて記録する。",
 ].join("\n");
 
 const APPROACH_SECTION_WITHOUT_APPROACH = [
@@ -272,6 +288,22 @@ const APPROACH_SECTION_WITHOUT_APPROACH = [
   "",
   "_TODO_: どう進めたか、根拠にした文書や規約を記入する。",
 ].join("\n");
+
+// approach の無い実行では、雛形に書かれた第4章を「進め方」の節に直す。
+// 古い見出しの節（非推奨）は本文が今の記入指示と一致しないため、次の章の手前まで置き換える。
+export function withoutApproachGuidance(content: string): string {
+  const heading = findApproachSectionHeading(content);
+  if (heading === APPROACH_SECTION_HEADING) {
+    return content.replace(APPROACH_SECTION_WITH_APPROACH, APPROACH_SECTION_WITHOUT_APPROACH);
+  }
+  if (heading === LEGACY_APPROACH_SECTION_HEADING) {
+    return content.replace(
+      /^## 4\. 進め方と実践の型の適用\r?\n[\s\S]*?(?=\r?\n## |$(?![\s\S]))/m,
+      `${APPROACH_SECTION_WITHOUT_APPROACH}\n`,
+    );
+  }
+  return content;
+}
 
 export async function scaffoldResult(opts: {
   executionPath: string;
@@ -348,9 +380,7 @@ export async function scaffoldResult(opts: {
     values._FINALIZE_TARGETS_CHECKLIST_ = opts.finalizeSections?.targetsChecklist ?? "_TODO_";
   }
   let content = expandTemplate(template, values);
-  if (!approach && content.includes("## 4. 進め方と実践の型の適用")) {
-    content = content.replace(APPROACH_SECTION_WITH_APPROACH, APPROACH_SECTION_WITHOUT_APPROACH);
-  }
+  if (!approach) content = withoutApproachGuidance(content);
 
   writeFileSync(resultPath, content, "utf8");
   await formatMarkdownFile(resultPath);
@@ -915,7 +945,7 @@ export function renderEditReporterBody(
       "なし",
     ),
     "",
-    options?.approach ? "## 4. 進め方と実践の型の適用" : "## 4. 進め方",
+    options?.approach ? APPROACH_SECTION_HEADING : "## 4. 進め方",
     "",
     reporterFreeText(output.approach),
   ].join("\n");

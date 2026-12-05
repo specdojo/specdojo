@@ -5,13 +5,17 @@ import { join } from "node:path";
 import { lint } from "markdownlint/sync";
 import { load } from "js-yaml";
 import {
+  APPROACH_SECTION_HEADING,
+  findApproachSectionHeading,
   isResultUnfilled,
+  LEGACY_APPROACH_SECTION_HEADING,
   readResultFrontmatterSnapshot,
   parseResultTaskIdentity,
   resetResultForClaim,
   renderReporterResult,
   scaffoldResult,
   updateResultStatus,
+  withoutApproachGuidance,
 } from "../../../src/exec/results.js";
 import { buildExecutorEvidence, type ExecEvidence } from "../../../src/exec/evidence.js";
 import { evidenceForReporter } from "../../../src/exec/reporter.js";
@@ -446,13 +450,13 @@ describe("scaffoldResult + updateResultStatus round-trip", () => {
     expect(body).toContain("[[specdojo:exec-human-finalize-standard|Human Finalize 実行標準]]");
     expect(body).toContain("- [ ] Business value is clear（BA / vp-ba-business-value）");
     expect(body).toContain(
-      "- [ ] 確定対象の成果物と実践の型の本文に未反映の `_CONTEXT_:` が残っていない",
+      "- [ ] 確定対象の成果物と型の本文に未反映の `_CONTEXT_:` が残っていない",
     );
-    expect(body).toContain("## 3. 実践の型の確認");
+    expect(body).toContain("## 3. 型の確認");
     expect(body).toContain("- [ ] rulebook: `docs/ja/specdojo/rulebooks/overview-rulebook.md`");
     expect(body).toContain("- judgement: _TODO_（承認 / 差し戻し）");
-    // agent 向けの「進め方と実践の型の適用」節は human finalize には載せない。
-    expect(body).not.toContain("進め方と実践の型の適用");
+    // agent 向けの「進め方と型の適用」節は human finalize には載せない。
+    expect(body).not.toContain("進め方と型の適用");
     expect(body).not.toContain("_DONE_CRITERIA_CHECKLIST_");
     expect(body).not.toContain("_FINALIZE_TARGETS_CHECKLIST_");
 
@@ -538,10 +542,10 @@ describe("scaffoldResult + updateResultStatus round-trip", () => {
 
     const body = readFileSync(resultPath, "utf8");
     expect(body).toContain("# Finalize Result");
-    // finalize（成果物のみ）は実践の型の確認節を持たない。
+    // finalize（成果物のみ）は型の確認節を持たない。
     expect(body).toContain("- [ ] 確定対象の本文に未反映の `_CONTEXT_:` が残っていない");
     expect(body).toContain("draft へ差し戻す");
-    expect(body).not.toContain("## 2. 実践の型の確認");
+    expect(body).not.toContain("## 2. 型の確認");
     expect(body).not.toContain("_DONE_CRITERIA_CHECKLIST_");
     expect(body).not.toContain("_FINALIZE_TARGETS_CHECKLIST_");
     expect(body).toContain("_TODO_");
@@ -561,7 +565,7 @@ describe("scaffoldResult + updateResultStatus round-trip", () => {
 
     const body = readFileSync(resultPath, "utf8");
     expect(body).toContain("# Edit Result");
-    expect(body).toContain("## 4. 進め方と実践の型の適用");
+    expect(body).toContain("## 4. 進め方と型の適用");
   });
 
   it("approach のない実行は第4章の見出しを「進め方」とし、記入指示を変える", async () => {
@@ -580,7 +584,7 @@ describe("scaffoldResult + updateResultStatus round-trip", () => {
     expect(body).toContain("# Edit Result");
     expect(body).toContain("## 4. 進め方");
     expect(body).toContain("_TODO_: どう進めたか、根拠にした文書や規約を記入する。");
-    expect(body).not.toContain("進め方と実践の型の適用");
+    expect(body).not.toContain("進め方と型の適用");
   });
 
   it("treats a freshly scaffolded edit result as unfilled", async () => {
@@ -647,13 +651,13 @@ describe("scaffoldResult + updateResultStatus round-trip", () => {
     expect(readResultFrontmatterSnapshot(resultPath)).toEqual(scaffoldFrontmatter);
     expect(first).toContain("`docs/test.md`: 記述を追加した。");
     expect(first).toContain("## 4. 進め方\n\nplan と evidence の範囲だけを根拠にした。");
-    expect(first).not.toContain("進め方と実践の型の適用");
+    expect(first).not.toContain("進め方と型の適用");
     expect(first).not.toContain("_TODO_");
     expect(isResultUnfilled(resultPath, "edit", scaffoldFrontmatter)).toBe(false);
     expect(markdownlintErrors(first)).toEqual([]);
   });
 
-  it("renderReporterResult は approach のある実行で第4章の見出しを「進め方と実践の型の適用」にする", async () => {
+  it("renderReporterResult は approach のある実行で第4章の見出しを「進め方と型の適用」にする", async () => {
     const { resultPath } = await scaffoldResult({
       executionPath,
       taskId: "prj-overview",
@@ -676,9 +680,45 @@ describe("scaffoldResult + updateResultStatus round-trip", () => {
 
     await renderReporterResult(resultPath, output, evidence);
     const content = readFileSync(resultPath, "utf8");
-    expect(content).toContain(
-      "## 4. 進め方と実践の型の適用\n\nrulebook と recipe に沿って進めた。",
+    expect(content).toContain("## 4. 進め方と型の適用\n\nrulebook と recipe に沿って進めた。");
+  });
+
+  it("古い見出し「進め方と実践の型の適用」の result も今までどおり記入済みと判定し、新しい見出しで書き直す", async () => {
+    const { resultPath } = await scaffoldResult({
+      executionPath,
+      taskId: "prj-overview",
+      mode: "edit",
+      projectId: "prj-0001",
+      planRef: "exec/plans/prj-overview-plan.md",
+      agent: "pipeline-executor",
+      startedAt: "2026-08-10T07:00:00.000Z",
+      approach: "fully-guided",
+    });
+    const scaffoldFrontmatter = readResultFrontmatterSnapshot(resultPath);
+    const legacy = readFileSync(resultPath, "utf8")
+      .replace(APPROACH_SECTION_HEADING, LEGACY_APPROACH_SECTION_HEADING)
+      .replace("_TODO_: 実施した内容の要約を記入する。", "成果物を更新した。")
+      .replace("_TODO_: 変更したファイルのパスを記入する。", "- docs/test.md");
+    writeFileSync(resultPath, legacy, "utf8");
+
+    expect(findApproachSectionHeading(legacy)).toBe(LEGACY_APPROACH_SECTION_HEADING);
+    expect(isResultUnfilled(resultPath, "edit", scaffoldFrontmatter)).toBe(false);
+
+    await renderReporterResult(
+      resultPath,
+      {
+        schema_version: 1,
+        mode: "edit",
+        summary: ["成果物を更新した。"],
+        changed_files: [{ path: "docs/test.md", summary: "記述を追加した。" }],
+        handoff: [],
+        approach: "rulebook に沿って進めた。",
+      },
+      reporterEvidence([{ path: "docs/test.md", status: "M" }]),
     );
+    const content = readFileSync(resultPath, "utf8");
+    expect(content).toContain("## 4. 進め方と型の適用\n\nrulebook に沿って進めた。");
+    expect(content).not.toContain(LEGACY_APPROACH_SECTION_HEADING);
   });
 
   it("matches descriptions by path and tolerates missing, extra, and reordered entries", async () => {
@@ -1676,5 +1716,63 @@ describe("scaffoldResult + updateResultStatus round-trip", () => {
     expect(frontmatter).toContain(`id: prj-0001:xrr-${stem}`);
     expect(frontmatter).toContain("task_id: prj-overview");
     expect(frontmatter).toContain(`plan_ref: exec/plans/${stem}-plan.md`);
+  });
+});
+
+describe("findApproachSectionHeading", () => {
+  it("新しい見出しを見つける", () => {
+    expect(findApproachSectionHeading("# Edit Result\n\n## 4. 進め方と型の適用\n\n本文\n")).toBe(
+      APPROACH_SECTION_HEADING,
+    );
+  });
+
+  it("非推奨の古い見出しも見つける", () => {
+    expect(
+      findApproachSectionHeading("# Edit Result\n\n## 4. 進め方と実践の型の適用\n\n本文\n"),
+    ).toBe(LEGACY_APPROACH_SECTION_HEADING);
+  });
+
+  it("見出しが無ければ null を返す", () => {
+    expect(findApproachSectionHeading("# Edit Result\n\n## 4. 進め方\n\n本文\n")).toBeNull();
+  });
+});
+
+describe("withoutApproachGuidance", () => {
+  it("古い見出しの節を次の章の手前まで「進め方」の節に置き換える", () => {
+    const legacy = [
+      "# Edit Result",
+      "",
+      "## 4. 進め方と実践の型の適用",
+      "",
+      "_TODO_: 古い記入指示。",
+      "",
+      "## 5. 追記",
+      "",
+      "本文",
+      "",
+    ].join("\n");
+
+    expect(withoutApproachGuidance(legacy)).toBe(
+      [
+        "# Edit Result",
+        "",
+        "## 4. 進め方",
+        "",
+        "_TODO_: どう進めたか、根拠にした文書や規約を記入する。",
+        "",
+        "## 5. 追記",
+        "",
+        "本文",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  it("文末にある古い見出しの節も置き換える", () => {
+    const legacy = "# Edit Result\n\n## 4. 進め方と実践の型の適用\n\n_TODO_: 古い記入指示。\n";
+
+    expect(withoutApproachGuidance(legacy)).toBe(
+      "# Edit Result\n\n## 4. 進め方\n\n_TODO_: どう進めたか、根拠にした文書や規約を記入する。\n",
+    );
   });
 });
