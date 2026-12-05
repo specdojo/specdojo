@@ -61,8 +61,30 @@ plan・result・pipeline-state はあるが evidence.json がない、止まっ�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 解決内容
+
+- `missingRunRecords`（`src/exec/validate-records.ts`）に止まった run の除外を足した。`plan.md`・`result.md`・`pipeline-state.json` が通常のファイルとしてあり、`evidence.json` がなく、`pipeline-state.json` の `stages` のいずれかの `status` が `blocked` か `failed` で、`running` の段がない run は欠けとしない。JSON として読めない、`stages` がない・空、`status` が文字列でない段を含む state は除外しない。
+- 除外は `acceptStoppedRuns` の指定で有効にし、`validateRunRecordLayout`（`exec validate` の通常・`--records-only`・`--commit`、pre-push の検査が使う）だけで有効にした。`trailing-records.ts` と `register-restart.ts` は Git 上の有無で判定し state の中身を作業ツリーから読めないため、今までどおりの判定のままとした。
+- `--commit <rev>` の検査（`src/exec/validate-records-commit.ts`）は、`result.md` に加えて `pipeline-state.json` の中身も commit の tree から書き出すようにし、作業ツリーと同じ判定にした。
+- コマンドリファレンスの `exec validate` の除外条件の段落と、plan・result ライフサイクルガイドの配置の検査の除外の一覧に、止まった run の条件を足した。
+
+### 5.2. 確認結果
+
+- 単体テスト（`tests/src/exec/validate-records.test.ts`）: prj-0002 の PJR-AEDP・PJR-TC7V と同じ形（prepare `succeeded`・executor `blocked`・reporter `pending`・evidence なし）と `failed` で止まった記録は欠けとしない。段がすべて `succeeded`、`running` の段が残る、state が壊れている、`stages` がない記録は `evidence.json` の欠けとする。plan か result が欠けた記録は除外しない。`exec validate --records-only` で止まった run は終了コード 0、成功した run の evidence の欠けは `ERROR:` と終了コード 1 になる。
+- 統合テスト（`tests/src/exec/validate-records-commit.integration.test.ts`）: `--records-only --commit <rev>` と同じ経路の `validateRunRecordLayoutAtCommit` で、止まった state の commit は通り、成功した state の commit は `evidence.json` の欠けになる。作業ツリーの state ではなく commit の tree の state で判定することも確かめた。
+- `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` は親の runner の検証で通す。
+
+### 5.3. 再発防止策
+
+- 止まった run の形を単体テストと commit の tree の統合テストに固定した。成功した run の evidence の欠けは今までどおり止める。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: 不具合修正
+- 文案: `exec validate`（通常・`--records-only`・`--commit`）と pre-push の検査が、段が `blocked` か `failed` で止まって統合されなかった run（plan・result・pipeline-state があり evidence がない記録）を記録の欠けとして止めないようにしました。段がすべて成功した run の evidence の欠けと、読めない pipeline-state の run は今までどおり報告します（PJR-FWBW）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|コマンドリファレンス]]（`exec validate` の除外条件）
+- [[specdojo:plan-result-lifecycle-guide|plan・result ライフサイクルガイド]]（配置の検査）
+- 由来: prj-0002 の PJR-5KEP
