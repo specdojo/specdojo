@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_dd0c1706434b482fb9cbad485461555c
+  ts: "2026-12-05T11:34:24Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 同期用 worktree で、本家の pre-commit の Prettier・Mermaid・D2 の検査が道具を見つけられないおそれがある
+    - field: description
+      from: ""
+      to: PJR-3ZT2 で docs-lint の markdownlint は主の作業ツリーの node\_modules を探すよう直したが、同じ pre-commit の Prettier（npx）・Mermaid（tools/lint-mermaid.mjs）・D2（tools/lint-d2.mjs）の検査は、リポジトリの外の同期用 worktree では依存を見つけられないおそれが残る。確かめて直す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: PJR-3ZT2 の申し送りの残りを別の issue として起票する。担当は DEV、期限は 12/17","PJR-3ZT2 の申し送り: format・markdown の npx prettier は主の作業ツリーの依存を明示的に探す入口がない。tools/lint-mermaid.mjs は unified・remark を静的 import し、図があれば docs-site 側の Mermaid の解決も要る。tools/lint-d2.mjs が読む docs-site の d2.mjs は markdown-it を入口で解決する。いずれも同期用 worktree で失敗し得る。案は、Node 標準だけで動く本家用の入口で、今と主の作業ツリーの依存を解決して各道具へ委譲すること。lefthook.yml の起動先の変更を伴う場合は保護された設定","オーケストレーターの見立て: 個票とイベントは Mermaid・D2 の図をほとんど含まないため、外の project からの起票で実際に止まったのは markdownlint だけだった（coderdojo-lessons-specdojo の報告）"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-3ZT2"]'
