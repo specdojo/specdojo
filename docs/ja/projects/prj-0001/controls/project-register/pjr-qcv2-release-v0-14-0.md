@@ -45,11 +45,11 @@ v0.13.0 の後に close した項目の「CHANGELOG に書く事項」を集め�
 
 | No  | 作業                                                    | 担当                  | 状態 | メモ                                                                                         |
 | --- | ------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------------- |
-| 1   | register event と個票を照合し、CHANGELOG の事項を集める | DEV                   | done | 5.1 の表に close 10 件・reject 1 件を記録                                                    |
+| 1   | register event と個票を照合し、CHANGELOG の事項を集める | DEV                   | done | 5.1 の表に追加 2 件を含む close 12 件・reject 1 件を記録                                     |
 | 2   | 0.14.0 の節と移行の注意を書く                           | DEV                   | done | `CHANGELOG.md`。過去の節は変更していない                                                     |
-| 3   | 版の変更案と判断を書く                                  | DEV                   | done | 5.2。保護された設定への反映はオーケストレーター                                              |
+| 3   | 版の変更案と判断を書く                                  | DEV                   | done | 5.2。追加 2 件を含めて再確認。保護された設定への反映はオーケストレーター                     |
 | 4   | リリース検査と配布物の確認手順を書く                    | DEV                   | done | 5.3・5.4。実行結果の記入はオーケストレーター                                                 |
-| 5   | main への PR 本文案を書く                               | DEV                   | done | 5.5 のコードブロックをそのまま書き出せる                                                     |
+| 5   | main への PR 本文案を書く                               | DEV                   | done | 5.5 に追加 2 件を反映。コードブロックをそのまま書き出せる                                    |
 | 6   | 版の変更を反映する                                      | specdojo-orchestrator | open | executor は保護された `package.json`・`package-lock.json` を編集できないため、5.2 を反映する |
 | 7   | 版を反映した release の作業ツリーで検査・導入確認する   | specdojo-orchestrator | open | 完了条件の指定により sandbox 外で実施する。5.3・5.4 と WSL の結果は未確認                    |
 | 8   | 公開スクリプトの実行・npm stage の承認・公開後の確認    | 利用者                | open | 完了条件の指定により利用者が行う。5.6 のコマンドを渡す                                       |
@@ -58,7 +58,7 @@ v0.13.0 の後に close した項目の「CHANGELOG に書く事項」を集め�
 
 ### 5.1. 集めた項目と漏れの照合
 
-v0.13.0（PR #50、タグの commit `214a645629`、2026-12-05T09:33:19Z）より後の register event を日時順に照合した。今回の確認点は `47418c400dc7`、最後の対象イベントは 2026-12-05T13:37:30Z。前回のリリース自身である PJR-79FE の close（09:56:51Z）は除き、close / complete 10 件（close 10・complete 0）と個票 10 件が一致した。事項あり 9 件、なし 1 件を確認し、reject 1 件も下表に記録した。
+v0.13.0（PR #50、タグの commit `214a645629`、2026-12-05T09:33:19Z）より後の register event を日時順に再照合した。2 回目の確認点は `f5b3ca6993a5`、最後の対象イベントは 2026-12-05T14:07:10Z。前回のリリース自身である PJR-79FE の close（09:56:51Z）は除き、close / complete 12 件（close 12・complete 0）と個票 12 件が一致した。事項あり 11 件、なし 1 件を確認し、reject 1 件も下表に記録した。
 
 | 項目                                                                        | イベント（2026-12-05、UTC） | 状態     | 0.14.0 での区分・扱い                                                                      |
 | --------------------------------------------------------------------------- | --------------------------- | -------- | ------------------------------------------------------------------------------------------ |
@@ -73,8 +73,10 @@ v0.13.0（PR #50、タグの commit `214a645629`、2026-12-05T09:33:19Z）より
 | [[prj-0001:pjr-5kry-release-publish-script\|PJR-5KRY]]                      | close 13:37:08              | done     | なし。prj-0001 専用の公開スクリプト                                                        |
 | [[prj-0001:pjr-qkzt-stale-index-after-parent-validation-failure\|PJR-QKZT]] | close 13:37:19              | done     | 不具合修正。停止後の index のずれ                                                          |
 | [[prj-0001:pjr-b9fc-denial-detection-false-positive\|PJR-B9FC]]             | close 13:37:30              | done     | 不具合修正。権限拒否と引用の区別                                                           |
+| [[prj-0001:pjr-v303-migrate-run-records-moves-missing\|PJR-V303]]           | close 14:07:00              | done     | 追加。欠けた組を旧配置に残す仕様を PJR-WG00 の行に統合                                     |
+| [[prj-0001:pjr-b0r8-derived-from-external-project\|PJR-B0R8]]               | close 14:07:10              | done     | 不具合修正。`external_projects` の `derived_from` の確認                                   |
 
-`[Unreleased]` は空で、旧方の行の移動はなかった。個票の Added / Fixed は既存の「追加」「不具合修正」にそろえ、事項あり 9 件の文案をすべて反映した。登録簿の項目のない依存更新（`18ffd8ccf9`）は lockfile の差分でも確認し、「依存関係」に記載した。Dependabot の major 更新の除外は開発運用の設定として、利用者向けの CHANGELOG には載せない。
+`[Unreleased]` は空で、旧方の行の移動はなかった。個票の Added / Fixed は既存の「追加」「不具合修正」にそろえ、事項あり 11 件の文案をすべて反映した。PJR-V303 は v0.14.0 で初めて配る移行スクリプトの直しであり、初公開時の仕様として PJR-WG00 の「追加」の行に統合した。登録簿の項目のない依存更新（`18ffd8ccf9`）は lockfile の差分でも確認し、「依存関係」に記載した。Dependabot の major 更新の除外は開発運用の設定として、利用者向けの CHANGELOG には載せない。
 
 節の日付は作成日（2026-12-05）で仮置きした。オーケストレーターは公開直前に、この確認点より後から PJR-QCV2 の close 直前までの close / complete / reject を再照合し、追加分と実際のリリース日を反映する。
 
@@ -89,6 +91,8 @@ v0.13.0（PR #50、タグの commit `214a645629`、2026-12-05T09:33:19Z）より
 | `@specdojo/docs-lint` | 0.6.0  | 0.6.1  | PJR-3ZT2 で `bin/specdojo-docs-lint.js` の依存探索を修正し、lockfile も更新している。patch を上げる                 |
 
 `packages/vscode-specdojo` は lockfile の開発依存の更新だけで、今回の npm 公開対象ではないため 0.1.0 を据え置く。
+
+2 回目も `git diff v0.13.0..HEAD -- packages/` を確認した。PJR-V303・PJR-B0R8 は本体の `src/`・`tests/` とガイドの変更であり、前回の確認点 `47418c400dc7` 以降の `packages/` の差分はない。このため docs-site 0.9.1・docs-lint 0.6.1 の案を維持する。
 
 オーケストレーターは `feature/prj-0001/release-v0.14.0` で次を流し、各 manifest と lockfile のルートの版がそろうことを確認する。この executor は保護された設定を変更していない。
 
@@ -153,7 +157,8 @@ node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-
 ```markdown
 ## 主な変更
 
-- 旧実行記録を `execution/runs/` へ移す独立スクリプトを npm 配布物に追加。0.10.0 の移行案内を補足（PJR-WG00）
+- 旧実行記録を `execution/runs/` へ移す独立スクリプトを npm 配布物に追加。plan または result が欠けた組は旧配置に残し、残したファイル一覧と理由を missing に出す。dry-run と本実行で同じ組を示す。0.10.0 の移行案内を補足（PJR-WG00・PJR-V303）
+- `derived_from` が `external_projects` の project を指すとき、相手の統合ブランチと、sync が有効なら登録簿の専用ブランチで確認。確かめられないときは警告で続け、確認できて存在しない項目は誤りにする（PJR-B0R8）
 - 止まった未統合 run の記録検査と、親検証の停止後に残る index のずれを修正（PJR-FWBW・PJR-QKZT）
 - 同期用 worktree で docs-lint と本体の Prettier・Mermaid・D2 が主の作業ツリーの依存を探索（PJR-3ZT2・PJR-4J1Y）
 - agy の model の雛形を Gemini 4 系へ更新し、sandbox を使えない環境での起動を修正（PJR-CX0J・PJR-NE6A）
@@ -178,7 +183,7 @@ node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-
 ## 引き継ぐこと
 
 - 既存の orch:flash・orch:argon は自動では置き換わらない。config scaffold --provider antigravity の再実行後に手動で移行する
-- 旧実行記録の移行は対象 project の実行を止め、exec worktree を片付けてから --dry-run で確かめる
+- 旧実行記録の移行は対象 project の実行を止め、exec worktree を片付けてから --dry-run で確かめる。missing の組は旧配置に残るため、通常の一覧に出ない制約が続く
 - main 反映後に CodeQL を再解析し、PJR-FY4Q に従って #9 の解消を確認。#20 は false positive、#11〜#19 は won't fix の文案と最新の検出経路を照合して利用者が dismiss する
 - 利用者が project/prj-0001/develop で node tools/release/publish.mjs --version 0.14.0 --body tmp/release-v0.14.0-pr.md を実行する。表示された stage-id は 2FA を通して承認する
 ```
@@ -194,8 +199,8 @@ node tools/release/publish.mjs --version 0.14.0 --body tmp/release-v0.14.0-pr.md
 ```
 
 - スクリプトの `stage-id` を 2FA を通した経路で承認した後、`latest`・provenance・Pages の成功と、npm から入れた 0.14.0 の導入を確認してから本票を close する。
-- executor の検証（2026-12-05）: `node tools/hook-tool.mjs prettier --write CHANGELOG.md docs/ja/projects/prj-0001/controls/project-register/pjr-qcv2-release-v0-14-0.md`、`npm run validate:history-links`、`node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build --project prj-0001`、`git diff --check` は終了コード 0。カタログ検査は未変更の参照先の欠落と re-export に関する警告を出したが、エラーはなかった。登録簿の build は無視対象の派生ビューを生成した。
-- 差分の照合で、0.13.0 以前の CHANGELOG と個票の frontmatter が不変であり、CHANGELOG に対象 9 件がそろい、本票に未記入のプレースホルダがないことを確認した。親検証の合否は runner が追加する evidence に従う。
+- executor の検証（2 回目、2026-12-05）: `node tools/hook-tool.mjs prettier --write CHANGELOG.md docs/ja/projects/prj-0001/controls/project-register/pjr-qcv2-release-v0-14-0.md`、`npm run validate:history-links`、`node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build --project prj-0001`、`git diff --check` は終了コード 0。カタログ検査は未変更の参照先の欠落と re-export に関する警告を出したが、エラーはなかった。登録簿の build は無視対象の派生ビューを生成した。
+- 差分の照合で、0.13.0 以前の CHANGELOG と個票の frontmatter が不変であり、CHANGELOG に対象 11 件がそろい、本票に未記入のプレースホルダがないことを確認した。`npm run lint:md` を含む親検証は指定に従い executor では重ねず、runner が追加する evidence で合否を確定する。
 
 ## 6. 関連ドキュメント
 
