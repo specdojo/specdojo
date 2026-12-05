@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-05T05:54:50.004Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の報告で未完了とした理由（lefthook.yml と .github/workflows/ が保護された設定のため、executor では接続できず案を個票に書いた）は、完了条件で認めている扱いである（「workflow の変更は保護された設定のため、変更の全文の案を個票の対応結果に書き、pipeline では報告の handoff にも書く」）。反映はオーケストレーターが利用者の承認のもとで行う。ほかの作業が済んでいれば、新しい変更は加えず、変更の全文の案が個票の対応結果と handoff にあることを確かめて、完了（complete）として報告する
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

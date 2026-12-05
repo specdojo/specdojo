@@ -172,18 +172,47 @@ export function symbolProblem(absolutePath: string, symbol: string): string | un
     : `symbol ${symbol} is not declared (function, class, interface, type, enum, variable, export, or Class.member)`;
 }
 
-function hashFile(absolutePath: string): string {
-  const content = readFileSync(absolutePath, "utf8");
-  if (!SYNTAX_SOURCE_RE.test(absolutePath)) return gradeContentHash(content);
+function hashSource(content: string, filePath: string): string {
+  if (!SYNTAX_SOURCE_RE.test(filePath)) return gradeContentHash(content);
   try {
-    return syntaxHash([parseSyntaxSource(content, absolutePath)]);
+    return syntaxHash([parseSyntaxSource(content, filePath)]);
   } catch {
     // A file that does not parse cannot be compared by syntax; fall back to its content.
     return gradeContentHash(content);
   }
 }
 
+function hashFile(absolutePath: string): string {
+  return hashSource(readFileSync(absolutePath, "utf8"), absolutePath);
+}
+
+/**
+ * Hash of one file version given as text (`undefined` when the file does not exist in that
+ * version), with the same rules as {@link evidenceHash}: a `symbol` hashes its declarations,
+ * code hashes its syntax tree, other files their content. Used to compare two Git revisions.
+ */
+export function sourceEvidenceHash(
+  content: string | undefined,
+  filePath: string,
+  symbol?: string,
+): string {
+  if (content === undefined) return ABSENT_EVIDENCE_HASH;
+  if (symbol === undefined) return hashSource(content, filePath);
+  try {
+    const lookup = findSymbol(content, filePath, symbol);
+    return lookup.found ? syntaxHash(lookup.nodes) : ABSENT_EVIDENCE_HASH;
+  } catch {
+    // The symbol cannot be located in a file that does not parse; compare the whole content.
+    return gradeContentHash(content);
+  }
+}
+
 const SKIPPED_DIRECTORIES = new Set(["node_modules", ".git", "generated"]);
+
+/** True when a path inside a directory evidence is not part of its hash (see listFiles). */
+export function isSkippedEvidenceFile(relativePath: string): boolean {
+  return relativePath.split("/").some((segment) => SKIPPED_DIRECTORIES.has(segment));
+}
 
 function listFiles(directory: string): string[] {
   const files: string[] = [];

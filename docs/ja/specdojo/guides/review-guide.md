@@ -190,7 +190,7 @@ grade は継続監視の最新スナップショット、review result は完成
 
 評価が現在内容に対するものかは、保存された `content_hash` と現在の成果物ファイル全体のハッシュが一致するかで判断します。不一致の grade と、実行後に成果物が変更された review result は、どちらも現在品質の根拠には使いません。`grade list --target deliverable --changed-only` と定期 routine は、この不一致を再評価対象として検出します。成果物カタログやメンバー定義など他の文書と突き合わせる観点は、観点定義の `comparison_sources` で突き合わせ先を宣言します。突き合わせ先の hash がサイドカーの `source_hashes` と異なる grade も、本文が変わっていなくても現在品質の根拠に使わず、`--changed-only` で再評価対象になります。
 
-実装を根拠にする文書では、実装の変更も文書を古くします。成果物カタログの `evidence_refs`（`symbol` で範囲を絞れる）を宣言した文書は、grade が `pass` を出したときに根拠のハッシュを grade result の `evidence_baseline` に記録します。`trace stale` はこの記録と今の実装を比べ、根拠が変わった文書と、その後に根拠を変えた commit を一覧にします。一覧に出た文書は、直すなら edit と grade で、直さなくてよいなら `trace confirm` で理由を残して記録を更新します。コマンドの使い方は [[specdojo:command-reference|コマンドリファレンス]] の「trace」を参照します。
+実装を根拠にする文書では、実装の変更も文書を古くします。成果物カタログの `evidence_refs`（`symbol` で範囲を絞れる）を宣言した文書は、grade が `pass` を出したときに根拠のハッシュを grade result の `evidence_baseline` に記録します。`trace stale` はこの記録と今の実装を比べ、根拠が変わった文書と、その後に根拠を変えた commit を一覧にします。一覧に出た文書は、直すなら edit と grade で、直さなくてよいなら `trace confirm` で理由を残して記録を更新します。一覧は dashboard の「Grade」の章（「根拠が変わった文書」）と夜の routine の朝報告にも出ます。`status: ready` の文書の根拠に触れる変更は、commit の hook と CI の `trace touched` が警告します（止めません）。警告は「この commit の後に、その文書を照らし直す」合図として読みます。コマンドの使い方は [[specdojo:command-reference|コマンドリファレンス]] の「trace」を参照します。
 
 review result は特定時点に誰が何を確認し、どの合意を行ったかを残す不変の履歴です。既存 review result は削除・移行せず、最新状態の判定には利用しません。090 の review タスクと `G-*-review-pass` は人の合意形成・最終承認のゲートとして維持し、継続品質の再評価は grade が担います。これにより二つの結果を同じ最新状態として同期させる必要をなくします。
 

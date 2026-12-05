@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-3D3D",
+  "run_id": "pjr-3d3d-20261205T053043Z-7f780a8b",
+  "updated_at": "2026-12-05T05:52:53.948Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-05T05:31:57.366Z",
+      "completed_at": "2026-12-05T05:52:53.948Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3D3D/20261205T053043Z-7f780a8b/evidence.json",
+      "rate_limit_events": [
+        {
+          "action": "fallback",
+          "trigger": "rate_limit",
+          "from_actor": "carbon-executor",
+          "to_actor": "opus-executor",
+          "resumed_at": "2026-12-05T05:45:44.645Z"
+        }
+      ]
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "luna-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "carbon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T05:31:11.826Z",
+      "completed_at": "2026-12-05T05:31:57.363Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3D3D/20261205T053043Z-7f780a8b/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3D3D/20261205T053043Z-7f780a8b/result.md"
+  }
+}
