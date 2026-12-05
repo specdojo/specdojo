@@ -51,6 +51,8 @@ specdojo:
 
 ## 5. 対応結果
 
+2 回目の対応では、設定の各 project の `execution_path`（未指定時は `execution`）配下の `watch/`・`reports/` の変更を clean 判定から除外し、件数とパスを表示する。その他の変更や除外範囲をまたぐ rename は停止する。未追跡ファイルも個別に判定し、条件と表示を単体テストに追加した。
+
 prj-0001 専用のリリース公開スクリプト `tools/release/publish.mjs`、型定義 `tools/release/publish.d.mts`、および単体テスト `tests/tools/release-publish.test.ts` を作成した。
 
 - `tools/release/publish.mjs`: `--version`・`--body`・`--yes`・`--dry-run`・`--help` を受け付け、Node 標準モジュールと `gh`・`git`・`npm` のみで動作する。
