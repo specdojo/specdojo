@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-79fe-release-v0-13-0
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T04:58:56Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T09:56:51Z"
+  conclusion: "v0.13.0 を公開した（specdojo 0.13.0・@specdojo/docs-site 0.9.0・@specdojo/docs-lint 0.6.0。PR #50 を main に merge し 214a645629 にタグ）"
   depends_on:
     - PJR-QX7H
     - PJR-6ZXW
