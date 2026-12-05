@@ -4,6 +4,61 @@ SpecDojo の利用者に影響する変更を記録します。
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-05
+
+### 追加
+
+- `trace stale` と `trace confirm` を足しました。成果物カタログの `evidence_refs` に任意の `symbol` を書いて根拠を関数・クラスの単位に絞れ、grade の `pass` または `trace confirm`（理由を残す人の確認）で根拠のハッシュを grade の結果に記録します。`trace stale` は記録と今の実装を比べ、根拠が変わった文書と、その後に根拠を変えた commit を一覧にします。TypeScript・JavaScript は構文木で比べるため、整形だけの変更では一覧に出ません。宣言したリポジトリ（`<repo>:<path>`）の根拠にも使えます（PJR-QTTK）。
+- `trace touched` を足しました。commit の hook（`--staged`）と CI（`--base <rev>`、`--format github` で GitHub Actions の注記）から呼び、変更が `status: ready` の文書の根拠（`evidence_refs` のファイルと `symbol`）に触れるとき、どの文書の根拠かを警告します。整形だけの変更では警告せず、commit や CI は止めません。`trace stale --report` で根拠が変わった文書の一覧を朝報告に書け、dashboard の「Grade」の章にも件数と一覧を出します（PJR-3D3D）。
+- linked worktree ごとに手元の設定（`.specdojo/specdojo.local.config.json`）を置けるようにしました。環境変数 `SPECDOJO_LOCAL_CONFIG` を最優先とし、無ければ主の作業ツリーのファイルの上にその worktree のファイルを重ねて、差し替えたキーだけを上書きします（端末全体で共有する `sync_worktree_root` は主の作業ツリーのファイルだけ）。runner のタスク用 worktree には起動元の有効な設定を環境変数で渡し、タスク内のファイルを読みません。`config show` は読んだファイルと各キーの出どころを示します（PJR-QX7H）。
+- 成果物カタログの `evidence_refs[].path`・`base_path`・`path` で、`targets`・`paths` と同じ `<repo>:<path>` を使えるようにしました。`catalog validate` は宣言したリポジトリの中で存在と re-export を確かめ、宣言していないリポジトリ・リポジトリの外へ出るパス・手元に無いリポジトリを誤りにします（PJR-KGZY）。
+- `index lookup` と exec の doc id の `targets` が、`repos` で宣言したリポジトリの `docs/` の doc id を `<repo>:<path>` に解決するようにしました。`<repo>:<id>` でリポジトリを選べ、修飾しない id が 2 つ以上のリポジトリにある場合は曖昧として誤りにします（PJR-KGZY）。
+- `specdojo git`・`register branch-guard`・`exec validate` に `--all-projects` を足しました。設定にある外部でない project を設定の順にすべて検査します。`--project` とは同時に指定できません（PJR-BPYT）。
+- `config scaffold --viewpoints` で、レビュー観点のプロジェクトの差分を生成できるようにしました。`--dry-run` に対応します（PJR-C67R）。
+- Antigravity（agy）の provider を戻しました。セッションごとの許可、agent・orchestrator の起動、`init`・`config scaffold`・Dev Container と配布の雛形を復元し、名簿の antigravity の member を受け付けます。利用者自身のログインで、改変していない公式の CLI を使います。user-level の設定の生成（`--global`）は戻していません（PJR-X0TD）。
+- Markdown の lint（`lint:md`・pre-commit・result の書く前の検査）に MD062（`no-trailing-attribute-braces`）を足し、文書サイトが markdown-it-attrs の属性と読んでビルドを壊す行末の `{...}` を、コードの書式の外で見つけて止めるようにしました（PJR-ZPT3）。
+
+### 利用者から見て動きが変わる点
+
+- タスク選択の `fifo` を、Ready になった順に変えました。同じ時刻のものは計画の順で選び、ID の比較はロケールによらない文字コードの順にそろえました（PJR-JSSA）。
+- edit result の第4章の見出しを「進め方と実践の型の適用」から「進め方と型の適用」に変えました。plan の見出し「新しく作る実践の型」も「新しく作る型」に変えました（PJR-1SN2）。
+- 文書サイトは、修飾しない同じ doc id が 2 つ以上の取り込んだリポジトリにある場合、先に出た文書へ解決せず、曖昧として警告し、`<name>:<id>` だけで引くようにしました（PJR-KGZY）。
+- `config scaffold`・`exec scaffold` の非対応の `--global` を、ヘルプと案内から外しました。指定すると書き込みの前に失敗し、user-level の設定の生成は非対応であることと、リポジトリの設定を作る `config scaffold --provider <name>` を案内します（PJR-1J3X）。
+
+### セキュリティ
+
+- agy（Antigravity）の edit で、`sed -i`・`sort -o` などの書き換えと、branch・tag・stash など Git metadata を書き換える git のサブコマンドを deny するようにしました。前方一致で止めきれない書き方は、保護された設定と Git の状態の runner の検査で引き続き止めます（PJR-917V）。
+
+### 型と文書
+
+- 文書・用語集・CLI の書き出しの語「実践の型」「遂行の技」「実践の進め方」を「型」「技」「流（進め方）」にそろえました。exec plan が rulebook・recipe・sample・template を基準にすることは「型の適用」と呼びます（PJR-1SN2）。
+- 型・型の適用・技・流の語の定義を全体概要ガイドにまとめました。ガイドを「型の活用ガイド」「流（進め方）ガイド」「技の全体ガイド」に改題し、型の構成・使い分け・進め方・CLI の案内の担当を整理しました。ガイドの ID は変わりません（PJR-V6SP）。
+- `git-branching-standard` と `branch-workflow-guide` に、同じリポジトリで複数の project を並べるときの project ごとの常設の作業ツリーの置き場・作り方・`external_projects` の設定と、`../worktrees/` を一時の worktree 専用とする理由を書きました（PJR-5BPK）。その端末で主に扱う project を本体の作業ツリーに置き、置き場が既定と違う worktree ではその worktree の手元の設定で `external_projects` の `path` を差し替える形に改めました（PJR-QX7H）。
+- 登録簿運用ガイドに、夜間の仕組み（routine・Job・`orchestrator night`）の層と役割、手で流すときと定期の実行の使い分けを足しました（PJR-C19H）。
+- 入門ガイドの日本語版・英語版に、OS ごとの前提と agent の CLI の導入・ログインの手順を集め、README と入門ガイドの Node.js の最低の版を 22.17 以上にそろえました（PJR-G6Y7）。
+
+### 非推奨
+
+- CLI の互換の指定（`exec run --agent-config`、`register wait --conclusion`、`build --scope`、`grade run --stage-1-executor`、`init --devcontainer-preset none` / `-`、`*-authoring` の手本を 2 個目以降の `--target` に並べる入力）を非推奨にし、標準エラーに正規の指定への置き換えの例を出すようにしました。この版では引き続き受け付けます。外す版は未定です（PJR-41MS）。
+- `exec scaffold` を非推奨にしました。provider を指定したときは `config scaffold --provider <name>`、省略したときは `config scaffold --viewpoints` への移行を警告します。これまでの動きは保ちます（PJR-C67R）。
+- `exec run --archive-on-success` と、`exec archive` の保存の操作（`--delete` なし）を非推奨にし、働きが無いことと、実行記録が通常の run のディレクトリに残ることを警告するようにしました。`exec archive --delete` の動きは変わりません（PJR-8R22）。
+- `specdojo index kata-column` の `--check` なしの実行を非推奨にし、標準エラーへ警告を出すようにしました。「型」の列は `specdojo build --only index` で更新します。`--check` は鮮度の検査として残します（PJR-53TK）。
+- `kata list`・`kata show`・`kata status` の働きの無い `--dry-run` を非推奨にし、ヘルプから隠しました。指定すると警告を出します。次の互換性を変えられる版で外す予定のため、呼び出しから外してください（PJR-1J3X）。
+- 古い見出し「進め方と実践の型の適用」「新しく作る実践の型」は引き続き読みますが、非推奨です。外す版は未定です（PJR-1SN2）。
+
+### 不具合修正
+
+- `exec run` で、edit の executor が何も変えず、最後のメッセージも空のまま終了コード 0 で終わった実行を成功とせず、項目を waiting にして理由（agy の「no output produced」など既知の stderr を含む）を `block_reason` に記録するようにしました。executor と reporter の stderr は、終了コードによらず実行の記録に残します（PJR-B0TV）。
+- 登録簿の専用ブランチを有効にした project で、waiting の項目を再開すると、runner が worktree に残した個票と実行の記録（`pipeline-state.json`・result・evidence）が統合先とぶつかって止まる不具合を直しました。`--resume` は worktree を統合先と同期する前に登録簿の専用ブランチを取り込み、解けない衝突では衝突したファイルを示して止まります（PJR-XQHG）。
+- `grade run --commit` が、完了時に消した対象の文書の追跡済みの pipeline の JSON を、結果と criteria と同じ commit に含めるようにしました。削除が作業ツリーに残りません（PJR-T8EP）。
+- 外部の project への `register add --batch` が `pjr-undefined-template` で落ちる不具合を直し、全項目を一括で起票できるようにしました（PJR-SS31）。
+- `exec run --auto --strategy` の不正な値を、scheduler と同じ誤りで拒むようにし、名簿の schema から未実装の `dependency-first`・`manual` を外しました（PJR-JSSA）。
+- routine の実行履歴の schema（`routine-run.schema.yaml`）に、実装が書き出す任意の項目 `skip_reason`（`busy`・`precondition`）と `retry_pending` を足しました（PJR-B3BV）。
+- agy のセッションの Windows の許可のパスを公式の照合の規則（ドライブ文字を除き、区切りを `/` にそろえる）に合わせ、ドライブ直下の作業の場所を正しく渡すようにしました（PJR-GEZE）。
+- agy の edit の headless の実行で、許可に無いコマンドで作業全体が打ち切られないよう、コマンドを `command(*)` で広く許し、危ない操作を deny で止める形にしました（既存のプロファイルにも起動時に適用します）。`config scaffold` のヘルプの provider の一覧に antigravity を足しました（PJR-X0TD）。
+- 本体の checkout の hook・実行記録の CI の検査・routine・grade が prj-0001 の決め打ちに頼らないようにし、別の project を主にして prj-0001 を外部に置く構成で動くようにしました（PJR-BPYT）。
+- `@specdojo/docs-lint` を 0.6.0 に、`@specdojo/docs-site` を 0.9.0 にしました。docs-lint は MD062 の規則を含み、docs-site は worktree ごとの手元の設定の読み込み、曖昧な doc id の扱い、ガイドの改題に合わせたサイドバーの見出しを含みます。
+
 ### 依存関係
 
 - `@specdojo/docs-site` の markdown-it を 15.0.3 へ更新しました。D2 の図の抽出の結果は変わりません（PJR-R8Q3）。

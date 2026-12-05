@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_b6e6e8911a314075b16b3c72b468abdd
+  ts: "2026-12-05T05:14:07Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 本体の hook や設定が prj-0001 を決め打ちし、prj-0001 を外部の project にした checkout で動かない
+    - field: description
+      from: ""
+      to: lefthook.yml・index-config.yaml・routine の cron・tools/grade が --project prj-0001 などを決め打ちしており、prj-0002 を主にし prj-0001 を external\_projects にした checkout（prj-0002 の PJR-7QR8）で hook などが止まる
+    - field: input
+      from: ""
+      to: '["由来: prj-0002 の PJR-7QR8（prj-0002 の develop の設定を、`current_project` を prj-0002 にし prj-0001 を `external_projects` として宣言する形に直す、期限 12/17）の洗い出しから切り出した（2026-12-05、indie の判断）。本体のファイルを prj-0002 の develop だけで変えると取り込みのたびに衝突するため、prj-0001 で直す。","prj-0001 の develop で prj-0001 を決め打ちしている箇所: lefthook.yml の 9 行目（git --project prj-0001 --warn-unlocked）・14〜15 行目（register branch-guard --project prj-0001 と prj-0001 の登録簿の glob）・106 行目（pre-push の check-run-record-layout-push と check-register-push の --project prj-0001）、.specdojo/index-config.yaml の 26 行目（prj-0001 の pm-review-viewpoints.yaml）、.devcontainer/specdojo-routine.cron の 14 行目（routine run --project prj-0001）、tools/grade/run-per-document.sh の既定の project。","とくに pre-push の hook は、prj-0002 の作業ツリーで projects.prj-0001 を外すと prj-0001 を解決できず、guarded-push が止まるおそれがある。.github/workflows/onboarding.yml の --project prj-0001 は新しいリポジトリでの検証のため、影響があるかは prj-0001 で確かめる。","直し方（`current_project` を使う、project の一覧から決める、主の project の記録だけを検査する、など）は prj-0001 で決める。prj-0002 の 7QR8 は、これと prj-0001 の PJR-QX7H（worktree ごとの手元の設定）が prj-0002 の develop に入ってから設定を反映する。","起票の経路: prj-0002 の作業ツリーの CLI（0.12.0）は、prj-0001 の同期ブランチの agent-members.yaml の antigravity の member を拒んで起票できなかったため、prj-0001 の作業ツリーの CLI で起票した。"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_9e7ecd2f61c94a0c821a3d199f806cbf
+  ts: "2026-12-05T05:19:20Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: indie の判断（案 A・担当 DEV・期限 12/17、2026-12-05）と、オーケストレーターが確かめた決め打ちの箇所を書く
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: difficulty
+      from: "-"
+      to: hard
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_b6e6e8911a314075b16b3c72b468abdd
+- v: 1
+  id: reg_6e5d92fbb59a4d1fb64c260b6738173c
+  ts: "2026-12-05T05:20:24Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_9e7ecd2f61c94a0c821a3d199f806cbf
+- v: 1
+  id: reg_5815365f82d4422090bd117e712884f9
+  ts: "2026-12-05T05:39:43Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_6e5d92fbb59a4d1fb64c260b6738173c
+- v: 1
+  id: reg_2971ecf656e1452ead88df54e612e692
+  ts: "2026-12-05T05:41:17Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_5815365f82d4422090bd117e712884f9
+- v: 1
+  id: reg_d7f99a0fbe4e41469a7ed1c28d5c4319
+  ts: "2026-12-05T05:47:40Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2971ecf656e1452ead88df54e612e692
+- v: 1
+  id: reg_01743366fd8b4e6cb1751e4666fcc461
+  ts: "2026-12-05T08:05:47Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で実装（親の検証は統合テストを含め通過）。保護された設定は feature/prj-0001/all-projects-hooks で反映し develop に取り込んだ（215a00ccc0）。反映後に git 警告・branch-guard・pre-push の 2 検査・exec validate --all-projects・index build（glob で件数同じ）・routine run --due --dry-run・lefthook の pre-commit を流して確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: hook・CI・routine・grade・index の prj-0001 の決め打ちを --all-projects・current_project・glob に直し、保護された設定を反映した
+  previous_event_id: reg_d7f99a0fbe4e41469a7ed1c28d5c4319

@@ -1,4 +1,12 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  globSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { load } from "../shared/yaml.js";
 import { readSpecdojoNamespace } from "./frontmatter-namespace.js";
@@ -44,7 +52,7 @@ export interface CollectFromSpec {
 }
 
 export interface NestedIdFile {
-  file: string; // relative to repo root
+  file: string; // path or glob relative to repo root
   collect_from: CollectFromSpec[];
 }
 
@@ -428,9 +436,10 @@ export function collectDocIndex(
   const nestedMap = new Map<string, CollectFromSpec[]>();
   for (const entry of config.nested_id_files ?? []) {
     if (entry.file && Array.isArray(entry.collect_from)) {
-      const absPath = join(repoRoot, entry.file);
-      const scanRelPath = relative(rootDir, absPath).replace(/\\/g, "/");
-      nestedMap.set(scanRelPath, entry.collect_from);
+      for (const file of globSync(entry.file, { cwd: repoRoot })) {
+        const scanRelPath = relative(rootDir, join(repoRoot, file)).replace(/\\/g, "/");
+        nestedMap.set(scanRelPath, entry.collect_from);
+      }
     }
   }
 

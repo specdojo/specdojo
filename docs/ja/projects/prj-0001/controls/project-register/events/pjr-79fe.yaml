@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_42dd8030fae449a2b97ba525585caaa6
+  ts: "2026-12-05T04:58:59Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: v0.13.0 をリリースする
+    - field: description
+      from: ""
+      to: v0.12.0 の後に close した項目の CHANGELOG の事項を 0.13.0 の節にまとめて版を上げ、検査と配布物の試しを通し、main への PR の本文を用意する。別の Windows の端末での複数人の開発の試験の前に出す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: 別の Windows の端末での複数人の開発の試験の前に v0.13.0 をリリースする。PJR-SS31 と PJR-BEQ7 の実装（PJR-QTTK・PJR-3D3D）も含める。担当は DEV、期限は 12/17","含める主な項目: PJR-QX7H（手元の設定を worktree ごとに）、PJR-6ZXW（2 つの clone の統合テスト）、PJR-SS31（外部の project への --batch）、PJR-QTTK・PJR-3D3D（古くなった文書に気づく仕組み）、PJR-KGZY（リポジトリと doc id の共通の解決）、PJR-JSSA（fifo の順など）、PJR-1SN2（語と見出しの置き換え）、PJR-B3BV、PJR-R8Q3（vitest 5・markdown-it 15・actions v7）、PJR-GEZE（agy の Windows のパス）など","前回の手順は PJR-0RMV（v0.12.0）。npm の公開・タグの push・main への merge は利用者が行う"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+- v: 1
+  id: reg_504125f5418a4aec87b6e180e85bff6e
+  ts: "2026-12-05T04:59:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 含める項目が close してから流すため
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D"]'
+  previous_event_id: reg_42dd8030fae449a2b97ba525585caaa6
+- v: 1
+  id: reg_7037dbd74dff4e2ea21d06761ffeae65
+  ts: "2026-12-05T05:19:30Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: BPYT も v0.13.0 に含めるため
+  changes:
+    - field: depends_on
+      from: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D"]'
+      to: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D","PJR-BPYT"]'
+  previous_event_id: reg_504125f5418a4aec87b6e180e85bff6e
+- v: 1
+  id: reg_ebb9959e70be473a9c0b61869beb57b2
+  ts: "2026-12-05T08:06:50Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7037dbd74dff4e2ea21d06761ffeae65
+- v: 1
+  id: reg_e716ca823fd145668add8dac58791bd6
+  ts: "2026-12-05T08:11:41Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ebb9959e70be473a9c0b61869beb57b2
+- v: 1
+  id: reg_e81ad32a60c24e9d892bea54b753eb0f
+  ts: "2026-12-05T08:45:46Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 版の反映・リリース前の検査・配布物の確かめの結果を記録
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 検査（オーケストレーターが確かめる）
+    - field: section
+      from: ""
+      to: 配布物を確かめる手順
+  previous_event_id: reg_e716ca823fd145668add8dac58791bd6
+- v: 1
+  id: reg_d00cab72f51e47d69d0b3b9c06d97e21
+  ts: "2026-12-05T09:56:51Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "版の反映と検査（check:release・audit・docs:build・tarball の導入）を確かめ、PR #50 の Windows のテストの失敗を直して CI を通した。利用者が merge・タグの push・npm の承認を行った。公開の 3 つの workflow と Pages の deploy は success、npm の latest は 3 つとも新しい版で provenance あり、npm から入れた 0.13.0 で init・register add・kata list・trace touched --help・config show が通った。CodeQL の既存の警告は PJR-FY4Q で扱う"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "v0.13.0 を公開した（specdojo 0.13.0・@specdojo/docs-site 0.9.0・@specdojo/docs-lint 0.6.0。PR #50 を main に merge し 214a645629 にタグ）"
+  previous_event_id: reg_e81ad32a60c24e9d892bea54b753eb0f

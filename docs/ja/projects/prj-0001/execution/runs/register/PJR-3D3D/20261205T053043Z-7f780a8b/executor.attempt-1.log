@@ -1,0 +1,36 @@
+## PJR-3D3D：実装の結果
+
+BEQ7 で決めた 4 か所での通知のうち、2 つは動く形で足しました：dashboard と夜の朝報告です。残る commit の hook と CI は、実体となるコマンド `trace touched` までできています。ただ `lefthook.yml` と `.github/workflows/` は保護された設定で executor は変えられないため、まだつながっていません。案を個票に書いたので、反映を承認していただく必要があります。そのため `completion_status` は `incomplete` にしています。
+
+### 足したもの
+
+- **`trace touched`**：変更が `status: ready` の文書の根拠（`evidence_refs` のファイルと `symbol`）に触れると、どの文書の根拠かを警告します。
+  - commit の hook からは `--staged`、CI からは `--base <rev>` で呼びます。CI では `--format github` で注記を出します。
+  - 警告しても終了コードは 0 です。1 になるのはコマンド自体が失敗したときだけです。
+  - 整形だけの変更や、`symbol` の宣言に届かない変更では警告しません。ファイルを消した変更は警告します。
+  - 対象は、実行したリポジトリにある根拠だけです。宣言したリポジトリ（`<repo>:<path>`）の根拠は、そのリポジトリの hook と CI で確かめる前提です。
+- **dashboard**：「Grade」の章に「根拠が変わった文書」の小節を足し、件数と一覧を出します。
+- **朝報告**：`trace stale --report` で、根拠が変わった文書の一覧を `execution/reports/trace-stale/` に書きます。
+- **routine**：`rtn-trace-stale-report`（毎朝 6 時）を `enabled: false` で足しました。有効にするかはご判断ください。
+  - 既存の夜の routine に段を足さなかったのは、どれも統合テストや grade を流す job で目的が違うためです。
+  - 毎時の dashboard の routine に足すと、朝報告が 1 日 24 件になります。
+- **ガイド**：コマンドリファレンス、routine の運用ガイド、レビューガイドに、警告の見方と記録を更新する手順を書きました。
+- **個票**：作業内容の表、対応結果、hook と CI の案（workflow は全文）、CHANGELOG の文案を書きました。hook と CI の案には PJR-BPYT の決定に合わせて `--project` を付けていません。
+
+このリポジトリで `--base HEAD~30` を流すと、`src/exec/worktree.ts` を根拠にする ready の文書 2 件が警告に出ました。`--staged` は 0.9 秒ほどで終わります。
+
+### 検証
+
+- 単体テストは新しい 11 件と、dashboard・trace の既存テストを含めて 125 件すべて通りました。
+- `tsc` の型検査、ESLint、prettier、markdownlint、`validate:history-links`、`routine validate` も通りました。
+- ESLint の警告が 1 件あります。`src/dashboard/dashboard.ts` はもともと 1,000 行を超えていて、今回 1 行増えたためです。小節の中身は別のファイルに分けています。
+- 親の runner が流す検査（`typecheck`、`lint:ts`、`test:unit`、`lint:md` など）は、規約どおり sandbox では流していません。
+
+### 確認していただきたいこと
+
+- **保護された設定の反映**：`lefthook.yml` の段と `.github/workflows/trace-touched.yml` の案は、個票の「保護された設定の案」の節にあります。反映後、ready の文書の根拠を変える commit で hook の警告が、PR で注記が出ることを確かめてください。
+- **試しの朝報告を消す**：`docs/ja/projects/prj-0001/execution/reports/trace-stale/trace-stale-20261205T054936Z.md` が作業ツリーに残っています。sandbox で削除できなかったので、commit に含めず消してください。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"`trace touched`（`--staged`・`--base <rev>`・`--format github`）、`trace stale --report` の朝報告、dashboard の「根拠が変わった文書」の小節、`rtn-trace-stale-report`（`enabled: false`）、単体テスト 11 件、ガイド 3 件と個票を更新した。commit の hook と CI は保護された設定（`lefthook.yml`・`.github/workflows/`）のため executor では接続できず、案を個票に書いて人の反映待ちとした。","handoff":["保護された設定の反映（オーケストレーターが利用者の承認のもとで行う）: `lefthook.yml` の `pre-commit.commands` に `trace-touched-warning`（`skip: [{ref: project/*/sync/*}]`、`run: \"[ ! -f dist/specdojo.js ] || node dist/specdojo.js trace touched --staged || true\"`）を足す。`.github/workflows/trace-touched.yml` を足す。全文は個票 `pjr-3d3d-trace-stale-notify.md` の「保護された設定の案」の節にある。PJR-BPYT の決定に合わせて `--project` は付けていない。","反映後に確かめること: ready の文書の根拠を変える commit で hook の警告が出ること。PR で GitHub Actions の注記が出て、workflow が失敗にならないこと（`continue-on-error: true`）。","`rtn-trace-stale-report`（毎朝 6 時、`action.kind: specdojo`、`args: [trace, stale, --report]`）は `enabled: false` で足した。有効にするかは人が決める。既存の夜の routine に段を足さなかった理由: 既存のものはどれも job（統合テスト・grade・翻訳）で目的が違う。毎時の dashboard に足すと朝報告が 1 日 24 件になる。","試しに書いた朝報告 `docs/ja/projects/prj-0001/execution/reports/trace-stale/trace-stale-20261205T054936Z.md` が作業ツリーに残っている（sandbox で削除できなかった）。commit に含めず消す。","`src/dashboard/dashboard.ts` は以前から ESLint の `max-lines` の警告（1,000 行超）があり、今回 1 行増えた。小節の本体は `src/dashboard/trace-stale.ts` に分けてある。","CHANGELOG に書く事項（区分: 追加）: `trace touched` を足しました。commit の hook（`--staged`）と CI（`--base <rev>`、`--format github`）から呼び、変更が `status: ready` の文書の根拠（`evidence_refs` のファイルと `symbol`）に触れるとき、どの文書の根拠かを警告します。整形だけの変更では警告せず、commit や CI は止めません。`trace stale --report` で根拠が変わった文書の一覧を朝報告に書け、dashboard の「Grade」の章にも件数と一覧を出します（PJR-3D3D）。"],"validations":[{"command":"npx vitest run tests/src/dashboard tests/src/trace tests/src/shared/evidence-hash.test.ts","status":"passed","summary":"9 files, 125 tests passed (new tests/src/trace/touched.test.ts: 11)"},{"command":"npx tsc -p tsconfig.build.json --noEmit","status":"passed","summary":"no type errors in src"},{"command":"npx eslint src/trace src/dashboard/trace-stale.ts src/dashboard/dashboard.ts src/shared/evidence-hash.ts tests/src/trace/touched.test.ts","status":"passed","summary":"0 errors; 1 existing max-lines warning on src/dashboard/dashboard.ts (1132 lines)"},{"command":"npx prettier --check src/trace src/dashboard src/shared/evidence-hash.ts tests/src/trace docs/ja/projects/prj-0001/routines/rtn-trace-stale-report.yaml","status":"passed","summary":"All matched files use Prettier code style"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint (changed ticket, routine guide, review guide, command reference)","status":"passed","summary":"exit 0 after prettier --write"},{"command":"npm run -s validate:history-links","status":"passed","summary":"exit 0 (ticket pjr-3d3d changed)"},{"command":"npx tsx src/specdojo.ts routine validate --project prj-0001","status":"passed","summary":"Validated: 13 routine(s), 0 error(s)"},{"command":"npx tsx src/specdojo.ts trace touched --project prj-0001 --base HEAD~30","status":"passed","summary":"changed=122 ready=12 touched=2; --staged runs in about 0.9s"}]}
+</specdojo_executor_evidence>

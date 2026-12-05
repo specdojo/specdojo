@@ -528,6 +528,7 @@ async function runGradeUnlocked(
           criteriaDirectory: join(executionPath, "grade", "criteria"),
           resultsDirectory: join(executionPath, "grade", "results"),
           project: projectId,
+          runId: opts.runId,
           now: new Date(document.appliedAt),
         };
         // Persist sidecars and this document's state deletion before applying them, so an

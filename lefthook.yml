@@ -6,13 +6,20 @@ pre-commit:
     # run の最中に specdojo git を通さない commit を警告する（PJR-30SA）。警告だけで commit は止めない。
     # hook の入口を devDependency に頼らせないため、tsx ではなく build 済みの dist を使い、無ければ何もしない。
     git-lock-warning:
-      run: "[ -f dist/specdojo.js ] && node dist/specdojo.js git --project prj-0001 --warn-unlocked || true"
+      run: "[ -f dist/specdojo.js ] && node dist/specdojo.js git --all-projects --warn-unlocked || true"
 
     # register_sync を有効にしたため、develop などで個票・イベントを直接変える commit を止める。
     # 登録簿の専用ブランチの上では通す。hook の入口を devDependency に頼らせないため dist を使い、無ければ何もしない。
     register-branch-guard:
-      glob: "docs/ja/projects/prj-0001/{controls/project-register,execution/exec/events}/**"
-      run: "[ ! -f dist/specdojo.js ] || node dist/specdojo.js register branch-guard --project prj-0001 --staged"
+      glob: "docs/ja/projects/*/{controls/project-register,execution/exec/events}/**"
+      run: "[ ! -f dist/specdojo.js ] || node dist/specdojo.js register branch-guard --all-projects --staged"
+
+    # 変更が ready の文書の根拠（evidence_refs）に触れるときに警告する（PJR-3D3D・BEQ7）。
+    # 警告だけで commit は止めない。hook の入口を devDependency に頼らせないため build 済みの dist を使い、無ければ何もしない。
+    trace-touched-warning:
+      skip:
+        - ref: project/*/sync/*
+      run: "[ ! -f dist/specdojo.js ] || node dist/specdojo.js trace touched --staged || true"
 
     # docs-build（vitepress build）は rendering pages 時にメモリを大量消費し、
     # 環境によっては OOM (exit 137) で commit がブロックされるため pre-commit から外す。
@@ -103,7 +110,7 @@ pre-push:
     # 実行記録の配置の検査（PJR-1ZQK、CI の Check execution record layout と同じ）と、register のブランチへの
     # push の検査（PJR-FBP0、CI の Check register branch push と同じ）を 1 つにまとめる。
     protect-main:
-      run: input="$(cat)"; printf '%s\n' "$input" | node tools/protect-main-push.mjs && printf '%s\n' "$input" | node tools/check-run-record-layout-push.mjs --project prj-0001 && printf '%s\n' "$input" | node tools/check-register-push.mjs --project prj-0001
+      run: input="$(cat)"; printf '%s\n' "$input" | node tools/protect-main-push.mjs && printf '%s\n' "$input" | node tools/check-run-record-layout-push.mjs --all-projects && printf '%s\n' "$input" | node tools/check-register-push.mjs --all-projects
       use_stdin: true
 
 # specdojo の bin は dist/specdojo.js を指すため、merge / checkout で src が更新された

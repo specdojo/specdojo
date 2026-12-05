@@ -22,6 +22,7 @@ import {
   type RepoResolverContext,
 } from "../shared/repo-resolver.js";
 import { isBundledPackagePath } from "../shared/package-paths.js";
+import { symbolPathProblem, symbolProblem } from "../shared/evidence-hash.js";
 import {
   buildMarkdown,
   isRecord,
@@ -509,6 +510,8 @@ const OVERLY_BROAD_EVIDENCE_PATHS = new Set([
   ".specdojo",
 ]);
 
+const EVIDENCE_SYMBOL_RE = /^[A-Za-z_$][\w$]*(?:\.#?[A-Za-z_$][\w$]*)?$/;
+
 // Validate one item's evidence_refs. A `<repo>:<path>` value names a declared repository and
 // the existence and re-export checks run inside that repository (shared/repo-resolver.ts).
 function validateEvidenceRefs(
@@ -566,10 +569,24 @@ function validateEvidenceRefs(
         );
         continue;
       }
-      if (evidencePaths.has(evidencePath)) {
-        errors.push(`${filePath}: ${item.local_id}: duplicate evidence_refs path: ${evidencePath}`);
+      let symbol: string | undefined;
+      if (rawRef.symbol !== undefined) {
+        if (typeof rawRef.symbol !== "string" || !EVIDENCE_SYMBOL_RE.test(rawRef.symbol)) {
+          errors.push(
+            `${filePath}: ${item.local_id}: evidence_refs symbol must be an identifier or Class.member: ${String(rawRef.symbol)}`,
+          );
+        } else {
+          symbol = rawRef.symbol;
+        }
+      }
+      // The same file may be referenced once per symbol.
+      const evidenceKey = symbol ? `${evidencePath}#${symbol}` : evidencePath;
+      if (evidencePaths.has(evidenceKey)) {
+        errors.push(
+          `${filePath}: ${item.local_id}: duplicate evidence_refs path: ${symbol ? `${evidencePath} (symbol ${symbol})` : evidencePath}`,
+        );
       } else {
-        evidencePaths.add(evidencePath);
+        evidencePaths.add(evidenceKey);
       }
       if (OVERLY_BROAD_EVIDENCE_PATHS.has(evidenceRelative)) {
         errors.push(
@@ -600,6 +617,16 @@ function validateEvidenceRefs(
         errors.push(
           `${filePath}: ${item.local_id}: evidence_refs path does not exist: ${evidencePath}`,
         );
+      } else if (symbol !== undefined) {
+        // Without the checkout (no repoRoot), only the file type can be checked.
+        const problem = evidenceAbsolute
+          ? statSync(evidenceAbsolute).isFile()
+            ? symbolProblem(evidenceAbsolute, symbol)
+            : "symbol requires a file path, not a directory"
+          : symbolPathProblem(evidenceRelative);
+        if (problem) {
+          errors.push(`${filePath}: ${item.local_id}: evidence_refs ${evidencePath}: ${problem}`);
+        }
       } else if (evidenceAbsolute && isReExportOnlyFile(evidenceAbsolute)) {
         warnings.push(
           `${filePath}: ${item.local_id}: evidence_refs path contains only re-exports (re-export だけ): ${evidencePath}; reference the implementation body`,

@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0e3adb09ee484eeeb94dc63bdcd6c2dd
+  ts: "2026-12-05T04:58:15Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 古くなった文書を commit の hook・CI・dashboard・夜の routine で知らせる（BEQ7 の 2）
+    - field: description
+      from: ""
+      to: 照らした版の記録と古くなった文書の一覧（BEQ7 の 1）を使い、変更が ready の文書の根拠に触れることを commit の hook と CI で警告し、dashboard と夜の routine に一覧を出す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: BEQ7 を推奨どおり決め、実装を 2 件の todo に分けて v0.13.0 に含める。担当は ARC、期限は 12/17","BEQ7 の決定: commit の hook と CI は、変更が ready の文書の根拠に触れることを警告する（止めない）。dashboard と夜の routine にも一覧を出す","この項目は、照らした版の記録と一覧のコマンドを作る todo（BEQ7 の 1）の後に流す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-BEQ7"]'
+- v: 1
+  id: reg_f82a070da837461d8e2e3c2fceada414
+  ts: "2026-12-05T04:58:46Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 照らした版の記録と一覧を使うため
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-QTTK"]'
+  previous_event_id: reg_0e3adb09ee484eeeb94dc63bdcd6c2dd
+- v: 1
+  id: reg_919e96f1f3bd4746a16b6443ee6bc3d8
+  ts: "2026-12-05T05:30:59Z"
+  action: start
+  actor: carbon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f82a070da837461d8e2e3c2fceada414
+- v: 1
+  id: reg_7bbe364395444a2299d9204265d3bc4a
+  ts: "2026-12-05T05:52:57Z"
+  action: wait
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: `trace touched`（`--staged`・`--base <rev>`・`--format github`）、`trace stale --report` の朝報告、dashboard の「根拠が変わった文書」の小節、`rtn-trace-stale-report`（`enabled: false`）、単体テスト 11 件、ガ…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: `trace touched`（`--staged`・`--base <rev>`・`--format github`）、`trace stale --report` の朝報告、dashboard の「根拠が変わった文書」の小節、`rtn-trace-stale-report`（`enabled: false`）、単体テスト 11 件、ガ…"
+  previous_event_id: reg_919e96f1f3bd4746a16b6443ee6bc3d8
+- v: 1
+  id: reg_3a190c0566bf4322910010288640502b
+  ts: "2026-12-05T05:54:32Z"
+  action: start
+  actor: carbon-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: `trace touched`（`--staged`・`--base <rev>`・`--format github`）、`trace stale --report` の朝報告、dashboard の「根拠が変わった文書」の小節、`rtn-trace-stale-report`（`enabled: false`）、単体テスト 11 件、ガ…"
+      to: "-"
+  previous_event_id: reg_7bbe364395444a2299d9204265d3bc4a
+- v: 1
+  id: reg_1b6dc36a407c406d86da5646e754ca31
+  ts: "2026-12-05T05:58:13Z"
+  action: review
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: carbon-executor -> opus-executor at 2026-12-05T05:55:12.139Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3a190c0566bf4322910010288640502b
+- v: 1
+  id: reg_eaa436a22b3342bc8748b5ebf62f5900
+  ts: "2026-12-05T08:05:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で実装し、executor から再開して報告を完了にした（親の検証は統合テストを含め通過）。hook と workflow は feature/prj-0001/all-projects-hooks で反映し develop に取り込んだ（215a00ccc0）。trace touched --staged と --base HEAD~30 --format github（警告 3 件・終了コード 0）を流して確かめた。試しの朝報告は消した。rtn-trace-stale-report を有効にするかは人が決める
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "trace touched・dashboard の小節・trace stale --report と rtn-trace-stale-report（enabled: false）を足し、pre-commit の警告と CI の workflow を反映した"
+  previous_event_id: reg_1b6dc36a407c406d86da5646e754ca31

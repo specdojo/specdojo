@@ -1,4 +1,5 @@
 import { scheduleTaskContext } from "../shared/schedule-task-id.js";
+import { localProjectIds } from "../shared/local-projects.js";
 import { type Command, Option } from "commander";
 import { existsSync } from "node:fs";
 import { join, resolve as pathResolve } from "node:path";
@@ -13,6 +14,7 @@ import {
 } from "../shared/provider-scaffold.js";
 import {
   assertValidExecActor,
+  getProjectExecutionPath,
   getProjectRegisterPath,
   getProjectRoutinesPath,
   loadConfig,
@@ -251,6 +253,11 @@ export function registerExecCommands(program: Command): void {
     .command("validate")
     .description("Validate schedule, events and run record layout");
   addProjectOptions(vcmd);
+  vcmd.addOption(
+    new Option("--all-projects", "With --records-only, check every local project").conflicts(
+      "project",
+    ),
+  );
   vcmd.option("--records-only", "Check only run record layout and runtime lock exclusion", false);
   vcmd.addOption(
     new Option("--schedule-only", "Check only schedule and events (used before running tasks)")
@@ -268,32 +275,49 @@ export function registerExecCommands(program: Command): void {
   );
   vcmd.action((opts) => {
     try {
-      const { schedulePath, catalogPath, executionPath } = resolveProjectContext(opts);
-      const { config } = loadConfig();
-      const project = config?.projects[resolveProjectId(opts)];
-      const routinesPath = project && getProjectRoutinesPath(project);
+      if (opts.allProjects && !opts.recordsOnly)
+        throw new Error("--all-projects requires --records-only");
       if (opts.commit !== undefined && !opts.recordsOnly)
         throw new Error("--commit requires --records-only");
+      const { config } = loadConfig();
+      if (opts.recordsOnly) {
+        const ids = opts.allProjects ? localProjectIds(config) : [resolveProjectId(opts)];
+        let ok = true;
+        for (const id of ids) {
+          const project = config?.projects[id];
+          const executionPath = opts.allProjects
+            ? pathResolve(specdojoRootDir(), getProjectExecutionPath(project!))
+            : resolveProjectContext(opts).executionPath;
+          const routinesPath = project && getProjectRoutinesPath(project);
+          const layoutOptions = {
+            executionPath,
+            repoRoot: specdojoRootDir(),
+            ...(routinesPath ? { routinesPath: pathResolve(specdojoRootDir(), routinesPath) } : {}),
+          };
+          const issues =
+            typeof opts.commit === "string"
+              ? validateRunRecordLayoutAtCommit({ ...layoutOptions, commit: opts.commit })
+              : validateRunRecordLayout(layoutOptions);
+          for (const issue of issues)
+            process.stdout.write(`ERROR: ${issue.path}: [${issue.reason}] ${issue.message}\n`);
+          if (!issues.length)
+            process.stdout.write(
+              `OK: run record layout validation passed${opts.allProjects ? ` [${id}]` : ""}${typeof opts.commit === "string" ? ` (${opts.commit})` : ""}\n`,
+            );
+          ok = ok && issues.length === 0;
+        }
+        exitWithCode(ok);
+        return;
+      }
+      const { schedulePath, catalogPath, executionPath } = resolveProjectContext(opts);
+      const project = config?.projects[resolveProjectId(opts)];
+      const routinesPath = project && getProjectRoutinesPath(project);
       const layoutOptions = {
         executionPath,
         repoRoot: specdojoRootDir(),
         ...(routinesPath ? { routinesPath: pathResolve(specdojoRootDir(), routinesPath) } : {}),
       };
-      const layoutIssues = opts.scheduleOnly
-        ? []
-        : typeof opts.commit === "string"
-          ? validateRunRecordLayoutAtCommit({ ...layoutOptions, commit: opts.commit })
-          : validateRunRecordLayout(layoutOptions);
-      if (opts.recordsOnly) {
-        for (const issue of layoutIssues)
-          process.stdout.write(`ERROR: ${issue.path}: [${issue.reason}] ${issue.message}\n`);
-        if (!layoutIssues.length)
-          process.stdout.write(
-            `OK: run record layout validation passed${typeof opts.commit === "string" ? ` (${opts.commit})` : ""}\n`,
-          );
-        exitWithCode(layoutIssues.length === 0);
-        return;
-      }
+      const layoutIssues = opts.scheduleOnly ? [] : validateRunRecordLayout(layoutOptions);
       const res = validateAll(schedulePath, {
         listHistoricalEvents: opts.listHistoricalEvents === true,
       });

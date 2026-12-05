@@ -27,6 +27,15 @@ function makeFixture(): {
 } {
   const root = mkdtempSync(join(tmpdir(), "specdojo-grade-per-document-"));
   fixtureDirectories.push(root);
+  mkdirSync(join(root, ".specdojo"));
+  writeFileSync(
+    join(root, ".specdojo/specdojo.config.json"),
+    JSON.stringify({
+      version: 1,
+      current_project: "prj-0001",
+      projects: { "prj-0001": {} },
+    }),
+  );
   const rulebooks = join(root, "docs/ja/specdojo/rulebooks");
   const target = join(rulebooks, "fixture-rulebook.md");
   const secondTarget = join(rulebooks, "fixture-second-rulebook.md");
@@ -244,6 +253,7 @@ function runPipeline(
       encoding: "utf8",
       env: {
         ...process.env,
+        SPECDOJO_PROJECT: "",
         FAKE_STATE_FILE: fixture.stateFile,
         FAKE_RESULT_FILE: fixture.resultFile,
         FAKE_PIPELINE_STATE_FILE: fixture.pipelineStateFile,
@@ -253,6 +263,28 @@ function runPipeline(
     },
   );
 }
+
+describe("grade default project", () => {
+  it.each([
+    [{}, [], "prj-0002"],
+    [{ SPECDOJO_PROJECT: "env-project" }, [], "env-project"],
+    [{ SPECDOJO_PROJECT: "env-project" }, ["--project", "explicit"], "explicit"],
+  ] as const)("resolves the project consistently for dry-run", (env, args, expected) => {
+    const fixture = makeFixture();
+    writeFileSync(
+      join(fixture.root, ".specdojo/specdojo.config.json"),
+      JSON.stringify({
+        version: 1,
+        current_project: "prj-0002",
+        projects: { first: {}, "prj-0002": {}, "env-project": {}, explicit: {} },
+        external_projects: { "prj-0001": { path: "../absent", project_id: "prj-0001" } },
+      }),
+    );
+    const result = runPipeline(fixture, env, ["--dry-run", ...args]);
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain(`project=${expected}`);
+  });
+});
 
 function runDryRun(
   fixture: ReturnType<typeof makeFixture>,

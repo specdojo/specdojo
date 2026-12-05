@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4dbf8968408842759511536fd37fa30f
+  ts: "2026-12-05T09:27:49Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CodeQL の開いた警告 11 件を確かめ、直すか理由を付けて閉じる
+    - field: description
+      from: ""
+      to: "code scanning に開いたままの CodeQL の警告 11 件（js/incomplete-sanitization 2 件・js/shell-command-injection-from-environment 9 件）を 1 件ずつ確かめ、直すか、誤検知・想定どおりとして理由を付けて閉じる。v0.13.0 の PR #50 で CodeQL の確認が失敗として出た"
+    - field: input
+      from: ""
+      to: "[\"利用者の判断（2026-12-05）: v0.13.0 は CodeQL の警告を開いたままリリースし、警告は別の issue で 1 件ずつ確かめる。担当は DEV、期限は 12/17\",\"オーケストレーターの調べ（2026-12-05）: PR #50（develop → main）で CodeQL の確認が「10 new alerts including 1 high」で失敗した。開いた警告は #9・#11〜#20 の 11 件で、いずれも最新の検出は refs/heads/main にあり、12-03 以前から main にある。PR の差分で行が動いたため新しいものとして数えられたと見ている\",\"警告の一覧: #9 js/incomplete-sanitization src/commands/nightly-integration-tests.ts:105、#20 js/incomplete-sanitization src/commands/orchestrator.ts:113、#11 doctor.ts:43、#12 nightly-integration-tests.ts:208、#13 exec/parent-validation.ts:630、#14 exec/worktree-ops-commit.ts:727、#15 exec/worktree-process.ts:55、#16 register/external-project.ts:215、#17 shared/dist-freshness.ts:163、#18 update/system.ts:17、#19 update/system.ts:125（#11〜#19 は js/shell-command-injection-from-environment）\",\"オーケストレーターの見立て（確かめていない）: #20 は glob の特殊文字を逃がす前に \\\\ を / へ置き換えており、誤検知の見込み。#11〜#19 は手元の CLI が環境変数や手元のパスからコマンドを組んで起動するもので、多くは想定どおりの見込み。Windows で cmd.exe を介す platformSpawn の経路を含む\",\"運用メモの「依存とコードのセキュリティ検査」では CodeQL は止めない扱いで、結果は Security タブの code scanning に出る\"]"
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+- v: 1
+  id: reg_0de4dd233af4415b92e5b9bd6b29be55
+  ts: "2026-12-05T09:28:18Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 影響範囲と対応方針（完了条件）を埋める
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_4dbf8968408842759511536fd37fa30f
+- v: 1
+  id: reg_5e3f983db791425296800bd7b0a439ee
+  ts: "2026-12-05T10:02:46Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0de4dd233af4415b92e5b9bd6b29be55
+- v: 1
+  id: reg_fe5b3ae143f4445a99f20910949a4673
+  ts: "2026-12-05T10:13:06Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5e3f983db791425296800bd7b0a439ee
+- v: 1
+  id: reg_413c59f1573a4be5bd006ef4dc7941a4
+  ts: "2026-12-05T10:37:01Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "exec run で調べと直しを行い、親の検証（統合テストを含む 7 段）が通った。差分（nightly-integration-tests.ts の cell、orchestrator.ts と platform-spawn.ts の注記、テスト 3 ファイル）と対応結果の表を確かめた。#9 の解消の確認と #20・#11〜#19 の dismiss は、次の版を main に入れた後に利用者が行う"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: CodeQL の 11 件を確かめ、#9 を直し（表のセルで \ も逃がす）、#20 を誤検知、#11〜#19 を想定どおりと判断した。閉じる理由の文案は対応結果の表にある
+  previous_event_id: reg_fe5b3ae143f4445a99f20910949a4673

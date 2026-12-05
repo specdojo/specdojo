@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6zxw-multi-developer-integration-test
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T02:40:57Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T05:02:03Z"
+  conclusion: bare の remote と 2 つの clone で、並行の起票と状態遷移の rebase、拒まれた push の branch-push での回復、claim の取り合い、1 つの役割の member の claim と自動選択、develop への push の競合の 5 つの場面を確かめる統合テスト（tests/src/register/multi-developer.integration.test.ts）を足した。不具合は見つからなかった。実際の Windows の端末で確かめる 6 項目の手順の表と、作業ツリーの並び（オーケストレーターが追記）を個票に書いた
 ---
 
 # PJR-6ZXW 複数人での開発を、2 つの clone を使う統合テストで自動で確かめる
@@ -86,6 +88,15 @@ GitHub の権限・branch protection・PR の承認は、同じアカウント�
 ### 5.4. CHANGELOG に書く事項
 
 - なし（テストを足しただけで、利用者から見える振る舞いは変えていない）。
+
+### 5.5. Windows の端末の作業ツリーの並び（オーケストレーターの追記、2026-12-05）
+
+5.3 の手順は、利用者と決めた次の並びで行う。
+
+- 本体の作業ツリー（`specdojo`）で `project/prj-0002/develop` を checkout し、prj-0002（specdojo-lp）の作業を主に行う。`git switch project/prj-0002/develop`・`git pull`・`npm ci`・`npm run build` を流す。前提は prj-0002:PJR-7QR8（prj-0002 の設定で `current_project` を prj-0002 にし、prj-0001 を外部の project とする）。
+- prj-0001 は、要るときに worktree（`git worktree add ../specdojo-prj-0001 project/prj-0001/develop`）で置く。その worktree の `.specdojo/specdojo.local.config.json` に `{"version":1,"external_projects":{"prj-0002":{"path":"../specdojo"}}}` を置き、prj-0002 の置き場を差し替える。前提は PJR-QX7H（手元の設定を worktree ごとに持つ）と v0.13.0（PJR-79FE）。
+- `specdojo-lp`・`specdojo-assets` の clone は、本体と同じ深さに並べる。
+- `git config user.name` を `collab-a` と分かる名前にし、記帳は `--by collab-a` で行う。
 
 ## 6. 関連ドキュメント
 

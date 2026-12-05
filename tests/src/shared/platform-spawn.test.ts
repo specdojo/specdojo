@@ -31,6 +31,14 @@ describe("platformSpawn on POSIX", () => {
     expect(actual).toEqual({ command: "npm", args: ["run", "test:unit"] });
     expect(platformSpawnOptions(actual)).toEqual({});
   });
+
+  it("keeps environment-like metacharacters in argv rather than a shell command", () => {
+    const args = ["/tmp/a & b", "$(echo injected)", "100%PATH%", 'a"b', "line\nbreak"];
+    expect(platformSpawn("npm", args, { env: { ComSpec: "unused.exe" } })).toEqual({
+      command: "npm",
+      args,
+    });
+  });
 });
 
 describe("platformSpawn on Windows", () => {
@@ -53,6 +61,15 @@ describe("platformSpawn on Windows", () => {
     const actual = platformSpawn("npm.cmd", ["ci"], { env: {} });
 
     expect(actual.command).toBe("cmd.exe");
+  });
+
+  it("passes a trusted COMSPEC path as the executable without joining it to argv", () => {
+    const actual = platformSpawn("npm.cmd", ["ci"], {
+      env: { COMSPEC: "C:\\Program Files\\Command Processor\\cmd.exe" },
+    });
+
+    expect(actual.command).toBe("C:\\Program Files\\Command Processor\\cmd.exe");
+    expect(actual.args).toEqual(["/d", "/s", "/c", '"npm.cmd ^^^"ci^^^""']);
   });
 
   it("escapes spaces in the shim path and cmd.exe metacharacters in arguments", () => {

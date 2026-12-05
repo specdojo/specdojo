@@ -121,6 +121,7 @@ export type YamlPagesBuilder = (
 // CLI が無い worktree は準備のときもページを作らないため、作り直しも行わない。
 async function runWorktreeYamlPagesBuild(
   worktreePath: string,
+  sourceRootDir?: string,
 ): Promise<YamlPagesBuildResult | undefined> {
   const resolved = resolveWorktreeBuildCommand(worktreePath);
   if (!resolved) return undefined;
@@ -129,7 +130,7 @@ async function runWorktreeYamlPagesBuild(
     [...resolved.args, "--only", "yaml-pages"],
     {
       cwd: worktreePath,
-      env: worktreeBuildEnvironment(worktreePath),
+      env: worktreeBuildEnvironment(worktreePath, sourceRootDir),
       stdio: "pipe",
       maxBuffer: BUILD_OUTPUT_MAX_BUFFER,
     },
@@ -154,11 +155,17 @@ export type YamlPagesRefresh =
  */
 export async function refreshWorktreeYamlPages(
   worktreePath: string,
-  options: { stale?: (path: string) => string[]; build?: YamlPagesBuilder } = {},
+  options: {
+    stale?: (path: string) => string[];
+    build?: YamlPagesBuilder;
+    sourceRootDir?: string;
+  } = {},
 ): Promise<YamlPagesRefresh> {
   const sources = (options.stale ?? staleYamlPageSources)(worktreePath);
   if (sources.length === 0) return { status: "skipped" };
-  const result = await (options.build ?? runWorktreeYamlPagesBuild)(worktreePath);
+  const result = await (
+    options.build ?? ((target) => runWorktreeYamlPagesBuild(target, options.sourceRootDir))
+  )(worktreePath);
   if (!result) {
     process.stdout.write(
       `Skipping YAML display page rebuild: no SpecDojo CLI in ${worktreePath}\n`,
@@ -191,10 +198,16 @@ const MAX_REFRESH_SUMMARY_LENGTH = 1_000;
  */
 export async function refreshYamlPagesBeforeParentValidations(
   roots: ParentValidationRoots,
-  refresh: (
-    worktreePath: string,
-  ) => YamlPagesRefresh | Promise<YamlPagesRefresh> = refreshWorktreeYamlPages,
+  refresh?: (worktreePath: string) => YamlPagesRefresh | Promise<YamlPagesRefresh>,
+  sourceRootDir?: string,
 ): Promise<ParentValidationBatchResult> {
+  const runRefresh =
+    refresh ??
+    ((worktreePath: string) =>
+      refreshWorktreeYamlPages(
+        worktreePath,
+        worktreePath === roots.project ? { sourceRootDir } : {},
+      ));
   const targets: { repo: string; path: string }[] = [
     { repo: PARENT_VALIDATION_PROJECT_REPO, path: roots.project },
     ...Object.entries(roots.repos ?? {}).map(([repo, path]) => ({ repo, path })),
@@ -204,7 +217,7 @@ export async function refreshYamlPagesBeforeParentValidations(
   for (const target of targets) {
     let outcome: YamlPagesRefresh;
     try {
-      outcome = await refresh(target.path);
+      outcome = await runRefresh(target.path);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       outcome = {

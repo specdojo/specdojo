@@ -115,6 +115,50 @@ describe("docs-site product repos", () => {
         join(root, "main/.specdojo/specdojo.local.config.json"),
       );
     });
+
+    it("linked worktree に自身のローカル設定があれば本体の設定の上に重ねて読む", () => {
+      write(join(workspace, ".git"), `gitdir: ${join(root, "main/.git/worktrees/prj-wt")}\n`);
+      writeConfig(workspace, {
+        "prj-a": {
+          repos: [
+            { name: "api", path: "../api" },
+            { name: "shop", path: "../shop" },
+          ],
+        },
+      });
+      write(
+        join(root, "main/.specdojo/specdojo.local.config.json"),
+        JSON.stringify({
+          version: 1,
+          projects: {
+            "prj-a": {
+              repos: [
+                { name: "api", path: "../main-api" },
+                { name: "shop", path: "../main-shop" },
+              ],
+            },
+          },
+        }),
+      );
+      const wtLocal = join(workspace, ".specdojo/specdojo.local.config.json");
+      write(
+        wtLocal,
+        JSON.stringify({
+          version: 1,
+          projects: {
+            "prj-a": {
+              repos: [{ name: "shop", path: "../wt-shop" }],
+            },
+          },
+        }),
+      );
+
+      expect(resolveLocalConfigPath(workspace, {})).toBe(wtLocal);
+      expect(loadProductRepos(workspace, {}, warn)).toEqual([
+        { name: "api", root: join(root, "main-api") },
+        { name: "shop", root: join(root, "wt-shop") },
+      ]);
+    });
   });
 
   describe("stageProductRepoDocs", () => {
