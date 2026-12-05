@@ -9,7 +9,10 @@ specdojo:
   item_type: issue
   item_status: open
   priority: high
+  difficulty: medium
+  owner: DEV
   registered_at: "2026-12-05T13:47:02Z"
+  due_on: "2026-12-17"
 ---
 
 # PJR-B0R8 derived_from が external_projects の project の項目を確かめられず、register build が止まる
@@ -27,22 +30,30 @@ src/register/derivation.ts の derived_from の確認は config.projects の pro
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                                                                               |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| スコープ     | `src/register/derivation.ts` の `derived_from` の確かめ（`configuredItemIds`）と、それを使う `register build`・`register add` など |
+| スケジュール | 期限 12/17。prj-0002 の PJR-7QR8（Windows の端末での試験の前提）がこれを待つため、v0.14.0 に含める                                 |
+| コスト       | 外部の project の登録簿の読み方の追加と、統合テスト                                                                                |
+| 品質         | prj-0001 を `external_projects` にした設定でも、`--from prj-0001:PJR-XXXX` を持つ個票で `register build` が止まらない              |
+| 関係者       | DEV、prj-0002 のオーケストレーター                                                                                                 |
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                                                                            |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | `src/register/derivation.ts` の `configuredItemIds` が `config.projects` だけを見て、`external_projects` の project では「unknown project」で例外を投げる                                       |
+| 対応策   | 利用者の判断（2026-12-05）: `external_projects` の project は、宣言した置き場（`path`、手元の設定の差し替えを含む）のリポジトリの登録簿で項目を確かめる。確かめられないときは止めずに警告にする |
+| 依存事項 | なし                                                                                                                                                                                            |
+| 完了条件 | 下の一覧                                                                                                                                                                                        |
+
+完了条件:
+
+- `derived_from` が `external_projects` の alias または `project_id` の project を指すとき、その置き場のリポジトリの設定から登録簿の置き場を求め、個票の ID を集めて確かめる。置き場の解決は、外部の project への `register add` と同じ共通の解決（手元の設定の `path` の差し替えを含む）を使う。相手が登録簿の専用ブランチ（`sync`）を有効にしているときに、どのブランチ・作業ツリーの個票を見るかを決め、理由を書く。
+- 置き場のリポジトリが手元に無い、相手の設定が読めない、などで確かめられないときは、`register build` を止めずに警告（どの項目の、どの `derived_from` を確かめられなかったか）を出す。項目が見つからないとき（確かめられたが無いとき）は、今までどおり誤りにする。
+- 統合テストで、prj-0002 の PJR-7QR8 と同じ形の設定（`current_project` が prj-0002、prj-0001 は `external_projects`、linked worktree の手元の設定で `path` を差し替え）で、`--from prj-0001:PJR-XXXX` を持つ個票があっても `register build --project prj-0002` が通ること、無い ID は誤りになること、置き場が無いときは警告で通ることを確かめる。今の `config.projects` の別の project を指す場合の動きは変わらないことも確かめる。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 5. 対応結果
 
