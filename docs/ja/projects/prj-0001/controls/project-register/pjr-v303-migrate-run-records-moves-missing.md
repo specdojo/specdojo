@@ -57,8 +57,25 @@ dist/migrations/migrate-run-records.js は dry-run で missing（plan がない�
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 解決内容
+
+- `src/migrations/migrate-run-records.ts` を修正し、plan または result が欠けた組（`missing`）に属するファイル（残っている plan または result と、結び付く evidence）を `moves` と `updates` から除外して旧配置（`execution/exec/`）に残すようにした。`execution: human` を明記した result 単独の記録は plan を必要としないため、`missing` とせずそのまま移行する。
+- `RecordMigration` の `missing` 出力に、旧配置へ残したファイル一覧（`files`）と残した理由（`reason`）を追加した。`--dry-run` と本実行で同じ `moves`・`updates`・`missing` を出力し、他のそろった組の移行は止めない。
+- `tests/src/migrations/migrate-run-records.test.ts` と `tests/src/migrations/migrate-run-records.integration.test.ts` を更新・追加し、prj-0002 の `pjr-g4qn-20261011T082829Z-0c63`（plan がなく result のみ）と同形の fixture および evidence 付き欠落 fixture について、`--dry-run` と本実行の出力一致、欠落組と参照の未変更、移行後の `exec validate --records-only` 通過、再実行時の `moves` 空を確認するテストを整備した。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] の 2.3.2 節を更新し、`missing` に属するファイルを旧配置へ残す仕様と、出力項目（`files`・`reason`）・配置検査・再実行時の挙動・利用者の対応手順を反映した。
+
+### 確認結果と再発防止策
+
+- executor では Prettier による整形、`npm run build` による `dist/migrations/migrate-run-records.js` の生成確認、`npm run validate:history-links`、`npm run validate:catalog` を確認した。
+- `typecheck`・`lint:ts`・`test:unit`・`test:integration`・`lint:md` などの親検証コマンドは、pipeline 規約に従い親 runner で実行・確定する。
+- 再発防止として、実際の Git リポジトリで `--dry-run` と本実行の JSON 出力が完全一致すること、および欠落組を含む状態で本実行後に `exec validate --records-only` が通ることを統合テストで固定した。
+
+### CHANGELOG に書く事項
+
+- 区分: Added（v0.14.0 の `PJR-WG00` の行に統合して記載）
+- 行の文案: npm 配布物に、旧実行記録を移す独立スクリプト `dist/migrations/migrate-run-records.js` を追加しました。`--project` と `--dry-run` で対象を確認し、`execution/exec/plans`・`results`・`evidence` を短い `execution/runs/` の配置へ `git mv` で移せます。plan または result が欠けた組は `moves`・`updates` から外して旧配置に残し、残したファイル一覧と理由を `missing` に出力するため、移行後の `exec validate --records-only` が通ります。使い方は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください（PJR-WG00・PJR-V303）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]
+- [[prj-0001:pjr-wg00-migrate-run-records-script|PJR-WG00 古い置き場の実行記録を今の置き場へ移す移行のスクリプトを用意する]]
