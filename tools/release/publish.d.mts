@@ -108,6 +108,10 @@ export interface PublishResult {
   pagesRun: WorkflowRun | null;
 }
 
+export function classifyWorktreeChanges(
+  output: string,
+  config: { projects: Record<string, { base_path: string; execution_path?: string }> },
+): { ignored: string[]; blocking: string[] };
 export function formatUsage(): string;
 export function normalizeVersion(raw: string): string;
 export function parseArgs(argv: string[]): ParsedArgs;

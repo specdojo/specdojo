@@ -2,6 +2,7 @@ import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_DEVELOP_BRANCH,
+  classifyWorktreeChanges,
   evaluatePrChecks,
   extractStageId,
   isNonBlockingCheck,
@@ -22,6 +23,9 @@ function makeReadFile(versions: {
   docsLint?: string;
 }): (filePath: string) => string {
   const map: Record<string, string> = {
+    ".specdojo/specdojo.config.json": JSON.stringify({
+      projects: { one: { base_path: "docs/ja/projects/one" } },
+    }),
     "package.json": JSON.stringify({
       name: "specdojo",
       version: versions.specdojo ?? "0.14.0",
@@ -47,6 +51,29 @@ function makeReadFile(versions: {
 }
 
 describe("tools/release/publish.mjs pure helpers", () => {
+  it("excludes only configured monitoring paths and keeps rename boundaries safe", () => {
+    const config = {
+      projects: {
+        one: { base_path: "docs/p1" },
+        two: { base_path: "docs/p2", execution_path: "runs" },
+      },
+    };
+    const changes = classifyWorktreeChanges(
+      " M docs/p1/execution/watch/a.json\0?? docs/p2/runs/reports/space name.json\0 M docs/p1/execution/watchful/a\0R  docs/p1/execution/watch/new\0src/old\0",
+      config,
+    );
+    expect(changes.ignored).toEqual([
+      "docs/p1/execution/watch/a.json",
+      "docs/p2/runs/reports/space name.json",
+    ]);
+    expect(changes.blocking).toEqual([
+      "docs/p1/execution/watchful/a",
+      "docs/p1/execution/watch/new",
+      "src/old",
+    ]);
+    expect(() => classifyWorktreeChanges("", { projects: { bad: {} } } as never)).toThrow();
+  });
+
   it("parses CLI arguments and normalizes optional leading v", () => {
     expect(parseArgs(["--version", "0.14.0", "--body", "pr.md", "--yes", "--dry-run"])).toEqual({
       version: "0.14.0",
@@ -299,7 +326,7 @@ describe("tools/release/publish.mjs orchestration", () => {
       if (key === "git rev-parse --abbrev-ref HEAD") {
         return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
       }
-      if (key === "git status --porcelain") {
+      if (key === "git status --porcelain -z --untracked-files=all") {
         return { status: 0, stdout: "", stderr: "" };
       }
       if (key === "git ls-remote --tags origin") {
@@ -502,7 +529,7 @@ describe("tools/release/publish.mjs orchestration", () => {
       if (key === "git rev-parse --abbrev-ref HEAD") {
         return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
       }
-      if (key === "git status --porcelain") {
+      if (key === "git status --porcelain -z --untracked-files=all") {
         return { status: 0, stdout: "", stderr: "" };
       }
       if (key === "git ls-remote --tags origin") {
@@ -537,7 +564,7 @@ describe("tools/release/publish.mjs orchestration", () => {
     expect(confirm).not.toHaveBeenCalled();
     expect(calls).toEqual([
       "git rev-parse --abbrev-ref HEAD",
-      "git status --porcelain",
+      "git status --porcelain -z --untracked-files=all",
       "git ls-remote --tags origin",
       "gh pr list --base main --head project/prj-0001/develop --state all --limit 20 --json number,url,state,title,mergeCommit,headRefOid",
       "npm view specdojo dist-tags.latest",
@@ -556,7 +583,7 @@ describe("tools/release/publish.mjs orchestration", () => {
       if (key === "git rev-parse --abbrev-ref HEAD") {
         return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
       }
-      if (key === "git status --porcelain") {
+      if (key === "git status --porcelain -z --untracked-files=all") {
         return { status: 0, stdout: "", stderr: "" };
       }
       if (key === "git ls-remote --tags origin") {
@@ -633,6 +660,34 @@ describe("tools/release/publish.mjs orchestration", () => {
     ).toBe(false);
   });
 
+  it("reports excluded files before stopping for other changes", async () => {
+    const messages: string[] = [];
+    await expect(
+      runPublish(
+        { version: "0.14.0", body: null, yes: true, dryRun: false, help: false },
+        {
+          cwd: "/repo",
+          readFile: makeReadFile({}),
+          log: (message) => messages.push(message),
+          execCommand: (_cmd, args) => ({
+            status: 0,
+            stderr: "",
+            stdout:
+              args[0] === "rev-parse"
+                ? `${DEFAULT_DEVELOP_BRANCH}\n`
+                : "?? docs/ja/projects/one/execution/watch/events.jsonl\0 M README.md\0",
+          }),
+        },
+      ),
+    ).rejects.toThrow(/README.md/);
+    expect(
+      messages.some(
+        (message) =>
+          message.includes("1 ファイル") && message.includes("execution/watch/events.jsonl"),
+      ),
+    ).toBe(true);
+  });
+
   it("stops on wrong branch, dirty working tree, declined confirmation, or blocking CI failure", async () => {
     const baseDeps: PublishDeps = {
       cwd: "/repo",
@@ -662,7 +717,7 @@ describe("tools/release/publish.mjs orchestration", () => {
             if (args[0] === "rev-parse") {
               return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
             }
-            return { status: 0, stdout: " M README.md\n", stderr: "" };
+            return { status: 0, stdout: " M README.md\0", stderr: "" };
           },
         },
       ),
