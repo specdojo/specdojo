@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3d3d-trace-stale-notify
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-05T04:58:12Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T08:05:56Z"
+  conclusion: "trace touched・dashboard の小節・trace stale --report と rtn-trace-stale-report（enabled: false）を足し、pre-commit の警告と CI の workflow を反映した"
   derived_from:
     - PJR-BEQ7
   depends_on:
