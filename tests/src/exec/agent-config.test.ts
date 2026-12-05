@@ -15,6 +15,7 @@ import {
   resolveGitIndexLockWaitSeconds,
   resolveMaxConcurrentRuns,
   resolvePinnedRateLimitPolicy,
+  resolveGradeExecution,
   resolveRegisterExecution,
   resolveRegisterPostReview,
   resolveRateLimitDetection,
@@ -744,6 +745,19 @@ describe("resolveRegisterExecution", () => {
   it("未知の値を設定エラーにする", () => {
     const config = { run: { register_execution: "temporary" } } as unknown as ExecDefaultsConfig;
     expect(() => resolveRegisterExecution(config)).toThrow(/run\.register_execution/);
+  });
+});
+
+describe("resolveGradeExecution", () => {
+  it("未指定では in-place、設定時は指定値を使う", () => {
+    expect(resolveGradeExecution({})).toBe("in-place");
+    expect(resolveGradeExecution({ run: { grade_execution: "worktree" } })).toBe("worktree");
+    expect(resolveGradeExecution({ run: { grade_execution: "in-place" } })).toBe("in-place");
+  });
+
+  it("未知の値を設定エラーにする", () => {
+    const config = { run: { grade_execution: "nested" } } as unknown as ExecDefaultsConfig;
+    expect(() => resolveGradeExecution(config)).toThrow(/run\.grade_execution/);
   });
 });
 

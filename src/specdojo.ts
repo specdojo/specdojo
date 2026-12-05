@@ -22,6 +22,7 @@ import { registerDashboardCommands } from "./dashboard/dashboard.js";
 import { registerGradeCommand } from "./grade/grade.js";
 import { registerAgentCommands } from "./commands/agent.js";
 import { resolveGradingPlanActor, runAgentPlan } from "./exec/agent-plan.js";
+import { createGradeWorktreeRuntime, resolveGradeExecutionSetting } from "./exec/grade-worktree.js";
 import { registerKataCommands } from "./kata/command.js";
 import { registerDevcontainerCommands } from "./devcontainer/command.js";
 import { registerInitCommand } from "./commands/init.js";
@@ -82,6 +83,8 @@ async function main(): Promise<void> {
   registerGradeCommand(program, {
     resolveActor: resolveGradingPlanActor,
     executePlan: runAgentPlan,
+    resolveExecution: resolveGradeExecutionSetting,
+    worktree: createGradeWorktreeRuntime(),
   });
   registerAgentCommands(program);
   registerKataCommands(program);

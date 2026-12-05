@@ -158,7 +158,9 @@ task:
       exit 0
     fi
     # grade run は、完了した成果物と失敗した成果物が混在すると 2、rate limit で止まると 75 を返す。
-    if {{specdojo}} grade run --run-id {{job_run_id}} --target deliverable --project {{project_id}} --by {{inputs.by}} $fallback_args "$@"; then
+    # job は exec の worktree で動き runner が結果を commit するため、run.grade_execution によらず
+    # その作業ツリーで評価する（PJR-SG6X）。
+    if {{specdojo}} grade run --in-place --run-id {{job_run_id}} --target deliverable --project {{project_id}} --by {{inputs.by}} $fallback_args "$@"; then
       :
     else
       grade_status=$?

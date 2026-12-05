@@ -137,6 +137,9 @@ export function reviewGradeArgs(opts: {
     "grade",
     "run",
     "--isolate-pipeline-state",
+    // The review grade writes into the task worktree that the runner commits; never a nested
+    // grade worktree, whatever run.grade_execution says (PJR-SG6X).
+    "--in-place",
     "--if-busy",
     "wait",
     "--run-id",

@@ -1,0 +1,36 @@
+`grade run --worktree` / `--in-place` と `run.grade_execution` の設定を追加しました。worktree のときは結果をブランチに commit し、run の最後に今のブランチへ 1 回で取り込みます。流している間、本体の作業ツリーは clean のままです。prj-0001 の設定を `worktree` に切り替える作業（個票の作業内容 No 7）は、保護された設定のため案だけを書き、`open` のまま残しています。
+
+新しい統合テスト 6 件は通りました。worktree での 1 回の取り込み、設定が `worktree` のとき、途中で止まったときの取り込みと再開、統合先とぶつかったとき、`--in-place` と設定なしのときを確かめています。既存の grade・review・exec 設定まわりのテストも通っています。全体の `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` は、ここでは流さず親の検証に任せています。
+
+**動き**
+- **実行場所の決め方:** どちらも付けないときは `run.grade_execution` に従います。設定が無ければ `in-place` で、今の動きと変わりません。2 つを同時に付けるとエラーです。
+- **commit と取り込み:** worktree では `--commit` を付けなくても、文書ごとにブランチへ commit します。commit しないと worktree を消したときに結果が消えるためです。最後にブランチを 1 件の commit に畳んで取り込みます。件名は `chore(grade): record <run-id> (N documents)` で、本文に文書の一覧（20 件まで）を書きます。今のブランチが進んでいなければ fast-forward、進んでいれば `--no-ff` で merge します。
+- **途中で止まったとき:** 済んだ文書の分を取り込んでから、元の終了コードで止まります。同じ `--run-id` で再実行すると残りから再開します。
+- **統合先とぶつかったとき:** 取り込まずに止まり、worktree を残します。片付けのコマンドは標準エラーに出します。
+
+**他の入口**
+- review 前の grade と `job-grade-kata`・`job-grade-deliverable` は、exec の worktree の中で動き、runner が結果を commit します。設定を `worktree` にすると worktree の中にさらに worktree を作ってしまうため、`--in-place` を付けました。
+- job の `idempotency_key` は上げていません。`--in-place` は今の動きと同じで、同じ Run の再試行の結果を変えないためです。
+- routine と exec queue の段はそのままでよいと判断しました。入口ごとの表は個票の対応結果にあります。
+
+**`--path` のヘルプ**
+共通の指定のほうを直したので、`grade list`・`grade plan` など grade の他のコマンドでも説明が変わります。
+
+**部品の使い回し**
+`grade` は `exec` を import できないため、worktree の部品は `src/exec/grade-worktree.ts` にまとめて runtime 経由で渡しました。worktree の作成、lock、stage 済みの変更の保護は exec run のものを使っています。exec の merge・畳み込み・撤去の部品は使い回していません。task 向けの検査を前提にしていて、ぶつかったときに止められないためです。使い回した部品と理由の表は個票にあります。
+
+**残っていること**
+- **prj-0001 の設定の反映（あなたの作業）:** `.specdojo/exec-defaults.yaml` の `run` に `grade_execution: worktree` を足してください。全文の案は個票の対応結果にあります。
+- **中断の合図:** `exec stop` などの合図を `grade run` は見ていません（今の in-place も同じです）。強制終了の後は、同じ `--run-id` で再実行すると残った worktree から取り込みます。この経路は統合テストでは確かめていません。
+- **CHANGELOG:** 書く事項の案（「追加」と「変更」の 1 行ずつ）を個票に書きました。`CHANGELOG.md` は変えていません。
+- **消し忘れの作業ファイル:** `tmp/run-worktree-append.ts` は削除の承認が要ったため残っています（commit には入りません）。
+
+変更したファイル:
+- **実装:** `src/exec/grade-worktree.ts`（新規）、`src/grade/run.ts`、`src/grade/command-run.ts`、`src/grade/command-shared.ts`、`src/shared/agent-plan.ts`、`src/exec/agent-config.ts`、`src/review/grade.ts`、`src/specdojo.ts`
+- **テスト:** `tests/src/grade/run-worktree.integration.test.ts`（新規）、`tests/src/grade/integration-message.test.ts`（新規）、`tests/src/exec/agent-config.test.ts`、`tests/src/review/grade.test.ts`
+- **schema・文書:** `docs/specdojo/schemas/v1/exec-defaults.schema.yaml`、`command-reference.md`、`exec-config-guide.md`、`exec-operation-guide.md`
+- **job と個票:** `job-grade-kata.yaml`、`job-grade-deliverable.yaml`、個票 `pjr-sg6x-grade-commit-batch.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"grade run に --worktree / --in-place と exec-defaults の run.grade_execution（未設定は in-place）を追加した。worktree では文書ごとに worktree のブランチへ commit し、run の最後に 1 件へ畳んで現在のブランチへ 1 回で取り込む（件名に run id と文書数、本文に一覧）。途中で止まっても済んだ分を取り込み、同じ run id で再開できる。統合先とぶつかったときは取り込まずに worktree を残して止まる。exec の worktree の中で動く review 前の grade と job-grade-kata / job-grade-deliverable には --in-place を付けた。--path のヘルプを繰り返しの指定と分かる説明にした。統合テスト・単体テスト、コマンドリファレンス・exec 設定ガイド・exec 運用ガイド、個票の対応結果（使い回した部品の表、入口の表、CHANGELOG の文案）を更新した。","handoff":["保護された設定の案（反映はオーケストレーター）: .specdojo/exec-defaults.yaml の run を次の全文にする。\n# register 項目は失敗時の変更と再開用 checkpoint を隔離するため、既定で task worktree\n# を使う。短時間の軽微な作業を現在の作業ツリーで行う場合だけ --in-place を明示する。\n# grade run も既定で worktree で評価し、結果を run の最後に 1 回で取り込む（PJR-SG6X）。\nrun:\n  register_execution: worktree\n  grade_execution: worktree\n個票の作業内容 No 7 はこのため open のまま残した。","`grade run` は `exec stop` などの中断の合図を見ていない（in-place も同じ）。強制終了の後は、同じ `--run-id` の再実行で残った worktree から取り込む。この経路は統合テストでは確かめていない。","CHANGELOG の文案は個票の「CHANGELOG に書く事項」にある（区分は主に「追加」、review 前の grade・job の --in-place と --path のヘルプは「変更」）。CHANGELOG.md は変えていない。","job-grade-kata / job-grade-deliverable の run.idempotency_key（command-v10）は上げていない。--in-place は設定が無い今の動きと同じで、同じ Run の再試行の結果を変えないため。","tmp/run-worktree-append.ts（作業用のファイル）は削除の承認が要ったため残っている。tmp/ 配下なので commit には入らない。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/grade/run-worktree.integration.test.ts","status":"passed","summary":"6 tests passed（worktree での 1 回の取り込み、設定 worktree、途中で止まったときの取り込みと再開、統合先とぶつかったとき、--in-place と設定なしのとき）"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/grade","status":"passed","summary":"3 files / 18 tests passed"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/grade/integration-message.test.ts tests/src/exec/agent-config.test.ts tests/src/grade/run.test.ts","status":"passed","summary":"93 tests passed"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/review/grade.test.ts tests/src/routine/routine.test.ts tests/src/dashboard/dashboard.test.ts tests/src/exec/agent-config.test.ts","status":"passed","summary":"147 tests passed"},{"command":"npx tsc -b","status":"passed","summary":"型エラーなし"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/exec-config-guide.md docs/ja/specdojo/guides/exec-operation-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-sg6x-grade-commit-batch.md","status":"passed","summary":"0 issues"},{"command":"npm run -s validate:history-links","status":"passed","summary":"変更した個票を含め exit 0"},{"command":"npx prettier --check docs/ja/projects/prj-0001/jobs/*.yaml","status":"passed","summary":"整形済み"}]}
+</specdojo_executor_evidence>

@@ -78,7 +78,7 @@ export function addGradeSelectionOptions(command: Command): Command {
     .option("--project <projectId>", "Project id in specdojo.config.json")
     .option(
       "--path <path>",
-      "Grade only this Markdown or YAML document (repeatable)",
+      "Grade only the given Markdown or YAML document; repeat to select several in one run",
       collectPathOption,
       [],
     )

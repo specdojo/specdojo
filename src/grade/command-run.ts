@@ -28,8 +28,16 @@ export function registerGradeRunCommand(grade: Command, runtime?: GradeAgentRunt
     .option("--if-busy <policy>", "Project grade lock policy: fail or wait")
     .option(
       "--commit",
-      "Commit each document's result and criteria under the lifecycle lock",
+      "In-place: commit each document's result and criteria under the lifecycle lock (worktree runs always commit)",
       false,
+    )
+    .option(
+      "--worktree",
+      "Grade in a dedicated worktree and integrate the results once at the end (overrides run.grade_execution; cannot be combined with --in-place)",
+    )
+    .option(
+      "--in-place",
+      "Grade in the current working tree (overrides run.grade_execution; cannot be combined with --worktree)",
     )
     .option("--reference <path>", "Comparison reference document")
     .option(
@@ -58,9 +66,13 @@ export function registerGradeRunCommand(grade: Command, runtime?: GradeAgentRunt
         if (options.stages !== "1") throw new Error("grade run supports --stages 1");
         if (options.by && options.stage1Executor)
           throw new Error("Use either --by or --stage-1-executor");
+        if (options.worktree && options.inPlace)
+          throw new Error("Specify either --worktree or --in-place, not both");
+        const { worktree, inPlace, ...rest } = options;
         await runGrade(
           {
-            ...options,
+            ...rest,
+            execution: worktree ? "worktree" : inPlace ? "in-place" : undefined,
             target: requireTarget(options.target),
             paths: options.path,
             kata: options.kata,
