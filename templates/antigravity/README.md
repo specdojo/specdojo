@@ -26,15 +26,15 @@ command_template: 'specdojo agent launch --provider antigravity --role {mode} --
 
 headless の edit は全コマンドを `command(*)` で許可し、git の add・commit・push・config・reset と branch・tag・stash などの Git metadata を書き換えるサブコマンド、`sed -i`・`sort -o` などの書き換え、gh、`rm -rf`、sudo などを deny で止めます。前方一致の deny は書き換えのオプションが先頭に来る書き方だけを止めるため、保護設定と Git 状態は runner の検出で止めます。[CLI 権限仕様](https://antigravity.google/docs/permissions/?tab=cli)（2026-12-04 確認）は `deny > ask > allow` と POSIX の単語単位の前方一致を定めます。scaffold 済みの既存プロファイルにも起動時に `command(*)` を足し、ファイルや独自の deny／ask は変更しません。独自の `ask` に一致するコマンドは headless では拒否されるため、利用者が制限を確認して調整してください。この形は agy 1.5.24 で確かめる対象です。
 
-対話型は生成された `npm run orch:flash` または次の入口を使います。
+対話型は生成された `npm run orch:agy`（または `npm run orch:agy-neon`）か次の入口を使います。
 
 ```sh
-specdojo orchestrator launch --provider antigravity -- --model gemini-3.8-flash-high -i "$(cat .specdojo/antigravity/orchestrator.md)"
+specdojo orchestrator launch --provider antigravity -- --model gemini-pro-orchestrator -i "$(cat .specdojo/antigravity/orchestrator.md)"
 ```
 
 この入口は orchestrator プロファイルと選択 project の宣言済み repository を使い、cwd も `--add-dir` に加えます。保護設定の編集は利用者の承認に従い、秘密情報・Git metadata・push の制限は維持します。直接 `agy` を起動すると、この権限生成処理は適用されません。
 
-既存利用者は command template と個別 command を上記へ移行し、`--dangerously-skip-permissions` を削除してください。既存 npm script は scaffold が上書きしないため、`orchestrator launch` 経由へ手動変更します。
+既存利用者は command template と個別 command を上記へ移行し、`--dangerously-skip-permissions` を削除してください。既存 npm script（旧 `orch:flash`・`orch:argon` など）は scaffold が上書き・削除しないため、再実行で追加された `orch:agy`・`orch:agy-neon` へ切り替え、起動を確認してから旧 script を手動削除します。
 
 `--settings` と既存グローバル・project 設定の配列マージは実機で未検証です。Claude と同等の隔離を確認したとは扱いません。仕様・移行・無害なファイルでの実機検証手順は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] を参照してください。実機の許可／拒否と、統合後の PJR-JSEY の証跡を記録してから運用へ適用します。
 

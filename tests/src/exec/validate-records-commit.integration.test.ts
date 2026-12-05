@@ -113,6 +113,34 @@ describe("validateRunRecordLayoutAtCommit", () => {
     expect(f.check()).toEqual([]);
   });
 
+  it("judges a stopped run from the committed pipeline state, not the working tree", () => {
+    const f = fixture();
+    const run = runRecordPaths(f.executionPath, "register", "PJR-STOP", "run-1");
+    const state = (statuses: Record<string, string>) =>
+      JSON.stringify({
+        schema_version: 1,
+        stages: Object.fromEntries(
+          Object.entries(statuses).map(([stage, status]) => [stage, { status }]),
+        ),
+      });
+    f.write(run.plan, "# Plan\n");
+    f.write(run.result, "# Result\n");
+    f.write(run.state, state({ prepare: "succeeded", executor: "blocked", reporter: "pending" }));
+    f.git("add", "-A");
+    f.git("commit", "-q", "-m", "stopped run");
+    const stopped = f.git("rev-parse", "HEAD");
+    f.write(run.state, state({ executor: "succeeded", reporter: "succeeded" }));
+    f.git("add", "-A");
+    f.git("commit", "-q", "-m", "succeeded without evidence");
+    // The working tree goes back to the stopped state; the commit check must not read it.
+    f.write(run.state, state({ executor: "blocked" }));
+
+    expect(f.check(stopped)).toEqual([]);
+    expect(f.check().map((issue) => [issue.path, issue.reason])).toEqual([
+      ["execution/runs/register/PJR-STOP/run-1/evidence.json", "missing"],
+    ]);
+  });
+
   it("reports a committed runtime lock", () => {
     const f = fixture();
     f.write(join(f.executionPath, "exec", ".locks", "scheduler.lock", "owner.json"));

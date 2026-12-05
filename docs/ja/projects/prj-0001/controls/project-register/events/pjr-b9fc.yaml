@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e678ae2989fc47f6a186336b5f7842e0
+  ts: "2026-12-05T11:52:23Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: executor の出力に引用した文書の行を、ツールの権限の拒否と誤って判定して run を止める
+    - field: description
+      from: ""
+      to: runner は executor の出力の各行を権限の拒否の文言のパターンと照らすため、executor が grep の結果などで文書の行（拒否の文言の説明を含む行）を出力に貼ると、拒否が起きていなくても run を waiting にする。PJR-WG00 の 1 回目がこれで止まった。provider の実際の拒否だけを数えるよう直す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: WG00 で起きた権限の拒否の誤検知を直す issue を起票する。担当は DEV、期限は 12/17","オーケストレーターの調べ（2026-12-05）: WG00 の 1 回目は「1 tool permission denial(s) in executor output (first: docs/ja/specdojo/guides/exec-config-guide.md:704:- edit の executor が `complete` と報告しても、…)」で waiting になった。executor が grep の結果として貼ったガイドの行で、実際の拒否ではない","検出の実装: src/exec/executor-outcome-checks.ts の toolPermissionDenials が、報告の封筒（`specdojo_executor_evidence`）を除いた出力を行ごとに `PERMISSION_DENIAL_PATTERNS`（opencode の deny、Claude Code の「Permission to use … has been denied」「requested permission … but you haven''t granted it」）と照らす。行がどこから来たか（provider の実際のツール結果か、ファイルの中身や grep の結果か）を区別しない","似た誤検知の前例: rate limit の検出が成果物の本文の「rate limit」などで誤検知した（オーケストレーターのメモ）。今回は権限の拒否で同じ種類の問題が起きた"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-WG00"]'
+- v: 1
+  id: reg_7e4b297e11034fc4836a2520415294a7
+  ts: "2026-12-05T13:21:51Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e678ae2989fc47f6a186336b5f7842e0
+- v: 1
+  id: reg_d137fa571e4a4bba945edf243522d043
+  ts: "2026-12-05T13:32:51Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7e4b297e11034fc4836a2520415294a7
+- v: 1
+  id: reg_7bfede2dd45240c9847aeb726f6ca9a6
+  ts: "2026-12-05T13:37:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: agy の neon を executor にした exec run で直し（sandbox を外して起動した記録あり）、親の検証が通った。差分（executor-outcome-checks.ts と単体テスト 21 件）と、provider ごとの出力の表を確かめた。WG00 の 1 回目と同じ形の行は数えず、PJR-08EK などの実際の拒否は数えることを単体テストで確かめている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 権限の拒否の検出で、構造化された出力は拒否の項目だけを数え、平文では grep の結果行・コードの書式の中・行番号付きのファイルの中身・引用・diff を除くようにした。Claude Code のパターンのツール名を厳しくした
+  previous_event_id: reg_d137fa571e4a4bba945edf243522d043

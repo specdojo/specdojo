@@ -8,6 +8,11 @@ import path from "node:path";
  *
  * 引数の escape は cross-spawn と同じ規則に従う。cmd.exe の特殊文字を `^` で逃がし、shim が
  * 引数を `%*` でもう一度展開するため、shim では二重に逃がす。
+ *
+ * ComSpec / COMSPEC と PATH は CLI を起動した利用者の信頼済み実行環境として扱う
+ * （PJR-FY4Q、CodeQL #11–#19）。shell の実行ファイル名は argv と分けて spawn に渡す。
+ * この関数は環境を隔離する境界ではない。POSIX と通常の Windows 実行ファイルは argv のまま、
+ * Windows shim だけが以下の escape を経て cmd.exe を使う。
  */
 export type PlatformSpawn = {
   command: string;

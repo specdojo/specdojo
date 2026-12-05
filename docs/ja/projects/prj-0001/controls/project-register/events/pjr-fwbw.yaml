@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e9bf4b2506cf4785afaaab16b56dbd9e
+  ts: "2026-12-05T10:19:09Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 止まって統合されなかった run の記録が、records-only と pre-push の検査で止まる
+    - field: description
+      from: ""
+      to: plan・result・pipeline-state はあるが evidence.json がない、止まって統合されなかった run の記録が、exec validate --records-only と v0.13.0 の pre-push の検査で ERROR になり、その記録を含む develop を push できない
+    - field: input
+      from: ""
+      to: '["由来: prj-0002 の PJR-5KEP（2026-12-05）。prj-0002 の develop に v0.13.0 を取り込んだ（74d11451d8）後、guarded-push の pre-push の hook が「1 pushed commit(s) have run records that fail exec validate --records-only」で止まり、prj-0002 の develop を push できなくなった。","止まった記録: docs/ja/projects/prj-0002/execution/runs/register/PJR-AEDP/pjr-aedp-20261129T031017Z-6c618af1/ と PJR-TC7V/pjr-tc7v-20261128T142913Z-6629249c/。どちらも plan.md・result.md・pipeline-state.json があり evidence.json がない（[missing] required run record is missing or not a regular file）。AEDP の run は executor が package.json の編集を権限で拒まれて止まり、項目は orchestrator が直接直して close した。TC7V の 1 回目の run は止まり、2 回目の run で流し直して close した。どちらも v0.10.0 の CLI のときの run で、当時の検査は通っていた。","コマンドリファレンスの除外条件（plan・result がそろい state・evidence のない evidence 導入前の run、同じ出どころ・項目の別 run に plan・result の対がある state・evidence のみの先行試行など）のどれにも当たらない。v0.13.0 の CLI には記録を直すコマンドがない。hook の案内は、git rm --cached で commit から外すか、記録をそろえる。","indie の判断（2026-12-05）: prj-0002 では記録を外さず、本体の検査がこうした止まった run を受け入れるのを待つ（案 C）。それまで prj-0002 の develop は push できない。直し方（止まった run を除外条件に足す、WARN にする、記録を閉じるコマンドを用意する、など）は prj-0001 で決める。"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_3747be7598ff4e06a44beaef2e021936
+  ts: "2026-12-05T10:50:05Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者の判断（案 A、担当 DEV、期限 12/17）で影響範囲と完了条件を埋める
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: difficulty
+      from: "-"
+      to: medium
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_e9bf4b2506cf4785afaaab16b56dbd9e
+- v: 1
+  id: reg_073c266f919846a9bda1fc2d6cfd4670
+  ts: "2026-12-05T10:54:04Z"
+  action: start
+  actor: carbon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3747be7598ff4e06a44beaef2e021936
+- v: 1
+  id: reg_4f3f44b0b84f40d3bd4834d4b2b8665a
+  ts: "2026-12-05T10:59:38Z"
+  action: wait
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
+  previous_event_id: reg_073c266f919846a9bda1fc2d6cfd4670
+- v: 1
+  id: reg_a886cfd9d28548e5b275028949213f07
+  ts: "2026-12-05T11:01:39Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
+      to: "-"
+  previous_event_id: reg_4f3f44b0b84f40d3bd4834d4b2b8665a
+- v: 1
+  id: reg_4f3838ca405d48b5a05873bd42c6dee2
+  ts: "2026-12-05T11:08:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a886cfd9d28548e5b275028949213f07
+- v: 1
+  id: reg_daa97b0018a34ee583b3564fe3c58d3d
+  ts: "2026-12-05T11:10:46Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 1 回目の agy の executor は出力なしで止まり、opus に替えて再開した。親の検証は通過。差分（validate-records.ts の isStoppedRunState と acceptStoppedRuns、validate-records-commit.ts で pipeline-state.json も読む、単体・統合テスト、コマンドリファレンス・ライフサイクルガイド）を確かめた。prj-0002 の作業ツリーで、直した src の exec validate --project prj-0002 --records-only は作業ツリー・--commit HEAD とも通り、直す前の src では ERROR 2 件のままだった
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 止まった run（plan・result・state があり evidence がなく、段が blocked か failed で終わり running の段が無い）を記録の欠けとしないようにした。exec validate の作業ツリーと --commit の両方に入れ、pre-commit の欠けの判定（trailing-records・register-restart）は今までどおり厳しくした
+  previous_event_id: reg_4f3838ca405d48b5a05873bd42c6dee2

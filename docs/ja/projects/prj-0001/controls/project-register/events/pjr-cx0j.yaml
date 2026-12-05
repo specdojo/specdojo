@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ef4a7a043f6e487996fb0ec6896b30f8
+  ts: "2026-12-05T10:36:45Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 配布の雛形の agy の member が、agy で使えない Gemini 3.8 の model を指す
+    - field: description
+      from: ""
+      to: "`templates/antigravity/agent-members-snippet.yaml` の flash 系の member が `gemini-3.8-flash-*` を指し、agy 1.5.9 では `invalid model selection` で起動に失敗する。prj-0001 の名簿と同じく Gemini 4（neon・carbon・hydrogen）に替える必要がある"
+    - field: input
+      from: ""
+      to: "[\"利用側（coderdojo-lessons-specdojo）で 0.13.0 に上げた後、雛形どおりの `flash-executor` で `exec run --register` を流すと、agy が `error: invalid model selection (--model \\\"gemini-3.8-flash-medium\\\")` で終わった（2026-12-05）。\",\"`agy models`（1.5.9）が返すのは `gemini-4-neon-*`・`gemini-4-carbon-*`・`gemini-4-hydrogen-*`・Claude の model で、`gemini-3.8-flash-*` は無い。\",\"本家の prj-0001 の `.specdojo/agent-members.yaml` は `neon-executor`・`carbon-executor`・`hydrogen-reporter` などに替わっているが、配布の雛形と init が作る名簿は旧いまま。利用側は名簿を Gemini 4 の member に替え、旧い `flash-*` を alias で残して回避した。\"]"
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_3ac51464fd634d93ad4eceafb867561d
+  ts: "2026-12-05T11:04:22Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者の判断（推奨どおり、担当 DEV、期限 12/17）で影響範囲と完了条件を埋める
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: difficulty
+      from: "-"
+      to: easy
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_ef4a7a043f6e487996fb0ec6896b30f8
+- v: 1
+  id: reg_0f6fd77a2535495e828c4bb75542e3ed
+  ts: "2026-12-05T11:07:48Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3ac51464fd634d93ad4eceafb867561d
+- v: 1
+  id: reg_a749166e3585459291f8ecc1276810ed
+  ts: "2026-12-05T11:14:45Z"
+  action: wait
+  actor: neon-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: Antigravity 配布雛形・init テンプレート・provider-scaffold・init コマンド・ガイド・README・単体テスト・個票を Gemini 4 と gemini-pro-orchestrator 系へ更新した。一方、sandbox 内で `run_command` が `connecting to sandb…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: Antigravity 配布雛形・init テンプレート・provider-scaffold・init コマンド・ガイド・README・単体テスト・個票を Gemini 4 と gemini-pro-orchestrator 系へ更新した。一方、sandbox 内で `run_command` が `connecting to sandb…"
+  previous_event_id: reg_0f6fd77a2535495e828c4bb75542e3ed
+- v: 1
+  id: reg_a3616ff77afd49a090bfa9c520136e8e
+  ts: "2026-12-05T11:16:54Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: Antigravity 配布雛形・init テンプレート・provider-scaffold・init コマンド・ガイド・README・単体テスト・個票を Gemini 4 と gemini-pro-orchestrator 系へ更新した。一方、sandbox 内で `run_command` が `connecting to sandb…"
+      to: "-"
+  previous_event_id: reg_a749166e3585459291f8ecc1276810ed
+- v: 1
+  id: reg_1653a63d27264e47849b8e1eb20bda00
+  ts: "2026-12-05T11:24:16Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_a3616ff77afd49a090bfa9c520136e8e
+- v: 1
+  id: reg_6ac519bfbae04f87847309452816bab0
+  ts: "2026-12-05T11:28:02Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_1653a63d27264e47849b8e1eb20bda00
+- v: 1
+  id: reg_3b39ffd83776497dbe25c6e6606eb980
+  ts: "2026-12-05T11:32:36Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_6ac519bfbae04f87847309452816bab0
+- v: 1
+  id: reg_79879f2464da46b892e0dc58e6bdccc1
+  ts: "2026-12-05T11:35:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 1 回目の agy の executor は sandbox の接続が切れて未完了、opus で再開し、統合テストの alias の期待を直して親の検証が通った。雛形・src・docs・README に gemini-3.8・gemini-4-argon が残らないことを grep で確かめ、雛形の model と scaffold の scripts を実物で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 配る雛形・init の名簿・exec-defaults の例・設計書を Gemini 4（neon・carbon・hydrogen）にし、scaffold の scripts を orch:agy（gemini-pro-orchestrator）・orch:agy-neon に替えた。旧い flash-* の alias は残さない
+  previous_event_id: reg_3b39ffd83776497dbe25c6e6606eb980

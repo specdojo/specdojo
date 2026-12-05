@@ -66,10 +66,11 @@ execution/
 specdojo exec validate --project <project-id> --records-only
 ```
 
-次の過去の世代の記録は、通常の検査でも `--records-only` でもエラー・警告にしません。
+次の記録は、通常の検査でも `--records-only` でもエラー・警告にしません。
 
 - evidence 導入前: `plan.md` と `result.md` がそろい、`pipeline-state.json` と `evidence.json` がない run。
 - 移行で plan・result を集約した先行試行: `pipeline-state.json` と `evidence.json` があり、plan・result が両方なく、同じ出どころ・項目の別 run に plan・result の対がある run。
+- 止まって統合されなかった run: `plan.md`・`result.md`・`pipeline-state.json` がそろい、`evidence.json` がなく、`pipeline-state.json` のいずれかの段が `blocked` か `failed` で、`running` の段がない run。state が読めない・形が違う場合は除外しません。
 - 旧配置: `execution/exec/plans/`・`results/`・`evidence/` 配下。evidence や対になる記録がなくても検査対象から外します。
 
 このほか `execution: human` を明記した result は単独で正常とします。それ以外で `plan.md`・`result.md`・`evidence.json` が欠けた run は、通常は警告、`--records-only` では `ERROR:` と終了コード 1 で報告します。生成直後の plan 単独や中断中の run も含みます。ログと checkpoint は実行段に応じた任意の記録で、退避した試行も同じ run に保持できます。
@@ -154,11 +155,68 @@ longest path: 263 -> 195 characters
 
 項目 ID を繰り返す配置より前の旧配置の扱いは次のとおりです。
 
-旧配置（`exec/plans/`・`exec/results/`・`exec/evidence/`）の記録は CLI の通常の探索では使いません。移行コマンド `exec migrate-records` は 0.10.0 で削除しました。現在は新形式の実行記録配置（`execution/runs/`）が標準形式であり、通常の運用や検査を通すために旧記録の移行は不要です。旧記録を使う場合は、`git mv` で `runs/` へ手で移してください。移さない場合の制約は次のとおりです。
+旧配置（`exec/plans/`・`exec/results/`・`exec/evidence/`）の記録は CLI の通常の探索では使いません。移行コマンド `exec migrate-records` は 0.10.0 で削除しました。旧記録を読み取りの対象に戻す場合は、次節の独立した移行スクリプトで `runs/` へ移せます。移さない場合の制約は次のとおりです。
 
 - `exec run --register ... --resume` と schedule の executor 再開は、`runs/` 内の checkpoint を候補にするため旧 `exec/evidence/` の run を発見しません。schedule の通常実行・統合再開も、plan・result の通常の探索では旧配置を参照しません。保存済みイベントや checkpoint の明示的なパス参照を読む経路はありますが、旧配置を自動探索する互換機能ではありません。
 - `specdojo build --only dashboard` の実行記録一覧と plan・result 件数には、旧配置の記録が含まれません。`exec archive` や task ID からの plan・result の取得も `runs/` のみを探索します。
 - `specdojo build --only register` は個票とイベントから派生ビューを作り、旧記録の探索やリンクの移行はしません。個票にある既存リンクは元ファイルが残れば利用できますが、検査の成功によって補完・更新されることはありません。
+
+#### 2.3.2. `exec/plans`・`results`・`evidence` からの移行
+
+npm で導入した specdojo の `dist/migrations/migrate-run-records.js` を、対象リポジトリで実行します。CLI のサブコマンドではありません。`--project` を省くと、`SPECDOJO_PROJECT`、設定の `current_project`、設定の先頭の project の順で選びます。保存先は `.specdojo/specdojo.config.json` の対象 project から解決し、`.env` は読みません。
+
+```bash
+node node_modules/specdojo/dist/migrations/migrate-run-records.js --help
+node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-0002 --dry-run
+node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-0002
+```
+
+1. 対象 project の自動実行を止め、対象項目の exec worktree を片付けます。移行元は Git で追跡済みにし、作業中の差分は先に保存します。
+2. `--dry-run` の JSON で、`moves`（元と先）、`updates`（参照を書き換えるファイル）、`missing`（plan または result が欠けており旧配置に残す組とファイル一覧・理由）、`skipped`（項目や run を決められない記録と理由）を確認します。行き先の衝突、対象の worktree、書けない Git index、未追跡の移行元、判定できない記録があれば終了コード 1 で止まります。`skipped` があれば名前・Frontmatter・checkpoint の不整合を確認し、もう一度試します。
+3. `--dry-run` を外して実行します。全体の事前確認の後、`git mv` で `runs/<出どころ>/<項目>/<run>/` へ移します。run 名は本体と同じ短い名前です。plan/result は checkpoint の明示的な参照を優先し、共有される組は最も新しい checkpoint に寄せ、古い evidence の run は残します。一意に結び付かない組は元のファイル名の stem を run 名として残します。
+4. `specdojo exec validate --project prj-0002 --records-only` と `specdojo build --only dashboard --project prj-0002` で配置と一覧を確認します。もう一度 `--dry-run` を流し、`moves` が空であることを確認します。
+5. `git diff` と stage 済みの差分を確認し、参照の書き換えも stage してから通常の手順で commit します。スクリプトは commit しません。
+
+JSON の参照フィールドと `log_refs` 内の `path`、plan/result の Frontmatter の参照、job run の参照を移動先へ書き換えます。共通規約の旧相対リンクも移動先に合わせます。ID、本文、ログ、変更履歴の `changes[].path`、exec のイベント、登録簿の既存リンクは書き換えません。必要な既存リンクは差分確認時に直してください。
+
+`missing` は、項目と run は決まったものの plan または result が欠けている組です。`missing` に属するファイル（残っている plan または result と、結び付く evidence）は `moves` と `updates` から外し、旧配置のまま残します。JSON の `missing` には、`stem`・欠けた種別（`missing`）・旧配置に残したファイル一覧（`files`）・残した理由（`reason`）を出力します。`--dry-run` と本実行で同じ `moves`・`updates`・`missing` を示します。欠けた記録は作らず、他のそろった組の移動は止めません。
+
+旧配置は `exec validate --records-only` の検査対象外のため、欠けた組を旧配置に残したまま本実行しても、移した先の配置検査は通ります。再実行時の `--dry-run` では `moves` が空になり、旧配置に残した組だけが引き続き `missing` に出ます。
+
+`missing` が出た場合は、次のいずれかで扱います。
+
+- そのまま旧配置に残す: 他のそろった組だけを本実行で移します。旧配置に残した記録は通常の一覧に出ない制約が続きます。
+- Git の履歴や元の worktree に欠けた記録が残っている場合: 実物を元の置き場に復元して追跡対象にし、もう一度 `--dry-run` で `moves` に入ったことを確認してから移します。欠落を隠すために plan を作ったり、`execution: human` に変えたりしません。
+
+result だけの `execution: human` 記録は plan を必要としないため `missing` にせずそのまま移し、同じ項目の plan/result が別の run にある過去の evidence とともに配置検査の例外になります（「1.3. 配置の検査」を参照）。事前確認後にディスク障害などで止まった場合は、表示された一覧と Git の差分を確認してから復旧します。
+
+##### npm tarball からの導入確認（オーケストレーター）
+
+変更したソースのリポジトリで pack し、空の一時リポジトリへ導入します。build によって `dist/migrations/` が生成され、npm の `files` に含まれることを確かめる手順です。
+
+```bash
+# specdojo のソースのリポジトリで実行
+pack_dir=$(mktemp -d)
+npm pack --pack-destination "$pack_dir"
+check_dir=$(mktemp -d)
+cd "$check_dir"
+git init
+npm init -y
+npm install --ignore-scripts "$pack_dir"/specdojo-*.tgz
+mkdir -p .specdojo execution/exec/plans execution/exec/results
+node -e 'require("node:fs").writeFileSync(".specdojo/specdojo.config.json", JSON.stringify({version:1,current_project:"smoke",projects:{smoke:{execution_path:"execution"}}}))'
+printf '%s\n' '---' 'specdojo:' '  task_id: PJR-AB12' '---' 'plan' > execution/exec/plans/pjr-ab12-20260901T120000Z-a1-plan.md
+printf '%s\n' '---' 'specdojo:' '  task_id: PJR-AB12' '---' 'result' > execution/exec/results/pjr-ab12-20260901T120000Z-a1-result.md
+git add .specdojo execution
+node node_modules/specdojo/dist/migrations/migrate-run-records.js --help
+node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run
+git diff --cached --name-only
+node node_modules/specdojo/dist/migrations/migrate-run-records.js --project smoke
+npx specdojo exec validate --project smoke --records-only
+node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run
+```
+
+最初の `--dry-run` は 2 ファイルの移動を表示し、元のファイルと index を保ちます。本実行後は `execution/runs/register/PJR-AB12/20260901T120000Z-a1/` に plan/result があり、配置検査が通り、最後の `moves` が空になることを確認します。一時リポジトリは確認後に片付けます。
 
 ### 2.4. deliverable指定の解決
 

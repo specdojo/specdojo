@@ -35,7 +35,7 @@ import {
   unstageCommitTargets,
   worktreeStatusPaths,
 } from "../worktree-ops.js";
-import { gitResultAsync } from "../../shared/git.js";
+import { gitResultAsync, restoreIndexAfterPathspecCommit } from "../../shared/git.js";
 import {
   appendGitResultFailureLog,
   formatGitResultFailure,
@@ -129,6 +129,18 @@ function registerStateCommitArgs(message: string, paths: readonly string[]): str
   return ["commit", "-m", message, "--", ...paths];
 }
 
+// pathspec commit は一時 index で commit するため、hook の整形（lefthook の stage_fixed）は本来の
+// index に入らない。収束の段は remainingPaths（登録簿の調整状態）だけを見るので、追加で渡した
+// 実行記録（evidence・pipeline-state・result など）は整形前の中身が staged のまま残り、次の
+// register branch-merge と exec run を止める（PJR-QKZT）。作業ツリーが HEAD と一致する対象だけを
+// index でも HEAD へ戻す。
+function restoreRegisterStateIndex(repoRoot: string, commit: RegisterStateCommit): void {
+  restoreIndexAfterPathspecCommit(
+    repoRoot,
+    commit.paths.map((path) => `:(literal)${path}`),
+  );
+}
+
 const REGISTER_STATE_COMMIT_LABEL = "git commit register state";
 
 // register 状態遷移の pjr-index / 派生ビュー変更を root へ 1 コミットする。hook が対象を
@@ -158,6 +170,7 @@ export function commitRegisterState(
       "git commit failed",
     );
     stabilizeCommitTargets(repoRoot, staged.remainingPaths, undefined, failureLogPath);
+    restoreRegisterStateIndex(repoRoot, staged);
   } catch (error) {
     unstageRegisterState(repoRoot, staged);
     throw error;
@@ -191,6 +204,7 @@ export async function commitRegisterStateAsync(
       "git commit failed",
     );
     await stabilizeCommitTargetsAsync(repoRoot, staged.remainingPaths, undefined, failureLogPath);
+    restoreRegisterStateIndex(repoRoot, staged);
   } catch (error) {
     unstageRegisterState(repoRoot, staged);
     throw error;

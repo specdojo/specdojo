@@ -732,18 +732,55 @@ describe("specdojo init", () => {
       await runInit({ yes: true, provider: "antigravity", exec: true });
       const roster = loadMemberRoster(repo, {});
       const defaults = loadExecDefaultsConfig(join(repo, ".specdojo/exec-defaults.yaml"));
-      for (const [name, role] of [
-        ["agy-executor", "edit"],
-        ["agy-review-executor", "review"],
-        ["agy-reporter", "report"],
-      ]) {
+      for (const [name, nickname, role, model] of [
+        ["agy-executor", "neon-executor", "edit", "gemini-4-neon-medium"],
+        ["agy-review-executor", "neon-review-executor", "review", "gemini-4-neon-medium"],
+        ["agy-expert-executor", "carbon-executor", "edit", "gemini-4-carbon-high"],
+        [
+          "agy-expert-review-executor",
+          "carbon-review-executor",
+          "review",
+          "gemini-4-carbon-medium",
+        ],
+        ["agy-reporter", "hydrogen-reporter", "report", "gemini-4-hydrogen-medium"],
+      ] as const) {
         const member = resolveAgentMember(roster, name);
-        expect(member?.provider).toBe("antigravity");
-        expect(resolveMemberCommand(defaults, member!)).toContain(
-          `agent launch --provider antigravity --role ${role}`,
-        );
+        expect(member).toMatchObject({
+          nickname,
+          provider: "antigravity",
+          model,
+        });
+        const command = resolveMemberCommand(defaults, member!);
+        expect(command).toContain(`agent launch --provider antigravity --role ${role}`);
+        expect(command).toContain(`--model ${model}`);
         expect(existsSync(join(repo, `.specdojo/antigravity/settings.${role}.json`))).toBe(true);
       }
+      expect(defaults.routing).toEqual({
+        hard: {
+          executor_by: "agy-expert-executor",
+          reporter_by: "agy-reporter",
+          on_rate_limit: "wait",
+        },
+        medium: {
+          executor_by: "agy-executor",
+          reporter_by: "agy-reporter",
+          on_rate_limit: "stop",
+        },
+        easy: {
+          executor_by: "agy-executor",
+          reporter_by: "agy-reporter",
+          on_rate_limit: "stop",
+        },
+      });
+      const packageJson = JSON.parse(readFileSync(join(repo, "package.json"), "utf8")) as {
+        scripts: Record<string, string>;
+      };
+      expect(packageJson.scripts["orch:agy"]).toContain("--model gemini-pro-orchestrator");
+      expect(packageJson.scripts["orch:agy-neon"]).toContain(
+        "--model gemini-pro-orchestrator-neon",
+      );
+      expect(packageJson.scripts["orch:flash"]).toBeUndefined();
+      expect(packageJson.scripts["orch:argon"]).toBeUndefined();
       expect(existsSync(join(repo, ".specdojo/antigravity/settings.global.json"))).toBe(false);
     } finally {
       process.chdir(originalCwd);
@@ -770,27 +807,27 @@ describe("specdojo init", () => {
     }
   });
 
-  it.each([["codex", "orch:sol", "orch:codex"]])(
-    "recommends the model-family orchestrator for %s",
-    async (provider, expected, legacy) => {
-      const repo = createRepo(`specdojo-init-${provider}-next-step-`);
-      const output: string[] = [];
-      vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
-        output.push(String(chunk));
-        return true;
-      });
-      try {
-        process.chdir(repo);
-        await runInit({ yes: true, provider, dryRun: true });
+  it.each([
+    ["codex", "orch:sol", "orch:codex"],
+    ["antigravity", "orch:agy", "orch:flash"],
+  ])("recommends the model-family orchestrator for %s", async (provider, expected, legacy) => {
+    const repo = createRepo(`specdojo-init-${provider}-next-step-`);
+    const output: string[] = [];
+    vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      output.push(String(chunk));
+      return true;
+    });
+    try {
+      process.chdir(repo);
+      await runInit({ yes: true, provider, dryRun: true });
 
-        expect(output.join("")).toContain(`Run npm run ${expected}`);
-        expect(output.join("")).not.toContain(`Run npm run ${legacy}`);
-      } finally {
-        process.chdir(originalCwd);
-        rmSync(repo, { recursive: true, force: true });
-      }
-    },
-  );
+      expect(output.join("")).toContain(`Run npm run ${expected}`);
+      expect(output.join("")).not.toContain(`Run npm run ${legacy}`);
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
 
   it("passes --workspace-name to Dev Container scaffolding", async () => {
     const repo = createRepo("specdojo-init-devcontainer-");

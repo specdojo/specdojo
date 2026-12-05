@@ -8,7 +8,7 @@ import { type RecordLayoutIssue, validateRunRecordLayout } from "./validate-reco
 // commit の tree を対象に配置を検査する（PJR-1ZQK）。作業ツリーの検査は、ローカルにしかない
 // 未 commit の run（中断中の plan 単独や空のディレクトリ）も拾うため、push の前の検査には使えない。
 // tree を一時ディレクトリへ書き出し、同じ検査を流す。中身を読むのは `execution: human` を判定する
-// result.md だけで、ほかのファイルは空で置く。
+// result.md と、止まった run を判定する pipeline-state.json（PJR-FWBW）だけで、ほかのファイルは空で置く。
 
 const GIT_MAX_BUFFER = 256 * 1024 * 1024;
 
@@ -108,15 +108,17 @@ export function validateRunRecordLayoutAtCommit(options: {
     commit,
     routineLocks ? [executionPath, routineLocks] : [executionPath],
   );
-  const results = entries.filter(
+  const readEntries = entries.filter(
     (entry) =>
-      entry.type === "blob" && entry.mode !== "120000" && basename(entry.path) === "result.md",
+      entry.type === "blob" &&
+      entry.mode !== "120000" &&
+      (basename(entry.path) === "result.md" || basename(entry.path) === "pipeline-state.json"),
   );
   const blobs = readBlobs(
     repoRoot,
-    results.map((entry) => entry.object),
+    readEntries.map((entry) => entry.object),
   );
-  const contents = new Map(results.map((entry, index) => [entry.path, blobs[index] ?? ""]));
+  const contents = new Map(readEntries.map((entry, index) => [entry.path, blobs[index] ?? ""]));
 
   const root = mkdtempSync(join(tmpdir(), "specdojo-record-layout-commit-"));
   try {

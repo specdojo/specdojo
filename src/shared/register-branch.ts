@@ -16,6 +16,7 @@ import {
   loadConfig,
   specdojoRootDir,
   SYNC_BRANCH_KINDS,
+  type SpecDojoProjectConfig,
   type SyncBranchKind,
 } from "./specdojo-config.js";
 import { resolveWorktreeBase, SYNC_WORKTREE_DIRNAME } from "./worktree-base.js";
@@ -35,6 +36,24 @@ export type RegisterBranchTarget = {
   eventsPath: string;
   scope: string[];
 };
+
+/**
+ * Name and remote of the branch that carries the project's register tickets, or undefined when
+ * neither `sync` nor `register_sync` is enabled. Pure: does not consult Git or validate names.
+ */
+export function registerSyncBranchName(
+  projectId: string,
+  project: Pick<SpecDojoProjectConfig, "sync" | "register_sync">,
+): { branch: string; remote: string } | undefined {
+  const sync = project.sync?.enabled ? project.sync : undefined;
+  const legacy = project.register_sync?.enabled ? project.register_sync : undefined;
+  if (!sync && !legacy) return undefined;
+  const remote = (sync ?? legacy)?.remote?.trim() || "origin";
+  const branch = sync
+    ? sync.branches?.register?.branch?.trim() || `project/${projectId}/sync/register`
+    : legacy?.branch?.trim() || `project/${projectId}/register`;
+  return { branch, remote };
+}
 
 function validatedBranch(repoRoot: string, setting: string, branch: string): string {
   if (gitResult(repoRoot, ["check-ref-format", "--branch", branch]).status !== 0) {
@@ -72,7 +91,7 @@ export function resolveSyncBranchTargets(projectId: string): RegisterBranchTarge
   );
   const base = { repoRoot, projectId, remote, registerPath, eventsPath };
   if (!sync) {
-    const branch = legacy?.branch?.trim() || `project/${projectId}/register`;
+    const branch = registerSyncBranchName(projectId, project)!.branch;
     return [
       {
         ...base,

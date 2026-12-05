@@ -889,7 +889,7 @@ export async function runInit(
       : firstProvider === "codex"
         ? "orch:sol"
         : firstProvider === "antigravity"
-          ? "orch:flash"
+          ? "orch:agy"
           : `orch:${firstProvider}`;
   process.stdout.write(
     "Next steps:\n" +
