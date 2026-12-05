@@ -2,35 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-5KRY",
   "run_id": "pjr-5kry-20261205T125522Z-2d168906",
-  "updated_at": "2026-12-05T13:05:09.063Z",
+  "updated_at": "2026-12-05T13:12:55.091Z",
   "stages": {
     "executor": {
       "status": "succeeded",
-      "actor": "neon-executor",
+      "actor": "terra-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T12:56:36.799Z",
-      "completed_at": "2026-12-05T13:03:09.398Z",
+      "started_at": "2026-12-05T13:09:28.460Z",
+      "completed_at": "2026-12-05T13:10:55.961Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5KRY/20261205T125522Z-2d168906/evidence.json"
     },
     "reporter": {
-      "status": "failed",
-      "actor": "luna-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-05T13:04:58.311Z",
-      "completed_at": "2026-12-05T13:05:09.063Z",
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T13:12:31.246Z",
+      "completed_at": "2026-12-05T13:12:31.246Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5KRY/20261205T125522Z-2d168906/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
-      "actor": "neon-executor",
+      "actor": "terra-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T12:55:51.458Z",
-      "completed_at": "2026-12-05T12:56:36.797Z",
+      "started_at": "2026-12-05T13:12:34.592Z",
+      "completed_at": "2026-12-05T13:12:55.091Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5KRY/20261205T125522Z-2d168906/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-5KRY/20261205T125522Z-2d168906/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T13:09:28.445Z",
+      "notes": [
+        "親の検証の単体テストで tests/tools/release-publish.test.ts の 3 件が落ちた。(1) runs all 8 steps end-to-end: unexpected command: npm view @specdojo/docs-site dist-tags.latest。(2) --dry-run: unexpected command in dry-run: npm view @specdojo/docs-site dist-tags.latest。(3) resumes from step 8: unexpected command on resume: git fetch origin main --tags。スクリプトが実際に呼ぶコマンドとテストの差し替えがずれている。--dry-run で npm view を呼んでよいか（読み取りなので呼んでよいなら、テストと完了条件の「何も変えない」に合うことを書く）を決め、テストとスクリプトをそろえる。npm run test:unit を手元で流して通ることを確かめる。"
+      ]
+    }
+  ]
 }
