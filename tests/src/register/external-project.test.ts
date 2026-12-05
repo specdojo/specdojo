@@ -1,8 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveCrossProjectMutationTarget } from "../../../src/register/cross-project.js";
+import { load } from "../../../src/shared/yaml.js";
 import {
   buildExternalRegisterAddArgs,
   delegateExternalRegisterAdd,
@@ -43,6 +44,31 @@ const baseOptions: ExternalRegisterAddOptions = {
 };
 
 describe("buildExternalRegisterAddArgs", () => {
+  it("builds batch arguments without individual flags and preserves message placeholders", () => {
+    const args = buildExternalRegisterAddArgs(
+      "customer",
+      { path: "../target", project_id: "target" },
+      {
+        ...baseOptions,
+        batch: "/tmp/items.yaml",
+        message: ["Refs: {id}"],
+      },
+    );
+    expect(args).toContain("--batch");
+    expect(args).not.toContain("--type");
+    expect(args).toContain("--commit");
+    expect(args).toContain("Refs: {id}");
+  });
+
+  it("rejects missing required single item fields", () => {
+    expect(() =>
+      buildExternalRegisterAddArgs(
+        "customer",
+        { path: "../target", project_id: "target" },
+        { ...baseOptions, type: "" },
+      ),
+    ).toThrow("--type and --title");
+  });
   it("外部への起票でも入力を反復オプションとして渡す", () => {
     const args = buildExternalRegisterAddArgs(
       "customer",
@@ -251,6 +277,65 @@ describe("delegateExternalRegisterAdd preconditions", () => {
       stderr: "",
     }));
   }
+
+  it("validates and forwards every batch item with rewritten references, then removes the temporary file", () => {
+    const source = createFixture();
+    writeFileSync(
+      join(source, "items.yaml"),
+      "items:\n  - type: todo\n    title: first\n    from: [customer:PJR-AB12]\n    depends_on: [customer:PJR-CD34, other:PJR-EF56]\n    sections:\n      入力: text\n  - type: issue\n    title: second\n",
+    );
+    let file = "";
+    let data: unknown;
+    const run = vi.fn((_command: string, args: readonly string[]) => {
+      if (args.includes("--batch")) {
+        file = args[args.indexOf("--batch") + 1];
+        data = load(readFileSync(file, "utf8"));
+        expect(args).toContain("Refs: {id}");
+      }
+      return {
+        status: 0,
+        signal: null,
+        output: [null, "0.12.0", ""],
+        pid: 1,
+        stdout: "0.12.0",
+        stderr: "",
+      };
+    });
+    expect(
+      delegateExternalRegisterAdd(
+        { ...baseOptions, batch: "items.yaml", message: ["Refs: {id}"] },
+        run,
+      ),
+    ).toBe(true);
+    expect(data).toEqual({
+      items: [
+        {
+          type: "todo",
+          title: "first",
+          from: ["target:PJR-AB12"],
+          depends_on: ["target:PJR-CD34", "other:PJR-EF56"],
+          sections: { 入力: "text" },
+        },
+        { type: "issue", title: "second" },
+      ],
+    });
+    expect(existsSync(file)).toBe(false);
+  });
+
+  it("rejects an invalid batch before launching the target and rejects old target versions", () => {
+    const source = createFixture();
+    writeFileSync(join(source, "items.yaml"), "items:\n  - title: missing type\n");
+    const run = successfulRun("0.11.0");
+    expect(() => delegateExternalRegisterAdd({ ...baseOptions, batch: "items.yaml" }, run)).toThrow(
+      "required property 'type'",
+    );
+    expect(run).not.toHaveBeenCalled();
+    writeFileSync(join(source, "items.yaml"), "items:\n  - type: todo\n    title: valid\n");
+    expect(() => delegateExternalRegisterAdd({ ...baseOptions, batch: "items.yaml" }, run)).toThrow(
+      "0.12.0 or newer",
+    );
+    expect(run).toHaveBeenCalledTimes(1);
+  });
 
   it("rejects a missing external repository with alias, project id and both paths before spawning", () => {
     createFixture();
