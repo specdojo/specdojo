@@ -53,6 +53,11 @@ specdojo:
   - 直すのは major だけとし、2 回目までに直した点を崩さない。これを最後の手直しとし、残った指摘は個票の対応結果に書いて止める。
   - CDFD のプロセス ID の `_ASSUMPTION_` は解かずに残す。grade の結果の YAML（文書の id と同じ名前）を読んで指摘を確かめ、結果の YAML は変えない。
   - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
+- 2 回目の実行（2026-12-06、型の grade の指摘への対応。利用者の判断）:
+  - 型の grade（2026-12-05 夜、opus-review-executor）が needs-work とした `bps-parallel-required`（85 点、`docs/ja/projects/prj-0001/execution/grade/results/bps-parallel-required.yaml`）・`bps-parallel-isolation-work`（85 点、`docs/ja/projects/prj-0001/execution/grade/results/bps-parallel-isolation-work.yaml`）・`bps-parallel-sync-integration`（89 点、`docs/ja/projects/prj-0001/execution/grade/results/bps-parallel-sync-integration.yaml`）・`bps-parallel-main-promotion`（88 点、`docs/ja/projects/prj-0001/execution/grade/results/bps-parallel-main-promotion.yaml`） の指摘を 1 件ずつ確かめ、直すか、直さない理由を個票の対応結果に表（指摘・判断・直した箇所）で書く。grade の結果のファイルは変えない。
+  - 指摘のうち `bps-task-selection-preparation`（PJR-XXHP で同時に手直しする）との段の対応に関わるものは、XXHP の手直しの後の内容と食い違わないようにする。XXHP の文書は変えない。
+  - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
+  - 直した文書の型の grade は、統合の後にオーケストレーターが流す。
 
 ## 4. 作業内容
 
