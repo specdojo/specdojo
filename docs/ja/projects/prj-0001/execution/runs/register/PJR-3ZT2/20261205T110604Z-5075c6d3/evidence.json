@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sol-executor",
     "status": "succeeded",
-    "started_at": "2026-12-05T11:07:30.012Z",
-    "completed_at": "2026-12-05T11:13:29.746Z",
+    "started_at": "2026-12-05T11:17:51.486Z",
+    "completed_at": "2026-12-05T11:19:26.823Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -31,67 +31,56 @@
       "status": "M"
     },
     {
-      "path": "packages/docs-lint/bin/specdojo-docs-lint.js",
-      "status": "M"
-    },
-    {
       "path": "tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts",
       "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 3,
-    "summary": ".../pjr-3zt2-sync-worktree-docs-lint-bin.md        | 33 +++++++++++++-\n .../20261205T110604Z-5075c6d3/pipeline-state.json  | 10 ++---\n packages/docs-lint/bin/specdojo-docs-lint.js       | 50 ++++++++++++++++++++--\n 3 files changed, 82 insertions(+), 11 deletions(-)"
+    "summary": ".../pjr-3zt2-sync-worktree-docs-lint-bin.md        | 34 ++++++++++++++-\n .../20261205T110604Z-5075c6d3/pipeline-state.json  | 38 ++++++++--------\n .../PJR-3ZT2/20261205T110604Z-5075c6d3/plan.md     |  6 +++\n packages/docs-lint/bin/specdojo-docs-lint.js       | 50 ++++++++++++++++++++--\n 4 files changed, 103 insertions(+), 25 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx --no-install prettier --write packages/docs-lint/bin/specdojo-docs-lint.js tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md",
+      "command": "node node_modules/prettier/bin/prettier.cjs --write docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md packages/docs-lint/bin/specdojo-docs-lint.js tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts",
       "status": "passed",
-      "summary": "変更した 3 ファイルを整形済み。"
+      "summary": "成果物 3 ファイルの整形を確認。"
     },
     {
       "source": "executor",
       "command": "node --check packages/docs-lint/bin/specdojo-docs-lint.js",
       "status": "passed",
-      "summary": "構文エラーなし。"
+      "summary": "JS の構文検査通過。"
     },
     {
       "source": "executor",
       "command": "node --check tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts",
       "status": "passed",
-      "summary": "構文エラーなし。"
+      "summary": "TS の構文検査通過。"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "passed",
-      "summary": "履歴リンク検査が終了コード 0。"
+      "summary": "履歴リンク検査通過。"
     },
     {
       "source": "executor",
       "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
       "status": "passed",
-      "summary": "終了コード 0。未変更の参照先に関する警告あり。"
+      "summary": "カタログ検査通過。未変更の参照先に関する警告あり。"
     },
     {
       "source": "executor",
       "command": "node --import tsx src/specdojo.ts register build",
       "status": "passed",
-      "summary": "登録簿生成に成功。tsx CLI の IPC 制限を規約指定の起動方法で回避。"
+      "summary": "登録簿の派生文書生成通過。"
     },
     {
       "source": "executor",
       "command": "git diff --check",
       "status": "passed",
-      "summary": "差分の空白エラーなし。"
-    },
-    {
-      "source": "executor",
-      "command": "npm run validate:schema:file",
-      "status": "not_applicable",
-      "summary": "個別 schema 検査は対象外。",
-      "reason": "executor が変更した YAML / YML ファイルがないため。"
+      "summary": "差分の空白検査通過。"
     },
     {
       "id": "lint-ts",
@@ -112,7 +101,7 @@
       "source": "runner",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.13.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-3zt2-sync-worktree-docs-lint-bin\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: issue\n  item_status: open\n  priority: medium\n  difficulty: medium\n  owner: DEV\n  registered_at: \"2026-12-05T10:52:24Z\"\n  due_on: \"2026-12-17\"\n---\n\n# PJR-3ZT2 登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる\n\n##\n… output omitted …\nは入口の import に加えて docs-site 側の依存解決も関係するため、単純な bin 探索の追加では直らない。保護対象の `lefthook.yml` の起動先変更を伴う案は本 executor では実施していない。今回の markdownlint の修正だけで pre-commit 全体の無依存起動を保証するものではない。\n\n### 5.4. CHANGELOG に書く事項\n\n- 区分: Fixed\n- 文案: 本家の docs-lint が、リポジトリ外の同期用 worktree から主の作業ツリーの `node_modules` にある markdownlint を探せず、登録簿の commit が止まる不具合を修正。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-ntwb-dist-hook-main-node-modules|PJR-NTWB 配る pre-commit の入口で主の作業ツリーの道具を使う]]\n- \\[\\[sysd-cross-cutting-policy|横断方針]]（保護設定の変更とモジュール境界）"
+      "summary": "exit 0: > specdojo@0.13.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
     },
     {
       "id": "lint-md",
@@ -156,8 +145,8 @@
       "id": "test-integration",
       "source": "runner",
       "command": "npm run test:integration",
-      "status": "failed",
-      "summary": "related tests only (1 of 83 test files depend on the changed files): exit 1: > specdojo@0.13.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts\"}\n ❯ tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts (11 tests | 1 failed) 908ms\n   ❯ specdojo-\n… output omitted …\n levels should only increment by one level at a time [Expected: h2; Actual: h3]\n+\n\n ❯ tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts:91:29\n     89|     const rejected = runLint(worktree);\n     90|     expect(rejected.status).toBe(1);\n     91|     expect(rejected.stderr).toContain(\"input.md:3 MD001\");\n       |                             ^\n     92|     expect(existsSync(join(worktree, \"node_m…",
+      "status": "passed",
+      "summary": "related tests only (1 of 83 test files depend on the changed files): exit 0: > specdojo@0.13.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts\"}\n ✓ tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts (11 tests) 858ms\n   ✓ specdojo-docs-lint dependency discovery (11)\n     ✓ runs real markdownlint from an external linked worktree using its files and config 313ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts\",\"duration_ms\":858}\n\n Test Files  1 passed (1)\n      Tests  11 passed (11)\n   Start at  20:20:16\n   Duration  960ms (tests 95%, transform 3%, setup 1%)",
       "test_selection": {
         "mode": "related",
         "reason": "1 of 83 test files depend on the changed files",
@@ -269,7 +258,7 @@
       "source": "runner",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "related tests only (4 of 308 test files depend on the changed files): exit 0: > specdojo@0.13.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/packages/docs-lint/history-links.test.ts tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts tests/packages/docs-lint/yaml-deliverable-type.test.ts tests/src/exec/reporter.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] \n… output omitted …\non_ms\":603}\n ✓ tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts (2 tests) 517ms\n   ✓ specdojo-docs-lint remark with .remarkignore (2)\n     ✓ still flags schema errors in non-ignored markdown files 331ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts\",\"duration_ms\":517}\n\n Test Files  4 passed (4)\n      Tests  166 passed (166)\n   Start at  20:1…",
+      "summary": "related tests only (4 of 308 test files depend on the changed files): exit 0: > specdojo@0.13.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/packages/docs-lint/history-links.test.ts tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts tests/packages/docs-lint/yaml-deliverable-type.test.ts tests/src/exec/reporter.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3ZT2\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] \n… output omitted …\n\"event\":\"end\",\"file\":\"tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts\",\"duration_ms\":532}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/reporter.test.ts\"}\n ✓ tests/src/exec/reporter.test.ts (136 tests) 83ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/exec/reporter.test.ts\",\"duration_ms\":83}\n\n Test Files  4 passed (4)\n      Tests  166 passed (166)\n   Start at  20:…",
       "test_selection": {
         "mode": "related",
         "reason": "4 of 308 test files depend on the changed files",
@@ -588,11 +577,31 @@
       }
     }
   ],
-  "final_message": "docs-lint に主作業ツリーの依存探索を追加し、実 Git を使う回帰テスト 11 件を追加しました。個票に hook の調査結果と CHANGELOG 文案を記録しました。統合テスト等の指定済み検証は親 runner に委ねています。",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3zt2-sync-worktree-docs-lint-bin.md",
+      "reason": ""
+    },
+    {
+      "target": "packages/docs-lint/bin/specdojo-docs-lint.js",
+      "status": "changed",
+      "path": "packages/docs-lint/bin/specdojo-docs-lint.js",
+      "reason": ""
+    },
+    {
+      "target": "tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts",
+      "status": "changed",
+      "path": "tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "markdownlint の診断形式に依存した期待値を修正し、個票の対応結果を更新した。sandbox 側の検査は通過。",
   "completion_status": "complete",
   "handoff": [
-    "PJR-NTWB の実装を確認した。配布用 hook と独立配布される docs-lint の相互 import は避け、主作業ツリーの特定方法と Git 環境変数の除去方針をそろえた。",
-    "Prettier・Mermaid・D2 の入口にも依存探索の課題が残る。個票の対応結果に一覧と対策案を記録した。オーケストレーターが別項目の起票・範囲を判断する。保護対象の lefthook.yml は変更していない。"
+    "統合テストの期待値を `input.md:3` と `MD001` の個別確認へ修正した。終了コード 1 の検査は維持した。統合テストおよび設定済みの親検証は runner が再実行し、その結果を正とする。",
+    "個票 5.3 のとおり、Prettier・Mermaid・D2 の残る依存探索への対策は、オーケストレーターが別項目として起票し範囲を確定する。保護対象の `lefthook.yml` の起動先変更を伴う案は未実施。"
   ],
   "log_refs": [
     {
@@ -600,12 +609,6 @@
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/executor.log",
       "bytes": 65536,
       "truncated": true
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/parent-validation-attempt-1-test-integration.log",
-      "bytes": 2807,
-      "truncated": false
     }
   ]
 }

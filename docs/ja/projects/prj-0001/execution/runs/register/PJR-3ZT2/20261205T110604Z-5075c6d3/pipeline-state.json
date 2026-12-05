@@ -2,35 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-3ZT2",
   "run_id": "pjr-3zt2-20261205T110604Z-5075c6d3",
-  "updated_at": "2026-12-05T11:14:50.227Z",
+  "updated_at": "2026-12-05T11:21:05.179Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T11:07:30.012Z",
-      "completed_at": "2026-12-05T11:13:29.916Z",
+      "started_at": "2026-12-05T11:17:51.486Z",
+      "completed_at": "2026-12-05T11:19:26.983Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-05T11:14:40.597Z",
-      "completed_at": "2026-12-05T11:14:50.227Z",
+      "attempts": 0,
+      "started_at": "2026-12-05T11:20:35.175Z",
+      "completed_at": "2026-12-05T11:20:35.175Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T11:06:44.503Z",
-      "completed_at": "2026-12-05T11:07:30.009Z",
+      "started_at": "2026-12-05T11:20:40.645Z",
+      "completed_at": "2026-12-05T11:21:05.179Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3ZT2/20261205T110604Z-5075c6d3/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T11:17:51.466Z",
+      "notes": [
+        "親の検証の統合テストで tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts の「runs real markdownlint from an external linked worktree using its files and config」だけが落ちた。markdownlint-cli の実際の出力は 'input.md:3 error MD001/heading-increment Heading levels should only increment by one level at a time [Expected: h2; Actual: h3]' で、期待値 'input.md:3 MD001' を含まない。実装（道具の探し方）は動いているので、期待値を出力の形に依存しすぎない確かめ方（例: 'input.md:3' と 'MD001' をそれぞれ含む、または正規表現）に直す。ほかの 10 件は通っている。"
+      ]
+    }
+  ]
 }
