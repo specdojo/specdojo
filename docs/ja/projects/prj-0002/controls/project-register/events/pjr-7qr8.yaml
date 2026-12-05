@@ -157,3 +157,16 @@
       from: 設定の案は対応結果にある。反映は prj-0001 の PJR-QX7H（worktree ごとの手元の設定）と PJR-BPYT（hook などの prj-0001 の決め打ち）が prj-0002 の develop に入るまで待つ（indie の判断、2026-12-05）
       to: QX7H・BPYT は取り込んで動きを確かめた。反映は prj-0001 の PJR-B0R8（derived_from が external_projects の項目を確かめる）が prj-0002 の develop に入るまで待つ（indie の判断、2026-12-05）
   previous_event_id: reg_d144e483f6744c98876ebf2185a30522
+- v: 1
+  id: reg_d79c2ea485874d9e80613f3b47186e6f
+  ts: "2026-12-05T14:31:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_a59714d625364701bb3a1244af43dd32
