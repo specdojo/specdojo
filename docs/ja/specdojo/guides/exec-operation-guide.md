@@ -698,7 +698,7 @@ run は新しいタスクを claim せず、走っているタスクを統合と
 
 human task の plan は生成しません。対象タスクを claim すると、`exec claim` が `execution: human`、`approach`、`targets` を持つ result を scaffold します。この result が作業指示と確認記録の正本です。確定手順は [[specdojo:exec-human-finalize-recipe|Human Finalize 実行レシピ]]、共通規約は [[specdojo:exec-human-finalize-standard|Human Finalize 実行標準]]を参照します。
 
-確定作業のスコープは `approach` で明示します。`finalize` は成果物のみを確定し、`bootstrap-finalize` は bootstrap と対になり、成果物と実践の型（rulebook / recipe / sample / template）をまとめて確定します。claim が scaffold する result には、done_criteria の確認チェックリストと確定対象のチェックリストが焼き込まれます。確認・昇格の記録はこの result のチェックリストに残します。
+確定作業のスコープは `approach` で明示します。`finalize` は成果物のみを確定し、`bootstrap-finalize` は bootstrap と対になり、成果物と型（rulebook / recipe / sample / template）をまとめて確定します。claim が scaffold する result には、done_criteria の確認チェックリストと確定対象のチェックリストが焼き込まれます。確認・昇格の記録はこの result のチェックリストに残します。
 
 実行者に依らず、進捗（Ready・phase gate・CPM）へ反映するため状態イベントを記録します。
 
@@ -732,7 +732,7 @@ specdojo exec refresh --project <project-id>
 
 ## 4. register の todo から approach で成果物・kata を作る・直す手順
 
-プロジェクト登録簿（register）の `todo` 個票に進め方（`approach`）と対象（`targets`）を指定し、成果物や kata（実践の型: rulebook / recipe / sample / template）を agent に作成・修正させる手順を説明します。
+プロジェクト登録簿（register）の `todo` 個票に進め方（`approach`）と対象（`targets`）を指定し、成果物や kata（型: rulebook / recipe / sample / template）を agent に作成・修正させる手順を説明します。
 
 ### 4.1. register 経路と exec run --deliverable の違い
 
@@ -812,10 +812,10 @@ specdojo:
 
 `draft`・`fully-guided`・`recipe-guided` の edit plan は、カタログの `evidence_refs` を「実装エビデンスと未作成の依存」節へ展開します。列挙された実装は読み取り専用で、変更許可範囲と commit 対象には入りません。`evidence_refs` がない場合やカタログなしの場合も、それだけでは停止しません。未作成の `depends_on` はインラインコードと「未作成」で示し、内容を推測せず _TODO_ / _ASSUMPTION_ と次のアクションを残して進めます。資料が食い違うときの根拠の使い分けは [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
-#### 4.3.2. kata（実践の型）を対象にする場合
+#### 4.3.2. kata（型）を対象にする場合
 
 - **対象（`targets`）**: kata の文書 ID（doc id）を指定します（例: `specdojo:pjr-rulebook`、`specdojo:exec-human-finalize-recipe` など）。kata は文書索引（doc-index）で解決されます。
-- **進め方（`approach`）の選び方**: 見直したい kata の種別に対応する保守 approach を選びます。kata 保守では、通常の「成果物 → 実践の型」という参照の向きが逆になり、実践の型そのものが改訂・編集の対象になります。
+- **進め方（`approach`）の選び方**: 見直したい kata の種別に対応する保守 approach を選びます。kata 保守では、通常の「成果物 → 型」という参照の向きが逆になり、型そのものが改訂・編集の対象になります。
 
 | kata の種別 | approach               | 対象となる文書                                                    |
 | ----------- | ---------------------- | ----------------------------------------------------------------- |
@@ -882,7 +882,7 @@ specdojo register close \
 | 1. 雛形作成（scaffold） | CLI / 人 | -              | `deliverable scaffold` で成果物のファイル雛形を生成する                                                                                                  |
 | 2. 文脈の記入           | 人       | -              | 成果物内に `_CONTEXT_:` を記入、または個票の `入力`（`--input`）で前提・制約・調査委任の指示を渡す                                                       |
 | 3. 下書き（draft）      | agent    | `draft`        | 文脈で任された範囲を調査・選定して下書きする。選定値を提案として示し、出典と選定理由を result に記録する。反映した `_CONTEXT_:` は削除して result に写す |
-| 4. 磨き込み（refine）   | agent    | `fully-guided` | 既存成果物を実践の型（rulebook / recipe / sample）に照らして構造・用語・整合性を磨き込む（磨き込み専用）。新たな調査や外部情報の追加は行わない           |
+| 4. 磨き込み（refine）   | agent    | `fully-guided` | 既存成果物を型（rulebook / recipe / sample）に照らして構造・用語・整合性を磨き込む（磨き込み専用）。新たな調査や外部情報の追加は行わない                 |
 | 5. 確定（finalize）     | 人       | `finalize`     | `done_criteria` や未反映の文脈指示（`_CONTEXT_:` の残り）がないことを確認し、成果物の `status` を `ready` へ昇格する                                     |
 
 #### 4.7.2. 個票の分割と `depends_on` による連携

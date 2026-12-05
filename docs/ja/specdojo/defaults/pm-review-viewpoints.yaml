@@ -215,7 +215,7 @@ grade_rubric:
   # 重みは合計 100。文書に適用される観点がない category は、その文書の加重平均から外す。
   # v1 の 4 category の相対比を保ったまま縮め、空いた分を新たに加わる 5 category へ配る。
   weights:
-    # kata（rulebook / template など実践の型）は、成果物を作る土台としての構造・検証可能性・
+    # kata（rulebook / template など型）は、成果物を作る土台としての構造・検証可能性・
     # 使いやすさが主である。v1 の 4 category を 70 に縮め、残り 30 を配る。型が何のために
     # あるか（purpose）と、型どおりに作れるか（implementation）を厚くし、運用上の責任分界
     # （operations）を続ける。計画（planning）と業務価値（business）は個別の成果物で
@@ -561,7 +561,7 @@ viewpoints:
     category: architecture
     title: 文書責務の単一性
     check: >-
-      文書の中心主題と責務境界が一つに定まり、各章がその責務に直接寄与しているか。独立して参照・更新できる主題が複数あり、対象読者・利用時点が異なる、または別々の sample・recipe・template に対応する場合は分割を検討する。分量や対応する実践の型の数だけでは不備としない。同一主張の反復や正本の過剰な再掲は vp-arc-conciseness で判定し、この観点では扱わない。
+      文書の中心主題と責務境界が一つに定まり、各章がその責務に直接寄与しているか。独立して参照・更新できる主題が複数あり、対象読者・利用時点が異なる、または別々の sample・recipe・template に対応する場合は分割を検討する。分量や対応する型の数だけでは不備としない。同一主張の反復や正本の過剰な再掲は vp-arc-conciseness で判定し、この観点では扱わない。
     evidence: >-
       文書の目的、章ごとの主題と相互依存、章が参照・更新される単位、対象読者、利用時点、対応する sample・recipe・template、分割後も独立して成立する境界候補。分割が必要な finding には境界候補と参照・カタログへの影響を記録する。
     default_severity: major
@@ -775,7 +775,7 @@ viewpoints:
   - id: vp-qe-kata-conformance
     role: QE
     category: quality
-    title: 実践の型としての適合性
+    title: 型としての適合性
     check: >-
       rulebook、recipe、sample、template が種別ごとの責務を守り、Kata 内部、Kata 相互、および参照する組織定義や生成物を含む適用先との関係が矛盾なく定義されているか。Kata に関するこれらの整合はこの観点で判定し、vp-arc-cross-document-consistency では扱わない。
     evidence: >-

@@ -393,7 +393,7 @@ export function validateRulebookKata(catalogPath: string): DctValidationResult {
   const rulebooksDirs = specdojoDirectoryPaths("docs/ja/specdojo/rulebooks", {
     repositoryRoot: repoRoot,
   });
-  // 実践の型のディレクトリを持たないリポジトリ（テスト用の最小構成など）では、
+  // 型のディレクトリを持たないリポジトリ（テスト用の最小構成など）では、
   // 突き合わせる対象がないため検証を行わない。
   if (rulebooksDirs.length === 0) return { ok: true, errors: [], warnings };
   const seenRulebookFiles = new Set<string>();

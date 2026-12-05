@@ -27,8 +27,8 @@ terms:
   - id: tm-grade-target
     term: 評価対象区分
     englishName: grade target
-    definition: 品質評価の対象が実践の型か、その型を用いて作る成果物かを示す区分。
-    notes: CLI の `--target` と評価結果の `target` は `kata`・`deliverable` を区別する。実践の型の定義は [[gl-common|用語集（共通）]] を参照する。
+    definition: 品質評価の対象が型か、その型を用いて作る成果物かを示す区分。
+    notes: CLI の `--target` と評価結果の `target` は `kata`・`deliverable` を区別する。型の定義は [[gl-common|用語集（共通）]] を参照する。
     category: tm-quality-assessment
     relatedTerms: [tm-viewpoint-applicability, tm-grade-rubric]
     source: "`docs/specdojo/schemas/v1/grade-result.schema.yaml` の `target`、[[specdojo:review-guide|レビューガイド]]"
@@ -149,7 +149,7 @@ terms:
   - id: tm-finding-cause
     term: 指摘の原因
     englishName: finding cause
-    definition: 指摘された不備の発生元が対象文書か実践の型かを示し、改善先の判断に用いる情報。
+    definition: 指摘された不備の発生元が対象文書か型かを示し、改善先の判断に用いる情報。
     notes: "`cause` の省略は `document` として扱う。`type: kata` とするのは、原因となる型の種類（`kind`）とその中の箇所（`location`）を根拠として示せる場合に限る。記録条件は参照先 schema を正本とし、原因によって点数や品質判定を変えない。"
     category: tm-quality-assessment
     relatedTerms: [tm-finding-severity]
@@ -157,7 +157,7 @@ terms:
   - id: tm-evaluation-context
     term: 評価コンテキスト
     englishName: evaluation context
-    definition: 評価対象以外で、品質判定が依拠する完了条件・依存成果物・実践の型などの前提。
+    definition: 評価対象以外で、品質判定が依拠する完了条件・依存成果物・型などの前提。
     notes: 観点の `comparison_sources` は比較先を宣言し、結果の `source_hashes` は参照元の内容のハッシュを記録する。参照元追跡前の結果には記録がない場合がある。対象文書が同じでも前提が変われば評価結果の鮮度を確認する。
     category: tm-quality-assessment
     relatedTerms: [tm-review-viewpoint, tm-grade-freshness]

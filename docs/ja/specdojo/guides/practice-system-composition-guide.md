@@ -107,13 +107,13 @@ flowchart TB
 | recipe / sample / template | rulebook frontmatter で宣言する。要否未判断は `undecided`、不要は `not-needed`、必要だが未整備ならフィールドを省略する | `sample: specdojo:dct-sample`               |
 | guide / reference          | 個別成果物に紐づかない横断文書                                                                                         | 本ガイド自身                                |
 
-`recipe` / `sample` / `template` の要否と所在は rulebook frontmatter を正本とし、成果物カタログは `rulebook` の宣言だけを保持します。`kind: generated` の成果物には実践の型を適用せず、個別宣言ではなく `kind` から導出します。
+`recipe` / `sample` / `template` の要否と所在は rulebook frontmatter を正本とし、成果物カタログは `rulebook` の宣言だけを保持します。`kind: generated` の成果物には型を適用せず、個別宣言ではなく `kind` から導出します。
 
 `deliverable scaffold` は成果物の `rulebook` を辿り、その frontmatter の `template` が宣言する文書 ID から雛形を解決します。成果物の `local_id` と template ファイル名を一致させる必要はなく、同じ rulebook 系統の複数成果物が 1 つの template を共有できます。`template: not-needed`、`template: undecided`、項目省略は template を適用せず、カタログ情報による最小雛形へ退避します。
 
 ## 4. 関連ドキュメント
 
 - [[specdojo:specdojo-overview-guide|全体概要ガイド]]: 成果物・型・技を含む SpecDojo 全体像
-- [[specdojo:ryu-guide|流（進め方）ガイド]]: `approach` に応じた実践の型の参照方法
+- [[specdojo:ryu-guide|流（進め方）ガイド]]: `approach` に応じた型の参照方法
 - [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]: 文書の分類、命名、ディレクトリ配置
 - [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]: 各種別の Frontmatter 規約

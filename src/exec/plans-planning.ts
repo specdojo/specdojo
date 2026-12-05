@@ -38,7 +38,7 @@ export function planningPlanFields(opts: {
     "",
     catalogRefs,
     "",
-    "### 参照する実践の型",
+    "### 参照する型",
     "",
     ...Object.entries(refs).map(([kind, ref]) => `- ${kind}: \`${ref}\``),
     "",
