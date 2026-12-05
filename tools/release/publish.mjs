@@ -59,7 +59,7 @@ export function formatUsage() {
     "実行する段:",
     "  1. package.json の版・ブランチ（project/prj-0001/develop）・clean 状態の確認",
     "  2. main への PR 作成（既存の open / merged PR があれば再利用）",
-    "  3. gh pr checks で CI 完了を待機（CodeQL 等の止めない扱いの確認は除外）",
+    "  3. gh pr view --json statusCheckRollup で CI 完了を待機（CodeQL 等の止めない扱いの確認は除外）",
     "  4. merge commit での PR マージ（gh pr merge --merge）",
     "  5. main の merge commit への軽量タグ作成と push（版を上げた package のみ）",
     "  6. 公開 workflow の完了待機とログからの stage-id 抽出・表示",
@@ -251,6 +251,50 @@ export function isNonBlockingCheck(check) {
   return false;
 }
 
+/**
+ * `gh pr view --json statusCheckRollup` の要素を、判定に使う形（name・workflow・state・bucket・link）にする。
+ * `gh pr checks --json` は gh 2.48 より前に無いため、Debian の gh 2.46 でも使える statusCheckRollup から読む。
+ */
+export function checksFromStatusRollup(rollup) {
+  const checks = [];
+  for (const item of rollup ?? []) {
+    if (!item || typeof item !== "object") continue;
+    if (item.__typename === "StatusContext" || ("context" in item && !("conclusion" in item))) {
+      const state = String(item.state ?? "").toUpperCase();
+      let bucket = "pending";
+      if (state === "SUCCESS") bucket = "pass";
+      else if (state === "FAILURE" || state === "ERROR") bucket = "fail";
+      checks.push({
+        name: String(item.context ?? ""),
+        workflow: "",
+        state,
+        bucket,
+        link: String(item.targetUrl ?? ""),
+      });
+      continue;
+    }
+    const status = String(item.status ?? "").toUpperCase();
+    const conclusion = String(item.conclusion ?? "").toUpperCase();
+    let bucket = "pending";
+    let state = status || "PENDING";
+    if (status === "COMPLETED") {
+      state = conclusion;
+      if (conclusion === "SUCCESS" || conclusion === "NEUTRAL") bucket = "pass";
+      else if (conclusion === "SKIPPED") bucket = "skipping";
+      else if (conclusion === "CANCELLED") bucket = "cancel";
+      else bucket = "fail";
+    }
+    checks.push({
+      name: String(item.name ?? ""),
+      workflow: String(item.workflowName ?? ""),
+      state,
+      bucket,
+      link: String(item.detailsUrl ?? ""),
+    });
+  }
+  return checks;
+}
+
 function classifyCheckOutcome(check) {
   const bucket = String(check?.bucket ?? "").toLowerCase();
   if (bucket === "pass" || bucket === "skipping") return "passed";
@@ -366,6 +410,13 @@ export function defaultExecCommand(command, args, { cwd, allowFailure = false } 
 }
 
 export async function defaultConfirm(message) {
+  // 端末でない標準入力（エディタの埋め込みのシェルなど）では答えを受け取れず、黙って中断になる。
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `確認の入力を受け取れません（標準入力が端末ではありません）: ${message}\n` +
+        "端末で流すか、--yes を付けて確認を飛ばしてください。",
+    );
+  }
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
     const answer = await rl.question(`${message} [y/N]: `);
@@ -607,13 +658,13 @@ export async function runPublish(options, deps = {}) {
     }
   }
 
-  // --- 段 3: gh pr checks で待機 ---
+  // --- 段 3: statusCheckRollup で CI を待機 ---
   log("[3/8] PR の CI 確認");
   if (isMerged) {
     log("  PR はマージ済みのため CI 確認をスキップします。");
   } else {
     const prRef = prNumber ? String(prNumber) : "<PR番号>";
-    const checksArgs = ["pr", "checks", prRef, "--json", "name,state,bucket,workflow,link"];
+    const checksArgs = ["pr", "view", prRef, "--json", "statusCheckRollup"];
     if (dryRun) {
       log(
         `  [dry-run] ${formatCommand("gh", checksArgs)}（CodeQL 等の止めない扱いの確認を除いて完了まで待機）`,
@@ -631,13 +682,17 @@ export async function runPublish(options, deps = {}) {
             continue;
           }
           if (res.status !== 0) {
-            throw new Error(`gh pr checks の取得に失敗しました: ${res.stderr.trim()}`);
+            throw new Error(
+              `PR の CI の結果（gh pr view --json statusCheckRollup）の取得に失敗しました: ${res.stderr.trim()}`,
+            );
           }
           log("  対象チェックがありません。続行します。");
           checksDone = true;
           break;
         }
-        const checks = parseJsonOrThrow(raw, "gh pr checks");
+        const checks = checksFromStatusRollup(
+          parseJsonOrThrow(raw, "gh pr view --json statusCheckRollup").statusCheckRollup,
+        );
         if (checks.length === 0 && attempt <= checksGraceAttempts) {
           log(`  CI の開始を待機中... (${attempt}/${checksGraceAttempts})`);
           await sleep(pollIntervalMs);
