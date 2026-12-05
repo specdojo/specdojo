@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-PCBP/20261205T112243Z-52501e23/plan.md
   started_at: "2026-12-05T11:23:00.131Z"
-  completed_at: "2026-12-05T11:25:44.820Z"
+  completed_at: "2026-12-05T11:31:14.018Z"
   agent: terra-executor
-  block_reason: "executor reported incomplete: 旧版パッケージをオフラインで取得できず、指定された再現と修正は未完了。個票に試行結果と次の作業を記録した。"
+  block_reason: "executor reported incomplete: 実際の npm 更新はオフライン依存不足で停止し、tarball の展開で代替した試行でも現象を再現できなかったため、修正は未完了。"
 ---
 
 # Edit Result

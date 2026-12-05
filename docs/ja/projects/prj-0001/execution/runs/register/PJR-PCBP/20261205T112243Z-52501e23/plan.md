@@ -70,4 +70,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 2026-12-05T11:21:45.730Z: `PJR-PCBP` は `PJR-3ZT2` の統合を待った。重複: `project:lefthook.yml <> project:lefthook.yml`。
 
+## 再開の指示（2026-12-05T11:28:49.934Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- sandbox にはネットワークが無いため、オーケストレーターが旧版と更新先の tarball を worktree の tmp/pcbp-packages/specdojo-0.9.2.tgz と specdojo-0.13.0.tgz に置いた（tmp/ は Git の管理外）。手での再現には、これを tar で展開して一時リポジトリの node_modules/specdojo に置く・npm install --offline で入れる、などを使ってよい。ただし、統合テストはネットワークも tarball も使わずに動く形にする（例: 今の package の templates・dist を一時ディレクトリへ写し、雛形の一部と version を書き換えて旧い版に見立て、それを node_modules/specdojo に置いてから update の比べ方を流す）。再現できたら原因を書いて直し、再現できなければ試した条件と結果を書いて止める（完了条件のとおり）。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
