@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-FWBW"]'
+- v: 1
+  id: reg_75637b358be34654b4767befe63821dc
+  ts: "2026-12-05T11:00:32Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 完了条件を書く
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_f5076c11ca1b43ae8e30757536f3030a

@@ -32,7 +32,16 @@ execution/exec/plans・results・evidence に残る古い置き場の実行記�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 古い置き場（`execution/exec/plans`・`execution/exec/results`・`execution/exec/evidence`）の実行記録を、今の置き場の規則（PJR-ZXC8 の短いパスを含む）で `execution/runs/<出どころ>/<項目>/<run>/` へ `git mv` する移行のスクリプトを `src/migrations/migrate-run-records.ts` に作る。build で `dist/migrations/migrate-run-records.js` に出し、`specdojo` の CLI のコマンドには足さない。0.10.0 で消した `exec migrate-records`（`3feda73539` の 1 つ前の commit の `src/exec/migrate-records.ts` とテスト）の対応の規則を手本にする。
+- 置き場の規則は `src/shared/run-records.ts` など本体の実装を import して使い、写さない。
+- `--dry-run` で、移す元と先の一覧と、移せない記録（項目や run を決められないもの）を理由つきで出す。`--project <id>` で対象の project を選び、`--help` で使い方を出す。
+- 移す前に、行き先が既にある、対象の run の worktree が残っている、Git の index に書けない、のどれかに当たれば何も動かさずに止まる。
+- 移した後に、`exec status`・dashboard など普段の読み取りに古い履歴が出て、`exec validate --records-only` が通る。
+- 単体テストと、実際の Git を使う統合テスト（prj-0002 の古い記録と同じ形の fixture。plan・result・evidence の組、evidence だけ、result だけ、の場合を含む）で確かめる。
+- npm で入れた specdojo から `node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run` で流せることを、`npm pack` の tarball を空のリポジトリに入れて確かめる手順を書く（オーケストレーターが確かめる）。
+- 使い方は移行の手順のガイド（関係するガイドを探し、無ければ置き場を決めて理由を書く）に書く。CHANGELOG の 0.10.0 の「代わるコマンドはなく、旧記録は `git mv` で移す」に対する案内も、対応結果の「CHANGELOG に書く事項」に書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 
