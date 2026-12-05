@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: review
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: OPS
   registered_at: "2026-12-05T04:35:37Z"
   due_on: "2026-12-17"
+  block_reason: 設定の案は対応結果にある。反映は prj-0001 の PJR-QX7H（worktree ごとの手元の設定）と PJR-BPYT（hook などの prj-0001 の決め打ち）が prj-0002 の develop に入るまで待つ（indie の判断、2026-12-05）
 ---
 
 # PJR-7QR8 prj-0002 の develop の設定を、prj-0002 を主にし prj-0001 を外部の project とする形に直す
