@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: DEV
@@ -44,14 +44,35 @@ linked worktree で、その worktree の .specdojo/specdojo.local.config.json �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                               | 担当 | 状態 | メモ                                                                                              |
+| --- | ---------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------- |
+| 1   | 手元の設定の重ね合わせ読み込みと runner のタスク用 worktree 連携を実装する         | DEV  | done | 環境変数 > linked worktree > 主の作業ツリーの順にし、タスク用 worktree へは起動元の有効設定を渡す |
+| 2   | `config show` に読んだファイルと差し替えた各キーの出どころを表示する               | DEV  | done | `(main)` / `(worktree)` / `(env)` と `local: <origin>` を表示し、worktree に無い場合は従来どおり  |
+| 3   | 単体テスト・実 Git worktree 統合テストを追加・更新する                             | DEV  | done | 主だけ・worktree 重ね・環境変数優先・タスク用 worktree 非読込・別 project 間の差し替えを検証      |
+| 4   | 設定リファレンス・Git ブランチ運用標準・ブランチワークフローガイドと個票を更新する | DEV  | done | 端末で主に扱う project を本体に置く規範と worktree ごとの `external_projects` 差し替えを明記      |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 実施内容・成果物:
+  - `src/shared/local-config.ts`・`src/shared/specdojo-config.ts`・`packages/docs-site/.vitepress/product-repos.ts`・`packages/docs-site/.vitepress/external-links.ts`: 手元の設定（`.specdojo/specdojo.local.config.json`）の優先順位を、環境変数 `SPECDOJO_LOCAL_CONFIG` > その linked worktree のファイル > 主の作業ツリーのファイルの順に変更した。環境変数が無い linked worktree では主の作業ツリーのファイルの上にその worktree のファイルを重ね、指定されたキー（`repos`・`external_projects`・`references`）だけを上書きする。
+  - `sync_worktree_root` を linked worktree のファイルに書いた場合の扱いと理由: 主の作業ツリーの `.specdojo/specdojo.local.config.json`（および `SPECDOJO_LOCAL_CONFIG`）だけで受け付け、linked worktree のファイルに書いた場合はエラーにして拒否する（主の作業ツリーの値は linked worktree へそのまま引き継ぐ）。同期ブランチの専用 worktree とロックは Git 共通ディレクトリ単位でリポジトリ全体で 1 つ共有され、高速なファイルシステムの置き場は作業ツリーごとではなく端末全体で決まるため、worktree ごとに別の `sync_worktree_root` を許すと主と worktree の間で `register branch-push` などが参照する設定上の置き場が食い違うためである。
+  - `src/exec/worktree.ts`・`src/exec/worktree-ops-lifecycle.ts`・`src/exec/worktree-yaml-pages.ts`・`src/exec/run/agent.ts`・`src/exec/run/agent-pipeline.ts`・`src/exec/worktree-command.ts`・`src/exec/run/job.ts`: runner が作るタスク用の worktree の子プロセスには、起動した作業ツリーで実際に効いている設定ファイル群（無い場合は `none`）を `SPECDOJO_LOCAL_CONFIG` で渡し、タスク用 worktree の中に置かれた `.specdojo/specdojo.local.config.json` を読まないようにした。統合前の保護された設定の検査（`src/exec/agent-protected-config.ts`）は変更していない。
+  - `src/shared/local-config.ts`（`formatConfigShow`・`formatLocalConfigLines`）: worktree のファイルを読んだ場合または `SPECDOJO_LOCAL_CONFIG` を使った場合に、読んだファイルへ `(main)`・`(worktree)`・`(env)` を付け、差し替えた各キーの出どころを `local: main`・`local: worktree`・`local: env` として表示するようにした。主の作業ツリー、および worktree にファイルが無く環境変数も無い場合の動きと出力は従来どおり維持した。
+  - `tests/src/shared/local-config.test.ts`・`tests/src/shared/local-config.integration.test.ts`・`tests/src/shared/reference-directories.test.ts`・`tests/packages/docs-site/product-repos.test.ts`: 主だけ、worktree の重ね合わせ、`SPECDOJO_LOCAL_CONFIG` の優先、タスク用 worktree に置いたファイルが読まれないこと（起動元の設定有無および常設 worktree からの起動を含む）、主（`prj-0002`）と worktree（`prj-0001`）で別の `external_projects.<alias>.path` を持てることを単体テストおよび実 Git worktree の統合テストで検証した。
+  - `docs/ja/specdojo/references/specdojo-config-reference.md`・`docs/ja/specdojo/standards/git-branching-standard.md`・`docs/ja/specdojo/guides/branch-workflow-guide.md`: 設定リファレンスの読むファイルの順序・`sync_worktree_root` の制約・`config show` の出どころ表示を更新し、Git ブランチ運用標準の「project ごとの常設の作業ツリー」とブランチワークフローガイドの「複数projectを並行する」を、その端末で主に扱う project を本体に置き、置き場が既定と違う worktree では手元の設定で `external_projects` の `path` を差し替える記述に改めた。
+- 残課題: なし。
+
+### CHANGELOG に書く事項
+
+- 区分: `追加`
+  - 文案: linked worktree ごとに手元の設定（`.specdojo/specdojo.local.config.json`）を置けるようにしました。環境変数 `SPECDOJO_LOCAL_CONFIG` を最優先とし、無ければ主の作業ツリーのファイルの上にその worktree のファイルを重ねて差し替えたキーだけを上書きします（端末全体で共有する `sync_worktree_root` は主の作業ツリーのファイルだけ）。runner のタスク用 worktree には起動元の有効な設定を環境変数で渡してタスク内のファイルを読まず、`config show` には読んだファイルと各キーの出どころを表示します（PJR-QX7H）。
+- 区分: `型と文書`
+  - 文案: `git-branching-standard` と `branch-workflow-guide` の project ごとの常設の作業ツリーの規範を、その端末で主に扱う project を本体の作業ツリーに置き、置き場が既定と違う worktree ではその worktree の手元の設定で `external_projects` の `path` を差し替える形に改めました（PJR-QX7H）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]]
+- [[specdojo:git-branching-standard|Git ブランチ運用標準]]
+- [[specdojo:branch-workflow-guide|ブランチワークフローガイド]]
+- [[prj-0001:pjr-5bpk-project-worktree-placement|PJR-5BPK project ごとの常設の作業ツリーの置き場を規範とガイドに書く]]
+- [[prj-0001:pjr-nc9r-local-config-override|PJR-NC9R git で管理しないローカル用の設定（specdojo.local.config.json）で、環境ごとのリポジトリを上書きできるようにする]]
