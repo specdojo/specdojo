@@ -8,17 +8,17 @@ specdojo:
 
 # 見張りの朝報告 2026-12-05
 
-- 最後に見た時刻: `2026-12-05T01:00:52Z`
+- 最後に見た時刻: `2026-12-05T02:00:25Z`
 - 見張りは exec-defaults の `watch.remedies` で選んだ手当てだけを打つ。それ以外の次にすべきことは人かオーケストレーターが行う。
 - 見張りの対象外は、手で始めた run・再開・直しの途中のため、記録に足さず解きもせず、手当ても打たない。
 
 ## 1. 集計
 
-- 判断が要る（`needs_decision`）: 29
+- 判断が要る（`needs_decision`）: 30
 - 統合先の新しい commit が要る（`needs_target_sync`）: 0
 - 使用量の上限（`usage_limit`）: 0
 - 負荷による時間切れ（`load_timeout`）: 0
-- 中断（`interrupted`）: 4
+- 中断（`interrupted`）: 5
 - 分けられなかった（`unknown`）: 0
 
 ## 2. 止まっているもの
@@ -55,6 +55,11 @@ specdojo:
   - 根拠: `docs/ja/projects/prj-0001/execution/queues/morning-c-2026-11-22.json` の `step 3 (exec-run): specdojo exec run --task T-KATA-WAVE-3-trc-requirements-to-tests-sample-050 --resume --resume-from executor --fallback-executor-by sonnet-executor --exec-defaults tmp/orchestrator/e`
   - 次にすべきこと: 止まった段の対象の止まりを先に片付け、`specdojo exec queue run` で列を続けるか `exec queue cancel` で止める
   - 最初に見つけた時刻: `2026-11-24T01:00:29Z`
+- `PJR-1SN2`（register 項目、`review`、`2026-12-05T01:08:43Z` から）
+  - 理由: 判断が要る（`review_pending`）
+  - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-1sn2.yaml` の `ready for review`
+  - 次にすべきこと: post-review の結果を読み、close するか差し戻すかを決める
+  - 最初に見つけた時刻: `2026-12-05T02:00:25Z`
 - `PJR-26JZ`（register 項目、`review`、`2026-11-30T15:10:16Z` から）
   - 理由: 判断が要る（`review_pending`）
   - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-26jz.yaml` の `ready for review`
@@ -85,11 +90,6 @@ specdojo:
   - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-av2x.yaml` の `ready for review`
   - 次にすべきこと: post-review の結果を読み、close するか差し戻すかを決める
   - 最初に見つけた時刻: `2026-12-05T00:00:29Z`
-- `PJR-B3BV`（register 項目、`review`、`2026-12-05T00:56:17Z` から）
-  - 理由: 判断が要る（`review_pending`）
-  - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-b3bv.yaml` の `ready for review`
-  - 次にすべきこと: post-review の結果を読み、close するか差し戻すかを決める
-  - 最初に見つけた時刻: `2026-12-05T01:00:52Z`
 - `PJR-C816`（register 項目、`review`、`2026-11-30T17:09:21Z` から）
   - 理由: 判断が要る（`review_pending`）
   - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-c816.yaml` の `ready for review`
@@ -105,6 +105,11 @@ specdojo:
   - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-f0c7.yaml` の `ready for review`
   - 次にすべきこと: post-review の結果を読み、close するか差し戻すかを決める
   - 最初に見つけた時刻: `2026-12-05T00:00:29Z`
+- `PJR-JSSA`（register 項目、`waiting`、`2026-12-05T01:04:03Z` から）
+  - 理由: 判断が要る（`validation_failure`）
+  - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-jssa.yaml` の `parent validation failed: test-integration`
+  - 次にすべきこと: 失敗した検査のログを読み、成果物を直すか検査を直すかを決める
+  - 最初に見つけた時刻: `2026-12-05T02:00:25Z`
 - `PJR-MP91`（register 項目、`review`、`2026-11-30T19:26:08Z` から）
   - 理由: 判断が要る（`review_pending`）
   - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-mp91.yaml` の `section "対応結果" updated`
@@ -188,6 +193,11 @@ specdojo:
   - 根拠: `docs/ja/projects/prj-0001/execution/queues/kra-night1b-2026-11-25.json` の `state=running since=2026-11-24T17:53:39.097Z`
   - 次にすべきこと: 実行中のプロセスがないことを確かめ、`specdojo exec resume` で再開する
   - 最初に見つけた時刻: `2026-11-24T22:00:25Z`
+- `PJR-6PD7`（register 項目、`in-progress`、`2026-09-13T02:11:37Z` から）
+  - 理由: 中断（`stale_in-progress`）
+  - 根拠: `docs/ja/projects/prj-0001/controls/project-register/events/pjr-6pd7.yaml` の `state=in-progress since=2026-09-13T02:11:37Z`
+  - 次にすべきこと: 実行中のプロセスがないことを確かめ、`specdojo exec resume` で再開する
+  - 最初に見つけた時刻: `2026-12-05T02:00:25Z`
 - `rerun-70ss-2026-11-21`（列、`running`、`2026-11-21T00:03:58.232Z` から）
   - 理由: 中断（`stale_running`）
   - 根拠: `docs/ja/projects/prj-0001/execution/queues/rerun-70ss-2026-11-21.json` の `state=running since=2026-11-21T00:03:58.232Z`
@@ -196,8 +206,6 @@ specdojo:
 
 ## 3. 見張りの対象外
 
-- `PJR-V875`（register 項目、`review`、`2026-12-05T01:00:03Z` から）
-  - 触らない理由: 動いているプロセス（`pid 1898119: node dist/specdojo.js exec run --project prj-0001 --register PJR-V875 --worktree --join --if-busy wait --on-rate-limit fallback --executor-by sonnet-executor --`）
 - `T-BUSINESS-SPECS-KATA-2-cdsd-execution-140`（schedule のタスク、`blocked`、`2026-11-15T12:20:52Z` から）
   - 触らない理由: 人かオーケストレーターの claim（`claimed by indie`）
 - `T-BUSINESS-SPECS-KATA-2-stsd-task-execution-140`（schedule のタスク、`blocked`、`2026-11-15T12:20:43Z` から）
@@ -231,6 +239,7 @@ specdojo:
 - `PJR-D5RS`（register 項目、`2026-12-05T00:00:29Z`、`done` になった）
 - `PJR-VM2S`（register 項目、`2026-12-05T00:00:29Z`、`done` になった）
 - `PJR-R8Q3`（register 項目、`2026-12-05T01:00:52Z`、`done` になった）
+- `PJR-B3BV`（register 項目、`2026-12-05T02:00:25Z`、`done` になった）
 
 ## 6. 読めなかった記録
 
@@ -239,6 +248,20 @@ specdojo:
 ## 7. agent の診断案
 
 診断は案であり、手は打っていない。
+
+- `morning-a-2026-11-22` / `watch-diagnoser` / `proposed` / `2026-12-05T01:00:54.638Z`
+
+>     **診断:** `morning-a-2026-11-22` は第2段の失敗を記録したまま停止していますが、対象の PJR-QTZ7 と未実行の第3段 PJR-HCHH は、その後の別の実行でともに `done` になっています。古い列をそのまま続ける必要は薄く、取消しを検討するのが妥当です。
+>
+>     **根拠:**
+>
+>     - [列の記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/morning-a-2026-11-22.json)では、第2段 PJR-QTZ7 が終了コード 1 で失敗し、第3段 PJR-HCHH は `pending` です。
+>     - [PJR-QTZ7 のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-qtz7.yaml)では、失敗時の理由は親の `lint-md` 検証失敗です。その後再開され、11月22日に `done` になっています。[別の列](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/morning-a2-2026-11-22.json)にも、PJR-QTZ7 の再開成功が記録されています。
+>     - [PJR-HCHH のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-hchh.yaml)でも、別途実行・再開された後、11月22日に `done` になっています。
+>
+>     **次の手の案:** 実施担当者が現在の登録簿と列の状態を改めて確認し、両項目に追加作業が不要なら、この古い列を取り消す案です。対象の停止を先に再開する必要は、確認した記録からは見当たりません。
+>
+>     **人が決める点:** この列を取消しとして整理するか、現在の状況を踏まえて残すか。今回は読み取りのみで、列や登録簿の状態は変更していません。
 
 - `wave3-pilot-tsp-index-2026-11-21` / `watch-diagnoser` / `proposed` / `2026-11-28T04:00:39.511Z`
 
@@ -299,16 +322,17 @@ specdojo:
 >
 >     **人が決める点:** この列を不要な残存記録として取り消すか、別の事情があって保持・継続するか。今回は読み取りのみで、列や登録簿の状態は変更していません。
 
-- `morning-a-2026-11-22` / `watch-diagnoser` / `proposed` / `2026-12-05T01:00:54.638Z`
+- `morning-c-2026-11-22` / `watch-diagnoser` / `proposed` / `2026-12-05T02:00:27.010Z`
 
->     **診断:** `morning-a-2026-11-22` は第2段の失敗を記録したまま停止していますが、対象の PJR-QTZ7 と未実行の第3段 PJR-HCHH は、その後の別の実行でともに `done` になっています。古い列をそのまま続ける必要は薄く、取消しを検討するのが妥当です。
+>     **診断:** `morning-c-2026-11-22` は第3段の失敗時点で停止した記録が残っています。一方、第3段の対象 `sample-050` と、未実行として残った第4段の対象 `sample-080` は、その後それぞれ別途実行され、統合成功・完了が記録されています。この列を続けて残作業を流す必要性は、確認した記録からは見当たりません。
 >
 >     **根拠:**
 >
->     - [列の記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/morning-a-2026-11-22.json)では、第2段 PJR-QTZ7 が終了コード 1 で失敗し、第3段 PJR-HCHH は `pending` です。
->     - [PJR-QTZ7 のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-qtz7.yaml)では、失敗時の理由は親の `lint-md` 検証失敗です。その後再開され、11月22日に `done` になっています。[別の列](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/morning-a2-2026-11-22.json)にも、PJR-QTZ7 の再開成功が記録されています。
->     - [PJR-HCHH のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-hchh.yaml)でも、別途実行・再開された後、11月22日に `done` になっています。
+>     - [列の記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/morning-c-2026-11-22.json)では、第3段が終了コード 1 で失敗し、第4段は `pending` です。第2段の PJR-F6MC も失敗していますが、`on_failure: continue` のため列は第3段へ進んでいます。
+>     - 第3段について、列の記録には終了コードしかなく、その実行が約0.5秒で失敗した直接原因は特定できません。その前には [`docs:build` の検証失敗または未実行](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/exec/events/20261121T193441Z_opus-executor_T-KATA-WAVE-3-trc-requirements-to-tests-sample-050_block_16cf1f62.json)による停止が記録されています。その後、[実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-3-trc-requirements-to-tests-sample-050/20261121T192714Z-f0df27e5/pipeline-state.json)では統合が成功し、[完了イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/exec/events/20261122T004120Z_opus-executor_T-KATA-WAVE-3-trc-requirements-to-tests-sample-050_complete_3ce7389f.json)もあります。
+>     - 第4段の対象も、別の[実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/schedule/T-KATA-WAVE-3-trc-requirements-to-tests-sample-080/20261122T005546Z-fa3584e4/pipeline-state.json)で統合成功、[完了イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/exec/events/20261122T010226Z_opus-executor_T-KATA-WAVE-3-trc-requirements-to-tests-sample-080_complete_26270100.json)で完了が確認できます。
+>     - 第2段の [PJR-F6MC のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-f6mc.yaml)も、その後の再開と `done` を示しています。
 >
->     **次の手の案:** 実施担当者が現在の登録簿と列の状態を改めて確認し、両項目に追加作業が不要なら、この古い列を取り消す案です。対象の停止を先に再開する必要は、確認した記録からは見当たりません。
+>     **次の手の案:** 担当者が列を継続する別の目的がないか確認し、なければ古い停止済み列の取消しを候補にします。列の続行が失敗済み・完了済みの段をどう扱うかは今回確認していないため、続行を選ぶ場合は仕様の確認が必要です。
 >
->     **人が決める点:** この列を取消しとして整理するか、現在の状況を踏まえて残すか。今回は読み取りのみで、列や登録簿の状態は変更していません。
+>     **人が決める点:** この列を取り消して整理するか、監査や運用上の理由で停止状態のまま残すか。診断では読み取りのみを行い、状態は変更していません。
