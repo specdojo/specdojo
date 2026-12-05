@@ -38,10 +38,12 @@ import {
 } from "./specdojo-gitignore.js";
 import { ensureGitattributes, formatGitattributesReport } from "./specdojo-gitattributes.js";
 import {
-  applyLocalConfig,
+  applyLocalConfigs,
   formatConfigShow,
-  readLocalConfig,
+  readLocalConfigs,
   repositoryIdentityRoot,
+  type LocalConfigFileSource,
+  type LocalConfigOrigin,
   type LocalConfigOverride,
 } from "./local-config.js";
 
@@ -416,12 +418,18 @@ type AgentMemberRoster = {
 export type ConfigLoadResult = {
   configPath: string;
   config: SpecDojoConfig | null;
-  /** Local config applied after the shared one (absent when none was read). */
+  /** Highest-priority local config applied after the shared one (absent when none was read). */
   localConfigPath?: string;
+  /** Ordered local config files read for this load (from lowest priority to highest). */
+  localConfigFiles?: LocalConfigFileSource[];
   /** Values that came from the local config, in application order. */
   localOverrides?: LocalConfigOverride[];
+  /** Origin of each entry in `localOverrides` (`"main"`, `"worktree"`, or `"env"`). */
+  localOverrideOrigins?: LocalConfigOrigin[];
   /** Absolute directory of the sync branches' dedicated worktrees, from the local config. */
   syncWorktreeRoot?: string;
+  /** Origin of `syncWorktreeRoot`, when set. */
+  syncWorktreeRootOrigin?: LocalConfigOrigin;
 };
 
 export function specdojoRootDir(startDir: string = process.cwd()): string {
@@ -1222,13 +1230,16 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
 
   const projectIds = Object.keys(parsed.projects);
   const rootDir = dirname(dirname(configPath));
-  // The local config is read after the shared one and may change only allowlisted keys
-  // (PJR-NC9R). The merged result goes through the same validation as the shared config.
-  const local = readLocalConfig(rootDir);
-  const applied = local
-    ? applyLocalConfig(parsed, local.value, local.path, REPO_KEYS)
-    : { config: parsed, overrides: [] };
+  // The local config layers are read after the shared one and may change only allowlisted keys
+  // (PJR-NC9R, PJR-QX7H). The merged result goes through the same validation as the shared config.
+  const localLayers = readLocalConfigs(rootDir);
+  const applied =
+    localLayers.length > 0
+      ? applyLocalConfigs(parsed, localLayers, REPO_KEYS)
+      : { config: parsed, overrides: [], overrideOrigins: [] };
   const effective = applied.config;
+  const localDescription =
+    localLayers.length > 0 ? localLayers.map((layer) => layer.path).join(", ") : undefined;
   const repoErrors = projectIds
     .sort()
     .flatMap((projectId) => [
@@ -1249,7 +1260,7 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
     ...validateReferences(rootDir, effective),
   ];
   if (configErrors.length > 0) {
-    const localNote = local ? ` with local overrides from ${local.path}` : "";
+    const localNote = localDescription ? ` with local overrides from ${localDescription}` : "";
     throw new Error(
       `Invalid .specdojo/specdojo.config.json (${configPath}${localNote}):\n` +
         configErrors.map((message) => `  - ${message}`).join("\n"),
@@ -1257,15 +1268,22 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
   }
 
   warnMissingExternalProjects(rootDir, effective);
-  warnMissingProjectRepos(rootDir, effective, local?.path);
+  warnMissingProjectRepos(rootDir, effective, localDescription);
 
-  return local
+  return localLayers.length > 0
     ? {
         configPath,
         config: effective,
-        localConfigPath: local.path,
+        localConfigPath: localLayers.at(-1)!.path,
+        localConfigFiles: localLayers.map(({ path, source }) => ({ path, source })),
         localOverrides: applied.overrides,
-        ...(applied.syncWorktreeRoot ? { syncWorktreeRoot: applied.syncWorktreeRoot } : {}),
+        localOverrideOrigins: applied.overrideOrigins,
+        ...(applied.syncWorktreeRoot
+          ? {
+              syncWorktreeRoot: applied.syncWorktreeRoot,
+              syncWorktreeRootOrigin: applied.syncWorktreeRootOrigin,
+            }
+          : {}),
       }
     : { configPath, config: parsed };
 }

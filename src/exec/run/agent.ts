@@ -381,6 +381,8 @@ export type ParentValidationRunOptions = {
   selection?: ParentValidationSelection;
   // 親の検証の前に YAML の表示のページを作り直す処理（PJR-TF6F）。テストで差し替える。
   refreshYamlPages?: (worktreePath: string) => YamlPagesRefresh | Promise<YamlPagesRefresh>;
+  // 起動元の作業ツリー（タスク用 worktree へのローカル設定の引き渡し元）。
+  sourceRootDir?: string;
 };
 
 // 同じ exec run 内の親検証は run 全体の gate（既定 1 本）で直列化する。executor と reporter は
@@ -402,6 +404,7 @@ export async function runConfiguredParentValidationBatch(
       const refreshed = await refreshYamlPagesBeforeParentValidations(
         typeof cwd === "string" ? { project: cwd } : cwd,
         options.refreshYamlPages,
+        options.sourceRootDir,
       );
       process.stdout.write(`  Running parent validations (${label}): ${labels.join(", ")}\n`);
       const validated = await runParentValidationBatch(
@@ -438,6 +441,7 @@ export async function runConfiguredParentValidations(
 export async function appendParentValidationsToExecutorEvidence(params: {
   execDefaults: ExecDefaultsConfig;
   cwd: string;
+  repoRoot?: string;
   productWorktrees?: readonly ProductWorktree[];
   evidence: ExecEvidence;
   evidencePath: string;
@@ -449,6 +453,7 @@ export async function appendParentValidationsToExecutorEvidence(params: {
       label: params.evidence.task_id,
       metricsPath: join(dirname(params.evidencePath), "parent-validation-metrics.jsonl"),
       selection: parentValidationSelectionForEvidence(params.evidence),
+      sourceRootDir: params.repoRoot,
     },
   );
   const evidenceWithValidations = replaceParentValidationResults(
