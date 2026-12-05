@@ -67,3 +67,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_f82a070da837461d8e2e3c2fceada414
+- v: 1
+  id: reg_7bbe364395444a2299d9204265d3bc4a
+  ts: "2026-12-05T05:52:57Z"
+  action: wait
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: `trace touched`（`--staged`・`--base <rev>`・`--format github`）、`trace stale --report` の朝報告、dashboard の「根拠が変わった文書」の小節、`rtn-trace-stale-report`（`enabled: false`）、単体テスト 11 件、ガ…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: `trace touched`（`--staged`・`--base <rev>`・`--format github`）、`trace stale --report` の朝報告、dashboard の「根拠が変わった文書」の小節、`rtn-trace-stale-report`（`enabled: false`）、単体テスト 11 件、ガ…"
+  previous_event_id: reg_919e96f1f3bd4746a16b6443ee6bc3d8
