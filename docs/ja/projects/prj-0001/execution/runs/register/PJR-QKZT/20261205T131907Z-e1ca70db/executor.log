@@ -1,0 +1,22 @@
+PJR-QKZT の原因は統合テストで再現でき、修正も入れました。追加したテストファイルは、修正を入れた状態で 5 件すべて通っています。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` は親の検証に任せており、まだ流していません。
+
+**原因**: 親の検証で止まった run の wait の commit は、`commitRegisterState` で evidence.json などの実行記録を `git commit -m … -- <paths>` で commit します。この形の commit は一時的な index を使うため、pre-commit の整形（lefthook の `stage_fixed`）の結果は commit と作業ツリーにしか入らず、本来の index には整形前の中身が残ります。そのあとの後片付けは登録簿のファイルしか見直さないので、実行記録のずれは直りません。prj-0001 は `register_sync` を有効にしており、wait の commit は実行記録だけになるため、止まるたびにこの形で残っていました。以前の PJR-Y3XS で入れた同じ種類の対策は、この経路には入っていませんでした。
+
+**修正**:
+- **wait の commit の後**（`src/exec/run/register-state.ts`）: commit した対象のうち、作業ツリーが HEAD と同じものだけを index でも HEAD に戻します。利用者が index に載せた別の変更には触れません。
+- **登録簿の取り込みの前**（`src/shared/register-merge.ts`）: index のずれが run の実行記録だけで、作業ツリーが HEAD と同じなら、自分で戻して警告を出してから進みます。ほかの変更が index にあれば何も触らずに止まり、対象のファイルと `specdojo git -- restore --staged -- <path>` を示します。`exec run --register`（開始前・再開前）と `register branch-merge` はどちらもここを通ります。
+
+**確認**: 新しい統合テスト `tests/src/exec/register-wait-index.integration.test.ts` は、実際の Git と、整形して `git add` し直す pre-commit hook を使い、次の 5 件を確かめます。
+- 現象の再現（index だけに整形前の evidence.json が残る）
+- wait の commit の後に index が HEAD と揃う
+- 利用者が index に載せた変更は残る
+- 取り込みの前に実行記録だけのずれを自分で戻して進む
+- ほかの変更があればファイルと片付け方を示して止まり、index は変えない
+
+修正を外すと wait の commit の 2 件が失敗することも確かめました。既存の `tests/src/register/register-branch.integration.test.ts` もあわせて通っています。prettier と markdownlint は問題なし、`npm run -s validate:history-links` も違反は出ていません。
+
+個票は影響範囲、対応結果（原因・修正・確認結果・CHANGELOG に書く事項の小節）、関連ドキュメントを埋めました。`CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"原因は、wait の commit（`commitRegisterState`）が実行記録を pathspec commit で入れるため、pre-commit の整形（`stage_fixed`）が一時 index にしか入らず、後片付けも登録簿のファイルしか見直さないことだった。統合テストで再現した。wait の commit の後に、作業ツリーが HEAD と同じ対象だけ index を HEAD へ戻すようにした。`mergeRegisterBranch` は、実行記録だけのずれなら自分で戻して進み、ほかの staged の変更があれば対象と `specdojo git -- restore --staged -- <path>` を示して止まる。統合テスト 5 件を追加し、個票の影響範囲・対応結果・CHANGELOG に書く事項・関連ドキュメントを更新した。","handoff":["CHANGELOG に書く事項（区分: 不具合修正）は個票の対応結果に文案を書いた。`CHANGELOG.md` は変えていない。","変更ファイル: `src/exec/run/register-state.ts`、`src/shared/register-merge.ts`、`tests/src/exec/register-wait-index.integration.test.ts`（新規）、個票 `pjr-qkzt-stale-index-after-parent-validation-failure.md`。","`register --commit`・grade・イベント・登録簿の wait の commit 以外の pathspec commit（`commitTrailingRunRecords`、`commitRegisterItemChanges`）は、後片付けで `worktreeStatusPaths` から対象すべてを見直すため、同じずれは残らない見込み。ただし統合テストでは確かめていない。"],"validations":[{"command":"npx vitest run -c vitest.integration.config.ts tests/src/exec/register-wait-index.integration.test.ts tests/src/register/register-branch.integration.test.ts","status":"passed","summary":"追加した統合テスト 5 件と既存の register-branch の統合テストが通った（2 files, 31 tests）。wait の commit の修正を一時的に外すと wait の commit の 2 件が失敗することも確かめた。"},{"command":"npx prettier --check src/shared/register-merge.ts src/exec/run/register-state.ts tests/src/exec/register-wait-index.integration.test.ts","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-qkzt-stale-index-after-parent-validation-failure.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"個票を含め違反なし"}]}
+</specdojo_executor_evidence>
