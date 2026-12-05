@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_51ee66bd8c504cb89b06c4e2648f890d
+- v: 1
+  id: reg_53b3e8928e1544e9906539124c7a211c
+  ts: "2026-12-05T05:30:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の対応結果、統合 commit df8ed5990f の差分、schema・単体・統合テスト。親の検証は統合で通った。executor は claude opus）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: evidence_refs に任意の symbol（トップレベルの関数・クラスなど、TypeScript・JavaScript だけ）を足し、prettier の typescript-estree で整形を除いた構文の単位のハッシュを取る。照らした版の記録（evidence_baseline）を grade の結果に置き、grade の pass と trace confirm（理由と --by を残す）で更新する。trace stale が、変わった・足した・外した根拠と、その後に根拠を変えた commit を一覧にする。今のリポジトリでは記録はまだ 0 件（no-baseline 66）
+  previous_event_id: reg_08bb382475ae48b19f2fac6f475b64ac

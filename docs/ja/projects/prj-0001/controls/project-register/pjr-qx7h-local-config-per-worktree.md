@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qx7h-local-config-per-worktree
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T04:34:51Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T05:29:47Z"
+  conclusion: 手元の設定を、SPECDOJO_LOCAL_CONFIG > その linked worktree の .specdojo/specdojo.local.config.json（主のファイルの上に重ねる） > 主のファイルの順に読むようにした。sync_worktree_root は主のファイルと環境変数だけで受け付ける。runner はタスク用 worktree の子へ、起動した作業ツリーで効いている設定を環境変数で渡し、タスク用 worktree に置かれたファイルは読まない。config show に読んだファイルと出どころを出す。設定リファレンス・git-branching-standard・branch-workflow-guide を「その端末で主に扱う project を本体に置き、置き場が違う worktree はその手元の設定で external_projects の path を差し替える」に直した
   derived_from:
     - PJR-5BPK
 ---
