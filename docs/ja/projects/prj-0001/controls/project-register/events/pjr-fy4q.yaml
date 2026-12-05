@@ -54,3 +54,16 @@
       from: ""
       to: 対応方針
   previous_event_id: reg_4dbf8968408842759511536fd37fa30f
+- v: 1
+  id: reg_5e3f983db791425296800bd7b0a439ee
+  ts: "2026-12-05T10:02:46Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0de4dd233af4415b92e5b9bd6b29be55
