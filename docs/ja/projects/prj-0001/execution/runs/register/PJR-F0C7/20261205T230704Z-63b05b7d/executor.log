@@ -1,0 +1,21 @@
+`bps-routine-job-run` に対する型の grade の指摘 14 件を 1 件ずつ確かめました。F001〜F012 は直し、F013・F014 は直していません。grade の結果ファイルと pass した他の BPS は変えていません。成果物カタログ、sf-index、bes-index も変えておらず、`status` は `draft` のままです。
+
+実行したのは prettier による整形と `npm run validate:history-links` で、`validate:history-links` は表示した末尾 5 行がすべて valid でした。lint 系の親検証は runner が流します。型の grade は、統合の後にオーケストレーターが流します。
+
+指摘ごとの判断と直した箇所は、個票の「5.6. 2 回目の実行」の表に書きました。
+
+**直した点**
+- **F001・F006:** register 系・schedule 系への要求を含む処理を扱う範囲に入れ、処理 `S-01` に明記しました。要求先と対象の指定を入力に、要求の結果を成功条件に含めます。
+- **F002・F003・F005:** 実行サイクルからの定義要求を、トリガー `T-03` として追加しました。補った定義の返却先は、`T-02` が定期実行定義の担当、`T-03` が実行サイクルです。
+- **F004:** 既存の定義を変更するときに、参照する定期実行定義と手動実行の呼出条件を確認し、参照の更新を定期実行定義の担当へ引き渡す条件を前提条件に加えました。
+- **F007〜F009:** 受入観点に 2 行を追加しました。実行サイクルからの定義要求（`T-02`・`T-03` 起点）の行と、定義の型への不適合（`E-02`）の行です。
+- **F010:** `S-04` の例外欄を `E-02`、`E-03` にしました。
+- **F011:** 出力「差戻し理由」の後続処理を、例外ごとの再開先にしました。再開先は `E-01` が `S-01`、`E-02` が `S-04`、`E-03` が `S-03` です。
+- **F012:** 「Run」を「job run」に統一しました。
+
+**直さなかった点（F013・F014）**
+未決事項の `_ASSUMPTION_` は、現行の SpecDojo に差戻しを記録する専用の正本がないことを示す意図的な記録です。根拠のファイルも書いてあります。個票の完了条件は、読み取れない点を推測で埋めず `_ASSUMPTION_` で示すことなので、残しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bps-routine-job-run の grade 指摘 F001〜F012 を直し、F013・F014 は完了条件に従い直さない理由を個票 5.6 に記録した。個票の章番号は CHANGELOG の小節を 5.7 に繰り下げた。","handoff":["F013・F014（未決事項の `_ASSUMPTION_` の残存）は、現行の SpecDojo に差戻しの専用の正本がなく、推測で埋めない方針のため直していない。記録先が決まったら未決事項と出力の正本を直す。","直した bps-routine-job-run の型の grade は、統合の後にオーケストレーターが流す。","T-03（実行サイクルからの定義要求）は cdfd-uc-routine 第5.4節に基づいて追加した。bes-index に対応するイベントはなく、PJR-AK5V の照合で扱う。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md docs/ja/projects/prj-0001/controls/project-register/pjr-f0c7-bps-routine.md","status":"passed","summary":"2 ファイルを整形した"},{"command":"npm run validate:history-links","status":"passed","summary":"表示した末尾 5 行はすべて valid"}]}
+</specdojo_executor_evidence>
