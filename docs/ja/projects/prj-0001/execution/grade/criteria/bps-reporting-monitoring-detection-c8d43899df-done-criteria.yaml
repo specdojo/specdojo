@@ -2,8 +2,8 @@
 id: bps-reporting-monitoring-detection-grade-criteria
 document: bps-reporting-monitoring-detection
 path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md
-graded_at: "2026-12-04T17:09:11.012Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:36:38.550Z"
+graded_by: opus-review-executor
 content_hash: 96ed624c7d2c3b6e1677b03fc93827357f9f47ff225dfcc23dea4f18dac5a82f
 summary:
   satisfied: 5
