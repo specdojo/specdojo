@@ -96,3 +96,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_4c7edb4928ed4317bcfbe788c017c9cc
+- v: 1
+  id: reg_3c932a1cfad64e3d8f2780e6ba7e59cd
+  ts: "2026-12-05T13:07:21Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが一時的な worktree で再現（--sandbox ありで connection reset、なしで成功）した後、exec run で直し、親の検証が通った。直した dist で同じ指示を --sandbox 付きで流すと、外したことと理由を出して 5 つのコマンドが動いた。agy の neon を executor にした PJR-5KRY の exec run で executor の段が最後まで動き、記録に sandbox を外した理由が残り、読み取りの拒否は出なかった
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: agy 1.5.25 の --sandbox が Dev Container の中で /proc を mount できずコマンドの起動が失敗していた。specdojo agent launch が起動の前に sandbox が使えるかを判定し、使えない環境では --sandbox を外して起動し、理由を標準エラーと実行の記録に残すようにした
+  previous_event_id: reg_23b9abdc32374a5589019b38c5c674bc
