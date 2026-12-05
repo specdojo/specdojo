@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_42dd8030fae449a2b97ba525585caaa6
+  ts: "2026-12-05T04:58:59Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: v0.13.0 をリリースする
+    - field: description
+      from: ""
+      to: v0.12.0 の後に close した項目の CHANGELOG の事項を 0.13.0 の節にまとめて版を上げ、検査と配布物の試しを通し、main への PR の本文を用意する。別の Windows の端末での複数人の開発の試験の前に出す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: 別の Windows の端末での複数人の開発の試験の前に v0.13.0 をリリースする。PJR-SS31 と PJR-BEQ7 の実装（PJR-QTTK・PJR-3D3D）も含める。担当は DEV、期限は 12/17","含める主な項目: PJR-QX7H（手元の設定を worktree ごとに）、PJR-6ZXW（2 つの clone の統合テスト）、PJR-SS31（外部の project への --batch）、PJR-QTTK・PJR-3D3D（古くなった文書に気づく仕組み）、PJR-KGZY（リポジトリと doc id の共通の解決）、PJR-JSSA（fifo の順など）、PJR-1SN2（語と見出しの置き換え）、PJR-B3BV、PJR-R8Q3（vitest 5・markdown-it 15・actions v7）、PJR-GEZE（agy の Windows のパス）など","前回の手順は PJR-0RMV（v0.12.0）。npm の公開・タグの push・main への merge は利用者が行う"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
