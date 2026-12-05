@@ -43,6 +43,11 @@ specdojo:
   - CDFD のプロセス ID（`P-07-01` などの枝番）の `_ASSUMPTION_` は、詳細の CDFD が無いことによる未決のため解かずに残す（人が決める）。
   - grade の指摘を確かめるときは、grade の結果の YAML（文書の id と同じ名前）を読む。結果の YAML は変えない。
   - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
+- 2 回目の実行（2026-12-06、型の grade の指摘への対応。利用者の判断）:
+  - 型の grade（2026-12-05 夜、opus-review-executor）が needs-work とした `bps-task-selection-preparation`（88 点、`docs/ja/projects/prj-0001/execution/grade/results/bps-task-selection-preparation.yaml`） の指摘を 1 件ずつ確かめ、直すか、直さない理由を個票の対応結果に表（指摘・判断・直した箇所）で書く。grade の結果のファイルは変えない。
+  - PJR-AV2X の parallel の 4 本が参照する段（S-06 など）の番号と意味は、変えるなら AV2X の文書とそろうよう、変えた点を対応結果に表で書く。
+  - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
+  - 直した文書の型の grade は、統合の後にオーケストレーターが流す。
 
 ## 4. 作業内容
 

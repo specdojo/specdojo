@@ -38,6 +38,10 @@ specdojo:
 - 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。
 - `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作る（製品の文書の追加のため、多くは「なし」）。
 - 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+- 2 回目の実行（2026-12-06、型の grade の指摘への対応。利用者の判断）:
+  - 型の grade（2026-12-05 夜、opus-review-executor）が needs-work とした `bps-routine-job-run`（88 点、`docs/ja/projects/prj-0001/execution/grade/results/bps-routine-job-run.yaml`） の指摘を 1 件ずつ確かめ、直すか、直さない理由を個票の対応結果に表（指摘・判断・直した箇所）で書く。grade の結果のファイルは変えない。
+  - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
+  - 直した文書の型の grade は、統合の後にオーケストレーターが流す。
 
 ## 4. 作業内容
 
