@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_7e4b297e11034fc4836a2520415294a7
+- v: 1
+  id: reg_7bfede2dd45240c9847aeb726f6ca9a6
+  ts: "2026-12-05T13:37:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: agy の neon を executor にした exec run で直し（sandbox を外して起動した記録あり）、親の検証が通った。差分（executor-outcome-checks.ts と単体テスト 21 件）と、provider ごとの出力の表を確かめた。WG00 の 1 回目と同じ形の行は数えず、PJR-08EK などの実際の拒否は数えることを単体テストで確かめている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 権限の拒否の検出で、構造化された出力は拒否の項目だけを数え、平文では grep の結果行・コードの書式の中・行番号付きのファイルの中身・引用・diff を除くようにした。Claude Code のパターンのツール名を厳しくした
+  previous_event_id: reg_d137fa571e4a4bba945edf243522d043

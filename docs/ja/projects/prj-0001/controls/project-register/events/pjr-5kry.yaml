@@ -135,3 +135,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_04b9c4ff172d45ab9f901978e9a3f7cc
+- v: 1
+  id: reg_704647317d52428da4f90768d5b03eb2
+  ts: "2026-12-05T13:37:08Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "exec run を 3 回（agy の executor の後に単体テストを直し、2 回目の完了条件で監視の記録を外した）流し、親の検証が通った。skill は feature/prj-0001/release-skill-script で反映した。本体の作業ツリーで --version 0.13.0 --dry-run を流し、監視の記録 5 ファイルを外して、実際の v0.13.0 の状態（PR #50 merge 済み・タグ push 済み・npm 公開済み）を読み取って 8 段すべてを判定し、何も変えずに終わった"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: tools/release/publish.mjs で、PR の作成・CI の待ち・merge・タグの push・公開の workflow の待ちと stage の ID の表示・承認の待ち・公開の後の確かめを流せるようにした。clean の確認から監視の記録を外した。skill prj-0001-release の手順 8〜10 をこのスクリプトを使う形にした
+  previous_event_id: reg_199b451c8c744c9f92079eeb4ae74a4b

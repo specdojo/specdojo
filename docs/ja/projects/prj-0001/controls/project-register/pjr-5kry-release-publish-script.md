@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-5kry-release-publish-script
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: OPS
   registered_at: "2026-12-05T11:46:41Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T13:37:08Z"
+  conclusion: tools/release/publish.mjs で、PR の作成・CI の待ち・merge・タグの push・公開の workflow の待ちと stage の ID の表示・承認の待ち・公開の後の確かめを流せるようにした。clean の確認から監視の記録を外した。skill prj-0001-release の手順 8〜10 をこのスクリプトを使う形にした
 ---
 
 # PJR-5KRY リリースの PR から公開の後の確かめまでを流すスクリプトを用意する

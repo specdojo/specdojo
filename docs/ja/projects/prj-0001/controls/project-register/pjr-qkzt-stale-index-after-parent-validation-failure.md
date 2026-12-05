@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qkzt-stale-index-after-parent-validation-failure
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T13:09:35Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T13:37:19Z"
+  conclusion: 止まった run の記帳が pathspec commit の一時 index で整形され、本来の index に整形前の実行記録が残っていた。記帳の後に commit した対象の index を HEAD に戻し、登録簿の取り込みは実行記録だけのずれなら片付けて進み、それ以外は片付け方を示して止まるようにした
   derived_from:
     - PJR-WG00
     - PJR-5KRY

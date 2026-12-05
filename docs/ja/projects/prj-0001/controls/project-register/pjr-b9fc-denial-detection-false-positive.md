@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b9fc-denial-detection-false-positive
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T11:52:20Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T13:37:30Z"
+  conclusion: 権限の拒否の検出で、構造化された出力は拒否の項目だけを数え、平文では grep の結果行・コードの書式の中・行番号付きのファイルの中身・引用・diff を除くようにした。Claude Code のパターンのツール名を厳しくした
   derived_from:
     - PJR-WG00
 ---
