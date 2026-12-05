@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-05T02:21:20Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_…"
   derived_from:
     - PJR-PEZN
 ---
