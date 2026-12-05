@@ -9,7 +9,10 @@ specdojo:
   item_type: issue
   item_status: open
   priority: medium
+  difficulty: medium
+  owner: DEV
   registered_at: "2026-12-05T10:52:24Z"
+  due_on: "2026-12-17"
 ---
 
 # PJR-3ZT2 登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる
@@ -27,22 +30,30 @@ specdojo:
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| スコープ     | `packages/docs-lint/bin/specdojo-docs-lint.js` の `packageBin` と、本家の `lefthook.yml` の pre-commit から呼ぶ docs-lint の段 |
+| スケジュール | 期限 12/17。外の project からの起票のたびに止まるため、早めに直す。v0.13.1 に含める見込み                                      |
+| コスト       | 道具の探し方の追加と統合テスト                                                                                                 |
+| 品質         | 同期用の worktree（リポジトリの外の `<worktree_base>/.sync/`）でも、本家の pre-commit が止まらない                             |
+| 関係者       | DEV、外の project のオーケストレーター（coderdojo-lessons-specdojo など）                                                      |
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                                                                                                        |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | `packageBin` が自分の置き場所から親の階層だけを探す。0.12.0（PJR-37YQ）で同期用の worktree がリポジトリの外へ移り、主の作業ツリーの `node_modules` に届かなくなった。0.11.0（PJR-NTWB）の直しは利用者に配る入口だけに入った |
+| 対応策   | 親の階層で見つからないとき、Git の共通ディレクトリ（`git rev-parse --git-common-dir`）から主の作業ツリーを求め、その `node_modules` を探す。PJR-NTWB と同じ考え方にそろえる                                                 |
+| 依存事項 | なし                                                                                                                                                                                                                        |
+| 完了条件 | 下の一覧                                                                                                                                                                                                                    |
+
+完了条件:
+
+- `packages/docs-lint/bin/specdojo-docs-lint.js` の `packageBin` が、親の階層で見つからないとき、主の作業ツリーの `node_modules` を探すようにする。入口は Node 標準だけで動く形（TypeScript 実装ルールの「hook や `prepare` の入口」）を保ち、Git が使えない・主の作業ツリーが求まらないときは今と同じ誤りを出す。PJR-NTWB で入れた直しの実装を探し、共通にできるかを確かめて、判断を書く。
+- 同じ問題を持つほかの hook の入口（`lefthook.yml` の pre-commit から呼ぶ道具）が無いかを洗い出し、表にして対応結果に書く。直せる小さなものは直す。
+- リポジトリの外に置いた linked worktree（同期用の worktree と同じ形）から docs-lint の markdownlint を呼ぶと道具が見つかることを、実際の Git の統合テストで確かめる。`node_modules` が親の階層にある通常の場合の動きは変わらないことも確かめる。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 5. 対応結果
 
