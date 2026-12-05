@@ -99,3 +99,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_fe012f91665f422baf1f6c0aa6027b24
+- v: 1
+  id: reg_e4415c0673414f098210e8380d8c31f1
+  ts: "2026-12-05T02:25:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit b87424b424 の差分、schedule_entry の note と recordScheduleEntries が src に無いこと、fifo・ready・cpm・scheduler の単体テスト。親の検証は 2 回目の統合で test-integration を含めて通った。executor は codex sol）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: fifo を Ready になった順（最後の先行の complete と reopen の遅いほう、同じ時刻は phase_suffix → track の中の位置 → ID）にし、案 C のとおり先行の無いタスクは最初から Ready として計画の順に置き、実行イベントは書かない。ready.ts・cpm.ts の ID の比べ方を文字コードの順にそろえ、exec run --auto でも --strategy を scheduler と同じ誤りで拒否する。pm-members・agent-members の schema の scheduler_strategy から dependency-first・manual を外した。fifo_rank は Ready の到着順の順位として使う
+  previous_event_id: reg_0586bd5dcb8549d09d08f8415ad4eafa

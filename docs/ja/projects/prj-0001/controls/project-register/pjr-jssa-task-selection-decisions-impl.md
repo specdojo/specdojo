@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-jssa-task-selection-decisions-impl
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T00:37:10Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T02:25:00Z"
+  conclusion: fifo を Ready になった順（最後の先行の complete と reopen の遅いほう、同じ時刻は phase_suffix → track の中の位置 → ID）にし、案 C のとおり先行の無いタスクは最初から Ready として計画の順に置き、実行イベントは書かない。ready.ts・cpm.ts の ID の比べ方を文字コードの順にそろえ、exec run --auto でも --strategy を scheduler と同じ誤りで拒否する。pm-members・agent-members の schema の scheduler_strategy から dependency-first・manual を外した。fifo_rank は Ready の到着順の順位として使う
   derived_from:
     - PJR-GYAW
 ---
