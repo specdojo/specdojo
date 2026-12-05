@@ -38,3 +38,29 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_73601c582805463ca2d6d8a5d212ef4b
+  ts: "2026-12-05T04:53:25Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_5eae3d559a474bf79d4252fb8794f669
+- v: 1
+  id: reg_9f7f07c24d004fe3bbc7ef0802f3be96
+  ts: "2026-12-05T04:58:36Z"
+  action: review
+  actor: terra-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_73601c582805463ca2d6d8a5d212ef4b

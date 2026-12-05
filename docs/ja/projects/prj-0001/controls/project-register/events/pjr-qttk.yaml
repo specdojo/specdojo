@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4da2a3e393c64dfc9df209c7633a2748
+  ts: "2026-12-05T04:58:12Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 照らした版の記録と、古くなった文書の一覧（trace stale）を作る（BEQ7 の 1）
+    - field: description
+      from: ""
+      to: evidence\_refs に任意の項目 symbol を足し、文書を照らしたとき（grade の pass・人の確認）に根拠の内容のハッシュを記録して、今の実装と比べて根拠が変わった文書を一覧にするコマンドを作る
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: BEQ7 を推奨どおり決め、実装を 2 件の todo に分けて v0.13.0 に含める。担当は ARC、期限は 12/17","BEQ7 の決定: 対応はカタログの `evidence_refs` を正本とし、要素に任意の項目 symbol を足して範囲を絞る（path#symbol は採らない）。別のリポジトリの実装は path: `<repo>`:`<path>` と symbol の組。照らした版の記録は grade の結果に足す案を第一とし、grade の pass または人の確認（理由を残す確認のコマンド）で更新する。TypeScript は関数・クラスの単位でハッシュを取り、整形だけの変更は無視する。コード以外はファイル全体のハッシュ","PJR-KGZY で共通の解決（src/shared/repo-ref.ts・repo-resolver.ts）を実装済み。`evidence_refs` の `<repo>`:`<path>` の存在と re-export の検査は宣言したリポジトリの中で行う。手元に無いリポジトリは requireAvailable で誤りにする。宣言したリポジトリの文書の grade の結果の参照は KGZY で据え置いた"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-BEQ7"]'

@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
@@ -52,7 +52,11 @@ register add --project `<外部の project>` --batch を使うと、外部の pr
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+外部 project への batch は呼び出し元で YAML を検証し、各項目の `from`・`depends_on` の別名を書き換えた一時ファイルを相手の CLI に渡す。一括委譲を選んだ理由は、相手側の全件検証と 1 件の commit、`-m` の `{id}` 置換を維持するため。一時ファイルは実行後に削除する。batch を扱えない 0.12.0 未満の相手、必須項目の欠落、単体フラグとの併用はエラーで止める。単体テストに引数、参照の書き換え、入力エラーと版の検査を追加した。親 runner が型検査・lint・単体テストなどを実行する。
+
+### CHANGELOG に書く事項
+
+- Fixed: 外部 project への `register add --batch` で全項目を一括起票できるようにしました（PJR-SS31）。
 
 ## 6. 関連ドキュメント
 

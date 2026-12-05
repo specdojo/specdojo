@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0e3adb09ee484eeeb94dc63bdcd6c2dd
+  ts: "2026-12-05T04:58:15Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 古くなった文書を commit の hook・CI・dashboard・夜の routine で知らせる（BEQ7 の 2）
+    - field: description
+      from: ""
+      to: 照らした版の記録と古くなった文書の一覧（BEQ7 の 1）を使い、変更が ready の文書の根拠に触れることを commit の hook と CI で警告し、dashboard と夜の routine に一覧を出す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: BEQ7 を推奨どおり決め、実装を 2 件の todo に分けて v0.13.0 に含める。担当は ARC、期限は 12/17","BEQ7 の決定: commit の hook と CI は、変更が ready の文書の根拠に触れることを警告する（止めない）。dashboard と夜の routine にも一覧を出す","この項目は、照らした版の記録と一覧のコマンドを作る todo（BEQ7 の 1）の後に流す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-BEQ7"]'
+- v: 1
+  id: reg_f82a070da837461d8e2e3c2fceada414
+  ts: "2026-12-05T04:58:46Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 照らした版の記録と一覧を使うため
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-QTTK"]'
+  previous_event_id: reg_0e3adb09ee484eeeb94dc63bdcd6c2dd
