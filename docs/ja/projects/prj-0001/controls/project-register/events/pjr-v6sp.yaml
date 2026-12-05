@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_12d017bd1a544254b89f60fcfee3932a
+  ts: "2026-12-05T00:03:07Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 型・技・流の語の定義を決め、型・技・流のガイドの担当を整理する（SV58 の 1・2）
+    - field: description
+      from: ""
+      to: 全体概要ガイドを語の定義の正本にし、kata-guide・ryu-guide・waza-guide・型の構成ガイドの題名と章の担当を、PJR-SV58 の決定のとおりに整理する
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: SV58 は案 B。担当は BA、期限は 12/17","SV58 の決定: 型（Kata）は成果物の作り方を支える文書の全体（8 種）、型を適用するとは exec plan が rulebook・recipe・sample・template の 4 種を基準にして成果物を作ること、技（Waza）は回し方、流（Ryu）は進め方（approach）。4 種に別の呼び名は作らない。ガイドの id は変えない","2026-12-05 の調べ: kata-guide（実践の型活用ガイド）に「進め方（approach）との参照分担」の章、ryu-guide（実践の進め方ガイド、draft）に「実践の型メンテナンスの進め方」の章がある。waza-guide（遂行の技活用ガイド）は CLI の全体像・初期設定・代表の流れを書いている"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-SV58"]'
