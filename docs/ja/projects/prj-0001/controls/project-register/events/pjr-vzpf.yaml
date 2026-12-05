@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-V875"]'
+- v: 1
+  id: reg_e1c19b25976c4e2c8fd011db75b8e2f8
+  ts: "2026-12-05T02:16:00Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e0c32a39a6004315b3b011b4d6a2073f
