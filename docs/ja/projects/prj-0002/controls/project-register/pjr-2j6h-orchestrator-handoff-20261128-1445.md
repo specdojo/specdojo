@@ -7,10 +7,12 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-28T14:45:08Z"
   due_on: null
+  completed_at: "2026-12-05T05:06:19Z"
+  conclusion: 引き継いだ review・waiting の項目と判断待ちは、2026-11-29 のセッションですべて片付けた
 ---
 
 # PJR-2J6H オーケストレーターの引き継ぎ（2026-11-28 14:45 UTC）

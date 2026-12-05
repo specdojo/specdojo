@@ -71,3 +71,22 @@
       from: ""
       to: 注意点
   previous_event_id: reg_1f49b9196005485c9d9b1d48d7d90b8d
+- v: 1
+  id: reg_7b4d9d468c274558a0e6addcb632b883
+  ts: "2026-12-05T05:06:19Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: 引き継ぎ先の specdojo-orchestrator が受け取り、indie の指示で close する
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 引き継いだ review・waiting の項目と判断待ちは、2026-11-29 のセッションですべて片付けた
+  previous_event_id: reg_6f5be9874ac5400bb90714cd6c82bd98
