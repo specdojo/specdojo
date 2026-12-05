@@ -54,3 +54,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_2cf08c0c8ae74648849c4ec85f0af9e3
+- v: 1
+  id: reg_c97c498d4a364739855d55369910de23
+  ts: "2026-12-05T03:21:14Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: オーケストレーターが取り込み後に、3 つのファイルが origin/main と同じであることを git diff で確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: main（v0.12.0）を prj-0002 の develop に取り込んだとき（c8249c3a8b）、specdojo-philosophy のぶつかりは main（prj-0001 の版）を採った。README は main と同じで、prj-0002 の側だけの変更は残っていない
+  previous_event_id: reg_8b29863893c6456c9d3086bf727e177e

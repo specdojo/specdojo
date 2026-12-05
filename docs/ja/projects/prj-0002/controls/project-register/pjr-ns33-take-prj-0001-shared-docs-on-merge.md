@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: high
   registered_at: "2026-11-28T23:38:04Z"
+  completed_at: "2026-12-05T03:21:14Z"
+  conclusion: main（v0.12.0）を prj-0002 の develop に取り込んだとき（c8249c3a8b）、specdojo-philosophy のぶつかりは main（prj-0001 の版）を採った。README は main と同じで、prj-0002 の側だけの変更は残っていない
   derived_from:
     - prj-0001:PJR-6V26
 ---
