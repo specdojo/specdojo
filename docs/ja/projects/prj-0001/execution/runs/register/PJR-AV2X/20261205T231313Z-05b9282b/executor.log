@@ -1,0 +1,36 @@
+P-07 の BPS 4 件について、型の grade（2026-12-05 夜、opus-review-executor）の指摘を 1 件ずつ確かめ、直すか、直さない理由を個票の対応結果に表で書きました。major 6 件はすべて直し、4 件の文書に `_ASSUMPTION_` は残っていません。ただし sync-integration の 1 件（F011）は事実で解いたのではなく、「未決」の印（`_UNDECIDED_`）に付け替えて PJR-AK5V へ渡しています。
+
+**major（未解決の `_ASSUMPTION_`）への対応**
+- **ガイドで事実と確かめられた 4 件は、本文へ移して未決事項から外しました。**
+  - 合流できるのは register の worktree 実行どうしだけ（exec運用ガイド）
+  - 作業場所の用意は runner が行い、依存の導入や生成の失敗は準備の失敗として扱う（exec worktree運用ガイドの「prepare」と exec運用ガイド）
+  - register 系は実行の記録を統合のまとまりに同梱する（ブランチワークフローガイド）
+- **sync-integration の「sync」の読み方（F011）は扱いを変えただけです。** 今の動きで確かめられる事実ではなく、成果物カタログの範囲が決まっていない問題なので、`_UNDECIDED_` にしました。この印は grade の検出対象外のため点は戻る見込みですが、中身は解決していません。
+
+**主な手直し（minor）**
+- **順番待ちの解除:** 並行実行受入に起点 `T-03` を足し、待ちが解けたタスクは並行実行受入で判定し直してから作業場所の用意へ渡す経路に一本化しました。
+- **1 件ずつの隔離実行:** 分離と作業に、実行受入から受ける入口（新しい `T-02`）を足しました。
+- **並行実行受入の分岐:** 合流できないときの扱いを、方式が違う場合（`E-03`）と、合流できない種類の実行か枠が埋まっている場合（`E-01`）に分けました。止まった先行タスクの予約は不受理、実行中の先行タスクの予約は順番待ちとして、受入観点も分けました。
+- **統合を止める条件:** 統合対象と重なる確定待ちの変更があるときだけ止めると、exec worktree運用ガイドの「merge」に合わせて直しました。
+- **記録・後片付け:** 枠と予約の入力が要るのは `T-01`・`T-02` だけとし、作業場所を削除できない場合と、記録の確定だけが失敗した場合の受入観点を足しました。
+- **XXHP との対応:** 並行実行受入は、実行受入の照合（`S-01`〜`S-05`）を通った着手前の対象を受け取り、枠を確かめた後に実行受入の `S-06` で着手を記録する順にしました。XXHP の文書は変えていません。
+
+**直さなかった指摘**
+- **カタログの変更が要る 2 件**（required の F002、main-promotion の F002）: 個票の指示でカタログは変えないため、PJR-AK5V へ渡しました。
+- **大きさの指標（minor）:** 重複は削りましたが、受入観点を足したので比は大きく下がりません。
+- **required の F011 の一部:** 名前で指名した実行と schedule の再開に上限を当てない経路の受入行は足していません（条件は `S-06` の補足に書いてあります）。
+
+**変更したファイル**
+- `docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md`
+- `docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md`
+- `docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-integration.md`
+- `docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-av2x-bps-parallel.md`（作業内容の No 9 を done、No 10 を追加、No 11 を open で追加。対応結果に「型の grade の指摘への対応（2026-12-06）」を追加）
+
+成果物カタログ、sf-index、bes-index、grade の結果、XXHP の文書、保護された設定、`CHANGELOG.md` は変えていません。`status` は `draft` のままです。
+
+**検証:** 変更した 5 ファイルに Prettier と markdownlint をかけ、エラーは 0 件でした。`npm run validate:history-links` も valid 以外の出力はありませんでした。`lint:md`・`lint:mermaid` などは親 runner が流します。型の grade は agent を起動するため流しておらず、統合の後にオーケストレーターが流す必要があります（個票の No 11）。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"P-07 の BPS 4 件について型の grade の指摘を 1 件ずつ確かめた。major の未解決 `_ASSUMPTION_` 6 件はすべて直し、4 件の文書に `_ASSUMPTION_` は残っていない（ガイドで確かめた 4 件は本文へ移し、sync-integration の 1 件は `_UNDECIDED_` に付け替えて PJR-AK5V へ渡した）。minor は直すか直さない理由を個票の対応結果に表で書いた。カタログ・sf-index・bes-index・grade の結果・XXHP の文書は変えていない。","handoff":["直した 4 件の BPS（`bps-parallel-required`・`bps-parallel-isolation-work`・`bps-parallel-sync-integration`・`bps-parallel-main-promotion`）の型の grade は、統合の後にオーケストレーターが流す（個票の作業内容の No 11）。","major の未解決 `_ASSUMPTION_` のうち、exec運用ガイド・exec worktree運用ガイド・ブランチワークフローガイドで事実と確かめられた 4 件（required の合流の範囲、isolation-work の用意の担当と準備の失敗の区分、main-promotion の register 系の記録）は本文へ移して未決事項から外した。","sync-integration の F011（文書 ID の「sync」の読み方）は事実で確かめられず、カタログの範囲の決定待ちのため `_UNDECIDED_` に付け替えた。この印は grade の検出対象外のため点は戻る見込みだが、中身は解決していない。PJR-AK5V の照合でカタログの `overview` に同期の範囲を書くかを決める。","isolation-work では、作業場所の用意を 1 件ずつの BPS と本書のどちらに置くかを `_UNDECIDED_` として残した（PJR-AK5V で決める）。","直さなかった指摘: required の F002 と main-promotion の F002 はカタログの変更が要るため PJR-AK5V へ渡した。大きさの指標（minor）は、判断に要る条件と追加した受入観点を削らないため残した。required の F011 のうち、名前で指名した実行と schedule の再開に上限を当てない経路の受入行は足していない。","順番待ちの解除の経路を、並行成果の検証・統合から並行実行受入の新しい `T-03` を経て、分離と作業の `T-01` へ渡る形に一本化した。分離と作業の `T-02` は、1 件ずつの隔離実行の入口（発生元は実行受入）に変わった。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-parallel-*.md docs/ja/projects/prj-0001/controls/project-register/pjr-av2x-bps-parallel.md","status":"passed","summary":"変更した 5 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-parallel-*.md docs/ja/projects/prj-0001/controls/project-register/pjr-av2x-bps-parallel.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"valid 以外の出力なし（個票を含む）"},{"command":"specdojo grade（型の grade）","status":"requires_human","summary":"agent を起動するため executor では流さない。統合の後にオーケストレーターが流す"}]}
+</specdojo_executor_evidence>
