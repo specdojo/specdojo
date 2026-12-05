@@ -86,3 +86,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_3358cc0116b04e65944783ece265ce2f
+- v: 1
+  id: reg_7ce6578a420c42bdad1ca719ddd54b23
+  ts: "2026-12-05T14:07:10Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で直し、親の検証が通った。prj-0002 の develop を一時的な worktree に取り出し、7QR8 と同じ形の設定（current_project を prj-0002、prj-0001 を external_projects、手元の設定で path を差し替え）にして直した dist で register build --project prj-0002 を流した。置き場が正しいと通り、無い ID は誤り、置き場が無いと項目ごとの警告で通った。試しの worktree は消した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: derived_from が external_projects の project を指すとき、宣言した置き場のリポジトリの登録簿で確かめ、確かめられないときは警告にした
+  previous_event_id: reg_4eb4c67a93724b3892ddf18687ad9f0f
