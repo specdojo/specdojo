@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-4J1Y",
+  "run_id": "pjr-4j1y-20261205T120033Z-f7163eae",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-05T12:01:53.969Z",
+    "completed_at": "2026-12-05T12:05:08.555Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4j1y-sync-worktree-other-hook-tools.md",
+      "status": "M"
+    },
+    {
+      "path": "tests/tools/hook-tool.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tools/hook-tool-fallback-hooks.mjs",
+      "status": "??"
+    },
+    {
+      "path": "tools/hook-tool-fallback-register.mjs",
+      "status": "??"
+    },
+    {
+      "path": "tools/hook-tool.mjs",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-4j1y-sync-worktree-other-hook-tools.md",
+      "status": "M"
+    },
+    {
+      "path": "tests/tools/hook-tool.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tools/hook-tool-fallback-hooks.mjs",
+      "status": "??"
+    },
+    {
+      "path": "tools/hook-tool-fallback-register.mjs",
+      "status": "??"
+    },
+    {
+      "path": "tools/hook-tool.mjs",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": ".../pjr-4j1y-sync-worktree-other-hook-tools.md     | 57 ++++++++++++++++++----\n .../20261205T120033Z-f7163eae/pipeline-state.json  | 10 ++--\n 2 files changed, 53 insertions(+), 14 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run -s typecheck",
+      "status": "passed",
+      "summary": "型エラーなし。親の検証でも実行される。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run -s lint:ts",
+      "status": "passed",
+      "summary": "エラー 0。警告 51 件は既存の `max-lines` 系で、今回の変更は含まない。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run -s test:unit",
+      "status": "passed",
+      "summary": "通った。"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/tools/hook-tool.integration.test.ts",
+      "status": "passed",
+      "summary": "6 件が通った。外の worktree の形の Prettier・Mermaid・D2 と、主の作業ツリーでの動きを確かめた。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write <changed files>",
+      "status": "passed",
+      "summary": "変更ファイルを整形した。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run -s lint:md",
+      "status": "passed",
+      "summary": "エラーなし（出力は空）。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.13.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-4J1Y/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-4J1Y/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-4J1Y/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-4J1Y/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 51 problems (0 errors, 51 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.13.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.13.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-4j1y-sync-worktree-other-hook-tools\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: issue\n  item_status: open\n  priority: medium\n  difficulty: medium\n  owner: DEV\n  registered_at: \"2026-12-05T11:34:19Z\"\n  due_on: \"2026-12-17\"\n  derived_from:\n    - PJR-3ZT2\n---\n\n# PJR-4J1Y 同期用 worktree で、本家の pre-commit の Prettier・\n… output omitted …\n--write {staged_files} && node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint {staged_files} && node tools/hook-tool.mjs lint-mermaid {staged_files} && node tools/hook-tool.mjs lint-d2 {staged_files}\n  stage_fixed: true\n```\n\n### 5.4. CHANGELOG に書く事項\n\n- 区分: Fixed\n- 文案: pre-commit の Prettier・Mermaid・D2 の検査が、リポジトリの外の同期用 worktree でも主の作業ツリーの依存を見つけて動くようにした（`tools/hook-tool.mjs`）。反映には `lefthook.yml` の `format`・`markdown` の起動先の変更が要る。\n\n## 6. 関連ドキュメント\n\n- PJR-3ZT2（`packageBin` の探し方の前例）"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "related tests only (1 of 85 test files depend on the changed files): exit 0: > specdojo@0.13.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/tools/hook-tool.integration.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-4J1Y\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/hook-tool.integration.test.ts\"}\n ✓ tests/tools/hook-tool.integration.test.ts (6 tests) 1702ms\n   ✓ hook-tool in a linked worktree outside the repository (5)\n     ✓ checks Mermaid diagrams with the main checkout's dependencies 1109ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/tools/hook-tool.integration.test.ts\",\"duration_ms\":1702}\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  21:05:22\n   Duration  1.78s (tests 99%, setup 1%)",
+      "test_selection": {
+        "mode": "related",
+        "reason": "1 of 85 test files depend on the changed files",
+        "selected_tests": ["tests/tools/hook-tool.integration.test.ts"],
+        "omitted_tests": [
+          "tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts",
+          "tests/src/commands/build.integration.test.ts",
+          "tests/src/commands/git.integration.test.ts",
+          "tests/src/commands/guarded-push.integration.test.ts",
+          "tests/src/commands/init-agent-roster.integration.test.ts",
+          "tests/src/commands/watch-diagnosis.integration.test.ts",
+          "tests/src/commands/watch-scan.integration.test.ts",
+          "tests/src/commands/where.integration.test.ts",
+          "tests/src/deliverable/trash.integration.test.ts",
+          "tests/src/devcontainer/scaffold.integration.test.ts",
+          "tests/src/docs/doc-history.integration.test.ts",
+          "tests/src/exec/agent-git-state.integration.test.ts",
+          "tests/src/exec/agent-protected-config.integration.test.ts",
+          "tests/src/exec/antigravity-session.integration.test.ts",
+          "tests/src/exec/catalogless-register.integration.test.ts",
+          "tests/src/exec/cycle.integration.test.ts",
+          "tests/src/exec/job-sequence.integration.test.ts",
+          "tests/src/exec/job-worktree.integration.test.ts",
+          "tests/src/exec/kata-authoring.integration.test.ts",
+          "tests/src/exec/kata-review-stage.integration.test.ts",
+          "tests/src/exec/parent-validation-output.integration.test.ts",
+          "tests/src/exec/parent-validation-timeout.integration.test.ts",
+          "tests/src/exec/pipeline-e2e-resume-integrate.integration.test.ts",
+          "tests/src/exec/pipeline-e2e-resume-merged.integration.test.ts",
+          "tests/src/exec/pipeline-e2e-resume-reject.integration.test.ts",
+          "tests/src/exec/pipeline-e2e-resume-restart.integration.test.ts",
+          "tests/src/exec/pipeline-e2e.integration.test.ts",
+          "tests/src/exec/plan-markdownlint.integration.test.ts",
+          "tests/src/exec/register-force-restart.integration.test.ts",
+          "tests/src/exec/register-multiple-ids.integration.test.ts",
+          "tests/src/exec/register-pipeline-e2e-recovery.integration.test.ts",
+          "tests/src/exec/register-pipeline-e2e-repos.integration.test.ts",
+          "tests/src/exec/register-pipeline-e2e-runs.integration.test.ts",
+          "tests/src/exec/register-pipeline-e2e.integration.test.ts",
+          "tests/src/exec/register-resume-guard.integration.test.ts",
+          "tests/src/exec/register-resume-register-sync.integration.test.ts",
+          "tests/src/exec/register-resume-sync.integration.test.ts",
+          "tests/src/exec/register-resume.integration.test.ts",
+          "tests/src/exec/register-wait-records.integration.test.ts",
+          "tests/src/exec/register-worktree.integration.test.ts",
+          "tests/src/exec/release-reset-worktree.integration.test.ts",
+          "tests/src/exec/run/agent-timeout.integration.test.ts",
+          "tests/src/exec/run/auto-run-stop.integration.test.ts",
+          "tests/src/exec/run/change-scope.integration.test.ts",
+          "tests/src/exec/run/register-ticket-merge.integration.test.ts",
+          "tests/src/exec/shorten-run-dirs.integration.test.ts",
+          "tests/src/exec/task-repos.integration.test.ts",
+          "tests/src/exec/trailing-records.integration.test.ts",
+          "tests/src/exec/validate-records-commit.integration.test.ts",
+          "tests/src/exec/watch-coexist.integration.test.ts",
+          "tests/src/exec/worktree-command.integration.test.ts",
+          "tests/src/exec/worktree-ops.integration.test.ts",
+          "tests/src/exec/worktree-process.integration.test.ts",
+          "tests/src/exec/worktree-yaml-pages.integration.test.ts",
+          "tests/src/exec/worktree.integration.test.ts",
+          "tests/src/grade/commit.integration.test.ts",
+          "tests/src/grade/yaml.integration.test.ts",
+          "tests/src/migrations/migrate-run-records.integration.test.ts",
+          "tests/src/project/move-check.integration.test.ts",
+          "tests/src/register/batch.integration.test.ts",
+          "tests/src/register/commit.integration.test.ts",
+          "tests/src/register/cross-project.integration.test.ts",
+          "tests/src/register/external-project.integration.test.ts",
+          "tests/src/register/multi-developer.integration.test.ts",
+          "tests/src/register/register-branch-merge.integration.test.ts",
+          "tests/src/register/register-branch-push.integration.test.ts",
+          "tests/src/register/register-branch-refresh.integration.test.ts",
+          "tests/src/register/register-branch.integration.test.ts",
+          "tests/src/register/sync-branches.integration.test.ts",
+          "tests/src/register/sync-lock-batch.integration.test.ts",
+          "tests/src/register/sync-worktree-root.integration.test.ts",
+          "tests/src/shared/lefthook-scaffold.integration.test.ts",
+          "tests/src/shared/local-config.integration.test.ts",
+          "tests/src/shared/repo-resolver.integration.test.ts",
+          "tests/src/trace/stale.integration.test.ts",
+          "tests/templates/lefthook/tools/specdojo-hooks.integration.test.ts",
+          "tests/templates/lefthook/tools/specdojo-pre-commit.integration.test.ts",
+          "tests/test-environment.integration.test.ts",
+          "tests/tools/check-evidence-secrets.integration.test.ts",
+          "tests/tools/commit-msg-merge.integration.test.ts",
+          "tests/tools/d2-cli.integration.test.ts",
+          "tests/tools/local-project-hooks.integration.test.ts",
+          "tests/tools/open-agent-worktree.integration.test.ts",
+          "tests/tools/src-move-codemod.integration.test.ts"
+        ]
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.13.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.13.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-4J1Y/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-4J1Y/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.13.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.13.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (no related test found for the changed files): exit 0: > specdojo@0.13.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-4J1Y\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/grade-per-document.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/catalogless-target.test.ts\"}\n ✓ tests/src/register/catalogless-target.test.ts (27 tests) 3140ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/regist\n… output omitted …\ne dashboard build.\n[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed\n[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed\nWARN: external_projects.customer.path \"external-project\" does not exist (project_id \"remote\", resolved to /tmp/specdojo-orchestrator-external-QFBKGw/external-project). Operations using this external project will fail.\nWARN: tml-index.yaml is deprecated. Move track domains…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "no related test found for the changed files"
+      }
+    }
+  ],
+  "final_message": "Node 標準だけの入口 `tools/hook-tool.mjs`（`prettier`・`lint-mermaid`・`lint-d2`）を追加した。依存は、この作業ツリーと親の階層を先に、主の作業ツリーを最後に探す。ESM の解決は `--import` のフック、CJS の解決は `NODE_PATH` で補う。外の linked worktree の形と主の作業ツリーでの動きを、実 Git の統合テスト 6 件で確かめた。個票の対応結果に、確認結果の表、`lefthook.yml` の変更案、CHANGELOG の文案を書いた。`lefthook.yml` 自体は変えていない。",
+  "completion_status": "complete",
+  "handoff": [
+    "保護された設定: `lefthook.yml` の `format` の `run` を `node tools/hook-tool.mjs prettier --write {staged_files}` に、`markdown` の `run` を `node tools/hook-tool.mjs prettier --write {staged_files} && node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint {staged_files} && node tools/hook-tool.mjs lint-mermaid {staged_files} && node tools/hook-tool.mjs lint-d2 {staged_files}` に変える案。全文は個票の対応結果にある。反映は利用者の承認のもとオーケストレーターが行う。これを反映するまで、外の同期用 worktree の pre-commit は直らない。",
+    "確認結果の表（個票の対応結果）で、直す前に止まるとした行は、依存の置き場と各入口の解決方法のコード上の読みから導いた。直す前の実機での失敗の再現は取っていない。",
+    "D2 の図ありの検査は D2 の CLI を要するため、新しい統合テストに含めていない。外の worktree で確認したのは、`markdown-it` を主の作業ツリーから読んで D2 の検査が動くところまでである。",
+    "CHANGELOG に書く事項（区分 Fixed）: pre-commit の Prettier・Mermaid・D2 の検査が、リポジトリの外の同期用 worktree でも主の作業ツリーの依存を見つけて動くようにした。個票の対応結果に文案がある。`CHANGELOG.md` は変えていない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-4J1Y/20261205T120033Z-f7163eae/executor.log",
+      "bytes": 3122,
+      "truncated": false
+    }
+  ]
+}
