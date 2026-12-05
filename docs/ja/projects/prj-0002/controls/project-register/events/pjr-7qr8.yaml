@@ -183,3 +183,25 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_d79c2ea485874d9e80613f3b47186e6f
+- v: 1
+  id: reg_40518849afd2408fb5cc3ec1779f5d69
+  ts: "2026-12-05T14:32:05Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: done
+  reason: prj-0001 の QX7H・BPYT・B0R8 を取り込んだ後、indie の承認のもと反映し、完了条件の確認がすべて通ることを確かめた
+  changes:
+    - field: status
+      from: waiting
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: prj-0002 の develop の設定を、prj-0002 を主にし prj-0001 を external_projects として宣言する形に直した
+    - field: block_reason
+      from: QX7H・BPYT は取り込んで動きを確かめた。反映は prj-0001 の PJR-B0R8（derived_from が external_projects の項目を確かめる）が prj-0002 の develop に入るまで待つ（indie の判断、2026-12-05）
+      to: "-"
+  previous_event_id: reg_b4f4010e1cff44bfbb39cd4f019a60f7
