@@ -2,8 +2,8 @@
 id: bps-register-required-grade-criteria
 document: bps-register-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-register-required.md
-graded_at: "2026-12-04T23:18:17.798Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:07:37.652Z"
+graded_by: opus-review-executor
 content_hash: b98b6618e918fa3a77f1c916afb0e008ddb3ac4725b5b7798e801dacdd7eefa8
 summary:
   satisfied: 4
@@ -34,7 +34,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 承認済み対応要求の受領者による参照可能性と、decision の確定結果・計画引き渡しを確認する受入条件が不足している。
+    reason: 出力「承認済み対応要求」の引き渡しと、決定の確定結果・計画への引き渡しを確認する受入観点の行がない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
