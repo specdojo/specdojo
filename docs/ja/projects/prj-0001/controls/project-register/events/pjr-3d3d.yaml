@@ -112,3 +112,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_3a190c0566bf4322910010288640502b
+- v: 1
+  id: reg_eaa436a22b3342bc8748b5ebf62f5900
+  ts: "2026-12-05T08:05:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で実装し、executor から再開して報告を完了にした（親の検証は統合テストを含め通過）。hook と workflow は feature/prj-0001/all-projects-hooks で反映し develop に取り込んだ（215a00ccc0）。trace touched --staged と --base HEAD~30 --format github（警告 3 件・終了コード 0）を流して確かめた。試しの朝報告は消した。rtn-trace-stale-report を有効にするかは人が決める
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "trace touched・dashboard の小節・trace stale --report と rtn-trace-stale-report（enabled: false）を足し、pre-commit の警告と CI の workflow を反映した"
+  previous_event_id: reg_1b6dc36a407c406d86da5646e754ca31
