@@ -32,6 +32,9 @@ prj-0002 の develop の .specdojo/specdojo.config.json が current_project を 
 - 今の CLI は linked worktree でも主の作業ツリーの手元の設定を読み、prj-0001 の作業ツリーと共有になる。そこに `external_projects.prj-0001` を足すと prj-0001 の側で local project id と衝突するため、worktree ごとの手元の設定（prj-0001:PJR-QX7H）が prj-0002 の develop に入るまで差し替えられない
 - `lefthook.yml` などが `--project prj-0001` を決め打ちしており、`projects.prj-0001` を外すと pre-push の hook が止まるおそれがある。本体のファイルのため prj-0001:PJR-BPYT で直す（2026-12-05 起票）
 - 設定の反映は、PJR-QX7H と PJR-BPYT が prj-0002 の develop に入ってから行う（indie の判断、2026-12-05）
+- 2026-12-05 に prj-0001 の develop（1ba752cc68、QX7H・BPYT を含む）を取り込み、feature ブランチで案を試しに当てた。worktree の手元の設定で `external_projects.prj-0001.path` を `.` にでき、hook は `--all-projects` を使い、`--project` を付けないときは prj-0002 を相手に動いた
+- ところが `register build --project prj-0002` が、`derived_from` で prj-0001 の項目を指す 5 件（7MB3・9GB9・JJ3G・NS33・VJK8）で「Cannot verify derived_from item: unknown project prj-0001」になり止まった。CLI の `derived_from` の確認が `external_projects` を見ないため。prj-0001 に PJR-B0R8 を起票した。試しに当てた設定は元に戻した
+- 設定の反映は、prj-0001 の PJR-B0R8 が prj-0002 の develop に入ってから行う（indie の判断、2026-12-05）
 
 ## 3. 完了条件
 
