@@ -122,3 +122,16 @@
       from: review
       to: in-progress
   previous_event_id: reg_f736acc7d11b41d588e8a33bbc393dfe
+- v: 1
+  id: reg_199b451c8c744c9f92079eeb4ae74a4b
+  ts: "2026-12-05T13:24:05Z"
+  action: review
+  actor: terra-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_04b9c4ff172d45ab9f901978e9a3f7cc
