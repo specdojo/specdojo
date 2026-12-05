@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_540f0e0b6e054ab7a9bc443054e33b5a
+- v: 1
+  id: reg_981f26e231b94a3ba68a63d6a5f097fd
+  ts: "2026-12-05T01:10:25Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の突き合わせの表、統合 commit 6f0103a3b6 の差分、辞書の _UNDECIDED_ が 0 件で status は draft のまま。親の検証は統合で通った。executor は agy neon）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: routine-run.schema.yaml に任意項目 skip_reason（busy・precondition）と retry_pending（boolean）を足し、実装の記録の形は変えなかった。実行履歴の組み立てを buildRoutineRunHistoryEntry に切り出し、型と schema の項目・値の集合の照合と、実装が書く各結果の行の schema 検証を単体テストに足した。bdd-routine-definition の _UNDECIDED_ を外した
+  previous_event_id: reg_637a064319994ce982d53595665b2b90

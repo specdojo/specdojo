@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b3bv-routine-run-schema-mismatch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T00:21:49Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T01:10:25Z"
+  conclusion: routine-run.schema.yaml に任意項目 skip_reason（busy・precondition）と retry_pending（boolean）を足し、実装の記録の形は変えなかった。実行履歴の組み立てを buildRoutineRunHistoryEntry に切り出し、型と schema の項目・値の集合の照合と、実装が書く各結果の行の schema 検証を単体テストに足した。bdd-routine-definition の _UNDECIDED_ を外した
   derived_from:
     - PJR-1EZX
 ---
