@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pcbp-update-post-install-compare
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: rejected
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T10:41:29Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T12:00:48Z"
+  conclusion: 不具合ではなかった。利用側が update の出力を grep -vE '^CHANGELOG|^  - \.' で絞って読み、. で始まるパスの 29 ファイルを隠していた。update は版を上げた後も正しく示していた（利用側と本家の両方の再現で確認）
 ---
 
 # PJR-PCBP 版を上げた後の update が、配ったファイルの差分を見落とす
@@ -26,6 +28,10 @@ specdojo:
 - 利用側（coderdojo-lessons-specdojo）で 0.9.2 から `npx specdojo@0.13.0 update --to 0.13.0` を流した（2026-12-05）。版を上げる前の `--dry-run` では、オーケストレーターの定義・`.specdojo/claude/settings.edit.json` など 31 ファイルが違うと示された。
 - `--no-interactive` で版を上げた直後の出力では、違うファイルとして `lefthook.yml` と `tools/` の新しい 2 ファイルだけが示された。diff で比べると、`.claude/agents/specdojo-orchestrator.md` などは `node_modules/specdojo/templates` と違ったままだった。
 - 上げた後の比較が、入った版の雛形を「前の版」として扱っている可能性がある。`config scaffold --provider <name> --force` で雛形にそろえて回避した。
+- 2026-12-05 追記（利用側のオーケストレーター）: 本家の確認の依頼を受けて調べ直した結果、**この不具合は利用側の報告の誤りだった**。利用側は `update` の出力を `grep -vE '^CHANGELOG|^  - \.'` で絞ってから読んでいた。CHANGELOG の行を除くつもりの `^  - \.` が、`.` で始まるパスの行をすべて消し、`lefthook.yml` と `tools/` の 2 ファイルを除く 29 ファイルを隠していた。`update` は版を上げた後も、正しく示していた。
+- 再現（2026-12-05）: 版を上げる直前の commit（`d0b5a8f`、0.9.2）から別の clone を作り、実際と同じく `exec-defaults.yaml` の変更を当ててから流した。版を上げる前の `npx specdojo@0.13.0 update --to 0.13.0 --dry-run --no-interactive` と、版を上げる `--no-interactive` は、どちらも同じ 32 ファイルを違うと示した（skill 10、agy 6、claude 5、codex 3、copilot 2、opencode 3、lefthook 3。ほかに比べられない `.devcontainer/devcontainer.json` が 1 つ）。違いは、後者の末尾に `Changed files: package.json / package-lock.json` が付くことだけだった。同じ絞り込みを正しい出力に当てると、報告と同じ 3 行だけが残る。
+- 版を上げる前の `.specdojo/agent-members.yaml` の provider: antigravity 5・claude 5・codex 5・copilot 3・opencode 3（ほかに alias 18）。
+- init した版と手直し: 2026-10-18 に `specdojo@^0.4.0` で導入し、0.4.2・0.4.5・0.7.0 のころを経て 0.9.2 に上げた。配ったファイルは手で直していた（オーケストレーターの定義・`.specdojo/claude/settings.*.json`・opencode の agent 定義・agy の設定・`lefthook.yml`）。
 
 ## 3. 影響範囲
 
