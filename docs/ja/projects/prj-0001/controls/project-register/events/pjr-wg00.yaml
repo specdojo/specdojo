@@ -99,3 +99,16 @@
       from: "1 tool permission denial(s) in executor output (first: docs/ja/specdojo/guides/exec-config-guide.md:704:- edit の executor が `complete` と報告しても、runner は次のどちらかに当たる場合は成功とせず、同じく e…); executor reported comp…"
       to: "-"
   previous_event_id: reg_09e2b9fda1814d1cbd33bb772fb59796
+- v: 1
+  id: reg_c4f5a94ed8ca4fb79479dd4d0c2684db
+  ts: "2026-12-05T11:54:52Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_87b10d2f14704c6584d103dbd987671f
