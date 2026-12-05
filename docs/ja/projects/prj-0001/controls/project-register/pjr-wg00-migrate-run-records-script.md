@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-wg00-migrate-run-records-script
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T11:00:09Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T12:54:34Z"
+  conclusion: 古い置き場の実行記録を今の置き場へ git mv する dist/migrations/migrate-run-records.js を用意した（CLI のコマンドには足さない）。git ls-files の ENOBUFS を直し、移せない記録の扱いをガイドに書いた
   derived_from:
     - PJR-FWBW
 ---

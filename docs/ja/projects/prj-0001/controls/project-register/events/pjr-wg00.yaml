@@ -183,3 +183,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_af8ec59139554a499fec38279303e47e
+- v: 1
+  id: reg_35da593c73584a0682541dfb3ae721c2
+  ts: "2026-12-05T12:54:34Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run を 4 回（誤検知・ENOBUFS・統合テストの期待値で再開）流し、親の検証が通った。prj-0002 の作業ツリーで dist から --dry-run が最後まで通り（移す 166・参照の更新 93・移せない 1）、作業ツリーは変わらなかった。npm pack の tarball を空のリポジトリに入れ、node node_modules/specdojo/dist/migrations/migrate-run-records.js の --help と --dry-run が動いた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 古い置き場の実行記録を今の置き場へ git mv する dist/migrations/migrate-run-records.js を用意した（CLI のコマンドには足さない）。git ls-files の ENOBUFS を直し、移せない記録の扱いをガイドに書いた
+  previous_event_id: reg_af1d7c7b32704fbda947a5279122fae1
