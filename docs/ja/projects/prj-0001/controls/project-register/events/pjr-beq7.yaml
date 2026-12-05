@@ -41,3 +41,28 @@
     - field: derived_from
       from: ""
       to: '["PJR-PSXJ"]'
+- v: 1
+  id: reg_5fd16eae5a564a95b21e4543771ee50c
+  ts: "2026-12-05T00:46:49Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 選択肢と推奨を書く
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+    - field: section
+      from: ""
+      to: 決定内容
+    - field: section
+      from: ""
+      to: 採択理由
+    - field: section
+      from: ""
+      to: 影響範囲とフォローアップ
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_1581f4d98f484894aeebcb2b96f47d21
