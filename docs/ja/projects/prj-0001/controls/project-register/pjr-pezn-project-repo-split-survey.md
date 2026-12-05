@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-pezn-project-repo-split-survey
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-01T13:53:20Z"
   due_on: "2026-12-10"
+  completed_at: "2026-12-05T02:21:12Z"
+  conclusion: 記録をプロジェクトリポジトリへ分けたときに壊れるものを R01〜R24 の表（今の扱い・要る変更・難しさ・v0.20.0 の前に要るか）にまとめ、移す手順の案と移行の前の todo の案 A〜H を書いた。executor が採った判断（配布版の CLI と core の参照、共通の解決を先に直す、古い履歴は書き換えない、独立サイトは後回し）を受け入れる。todo はまず A（リポジトリと doc id の共通の解決）だけを起票し、B〜G は A の結果を見て起票する
 ---
 
 # PJR-PEZN 記録をプロジェクトリポジトリへ分けたときに壊れるものを洗い出す
