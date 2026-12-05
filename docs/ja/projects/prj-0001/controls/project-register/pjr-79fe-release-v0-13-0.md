@@ -13,6 +13,12 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-05T04:58:56Z"
   due_on: "2026-12-17"
+  depends_on:
+    - PJR-QX7H
+    - PJR-6ZXW
+    - PJR-SS31
+    - PJR-QTTK
+    - PJR-3D3D
 ---
 
 # PJR-79FE v0.13.0 をリリースする
