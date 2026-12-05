@@ -17,14 +17,46 @@ function isRegularFile(path: string): boolean {
 }
 
 /**
+ * A run that stopped in a stage and was never integrated (PJR-FWBW): its pipeline state ends in
+ * `blocked` or `failed` with no stage still `running`. Unreadable or malformed state is not one.
+ */
+function isStoppedRunState(statePath: string): boolean {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(statePath, "utf8"));
+  } catch {
+    return false;
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return false;
+  const stages: unknown = (parsed as Record<string, unknown>).stages;
+  if (typeof stages !== "object" || stages === null || Array.isArray(stages)) return false;
+  const statuses = Object.values(stages).map((stage: unknown) =>
+    typeof stage === "object" && stage !== null && !Array.isArray(stage)
+      ? (stage as Record<string, unknown>).status
+      : undefined,
+  );
+  if (statuses.length === 0 || statuses.some((status) => typeof status !== "string")) return false;
+  return (
+    statuses.some((status) => status === "blocked" || status === "failed") &&
+    !statuses.includes("running")
+  );
+}
+
+/**
  * Required records missing from one run directory, as absolute paths. A path that is not an
  * exact runs/<origin>/<item ID>/<run ID>/ directory has no requirement. `isFile` lets callers
  * judge a state that is not the working tree, such as the files a commit will contain.
+ * `acceptStoppedRuns` reads `pipeline-state.json` from the file system, so only callers whose
+ * files are real (the working tree or a materialized commit tree) may enable it.
  */
 export function missingRunRecords(
   executionPath: string,
   directory: string,
-  options: { isFile?: (path: string) => boolean; itemHasPair?: Map<string, boolean> } = {},
+  options: {
+    isFile?: (path: string) => boolean;
+    itemHasPair?: Map<string, boolean>;
+    acceptStoppedRuns?: boolean;
+  } = {},
 ): string[] {
   const isFile = options.isFile ?? isRegularFile;
   const itemHasPair = options.itemHasPair ?? new Map<string, boolean>();
@@ -41,6 +73,16 @@ export function missingRunRecords(
     isFile(paths.state) &&
     isFile(paths.evidence) &&
     hasSiblingPair(executionPath, directory, isFile, itemHasPair)
+  )
+    return [];
+  // A run that stopped before integration has no evidence by design (PJR-FWBW).
+  if (
+    options.acceptStoppedRuns &&
+    isFile(paths.plan) &&
+    isFile(paths.result) &&
+    isFile(paths.state) &&
+    !exists(paths.evidence) &&
+    isStoppedRunState(paths.state)
   )
     return [];
   // Human work is explicitly result-only; absent or malformed metadata gets no exemption.
@@ -70,7 +112,7 @@ function hasSiblingPair(
   return found;
 }
 
-/** Read-only layout audit. Logs, evidence and checkpoint contents are never read. */
+/** Read-only layout audit. Logs, evidence and checkpoint contents are never read; pipeline state is read only to recognize stopped runs. */
 export function validateRunRecordLayout(options: {
   executionPath: string;
   repoRoot: string;
@@ -106,7 +148,10 @@ export function validateRunRecordLayout(options: {
 
   const itemHasPair = new Map<string, boolean>();
   function checkRun(directory: string): void {
-    for (const path of missingRunRecords(executionPath, directory, { itemHasPair }))
+    for (const path of missingRunRecords(executionPath, directory, {
+      itemHasPair,
+      acceptStoppedRuns: true,
+    }))
       report(path, "missing", "required run record is missing or not a regular file");
   }
 
