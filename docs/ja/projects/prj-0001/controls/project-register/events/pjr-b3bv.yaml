@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-1EZX"]'
+- v: 1
+  id: reg_540f0e0b6e054ab7a9bc443054e33b5a
+  ts: "2026-12-05T00:47:17Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a92d6aaf903a485d99b37dc23ca06d41
