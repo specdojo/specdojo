@@ -12,6 +12,8 @@ export type CriteriaItem = {
 export type EvidenceRef = {
   kind: "implementation";
   path: string;
+  /** Optional declaration in a TypeScript / JavaScript file that narrows the evidence. */
+  symbol?: string;
   purpose: string;
 };
 

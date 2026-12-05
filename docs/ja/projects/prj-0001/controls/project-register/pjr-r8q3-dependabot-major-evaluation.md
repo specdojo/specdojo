@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-r8q3-dependabot-major-evaluation
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-11-20T14:16:17Z"
+  completed_at: "2026-12-05T00:48:18Z"
+  conclusion: 評価のとおり、vitest を 5.1.2、docs-site の markdown-it を 15.0.3、全 workflow の actions/checkout・actions/setup-node を v7 に上げた。TypeScript 7 と @types/node 26 は上げず、.github/dependabot.yml の ignore で major の PR を止めた。CHANGELOG の Unreleased に markdown-it の更新を書いた。feature/prj-0001/deps-major-r8q3（ace1b10663）を develop に取り込んだ（a72ce5a299）
   derived_from:
     - PJR-P318
 ---

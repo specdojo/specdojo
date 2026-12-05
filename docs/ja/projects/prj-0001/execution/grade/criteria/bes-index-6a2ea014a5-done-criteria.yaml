@@ -2,12 +2,12 @@
 id: bes-index-grade-criteria
 document: bes-index
 path: docs/ja/product/010-business-specs/030-business-model/bes-index.md
-graded_at: "2026-11-22T14:55:50.162Z"
-graded_by: opus-review-executor
-content_hash: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+graded_at: "2026-12-04T23:04:32.397Z"
+graded_by: sol-review-executor
+content_hash: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
 summary:
-  satisfied: 3
-  unsatisfied: 1
+  satisfied: 2
+  unsatisfied: 2
   total: 4
 criteria:
   - id: DC-001
@@ -27,11 +27,12 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: satisfied
+    status: unsatisfied
+    reason: 事実データとデータモデル・schema の照合、および派生生成要求の重なり方の確定または明示的な利用制限が不足している。
   - id: DC-004
     text: イベントベースのテスト設計への網羅性が確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
     status: unsatisfied
-    reason: 本文はテスト設計の観点で網羅を確かめていないと記しており、QE がイベントベースのテスト設計への網羅性を確認した根拠がない。
+    reason: 18行の発生・不成立・境界をテスト仕様と照合した QE の確認証跡と、派生生成要求が重なる場合の期待回数が不足している。

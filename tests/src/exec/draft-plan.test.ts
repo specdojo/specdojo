@@ -170,7 +170,7 @@ describe("draft and fully-guided plans", () => {
     });
     const plan = readFileSync(path, "utf8");
     expect(plan).toContain("approach: draft");
-    expect(plan).toContain("草案作成（実践の型に沿う）");
+    expect(plan).toContain("草案作成（型に沿う）");
     expect(plan).toContain("人による文脈の記入が無い場合も、未作成なら template から下書きする");
     expect(plan).toContain("文脈が無いことを調査・選定の委任とは解釈しない");
     for (const ref of Object.values(resolveKataRefs(info.deliverable.rulebook, "work"))) {

@@ -38,3 +38,64 @@
     - field: derived_from
       from: ""
       to: '["PJR-03EC"]'
+- v: 1
+  id: reg_bcc71c9a583d43ce8fd6b16182c8e370
+  ts: "2026-12-03T15:03:25Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: difficulty
+      from: "-"
+      to: easy
+  previous_event_id: reg_ee78d23fb5e84ffe99bec73424ae67ef
+- v: 1
+  id: reg_2caea05ae65f458e9827c7d55fd910c2
+  ts: "2026-12-03T15:18:03Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_bcc71c9a583d43ce8fd6b16182c8e370
+- v: 1
+  id: reg_3407dc9c134a48e0a1640d35bf64bc0d
+  ts: "2026-12-03T15:23:36Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2caea05ae65f458e9827c7d55fd910c2
+- v: 1
+  id: reg_7209335e9a7d46949fd4711cb6ca1a34
+  ts: "2026-12-03T21:50:27Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と、push 後の Windows の CI（run 47209757719）で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: generated-drift のテストの準備で写すファイルを、確かめる範囲の原本だけに減らし、後片付けの削除に再試行を足した。期待値と Linux の動きは変えていない。push 後の CI（run 47209757719、commit 1baee950fa）の Windows の単体テストは 290 ファイル・4941 件がすべて通った
+  previous_event_id: reg_3407dc9c134a48e0a1640d35bf64bc0d

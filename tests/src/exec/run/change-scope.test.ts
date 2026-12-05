@@ -302,6 +302,25 @@ describe("change scope inference", () => {
     });
   });
 
+  it.each(["新しく作る型", "新しく作る実践の型"])(
+    "reads the authoring plan section titled %s, including the deprecated heading",
+    (title) => {
+      expect(
+        inferChangeScope({
+          projectId: "test",
+          repoRoot: root,
+          text: [
+            "# Edit Plan: task",
+            `## 2. ${title}`,
+            "`docs/new-rulebook.md`",
+            "## 3. 進め方",
+            "`src/common-procedure.ts` を読む。",
+          ].join("\n"),
+        }),
+      ).toEqual({ paths: ["project:docs/new-rulebook.md"], unknown: false });
+    },
+  );
+
   it("excludes normalized generated paths from explicit targets and item prose", () => {
     expect(
       inferChangeScope({

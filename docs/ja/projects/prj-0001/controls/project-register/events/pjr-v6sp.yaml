@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_12d017bd1a544254b89f60fcfee3932a
+  ts: "2026-12-05T00:03:07Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 型・技・流の語の定義を決め、型・技・流のガイドの担当を整理する（SV58 の 1・2）
+    - field: description
+      from: ""
+      to: 全体概要ガイドを語の定義の正本にし、kata-guide・ryu-guide・waza-guide・型の構成ガイドの題名と章の担当を、PJR-SV58 の決定のとおりに整理する
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: SV58 は案 B。担当は BA、期限は 12/17","SV58 の決定: 型（Kata）は成果物の作り方を支える文書の全体（8 種）、型を適用するとは exec plan が rulebook・recipe・sample・template の 4 種を基準にして成果物を作ること、技（Waza）は回し方、流（Ryu）は進め方（approach）。4 種に別の呼び名は作らない。ガイドの id は変えない","2026-12-05 の調べ: kata-guide（実践の型活用ガイド）に「進め方（approach）との参照分担」の章、ryu-guide（実践の進め方ガイド、draft）に「実践の型メンテナンスの進め方」の章がある。waza-guide（遂行の技活用ガイド）は CLI の全体像・初期設定・代表の流れを書いている"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-SV58"]'
+- v: 1
+  id: reg_9c4971576d604dbfadc5deea50a2cf04
+  ts: "2026-12-05T00:04:32Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_12d017bd1a544254b89f60fcfee3932a
+- v: 1
+  id: reg_cbaab93bf7214a119752d6dab290ef3b
+  ts: "2026-12-05T00:16:38Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9c4971576d604dbfadc5deea50a2cf04
+- v: 1
+  id: reg_d1a99db66b0f45008a82fd585ec04378
+  ts: "2026-12-05T00:18:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit f700cdae39 の差分で各ガイドの題名と章、exec-templates の変更が章名の参照だけで見出しは残っていること、src・templates・tests に古い章名の参照が無いことを確認。親の検証は統合で通った。executor は codex sol）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 全体概要ガイドの「型の役割」に型・型の適用・技・流の定義を集め、kata-guide を「型の活用ガイド」（4 種の使い分けと型を作る・直す条件）、ryu-guide を「流（進め方）ガイド」（approach の選び方と一覧、型メンテナンス、参照分担の表を移した）、waza-guide を「技の全体ガイド」（技ごとのガイドへの案内の表、初期設定は Quick Start を参照）に改めた。ガイドの id は変えず、題名と章名を参照する箇所（exec-templates の章名の参照 9 か所を含む）を新しい名前に直した。雛形の見出し「進め方と実践の型の適用」と本文の一括の置き換えは PJR-1SN2 で行う
+  previous_event_id: reg_cbaab93bf7214a119752d6dab290ef3b

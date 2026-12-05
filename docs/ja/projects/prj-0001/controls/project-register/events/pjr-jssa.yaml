@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_42f97e2d6d0f45b395211354bbe40f01
+  ts: "2026-12-05T00:37:12Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: タスク選択の決定に合わせて fifo の順・戦略の値・ID の比べ方・戦略の検証を直す
+    - field: description
+      from: ""
+      to: fifo を Ready になった順にし、schema の未実装の戦略の値を外し、ID の比べ方を文字コードの順にそろえ、exec run --auto の --strategy を検証する（PJR-GYAW の決定 U-02・U-03・U-06・U-07）
+    - field: input
+      from: ""
+      to: '["利用者の決定（2026-12-05）: U-02 は案 B。fifo を Ready になった順にする。Ready になった時刻は最後の先行タスクの complete の時刻（先行が無いタスクは track に入った時点、reopen で戻ったタスクは reopen の時刻）とし、同じ時刻なら計画の順（`phase_suffix` → track の中の並び → ID の文字コード順）で並べる","利用者の決定（2026-12-05）: U-03 は schema（pm-members.schema.yaml・agent-members.schema.yaml の `scheduler_strategy`）から未実装の dependency-first・manual を外す。U-06 は ID の比べ方を文字コードの順にそろえる。U-07 は戦略の誤り → 派生ビューの異常 → 候補なし → 工程の計算ができない の順で、exec run --auto でも --strategy を検証する","PJR-GYAW の調べ: src/exec/schedule/ready.ts の orderReadyIds は fifo で ID を localeCompare で並べる（76・86・90 行目付近）。src/exec/schedule/cpm.ts は Array.prototype.sort()（文字コードの順）。src/exec/run/schedule-mode.ts は opts.strategy を検証せず、fifo 以外を critical-first として扱う（162・206〜209 行目付近）。型に `fifo_rank` があるが、どこでも 0 のまま使われていない","PJR-T2X5 の決定: v1.0 まで破壊的な変更をしない。消す・変えるときは先に非推奨にして少なくとも 1 つの minor の版のあいだ残す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-GYAW"]'
+- v: 1
+  id: reg_d257ed6e5d764e9a91323b8632af1c58
+  ts: "2026-12-05T00:48:40Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_42f97e2d6d0f45b395211354bbe40f01
+- v: 1
+  id: reg_02ec9d71a861481aa3a8e431b802ece4
+  ts: "2026-12-05T01:04:03Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_d257ed6e5d764e9a91323b8632af1c58
+- v: 1
+  id: reg_fe012f91665f422baf1f6c0aa6027b24
+  ts: "2026-12-05T02:05:52Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_02ec9d71a861481aa3a8e431b802ece4
+- v: 1
+  id: reg_0586bd5dcb8549d09d08f8415ad4eafa
+  ts: "2026-12-05T02:14:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_fe012f91665f422baf1f6c0aa6027b24
+- v: 1
+  id: reg_e4415c0673414f098210e8380d8c31f1
+  ts: "2026-12-05T02:25:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit b87424b424 の差分、schedule_entry の note と recordScheduleEntries が src に無いこと、fifo・ready・cpm・scheduler の単体テスト。親の検証は 2 回目の統合で test-integration を含めて通った。executor は codex sol）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: fifo を Ready になった順（最後の先行の complete と reopen の遅いほう、同じ時刻は phase_suffix → track の中の位置 → ID）にし、案 C のとおり先行の無いタスクは最初から Ready として計画の順に置き、実行イベントは書かない。ready.ts・cpm.ts の ID の比べ方を文字コードの順にそろえ、exec run --auto でも --strategy を scheduler と同じ誤りで拒否する。pm-members・agent-members の schema の scheduler_strategy から dependency-first・manual を外した。fifo_rank は Ready の到着順の順位として使う
+  previous_event_id: reg_0586bd5dcb8549d09d08f8415ad4eafa

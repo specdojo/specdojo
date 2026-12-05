@@ -302,7 +302,7 @@ describe("kata", () => {
       expect(resolveKataRefs("opt-out-rulebook").sample).toBe("_MISSING_");
     });
 
-    it("kind: generated には rulebook の宣言があっても実践の型を適用しない", () => {
+    it("kind: generated には rulebook の宣言があっても型を適用しない", () => {
       writeRulebook(
         "specdojo:generated-rulebook",
         [

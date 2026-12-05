@@ -5,13 +5,11 @@ specdojo:
   status: ready
 ---
 
-# 遂行の技活用ガイド
+# 技の全体ガイド
 
 Waza Guide
 
-`specdojo` CLI の全体像、初期設定、代表的な実行フローを説明します。個別コマンドの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照します。
-
-SpecDojo は道場のメタファーとして、`specdojo` CLI のコマンド群を「Waza（遂行の技）」と呼びます。「Waza」は本ガイドで CLI 全体像を説明するための愛称・分類であり、CLI のコマンド名（`specdojo exec run` など）や frontmatter のフィールド名を変更するものではありません。実際のコマンド名・フィールド名は従来どおりです。
+`specdojo` CLI の全体像と、技ごとの操作ガイドへの入口を示します。語の定義は [[specdojo:specdojo-overview-guide|全体概要ガイド]] の `型の役割`、コマンドとオプションの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照してください。
 
 **対象読者**
 
@@ -19,7 +17,7 @@ SpecDojo は道場のメタファーとして、`specdojo` CLI のコマンド�
 
 **この文書で分かること**
 
-- CLI の役割、標準ディレクトリ、初期設定、project の解決順序、代表的な実行フロー
+- CLI の役割、技ごとの操作ガイド、標準ディレクトリ、project の解決順序、代表的な実行フロー
 
 **次に読む文書**
 
@@ -56,7 +54,19 @@ SpecDojo は道場のメタファーとして、`specdojo` CLI のコマンド�
 
 技の名前は表示と文書で使う呼び方です。CLI のコマンド名、オプション、設定のキーは変更しません。
 
-### 1.2. 生成系動詞の標準
+### 1.2. 技ごとのガイド
+
+回したい作業に応じて、操作の詳細は次のガイドを参照してください。
+
+| 技・機能         | 使う場面                                               | 操作ガイド                                                              |
+| ---------------- | ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| register（記帳） | 課題・判断・計画外の作業を起票し、状態と結果を記録する | [[specdojo:register-operation-guide\|登録簿運用ガイド]]                 |
+| schedule         | 計画済みの成果物群を依存順に実行する                   | [[specdojo:schedule-operation-guide\|Schedule実行運用ガイド]]           |
+| routine          | 時刻条件で作業を定期実行する                           | [[specdojo:routine-operation-guide\|routine運用ガイド]]                 |
+| exec（実戦）     | plan に沿って作業を実行し、中断・再実行を扱う          | [[specdojo:exec-operation-guide\|exec運用ガイド]]                       |
+| orchestrator     | 対話で起票・設定・実行・確認を進める                   | [[specdojo:orchestrator-operation-guide\|オーケストレーター運用ガイド]] |
+
+### 1.3. 生成系動詞の標準
 
 生成や実行を伴うコマンドは、出力の性質と副作用に応じて次の動詞を使います。
 
@@ -119,18 +129,7 @@ repo-root/
 
 ## 3. 初期設定
 
-このリポジトリでは `npm install` 後に root package の `src/` がビルドされ、VS Code 統合ターミナルでは `node_modules/.bin` が `PATH` に追加されます。新しいターミナルを開けば、通常は `specdojo` を直接実行できます。
-
-```bash
-npm install
-specdojo config init
-```
-
-VS Code 統合ターミナル以外では、必要に応じて次のように実行します。
-
-```bash
-./node_modules/.bin/specdojo config init
-```
+導入、実行環境の確認、`init`、オーケストレーターの起動、管理対象リポジトリと Git flow の設定は [[specdojo:quick-start-guide|Quick Startガイド]] の `導入とオーケストレーターの起動` と `管理対象リポジトリと Git flow の設定` を参照してください。
 
 ## 4. プロジェクト設定
 
@@ -177,30 +176,24 @@ VS Code 統合ターミナル以外では、必要に応じて次のように実
 
 ## 6. 代表フロー
 
-新規プロジェクトの基本フローは次のとおりです。
+初期設定後に成果物カタログから schedule へ展開する代表フローは次のとおりです。対話による手順は [[specdojo:quick-start-guide|Quick Startガイド]] の `発展: epic から schedule へ展開する` を参照してください。
 
 ```bash
-# 1. 設定を作成する
-specdojo config init
-
-# 2. 未整理の課題・判断があれば登録簿で整理する
-specdojo register scaffold --project prj-0001
-
-# 3. 成果物カタログを作成・検証する
+# 1. 成果物カタログを作成・検証する
 specdojo catalog scaffold --project prj-0001 --size small
 specdojo catalog validate --project prj-0001
 
-# 3.1 カタログが指す成果物ファイル本体を一括生成する
+# 1.1 カタログが指す成果物ファイル本体を一括生成する
 specdojo deliverable scaffold --project prj-0001
 specdojo build --only catalog --project prj-0001
 
-# 4. sch-strategy-launch.yaml を用意し、track schedule を生成する
+# 2. sch-strategy-launch.yaml を用意し、track schedule を生成する
 specdojo build --only schedule --project prj-0001 --track launch --force
 
-# 5. 実行状態、Ready、CPMを生成する
+# 3. 実行状態、Ready、CPMを生成する
 specdojo exec refresh --project prj-0001
 
-# 6. `.specdojo/agent-members.yaml` と provider 設定を用意して Readyタスクを実行する
+# 4. `.specdojo/agent-members.yaml` と provider 設定を用意して Readyタスクを実行する
 specdojo exec run --project prj-0001 --auto --parallel 5
 ```
 

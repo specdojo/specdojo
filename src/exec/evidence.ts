@@ -1008,6 +1008,35 @@ export function recordParentValidationFailureOutput(
 }
 
 /**
+ * Persists the stderr of successful reporter invocations beside executor evidence (PJR-B0TV).
+ * Only non-empty streams are written; stdout is already rendered into the result.
+ */
+export function recordReporterStderrOutput(input: RecordReporterFailureOutputInput): ExecEvidence {
+  const refs: ExecEvidence["log_refs"] = [];
+  input.invocationOutputs.forEach((output, index) => {
+    if (!output.stderr.trim()) return;
+    const logPath = runLogPath(input.evidencePath, `reporter-attempt-${index + 1}.stderr.log`);
+    ensureDir(dirname(logPath));
+    const boundedOutput = boundedLog(output.stderr);
+    writeFileSync(logPath, boundedOutput.content, "utf8");
+    refs.push({
+      kind: "agent-output-excerpt",
+      path: repoRelative(input.worktreePath, logPath),
+      bytes: Buffer.byteLength(boundedOutput.content, "utf8"),
+      truncated: boundedOutput.truncated,
+    });
+  });
+  if (refs.length === 0) return input.evidence;
+  const refPaths = new Set(refs.map((ref) => ref.path));
+  const evidence = {
+    ...input.evidence,
+    log_refs: [...input.evidence.log_refs.filter((ref) => !refPaths.has(ref.path)), ...refs],
+  };
+  writeExecutorEvidence(input.evidencePath, evidence);
+  return evidence;
+}
+
+/**
  * Persists the latest failed reporter invocation streams beside executor evidence.
  * Each stream is independently redacted and bounded so stdout/stderr remain distinguishable.
  */

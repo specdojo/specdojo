@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4fd6c4cdc5b0411c915de2029974c73c
+  ts: "2026-12-04T14:36:45Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: index kata-column の書き込みを index build にまとめ、--check は残す（DWN5 の C4）
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["DWN5 の調べ: src/docs/index-command.ts で index kata-column と index build が同じ syncDeliverablesReference を呼び、index build が型の列も生成する。package.json の check:kata-column は鮮度の検査として使っている","利用者の判断（2026-12-04）: DWN5 の C4 を起票して今晩の列で流す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-DWN5"]'
+- v: 1
+  id: reg_5e5f6ba17fc646e39b10951b0a2b4886
+  ts: "2026-12-04T15:32:52Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_4fd6c4cdc5b0411c915de2029974c73c
+- v: 1
+  id: reg_802807f2cf9d4365bcdd9cf49c945f4e
+  ts: "2026-12-04T15:37:29Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T15:33:48.433Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5e5f6ba17fc646e39b10951b0a2b4886
+- v: 1
+  id: reg_b032ca658979432ca5feaada0d63b3bf
+  ts: "2026-12-04T15:39:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・単体テスト・統合後の CLI の --check で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: index kata-column（--check なし）は受け付けたまま、index build で同じ結果になることを示す非推奨の警告を出す。--check は鮮度の検査として残し、警告を出さない（統合後の CLI で終了コード 0・警告なしを確かめた）。コマンドリファレンスの書き込みの案内を index build に替えた
+  previous_event_id: reg_802807f2cf9d4365bcdd9cf49c945f4e

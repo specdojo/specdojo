@@ -27,7 +27,7 @@ specdojo:
 利用プロジェクトのルートで scaffold コマンドを実行すると、上表の配置先へ一式コピーされます（詳細は [exec-config-guide.md](../../docs/ja/specdojo/guides/exec-config-guide.md) の `provider 設定の配布と scaffold` を参照）。
 
 ```sh
-specdojo exec scaffold --provider claude
+specdojo config scaffold --provider claude
 ```
 
 既存ファイルは上書きされません（`--force` 指定時のみ上書き）。`--dry-run` でコピー予定を確認できます。scaffold が `package.json` に追加する対話型オーケストレーターの npm script は `settings.orchestrator.json` を指定し、executor 用の `settings.edit.json` は使いません。コピー後に次の 3 点を行います。

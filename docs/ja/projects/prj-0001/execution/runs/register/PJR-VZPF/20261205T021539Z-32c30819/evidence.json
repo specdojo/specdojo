@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-VZPF",
+  "run_id": "pjr-vzpf-20261205T021539Z-32c30819",
+  "stage": {
+    "role": "executor",
+    "actor": "neon-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-05T02:17:01.739Z",
+    "completed_at": "2026-12-05T02:22:06.940Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-vzpf-bes-task-ready-selected-capacity-boundary.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-vzpf-bes-task-ready-selected-capacity-boundary.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 3,
+    "summary": ".../030-business-model/bes-task-ready-selected.md  | 47 +++++++++++-----------\n .../030-business-model/bps-parallel-required.md    |  6 +--\n ...pf-bes-task-ready-selected-capacity-boundary.md | 42 ++++++++++++++++---\n .../20261205T021539Z-32c30819/pipeline-state.json  | 10 ++---\n 4 files changed, 68 insertions(+), 37 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md docs/ja/projects/prj-0001/controls/project-register/pjr-vzpf-bes-task-ready-selected-capacity-boundary.md",
+      "status": "requires_human",
+      "summary": "Agent sandbox command server returned connection reset by peer; run Prettier on the 3 modified Markdown files on the host."
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "requires_human",
+      "summary": "Agent sandbox command server returned connection reset by peer; run catalog validation on the host."
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "requires_human",
+      "summary": "Agent sandbox command server returned connection reset by peer; run history-links validation on the host."
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8798 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8798 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.12.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-VZPF/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-VZPF/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.12.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "bes-task-ready-selected の major 6 件（F006・F009・F011・F014・F016・F017）に対応し、実装（schedule-mode.ts・schedule-prepare.ts）に合わせて bes-task-ready-selected と bps-parallel-required の実行枠不足の境界を整合させ、個票の作業内容・対応結果（major 6 件の表と CHANGELOG に書く事項: なし）を更新した。",
+  "completion_status": "complete",
+  "handoff": [
+    "完了条件どおり、修正した bes-task-ready-selected と bps-parallel-required の再 grade はオーケストレーターが実行する。",
+    "並列選択要求識別子（F016）は bdd-exec-event に一括要求単位の項目がないため `_UNDECIDED_` の制限事項として残した。解消には bdd-exec-event 側で要求単位の項目を新設するか `run_id` の定義を改める変更要求の判断が要る。",
+    "エージェント sandbox のコマンド実行基盤が connection reset by peer で接続できなかったため、親検証に含まれない `npx prettier --write`、`npm run validate:catalog`、`npm run validate:history-links` はホスト側で確認する。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-VZPF/20261205T021539Z-32c30819/executor.log",
+      "bytes": 5451,
+      "truncated": false
+    }
+  ]
+}

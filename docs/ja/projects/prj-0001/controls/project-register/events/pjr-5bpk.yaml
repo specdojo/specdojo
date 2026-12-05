@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_daef7377ea224ed4aa3dfa54208bf7ee
+  ts: "2026-12-04T23:37:13Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: project ごとの常設の作業ツリーの置き場を規範とガイドに書く
+    - field: description
+      from: ""
+      to: 同じリポジトリで複数の project を並べるときの、project ごとの作業ツリー（../`<repo>-<project-id>` に置き project の develop を checkout する）を、Git ブランチ運用標準とブランチ運用ガイドに書く
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: project ごとの作業ツリーの置き場を ../`<repo>-<project-id>` として規範とガイドに書く todo を起票する。担当は ARC、期限は 12/17","今は prj-0001 の運用メモ（pm-orchestrator-playbook）に ../specdojo-prj-0002 として書かれているだけで、git-branching-standard と branch-workflow-guide には、feature・exec・対話型 agent の常設の worktree の置き方しかない","exec run は今 checkout しているブランチを統合先にするため、同じリポジトリで 2 つの project の run を並べるには、project ごとにその develop を checkout した作業ツリーが要る","devcontainer の scaffold（src/devcontainer/scaffold.ts）は、リポジトリの親を bind で mount し、../worktrees を名前付きの volume にする。volume の中はホストから見えず、volume を消すと消える","会話で確かめた形: 最初の project は本体の作業ツリー（`<repo>`）を使い、2 つ目からを ../`<repo>-<project-id>` に置く。隣の別のリポジトリ（specdojo-lp など）と見分けるため、名前の後ろは必ず `<project-id>` にする。../worktrees/ は作っては消すもの専用とする"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+- v: 1
+  id: reg_f79225a2b9f64cd98b5d722e114b276a
+  ts: "2026-12-04T23:41:11Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_daef7377ea224ed4aa3dfa54208bf7ee
+- v: 1
+  id: reg_f1ec0e3964b340079fb8134b4fc77ffa
+  ts: "2026-12-04T23:45:45Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_f79225a2b9f64cd98b5d722e114b276a
+- v: 1
+  id: reg_c341cf4fe0fe4c85ac4884d295e2d63d
+  ts: "2026-12-04T23:56:58Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit 3443ce970e と直し 11c8c7e20d の差分、external_projects のキーを設定リファレンスで確認、prettier と履歴のリンクの検査が成功。executor は agy neon）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: Git ブランチ運用標準に「project ごとの常設の作業ツリー」の節（置き場は ../`<repo>-<project-id>`、checkout は project/`<project-id>`/develop、最初の project は本体の作業ツリー、名前の末尾は `<project-id>`、../worktrees/ は作っては消すもの専用とその理由）を足し、ブランチ運用ガイドの「複数projectを並行する」に作り方と external_projects の設定の例を足した。章番号での参照と、配らない src のパスを根拠に挙げた 2 か所は、オーケストレーターが feature ブランチで直した（11c8c7e20d）
+  previous_event_id: reg_f1ec0e3964b340079fb8134b4fc77ffa

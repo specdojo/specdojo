@@ -18,6 +18,13 @@ updates:
       time: "09:00"
       timezone: Asia/Tokyo
     open-pull-requests-limit: 10
+    ignore:
+      # TypeScript 7 は typescript-eslint の対応まで 6 系に留める（PJR-R8Q3）。
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # @types/node は engines と CI の Node に合わせ、major は手で上げる（PJR-R8Q3）。
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       development-dependencies:
         applies-to: version-updates

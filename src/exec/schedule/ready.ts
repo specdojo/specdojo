@@ -9,6 +9,7 @@ import {
   type SchedulerStrategy,
 } from "../types.js";
 import { executionRootForProject, generatedDirForProject } from "../project.js";
+import { compareTaskIds, fifoComparator, type ReadyOrderContext } from "./fifo.js";
 import {
   ensureDir,
   formatDays,
@@ -68,12 +69,13 @@ export function orderReadyIds(
   ready: string[],
   cpm: CpmResult | null,
   strategy: SchedulerStrategy,
+  context?: ReadyOrderContext,
 ): string[] {
   const ordered = [...ready];
   if (ordered.length === 0) return ordered;
 
   if (strategy === "fifo" || !cpm) {
-    ordered.sort((a, b) => a.localeCompare(b));
+    ordered.sort(fifoComparator(context));
     return ordered;
   }
 
@@ -83,11 +85,11 @@ export function orderReadyIds(
     if (an && bn) {
       if (an.slack !== bn.slack) return an.slack - bn.slack;
       if (an.es !== bn.es) return an.es - bn.es;
-      return a.localeCompare(b);
+      return compareTaskIds(a, b);
     }
     if (an && !bn) return -1;
     if (!an && bn) return 1;
-    return a.localeCompare(b);
+    return compareTaskIds(a, b);
   });
 
   return ordered;
@@ -98,9 +100,12 @@ export function buildReadySnapshot(
   schedule: ScheduleIndex,
   ready: string[],
   cpm: CpmResult | null,
+  events: ReadyOrderContext["events"] = [],
+  initialTasks: ReadyOrderContext["initialTasks"] = {},
 ): ReadySnapshot {
-  const fifo = orderReadyIds(ready, cpm, "fifo");
-  const criticalFirst = orderReadyIds(ready, cpm, "critical-first");
+  const context = { schedule, events, initialTasks };
+  const fifo = orderReadyIds(ready, cpm, "fifo", context);
+  const criticalFirst = orderReadyIds(ready, cpm, "critical-first", context);
   const fifoRank = new Map(fifo.map((id, idx) => [id, idx + 1]));
   const criticalRank = new Map(criticalFirst.map((id, idx) => [id, idx + 1]));
   const executionPath = executionRootForProject(projectPath);
@@ -222,6 +227,7 @@ export function selectNextTask(
   ready: string[],
   cpm: CpmResult | null,
   strategy: SchedulerStrategy,
+  context?: ReadyOrderContext,
 ): string | null {
-  return orderReadyIds(ready, cpm, strategy)[0] ?? null;
+  return orderReadyIds(ready, cpm, strategy, context)[0] ?? null;
 }

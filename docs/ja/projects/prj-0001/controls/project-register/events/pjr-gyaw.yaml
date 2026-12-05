@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_16697b39611246109aa5c49b769af2b4
+  ts: "2026-12-04T23:52:06Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: bes-task-ready-selected と br-task-selection-strategy の未決の点の案を作る
+    - field: description
+      from: ""
+      to: bes-task-ready-selected の未決 2 件・仮定 1 件と、br-task-selection-strategy の U-01〜U-07 について、実装と上流の文書を根拠に選択肢と推奨の案を作り、人の判断に回す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: NYHF は案 B とし、辞書の作成が要るものを 1 件、判断の案が要るものを 1 件の todo にまとめる。担当は BA、期限は 12/17","bes-task-ready-selected（draft）: 適用範囲の仮定（29 行目、schedule 系だけに適用する前提）、選択と着手宣言（claim）を同じイベント境界とみなすか（46 行目）、並列選択要求識別子の正本上の対応項目（101 行目）","br-task-selection-strategy（draft）: U-01〜U-07（U-01 は依存先 bps-task-selection-preparation が未作成のための仮置き。この BPS は 2026-12-04 までに作成済み）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-NYHF"]'
+- v: 1
+  id: reg_64186cc842444ffbb6fe8a00cb8de862
+  ts: "2026-12-04T23:55:38Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_16697b39611246109aa5c49b769af2b4
+- v: 1
+  id: reg_896b643d01cd474593991813cce7b00a
+  ts: "2026-12-05T00:03:39Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_64186cc842444ffbb6fe8a00cb8de862
+- v: 1
+  id: reg_cd5a5aafc9064e58af2723c13c6f5f33
+  ts: "2026-12-05T00:06:54Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の 10 件の表と根拠、統合 commit 1aed327078 の差分は br-task-selection-strategy の U-01 だけで status は変えていない。親の検証は統合で通った。executor は agy neon）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: bes-task-ready-selected の 3 件と br-task-selection-strategy の U-01〜U-07 の 10 件に、選択肢・推奨・根拠の表を作った。作成済みの bps-task-selection-preparation との照合で答えが出た U-01 は、br-task-selection-strategy を直して印を外した。残る 9 件は人の判断待ち
+  previous_event_id: reg_896b643d01cd474593991813cce7b00a

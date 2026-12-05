@@ -6,6 +6,7 @@ import {
   recordExecutorEvidence,
   recordParentValidationFailureOutput,
   recordReporterFailureOutput,
+  recordReporterStderrOutput,
   snapshotWorktreeChanges,
   writeExecutorEvidence,
   type ExecEvidence,
@@ -36,7 +37,11 @@ import { mechanicalEditReporterOutput } from "../mechanical-result.js";
 import { readResultFrontmatterSnapshot, renderReporterResult } from "../results.js";
 import { isRunRecordPath, recordStem, snapshotRunAttempt } from "../run-records.js";
 import { randomHex } from "../shared.js";
-import { executorOutcomeFailure, targetedProductRepos } from "../executor-outcome-checks.js";
+import {
+  emptyExecutorRunFailure,
+  executorOutcomeFailure,
+  targetedProductRepos,
+} from "../executor-outcome-checks.js";
 import { productHasPendingWork, withProductRepoPrompt } from "../task-repos.js";
 import type { TaskMode } from "../types.js";
 import { worktreeStatusPaths } from "../worktree-ops.js";
@@ -333,6 +338,12 @@ export async function runReporterStage(params: {
   let exitCode: 0 | 1 = 1;
   let blockReason: string | undefined;
   if (reporter.result === "success") {
+    recordReporterStderrOutput({
+      worktreePath: cwd,
+      evidencePath: params.evidencePath,
+      evidence: params.evidence,
+      invocationOutputs: reporter.invocationOutputs,
+    });
     try {
       await renderReporterResult(params.resultPath, reporter.output, reporterEvidence);
       const facts = deriveReporterFacts(reporterEvidence, { mode: params.mode ?? "edit" });
@@ -591,16 +602,23 @@ export async function runAgentPipeline(params: {
   // PJR-QQRH: a complete report cannot override tool-permission denials in the output or a
   // targeted product repository left unchanged. The evidence is marked incomplete so resume
   // selects the executor stage, as with the approach contract.
+  // PJR-B0TV: an edit executor that exited 0 without changes or a final message did nothing.
   const outcomeFailure =
     outcome.result === "success" && !completionFailure && !coverageFailure
-      ? editOutcomeFailure({
+      ? (emptyExecutorRunFailure({
+          mode: params.mode,
+          evidence: recorded.evidence,
+          stderr: outcome.stderr,
+          resumeHint: params.executorResumeHint ?? DEFAULT_EXECUTOR_RESUME_HINT,
+        }) ??
+        editOutcomeFailure({
           mode: params.mode ?? "edit",
           output: `${outcome.stdout}\n${outcome.stderr}`,
           plan: planPrompt,
           productWorktrees: params.productWorktrees ?? [],
           hints: params.productTargetHints ?? [],
           resumeHint: params.executorResumeHint ?? DEFAULT_EXECUTOR_RESUME_HINT,
-        })
+        }))
       : undefined;
   if (outcomeFailure) {
     recorded.evidence.completion_status = "incomplete";
@@ -656,6 +674,7 @@ export async function runAgentPipeline(params: {
   recorded.evidence = await appendParentValidationsToExecutorEvidence({
     execDefaults,
     cwd,
+    repoRoot,
     productWorktrees: params.productWorktrees,
     evidence: recorded.evidence,
     evidencePath: recorded.evidencePath,

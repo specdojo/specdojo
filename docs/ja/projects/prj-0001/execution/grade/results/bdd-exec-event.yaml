@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bdd-exec-event
+path: docs/ja/product/010-business-specs/020-data-model/bdd-exec-event.yaml
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 97
+graded_at: "2026-12-05T00:10:16.727Z"
+graded_by: neon-review-executor
+content_hash: f10984af4984066cabf88d5830e4c70b2f88cf7664f4c8889d17a0ec4e48ed54
+source_hashes:
+  catalog-entry: 95da82bb3628f3e49b58dead36b24bab811b0b13828b078a8801f09f513d57b7
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 88
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 100
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 2
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 31
+    anchor: 出来事が起きた時点（UTC・秒精度）。event 列を並べる第一の順序であり、同じ日時の event は種別の論理順（着手→補足→中断・完了→再開・差し戻し→解放・取消）で並べる。
+    message: >-
+      `ts` の説明で「同じ日時の event
+      は種別の論理順（着手→補足→中断・完了→再開・差し戻し→解放・取消）で並べる」とあるが、`docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md`（3.
+      状態の判定「同時刻の再生順序」）および `src/exec/events.ts`（`typeOrder`・`orderSameTimestampEventsByState`）では `estimate`・`link`
+      も中断・完了と同順位に含まれ、さらに直前の状態・記録者・pipeline 再開条件に応じて再生順序を決定しているため、正本参照を添えるか要約のずれを合わせる必要がある。
+    message_ja: >-
+      `ts` の説明で「同じ日時の event
+      は種別の論理順（着手→補足→中断・完了→再開・差し戻し→解放・取消）で並べる」とあるが、`docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md`（3.
+      状態の判定「同時刻の再生順序」）および `src/exec/events.ts`（`typeOrder`・`orderSameTimestampEventsByState`）では `estimate`・`link`
+      も中断・完了と同順位に含まれ、さらに直前の状態・記録者・pipeline 再開条件に応じて再生順序を決定しているため、正本参照を添えるか要約のずれを合わせる必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 31
+    anchor: 出来事が起きた時点（UTC・秒精度）。event 列を並べる第一の順序であり、同じ日時の event は種別の論理順（着手→補足→中断・完了→再開・差し戻し→解放・取消）で並べる。
+    message: >-
+      `cancel` の日本語表記が行 53 の `allowed_values_detailed`（および `gl-execution.yaml`・`stsd-task-execution.md`）では「中止」であるのに対し、行
+      31 の `ts` の説明では「解放・取消」と表記ゆれしているため、「中止」へ統一する必要がある。
+    message_ja: >-
+      `cancel` の日本語表記が行 53 の `allowed_values_detailed`（および `gl-execution.yaml`・`stsd-task-execution.md`）では「中止」であるのに対し、行
+      31 の `ts` の説明では「解放・取消」と表記ゆれしているため、「中止」へ統一する必要がある。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bdd-exec-event-grade-criteria

@@ -5,18 +5,18 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-monito
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 96
-graded_at: "2026-11-30T17:35:59.762Z"
-graded_by: opus-review-executor
-content_hash: 802f57c343b76257c2b8977189158692e105ff77a20e4b4e6c5dbae2bd211f97
+score: 95
+graded_at: "2026-12-04T17:09:11.012Z"
+graded_by: sol-review-executor
+content_hash: 96ed624c7d2c3b6e1677b03fc93827357f9f47ff225dfcc23dea4f18dac5a82f
 source_hashes:
   catalog-entry: d7e50aa99859e1b95502045566acf1bff69d1b47dbf989907639eb8da4620028
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -31,7 +31,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 88
   implementation:
     score: 100
   quality:
@@ -71,8 +71,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -121,10 +121,19 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 7
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 90
+    anchor: "## 10. 復元の根拠"
+    message: 「復元の根拠」はソースファイル・朝報告などの作成根拠の列挙で業務判断に寄与せず、55 行・89 行の実装言及と重複するため、個票（PJR-NRTZ 等）へ移して本文から削る。
+    message_ja: 「復元の根拠」はソースファイル・朝報告などの作成根拠の列挙で業務判断に寄与せず、55 行・89 行の実装言及と重複するため、個票（PJR-NRTZ 等）へ移して本文から削る。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-qe-verifiability
     line: 71
@@ -135,12 +144,13 @@ findings:
     message_ja: "`E-02` の検出条件と受入観点の「古い派生表示」「古い評価しかない」は、比べる基準（正本の更新時点・評価対象の現在内容など）が書かれておらず、第三者が pass / fail を判定しにくいので、比べる対象を明記する。"
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 55
     anchor: >-
-      対応候補がなくても `S-04` へ進み、確認できた範囲の「該当なし」と入力未取得を区別する。生成物の出力成功だけでは `S-03` を完了としない。現行 dashboard は取得失敗を空の表示にする箇所があり、grade
+      `S-02` のうち、タスクの現在状態・待機・中断と登録項目の集約は `P-09-01`、人の対応が要る事項と評価の状況の集計は `P-09-02` に当たる。対応候補がなくても `S-04`
+      へ進み、確認できた範囲の「該当なし」と入力未取得を区別する。生成物の出力成功だけでは `S-03` を完了としない。現行 dashboard は取得失敗を空の表示にする箇所があり、grade
       の集計も現在内容との一致を保証しない（第 10 章）。
     message: >-
       「現行 dashboard は取得失敗を空の表示にする」や第 10 章の `src/dashboard/dashboard.ts`・`src/exec/watch-scan.ts` などは実装の詳細で、rulebook
@@ -150,22 +160,50 @@ findings:
       の禁止事項（実装クラスなどを記載しない）と業務観点の方針に抵触するおそれがあるため、業務上の制約として言い換えるか、実装の根拠は個票やシステム設計側へ移す。
     cause:
       type: document
-  - id: F003
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 90
+    anchor: "## 10. 復元の根拠"
+    message: template の章構成（9 章の未決事項まで）にない「10. 復元の根拠」を追加しており、本文要件にない章で構成が揃わないため、章を削除して根拠は個票へ移す。
+    message_ja: template の章構成（9 章の未決事項まで）にない「10. 復元の根拠」を追加しており、本文要件にない章で構成が揃わないため、章を削除して根拠は個票へ移す。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 87
+    anchor: >-
+      | _UNDECIDED_: CDFD の `P-09-01` は同じ時点の Schedule・実行記録・登録簿から集約すると定めるが、全入力を同一時点へ固定する仕組みは実装にない  |
+      `S-02`、`S-03`            | 根拠は `src/dashboard/dashboard.ts`
+      の順次読み取り。生成時点を参照時点と混同しない。過去期間の厳密な集計は記録から確かめられる範囲に限り、確かめられない範囲は `E-01` とする。実装に固定の仕組みを足すか、CDFD の完了条件を緩めるかを ARC が決める |
+    message: >-
+      未決事項2件の当面の扱いに「ARC が決める」と決定担当を記しているが、bps-rulebook の「6.8.
+      未決事項」は決定の担当と期限を登録簿の個票で追い、本文に書かないと定めているため、担当は個票へ移し、本文には開始可否・確定できない成果・決定後に直す条件を残す。
+    message_ja: >-
+      未決事項2件の当面の扱いに「ARC が決める」と決定担当を記しているが、bps-rulebook の「6.8.
+      未決事項」は決定の担当と期限を登録簿の個票で追い、本文に書かないと定めているため、担当は個票へ移し、本文には開始可否・確定できない成果・決定後に直す条件を残す。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-ux-language-consistency
-    line: 8
-    anchor: "- プロセス領域: schedule 系の進捗可視化報告（`P-09`）。対象はカタログ上の `P-09-01`・`P-09-02`（個別 ID の留保は第 9 章）。"
+    line: 55
+    anchor: >-
+      `S-02` のうち、タスクの現在状態・待機・中断と登録項目の集約は `P-09-01`、人の対応が要る事項と評価の状況の集計は `P-09-02` に当たる。対応候補がなくても `S-04`
+      へ進み、確認できた範囲の「該当なし」と入力未取得を区別する。生成物の出力成功だけでは `S-03` を完了としない。現行 dashboard は取得失敗を空の表示にする箇所があり、grade
+      の集計も現在内容との一致を保証しない（第 10 章）。
     message: 「第 9 章」「第 10 章」のように章番号だけで参照しており、章タイトルで参照する規約に反し、章を足すと参照が古くなるため、「未決事項」「復元の根拠」のように章タイトルで参照する。
     message_ja: 「第 9 章」「第 10 章」のように章番号だけで参照しており、章タイトルで参照する規約に反し、章を足すと参照が古くなるため、「未決事項」「復元の根拠」のように章タイトルで参照する。
     cause:
       type: document
-  - id: F004
+  - id: F007
     severity: minor
     rule: vp-ux-language-consistency
     line: 51
     anchor: >-
-      | `S-02`      | `P-09-02`     | runner | 計画、実行、登録簿、評価の記録 | 進捗、待機・中断、人の対応が要る事項、評価の状況を集計する                       |
-      生成時点と根拠をたどれる集計を PM が参照できる               | `E-01`、`E-02` |
+      | `S-02`      | `P-09-01`・`P-09-02` | runner | 計画、実行、登録簿、評価の記録 |
+      進捗、待機・中断、人の対応が要る事項、評価の状況を集計する                       | 生成時点と根拠をたどれる集計を PM が参照できる               | `E-01`、`E-02` |
     message: >-
       処理表の担当に Role code の `PM` と実行主体の `runner` が混在し、対象者には `Orchestrator` と書かれていて担当の表記基準が統一されていないため、Role code
       か実行主体のどちらに揃えるかを決めて統一する。
@@ -179,9 +217,11 @@ done_criteria:
   total: 5
   detail_ref: bps-reporting-monitoring-detection-grade-criteria
 size_metrics:
-  characters: 5003
+  characters: 5054
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.31
-  operations_characters: 960
-  operations_ratio: 0.19
+  sample_ratio: 1.32
+  previous_characters: 4886
+  growth_ratio: 1.03
+  operations_characters: 844
+  operations_ratio: 0.17

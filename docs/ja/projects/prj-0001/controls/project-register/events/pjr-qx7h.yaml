@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e2cee07a9fed4764935689f06b99849e
+  ts: "2026-12-05T04:34:53Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 手元の設定（specdojo.local.config.json）を worktree ごとに持てるようにする
+    - field: description
+      from: ""
+      to: linked worktree で、その worktree の .specdojo/specdojo.local.config.json を主の作業ツリーのファイルの上に重ねて読む。環境変数 SPECDOJO\_LOCAL\_CONFIG を最優先とし、runner のタスク用 worktree は今のまま守る。あわせて、端末ごとに主に扱う project を本体に置けるよう規範を直す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: 手元の設定を worktree ごとに持てるようにする。担当は DEV、期限は 12/17","きっかけ: 別の Windows の端末で、本体の作業ツリー（specdojo）を prj-0002 にし、prj-0001 を worktree（../specdojo-prj-0001）に置きたい。prj-0001 の共有の設定は prj-0002 の置き場を ../specdojo-prj-0002 と宣言しているので、その worktree では ../specdojo へ差し替えたいが、手元の設定は worktree のあいだで 1 つ（主の作業ツリーのもの）しか読まれず、主（prj-0002）で読むと「同じ名前の project がある」で止まる。オーケストレーターが一時的な worktree で確かめた（2026-12-05）","今の読み方（設定リファレンスの「読むファイルの順序」）: 主の作業ツリーではそのファイル、linked worktree では環境変数 `SPECDOJO_LOCAL_CONFIG` があればその絶対パス、無ければ主の作業ツリーのファイル。worktree の中の同じ名前のファイルは読まない。runner は worktree の子のプロセスへ主のファイルのパスを渡す","会話で決めた作りの案: (1) 環境変数 > その worktree のファイル > 主のファイルの順。(2) worktree のファイルは主のファイルの上に重ねる（差し替えたキーだけ上書き）。`sync_worktree_root` のような端末全体の設定は主に 1 つ。(3) runner は起動した作業ツリーで実際に効いている設定を環境変数で子へ渡し、agent がタスク用 worktree に置いたファイルは読まれない。保護された設定の検査は残す。(4) config show に読んだファイルと各キーの出どころを出す。(5) worktree にファイルが無ければ今と同じ","PJR-5BPK で足した規範（git-branching-standard の「project ごとの常設の作業ツリー」）は「最初の project は本体の作業ツリーを使う」と書いている。これを「その端末で主に扱う project」に直すことを、この項目で行う（利用者の依頼、2026-12-05）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-5BPK"]'
+- v: 1
+  id: reg_85624372dd9d4bdc959651a1072fa62d
+  ts: "2026-12-05T04:36:59Z"
+  action: start
+  actor: carbon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e2cee07a9fed4764935689f06b99849e
+- v: 1
+  id: reg_585b67e2e3314ad1bae5e3b918958d46
+  ts: "2026-12-05T05:07:53Z"
+  action: review
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_85624372dd9d4bdc959651a1072fa62d
+- v: 1
+  id: reg_1f1f99b807ff4920bb6e23dd6f5048da
+  ts: "2026-12-05T05:29:47Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の対応結果、統合 commit 6e5e87ed40 の差分と単体・統合テスト、規範とガイドの文。親の検証は統合で通った。executor は agy carbon）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 手元の設定を、SPECDOJO_LOCAL_CONFIG > その linked worktree の .specdojo/specdojo.local.config.json（主のファイルの上に重ねる） > 主のファイルの順に読むようにした。sync_worktree_root は主のファイルと環境変数だけで受け付ける。runner はタスク用 worktree の子へ、起動した作業ツリーで効いている設定を環境変数で渡し、タスク用 worktree に置かれたファイルは読まない。config show に読んだファイルと出どころを出す。設定リファレンス・git-branching-standard・branch-workflow-guide を「その端末で主に扱う project を本体に置き、置き場が違う worktree はその手元の設定で external_projects の path を差し替える」に直した
+  previous_event_id: reg_585b67e2e3314ad1bae5e3b918958d46

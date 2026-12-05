@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../specdojo/schemas/v1/routine.schema.yaml
+# 古くなった文書の一覧（PJR-3D3D）。trace stale は実装と grade の結果を読み、朝報告を書くだけで
+# agent を呼ばないため、dashboard の毎時更新と同じく exec の実行ロックを取らない specdojo action とする。
+# 既存の夜の routine は job（統合テスト・grade・翻訳）で目的が違い、毎時の dashboard に段を足すと
+# 朝報告が 1 日 24 件になるため、別の routine にした。6 時は 5 時の grade-recheck の後で、
+# 夜の grade の pass で更新した記録を反映できる。
+id: rtn-trace-stale-report
+name: 根拠が変わった文書の一覧を朝報告に出す
+description: 毎朝 6 時（Asia/Tokyo）に trace stale を流し、根拠が変わった文書と記録のない文書の件数を朝報告（execution/reports/trace-stale/）に書く。
+# 有効にするかは人が決める（PJR-3D3D）。
+enabled: false
+trigger:
+  cron: "0 6 * * *"
+  timezone: Asia/Tokyo
+policy:
+  missed_run: skip
+  overlap: skip
+action:
+  kind: specdojo
+  args: [trace, stale, --report]

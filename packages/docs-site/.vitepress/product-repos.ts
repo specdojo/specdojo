@@ -18,6 +18,7 @@ import * as path from "node:path";
 export const SHARED_CONFIG_RELATIVE_PATH = ".specdojo/specdojo.config.json";
 export const LOCAL_CONFIG_RELATIVE_PATH = ".specdojo/specdojo.local.config.json";
 export const LOCAL_CONFIG_ENV = "SPECDOJO_LOCAL_CONFIG";
+export const LOCAL_CONFIG_NONE = "none";
 
 // 宣言したリポジトリの中で取り込む文書の置き場所と、閲覧用ツリーでの置き場所の親。
 export const PRODUCT_DOCS_RELATIVE_DIR = "docs/ja/product";
@@ -74,8 +75,29 @@ function gitdirOf(root: string): string | undefined {
   return line ? path.resolve(root, line.slice("gitdir:".length).trim()) : undefined;
 }
 
-// CLI の resolveLocalConfigPath と同じ規則。linked worktree は自分の中の同名ファイルを信用せず、
-// SPECDOJO_LOCAL_CONFIG（親が渡す絶対パス）か、本体の作業ツリーのファイルを読む。
+// CLI の resolveLocalConfigFiles / resolveLocalConfigPath と同じ規則。
+// linked worktree では SPECDOJO_LOCAL_CONFIG を最優先とし、無ければ主の作業ツリーのファイルの上に
+// その worktree のファイルを重ねて読む。
+export function resolveLocalConfigPaths(
+  workspaceRoot: string,
+  env: NodeJS.ProcessEnv = process.env,
+): string[] {
+  const root = path.resolve(workspaceRoot);
+  if (!gitdirOf(root)) return [path.join(root, LOCAL_CONFIG_RELATIVE_PATH)];
+  const fromEnv = env[LOCAL_CONFIG_ENV]?.trim();
+  if (fromEnv) {
+    if (fromEnv === LOCAL_CONFIG_NONE) return [];
+    const parts = fromEnv
+      .split(path.delimiter)
+      .map((part) => part.trim())
+      .filter((part) => path.isAbsolute(part));
+    if (parts.length > 0) return parts;
+  }
+  const mainPath = path.join(resolveMainWorkingTreeRoot(root), LOCAL_CONFIG_RELATIVE_PATH);
+  const worktreePath = path.join(root, LOCAL_CONFIG_RELATIVE_PATH);
+  return worktreePath === mainPath ? [mainPath] : [mainPath, worktreePath];
+}
+
 export function resolveLocalConfigPath(
   workspaceRoot: string,
   env: NodeJS.ProcessEnv = process.env,
@@ -83,7 +105,16 @@ export function resolveLocalConfigPath(
   const root = path.resolve(workspaceRoot);
   if (!gitdirOf(root)) return path.join(root, LOCAL_CONFIG_RELATIVE_PATH);
   const fromEnv = env[LOCAL_CONFIG_ENV]?.trim();
-  if (fromEnv && path.isAbsolute(fromEnv)) return fromEnv;
+  if (fromEnv) {
+    if (fromEnv === LOCAL_CONFIG_NONE) return LOCAL_CONFIG_NONE;
+    const parts = fromEnv
+      .split(path.delimiter)
+      .map((part) => part.trim())
+      .filter((part) => path.isAbsolute(part));
+    if (parts.length > 0) return parts.at(-1)!;
+  }
+  const worktreePath = path.join(root, LOCAL_CONFIG_RELATIVE_PATH);
+  if (existsSync(worktreePath)) return worktreePath;
   return path.join(resolveMainWorkingTreeRoot(root), LOCAL_CONFIG_RELATIVE_PATH);
 }
 
@@ -132,19 +163,23 @@ export function loadProductRepos(
 ): ProductRepo[] {
   const shared = readJson(path.join(workspaceRoot, SHARED_CONFIG_RELATIVE_PATH), warn);
   if (!isRecord(shared) || !isRecord(shared.projects)) return [];
-  const local = readJson(resolveLocalConfigPath(workspaceRoot, env), warn);
-  const localProjects = isRecord(local) && isRecord(local.projects) ? local.projects : {};
+  const localLayers = resolveLocalConfigPaths(workspaceRoot, env)
+    .map((localPath) => readJson(localPath, warn))
+    .map((local) => (isRecord(local) && isRecord(local.projects) ? local.projects : undefined))
+    .filter((projects): projects is Record<string, unknown> => projects !== undefined);
 
   const repos = new Map<string, ProductRepo>();
   for (const projectId of Object.keys(shared.projects).sort()) {
     const project = shared.projects[projectId];
     if (!isRecord(project)) continue;
     const merged = readRepoEntries(project.repos);
-    const localProject = localProjects[projectId];
-    for (const override of readRepoEntries(isRecord(localProject) ? localProject.repos : [])) {
-      const index = merged.findIndex((entry) => entry.name === override.name);
-      if (index >= 0) merged[index] = override;
-      else merged.push(override);
+    for (const localProjects of localLayers) {
+      const localProject = localProjects[projectId];
+      for (const override of readRepoEntries(isRecord(localProject) ? localProject.repos : [])) {
+        const index = merged.findIndex((entry) => entry.name === override.name);
+        if (index >= 0) merged[index] = override;
+        else merged.push(override);
+      }
     }
     for (const entry of merged) {
       if (!REPO_NAME_PATTERN.test(entry.name)) {
@@ -279,6 +314,8 @@ const DOC_ID_PATTERN = /^[a-z][a-z0-9:_-]+$/;
 //   表示用ページ（generated/<name>.md、同じ id を持つ）を取り込んだ場合だけ引ける。
 // - 宣言どおりの id に加え、`:` を含まない id には `<リポジトリ名>:<id>` の別名も付ける。
 // - project の doc index（reserved）にある id は project 側を優先し、取り込んだ側を警告して捨てる。
+// - 修飾しない id が 2 つ以上のリポジトリにある場合は曖昧として引かない（`<リポジトリ名>:<id>` だけ
+//   引ける）。CLI の resolveDocIdAcrossRepos（src/shared/repo-ref.ts）と同じ規則。
 export function collectProductDocIndex(
   stagingRoot: string,
   stagedRepos: readonly StagedProductRepo[],
@@ -286,25 +323,40 @@ export function collectProductDocIndex(
   warn: Warn = defaultWarn,
 ): Record<string, string> {
   const entries: Record<string, string> = {};
-  const add = (id: string, entry: string): void => {
-    if (!DOC_ID_PATTERN.test(id)) return;
+  const owners = new Map<string, string>();
+  const ambiguous = new Set<string>();
+  const add = (id: string, entry: string, repoName: string): void => {
+    if (!DOC_ID_PATTERN.test(id) || ambiguous.has(id)) return;
     if (reserved.has(id)) {
       warn(`doc id "${id}" of ${entry} is already in the project doc index; keeping the project's`);
       return;
     }
-    if (entries[id]) {
-      warn(`doc id "${id}" of ${entry} duplicates ${entries[id]}; keeping the first`);
+    const existing = entries[id];
+    if (existing) {
+      const owner = owners.get(id);
+      if (owner !== undefined && owner !== repoName) {
+        const repoNames = [owner, repoName].sort().join(", ");
+        warn(
+          `doc id "${id}" is ambiguous: found in repositories ${repoNames}; ` +
+            `write "<repo>:${id}" to choose one`,
+        );
+        delete entries[id];
+        ambiguous.add(id);
+        return;
+      }
+      warn(`doc id "${id}" of ${entry} duplicates ${existing}; keeping the first`);
       return;
     }
     entries[id] = entry;
+    owners.set(id, repoName);
   };
   for (const repo of stagedRepos) {
     const files = repo.files.map((file) => file.split(path.sep).join("/")).sort();
     for (const file of files.filter((candidate) => candidate.endsWith(".md"))) {
       const id = readMarkdownDocId(readTextOrUndefined(path.join(stagingRoot, file)) ?? "");
       if (!id) continue;
-      add(id, file);
-      if (!id.includes(":")) add(`${repo.name}:${id}`, file);
+      add(id, file, repo.name);
+      if (!id.includes(":")) add(`${repo.name}:${id}`, file, repo.name);
     }
   }
   return entries;

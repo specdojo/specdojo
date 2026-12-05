@@ -2,12 +2,12 @@
 id: cdfd-exec-cycle-grade-criteria
 document: cdfd-exec-cycle
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-exec-cycle.md
-graded_at: "2026-12-02T10:48:56.610Z"
-graded_by: opus-review-executor
-content_hash: dee83f0ef8eab9e0bca461fb839e06bbd145a84e31b48b22c3556eb42ddf71d2
+graded_at: "2026-12-03T15:28:06.580Z"
+graded_by: sol-review-executor
+content_hash: 664ae610b2dc73405a85835a0b1db0d76bc712ec98654a62a2f31ab333b2396c
 summary:
-  satisfied: 4
-  unsatisfied: 0
+  satisfied: 3
+  unsatisfied: 1
   total: 4
 criteria:
   - id: DC-001
@@ -15,7 +15,8 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: レビュー対象 Job の起点が全体概要の P-11 に対応付けられておらず、統合前照合の条件も P-07-04 の起動条件に反映されていない。
   - id: DC-002
     text: 実行計画、Kata、稼働構成、成果物、登録簿、実行記録、評価結果への読み書きがプロセス単位で識別でき、名称が全体概要の「データストア」と一致していること
     roles:

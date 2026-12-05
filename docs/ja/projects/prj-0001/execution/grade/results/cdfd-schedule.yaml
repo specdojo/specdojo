@@ -6,17 +6,17 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 95
-graded_at: "2026-12-01T19:54:34.651Z"
-graded_by: opus-review-executor
-content_hash: 9209f81cecf3ed63345b03f6b1e3471c605ca3646ba9b02f87e5c244df77b735
+graded_at: "2026-12-03T15:53:04.993Z"
+graded_by: sol-review-executor
+content_hash: acf694f973aaa8843d7f1d056221bf07df23f27354105a113a77bc4231196fd6
 source_hashes:
   catalog-entry: 1ae934d2603899582fdfce5bfa1ad37f4420772219d3c61ca10e35cf0cf0a06d
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  dependency:cdfd-overview: 7b830adfc463200b486571d7e03866ea6f8e0957dfdb0457d570bf9fb0da0dd8
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -136,23 +136,26 @@ findings:
     message: >-
       P-10-02 の起動条件「先行して選ばれた段がすべて成功した」と 5.3節の 4→5→6 の順では、カタログのビュー・閲覧ページが進捗報告の後に生成されると読めるが、src/commands/build.ts の段の順は
       register→exec→catalog→yaml-pages→dashboard→index で、build-freshness.ts では dashboard が catalog
-      に依存するため、段の順序と依存（カタログのビューの作り直しが報告の作り直しを招くこと）および E-10-03 の停止範囲を実装と一致させる必要がある。
+      に依存するため、段の順序と依存（カタログのビューの作り直しが報告の作り直しを招くこと）および E-10-03 の停止範囲を実装と一致させる必要がある。なお、現在の実装順は
+      exec→catalog→register→yaml-pages→dashboard→index に変わっているため、今回の修正ではこの順序を基準にする。
     message_ja: >-
       P-10-02 の起動条件「先行して選ばれた段がすべて成功した」と 5.3節の 4→5→6 の順では、カタログのビュー・閲覧ページが進捗報告の後に生成されると読めるが、src/commands/build.ts の段の順は
       register→exec→catalog→yaml-pages→dashboard→index で、build-freshness.ts では dashboard が catalog
-      に依存するため、段の順序と依存（カタログのビューの作り直しが報告の作り直しを招くこと）および E-10-03 の停止範囲を実装と一致させる必要がある。
+      に依存するため、段の順序と依存（カタログのビューの作り直しが報告の作り直しを招くこと）および E-10-03 の停止範囲を実装と一致させる必要がある。なお、現在の実装順は
+      exec→catalog→register→yaml-pages→dashboard→index に変わっているため、今回の修正ではこの順序を基準にする。
     cause:
       type: document
   - id: F002
     severity: minor
     rule: vp-arc-conciseness
-    line: 367
+    line: 415
     anchor: >-
-      凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。報告時期の場合は 7 から 8〜19 を通る。生成要求の場合は 1〜3 の後、`P-10-01` が選んだ段へだけ 4〜6
-      を通し、選ばれた段は自分の入出力（集約は 8〜11、報告は 13〜19、ビュー・閲覧ページ・索引は 20〜23）だけを通る。選ばれない段は起動せず、後の段は前回保存された進捗報告を 13・20 で読む。作り直す段が 1
-      つもなければ 4〜6 のどれも通らずに終える。前回成功時の入力と出力の記録（`P-10-01` が `E-10-02` を判断する根拠）は、全体概要のデータストアに含まれない開発環境側の記録のため省略した。
-    message: 5.3節の図直後の注記が5文で、「選ばれない段は起動しない」「作り直す段がなければ何も通らずに終える」「後の段は保存済みの進捗報告を読む」を本文37〜38・44〜45行のプロセス表と重複して述べているため、経路ごとの番号範囲と省略した入出力だけを残し、条件はプロセス表への参照に置き換える必要がある。
-    message_ja: 5.3節の図直後の注記が5文で、「選ばれない段は起動しない」「作り直す段がなければ何も通らずに終える」「後の段は保存済みの進捗報告を読む」を本文37〜38・44〜45行のプロセス表と重複して述べているため、経路ごとの番号範囲と省略した入出力だけを残し、条件はプロセス表への参照に置き換える必要がある。
+      凡例は全体概要の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。報告時期の場合は 7 から 8〜19 を通る。生成要求の場合は 1〜3
+      の後、`P-10-01` が選んだ段へだけ 4〜6 を通し、選ばれた段は自分の入出力（集約は 8〜11、報告は 13〜19、ビュー・閲覧ページ・索引は
+      20〜23）だけを通る。選ばれない段は起動せず、後の段は前回保存された進捗報告を 13・20 で読む。作り直す段が 1 つもなければ 4〜6 のどれも通らずに終える。前回成功時の入力と出力の記録（`P-10-01` が
+      `E-10-02` を判断する根拠）は、全体概要のデータストアに含まれない開発環境側の記録のため省略した。
+    message: 5.3節の図直後の注記が5文で、「選ばれない段は起動しない」「作り直す段がなければ何も通らずに終える」「後の段は保存済みの進捗報告を読む」を本文37〜38・44〜45行のプロセス表と重複して述べているため、経路ごとの番号範囲と省略した入出力だけを残し、条件はプロセス表への参照に置き換える必要がある。現在の注記は省略理由が加わって6文になっているが、指摘した条件の重複は残っている。
+    message_ja: 5.3節の図直後の注記が5文で、「選ばれない段は起動しない」「作り直す段がなければ何も通らずに終える」「後の段は保存済みの進捗報告を読む」を本文37〜38・44〜45行のプロセス表と重複して述べているため、経路ごとの番号範囲と省略した入出力だけを残し、条件はプロセス表への参照に置き換える必要がある。現在の注記は省略理由が加わって6文になっているが、指摘した条件の重複は残っている。
     cause:
       type: document
   - id: F003
@@ -161,16 +164,16 @@ findings:
     line: 1
     anchor: "# 概念データフロー図（プロセスグループ別）: schedule 系"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.75 倍（15,499 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.88 倍（16,777 字、sample は 8,915 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.75 倍（15,499 字、sample は 8,858 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-sample）の 1.88 倍（16,777 字、sample は 8,915 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 360
-    anchor: 'report -> exec_lane.exec_cycle: "19. 判断事項"'
+    line: 408
+    anchor: 'report -> exec_cycle: "19. 判断事項" { class: read_flow }'
     message: >-
       委譲表は進捗報告の判断事項を cdfd-register、進捗報告と着手可能なタスクを cdfd-orchestrator
       へ引き渡すとするが、5.3節の図は線19で実行サイクルへの判断事項しか描いていないため、委譲先の代表ノードと受け渡しを図に加えるか、図から省いた理由を注記に示す必要がある。
@@ -184,11 +187,11 @@ done_criteria:
   total: 3
   detail_ref: cdfd-schedule-grade-criteria
 size_metrics:
-  characters: 15499
+  characters: 16777
   sample: specdojo:cdfd-sample
-  sample_characters: 8858
-  sample_ratio: 1.75
-  previous_characters: 14795
-  growth_ratio: 1.05
+  sample_characters: 8915
+  sample_ratio: 1.88
+  previous_characters: 15499
+  growth_ratio: 1.08
   operations_characters: 217
   operations_ratio: 0.01

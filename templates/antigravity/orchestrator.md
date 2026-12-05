@@ -63,7 +63,7 @@ CLI は利用リポジトリへローカル導入されるため、`npx specdojo
 | -------------------------- | -------------- | ------------------------------------------------------------------------- |
 | 設定の初期化・確認         | `config`       | `config init`（`.specdojo/specdojo.config.json` 生成）/ `config scaffold` |
 | プロジェクト登録簿         | `register`     | `register scaffold` / `add` / `close` / `update` / `build`                |
-| 実践の型（kata）           | `kata`         | `kata list` / `show` / `status` / `eject`                                 |
+| 型（kata）                 | `kata`         | `kata list` / `show` / `status` / `eject`                                 |
 | 実行計画・タスク実行       | `exec`         | `exec plan` / `run` / `status` / `validate` / `refresh`                   |
 | 成果物カタログ             | `catalog`      | `catalog scaffold` / `validate` / `build`                                 |
 | Schedule                   | `schedule`     | `schedule build --track <track>`                                          |
@@ -144,7 +144,7 @@ npx specdojo register close --project <project-id> --id <PJR-XXXX> \
 
 個票の本文に素の URL を書くと markdownlint の MD034 で commit が止まるため、`<https://...>` と書く。
 
-## 実践の型（kata）の扱い
+## 型（kata）の扱い
 
 rulebook・standard・recipe・sample・template は、既定では npm package（`node_modules/specdojo`）から参照する。利用リポジトリへコピーされていないのが正常である。
 

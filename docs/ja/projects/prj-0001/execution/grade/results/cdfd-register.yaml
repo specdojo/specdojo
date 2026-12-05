@@ -5,18 +5,18 @@ path: docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 98
-graded_at: "2026-12-01T19:52:46.613Z"
+score: 96
+graded_at: "2026-12-03T15:44:23.065Z"
 graded_by: sol-review-executor
-content_hash: 7e3d7dcd75887084280c839a7eba64588c48a8568a7806224c4f6fc6278ba13d
+content_hash: b7b0bbb6a08165d733b53edbc80d7568b0dad49e615abff65651046b21adce7c
 source_hashes:
   catalog-entry: 3608e3ab9569d20d42daae270ce39f209e652feabe54cdf4c501a59b2dd0fec7
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  dependency:cdfd-overview: 7b830adfc463200b486571d7e03866ea6f8e0957dfdb0457d570bf9fb0da0dd8
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 100
+    score: 88
   architecture:
     score: 100
   usability:
@@ -92,8 +92,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -121,13 +121,13 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 3
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-arc-conciseness
-    line: 176
+    line: 202
     anchor: >-
       | `E-02-04` | `P-02-03`、`P-02-04` | 状態変更の前提を満たさない（終えた項目への待機・終了・却下・延期、活動中の項目の再開、`note` の却下・延期、`note`
       の結論なしの終了、個票の作業内容の表が終了の条件を満たさない、空の待機理由） | その項目の状態変更                                                                
@@ -147,7 +147,7 @@ findings:
   - id: F002
     severity: minor
     rule: vp-qe-done-criteria
-    line: 176
+    line: 202
     anchor: >-
       | `E-02-04` | `P-02-03`、`P-02-04` | 状態変更の前提を満たさない（終えた項目への待機・終了・却下・延期、活動中の項目の再開、`note` の却下・延期、`note`
       の結論なしの終了、個票の作業内容の表が終了の条件を満たさない、空の待機理由） | その項目の状態変更                                                                
@@ -164,6 +164,19 @@ findings:
       の該当節へ参照を集約する必要がある。
     cause:
       type: document
+  - id: F003
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 148
+    anchor: 'participants -> item_register: "1. ⚡ 未整理事項が発見された、意思決定した" { class: event_flow }'
+    message: >-
+      主要入出力表では P-02-01
+      が未整理事項・判断、type・題名・説明・期限・派生元・依存を受け取るが、図の全参加者からの入力は起点イベントの点線だけで、これらの情報を渡す線がない。起票情報の受け渡しを情報の線として追加するか、図で省略する入力と理由を注記し、表と図を対応付けられるようにする必要がある。
+    message_ja: >-
+      主要入出力表では P-02-01
+      が未整理事項・判断、type・題名・説明・期限・派生元・依存を受け取るが、図の全参加者からの入力は起点イベントの点線だけで、これらの情報を渡す線がない。起票情報の受け渡しを情報の線として追加するか、図で省略する入力と理由を注記し、表と図を対応付けられるようにする必要がある。
+    cause:
+      type: document
 done_criteria:
   satisfied: 3
   total: 4
@@ -172,11 +185,11 @@ done_criteria:
       - ARC
   detail_ref: cdfd-register-grade-criteria
 size_metrics:
-  characters: 8279
+  characters: 8838
   sample: specdojo:cdfd-sample
-  sample_characters: 8858
-  sample_ratio: 0.93
-  previous_characters: 7274
-  growth_ratio: 1.14
+  sample_characters: 8915
+  sample_ratio: 0.99
+  previous_characters: 8279
+  growth_ratio: 1.07
   operations_characters: 179
   operations_ratio: 0.02

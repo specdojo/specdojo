@@ -160,6 +160,52 @@ properties:
       growth_ratio: { type: number, minimum: 0 }
       operations_characters: { type: integer, minimum: 0 }
       operations_ratio: { type: number, minimum: 0, maximum: 1 }
+  evidence_baseline:
+    type: object
+    additionalProperties: false
+    required: [recorded_at, method, content_hash, refs]
+    description: >
+      Implementation evidence the document was last checked against (PJR-QTTK). grade records it
+      when the verdict is pass and carries it over otherwise; trace confirm records it with a
+      reason when a person decides the document needs no change. trace stale compares refs with
+      the current implementation.
+    properties:
+      recorded_at:
+        type: string
+        format: date-time
+      method:
+        enum: [grade, confirm]
+      run_id:
+        type: string
+        minLength: 1
+        description: "grade run id (method grade, when graded by grade run)."
+      by:
+        type: string
+        minLength: 1
+        description: "Grader (method grade) or the person who confirmed (method confirm)."
+      reason:
+        type: string
+        minLength: 1
+        description: "Why the document needs no change (required for method confirm)."
+      content_hash:
+        type: string
+        pattern: "^[a-f0-9]{64}$"
+      refs:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [path, hash]
+          properties:
+            path:
+              type: string
+              minLength: 1
+            symbol:
+              type: string
+              minLength: 1
+            hash:
+              type: string
+              pattern: "^[a-f0-9]{64}$"
 $defs:
   score:
     type: object

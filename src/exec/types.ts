@@ -149,6 +149,7 @@ export type ReadyTaskView = {
   proficiency?: Proficiency;
   agent_pipeline?: AgentPipeline;
   schedule_file: string;
+  // 1-based Ready arrival order, then phase_suffix, in-track position and ID; 0 if not ranked.
   fifo_rank: number;
   critical_first_rank: number;
   cpm?: {

@@ -2,9 +2,9 @@
 id: bps-task-judgment-integration-grade-criteria
 document: bps-task-judgment-integration
 path: docs/ja/product/010-business-specs/030-business-model/bps-task-judgment-integration.md
-graded_at: "2026-11-30T17:38:30.460Z"
+graded_at: "2026-12-04T17:21:53.400Z"
 graded_by: opus-review-executor
-content_hash: d5b9864b6bccbacaeab87ea4ae3790a256a5cb5b93f7d5cc277856eae5f611f1
+content_hash: c5086ebeaac0ef38977c2cee57bcaa758a0ac1afbb8f12d9c8d9753507ab36b1
 summary:
   satisfied: 5
   unsatisfied: 0

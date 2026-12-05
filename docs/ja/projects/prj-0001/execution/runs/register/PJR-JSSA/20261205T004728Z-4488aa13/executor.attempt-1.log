@@ -1,0 +1,505 @@
+fifo の到着順、ID 比較、戦略検証、schema を修正し、回帰テストと文書を更新しました。個別検査は通過し、単体テストなどは親 runner に引き継ぎます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Ready 到着順の fifo、文字コード順の ID 比較、auto の戦略検証、schema・サンプル・文書・回帰テストを更新した。指定された親検証は runner が実行する。","handoff":["到着時刻の記録がない旧タスクは最初の既存イベント時刻で補完する。イベントもない記録前の直接選択では時刻不明として先に置き、計画順で決める。過去の実際の到着時刻は復元できない。この扱いを個票と運用ガイドに記載した。","未実装の dependency-first・manual は schema 検査でもエラーとした。従来も scheduler では実行時エラーになる値であり、利用可能な機能の廃止には当たらないと判断した。既存名簿の検査は通過し、保護された設定の変更は不要。","CHANGELOG の文案を個票に記録した。Changed:「タスク選択の fifo を Ready になった順に変更。同時刻は計画順で選び、ID 比較をロケールに依存しない文字コード順に統一した。」Fixed:「exec run --auto --strategy の不正値を scheduler と同じエラーで拒否するよう修正し、名簿 schema から未実装の dependency-first・manual を除いた。」","型検査・lint・単体／統合テスト・schema 一括検査など、指定された親検証は重複実行していない。親 runner の結果で確認する。業務仕様への決定反映は既存の PJR-V875 が担当する。"],"validations":[{"command":"npx prettier --check src/exec/{commands.ts,events.ts,types.ts,run/{register-command.ts,schedule-mode.ts},schedule/{fifo.ts,ready.ts,cpm.ts,schedule.ts}} src/schedule/schedule.ts tests/src/exec/{scheduler-command.test.ts,plan-markdownlint.integration.test.ts,run/track-filter.test.ts,schedule/{fifo,ready,cpm}.test.ts} tests/docs/specdojo/schemas/pm-members-schema.test.ts docs/specdojo/schemas/v1/{pm-members,agent-members}.schema.yaml docs/ja/specdojo/{references/command-reference.md,guides/schedule-operation-guide.md,rulebooks/pm-members-rulebook.md,samples/pm-members-sample.yaml} tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md","status":"passed","summary":"対象ファイルの整形を確認した。"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/pm-members.schema.yaml --data docs/ja/projects/prj-0001/030-project-management/pm-members.yaml","status":"passed","summary":"既存の人の名簿が修正後の schema に適合した。"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/agent-members.schema.yaml --data .specdojo/agent-members.yaml","status":"passed","summary":"既存の agent 名簿が修正後の schema に適合した。"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/pm-members.schema.yaml --data docs/ja/specdojo/samples/pm-members-sample.yaml --data tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml","status":"passed","summary":"配布サンプルと fixture が schema に適合した。"},{"command":"node --import tsx tools/catalog-validate-if-configured.mjs","status":"passed","summary":"終了コード 0。既存の参照先未作成・re-export 参照の警告あり。"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴リンクの検査を通過した。"},{"command":"node --import tsx src/specdojo.ts register build --project prj-0001","status":"passed","summary":"登録簿ビューの検証と生成を通過した。"},{"command":"node tools/check-evidence-secrets.mjs --staged","status":"passed","summary":"対象 0 ファイル、検出 0 件。"},{"command":"git diff --check","status":"passed","summary":"差分の空白エラーなし。"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a243ad-7f25-7d51-872f-3d0bc5b232a7
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-jssa-20261205t004728z-4488aa13
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-JSSA
+  name: "タスク選択の決定に合わせて fifo の順・戦略の値・ID の比べ方・戦略の検証を直す"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: DEV
+---
+
+# Edit Plan: PJR-JSSA タスク選択の決定に合わせて fifo の順・戦略の値・ID の比べ方・戦略の検証を直す
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-JSSA「タスク選択の決定に合わせて fifo の順・戦略の値・ID の比べ方・戦略の検証を直す」に対応する。
+
+fifo を Ready になった順にし、schema の未実装の戦略の値を外し、ID の比べ方を文字コードの順にそろえ、exec run --auto の --strategy を検証する（PJR-GYAW の決定 U-02・U-03・U-06・U-07）
+
+## 2. 対象項目
+
+- `id`: PJR-JSSA
+- `type`: todo
+- `priority`: medium
+- `owner`: DEV
+- `due`: 2026-12-17
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- 利用者の決定（2026-12-05）: U-02 は案 B。fifo を Ready になった順にする。Ready になった時刻は最後の先行タスクの complete の時刻（先行が無いタスクは track に入った時点、reopen で戻ったタスクは reopen の時刻）とし、同じ時刻なら計画の順（`phase_suffix` → track の中の並び → ID の文字コード順）で並べる
+- 利用者の決定（2026-12-05）: U-03 は schema（pm-members.schema.yaml・agent-members.schema.yaml の `scheduler_strategy`）から未実装の dependency-first・manual を外す。U-06 は ID の比べ方を文字コードの順にそろえる。U-07 は戦略の誤り → 派生ビューの異常 → 候補なし → 工程の計算ができない の順で、exec run --auto でも --strategy を検証する
+- PJR-GYAW の調べ: src/exec/schedule/ready.ts の orderReadyIds は fifo で ID を localeCompare で並べる（76・86・90 行目付近）。src/exec/schedule/cpm.ts は Array.prototype.sort()（文字コードの順）。src/exec/run/schedule-mode.ts は opts.strategy を検証せず、fifo 以外を critical-first として扱う（162・206〜209 行目付近）。型に `fifo_rank` があるが、どこでも 0 のまま使われていない
+- PJR-T2X5 の決定: v1.0 まで破壊的な変更をしない。消す・変えるときは先に非推奨にして少なくとも 1 つの minor の版のあいだ残す
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は docs/ja/specdojo/defaults/pm-review-viewpoints.yaml の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: lint-ts, lint-md-changed, lint-fm-changed, lint-md, lint-fm, lint-mermaid, lint-d2, test-docs, test-integration, validate-schema, typecheck, test-unit (npm run lint:ts, npm run lint:md:changed, npm run lint:fm:changed, npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:d2, npm run test:docs, npm run test:integration, npm run validate:schema, npm run typecheck, npm run test:unit). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}]}
+</specdojo_executor_evidence>
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票・共通規約・関連設計を確認してから、実装と回帰テストを修正します。result の記入と親 runner が担当する検査は、後続ステージに引き継ぎます。
+
+exec
+/bin/bash -lc pwd in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA
+ succeeded in 0ms:
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA
+
+exec
+/bin/bash -lc "rg --files -g 'AGENTS.md' -g 'package.json' -g '*lefthook*' -g '*task-selection*' -g '*scheduler*' -g 'xp-common-conventions-template.md' -g 'xep-common-conventions-template.md' -g 'specdojo.config.json'" in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA
+ succeeded in 0ms:
+package.json
+lefthook.yml
+AGENTS.md
+packages/docs-lint/package.json
+packages/vscode-specdojo/package.json
+packages/docs-site/package.json
+tools/install-lefthook.mjs
+templates/lefthook/tools/install-lefthook.mjs
+src/shared/lefthook-scaffold.ts
+docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md
+docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md
+tests/src/shared/lefthook-scaffold.integration.test.ts
+tests/src/shared/lefthook-scaffold.test.ts
+docs/ja/specdojo/exec-templates/xep-common-conventions-template.md
+docs/ja/specdojo/exec-templates/xp-common-conventions-template.md
+tests/src/exec/scheduler-command.test.ts
+tests/src/exec/scheduler-lock-async.test.ts
+docs/ja/projects/prj-0001/execution/grade/results/bps-task-selection-preparation.yaml
+docs/ja/projects/prj-0001/execution/grade/results/br-task-selection-strategy.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-7h7n-lefthook-scaffold-for-users.md
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-task-selection-preparation-d65fb13af4-done-criteria.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-a12b-remove-dead-lefthook-docs-build.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/br-task-selection-strategy-3149909da4-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-task-selection-preparation-d65fb13af4-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/br-task-selection-strategy-3149909da4-done-criteria.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-gyaw-task-selection-pending-options.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-v875-task-selection-decisions-docs.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-62t2-lefthook-markdownlint-empty-files.md
+docs/ja/projects/prj-0001/execution/exec/events/20261108T162729Z_opus-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-020_claim_7dd234f7.json
+docs/ja/projects/prj-0001/execution/exec/events/20261108T231257Z_luna-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-070_claim_10a46ef4.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T204849Z_indie_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-090_reopen_7f705b4d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T035659Z_luna-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-080_claim_11af52c7.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T020324Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-005_block_6e753f14.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T073850Z_sol-review-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-090_complete_b2cbd6e8.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T132957Z_luna-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-080_unblock_688bf336.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T144207Z_qwen-review-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-090_claim_92876180.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T134645Z_luna-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-080_unblock_edf7284e.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T195519Z_opus-executor_T-KATA-SLIM-br-task-selection-strategy-050_claim_5754a164.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T013025Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-005_block_8054105e.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T210447Z_sonnet-review-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-090_complete_a233d800.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T072434Z_sol-review-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-090_claim_58f87dc6.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T020523Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-005_unblock_d6d3ce62.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T135702Z_luna-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-080_complete_683e8fdf.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T130311Z_indie_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-140_claim_c312126a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T185636Z_sol-executor_T-KATA-SLIM-br-task-selection-strategy-040_claim_e2a9bd4e.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T130315Z_indie_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-140_complete_ddc9366c.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T041037Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-070_complete_e2a7816a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261108T164210Z_opus-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-020_complete_0edd162d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T133320Z_luna-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-080_block_3dbb02e5.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T062058Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-080_complete_243df9dc.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T045622Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-080_claim_d73d9a34.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T205209Z_sonnet-review-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-090_claim_ae3dd64d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T192533Z_sol-executor_T-KATA-SLIM-br-task-selection-strategy-040_complete_2110e4a8.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T015150Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-005_unblock_b535593b.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T022252Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-070_claim_64d1059d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T022106Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-005_complete_67043254.json
+docs/ja/projects/prj-0001/execution/exec/events/20261110T010827Z_sol-executor_T-BUSINESS-SPECS-KATA-br-task-selection-strategy-005_claim_330f7119.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T202414Z_opus-executor_T-KATA-SLIM-br-task-selection-strategy-050_complete_b921fb58.json
+docs/ja/projects/prj-0001/execution/exec/events/20261118T014735Z_opus-executor_T-KATA-SLIM-2-br-task-selection-strategy-060_complete_2afc2753.json
+docs/ja/projects/prj-0001/execution/exec/events/20261118T010340Z_opus-executor_T-KATA-SLIM-2-br-task-selection-strategy-060_claim_53f22fd1.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T150805Z_qwen-review-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-090_complete_e1cada8d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261108T233432Z_luna-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-070_complete_fd870d64.json
+docs/ja/projects/prj-0001/execution/exec/events/20261109T041432Z_luna-executor_T-BUSINESS-SPECS-REPS-br-task-selection-strategy-080_block_d66f9973.json
+
+exec
+/bin/bash -lc 'cat docs/ja/specdojo/exec-templates/xp-common-conventions-template.md docs/ja/specdojo/exec-templates/xep-common-conventions-template.md docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA
+ succeeded in 0ms:
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                                                                                                           | 適用条件                                                                                                                                    | 実行する検査                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `*.md`                                                                                                                                     | 対応するローカル依存が `package.json` にある                                                                                                | `npx prettier --write <対象ファイル>`、導入済み実装に対応する markdownlint コマンド                                                   |
+| `*.ts` / `*.js` / `*.json` / `*.yaml` / `*.yml`                                                                                            | Prettier が `package.json` にある                                                                                                           | `npx prettier --write <対象ファイル>`                                                                                                 |
+| `src/`、`tests/`、`scripts/`、`tools/`、`tsconfig*.json`                                                                                   | `package.json` に `typecheck` script がある                                                                                                 | `npm run typecheck`                                                                                                                   |
+| `src/`、`tests/`、`docs/ja/specdojo/templates/`、`docs/ja/specdojo/exec-templates/`、`vitest.config.*`                                     | pipeline executor は `test:unit`、それ以外は `test` script が `package.json` にある（`npm init` の仮の `test` script は、ないものとみなす） | pipeline executor は `npm run test:unit`、それ以外は `npm test`（`test-unit` が親検証に設定されている場合は executor では実行しない） |
+| `docs/ja/projects/` 配下（runner が書く `exec/` 配下を除く）                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog validate`（または `npm run validate:catalog`）                                                                      |
+| 履歴蓄積ファイル（`pjr-*.md`（`pjr-index.md` を除く）、または executor 自身が変更した既存の `exec/plans/**/*.md`・`exec/results/**/*.md`） | `package.json` に `validate:history-links` script がある                                                                                    | `npm run validate:history-links`                                                                                                      |
+| `dct-*.yaml`                                                                                                                               | 対象 project に `catalog_path` が設定されている                                                                                             | `specdojo catalog build`                                                                                                              |
+| `pjr-index.md`                                                                                                                             | 対象 project に `project_register_path` が設定されている                                                                                    | `specdojo register build`                                                                                                             |
+| `sch-*.yaml`                                                                                                                               | 対象 project に `schedule_path` が設定されている                                                                                            | `specdojo exec refresh`                                                                                                               |
+| `docs/` 配下                                                                                                                               | リポジトリで定められた起動方法により SpecDojo CLI を実行できる                                                                              | `specdojo index build`                                                                                                                |
+## edit: 成果物の編集規約
+
+<!-- plan-essentials:start -->
+
+- 冗長さの判定は [[specdojo:pm-review-viewpoints|共通レビュー観点一覧]] の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+- YAML 成果物を編集した場合、対応 schema `_SCHEMA_REF_` に従って記述する。`package.json` に `validate:schema:file` script がある場合だけ、`npm run validate:schema:file -- --schema _SCHEMA_REF_ --data <対象ファイル>` で schema 検査を実施する。適用した検査でエラーが出た場合は修正してから完了とする。
+
+<!-- plan-essentials:end -->
+
+- plan に「プロジェクトコンテキスト」章がある場合、そこに挙がる文書はプロジェクト共通の前提を読むための参照であり、成果物 frontmatter の `based_on` へ転記しない。参照して得た前提は本文の記述内容へ反映する。
+- 成果物 frontmatter の `based_on` に書けるのは、その成果物の `depends_on` の推移閉包に含まれる先行成果物だけである。閉包外の ID を書くと `catalog validate` が「`based_on` が `depends_on` の推移閉包に含まれていません」としてエラーになり、コミットがブロックされる。`based_on` を増やす必要が生じた場合は、自分で転記せず、根拠不足として result に記録する。
+- Markdown 成果物を編集した場合、Prettier が導入されているときだけ `npx prettier --write <対象ファイル>` で整形する。`markdownlint-cli` または `markdownlint` が導入されているときだけ `npx markdownlint <対象ファイル>` を実行し、`markdownlint-cli2` を採用するリポジトリでは、そのリポジトリで定めた CLI2 のコマンドを実行する。適用した検査でエラーが出た場合は修正してから完了とする。
+---
+specdojo:
+  id: prj-0001:pjr-jssa-task-selection-decisions-impl
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: open
+  priority: medium
+  difficulty: hard
+  owner: DEV
+  registered_at: "2026-12-05T00:37:10Z"
+  due_on: "2026-12-17"
+  derived_from:
+    - PJR-GYAW
+---
+
+# PJR-JSSA タスク選択の決定に合わせて fifo の順・戦略の値・ID の比べ方・戦略の検証を直す
+
+## 1. 概要
+
+fifo を Ready になった順にし、schema の未実装の戦略の値を外し、ID の比べ方を文字コードの順にそろえ、exec run --auto の --strategy を検証する（PJR-GYAW の決定 U-02・U-03・U-06・U-07）
+
+## 2. 入力
+
+- 利用者の決定（2026-12-05）: U-02 は案 B。fifo を Ready になった順にする。Ready になった時刻は最後の先行タスクの complete の時刻（先行が無いタスクは track に入った時点、reopen で戻ったタスクは reopen の時刻）とし、同じ時刻なら計画の順（`phase_suffix` → track の中の並び → ID の文字コード順）で並べる
+- 利用者の決定（2026-12-05）: U-03 は schema（pm-members.schema.yaml・agent-members.schema.yaml の `scheduler_strategy`）から未実装の dependency-first・manual を外す。U-06 は ID の比べ方を文字コードの順にそろえる。U-07 は戦略の誤り → 派生ビューの異常 → 候補なし → 工程の計算ができない の順で、exec run --auto でも --strategy を検証する
+- PJR-GYAW の調べ: src/exec/schedule/ready.ts の orderReadyIds は fifo で ID を localeCompare で並べる（76・86・90 行目付近）。src/exec/schedule/cpm.ts は Array.prototype.sort()（文字コードの順）。src/exec/run/schedule-mode.ts は opts.strategy を検証せず、fifo 以外を critical-first として扱う（162・206〜209 行目付近）。型に `fifo_rank` があるが、どこでも 0 のまま使われていない
+- PJR-T2X5 の決定: v1.0 まで破壊的な変更をしない。消す・変えるときは先に非推奨にして少なくとも 1 つの minor の版のあいだ残す
+
+## 3. 完了条件
+
+- `fifo` の並べ方を、入力の決定のとおり Ready になった順にする。Ready になった時刻は、実行イベントから決める。同じ記録からは同じ順になること（決まった順）を保つ。使われていない `fifo_rank` を使う場合は、その意味を型のコメントと文書に書く。
+- ID の比べ方を、`ready.ts` と `cpm.ts` を含むタスク選択の処理で、文字コードの順（ロケールに依存しない比べ方）にそろえる。
+- `exec run --auto` でも `--strategy` を検証し、`critical-first`・`fifo` 以外は `exec scheduler` と同じ誤りで止める。例外の優先順を、入力の決定の順にそろえる。
+- `pm-members.schema.yaml`・`agent-members.schema.yaml` の `scheduler_strategy` から `dependency-first`・`manual` を外す。PJR-T2X5 に照らして、既存の設定がこの値を持つ場合の扱い（検査で警告にするか、誤りにするか）を決め、理由を個票の対応結果に書く。`.specdojo/` の名簿など保護された設定の変更が要る場合は、案を対応結果に書く。
+- 単体テストで、Ready になった順（先行の complete の時刻・先行なし・reopen・同じ時刻の計画の順）、ロケールに依存しない比べ方、`exec run --auto` の不正な `--strategy`、schema の値を確かめる。
+- コマンドリファレンスなど利用者向けの文書で `fifo` を「ID の順」などと説明している箇所を、新しい意味に直す。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run validate:schema`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分（利用者から見て動きが変わる点など）と行の文案を書く。
+
+## 4. 作業内容
+
+| No  | 作業   | 担当   | 状態 | メモ |
+| --- | ------ | ------ | ---- | ---- |
+| 1   | _TODO_ | _TODO_ | open | -    |
+
+## 5. 対応結果
+
+_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+
+## 6. 関連ドキュメント
+
+- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+
+exec
+/bin/bash -lc 'cat docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA
+ succeeded in 0ms:
+---
+specdojo:
+  id: br-task-selection-strategy
+  type: rule
+  status: draft
+  rulebook: specdojo:br-rulebook
+  based_on:
+    - prj-0001:bps-task-selection-preparation
+---
+
+# タスク選択戦略
+
+Ready なタスクが複数あるとき、選択戦略（`critical-first` / `fifo`）に従って候補の順位を決め、次に着手するタスクを一つに定める判定ルール。
+
+## 1. 概要
+
+- 業務価値: 限られた実行主体（人・AI Agent）と作業時間を、全体の完了を遅らせるタスクから順に充てることで、特定の参加者が調整を抱え込まずに進行を継続できるようにする（[[prj-0001:prj-overview|プロジェクト概要]] の `BV-02`・`BV-03`）。誰が選んでも同じ入力から同じ順位を再現できる規則にし、着手順の判断を引き継げることを目指す。
+- 参照する業務プロセス: [[bps-task-selection-preparation|実行受入]]（`P-07-01`）の範囲指示（`T-02`）を受け、`S-01` で実行対象の候補を絞り込んだ後の着手順の決定に使う。
+- 主な利用場面: 実行の起動時に戦略を指定し、既定戦略の妥当性を確認する。
+- 適用範囲: Schedule（track）から展開されたタスクのうち Ready なもの。単発の着手（1 件選択）と、並行実行で上位から複数件を順に取り出す場合の両方に同じ順位を使う。
+- 前提: 候補タスク集合は、[[bps-task-selection-preparation|実行受入]] の `S-01` で Ready 判定および担当ロール・実行区分・mode による絞り込みを終えた同一確認時点の集合として与えられること。
+- 対象外:
+  - タスクが Ready かどうかの判定（依存の完了状況による判定は Schedule 側の責務）。
+  - 担当ロール・実行区分・mode による候補の絞り込み（`br-actor-assignment` の責務）。
+  - 実行主体の上限や隔離方法による着手の延期（実行受入の責務）。
+  - 登録簿（register）の個票や定期実行定義（routine）の選択。
+
+## 2. 入力
+
+| 入力                   | 概念データ・項目                                                                                                  | 利用目的                                           | 適用条件・欠損時の扱い                                                                                                                            |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 候補タスク集合         | Ready なタスクのタスク ID の集合（同一確認時点、担当・mode による絞り込み後）                                     | 順位付けと着手選択の対象                           | 直接判定する経路では必須。空集合なら `E-03`                                                                                                       |
+| 明示指定の戦略         | 実行起動時に指定された選択戦略                                                                                    | 戦略の最優先の決定根拠                             | 任意。未指定なら「戦略の確定」の優先順で補う。許容外の値は `E-01`                                                                                 |
+| 実行主体の既定戦略     | メンバー定義（人・AI Agent）の既定選択戦略                                                                        | 明示指定がない場合の決定根拠                       | 任意。採用する既定戦略が許容外なら `E-01`。許容値の差は `U-03`、起動経路による参照有無の差は `U-04`                                               |
+| 工程計算結果           | 同一確認時点の Schedule から算出した各タスクの余裕日数（slack、単位: 日）と最早開始日（ES、工程計算上の開始時点） | `critical-first` の順位比較                        | `critical-first` の判定時に参照（`fifo` のみの判定では参照しない）。Schedule 全体で算出不能なら `E-02`。両方なしは後方配置、一方のみ欠損は `U-05` |
+| track 指定             | 対象とする Schedule（track）の識別子                                                                              | 指定時に候補を同じ track のタスクだけに限る        | 任意。絞り込み後に候補が空なら `E-03`                                                                                                             |
+| Ready 一覧の派生ビュー | 候補タスク集合と両戦略（`critical-first` / `fifo`）の順位                                                         | 派生ビューを使う経路で候補と戦略別の順位を参照する | 派生ビューを使う経路では必須。未作成・破損は `E-04`                                                                                               |
+
+## 3. ルール（判定/計算）
+
+### 3.1. 判定規則
+
+#### 3.1.1. 戦略の確定
+
+1. 明示指定の戦略があればそれを使う。大文字・小文字と前後の空白は区別しない。
+2. 明示指定がなければ、実行主体の既定戦略を使う（起動経路による参照有無の差は `U-04`）。
+3. どちらもなければ `critical-first` を使う（全体の既定値）。
+4. 確定した戦略が `critical-first` / `fifo` 以外なら、選択を行わず例外 `E-01` とする（メンバー定義側の許容値との整合は `U-03`）。
+
+#### 3.1.2. `critical-first` の順位
+
+全体の完了を遅らせやすいタスクを先にする。余裕日数と最早開始日の両方を持つタスク同士は、次の順で比較する。
+
+1. 余裕日数が小さいほうを先にする（クリティカルパス上のタスクは余裕日数 0）。
+2. 余裕日数が同じなら、最早開始日が早いほうを先にする。
+3. それも同じなら、タスク ID の辞書順で先のほうを先にする（実行環境に依存しない照合方法の確定は `U-06`）。
+
+余裕日数と最早開始日のいずれも持たないタスクは、両方を持つタスクすべての後ろに置き、その中ではタスク ID の辞書順に並べる。一方の項目だけがない場合の扱いは未決であり、この草案では期待順位を確定しない（`U-05`）。
+
+#### 3.1.3. `fifo` の順位
+
+タスク ID の辞書順に並べる（名称と到着順の扱いは `U-02`、辞書順の照合方法は `U-06`）。工程計算結果は参照しない。
+
+#### 3.1.4. 工程計算ができない場合
+
+Schedule から工程計算結果を算出できない場合は、指定された戦略にかかわらず `fifo` と同じ順位（タスク ID の辞書順）で選ぶ（`E-02`）。着手は止めない。
+
+#### 3.1.5. 着手タスクの決定
+
+- track 指定がある場合は、候補タスク集合のうち指定された track に属するタスクだけを順位付けと選択の対象とする。
+- 単発の着手では、順位の先頭を次の着手タスクとする。
+- 並行実行では、順位の上位から順に取り出す。上位のタスクが実行受入で延期された場合は、順位を保ったまま次のタスクへ進む。
+- 候補タスク集合（track 指定による絞り込み後を含む）が空なら、着手タスクなしとする（`E-03`）。
+
+#### 3.1.6. Ready 一覧の派生ビューを使う経路
+
+Ready 一覧の派生ビューを使って選ぶ場合は、その候補と戦略別順位を参照する。未作成または破損時は代替順位（`E-02`）へ切り替えず `E-04` とする。
+
+### 3.2. 判定例
+
+一方の項目のみ欠損する場合（`U-05`）および ID の照合方法に依存する場合（`U-06`）の期待結果は、各判断後に確定する。
+
+| 例  | 入力・前提（戦略、余裕日数 / 最早開始日）                                 | 適用規則                            | 期待結果                           |
+| --- | ------------------------------------------------------------------------- | ----------------------------------- | ---------------------------------- |
+| 1   | `critical-first`、`T-B`（0 / 3）、`T-A`（2 / 1）                          | 3.1.2（余裕日数優先）               | `T-B` → `T-A`、着手は `T-B`        |
+| 2   | `critical-first`、`T-B`（1 / 2）、`T-A`（1 / 5）                          | 3.1.2（最早開始日での比較）         | `T-B` → `T-A`、着手は `T-B`        |
+| 3   | `critical-first`、`T-B`（1 / 2）、`T-A`（1 / 2）                          | 3.1.2（ID 辞書順での決着）          | `T-A` → `T-B`、着手は `T-A`        |
+| 4   | `critical-first`、`T-A`（余裕日数・最早開始日ともになし）、`T-B`（3 / 9） | 3.1.2（計算結果なしは後方）         | `T-B` → `T-A`、着手は `T-B`        |
+| 5   | `fifo`、`T-B`（0 / 3）、`T-A`（2 / 1）                                    | 3.1.3（`fifo` の ID 辞書順）        | `T-A` → `T-B`、着手は `T-A`        |
+| 6   | `critical-first`、例 1 と同じ候補、工程計算不能                           | 3.1.4・`E-02`（代替順位）           | `T-A` → `T-B`、着手は `T-A`        |
+| 7   | 明示指定なし、実行主体の既定戦略なし                                      | 3.1.1（戦略の確定）                 | `critical-first` を選択戦略とする  |
+| 8   | `critical-first`、候補タスク集合が空                                      | 3.1.5・`E-03`（候補なし）           | 次の着手タスク「なし」（正常）     |
+| 9   | 明示指定の戦略が許容外（`critical-first` / `fifo` 以外）                  | 3.1.1・`E-01`（許容外の戦略の拒否） | `E-01`。順位・着手タスクを返さない |
+
+## 4. 出力
+
+| 出力             | 意味・単位または区分                                                                                                 | 利用先                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 確定した選択戦略 | `critical-first` または `fifo`                                                                                       | 着手記録（claim）の根拠                                    |
+| 戦略別の順位     | `critical-first` と `fifo` の両戦略それぞれの候補の並び順と順位番号。派生ビューで表示する既定戦略は `critical-first` | Ready 一覧の派生ビューへの提示、および派生ビュー経路の参照 |
+| 次の着手タスク   | 確定した戦略の順位の先頭のタスク ID、または「なし」（候補が空の `E-03`、正常な対象なし）                             | 実行受入・着手記録                                         |
+
+判定不能時（`E-01`・`E-04`）は選択失敗とし、候補が空の「なし」（`E-03`）と区別する。
+
+## 5. 例外 / 異常系
+
+| ID     | 状況                                                                               | 扱い                                                                                                   | 利用者の次の手                                          |
+| ------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `E-01` | 確定した戦略が本ルールで扱う戦略ではない                                           | 選択しない。指定可能な戦略を示して失敗とする                                                           | 指定者が戦略を修正する                                  |
+| `E-02` | 工程計算結果を算出できない（Schedule の不整合など）                                | 着手は止めず、3.1.2 の比較を 3.1.4 の代替順位（タスク ID の辞書順）に置き換えて選ぶ                    | Schedule 側で工程計算の不具合を解消する                 |
+| `E-03` | 候補タスク集合が空                                                                 | 着手タスクなしとして正常に終える。担当・mode や track の絞り込みで空になった場合はその旨を利用者に示す | PM・Orchestrator が候補の有無と絞り込み条件を確認する   |
+| `E-04` | Ready 一覧の派生ビューを使う経路で、派生ビューが存在しない、または内容が壊れている | 選択しない。

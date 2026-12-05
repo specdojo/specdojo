@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c46f5daa4d5f4b419cecf38125af4acb
+  ts: "2026-12-04T10:33:35Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: OpenCode の npm のパッケージを @opencode/cli へ切り替えられるか調べる
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["G6Y7 の executor の報告（2026-12-04）: OpenCode の公式手順（https://opencode.ai/docs/）の npm の導入は npm install -g @opencode/cli を案内している","オーケストレーターの調べ（2026-12-04）: npm の版は @opencode/cli が 2.4.4、opencode-ai が 1.19.6。このリポジトリは opencode-ai を使っている（src/devcontainer/scaffold.ts の Dev Container の雛形、.devcontainer/post-create.sh、tests/src/devcontainer/scaffold.test.ts、入門ガイドの前提の表、運用の手順書 opr-agent-cli-update）。雛形のコードには、本リポジトリで設定を確かめている opencode の npm パッケージとして opencode-ai を使う、とある","利用者の判断（2026-12-04）: 切り替えを調べる todo を起票する。担当 DEV、期限 2026-12-31"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-G6Y7"]'
+- v: 1
+  id: reg_5582bf7acb4d444cb16d6ba2071f1a5a
+  ts: "2026-12-04T13:21:20Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_c46f5daa4d5f4b419cecf38125af4acb
+- v: 1
+  id: reg_f5506d6fd9c442f0be1f2f366ba62fc7
+  ts: "2026-12-04T13:23:27Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5582bf7acb4d444cb16d6ba2071f1a5a
+- v: 1
+  id: reg_6121c8264aa34d60b3b90731499dfc3a
+  ts: "2026-12-04T14:14:08Z"
+  action: start
+  actor: neon-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_f5506d6fd9c442f0be1f2f366ba62fc7
+- v: 1
+  id: reg_1af9029c878f4b0eba0ffa0d39f2c6c8
+  ts: "2026-12-04T14:20:11Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_6121c8264aa34d60b3b90731499dfc3a
+- v: 1
+  id: reg_0dd0fc16b3854e6487e9e3067457bdc7
+  ts: "2026-12-04T14:27:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 外部の事実を一次情報で確かめた結果を足した
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_1af9029c878f4b0eba0ffa0d39f2c6c8
+- v: 1
+  id: reg_0a445ef44a7c4834aea62a073739ee67
+  ts: "2026-12-04T14:27:59Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: agy が書いた調べを一次情報と npm で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: OpenCode は今は切り替えない。@opencode/cli（2.4.4）は同じ製品の 2 系で、公式の導入手順が案内している。opencode-ai（1.19.6）に deprecated の印は無い。2 系は権限を順序付きの配列で書くが、V1 の設定の形も引き続き使える。ローカルの DB の移行は公式の情報で確かめられなかった。切り替えるときは、隔離した環境で 2 系の起動・権限・Ollama への接続を確かめてから、別の項目で Dev Container の雛形・テスト・ガイド・手順書をそろえる
+  previous_event_id: reg_0dd0fc16b3854e6487e9e3067457bdc7

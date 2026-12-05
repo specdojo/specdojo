@@ -38,6 +38,14 @@ members:
       - accountability
     scheduler_strategy: critical-first
     note: 個人開発における人間の最終判断主体。全責務を兼務する。公開文書では個人名と連絡先を記載しない。
+  - nickname: collab-a
+    display_name: Collaborator A
+    email: null
+    roles:
+      - BA
+    type: human
+    scheduler_strategy: critical-first
+    note: 複数人開発の試行のための協力者役（2026-12-05 に indie が追加）。別の Windows の端末から、BA の役割だけで記帳と claim を試す。公開文書では個人名と連絡先を記載しない。
 rules:
   - Schedule の owner には pm-roles.yaml に記載された Role code を使用し、member nickname は書かない。
   - specdojo exec --by には members[].nickname を指定し、実行ログ記録後の nickname は変更しない。

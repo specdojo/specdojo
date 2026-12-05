@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e42a9f266aac452789c5da0c413aa881
+  ts: "2026-12-03T21:45:12Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: exec run の --archive-on-success と exec archive の保存の操作を非推奨にする（DWN5 の C3）
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-04）: DWN5 の整理の案のうち、影響の小さい O1・O2・C1・C3 から 1 件ずつ todo にして流す","DWN5 の調べ: 保存の操作は保存済みの plan のパスを返すだけで、記録の場所は変わらない。exec archive の --delete は実際に消す別の働き"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-DWN5"]'
+- v: 1
+  id: reg_4ab1afd2e2be4cb6a29c03fe71580744
+  ts: "2026-12-03T22:15:17Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が担当と期限を決めた
+  changes:
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_e42a9f266aac452789c5da0c413aa881
+- v: 1
+  id: reg_6e4c9d97b44a4b248a591bfde6407cee
+  ts: "2026-12-03T22:42:48Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_4ab1afd2e2be4cb6a29c03fe71580744
+- v: 1
+  id: reg_2a445d3392564db886232f92387fe256
+  ts: "2026-12-03T22:50:55Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_6e4c9d97b44a4b248a591bfde6407cee
+- v: 1
+  id: reg_5737d2a203a14a87bd05e62de0749119
+  ts: "2026-12-03T23:07:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・統合後のヘルプの出力で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: exec run --archive-on-success と exec archive の保存の操作（--delete なし）に、働きが無く記録は run のディレクトリに残ることを示す非推奨の警告を足した。動きは変えず、exec archive --delete は警告なしで残した。ガイド・コマンドリファレンス・CLI 仕様を直した
+  previous_event_id: reg_2a445d3392564db886232f92387fe256

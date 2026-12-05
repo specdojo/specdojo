@@ -19,7 +19,7 @@ Deliverables Catalog (Domain) Documentation Rulebook
 - カタログはメタ情報（ID・種別・依存・配置先・概要・完了条件）の管理に専念し、個別成果物の本文は各成果物ファイルを正とする。
 - 漏れ・重複・所在不明を防ぐため、プロジェクトで発生するすべての成果物をいずれかのドメインカタログに記載する。
 - 共通事項は `dct-index` の「共通ルール」を SSOT とし、本ルールと成果物で再定義しない。
-- 実践の型の構成: テンプレートはドメインごとの `dct-<domain>-template.yaml`（物理分割時は `dct-<domain>-<part>-template.yaml`）で、`catalog scaffold` が `domain` から選ぶ。frontmatter の `template` は 1 つの ID しか持てないため、本書では省略する。この省略は未整備ではなく、ドメイン別テンプレートを使う例外を表す。
+- 型の構成: テンプレートはドメインごとの `dct-<domain>-template.yaml`（物理分割時は `dct-<domain>-<part>-template.yaml`）で、`catalog scaffold` が `domain` から選ぶ。frontmatter の `template` は 1 つの ID しか持てないため、本書では省略する。この省略は未整備ではなく、ドメイン別テンプレートを使う例外を表す。
 - 共通の運用: 役割の割り当ては適用先のメンバー定義に、`status` の昇格と承認、改訂と廃止、未決事項の引き継ぎは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] に従い、本書と成果物で言い直さない。文書の整形・lint はリポジトリの検証で扱う。
 
 ## 2. 位置づけ
@@ -112,6 +112,7 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 | ---------- | ---- | ---------------------------------------------------------- |
 | `kind`     | ○    | エビデンス種別。現在は `implementation` のみ               |
 | `path`     | ○    | リポジトリルート相対のファイルまたは限定されたディレクトリ |
+| `symbol`   | 任意 | TypeScript・JavaScript のファイル内の宣言で範囲を絞る      |
 | `purpose`  | ○    | この参照から確認する現在動作・制約                         |
 
 ### 5.5. `done_criteria[]`（完了条件）
@@ -134,7 +135,7 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 
 - `work`: スケジュール展開対象。成果物を実際に作成する作業に対応し、`path` と `done_criteria` が必須。
 - `control`: プロジェクト管理・統制文書。スケジュール展開対象外。
-- `generated`: 自動生成・派生成果物。スケジュール展開対象外で、`rulebook` が記載されていても実践の型を適用しない（`kind` から導出する）。
+- `generated`: 自動生成・派生成果物。スケジュール展開対象外で、`rulebook` が記載されていても型を適用しない（`kind` から導出する）。
 
 計画成果物は生成方法ではなくライフサイクルで区別する。
 
@@ -152,7 +153,7 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 - 参照先は同一カタログまたは他ドメインカタログの `local_id` とし、ファイルパスや URL を混在させない。
 - 反復成果物は、`instance_id_pattern` ではなく固定の `local_id` を参照する。
 
-### 6.4. 実践の型の要否宣言
+### 6.4. 型の要否宣言
 
 - カタログは成果物と rulebook の対応だけを `rulebook` に宣言し、recipe / sample / template の要否と所在は参照先 rulebook の frontmatter を正本とする。
 - `rulebook` には実在する rulebook の完全 ID を記載する。要否未判断は `undecided`、不要は `not-needed`、省略は必要だが未整備を表す。`catalog validate` は完全 ID の実在を検証する。
@@ -164,6 +165,8 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 - `approach: retrofit` の edit / review plan に「実装エビデンス」として展開される調査入力である。`depends_on` のような成果物間の根拠・実行順序や、`based_on` のような文書 ID 参照には使わない。
 - `path` は先頭スラッシュなしのリポジトリルート相対パスとする。`catalog validate` が存在と同一成果物内の重複を検証する。
 - `path` は責務単位に限定し、`src`・`tools`・`docs`・リポジトリルートのような広い範囲を指定しない。状態遷移・判定・検証の本体を含むファイルを参照し、入口が re-export だけなら転送先をたどる（`catalog validate` は re-export だけのファイルを警告する）。
+- 大きなファイルの一部だけが根拠なら `symbol` で絞る。書けるのは、トップレベルの関数・クラス・interface・type・enum・変数・export の名前（既定の export は `default`）と、クラス・interface のメンバー（`Class.member`）である。同じファイルを `symbol` 違いで並べてよい。`catalog validate` は、宣言の無い `symbol`、転送（re-export）だけの `symbol`、ディレクトリや TypeScript・JavaScript 以外のファイルの `symbol` をエラーにする。それ以外のファイルはファイル全体を根拠にする。
+- `evidence_refs` は、文書を照らした版の記録（baseline）と `trace stale` の比較の単位でもある。根拠を広く取るほど、文書に関係しない変更で一覧に出る。使い方は [[specdojo:command-reference|コマンドリファレンス]] の「trace」を参照する。
 - `purpose` はファイル名の言い換えではなく、入出力・状態遷移・例外など、その参照から何を確認するかを記載する。
 - 実装エビデンスは読み取り専用であり、plan の `targets`、worktree の変更許可範囲、commit 許可リストへ追加しない。
 
@@ -226,7 +229,7 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 | 検査                   | 確認内容                                                                                             | 通過の条件                             |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | schema 検査            | `dct.schema.yaml` に対する必須キー・型・列挙値                                                       | エラー 0 件                            |
-| `catalog validate`     | `rulebook` の完全 ID と `evidence_refs.path` の実在、re-export だけのファイル                        | エラー 0 件、警告は理由を確認済み      |
+| `catalog validate`     | `rulebook` の完全 ID と `evidence_refs.path`・`symbol` の実在、re-export だけのファイル              | エラー 0 件、警告は理由を確認済み      |
 | `build --only catalog` | 物理分割のマージ、`local_id` の重複、`work` の `done_criteria` の有無                                | `generated/dct-<domain>.md` が生成済み |
 | レビュー               | `groups` と `deliverables` の排他、`type: project` に `min_size` がないこと（schema で検出できない） | 該当 0 件                              |
 
@@ -240,7 +243,7 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 | 1 つのグループに `groups` と `deliverables` を両方持たせる               | 親グループと葉グループの境界が曖昧になるため                    |
 | `type: project` に `min_size` を書く                                     | scaffold 後の項目であり、規模による取捨選択の結果と食い違うため |
 | `evidence_refs.path` に広すぎる範囲や re-export だけのファイルを指定する | 調査範囲を限定できず、判定・検証の本体が漏れるため              |
-| 実在しない実践の型 ID、またはカタログで `rulebook: none` を使う          | 未判断・未整備・不要・参照切れを機械的に区別できないため        |
+| 実在しない型 ID、またはカタログで `rulebook: none` を使う                | 未判断・未整備・不要・参照切れを機械的に区別できないため        |
 | `dct-plan-<domain>.yaml` にカタログ構造や自由文の判断メモを書く          | ジェネレーターが機械的に扱えず責務境界が崩れるため              |
 | 根拠のない placeholder 値や成果物を判定計画で確定させる                  | 推測がそのままカタログへ流れ込むため                            |
 | 判定計画がある domain を `--var` 付きの通常 scaffold で再生成する        | 根拠付きの判定結果と生成入力が分岐するため                      |

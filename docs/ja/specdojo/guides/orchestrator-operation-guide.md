@@ -9,7 +9,7 @@ specdojo:
 
 Orchestrator Operation Guide
 
-会話から `specdojo` CLI を実行する対話型オーケストレーターエージェント `specdojo-orchestrator` の使い方を説明します。起動方法、対話の進め方、承認を伴う実行、安全上の制約、設定ファイルの構成を扱います。個別コマンドの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を、CLI 全体像は [[specdojo:waza-guide|遂行の技活用ガイド]] を参照します。
+会話から `specdojo` CLI を実行する対話型オーケストレーターエージェント `specdojo-orchestrator` の使い方を説明します。起動方法、対話の進め方、承認を伴う実行、安全上の制約、設定ファイルの構成を扱います。個別コマンドの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を、CLI 全体像は [[specdojo:waza-guide|技の全体ガイド]] を参照します。
 
 **対象読者**
 
@@ -37,7 +37,7 @@ Orchestrator Operation Guide
 | 実行対象         | 成果物または result の編集     | `specdojo` サブコマンドの実行       |
 | claim / complete | 実行しない                     | `specdojo` コマンドとして実行しうる |
 
-CLI を直接操作する場合の代表フローは [[specdojo:waza-guide|遂行の技活用ガイド]] の `代表フロー` を参照します。オーケストレーターは、この代表フローを会話で組み立てて実行する用途に向きます。
+CLI を直接操作する場合の代表フローは [[specdojo:waza-guide|技の全体ガイド]] の `代表フロー` を参照します。オーケストレーターは、この代表フローを会話で組み立てて実行する用途に向きます。
 
 ## 2. 起動方法
 
@@ -119,20 +119,28 @@ VS Code の各種 AI 拡張機能からオーケストレーターを利用す�
 - **Codex 拡張**:
   Codex の VS Code 拡張（`Codex – OpenAI's coding agent`）で名前付きの agent の定義を選ぶ仕組みは、公式の文書では確かめられていません（2026-10 時点で未確認）。そのため、会話開始時に SSOT である `.agents/specdojo-orchestrator.agent.md` の本文を最初の指示（プロンプト）として渡して対話を開始します。
 
-### 2.3. agy を利用者が直接起動する
+### 2.3. Antigravity（agy）を起動する
 
-Antigravity CLI（`agy`）は、利用者が直接起動して対話のオーケストレーターに使えます。[Antigravity の FAQ](https://antigravity.google/docs/faq) が consumer plan の対象外としているのは、他社の agent や application の中に agy を包むこと（wrapping）です。本手順は、利用者が起動した agy から `specdojo` コマンドを実行する形として扱います。agy から呼んだ SpecDojo が別の agent を起動することは FAQ に明記されておらず、これは本プロジェクトの運用上の判断です（2026-11-28 確認）。
+[Antigravity の FAQ](https://antigravity.google/docs/faq)（2026-12-04 確認）は、利用者自身のログインで改変していない公式 CLI の `agy -p` を使い、別の harness から tool・subagent として呼ぶことを認めています。資格情報・利用権の第三者ソフト内での直接利用、runtime の改変・迂回、外部 agent loop 向けの生のモデル proxy 化、利用権の共有・プール・転売は禁止されています。
 
-起動には `templates/antigravity/orchestrator.md`（SSOT と同じ本文）と `templates/antigravity/settings.orchestrator.json` を使います。npm package を利用する場合は、以下の `templates/antigravity/` を `node_modules/specdojo/templates/antigravity/` に読み替えてください。利用リポジトリのルートで、利用者自身が端末から実行します。
+利用者が公式 CLI でログインした後、リポジトリ内の設定を生成して起動します。
 
 ```bash
-agy --settings templates/antigravity/settings.orchestrator.json \
-  -i "$(cat templates/antigravity/orchestrator.md)"
+npx specdojo config scaffold --provider antigravity --dry-run
+npx specdojo config scaffold --provider antigravity
+npm run orch:flash
+# または
+specdojo orchestrator launch --provider antigravity -- --model gemini-3.8-flash-high \
+  -i "$(cat .specdojo/antigravity/orchestrator.md)"
 ```
 
-`-i` は初期指示を渡して対話を続ける引数です。`--settings` はそのセッションだけに設定を渡し、グローバル設定を保存しません（`agy --help` で確認できます）。設定は `agentMode: ""`・`toolPermission: "request-review"` とし、編集の承認、`git push`、主要な `.env`・認証情報・秘密鍵の配置と `secrets/` の読み取り拒否を指定します。別名・入れ子の秘密ファイルや shell 経由のアクセスまで網羅する設定ではありません。追加の秘密パスを deny に含め、既存設定との優先順位と拒否動作を秘密情報のない環境で確認してから使ってください。[CLI 権限仕様](https://antigravity.google/docs/permissions/?tab=cli) の `*` は全対象指定のため、`.env.*` のようなファイル glob として転記しません。
+`-i` は初期指示を渡して対話を続ける引数です。起動処理は orchestrator プロファイルと宣言済み repository を一つの `--settings` JSON へまとめ、cwd とともに `--add-dir` へ渡します。`references` は読み取りだけを許可します。`agentMode: ""`・`toolPermission: "request-review"` と編集の確認制を維持し、秘密情報・Git metadata・直接の push を拒否します。
 
-この起動に `specdojo orchestrator launch` や `agent launch` は使いません。exec の provider、`init`・`config scaffold`・`devcontainer scaffold` の選択肢にも `antigravity` は追加しません。利用リポジトリ固有の規則を読み込ませる場合は、agy の `.agents/rules/*.md` に薄い参照ラッパーを配置できます。
+非対話の executor / reporter は `specdojo agent launch --provider antigravity --role <edit|review|report> -- <agy 引数>` を使います。`init --provider antigravity --exec` は対応する member と command template も作ります。`devcontainer scaffold --provider antigravity` は公式 CLI の導入と設定の永続化を用意します。モデルは利用者自身の `agy models` で確認してください。
+
+`--global` は復元しません。user-level 設定が必要な場合は `templates/antigravity/README.md` の手動手順に従います。旧 `--dangerously-skip-permissions` と直接起動の script は上記へ移行します。scaffold は既存 npm script を上書きしません。
+
+既存設定との配列マージ・優先順位、shell 経由の拒否範囲は実機で確認が必要です。無害なファイルによる役割別の検証手順と制約は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] に従います。
 
 ## 3. 対話の進め方
 
@@ -146,7 +154,7 @@ agy --settings templates/antigravity/settings.orchestrator.json \
 
 読み取り・状況確認のみのコマンド（`--help` / `list` / `status` / `where` / `validate` / `--dry-run`）は、説明の上でそのまま実行します。
 
-対象 project は、`--project <id>` → 環境変数 `SPECDOJO_PROJECT` → `specdojo.config.json` の `current_project` → `projects` 先頭、の順で解決します（[[specdojo:waza-guide|遂行の技活用ガイド]] の `プロジェクト解決順序` を参照）。会話で対象を特定できない場合は確認します。
+対象 project は、`--project <id>` → 環境変数 `SPECDOJO_PROJECT` → `specdojo.config.json` の `current_project` → `projects` 先頭、の順で解決します（[[specdojo:waza-guide|技の全体ガイド]] の `プロジェクト解決順序` を参照）。会話で対象を特定できない場合は確認します。
 
 ### 3.1. plan モードと register の使い分け
 
@@ -208,7 +216,7 @@ push の入口は `npx specdojo guarded-push --project <id> [--branch <branch>] 
 | Codex              | `.codex/agents/specdojo-orchestrator.toml` |
 | OpenCode / Qwen    | `.opencode/agents/qwen-orchestrator.md`    |
 | OpenCode / Gemma   | `.opencode/agents/gemma-orchestrator.md`   |
-| agy（直接起動用）  | `templates/antigravity/orchestrator.md`    |
+| Antigravity（agy） | `templates/antigravity/orchestrator.md`    |
 
 本文を変更する場合は、次の手順で全環境を同期します。
 
@@ -223,4 +231,4 @@ skill の正本 `.agents/skills/<name>/` と Claude Code のラッパー `.claud
 - 正本とラッパーの片方しかない skill
 - 本文が skill を呼ぶ行に、skill の名前と正本のパス（`.agents/skills/<name>/SKILL.md`）の両方が無いこと、または配らない skill・正本の無い skill を呼んでいること
 
-本文の呼び出しの一文は「skill `<name>`（`.agents/skills/<name>/SKILL.md`）に従う」の形で書きます。native の仕組みで skill が出てこない環境（skill を配っていない agy など）でも、パスを読めば同じ手順を参照できます。同期と検査の実装は `tools/validate-orchestrator-sync.mjs` を正本とします。pre-commit hook は対象ファイルの変更時に `npm run orchestrator:sync` を実行し、本文の反映漏れを自動で補います。モデル・権限・provider の変更は本文ではなく、各ラッパーの frontmatter / TOML 側で行います。
+本文の呼び出しの一文は「skill `<name>`（`.agents/skills/<name>/SKILL.md`）に従う」の形で書きます。native の仕組みで skill が出てこない環境（native の一覧に出ない場合など）でも、パスを読めば同じ手順を参照できます。同期と検査の実装は `tools/validate-orchestrator-sync.mjs` を正本とします。pre-commit hook は対象ファイルの変更時に `npm run orchestrator:sync` を実行し、本文の反映漏れを自動で補います。モデル・権限・provider の変更は本文ではなく、各ラッパーの frontmatter / TOML 側で行います。

@@ -247,6 +247,33 @@ describe("native grade run", () => {
     ).toMatchObject({ graded_by: "actual-grader" });
   });
 
+  it("still forwards the deprecated --stage-1-executor alias as --by", async () => {
+    const resolveActor = vi.fn().mockReturnValue("actual-grader");
+    const program = new Command();
+    registerGradeCommand(program, { executePlan, resolveActor });
+    vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    try {
+      await program.parseAsync([
+        "node",
+        "specdojo",
+        "grade",
+        "run",
+        "--target",
+        "kata",
+        "--path",
+        GRADE_RUN_DOCUMENT,
+        "--run-id",
+        "stage-1-alias",
+        "--isolate-pipeline-state",
+        "--stage-1-executor",
+        "grader-alias",
+      ]);
+      expect(resolveActor).toHaveBeenCalledWith(expect.objectContaining({ by: "grader-alias" }));
+    } finally {
+      vi.mocked(process.stderr.write).mockRestore();
+    }
+  });
+
   it("dry-run selects the kind and resolves aliases without writing or executing", async () => {
     expect(resolveGradeRunActor({ project: "test", by: "grader-alias" })).toBe("actual-grader");
     const result = await grade({

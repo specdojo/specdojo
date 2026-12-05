@@ -188,7 +188,7 @@ describe("validateBasedOn", () => {
     expect(result.warnings[0]).toContain("a:");
   });
 
-  it("文書の id が別の名前空間（実践の型の sample など）なら based_on を閉包検査しない", () => {
+  it("文書の id が別の名前空間（型の sample など）なら based_on を閉包検査しない", () => {
     const { catalogPath } = setup([
       dct("dct-a", [
         { local_id: "a" },

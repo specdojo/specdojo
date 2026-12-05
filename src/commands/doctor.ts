@@ -36,7 +36,7 @@ export type DoctorContext = {
 };
 
 const MIN_NODE = [22, 17] as const;
-const AGENT_CLIS = ["claude", "codex", "opencode", "copilot"] as const;
+const AGENT_CLIS = ["claude", "codex", "opencode", "copilot", "agy"] as const;
 
 const defaultRunner: CommandRunner = (command, args) => {
   const invocation = platformSpawn(command, args);

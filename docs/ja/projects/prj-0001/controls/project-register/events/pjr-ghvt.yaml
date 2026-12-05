@@ -54,3 +54,48 @@
       from: "-"
       to: medium
   previous_event_id: reg_f2ac43c28ea644dfa418d036b9ca7190
+- v: 1
+  id: reg_71c65ef597574c29ba82cf08654f8be2
+  ts: "2026-12-03T15:06:04Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_40dc6b4cd3aa4091b2d58f85a3f2b2a8
+- v: 1
+  id: reg_78b53fbdd95d404bbc9e2bb8927720b1
+  ts: "2026-12-03T15:20:02Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_71c65ef597574c29ba82cf08654f8be2
+- v: 1
+  id: reg_8475456b419b4eaeb576a9ea673d150a
+  ts: "2026-12-03T17:08:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・個票の対応結果・受け渡しの名前の照合・文書の状態・grade で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-04"
+    - field: conclusion
+      from: "-"
+      to: プロセスグループ別の 7 文書をシーケンス図に、全体概要とユースケース別 3 文書を新しい色に直した。受け渡しの名前は、起点の条件をイベントの名前に置き換えた分を除いて消えておらず、文書の状態は変えていない。grade は 7 文書のうち 6 文書が pass、cdfd-routine・cdfd-overview・ユースケース別 3 文書は needs-work で、指摘の多くは P-08 の経路など図の形と別の内容の食い違い
+  previous_event_id: reg_78b53fbdd95d404bbc9e2bb8927720b1

@@ -9,7 +9,7 @@ import {
   gitOutput,
   gitResult,
 } from "../shared/git.js";
-import { localConfigEnvironment } from "../shared/local-config.js";
+import { taskWorktreeLocalConfigEnvironment } from "../shared/local-config.js";
 import { binShimName, npmExecutable, tsxCliPath } from "../shared/platform-spawn.js";
 import { SYNC_WORKTREE_DIRNAME } from "../shared/worktree-base.js";
 
@@ -246,11 +246,17 @@ export function formatWorktreeBuildFailure(worktreePath: string, detail: string)
 
 export type WorktreeCommand = { command: string; args: string[] };
 
-/** Environment of `specdojo build` in a worktree, including the main tree's local config. */
-export function worktreeBuildEnvironment(worktreePath: string): NodeJS.ProcessEnv {
+/**
+ * Environment of `specdojo build` in a task worktree, passing the effective local config of the
+ * invoking working tree (`sourceRootDir`) so any local config inside `worktreePath` is ignored.
+ */
+export function worktreeBuildEnvironment(
+  worktreePath: string,
+  sourceRootDir?: string,
+): NodeJS.ProcessEnv {
   return {
     ...gitEnvironment(),
-    ...localConfigEnvironment(worktreePath),
+    ...taskWorktreeLocalConfigEnvironment(worktreePath, sourceRootDir),
     CI: "true",
     LEFTHOOK: "0",
   };
@@ -275,9 +281,9 @@ export function resolveWorktreeBuildCommand(worktreePath: string): WorktreeComma
 }
 
 // worktree を cwd にして build を実行する。child は cwd から .specdojo/specdojo.config.json を
-// 辿るため、生成先は worktree 側になる。ローカル設定は worktree へ複製せず、主の作業ツリーの
-// ファイルのパスを環境変数で渡す（PJR-NC9R）。
-async function runWorktreeBuild(worktreePath: string): Promise<void> {
+// 辿るため、生成先は worktree 側になる。ローカル設定は worktree へ複製せず、起動元の作業ツリーで
+// 実際に効いている設定を環境変数で渡す（PJR-NC9R、PJR-QX7H）。
+async function runWorktreeBuild(worktreePath: string, sourceRootDir?: string): Promise<void> {
   const resolved = resolveWorktreeBuildCommand(worktreePath);
   if (!resolved) {
     process.stdout.write(
@@ -291,7 +297,7 @@ async function runWorktreeBuild(worktreePath: string): Promise<void> {
     resolved.args,
     {
       cwd: worktreePath,
-      env: worktreeBuildEnvironment(worktreePath),
+      env: worktreeBuildEnvironment(worktreePath, sourceRootDir),
       stdio: "inherit",
     },
     "specdojo-build",
@@ -314,12 +320,13 @@ async function runWorktreeBuild(worktreePath: string): Promise<void> {
 // 実行する（全 scope で数秒。npm ci に対して無視できる）。
 export async function generateWorktreeArtifacts(
   worktreePath: string,
-  build: WorktreeArtifactBuilder = runWorktreeBuild,
+  build?: WorktreeArtifactBuilder,
+  sourceRootDir?: string,
 ): Promise<void> {
   const root = resolve(worktreePath);
   // SpecDojo の設定を持たないリポジトリには生成物が無い。build は失敗するだけなので実行しない。
   if (!existsSync(join(root, SPECDOJO_CONFIG_REL))) return;
-  await build(root);
+  await (build ?? ((target) => runWorktreeBuild(target, sourceRootDir)))(root);
 }
 
 /**
@@ -442,7 +449,9 @@ export async function ensureExecWorktree(opts: {
       );
     }
     await (opts.installDependencies ?? installWorktreeDependencies)(worktreePath);
-    await (opts.generateArtifacts ?? generateWorktreeArtifacts)(worktreePath);
+    await (
+      opts.generateArtifacts ?? ((target) => generateWorktreeArtifacts(target, undefined, repoRoot))
+    )(worktreePath);
     return { path: worktreePath, branch, name, created: false };
   }
 
@@ -483,6 +492,8 @@ export async function ensureExecWorktree(opts: {
   );
 
   await (opts.installDependencies ?? installWorktreeDependencies)(worktreePath);
-  await (opts.generateArtifacts ?? generateWorktreeArtifacts)(worktreePath);
+  await (
+    opts.generateArtifacts ?? ((target) => generateWorktreeArtifacts(target, undefined, repoRoot))
+  )(worktreePath);
   return { path: worktreePath, branch, name, created: true };
 }

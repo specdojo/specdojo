@@ -26,7 +26,6 @@ specdojo:
 
 ```sh
 specdojo config scaffold --provider opencode
-# または specdojo exec scaffold --provider opencode
 ```
 
 実行すると、`.opencode/agents/*.md` と `opencode.json` が配置されます（既存ファイルは上書きされません）。

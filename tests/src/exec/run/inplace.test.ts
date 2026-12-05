@@ -289,6 +289,59 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe("exec archive", () => {
+  it.each([
+    ["--task", false],
+    ["--deliverable", false],
+    ["--plan", false],
+    ["--task", true],
+    ["--deliverable", true],
+    ["--plan", true],
+  ] as const)(
+    "%s with delete=%s preserves behavior and warns only for retention",
+    async (target, deletePlan) => {
+      const { repo, executionPath } = setupRepository();
+      const records = taskRecordPaths(executionPath, "doc");
+      mkdirSync(records.directory, { recursive: true });
+      writeFileSync(records.plan, "# Plan\n", "utf8");
+      writeFileSync(records.result, "# Result\n", "utf8");
+      const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      try {
+        process.chdir(repo);
+        await runExec([
+          "archive",
+          "--project",
+          "test",
+          target,
+          target === "--plan" ? records.plan : "doc",
+          ...(deletePlan ? ["--delete"] : []),
+        ]);
+
+        expect(process.exitCode).toBe(0);
+        expect(readFileSync(records.result, "utf8")).toBe("# Result\n");
+        expect(stdout.mock.calls.map(([chunk]) => String(chunk)).join("")).toBe(
+          deletePlan
+            ? `Deleted: ${records.plan}\n`
+            : `Archived: ${records.plan} -> ${records.plan}\n`,
+        );
+        if (deletePlan) {
+          expect(existsSync(records.plan)).toBe(false);
+          expect(stderr).not.toHaveBeenCalled();
+        } else {
+          expect(readFileSync(records.plan, "utf8")).toBe("# Plan\n");
+          expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toBe(
+            "WARN: exec archive without --delete is deprecated and has no effect. Run records remain in their run directory without this command.\n",
+          );
+        }
+      } finally {
+        process.chdir(originalCwd);
+        rmSync(repo, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
 describe("exec run (in-place, default)", () => {
   it("reports an agent registry schema error instead of replacing it with nickname not found", async () => {
     const { repo } = setupRepository();
@@ -908,6 +961,7 @@ describe("exec run (in-place, default)", () => {
   it("accumulates a distinct plan+result per lightweight run (audit trail)", async () => {
     const { repo, executionPath } = setupRepository();
     vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     try {
       process.chdir(repo);
       await runExec([
@@ -935,6 +989,7 @@ describe("exec run (in-place, default)", () => {
       expect(planFiles).toHaveLength(2);
       expect(resultFiles).toHaveLength(2);
       expect(new Set(resultFiles).size).toBe(2);
+      expect(stderr).not.toHaveBeenCalled();
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
@@ -944,6 +999,7 @@ describe("exec run (in-place, default)", () => {
   it("keeps the plan in its run with --archive-on-success", async () => {
     const { repo, executionPath } = setupRepository();
     vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
     try {
       process.chdir(repo);
       await runExec([
@@ -962,6 +1018,11 @@ describe("exec run (in-place, default)", () => {
       expect(remaining).toHaveLength(1);
       expect(remaining[0]).toMatch(/[\\/]runs[\\/]schedule[\\/]doc[\\/][^\\/]+[\\/]plan\.md$/);
       expect(existsSync(join(executionPath, "exec", "plans", "done"))).toBe(false);
+      expect(process.exitCode).toBeUndefined();
+      expect(listRunRecords(executionPath, "result")).toHaveLength(1);
+      expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join("")).toBe(
+        "WARN: exec run --archive-on-success is deprecated and has no effect. Run records remain in their run directory without this option.\n",
+      );
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-SS31",
+  "run_id": "pjr-ss31-20261205T045310Z-aefc73e3",
+  "updated_at": "2026-12-05T04:58:42.571Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T04:54:19.831Z",
+      "completed_at": "2026-12-05T04:56:20.079Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-SS31/20261205T045310Z-aefc73e3/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "hydrogen-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T04:58:23.101Z",
+      "completed_at": "2026-12-05T04:58:23.101Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-SS31/20261205T045310Z-aefc73e3/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T04:53:35.030Z",
+      "completed_at": "2026-12-05T04:54:19.828Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T04:58:23.110Z",
+      "completed_at": "2026-12-05T04:58:42.571Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-SS31/20261205T045310Z-aefc73e3/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-SS31/20261205T045310Z-aefc73e3/result.md"
+  }
+}

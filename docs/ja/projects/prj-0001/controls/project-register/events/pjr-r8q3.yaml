@@ -93,3 +93,22 @@
       from: '["利用者の決定（2026-11-20、案 A）: major の更新は minor・patch と分け、担当 DEV が 1 つずつ評価する。期限は未定。今晩の列には入れない","orchestrator の調べ（2026-11-20）: #36 に TypeScript 6.0.3→7.0.2、vitest 4.1.12→5.1.0、@types/node 25.9.8→26.6.6（ルート）。#40 は markdown-it 14.3.3→15.0.3（docs-site の配る依存）。#35 は actions/checkout と actions/setup-node の 5→7","orchestrator の見立て（2026-11-20）: TypeScript 7 と vitest 5 は型の検査とテストの動きが変わるおそれがある。package.json・lockfile・.github/workflows は保護された設定のため、変更は案として個票に書き、反映は利用者の承認のもとで行う"]'
       to: '["利用者の決定（2026-11-20、案 A）: major の更新は minor・patch と分け、担当 DEV が 1 つずつ評価する。期限は未定。今晩の列には入れない","orchestrator の調べ（2026-11-20）: #36 に TypeScript 6.0.3→7.0.2、vitest 4.1.12→5.1.0、@types/node 25.9.8→26.6.6（ルート）。#40 は markdown-it 14.3.3→15.0.3（docs-site の配る依存）。#35 は actions/checkout と actions/setup-node の 5→7","orchestrator の見立て（2026-11-20）: TypeScript 7 と vitest 5 は型の検査とテストの動きが変わるおそれがある。package.json・lockfile・.github/workflows は保護された設定のため、変更は案として個票に書き、反映は利用者の承認のもとで行う","利用者の決定（2026-12-03）: 評価の報告にある major の更新は v0.12.0 には入れず、v0.12.0 の後に持ち越す"]'
   previous_event_id: reg_cdf7d6a012224a3d90ebd884124db127
+- v: 1
+  id: reg_633d09ecf8e74155812abbd6728101f4
+  ts: "2026-12-05T00:48:18Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが worktree で npm run check:release（静的な検査 11 段、377 ファイル・5845 件のテスト）、docs-site の typecheck、docs:build、npm audit --omit=dev が通ることを確かめ、取り込み後に本体の npm ci と build が通った。workflow の v7 は次の push の CI で確かめる
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 評価のとおり、vitest を 5.1.2、docs-site の markdown-it を 15.0.3、全 workflow の actions/checkout・actions/setup-node を v7 に上げた。TypeScript 7 と @types/node 26 は上げず、.github/dependabot.yml の ignore で major の PR を止めた。CHANGELOG の Unreleased に markdown-it の更新を書いた。feature/prj-0001/deps-major-r8q3（ace1b10663）を develop に取り込んだ（a72ce5a299）
+  previous_event_id: reg_7277a22f0b1b44fb81554eca26f66111

@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-done-criteria.schema.yaml
+id: bdd-exec-state-grade-criteria
+document: bdd-exec-state
+path: docs/ja/product/010-business-specs/020-data-model/bdd-exec-state.yaml
+graded_at: "2026-12-05T00:24:08.576Z"
+graded_by: neon-review-executor
+content_hash: b2ad0dccd0fb90596c6bbfd97ea48a9203b812c84f31ec22a86dfde08d638e3e
+summary:
+  satisfied: 3
+  unsatisfied: 2
+  total: 5
+criteria:
+  - id: DC-001
+    text: エンティティ・属性の業務的定義が正確に記述されていること
+    roles:
+      - BA
+    viewpoint: vp-ba-requirements-completeness
+    status: unsatisfied
+    reason: "`cpm_node` の説明で挙げた「最早・最遅の開始と終了」に対応する `es`・`ef`・`ls`・`lf` が `fields` に定義されておらず、属性の業務的定義が不足している。"
+  - id: DC-002
+    text: データスコープとエンティティ境界を承認できること
+    roles:
+      - PO
+    viewpoint: vp-po-purpose-alignment
+    status: satisfied
+  - id: DC-003
+    text: DB設計・システム設計の入力として参照できること
+    roles:
+      - ARC
+    viewpoint: vp-arc-technical-constraints
+    status: satisfied
+  - id: DC-004
+    text: データ検証ルール・制約が確認できること
+    roles:
+      - QE
+    viewpoint: vp-qe-verifiability
+    status: unsatisfied
+    reason: "`duration_days`・`slack` の単位・許容値条件（非負やマイルストーン・ゲートの扱い等）および循環依存禁止などのデータ検証ルール・制約が確認できない。"
+  - id: DC-005
+    text: 実装（テーブル設計・モデル定義）の基礎として参照できること
+    roles:
+      - DEV
+    viewpoint: vp-dev-implementation-readiness
+    status: satisfied

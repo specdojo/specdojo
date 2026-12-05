@@ -56,29 +56,32 @@ specdojo:
 二つのプロセスは同じ文書を順に扱うため、非推奨化の判断から保管庫への移動までを一図で示す。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  process_orchestrator: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#e8eaf6"
+      stroke: "#283593"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  actor: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
+      font-color: "#000000"
+    }
+  }
+  process_deprecation: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fce4ec"
+      stroke: "#c2185b"
       font-color: "#000000"
     }
   }
@@ -98,41 +101,59 @@ classes: {
       font-color: "#000000"
     }
   }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_deprecation: {
+    style: {
+      font-color: "#000000"
+      stroke: "#c2185b"
+      stroke-width: 2
+    }
+  }
+  flow_orchestrator: {
+    style: {
+      font-color: "#000000"
+      stroke: "#283593"
+      stroke-width: 2
+    }
+  }
 }
 
-human_lane: "PM・ARC（人間の判断）" {
-  class: lane
-  start: "⚡ 文書が新 ID へ引き継がれた、\nまたは継続利用しないと判断された" { class: event }
-  decide: "🏷️ P-13-01 非推奨化の判断" { class: process }
-}
-orchestrator_lane: "Orchestrator・人間" {
-  class: lane
-  orchestrator: "🧭 Orchestrator\nP-14" { class: process }
-  move_requested: "⚡ 保管庫への移動が\n指示された" { class: event }
-}
-arc_lane: "ARC" {
-  class: lane
-  move: "📦 P-13-02 保管庫への移動" { class: process }
-}
-
+orchestrator: "🧭 Orchestrator\nP-14" { class: process_orchestrator }
+human: "🧑 PM・ARC（人間の判断）" { class: actor }
+decide: "🏷️ 非推奨化の判断\nP-13-01（PM、ARC）" { class: process_deprecation }
+move: "📦 保管庫への移動\nP-13-02（ARC）" { class: process_deprecation }
 config: "🧩 稼働構成" { class: store_master }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 deliverables: "📄 成果物 / deliverable" { class: store_transaction }
 trash: "🗃️ 保管庫（trash） / trash" { class: store_transaction }
 
-human_lane.start -> human_lane.decide: "1. 起動条件"
-human_lane.decide <- deliverables: "2. 旧文書・新文書"
-human_lane.decide -> deliverables: "3. 廃止の状態・移行先の案内・引き継ぎ元"
-orchestrator_lane.orchestrator -> orchestrator_lane.move_requested: "4. 廃棄要求"
-orchestrator_lane.move_requested -> arc_lane.move: "5. 起動条件"
-arc_lane.move <- config: "6. カタログの置き場所"
-arc_lane.move <- catalog: "7. local_id・path"
-arc_lane.move <- deliverables: "8. 旧文書・状態"
-arc_lane.move -> trash: "9. 保管文書（ID・状態を維持）"
-arc_lane.move -> catalog: "10. 移動先の path"
+human -> decide: "1. ⚡ 文書が新 ID へ引き継がれた、または継続利用しないと判断された" { class: event_flow }
+deliverables -> decide: "2. 旧文書・新文書" { class: read_flow }
+decide -> deliverables: "3. 廃止の状態・移行先の案内・引き継ぎ元" { class: flow_deprecation }
+orchestrator -> move: "4. 廃棄要求" { class: flow_orchestrator }
+orchestrator -> move: "5. ⚡ 保管庫への移動が指示された" { class: event_flow }
+config -> move: "6. カタログの置き場所" { class: read_flow }
+catalog -> move: "7. local_id・path" { class: read_flow }
+deliverables -> move: "8. 旧文書・状態" { class: read_flow }
+move -> trash: "9. 保管文書（ID・状態を維持）" { class: flow_deprecation }
+move -> catalog: "10. 移動先の path" { class: flow_deprecation }
 ```
 
-凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、`->`・`<-` は情報・実行要求の流れで、物の流れは対象外とする。1〜3 で正常に終える場合（移動を指示しない場合）は 4 以降を起動せず、4 は人間が直接移動を指示する場合は省く。新文書の作成と新 `local_id` の展開は「グループ外への委譲」に委ねて省略した。
+凡例は [[cdfd-overview|概念データフロー図（全体概要）]] の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。1〜3 で正常に終える場合（移動を指示しない場合）は 4 以降を起動せず、4 は人間が直接移動を指示する場合は省く。新文書の作成と新 `local_id` の展開は「グループ外への委譲」に委ねて省略した。
 
 ## 6. 個別プロセス主要入出力
 

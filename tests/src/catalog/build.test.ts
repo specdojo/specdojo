@@ -467,6 +467,194 @@ describe("validateDctDoc", () => {
       expect(result.errors.some((error) => error.includes("path does not exist"))).toBe(true);
     });
 
+    describe("宣言したリポジトリの <repo>:<path>", () => {
+      function validateRepoEvidence(path: string, withApp1 = true, symbol?: string) {
+        const parent = mkdtempSync(join(tmpdir(), "specdojo-evidence-repo-"));
+        try {
+          const root = join(parent, "main");
+          mkdirSync(root);
+          if (withApp1) {
+            mkdirSync(join(parent, "app1", "src"), { recursive: true });
+            writeFileSync(join(parent, "app1", "src", "core.ts"), "export const a = 1;\n", "utf8");
+            writeFileSync(
+              join(parent, "app1", "src", "index.ts"),
+              'export * from "./core.js";\n',
+              "utf8",
+            );
+          }
+          const item = makeWorkItem({
+            evidence_refs: [
+              {
+                kind: "implementation",
+                path,
+                purpose: "プロダクトの実装",
+                ...(symbol ? { symbol } : {}),
+              },
+            ],
+          });
+          return validateDctDoc(
+            makeDoc({ groups: [makeSection({ deliverables: [item] })] }),
+            "catalog/dct-test.yaml",
+            undefined,
+            root,
+            { repos: [{ name: "app1", path: "../app1" }] },
+          );
+        } finally {
+          rmSync(parent, { recursive: true, force: true });
+        }
+      }
+
+      it("宣言したリポジトリの中で存在を確かめる", () => {
+        const result = validateRepoEvidence("app1:src/core.ts");
+
+        expect(result.errors).toEqual([]);
+        expect(result.warnings).toEqual([]);
+      });
+
+      it("宣言したリポジトリの中で re-export だけのファイルを警告する", () => {
+        const result = validateRepoEvidence("app1:src/index.ts");
+
+        expect(result.ok).toBe(true);
+        expect(result.warnings[0]).toContain("app1:src/index.ts");
+        expect(result.warnings[0]).toContain("re-export だけ");
+      });
+
+      it("宣言したリポジトリに無いパスを拒否する", () => {
+        const result = validateRepoEvidence("app1:src/missing.ts");
+
+        expect(result.errors).toEqual([
+          "catalog/dct-test.yaml: item-1: evidence_refs path does not exist: app1:src/missing.ts",
+        ]);
+      });
+
+      it("宣言していないリポジトリを拒否する", () => {
+        const result = validateRepoEvidence("app9:src/core.ts");
+
+        expect(result.ok).toBe(false);
+        expect(result.errors[0]).toContain('Undeclared repository "app9"');
+      });
+
+      it("手元に無いリポジトリを、存在しないパスと区別して拒否する", () => {
+        const result = validateRepoEvidence("app1:src/core.ts", false);
+
+        expect(result.ok).toBe(false);
+        expect(result.errors[0]).toContain(
+          'repository "app1" for "app1:src/core.ts" is not available',
+        );
+      });
+
+      it("宣言したリポジトリのファイルの中で symbol を確かめる", () => {
+        expect(validateRepoEvidence("app1:src/core.ts", true, "a").errors).toEqual([]);
+        expect(validateRepoEvidence("app1:src/core.ts", true, "b").errors).toEqual([
+          expect.stringContaining("app1:src/core.ts: symbol b is not declared"),
+        ]);
+      });
+
+      it("export * で転送するだけのファイルの symbol を誤りにする", () => {
+        const result = validateRepoEvidence("app1:src/index.ts", true, "a");
+
+        expect(result.errors).toEqual([
+          expect.stringContaining("app1:src/index.ts: symbol a is not declared"),
+        ]);
+      });
+
+      it("リポジトリの外へ出るパスを拒否する", () => {
+        const result = validateRepoEvidence("app1:../main/x.ts");
+
+        expect(result.ok).toBe(false);
+        expect(result.errors[0]).toContain('escapes repository "app1"');
+      });
+    });
+
+    it("宣言していないリポジトリの base_path と path を拒否する", () => {
+      const item = makeWorkItem({ path: "app9:docs/a.md" });
+      const doc = makeDoc({
+        base_path: "app1:docs",
+        groups: [makeSection({ deliverables: [item] })],
+      });
+
+      const result = validateDctDoc(doc, "/dummy/dct.yaml", undefined, undefined, {
+        repos: [{ name: "app1", path: "../app1" }],
+      });
+
+      expect(result.errors).toEqual([
+        expect.stringContaining('item-1: path: Undeclared repository "app9"'),
+      ]);
+    });
+
+    describe("symbol", () => {
+      function validateSymbol(file: string, content: string, refs: Array<{ symbol?: string }>) {
+        const root = mkdtempSync(join(tmpdir(), "specdojo-evidence-symbol-"));
+        try {
+          mkdirSync(join(root, "lib"));
+          writeFileSync(join(root, "lib", file), content, "utf8");
+          const item = makeWorkItem({
+            evidence_refs: refs.map((ref) => ({
+              kind: "implementation" as const,
+              path: `lib/${file}`,
+              purpose: "検証の本体",
+              ...ref,
+            })),
+          });
+          return validateDctDoc(
+            makeDoc({ groups: [makeSection({ deliverables: [item] })] }),
+            "catalog/dct-test.yaml",
+            undefined,
+            root,
+          );
+        } finally {
+          rmSync(root, { recursive: true, force: true });
+        }
+      }
+
+      it("同じファイルの別の symbol を並べて書ける", () => {
+        const result = validateSymbol(
+          "core.ts",
+          "export function a() {}\nexport class B { run() {} }\n",
+          [{ symbol: "a" }, { symbol: "B.run" }, {}],
+        );
+
+        expect(result.errors).toEqual([]);
+      });
+
+      it("同じファイルの同じ symbol の重複を拒否する", () => {
+        const result = validateSymbol("core.ts", "export function a() {}\n", [
+          { symbol: "a" },
+          { symbol: "a" },
+        ]);
+
+        expect(result.errors).toEqual([
+          "catalog/dct-test.yaml: item-1: duplicate evidence_refs path: lib/core.ts (symbol a)",
+        ]);
+      });
+
+      it("re-export だけの symbol を、本体のファイルを指すよう求めて拒否する", () => {
+        const result = validateSymbol("index.ts", 'export { a } from "./core.js";\n', [
+          { symbol: "a" },
+        ]);
+
+        expect(result.errors).toEqual([
+          "catalog/dct-test.yaml: item-1: evidence_refs lib/index.ts: symbol a is only re-exported; reference the file that implements it",
+        ]);
+      });
+
+      it("TypeScript・JavaScript 以外のファイルの symbol を拒否する", () => {
+        const result = validateSymbol("notes.md", "# Notes\n", [{ symbol: "Notes" }]);
+
+        expect(result.errors[0]).toContain(
+          "symbol is supported only for TypeScript / JavaScript files",
+        );
+      });
+
+      it("識別子でない symbol を拒否する", () => {
+        const result = validateSymbol("core.ts", "export function a() {}\n", [{ symbol: "a b" }]);
+
+        expect(result.errors).toEqual([
+          "catalog/dct-test.yaml: item-1: evidence_refs symbol must be an identifier or Class.member: a b",
+        ]);
+      });
+    });
+
     it("重複パスと過度に広い参照を拒否する", () => {
       const item = makeWorkItem({
         evidence_refs: [

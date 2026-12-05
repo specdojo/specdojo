@@ -28,7 +28,7 @@ SpecDojo に関わるすべての読者の入口となる文書であり、個�
 **次に読む文書**
 
 - 目的から guide と reference を探す場合は、本書の `目的別の次の読み物` を参照してください。SpecDojo の guide と reference を目的別にまとめた唯一の一覧です。
-- 文書の分類から把握する場合は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]、CLI の操作から始める場合は [[specdojo:waza-guide|遂行の技活用ガイド]] を参照してください。
+- 文書の分類から把握する場合は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]、CLI の操作から始める場合は [[specdojo:waza-guide|技の全体ガイド]] を参照してください。
 
 ## 1. SpecDojoとは
 
@@ -86,7 +86,7 @@ SpecDojo が提供するものは、大きく次の三つです。
 | 型（Kata） | どう作るか | rulebook / recipe / sample / template と、それを支える文書で、成果物を作るための方針、規約、手順、具体例、雛形を提供する    |
 | 技（Waza） | どう回すか | register / schedule / routine + Job と CLI で、記帳・実戦・評定・講評を回し、成果物の計画、実行、状態管理、機械検証を進める |
 
-流（Ryu、`approach`）は、成果物・型・技をつなぐ属性です。タスクごとに「型をどこまで基準にして技を使うか」を表し、技の使い方の種類ではありません。schedule のタスクでは、strategy の `approach_rules` が宣言する目的（intent）と型の整備状況・grade の結果から、`schedule strategy generate` が値を導き出します。register の todo では `--approach` で宣言します。詳細は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+流（Ryu、`approach`）は、成果物・型・技をつなぐ属性です。タスクごとに「型をどこまで基準にして技を使うか」を表し、技の使い方の種類ではありません。schedule のタスクでは、strategy の `approach_rules` が宣言する目的（intent）と型の整備状況・grade の結果から、`schedule strategy generate` が値を導き出します。register の todo では `--approach` で宣言します。詳細は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
 技は、横軸を PDCA、縦軸を回し方（register / schedule / routine + Job）とするマトリクスで整理できます。詳細は `成果物から実行管理への展開` を参照してください。
 
@@ -98,13 +98,13 @@ SpecDojo は開発プロセスそのものを一律に固定するものでは�
 SpecDojo では、文書をプロジェクトを定義・実行・検証するための成果物として扱います。
 基本方針は次の3つです。「コードと同じ規律で管理し、型に沿って作成し、人と AI の双方が読める」ドキュメンテーションを目指します。
 
-| 基本方針                      | 概要                                                                                                                                                                                            |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Docs as Code                  | 正本を Git に置き、構造化・単一正本・生成・機械検証・ID とトレーサビリティで、コードと同じ規律で管理する                                                                                        |
-| Kata・Waza・Ryu（型・技・流） | 成果物の作り方を Kata（rulebook / recipe / sample / template）として整え、Waza（`specdojo` CLI）で回し、Ryu（`approach`）で目的と型の整備状況に応じてタスクごとに型をどこまで基準にするかを表す |
-| Human & AI Readability        | 人が判断理由を理解でき、AI とツールが解析・生成・検証できる構造にする                                                                                                                           |
+| 基本方針                      | 概要                                                                                                     |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Docs as Code                  | 正本を Git に置き、構造化・単一正本・生成・機械検証・ID とトレーサビリティで、コードと同じ規律で管理する |
+| Kata・Waza・Ryu（型・技・流） | 成果物の作り方を支える型を整え、技で回し、流を選んで進める。語の定義は本書の `型の役割` を参照           |
+| Human & AI Readability        | 人が判断理由を理解でき、AI とツールが解析・生成・検証できる構造にする                                    |
 
-Waza（技）のうち、`register` を「記帳」、`exec` を「実戦」、`grade` を「評定」、`review` を「講評」と呼びます。これらは表示と文書で使う名前であり、CLI のコマンド名は変わりません。Ryu（流）の名前と `approach` の対応は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+Waza（技）のうち、`register` を「記帳」、`exec` を「実戦」、`grade` を「評定」、`review` を「講評」と呼びます。これらは表示と文書で使う名前であり、CLI のコマンド名は変わりません。Ryu（流）の名前と `approach` の対応は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
 SpecDojo の文書は、説明・判断・方針を記述する Markdown と、人が管理する構造化データを記述する YAML、ツール連携・実行記録・生成物を記述する JSON を使い分けます。
 文書やデータを識別・管理できるように、形式に応じたメタデータを埋め込みます。
@@ -162,30 +162,18 @@ flowchart LR
 
 ## 4. 型の役割
 
-SpecDojo では、成果物と、それを作るための型（Kata）を分けて管理します。
-型は、成果物の作り方を支える次の8種類の文書で構成されます。
+本節を、型・型の適用・技・流の語の定義の正本とします。
 
-| 種別       | 答える問い                               | 使い方                                         |
-| ---------- | ---------------------------------------- | ---------------------------------------------- |
-| philosophy | なぜその規約なのか、何を基準に判断するか | 規約の前提となる方針・概念を理解               |
-| standard   | 共通して従う規約は何か                   | メタデータ、命名、文書種別などの共通規約を確認 |
-| rulebook   | この成果物には何を書くか                 | 成果物固有の章構成、項目、記述規則を確認       |
-| recipe     | どのような手順と判断で作成するか         | 作成・更新の進め方を確認                       |
-| template   | どの形から書き始めるか                   | 新しい成果物の雛形として使用                   |
-| sample     | 完成した記述はどのようになるか           | 具体的な記述例として参照                       |
-| guide      | 全体像や操作をどう理解すればよいか       | 複数の概念や一連の操作を理解                   |
-| reference  | 特定の項目・コマンド・成果物は何か       | 一覧・比較・値を参照する                       |
+| 語         | 定義                                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 型（Kata） | 成果物の作り方を支える文書の全体。philosophy / standard / rulebook / recipe / template / sample / guide / reference の 8 種で構成する |
+| 型の適用   | exec plan が rulebook / recipe / sample / template の 4 種を基準にして成果物を作ること。この 4 種に別の呼び名は作らない               |
+| 技（Waza） | 成果物の計画・実行・状態管理・検証を回すための回し方。register / schedule / routine + Job と CLI が担う                               |
+| 流（Ryu）  | タスクの目的と型の整備状況に応じて選ぶ進め方（`approach`）                                                                            |
 
-これらは同じ内容を再掲するものではなく、それぞれ異なる問いに答えます。
-上表は概要です。各種別の役割、種別間の関係、成果物への紐付け方（rulebook フィールドや frontmatter による解決の仕組み）の正本は
-[[specdojo:practice-system-composition-guide|型の構成ガイド]]
-です。
+型の 8 種の役割・関係・成果物への紐付けは [[specdojo:practice-system-composition-guide|型の構成ガイド]]、型を適用するときの 4 種の使い分けと作る・直す条件は [[specdojo:kata-guide|型の活用ガイド]] を参照してください。philosophy / standard は全体に効く前提・共通規約として踏まえ、guide / reference は横断的な理解と参照に使います。
 
-このうち成果物を作る基準そのものになり、exec plan が成果物の作成・レビュー時に参照するのは、rulebook / recipe / sample / template の4種です。この4種を **実践の型** と呼び、[[specdojo:specdojo-philosophy|SpecDojo の考え方]] で Kata の実体とするのもこの4種です。philosophy / standard は全体に効く前提・共通規約として常に踏まえ、guide / reference は個別成果物に紐づかない横断文書として理解と参照に使います。実践の型を `approach` に応じてどこまで参照するかは
-[[specdojo:ryu-guide|実践の進め方ガイド]]
-を参照してください。
-
-ここでいう `reference` は文書種別です。実践の型として exec plan が参照する rulebook / recipe / sample / template とは別の役割として扱います。
+流によって型をどこまで基準にするかを選び、技で実行します。流の選び方と一覧は [[specdojo:ryu-guide|流（進め方）ガイド]]、CLI の全体像と技ごとの操作ガイドへの案内は [[specdojo:waza-guide|技の全体ガイド]] を参照してください。
 
 ## 5. プロジェクトの基本的な流れ
 
@@ -265,7 +253,7 @@ plan と result の管理は
 を参照してください。
 
 CLI の導入は
-[[specdojo:waza-guide|遂行の技活用ガイド]]、
+[[specdojo:waza-guide|技の全体ガイド]]、
 実行と状態管理は
 [[specdojo:exec-operation-guide|exec運用ガイド]]
 を参照してください。
@@ -306,7 +294,7 @@ CLI の導入は
 | ------------------------------------------------------------------ | --------------------------------------------------------------- |
 | 成果物の種類、目的、主な内容を調べる                               | [[specdojo:deliverables-reference\|成果物リファレンス]]         |
 | トラックの構成と実行順序を設計する                                 | [[specdojo:track-design-guide\|トラック設計ガイド]]             |
-| rulebook / recipe / sample / template を使い分ける                 | [[specdojo:kata-guide\|実践の型活用ガイド]]                     |
+| rulebook / recipe / sample / template を使い分ける                 | [[specdojo:kata-guide\|型の活用ガイド]]                         |
 | 小さなシビックテックのチームで最初に使う型の組と、残す順番を決める | [[specdojo:civic-tech-starter-guide\|シビックテック入門ガイド]] |
 
 ### 8.3. 成果物の作成を計画する
@@ -321,7 +309,7 @@ CLI の導入は
 | 目的                                                                    | 参照先                                                                    |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | 最短手順で1タスクを動かしてみる                                         | [[specdojo:quick-start-guide\|Quick Startガイド]]                         |
-| CLIの役割、初期設定、代表フローを知る                                   | [[specdojo:waza-guide\|遂行の技活用ガイド]]                               |
+| CLI の全体像と技ごとのガイドを知る                                      | [[specdojo:waza-guide\|技の全体ガイド]]                                   |
 | コマンドとオプションを調べる                                            | [[specdojo:command-reference\|CLIコマンドリファレンス]]                   |
 | 実行経路（schedule / register / routine）を使い分け、中断・再実行を扱う | [[specdojo:exec-operation-guide\|exec運用ガイド]]                         |
 | scheduleタスクを自動・手動で実行する                                    | [[specdojo:schedule-operation-guide\|Schedule実行運用ガイド]]             |

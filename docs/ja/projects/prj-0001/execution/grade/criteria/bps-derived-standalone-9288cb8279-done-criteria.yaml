@@ -2,12 +2,12 @@
 id: bps-derived-standalone-grade-criteria
 document: bps-derived-standalone
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md
-graded_at: "2026-11-30T17:50:13.532Z"
+graded_at: "2026-12-04T16:14:41.495Z"
 graded_by: sol-review-executor
-content_hash: 39dc77edb4b8b4d1f4a0cd7993cfd2cb78921f9aa99e40de69b5163861ffd7ff
+content_hash: 33323eca73ea519cf679887bb2e205fce2a6ab1d7dbe02534d25e291bf985726
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -27,7 +27,8 @@ criteria:
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: satisfied
+    status: unsatisfied
+    reason: サイト生成 S-04 の P-10-02 への対応が暫定であり、CDFD の主要出力と一致した設計入力として確定していない。
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:

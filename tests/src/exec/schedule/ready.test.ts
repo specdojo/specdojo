@@ -97,18 +97,26 @@ function makeCpm(
 }
 
 describe("orderReadyIds", () => {
+  it("compares IDs by UTF-16 code units for FIFO and equal CPM ranks", () => {
+    const ids = ["T-a", "T-2", "T-A", "T-10", "T-_", "T-ä"];
+    const expected = [...ids].sort();
+    const cpm = makeCpm(Object.fromEntries(ids.map((id) => [id, { slack: 0, es: 0 }])));
+    expect(orderReadyIds(ids, null, "fifo")).toEqual(expected);
+    expect(orderReadyIds(ids, cpm, "critical-first")).toEqual(expected);
+    expect(orderReadyIds(ids, makeCpm({}), "critical-first")).toEqual(expected);
+  });
   it("空の配列はそのまま返す", () => {
     expect(orderReadyIds([], null, "fifo")).toEqual([]);
     expect(orderReadyIds([], null, "critical-first")).toEqual([]);
   });
 
   describe("fifo 戦略", () => {
-    it("ID の昇順にソートする", () => {
+    it("コンテキストがない場合は ID の文字コード順にソートする", () => {
       const result = orderReadyIds(["C", "A", "B"], null, "fifo");
       expect(result).toEqual(["A", "B", "C"]);
     });
 
-    it("cpm が null でない場合も ID 昇順にソートする", () => {
+    it("コンテキストがない場合は工程計算結果によらず ID 順にソートする", () => {
       const cpm = makeCpm({
         A: { slack: 0, es: 0 },
         B: { slack: 5, es: 0 },
@@ -124,7 +132,7 @@ describe("orderReadyIds", () => {
   });
 
   describe("critical-first 戦略", () => {
-    it("cpm が null の場合は ID 昇順にフォールバックする", () => {
+    it("cpm とコンテキストがない場合は ID 順にフォールバックする", () => {
       const result = orderReadyIds(["C", "A", "B"], null, "critical-first");
       expect(result).toEqual(["A", "B", "C"]);
     });
@@ -184,7 +192,7 @@ describe("selectNextTask", () => {
     expect(selectNextTask([], null, "critical-first")).toBeNull();
   });
 
-  it("fifo の場合は ID 昇順の先頭タスクを返す", () => {
+  it("コンテキストがない fifo は ID 順の先頭タスクを返す", () => {
     expect(selectNextTask(["C", "A", "B"], null, "fifo")).toBe("A");
   });
 
@@ -238,6 +246,37 @@ describe("buildReadySnapshot", () => {
       expect(snapshot.tasks[0].critical_first_rank).toBe(1);
       expect(snapshot.tasks[0].fifo_rank).toBe(2);
       expect(snapshot.tasks[0].cpm?.slack).toBe(0);
+      const events = [
+        {
+          event: {
+            v: 1 as const,
+            type: "reopen" as const,
+            task_id: "B",
+            ts: "2026-12-01T00:00:00Z",
+            by: "test",
+            msg: "reopen",
+          },
+        },
+        {
+          event: {
+            v: 1 as const,
+            type: "reopen" as const,
+            task_id: "A",
+            ts: "2026-12-02T00:00:00Z",
+            by: "test",
+            msg: "reopen",
+          },
+        },
+      ];
+      const fifoSnapshot = buildReadySnapshot(
+        projectPath,
+        makeSchedule(dir),
+        ["A", "B"],
+        cpm,
+        events,
+      );
+      expect(fifoSnapshot.strategies.fifo.ordered_task_ids).toEqual(["B", "A"]);
+      expect(fifoSnapshot.tasks.find((task) => task.id === "B")?.fifo_rank).toBe(1);
     } finally {
       process.chdir(originalCwd);
       rmSync(dir, { recursive: true, force: true });

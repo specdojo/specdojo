@@ -40,9 +40,45 @@ SpecDojo の導入から始め、オーケストレーターとの対話を通�
 - オーケストレーターの起動や安全設計は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] を参照してください。
 - 隔離実行の詳細は [[specdojo:exec-worktree-guide|exec worktree運用ガイド]]、ブランチ運用規則は [[specdojo:branch-workflow-guide|ブランチワークフローガイド]] を参照してください。
 
+## 前提
+
+### OS ごとの準備
+
+SpecDojo の最低要件は Node.js 22.17 以上です。npm を含めて <https://nodejs.org/en/download> から導入し、`node --version` と `npm --version` で確かめます。Linux・WSL では、同ページの nvm などの手順で要件を満たす版を選びます。
+
+| 環境                | 入れておくもの                                                                                                                                                          | 入れ方の例                                                                                                                                                                                                                                                                                                               | 確かめ方（SpecDojo 導入後）                                                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| macOS               | Node.js と npm、Git、agent CLI。セッションを保つ場合は tmux                                                                                                             | Node.js は上の公式ページから。Homebrew（<https://brew.sh/>）を入れた端末で `brew install git`。tmux を使う場合は `brew install tmux`。Git の設定と agent CLI は下記                                                                                                                                                      | `npx specdojo doctor`。tmux を使う場合は `npx specdojo doctor --tmux`                                                                                           |
+| Windows ＋ Git Bash | Windows 版の Node.js と npm、Git for Windows（Git Bash を含む）、agent CLI                                                                                              | Node.js は上の公式ページ、Git は <https://gitforwindows.org/> から導入し、Git Bash を開く。Git の設定と agent CLI は下記。長いパスと改行は「Windows と Git Bash で使う」を参照                                                                                                                                           | Git Bash で `npx specdojo doctor`。tmux は使わない                                                                                                              |
+| Linux・WSL          | Linux 側の Node.js と npm、Git、agent CLI。セッションを保つ場合は tmux                                                                                                  | Ubuntu・Debian の例は `sudo apt install git`、tmux を使う場合は `sudo apt install tmux`。ほかのディストリビューションは対応するパッケージ管理を使う。Git の設定と agent CLI も Linux 側で行う                                                                                                                            | Linux・WSL の端末で `npx specdojo doctor`。tmux を使う場合は `npx specdojo doctor --tmux`                                                                       |
+| Dev Container       | 初期導入・doctor 用のホストの Node.js と npm・Git・agent CLI、Docker。コンテナ内の Node.js と npm・Git・agent CLI。ホストで tmux を使う場合は tmux と Dev Container CLI | macOS・Windows は Docker Desktop（WSL では WSL 連携を有効化）、Linux は Docker Engine を導入する（<https://docs.docker.com/get-docker/>）。Dev Container CLI は `npm install -g @devcontainers/cli`。VS Code で開くだけなら CLI は省略できる。`init` が生成するコンテナには Node.js・Git と選んだ provider の CLI が入る | ホストで `npx specdojo doctor --devcontainer`、ホストの tmux も使うなら `npx specdojo doctor --devcontainer --tmux`。コンテナに入った後は `npx specdojo doctor` |
+
+Dev Container のホスト用 tmux は macOS・Linux・WSL で使います。導入例は各 OS の行を参照してください。CLI の詳細は <https://github.com/devcontainers/cli>、コンテナの構成と入り方は [[specdojo:remote-host-development-guide|常時稼働ホストでの開発ガイド]] を参照してください。コンテナ内でも、次の Git 設定と agent のログインを確かめます。
+
+### Git の名前とメール
+
+commit を作る利用者が、作業する環境の端末で設定します。例の名前とメールは自分の値に置き換えてください。
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+### agent CLI の導入とログイン
+
+オーケストレーターと executor に選ぶ provider の CLI を、実行する環境に少なくとも 1 つ導入します。別の provider を割り当てる場合は、その CLI も必要です。次は doctor の案内に合わせた npm での導入例です（公式手順を 2026-12-04 に確認）。
+
+| CLI         | 導入例                                     | ログイン                                                                                           | 公式手順                                                                                                       |
+| ----------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Claude Code | `npm install -g @anthropic-ai/claude-code` | `claude` を起動し、初回の案内に従ってブラウザーでログインする。再ログインはセッション内の `/login` | <https://code.claude.com/docs/en/setup#install-with-npm>、<https://code.claude.com/docs/en/quickstart>         |
+| Codex       | `npm install -g @openai/codex`             | `codex` を起動して「Sign in with ChatGPT」を選び、案内に従ってログインする                         | <https://github.com/openai/codex#installing-and-running-codex-cli>、<https://developers.openai.com/codex/cli/> |
+| OpenCode    | `npm install -g opencode-ai`               | `opencode` を起動し、`/connect` で provider を選んで、その認証手順（API キーの入力など）に従う     | <https://opencode.ai/docs/>                                                                                    |
+
+`doctor` は Node.js の版、Git の名前とメール、agent CLI の `--version` などを確かめます。agent のログイン状態や API の利用可否までは確かめないため、利用者が選んだ CLI を起動して認証を済ませてください。
+
 ## 1. 導入とオーケストレーターの起動
 
-Node.js 22.17 以上と Git を用意します。SpecDojo は、成果物の更新、登録簿の状態遷移、実行記録をプロダクトの Git 履歴に混ぜないため、**別リポジトリ構成（Detached Unit）** を基本とします。
+SpecDojo は、成果物の更新、登録簿の状態遷移、実行記録をプロダクトの Git 履歴に混ぜないため、**別リポジトリ構成（Detached Unit）** を基本とします。
 
 ```text
 landing-page-workspace/
@@ -62,8 +98,7 @@ OS 側の設定は管理者の権限が必要です。レジストリ `HKEY_LOCA
 #### 前提
 
 - ワークスペースディレクトリに既存のプロダクトリポジトリ `landing-page/` があること。
-- Node.js 22.17 以上、npm、Git が利用可能であること。
-- オーケストレーターに使う AI provider（Claude Code、Codex、OpenCode など）の CLI が導入・ログイン済みであること。
+- 冒頭の「前提」に従い、使う OS の準備・Git の設定・agent CLI のログインを済ませていること。SpecDojo 導入後に同節の doctor コマンドで確かめます。
 
 #### 導入と起動コマンド（本文）
 
@@ -169,39 +204,36 @@ landing-page-specdojo/
 
 ### 1.2. 使う環境のパターン
 
-`init` では、Dev Container を使うかと、tmux でセッションを保つかを選びます。組み合わせは次の 7 つです。最初に `npx specdojo doctor` で前提（Node.js・Git の名前とメール・agent の CLI、パターンに応じて Docker・Dev Container CLI・tmux）を確かめ、足りないものは表示される入れ方で入れます。
+`init` では、Dev Container を使うかと、tmux でセッションを保つかを選びます。組み合わせは次の 7 つです。必要な道具の導入と doctor による確認は、冒頭の「前提」を参照してください。
 
-| パターン              | `init` の答え・オプション                            | 前提の確かめ                                | 作られるもの・入り方                                                                                                                                           |
-| --------------------- | ---------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dev Container         | `--devcontainer --devcontainer-preset minimal`       | `npx specdojo doctor --devcontainer`        | `.devcontainer/`。VS Code の「Dev Containers: Reopen in Container」で開く                                                                                      |
-| Dev Container ＋ tmux | `--devcontainer`（recommended と full は tmux 込み） | `npx specdojo doctor --devcontainer --tmux` | `.devcontainer/` と `.specdojo/host/devcontainer-tmux.sh`。常時稼働ホストでの使い方は [[specdojo:remote-host-development-guide\|常時稼働ホストでの開発ガイド]] |
-| macOS                 | 既定（Dev Container・tmux とも使わない）             | `npx specdojo doctor`                       | 手元の端末でそのまま使う                                                                                                                                       |
-| macOS ＋ tmux         | `--tmux`                                             | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
-| WSL                   | 既定                                                 | `npx specdojo doctor`                       | WSL の端末でそのまま使う                                                                                                                                       |
-| WSL ＋ tmux           | `--tmux`                                             | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
-| Windows ＋ Git Bash   | `--no-tmux`                                          | `npx specdojo doctor`                       | Git Bash の端末でそのまま使う。手順と注意は「Windows と Git Bash で使う」                                                                                      |
+| パターン              | `init` の答え・オプション                            | 作られるもの・入り方                                                                                                                                           |
+| --------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dev Container         | `--devcontainer --devcontainer-preset minimal`       | `.devcontainer/`。VS Code の「Dev Containers: Reopen in Container」で開く                                                                                      |
+| Dev Container ＋ tmux | `--devcontainer`（recommended と full は tmux 込み） | `.devcontainer/` と `.specdojo/host/devcontainer-tmux.sh`。常時稼働ホストでの使い方は [[specdojo:remote-host-development-guide\|常時稼働ホストでの開発ガイド]] |
+| macOS                 | 既定（Dev Container・tmux とも使わない）             | 手元の端末でそのまま使う                                                                                                                                       |
+| macOS ＋ tmux         | `--tmux`                                             | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
+| WSL                   | 既定                                                 | WSL の端末でそのまま使う                                                                                                                                       |
+| WSL ＋ tmux           | `--tmux`                                             | `.specdojo/host/local-tmux.sh`。`bash .specdojo/host/local-tmux.sh` でセッションに入る                                                                         |
+| Windows ＋ Git Bash   | `--no-tmux`                                          | Git Bash の端末でそのまま使う。手順と注意は「Windows と Git Bash で使う」                                                                                      |
 
 どのパターンでも、最初の 10 分の目標は「最初の todo を起票し、agent に 1 件流す」ことです。
 
 ```bash
-npx specdojo doctor --tmux          # パターンに合わせてオプションを変える
 npx specdojo init --tmux            # 対話で答えてもよい
 bash .specdojo/host/local-tmux.sh   # tmux のパターンだけ。抜けるときは Ctrl-b d
 npm run orch:opus                   # オーケストレーターに「最初の todo を起票して流して」と頼む
 ```
 
 - tmux のパターンでは、端末を閉じたり接続が切れたりしても、セッションの中で流したオーケストレーターや `exec run` が続きます。入り直すときは同じスクリプトを流します。
-- WSL では、作業ツリーを Windows 側（`/mnt/c` の下）ではなく Linux 側のホーム（例: `~/src`）に置きます。`/mnt/c` の下は遅く、ファイルの権限で詰まりやすいためです。`doctor` はこれを警告します。Dev Container を使う場合は、Docker Desktop の WSL 連携を有効にします。
-- macOS で tmux を入れるには `brew install tmux`、WSL・Linux では `sudo apt install tmux` を使います。
+- WSL では、作業ツリーを Windows 側（`/mnt/c` の下）ではなく Linux 側のホーム（例: `~/src`）に置きます。`/mnt/c` の下は遅く、ファイルの権限で詰まりやすいためです。`doctor` はこれを警告します。
 
 ### 1.3. Windows と Git Bash で使う
 
-WSL を入れずに、Git for Windows に付く Git Bash で使えます。Node.js は Windows 版（22.13 以上）を入れ、Git Bash から `node` と `npm` が引けることを確かめます。
+WSL を入れずに、Git for Windows に付く Git Bash で使えます。導入する道具と確かめ方は、冒頭の「前提」の Windows の行を参照してください。
 
 ```bash
 git config --global core.longpaths true   # clone の前に 1 回だけ
 git config --global core.autocrlf false   # 改行は .gitattributes に任せる
-npx specdojo doctor
 npx specdojo init --yes --no-tmux         # tmux は Git Bash に無いため使わない
 ```
 

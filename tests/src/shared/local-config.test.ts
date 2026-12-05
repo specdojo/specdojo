@@ -1,13 +1,15 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildExecutorEvidence } from "../../../src/exec/evidence.js";
 import { worktreeBuildEnvironment } from "../../../src/exec/worktree.js";
 import {
   formatConfigShow,
   LOCAL_CONFIG_ENV,
+  LOCAL_CONFIG_NONE,
   localConfigEnvironment,
+  resolveLocalConfigFiles,
   resolveLocalConfigPath,
 } from "../../../src/shared/local-config.js";
 import { loadConfig, requireRepoRoot } from "../../../src/shared/specdojo-config.js";
@@ -254,20 +256,50 @@ describe("loadConfig with a local external_projects override", () => {
   });
 });
 
-describe("resolveLocalConfigPath", () => {
-  it("never trusts a file of the same name inside a linked worktree", () => {
+describe("resolveLocalConfigPath and resolveLocalConfigFiles", () => {
+  it("falls back to the main working tree's file when a linked worktree has none", () => {
     const mainLocal = writeLocal(root, { version: 1, projects: {} });
-    const worktree = makeLinkedWorktree("task-1");
-    writeLocal(worktree, { version: 1, projects: {} });
+    const worktree = makeLinkedWorktree("prj-wt");
 
     expect(resolveLocalConfigPath(worktree, {})).toBe(mainLocal);
+    expect(resolveLocalConfigFiles(worktree, {})).toEqual([{ path: mainLocal, source: "main" }]);
   });
 
-  it("uses the path passed in the environment inside a linked worktree", () => {
+  it("layers a linked worktree's own file on top of the main working tree's file", () => {
+    const mainLocal = writeLocal(root, { version: 1, projects: {} });
+    const worktree = makeLinkedWorktree("prj-wt");
+    const wtLocal = writeLocal(worktree, { version: 1, projects: {} });
+
+    expect(resolveLocalConfigPath(worktree, {})).toBe(wtLocal);
+    expect(resolveLocalConfigFiles(worktree, {})).toEqual([
+      { path: mainLocal, source: "main" },
+      { path: wtLocal, source: "worktree" },
+    ]);
+  });
+
+  it("uses the path passed in the environment inside a linked worktree over both files", () => {
+    writeLocal(root, { version: 1, projects: {} });
     const worktree = makeLinkedWorktree("task-1");
+    writeLocal(worktree, { version: 1, projects: {} });
     const passed = writeLocal(join(parent, "elsewhere"), { version: 1, projects: {} });
 
     expect(resolveLocalConfigPath(worktree, { [LOCAL_CONFIG_ENV]: passed })).toBe(passed);
+    expect(resolveLocalConfigFiles(worktree, { [LOCAL_CONFIG_ENV]: passed })).toEqual([
+      { path: passed, source: "env" },
+    ]);
+  });
+
+  it("disables local config lookup in a linked worktree when the environment is none", () => {
+    writeLocal(root, { version: 1, projects: {} });
+    const worktree = makeLinkedWorktree("task-1");
+    writeLocal(worktree, { version: 1, projects: {} });
+
+    expect(resolveLocalConfigPath(worktree, { [LOCAL_CONFIG_ENV]: LOCAL_CONFIG_NONE })).toBe(
+      LOCAL_CONFIG_NONE,
+    );
+    expect(resolveLocalConfigFiles(worktree, { [LOCAL_CONFIG_ENV]: LOCAL_CONFIG_NONE })).toEqual(
+      [],
+    );
   });
 
   it("ignores the environment in a main working tree", () => {
@@ -288,14 +320,150 @@ describe("resolveLocalConfigPath", () => {
 });
 
 describe("localConfigEnvironment", () => {
-  it("passes the main tree's local config to a worktree child, and nothing without one", () => {
+  it("passes none when no local config exists so a task worktree file is ignored", () => {
     const worktree = makeLinkedWorktree("task-1");
-    expect(localConfigEnvironment(worktree, {})).toEqual({});
+    expect(localConfigEnvironment(root, {})).toEqual({ [LOCAL_CONFIG_ENV]: LOCAL_CONFIG_NONE });
+    expect(worktreeBuildEnvironment(worktree)[LOCAL_CONFIG_ENV]).toBe(LOCAL_CONFIG_NONE);
 
     const mainLocal = writeLocal(root, { version: 1, projects: {} });
 
-    expect(localConfigEnvironment(worktree, {})).toEqual({ [LOCAL_CONFIG_ENV]: mainLocal });
+    expect(localConfigEnvironment(root, {})).toEqual({ [LOCAL_CONFIG_ENV]: mainLocal });
     expect(worktreeBuildEnvironment(worktree)[LOCAL_CONFIG_ENV]).toBe(mainLocal);
+  });
+
+  it("passes both layers when invoked from a permanent worktree and ignores the task worktree's file", () => {
+    const mainLocal = writeLocal(root, { version: 1, projects: {} });
+    const permWorktree = makeLinkedWorktree("specdojo-prj-0001");
+    const permLocal = writeLocal(permWorktree, { version: 1, projects: {} });
+    const taskWorktree = makeLinkedWorktree("task-1");
+    writeLocal(taskWorktree, { version: 1, projects: {} });
+
+    const expected = `${mainLocal}${delimiter}${permLocal}`;
+    expect(localConfigEnvironment(permWorktree, {})).toEqual({ [LOCAL_CONFIG_ENV]: expected });
+    expect(worktreeBuildEnvironment(taskWorktree, permWorktree)[LOCAL_CONFIG_ENV]).toBe(expected);
+    expect(worktreeBuildEnvironment(taskWorktree)[LOCAL_CONFIG_ENV]).toBe(mainLocal);
+  });
+});
+
+describe("loadConfig layering in a linked worktree", () => {
+  it("keeps behavior and config show output unchanged when the worktree has no local config", () => {
+    const mainLocal = writeLocal(root, {
+      version: 1,
+      projects: { "prj-0001": { repos: [{ name: "app1", path: "../app1-alt" }] } },
+    });
+    const worktree = makeLinkedWorktree("prj-wt");
+    writeJson(join(worktree, ".specdojo", "specdojo.config.json"), {
+      version: 1,
+      current_project: "prj-0001",
+      projects: {
+        "prj-0001": {
+          base_path: "docs/ja/projects/prj-0001",
+          repos: [{ name: "app1", path: "../app1", integration_branch: "main" }],
+        },
+      },
+    });
+
+    const output = formatConfigShow(loadConfig(worktree));
+
+    expect(output).toBe(
+      [
+        `config: ${join(worktree, ".specdojo", "specdojo.config.json")}`,
+        `local-config: ${mainLocal}`,
+        "local-override: projects.prj-0001.repos[app1].path = ../app1-alt (local; shared: ../app1)",
+        "project: prj-0001",
+        "  repo app1: ../app1-alt (local; shared: ../app1)",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  it("layers worktree keys over main keys and shows origins in config show", () => {
+    mkdirSync(join(parent, "cust-default"), { recursive: true });
+    mkdirSync(join(parent, "cust-main"), { recursive: true });
+    mkdirSync(join(parent, "cust-wt"), { recursive: true });
+    const fast = join(parent, "fast");
+    const mainLocal = writeLocal(root, {
+      version: 1,
+      sync_worktree_root: fast,
+      projects: {
+        "prj-0001": {
+          repos: [
+            { name: "app1", path: "../app1-alt" },
+            { name: "tools", path: "../tools" },
+          ],
+        },
+      },
+      external_projects: {
+        customer: { path: "../cust-main" },
+      },
+    });
+    const worktree = makeLinkedWorktree("prj-wt");
+    writeJson(join(worktree, ".specdojo", "specdojo.config.json"), {
+      version: 1,
+      current_project: "prj-0001",
+      projects: {
+        "prj-0001": {
+          base_path: "docs/ja/projects/prj-0001",
+          repos: [{ name: "app1", path: "../app1", integration_branch: "main" }],
+        },
+      },
+      external_projects: {
+        customer: { path: "../cust-default", project_id: "prj-cust" },
+      },
+    });
+    const wtLocal = writeLocal(worktree, {
+      version: 1,
+      external_projects: {
+        customer: { path: "../cust-wt" },
+      },
+    });
+
+    const loaded = loadConfig(worktree);
+    expect(loaded.syncWorktreeRoot).toBe(fast);
+    expect(loaded.config?.projects["prj-0001"].repos).toEqual([
+      { name: "app1", path: "../app1-alt", integration_branch: "main" },
+      { name: "tools", path: "../tools" },
+    ]);
+    expect(loaded.config?.external_projects).toEqual({
+      customer: { path: "../cust-wt", project_id: "prj-cust" },
+    });
+
+    const output = formatConfigShow(loaded);
+    expect(output).toBe(
+      [
+        `config: ${join(worktree, ".specdojo", "specdojo.config.json")}`,
+        `local-config: ${mainLocal} (main)`,
+        `local-config: ${wtLocal} (worktree)`,
+        "local-override: projects.prj-0001.repos[app1].path = ../app1-alt (local: main; shared: ../app1)",
+        "local-override: projects.prj-0001.repos[tools] = ../tools (local: main; added)",
+        "local-override: external_projects.customer.path = ../cust-wt (local: worktree; shared: ../cust-default)",
+        `local-override: sync_worktree_root = ${fast} (local: main)`,
+        "project: prj-0001",
+        "  repo app1: ../app1-alt (local: main; shared: ../app1)",
+        "  repo tools: ../tools (local: main; added)",
+        "external_projects",
+        "  external customer: ../cust-wt (local: worktree; shared: ../cust-default)",
+        "",
+      ].join("\n"),
+    );
+  });
+
+  it("rejects sync_worktree_root inside a linked worktree's local config", () => {
+    const worktree = makeLinkedWorktree("prj-wt");
+    writeJson(join(worktree, ".specdojo", "specdojo.config.json"), {
+      version: 1,
+      current_project: "prj-0001",
+      projects: { "prj-0001": {} },
+    });
+    const wtLocal = writeLocal(worktree, {
+      version: 1,
+      sync_worktree_root: join(parent, "fast"),
+    });
+
+    expect(() => loadConfig(worktree)).toThrow(wtLocal);
+    expect(() => loadConfig(worktree)).toThrow(
+      /sync_worktree_root can only be set in the main working tree's \.specdojo\/specdojo\.local\.config\.json/,
+    );
   });
 });
 

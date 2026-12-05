@@ -3,7 +3,7 @@ import * as path from "node:path";
 import {
   SHARED_CONFIG_RELATIVE_PATH,
   readMarkdownDocId,
-  resolveLocalConfigPath,
+  resolveLocalConfigPaths,
   resolveMainWorkingTreeRoot,
   type Warn,
 } from "./product-repos.js";
@@ -61,20 +61,24 @@ export function loadExternalProjectLinkSources(
   const shared = readJson(path.join(workspaceRoot, SHARED_CONFIG_RELATIVE_PATH), warn);
   const sharedExternal =
     isRecord(shared) && isRecord(shared.external_projects) ? shared.external_projects : {};
-  const local = readJson(resolveLocalConfigPath(workspaceRoot, env), warn);
-  const localExternal =
-    isRecord(local) && isRecord(local.external_projects) ? local.external_projects : {};
 
   const merged = new Map<string, Record<string, unknown>>();
   for (const [alias, entry] of Object.entries(sharedExternal)) {
     if (isRecord(entry)) merged.set(alias, { ...entry });
   }
-  for (const [alias, entry] of Object.entries(localExternal)) {
-    if (!isRecord(entry)) continue;
-    const base = merged.get(alias);
-    // 共有の別名はローカルで path だけを差し替えられる（CLI と同じ）。
-    if (base) base.path = entry.path ?? base.path;
-    else merged.set(alias, { ...entry });
+  for (const localPath of resolveLocalConfigPaths(workspaceRoot, env)) {
+    const local = readJson(localPath, warn);
+    const localExternal =
+      isRecord(local) && isRecord(local.external_projects) ? local.external_projects : {};
+    for (const [alias, entry] of Object.entries(localExternal)) {
+      if (!isRecord(entry)) continue;
+      const isShared = Object.hasOwn(sharedExternal, alias);
+      const base = merged.get(alias);
+      // 共有の別名はローカルで path だけを差し替えられる（CLI と同じ）。
+      if (isShared && base) base.path = entry.path ?? base.path;
+      else if (base) merged.set(alias, { ...base, ...entry });
+      else merged.set(alias, { ...entry });
+    }
   }
 
   const identityRoot = resolveMainWorkingTreeRoot(workspaceRoot);

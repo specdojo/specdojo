@@ -17,6 +17,8 @@ routineは、既存の未完了Schedule/Register項目を探索するほか、�
 
 `grade run` は選んだ文書を単段の pipeline で通しで評価し、定期実行は `job-grade-kata` / `job-grade-deliverable` を routine から起動して行います。`grade list` / `plan` / `apply` / `validate` / `result` などの部品も個別に使えます。成果物の grade には project の `catalog_path` が必要です。1 文書の最小手順は [CLI コマンドリファレンス](../references/command-reference.md#81-npm-package-で-1-文書を評価する)を参照してください。
 
+夜間実行での routine・Job・`orchestrator night` の役割と手動実行との使い分けは [[specdojo:register-operation-guide|登録簿運用ガイド]] の「完了条件を承認して夜間 queue に入れる」を参照してください。
+
 **対象読者**
 
 - 日次スイープや夜間バッチなど、時刻条件で繰り返す作業を運用する開発者、運用者
@@ -161,6 +163,12 @@ action:
 ```
 
 Job Definition を持たないため、job run と evidence は作られません。成功時の実行履歴は端末側の `routine-runs.jsonl` にだけ残ります。失敗時の保存先は次節の規則に従います。agent を呼ぶ処理や成果物を変更する処理には使わず、`kind: job` を使います。
+
+#### 1.3.1. 根拠が変わった文書の朝報告
+
+`rtn-trace-stale-report` は同じ形で毎朝 6 時に `trace stale --report` を起動し、根拠（`evidence_refs`）が変わった文書の一覧を `<execution_path>/reports/trace-stale/` の朝報告に書きます。5 時の `rtn-grade-recheck` の後に置き、夜の grade の `pass` で更新した記録を反映します。定義は `enabled: false` で置いてあり、有効にするかは人が決めます。
+
+朝報告の「根拠が変わった文書」に出た文書は、変わった根拠と commit を見て、直すなら edit と grade で、直さなくてよいなら `trace confirm <path> --reason <text> --by <name>` で記録を更新します。手順の詳細は [[specdojo:command-reference|コマンドリファレンス]] の「trace touched」を参照します。
 
 ### 1.4. grade の単段評価
 

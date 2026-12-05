@@ -1,0 +1,22 @@
+親の検証で落ちた 2 件（`typecheck` と `lint-ts`）の原因になっていたテストファイルを直しました。ファイル単体の型検査・ESLint・Prettier・単体テスト（12 件）は通りました。リポジトリ全体の `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` は親 runner がこのあと実行するので、まだ確定していません。
+
+**変更したファイル**
+
+- `tests/src/commands/deprecated-options.test.ts`
+  - **`lint-ts` の対処（7 行と 11 行）**: `import()` で書いていた型の注釈をやめ、ファイル冒頭で型だけを読み込む形（`import type * as ChildProcessModule` と `import type * as SpecDojoConfigModule`）に変えました。既存のテスト `tests/src/exec/post-integration.test.ts` と同じ書き方です。
+  - **`typecheck` の対処（29 行）**: `vi.spyOn` に型引数 `write` を渡すのをやめ、`stderr` の型を `MockInstance<typeof process.stderr.write>` にしました。spy の作り方は既存のテストと同じ `vi.spyOn(process.stderr, "write")` のままです。
+- 個票 `pjr-41ms-deprecate-compat-aliases.md`
+  - 残っていた `_TODO_` 2 か所（概要と関連ドキュメント）を埋めました。
+  - 対応結果に今回の再開での修正内容を書き足しました。
+
+**確認したこと**
+
+- `npx tsc --noEmit -p tsconfig.test.json`: エラーなし
+- 対象ファイルへの ESLint と Prettier: 成功
+- `npx vitest run tests/src/commands/deprecated-options.test.ts`: 12 件成功
+- 個票への Prettier: 成功
+- `npm run validate:history-links`: すべて valid と表示され、エラーの行はありませんでした（パイプ経由で実行したため、終了コードそのものは確かめていません）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"親の検証で落ちた typecheck（`vi.spyOn` の型引数による TS2344）と lint-ts（`import()` の型注釈が `consistent-type-imports` に当たる）を、tests/src/commands/deprecated-options.test.ts を既存のテストの書き方に合わせて直した（`import type * as` と `MockInstance`）。あわせて個票に残っていた `_TODO_` 2 か所（概要と関連ドキュメント）を埋め、対応結果に今回の再開での修正を書き足した。リポジトリ全体の typecheck・lint:ts・test:unit は親 runner が実行する。","handoff":["再開（2026-12-04）: tests/src/commands/deprecated-options.test.ts の型注釈と import を直した。ファイル単体の tsc（`tsconfig.test.json`）・ESLint・Prettier・vitest（12 件）は成功。リポジトリ全体の typecheck・lint:ts・test:unit は親 runner が確かめる。"],"validations":[{"command":"npx prettier --check tests/src/commands/deprecated-options.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-41ms-deprecate-compat-aliases.md","status":"passed","summary":"変更した 2 ファイルとも整形済み"},{"command":"npm run validate:history-links","status":"passed","summary":"すべて valid と表示され、エラーの行はない。パイプ経由で実行したため終了コードは確かめていない"}]}
+</specdojo_executor_evidence>

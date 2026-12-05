@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_223add8894664227bfb3a29aa528cd49
+  ts: "2026-12-04T22:42:42Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: BPS と sf-index・bes-index の grade し直しで残った major を直す
+    - field: description
+      from: ""
+      to: AK5V の後の grade し直し（run id ak5v-after-2026-12-05）で残った BPS 12 文書と sf-index・bes-index の major を直す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: AK5V の後の grade し直しで残った major を直す todo を起票して流す。担当は BA、期限は 12/17","grade し直しの結果（run id ak5v-after-2026-12-05・ak5v-after-2026-12-05-r2）: BPS の 29 文書は pass 16・needs-work 13、major 23 件。sf-index は major 4 件、bes-index は major 5 件","bes-index の major の多くは、後で更新された cdfd-overview の P-05 の起点（定時の起動・人の即時実行の指示）と P-11 の経路（登録項目の完了照合）が、起点の一覧に入っていないという指摘","AK5V の個票の対応結果（照合表・留保の結果・major の扱いの表）を前提とし、そこで「直さない」とした扱いを覆す必要はない"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-AK5V"]'
+- v: 1
+  id: reg_2a748883c19e48c4b7b52c8a2ffae6c7
+  ts: "2026-12-04T22:43:29Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_223add8894664227bfb3a29aa528cd49
+- v: 1
+  id: reg_4508665be2c4447e8729c43e25f0e906
+  ts: "2026-12-04T23:00:01Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2a748883c19e48c4b7b52c8a2ffae6c7
+- v: 1
+  id: reg_e95a252bab2e4b4f996fba4dbeda3ff6
+  ts: "2026-12-04T23:28:51Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（対応表に 32 件の扱いと根拠があり、統合 commit 8fc4958ac5 で CDFD・カタログ・文書の status を変えていない。親の検証は統合で通った）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: major 32 件を 1 件ずつ扱い、17 件を直した。grade し直し（run id rhy2-after-2026-12-05）で、直した 7 文書の major は 28 件から 6 件に減り、bps-deprecation-process・bps-derived-project-scoped・bps-register-required・bps-routine-register-schedule-cycle が pass になった。残る 6 件のうち 5 件は個票で判断待ちとした指摘（bes-index の PO・QE の確認の記録、bps-parallel-required の仮定、sf-index の Q-02）で、1 件（sf-index の orchestrator watch-* のコマンドが機能の行にない）は新しい指摘
+  previous_event_id: reg_4508665be2c4447e8729c43e25f0e906

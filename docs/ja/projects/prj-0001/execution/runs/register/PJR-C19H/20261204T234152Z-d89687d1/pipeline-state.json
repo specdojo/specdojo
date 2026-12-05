@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-C19H",
+  "run_id": "pjr-c19h-20261204T234152Z-d89687d1",
+  "updated_at": "2026-12-04T23:45:07.173Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T23:43:23.246Z",
+      "completed_at": "2026-12-04T23:44:27.905Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-C19H/20261204T234152Z-d89687d1/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-04T23:44:46.683Z",
+      "completed_at": "2026-12-04T23:44:46.683Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-C19H/20261204T234152Z-d89687d1/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T23:42:40.664Z",
+      "completed_at": "2026-12-04T23:43:23.243Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T23:44:46.692Z",
+      "completed_at": "2026-12-04T23:45:07.173Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-C19H/20261204T234152Z-d89687d1/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-C19H/20261204T234152Z-d89687d1/result.md"
+  }
+}

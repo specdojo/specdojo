@@ -2,9 +2,9 @@
 id: cdfd-uc-routine-grade-criteria
 document: cdfd-uc-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
-graded_at: "2026-11-30T16:03:40.897Z"
+graded_at: "2026-12-04T10:57:33.022Z"
 graded_by: sol-review-executor
-content_hash: 1e37477a7a3458bdb5b8123bc8fe864c48e1967271fbf4a9a992d0835350d592
+content_hash: 40bec914234190dff769c9d371e967c94d27b11f89c3faea79ffa42a9898f031
 summary:
   satisfied: 1
   unsatisfied: 3
@@ -18,21 +18,21 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: サイクル到来後の routine 定義判定から job run 生成へ至る流れを、プロセス領域に対応する表と図または特定された共用処理の正本で確認できない。
+    reason: job run の生成を担う参加単位の責務と生成の受け渡しが、役割表と図に明示されていない。
   - id: DC-002
     text: 各プロセス領域とデータストア（定期実行定義、ジョブ定義、job run、実行記録、稼働構成など）の読み書き、および委譲先（register/schedule）との境界が識別できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: unsatisfied
-    reason: 次回判定に使う routine 実行状態の保持先・読取元・更新主体が明確でなく、各領域との読み書きの対応を確認できない。
+    reason: P-05 が実行記録から今回の機会に対応する job run を読み取って照合する利用と線が不足している。
   - id: DC-003
     text: busy 時のスキップ、利用制限、重複実行防止、取りこぼし検知などの分岐と次回判定の記録が確認できること
     roles:
       - QE
     viewpoint: vp-qe-omissions-consistency
     status: unsatisfied
-    reason: busy・利用制限・重複防止の記述はあるが、取りこぼし検知の入力と分岐、非起動経路ごとの記録有無、次回判定記録への接続が確認できない。
+    reason: 取りこぼし検知と既存 job run による重複実行防止について、要求の採否と次回判定への接続が本文に示されていない。
   - id: DC-004
     text: 自動運転の許容範囲、人間による停止・再開介入の境界が承認できること
     roles:

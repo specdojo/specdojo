@@ -29,10 +29,10 @@ Civic Tech Starter Guide
 
 **次に読む文書**
 
-- 型の 4 つの種類（rulebook・recipe・sample・template）の使い分けは [[specdojo:kata-guide|実践の型活用ガイド]] を参照してください。
+- 型の 4 つの種類（rulebook・recipe・sample・template）の使い分けは [[specdojo:kata-guide|型の活用ガイド]] を参照してください。
 - 判断ややることの記録の付け方は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
 - オーケストレーターとの対話の進め方は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] を参照してください。
-- 既存のシステムから文書を起こす進め方（`retrofit`）は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+- 既存のシステムから文書を起こす進め方（`retrofit`）は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
 **この文書で使う言葉**
 
@@ -50,7 +50,7 @@ Civic Tech Starter Guide
 | epic               | まとまった成果物を作るときに、いくつもの todo をひとまとめにして進み具合を見る入れ物。最初は使わなくてよい | [[specdojo:register-operation-guide\|登録簿運用ガイド]]                 |
 | `exec run`         | 登録簿の todo を、agent に実行させる SpecDojo のコマンド。オーケストレーターが使う                         | [[specdojo:command-reference\|CLI コマンドリファレンス]]                |
 | `ready`            | 文書が確定したことを表す状態。人だけが指示でき、agent は付けられない                                       | [[specdojo:document-metadata-standard\|ドキュメントメタ情報標準]]       |
-| rulebook           | ある種類の文書に「何をどんな形で書くか」を定めた決まり。agent が文書を作るときの拠りどころ                 | [[specdojo:kata-guide\|実践の型活用ガイド]]                             |
+| rulebook           | ある種類の文書に「何をどんな形で書くか」を定めた決まり。agent が文書を作るときの拠りどころ                 | [[specdojo:kata-guide\|型の活用ガイド]]                                 |
 | agent              | 文書やプログラムを実際に作る AI。決まりに沿って書き、人が確かめる                                          | [[specdojo:exec-operation-guide\|exec 運用ガイド]]                      |
 | オーケストレーター | 利用者と話して依頼を聞き、起票や agent の実行を進める対話の AI                                             | [[specdojo:orchestrator-operation-guide\|オーケストレーター運用ガイド]] |
 

@@ -1,6 +1,7 @@
 import { type Command, Option } from "commander";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import { warnDeprecated } from "../shared/deprecation.js";
 import { loadConfig, loadEnv, specdojoRootDir } from "../shared/specdojo-config.js";
 import type { SpecDojoConfig, SpecDojoProjectConfig } from "../shared/specdojo-config.js";
 import { spawnInvocation } from "../shared/platform-spawn.js";
@@ -208,7 +209,7 @@ export function registerBuildCommand(program: Command): void {
         .conflicts("scope"),
     )
     .addOption(
-      new Option("--scope <scope>", "Compatibility alias for --only (all runs every default step)")
+      new Option("--scope <scope>", "Deprecated alias for --only (all runs every default step)")
         .choices(VALID_SCOPES)
         .hideHelp(),
     )
@@ -228,6 +229,14 @@ export function registerBuildCommand(program: Command): void {
     )
     .option("--dry-run", "Print commands without executing", false)
     .action((opts) => {
+      if (opts.scope !== undefined) {
+        warnDeprecated(
+          "build --scope",
+          opts.scope === "all"
+            ? "Omit --scope to run every default step (e.g. `specdojo build`)."
+            : `Use --only instead (e.g. \`specdojo build --only ${opts.scope}\`).`,
+        );
+      }
       const scope = (opts.only ?? opts.scope ?? "all") as BuildScope;
       const optionError =
         scope === "schedule" && !opts.track?.trim()

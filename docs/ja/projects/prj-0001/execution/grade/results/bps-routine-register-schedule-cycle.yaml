@@ -4,42 +4,42 @@ document: bps-routine-register-schedule-cycle
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 88
-graded_at: "2026-11-30T15:41:56.753Z"
-graded_by: opus-review-executor
-content_hash: 46a1be51585d716bc25f38b0e98136d8180bb3ebf8ef2771f6fb0299e713b395
+graded_at: "2026-12-04T23:22:29.665Z"
+graded_by: sol-review-executor
+content_hash: 2406f010b86a44ed5d0f9aa9c33c8c2864c220300077f9d4c81e8bedbc946b5a
 source_hashes:
   catalog-entry: 84f72ce3bb72c2b569c6164ebeab0609c4d33ea4af0e70427a1acf739cf4905f
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
-    score: 100
+    score: 94
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   consistency:
-    score: 63
+    score: 75
   architecture:
-    score: 100
+    score: 92
   usability:
     score: 88
   implementation:
-    score: 100
+    score: 88
   quality:
-    score: 81
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -59,17 +59,17 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -77,8 +77,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -86,8 +86,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -116,136 +116,233 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 6
+  major: 0
+  minor: 14
   note: 0
 findings:
   - id: F001
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 47
+    severity: minor
+    rule: vp-po-purpose-alignment
+    line: 8
     anchor: >-
-      | `S-01`      | `P-14-01`     | runner | 判定時刻または指定 ID、定期実行定義、実行状態            |
-      有効な定義について、経過時間の定義は前回の実行からの経過で、暦上の予定時刻の定義は処理済みの予定時刻と取りこぼしの扱いで、起動する実行機会を選ぶ。無効の定義は一括判定から外す。`T-02`
-      は指定した定義を一回選ぶ                                                                                                              
-      | 起動する実行機会（定義と予定時刻）が確定し、委譲の前に開始と予定時刻が実行状態に記録されている。対象 0 件なら終える | `E-01` |
+      - プロセス領域: Orchestrator
+      のオーケストレーター（`P-14`）のうち、定期起点の自動運転。自動運転では要求の決定（`P-14-02`）と引き継ぎの記録（`P-14-04`）は起動せず、要求の発行と結果の受け取り（`P-14-03`）が定時の起動を
+      routine 系へ渡す。実行機会の判定（`P-05-02`）と実行要求と結果の記録（`P-05-03`）は routine 系の個別プロセスであり、本書はそれを自動運転の流れとして記述する
     message: >-
-      処理の表の CDFD プロセス列が P-14-01〜P-14-04 を使っていますが、cdfd-overview（§3.7 と「Orchestrator による PDCA の調整」）は P-14 を分割しておらず、子プロセス
-      ID はカタログ dct-business-model-bps.yaml の overview にしかありません。CDFD に子プロセスを追加してから対応させるか、CDFD に合わせて P-14
-      で対応させてください。どちらもできない間は、差異を未決事項に挙げてください。
+      概要のプロセス領域を「`P-14` のうち定期起点の自動運転」としているが、cdfd-orchestrator の「適用範囲」は実行機会の判定（予定の時刻・取りこぼし・busy）を cdfd-routine の
+      `P-05-02` に委ねて `P-14` の対象外としている。本書の `S-01`〜`S-04` が `P-14` と
+      `P-05`（`P-05-02`・`P-05-03`）のどちらに属するかを決め、プロセス領域と対象外を上位文書に合わせて書き直す必要がある。
     message_ja: >-
-      処理の表の CDFD プロセス列が P-14-01〜P-14-04 を使っていますが、cdfd-overview（§3.7 と「Orchestrator による PDCA の調整」）は P-14 を分割しておらず、子プロセス
-      ID はカタログ dct-business-model-bps.yaml の overview にしかありません。CDFD に子プロセスを追加してから対応させるか、CDFD に合わせて P-14
-      で対応させてください。どちらもできない間は、差異を未決事項に挙げてください。
+      概要のプロセス領域を「`P-14` のうち定期起点の自動運転」としているが、cdfd-orchestrator の「適用範囲」は実行機会の判定（予定の時刻・取りこぼし・busy）を cdfd-routine の
+      `P-05-02` に委ねて `P-14` の対象外としている。本書の `S-01`〜`S-04` が `P-14` と
+      `P-05`（`P-05-02`・`P-05-03`）のどちらに属するかを決め、プロセス領域と対象外を上位文書に合わせて書き直す必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-conciseness
-    line: 94
-    anchor: >-
-      | _UNDECIDED_:
-      定期実行定義の集まり全体の重複起動に、見送りの方針を適用するか。現行は進行中の判定があると今回の判定を始めず、実行状態も更新しない                                                                                                                                                             
-      | 前提条件                   | 現行の動きのまま、今回の判定を始めない扱いとする                                                   |
+    rule: vp-ba-requirements-completeness
+    line: 29
+    anchor: "- 同じ定期実行定義の集まりについて、ほかの期日の判定が進行していない。進行中の場合は今回の判定を始めず、実行状態を更新しない。"
     message: >-
-      未決事項の最終行の「現行は進行中の判定があると今回の判定を始めず、実行状態も更新しない」は、前提条件の 2 つ目（29
-      行）と同じ判断の言い直しです。論点の欄は「見送りの方針を全体の重複起動に適用するか」だけにして、現行の動きは前提条件への参照に置き換えられます。
+      前提条件の2つ目は、ほかの判定が進行中なら一律に始めないとしているが、cdfd-routine の `E-05-04`
+      は進行中の印の作成から1時間を超えると止まったものとみなして取り直し、今回の起動を続けると定めている。この分岐（または正本への参照）がないため、重複起動時の動きを正確に読み取れない。
     message_ja: >-
-      未決事項の最終行の「現行は進行中の判定があると今回の判定を始めず、実行状態も更新しない」は、前提条件の 2 つ目（29
-      行）と同じ判断の言い直しです。論点の欄は「見送りの方針を全体の重複起動に適用するか」だけにして、現行の動きは前提条件への参照に置き換えられます。
+      前提条件の2つ目は、ほかの判定が進行中なら一律に始めないとしているが、cdfd-routine の `E-05-04`
+      は進行中の印の作成から1時間を超えると止まったものとみなして取り直し、今回の起動を続けると定めている。この分岐（または正本への参照）がないため、重複起動時の動きを正確に読み取れない。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 定期起点の PDCA 運転"
+    rule: vp-arc-cross-document-consistency
+    line: 8
+    anchor: >-
+      - プロセス領域: Orchestrator
+      のオーケストレーター（`P-14`）のうち、定期起点の自動運転。自動運転では要求の決定（`P-14-02`）と引き継ぎの記録（`P-14-04`）は起動せず、要求の発行と結果の受け取り（`P-14-03`）が定時の起動を
+      routine 系へ渡す。実行機会の判定（`P-05-02`）と実行要求と結果の記録（`P-05-03`）は routine 系の個別プロセスであり、本書はそれを自動運転の流れとして記述する
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.55 倍（5,929 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      本書はプロセス領域を `P-14` と宣言する一方、47〜50行の主要処理を `P-05-02`・`P-05-03` に対応付けている。cdfd-orchestrator 第2章は実行機会の判定と routine
+      系内部を対象外とし、cdfd-routine 第2〜3章は同処理と結果記録を `P-05` の責務としているため、概要・15行の位置づけ・処理表の領域境界を揃える必要がある。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.55 倍（5,929 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      本書はプロセス領域を `P-14` と宣言する一方、47〜50行の主要処理を `P-05-02`・`P-05-03` に対応付けている。cdfd-orchestrator 第2章は実行機会の判定と routine
+      系内部を対象外とし、cdfd-routine 第2〜3章は同処理と結果記録を `P-05` の責務としているため、概要・15行の位置づけ・処理表の領域境界を揃える必要がある。
+    cause:
+      type: document
   - id: F004
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 定期起点の PDCA 運転"
+    rule: vp-arc-technical-constraints
+    line: 29
+    anchor: "- 同じ定期実行定義の集まりについて、ほかの期日の判定が進行していない。進行中の場合は今回の判定を始めず、実行状態を更新しない。"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,492 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      起動前提を「ほかの期日の判定が進行していない」としているが、参照する stsd-routine-run 第3.1節・決定 `M-02` は、先行処理が生存していても1時間超の lock を取得し直す。処理の生存と lock
+      の取得可否を区別し、1時間以内・ちょうど1時間・1時間超の開始条件を正本への参照で確定する必要がある。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,492 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      起動前提を「ほかの期日の判定が進行していない」としているが、参照する stsd-routine-run 第3.1節・決定 `M-02` は、先行処理が生存していても1時間超の lock を取得し直す。処理の生存と lock
+      の取得可否を区別し、1時間以内・ちょうど1時間・1時間超の開始条件を正本への参照で確定する必要がある。
+    cause:
+      type: document
   - id: F005
     severity: minor
-    rule: vp-qe-verifiability
-    line: 70
+    rule: vp-arc-conciseness
+    line: 47
     anchor: >-
-      | `E-02`  | `S-02`       | 同じプロジェクトの実行が進行中で、流し直し待ちの見送りが上限の回数を超えた                                 |
-      当該実行機会                | runner |
-      その機会を済んだ回として扱い、上限到達を理由に記録する                                                           | 次の予定時刻から通常どおり判定する。取りこぼした回は
-      PM が `S-05` で扱いを決める                         |
+      | `S-01`      | `P-05-02`     | runner | 判定時刻または指定 ID、定期実行定義、実行状態            |
+      有効な定義について、経過時間の定義は前回の実行からの経過で、暦上の予定時刻の定義は処理済みの予定時刻と取りこぼしの扱いで、起動する実行機会を選ぶ。無効の定義は一括判定から外す。`T-02`
+      は指定した定義を一回選ぶ                                                                                                                              
+      | 起動する実行機会（定義と予定時刻）が確定し、委譲の前に開始と予定時刻が実行状態に記録されている。対象 0 件なら終える | `E-01`、`E-05` |
     message: >-
-      E-02 の「上限の回数」と E-01 の「暦上の予定時刻の一致が上限を超える」は、値も正本（定期実行定義、STSD、guide など）の参照もありません。上限の正本を示すか、BPS
-      で決めるなら業務上の根拠と値を記してください。
+      `S-01` の「`T-02` は指定した定義を一回選ぶ」は、24 行目の「`T-02`
+      は有効・無効と期日にかかわらず、指定時点を予定時刻として一回だけ選ぶ」と同じ判断の言い直しである。どちらか一方に寄せ、もう一方は参照に置き換えられる。
     message_ja: >-
-      E-02 の「上限の回数」と E-01 の「暦上の予定時刻の一致が上限を超える」は、値も正本（定期実行定義、STSD、guide など）の参照もありません。上限の正本を示すか、BPS
-      で決めるなら業務上の根拠と値を記してください。
+      `S-01` の「`T-02` は指定した定義を一回選ぶ」は、24 行目の「`T-02`
+      は有効・無効と期日にかかわらず、指定時点を予定時刻として一回だけ選ぶ」と同じ判断の言い直しである。どちらか一方に寄せ、もう一方は参照に置き換えられる。
     cause:
       type: document
   - id: F006
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 47
+    rule: vp-arc-conciseness
+    line: 90
     anchor: >-
-      | `S-01`      | `P-14-01`     | runner | 判定時刻または指定 ID、定期実行定義、実行状態            |
-      有効な定義について、経過時間の定義は前回の実行からの経過で、暦上の予定時刻の定義は処理済みの予定時刻と取りこぼしの扱いで、起動する実行機会を選ぶ。無効の定義は一括判定から外す。`T-02`
-      は指定した定義を一回選ぶ                                                                                                              
-      | 起動する実行機会（定義と予定時刻）が確定し、委譲の前に開始と予定時刻が実行状態に記録されている。対象 0 件なら終える | `E-01` |
+      復旧と判定不能な記録の扱いは [[stsd-routine-run|ステータス定義（定期処理の実行結果）]] 第 6 章の決定 `M-01`・`M-03` に従う。定義の集まり全体の lock が取れない場合は、決定
+      `M-02` として今回の状態・履歴を記録せず停止し、project busy による見送りと区別する。停止期間の補完範囲は定義の取りこぼしの扱いに従い、その範囲外は PM が `S-05` で個別に判断する。
     message: >-
-      CDFD に定義のない P-14-01〜P-14-04 を処理の表で使っており、rulebook の禁止事項（CDFD のプロセス ID を BPS だけで追加しない）と 6.4 の「CDFD の個別プロセス ID
-      がある場合は各ステップに対応付けます」に整合しません。先に CDFD を更新するか、P-14 で対応させてください。
+      87 行の「復旧と判定不能な記録の扱いは STSD 第 6 章の決定 `M-01`・`M-03` に従う」は、前提条件 3 つ目（30 行、`M-03`）と `E-04`（72 行、STSD 第 6.1
+      節の確認）で示した扱いの言い直しであり、`M-02` の扱いを前提条件の 2 つ目へ移せば段落全体を削れる。
     message_ja: >-
-      CDFD に定義のない P-14-01〜P-14-04 を処理の表で使っており、rulebook の禁止事項（CDFD のプロセス ID を BPS だけで追加しない）と 6.4 の「CDFD の個別プロセス ID
-      がある場合は各ステップに対応付けます」に整合しません。先に CDFD を更新するか、P-14 で対応させてください。
+      87 行の「復旧と判定不能な記録の扱いは STSD 第 6 章の決定 `M-01`・`M-03` に従う」は、前提条件 3 つ目（30 行、`M-03`）と `E-04`（72 行、STSD 第 6.1
+      節の確認）で示した扱いの言い直しであり、`M-02` の扱いを前提条件の 2 つ目へ移せば段落全体を削れる。
     cause:
       type: document
   - id: F007
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 50
+    rule: vp-arc-conciseness
+    line: 53
     anchor: >-
-      | `S-04`      | `P-14-04`     | runner | 要求ごとの結果の通知、見送りの理由                       |
-      要求ごとの結果を失敗・部分成功・スキップ・成功の優先順で集約し、実行機会の結果と理由、関連する Run を実行状態と実行履歴へ記録する。順に並べた要求は要求ごとの結果も残す。Run
-      を伴わない失敗は理由を伏せ字にしてリポジトリへ残す                                                                                              
-      | 実行機会ごとに結果・理由・関連 Run を実行状態と実行履歴で確認できる                                                 | `E-04` |
-    message: 「実行状態」「実行履歴」「実行記録」の関係（実行記録の中に実行状態と実行履歴があるのか、など）が定義されていません。入力の表の正本は実行記録なのに、S-04・出力・受入観点では「実行状態と実行履歴」と書いています。どちらが何を保つかを一か所で示してください。
-    message_ja: 「実行状態」「実行履歴」「実行記録」の関係（実行記録の中に実行状態と実行履歴があるのか、など）が定義されていません。入力の表の正本は実行記録なのに、S-04・出力・受入観点では「実行状態と実行履歴」と書いています。どちらが何を保つかを一か所で示してください。
+      `S-02` の見送りは段ごとの結果として扱い、残る段は `S-03` で要求する。全段が見送りでも `S-04` で集約する。集約がスキップかつ一段以上が busy の場合だけ流し直し候補となる。周期と「最新の 1
+      回」「全回」の暦は 1〜24 回目を待ちとし、25 回目は `E-02` とする。「流さない」暦は初回から消化済みで、busy 以外の集約結果と対象なしだけのスキップも消化済みとする。`S-05` は朝の確認など PM
+      の判断の機会に行い、`S-04` の記録の確定を待たない。
+    message: >-
+      集約がスキップかつ busy を含む場合の流し直し、1〜24回目と25回目、「流さない」暦と対象なしの消化条件は、50行で正本とした stsd-routine-run 第3.1節の再掲である。段別処理から集約への接続と S-05
+      の実施タイミングを残し、回数・消化条件の説明は STSD と E-02 への参照に置き換えられる。
+    message_ja: >-
+      集約がスキップかつ busy を含む場合の流し直し、1〜24回目と25回目、「流さない」暦と対象なしの消化条件は、50行で正本とした stsd-routine-run 第3.1節の再掲である。段別処理から集約への接続と S-05
+      の実施タイミングを残し、回数・消化条件の説明は STSD と E-02 への参照に置き換えられる。
     cause:
       type: document
   - id: F008
-    severity: major
-    rule: vp-qe-config-validity
-    line: 91
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 定期起点の PDCA 運転"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.79 倍（6,843 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.79 倍（6,843 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F009
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 29
+    anchor: "- 同じ定期実行定義の集まりについて、ほかの期日の判定が進行していない。進行中の場合は今回の判定を始めず、実行状態を更新しない。"
+    message: >-
+      29行の進行中なら開始しない条件をそのまま実装すると、stsd-routine-run 第3.1節・`M-02` が採用した1時間超の lock の再取得を実装できない。90行の `M-02`
+      参照を前提条件へ集約し、先行処理の生存だけでは開始可否を決めないことを明記する必要がある。
+    message_ja: >-
+      29行の進行中なら開始しない条件をそのまま実装すると、stsd-routine-run 第3.1節・`M-02` が採用した1時間超の lock の再取得を実装できない。90行の `M-02`
+      参照を前提条件へ集約し、先行処理の生存だけでは開始可否を決めないことを明記する必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 29
+    anchor: "- 同じ定期実行定義の集まりについて、ほかの期日の判定が進行していない。進行中の場合は今回の判定を始めず、実行状態を更新しない。"
+    message: >-
+      DC-001 は1時間超の lock を再取得する分岐と前提条件が一致せず、DC-002 は8行の `P-14` 宣言と47〜50行の `P-05` 処理の境界を承認できない。また DC-004
+      は直接操作の起動記録と結果確定後の履歴記録失敗について受入観点との対応が不足しているため、該当箇所を補って再確認する必要がある。
+    message_ja: >-
+      DC-001 は1時間超の lock を再取得する分岐と前提条件が一致せず、DC-002 は8行の `P-14` 宣言と47〜50行の `P-05` 処理の境界を承認できない。また DC-004
+      は直接操作の起動記録と結果確定後の履歴記録失敗について受入観点との対応が不足しているため、該当箇所を補って再確認する必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 79
     anchor: >-
-      | _ASSUMPTION_: 定期実行の時期の到来（`bes-routine-due`、未作成）を「PDCA の各サイクルが到来した」の一部とみなした。[[bes-index\|業務イベント一覧]]
-      の仮置きの対応に従う                                                                                                                                      
-      | トリガー `T-01`            | 仮置きの対応のまま起点とする。`bes-routine-due` の作成で対応を否定した場合は `T-01` の出来事を直す |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+      | 期日の到来と発行       | 有効な定義の時期が到来し、同じプロジェクトの実行がない                     | ジョブへ委ねる段に Run が対応して要求が発行され、結果と関連 Run
+      が実行状態と実行履歴に記録される       | 実行状態、実行履歴、Run          |
+    message: >-
+      「期日の到来と発行」はジョブ段への Run の対応だけを確認し、49行で認める Run を作らない直接操作について、起動記録の確認と Run
+      が生成されないことを判定する条件がない。直接操作だけの定義、またはジョブとの混在を入力条件に置き、起動記録・段別結果・Run の対応を確認する受入観点を追加する必要がある。
+    message_ja: >-
+      「期日の到来と発行」はジョブ段への Run の対応だけを確認し、49行で認める Run を作らない直接操作について、起動記録の確認と Run
+      が生成されないことを判定する条件がない。直接操作だけの定義、またはジョブとの混在を入力条件に置き、起動記録・段別結果・Run の対応を確認する受入観点を追加する必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 72
+    anchor: >-
+      | `E-04`  | `S-04`       | 開始を記録した後に処理が中断し、結果を記録できなかった                                                         |
+      今回の起動の未実施要求と未完の記録                  | PM     | 試行中の記録を自動では失敗に補正しない。OPS（人間）が STSD 第 6.1 節で生存・実施範囲を確認し、PM が `S-05`
+      で次の行動を記録する | 通常の次回判定は変えない。手動再実行は OPS が先行処理の終了と重複範囲を確認して指示し、確認不能なら PM へ判断を依頼する。過去の結果・履歴を推測で埋めない |
+    message: >-
+      E-04 は結果を記録できなかった中断だけを検出条件とし、受入行も88行の試行中が残る場合に限られている。cdfd-routine の `E-05-08` と stsd-routine-run 第3.2節・`M-01`
+      が扱う「結果確定後に履歴記録が失敗した場合」も対象に加え、確定結果を戻さず不一致を人が確認する処置と受入条件を対応付ける必要がある。
+    message_ja: >-
+      E-04 は結果を記録できなかった中断だけを検出条件とし、受入行も88行の試行中が残る場合に限られている。cdfd-routine の `E-05-08` と stsd-routine-run 第3.2節・`M-01`
+      が扱う「結果確定後に履歴記録が失敗した場合」も対象に加え、確定結果を戻さず不一致を人が確認する処置と受入条件を対応付ける必要がある。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 12
+    anchor: "- 終了点: 選んだ実行機会ごとに、成功・部分成功・失敗・スキップのいずれかの結果と理由が実行状態に記録され、要求先の実行記録と対応付けられた時点"
+    message: >-
+      結果の名称を「部分成功」としているが、状態の正本とする stsd-routine-run（`partial`）と cdfd-routine
+      は「部分完了」であり、表記が一致しない。終了点、`S-04`、出力など本文全体を「部分完了」に揃える必要がある。
+    message_ja: >-
+      結果の名称を「部分成功」としているが、状態の正本とする stsd-routine-run（`partial`）と cdfd-routine
+      は「部分完了」であり、表記が一致しない。終了点、`S-04`、出力など本文全体を「部分完了」に揃える必要がある。
+    cause:
+      type: document
+  - id: F014
+    severity: minor
+    rule: vp-ops-operability
+    line: 29
+    anchor: "- 同じ定期実行定義の集まりについて、ほかの期日の判定が進行していない。進行中の場合は今回の判定を始めず、実行状態を更新しない。"
+    message: >-
+      前提条件は先行する判定の進行中を一律の非起動条件とするが、90行が参照する `M-02` は1時間超の lock を取得し直し、先行処理の終了も保証しない。運用時に処理の生存と lock の経過時間を混同しないよう、前提条件を
+      STSD 第3.1節へ合わせ、手動再実行時の生存確認は第6.1節へ接続する必要がある。
+    message_ja: >-
+      前提条件は先行する判定の進行中を一律の非起動条件とするが、90行が参照する `M-02` は1時間超の lock を取得し直し、先行処理の終了も保証しない。運用時に処理の生存と lock の経過時間を混同しないよう、前提条件を
+      STSD 第3.1節へ合わせ、手動再実行時の生存確認は第6.1節へ接続する必要がある。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 5
+  satisfied: 2
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-002:
+      - PO
+    DC-004:
+      - QE
   detail_ref: bps-routine-register-schedule-cycle-grade-criteria
 size_metrics:
-  characters: 5929
+  characters: 6843
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.55
-  operations_characters: 1492
-  operations_ratio: 0.25
+  sample_ratio: 1.79
+  previous_characters: 6093
+  growth_ratio: 1.12
+  operations_characters: 1313
+  operations_ratio: 0.19

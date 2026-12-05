@@ -724,6 +724,33 @@ describe("specdojo init", () => {
     }
   });
 
+  it("initializes Antigravity repository settings, members, and role commands", async () => {
+    const repo = createRepo("specdojo-init-antigravity-");
+    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    try {
+      process.chdir(repo);
+      await runInit({ yes: true, provider: "antigravity", exec: true });
+      const roster = loadMemberRoster(repo, {});
+      const defaults = loadExecDefaultsConfig(join(repo, ".specdojo/exec-defaults.yaml"));
+      for (const [name, role] of [
+        ["agy-executor", "edit"],
+        ["agy-review-executor", "review"],
+        ["agy-reporter", "report"],
+      ]) {
+        const member = resolveAgentMember(roster, name);
+        expect(member?.provider).toBe("antigravity");
+        expect(resolveMemberCommand(defaults, member!)).toContain(
+          `agent launch --provider antigravity --role ${role}`,
+        );
+        expect(existsSync(join(repo, `.specdojo/antigravity/settings.${role}.json`))).toBe(true);
+      }
+      expect(existsSync(join(repo, ".specdojo/antigravity/settings.global.json"))).toBe(false);
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
   it("recommends the Opus orchestrator for Claude", async () => {
     const repo = createRepo("specdojo-init-claude-next-step-");
     const output: string[] = [];

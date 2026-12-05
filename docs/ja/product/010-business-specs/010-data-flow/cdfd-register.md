@@ -58,29 +58,32 @@ register 系グループは、全体概要の 1 領域を引き継ぐ。領域 I
 ### 5.1. 登録簿定義（P-02）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  process_exec-cycle: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  actor: {
+    shape: rectangle
     style: {
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
+      font-color: "#000000"
+    }
+  }
+  process_register: {
+    shape: rectangle
+    style: {
+      border-radius: 8
       fill: "#fff3e0"
-      stroke: "#fb8c00"
+      stroke: "#ef6c00"
       font-color: "#000000"
     }
   }
@@ -100,61 +103,84 @@ classes: {
       font-color: "#000000"
     }
   }
+  process_schedule: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_register: {
+    style: {
+      font-color: "#000000"
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
 }
 
-all_lane: "全参加者" {
-  class: lane
-  item_found: "⚡ 未整理事項が発見された、意思決定した" { class: event }
-  item_register: "📝 P-02-01 登録項目起票" { class: process }
-}
-pm_lane: "PM" {
-  class: lane
-  epic_define: "🧭 P-02-02 epic・track 対応付け" { class: process }
-  response_plan: "🗺️ P-02-03 対応方針決定" { class: process }
-}
-approver_lane: "type 別の審査・承認者（人間）" {
-  class: lane
-  close_triggered: "⚡ 終了の判断、または再評価の契機が生じた" { class: event }
-  close_reopen: "⚖️ P-02-04 終了・再開判断" { class: process }
-}
-exec_lane: "実行サイクル" {
-  class: lane
-  exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process }
-}
-schedule_lane: "schedule 系" {
-  class: lane
-  schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" { class: process }
-}
+exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process_exec-cycle }
+participants: "🧑 全参加者" { class: actor }
+approver: "🧑 type 別の審査・承認者（人間）" { class: actor }
+item_register: "📝 登録項目起票\nP-02-01（全参加者）" { class: process_register }
+epic_define: "🧭 epic・track 対応付け\nP-02-02（PM）" { class: process_register }
+response_plan: "🗺️ 対応方針決定\nP-02-03（PM）" { class: process_register }
+close_reopen: "⚖️ 終了・再開判断\nP-02-04（type 別の審査・承認者）" { class: process_register }
 config: "🧩 稼働構成" { class: store_master }
 kata: "📐 Kata / kata" { class: store_master }
 register: "📒 登録簿 / register" { class: store_transaction }
 schedule: "📅 Schedule（track）" { class: store_transaction }
+schedule_sys: "📅 schedule 系\nP-03〜P-04・P-09〜P-10" { class: process_schedule }
 
-all_lane.item_found -> all_lane.item_register: "1. 起動条件"
-all_lane.item_register <- config: "2. 置き場・同期・タイムゾーン"
-all_lane.item_register <- kata: "3. 個票の型"
-all_lane.item_register <- register: "4. 既存の ID・派生元・依存"
-all_lane.item_register -> register: "5. 個票・イベント・索引"
-all_lane.item_register -> pm_lane.epic_define: "6. epic の起票・更新"
-pm_lane.epic_define <- register: "7. 既存の epic・track"
-pm_lane.epic_define -> register: "8. track・domain・開始日・epic 間の依存"
-register -> schedule_lane.schedule_sys: "9. epic 対応・決定記録"
-all_lane.item_register -> pm_lane.response_plan: "10. 対応が要る実行対象項目"
-pm_lane.response_plan -> register: "11. 対応方針・待機理由・再開条件"
-pm_lane.response_plan -> exec_lane.exec_cycle: "12. 対応要求"
-exec_lane.exec_cycle -> register: "13. 対応・完了記録"
-exec_lane.exec_cycle -> pm_lane.response_plan: "14. 補完が必要な不足事項"
-approver_lane.close_triggered -> approver_lane.close_reopen: "15. 起動条件"
-approver_lane.close_reopen <- register: "16. 対応結果・結論・子項目"
-approver_lane.close_reopen <- schedule: "17. track 計画"
-approver_lane.close_reopen -> register: "18. 結論・完了日時・再開理由"
-approver_lane.close_reopen -> pm_lane.response_plan: "19. 活動中へ再開した実行対象項目"
-pm_lane.epic_define -> all_lane.item_register: "20. 子 todo に分担する具体作業・派生元 epic"
-approver_lane.close_reopen -> pm_lane.epic_define: "21. 再開した epic"
-approver_lane.close_reopen -> all_lane.item_register: "22. 再開した note・decision"
+participants -> item_register: "1. ⚡ 未整理事項が発見された、意思決定した" { class: event_flow }
+config -> item_register: "2. 置き場・同期・タイムゾーン" { class: read_flow }
+kata -> item_register: "3. 個票の型" { class: read_flow }
+register -> item_register: "4. 既存の ID・派生元・依存" { class: read_flow }
+item_register -> register: "5. 個票・イベント・索引" { class: flow_register }
+item_register -> epic_define: "6. epic の起票・更新" { class: flow_register }
+register -> epic_define: "7. 既存の epic・track" { class: read_flow }
+epic_define -> register: "8. track・domain・開始日・epic 間の依存" { class: flow_register }
+register -> schedule_sys: "9. epic 対応・決定記録" { class: read_flow }
+item_register -> response_plan: "10. 対応が要る実行対象項目" { class: flow_register }
+response_plan -> register: "11. 対応方針・待機理由・再開条件" { class: flow_register }
+response_plan -> exec_cycle: "12. 対応要求" { class: flow_register }
+exec_cycle -> register: "13. 対応・完了記録" { class: flow_exec-cycle }
+exec_cycle -> response_plan: "14. 補完が必要な不足事項" { class: flow_exec-cycle }
+approver -> close_reopen: "15. ⚡ 終了の判断、または再評価の契機が生じた" { class: event_flow }
+register -> close_reopen: "16. 対応結果・結論・子項目" { class: read_flow }
+schedule -> close_reopen: "17. track 計画" { class: read_flow }
+close_reopen -> register: "18. 結論・完了日時・再開理由" { class: flow_register }
+close_reopen -> response_plan: "19. 活動中へ再開した実行対象項目" { class: flow_register }
+epic_define -> item_register: "20. 子 todo に分担する具体作業・派生元 epic" { class: flow_register }
+close_reopen -> epic_define: "21. 再開した epic" { class: flow_register }
+close_reopen -> item_register: "22. 再開した note・decision" { class: flow_register }
 ```
 
-凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。起票は 1〜5、epic の全体計画は 6〜9 と具体作業がある場合の 20（子 todo の起票へ）、実行対象項目の対応は 10〜13（不足時は 14 から 11 へ）、終了・再開は 15〜18（17 は epic のみ）を通り、再開後は実行対象項目が 19、epic が 21、note・decision が 22 に分かれる。
+凡例は全体概要の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。起票は 1〜5、epic の全体計画は 6〜9 と具体作業がある場合の 20（子 todo の起票へ）、実行対象項目の対応は 10〜13（不足時は 14 から 11 へ）、終了・再開は 15〜18（17 は epic のみ）を通り、再開後は実行対象項目が 19、epic が 21、note・decision が 22 に分かれる。
 
 ## 6. 個別プロセス主要入出力
 

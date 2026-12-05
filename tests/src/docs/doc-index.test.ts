@@ -479,13 +479,19 @@ describe("buildDocIndex", () => {
         join(repoRoot, ".specdojo", "index-config.yaml"),
         [
           "nested_id_files:",
-          "  - file: docs/viewpoints.yaml",
+          "  - file: docs/viewpoint*.yaml",
           "    collect_from:",
           "      - field: viewpoints",
           "        id_field: id",
           "        path_field: path",
           "",
         ].join("\n"),
+        "utf8",
+      );
+
+      writeFileSync(
+        join(docsRoot, "viewpoints-other.yaml"),
+        "id: other-viewpoints\nviewpoints:\n  - id: vp-other\n",
         "utf8",
       );
 
@@ -500,6 +506,7 @@ describe("buildDocIndex", () => {
       expect(index.entries["viewpoints-root"]).toBe("docs/viewpoints.yaml");
       expect(index.entries["vp-with-path"]).toBe("docs/custom-target.md");
       expect(index.entries["vp-with-line"]).toBe("docs/viewpoints.yaml:5");
+      expect(index.entries["vp-other"]).toBe("docs/viewpoints-other.yaml:3");
     } finally {
       rmSync(repoRoot, { recursive: true, force: true });
     }

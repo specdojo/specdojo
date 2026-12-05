@@ -4,19 +4,19 @@ document: bps-init-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
+verdict: pass
 score: 97
-graded_at: "2026-11-30T18:55:46.696Z"
+graded_at: "2026-12-04T16:21:29.202Z"
 graded_by: sol-review-executor
-content_hash: 44b09b8a019762ffbfc1a2b113df1dbedf7c54affd59837911796376a85d6a09
+content_hash: 9ca675a5e281fc0eda7e4a0ccf90cda254664440117fcf6feda6a79b2e9256f1
 source_hashes:
   catalog-entry: 0a5f3ccd1a121ebf53ae21aa4cb922c02cafbfc681383fd0bf3f2e11bbadef7f
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -27,15 +27,15 @@ categories:
   business:
     score: 100
   consistency:
-    score: 100
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 88
+    score: 100
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -65,14 +65,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -116,80 +116,82 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 2
-  note: 2
+  major: 0
+  minor: 4
+  note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-pm-control-reporting
-    line: 95
+    line: 94
     anchor: >-
-      | `U-02` _UNDECIDED_: 稼働構成が既にあるリポジトリでは初期化が稼働構成を書かず、別のプロジェクトを登録しない。2
-      件目のプロジェクトの追加をどの領域の流れとするかが定まっていない                       | 3章、`T-01`          |
-      新規開始は稼働構成のないリポジトリに限り、途中停止後の同一条件での再開と区別する。追加は `P-12` の扱いとして留保する |
+      | `U-02` _UNDECIDED_: 稼働構成が既にあるリポジトリでは初期化が稼働構成を書かず、別のプロジェクトを登録しない。2 件目のプロジェクトの追加をどの領域の流れとするかが定まっていない |
+      3章、`T-01`          | 新規開始は稼働構成のないリポジトリに限り、途中停止後の同一条件での再開と区別する。追加は `P-12` の扱いとして留保する |
     message: U-02 の追加プロジェクトの扱いと U-03 の再実施検証には、当面の扱いだけがあり、課題・リスクとしての引き継ぎ先や確認責任を追える登録項目への参照がないため、それぞれの追跡先を示す必要がある。
     message_ja: U-02 の追加プロジェクトの扱いと U-03 の再実施検証には、当面の扱いだけがあり、課題・リスクとしての引き継ぎ先や確認責任を追える登録項目への参照がないため、それぞれの追跡先を示す必要がある。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-pm-control-reporting
-    line: 96
+    rule: vp-arc-cross-document-consistency
+    line: 8
     anchor: >-
-      | `U-04` _ASSUMPTION_: 主担当を ARC、ID・名称の決定を PO とした根拠は [[cdfd-overview\|全体概要]] の主な担当（PO、ARC）と [[bes-index\|業務イベント一覧]]
-      の主体で、初期化は実施者のロールを記録しない | 1章、`S-01`〜`S-05`  |
-      この割当てで記述する。ロールの割当てが記録されるようになれば照合する                                                 |
-    message: U-04 の役割分担の仮定には根拠と見直す条件があるが、確認責任と対応状況を追う登録項目への参照がないため、仮定の確認を引き継ぐ追跡先を示す必要がある。
-    message_ja: U-04 の役割分担の仮定には根拠と見直す条件があるが、確認責任と対応状況を追う登録項目への参照がないため、仮定の確認を引き継ぐ追跡先を示す必要がある。
+      - プロセス領域: Plan
+      のプロジェクト初期セットアップ（`P-01`）のうち、どの導入条件でも通る導入条件確定（`P-01-01`）・共通稼働構成初期化（`P-01-02`）・初期構成確認・記録（`P-01-05`）と、既定経路の agent
+      構成配置（`P-01-03`）。領域の境界は [[cdfd-overview|概念データフロー図（全体概要）]]、個別プロセスと担当は [[cdfd-project-config|概念データフロー図（プロセスグループ別）:
+      プロジェクト構成の構築・管理]] の「プロジェクト初期セットアップ（P-01）」を正本とする。`P-01` を含むユースケース別 CDFD はない。
+    message: >-
+      詳細 CDFD への正本参照と個別プロセス ID の対応付けにより前回の不整合は解消しているが、本文は `P-01-05`
+      の初期構成確認・記録を含む一方、`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` の
+      `bps-init-required` の overview は必須フローを `P-01-01〜03` としているため、カタログの範囲説明を現行本文と詳細 CDFD に合わせる必要がある。
+    message_ja: >-
+      詳細 CDFD への正本参照と個別プロセス ID の対応付けにより前回の不整合は解消しているが、本文は `P-01-05`
+      の初期構成確認・記録を含む一方、`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml` の
+      `bps-init-required` の overview は必須フローを `P-01-01〜03` としているため、カタログの範囲説明を現行本文と詳細 CDFD に合わせる必要がある。
     cause:
       type: document
   - id: F003
-    severity: note
+    severity: minor
     rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 初期セットアップ・必須プロセス"
-    message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（5,803 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（5,803 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F004
-    severity: note
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 初期セットアップ・必須プロセス"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,459 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 25%（1,459 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F005
-    severity: major
-    rule: vp-qe-config-validity
-    line: 96
+    line: 75
     anchor: >-
-      | `U-04` _ASSUMPTION_: 主担当を ARC、ID・名称の決定を PO とした根拠は [[cdfd-overview\|全体概要]] の主な担当（PO、ARC）と [[bes-index\|業務イベント一覧]]
-      の主体で、初期化は実施者のロールを記録しない | 1章、`S-01`〜`S-05`  |
-      この割当てで記述する。ロールの割当てが記録されるようになれば照合する                                                 |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+      | `E-04`  | `S-03`、`S-04` | 配る原本を読み出せない、または書き込みが途中で失敗した                                       | 失敗した時点以降の配置と
+      `S-05` への引き渡し | ARC  |
+      理由を示して停止する。書き込めた分は残る                                                                                                        
+      | 原因を除き、3章の再開条件を確認して `S-02` から再実施する。既存ファイルをスキップし、未配置分を補って通常の合流条件を確認する |
+    message: >-
+      途中停止後の再開条件（同一の導入条件、`S-02` からの再実施、既存の保持と未配置分の補充）が25行・32行・75行・87行で重複しているため、3章を正本とし、2章末尾と `E-04`
+      の再開条件は3章への参照に縮める必要がある。
+    message_ja: >-
+      途中停止後の再開条件（同一の導入条件、`S-02` からの再実施、既存の保持と未配置分の補充）が25行・32行・75行・87行で重複しているため、3章を正本とし、2章末尾と `E-04`
+      の再開条件は3章への参照に縮める必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 初期セットアップ・必須プロセス"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（5,795 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（5,795 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: bps-init-required-grade-criteria
 size_metrics:
-  characters: 5803
+  characters: 5795
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.52
-  previous_characters: 4823
-  growth_ratio: 1.2
-  operations_characters: 1459
-  operations_ratio: 0.25
+  previous_characters: 5803
+  growth_ratio: 1
+  operations_characters: 1074
+  operations_ratio: 0.19

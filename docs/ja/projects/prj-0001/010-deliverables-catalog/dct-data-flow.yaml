@@ -329,7 +329,7 @@ groups:
           - text: 検証失敗、レビュー差し戻し、依存未解決などの分岐、引き渡し条件を満たさない場合の戻り先がプロセス領域単位で確認できること
             roles: [QE]
             viewpoint: vp-qe-omissions-consistency
-          - text: マイルストーン判定、ゲート通過、成果物の完成確定（status を ready に更新）を人間が担う境界が承認できること
+          - text: マイルストーン・ゲートの充足を先行タスクの完了から判定し、後続着手に人間の個別承認を設けないことと、人間が判定結果を確認し、成果物の完成確定（status を ready に更新）を担う責務の境界が確認できること
             roles: [PO]
             viewpoint: vp-po-decision-readiness
       - local_id: cdfd-uc-routine

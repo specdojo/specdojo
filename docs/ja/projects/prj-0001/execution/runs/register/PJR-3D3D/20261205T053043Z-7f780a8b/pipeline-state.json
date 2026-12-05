@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-3D3D",
+  "run_id": "pjr-3d3d-20261205T053043Z-7f780a8b",
+  "updated_at": "2026-12-05T05:58:19.802Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-05T05:54:50.020Z",
+      "completed_at": "2026-12-05T05:55:41.524Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3D3D/20261205T053043Z-7f780a8b/evidence.json",
+      "rate_limit_events": [
+        {
+          "action": "fallback",
+          "trigger": "rate_limit",
+          "from_actor": "carbon-executor",
+          "to_actor": "opus-executor",
+          "resumed_at": "2026-12-05T05:55:12.139Z"
+        }
+      ]
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "luna-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T05:57:56.608Z",
+      "completed_at": "2026-12-05T05:57:56.608Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3D3D/20261205T053043Z-7f780a8b/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "carbon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T05:58:00.176Z",
+      "completed_at": "2026-12-05T05:58:19.802Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3D3D/20261205T053043Z-7f780a8b/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3D3D/20261205T053043Z-7f780a8b/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T05:54:50.004Z",
+      "notes": [
+        "前回の報告で未完了とした理由（lefthook.yml と .github/workflows/ が保護された設定のため、executor では接続できず案を個票に書いた）は、完了条件で認めている扱いである（「workflow の変更は保護された設定のため、変更の全文の案を個票の対応結果に書き、pipeline では報告の handoff にも書く」）。反映はオーケストレーターが利用者の承認のもとで行う。ほかの作業が済んでいれば、新しい変更は加えず、変更の全文の案が個票の対応結果と handoff にあることを確かめて、完了（complete）として報告する"
+      ]
+    }
+  ]
+}

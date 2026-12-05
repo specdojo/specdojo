@@ -87,225 +87,15 @@ schedule 系グループは、全体概要の 4 領域を引き継ぐ。領域 I
 ### 5.1. 成果物カタログ定義（P-03）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
+  process_exec-cycle: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
-      font-color: "#000000"
-    }
-  }
-  store_master: {
-    shape: cylinder
-    style: {
-      fill: "#e8f5e9"
-      stroke: "#43a047"
-      font-color: "#000000"
-    }
-  }
-  store_transaction: {
-    shape: cylinder
-    style: {
-      fill: "#c8e6c9"
-      stroke: "#2e7d32"
-      font-color: "#000000"
-    }
-  }
-}
-
-ba_lane: "BA" {
-  class: lane
-  target_decided: "⚡ 何を成果物として管理するかの判断が確定した" { class: event }
-  judge_plan: "🧮 P-03-01 成果物判定計画" { class: process }
-  catalog_define: "📚 P-03-02 カタログ定義確定" { class: process }
-}
-pm_lane: "PM" {
-  class: lane
-  schedule_expand: "📅 P-04-02 Schedule 展開" { class: process }
-}
-exec_lane: "実行サイクル" {
-  class: lane
-  exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process }
-}
-kata: "📐 Kata / kata" { class: store_master }
-catalog: "📚 成果物カタログ / catalog" { class: store_master }
-register: "📒 登録簿 / register" { class: store_transaction }
-deliverables: "📄 成果物 / deliverable" { class: store_transaction }
-
-ba_lane.target_decided -> ba_lane.judge_plan: "1. 起動条件（判定計画を使う）"
-ba_lane.judge_plan <- register: "2. 決定記録"
-ba_lane.judge_plan <- deliverables: "3. 入力文書"
-ba_lane.judge_plan <- kata: "4. カタログの型"
-ba_lane.judge_plan -> catalog: "5. 判定計画"
-ba_lane.judge_plan -> ba_lane.catalog_define: "6. 検証済みの判定計画"
-ba_lane.target_decided -> ba_lane.catalog_define: "7. 起動条件（雛形から作る）"
-ba_lane.catalog_define <- kata: "8. カタログの型"
-ba_lane.catalog_define <- catalog: "9. 判定計画・既存のカタログ"
-ba_lane.catalog_define -> catalog: "10. 成果物定義・完了条件・根拠参照"
-ba_lane.catalog_define -> pm_lane.schedule_expand: "11. 検証済みのカタログ"
-ba_lane.catalog_define <- pm_lane.schedule_expand: "12. 定義の不足・不整合"
-ba_lane.catalog_define <- exec_lane.exec_cycle: "13. 不足する完了条件・根拠参照"
-```
-
-凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。判定計画を使う場合は 1〜6、雛形から作る場合は 7 を通って 8〜11 へ合流し、12・13 は補完を求められたときだけ通って 8 からやり直す。`P-04-02` は「スケジュール計画展開（P-04）」の図と共有する。
-
-### 5.2. スケジュール計画展開（P-04）
-
-```d2
-direction: down
-
-classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
-    shape: rectangle
-    style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
-      font-color: "#000000"
-    }
-  }
-  store_master: {
-    shape: cylinder
-    style: {
-      fill: "#e8f5e9"
-      stroke: "#43a047"
-      font-color: "#000000"
-    }
-  }
-  store_transaction: {
-    shape: cylinder
-    style: {
-      fill: "#c8e6c9"
-      stroke: "#2e7d32"
-      font-color: "#000000"
-    }
-  }
-}
-
-pm_lane: "PM" {
-  class: lane
-  catalog_ready: "⚡ 成果物カタログが整備された" { class: event }
-  strategy_prepare: "🧭 P-04-01 スケジュール戦略整備" { class: process }
-  schedule_expand: "📅 P-04-02 Schedule 展開" { class: process }
-  plan_create: "📋 P-04-03 実行計画作成" { class: process }
-}
-ba_lane: "BA" {
-  class: lane
-  catalog_define: "📚 P-03-02 カタログ定義確定" { class: process }
-}
-exec_lane: "実行サイクル" {
-  class: lane
-  exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process }
-}
-config: "🧩 稼働構成" { class: store_master }
-kata: "📐 Kata / kata" { class: store_master }
-catalog: "📚 成果物カタログ / catalog" { class: store_master }
-strategy: "🧭 スケジュール戦略" { class: store_master }
-register: "📒 登録簿 / register" { class: store_transaction }
-deliverables: "📄 成果物 / deliverable" { class: store_transaction }
-grade: "🧪 評価結果" { class: store_transaction }
-schedule: "📅 Schedule（track）" { class: store_transaction }
-plan: "📋 実行計画 / plan" { class: store_transaction }
-
-pm_lane.catalog_ready -> pm_lane.strategy_prepare: "1. 起動条件（戦略の更新が要る）"
-pm_lane.strategy_prepare <- catalog: "2. 対象の成果物"
-pm_lane.strategy_prepare <- kata: "3. 作成要件"
-pm_lane.strategy_prepare <- grade: "4. Kata grade"
-pm_lane.strategy_prepare <- deliverables: "5. 対象文書の有無"
-pm_lane.strategy_prepare <- register: "6. epic・track の対応"
-pm_lane.strategy_prepare -> strategy: "7. 進め方・担当・phase・ゲート"
-pm_lane.strategy_prepare -> pm_lane.schedule_expand: "8. 整合済みの戦略"
-pm_lane.catalog_ready -> pm_lane.schedule_expand: "9. 起動条件（戦略の更新が不要）"
-pm_lane.schedule_expand <- strategy: "10. 生成戦略"
-pm_lane.schedule_expand <- catalog: "11. 成果物・依存"
-pm_lane.schedule_expand <- config: "12. agent 名簿"
-pm_lane.schedule_expand <- schedule: "13. 保存済みのタスク ID"
-pm_lane.schedule_expand -> schedule: "14. タスク・依存・ゲート・マイルストーン"
-pm_lane.schedule_expand -> pm_lane.plan_create: "15. 展開済みのタスク"
-pm_lane.plan_create <- catalog: "16. 完了条件・根拠参照"
-pm_lane.plan_create <- strategy: "17. phase の作業要件"
-pm_lane.plan_create -> plan: "18. 対象・手順・完了条件"
-pm_lane.plan_create -> exec_lane.exec_cycle: "19. 実行要求"
-pm_lane.schedule_expand -> ba_lane.catalog_define: "20. 定義の不足・不整合"
-pm_lane.schedule_expand <- exec_lane.exec_cycle: "21. 再計画要求"
-```
-
-凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。戦略の更新が要る場合は 1〜8、不要な場合は 9 を通って 10〜19 へ合流する。20 は定義の不足で止まったとき、21 は再計画を求められたときだけ通り、21 は 10 からやり直す。`P-03-02` は「成果物カタログ定義（P-03）」の図と共有する。
-
-### 5.3. 進捗可視化報告と派生生成閲覧提供（P-09・P-10）
-
-```d2
-direction: down
-
-classes: {
-  lane: {
-    style: {
-      fill: "#f3eef8"
-      stroke: "#9575cd"
-    }
-  }
-  process: {
-    shape: rectangle
-    style: {
-      border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
-      font-color: "#000000"
-    }
-  }
-  store_master: {
-    shape: cylinder
-    style: {
-      fill: "#e8f5e9"
-      stroke: "#43a047"
-      font-color: "#000000"
-    }
-  }
-  store_transaction: {
-    shape: cylinder
-    style: {
-      fill: "#c8e6c9"
-      stroke: "#2e7d32"
+      fill: "#e0f7fa"
+      stroke: "#00838f"
       font-color: "#000000"
     }
   }
@@ -317,28 +107,285 @@ classes: {
       font-color: "#000000"
     }
   }
+  process_schedule: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  store_master: {
+    shape: cylinder
+    style: {
+      fill: "#e8f5e9"
+      stroke: "#43a047"
+      font-color: "#000000"
+    }
+  }
+  store_transaction: {
+    shape: cylinder
+    style: {
+      fill: "#c8e6c9"
+      stroke: "#2e7d32"
+      font-color: "#000000"
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
 }
 
-requester_lane: "要求者（人間の参加者・Orchestrator）" {
-  class: lane
-  requester: "🧑 要求者" { class: actor }
-  generate_requested: "⚡ 派生成果物の生成が要求された" { class: event }
+exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process_exec-cycle }
+ba: "🧑 BA" { class: actor }
+judge_plan: "🧮 成果物判定計画\nP-03-01（BA）" { class: process_schedule }
+catalog_define: "📚 カタログ定義確定\nP-03-02（BA）" { class: process_schedule }
+schedule_expand: "📅 Schedule 展開\nP-04-02（PM）" { class: process_schedule }
+kata: "📐 Kata / kata" { class: store_master }
+catalog: "📚 成果物カタログ / catalog" { class: store_master }
+register: "📒 登録簿 / register" { class: store_transaction }
+deliverables: "📄 成果物 / deliverable" { class: store_transaction }
+
+ba -> judge_plan: "1. ⚡ 何を成果物として管理するかの判断が確定した（判定計画を使う）" { class: event_flow }
+register -> judge_plan: "2. 決定記録" { class: read_flow }
+deliverables -> judge_plan: "3. 入力文書" { class: read_flow }
+kata -> judge_plan: "4. カタログの型" { class: read_flow }
+judge_plan -> catalog: "5. 判定計画" { class: flow_schedule }
+judge_plan -> catalog_define: "6. 検証済みの判定計画" { class: flow_schedule }
+ba -> catalog_define: "7. ⚡ 何を成果物として管理するかの判断が確定した（雛形から作る）" { class: event_flow }
+kata -> catalog_define: "8. カタログの型" { class: read_flow }
+catalog -> catalog_define: "9. 判定計画・既存のカタログ" { class: read_flow }
+catalog_define -> catalog: "10. 成果物定義・完了条件・根拠参照" { class: flow_schedule }
+catalog_define -> schedule_expand: "11. 検証済みのカタログ" { class: flow_schedule }
+schedule_expand -> catalog_define: "12. 定義の不足・不整合" { class: flow_schedule }
+exec_cycle -> catalog_define: "13. 不足する完了条件・根拠参照" { class: flow_exec-cycle }
+```
+
+凡例は全体概要の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。判定計画を使う場合は 1〜6、雛形から作る場合は 7 を通って 8〜11 へ合流し、12・13 は補完を求められたときだけ通って 8 からやり直す。`P-04-02` は「スケジュール計画展開（P-04）」の図と共有する。
+
+### 5.2. スケジュール計画展開（P-04）
+
+```d2
+shape: sequence_diagram
+
+classes: {
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  store_master: {
+    shape: cylinder
+    style: {
+      fill: "#e8f5e9"
+      stroke: "#43a047"
+      font-color: "#000000"
+    }
+  }
+  store_transaction: {
+    shape: cylinder
+    style: {
+      fill: "#c8e6c9"
+      stroke: "#2e7d32"
+      font-color: "#000000"
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
+  flow_exec-cycle: {
+    style: {
+      font-color: "#000000"
+      stroke: "#00838f"
+      stroke-width: 2
+    }
+  }
 }
-arc_lane: "ARC" {
-  class: lane
-  target_select: "🎯 P-10-01 生成対象確定" { class: process }
-  derived_generate: "🗂️ P-10-02 派生ビュー・索引生成" { class: process }
+
+exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process_exec-cycle }
+catalog_define: "📚 カタログ定義確定\nP-03-02（BA）" { class: process_schedule }
+strategy_prepare: "🧭 スケジュール戦略整備\nP-04-01（PM）" { class: process_schedule }
+schedule_expand: "📅 Schedule 展開\nP-04-02（PM）" { class: process_schedule }
+plan_create: "📋 実行計画作成\nP-04-03（PM）" { class: process_schedule }
+config: "🧩 稼働構成" { class: store_master }
+kata: "📐 Kata / kata" { class: store_master }
+catalog: "📚 成果物カタログ / catalog" { class: store_master }
+strategy: "🧭 スケジュール戦略" { class: store_master }
+register: "📒 登録簿 / register" { class: store_transaction }
+deliverables: "📄 成果物 / deliverable" { class: store_transaction }
+grade: "🧪 評価結果" { class: store_transaction }
+schedule: "📅 Schedule（track）" { class: store_transaction }
+plan: "📋 実行計画 / plan" { class: store_transaction }
+
+catalog_define -> strategy_prepare: "1. ⚡ 成果物カタログが整備された（戦略の更新が要る）" { class: event_flow }
+catalog -> strategy_prepare: "2. 対象の成果物" { class: read_flow }
+kata -> strategy_prepare: "3. 作成要件" { class: read_flow }
+grade -> strategy_prepare: "4. Kata grade" { class: read_flow }
+deliverables -> strategy_prepare: "5. 対象文書の有無" { class: read_flow }
+register -> strategy_prepare: "6. epic・track の対応" { class: read_flow }
+strategy_prepare -> strategy: "7. 進め方・担当・phase・ゲート" { class: flow_schedule }
+strategy_prepare -> schedule_expand: "8. 整合済みの戦略" { class: flow_schedule }
+catalog_define -> schedule_expand: "9. ⚡ 成果物カタログが整備された（戦略の更新が不要）" { class: event_flow }
+strategy -> schedule_expand: "10. 生成戦略" { class: read_flow }
+catalog -> schedule_expand: "11. 成果物・依存" { class: read_flow }
+config -> schedule_expand: "12. agent 名簿" { class: read_flow }
+schedule -> schedule_expand: "13. 保存済みのタスク ID" { class: read_flow }
+schedule_expand -> schedule: "14. タスク・依存・ゲート・マイルストーン" { class: flow_schedule }
+schedule_expand -> plan_create: "15. 展開済みのタスク" { class: flow_schedule }
+catalog -> plan_create: "16. 完了条件・根拠参照" { class: read_flow }
+strategy -> plan_create: "17. phase の作業要件" { class: read_flow }
+plan_create -> plan: "18. 対象・手順・完了条件" { class: flow_schedule }
+plan_create -> exec_cycle: "19. 実行要求" { class: flow_schedule }
+schedule_expand -> catalog_define: "20. 定義の不足・不整合" { class: flow_schedule }
+exec_cycle -> schedule_expand: "21. 再計画要求" { class: flow_exec-cycle }
+```
+
+凡例は全体概要の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。戦略の更新が要る場合は 1〜8、不要な場合は 9 を通って 10〜19 へ合流する。20 は定義の不足で止まったとき、21 は再計画を求められたときだけ通り、21 は 10 からやり直す。`P-03-02` は「成果物カタログ定義（P-03）」の図と共有する。
+
+### 5.3. 進捗可視化報告と派生生成閲覧提供（P-09・P-10）
+
+```d2
+shape: sequence_diagram
+
+classes: {
+  actor: {
+    shape: rectangle
+    style: {
+      fill: "#f5f7fa"
+      stroke: "#607d8b"
+      font-color: "#000000"
+    }
+  }
+  process_schedule: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  store_master: {
+    shape: cylinder
+    style: {
+      fill: "#e8f5e9"
+      stroke: "#43a047"
+      font-color: "#000000"
+    }
+  }
+  store_transaction: {
+    shape: cylinder
+    style: {
+      fill: "#c8e6c9"
+      stroke: "#2e7d32"
+      font-color: "#000000"
+    }
+  }
+  process_exec-cycle: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#e0f7fa"
+      stroke: "#00838f"
+      font-color: "#000000"
+    }
+  }
+  flow_actor: {
+    style: {
+      font-color: "#000000"
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  event_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
+  read_flow: {
+    style: {
+      font-color: "#000000"
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  flow_schedule: {
+    style: {
+      font-color: "#000000"
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
 }
-pm_lane: "PM" {
-  class: lane
-  report_time: "⚡ 定期的な報告時期が到来した" { class: event }
-  status_collect: "🔄 P-09-01 実行・登録状況集約" { class: process }
-  report_create: "📊 P-09-02 進捗報告作成" { class: process }
-}
-exec_lane: "実行サイクル" {
-  class: lane
-  exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process }
-}
+
+requester: "🧑 要求者" { class: actor }
+pm: "🧑 PM" { class: actor }
+target_select: "🎯 生成対象確定\nP-10-01（ARC）" { class: process_schedule }
+status_collect: "🔄 実行・登録状況集約\nP-09-01（PM）" { class: process_schedule }
+report_create: "📊 進捗報告作成\nP-09-02（PM）" { class: process_schedule }
+derived_generate: "🗂️ 派生ビュー・索引生成\nP-10-02（ARC）" { class: process_schedule }
 config: "🧩 稼働構成" { class: store_master }
 catalog: "📚 成果物カタログ / catalog" { class: store_master }
 routine: "⏰ 定期実行定義 / routine" { class: store_master }
@@ -349,33 +396,34 @@ deliverables: "📄 成果物 / deliverable" { class: store_transaction }
 grade: "🧪 評価結果" { class: store_transaction }
 report: "📊 進捗報告" { class: store_transaction }
 derived: "🗂️ 派生ビュー・索引" { class: store_transaction }
+exec_cycle: "⚙️ 実行サイクル\nP-07〜P-08・P-11" { class: process_exec-cycle }
 
-requester_lane.requester -> requester_lane.generate_requested: "1. 生成要求"
-requester_lane.generate_requested -> arc_lane.target_select: "2. 起動条件"
-arc_lane.target_select <- config: "3. プロジェクトの置き場の設定"
-arc_lane.target_select -> pm_lane.status_collect: "4. 実行する段（集約）"
-arc_lane.target_select -> pm_lane.report_create: "5. 実行する段（報告）"
-arc_lane.target_select -> arc_lane.derived_generate: "6. 実行する段（ビュー・閲覧ページ・索引）"
-pm_lane.report_time -> pm_lane.status_collect: "7. 起動条件"
-pm_lane.status_collect <- schedule: "8. タスク・依存"
-pm_lane.status_collect <- exec_log: "9. 状態変更イベント"
-pm_lane.status_collect <- register: "10. 登録項目"
-pm_lane.status_collect -> report: "11. 現在状態・着手可能なタスク・登録簿のビュー"
-pm_lane.status_collect -> pm_lane.report_create: "12. 集約の完了"
-pm_lane.report_create <- report: "13. 集約済みの状況"
-pm_lane.report_create <- catalog: "14. 成果物と文書の対応"
-pm_lane.report_create <- grade: "15. 最新の grade・finding"
-pm_lane.report_create <- routine: "16. 定期実行の予定"
-pm_lane.report_create <- exec_log: "17. 実行結果の一覧"
-pm_lane.report_create -> report: "18. ダッシュボード・要対応・ガントチャート"
-report -> exec_lane.exec_cycle: "19. 判断事項"
-arc_lane.derived_generate <- report: "20. 生成済みの進捗報告"
-arc_lane.derived_generate <- catalog: "21. カタログ"
-arc_lane.derived_generate <- deliverables: "22. 文書・YAML の正本"
-arc_lane.derived_generate -> derived: "23. カタログのビュー・閲覧ページ・文書索引"
+requester -> target_select: "1. 生成要求" { class: flow_actor }
+requester -> target_select: "2. ⚡ 派生成果物の生成が要求された" { class: event_flow }
+config -> target_select: "3. プロジェクトの置き場の設定" { class: read_flow }
+target_select -> status_collect: "4. 実行する段（集約）" { class: flow_schedule }
+target_select -> report_create: "5. 実行する段（報告）" { class: flow_schedule }
+target_select -> derived_generate: "6. 実行する段（ビュー・閲覧ページ・索引）" { class: flow_schedule }
+pm -> status_collect: "7. ⚡ 定期的な報告時期が到来した" { class: event_flow }
+schedule -> status_collect: "8. タスク・依存" { class: read_flow }
+exec_log -> status_collect: "9. 状態変更イベント" { class: read_flow }
+register -> status_collect: "10. 登録項目" { class: read_flow }
+status_collect -> report: "11. 現在状態・着手可能なタスク・登録簿のビュー" { class: flow_schedule }
+status_collect -> report_create: "12. 集約の完了" { class: flow_schedule }
+report -> report_create: "13. 集約済みの状況" { class: read_flow }
+catalog -> report_create: "14. 成果物と文書の対応" { class: read_flow }
+grade -> report_create: "15. 最新の grade・finding" { class: read_flow }
+routine -> report_create: "16. 定期実行の予定" { class: read_flow }
+exec_log -> report_create: "17. 実行結果の一覧" { class: read_flow }
+report_create -> report: "18. ダッシュボード・要対応・ガントチャート" { class: flow_schedule }
+report -> exec_cycle: "19. 判断事項" { class: read_flow }
+report -> derived_generate: "20. 生成済みの進捗報告" { class: read_flow }
+catalog -> derived_generate: "21. カタログ" { class: read_flow }
+deliverables -> derived_generate: "22. 文書・YAML の正本" { class: read_flow }
+derived_generate -> derived: "23. カタログのビュー・閲覧ページ・文書索引" { class: flow_schedule }
 ```
 
-凡例は全体概要の「凡例（本プロダクト共通）」を参照し、線は `->`・`<-` だけを使う。報告時期の場合は 7 から 8〜19 を通る。生成要求の場合は 1〜3 の後、`P-10-01` が選んだ段へだけ 4〜6 を通し、選ばれた段は自分の入出力（集約は 8〜11、報告は 13〜19、ビュー・閲覧ページ・索引は 20〜23）だけを通る。選ばれない段は起動せず、後の段は前回保存された進捗報告を 13・20 で読む。作り直す段が 1 つもなければ 4〜6 のどれも通らずに終える。前回成功時の入力と出力の記録（`P-10-01` が `E-10-02` を判断する根拠）は、全体概要のデータストアに含まれない開発環境側の記録のため省略した。
+凡例は全体概要の「凡例（本プロダクト共通）」を参照し、情報の線・データストアから読む線・起点イベントの点線を使い、物の流れは対象外とする。報告時期の場合は 7 から 8〜19 を通る。生成要求の場合は 1〜3 の後、`P-10-01` が選んだ段へだけ 4〜6 を通し、選ばれた段は自分の入出力（集約は 8〜11、報告は 13〜19、ビュー・閲覧ページ・索引は 20〜23）だけを通る。選ばれない段は起動せず、後の段は前回保存された進捗報告を 13・20 で読む。作り直す段が 1 つもなければ 4〜6 のどれも通らずに終える。前回成功時の入力と出力の記録（`P-10-01` が `E-10-02` を判断する根拠）は、全体概要のデータストアに含まれない開発環境側の記録のため省略した。
 
 ## 6. 個別プロセス主要入出力
 

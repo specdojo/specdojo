@@ -525,7 +525,42 @@ describe("kata commands", () => {
     );
   });
 
-  it("registers list, show, status, eject, and install with dry-run options", () => {
+  it.each(["list", "show", "status"])(
+    "warns for the no-op %s --dry-run while preserving read-only output",
+    async (command) => {
+      const resourcePath = "docs/ja/specdojo/samples/lesson.md";
+      writeAt(packageRoot, resourcePath, markdown("specdojo:lesson"));
+      vi.spyOn(packagePaths, "specdojoPackageRootDir").mockReturnValue(packageRoot);
+      vi.spyOn(specdojoConfig, "specdojoRootDir").mockReturnValue(repositoryRoot);
+      const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      const stderr = vi.spyOn(process.stderr, "write").mockImplementation(() => true);
+      const previousExitCode = process.exitCode;
+      try {
+        process.exitCode = 0;
+        const run = async (flags: string[]): Promise<string> => {
+          stdout.mockClear();
+          const program = new Command();
+          registerKataCommands(program);
+          const args = command === "show" ? [command, "specdojo:lesson"] : [command];
+          await program.parseAsync(["kata", ...args, ...flags], { from: "user" });
+          return stdout.mock.calls.map(([text]) => String(text)).join("");
+        };
+        const normal = await run([]);
+        expect(normal).toContain(command === "show" ? "# package" : "specdojo:lesson");
+        expect(stderr).not.toHaveBeenCalled();
+        expect(await run(["--dry-run"])).toBe(normal);
+        expect(stderr.mock.calls.map(([text]) => String(text)).join("")).toBe(
+          `WARN: kata ${command} --dry-run is deprecated. This option has no effect and will be removed in the next breaking release. Use kata ${command} without --dry-run.\n`,
+        );
+        expect(process.exitCode).toBe(0);
+        expect(existsSync(join(repositoryRoot, resourcePath))).toBe(false);
+      } finally {
+        process.exitCode = previousExitCode;
+      }
+    },
+  );
+
+  it("hides only the read-only dry-run options from help and keeps them accepted", () => {
     const program = new Command();
     registerKataCommands(program);
 
@@ -539,6 +574,9 @@ describe("kata commands", () => {
     ]);
     for (const command of kata?.commands ?? []) {
       expect(command.options.some((option) => option.long === "--dry-run")).toBe(true);
+      expect(command.helpInformation().includes("--dry-run")).toBe(
+        ["eject", "install"].includes(command.name()),
+      );
     }
   });
 });

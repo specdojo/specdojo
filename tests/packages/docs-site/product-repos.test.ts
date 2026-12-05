@@ -115,6 +115,50 @@ describe("docs-site product repos", () => {
         join(root, "main/.specdojo/specdojo.local.config.json"),
       );
     });
+
+    it("linked worktree に自身のローカル設定があれば本体の設定の上に重ねて読む", () => {
+      write(join(workspace, ".git"), `gitdir: ${join(root, "main/.git/worktrees/prj-wt")}\n`);
+      writeConfig(workspace, {
+        "prj-a": {
+          repos: [
+            { name: "api", path: "../api" },
+            { name: "shop", path: "../shop" },
+          ],
+        },
+      });
+      write(
+        join(root, "main/.specdojo/specdojo.local.config.json"),
+        JSON.stringify({
+          version: 1,
+          projects: {
+            "prj-a": {
+              repos: [
+                { name: "api", path: "../main-api" },
+                { name: "shop", path: "../main-shop" },
+              ],
+            },
+          },
+        }),
+      );
+      const wtLocal = join(workspace, ".specdojo/specdojo.local.config.json");
+      write(
+        wtLocal,
+        JSON.stringify({
+          version: 1,
+          projects: {
+            "prj-a": {
+              repos: [{ name: "shop", path: "../wt-shop" }],
+            },
+          },
+        }),
+      );
+
+      expect(resolveLocalConfigPath(workspace, {})).toBe(wtLocal);
+      expect(loadProductRepos(workspace, {}, warn)).toEqual([
+        { name: "api", root: join(root, "main-api") },
+        { name: "shop", root: join(root, "wt-shop") },
+      ]);
+    });
   });
 
   describe("stageProductRepoDocs", () => {
@@ -274,6 +318,36 @@ describe("docs-site product repos", () => {
       });
       expect(warnings).toEqual([
         expect.stringMatching(/doc id "prj-0001-overview" .* keeping the project's/),
+      ]);
+    });
+
+    it("2 つのリポジトリにある修飾しない id は曖昧として引かず、修飾した別名だけを引ける", () => {
+      const staging = join(root, "staging");
+      write(join(staging, "docs/ja/product/shop/a.md"), productDoc("bds-cart", "カート"));
+      write(join(staging, "docs/ja/product/admin/a.md"), productDoc("bds-cart", "管理"));
+      write(join(staging, "docs/ja/product/admin/b.md"), productDoc("bds-user", "利用者"));
+      const staged = (name: string, files: string[]) => ({
+        name,
+        root: join(root, name),
+        docsRelativeDir: `ja/product/${name}`,
+        files: files.map((file) => join(`docs/ja/product/${name}`, file)),
+      });
+
+      const entries = collectProductDocIndex(
+        staging,
+        [staged("shop", ["a.md"]), staged("admin", ["a.md", "b.md"])],
+        new Set(),
+        warn,
+      );
+
+      expect(entries).toEqual({
+        "shop:bds-cart": "docs/ja/product/shop/a.md",
+        "admin:bds-cart": "docs/ja/product/admin/a.md",
+        "bds-user": "docs/ja/product/admin/b.md",
+        "admin:bds-user": "docs/ja/product/admin/b.md",
+      });
+      expect(warnings).toEqual([
+        expect.stringMatching(/doc id "bds-cart" is ambiguous: found in repositories admin, shop/),
       ]);
     });
   });

@@ -57,7 +57,7 @@ v0.3.0 の `grade` は試験的な機能です。npm package では `grade list`
 
 ### npm で導入する
 
-Node.js 22.13 以上と Git を用意します。オーケストレーターに Claude Code を使う場合は、Claude Code も導入してログインしておきます。ほかの provider も選べます。
+Node.js 22.17 以上と npm、Git、使う agent の CLI を用意します。OS ごとの導入例、Git の名前とメールの設定、CLI のログインと確認は [Quick Start ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/quick-start-guide.html) の「前提」を参照してください。
 
 既定では、SpecDojo の記録をプロダクトの Git 履歴に混ぜないため、次の **別リポジトリ構成**で始めます。
 
@@ -106,15 +106,16 @@ npm run orch:opus
 
 `orch:sonnet` も追加されます。これらの script は `specdojo orchestrator launch --provider claude` を経由して Claude Code を起動します。provider ごとの詳しい設定は [オーケストレーター運用ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) を参照してください。
 
-| provider   | 配置先                                      | 起動（`package.json` がある場合） |
-| ---------- | ------------------------------------------- | --------------------------------- |
-| `claude`   | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` ほか          |
-| `opencode` | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`           |
-| `codex`    | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` ほか           |
+| provider      | 配置先                                      | 起動（`package.json` がある場合） |
+| ------------- | ------------------------------------------- | --------------------------------- |
+| `claude`      | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` ほか          |
+| `opencode`    | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`           |
+| `antigravity` | `.specdojo/antigravity/orchestrator.md`     | `npm run orch:flash`              |
+| `codex`       | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` ほか           |
 
 各設定を個別に管理したい場合は、後述の「設定を個別に行う場合」にある `config init` と `config scaffold` を使います。
 
-0.10.0 で、SpecDojo から Antigravity CLI（`agy`）を起動する対応を外しました。[Antigravity の FAQ](https://antigravity.google/docs/faq) が consumer plan の対象外としているのは、他社の agent や application の中に agy を包むこと（wrapping）です。利用者が agy を直接起動し、対話のオーケストレーターとして SpecDojo を操作することはできます。手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] の「agy を利用者が直接起動する」を参照してください。`.specdojo/agent-members.yaml` に provider が `antigravity` の member があるとエラーになるため、その member と向き先の別名を消し、`exec-defaults.yaml` の参照をほかの member へ替え、SpecDojo から agy を起動する npm script を消してください。
+0.10.0 で外した Antigravity CLI（`agy`）provider の対応を復元しました。[Antigravity の FAQ](https://antigravity.google/docs/faq)（2026-12-04 確認）は、利用者自身のログインで改変していない公式 CLI の `agy -p` を使い、別の harness から tool・subagent として呼ぶことを認めています。資格情報・利用権の第三者ソフト内での直接利用、runtime の改変・迂回、外部 agent loop 向けの生のモデル proxy 化、利用権の共有・プール・転売は禁止されています。 `init --provider antigravity --exec` または `config scaffold --provider antigravity` でリポジトリ内の設定を作れます。user-level 設定生成（`--global`）には対応しません。移行と起動は [オーケストレーター運用ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) を参照してください。
 
 #### Dev Container を使う場合（任意）
 
