@@ -16,6 +16,23 @@ import {
   platformSpawnOptions,
 } from "../../../src/shared/platform-spawn.js";
 
+/**
+ * The arguments the target specdojo receives. On Windows the specdojo.cmd shim is started as
+ * `cmd.exe /d /s /c "<command line>"`, so split that line back into the quoted arguments
+ * (undoing the two levels of `^` escaping and the MSVCRT escaping of `"` and trailing `\` by platformSpawn).
+ */
+function spawnedArguments(args: readonly string[]): string[] {
+  if (args.length !== 4 || args[0] !== "/d" || args[1] !== "/s" || args[2] !== "/c") {
+    return [...args];
+  }
+  const line = args[3].slice(1, -1).replace(/\^(.)/g, "$1").replace(/\^(.)/g, "$1");
+  return [...line.matchAll(/"((?:\\.|[^"\\])*)"/g)].map((match) =>
+    match[1]
+      .replace(/(\\+)$/, (slashes) => slashes.slice(slashes.length / 2))
+      .replace(/(\\*)\\"/g, (_all, slashes: string) => `${slashes.slice(slashes.length / 2)}"`),
+  );
+}
+
 const baseOptions: ExternalRegisterAddOptions = {
   project: "customer",
   type: "todo",
@@ -286,7 +303,8 @@ describe("delegateExternalRegisterAdd preconditions", () => {
     );
     let file = "";
     let data: unknown;
-    const run = vi.fn((_command: string, args: readonly string[]) => {
+    const run = vi.fn((_command: string, spawnArgs: readonly string[]) => {
+      const args = spawnedArguments(spawnArgs);
       if (args.includes("--batch")) {
         file = args[args.indexOf("--batch") + 1];
         data = load(readFileSync(file, "utf8"));
