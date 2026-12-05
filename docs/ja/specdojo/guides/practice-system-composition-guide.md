@@ -12,7 +12,7 @@ specdojo:
 
 Kata Composition Guide
 
-SpecDojo の型（Kata、成果物の作成を支援する文書群）が、どの種別で構成され、各種別がどんな役割を持ち、成果物とどう結びつくかを示します。型の全体像を記述する正本です。
+型の 8 種の構成、各種別の役割、成果物との結びつきを示す正本です。語の定義は [[specdojo:specdojo-overview-guide|全体概要ガイド]] の `型の役割` を参照してください。
 
 **対象読者**
 
@@ -24,14 +24,20 @@ SpecDojo の型（Kata、成果物の作成を支援する文書群）が、ど�
 
 **次に読む文書**
 
-- `approach` に応じた rulebook / recipe / sample / template の参照方法は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+- `approach` に応じた rulebook / recipe / sample / template の参照方法は [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 - 文書の分類・ライフサイクル・配置は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] を参照してください。
 
-## 1. 型とは
+## 1. ガイドの担当と型の識別
 
-SpecDojo は、成果物（プロダクトとプロジェクトの内容そのもの）と、その作成を支援する文書群を分けて管理します。後者を型（Kata）と呼びます。
+型・技・流の関連ガイドは次のように担当を分けます。
 
-型は成果物を再掲するものではなく、成果物を「なぜ・何を・どう書くか」を支える別の役割を担います。本書は型の構成の正本であり、[[specdojo:specdojo-overview-guide|全体概要ガイド]] の `型の役割` は本書の概要にあたります。
+| 正本・ガイド                                         | 担当                                                       |
+| ---------------------------------------------------- | ---------------------------------------------------------- |
+| [[specdojo:specdojo-overview-guide\|全体概要ガイド]] | 型・型の適用・技・流の語の定義と SpecDojo の全体像         |
+| 本ガイド                                             | 型の 8 種の構成・役割・関係・成果物への紐付け              |
+| [[specdojo:kata-guide\|型の活用ガイド]]              | 型を適用するときの 4 種の使い分けと、型を作る・直す条件    |
+| [[specdojo:ryu-guide\|流（進め方）ガイド]]           | `approach` の選び方・一覧と、メンテナンス・review への適用 |
+| [[specdojo:waza-guide\|技の全体ガイド]]              | CLI の全体像と技ごとの操作ガイドへの案内                   |
 
 npm package が所有する型の文書は、package ごとの authority を ID に付けます。SpecDojo core は `specdojo:`、業界固有の variant package は `construction-dojo:` などを使用します。authority は論理IDにだけ含め、ファイル名には含めません。利用プロジェクトへコピーした標準文書を override する場合は同じ完全IDを維持し、独自文書を追加する場合は別IDを付けます。
 
@@ -68,7 +74,7 @@ template は記述する部分を _TODO_ などのプレースホルダとして
 
 sample は成果物として成り立つ完成例であり、template の `type: template` と異なり、見本にする成果物の type を持ちます。`type` と sample の識別の原則は [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] を正本とします。
 
-ここでいう `reference` は文書種別です。exec plan が実行時に参照する実践の型（rulebook / recipe / sample / template）とは別の役割として扱います。
+ここでいう `reference` は文書種別です。exec plan が型を適用するときに基準にする文書とは別の役割として扱います。
 
 ## 3. 種別間の関係と成果物への紐付け
 
@@ -105,15 +111,9 @@ flowchart TB
 
 `deliverable scaffold` は成果物の `rulebook` を辿り、その frontmatter の `template` が宣言する文書 ID から雛形を解決します。成果物の `local_id` と template ファイル名を一致させる必要はなく、同じ rulebook 系統の複数成果物が 1 つの template を共有できます。`template: not-needed`、`template: undecided`、項目省略は template を適用せず、カタログ情報による最小雛形へ退避します。
 
-## 4. 実践の型サブセットと活用
-
-exec plan が実行時に参照するのは、型のうち rulebook / recipe / sample / template の4種（実践の型）です。これらをどこまで参照するか（`approach` に応じた参照方針）は [[specdojo:ryu-guide|実践の進め方ガイド]] を正本とします。
-
-philosophy / standard は全体に効く前提・共通規約として常に踏まえ、guide / reference は個別成果物に紐づかない横断文書として理解と参照に使います。
-
-## 5. 関連ドキュメント
+## 4. 関連ドキュメント
 
 - [[specdojo:specdojo-overview-guide|全体概要ガイド]]: 成果物・型・技を含む SpecDojo 全体像
-- [[specdojo:ryu-guide|実践の進め方ガイド]]: `approach` に応じた実践の型の参照方法
+- [[specdojo:ryu-guide|流（進め方）ガイド]]: `approach` に応じた実践の型の参照方法
 - [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]: 文書の分類、命名、ディレクトリ配置
 - [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]: 各種別の Frontmatter 規約

@@ -23,7 +23,7 @@ review はタスクの成果を判定する作業です。成果物の品質は�
 
 **次に読む文書**
 
-- レビュー時の実践の型の使い方は [[specdojo:ryu-guide|実践の進め方ガイド]]、plan・result の共通ライフサイクルは [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+- レビュー時の実践の型の使い方は [[specdojo:ryu-guide|流（進め方）ガイド]]、plan・result の共通ライフサイクルは [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 最初に review を実行する場合は、`レビューの位置づけ`、`review plan と review result`、`完了と確定` を読めば実施できます。grade が評価する観点の定義は `grade が評価する観点`、改善指示の転記判断は `レビュー結果の記録`、手動で agent へ依頼する場合の文面は `Agent への指示テンプレート` を参照してください。
 
@@ -333,7 +333,7 @@ npx specdojo exec run --project <project-id> --plan <execution_path>/runs/schedu
   --executor-by <executor-nickname> --reporter-by <reporter-nickname>
 ```
 
-review で `approach` に応じて何を確かめるかは、plan の `進め方` と [[specdojo:ryu-guide|実践の進め方ガイド]] に従います。
+review で `approach` に応じて何を確かめるかは、plan の `進め方` と [[specdojo:ryu-guide|流（進め方）ガイド]] に従います。
 
 実行時の原則
 
