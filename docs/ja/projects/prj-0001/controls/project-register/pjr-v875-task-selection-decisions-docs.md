@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: medium
   owner: BA
@@ -42,14 +42,32 @@ PJR-GYAW で残った 9 件の利用者の決定（U-02 は Ready になった�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                          | 担当 | 状態 | メモ                                                 |
+| --- | ----------------------------------------------------------------------------- | ---- | ---- | ---------------------------------------------------- |
+| 1   | `bes-task-ready-selected` の 3 件の決定を本文に反映し、印を外す               | BA   | done | 適用範囲・選択と claim の境目・`run_id` の照合を反映 |
+| 2   | `br-task-selection-strategy` の `U-02`〜`U-07` の決定を本文に反映し、印を外す | BA   | done | `fifo` は Ready になった順に統一                     |
+| 3   | `lint:md` と整形の確認                                                        | BA   | done | prettier 整形済み。`lint:md` は親の検証で実行        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- `bes-task-ready-selected`: 適用範囲を schedule 系に限ると確定し、「適用範囲と未決事項」を「適用範囲と決定事項」に改めた。選択と `claim` は別のイベント・別の発生時点と書いた。並列選択要求識別子は `bdd-exec-event` の `run_id` を候補としつつ、辞書では `run_id` は task の 1 回の run の識別子で一括要求の単位ではないため対応は取れず、制限事項として残ると書いた。
+- `br-task-selection-strategy`: `fifo` を Ready になった順と定義し、時刻の決め方と同時刻の並べ方（`phase_suffix` → track の中の並び → ID の文字コード順）を 3.1.3 に書いた。許容値、`exec run --auto` の差、片方欠損の扱い、文字コード順、例外の優先順を反映し、判定例 5・6 を直した。メモの表は決定の記録（2026-12-05、indie）にした。
+- 文書の `status` は変えていない。
+
+### 5.2. 残課題
+
+- 実装の直し（`fifo` の並べ方、schema の戦略の値、比べ方、戦略の検証）は別の todo で行う。
+- 並列選択要求識別子は、辞書側で要求単位を定義するまで制限事項として残る。
+- 直した 2 文書の grade し直しはオーケストレーターが行う。
+
+### 5.3. CHANGELOG に書く事項
+
+なし
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[bes-task-ready-selected]]
+- [[br-task-selection-strategy]]
+- [[bdd-exec-event]]
