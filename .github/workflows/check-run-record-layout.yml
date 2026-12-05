@@ -22,6 +22,6 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Check execution record layout and locks
-        run: node --import tsx src/specdojo.ts exec validate --project prj-0001 --records-only
+        run: node --import tsx src/specdojo.ts exec validate --all-projects --records-only
       - name: Check guide trees and layout regressions
         run: npm run test:unit -- tests/src/exec/run-records.test.ts tests/src/exec/validate-records.test.ts
