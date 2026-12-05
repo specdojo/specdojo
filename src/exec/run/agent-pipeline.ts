@@ -674,6 +674,7 @@ export async function runAgentPipeline(params: {
   recorded.evidence = await appendParentValidationsToExecutorEvidence({
     execDefaults,
     cwd,
+    repoRoot,
     productWorktrees: params.productWorktrees,
     evidence: recorded.evidence,
     evidencePath: recorded.evidencePath,

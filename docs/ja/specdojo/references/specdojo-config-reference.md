@@ -457,15 +457,15 @@ exec worktree の中で設定を読む場合（agent が worktree で `specdojo`
 
 `.specdojo/specdojo.local.config.json` は、git で管理しない環境ごとの設定です。`specdojo.config.json` を読んだ後に読み、許可したキーだけを上書きします。`config init` は `.gitignore` にこのファイルを足します。
 
-| 許可するキー                            | 扱い                                                                                                                            |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `version`                               | `1` 固定です。                                                                                                                  |
-| `projects.<project-id>.repos[]`（既存） | 共有の設定と同じ `name` の要素は、`path` だけを差し替えます。`name`・`path` 以外のキーはエラーです。                            |
-| `projects.<project-id>.repos[]`（追加） | 共有の設定に無い `name` の要素は、ローカルのリポジトリとして末尾に足します。キーは `repos` のキーと同じです。                   |
-| `external_projects.<alias>`（既存）     | 共有の設定に同じ別名があるときだけ、その `path` を差し替えます。`project_id` は共有から引き継ぎ、ローカルで書き換えられません。 |
-| `external_projects.<alias>`（追加）     | 共有の設定に無い別名は、新規の外部 project として足します。`path` と `project_id` の両方を local に書きます。                   |
-| `references.<alias>`（既存・追加）      | 同じ別名の `path` を差し替え、共有に無い別名は追加します。許可するキーは `path` だけです。                                      |
-| `sync_worktree_root`（ローカルだけ）    | 同期ブランチの専用 worktree を置くディレクトリの絶対パスです。共有の設定には書けません。                                        |
+| 許可するキー                            | 扱い                                                                                                                                                                                            |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`                               | `1` 固定です。                                                                                                                                                                                  |
+| `projects.<project-id>.repos[]`（既存） | 共有の設定と同じ `name` の要素は、`path` だけを差し替えます。`name`・`path` 以外のキーはエラーです。                                                                                            |
+| `projects.<project-id>.repos[]`（追加） | 共有の設定に無い `name` の要素は、ローカルのリポジトリとして末尾に足します。キーは `repos` のキーと同じです。                                                                                   |
+| `external_projects.<alias>`（既存）     | 共有の設定に同じ別名があるときだけ、その `path` を差し替えます。`project_id` は共有から引き継ぎ、ローカルで書き換えられません。                                                                 |
+| `external_projects.<alias>`（追加）     | 共有の設定に無い別名は、新規の外部 project として足します。`path` と `project_id` の両方を local に書きます。                                                                                   |
+| `references.<alias>`（既存・追加）      | 同じ別名の `path` を差し替え、共有に無い別名は追加します。許可するキーは `path` だけです。                                                                                                      |
+| `sync_worktree_root`（ローカルだけ）    | 同期ブランチの専用 worktree を置くディレクトリの絶対パスです。主の作業ツリーのファイル（および `SPECDOJO_LOCAL_CONFIG`）だけで受け付け、共有の設定や linked worktree のファイルには書けません。 |
 
 上書きの後の `repos`・`external_projects`・`references` は、共有の設定と同じ検証を受けます。共有の設定に無い project、許可していないキー、型の誤りは、ローカル設定のファイルとキーを示してエラーにします。ローカルで足したリポジトリも `repos` で宣言したリポジトリとして扱い、`<name>:<path>` の解決、プロダクト worktree の作成、commit の許可範囲の対象になります。ローカルで足した外部 project も共有一体となり、`register add --project <別名> --commit` や `orchestrator launch` が引けます。
 
@@ -494,10 +494,10 @@ exec worktree の中で設定を読む場合（agent が worktree で `specdojo`
 読むファイルは次の順序で決めます。
 
 1. 主の作業ツリーでは、そのリポジトリの `.specdojo/specdojo.local.config.json` を読みます。環境変数 `SPECDOJO_LOCAL_CONFIG` は使いません。
-2. linked worktree では、環境変数 `SPECDOJO_LOCAL_CONFIG` があればその絶対パスを読みます。runner は worktree の中の子のプロセス（build・agent）へ主の作業ツリーのファイルのパスを渡します。
-3. linked worktree で環境変数が無ければ、主の作業ツリーのファイルを読みます。worktree の中の同じ名前のファイルは読みません。
+2. linked worktree では、環境変数 `SPECDOJO_LOCAL_CONFIG` があれば最優先で使い、その worktree と主の作業ツリーのファイルは読みません（絶対パス、複数重ねる場合は OS のパス区切り文字で左から順に連結、`none` でローカル設定なし）。runner はタスク用の worktree の子のプロセス（build・agent・job）へ、起動した作業ツリーで実際に効いている設定を `SPECDOJO_LOCAL_CONFIG` で渡すため、タスク用の worktree の中に置かれたファイルは読まれません。
+3. linked worktree で環境変数が無ければ、主の作業ツリーの `.specdojo/specdojo.local.config.json` を読んだ上に、その worktree の `.specdojo/specdojo.local.config.json` を重ねて読み、差し替えたキーだけを上書きします。worktree にファイルが無ければ主の作業ツリーのファイルだけを読みます。
 
-ローカル設定は worktree へコピーしません。agent の保護対象（`.specdojo/` 配下）に含まれ、executor が書き換えると統合の前に止まります。ローカル由来の値は `config show` と `where exec` に `local` と表示し、`exec run` の executor evidence の `local_config_overrides` に記録します。`external_projects.<alias>.path` の差し替え（`kind: external-path`）と新規追加（`kind: external-added`）も同様に記録されます。`references` の差し替え・追加は `reference-path`・`reference-added` として記録されます。`sync_worktree_root` は `config show` に表示し、`local_config_overrides` には記録しません。
+ローカル設定はタスク用の worktree へコピーしません。agent の保護対象（`.specdojo/` 配下）に含まれ、executor が書き換えると統合の前に止まります。`config show` と `where exec` は、主の作業ツリー、または worktree にファイルが無く環境変数も無い場合は `local-config: <パス>` と `local` を表示し、worktree のファイルを読んだ場合または `SPECDOJO_LOCAL_CONFIG` を使った場合は、読んだファイルごとに `(main)`・`(worktree)`・`(env)` を付け、差し替えた各キーの出どころを `local: main`・`local: worktree`・`local: env` として表示します。`exec run` の executor evidence の `local_config_overrides` には、差し替えた `repos`（`path`・`added`）、`external_projects`（`external-path`・`external-added`）、`references`（`reference-path`・`reference-added`）を記録します。`sync_worktree_root` は `config show` に表示し、`local_config_overrides` には記録しません。
 
 ### 7.1. 同期ブランチの専用 worktree の置き場
 
@@ -508,7 +508,7 @@ exec worktree の中で設定を読む場合（agent が worktree で `specdojo`
 
 `sync_worktree_root` の扱いは次のとおりです。
 
-- ローカル設定だけで受け付けます。速い置き場はマシンのファイルシステムで決まり、共有の設定に書くと別の環境（CI・ほかの開発者）にも同じパスを強いるためです。
+- ローカル設定のうち、主の作業ツリーのファイル（および `SPECDOJO_LOCAL_CONFIG`）だけで受け付けます。速い置き場はマシンのファイルシステムで決まり、専用 worktree も Git 共通ディレクトリ単位でリポジトリ全体で 1 つ共有するため、共有の設定や linked worktree の `.specdojo/specdojo.local.config.json` に書くとエラーにします（主の作業ツリーの値は linked worktree にも引き継がれます）。
 - 絶対パスだけを受け付けます。主の作業ツリーの中は、主の作業ツリーに未追跡のファイルとして現れるためエラーにします。
 - ロックは置き場にかかわらず Git 共通ディレクトリの下に残します。ローカル設定の読み違いがあっても、同じリポジトリのプロセスは同じロックを取ります。
 
