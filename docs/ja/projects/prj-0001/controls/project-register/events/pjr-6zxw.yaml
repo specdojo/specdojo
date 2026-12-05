@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0fbb9a847eeb4510b228a687647616c6
+  ts: "2026-12-05T02:40:59Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 複数人での開発を、2 つの clone を使う統合テストで自動で確かめる
+    - field: description
+      from: ""
+      to: 2 人の開発者が別の clone から同じ project を並行して扱う場面（並行の記帳、claim の取り合い、develop への push の競合、1 つの役割の member の claim）を、bare の remote と 2 つの clone で再現する統合テストにする。実際の Windows の端末での試しは、手順の表にして別に行う
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: 別の Windows の端末で specdojo を clone し、同じ GitHub のアカウントのまま、名簿に足した協力者 collab-a（prj-0001 は BA、prj-0002 は BA・DEV・UX）で複数人での開発を試す。試験の todo は担当 DEV、期限 12/17。試験は vitest などで自動化できないかを検討する","オーケストレーターの調べ（2026-12-05）: 端末の中のロック（登録簿の lifecycle、統合の待ち合わせ）は別の端末には効かず、端末をまたぐ記帳は専用ブランチへの push と rebase で整合させる。member の roles は権限ではなく、schedule の claim と自動選択の振り分け（src/exec/core.ts の resolveClaimOwner、src/exec/commands.ts の ownerCandidates）に使われ、1 つの役割の member と複数の役割の member で処理が分かれる。登録簿の記帳（--by）は役割を確かめない。routine の状態は端末ごとに持つため、2 台で cron を動かすと二重に流れる","既存の統合テスト: `tests/src/register/register-branch*.integration.test.ts`・sync-branches.integration.test.ts は bare の remote を使い、別の clone が push した後の rebase（register-branch.integration.test.ts の「rebases a runner response after another clone pushes between its pull and push」）などを確かめている。guarded-push.integration.test.ts もある。2 人の開発者の一連の流れを通すテストはない","GitHub の権限・branch protection・PR の承認は、同じアカウントでは試せない（PJR-CJQM の範囲）。この項目では扱わない"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
