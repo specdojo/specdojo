@@ -1,0 +1,40 @@
+業務データ辞書 7 件を作り、`cdsd-execution` と `stsd-routine-run` を辞書を参照する形に直しました。`stsd-routine-run` の M-04 は辞書と照合した結果、解消にしています。親 runner の検証（`npm run lint:md`・`npm run validate:schema` など）はこれからで、まだ結果は出ていません。
+
+**作った辞書**（`docs/ja/product/010-business-specs/020-data-model/` 配下、すべて `status: draft`）
+- `bdd-exec-event`：実行イベント
+- `bdd-exec-state`：実行状態と、クリティカルパスの日程計算結果
+- `bdd-exec-plan-result`：plan と result の Frontmatter
+- `bdd-exec-evidence`：evidence と run の進行状態
+- `bdd-worktree-branch`：task 用の作業ツリーと運用ブランチ
+- `bdd-routine-definition`：定期処理の定義・実行状態・実行履歴
+- `bdd-job-run`：Job Definition、job run、Job の引き継ぎ状態
+
+schema がある記録は `schema_ref`、TypeScript 型が正本の記録は `type_ref` で参照し、各エンティティに根拠の実装と schema のファイルを書きました。状態の値の意味は、各ステータス定義と同じ言葉にそろえています。
+
+**直した 2 文書**（どちらも `status` は draft のまま）
+- `cdsd-execution`：参照対応の表を「予定辞書」のコード表記から辞書へのリンクに置き換えました。「辞書 7 件が未作成」という課題の行は、照合結果の申し送りに改めました。`based_on` に 7 件を足しています。
+- `stsd-routine-run`：未作成と書いていた箇所を辞書への参照に直しました。M-04 は、項目・用語・実行機会の選び方・結果の値と意味が辞書と食い違わないことを確かめて解消にしました。`based_on` に辞書を足しています。
+
+**実装と schema が食い違う 3 点**（完了条件どおり合わせず、辞書に `_UNDECIDED_` として書きました）
+- plan・result の schema の説明は置き場所を `exec/plans/<task-id>-plan.md`・`exec/results/<task-id>-result.md` と書いていますが、実装は `runs/<origin>/<item>/<run>/` に置きます。
+- plan の schema と Job の plan 生成は `paths` を持ちますが、型 `ExecPlanMeta` には `paths` がありません。
+- routine の実行履歴について、実装は `skip_reason`・`retry_pending` を書きますが、`routine-run.schema.yaml` はこの 2 項目を持たず、追加の項目も許しません。今のところ、この履歴を schema で検査する処理はありません。
+
+個票 `pjr-1ezx-execution-business-data-dictionaries.md` には作業内容・対応結果・関連ドキュメントを書きました。「CHANGELOG に書く事項」は「なし」です。作業内容の表のうち、親 runner の検証の行だけは runner が実行するため open のままです。
+
+**決めていただきたいこと**
+- 上の 3 点で、schema の説明・schema・型のどれを直すか。
+- 辞書は routine の実行履歴と運用ブランチも定義していますが、`cdsd-execution` の 10 単位には入っていません。routine の実行履歴を独立した単位として加えるか。
+
+**検査結果**
+- prettier：変更した 10 ファイルを整形しました。
+- 辞書 7 件の `validate:schema:file`：すべて `valid` でした。
+- `validate:catalog`：エラーは 0 件で、`based_on` の照合も含みます。元からあった警告は残っています。
+- `validate:history-links`・`git diff --check`：どちらも成功しました。
+- 辞書の用語 ID と wikilink の参照先がすべて存在することも確かめました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Created the 7 business data dictionaries declared in dct-data-model-bdd.yaml as draft and updated cdsd-execution and stsd-routine-run to reference them (M-04 resolved after comparison, `based_on` added, status unchanged). Recorded 3 implementation-vs-schema mismatches as `_UNDECIDED_` in the dictionaries. Updated the register ticket's work table and results. CHANGELOG was not changed.","handoff":["`_UNDECIDED_` (bdd-exec-plan-result): exec-plan/result frontmatter schema descriptions place records at `exec/plans/<task-id>-plan.md` / `exec/results/<task-id>-result.md`, but `src/shared/run-records.ts` places them under `runs/<origin>/<item>/<run>/`. Decide whether to fix the schema descriptions.","`_UNDECIDED_` (bdd-exec-plan-result): exec-plan-frontmatter schema and Job plan generation (`src/job/job.ts`) carry `paths`, but the TypeScript type `ExecPlanMeta` lacks `paths`. Decide whether to add it to the type.","`_UNDECIDED_` (bdd-routine-definition): the implementation writes `skip_reason` and `retry_pending` into routine run history, but `routine-run.schema.yaml` omits them and sets `additionalProperties: false`. No automatic validation currently checks the history. Decide whether to extend the schema or stop writing the fields.","The dictionaries also define routine run history and operation branches, which are not among the 10 units in cdsd-execution. Decide whether to add routine run history as its own unit when cdsd-execution is next revised.","The 7 dictionaries and the 2 revised documents remain draft. The orchestrator should grade the dictionaries against their done criteria. The work table row for parent runner validation stays open for the runner."],"validations":[{"command":"npx prettier --write <changed yaml/md files>","status":"passed","summary":"Formatted the 7 new BDD YAML files, cdsd-execution.md, stsd-routine-run.md and the register ticket"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/bdd.schema.yaml --data <each of the 7 bdd-*.yaml>","status":"passed","summary":"All 7 dictionaries valid, rechecked after prettier"},{"command":"npm run validate:catalog","status":"passed","summary":"0 errors, including the `based_on` depends_on-closure check. Only pre-existing warnings remain (re-export-only `evidence_refs`, documents not yet created)"},{"command":"npm run validate:history-links","status":"passed","summary":"All history files valid, including the updated register ticket"},{"command":"git diff --check","status":"passed","summary":"No whitespace errors"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
