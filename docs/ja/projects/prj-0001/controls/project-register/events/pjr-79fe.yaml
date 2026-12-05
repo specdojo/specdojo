@@ -38,3 +38,16 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_504125f5418a4aec87b6e180e85bff6e
+  ts: "2026-12-05T04:59:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 含める項目が close してから流すため
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D"]'
+  previous_event_id: reg_42dd8030fae449a2b97ba525585caaa6
