@@ -86,3 +86,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_3cc4481c02d44518a17a3f0c4f7dcfb9
+- v: 1
+  id: reg_896d5207531a4a029121cc817f63a0eb
+  ts: "2026-12-05T14:07:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: agy の neon を executor にした exec run で直し、親の検証が通った。prj-0002 の作業ツリーで直した dist の --dry-run を流し、移すもの 0・missing 1（pjr-g4qn、残すファイルと理由つき）を示した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: plan か result が欠けた組は移す対象と参照の書き換えから外して古い置き場に残し、missing に残したファイルと理由を出すようにした。--dry-run と実際の実行で同じ組を示す
+  previous_event_id: reg_9dc1a997581842bfb0a8ec7b334322e1

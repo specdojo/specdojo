@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-b0r8-derived-from-external-project
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T13:47:02Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T14:07:10Z"
+  conclusion: derived_from が external_projects の project を指すとき、宣言した置き場のリポジトリの登録簿で確かめ、確かめられないときは警告にした
 ---
 
 # PJR-B0R8 derived_from が external_projects の project の項目を確かめられず、register build が止まる

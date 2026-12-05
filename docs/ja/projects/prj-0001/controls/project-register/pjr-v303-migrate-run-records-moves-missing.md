@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v303-migrate-run-records-moves-missing
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-05T13:44:22Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T14:07:00Z"
+  conclusion: plan か result が欠けた組は移す対象と参照の書き換えから外して古い置き場に残し、missing に残したファイルと理由を出すようにした。--dry-run と実際の実行で同じ組を示す
 ---
 
 # PJR-V303 移行のスクリプトが、dry-run で移せないと示した記録を実際には移す
