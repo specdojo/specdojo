@@ -3,13 +3,13 @@
   "queue_id": "q-bps-grade-20261205",
   "project_id": "prj-0001",
   "created_at": "2026-12-05T14:16:41.389Z",
-  "updated_at": "2026-12-05T14:16:41.389Z",
-  "state": "pending",
+  "updated_at": "2026-12-05T15:49:15.716Z",
+  "state": "succeeded",
   "steps": [
     {
       "index": 1,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -29,12 +29,16 @@
         "g-bps-init-required-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:02:50.185Z",
+      "completed_at": "2026-12-05T15:04:32.785Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 2,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -54,12 +58,16 @@
         "g-bps-init-optional-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:04:32.787Z",
+      "completed_at": "2026-12-05T15:06:27.305Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 3,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -79,12 +87,16 @@
         "g-bps-register-required-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:06:27.308Z",
+      "completed_at": "2026-12-05T15:08:00.763Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 4,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -104,12 +116,16 @@
         "g-bps-register-response-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:08:00.767Z",
+      "completed_at": "2026-12-05T15:09:33.361Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 5,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -129,12 +145,16 @@
         "g-bps-register-resume-audit-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:09:33.365Z",
+      "completed_at": "2026-12-05T15:11:30.858Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 6,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -154,12 +174,16 @@
         "g-bps-planning-catalog-strategy-update-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:11:30.864Z",
+      "completed_at": "2026-12-05T15:13:17.332Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 7,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -179,12 +203,16 @@
         "g-bps-planning-schedule-event-update-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:13:17.336Z",
+      "completed_at": "2026-12-05T15:14:39.553Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 8,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -204,12 +232,16 @@
         "g-bps-routine-required-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:14:39.557Z",
+      "completed_at": "2026-12-05T15:16:27.190Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 9,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -229,12 +261,16 @@
         "g-bps-routine-job-run-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:16:27.193Z",
+      "completed_at": "2026-12-05T15:17:55.692Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 10,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -254,12 +290,16 @@
         "g-bps-routine-register-schedule-cycle-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:17:55.696Z",
+      "completed_at": "2026-12-05T15:19:20.954Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 11,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -279,12 +319,16 @@
         "g-bps-task-selection-preparation-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:19:20.958Z",
+      "completed_at": "2026-12-05T15:21:08.383Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 12,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -304,12 +348,16 @@
         "g-bps-task-edit-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:21:08.387Z",
+      "completed_at": "2026-12-05T15:22:55.282Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 13,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -329,12 +377,16 @@
         "g-bps-task-verification-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:22:55.286Z",
+      "completed_at": "2026-12-05T15:24:14.115Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 14,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -354,12 +406,16 @@
         "g-bps-task-judgment-integration-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:24:14.118Z",
+      "completed_at": "2026-12-05T15:25:48.428Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 15,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -379,12 +435,16 @@
         "g-bps-parallel-required-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:25:48.432Z",
+      "completed_at": "2026-12-05T15:27:41.304Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 16,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -404,12 +464,16 @@
         "g-bps-parallel-isolation-work-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:27:41.307Z",
+      "completed_at": "2026-12-05T15:29:14.348Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 17,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -429,12 +493,16 @@
         "g-bps-parallel-sync-integration-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:29:14.351Z",
+      "completed_at": "2026-12-05T15:31:14.708Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 18,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -454,12 +522,16 @@
         "g-bps-parallel-main-promotion-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:31:14.711Z",
+      "completed_at": "2026-12-05T15:32:55.526Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 19,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -479,12 +551,16 @@
         "g-bps-reporting-conditional-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:32:55.529Z",
+      "completed_at": "2026-12-05T15:34:21.091Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 20,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -504,12 +580,16 @@
         "g-bps-reporting-consistency-delegation-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:34:21.095Z",
+      "completed_at": "2026-12-05T15:35:41.596Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 21,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -529,12 +609,16 @@
         "g-bps-reporting-monitoring-detection-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:35:41.599Z",
+      "completed_at": "2026-12-05T15:37:02.144Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 22,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -554,12 +638,16 @@
         "g-bps-derived-standalone-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:37:02.148Z",
+      "completed_at": "2026-12-05T15:38:40.793Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 23,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -579,12 +667,16 @@
         "g-bps-derived-project-scoped-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:38:40.796Z",
+      "completed_at": "2026-12-05T15:40:00.438Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 24,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -604,12 +696,16 @@
         "g-bps-derived-document-wide-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:40:00.441Z",
+      "completed_at": "2026-12-05T15:41:27.986Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 25,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -629,12 +725,16 @@
         "g-bps-config-change-proposal-approval-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:41:27.991Z",
+      "completed_at": "2026-12-05T15:43:14.108Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 26,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -654,12 +754,16 @@
         "g-bps-config-change-evaluation-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:43:14.111Z",
+      "completed_at": "2026-12-05T15:44:40.773Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 27,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -679,12 +783,16 @@
         "g-bps-config-change-apply-verify-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:44:40.776Z",
+      "completed_at": "2026-12-05T15:46:18.685Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 28,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -704,12 +812,16 @@
         "g-bps-deprecation-process-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:46:18.688Z",
+      "completed_at": "2026-12-05T15:47:52.368Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     },
     {
       "index": 29,
       "on_failure": "continue",
-      "status": "pending",
+      "status": "succeeded",
       "kind": "grade",
       "argv": [
         "grade",
@@ -729,7 +841,11 @@
         "g-bps-deprecation-storage-20261205",
         "--project",
         "prj-0001"
-      ]
+      ],
+      "started_at": "2026-12-05T15:47:52.371Z",
+      "completed_at": "2026-12-05T15:49:15.709Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
     }
   ]
 }
