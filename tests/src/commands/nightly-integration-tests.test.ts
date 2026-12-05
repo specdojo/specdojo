@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { lint } from "markdownlint/sync";
 import { format } from "prettier";
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
 import {
   integrationTestArgs,
   parseVitestJsonReport,
@@ -73,6 +76,33 @@ describe("renderNightlyIntegrationReport", () => {
 
     expect(actual).toContain("結果: failure");
     expect(actual).toContain("| `tests/a.integration.test.ts` | a breaks \\| pipe ");
+  });
+
+  it.each([1, 2, 3, 4])("preserves %i backslashes before each pipe in a failure cell", (count) => {
+    const value = `${"\\".repeat(count)}|first ${"\\".repeat(count)}|second`;
+    const actual = renderNightlyIntegrationReport({
+      ...base,
+      exitCode: 1,
+      summary: {
+        total: 1,
+        passed: 0,
+        failed: 1,
+        skipped: 0,
+        failures: [{ file: "tests/a|b.integration.test.ts", name: value, message: value }],
+      },
+    });
+    const tree = unified().use(remarkParse).use(remarkGfm).parse(actual);
+    const table = tree.children.find((node) => node.type === "table");
+    const row = table?.children[1];
+
+    expect(table?.children).toHaveLength(2);
+    expect(row?.children).toHaveLength(3);
+    expect(row?.children[0]?.children).toMatchObject([
+      { type: "inlineCode", value: "tests/a|b.integration.test.ts" },
+    ]);
+    for (const column of [1, 2]) {
+      expect(row?.children[column]?.children).toMatchObject([{ type: "text", value }]);
+    }
   });
 
   it("reports success without a failure section", () => {

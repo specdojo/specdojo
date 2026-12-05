@@ -204,6 +204,19 @@ describe("buildOrchestratorLaunch", () => {
     );
   });
 
+  it("normalizes backslashes before escaping every Claude reference glob character", () => {
+    const launch = buildOrchestratorLaunch({
+      provider: "claude",
+      providerArgs: [],
+      repoRoots: [],
+      referenceRoots: ["/reference/\\[one]\\*two?\\[three]"],
+      cwd: "/workspace/project",
+      env: {},
+    });
+
+    expect(launch.args).toContain("Edit(//reference//\\[one\\]/\\*two\\?/\\[three\\]/**)");
+  });
+
   it("reuses exec extra-root arguments for claude", () => {
     const launch = buildOrchestratorLaunch({
       provider: "claude",

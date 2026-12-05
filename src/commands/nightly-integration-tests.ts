@@ -102,7 +102,8 @@ export function parseVitestJsonReport(text: string, root = ""): IntegrationTestS
 }
 
 function cell(value: string): string {
-  return value.replace(/\|/gu, "\\|").replace(/\r?\n/gu, " ");
+  // Escape the escape character too: an input \| must not turn into an unescaped table separator.
+  return value.replace(/[\\|]/gu, "\\$&").replace(/\r?\n/gu, " ");
 }
 
 function displayWidth(text: string): number {
