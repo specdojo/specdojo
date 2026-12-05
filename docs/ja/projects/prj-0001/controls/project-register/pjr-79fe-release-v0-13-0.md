@@ -19,6 +19,7 @@ specdojo:
     - PJR-SS31
     - PJR-QTTK
     - PJR-3D3D
+    - PJR-BPYT
 ---
 
 # PJR-79FE v0.13.0 をリリースする
