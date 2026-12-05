@@ -29,6 +29,7 @@ specdojo:
 - 利用者の判断（2026-12-05）: オーケストレーターの案の方向（書き場所は `evidence_refs` を正本に path#symbol を足し、将来コメントを任意の補助にする。照らした版の記録・一覧・警告を作る）で decision を起票する。担当は ARC、期限は 12/17
 - これまでの決定: PJR-PSXJ（2026-11-03）は案 A（`evidence_refs` の存在しないパスと re-export を警告、カタログの見直しで本体を確認）を採り、案 B（参照の置き換え）と案 C（照合した版の記録と根拠が変わった文書の一覧）を後に回した。PJR-ABBM・PJR-VEQ4 で A と陳腐化の検知を実装済み。PJR-RJV2 でトレースの表は生成のビューにすると決め、要求→仕様（trace specs）と要求→テスト（test-docs generate）を実装済み
 - オーケストレーターの調べ（2026-12-05）: `evidence_refs` はカタログで 140 か所、kind は implementation。schema（dct.schema.yaml）では retrofit のタスクが読む根拠として定義され、ファイル単位。文書どうしの関係は frontmatter（`based_on`・relations.satisfies）にある。grade の結果は文書の `content_hash` を持つ
+- オーケストレーターの調べ（2026-12-05、利用者の依頼で確認）: `evidence_refs` の path は schema（dct.schema.yaml の EvidenceRef）でリポジトリのルートからの相対パスとだけ定義され、src/catalog/build.ts の catalog validate は常にプロジェクトリポジトリのルート（specdojoRootDir()）から存在を確かめる。プロダクトリポジトリを分けた project では実装のファイルを指せない。個票・job の targets・paths は `<repo>`:`<path>` で宣言したリポジトリのパスを指せるが、`evidence_refs` は対応していない（app1:src/... と書くと形の検査は通り、存在しないとして落ちる）
 
 ## 3. 検討した選択肢
 
@@ -59,6 +60,10 @@ _UNDECIDED_: indie の確定を待つ。オーケストレーターの推奨（2
   - commit の hook と CI は、変更が ready の文書の根拠に触れることを警告する（止めない）。dashboard と夜の routine にも一覧を出す。
   - 文書を直して grade し直したとき、または「文書は直さなくてよい」と人が判断したとき（理由を残す確認のコマンド）に記録を更新する。
   - ノイズを抑えるため、TypeScript は関数・クラスの単位でハッシュを取り、整形だけの変更は無視する。コード以外はファイル全体のハッシュとする。
+- 別のプロダクトリポジトリにある実装も対応に書けるようにする。
+  - `evidence_refs` の `path` で、個票・job の `targets`・`paths` と同じ `<repo>:<path>`（宣言したリポジトリのルートからの相対パス）を使えるようにする。`catalog validate` は、宣言したリポジトリの中で存在と re-export を確かめる。
+  - 照らした版の記録と古くなった文書の一覧は、そのリポジトリの内容でハッシュを取る。`#symbol` と組み合わせた形は `<repo>:<path>#<symbol>` とする。
+  - リポジトリが手元に無いとき（clone していない、パスが違う）の扱い（誤りにするか、警告にして先へ進むか）を決める。
 
 ## 5. 採択理由
 
@@ -80,11 +85,11 @@ _UNDECIDED_: indie の確定を待つ。オーケストレーターの推奨（2
 
 ## 7. 影響範囲とフォローアップ
 
-| 項目       | 内容                                                                                                                                                                          |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 影響範囲   | 成果物カタログの schema（`evidence_refs` の `#symbol`）、grade の結果の記録、`catalog validate`、新しい `trace` のコマンド、lefthook・CI・dashboard・routine、dct の rulebook |
-| 必要な対応 | 決定の後に実装の todo を 2 件起票する（baseline の記録と古くなった文書の一覧、警告の出し先と `#symbol` への対応）                                                             |
-| 追跡先     | 派生の todo（`derived_from` にこの項目）                                                                                                                                      |
+| 項目       | 内容                                                                                                                                                                                             |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 影響範囲   | 成果物カタログの schema（`evidence_refs` の `#symbol` と `<repo>:<path>`）、grade の結果の記録、`catalog validate`、新しい `trace` のコマンド、lefthook・CI・dashboard・routine、dct の rulebook |
+| 必要な対応 | 決定の後に実装の todo を 2 件起票する（baseline の記録と古くなった文書の一覧、警告の出し先と `#symbol`・`<repo>:<path>` への対応）                                                               |
+| 追跡先     | 派生の todo（`derived_from` にこの項目）                                                                                                                                                         |
 
 ## 8. 関連ドキュメント
 
