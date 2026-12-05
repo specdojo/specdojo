@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: medium
   difficulty: hard
   owner: BA
@@ -43,14 +43,51 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                       | 担当 | 状態 | メモ                                                                                                                     |
+| --- | ---------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------ |
+| 1   | `docs/ja/specdojo`・用語集・文書サイトの語を置き換える     | BA   | done | 4 種を指す箇所は「型の適用」「型（rulebook / recipe / sample / template）」にした                                        |
+| 2   | `exec-templates` の見出しを「進め方と型の適用」に変える    | BA   | done | 11 ファイル。「新しく作る型」など他の見出しもそろえた                                                                    |
+| 3   | `src` の書き出しの文言を直し、新旧の見出しを読ませる       | BA   | done | `results.ts`・`change-scope.ts` で古い見出しを非推奨として読む                                                           |
+| 4   | 単体テストを足し、既存の期待値を直す                       | BA   | done | 新しい見出しの書き出し、古い見出しの result と plan の読み取り                                                           |
+| 5   | 配る orchestrator の雛形（`templates/*`）の語を直す        | BA   | open | 本文の正本 `.agents/specdojo-orchestrator.agent.md` と保護された wrapper の同期が要るため、executor では変えず申し送った |
+| 6   | 残りの件数を検索で確かめ、整形と executor が担う検査を行う | BA   | done | 件数は対応結果に記載。親の検証は runner が行う                                                                           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容
+
+- 全体概要ガイドの「型の役割」の定義に沿って、`docs/ja/specdojo`（45 ファイル）・用語集（`gl-common`・`gl-planning`・`gl-quality`・`gl-register`・`gl-setup`）・`src` の書き出しの文言の「実践の型」「遂行の技」「実践の進め方」を「型」「技」「流（進め方）」に置き換えた。philosophy・reference の記述標準・用語集の Kata の注記など 4 種を指す箇所は「型の適用」や「型（rulebook / recipe / sample / template）」と書き、8 種と区別した。
+- `exec-templates` の見出しと参照「進め方と実践の型の適用」を「進め方と型の適用」に、authoring 系の plan の見出し「新しく作る実践の型」を「新しく作る型」に変えた。
+- `src/exec/results.ts` は新しい見出しを書き出す。古い見出しは非推奨の定数 `LEGACY_APPROACH_SECTION_HEADING` として残し、`findApproachSectionHeading` が新旧どちらも見つける。approach の無い実行では古い見出しの節も「進め方」の節に直す。`src/exec/run/change-scope.ts` は plan の見出し「新しく作る型」と古い「新しく作る実践の型」の両方を読む。古い見出しを外す版は _UNDECIDED_ とした。
+- 単体テストに、新しい見出しの書き出し、古い見出しの result が記入済みと判定され新しい見出しで書き直されること、古い見出しの検出と置き換え、古い plan の見出しの読み取りを足した。既存のテストの期待値と文言は新しい語に直した。
+- 文書サイトのサイドバーと `docs/ja/index.md` に残っていたガイドの古い題名を、PJR-V6SP の題名にそろえた。
+- `CHANGELOG.md`、`docs/ja/projects` の履歴、ガイドの `id`、テストの入力に使う `tests/fixtures/yaml-pages` は変えていない。
+
+### 残りの件数
+
+置き換えの前は `docs/ja/specdojo`・`templates`・`src`・`tests` で 264 か所（75 ファイル）。置き換えの後、`docs/ja/specdojo`・`templates`・`src` に残るのは 13 か所。
+
+- `src` の 3 か所: 互換の読み取り（`results.ts` の定数と正規表現）と非推奨の説明（`change-scope.ts` のコメント）。
+- `templates` の 10 か所: 配る orchestrator の雛形 5 ファイルの「実践の型（kata）」が各 2 か所。本文の正本 `.agents/specdojo-orchestrator.agent.md` と同期の検査があり、同期先に保護された wrapper（`.github/agents/`・`.claude/`・`.codex/`・`.opencode/`）を含むため、executor では変えなかった。
+- `docs/ja/specdojo` は 0 か所。
+
+### 申し送り
+
+- `.agents/specdojo-orchestrator.agent.md` の「実践の型（kata）」2 か所（表の行と見出し「実践の型（kata）の扱い」）を「型（kata）」に直し、`npm run orchestrator:sync` で wrapper と `templates/*` の雛形を作り直す。保護された設定を含むため、オーケストレーターが行う。
+- 古い見出しの読み取りを外す版は _UNDECIDED_。PJR-T2X5 により少なくとも 1 つの minor の版のあいだ残す。
+
+### CHANGELOG に書く事項
+
+- 区分: 型と文書
+  - 行の文案: 文書・用語集・CLI の書き出しの語「実践の型」「遂行の技」「実践の進め方」を「型」「技」「流（進め方）」にそろえました。exec plan が rulebook・recipe・sample・template を基準にすることは「型の適用」と呼びます（PJR-1SN2）。
+- 区分: 変更
+  - 行の文案: edit result の第4章の見出しを「進め方と実践の型の適用」から「進め方と型の適用」に変えました。plan の見出し「新しく作る実践の型」も「新しく作る型」に変えました（PJR-1SN2）。
+- 区分: 非推奨
+  - 行の文案: 古い見出し「進め方と実践の型の適用」「新しく作る実践の型」は引き続き読みますが非推奨です。外す版は未定です（PJR-1SN2）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-sv58-kata-term-unify|PJR-SV58 型の語の定義と移行の決定]]
+- [[prj-0001:pjr-v6sp-kata-waza-ryu-guides-restructure|PJR-V6SP 型・技・流のガイドの整理]]
+- [[specdojo:specdojo-overview-guide|全体概要ガイド]]
+- [[specdojo:ryu-guide|流（進め方）ガイド]]
