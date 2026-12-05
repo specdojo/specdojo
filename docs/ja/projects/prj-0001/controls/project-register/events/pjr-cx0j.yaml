@@ -35,3 +35,28 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_3ac51464fd634d93ad4eceafb867561d
+  ts: "2026-12-05T11:04:22Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者の判断（推奨どおり、担当 DEV、期限 12/17）で影響範囲と完了条件を埋める
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: difficulty
+      from: "-"
+      to: easy
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_ef4a7a043f6e487996fb0ec6896b30f8
