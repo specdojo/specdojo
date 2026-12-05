@@ -36,6 +36,10 @@ v0.13.0 の後に close した項目の「CHANGELOG に書く事項」を集め�
 - main への PR の本文の案（主な変更・確かめたこと・引き継ぐこと）を、`tmp/release-v0.14.0-pr.md` にそのまま書き出せる形で個票の対応結果に書く。「確かめたこと」は、オーケストレーターが検査の結果を入れる欄を空けておく。
 - release の作業ツリーで、ルートと `packages/*` の `npm ci`・`npm run check:release`・`npm audit --omit=dev --audit-level=high`・`npm run docs:build` が通ること、`npm pack` の tarball を空のリポジトリに入れて `init`・`register add`・`kata list`・`exec plan --register`・`config show` と `node node_modules/specdojo/dist/migrations/migrate-run-records.js --help` が動くことは、オーケストレーターが確かめる。その手順を対応結果に書く。
 - 作業を終える前に `npm run -s lint:md` を通し、親の検証を通す。
+- 2 回目の実行（2026-12-05、利用者の判断で v0.14.0 に足す項目）:
+  - 1 回目の後に close した PJR-V303（移行のスクリプトが移せない記録を移す）と PJR-B0R8（`derived_from` が `external_projects` の project を確かめられない）の「CHANGELOG に書く事項」を、`## [0.14.0]` の節に足す。V303 は v0.14.0 で初めて配るスクリプトの直しのため、PJR-WG00 の行にまとめてよい（まとめた場合は理由を書く）。集めた項目の表にも 2 件を足す。
+  - `@specdojo/docs-site`・`@specdojo/docs-lint` の版の案を、2 件の変更を含めて見直す。
+  - main への PR の本文の案に 2 件を足す。
 
 ## 4. 作業内容
 

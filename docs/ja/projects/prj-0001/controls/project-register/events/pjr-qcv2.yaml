@@ -64,3 +64,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_9f16bbec35534598903a2776573845ed
+- v: 1
+  id: reg_27ca889294654932851dce7163127142
+  ts: "2026-12-05T14:07:44Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: V303 と B0R8 を v0.14.0 に足す 2 回目の完了条件
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_531de34ea4464306b05f0d3bbd9c31b4
