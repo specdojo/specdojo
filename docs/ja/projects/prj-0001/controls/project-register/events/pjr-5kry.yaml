@@ -96,3 +96,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_648d90ce39ef42428a82be0d26973a5b
+- v: 1
+  id: reg_f736acc7d11b41d588e8a33bbc393dfe
+  ts: "2026-12-05T13:18:37Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: clean の確認から routine の実行の記録を外す 2 回目の完了条件を足す（利用者の判断、案 A）
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8691426957dd414ea142206bb0337297

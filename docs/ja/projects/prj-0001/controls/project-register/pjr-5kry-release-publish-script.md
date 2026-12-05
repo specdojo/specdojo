@@ -37,6 +37,9 @@ specdojo:
 - skill `prj-0001-release`（`.agents/skills/prj-0001-release/SKILL.md`）の手順 8〜10 を、このスクリプトを使う形に直した案を書く。skill は保護された設定のため、変更の全文の案を個票の対応結果と報告の `handoff` に書く。
 - 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
 - `CHANGELOG.md` は変えず、個票の対応結果の「CHANGELOG に書く事項」の小節には「なし」と書く（prj-0001 だけで使う道具のため）。
+- 2 回目の実行（2026-12-05、オーケストレーターの確かめで見つかった点）:
+  - 本体の作業ツリーには、監視の routine が書く実行の記録（`docs/ja/projects/<project>/execution/watch/` の `watch-events.jsonl`・`diagnoses/*.json`、`execution/reports/` の `watch-scan` の報告など）が commit されないまま残ることがあり、段 1 の clean の確認が「未コミットの変更があります」で止まった。利用者の判断（案 A）で、clean の確認から、設定の各 project の `execution/watch/` と `execution/reports/` の下の変更・未追跡のファイルを外す。外したファイルがあるときは、その数と置き場を表示する。それ以外の変更が残る場合は今までどおり止まる。
+  - 外す条件と表示を単体テストで確かめる。
 
 ## 4. 作業内容
 
