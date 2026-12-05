@@ -118,3 +118,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_0df914ae75924ddc8c007e6736021546
+- v: 1
+  id: reg_53d18a80136c4acd9ec59d6ec3b42cdb
+  ts: "2026-12-05T11:33:28Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で実装し、2 回目で統合テストの期待値を直して親の検証（統合テストを含む）が通った。差分（specdojo-docs-lint.js、統合テスト 11 件）と、ほかの hook の入口の表・申し送りを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: docs-lint の packageBin が、親の階層で見つからないとき git の共通ディレクトリから主の作業ツリーの node_modules を探すようにした。Prettier・Mermaid・D2 の入口の残りは別の issue に分けた
+  previous_event_id: reg_79710b86a7554bd481213076a1d55930
