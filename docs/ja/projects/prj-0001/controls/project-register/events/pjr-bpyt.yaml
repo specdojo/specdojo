@@ -118,3 +118,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_2971ecf656e1452ead88df54e612e692
+- v: 1
+  id: reg_01743366fd8b4e6cb1751e4666fcc461
+  ts: "2026-12-05T08:05:47Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で実装（親の検証は統合テストを含め通過）。保護された設定は feature/prj-0001/all-projects-hooks で反映し develop に取り込んだ（215a00ccc0）。反映後に git 警告・branch-guard・pre-push の 2 検査・exec validate --all-projects・index build（glob で件数同じ）・routine run --due --dry-run・lefthook の pre-commit を流して確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: hook・CI・routine・grade・index の prj-0001 の決め打ちを --all-projects・current_project・glob に直し、保護された設定を反映した
+  previous_event_id: reg_d7f99a0fbe4e41469a7ed1c28d5c4319

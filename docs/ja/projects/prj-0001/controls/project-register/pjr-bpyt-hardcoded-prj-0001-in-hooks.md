@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bpyt-hardcoded-prj-0001-in-hooks
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T05:14:05Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T08:05:47Z"
+  conclusion: hook・CI・routine・grade・index の prj-0001 の決め打ちを --all-projects・current_project・glob に直し、保護された設定を反映した
 ---
 
 # PJR-BPYT 本体の hook や設定が prj-0001 を決め打ちし、prj-0001 を外部の project にした checkout で動かない
