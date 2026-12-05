@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_85624372dd9d4bdc959651a1072fa62d
+- v: 1
+  id: reg_1f1f99b807ff4920bb6e23dd6f5048da
+  ts: "2026-12-05T05:29:47Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の対応結果、統合 commit 6e5e87ed40 の差分と単体・統合テスト、規範とガイドの文。親の検証は統合で通った。executor は agy carbon）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 手元の設定を、SPECDOJO_LOCAL_CONFIG > その linked worktree の .specdojo/specdojo.local.config.json（主のファイルの上に重ねる） > 主のファイルの順に読むようにした。sync_worktree_root は主のファイルと環境変数だけで受け付ける。runner はタスク用 worktree の子へ、起動した作業ツリーで効いている設定を環境変数で渡し、タスク用 worktree に置かれたファイルは読まない。config show に読んだファイルと出どころを出す。設定リファレンス・git-branching-standard・branch-workflow-guide を「その端末で主に扱う project を本体に置き、置き場が違う worktree はその手元の設定で external_projects の path を差し替える」に直した
+  previous_event_id: reg_585b67e2e3314ad1bae5e3b918958d46
