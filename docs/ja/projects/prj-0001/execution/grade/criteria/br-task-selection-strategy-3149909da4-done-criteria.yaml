@@ -2,12 +2,12 @@
 id: br-task-selection-strategy-grade-criteria
 document: br-task-selection-strategy
 path: docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md
-graded_at: "2026-11-10T07:24:33.204Z"
-graded_by: sol-review-executor
-content_hash: 188364f124359427d2f8c0cd4e2d8a3af4f5844eea9cf1a267f742dbca47387a
+graded_at: "2026-12-05T00:45:00.499Z"
+graded_by: neon-review-executor
+content_hash: 39be384fcf74691aee45fca4c5666b9c261c90075663195ef506bfb9be80e456
 summary:
-  satisfied: 2
-  unsatisfied: 3
+  satisfied: 0
+  unsatisfied: 5
   total: 5
 criteria:
   - id: DC-001
@@ -16,34 +16,34 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: Partial-field ranking and overlapping-exception outcomes remain undefined in U-05 and U-07.
+    reason: 余裕日数・最早開始日の一方欠損（`U-05`）、ID の照合方法（`U-06`）、例外重複時の優先順位（`U-07`）などのルール・例外が未決のまま残っている。
   - id: DC-002
     text: ルールの業務的妥当性と適用範囲を承認できること
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
     status: unsatisfied
-    reason: >-
-      U-01 leaves the application boundary provisional, and line 120 requires unresolved policies and supporting
-      evidence before PO approval can be requested.
+    reason: "`fifo` の意味（`U-02`）、メンバー定義との許容戦略の整合（`U-03`）、起動経路ごとの既定戦略参照の仮置き（`U-04`）が未解消であり、業務的妥当性と適用範囲を承認できる状態にない。"
   - id: DC-003
     text: ルール実装（バリデーション・ドメインロジック）の基礎として参照できること
     roles:
       - ARC
     viewpoint: vp-arc-technical-constraints
-    status: satisfied
+    status: unsatisfied
+    reason: >-
+      許容戦略の整合方針（`U-03`）、項目ごとの欠損定義（`U-05`）、環境に依存しない ID
+      比較規則（`U-06`）、例外優先順位（`U-07`）が未確定であり、バリデーションやドメインロジック実装の基礎として確定していない。
   - id: DC-004
     text: ルールベースのテストケース設計に活用できること
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 一方欠損（`U-05`）、ID 照合方法依存ケース（`U-06`）、複数例外重複時（`U-07`）の期待結果と判定例が未確定であり、網羅的なテストケース設計に活用できない。
   - id: DC-005
     text: ビジネスロジック実装の参照として使えること
     roles:
       - DEV
     viewpoint: vp-dev-implementation-readiness
     status: unsatisfied
-    reason: >-
-      U-03 through U-07 leave validation compatibility, route-specific defaults, missing-field comparison, ID collation,
-      and exception precedence unresolved for the affected implementation.
+    reason: 未決事項 `U-02`〜`U-07` が未解消であり、本文 119 行目でも未解消の間は該当範囲の実装・受入条件を確定しないとしているため、ビジネスロジック実装の参照として確定していない。
