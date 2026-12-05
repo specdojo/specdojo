@@ -127,7 +127,6 @@ entities:
       routine の実行 1 回ごとに、結果の確定後に追記する記録。運用の確認と委譲先の記録との照合に使い、現在の状態の正本にはしない。結果の記録後に追記が失敗すると状態と食い違うことがあり、その扱いは [[stsd-routine-run|ステータス定義（定期処理の実行結果）]] の決定 `M-01` に従う。
       状態と同じ端末ローカルの状態ディレクトリの `routine-runs.jsonl` に 1 行 1 件で追記する。dry-run では記録しない。
       根拠: schema `docs/specdojo/schemas/v1/routine-run.schema.yaml`、型 `src/routine/definition.ts`（`RoutineRunHistoryEntry`）、追記 `src/routine/routine.ts`。
-      _UNDECIDED_: 実装はスキップの内訳（`skip_reason`）と流し直し待ち（`retry_pending`）を履歴に書くが、schema はこの 2 項目を持たず追加の項目を許さない。そのため、この 2 項目を含む履歴は schema に照らすと合わない（履歴を schema で検査する処理は今はない）。運用ガイドは実装と同じく 2 項目を書く前提で説明している。schema へ足すか、履歴へ書くのをやめるかは判断が要る。
     schema_ref: docs/specdojo/schemas/v1/routine-run.schema.yaml
     related_terms: [tm-routine, tm-job-run, tm-execution-record]
     key_fields: [routine_id, started_at]
@@ -153,3 +152,14 @@ entities:
       - logical_name: 理由
         physical_name: reason
         description: 取得できた結果の理由。状態の直前の理由と同じ内容を残す。
+      - logical_name: スキップの内訳
+        physical_name: skip_reason
+        description: 結果がスキップのとき、なぜスキップしたか。状態のスキップの内訳と同じ値を残す。
+        allowed_values_detailed:
+          - value: busy
+            label: 別の run が lock を持っていた
+          - value: precondition
+            label: Job の前提条件で対象がなかった
+      - logical_name: 流し直し待ち
+        physical_name: retry_pending
+        description: busy によるスキップの回を次の定時の起動で流し直すときに真を記録する。流し直さない回では省略する。

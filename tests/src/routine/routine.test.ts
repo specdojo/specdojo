@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { Ajv2020 as Ajv2020Class } from "ajv/dist/2020.js";
+import type { FormatsPlugin } from "ajv-formats";
+import { load as loadYaml } from "../../../src/shared/yaml.js";
 import {
+  ROUTINE_BUSY_RETRY_LIMIT,
   aggregateRoutineActionResults,
   appendRoutineRunHistory,
   buildJobRunArgs,
+  buildRoutineRunHistoryEntry,
   buildSpecdojoActionArgs,
   cronOccurrences,
   describeJobActionReview,
@@ -19,7 +27,11 @@ import {
   recordRoutineCompletion,
   recordRoutineStart,
   routineActionKindLabel,
+  settleRoutineSkip,
   type RoutineDoc,
+  type RoutineExecutionResult,
+  type RoutineRunHistoryEntry,
+  type RoutineSkipReason,
 } from "../../../src/routine/routine.js";
 
 describe("appendRoutineRunHistory", () => {
@@ -556,5 +568,209 @@ describe("loadRoutines", () => {
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  });
+});
+
+type RequiredKeys<T> = {
+  [K in keyof T]-?: Record<string, never> extends Pick<T, K> ? never : K;
+}[keyof T];
+
+const ALL_HISTORY_ENTRY_KEYS: Record<keyof RoutineRunHistoryEntry, true> = {
+  version: true,
+  routine_id: true,
+  scheduled_for: true,
+  started_at: true,
+  completed_at: true,
+  result: true,
+  job_run_ids: true,
+  reason: true,
+  skip_reason: true,
+  retry_pending: true,
+};
+
+const REQUIRED_HISTORY_ENTRY_KEYS: Record<RequiredKeys<RoutineRunHistoryEntry>, true> = {
+  version: true,
+  routine_id: true,
+  scheduled_for: true,
+  started_at: true,
+  completed_at: true,
+  result: true,
+  job_run_ids: true,
+};
+
+const ALL_EXECUTION_RESULTS: Record<RoutineExecutionResult, true> = {
+  success: true,
+  partial: true,
+  failure: true,
+  skipped: true,
+};
+
+const ALL_SKIP_REASONS: Record<RoutineSkipReason, true> = {
+  busy: true,
+  precondition: true,
+};
+
+const require = createRequire(import.meta.url);
+const Ajv2020 = require("ajv/dist/2020") as typeof Ajv2020Class;
+const addFormats = require("ajv-formats") as FormatsPlugin;
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+const routineRunSchemaPath = path.join(
+  repoRoot,
+  "docs/specdojo/schemas/v1/routine-run.schema.yaml",
+);
+
+type RoutineRunSchemaShape = {
+  required?: string[];
+  properties?: Record<string, { enum?: string[]; type?: string }>;
+  additionalProperties?: boolean;
+};
+
+function loadRoutineRunSchema(): RoutineRunSchemaShape {
+  return loadYaml(readFileSync(routineRunSchemaPath, "utf8")) as RoutineRunSchemaShape;
+}
+
+function compileRoutineRunValidator() {
+  const schema = loadRoutineRunSchema();
+  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  addFormats(ajv);
+  return ajv.compile(schema);
+}
+
+describe("routine-run.schema.yaml alignment", () => {
+  it("RoutineRunHistoryEntry の型と routine-run.schema.yaml の項目・必須・enum が一致する", () => {
+    const schema = loadRoutineRunSchema();
+    expect(schema.additionalProperties).toBe(false);
+    expect(Object.keys(schema.properties ?? {}).sort()).toEqual(
+      Object.keys(ALL_HISTORY_ENTRY_KEYS).sort(),
+    );
+    expect([...(schema.required ?? [])].sort()).toEqual(
+      Object.keys(REQUIRED_HISTORY_ENTRY_KEYS).sort(),
+    );
+    expect([...(schema.properties?.result?.enum ?? [])].sort()).toEqual(
+      Object.keys(ALL_EXECUTION_RESULTS).sort(),
+    );
+    expect([...(schema.properties?.skip_reason?.enum ?? [])].sort()).toEqual(
+      Object.keys(ALL_SKIP_REASONS).sort(),
+    );
+    expect(schema.properties?.retry_pending?.type).toBe("boolean");
+  });
+
+  it("実装が書き出す実行履歴（通常・skip・busy 流し直し・上限到達）が schema の検証に通る", async () => {
+    const validate = compileRoutineRunValidator();
+    const dir = await mkdtemp(path.join(tmpdir(), "specdojo-routine-schema-"));
+    const runsPath = path.join(dir, "routine-runs.jsonl");
+    const doc = makeRoutine({ id: "rtn-daily-sweep", interval: "1d" });
+
+    try {
+      const scenarios: Array<{
+        result: RoutineExecutionResult;
+        busySkipped: boolean;
+        previous?: { last_run: string; busy_skip_count?: number };
+        jobRunIds: string[];
+        reason?: string;
+      }> = [
+        {
+          result: "success",
+          busySkipped: false,
+          jobRunIds: ["JBR-dashboard-abc123"],
+        },
+        {
+          result: "partial",
+          busySkipped: false,
+          jobRunIds: ["JBR-grade-001"],
+          reason: "1 of 2 documents failed",
+        },
+        {
+          result: "failure",
+          busySkipped: false,
+          jobRunIds: [],
+          reason: "command exited with 1",
+        },
+        {
+          result: "skipped",
+          busySkipped: false,
+          jobRunIds: [],
+          reason: "no matching targets",
+        },
+        {
+          result: "skipped",
+          busySkipped: true,
+          jobRunIds: [],
+          reason: "exec busy",
+        },
+        {
+          result: "skipped",
+          busySkipped: true,
+          previous: {
+            last_run: "2026-12-05T00:00:00Z",
+            busy_skip_count: ROUTINE_BUSY_RETRY_LIMIT,
+          },
+          jobRunIds: [],
+          reason: "exec busy",
+        },
+      ];
+
+      for (const [index, scenario] of scenarios.entries()) {
+        const startedAt = `2026-12-05T0${index}:00:01Z`;
+        const started = recordRoutineStart(scenario.previous, startedAt);
+        const completed = recordRoutineCompletion(started, scenario.result, scenario.reason);
+        const settlement = settleRoutineSkip(
+          doc,
+          scenario.previous,
+          completed,
+          scenario.result,
+          scenario.busySkipped,
+        );
+        const entry = buildRoutineRunHistoryEntry({
+          routineId: doc.id,
+          scheduledFor: `2026-12-05T0${index}:00:00.000Z`,
+          startedAt,
+          completedAt: `2026-12-05T0${index}:00:05Z`,
+          result: scenario.result,
+          jobRunIds: scenario.jobRunIds,
+          settlement,
+        });
+        appendRoutineRunHistory(runsPath, entry);
+      }
+
+      const parsedEntries = (await readFile(runsPath, "utf8"))
+        .trim()
+        .split("\n")
+        .map((line) => JSON.parse(line) as RoutineRunHistoryEntry);
+
+      expect(parsedEntries).toHaveLength(scenarios.length);
+      for (const entry of parsedEntries) {
+        expect(validate(entry), JSON.stringify(validate.errors)).toBe(true);
+      }
+
+      expect(parsedEntries[3].skip_reason).toBe("precondition");
+      expect(parsedEntries[3].retry_pending).toBeUndefined();
+      expect(parsedEntries[4].skip_reason).toBe("busy");
+      expect(parsedEntries[4].retry_pending).toBe(true);
+      expect(parsedEntries[5].skip_reason).toBe("busy");
+      expect(parsedEntries[5].retry_pending).toBeUndefined();
+      expect(parsedEntries[5].reason).toContain("retry limit");
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("不正な skip_reason・retry_pending・空の reason・未知の項目は schema の検証で落ちる", () => {
+    const validate = compileRoutineRunValidator();
+    const base: RoutineRunHistoryEntry = {
+      version: 1,
+      routine_id: "rtn-daily-sweep",
+      scheduled_for: "2026-12-05T00:00:00.000Z",
+      started_at: "2026-12-05T00:00:01Z",
+      completed_at: "2026-12-05T00:00:05Z",
+      result: "skipped",
+      job_run_ids: [],
+    };
+
+    expect(validate(base)).toBe(true);
+    expect(validate({ ...base, skip_reason: "unknown" })).toBe(false);
+    expect(validate({ ...base, retry_pending: "true" })).toBe(false);
+    expect(validate({ ...base, reason: "" })).toBe(false);
+    expect(validate({ ...base, extra_field: 1 })).toBe(false);
   });
 });
