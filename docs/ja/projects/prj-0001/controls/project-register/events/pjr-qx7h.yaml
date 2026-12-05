@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-5BPK"]'
+- v: 1
+  id: reg_85624372dd9d4bdc959651a1072fa62d
+  ts: "2026-12-05T04:36:59Z"
+  action: start
+  actor: carbon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e2cee07a9fed4764935689f06b99849e
