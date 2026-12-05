@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e0c32a39a6004315b3b011b4d6a2073f
+  ts: "2026-12-05T02:08:34Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: bes-task-ready-selected の実行枠不足で繰り延べるときの境界を bps-parallel-required とそろえる
+    - field: description
+      from: ""
+      to: V875 の後の grade（run id v875-after-2026-12-05）で bes-task-ready-selected に出た major 6 件（実行枠不足の見送りと繰り延べの境界、判断の繰り返し、並列選択の識別子）を直す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: 新しい major を直す todo を推奨どおり起票する。期限は決めていない","grade の結果（run id v875-after-2026-12-05、needs-work 81、major 6 件）: F006・F009・F014・F017 は、対象を確定する前に実行枠不足で見送る場合と、確定した後に枠不足で繰り延べる場合の境界がなく、bps-parallel-required の第 2 章・S-06・第 8 章（確定した対象を枠不足で繰り延べる）と選択のイベントを数える境界が合わないという指摘。F011 は「実装・テスト設計への確定入力にしない」という同じ判断の繰り返し。F016 は並列選択の識別子を実行記録のモデルと照らすこと","V875 で、並列選択の識別子は業務データ辞書で要求単位を定義するまで制限事項として残すとした。業務データ辞書 bdd-exec-event は PJR-1EZX で作成済み"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-V875"]'
