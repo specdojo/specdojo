@@ -38,6 +38,9 @@ export type RecordMigration = {
 };
 const posix = (path: string) => path.split(sep).join("/");
 const json = (path: string): Record<string, unknown> => JSON.parse(readFileSync(path, "utf8"));
+// Historical projects can have more than 1 MiB of tracked record paths (PJR-WG00).
+// Keep the same ceiling as validate-records-commit for every Git call in this script.
+const GIT_MAX_BUFFER = 256 * 1024 * 1024;
 
 function rejectRetainedWorktrees(root: string, tasks: Iterable<string>, projectId?: string): void {
   const targets = [...tasks];
@@ -295,7 +298,21 @@ export function preflightRecordMigration(
     new Set(plan.moves.map(({ to }) => basename(dirname(dirname(to))))),
     projectId,
   );
-  const tracked = new Set(git(repoRoot, ["ls-files", "-z"]).split("\0"));
+  const recordRoots = new Set(
+    plan.moves.flatMap(({ from, to }) => [
+      from.slice(0, from.lastIndexOf("/exec/") + "/exec".length),
+      // Include the destination tree to detect tracked files deleted from the worktree.
+      dirname(dirname(dirname(dirname(to)))),
+    ]),
+  );
+  const tracked = new Set(
+    git(repoRoot, [
+      "ls-files",
+      "-z",
+      "--",
+      ...[...recordRoots].map((path) => `:(literal)${path}`),
+    ]).split("\0"),
+  );
   const destinations = new Set<string>();
   for (const move of plan.moves) {
     for (const path of [move.from, move.to]) {
@@ -346,9 +363,14 @@ export function preflightRecordMigration(
 }
 
 function git(repoRoot: string, args: string[]): string {
-  const result = spawnSync("git", args, { cwd: repoRoot, env: gitEnvironment(), encoding: "utf8" });
-  if (result.status !== 0)
-    throw new Error(`git ${args[0]} failed: ${result.stderr || result.error?.message}`);
+  const result = spawnSync("git", args, {
+    cwd: repoRoot,
+    env: gitEnvironment(),
+    encoding: "utf8",
+    maxBuffer: GIT_MAX_BUFFER,
+  });
+  if (result.error) throw new Error(`git ${args[0]} failed: ${result.error.message}`);
+  if (result.status !== 0) throw new Error(`git ${args[0]} failed: ${result.stderr}`);
   return result.stdout;
 }
 

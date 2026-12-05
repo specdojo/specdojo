@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sol-executor",
     "status": "succeeded",
-    "started_at": "2026-12-05T12:00:00.603Z",
-    "completed_at": "2026-12-05T12:05:26.702Z",
+    "started_at": "2026-12-05T12:45:28.895Z",
+    "completed_at": "2026-12-05T12:48:37.789Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -35,76 +35,20 @@
       "status": "M"
     },
     {
-      "path": "docs/ja/specdojo/guides/plan-result-lifecycle-guide.md",
-      "status": "M"
-    },
-    {
-      "path": "src/migrations/migrate-run-records.ts",
-      "status": "M"
-    },
-    {
       "path": "tests/src/migrations/migrate-run-records.integration.test.ts",
       "status": "M"
     }
   ],
   "diff_summary": {
     "files_changed": 4,
-    "summary": ".../pjr-wg00-migrate-run-records-script.md         |  18 ++--\n .../20261205T115844Z-e7456a8d/pipeline-state.json  |  10 +-\n .../specdojo/guides/plan-result-lifecycle-guide.md |  10 +-\n src/migrations/migrate-run-records.ts              |  30 +++++-\n .../migrate-run-records.integration.test.ts        | 102 +++++++++++++++++++++\n 5 files changed, 154 insertions(+), 16 deletions(-)"
+    "summary": ".../pjr-wg00-migrate-run-records-script.md         |  20 ++--\n .../20261205T115844Z-e7456a8d/pipeline-state.json  |  38 ++++----\n .../PJR-WG00/20261205T115844Z-e7456a8d/plan.md     |   6 ++\n .../specdojo/guides/plan-result-lifecycle-guide.md |  10 +-\n src/migrations/migrate-run-records.ts              |  30 +++++-\n .../migrate-run-records.integration.test.ts        | 105 +++++++++++++++++++++\n 6 files changed, 179 insertions(+), 30 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npm run build",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-wg00-migrate-run-records-script.md docs/ja/specdojo/guides/plan-result-lifecycle-guide.md src/migrations/migrate-run-records.ts tests/src/migrations/migrate-run-records.integration.test.ts",
       "status": "passed",
-      "summary": "dist/migrations/migrate-run-records.js の生成に成功。"
-    },
-    {
-      "source": "executor",
-      "command": "node dist/migrations/migrate-run-records.js --help",
-      "status": "passed",
-      "summary": "使い方とオプションを表示。"
-    },
-    {
-      "source": "executor",
-      "command": "node dist/migrations/migrate-run-records.js --project prj-0001 --dry-run",
-      "status": "passed",
-      "summary": "移動・更新・欠落・判定不能はいずれも 0 件。"
-    },
-    {
-      "source": "executor",
-      "command": "npm pack --dry-run --ignore-scripts --json --cache tmp/pjr-wg00-npm-cache > tmp/pjr-wg00-pack.json",
-      "status": "passed",
-      "summary": "配布対象に dist/migrations/migrate-run-records.js が含まれることを確認。一時ファイルは削除済み。"
-    },
-    {
-      "source": "executor",
-      "command": "npx prettier --write src/migrations/migrate-run-records.ts tests/src/migrations/migrate-run-records.integration.test.ts docs/ja/specdojo/guides/plan-result-lifecycle-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-wg00-migrate-run-records-script.md",
-      "status": "passed",
-      "summary": "変更した 4 ファイルを整形。"
-    },
-    {
-      "source": "executor",
-      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/specdojo/guides/plan-result-lifecycle-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-wg00-migrate-run-records-script.md",
-      "status": "passed",
-      "summary": "変更した Markdown の検査に成功。"
-    },
-    {
-      "source": "executor",
-      "command": "npm run validate:history-links",
-      "status": "passed",
-      "summary": "履歴リンク検査に成功。"
-    },
-    {
-      "source": "executor",
-      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
-      "status": "passed",
-      "summary": "既存の re-export・参照先の警告あり。終了コード 0。"
-    },
-    {
-      "source": "executor",
-      "command": "node --import tsx src/specdojo.ts register build --project prj-0001",
-      "status": "passed",
-      "summary": "登録簿の派生ビュー生成に成功。"
+      "summary": "対象4ファイルの整形を確認。"
     },
     {
       "source": "executor",
@@ -114,10 +58,27 @@
     },
     {
       "source": "executor",
-      "command": "npm run validate:schema:file",
-      "status": "not_applicable",
-      "summary": "個別 YAML schema 検査は適用外。",
-      "reason": "変更した YAML／YML ファイルがないため。"
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "終了コード0。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
+      "status": "passed",
+      "summary": "終了コード0。既存の re-export・参照先に関する警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/migrations/migrate-run-records.integration.test.ts",
+      "status": "requires_human",
+      "summary": "sandbox 内で大量 index の fixture の git update-index が進行せず中断。親 runner で確認が必要。"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/migrations/migrate-run-records.integration.test.ts -t 'moves a result and evidence with a missing plan and preserves the validation finding'",
+      "status": "requires_human",
+      "summary": "対象ケースを実行したが、移行処理の git ls-files が sandbox の spawnSync git EPERM で拒否された。親 runner で確認が必要。"
     },
     {
       "id": "lint-ts",
@@ -161,31 +122,31 @@
       "source": "runner",
       "command": "npm run lint:mermaid",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.13.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8847 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+      "summary": "exit 0: > specdojo@0.13.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8849 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
     },
     {
       "id": "lint-d2",
       "source": "runner",
       "command": "npm run lint:d2",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.13.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8847 file(s), 49 diagram(s), 49 passed, 0 error"
+      "summary": "exit 0: > specdojo@0.13.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8849 file(s), 49 diagram(s), 49 passed, 0 error"
     },
     {
       "id": "test-docs",
       "source": "runner",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.13.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WG00\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 7ms\n[parent-validation:test-file] \n… output omitted …\n\"file\":\"tests/src/exec/register-plan-escape.test.ts\",\"duration_ms\":1704}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  21:06:56\n   Duration  3.08s (transform 51%, tests 35%, import 12%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+      "summary": "exit 0: > specdojo@0.13.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WG00\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/rulebook-schema-enums.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-site/kata-staging.test.ts\"}\n ✓ tests\n… output omitted …\n{\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":2229}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  21:50:17\n   Duration  2.61s (tests 61%, import 22%, transform 14%, setup 3%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
     },
     {
       "id": "test-integration",
       "source": "runner",
       "command": "npm run test:integration",
-      "status": "failed",
-      "summary": "related tests only (1 of 84 test files depend on the changed files): exit 1: > specdojo@0.13.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/src/migrations/migrate-run-records.integration.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WG00\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n ❯ tests/src/migrations/migrate-run-records.integration.test.ts (21 tests | 1 failed) 2912ms\n   ❯ legacy record migration (21)\n     ✓ finishes\n… output omitted …\nte-run-records.integration.test.ts:260:87\n    258|     expect(existsSync(join(next, \"evidence.json\"))).toBe(true);\n    259|     expect(existsSync(join(next, \"plan.md\"))).toBe(false);\n    260|     expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: …\n       |                                                                                       ^\n    261|       expect.objectContaining({ path: join(next, \"…",
+      "status": "passed",
+      "summary": "related tests only (1 of 85 test files depend on the changed files): exit 0: > specdojo@0.13.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/src/migrations/migrate-run-records.integration.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WG00\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n ✓ tests/src/migrations/migrate-run-records.integration.test.ts (21 tests) 2517ms\n   ✓ legacy record migration (21)\n     ✓ finishes dry-run with over 1 MiB of tracked paths in other-project 340ms\n     ✓ runs independently with project paths, dry-run, git mv, ordinary readers and layout validation 1471ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\",\"duration_ms\":2517}\n\n Test Files  1 passed (1)\n      Tests  21 passed (21)\n   Start at  21:50:20\n   Duration  2.67s (tests 96%, import 2%, transform 1%)",
       "test_selection": {
         "mode": "related",
-        "reason": "1 of 84 test files depend on the changed files",
+        "reason": "1 of 85 test files depend on the changed files",
         "selected_tests": ["tests/src/migrations/migrate-run-records.integration.test.ts"],
         "omitted_tests": [
           "tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts",
@@ -268,6 +229,7 @@
           "tests/tools/check-evidence-secrets.integration.test.ts",
           "tests/tools/commit-msg-merge.integration.test.ts",
           "tests/tools/d2-cli.integration.test.ts",
+          "tests/tools/hook-tool.integration.test.ts",
           "tests/tools/local-project-hooks.integration.test.ts",
           "tests/tools/open-agent-worktree.integration.test.ts",
           "tests/tools/src-move-codemod.integration.test.ts"
@@ -293,7 +255,7 @@
       "source": "runner",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "related tests only (1 of 309 test files depend on the changed files): exit 0: > specdojo@0.13.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/src/migrations/migrate-run-records.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WG00\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.test.ts\"}\n ✓ tests/src/migrations/migrate-run-records.test.ts (7 tests) 32ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/migrations/migrate-run-records.test.ts\",\"duration_ms\":32}\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  21:07:18\n   Duration  390ms (transform 66%, import 19%, tests 10%, setup 4%, worker 1%)",
+      "summary": "related tests only (1 of 309 test files depend on the changed files): exit 0: > specdojo@0.13.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/src/migrations/migrate-run-records.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WG00\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.test.ts\"}\n ✓ tests/src/migrations/migrate-run-records.test.ts (7 tests) 26ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/migrations/migrate-run-records.test.ts\",\"duration_ms\":26}\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  21:50:37\n   Duration  170ms (import 41%, transform 25%, tests 22%, setup 10%, worker 1%)",
       "test_selection": {
         "mode": "related",
         "reason": "1 of 309 test files depend on the changed files",
@@ -611,12 +573,42 @@
       }
     }
   ],
-  "final_message": "移行スクリプトの ENOBUFS 対策、統合テスト、移行ガイド、個票の対応結果を更新した。build と executor 側の検査は成功。",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-wg00-migrate-run-records-script.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-wg00-migrate-run-records-script.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/plan-result-lifecycle-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/plan-result-lifecycle-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "src/migrations/migrate-run-records.ts",
+      "status": "changed",
+      "path": "src/migrations/migrate-run-records.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/migrations/migrate-run-records.integration.test.ts",
+      "status": "changed",
+      "path": "tests/src/migrations/migrate-run-records.integration.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/migrations/migrate-run-records.test.ts",
+      "status": "unchanged",
+      "reason": "既存の単体テストを確認した。今回の修正は統合テストの配置検査の期待パスに限られ、移行計画の単体テストには変更不要。"
+    }
+  ],
+  "final_message": "欠落 plan の統合テストの期待パスをリポジトリ相対パスへ修正し、個票に検証結果と sandbox の制約を記録した。統合テストの通過確認は親 runner に引き継ぐ。",
   "completion_status": "complete",
   "handoff": [
-    "親 runner で指定済みの型・lint・単体・統合テストを実行する。追加した統合テストは、対象外 project／対象 project の旧配置で追跡パスが 1 MiB を超える場合、plan 欠落時の移動、削除済みの追跡された移行先への衝突を扱う。executor では親検証を重ねて実行していない。",
-    "オーケストレーターはガイドの npm tarball 導入確認を実施し、更新後の配布物で prj-0002 の 166 件の dry-run を再確認する。",
-    "`missing` は本実行を止めず、存在する記録を移す。PJR-G4QN の欠落した plan は自動生成しない。復元、不完全なまま移行、本実行の見送りから扱いを決める。不完全なまま移す場合は配置検査の終了コード 1 と対応方針を記録する。個票にも記載済み。"
+    "修正した統合テストを親 runner の test-integration で再確認する。sandbox 内の単独実行は移行処理の git ls-files が spawnSync git EPERM で拒否され、期待値の照合まで到達していない。全件実行も大量 index の fixture の git update-index で進行が止まり中断した。",
+    "個票に記載済みの npm tarball 導入確認と、更新後の配布物による prj-0002 の 166 件の dry-run はオーケストレーターが実施する。result の記入は reporter と runner が行う。"
   ],
   "log_refs": [
     {
@@ -624,12 +616,6 @@
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T115844Z-e7456a8d/executor.log",
       "bytes": 65536,
       "truncated": true
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T115844Z-e7456a8d/parent-validation-attempt-1-test-integration.log",
-      "bytes": 3912,
-      "truncated": false
     }
   ]
 }

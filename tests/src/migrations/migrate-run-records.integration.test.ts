@@ -46,6 +46,7 @@ function fixture() {
       cwd: root,
       encoding: "utf8",
       env: gitEnvironment(),
+      maxBuffer: 256 * 1024 * 1024,
     });
     if (result.status !== 0) throw new Error(result.stderr);
     return result.stdout;
@@ -59,6 +60,72 @@ afterEach(() => {
 });
 
 describe("legacy record migration", () => {
+  it.each(["other-project", "target-project"])(
+    "finishes dry-run with over 1 MiB of tracked paths in %s",
+    (scope) => {
+      const f = fixture();
+      const base = "docs/ja/projects/prj-0002";
+      const execution = `${base}/execution`;
+      const run = "pjr-ab12-20260901T120000Z-a1";
+      const oldPlan = `${execution}/exec/plans/${run}-plan.md`;
+      const oldResult = `${execution}/exec/results/${run}-result.md`;
+      f.write(
+        ".specdojo/specdojo.config.json",
+        JSON.stringify({
+          version: 1,
+          current_project: "prj-0002",
+          projects: { "prj-0002": { base_path: base } },
+        }),
+      );
+      for (const path of [oldPlan, oldResult])
+        f.write(path, "---\nspecdojo:\n  task_id: PJR-AB12\n---\n");
+      f.git("add", ".");
+
+      // Populate a real Git index without creating thousands of unrelated worktree files.
+      // The target-project case also exceeds the buffer after scoping ls-files to exec/.
+      const blob = f.git("hash-object", "-w", oldPlan).trim();
+      const directory =
+        scope === "target-project"
+          ? `${execution}/exec/evidence/PJR-HUGE/run-large`
+          : "docs/ja/projects/prj-0001/execution/runs/register/PJR-HUGE/run-large";
+      const paths = Array.from(
+        { length: 6000 },
+        (_, i) => `${directory}/${String(i).padStart(5, "0")}-${"x".repeat(150)}.log`,
+      );
+      expect(Buffer.byteLength(paths.join("\0"))).toBeGreaterThan(1024 * 1024);
+      const indexed = spawnSync("git", ["update-index", "--index-info"], {
+        cwd: f.root,
+        env: gitEnvironment(),
+        encoding: "utf8",
+        input: paths.map((path) => `100644 ${blob}\t${path}\n`).join(""),
+      });
+      expect(indexed.status, indexed.stderr).toBe(0);
+      expect(Buffer.byteLength(f.git("ls-files", "-z"))).toBeGreaterThan(1024 * 1024);
+      const before = readFileSync(join(f.root, ".git/index"));
+      const dry = spawnSync(
+        process.execPath,
+        ["--import", tsx, migrationEntry, "--project", "prj-0002", "--dry-run"],
+        { cwd: f.root, env: gitEnvironment(), encoding: "utf8" },
+      );
+      expect(dry.status, dry.stderr).toBe(0);
+      expect(JSON.parse(dry.stdout).moves).toEqual([
+        {
+          from: oldPlan,
+          to: `${execution}/runs/register/PJR-AB12/20260901T120000Z-a1/plan.md`,
+        },
+        {
+          from: oldResult,
+          to: `${execution}/runs/register/PJR-AB12/20260901T120000Z-a1/result.md`,
+        },
+      ]);
+      expect(JSON.parse(dry.stdout).skipped).toEqual([]);
+      expect(readFileSync(join(f.root, ".git/index"))).toEqual(before);
+      expect(existsSync(join(f.root, oldPlan))).toBe(true);
+      expect(existsSync(join(f.root, oldResult))).toBe(true);
+      expect(existsSync(join(f.root, execution, "runs"))).toBe(false);
+    },
+  );
+
   it("runs independently with project paths, dry-run, git mv, ordinary readers and layout validation", () => {
     const f = fixture();
     const base = "docs/ja/projects/prj-0002";
@@ -171,6 +238,44 @@ describe("legacy record migration", () => {
     expect(readFileSync(join(f.root, ".git/index.lock"), "utf8")).toBe("another operation");
     expect(existsSync(join(f.execution, "runs"))).toBe(false);
     for (const move of plan.moves) expect(existsSync(join(f.root, move.from))).toBe(true);
+  });
+
+  it("moves a result and evidence with a missing plan and preserves the validation finding", () => {
+    const f = fixture();
+    const run = "pjr-g4qn-20261011T082829Z-0c63";
+    const result = `execution/exec/results/${run}-result.md`;
+    const evidence = `execution/exec/evidence/PJR-G4QN/${run}/evidence.json`;
+    f.write(result, "---\nspecdojo:\n  task_id: PJR-G4QN\n---\noriginal result\n");
+    f.write(evidence, JSON.stringify({ task_id: "PJR-G4QN", run_id: run }));
+    f.git("add", ".");
+    const plan = planRecordMigration(f.root, f.execution);
+    expect(plan.missing).toEqual([{ stem: run, missing: "plan" }]);
+    expect(plan.skipped).toEqual([]);
+    expect(plan.moves).toHaveLength(2);
+    applyRecordMigration(f.root, plan);
+    const next = join(f.execution, "runs/register/PJR-G4QN/20261011T082829Z-0c63");
+    expect(readFileSync(join(next, "result.md"), "utf8")).toContain("original result");
+    expect(existsSync(join(next, "evidence.json"))).toBe(true);
+    expect(existsSync(join(next, "plan.md"))).toBe(false);
+    expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: f.execution })).toEqual([
+      expect.objectContaining({
+        path: "execution/runs/register/PJR-G4QN/20261011T082829Z-0c63/plan.md",
+        reason: "missing",
+      }),
+    ]);
+    expect(planRecordMigration(f.root, f.execution).moves).toEqual([]);
+  });
+
+  it("refuses a tracked destination deleted from the worktree before moving", () => {
+    const f = fixture();
+    const source = "execution/exec/plans/T-TEST-plan.md";
+    f.write(source, "---\nspecdojo:\n  task_id: T-TEST\n---\n");
+    const plan = planRecordMigration(f.root, f.execution);
+    f.write(plan.moves[0].to, "tracked destination");
+    f.git("add", ".");
+    rmSync(join(f.root, "execution/runs"), { recursive: true });
+    expect(() => applyRecordMigration(f.root, plan)).toThrow("destination already exists");
+    expect(existsSync(join(f.root, source))).toBe(true);
   });
 
   it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(

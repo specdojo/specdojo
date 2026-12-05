@@ -179,7 +179,15 @@ node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-
 
 JSON の参照フィールドと `log_refs` 内の `path`、plan/result の Frontmatter の参照、job run の参照を移動先へ書き換えます。共通規約の旧相対リンクも移動先に合わせます。ID、本文、ログ、変更履歴の `changes[].path`、exec のイベント、登録簿の既存リンクは書き換えません。必要な既存リンクは差分確認時に直してください。
 
-result だけの human 記録や、同じ項目の plan/result が別の run にある過去の evidence は、そのままの形で移します。欠けた plan・result・evidence は作りません。元の記録が不完全な場合は、移行後の配置検査でも欠落が出ます。元の記録を確かめて補うか、対象外として保管するかを判断してください。事前確認後にディスク障害などで止まった場合は、表示された一覧と Git の差分を確認してから復旧します。
+`missing` は、項目と run は決まったものの plan または result が欠けている組です。移動を止める `skipped` と異なり、本実行では存在する result や evidence だけでも移します。たとえば `pjr-g4qn-20261011T082829Z-0c63` の plan がない場合は、`missing: "plan"` と表示し、result と対応する evidence を `moves` に挙げます。欠けた記録は作りません。
+
+`missing` が出たら、本実行の前に次のいずれかを選んでください。
+
+- Git の履歴や元の worktree に欠けた記録が残っている場合は、実物を元の置き場に復元して追跡対象にし、もう一度 `--dry-run` で確認します。
+- 不完全な履歴のまま移す場合は、本実行後の `exec validate --records-only` が欠落を報告して終了コード 1 になることを確認し、残る欠落と対応方針を記録します。欠落を隠すために plan を作ったり、`execution: human` に変えたりしません。
+- 旧配置に残す場合は、本実行を見送ります。このスクリプトに個別の run を除外する機能はなく、本実行では `moves` の全件を移します。旧配置を残す間は、通常の一覧に出ない制約が続きます。
+
+result だけの human 記録や、同じ項目の plan/result が別の run にある過去の evidence は、そのままの形で移しても配置検査の例外になります（「1.3. 配置の検査」を参照）。事前確認後にディスク障害などで止まった場合は、表示された一覧と Git の差分を確認してから復旧します。
 
 ##### npm tarball からの導入確認（オーケストレーター）
 

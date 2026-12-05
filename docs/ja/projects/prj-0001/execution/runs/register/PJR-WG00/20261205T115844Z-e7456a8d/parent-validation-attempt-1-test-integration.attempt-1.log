@@ -1,0 +1,74 @@
+parent validation: test-integration
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.13.0 test:integration
+> vitest run --config vitest.integration.config.ts tests/src/migrations/migrate-run-records.integration.test.ts
+
+
+ RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WG00
+
+[parent-validation:test-file] {"event":"start","file":"tests/src/migrations/migrate-run-records.integration.test.ts"}
+ ❯ tests/src/migrations/migrate-run-records.integration.test.ts (21 tests | 1 failed) 2912ms
+   ❯ legacy record migration (21)
+     ✓ finishes dry-run with over 1 MiB of tracked paths in other-project 626ms
+     ✓ finishes dry-run with over 1 MiB of tracked paths in target-project 361ms
+     ✓ runs independently with project paths, dry-run, git mv, ordinary readers and layout validation 1529ms
+     ✓ checks the complete batch before moving when the Git index is locked 34ms
+     × moves a result and evidence with a missing plan and preserves the validation finding 59ms
+     ✓ refuses a tracked destination deleted from the worktree before moving 22ms
+     ✓ refuses a read-only Git index before any move 21ms
+     ✓ refuses unresolved records even when other files could be moved 15ms
+     ✓ rechecks destinations and every source before applying a prepared plan 33ms
+     ✓ refuses a run directory created after planning before moving any file 27ms
+     ✓ refuses migrating PJR-AB12 with retained worktree exec/test-PJR-AB12 9ms
+     ✓ refuses migrating PJR-AB12-post-review with retained worktree exec/test-PJR-AB12 8ms
+     ✓ refuses migrating T-TEST with retained worktree exec/test-T-TEST 8ms
+     ✓ refuses migrating JBR-example-review with retained worktree exec/test-JBR-example 7ms
+     ✓ refuses migrating PJR-AB12 with retained worktree exec/PJR-AB12 7ms
+     ✓ checks evidence-only runs and allows migration after the worktree is removed 8ms
+     ✓ allows unrelated project/task worktrees, stale entries, and already migrated records 22ms
+     ✓ moves a checkpoint with git mv and is idempotent (legacy reference: false) 45ms
+     ✓ moves a checkpoint with git mv and is idempotent (legacy reference: true) 45ms
+     ✓ preserves unpaired records and refuses collisions before moving anything 15ms
+     ✓ keeps older checkpoints separate and places a shared pair with the latest checkpoint 11ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/migrations/migrate-run-records.integration.test.ts","duration_ms":2912}
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  21:06:59
+   Duration  3.28s (tests 91%, transform 7%, import 2%)
+
+
+
+--- stderr ---
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/src/migrations/migrate-run-records.integration.test.ts > legacy record migration > moves a result and evidence with a missing plan and preserves the validation finding
+AssertionError: expected [ { …(3) } ] to deeply equal [ ObjectContaining{…} ]
+
+- Expected
++ Received
+
+  [
+    {
+      "message": "required run record is missing or not a regular file",
+-     "path": "/tmp/specdojo-migration-dEpc3J/execution/runs/register/PJR-G4QN/20261011T082829Z-0c63/plan.md",
++     "path": "execution/runs/register/PJR-G4QN/20261011T082829Z-0c63/plan.md",
+      "reason": "missing",
+    },
+  ]
+
+ ❯ tests/src/migrations/migrate-run-records.integration.test.ts:260:87
+    258|     expect(existsSync(join(next, "evidence.json"))).toBe(true);
+    259|     expect(existsSync(join(next, "plan.md"))).toBe(false);
+    260|     expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: …
+       |                                                                                       ^
+    261|       expect.objectContaining({ path: join(next, "plan.md"), reason: "…
+    262|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
