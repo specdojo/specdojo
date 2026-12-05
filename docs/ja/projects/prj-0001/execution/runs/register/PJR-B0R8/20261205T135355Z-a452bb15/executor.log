@@ -1,0 +1,29 @@
+`register build` no longer stops when `derived_from` points at an `external_projects` project. The 4 new integration tests pass with the fix and all fail without it. The parent's full checks (`typecheck`, `lint:ts`, `test:unit`, `test:integration`, `lint:md`) are still to run.
+
+**What changed** (`src/register/derivation.ts`)
+- A project not in `config.projects` is now also looked up in `external_projects`, by alias or by `project_id`. Its repository is found the same way as for `register add` to an external project, including the local `path` override.
+- **Which branches are read:** the target's integration branch always. If the target has `sync` or `register_sync` enabled, its register sync branch is read too, both the local branch and the remote copy, and the IDs are combined.
+  - Synced items land on the sync branch first and reach the integration branch later. Reading only the integration branch would reject `--from` for items not yet merged.
+  - The working tree is never read: the other repo could be on any branch, and with `path: "."` it is your own main checkout.
+- **If the item can't be checked** (repo missing, settings unreadable, no branch to read), a `WARN` naming the item and the `derived_from` value goes to stderr and the command carries on. An ID that is checked and not found is still an error.
+- References to projects in `config.projects` work as before.
+
+**Other files**
+- `src/shared/register-branch.ts`: new `registerSyncBranchName` helper that works out the sync branch name and remote. The old-style `register_sync` default name now comes from it too.
+- `tests/src/register/derivation-external.integration.test.ts`: 4 tests using the same settings as prj-0002's PJR-7QR8. They cover:
+  - the build passes;
+  - a missing ID is an error, both when adding and in `build`;
+  - with the repo missing, it warns and the build passes;
+  - an item that exists only on the sync branch is found.
+- `docs/ja/specdojo/references/command-reference.md`: the `register add --from` section now describes this behaviour.
+- The ticket's 対応結果 section has what was done, the results, a CHANGELOG entry draft, and a remaining-issue note. 関連ドキュメント is filled in too. I didn't change `CHANGELOG.md`.
+
+**Checks I ran myself:** `tsc --noEmit`, `eslint` and `prettier --check` on the changed files, plus `npm run validate:history-links`; all passed. The existing `cross-project` and `external-project` integration tests also pass, so references to projects in `config.projects` behave as before.
+
+**Git note:** to show the tests fail without the fix, I briefly set `src/register/derivation.ts` aside with `git stash push`, then restored it with `git stash apply` and dropped the entry. My changes are back in place, but the stash list was briefly changed during the run.
+
+**Decision needed:** `depends_on` has the same problem. `src/register/dependency.ts` only looks in `config.projects`, so a ticket whose `depends_on` points at a prj-0001 item would stop the build with "unknown project". I left it alone because it's outside this ticket; you'll need to decide whether to open a separate item.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`derived_from` checks now read `external_projects` projects from the target repository, resolved like `register add` including the local `path` override. They read the integration branch, plus the register sync branch when `sync`/`register_sync` is enabled. When the item can't be checked, a warning is printed and the command continues; a missing ID is still an error. Added 4 integration tests in the PJR-7QR8 setup, updated the command reference, and filled in the ticket's results section with a CHANGELOG draft. To confirm the tests fail without the fix, `src/register/derivation.ts` was temporarily stashed, then restored with `git stash apply` and the entry dropped.","handoff":["`src/register/dependency.ts` (`depends_on` check) has the same gap: it only reads `config.projects`, so a `depends_on` pointing at an `external_projects` project fails with `depends_on: unknown project`. Out of scope for PJR-B0R8; decide whether to open a separate item. Also recorded in the ticket under 残課題.","CHANGELOG entry draft (not applied to `CHANGELOG.md`), category Fixed: `register build` / `register add` / `register update` の `derived_from` の確かめで、`external_projects` の project（alias または `project_id`）の項目を、相手のリポジトリの統合ブランチと、`sync` が有効なら登録簿の専用ブランチから確かめるようにした。相手のリポジトリが無いなどで確かめられないときは、止めずに警告を出す（PJR-B0R8）。","Git state note: to verify the new tests fail without the fix, the executor ran `git stash push -m b0r8-verify-tmp src/register/derivation.ts`, then restored it with `git stash apply` and dropped that stash entry. Working tree changes are intact."],"validations":[{"command":"npx vitest run -c vitest.integration.config.ts tests/src/register/derivation-external.integration.test.ts tests/src/register/cross-project.integration.test.ts tests/src/register/external-project.integration.test.ts","status":"passed","summary":"12 tests passed. The 4 new tests fail without the `derivation.ts` change and pass with it."},{"command":"npx tsc --noEmit -p tsconfig.json","status":"passed","summary":"No type errors."},{"command":"npx eslint src/register/derivation.ts src/shared/register-branch.ts tests/src/register/derivation-external.integration.test.ts","status":"passed","summary":"No lint errors."},{"command":"npx prettier --check src/register/derivation.ts src/shared/register-branch.ts tests/src/register/derivation-external.integration.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-b0r8-derived-from-external-project.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"All files use Prettier style."},{"command":"npm run validate:history-links","status":"passed","summary":"All history files valid, including the updated ticket."}]}
+</specdojo_executor_evidence>
