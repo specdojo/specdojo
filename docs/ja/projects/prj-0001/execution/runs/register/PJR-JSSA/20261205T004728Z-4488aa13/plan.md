@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-05T02:06:10.300Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 利用者の判断（2026-12-05、案 C）: 先行の無いタスクは最初から Ready だったとみなし、そのあいだは計画の順（phase_suffix → track の中の並び → ID の文字コード順）で並べる。track に入った時刻を記録するための note イベント（meta.schedule_entry）は書かない。recordScheduleEntries とその呼び出し（src/exec/commands.ts・src/schedule/schedule.ts）、events.ts の schedule_entry の除外を外し、schedule build と exec refresh が実行イベントを書かない元の動きに戻す。先行のあるタスクは決定どおり最後の先行の complete の時刻（reopen は reopen の時刻）で並べる。親の検証の test-integration は、この note イベントが実行イベントの並びに増えたことで 4 件落ちていた（pipeline-e2e・pipeline-e2e-resume-merged・pipeline-e2e-resume-integrate）。fifo の単体テストと、利用者向けの文書・個票の対応結果も案 C に合わせて直す
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

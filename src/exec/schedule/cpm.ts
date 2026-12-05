@@ -1,6 +1,7 @@
 import { type CpmNode, type CpmResult, type ScheduleIndex } from "../types.js";
 import { toArtifactPath, toScheduleFilePath } from "../shared.js";
 import { workingDayOffsetForDate } from "./calendar.js";
+import { compareTaskIds } from "./fifo.js";
 
 export function topoSort(schedule: ScheduleIndex): { order: string[]; cycle?: string[] } {
   const indeg = new Map<string, number>();
@@ -119,7 +120,7 @@ export function computeCpm(schedule: ScheduleIndex, projectPath: string): CpmRes
   const minCriticalEs = criticalNodes.length ? Math.min(...criticalNodes.map((n) => n.es)) : 0;
   const starts = criticalNodes
     .filter((n) => n.es === minCriticalEs)
-    .sort((a, b) => a.id.localeCompare(b.id));
+    .sort((a, b) => compareTaskIds(a.id, b.id));
 
   const path: string[] = [];
   if (starts.length) {
@@ -129,7 +130,7 @@ export function computeCpm(schedule: ScheduleIndex, projectPath: string): CpmRes
       const nexts = (succ.get(cur) ?? [])
         .filter((x) => critical.has(x))
         .filter((x) => nodes[x].es === nodes[cur].ef)
-        .sort((a, b) => a.localeCompare(b));
+        .sort(compareTaskIds);
       if (!nexts.length) break;
       cur = nexts[0];
       path.push(cur);

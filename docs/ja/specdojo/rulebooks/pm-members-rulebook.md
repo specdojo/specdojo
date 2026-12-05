@@ -63,17 +63,17 @@ Project Human Member Roster Documentation Rulebook
 
 `members[]` の必須性は対応 schema を優先します。上位の人と組織の定義標準では任意の `roles` も、本形式では必須かつ 1 件以上です。schema は `[]` を通しますが、`[]` は上位標準で汎用 agent 用と定義されており、人間 member には使いません。
 
-| フィールド           | 必須 | 内容                                                      |
-| -------------------- | ---- | --------------------------------------------------------- |
-| `nickname`           | ○    | CLI と履歴で使う安定識別子                                |
-| `display_name`       | ○    | 公開可能な表示名                                          |
-| `email`              | 任意 | 公開可能な連絡先または `null`                             |
-| `roles`              | ○    | `pm-roles.yaml` に存在する Role code を1件以上、重複なし  |
-| `type`               | ○    | `human` 固定                                              |
-| `persona`            | 任意 | 作業姿勢を示す短いラベル                                  |
-| `focus`              | 任意 | 重視する観点の配列                                        |
-| `scheduler_strategy` | 任意 | `critical-first` / `dependency-first` / `fifo` / `manual` |
-| `note`               | 任意 | 稼働条件や最終判断範囲などの公開可能な補足                |
+| フィールド           | 必須 | 内容                                                     |
+| -------------------- | ---- | -------------------------------------------------------- |
+| `nickname`           | ○    | CLI と履歴で使う安定識別子                               |
+| `display_name`       | ○    | 公開可能な表示名                                         |
+| `email`              | 任意 | 公開可能な連絡先または `null`                            |
+| `roles`              | ○    | `pm-roles.yaml` に存在する Role code を1件以上、重複なし |
+| `type`               | ○    | `human` 固定                                             |
+| `persona`            | 任意 | 作業姿勢を示す短いラベル                                 |
+| `focus`              | 任意 | 重視する観点の配列                                       |
+| `scheduler_strategy` | 任意 | `critical-first` / `fifo`                                |
+| `note`               | 任意 | 稼働条件や最終判断範囲などの公開可能な補足               |
 
 ## 6. 記述ガイド
 

@@ -104,6 +104,58 @@ afterEach(() => {
 });
 
 describe("exec scheduler command", () => {
+  it("selects FIFO from predecessor completion times instead of ID order", async () => {
+    const { repo } = setupProject();
+    const output: string[] = [];
+    vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      output.push(String(chunk));
+      return true;
+    });
+    try {
+      process.chdir(repo);
+      clearProjectEnv();
+      writeFileSync(
+        join(repo, "schedule/sch-track-test.yaml"),
+        "kind: track\ntrack: test\ntasks:\n  - id: P\n    depends_on: []\n  - id: Q\n    depends_on: []\n  - id: A\n    depends_on: [P]\n  - id: Z\n    depends_on: [Q]\n",
+      );
+      for (const [id, day] of [
+        ["P", "02"],
+        ["Q", "01"],
+      ]) {
+        writeFileSync(
+          join(repo, `execution/exec/events/${id}.json`),
+          JSON.stringify({
+            v: 1,
+            ts: `2026-12-${day}T00:00:00Z`,
+            type: "complete",
+            task_id: id,
+            by: "test",
+            msg: "complete",
+          }),
+        );
+      }
+      const program = new Command();
+      registerExecCommands(program);
+      await program.parseAsync(
+        [
+          "exec",
+          "scheduler",
+          "--by",
+          "edit-agent",
+          "--strategy",
+          "fifo",
+          "--dry-run",
+          "--allow-owner-mismatch",
+        ],
+        { from: "user" },
+      );
+      expect(process.exitCode).toBe(0);
+      expect(output.join("")).toBe("Z\n");
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
   it("claim event と同時に result を scaffold 生成する", async () => {
     const { repo, taskId, resultPath } = setupProject();
     vi.spyOn(process.stdout, "write").mockImplementation(() => true);

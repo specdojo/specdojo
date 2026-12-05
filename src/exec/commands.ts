@@ -101,6 +101,7 @@ import { exitQuietlyOnClosedStdout } from "../shared/stdout-epipe.js";
 import { registerExecQueueCommands, writeActiveQueueSummary } from "./queue-command.js";
 import { registerExecStopCommand, writeStopRequestSummary } from "./stop-command.js";
 import type { ExecEventType, ExecEventV1, StateSnapshot } from "./types.js";
+import { buildInitialStateFromStrategy } from "./schedule/initial.js";
 import { registerExecWatchCommand } from "./watch-command.js";
 import { registerExecWorktreeCommands } from "./worktree-command.js";
 import { validateRunRecordLayout } from "./validate-records.js";
@@ -545,13 +546,6 @@ export function registerExecCommands(program: Command): void {
 
       const ready = computeReadyIds(state.schedule, state.snapshot);
 
-      let cpm = null;
-      try {
-        cpm = computeCpm(state.schedule, schedulePath);
-      } catch {
-        cpm = null;
-      }
-
       // Collect all valid owner labels for this actor.
       // Single-role actors use claimOwner; multi-role actors (e.g. indie) check every role.
       const actorAllRoles =
@@ -602,7 +596,20 @@ export function registerExecCommands(program: Command): void {
         }
       }
 
-      const next = selectNextTask(readyForMode, cpm, strategy);
+      // Derived-view errors and an empty candidate set take precedence over CPM fallback.
+      let cpm = null;
+      if (readyForMode.length > 0) {
+        try {
+          cpm = computeCpm(state.schedule, schedulePath);
+        } catch {
+          cpm = null;
+        }
+      }
+      const next = selectNextTask(readyForMode, cpm, strategy, {
+        schedule: state.schedule,
+        events: state.events,
+        initialTasks: buildInitialStateFromStrategy(schedulePath, state.schedule),
+      });
       if (!next) {
         if (readyForOwner.length > 0 && (actorMode || isAgent)) {
           process.stdout.write(

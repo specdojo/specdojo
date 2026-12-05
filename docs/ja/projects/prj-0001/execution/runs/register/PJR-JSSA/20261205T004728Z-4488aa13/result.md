@@ -4,60 +4,55 @@ specdojo:
   type: exec-result
   task_id: PJR-JSSA
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-JSSA/20261205T004728Z-4488aa13/plan.md
   started_at: "2026-12-05T00:48:33.073Z"
-  completed_at: "2026-12-05T01:04:00.645Z"
+  completed_at: "2026-12-05T02:14:45.460Z"
   agent: sol-executor
-  block_reason: "parent validation failed: test-integration"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-- PJR-JSSA（U-02・U-03・U-06・U-07）に基づき、`fifo` 戦略を Ready 到着順へ変更し、ID 比較を文字コード順に統一し、`exec run --auto` の `--strategy` 検証を追加し、名簿 schema（`pm-members.schema.yaml`・`agent-members.schema.yaml` の `scheduler_strategy`）から未実装の `dependency-first`・`manual` を除外した。
-- 実装（`src/exec/` 配下・`src/schedule/schedule.ts`）、ドキュメント・サンプル・rulebook・schema（`docs/` 配下）、および回帰テスト・fixture（`tests/` 配下）を更新した。
-- executor 実行の整形・schema 個別検証・履歴リンク・登録簿ビルド・秘密情報チェック・`git diff --check`、および runner 実行の `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run test:docs`・`npm run validate:schema`・`npm run lint:md:changed`・`npm run lint:fm:changed`・`npm run lint:mermaid`・`npm run lint:d2` は通過したが、`npm run test:integration` は `exec resume --task` のアサーション失敗により失敗した。
+- 案 C に合わせて FIFO・回帰テスト・文書・個票を修正しました。到着記録のイベント追加を除去し、ビルドと個別検査は成功しました。単体・統合テストなどは親 runner の再検証に委ねます。
 
 ## 2. 変更ファイル
 
-- `docs/ja/specdojo/guides/schedule-operation-guide.md`: Ready 到着順の `fifo` および到着時刻の記録がない旧タスクの補完・扱いに関する運用ガイドの記述を更新した。
-- `docs/ja/specdojo/references/command-reference.md`: スケジュール・実行コマンドのリファレンス記述を今回の戦略仕様と `--strategy` 検証に合わせて更新した。
-- `docs/ja/specdojo/rulebooks/pm-members-rulebook.md`: `scheduler_strategy` から未実装の `dependency-first`・`manual` を除外したことに伴い rulebook の記述を更新した。
-- `docs/ja/specdojo/samples/pm-members-sample.yaml`: 更新後の `pm-members.schema.yaml` に適合するようサンプルファイルを更新した。
-- `docs/specdojo/schemas/v1/agent-members.schema.yaml`: `scheduler_strategy` の定義から未実装の `dependency-first`・`manual` を除外した。
-- `docs/specdojo/schemas/v1/pm-members.schema.yaml`: `scheduler_strategy` の定義から未実装の `dependency-first`・`manual` を除外した。
-- `src/exec/commands.ts`: タスク選択・実行コマンド定義を戦略検証および関連変更に合わせて更新した。
-- `src/exec/events.ts`: Ready 到着時刻の参照・記録に関わるイベント処理を更新した。
-- `src/exec/run/register-command.ts`: `exec run` コマンド登録処理を今回の `--strategy` 検証・戦略処理に合わせて更新した。
-- `src/exec/run/schedule-mode.ts`: `exec run --auto` における `--strategy` 検証およびスケジュールモード処理を更新した。
-- `src/exec/schedule/cpm.ts`: ID 比較やスケジュール計算処理を文字コード順・新仕様に合わせて更新した。
-- `src/exec/schedule/ready.ts`: `orderReadyIds` 等の Ready タスク並び替え処理を Ready 到着順（`fifo`）および文字コード順の ID 比較へ更新した。
-- `src/exec/schedule/schedule.ts`: `src/exec/schedule` 配下のスケジュール統合処理を `fifo` 到着順・戦略仕様に合わせて更新した。
-- `src/exec/types.ts`: スケジュール・戦略・Ready 到着順に関連する型定義を更新した。
-- `src/schedule/schedule.ts`: スケジュール処理を今回の戦略・並び順仕様に合わせて更新した。
-- `tests/docs/specdojo/schemas/pm-members-schema.test.ts`: `pm-members.schema.yaml` の `scheduler_strategy` 変更に合わせた schema テストを更新した。
-- `tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap`: `pm-members-sample.yaml` の更新に伴うスナップショット fixture を更新した。
-- `tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml`: 更新後の `pm-members.schema.yaml` に適合するようテスト用 YAML fixture を更新した。
-- `tests/src/exec/plan-markdownlint.integration.test.ts`: `exec` 関連の統合テストを更新した。
-- `tests/src/exec/run/track-filter.test.ts`: `exec run` のトラック・戦略関連テストを更新した。
-- `tests/src/exec/schedule/cpm.test.ts`: 文字コード順の ID 比較やスケジュール計算のテストを更新した。
-- `tests/src/exec/schedule/ready.test.ts`: Ready 並び替え・文字コード順 ID 比較のテストを更新した。
-- `tests/src/exec/scheduler-command.test.ts`: スケジューラコマンドおよび `--strategy` 検証のテストを更新した。
-- `src/exec/schedule/fifo.ts`: Ready 到着時刻に基づく `fifo` 順序付けロジックを新規作成した。
-- `tests/src/exec/schedule/fifo.test.ts`: Ready 到着順 `fifo` ロジックの単体テストを新規作成した。
+- `docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md`: 変更、+1 / -1 行
+- `docs/ja/specdojo/guides/schedule-operation-guide.md`: 変更、+6 / -0 行
+- `docs/ja/specdojo/references/command-reference.md`: 変更、+1 / -1 行
+- `docs/ja/specdojo/rulebooks/pm-members-rulebook.md`: 変更、+11 / -11 行
+- `docs/ja/specdojo/samples/pm-members-sample.yaml`: 変更、+1 / -1 行
+- `docs/specdojo/schemas/v1/agent-members.schema.yaml`: 変更、+1 / -1 行
+- `docs/specdojo/schemas/v1/pm-members.schema.yaml`: 変更、+1 / -1 行
+- `src/exec/commands.ts`: 変更、+15 / -8 行
+- `src/exec/events.ts`: 変更、+1 / -1 行
+- `src/exec/run/register-command.ts`: 変更、+3 / -0 行
+- `src/exec/run/schedule-mode.ts`: 変更、+4 / -5 行
+- `src/exec/schedule/cpm.ts`: 変更、+3 / -2 行
+- `src/exec/schedule/ready.ts`: 変更、+12 / -6 行
+- `src/exec/schedule/schedule.ts`: 変更、+1 / -1 行
+- `src/exec/types.ts`: 変更、+1 / -0 行
+- `tests/docs/specdojo/schemas/pm-members-schema.test.ts`: 変更、+19 / -0 行
+- `tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap`: 変更、+1 / -1 行
+- `tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml`: 変更、+1 / -1 行
+- `tests/src/exec/run/track-filter.test.ts`: 変更、+38 / -1 行
+- `tests/src/exec/schedule/cpm.test.ts`: 変更、+10 / -0 行
+- `tests/src/exec/schedule/ready.test.ts`: 変更、+43 / -4 行
+- `tests/src/exec/scheduler-command.test.ts`: 変更、+52 / -0 行
+- `src/exec/schedule/fifo.ts`: 追加、+68 / -0 行
+- `tests/src/exec/schedule/fifo.test.ts`: 追加、+156 / -0 行
 
 ## 3. 申し送り
 
-- runner 実行の `npm run test:integration` が `exec resume --task` のテストで失敗した（`expected [ 'block', 'claim', 'note' ] to deeply equal [ 'block', 'claim' ]`、ログ: `docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/parent-validation-attempt-1-test-integration.log`）。`npm run test:unit`・`npm run test:docs`・`npm run typecheck`・`npm run lint:ts`・`npm run validate:schema` 等の他の runner 検証は通過している。
-- 到着時刻の記録がない旧タスクは最初の既存イベント時刻で補完する。イベントもない記録前の直接選択では時刻不明として先に置き、計画順で決める。過去の実際の到着時刻は復元できない。この扱いを個票と運用ガイドに記載した。
-- 未実装の dependency-first・manual は schema 検査でもエラーとした。従来も scheduler では実行時エラーになる値であり、利用可能な機能の廃止には当たらないと判断した。既存名簿の検査は通過し、保護された設定の変更は不要。
-- CHANGELOG の文案を個票に記録した。Changed:「タスク選択の fifo を Ready になった順に変更。同時刻は計画順で選び、ID 比較をロケールに依存しない文字コード順に統一した。」Fixed:「exec run --auto --strategy の不正値を scheduler と同じエラーで拒否するよう修正し、名簿 schema から未実装の dependency-first・manual を除いた。」
-- 型検査・lint・単体／統合テスト・schema 一括検査など、指定された親検証は重複実行していない。親 runner の結果で確認する。業務仕様への決定反映は既存の PJR-V875 が担当する。
+- 先行なしタスクは最初から Ready として計画順に並べ、`reopen` 後はその時刻を使います。`recordScheduleEntries` と呼び出し、`schedule_entry` の専用除外を削除しました。前回失敗した統合テストを含め、指定された親検証を再実行してください。result は編集していません。
+- `dependency-first`・`manual` は未実装だったため、利用者の U-03 の決定に従って schema 検査でもエラーにします。互換性の判断理由と CHANGELOG の文案は個票に記載済みです。既存名簿は個別 schema 検査に成功し、保護された設定への変更は不要です。
+- 対象 `src/schedule/schedule.ts` は未変更: 案 C に従って到着記録の import と呼び出しを除去し、実行イベントを書かない元の実装に戻したため、累積差分はありません。
+- 対象 `tests/src/exec/plan-markdownlint.integration.test.ts` は未変更: 到着記録の note を許容する変更を取り除き、実行イベントが増えない既存の期待に戻したため、累積差分はありません。
 
 ## 4. 進め方
 
-決定事項（U-02・U-03・U-06・U-07）に基づき、Ready 到着時刻の算出と `fifo` 順序付け・文字コード順の ID 比較を `src/exec/schedule/` 等へ実装し、`exec run --auto` に `--strategy` 検証を追加した上で、名簿 schema・rulebook・サンプル・ガイド・リファレンスおよび回帰テストを一貫して更新した。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。

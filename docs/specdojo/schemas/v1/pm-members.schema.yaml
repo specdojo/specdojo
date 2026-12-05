@@ -87,6 +87,6 @@ $defs:
           minLength: 1
         uniqueItems: true
       scheduler_strategy:
-        enum: [critical-first, dependency-first, fifo, manual]
+        enum: [critical-first, fifo]
       note:
         type: string
