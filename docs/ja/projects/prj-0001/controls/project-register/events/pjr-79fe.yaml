@@ -51,3 +51,16 @@
       from: "-"
       to: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D"]'
   previous_event_id: reg_42dd8030fae449a2b97ba525585caaa6
+- v: 1
+  id: reg_7037dbd74dff4e2ea21d06761ffeae65
+  ts: "2026-12-05T05:19:30Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: BPYT も v0.13.0 に含めるため
+  changes:
+    - field: depends_on
+      from: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D"]'
+      to: '["PJR-QX7H","PJR-6ZXW","PJR-SS31","PJR-QTTK","PJR-3D3D","PJR-BPYT"]'
+  previous_event_id: reg_504125f5418a4aec87b6e180e85bff6e
