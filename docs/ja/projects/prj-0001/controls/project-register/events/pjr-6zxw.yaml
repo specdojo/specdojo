@@ -64,3 +64,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_535e5ec9a8a44c5d905cd53e7c0b0d88
+- v: 1
+  id: reg_ff0f338c04e94ac68dd8e0c6607fbfcf
+  ts: "2026-12-05T05:01:52Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: Windows の端末の作業ツリーの並びを手順に足す
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_b1b7279ddef14d5f9dcb7b4f99fdb30a

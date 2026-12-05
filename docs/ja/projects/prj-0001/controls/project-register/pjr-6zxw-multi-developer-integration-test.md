@@ -87,6 +87,15 @@ GitHub の権限・branch protection・PR の承認は、同じアカウント�
 
 - なし（テストを足しただけで、利用者から見える振る舞いは変えていない）。
 
+### 5.5. Windows の端末の作業ツリーの並び（オーケストレーターの追記、2026-12-05）
+
+5.3 の手順は、利用者と決めた次の並びで行う。
+
+- 本体の作業ツリー（`specdojo`）で `project/prj-0002/develop` を checkout し、prj-0002（specdojo-lp）の作業を主に行う。`git switch project/prj-0002/develop`・`git pull`・`npm ci`・`npm run build` を流す。前提は prj-0002:PJR-7QR8（prj-0002 の設定で `current_project` を prj-0002 にし、prj-0001 を外部の project とする）。
+- prj-0001 は、要るときに worktree（`git worktree add ../specdojo-prj-0001 project/prj-0001/develop`）で置く。その worktree の `.specdojo/specdojo.local.config.json` に `{"version":1,"external_projects":{"prj-0002":{"path":"../specdojo"}}}` を置き、prj-0002 の置き場を差し替える。前提は PJR-QX7H（手元の設定を worktree ごとに持つ）と v0.13.0（PJR-79FE）。
+- `specdojo-lp`・`specdojo-assets` の clone は、本体と同じ深さに並べる。
+- `git config user.name` を `collab-a` と分かる名前にし、記帳は `--by collab-a` で行う。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0001:pm-members|メンバー名簿]]: 試験に使う協力者 `collab-a` の役割の根拠。
