@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -68,8 +68,47 @@ agy が 1.5.24 から 1.5.25 へ自動で更新された後、executor の run �
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. オーケストレーターの再現
+
+入力と原因の欄の記録から転記した。個票に記録のない条件は「未記録」とし、オーケストレーターが追記する。
+
+| 条件                       | `--sandbox` あり                                                                     | `--sandbox` なし |
+| -------------------------- | ------------------------------------------------------------------------------------ | ---------------- |
+| agy の版                   | 1.5.25（1.5.24 では成功 8 件）                                                       | 1.5.25           |
+| 結果                       | コマンドが `connecting to sandbox server: … connection reset by peer` で失敗（CX0J） | 同じ指示が通る   |
+| cli.log                    | `sbox: mount proc: operation not permitted`（1.5.24 の成功した run にも出ていた）    | 未記録           |
+| コマンドの数               | 未記録                                                                               | 未記録           |
+| 同時に起動した数           | 未記録                                                                               | 未記録           |
+| 1.5.24 の agy を止めた後か | 未記録                                                                               | 未記録           |
+| 読み取りの拒否（FWBW）     | 1 件（step 63 の `ReadFile`、対象のパスは不明）                                      | 未再現           |
+
+### 5.2. 実施内容
+
+- `src/exec/antigravity-sandbox.ts` を足し、`specdojo agent launch --provider antigravity`（`src/commands/agent.ts`）が、引数に `--sandbox` があるとき起動の前に sandbox が動くかを判定するようにした。agy は呼ばず、Linux で次のファイルだけを読む。
+  - `/proc/self/mountinfo` に `/proc/` の下の mount（`binfmt_misc` を除く）があれば動かない。Docker などは `/proc/kcore` などを bind mount で覆い、kernel はその環境で権限のない procfs の mount を拒むため、`sbox: mount proc: operation not permitted` の前提に当たる。
+  - `max_user_namespaces=0`・`unprivileged_userns_clone=0`・`apparmor_restrict_unprivileged_userns=1` のときも動かない。
+  - Linux 以外と `mountinfo` を読めないときは判定できないため `--sandbox` を残す。
+- 判定の結果は保存しない。ファイルの読み取りだけで済み起動ごとに判定しても重くなく、保存しなければコンテナの作り直しなどで古い判定を使うことがないため。
+- 動かないと判定したら `--sandbox` を外して起動し、`specdojo agent launch: dropped --sandbox because the agy terminal sandbox is unusable: <理由>. Session permission rules still apply.` を標準エラーへ出す。runner は executor の標準エラーを `executor.log` に残す。
+- 許可ルールは `--settings` で `--sandbox` と独立して渡すため、外しても deny はそのまま効く。単体テストで、外した後の引数に `--sandbox` がなく、`--settings` の deny（`command(git push)`・`command(sudo)`）が残ることを確かめた。
+- 止める設定は用意した。環境変数 `SPECDOJO_AGY_SANDBOX_FALLBACK=fail` で外さずに起動前に止める。既定は `drop`（外して動かす）。それ以外の値は誤りとして止める。`exec-defaults.yaml` に置かないのは、ホストごとの判断を共有の保護設定と schema に持ち込まないため。
+- 単体テスト `tests/src/exec/antigravity-sandbox.test.ts` で、`--sandbox` があり動く・動かない、`--sandbox` がない、の 3 つの場合の引数と標準エラーの文言、`fail` の設定、`mountinfo` の解析を確かめた。判定は agy を呼ばないため、実際の agy を呼ぶ `*.agent.test.ts` は作らなかった。
+- ガイドを更新した。[[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] の非対話起動に「sandbox が動かない環境」の小節を足し、[[specdojo:exec-config-guide|exec 設定ガイド]] の Antigravity の節に動きと止め方を書いた。
+- 読み取りの拒否（FWBW）は再現できていない。コマンドが動かず agy が worktree の外を `read_file` で読もうとした結果という見立ては、直した後の確認で拒否が出ないかで確かめる。
+
+### 5.3. 直した後の確認手順（オーケストレーター）
+
+1. `npm run build` の後、Dev Container の中で agy を executor にして `exec run --register` を 1 回流す。
+2. `executor.log` に `dropped --sandbox` の行があり、executor が検査のコマンドを流して `completion_status: complete` で終わることを確かめる。
+3. 同じ時間帯の cli.log から拒否・sandbox の行だけを抜き出し（`grep -E "soft-denying|sandbox|sbox"`）、`soft-denying tool confirmation "ReadFile"` が出ないことを確かめる。認証の情報は読まない。
+4. 拒否が出た場合は、対象の step の前後の行だけを抜き出して個票に足し、上流へ報告するかを決める。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: `specdojo agent launch --provider antigravity` が、Dev Container など agy のターミナルの sandbox が動かない環境（`/proc` の下が覆われている、user namespace が使えない）を起動の前に判定し、`--sandbox` を外して起動するようにした。外したことと理由は標準エラーに出る。外さずに止めるには `SPECDOJO_AGY_SANDBOX_FALLBACK=fail` を設定する（PJR-NE6A）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]]: sandbox が動かない環境の動きを追記した。
+- [[specdojo:exec-config-guide|exec 設定ガイド]]: Antigravity の節に同じ動きと止め方を追記した。
