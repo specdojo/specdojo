@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ef4a7a043f6e487996fb0ec6896b30f8
+  ts: "2026-12-05T10:36:45Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 配布の雛形の agy の member が、agy で使えない Gemini 3.8 の model を指す
+    - field: description
+      from: ""
+      to: "`templates/antigravity/agent-members-snippet.yaml` の flash 系の member が `gemini-3.8-flash-*` を指し、agy 1.5.9 では `invalid model selection` で起動に失敗する。prj-0001 の名簿と同じく Gemini 4（neon・carbon・hydrogen）に替える必要がある"
+    - field: input
+      from: ""
+      to: "[\"利用側（coderdojo-lessons-specdojo）で 0.13.0 に上げた後、雛形どおりの `flash-executor` で `exec run --register` を流すと、agy が `error: invalid model selection (--model \\\"gemini-3.8-flash-medium\\\")` で終わった（2026-12-05）。\",\"`agy models`（1.5.9）が返すのは `gemini-4-neon-*`・`gemini-4-carbon-*`・`gemini-4-hydrogen-*`・Claude の model で、`gemini-3.8-flash-*` は無い。\",\"本家の prj-0001 の `.specdojo/agent-members.yaml` は `neon-executor`・`carbon-executor`・`hydrogen-reporter` などに替わっているが、配布の雛形と init が作る名簿は旧いまま。利用側は名簿を Gemini 4 の member に替え、旧い `flash-*` を alias で残して回避した。\"]"
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
