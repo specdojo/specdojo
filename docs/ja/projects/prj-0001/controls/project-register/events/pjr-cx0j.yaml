@@ -60,3 +60,16 @@
       from: _TODO_
       to: "2026-12-17"
   previous_event_id: reg_ef4a7a043f6e487996fb0ec6896b30f8
+- v: 1
+  id: reg_0f6fd77a2535495e828c4bb75542e3ed
+  ts: "2026-12-05T11:07:48Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_3ac51464fd634d93ad4eceafb867561d
