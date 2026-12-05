@@ -50,7 +50,15 @@ v0.13.0 の取り込みの後、exec validate --project prj-0002 --records-only 
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 調べた結果: v0.13.0 の CLI には、`evidence.json` のない run の記録を直すコマンドはなかった。2 つの記録は、コマンドリファレンスの除外条件（evidence 導入前の run など）のどれにも当たらなかった。
+- 決めた直し方: 案 C。2 つの記録は変えずに残し、本体の検査が止まった run の記録を受け入れるのを待つ（indie の判断、2026-12-05）。prj-0001 に PJR-FWBW を起票し、prj-0001 で直された。
+- 当てたこと: prj-0001 の develop（`1ba752cc68`）を prj-0002 の develop へ取り込み（`9bcfde7a28`、PJR-JJ3G）、`npm ci` と `npm run build` で CLI を作り直した。2 つの run の記録とほかの記録は変えていない。
+- 検証: `exec validate --project prj-0002 --records-only` が作業ツリーと `--commit HEAD` の両方で通った（`OK: run record layout validation passed`）。
+- 残課題なし。
+
+### CHANGELOG に書く事項
+
+なし
 
 ## 6. 関連ドキュメント
 
