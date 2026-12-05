@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_5e3f983db791425296800bd7b0a439ee
+- v: 1
+  id: reg_413c59f1573a4be5bd006ef4dc7941a4
+  ts: "2026-12-05T10:37:01Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "exec run で調べと直しを行い、親の検証（統合テストを含む 7 段）が通った。差分（nightly-integration-tests.ts の cell、orchestrator.ts と platform-spawn.ts の注記、テスト 3 ファイル）と対応結果の表を確かめた。#9 の解消の確認と #20・#11〜#19 の dismiss は、次の版を main に入れた後に利用者が行う"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: CodeQL の 11 件を確かめ、#9 を直し（表のセルで \ も逃がす）、#20 を誤検知、#11〜#19 を想定どおりと判断した。閉じる理由の文案は対応結果の表にある
+  previous_event_id: reg_fe5b3ae143f4445a99f20910949a4673

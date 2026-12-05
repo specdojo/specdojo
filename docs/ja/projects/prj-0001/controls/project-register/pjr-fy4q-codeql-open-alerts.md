@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fy4q-codeql-open-alerts
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T09:27:47Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T10:37:01Z"
+  conclusion: CodeQL の 11 件を確かめ、#9 を直し（表のセルで \ も逃がす）、#20 を誤検知、#11〜#19 を想定どおりと判断した。閉じる理由の文案は対応結果の表にある
 ---
 
 # PJR-FY4Q CodeQL の開いた警告 11 件を確かめ、直すか理由を付けて閉じる
