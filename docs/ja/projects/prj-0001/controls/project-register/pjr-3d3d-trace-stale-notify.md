@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-05T04:58:12Z"
   due_on: "2026-12-17"
-  block_reason: "executor reported incomplete: `trace touched`（`--staged`・`--base <rev>`・`--format github`）、`trace stale --report` の朝報告、dashboard の「根拠が変わった文書」の小節、`rtn-trace-stale-report`（`enabled: false`）、単体テスト 11 件、ガ…"
   derived_from:
     - PJR-BEQ7
   depends_on:
