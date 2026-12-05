@@ -54,3 +54,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_f5076c11ca1b43ae8e30757536f3030a
+- v: 1
+  id: reg_c8df1c4e19ca459195bfaaf391f2e03e
+  ts: "2026-12-05T11:36:12Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_75637b358be34654b4767befe63821dc
