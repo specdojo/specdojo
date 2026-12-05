@@ -45,16 +45,16 @@ v0.12.0 の後に close した項目の CHANGELOG の事項を 0.13.0 の節に�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                 | 担当                  | 状態 | メモ                                                                       |
-| --- | ------------------------------------------------------------------------------------ | --------------------- | ---- | -------------------------------------------------------------------------- |
-| 1   | 先行の項目（QX7H・6ZXW・SS31・QTTK・3D3D・BPYT）が close したことを確かめる          | DEV                   | done | 6 件とも `done`（最後は 3D3D の 2026-12-05T08:05:56Z）                     |
-| 2   | v0.12.0 の後に close した項目の「CHANGELOG に書く事項」を集め、0.13.0 の節にまとめる | DEV                   | done | 下の「集めた項目」の表。`CHANGELOG.md` の `## [0.13.0] - 2026-12-05`       |
-| 3   | 版の判断を書き、`package.json` の版の変更の案を書く                                  | DEV                   | done | 下の「版の変更の案」。反映はオーケストレーター                             |
-| 4   | 版の変更を反映する（`package.json`・`package-lock.json` と 2 つの package）          | specdojo-orchestrator | open | 保護された設定のため executor は変えない。案は下の「版の変更の案」         |
-| 5   | `npm ci`・`npm run check:release`・`npm audit`・`npm run docs:build` を確かめる      | specdojo-orchestrator | open | 完了条件でオーケストレーターが確かめる作業。release の作業ツリーで流す     |
-| 6   | `npm pack` の tarball を空のリポジトリで確かめる                                     | specdojo-orchestrator | open | 手順と確かめる項目は下の「配布物を確かめる手順」。実行はオーケストレーター |
-| 7   | main への PR の本文の案を書く                                                        | DEV                   | done | 下の「main への PR の本文の案」                                            |
-| 8   | develop の push、PR の作成・merge、タグの push、npm の公開                           | indie                 | open | 利用者が行う（入力のとおり）                                               |
+| No  | 作業                                                                                 | 担当                  | 状態 | メモ                                                                                   |
+| --- | ------------------------------------------------------------------------------------ | --------------------- | ---- | -------------------------------------------------------------------------------------- |
+| 1   | 先行の項目（QX7H・6ZXW・SS31・QTTK・3D3D・BPYT）が close したことを確かめる          | DEV                   | done | 6 件とも `done`（最後は 3D3D の 2026-12-05T08:05:56Z）                                 |
+| 2   | v0.12.0 の後に close した項目の「CHANGELOG に書く事項」を集め、0.13.0 の節にまとめる | DEV                   | done | 下の「集めた項目」の表。`CHANGELOG.md` の `## [0.13.0] - 2026-12-05`                   |
+| 3   | 版の判断を書き、`package.json` の版の変更の案を書く                                  | DEV                   | done | 下の「版の変更の案」。反映はオーケストレーター                                         |
+| 4   | 版の変更を反映する（`package.json`・`package-lock.json` と 2 つの package）          | specdojo-orchestrator | done | `feature/prj-0001/release-v0.13.0` の 3c963f1e37 を develop に取り込んだ（c666700cfb） |
+| 5   | `npm ci`・`npm run check:release`・`npm audit`・`npm run docs:build` を確かめる      | specdojo-orchestrator | done | 下の「検査の結果」。すべて終了コード 0                                                 |
+| 6   | `npm pack` の tarball を空のリポジトリで確かめる                                     | specdojo-orchestrator | done | 下の「配布物を確かめた結果」。WSL の導入確認は Windows の端末の試験で行う              |
+| 7   | main への PR の本文の案を書く                                                        | DEV                   | done | 下の「main への PR の本文の案」                                                        |
+| 8   | develop の push、PR の作成・merge、タグの push、npm の公開                           | indie                 | open | 利用者が行う（入力のとおり）                                                           |
 
 ## 5. 対応結果
 
@@ -147,6 +147,13 @@ npm audit --omit=dev --audit-level=high
 npm run docs:build
 ```
 
+検査の結果（2026-12-05、オーケストレーター、release の作業ツリー）:
+
+- ルートと `packages/docs-lint`・`packages/docs-site`・`packages/vscode-specdojo` の `npm ci`: 終了コード 0。初回は `packages/*` の `npm ci` を流さずに `check:release` が型検査と mermaid の検査で落ちたため、skill `prj-0001-release` の手順どおり入れてから流し直した。
+- `npm run check:release`: 終了コード 0（静的な検査 11 段と `npm test`、213 秒）。
+- `npm audit --omit=dev --audit-level=high`: 終了コード 0。
+- `npm run docs:build`: 終了コード 0。
+
 ### 5.4. 配布物を確かめる手順
 
 ```sh
@@ -172,6 +179,15 @@ npx specdojo config show
 - `exec plan --register` が plan を作る。
 - `config show` が、手元の設定が無いときと置いたときで、読んだファイルと各キーの出どころを示す（QX7H）。
 - 試しに `trace stale --help`・`trace touched --help`・`config scaffold --viewpoints --dry-run` が動く（QTTK・3D3D・C67R）。
+
+配布物を確かめた結果（2026-12-05、オーケストレーター、空の Git リポジトリに tarball を `npm install --save-dev`）:
+
+- `npm pack` の tarball は 954 ファイル。導入で脆弱性は 0 件。
+- `--version` は `0.13.0`。
+- `init --yes --project prj-0001 ... --provider claude --exec`、`register add`（PJR-1JXK の個票とイベントを作成）、`kata list`（node_modules から解決）、`exec plan --register`（plan を作成）が終了コード 0 で終わった。
+- `config show` は、手元の設定が無いとき `local-config: none`、置いたときそのファイルのパスを示した。
+- `trace stale --help`・`trace touched --help`・`trace confirm --help`・`config scaffold --viewpoints --dry-run` が終了コード 0。`trace stale` は `catalog_path` の無い project で理由を示して終わる。
+- WSL の導入確認は、この版で行う Windows の端末での複数人の試験（PJR-6ZXW の手順の表）で行う。
 
 ### 5.5. main への PR の本文の案
 
