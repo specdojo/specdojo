@@ -13,7 +13,8 @@ persisted below the project execution path so a later job run can retry them.
 
 Options:
   --run-id <id>                 Stable id used for resume state (required)
-  --project <id>                Project id (default: prj-0001)
+  --project <id>                Project id (default: SPECDOJO_PROJECT, current_project,
+                                then the first local project)
   --target <target>             kata or deliverable (default: kata)
   --kind <kind>                 rulebook, recipe, sample, template, or all
                                 (kata only; default: rulebook)
@@ -71,7 +72,7 @@ validate_scalar() {
     fail "$option cannot contain tabs or newlines"
 }
 
-project=prj-0001
+project=
 target=kata
 kind=rulebook
 run_id=
@@ -364,6 +365,12 @@ else
   if ! $stage_1_reference_explicit; then
     stage_1_reference=none
   fi
+fi
+
+if [[ -z "$project" ]]; then
+  grade_tools_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+  project=$(node "$grade_tools_dir/resolve-project.mjs") ||
+    fail "could not resolve the default project"
 fi
 
 for option_and_value in \

@@ -7,6 +7,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { parseProject, pushProjects } from "./push-projects.mjs";
+export { parseProject } from "./push-projects.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ZERO_OBJECT = /^0+$/u;
@@ -18,13 +20,6 @@ export function pushedUpdates(input) {
     .map((line) => line.trim().split(/\s+/u))
     .filter((fields) => fields.length >= 4 && !ZERO_OBJECT.test(fields[1]))
     .map(([, commit, remoteRef, base]) => ({ commit, remoteRef, base }));
-}
-
-export function parseProject(argv) {
-  const index = argv.indexOf("--project");
-  const project = index >= 0 ? argv[index + 1] : undefined;
-  if (!project || project.startsWith("-")) throw new Error("--project <project-id> is required");
-  return project;
 }
 
 function checkUpdate(root, project, update) {
@@ -69,7 +64,13 @@ export async function runCheckRegisterPush({
     report("[register-push] skipped: node_modules/tsx is not installed (run npm ci)\n");
     return 0;
   }
-  const failed = updates.filter((update) => check(root, project, update) !== 0).length;
+  const projects = await pushProjects(root, project, true);
+  let failed = 0;
+  for (const id of projects) {
+    for (const update of updates) {
+      if (check(root, id, update) !== 0) failed += 1;
+    }
+  }
   if (failed === 0) return 0;
   report(
     `ERROR: ${failed} push update(s) fail register branch-check. CI の register push 検査も同じ理由で失敗します。\n`,

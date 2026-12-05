@@ -2,7 +2,8 @@ import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { constants as osConstants } from "node:os";
 import { join, resolve } from "node:path";
-import type { Command } from "commander";
+import { type Command, Option } from "commander";
+import { localProjectIds } from "../shared/local-projects.js";
 import { registerLifecyclePoolPath } from "../register/lifecycle-lock.js";
 import {
   CrossProcessMutex,
@@ -299,22 +300,39 @@ export function registerGitCommand(program: Command): void {
     .command("git")
     .description("Run Git writes under the runner lifecycle lock; pass Git arguments after --")
     .option("--project <id>", "Project whose lifecycle lock is used")
+    .addOption(new Option("--all-projects", "Warn for every local project").conflicts("project"))
     .option("--warn-unlocked", "Pre-commit check: warn about unlocked commits during exec run")
     .argument("[gitArgs...]", "Git arguments after --")
-    .action(async (args: string[], options: { project?: string; warnUnlocked?: boolean }) => {
-      try {
-        if (options.warnUnlocked) {
-          const warning = unlockedGitWarning(
-            gitExecutionPath(specdojoRootDir(), options.project),
-            process.env,
-          );
-          if (warning) process.stderr.write(warning);
-        } else {
-          process.exitCode = await runSerializedGit(args, options);
+    .action(
+      async (
+        args: string[],
+        options: { project?: string; warnUnlocked?: boolean; allProjects?: boolean },
+      ) => {
+        try {
+          if (options.allProjects && !options.warnUnlocked) {
+            throw new Error("--all-projects requires --warn-unlocked");
+          }
+          if (options.warnUnlocked) {
+            const root = specdojoRootDir();
+            // The Git wrapper deliberately does not load .env, including for repository-wide warnings.
+            const projects = options.allProjects
+              ? localProjectIds(
+                  JSON.parse(
+                    readFileSync(join(root, ".specdojo/specdojo.config.json"), "utf8"),
+                  ) as SpecDojoConfig,
+                )
+              : [options.project];
+            for (const project of projects) {
+              const warning = unlockedGitWarning(gitExecutionPath(root, project), process.env);
+              if (warning) process.stderr.write(warning);
+            }
+          } else {
+            process.exitCode = await runSerializedGit(args, options);
+          }
+        } catch (error) {
+          process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+          process.exitCode = options.warnUnlocked ? 0 : 1;
         }
-      } catch (error) {
-        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
-        process.exitCode = options.warnUnlocked ? 0 : 1;
-      }
-    });
+      },
+    );
 }
