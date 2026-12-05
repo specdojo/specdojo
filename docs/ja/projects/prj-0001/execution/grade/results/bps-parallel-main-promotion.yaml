@@ -6,16 +6,16 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 88
-graded_at: "2026-12-04T16:28:20.088Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:32:30.733Z"
+graded_by: opus-review-executor
 content_hash: 6c4eb13bded905429f0bc29790ac73954a70086705b3fc3aa8852ee499a3ad3e
 source_hashes:
   catalog-entry: bbf3c4af03d471bc678253bb52ddb3d84ffdee69c9057736abc41b7a284f6546
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-parallel-sync-integration: 3c34dc61c50b4e3587e6b6bd29614097d2e862d5b047be3c29079d199a063e96
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 11
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -239,6 +239,19 @@ findings:
       type: document
   - id: F011
     severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 66
+    anchor: >-
+      | 解放した枠                   | 後続の実行、Orchestrator       |
+      実行の枠と実行主体の枠が空き、後続の実行を受け付けられる                                      | 実行記録                    |
+      [[bps-parallel-required\|並行実行受入]]                                                                                        
+      |
+    message: S-05（51行）は実行の枠・実行主体の枠・検査の枠を解放するが、出力「解放した枠」の確定条件は実行の枠と実行主体の枠だけで検査の枠が抜けている。解放対象をS-05と出力表でそろえ、検査の枠の解放も確定条件で確認できるようにする必要がある。
+    message_ja: S-05（51行）は実行の枠・実行主体の枠・検査の枠を解放するが、出力「解放した枠」の確定条件は実行の枠と実行主体の枠だけで検査の枠が抜けている。解放対象をS-05と出力表でそろえ、検査の枠の解放も確定条件で確認できるようにする必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
     rule: vp-ops-operability
     line: 49
     anchor: >-
@@ -251,7 +264,7 @@ findings:
     message_ja: S-03は作業場所の削除も行うが、E-01の検出条件は作業場所を片付けた後の枝の削除失敗だけであり、作業場所自体を削除できない場合の扱いがない。残す作業場所・枝、警告と再試行方法、統合済み成果と完了を維持すること、S-05の枠解放を続けるかを定める必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F013
     severity: major
     rule: vp-qe-config-validity
     line: 95
@@ -277,7 +290,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.78
-  previous_characters: 7183
-  growth_ratio: 0.95
+  previous_characters: 6802
+  growth_ratio: 1
   operations_characters: 1430
   operations_ratio: 0.21

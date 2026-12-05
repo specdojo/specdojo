@@ -6,15 +6,15 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 92
-graded_at: "2026-12-04T15:51:57.205Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:44:14.841Z"
+graded_by: opus-review-executor
 content_hash: c56ce56a8f122c4c6c19f980aa5c4699b64432a858bbea18c3000272753fa463
 source_hashes:
   catalog-entry: 3f6e87be17dbadd1f3d4b6cbd3790dc472f0ddfad07e821e1919cf3fc23e3adf
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 9
   note: 0
 findings:
   - id: F001
@@ -171,6 +171,23 @@ findings:
       type: document
   - id: F004
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 25
+    anchor: >-
+      | `T-01`      | 稼働構成の変更要求が発生した（`bes-runtime-config-change-requested`） | 人間の参加者、対話型 Orchestrator、または保護された設定の変更を提案する
+      AI Agent | 変更対象、変更の理由、要求者、要求時点。agent の提案では止まった実行の位置 | 要求が登録簿または実行記録に記録されている | 非起動とし、要求者に記録を求める |
+    message: >-
+      cdfd-project-config の P-12-01 の入力（6.2 の「既存構成との差」）と例外 E-01-03・E-01-04・E-12-05 は、P-01-05 で見つかった既存構成との差や P-12-05
+      の検証失敗を P-12-01 の変更要求として回すとしていますが、T-01 の発生元と入力表は人間・対話型 Orchestrator・AI Agent の要求だけで、これらの経路と「既存構成との差」の入力がありません。CDFD
+      に合わせて発生元と入力に追加してください。
+    message_ja: >-
+      cdfd-project-config の P-12-01 の入力（6.2 の「既存構成との差」）と例外 E-01-03・E-01-04・E-12-05 は、P-01-05 で見つかった既存構成との差や P-12-05
+      の検証失敗を P-12-01 の変更要求として回すとしていますが、T-01 の発生元と入力表は人間・対話型 Orchestrator・AI Agent の要求だけで、これらの経路と「既存構成との差」の入力がありません。CDFD
+      に合わせて発生元と入力に追加してください。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 75
     anchor: 変更が不要と判断されることは例外としない。`S-02` の正常な終了先とする。
@@ -178,7 +195,7 @@ findings:
     message_ja: 「変更が不要と判断されることは例外としない」は、57行目の S-02 の分岐の説明と出力表の「変更不要の判断」の行で既に示されている判断の言い直しです。どちらか一か所にまとめてください。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-done-criteria
     line: 12
@@ -191,7 +208,7 @@ findings:
       の入力条件・期待成果・確認記録の対応が検証・受入観点にありません。これらを補って完了条件を満たしてください。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 85
@@ -206,7 +223,7 @@ findings:
       に残る）、確認できる記録を1行追加してください。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 17
@@ -219,7 +236,7 @@ findings:
       や関連文書への参照で示し、経緯は登録簿の個票へ移してください。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 92
@@ -245,7 +262,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.29
-  previous_characters: 5151
-  growth_ratio: 0.96
+  previous_characters: 4926
+  growth_ratio: 1
   operations_characters: 874
   operations_ratio: 0.18

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_DEVELOP_BRANCH,
   classifyWorktreeChanges,
+  checksFromStatusRollup,
   evaluatePrChecks,
   extractStageId,
   isNonBlockingCheck,
@@ -16,6 +17,27 @@ import {
   type ExecCommandResult,
   type PublishDeps,
 } from "../../tools/release/publish.mjs";
+
+/** gh pr checks 相当の簡単な形を、gh pr view --json statusCheckRollup の CheckRun の形にする。 */
+function rollupOf(checks: { name: string; workflow?: string; bucket: string; link?: string }[]) {
+  return checks.map((check) => ({
+    __typename: "CheckRun",
+    name: check.name,
+    workflowName: check.workflow ?? "",
+    status: check.bucket === "pending" ? "IN_PROGRESS" : "COMPLETED",
+    conclusion:
+      check.bucket === "pass"
+        ? "SUCCESS"
+        : check.bucket === "fail"
+          ? "FAILURE"
+          : check.bucket === "skipping"
+            ? "SKIPPED"
+            : check.bucket === "cancel"
+              ? "CANCELLED"
+              : "",
+    detailsUrl: check.link ?? "",
+  }));
+}
 
 function makeReadFile(versions: {
   specdojo?: string;
@@ -363,24 +385,33 @@ describe("tools/release/publish.mjs orchestration", () => {
           stderr: "",
         };
       }
-      if (command === "gh" && args[0] === "pr" && args[1] === "checks") {
+      if (
+        command === "gh" &&
+        args[0] === "pr" &&
+        args[1] === "view" &&
+        args.includes("statusCheckRollup")
+      ) {
         prChecksPoll += 1;
         if (prChecksPoll === 1) {
           return {
             status: 8,
-            stdout: JSON.stringify([
-              { name: "audit", workflow: "Security audit", bucket: "pending" },
-              { name: "Analyze (javascript-typescript)", workflow: "CodeQL", bucket: "pending" },
-            ]),
+            stdout: JSON.stringify({
+              statusCheckRollup: rollupOf([
+                { name: "audit", workflow: "Security audit", bucket: "pending" },
+                { name: "Analyze (javascript-typescript)", workflow: "CodeQL", bucket: "pending" },
+              ]),
+            }),
             stderr: "",
           };
         }
         return {
           status: 1,
-          stdout: JSON.stringify([
-            { name: "audit", workflow: "Security audit", bucket: "pass" },
-            { name: "Analyze (javascript-typescript)", workflow: "CodeQL", bucket: "fail" },
-          ]),
+          stdout: JSON.stringify({
+            statusCheckRollup: rollupOf([
+              { name: "audit", workflow: "Security audit", bucket: "pass" },
+              { name: "Analyze (javascript-typescript)", workflow: "CodeQL", bucket: "fail" },
+            ]),
+          }),
           stderr: "",
         };
       }
@@ -774,17 +805,24 @@ describe("tools/release/publish.mjs orchestration", () => {
                 stderr: "",
               };
             }
-            if (cmd === "gh" && args[0] === "pr" && args[1] === "checks") {
+            if (
+              cmd === "gh" &&
+              args[0] === "pr" &&
+              args[1] === "view" &&
+              args.includes("statusCheckRollup")
+            ) {
               return {
                 status: 1,
-                stdout: JSON.stringify([
-                  {
-                    name: "audit",
-                    workflow: "Security audit",
-                    bucket: "fail",
-                    link: "https://example/fail",
-                  },
-                ]),
+                stdout: JSON.stringify({
+                  statusCheckRollup: rollupOf([
+                    {
+                      name: "audit",
+                      workflow: "Security audit",
+                      bucket: "fail",
+                      link: "https://example/fail",
+                    },
+                  ]),
+                }),
                 stderr: "",
               };
             }
@@ -800,5 +838,62 @@ describe("tools/release/publish.mjs orchestration", () => {
     const res = await main(["--help"], { log: (msg) => logs.push(msg) });
     expect(res).toEqual({ help: true });
     expect(logs.join("\n")).toContain("tools/release/publish.mjs");
+  });
+});
+
+describe("checksFromStatusRollup", () => {
+  it("maps check runs and status contexts to buckets that evaluatePrChecks reads", () => {
+    const checks = checksFromStatusRollup([
+      {
+        __typename: "CheckRun",
+        name: "audit",
+        workflowName: "Security audit",
+        status: "COMPLETED",
+        conclusion: "SUCCESS",
+        detailsUrl: "u1",
+      },
+      {
+        __typename: "CheckRun",
+        name: "layout",
+        workflowName: "Check execution record layout",
+        status: "IN_PROGRESS",
+        conclusion: "",
+        detailsUrl: "u2",
+      },
+      {
+        __typename: "CheckRun",
+        name: "docs",
+        workflowName: "Docs",
+        status: "COMPLETED",
+        conclusion: "SKIPPED",
+        detailsUrl: "u3",
+      },
+      {
+        __typename: "CheckRun",
+        name: "test",
+        workflowName: "CI",
+        status: "COMPLETED",
+        conclusion: "TIMED_OUT",
+        detailsUrl: "u4",
+      },
+      { __typename: "StatusContext", context: "CodeQL", state: "FAILURE", targetUrl: "u5" },
+      { __typename: "StatusContext", context: "ci/legacy", state: "PENDING", targetUrl: "u6" },
+    ]);
+
+    expect(checks.map((check) => [check.name, check.bucket])).toEqual([
+      ["audit", "pass"],
+      ["layout", "pending"],
+      ["docs", "skipping"],
+      ["test", "fail"],
+      ["CodeQL", "fail"],
+      ["ci/legacy", "pending"],
+    ]);
+    const evaluation = evaluatePrChecks(checks);
+    expect(evaluation.status).toBe("pending");
+    expect(evaluation.nonBlocking.map((check) => check.name)).toEqual(["CodeQL"]);
+  });
+
+  it("returns an empty list for a missing rollup", () => {
+    expect(checksFromStatusRollup(undefined)).toEqual([]);
   });
 });

@@ -6,15 +6,15 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-04T23:08:00.909Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:47:28.058Z"
+graded_by: opus-review-executor
 content_hash: 3d134f04b3fee001017d8066c59e3ef2c313c0fa61338f537524c364134ea813
 source_hashes:
   catalog-entry: a3f2a64fd06d43b531341f287089c6d9992b5ba6b749c108d1c286f3ea424b78
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
+  minor: 10
   note: 0
 findings:
   - id: F001
@@ -173,6 +173,21 @@ findings:
   - id: F004
     severity: minor
     rule: vp-arc-conciseness
+    line: 98
+    anchor: >-
+      | _UNDECIDED_: 非推奨化の反映を確かめる仕組みがない。システムは反映を担わない（sf-index の `Q-03` で確定）が、`specdojo.status` の変更や `supersedes`
+      の対応を検査する処理を足すかは決まっていない | `S-03`・`S-04`、検証・受入観点 | 反映は editor の手作業とし、確認は文書とカタログの目視による。検査を足す場合は登録簿へ起票する |
+    message: >-
+      未決事項の「システムは反映を担わない」「反映は editor の手作業とし」は、17行目の「非推奨化の反映は editor
+      の手作業であり、システムは担わない」の言い直しであるため、未決事項側は検査処理を足すかという論点と当面の確認方法だけに絞る。
+    message_ja: >-
+      未決事項の「システムは反映を担わない」「反映は editor の手作業とし」は、17行目の「非推奨化の反映は editor
+      の手作業であり、システムは担わない」の言い直しであるため、未決事項側は検査処理を足すかという論点と当面の確認方法だけに絞る。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
     line: 1
     anchor: "# 非推奨化"
     message: >-
@@ -181,7 +196,7 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 23%（1,318 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-done-criteria
     line: 89
@@ -192,7 +207,7 @@ findings:
     message_ja: E-02 の判断保留と E-03 の作成依頼を区別した受入条件がなく、DC-004 の例外とテストシナリオの対応が不足している。各例外の入力条件・期待結果・確認記録を分ける。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-qe-verifiability
     line: 89
@@ -207,7 +222,7 @@ findings:
       行に分け、`E-02` は判断保留の記録を、`E-03` は作成依頼の記録を、それぞれ期待結果にする。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 12
@@ -216,7 +231,19 @@ findings:
     message_ja: 概要の終了点は旧文書とカタログの反映だけで成立するため、S-05 の参照元ごとの付け替え確認・追従項目の起票前でも終了と読める。本文57・78行の終了条件に合わせ、S-05 の完了を概要の終了点にも含める。
     cause:
       type: document
-  - id: F008
+  - id: F009
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 63
+    anchor: >-
+      | 非推奨化の承認と経路       | PM、editor         | 対象文書、判断者、判断時点、理由、経路、第 5
+      章の根拠参照を確認できる                                                          | 登録簿 / register        |
+      `S-03`〜`S-05`                       |
+    message: 「第 5 章の根拠参照」「第 9 章」「第 5 章に従う」など章を番号だけで参照している（43・63・86・97行）ため、Markdown 記述ルールに従い章タイトル（「処理」「IDの変更・置換ルール」）で参照する。
+    message_ja: 「第 5 章の根拠参照」「第 9 章」「第 5 章に従う」など章を番号だけで参照している（43・63・86・97行）ため、Markdown 記述ルールに従い章タイトル（「処理」「IDの変更・置換ルール」）で参照する。
+    cause:
+      type: document
+  - id: F010
     severity: minor
     rule: vp-ux-language-consistency
     line: 84
@@ -243,7 +270,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.49
-  previous_characters: 5480
-  growth_ratio: 1.04
+  previous_characters: 5695
+  growth_ratio: 1
   operations_characters: 1318
   operations_ratio: 0.23

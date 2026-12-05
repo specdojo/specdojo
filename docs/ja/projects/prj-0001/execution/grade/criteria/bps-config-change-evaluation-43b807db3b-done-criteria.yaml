@@ -2,8 +2,8 @@
 id: bps-config-change-evaluation-grade-criteria
 document: bps-config-change-evaluation
 path: docs/ja/product/010-business-specs/030-business-model/bps-config-change-evaluation.md
-graded_at: "2026-12-04T15:51:57.205Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:44:14.841Z"
+graded_by: opus-review-executor
 content_hash: c56ce56a8f122c4c6c19f980aa5c4699b64432a858bbea18c3000272753fa463
 summary:
   satisfied: 3
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: 変更不要の経路と概要の終了点が一致せず、停止を伴わない agent の提案に対する必須入力の条件も適切に分けられていない。
+    reason: 概要の終了点が変更不要の経路と一致しません。停止を伴わない agent の提案にも申し送りを必須とする入力条件があり、CDFD にある P-01-05・P-12-05 から来る要求の発生元もありません。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -35,7 +35,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 主要例外 E-02 に対応する入力条件・期待する業務成果・確認可能な記録が検証・受入観点にない。
+    reason: 主要例外 E-02 について、検証・受入観点の入力条件・期待成果・確認記録の行がありません。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
