@@ -1,0 +1,11 @@
+v0.3.0 移行ガイドを非推奨にし、版ごとの移行ガイドを作らない方針を構成ガイドに 1 文書きました。`npm run validate:history-links` は通りました。`npm run -s lint:md` は私の側では実行していません（親 runner の検証に任せました）。
+
+- **移行ガイド:** `specdojo.status` を `deprecated` にしました。冒頭に、正本は `CHANGELOG.md` の「移行の注意」であること、v0.2.1 から v0.3.0 への移行だけを扱い今の版には合わせていないことを書きました。本文のほかは変えていません。
+- **方針の置き場所:** `docs-structure-guide.md` の「ディレクトリ・ファイルの命名ルール」の末尾に、版ごとの移行ガイドは作らない方針を 1 文で書きました。
+- **個票:** 作業内容の表と対応結果を埋めました。個票は、wikilink を `[[specdojo:...]]` の形で書いています。CHANGELOG に書く事項は「なし」です。
+- **根拠の確かめ直し:** 本文は直さないため、`--help` や実装との突き合わせで直す箇所はなく、食い違いの記録もありません。
+- **整形:** prettier は個票を整形し、他の 2 文書は変更なしでした。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"移行ガイドを deprecated にして冒頭に正本の案内を書き、構成ガイドに版ごとの移行ガイドを作らない方針を 1 文追記した。個票の作業内容・対応結果（CHANGELOG に書く事項: なし）を更新した。","handoff":["判断: 方針の記載先は docs-structure-guide の「ディレクトリ・ファイルの命名ルール」末尾にした。本文は直さない指定のため、実装との突き合わせで見つかる食い違いはなく、記録はなし。","CHANGELOG に書く事項: なし（利用者の操作に影響しない文書の状態変更のため）。"],"validations":[{"command":"npx prettier --write (変更した 3 つの md)","status":"passed","summary":"個票を整形、他は変更なし"},{"command":"npm run validate:history-links","status":"passed","summary":"全件 valid"},{"command":"npm run lint:md","status":"not_applicable","reason":"親 runner が実行する検査のため executor では実行しない"}]}
+</specdojo_executor_evidence>

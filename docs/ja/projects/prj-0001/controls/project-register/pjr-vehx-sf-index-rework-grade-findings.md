@@ -12,6 +12,8 @@ specdojo:
   difficulty: medium
   owner: ARC
   registered_at: "2026-11-15T11:12:09Z"
+  depends_on:
+    - PJR-AK5V
   commit_type: docs
   commit_scope: sf
   approach: fully-guided

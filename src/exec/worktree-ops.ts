@@ -29,6 +29,8 @@ export {
 export type { CommitScope, WorktreeOpsContext } from "./worktree-ops-commit.js";
 export {
   abortMerge,
+  FOLDED_COMMITS_TRAILER,
+  foldExecBranchCommits,
   isExecBranchMergedIntoCurrent,
   mergeWorktreeIntoCurrent,
   releaseRootWorkingCopies,

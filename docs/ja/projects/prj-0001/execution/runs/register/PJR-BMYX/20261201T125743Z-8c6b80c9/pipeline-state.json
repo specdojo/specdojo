@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-BMYX",
+  "run_id": "pjr-bmyx-20261201T125743Z-8c6b80c9",
+  "updated_at": "2026-12-01T13:25:49.361Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T13:17:14.463Z",
+      "completed_at": "2026-12-01T13:21:32.235Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T125743Z-8c6b80c9/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-01T13:25:18.503Z",
+      "completed_at": "2026-12-01T13:25:18.503Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T125743Z-8c6b80c9/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T13:25:22.747Z",
+      "completed_at": "2026-12-01T13:25:49.361Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T125743Z-8c6b80c9/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BMYX/20261201T125743Z-8c6b80c9/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-01T13:17:14.449Z",
+      "notes": [
+        "親の検証が 2 つ落ちた。1 つ目は lint-ts で、src/shared/schedule-task-id.ts が ../register/item.js を import して no-restricted-imports に当たる（src/shared はほかの機能を import しない）。文字の組を src/shared に置くなど、import の向きを直す。2 つ目は test-unit で、tests/src/exec/exec.test.ts の exec strategy metadata resolution の 2 件（phase metadata carries mode, approach, capabilities, and proficiency と phase_overrides.execution takes precedence over phase execution）が落ちた。テストを弱めずに、実装の誤りを直す。直した後に npm run lint:ts と npm run test:unit を流して通ることを確かめる。"
+      ]
+    }
+  ]
+}

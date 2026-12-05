@@ -1,0 +1,101 @@
+---
+specdojo:
+  id: prj-0001:pjr-f0c7-bps-routine
+  type: project
+  status: draft
+  rulebook: specdojo:pjr-rulebook
+  part_of:
+    - prj-0001:pjr-index
+  item_type: todo
+  item_status: review
+  priority: high
+  difficulty: hard
+  owner: BA
+  registered_at: "2026-11-30T14:31:40Z"
+  due_on: "2026-12-31"
+  derived_from:
+    - PJR-AK5V
+---
+
+# PJR-F0C7 定期実行・ジョブ・オーケストレーター（P-05・P-06・P-14）の BPS を作る
+
+## 1. 概要
+
+業務プロセス領域 P-05・P-06・P-14 の BPS（bps-routine-required・bps-routine-job-run・bps-routine-register-schedule-cycle）を、今の SpecDojo の動きから復元して作る
+
+## 2. 入力
+
+- indie の判断（2026-11-30）: BPS は AK5V の照合に要る分（案 B）を先に作り、時間が余れば残りにも着手する。担当 BA・期限 2026-12-31 はオーケストレーターの推奨
+
+## 3. 完了条件
+
+- 成果物カタログ（業務モデル／業務プロセス仕様、`dct-business-model-bps`）にある `bps-routine-required`・`bps-routine-job-run`・`bps-routine-register-schedule-cycle` を、bps-rulebook に従って作る。置き場はカタログの `base_path` と `path` に従う。業務プロセス領域は P-05・P-06・P-14 に当たる。
+- 中身は、今の SpecDojo のコマンド・runner の動き・ガイドと、登録簿と実行の記録から読み取れる事実で書く（今の動きからの復元）。読み取れない点は推測で埋めず、`_ASSUMPTION_`（仮定）か `_UNDECIDED_`（未決）で示し、根拠のファイルを書く。
+- 既にある BPS（`bps-task-completion`・`bps-deliverable-evaluation`）と、システム化機能一覧（sf-index）・業務イベント一覧（bes-index）の領域・イベントの ID と食い違わないようにする。食い違いを見つけたら、作る文書の側で合わせられないものは直さず、個票の対応結果に書く（PJR-AK5V の照合の材料にする）。
+- frontmatter の `status` は `draft` とする。成果物カタログ、sf-index、bes-index は変えない。
+- 型の grade は agent を起動するため executor では流さない。統合の後にオーケストレーターが流す。
+- `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。
+- 保護された設定（`.specdojo/`・`.agents/`・`.claude/`・`.codex/`・`.opencode/`・`package.json`・`lefthook.yml` など）は変えない。
+- `CHANGELOG.md` は変えない。個票の対応結果に「CHANGELOG に書く事項」の小節を作る（製品の文書の追加のため、多くは「なし」）。
+- 迷った点は executor が決め、決めた内容と理由を個票の対応結果と報告の `handoff` に書く。
+
+## 4. 作業内容
+
+| No  | 作業                                                                                                                                           | 担当               | 状態 | メモ                                                                           |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------ |
+| 1   | カタログ・rulebook・template・既存 BPS・CDFD・bes-index・sf-index と、routine・job・夜間実行・見張りのガイド・定義を読み、復元の材料をそろえる | BA                 | done | 根拠は対応結果の「復元の根拠」に記載                                           |
+| 2   | `bps-routine-job-run`（`P-06`）を作る                                                                                                          | BA                 | done | -                                                                              |
+| 3   | `bps-routine-required`（`P-05`）を作る                                                                                                         | BA                 | done | -                                                                              |
+| 4   | `bps-routine-register-schedule-cycle`（`P-14`）を作る                                                                                          | BA                 | done | -                                                                              |
+| 5   | sf-index・bes-index・CDFD・カタログとの食い違いを洗い出して記録する                                                                            | BA                 | done | 対応結果の「食い違い」に記載。正本側は変えていない                             |
+| 6   | 整形と静的検査（prettier、markdownlint、`npm run validate:history-links`）                                                                     | BA                 | done | `npm run -s lint:md`・`npm run lint:mermaid` を含む親の検証は runner が流す    |
+| 7   | 3 文書の型の grade                                                                                                                             | オーケストレーター | open | agent を起動するため executor では流さない。統合の後にオーケストレーターが流す |
+
+## 5. 対応結果
+
+### 5.1. 実施内容
+
+- カタログ `dct-business-model-bps` の `path` に従い、`docs/ja/product/010-business-specs/030-business-model/` に [[bps-routine-job-run|ジョブ定義]]・[[bps-routine-required|定期実行定義]]・[[bps-routine-register-schedule-cycle|定期起点の PDCA 運転]] を `status: draft` で作った。章立ては bps-template に従い、3 文書とも未決事項の章を持つ。
+- `based_on` はカタログの `depends_on` のうち、存在して内容を確かめた文書だけにした（`bes-routine-due` は未作成のため外した）。
+- 成果物カタログ、sf-index、bes-index、CDFD は変えていない。
+
+### 5.2. 復元の根拠
+
+- `P-06`: `docs/ja/specdojo/standards/job-definition-standard.md`、`docs/specdojo/schemas/v1/job.schema.yaml`、`docs/ja/projects/prj-0001/jobs/job-*.yaml`。
+- `P-05`: `docs/ja/specdojo/guides/routine-operation-guide.md`、`docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md`、`docs/ja/projects/prj-0001/routines/rtn-*.yaml`（2026-11-28 から全定義が `enabled: false`）。
+- `P-14`: 上記に加え、`docs/ja/specdojo/guides/register-operation-guide.md` の夜間実行と見張りの節、`docs/ja/product/010-business-specs/020-data-model/stsd-job-run.md`、`docs/ja/product/010-business-specs/050-system-functions/sf-index.md` の `P-14` の割当て。
+
+### 5.3. executor が決めたこと
+
+- 個別プロセス ID は、カタログの `overview` にある `P-05-01`・`P-06-01`・`P-14-01`〜`04` を使った。CDFD は領域 ID までしか持たないが、既存の `bps-task-completion`・`bps-deliverable-evaluation` と同じ扱いにそろえた。
+- `P-14` の 4 つの個別プロセスを、sf-index の注記の割当てに合わせて「運転要求の確定（期日の判定）」「競合判定」「PDCA 要求の発行」「実行状態の追跡」とした。`P-14-04` には PM が朝報告から次の行動を決める段（`S-05`）も含めた。
+- `P-14` の BPS は「定期起点」に限り、プロジェクトの開始（`bes-project-started`）を起点とする流れと対話型オーケストレーターの運転は対象外とした。カタログの名前と `overview` が定期起点だけを指すため。
+- ジョブ定義に従う実行そのものは `P-07` に属するとし（sf-index の注記）、`P-06` の BPS には含めなかった。
+- 現行の SpecDojo から読み取れない点は、各文書の「未決事項」に `_ASSUMPTION_` / `_UNDECIDED_` と根拠のファイルを書いた（定義の確定者・有効化の判断者、条件による起動、実行状態の置き場、中断の復旧、全体の重複起動）。
+
+### 5.4. 食い違い（PJR-AK5V の照合の材料）
+
+作る文書の側で合わせられないため、正本側は直していない。
+
+1. sf-index の `SF-ORCH-01` は「機能一覧」の業務プロセス仕様が `bps-routine-register-schedule-cycle`、「業務領域・テスト対象との照合」の代表の BPS が「なし」で、表の間でずれている。また `SF-ORCH-01` が担う対話型オーケストレーターの起動は、定期起点の BPS の対象外にあたり、どの BPS も扱っていない。
+2. sf-index は `P-14` の「実行状態の追跡」を `SF-REG-01`（登録簿の状態遷移）と `SF-VIEW-01`（集計表示）に割り当てる。現行で定期実行の実行状態と実行履歴を記録するのは `routine`（`SF-ROUT-01`）、止まった実行の見張りと夜間実行の朝報告は `orchestrator` コマンド（`orchestrator watch-scan`・`orchestrator night`）で、`SF-ORCH-01` の「起動と許可するリポジトリの限定だけ」という範囲を越える。
+3. sf-index の照合表で `SF-ROUT-01`（`P-05`・`P-14`）の代表の BPS は `bps-routine-required` だが、期日の判定と起動は今回 `bps-routine-register-schedule-cycle` に置いた。`SF-ROUT-03`（`P-06`）の代表も `bps-routine-required` で、機能一覧の `bps-routine-job-run` と異なる（`Q-02` の方針による可能性がある）。
+4. CDFD 全体概要の「データストア」は、次回判定に使う状態を「定期実行定義 / routine」（`routines/rtn-*.yaml`）が持つとするが、現行の実行状態・実行履歴はリポジトリ外の端末側（`$XDG_STATE_HOME/specdojo/...`）にあり、Run を伴わない失敗だけが `execution/routines/failures/` に残る。BPS では実行記録として扱い、`_ASSUMPTION_` とした。
+5. CDFD と bes-index の `bes-routine-need-identified`・`bes-cycle-arrived` は「時期または条件」を挙げるが、現行の定期実行定義は経過時間と暦上の予定時刻だけを持ち、条件はジョブの事前判定が担う。`P-05` の BPS で `_UNDECIDED_` とした。
+6. bes-index の `bes-cycle-arrived` の主体は「時間の経過または条件の成立」だが、現行で期日の判定を起こすのは外部スケジューラ（devcontainer の cron が毎時）で、PM による特定 ID の即時実行も同じ流れを起動する。即時実行に当たる業務イベントは bes-index にない。
+7. CDFD とカタログは個別プロセス ID（`P-05-01` など）を CDFD に持たず、カタログの `overview` だけにある。既存の BPS も同じである。
+
+### 5.5. 残課題
+
+- 3 文書の型の grade（作業内容の No 7）。
+- 上記の食い違いの扱いは PJR-AK5V の照合で決める。
+
+### 5.6. CHANGELOG に書く事項
+
+- なし（製品の文書の追加のため）。
+
+## 6. 関連ドキュメント
+
+- 成果物: [[bps-routine-job-run|ジョブ定義]]、[[bps-routine-required|定期実行定義]]、[[bps-routine-register-schedule-cycle|定期起点の PDCA 運転]]
+- 照合先: [[sf-index|システム化機能一覧]]、[[bes-index|業務イベント一覧]]、[[cdfd-overview|概念データフロー図（全体概要）]]、[[cdfd-uc-routine|概念データフロー図（定期処理・自動運転）]]
+- 追跡先: [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]

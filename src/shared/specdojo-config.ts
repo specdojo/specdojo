@@ -9,11 +9,18 @@ import { validateBranchTemplate } from "./branch-template.js";
 import { VALID_COMMIT_TYPES } from "./commit-types.js";
 import { validateCommitMessageTemplate } from "./commit-message-template.js";
 import { load } from "./yaml.js";
+import {
+  DEFAULT_KATA_LOCALE,
+  invalidKataLocaleMessage,
+  isKataLocale,
+  type KataLocale,
+} from "./kata-locale.js";
 import Ajv2020Module from "ajv/dist/2020.js";
 import type { ValidateFunction } from "ajv";
 import type { AgentStageRole, Proficiency, SchedulerStrategy, TaskMode } from "./agent-types.js";
 import { runProviderScaffold, specdojoPackageRootDir } from "./provider-scaffold.js";
 import { runWorkspaceScaffold } from "./workspace-scaffold.js";
+import { runGithubActionsScaffold } from "./github-actions-scaffold.js";
 import { runLefthookScaffold } from "./lefthook-scaffold.js";
 import { ensureMarkdownlintConfig } from "./markdownlint-config.js";
 import { runSlidevScaffold, SLIDEV_KATA_PATTERNS } from "./slidev-scaffold.js";
@@ -23,6 +30,7 @@ import {
   gitignorePatternsForLayouts,
   type ProjectGitignoreLayout,
 } from "./specdojo-gitignore.js";
+import { ensureGitattributes, formatGitattributesReport } from "./specdojo-gitattributes.js";
 import {
   applyLocalConfig,
   formatConfigShow,
@@ -195,7 +203,7 @@ export function isMultiRepoProjectWorktree(rootDir: string): boolean {
 }
 
 /**
- * Absolute root of a declared repository. Normally `path` is resolved from the SpecDojo root.
+ * Absolute root of a declared repository. `path` is resolved from the main working tree root, even inside a linked worktree.
  * Inside the project worktree of a multi-repository exec task, the repository is the sibling
  * worktree `<task-name>/<repo-name>/`, so `path` (written for the main checkout) is not used.
  */
@@ -204,7 +212,19 @@ export function resolveRepoRoot(
   repo: Pick<SpecDojoRepoConfig, "name" | "path">,
 ): string {
   if (isMultiRepoProjectWorktree(rootDir)) return join(dirname(resolve(rootDir)), repo.name);
-  return resolve(rootDir, repo.path);
+  return resolve(repositoryIdentityRoot(rootDir), repo.path);
+}
+
+/** Require a product directory only when resolving a path inside that repository. */
+export function requireRepoRoot(
+  rootDir: string,
+  repo: Pick<SpecDojoRepoConfig, "name" | "path">,
+): string {
+  const repoRoot = resolveRepoRoot(rootDir, repo);
+  const at = `Product repository "${repo.name}" (repos[].path "${repo.path}", resolved to ${repoRoot})`;
+  if (!existsSync(repoRoot)) throw new Error(`${at} does not exist`);
+  if (!statSync(repoRoot).isDirectory()) throw new Error(`${at} is not a directory`);
+  return repoRoot;
 }
 
 export const DEFAULT_PROJECT_CONTEXT = ["prj-overview"] as const;
@@ -328,6 +348,8 @@ export type SpecDojoConfig = {
   current_project?: string;
   /** Repository-wide authority used by locally authored kata. */
   kata_authority?: string;
+  /** Language of the kata resolved from SpecDojo (`ja` when omitted). */
+  kata_locale?: KataLocale;
   /** Repository-wide protected agent registry. Must stay under .specdojo/. */
   agent_members_path?: string;
   projects: Record<string, SpecDojoProjectConfig>;
@@ -364,6 +386,10 @@ export function getKataAuthority(
   return config?.kata_authority?.trim() || defaultKataAuthority(rootDir);
 }
 
+export function getKataLocale(config: SpecDojoConfig | null): KataLocale {
+  return config?.kata_locale ?? DEFAULT_KATA_LOCALE;
+}
+
 export function isSpecdojoSourceRepository(rootDir: string = specdojoRootDir()): boolean {
   try {
     const pkg = JSON.parse(readFileSync(join(rootDir, "package.json"), "utf8")) as {
@@ -388,6 +414,8 @@ export type ConfigLoadResult = {
   localConfigPath?: string;
   /** Values that came from the local config, in application order. */
   localOverrides?: LocalConfigOverride[];
+  /** Absolute directory of the sync branches' dedicated worktrees, from the local config. */
+  syncWorktreeRoot?: string;
 };
 
 export function specdojoRootDir(startDir: string = process.cwd()): string {
@@ -446,7 +474,8 @@ export function defaultConfigPath(rootDir: string = specdojoRootDir()): string {
 function withBasePath(project: SpecDojoProjectConfig, relPath: string): string {
   const base = project.base_path?.trim();
   const rel = relPath.trim();
-  return base ? join(base, rel) : rel;
+  // Repo-root-relative paths use `/` on every platform, as in the config file itself.
+  return base ? posix.join(base, rel) : rel;
 }
 
 function withOptionalBasePath(
@@ -676,8 +705,8 @@ export function validateExternalProjects(
 
 /**
  * Validate `projects.<projectId>.repos`. Returns one message per problem (empty when valid) so
- * loadConfig can report every misconfigured repository at once. `path` is resolved from
- * `rootDir` (the SpecDojo root) and must exist.
+ * loadConfig can report every misconfigured repository at once. Missing directories are
+ * allowed here and required only by operations that use them.
  */
 export function validateProjectRepos(
   projectId: string,
@@ -743,9 +772,7 @@ export function validateProjectRepos(
         typeof name === "string" && REPO_NAME_PATTERN.test(name)
           ? resolveRepoRoot(rootDir, { name, path })
           : resolve(rootDir, path);
-      if (!existsSync(absolutePath)) {
-        errors.push(`${at}.path "${path}" does not exist (resolved to ${absolutePath})`);
-      } else if (!statSync(absolutePath).isDirectory()) {
+      if (existsSync(absolutePath) && !statSync(absolutePath).isDirectory()) {
         errors.push(`${at}.path "${path}" is not a directory (resolved to ${absolutePath})`);
       }
     }
@@ -779,6 +806,29 @@ export function validateProjectRepos(
     }
   });
   return errors;
+}
+
+const warnedMissingProjectRepos = new Set<string>();
+
+/** Warn once per declaration and resolved path, after shared/local config validation. */
+function warnMissingProjectRepos(
+  rootDir: string,
+  config: SpecDojoConfig,
+  localPath?: string,
+): void {
+  const localNote = localPath ? ` with local overrides from ${localPath}` : "";
+  for (const [projectId, project] of Object.entries(config.projects)) {
+    for (const [index, repo] of (project.repos ?? []).entries()) {
+      const repoRoot = resolveRepoRoot(rootDir, repo);
+      if (existsSync(repoRoot)) continue;
+      const message =
+        `projects.${projectId}.repos[${index}].path "${repo.path}" does not exist ` +
+        `(repository "${repo.name}", resolved to ${repoRoot})${localNote}`;
+      if (warnedMissingProjectRepos.has(message)) continue;
+      warnedMissingProjectRepos.add(message);
+      process.stderr.write(`WARN: ${message}. Operations using this repository will fail.\n`);
+    }
+  }
 }
 
 /**
@@ -838,7 +888,7 @@ export function resolveRepoQualifiedPath(
   return {
     repo: ref.repo,
     path: ref.path,
-    absolutePath: resolve(resolveRepoRoot(rootDir, repo), ref.path),
+    absolutePath: resolve(requireRepoRoot(rootDir, repo), ref.path),
   };
 }
 
@@ -1195,6 +1245,10 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
     );
   }
 
+  if (parsed.kata_locale !== undefined && !isKataLocale(parsed.kata_locale)) {
+    throw new Error(invalidKataLocaleMessage(parsed.kata_locale, ".specdojo/specdojo.config.json"));
+  }
+
   for (const [projectId, project] of Object.entries(parsed.projects)) {
     if (project?.timeline_path !== undefined)
       warnDeprecated("timeline_path", "Use register epics and dashboard build.");
@@ -1247,6 +1301,7 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
   }
 
   warnMissingExternalProjects(rootDir, effective);
+  warnMissingProjectRepos(rootDir, effective, local?.path);
 
   return local
     ? {
@@ -1254,6 +1309,7 @@ export function loadConfig(configRootDir: string = specdojoRootDir()): ConfigLoa
         config: effective,
         localConfigPath: local.path,
         localOverrides: applied.overrides,
+        ...(applied.syncWorktreeRoot ? { syncWorktreeRoot: applied.syncWorktreeRoot } : {}),
       }
     : { configPath, config: parsed };
 }
@@ -1291,6 +1347,8 @@ function writeGitignoreForConfig(config: SpecDojoConfig, dryRun: boolean): void 
     dryRun,
   });
   process.stdout.write(formatGitignoreReport(result, dryRun));
+  const attributes = ensureGitattributes(specdojoRootDir(), { dryRun });
+  process.stdout.write(formatGitattributesReport(attributes, dryRun));
 }
 
 export function registerConfigCommands(program: Command): void {
@@ -1302,11 +1360,11 @@ export function registerConfigCommands(program: Command): void {
     .command("init")
     .description(
       "Create .specdojo/specdojo.config.json template (does not overwrite existing) " +
-        "and initialize .gitignore and markdownlint settings",
+        "and initialize .gitignore, .gitattributes and markdownlint settings",
     )
     .option(
       "--dry-run",
-      "Show the planned config, .gitignore and markdownlint settings without writing",
+      "Show the planned config, .gitignore, .gitattributes and markdownlint settings without writing",
       false,
     )
     .action((opts: { dryRun?: boolean }) => {
@@ -1376,14 +1434,26 @@ export function registerConfigCommands(program: Command): void {
 
   cfg
     .command("scaffold")
-    .description("Scaffold provider settings, a VS Code multi-root workspace, Git hooks, or Slidev")
+    .description(
+      "Scaffold provider settings, a VS Code multi-root workspace, Git hooks, a GitHub Actions workflow, or Slidev",
+    )
     .option("--provider <name>", "Provider template to copy (claude|codex|copilot|opencode)")
     .option(
       "--workspace",
       "Generate VS Code multi-root workspace (<project-id>.code-workspace) from repos config",
       false,
     )
-    .option("--lefthook", "Generate pre-commit hooks for SpecDojo repositories", false)
+    .option("--lefthook", "Generate pre-commit and pre-push hooks for SpecDojo repositories", false)
+    .option(
+      "--protect-main",
+      "With --lefthook, also reject pushes to refs/heads/main in the pre-push hook",
+      false,
+    )
+    .option(
+      "--github-actions",
+      "Generate a GitHub Actions workflow for the credential scan and run record layout check",
+      false,
+    )
     .option("--slidev", "Set up Slidev and formatting for kata", false)
     .option(
       "--project <id>",
@@ -1398,10 +1468,19 @@ export function registerConfigCommands(program: Command): void {
     )
     .action(async (opts) => {
       try {
-        if (!opts.provider && !opts.workspace && !opts.lefthook && !opts.slidev) {
+        if (
+          !opts.provider &&
+          !opts.workspace &&
+          !opts.lefthook &&
+          !opts.githubActions &&
+          !opts.slidev
+        ) {
           throw new Error(
-            "Specify --provider <name>, --workspace, --lefthook, or --slidev to scaffold.",
+            "Specify --provider <name>, --workspace, --lefthook, --github-actions, or --slidev to scaffold.",
           );
+        }
+        if (opts.protectMain && !opts.lefthook) {
+          throw new Error("--protect-main requires --lefthook");
         }
         if (opts.global && !opts.provider) {
           throw new Error("--global requires --provider <name>");
@@ -1433,6 +1512,20 @@ export function registerConfigCommands(program: Command): void {
             repoRoot: specdojoRootDir(),
             config,
             slidevKataPatterns: opts.slidev ? SLIDEV_KATA_PATTERNS : [],
+            protectMain: !!opts.protectMain,
+            force: !!opts.force,
+            dryRun: !!opts.dryRun,
+          });
+        }
+        if (opts.githubActions) {
+          const { configPath, config } = loadConfig();
+          if (!config) {
+            throw new Error(`No config found: ${configPath}. Run specdojo config init first.`);
+          }
+          await runGithubActionsScaffold({
+            packageRoot: specdojoPackageRootDir(),
+            repoRoot: specdojoRootDir(),
+            config,
             force: !!opts.force,
             dryRun: !!opts.dryRun,
           });

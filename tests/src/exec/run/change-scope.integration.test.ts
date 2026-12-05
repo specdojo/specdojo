@@ -38,6 +38,27 @@ describe("change scope across joined run processes", () => {
     }
   });
 
+  it("excludes backticked local branch and tag names listed by Git", () => {
+    const root = mkdtempSync(join(tmpdir(), "specdojo-scope-refs-"));
+    try {
+      const git = (...args: string[]) =>
+        execFileSync("git", args, { cwd: root, env: gitEnvironment() });
+      git("init", "--quiet");
+      git("commit", "--quiet", "--allow-empty", "-m", "init");
+      git("branch", "feature/prj-0001/foo");
+      git("tag", "v0.10.0");
+      expect(
+        inferChangeScope({
+          projectId: "test",
+          repoRoot: root,
+          text: "`feature/prj-0001/foo` と `v0.10.0` で `src/run.ts` を直す。",
+        }),
+      ).toEqual({ paths: ["project:src/run.ts"], unknown: false });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it(
     "atomically reserves overlapping scope across processes and waits for integration",
     { timeout: 30_000 },

@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_2e6e89110eb94cdb81579fbd97dabf85
+  ts: "2026-12-02T13:52:35Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: plan の共通の規約の wikilink の ID の書き方を、project の文書と product の文書で書き分ける
+    - field: description
+      from: ""
+      to: "plan の共通の規約の雛形が「id は project 修飾 doc id」とだけ書くため、executor が product の文書へのリンクにも prj-0001: を付ける。project の文書と product の文書で書き分け、生成のもとに残る 5 件の誤ったリンクも直す"
+    - field: input
+      from: ""
+      to: '["PJR-ETZ7 の原因の調べ: docs/ja/specdojo/exec-templates/xp-common-conventions-template.md が「id は project 修飾 doc id」と書き、plan の共通の規約に注入されるため、executor が product の文書にも prj-0001: を付けた（2026-12-02）","ETZ7 の後の docs:dev で、生成されたページに解決できない wikilink が 5 件残った（bdd-register-entry.md の prj-0001:stsd-register-entry、ifx-index.md の prj-0001:ifx-cmd-ai-provider-cli・ifx-cmd-git-cli・ifx-cmd-github-cli、pjr-index.md の prj-0001:cdfd-overview）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-ETZ7"]'
+- v: 1
+  id: reg_f8e4263eb0b847f39e2359028641e61b
+  ts: "2026-12-02T13:52:56Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_2e6e89110eb94cdb81579fbd97dabf85
+- v: 1
+  id: reg_461ae8a44ce34c75a451bab51585d547
+  ts: "2026-12-02T21:06:50Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f8e4263eb0b847f39e2359028641e61b
+- v: 1
+  id: reg_55e75e4f68104568a94002e90d7761ae
+  ts: "2026-12-02T21:16:04Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_461ae8a44ce34c75a451bab51585d547
+- v: 1
+  id: reg_6e7ac30ac818405fa4c8981635dda89d
+  ts: "2026-12-02T21:23:17Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・docs:dev の起動で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: plan の共通の規約の雛形と関連の規範で、wikilink の ID を参照先の specdojo.id のまま書く決まりにし、project・product・型の例を書き分けた。生成のコードの誤った namespace の補いを直し、登録簿の 2 件を記帳で直した。docs:dev の未解決の wikilink は 0 件になった。保護された設定（markdown.instructions.md）への追記の案は個票に残した
+  previous_event_id: reg_55e75e4f68104568a94002e90d7761ae

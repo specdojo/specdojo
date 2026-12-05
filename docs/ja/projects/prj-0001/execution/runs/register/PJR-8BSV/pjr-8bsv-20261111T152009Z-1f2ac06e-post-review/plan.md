@@ -22,9 +22,9 @@ specdojo:
 ## 2. 確認対象
 
 - 登録項目: `docs/ja/projects/prj-0001/controls/project-register/pjr-8bsv-kata-sample-rule-mismatches.md`
-- edit plan: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/pjr-8bsv-20261111T152009Z-1f2ac06e/plan.md`
-- edit result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/pjr-8bsv-20261111T152009Z-1f2ac06e/result.md`
-- executor evidence: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/pjr-8bsv-20261111T152009Z-1f2ac06e/evidence.json`
+- edit plan: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/20261111T152009Z-1f2ac06e/plan.md`
+- edit result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/20261111T152009Z-1f2ac06e/result.md`
+- executor evidence: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/20261111T152009Z-1f2ac06e/evidence.json`
 - 統合前 commit: `f8e9c7c40e652939045e9d0965284ed631d207ce`
 - 統合後 commit: `db91dd6af356bf64e2444587a45026fc2cbfe3fe`
 - review result: `docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/pjr-8bsv-20261111T152009Z-1f2ac06e-post-review/result.md`
@@ -41,7 +41,7 @@ specdojo:
 
 1. 登録項目の概要と完了条件、edit plan、edit result を読む。
 2. `git diff --stat f8e9c7c40e652939045e9d0965284ed631d207ce..db91dd6af356bf64e2444587a45026fc2cbfe3fe` と `git diff --name-status f8e9c7c40e652939045e9d0965284ed631d207ce..db91dd6af356bf64e2444587a45026fc2cbfe3fe` を実行し、必要に応じて同じ範囲の差分本文を読む。
-3. executor evidence がある場合は、変更一覧、検証結果、block 理由、申し送りを確認する。`docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/pjr-8bsv-20261111T152009Z-1f2ac06e/evidence.json` が `-` の場合は、edit result と差分から確認できる範囲を判断根拠に明記する。
+3. executor evidence がある場合は、変更一覧、検証結果、block 理由、申し送りを確認する。`docs/ja/projects/prj-0001/execution/runs/register/PJR-8BSV/20261111T152009Z-1f2ac06e/evidence.json` が `-` の場合は、edit result と差分から確認できる範囲を判断根拠に明記する。
 4. 個票の各完了条件について、満たした根拠または未充足事項を具体的に記録する。
 5. result の「評価結果の確認」には、この review では grade を使わず、edit の検証結果を確認したことを書く。
 

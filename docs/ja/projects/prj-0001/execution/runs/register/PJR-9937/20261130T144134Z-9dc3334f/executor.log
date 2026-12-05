@@ -1,0 +1,26 @@
+`specdojo trace specs` という新しいコマンドを作り、要求→仕様のトレース（`trc-requirements-to-specs`）を仕様の文書から生成できるようにしました。rulebook と sample も生成したビューの形に直しています。新しく足した単体テスト 9 件と、PJR-32BZ の既存のテストは通っています。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` などの指定の検証は、この後 runner が実行します。
+
+**作ったもの**
+- コマンドの入口は `src/trace/command.ts`、処理は `src/trace/specs-*.ts` の 5 ファイルです。要求文書の読み込みと表の解析は PJR-32BZ の `src/test-docs/` を使い回しました。そのため `src/test-docs/config.ts` の `readRequirementSource` を export に変えています。
+- 生成の設定は YAML で、要求文書・仕様の置き場所・出力先を書きます。`--check` は書き込まず、既存の文書と差があれば終了コード 1 にします。
+- 存在しない要求を指す仕様（`unknown-id`）と仕様の無い要求（`unsatisfied`）は、既定で終了コード 1 にします。ほかの 4 種類は警告で、`--fail-on` で止める種類を変えられます。
+- 作成者が書く 3 章（目的と適用範囲・ギャップと対応方針・変更履歴と更新ルール）と `status` は、再生成しても前の版の内容が残ります。
+- 充足状況は、対応する仕様がすべて `ready` で、本文に `_UNDECIDED_`・`_TODO_` が残っていなければ `充足` です。
+
+**私が決めたこと**（理由は個票の「決めたこと」にも書きました）
+- **置き場**：`test-docs generate` には足さず、新しい `trace` の下に置きました。`test-docs` はテストのレポートを読む役割で、要求→仕様は仕様の文書しか読まないので、混ぜると設定も責務も入り交じるためです。
+- **項目 ID の書き方**：`relations.satisfies` には要求文書の ID を書き、項目 ID は仕様の本文に `` `@req:<要求文書ID>:<項目ID>` `` と書きます。schema の ID 参照は英小文字しか許さないので、`BAC-01` のような ID は frontmatter に入らないためです。書き方は要求→テストの tag と同じにしました。
+- **数える条件**：要求文書の宣言と本文の項目 ID が両方そろった組だけを数えます。本文だけに書いた参照は数えず、警告を出します。
+- **sample の変更**：「優先して解消する要求と理由」は、生成する章（充足状況サマリ）から作成者が書く「ギャップと対応方針」へ移しました。sample の項目 ID は `req-r1-001` から `REQ-001` に改めました。旧 ID を使っているのは過去の plan・result だけです。
+
+ほかに、コマンドリファレンスへ `trace` の章を足しました（「関連ガイド」は 21 章に繰り下がります）。個票の作業内容と対応結果も埋め、「CHANGELOG に書く事項」の小節に Added・Changed の文案を書きました。
+
+**残っていること**
+- 型の grade は、完了条件どおり統合の後にオーケストレーターが opus の評価者で流してください。個票の作業内容では `open` にしてあります。
+- このコマンドを実際に使っているプロジェクトはまだありません。設定を置くことと、`--check` を CI に入れるかは、適用するときに決めてください。
+
+保護された設定（`package.json` など）と `CHANGELOG.md` は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`specdojo trace specs` を実装し、仕様の文書の `relations.satisfies` と本文の `@req:<要求文書ID>:<項目ID>` から `trc-requirements-to-specs` を生成し、存在しない要求を指す仕様（`unknown-id`）と仕様の無い要求（`unsatisfied`）を終了コード 1 で検出できるようにした。rulebook・sample を生成のビューの形に改め、コマンドリファレンスに trace の章を足し、単体テスト 9 件を追加して、個票の作業内容・対応結果を更新した。","handoff":["コマンドの置き場: `test-docs generate` に足さず、新しいトップレベルの `trace specs` にした。`test-docs` はテストのレポートを入力にする責務で、要求→仕様は仕様の文書だけを読むため。要求文書の読み込みと表の解析は `src/test-docs/` を使い回した（`readRequirementSource` を export）。","項目の単位の対応の書き方: `relations.satisfies` には要求文書の ID、項目 ID は仕様の本文にインラインコードで `@req:<要求文書ID>:<項目ID>` と書く。schema の `idRef` が英小文字のみを許し、`BAC-01` のような ID と名前空間の `:` が衝突するため。宣言と本文の項目 ID の両方がある組だけを数え、本文だけの参照は `undeclared-relation` の警告にする。項目 ID が ID 参照の形に合うときは、`relations.satisfies` に直接書いたものも数える。","仕様の本文に残る `_UNDECIDED_`・`_TODO_` を未決事項としてギャップに出し、`一部充足` にする。「優先して解消する要求と理由」は作成者が書く「ギャップと対応方針」の章へ移した。sample の要求項目 ID は `req-r1-001` から `REQ-001` に改めた（既定の項目 ID の形で拾うため。旧 ID を参照するのは過去の plan・result だけ）。","CHANGELOG に書く事項（Added / Changed の文案）は個票の「CHANGELOG に書く事項」に記載した。","残作業: 型の grade は、統合の後にオーケストレーターが opus の評価者で流す（個票の作業内容の 7 は `open`）。実際のプロジェクトへの生成の設定の配置と、`--check` を CI に入れるかは、適用のときに決める。"],"validations":[{"command":"npx vitest run tests/src/trace tests/src/test-docs","status":"passed","summary":"3 ファイル・24 件が通過（新規 `tests/src/trace/specs-generate.test.ts` の 9 件を含む）"},{"command":"npx tsc -b","status":"passed","summary":"型エラーなし（exit 0）"},{"command":"npx eslint src/trace tests/src/trace src/specdojo.ts src/test-docs/config.ts","status":"passed","summary":"変更した TypeScript ファイルで ESLint のエラー・警告なし"},{"command":"npx tsx src/specdojo.ts trace specs --config c.yaml","status":"passed","summary":"tmp/trace-smoke で実行: 生成し、仕様の無い要求で exit 1。`--check --fail-on none` で unchanged・exit 0"},{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含め違反なし（exit 0）"}]}
+</specdojo_executor_evidence>

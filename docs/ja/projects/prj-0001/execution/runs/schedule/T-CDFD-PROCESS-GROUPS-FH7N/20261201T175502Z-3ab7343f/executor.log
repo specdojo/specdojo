@@ -1,0 +1,30 @@
+概念データフロー図（routine 系）の磨き込みが終わりました。既存の草案は完了の狙いをほぼ満たしていたので、変えたのは 1 か所だけです。編集後のファイルは Prettier のチェックを通りました。markdownlint などの Markdown 系の検査は、このあと親 runner が実行します。
+
+**変更したファイル:** `docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md`
+
+**変更した箇所:** 「Job と定期実行の定義」の図のすぐ後の注記です。
+- 「5.2 と共有する」という章番号での参照がありました。Markdown の記述ルールは章タイトルで参照するよう定めているため、「実行機会の判定から結果の記録まで」の図と共有する、という書き方に直しました。
+- あわせて、注記が「1〜2 文」に収まるよう 2 文にまとめました。
+
+**完了の狙いとの照合（加筆は不要と判断）**
+- **owner（BA）:**
+  - P-05 と P-06 の業務目的と起点イベントが、「プロセス領域」章でプロセスごとの起動条件まで具体化されています（P-05-01〜P-05-03、P-06-01）。
+  - register 系・schedule 系への要求は、`P-05-03` と図の手順 11〜12 で確認できます。
+- **ARC:**
+  - データストアの名称（稼働構成、Kata / kata、定期実行定義 / routine、ジョブ定義 / job、実行記録）は全体概要と一致しています。
+  - 実行サイクルへの実行要求は、グループ外への委譲として表と図の両方に示されています。
+- **QE:** 主要な例外にはどれも検出条件と再開条件があります。
+  - 対象なし: `E-05-02`・`E-05-06`
+  - 取りこぼし: `E-05-03`
+  - 重複起動: `E-05-04`
+  - 利用制限: `E-05-07`
+- **実装との照合:** `src/routine/routine.ts` と突き合わせました。重複起動を防ぐ排他（1 時間を超えた古いものは引き継ぐ）、busy で飛ばした回の流し直しと回数の上限、取りこぼしを流さない設定（`missed_run: skip`）、結果の集約順のどれも本文の記述と矛盾しません。
+
+**直さずに残したもの**
+- 「実行機会の判定から結果の記録まで」の図の後の注記は 4 文あり、ルールの「1〜2 文」を超えています。ただし、経路ごとの番号の範囲など必要な情報を含むため、そのままにしました。
+- `E-05-07` が参照する `cdfd-exec-cycle` の `E-07-02` は、参照を許された文書の外にあるため確かめていません。
+- 未決事項に挙がっている 2 件（判定の責務をどちらに置くか、状態と履歴の保管先）は残したままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cdfd-routine` を磨き込んだ。「Job と定期実行の定義」の図の後の注記にあった章番号の参照（5.2）を図のタイトルでの参照に直し、2 文にまとめた。ほかの記述は `done_criteria`（owner・ARC・QE）と rulebook の必須要素を満たしているため変えていない。","handoff":["「Job と定期実行の定義」の図の後の注記にあった「5.2 と共有する」は、Markdown の記述ルール（章は番号でなくタイトルで参照する）に反していた。「実行機会の判定から結果の記録まで」の図と共有する、という書き方に直し、`cdfd-rulebook` の「1〜2 文」に合わせて 2 文にまとめた。","「実行機会の判定から結果の記録まで」の図の後の注記は 4 文で、`cdfd-rulebook` の「1〜2 文」を超えている。ただし経路ごとの番号の範囲・省略事項など rulebook が求める内容を含み、削れる重複がないため変えていない。次の review で 2 文にまとめるかを判断する。","`E-05-07` が参照する `cdfd-exec-cycle` の `E-07-02` は、宣言された参照範囲の外にあるため存在を確かめていない。review で照合する。","実装の根拠（`src/routine/routine.ts`）と照合した。重複起動を防ぐ排他（1 時間を超えた古いものは引き継ぐ）、busy で飛ばした回の流し直しと上限（24 回）、`missed_run: skip` の暦の条件での扱い、結果の集約順（失敗＞部分完了＞スキップ＞成功）は本文の `E-05-04`・`E-05-05`・`P-05-03` と矛盾しない。","未決事項の 2 件（実行機会の判定の責務を routine 系と Orchestrator のどちらに置くか、次回判定の状態と実行履歴の保管先）は変えずに残した。決定は `cdfd-orchestrator` の作成時と全体概要のデータストアの改訂時。"],"validations":[{"command":"npx prettier --check docs/ja/product/010-business-specs/010-data-flow/cdfd-routine.md","status":"passed","summary":"All matched files use Prettier code style!"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴蓄積ファイルを変更していない","reason":"変更したのは product 成果物の cdfd-routine.md だけで、plan・result・個票を変更していないため"},{"command":"npm run validate:schema:file","status":"not_applicable","summary":"YAML を変更していない","reason":"変更したファイルは Markdown のみで、*.yaml / *.yml を変更していないため"}]}
+</specdojo_executor_evidence>

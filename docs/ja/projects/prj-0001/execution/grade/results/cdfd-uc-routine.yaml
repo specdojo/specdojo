@@ -3,20 +3,20 @@ version: 1
 document: cdfd-uc-routine
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-routine.md
 target: deliverable
-rubric: grade-rubric-v2
-verdict: pass
-score: 100
-graded_at: "2026-11-10T16:10:33.795Z"
-graded_by: flash-high-executor
-content_hash: 0c4a8a759404cfb6e1290b8e1323352946970687d25bc0108661082e6f914a94
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 82
+graded_at: "2026-11-30T16:03:40.897Z"
+graded_by: sol-review-executor
+content_hash: 1e37477a7a3458bdb5b8123bc8fe864c48e1967271fbf4a9a992d0835350d592
 source_hashes:
-  catalog-entry: 64593c1a05b61e63c41cb63385a412a7ebe8512a6adbc9ff5a73203bcdae60ee
+  catalog-entry: 3ac6bcbcf89a1013e422ae8b055a822e8105c309b6aa1d1607efc5685080469b
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cdfd-overview: 0aecdaca4ce0a56ed8f672e9882bce4023abc8d4b6ec7cb5645fc181ca6ede74
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 04012afc4200d6818182c8456f8de807ea5bbe3f4471aa1ad474356633280281
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
 categories:
   purpose:
     score: 100
@@ -25,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 83
   consistency:
-    score: 100
+    score: 50
   architecture:
-    score: 100
+    score: 83
   usability:
-    score: 100
+    score: 88
   implementation:
-    score: 100
+    score: 75
   quality:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,26 +59,26 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
   vp-dev-implementation-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-dev-change-impact:
     level: 4
     score: 100
@@ -86,17 +86,17 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -120,11 +120,176 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 0
+  major: 6
+  minor: 4
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 168
+    anchor: 'cycle_start -> exec_cycle: "定期実行の機会"'
+    message: >-
+      サイクル到来から実行サイクルへ「定期実行の機会」を直接渡しており、どの routine
+      を今回の実行対象と判定するかが表と図から確認できません。委譲先の全体概要にもその判定過程は示されていないため、共用処理の正本を特定して参照し、定義判定から job run 生成へ至る対応を追えるようにしてください。
+    message_ja: >-
+      サイクル到来から実行サイクルへ「定期実行の機会」を直接渡しており、どの routine
+      を今回の実行対象と判定するかが表と図から確認できません。委譲先の全体概要にもその判定過程は示されていないため、共用処理の正本を特定して参照し、定義判定から job run 生成へ至る対応を追えるようにしてください。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 51
+    anchor: >-
+      | 実行記録             | 実行サイクル     | job run・試行結果・evidence・前回成功情報、スキップ・利用制限の理由、完了記録を残す。複数 Job は段別の結果を保ち、Orchestrator
+      の調整による非起動の理由と次回判定情報も同じ正本に残る。 |
+    message: >-
+      本文は「Orchestrator
+      の調整による非起動の理由と次回判定情報も同じ正本に残る」としていますが、docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md
+      の3.1節は、missed_run: skip で取りこぼした予定時刻は状態・履歴を記録せず、routine 全体の lock
+      取得失敗でも実行状態を更新しないと定めています。記録する非起動経路と記録しない経路を区別し、状態正本と説明を整合させてください。
+    message_ja: >-
+      本文は「Orchestrator
+      の調整による非起動の理由と次回判定情報も同じ正本に残る」としていますが、docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md
+      の3.1節は、missed_run: skip で取りこぼした予定時刻は状態・履歴を記録せず、routine 全体の lock
+      取得失敗でも実行状態を更新しないと定めています。記録する非起動経路と記録しない経路を区別し、状態正本と説明を整合させてください。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 12
+    anchor: >-
+      - **対象外**: 実行サイクルの内部、Orchestrator（`P-14`）による実行機会の選択・調整、register 系・schedule 系の内部、コマンド・保存形式などの実装詳細は扱わず、責任分担と調整は
+      [[cdfd-overview|全体概要]]、状態の定義・遷移は [[stsd-routine-run|定期処理の実行結果のステータス定義]] と未作成の `stsd-job-run`・`stsd-task-execution`
+      へ委ねる。
+    message: >-
+      stsd-job-run と stsd-task-execution を「未作成」としていますが、docs/ja/product/010-business-specs/020-data-model/stsd-job-run.md
+      と docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md は同じ ID を持つ draft
+      文書として存在します。作成状況の記述を更新し、既存文書への参照に置き換えてください。
+    message_ja: >-
+      stsd-job-run と stsd-task-execution を「未作成」としていますが、docs/ja/product/010-business-specs/020-data-model/stsd-job-run.md
+      と docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md は同じ ID を持つ draft
+      文書として存在します。作成状況の記述を更新し、既存文書への参照に置き換えてください。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 41
+    anchor: "| 定期実行定義 / routine | P-05・実行サイクル       | 周期・条件、対象 Job、取りこぼしの扱い、次回判定の基準（周期型は今回の試行開始、暦型は処理済みの予定時刻）を保持する。 |"
+    message: >-
+      次回判定の基準を「定期実行定義 /
+      routine」が保持するとする一方、51行では次回判定情報を「実行記録」に残すとしており、図には今回の試行開始・処理済み予定時刻を更新する線がありません。定義と実行状態の責務を区別し、各状態を誰がどこから読み、いつ更新するかを表と図または特定した正本への参照で明示してください。
+    message_ja: >-
+      次回判定の基準を「定期実行定義 /
+      routine」が保持するとする一方、51行では次回判定情報を「実行記録」に残すとしており、図には今回の試行開始・処理済み予定時刻を更新する線がありません。定義と実行状態の責務を区別し、各状態を誰がどこから読み、いつ更新するかを表と図または特定した正本への参照で明示してください。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 29
+    anchor: >-
+      | 3    | 実行サイクル           | `P-07`〜`P-08`・`P-11` | Do・Check・Action | 定期実行の機会と Job から job run と実行計画を具体化し、既存の job
+      run・前回成功情報で同じ機会の重複実行を防いで、直接実行、owner ロールの agent への委譲、register 系・schedule 系への要求を行う。busy・利用制限・事前条件で実行しない場合は理由を残し、Job
+      の完了と委譲先タスクの完了を分けて記録する。評価・完了の要求がある場合だけ、editor から独立した runner による一度だけの評価と、人間による最新の grade・finding
+      と完了条件の照合を経て完了可否を記録し、Job
+      の成功記録だけで成果物の完成を確定しない。定義された周期・条件・Job・権限の範囲を越える判断・承認と保護設定の変更は行わず、人間が停止を指示した場合は後続の実行を始めず進行中の成果を完了扱いしない。再開は人間の判断と記録済みの再開位置に基づく。
+      | [[cdfd-overview\|全体概要]]、[[sysd-job-execution\|Job 実行設計]] |
+    message: >-
+      「editor から独立した runner による一度だけの評価」と「最新の grade・finding と完了条件の照合」は、cdfd-overview の3.5節にある P-08・P-11
+      の共通責務を再掲しています。この手順部分は参照へ置き換え、routine 固有の条件付き評価、Job の成功と成果物完成の区別、自動運転と人間介入の境界を残すことで、判断情報を失わず短縮できます。
+    message_ja: >-
+      「editor から独立した runner による一度だけの評価」と「最新の grade・finding と完了条件の照合」は、cdfd-overview の3.5節にある P-08・P-11
+      の共通責務を再掲しています。この手順部分は参照へ置き換え、routine 固有の条件付き評価、Job の成功と成果物完成の区別、自動運転と人間介入の境界を残すことで、判断情報を失わず短縮できます。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 概念データフロー図（定期処理・自動運転）"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.08 倍（7,381 字、sample は 3,549 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 2.08 倍（7,381 字、sample は 3,549 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F007
+    severity: major
+    rule: vp-dev-implementation-readiness
+    line: 169
+    anchor: 'routine -> exec_cycle: "周期・条件・対象 Job"'
+    message: >-
+      routine から実行サイクルへ渡す情報は「周期・条件・対象 Job」、実行記録からは「既存の job
+      run・前回成功情報」だけで、41行が次回判定に必要とする今回の試行開始・処理済み予定時刻の取得経路がありません。失敗・スキップ後にも正しい実行機会を選べるよう、判定に使う routine
+      実行状態の入力と更新結果を接続してください。
+    message_ja: >-
+      routine から実行サイクルへ渡す情報は「周期・条件・対象 Job」、実行記録からは「既存の job
+      run・前回成功情報」だけで、41行が次回判定に必要とする今回の試行開始・処理済み予定時刻の取得経路がありません。失敗・スキップ後にも正しい実行機会を選べるよう、判定に使う routine
+      実行状態の入力と更新結果を接続してください。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 274
+    anchor: >-
+      | _UNDECIDED_: 実行サイクル（`P-07`〜`P-08`・`P-11`）の内部を描く唯一の正本文書。全体概要は領域の定義と 1 ノードの図だけを持つため、確定までは全体概要を参照し、本書では内部を描かない。 |
+      C-01・C-02・C-03・実行サイクル | BA・ARC          | 3 系統の詳細 CDFD の整合確認時 |
+    message: >-
+      共用実行サイクルの内部正本を未確定としたまま、その内部や Orchestrator 側へ委ねた routine 定義判定・実行状態更新・取りこぼし検知を確認できる参照先がありません。DC-001〜DC-003
+      の未充足箇所を明示し、内部を重複記載せずに条件を確認できる正本と対応箇所を確定してください。
+    message_ja: >-
+      共用実行サイクルの内部正本を未確定としたまま、その内部や Orchestrator 側へ委ねた routine 定義判定・実行状態更新・取りこぼし検知を確認できる参照先がありません。DC-001〜DC-003
+      の未充足箇所を明示し、内部を重複記載せずに条件を確認できる正本と対応箇所を確定してください。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 178
+    anchor: 実行サイクルの内部は描かず、実行機会の選択と調整は全体概要の図に委ねる。実行サイクル・実行記録・登録簿は次の図と共有する。
+    message: >-
+      時期・取りこぼし・busy の判定を全体概要へ委ねていますが、参照先の「Orchestrator による PDCA
+      の調整」は指示と状態参照の関係だけを示しており、取りこぼしを検知する入力、定義された扱いに応じた選択、次回判定記録への接続を確認できません。状態遷移の転載ではなく、これらの受け渡しを確認できる正本への具体的な参照を補ってください。
+    message_ja: >-
+      時期・取りこぼし・busy の判定を全体概要へ委ねていますが、参照先の「Orchestrator による PDCA
+      の調整」は指示と状態参照の関係だけを示しており、取りこぼしを検知する入力、定義された扱いに応じた選択、次回判定記録への接続を確認できません。状態遷移の転載ではなく、これらの受け渡しを確認できる正本への具体的な参照を補ってください。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-ux-readability
+    line: 29
+    anchor: >-
+      | 3    | 実行サイクル           | `P-07`〜`P-08`・`P-11` | Do・Check・Action | 定期実行の機会と Job から job run と実行計画を具体化し、既存の job
+      run・前回成功情報で同じ機会の重複実行を防いで、直接実行、owner ロールの agent への委譲、register 系・schedule 系への要求を行う。busy・利用制限・事前条件で実行しない場合は理由を残し、Job
+      の完了と委譲先タスクの完了を分けて記録する。評価・完了の要求がある場合だけ、editor から独立した runner による一度だけの評価と、人間による最新の grade・finding
+      と完了条件の照合を経て完了可否を記録し、Job
+      の成功記録だけで成果物の完成を確定しない。定義された周期・条件・Job・権限の範囲を越える判断・承認と保護設定の変更は行わず、人間が停止を指示した場合は後続の実行を始めず進行中の成果を完了扱いしない。再開は人間の判断と記録済みの再開位置に基づく。
+      | [[cdfd-overview\|全体概要]]、[[sysd-job-execution\|Job 実行設計]] |
+    message: 一つの役割セルに、実行計画化、重複防止、委譲、非実行理由、完了の区別、評価、権限制限、停止、再開が連続しており、確認したい判断を拾いにくくなっています。共通手順を参照へ移し、残る責務を実行・完了判断・人間介入のまとまりとして読み分けられる形に整理してください。
+    message_ja: 一つの役割セルに、実行計画化、重複防止、委譲、非実行理由、完了の区別、評価、権限制限、停止、再開が連続しており、確認したい判断を拾いにくくなっています。共通手順を参照へ移し、残る責務を実行・完了判断・人間介入のまとまりとして読み分けられる形に整理してください。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 4
+  satisfied: 1
   total: 4
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-002:
+      - ARC
+    DC-003:
+      - QE
   detail_ref: cdfd-uc-routine-grade-criteria
+size_metrics:
+  characters: 7381
+  sample: specdojo:cdfd-uc-sample
+  sample_characters: 3549
+  sample_ratio: 2.08
+  operations_characters: 432
+  operations_ratio: 0.06

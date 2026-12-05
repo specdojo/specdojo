@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_d59c88c019fa435482ca7a17c691b446
+  ts: "2026-11-30T12:37:22Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CDFD の担当のレーンを、囲みの形と帯の形で描き比べる
+    - field: description
+      from: ""
+      to: PJR-756E でレーンを帯（grid）にせず囲みにした判断を、indie が 2 つの形を見比べて確かめる
+    - field: input
+      from: ""
+      to: '["indie の指示（2026-11-30、HTYM の 2）: レーンも確認したいので別途 todo を起票する。担当 BA・期限 2026-12-10"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-HTYM"]'
+- v: 1
+  id: reg_b2f51a78e319495ea4c80330d0c19409
+  ts: "2026-11-30T12:37:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_d59c88c019fa435482ca7a17c691b446
+- v: 1
+  id: reg_143005743a0e4aa68e010f9630d50aad
+  ts: "2026-11-30T14:10:21Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_b2f51a78e319495ea4c80330d0c19409
+- v: 1
+  id: reg_7f4143519ed14d7284ac0c91cdab1694
+  ts: "2026-11-30T14:59:49Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_143005743a0e4aa68e010f9630d50aad
+- v: 1
+  id: reg_d79066a34d644aa58e8d828c012d027c
+  ts: "2026-11-30T15:03:19Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7f4143519ed14d7284ac0c91cdab1694
+- v: 1
+  id: reg_7c8972cf67d44351b2f90d292be7c152
+  ts: "2026-12-02T13:25:02Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_d79066a34d644aa58e8d828c012d027c
+- v: 1
+  id: reg_1c3b46412ad04ba683a6467dddd386af
+  ts: "2026-12-02T13:29:28Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_7c8972cf67d44351b2f90d292be7c152
+- v: 1
+  id: reg_a7eb4dce62714c9c915b5227a568e33f
+  ts: "2026-12-02T13:33:05Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_1c3b46412ad04ba683a6467dddd386af
+- v: 1
+  id: reg_ae22abffb5ac4ae68ac7db84231dcb99
+  ts: "2026-12-02T13:54:35Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a7eb4dce62714c9c915b5227a568e33f
+- v: 1
+  id: reg_3e6cc80745e244c2ab09fb54472d3ba8
+  ts: "2026-12-03T13:26:59Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 利用者が縦のレーンを採らないと決めた（2026-12-02）。比較版は HFR7 で消した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: 縦のレーンは採らず、全体概要は囲みの形の色分け、詳細はシーケンス図にした（PJR-HFR7）。比較版の 3 つの sample は HFR7 で消した
+  previous_event_id: reg_ae22abffb5ac4ae68ac7db84231dcb99

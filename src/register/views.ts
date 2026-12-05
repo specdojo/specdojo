@@ -6,6 +6,7 @@ import {
   injectRegisterRows,
   parsePjrIndex,
   REGISTER_INDEX_TEMPLATE,
+  REGISTER_TEMPLATE_ROOTS,
   type TableHeading,
 } from "./core.js";
 import type { RegisterItemView, RegisterPaths } from "./command-types.js";
@@ -48,7 +49,7 @@ type ViewGroup = { label: string; items: PjrDisplayItem[] };
 // 派生ビューの外枠（H1・note・章見出し・frontmatter）は template が所有する。
 // template をロードして生成物形へ平坦化し、`_PROJECT_ID_` を実プロジェクト ID へ置換する。
 function loadViewTemplate(templateFileName: string, projectId: string): string {
-  const templatePath = resolveSpecdojoTemplatePath(templateFileName);
+  const templatePath = resolveSpecdojoTemplatePath(templateFileName, REGISTER_TEMPLATE_ROOTS);
   const raw = readFileSync(templatePath, "utf8");
   return flattenTemplateFrontmatter(raw).replace(/_PROJECT_ID_/g, projectId);
 }
@@ -436,7 +437,25 @@ export function generateDerivedViewFiles(paths: RegisterPaths, scope: BuildScope
   return [...registerViews, ...controlsViews];
 }
 
+let viewWritesDeferred = false;
+
+/**
+ * Skips the view rebuild that each item write does, for a caller that rebuilds every view once
+ * after `operation` (register `--commit`, PJR-8AT2). The item writes inside `operation` read the
+ * tickets, not the views they skip.
+ */
+export function withDeferredRegisterViews<T>(operation: () => T): T {
+  if (viewWritesDeferred) return operation();
+  viewWritesDeferred = true;
+  try {
+    return operation();
+  } finally {
+    viewWritesDeferred = false;
+  }
+}
+
 export function writeDerivedViews(paths: RegisterPaths, scope: BuildScope): ViewFile[] {
+  if (viewWritesDeferred) return [];
   const views = generateDerivedViewFiles(paths, scope);
   const hasRegisterViews = views.some((view) => dirname(view.path) === paths.generatedPath);
   const hasControlsViews = views.some((view) => dirname(view.path) === paths.controlsGeneratedPath);

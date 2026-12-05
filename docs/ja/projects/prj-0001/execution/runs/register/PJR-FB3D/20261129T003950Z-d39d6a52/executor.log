@@ -1,0 +1,25 @@
+旧い置き場（`exec/plans/`・`exec/results/`）にある別の項目の plan・result を変えた run が、統合で範囲の外として報告され、止まるようにしました。追加した統合テストは通っています。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit` はこの中では流しておらず、親の検証の結果を正とします。
+
+**変更点**
+- `src/exec/worktree-ops-commit.ts`: `partitionCommitTargets` の報告の対象に、`isPlanOrResultRecord` に当たる旧い置き場の plan・result を足しました。従来の `runs/` 配下の実行記録と同じく、`assertCommitScope` が `commit-scope: integration blocked` で統合を止め、worktree を残します。
+- 今の run の plan（`planRel`）は報告の対象から外し、扱いを変えていません。今の run の result、`allowEditedPlan`、`runs/` 配下の扱いも従来どおりです。
+
+**テスト**
+`tests/src/exec/worktree-ops.integration.test.ts` に 1 件足しました。統合テストの設定でこのテストと関連する既存テストを絞って流し、6 件とも通りました。テストで確かめている内容:
+- 旧い置き場の別の項目の plan と、`runs/` 配下の別の run の plan を変えると、統合が止まり、HEAD が進まず、worktree が残る。
+- その 2 つのパスが `integrate.log` と標準出力に出る。
+- 変更を戻すと、今の run の result と成果物は commit される。
+
+**個票**
+作業内容の表と対応結果を更新しました。対応結果には実施内容、決めたこと、CHANGELOG に書く事項（区分 Fixed と行の文案）を書いています。
+- `isCommitTargetPath` が外す残りの変更（`.specdojo/doc-index.json`・`tmp/`・`exec/events/`・`generated/`）は、生成物か runner が扱う記録なので、報告せずに捨ててよいと判断し、その理由を書きました。
+- 作業内容の No.3（統合の後に JSEY で runner の動きを確かめる）はオーケストレーターの作業なので `open` のまま残しています。
+
+**決めたこと**
+今の run の plan が旧い置き場にある場合は、報告の対象に足していません。完了条件の「今の run 自身の扱いは変えない」を優先したためです。そのため、同じ今の run の plan でも、旧い置き場にあるものは報告されず、`runs/` 配下のものは従来どおり止まる、という差が残ります。
+
+`git status` に出る `pipeline-state.json` の変更は runner によるもので、私は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"partitionCommitTargets now reports legacy exec/plans|results plan/result changes (other than the current run's plan) as out of scope, so assertCommitScope blocks integration and keeps the worktree. Added an integration test; ticket updated with results, investigation, decisions, and CHANGELOG draft.","handoff":["決めたこと: 今の run の plan（`planRel`）が旧い置き場にある場合は報告の対象に足さなかった。完了条件の「今の run 自身の plan・result の扱いは変えない」を優先した。`runs/` 配下の今の run の plan は従来どおり報告されて止まる。","`isCommitTargetPath` が外す残り（`.specdojo/doc-index.json`・`tmp/`・`exec/events/`・`generated/`）は、生成物か runner が扱う記録なので、報告せずに捨ててよいと判断した（個票の対応結果に理由を書いた）。","CHANGELOG に書く事項（区分 Fixed と行の文案）は個票の「CHANGELOG に書く事項」にある。`CHANGELOG.md` は変えていない。","作業内容 No.3（統合の後に JSEY で runner の動きを確かめる）は orchestrator の作業として open のまま残した。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/worktree-ops.integration.test.ts -t \"PJR-FB3D|non-target additions|current run and its attempts|edited plans\"","status":"passed","summary":"6 passed (新規の PJR-FB3D テストと関連する既存テスト)"},{"command":"npx prettier --write src/exec/worktree-ops-commit.ts tests/src/exec/worktree-ops.integration.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-fb3d-legacy-plan-change-report-out-of-scope.md","status":"passed","summary":"整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-fb3d-legacy-plan-change-report-out-of-scope.md","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"passed","summary":"全件 valid"}]}
+</specdojo_executor_evidence>

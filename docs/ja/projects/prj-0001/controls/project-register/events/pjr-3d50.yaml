@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_cf82d5deaede4c289c081ae10316e22d
+  ts: "2026-11-29T09:30:33Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: README を英語の README.md と日本語の README.ja.md に分ける
+    - field: description
+      from: ""
+      to: GitHub と npmjs.com は README を言語で切り替えられないため、README.md を英語、README.ja.md を日本語にし、頭に言語のリンクを置く。package.json の description の英語の案も出す
+    - field: input
+      from: ""
+      to: '["indie の指摘（2026-11-29）: README の頭に英語が入っている。GitHub は言語の切り替えができるのではないか","オーケストレーターの確認: GitHub・npmjs.com とも README を言語で切り替える仕組みはなく、npmjs.com は README.md だけを表示する","indie の選択（2026-11-29）: 一般的な形の案 D（README.md を英語、README.ja.md を日本語、頭に言語のリンク）で進める。担当 PO・期限 2026-12-31 は indie の指定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: PO
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-82H2"]'
+- v: 1
+  id: reg_a91a89478d964b4194801b2b3836001c
+  ts: "2026-11-29T09:31:47Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_cf82d5deaede4c289c081ae10316e22d
+- v: 1
+  id: reg_c87589688f0048a1a61e08788534496e
+  ts: "2026-11-29T09:45:00Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a91a89478d964b4194801b2b3836001c
+- v: 1
+  id: reg_1467154e5aeb456e8838db027e95cca4
+  ts: "2026-11-29T09:51:18Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_c87589688f0048a1a61e08788534496e
+- v: 1
+  id: reg_3b51f46767704f03b3dc729643bec3c0
+  ts: "2026-11-29T21:21:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: v0.11.0 の tarball に両方が入ることを確かめ、package.json の files への追加をオーケストレーターが反映した（def5fc55eb）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: README を英語の README.md と日本語の README.ja.md に分け、頭に言語のリンクを置いた
+  previous_event_id: reg_1467154e5aeb456e8838db027e95cca4

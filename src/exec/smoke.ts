@@ -14,6 +14,8 @@ import {
 } from "../register/register.js";
 import { loadItemForUpdate } from "../register/update.js";
 import { CrossProcessMutex } from "../shared/cross-process-lock.js";
+import { resolveSyncBranchTargets } from "../shared/register-branch.js";
+import { mergeRegisterBranch, type RegisterMergeOutcome } from "../shared/register-merge.js";
 import { loadExecDefaultsConfig } from "./agent-config.js";
 import { resolveProjectPaths } from "./project.js";
 import { normalizePjrId, parseRegisterIds, requireRunnableRegisterItem } from "./register.js";
@@ -87,6 +89,53 @@ export function verifySmokeEvents(
   return { start, review };
 }
 
+export type SmokeLaunchSteps = {
+  step: (name: string, description: string) => void;
+  /** True when the project publishes bookkeeping through `sync` or `register_sync`. */
+  syncEnabled: boolean;
+  isDone: () => boolean;
+  /** Runs register reopen; returns false when the command failed. */
+  reopen: () => boolean;
+  /** Same intake as `register branch-merge`; throws when the branches cannot be merged. */
+  merge: () => RegisterMergeOutcome;
+  /** Called after the intake and before exec run. */
+  beforeRun: () => void;
+  /** Runs exec run; returns false when the command failed. */
+  run: () => boolean;
+  runDescription: string;
+};
+
+const MERGE_MESSAGES = {
+  "on-register-branch": "Current branch is a sync branch; nothing to merge",
+  "up-to-date": "Sync branch is already merged",
+  merged: "Merged sync branch",
+} as const;
+
+/**
+ * PJR-8TPF: with sync (`register_sync`) the reopen is committed to the sync branch, while exec run
+ * reads the item from the current branch. Merge the sync branches between reopen and exec run so
+ * the run starts from the open item. Without sync the steps are unchanged.
+ */
+export function reopenMergeAndRun(id: string, steps: SmokeLaunchSteps): void {
+  steps.step("reopen", `Open ${id} if terminal`);
+  if (steps.isDone() && !steps.reopen())
+    throw new Error(`register reopen failed for ${id}; see command output above`);
+  if (steps.syncEnabled) {
+    steps.step("merge", "Merge the sync branches into the current branch (register branch-merge)");
+    const outcome = steps.merge();
+    for (const entry of outcome.status === "checked" ? outcome.branches : []) {
+      const suffix = entry.status === "merged" ? ` ${entry.commit.slice(0, 12)}` : "";
+      process.stdout.write(`  ${MERGE_MESSAGES[entry.status]}: ${entry.source}${suffix}\n`);
+    }
+  }
+  steps.beforeRun();
+  steps.step("run", steps.runDescription);
+  if (!steps.run())
+    throw new Error(
+      `exec run failed for ${id}; see command output above; inspect the run before retrying`,
+    );
+}
+
 function readEvents(paths: RegisterPaths, id: string): RegisterEventV1[] {
   const path = registerEventFilePath(paths.projectRegisterPath, id);
   return readRegisterEventsFromContent(readFileSync(path, "utf8"), path);
@@ -151,6 +200,7 @@ export async function runExecSmoke(opts: SmokeOptions): Promise<void> {
       "stop",
     ];
     if (opts.worktreeBase) runArgs.push("--worktree-base", opts.worktreeBase);
+    const syncEnabled = resolveSyncBranchTargets(project).length > 0;
     if (opts.dryRun) {
       const content = readFileSync(view.ticketPath!, "utf8");
       step(
@@ -165,6 +215,11 @@ export async function runExecSmoke(opts: SmokeOptions): Promise<void> {
           ? `Would register reopen ${id} --by ${by} --commit`
           : `Would skip reopen (${view.item.status})`,
       );
+      if (syncEnabled)
+        step(
+          "merge",
+          `Would merge the sync branches into the current branch (register branch-merge --project ${project})`,
+        );
       step("run", `Would run specdojo ${runArgs.join(" ")}`);
       step(
         "verify",
@@ -192,10 +247,13 @@ export async function runExecSmoke(opts: SmokeOptions): Promise<void> {
           return { id, title: current.item.title };
         },
       );
-      step("reopen", `Open ${id} if terminal`);
-      if (loadItemForUpdate(paths, id).item.status === "done") {
-        if (
-          !spawnSelf([
+      let before: RegisterEventV1[] = [];
+      reopenMergeAndRun(id, {
+        step,
+        syncEnabled,
+        isDone: () => loadItemForUpdate(paths, id).item.status === "done",
+        reopen: () =>
+          spawnSelf([
             "register",
             "reopen",
             "--project",
@@ -207,16 +265,15 @@ export async function runExecSmoke(opts: SmokeOptions): Promise<void> {
             "--reason",
             reason,
             "--commit",
-          ])
-        )
-          throw new Error(`register reopen failed for ${id}; see command output above`);
-      }
-      const before = readEvents(paths, id);
-      step("run", `Run ${id} with ${opts.executorBy} (${actor})`);
-      if (!spawnSelf(runArgs))
-        throw new Error(
-          `exec run failed for ${id}; see command output above; inspect the run before retrying`,
-        );
+          ]),
+        merge: () => mergeRegisterBranch(project),
+        // Read after the intake so the reopen event belongs to the baseline, not to this run.
+        beforeRun: () => {
+          before = readEvents(paths, id);
+        },
+        run: () => spawnSelf(runArgs),
+        runDescription: `Run ${id} with ${opts.executorBy} (${actor})`,
+      });
       step("verify", "Check this run's events and final item status");
       const { start, review } = verifySmokeEvents(before, readEvents(paths, id), actor);
       if (loadItemForUpdate(paths, id).item.status !== "review")
@@ -237,7 +294,7 @@ export function registerExecSmokeCommand(exec: Command): void {
   exec
     .command("smoke")
     .description(
-      "Record integration targets, reopen a smoke item, run it in a worktree, and verify concrete event actors",
+      "Record integration targets, reopen a smoke item, merge the sync branches when enabled, run it in a worktree, and verify concrete event actors",
     )
     .option("--project <id>", "Project id")
     .requiredOption("--register <id>", "Smoke register item ID (project-specific)")

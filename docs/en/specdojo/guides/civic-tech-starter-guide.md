@@ -8,7 +8,7 @@ specdojo:
     - specdojo:ryu-guide
   translated_from:
     locale: ja
-    commit: 732cb42d64b223eacfd6127c1dcbea1a12d68df4
+    commit: eff0b0e530e2cb32ba06a3ff3f92f977a7c26605
 ---
 
 # Civic Tech Starter Guide
@@ -35,9 +35,29 @@ This guide introduces five starter kata for small civic tech teams with limited 
 - [[specdojo:orchestrator-operation-guide|Orchestrator Operation Guide]] explains how to work with the orchestrator in conversation.
 - [[specdojo:ryu-guide|Practice Guide]] explains `retrofit`, creating documentation from existing systems.
 
+**Terms used in this document**
+
+| Term                  | Meaning                                                                                                                                  | Details                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Register              | A ledger that records each todo, decision, and question as one item. Each item has its own document (ticket)                             | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| todo                  | One thing to do. It ends when its completion conditions are met                                                                          | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| decision              | One thing decided. It records what was chosen and why                                                                                    | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| question              | One thing you want to ask whose answer is not yet known. Once answered, link it to a decision or todo                                    | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| Filing                | Writing a todo, decision, or question into the register as a new item                                                                    | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| Completion conditions | The conditions under which a todo counts as done. A person checks them at filing and again at the end                                    | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| review                | The stage where a person reads and checks the result. If changes are needed, add them to the completion conditions and run again         | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| close                 | Finishing an item after checking it. A person gives the instruction                                                                      | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| Register item ID      | A number for each register item: `PJR-` followed by four alphanumeric characters (for example, `PJR-AB12`). Used to refer to "that item" | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| epic                  | A container that groups several todos so you can see progress when creating a larger deliverable. You need not use it at first           | [[specdojo:register-operation-guide\|Register Operation Guide]]         |
+| `exec run`            | The SpecDojo command that has an agent execute a register todo. The orchestrator uses it                                                 | [[specdojo:command-reference\|CLI Command Reference]]                   |
+| `ready`               | The status showing a document is finalized. Only people can instruct it; agents cannot set it                                            | [[specdojo:document-metadata-standard\|Document Metadata Standard]]     |
+| rulebook              | Rules defining what to write, and in which form, for one kind of document. The basis agents use when creating documents                  | [[specdojo:kata-guide\|Kata Guide]]                                     |
+| agent                 | The AI that actually creates documents and programs. It writes following the rules, and people check it                                  | [[specdojo:exec-operation-guide\|Exec Operation Guide]]                 |
+| Orchestrator          | The conversational AI that listens to your requests and moves filing and agent runs forward                                              | [[specdojo:orchestrator-operation-guide\|Orchestrator Operation Guide]] |
+
 ## 1. Comprehension debt and kata
 
-Comprehension debt occurs when the purpose of what was built and the reasons behind it exist only in someone's head. When that person leaves, others cannot take over. Small teams with changing participants often cannot ask the previous developer. The faster AI writes code, the faster unexplained parts can accumulate.
+Comprehension debt is a state in which the background, intent, and assumptions behind what was built or decided are not sufficiently shared, recorded, or updated, so future understanding, changes, and handover take extra effort (the authoritative definition is in [[specdojo:specdojo-philosophy|SpecDojo's Philosophy]]). For example, if the purpose of what was built and the reasons behind it exist only in someone's head, others cannot take over when that person leaves. Small teams with changing participants often cannot ask the previous developer. The faster AI writes code, the faster unexplained parts can accumulate.
 
 Kata are rules and examples for what to write and in which form. Documents that follow them give future participants and AI a consistent place to find information without asking the original author. This guide uses four stages:
 
@@ -95,9 +115,11 @@ Consider test kata such as acceptance test catalogs, and migration or operations
 People do not write kata documents by hand; agents create them. When you ask the orchestrator (the conversational AI that operates SpecDojo), work proceeds as follows:
 
 1. You tell the orchestrator which kata document you want and give it materials: interview notes, institutional sources, or the location of code to examine.
-2. The orchestrator files a todo in the register. When creating several kata together, it splits the work into an epic and child todos. You check the completion conditions and approve filing.
+2. The orchestrator files one todo in the register. You check the completion conditions and approve filing.
 3. The orchestrator has an agent create the document with `exec run`. The agent follows the kata's rulebook, marks content without evidence with `_ASSUMPTION_`, and marks undecided content with `_UNDECIDED_`.
 4. People read and check the result. If changes are needed, add them to the completion conditions and run again; otherwise instruct the orchestrator to close the item.
+
+Start by filing one todo, running it, checking the result, and closing it. For creating several kata together, see `Creating several kata together`.
 
 People have four roles. Agents do the writing.
 
@@ -116,32 +138,25 @@ People have four roles. Agents do the writing.
 4. Have the agent create business rules for functions being started. Give it the location of institutional sources and participants' experience as materials.
 5. Tell the orchestrator about decisions and uncertainties as they arise, and have them recorded in the register. Use decision for settled choices and question for unsettled ones.
 
-To start steps 1 to 3 together, have the orchestrator file an epic and child todos as below. IDs and file names are examples.
+The first item might be the todo that creates the project overview in step 1. IDs and file names are examples. In the conversation, `PJR-AB12` and similar IDs are examples of register item numbers (the actual number is assigned at filing).
 
 ```chat
-You: We are building a reservation system for a children's cafeteria. Please create the first kata documents together, from the project overview to the function index. The material is last week's interview notes (notes/hearing.md).
+You: We are building a reservation system for a children's cafeteria. First, please create the project overview. The material is last week's interview notes (notes/hearing.md).
 
-Orchestrator: I will file an epic and child todos as follows:
-  - Epic: Prepare the starter kata documents
-  - Child todo 1: Create the project overview
-  - Child todo 2: Create issues and approach (run after 1)
-  - Child todo 3: Create the system functions index (run after 2)
-  Each todo's completion conditions will say to use the interview notes and to mark any "why" not in the notes with `_ASSUMPTION_`. Business rules will be a separate todo once you decide which function to build first. May I file them?
+Orchestrator: I will file the todo "Create the project overview." Its completion conditions will say to use the interview notes and to mark any "why" not in the notes with `_ASSUMPTION_`. May I file it?
 
 You: Yes, please.
 
-Orchestrator: I filed epic PJR-AB12 and child todos PJR-CD34, PJR-EF56, and PJR-GH78. I will have agents create them with `exec run`, starting with PJR-CD34. May I start?
+Orchestrator: I filed todo PJR-AB12. I will have an agent create it with `exec run`. May I start?
 
 You: Please start.
 
-Orchestrator: PJR-CD34 has finished and is in review. The project overview has two `_ASSUMPTION_` markers. Please ask the affected people to check them and tell me the results.
+Orchestrator: PJR-AB12 has finished and is in review. The project overview has two `_ASSUMPTION_` markers. Please ask the affected people to check them and tell me the results.
 
 You: The first one is correct. The second, "why the service is limited to elementary school children," is because of the venue size. Ms. Tanaka from the organizing team checked it today.
 
-Orchestrator: I will add to the completion conditions: remove both markers and write who checked, the date, and the reason for the second. Then I will run it again, close PJR-CD34, and move on to PJR-EF56.
+Orchestrator: I will add to the completion conditions: remove both markers and write who checked, the date, and the reason for the second. Then I will run it again, close PJR-AB12, and propose a todo for the next item, issues and approach.
 ```
-
-When all child todos are done, a person also instructs closing the epic. See the section on managing track work with epics and child todos (`track の仕事を epic と子 todo で管理する`) in the [[specdojo:register-operation-guide|Register Operation Guide]] for how to file epics.
 
 ### 4.3. Starting from an existing system (reconstruction)
 
@@ -154,21 +169,42 @@ When a working system exists but its creators or reasons are unavailable, distin
 5. Have issues and approach created when the direction for changes or additions is decided.
 6. Continue having decisions recorded as in step 5 for new work.
 
-When you tell the orchestrator where the code is, it proposes filing a `retrofit` todo. When reconstructing several kata, it splits the work into an epic and child todos as for new work. IDs and paths are examples.
+When you tell the orchestrator where the code is, it proposes filing a `retrofit` todo. IDs and paths are examples. `PJR-JK12` and similar IDs are examples of register item numbers.
 
 ```chat
 You: Please document the eligibility rules from the current benefit eligibility code (under src/eligibility/). The person who wrote it is gone.
 
-Orchestrator: I will file a `retrofit` todo, "Reconstruct benefit eligibility rules." Its completion conditions will say to examine src/eligibility/, to state as fact only the current behavior confirmed in code, and to mark "why it works this way" and "whether that is correct" with `_ASSUMPTION_`. If you also want the function index reconstructed, I will split the work into an epic and two child todos. Which do you prefer?
+Orchestrator: I will file a `retrofit` todo, "Reconstruct benefit eligibility rules." Its completion conditions will say to examine src/eligibility/, to state as fact only the current behavior confirmed in code, and to mark "why it works this way" and "whether that is correct" with `_ASSUMPTION_`. May I file it?
 
-You: Please include the function index too.
+You: Yes, please.
 
-Orchestrator: I filed epic PJR-JK12 and child todos PJR-LM34 (business rules) and PJR-NP56 (function index). I will have agents create them with `exec run`, starting with PJR-LM34. May I start?
+Orchestrator: I filed todo PJR-JK12. I will have an agent create it with `exec run`. May I start?
 
 You: Please start.
 ```
 
 The orchestrator uses the commands for filing and execution. See `register add` and `exec run` in the [[specdojo:command-reference|CLI Command Reference]] for details.
+
+### 4.4. Creating several kata together
+
+When creating several kata together (for example, steps 1 to 3 for new work, or reconstructing several kata), have the orchestrator file an epic and child todos. An epic is a container that groups child todos so you can see progress; the child todos hold the work to run. In the conversation, `PJR-AB12` and similar IDs are examples of register item numbers.
+
+```chat
+You: Please create the first kata documents together, from the project overview to the function index. The material is last week's interview notes (notes/hearing.md).
+
+Orchestrator: I will file an epic and child todos as follows:
+  - Epic: Prepare the starter kata documents
+  - Child todo 1: Create the project overview
+  - Child todo 2: Create issues and approach (run after 1)
+  - Child todo 3: Create the system functions index (run after 2)
+  Each todo's completion conditions will say to use the interview notes and to mark any "why" not in the notes with `_ASSUMPTION_`. May I file them?
+
+You: Yes, please.
+
+Orchestrator: I filed epic PJR-AB12 and child todos PJR-CD34, PJR-EF56, and PJR-GH78. I will have agents create them with `exec run`, starting with PJR-CD34.
+```
+
+When all child todos are done, a person also instructs closing the epic. See the section on managing track work with epics and child todos (`track の仕事を epic と子 todo で管理する`) in the [[specdojo:register-operation-guide|Register Operation Guide]] for how to file epics.
 
 ## 5. Mark verification status
 

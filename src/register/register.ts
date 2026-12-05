@@ -1,5 +1,6 @@
 import { type Command } from "commander";
-import { relative, sep } from "node:path";
+import { rmSync } from "node:fs";
+import { relative, resolve, sep } from "node:path";
 import { setImmediate } from "node:timers/promises";
 import { CrossProcessMutex } from "../shared/cross-process-lock.js";
 import {
@@ -48,6 +49,7 @@ import {
   TERMINAL_STATUSES_SET,
   toCell,
   validateRegisterItemDocs,
+  withRegisterItemDocsSnapshot,
   VALID_PRIORITIES,
   VALID_DIFFICULTIES,
   VALID_STATUSES,
@@ -82,6 +84,7 @@ import {
   generateDerivedViewFiles,
   loadRegisterItems,
   VALID_BUILD_SCOPES,
+  withDeferredRegisterViews,
   writeDerivedViews,
 } from "./views.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
@@ -247,6 +250,15 @@ type RegisterMutationContext = {
   assertCommitTargetsClean: (targets: readonly string[]) => void;
 };
 
+type RegisterMutation = (context: RegisterMutationContext) => RegisterMutationResult;
+
+// 1 つの関数は 1 件の記帳、配列は同じ種類の複数の記帳を 1 回の commit と push にまとめる（PJR-8AT2）。
+type RegisterMutations = RegisterMutation | readonly RegisterMutation[];
+
+function mutationList(mutations: RegisterMutations): readonly RegisterMutation[] {
+  return typeof mutations === "function" ? [mutations] : mutations;
+}
+
 function assertRegisterItemCommitTargetsClean(
   context: RegisterMutationContext,
   view: RegisterItemView,
@@ -318,15 +330,41 @@ function gitOutputCapturingFailure(repoRoot: string, args: string[]): string {
   return typeof result.stdout === "string" ? result.stdout : "";
 }
 
-function defaultRegisterCommitMessage(command: string, result: RegisterMutationResult): string {
-  const prefix = `docs(register ${result.id}): ${command} `;
-  const flatTitle = result.title.replace(/\s+/g, " ").trim();
-  const subject = `${prefix}${flatTitle}`;
-  if (subject.length <= REGISTER_COMMIT_SUBJECT_MAX_LENGTH) return subject;
-  return `${subject.slice(0, REGISTER_COMMIT_SUBJECT_MAX_LENGTH - 1)}…`;
+function truncateCommitLine(line: string): string {
+  if (line.length <= REGISTER_COMMIT_SUBJECT_MAX_LENGTH) return line;
+  return `${line.slice(0, REGISTER_COMMIT_SUBJECT_MAX_LENGTH - 1)}…`;
 }
 
+function flatTitle(result: RegisterMutationResult): string {
+  return result.title.replace(/\s+/g, " ").trim();
+}
+
+// 複数の項目は見出しに ID を並べ、本文に 1 行ずつ ID と題名を書く（commitlint の行の上限に合わせて切る）。
+export function defaultRegisterCommitMessage(
+  command: string,
+  results: readonly RegisterMutationResult[],
+): string {
+  if (results.length === 1) {
+    const result = results[0]!;
+    return truncateCommitLine(`docs(register ${result.id}): ${command} ${flatTitle(result)}`);
+  }
+  const subject = truncateCommitLine(
+    `docs(register): ${command} ${results.map((result) => result.id).join(", ")}`,
+  );
+  const body = results.map((result) => truncateCommitLine(`- ${result.id}: ${flatTitle(result)}`));
+  return `${subject}\n\n${body.join("\n")}`;
+}
+
+function resultIds(results: readonly RegisterMutationResult[]): string {
+  return results.map((result) => result.id).join(", ");
+}
+
+// The checks and the views read the same tickets, so they share one read of them (PJR-8AT2).
 function rebuildRegisterViews(paths: RegisterPaths): void {
+  withRegisterItemDocsSnapshot(() => rebuildRegisterViewsFromSnapshot(paths));
+}
+
+function rebuildRegisterViewsFromSnapshot(paths: RegisterPaths): void {
   const validation = validateRegisterItemDocs(paths.projectRegisterPath);
   const derivationErrors = [
     ...validateDerivedFromDocs(paths),
@@ -363,19 +401,21 @@ async function commitRegisterMutation(
   repoRoot: string,
   paths: RegisterPaths,
   command: string,
-  result: RegisterMutationResult,
+  results: readonly RegisterMutationResult[],
   preexisting: ReadonlySet<string>,
   targets: ReadonlySet<string>,
   message?: readonly string[],
 ): Promise<void> {
-  const changed = worktreeStatusPaths(repoRoot).filter(
+  // Only declared targets are committed, so the status is limited to them (PJR-00EK).
+  const changed = worktreeStatusPaths(repoRoot, [...targets]).filter(
     (path) =>
       targets.has(path) &&
       !preexisting.has(path) &&
       !isGeneratedRegisterPath(repoRoot, paths, path),
   );
+  const ids = resultIds(results);
   if (changed.length === 0) {
-    process.stdout.write(`No register changes to commit for ${result.id}.\n`);
+    process.stdout.write(`No register changes to commit for ${ids}.\n`);
     return;
   }
 
@@ -401,14 +441,14 @@ async function commitRegisterMutation(
     await checkInterruption();
     const staged = gitResult(repoRoot, ["diff", "--cached", "--quiet", "--", ...changed]);
     if (staged.status === 0) {
-      process.stdout.write(`No register changes to commit for ${result.id}.\n`);
+      process.stdout.write(`No register changes to commit for ${ids}.\n`);
       return;
     }
     if (staged.status !== 1) throw new Error("Failed to inspect staged register changes.");
 
     const commitMessage =
-      registerCommitMessageFromParagraphs(message, result.id) ??
-      defaultRegisterCommitMessage(command, result);
+      registerCommitMessageFromParagraphs(message, ids) ??
+      defaultRegisterCommitMessage(command, results);
     // --only は初回・amend とも指定し、開始前からある staged 変更を混ぜない。
     gitOutputCapturingFailure(repoRoot, [
       "commit",
@@ -425,10 +465,12 @@ async function commitRegisterMutation(
     await checkInterruption();
 
     for (let attempt = 0; attempt < REGISTER_COMMIT_STABILIZATION_ATTEMPTS; attempt++) {
-      const remaining = worktreeStatusPaths(repoRoot).filter((path) => changed.includes(path));
+      const remaining = worktreeStatusPaths(repoRoot, changed).filter((path) =>
+        changed.includes(path),
+      );
       if (remaining.length === 0) {
         const sha = gitOutput(repoRoot, ["rev-parse", "--short", "HEAD"]).trim();
-        process.stdout.write(`Committed: ${sha} (${result.id})\n`);
+        process.stdout.write(`Committed: ${sha} (${ids})\n`);
         return;
       }
       stageCommitTargets(repoRoot, remaining);
@@ -438,10 +480,12 @@ async function commitRegisterMutation(
       await checkInterruption();
     }
 
-    const remaining = worktreeStatusPaths(repoRoot).filter((path) => changed.includes(path));
+    const remaining = worktreeStatusPaths(repoRoot, changed).filter((path) =>
+      changed.includes(path),
+    );
     if (remaining.length === 0) {
       const sha = gitOutput(repoRoot, ["rev-parse", "--short", "HEAD"]).trim();
-      process.stdout.write(`Committed: ${sha} (${result.id})\n`);
+      process.stdout.write(`Committed: ${sha} (${ids})\n`);
       return;
     }
     throw new Error(
@@ -458,7 +502,7 @@ async function commitRegisterMutation(
     const cause = error instanceof Error ? error.message : String(error);
     // 記帳は作業ツリーに残り commit だけが無い。最後の行に結果が出るよう、原因の後に状態を書く。
     throw new Error(
-      `Register commit failed for ${result.id}: ${cause}\n` +
+      `Register commit failed for ${ids}: ${cause}\n` +
         `The register changes were written but not committed:\n` +
         changed.map((path) => `  ${path}`).join("\n"),
       { cause: error },
@@ -472,20 +516,20 @@ async function commitRegisterMutation(
 export async function runRegisterMutationInCurrentWorktree(
   command: string,
   opts: RegisterMutationOptions,
-  mutate: (context: RegisterMutationContext) => RegisterMutationResult,
+  mutations: RegisterMutations,
   requireCleanRegister = false,
 ): Promise<void> {
   const target =
     opts.commit && !opts.dryRun
       ? resolveRegisterBranchTarget(resolveRegisterPaths(opts).projectId)
       : undefined;
-  if (!target) return runRegisterMutationLocally(command, opts, mutate, requireCleanRegister);
+  if (!target) return runRegisterMutationLocally(command, opts, mutations, requireCleanRegister);
   await inRegisterBranch(target, async (worktree) => {
     const originalDirectory = process.cwd();
     try {
       process.chdir(worktree);
       ensureSyncWorktreeRegisterIndexes(worktree);
-      await runRegisterMutationLocally(command, opts, mutate, true, target);
+      await runRegisterMutationLocally(command, opts, mutations, true, target);
       pushRegisterBranch(target, worktree);
     } finally {
       process.chdir(originalDirectory);
@@ -493,20 +537,32 @@ export async function runRegisterMutationInCurrentWorktree(
   });
 }
 
-async function runRegisterMutationLocally(
-  command: string,
-  opts: RegisterMutationOptions,
-  mutate: (context: RegisterMutationContext) => RegisterMutationResult,
-  requireCleanRegister: boolean,
-  syncTarget?: RegisterBranchTarget,
-): Promise<void> {
-  const paths = resolveRegisterPaths(opts);
-  if (!opts.commit || opts.dryRun) {
-    mutate({ paths, assertCommitTargetsClean: () => undefined });
-    return;
+// 宣言済みの commit の対象を HEAD へ戻す。対象は書く前に clean だと確かめているため、
+// HEAD にあるものは取り出し直し、HEAD に無いもの（新しい個票・イベント）は消す。
+function restoreCommitTargets(repoRoot: string, targets: ReadonlySet<string>): void {
+  if (targets.size === 0) return;
+  const tracked = new Set(
+    gitOutput(repoRoot, ["ls-tree", "-r", "-z", "--name-only", "HEAD", "--", ...targets])
+      .split("\0")
+      .filter(Boolean),
+  );
+  if (tracked.size > 0) gitOutput(repoRoot, ["checkout", "HEAD", "--", ...tracked]);
+  for (const target of targets) {
+    if (!tracked.has(target)) rmSync(resolve(repoRoot, target), { force: true });
   }
+}
 
-  const repoRoot = specdojoRootDir();
+// The lifecycle lock serializes writes to the root worktree with exec runs. A sync branch write
+// only touches the branch's own worktree, which the branch lock already serializes, so it does not
+// wait for a run's integration (PJR-8AT2). Develop's intake of the branch stays under that lock.
+function withRegisterLifecycleLock(
+  paths: RegisterPaths,
+  opts: RegisterMutationOptions,
+  command: string,
+  syncTarget: RegisterBranchTarget | undefined,
+  operation: () => Promise<void>,
+): Promise<void> {
+  if (syncTarget) return operation();
   if (!paths.executionPath) {
     throw new Error(`Execution path is not configured for project ${paths.projectId}`);
   }
@@ -521,9 +577,30 @@ async function runRegisterMutationLocally(
         process.stdout.write("Waiting for the register lifecycle lock held by another operation\n"),
     },
   );
+  return mutex.runExclusive(operation);
+}
 
-  await mutex.runExclusive(async () => {
-    const preexisting = new Set(worktreeStatusPaths(repoRoot));
+async function runRegisterMutationLocally(
+  command: string,
+  opts: RegisterMutationOptions,
+  mutations: RegisterMutations,
+  requireCleanRegister: boolean,
+  syncTarget?: RegisterBranchTarget,
+): Promise<void> {
+  const paths = resolveRegisterPaths(opts);
+  const list = mutationList(mutations);
+  if (!opts.commit || opts.dryRun) {
+    // Without --commit, items are written in order and the first failure stops the rest.
+    for (const mutate of list) mutate({ paths, assertCommitTargetsClean: () => undefined });
+    return;
+  }
+
+  const repoRoot = specdojoRootDir();
+  await withRegisterLifecycleLock(paths, opts, command, syncTarget, async () => {
+    // inRegisterBranch has just verified the whole sync worktree clean under the branch lock, so
+    // the sync path reuses that scan instead of repeating it. Changes left outside the commit
+    // targets are still caught by the full scan before the push (PJR-00EK).
+    const preexisting = new Set(syncTarget ? [] : worktreeStatusPaths(repoRoot));
     const commitTargets = new Set<string>();
     if (requireCleanRegister) {
       const registerPrefix = `${repoRelative(repoRoot, paths.projectRegisterPath)}/`;
@@ -553,13 +630,27 @@ async function runRegisterMutationLocally(
           overlapping.map((path) => `  ${path}`).join("\n"),
       );
     };
-    const result = mutate({ paths, assertCommitTargetsClean });
-    rebuildRegisterViews(paths);
+    const results: RegisterMutationResult[] = [];
+    try {
+      // Each item write would rebuild every view; rebuild them once for the whole commit instead.
+      withDeferredRegisterViews(() => {
+        for (const mutate of list) results.push(mutate({ paths, assertCommitTargetsClean }));
+      });
+      rebuildRegisterViews(paths);
+    } catch (error) {
+      // One failed item writes none of them: the batch shares one commit (PJR-8AT2).
+      restoreCommitTargets(repoRoot, commitTargets);
+      if (list.length === 1) throw error;
+      const cause = error instanceof Error ? error.message : String(error);
+      throw new Error(`Register ${command} wrote none of the ${list.length} items: ${cause}`, {
+        cause: error,
+      });
+    }
     await commitRegisterMutation(
       repoRoot,
       paths,
       command,
-      result,
+      results,
       preexisting,
       commitTargets,
       opts.message,
@@ -570,17 +661,17 @@ async function runRegisterMutationLocally(
 async function runRegisterMutation(
   command: string,
   opts: RegisterMutationOptions,
-  mutate: (context: RegisterMutationContext) => RegisterMutationResult,
+  mutations: RegisterMutations,
 ): Promise<void> {
   try {
     const crossProjectTarget = resolveCrossProjectMutationTarget(command, opts);
     if (crossProjectTarget) {
       await inCrossProjectWorktree(crossProjectTarget, () =>
-        runRegisterMutationInCurrentWorktree(command, opts, mutate, true),
+        runRegisterMutationInCurrentWorktree(command, opts, mutations, true),
       );
       return;
     }
-    await runRegisterMutationInCurrentWorktree(command, opts, mutate, false);
+    await runRegisterMutationInCurrentWorktree(command, opts, mutations, false);
   } catch (error) {
     printCommandError(error);
   }

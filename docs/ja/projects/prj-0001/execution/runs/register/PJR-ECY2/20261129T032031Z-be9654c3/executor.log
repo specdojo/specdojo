@@ -1,0 +1,27 @@
+8 本のガイドを今の CLI と文書に照らし、直す点を個票 `pjr-ecy2-guides-audit-intro.md` の対応結果に書きました。ガイドとほかの文書は変えていません。`lint:md`・`validate:history-links` と親の検証は、この環境では実行していません。
+
+直す点があったのは 7 本で、`civic-tech-starter-guide` は直す点なしでした。分かった食い違いは次のとおりです。
+
+- **`use-case-guide`**: `schedule build` は今の CLI にありません。`build --only schedule --track` に直す必要があります。クイックスタートの「準備」という見出しも存在しません。
+- **`orchestrator-operation-guide`**: 登録簿の状態に、実在しない `resolved` / `closed` が出てきます。個票の命名と一覧のパス表記も古くなっています。
+- **`quick-start-guide`**: `init` の対話例に Kata language と Slidev の質問がありません。種別表では `note` の完了時の状態が `open` ですが、実際は `done` です。
+- **`waza-guide`**: `where` の種類に `playbook` が抜けていて、「旧 `where` は移行期間後に削除」の文も古くなっています。`execution/runs/<origin>/` 配置も描かれていません。
+- **`ryu-guide`**: approach の一覧に `catalog-planning` と `strategy-planning` がありません。
+- **`kata-guide` と `practice-system-composition-guide`**: `kata_locale` による言語 variant の説明がありません。
+
+存在しない id を指す wikilink は 8 本のどれにもありませんでした。
+
+確かめられなかった点は「未確認」と書いています。
+
+- 「0.4.4 のあいだ」の旧 kata 配置を今も読むかどうか。
+- `exec scheduler` が `exec --help` の一覧に出ない理由。
+- `waza-guide` の「講評 = `review`」の対応。
+- Codex 拡張と `agy` の説明。
+
+個票には、修正の todo を A〜H の 8 つのまとまりに分ける案を、対象ガイドと直す量つきで書いています。「CHANGELOG に書く事項」の小節は「なし」としました。
+
+個票の作業内容の表は、No.1・2 を `done` にしました。No.3 は親 runner の実行を待つため、No.4 は orchestrator の作業のため、`open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"対象 8 本のガイドを今の CLI・リファレンス・運用ガイドと照らし、個票の対応結果にガイドごとの調査表、修正 todo の分け方の案、CHANGELOG に書く事項（なし）を記載した。ガイドとほかの文書は変更していない。","handoff":["判断: ryu-guide の `catalog-planning`・`strategy-planning` の欠落は、ほかのガイドに説明があるため、実装の欠落ではなく説明の不足として扱った。","判断: kata の旧配置を「0.4.4 のあいだ」読むという記述は、旧配置を今も読むかを実装で確かめられなかったため、古いと判定せず「未確認」とした（KG-2・PC-2）。対応する 4 文書で重複しているため、確認後にまとめて直す。","判断: waza-guide の「講評 = `review`」（WG-3）は用語の決定（PJR-SV58）と重なるため、直し方を決めず「未確認」とした。","未確認: `exec scheduler` が `npx specdojo exec --help` の一覧に出ない理由（QS-4）。CLI 側の意図を確認する。","未確認: orchestrator-operation-guide の Codex 拡張と `agy` の説明（OG-4・OG-5）。公式文書または agy を使える環境で再確認する。","次の作業: orchestrator が個票 5.3 の案 A〜H から修正の todo を起票し、indie に見せる（作業内容の No.4）。","ディレクトリレイアウトリファレンスも `execution/runs/<origin>/` を描いていない。ガイドの修正の案 D に含めた。","作業内容の表の No.3（`lint:md`・`validate:history-links` と親の検証）は、親 runner が実行するため `open` のままにしている。No.4 は orchestrator の作業のため `open` のままにしている。"],"validations":[{"command":"npm run lint:md","status":"not_applicable","reason":"親 runner の検証（lint-md）として実行されるため、executor では実行しない。"},{"command":"npm run validate:history-links","status":"not_run","summary":"個票は履歴蓄積ファイルで、wikilink と inline code だけを使い、Markdown リンクは書いていない。この executor 環境ではコマンドを実行していない。"}]}
+</specdojo_executor_evidence>

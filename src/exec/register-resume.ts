@@ -9,6 +9,7 @@ import {
   type PipelineState,
 } from "./pipeline-state.js";
 import {
+  isRunDirectoryOf,
   recordStem,
   resumeStatePaths,
   runEvidencePath,
@@ -133,7 +134,7 @@ export function loadRegisterResumeCandidates(input: {
   const executionPath = join(input.worktreePath, relative(input.repoRoot, input.executionPath));
   const candidates: RegisterResumeCandidate[] = [];
   for (const statePath of resumeStatePaths(executionPath, input.taskId)) {
-    const runId = basename(dirname(statePath));
+    const directoryName = basename(dirname(statePath));
     if (!existsSync(statePath)) continue;
     const stateRef = relative(input.worktreePath, statePath).split(sep).join("/");
     const checkpoint = loadPipelineResumeCheckpoint({
@@ -141,9 +142,11 @@ export function loadRegisterResumeCandidates(input: {
       stateRef,
       taskId: input.taskId,
     });
-    if (!checkpoint || checkpoint.state.run_id !== runId) continue;
+    // The short run directory drops the item ID from the run ID (PJR-ZXC8).
+    if (!checkpoint || !isRunDirectoryOf(input.taskId, checkpoint.state.run_id, directoryName))
+      continue;
     candidates.push({
-      runId,
+      runId: checkpoint.state.run_id,
       stateRef,
       statePath: checkpoint.statePath,
       state: checkpoint.state,
@@ -374,18 +377,19 @@ export function findResumableRegisterRun(input: {
     return existsSync(itemDir)
       ? readdirSync(itemDir, { withFileTypes: true })
           .filter((entry) => entry.isDirectory())
-          .map((entry) => ({ root, runId: entry.name, directory: join(itemDir, entry.name) }))
+          .map((entry) => ({ root, name: entry.name, directory: join(itemDir, entry.name) }))
       : [];
   });
-  const latestRunId = directories
-    .map((entry) => entry.runId)
+  const latestName = directories
+    .map((entry) => entry.name)
     .sort(
       (a, b) => runCreationOrder(a, a).localeCompare(runCreationOrder(b, b)) || a.localeCompare(b),
     )
     .at(-1);
-  if (latestRunId) {
-    const records = directories.filter((entry) => entry.runId === latestRunId);
-    let candidate = candidates.find((entry) => entry.runId === latestRunId);
+  if (latestName) {
+    const isLatest = (runId: string) => isRunDirectoryOf(input.taskId, runId, latestName);
+    const records = directories.filter((entry) => entry.name === latestName);
+    let candidate = candidates.find((entry) => isLatest(entry.runId));
     if (
       !candidate &&
       records.some(
@@ -396,7 +400,7 @@ export function findResumableRegisterRun(input: {
     ) {
       return {
         kind: "not-resumable",
-        reason: `pipeline state is invalid for latest run ${latestRunId}; refusing to resume an older run`,
+        reason: `pipeline state is invalid for latest run ${latestName}; refusing to resume an older run`,
       };
     }
     if (!candidate) {
@@ -410,12 +414,13 @@ export function findResumableRegisterRun(input: {
           taskId: input.taskId,
         });
         if (
-          checkpoint?.state.run_id === latestRunId &&
+          checkpoint &&
+          isLatest(checkpoint.state.run_id) &&
           checkpoint.state.stages.prepare &&
           checkpoint.state.stages.executor.status === "pending"
         ) {
           candidate = {
-            runId: latestRunId,
+            runId: checkpoint.state.run_id,
             stateRef,
             statePath: join(input.worktreePath, stateRef),
             state: checkpoint.state,
@@ -459,7 +464,7 @@ export function findResumableRegisterRun(input: {
         const state = updatePipelineStage(
           createPipelineState({
             taskId: input.taskId,
-            runId: latestRunId,
+            runId: recordStem(planPath),
             updatedAt:
               typeof result.started_at === "string" ? result.started_at : new Date().toISOString(),
             executorActor: typeof result.agent === "string" ? result.agent : undefined,
@@ -473,7 +478,7 @@ export function findResumableRegisterRun(input: {
           new Date().toISOString(),
         );
         candidate = {
-          runId: latestRunId,
+          runId: state.run_id,
           stateRef,
           statePath: join(input.worktreePath, stateRef),
           state,
@@ -484,10 +489,10 @@ export function findResumableRegisterRun(input: {
     if (!candidate)
       return {
         kind: "not-resumable",
-        reason: `pipeline state is missing or invalid for latest run ${latestRunId}; refusing to resume an older run`,
+        reason: `pipeline state is missing or invalid for latest run ${latestName}; refusing to resume an older run`,
       };
     // Root is authoritative only until the preparation checkpoint reaches the worktree.
-    if (!candidates.some((entry) => entry.runId === latestRunId)) candidates.push(candidate);
+    if (!candidates.some((entry) => isLatest(entry.runId))) candidates.push(candidate);
   }
   return selectResumableRegisterRun(
     candidates,
@@ -575,5 +580,11 @@ export function resolveRegisterResumeArtifacts(input: {
 
   const records = taskRecordPaths(executionRel, input.taskId, input.state.run_id);
   if (!existsSync(join(input.worktreePath, records.result))) return null;
-  return { planRef: records.plan, resultRef: records.result, stem: input.state.run_id };
+  // Refs are repository-relative with `/` separators, like the ones stored in the state.
+  const toRef = (path: string): string => path.split(sep).join("/");
+  return {
+    planRef: toRef(records.plan),
+    resultRef: toRef(records.result),
+    stem: input.state.run_id,
+  };
 }

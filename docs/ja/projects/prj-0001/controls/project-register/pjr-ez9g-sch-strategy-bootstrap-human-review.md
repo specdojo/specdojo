@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-ez9g-sch-strategy-bootstrap-human-review
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-08-12T01:11:57Z"
   due_on: null
+  completed_at: "2026-11-29T11:35:19Z"
+  conclusion: CDFD を全体概要・ユースケース別・プロセスグループ別に組み直し、型の品質は型の grade で確かめる運用になったため、sch-strategy-data-flow.yaml に human review の関門を足す設計は古くなった。対の todo（SDXB・AQMW）は done
 ---
 
 # PJR-EZ9G sch-strategy: bootstrap後にhuman review ゲートを追加

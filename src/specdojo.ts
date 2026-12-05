@@ -30,6 +30,8 @@ import { registerGitCommand } from "./commands/git.js";
 import { registerGuardedPushCommand } from "./commands/guarded-push.js";
 import { registerUpdateCommand } from "./commands/update.js";
 import { registerProjectMoveCommand } from "./project/command.js";
+import { registerTestDocsCommands } from "./test-docs/command.js";
+import { registerTraceCommands } from "./trace/command.js";
 
 /**
  * bin は dist/specdojo.js を指すため、開発チェックアウトで `npm run build` を忘れると
@@ -65,6 +67,8 @@ async function main(): Promise<void> {
   registerDeliverableCommands(program);
   registerScheduleCommands(program);
   registerIndexCommands(program);
+  registerTestDocsCommands(program);
+  registerTraceCommands(program);
   registerRegisterCommands(program);
   registerRoutineCommands(program);
   registerJobCommands(program);

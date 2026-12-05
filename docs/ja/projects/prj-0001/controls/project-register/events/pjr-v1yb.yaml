@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_96a7af4acb3741e68e591f9723a09590
+  ts: "2026-11-30T12:39:42Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 古くなった英語版の翻訳 3 件を直す
+    - field: description
+      from: ""
+      to: PJR-4N4K の index stale-translations で見つかった、正本より古い英語版 2 件と translated\_from のない 1 件を直す
+    - field: input
+      from: ""
+      to: '["indie の判断（2026-11-30、HTYM の 5）: 直す todo を起票する。入門ガイドは日本語版の手直しの後に訳す。担当 BA・期限 2026-12-31 はオーケストレーターの推奨"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-HTYM"]'
+- v: 1
+  id: reg_5e39c89b9d1948baa84b735c66fa4608
+  ts: "2026-11-30T12:40:17Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_96a7af4acb3741e68e591f9723a09590
+- v: 1
+  id: reg_779df88a10c5462e9ee7bf55f8bd81d1
+  ts: "2026-11-30T15:25:21Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_5e39c89b9d1948baa84b735c66fa4608
+- v: 1
+  id: reg_f110060334144a5d9484ba0256f3069c
+  ts: "2026-11-30T15:28:33Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_779df88a10c5462e9ee7bf55f8bd81d1
+- v: 1
+  id: reg_1db97112cec34532af493de048fd7e29
+  ts: "2026-11-30T15:29:46Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2026-12-01 に index stale-translations で、対象の 3 件が古い翻訳として出ないことを確かめた。今日のガイドの修正で、対象の外の英語版の quick-start-guide が新しく古くなったため、別に扱う
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: 英語版の civic-tech-starter-guide と pjr-rulebook を正本の今の内容で訳し直し、docs/en/index.md に translated_from を足した
+  previous_event_id: reg_f110060334144a5d9484ba0256f3069c

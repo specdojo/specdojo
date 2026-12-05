@@ -8,13 +8,14 @@
 // 増やす場合は、先に頭だけを持つファイルを作ってから対象一覧へ加える。頭の内容は provider
 // ごとに異なり機械的に導けないため、このスクリプトでは生成しない。
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   ORCHESTRATOR_SOURCE,
   ORCHESTRATOR_WRAPPERS,
-  SKILL_COPIES,
+  listOrphanSkillCopies,
+  listSkillCopies,
 } from "./validate-orchestrator-sync.mjs";
 
 const MARKDOWN_FRONTMATTER = /^---\r?\n[\s\S]*?^---\r?\n/mu;
@@ -57,13 +58,20 @@ export function generateOrchestratorWrappers(rootDir = process.cwd()) {
   }
 
   // skill の写しは正本のファイル全体をそのまま置く。写し先がなければ作る。
-  for (const copy of SKILL_COPIES) {
+  for (const copy of listSkillCopies(rootDir)) {
     const content = readFileSync(resolve(rootDir, copy.source), "utf8");
     const copyPath = resolve(rootDir, copy.path);
     if (existsSync(copyPath) && readFileSync(copyPath, "utf8") === content) continue;
     mkdirSync(dirname(copyPath), { recursive: true });
     writeFileSync(copyPath, content, "utf8");
     updated.push(copy.path);
+  }
+
+  // 正本から消えた skill の写しは、配布原本からも消す。配布原本は手で直さない決まりのため、
+  // 正本に対応の無いファイルは古い写しとして扱う。
+  for (const orphan of listOrphanSkillCopies(rootDir)) {
+    rmSync(resolve(rootDir, orphan));
+    updated.push(orphan);
   }
 
   return updated;
@@ -78,7 +86,7 @@ export function runGenerateOrchestratorWrappers({
     const updated = generateOrchestratorWrappers(rootDir);
     if (updated.length === 0) {
       confirm(
-        `orchestrator body sync: already up to date (${ORCHESTRATOR_WRAPPERS.length + SKILL_COPIES.length} targets)\n`,
+        `orchestrator body sync: already up to date (${ORCHESTRATOR_WRAPPERS.length + listSkillCopies(rootDir).length} targets)\n`,
       );
       return 0;
     }

@@ -1,3 +1,8 @@
+import {
+  legacyScheduleTaskId,
+  scheduleTaskContext,
+  scheduleTaskKey,
+} from "../../shared/schedule-task-id.js";
 import { existsSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import {
@@ -123,8 +128,7 @@ function asRecordList(value: unknown): Record<string, unknown>[] {
   );
 }
 
-// Phase tasks carry no explicit id in the track; identify them the same way the schedule index
-// does (local_id + phase suffix), qualified by phase set and cycle so repeated phases stay apart.
+// Legacy phase tasks may omit id; qualify their metadata so repeated phases stay apart.
 function taskKey(task: Record<string, unknown>, index: number): string {
   if (typeof task.id === "string" && task.id) return task.id;
   if (typeof task.local_id !== "string" || !task.local_id) return `tasks[${index}]`;
@@ -197,7 +201,20 @@ export function findEditedGeneratedTracks(
     if (typeof actual !== "object" || actual === null || Array.isArray(actual)) continue;
     const actualDoc = actual as Record<string, unknown>;
 
-    const differences = diffTrackTasks(normalizeYamlValue(generated.tasks), actualDoc.tasks);
+    const savedByKey = new Map(
+      asRecordList(actualDoc.tasks).map((task) => [scheduleTaskKey(task), task]),
+    );
+    const expectedTasks = generated.tasks.map((task) => {
+      const saved = savedByKey.get(scheduleTaskKey(task));
+      // A rebuild now persists implicit legacy IDs. Their omission in the saved YAML is
+      // only a representation difference; retain all other fields for edit detection.
+      if (saved && saved.id === undefined && task.id === legacyScheduleTaskId(track, task)) {
+        const { id: _id, ...implicitTask } = task;
+        return implicitTask;
+      }
+      return task;
+    });
+    const differences = diffTrackTasks(normalizeYamlValue(expectedTasks), actualDoc.tasks);
     const expectedSettings =
       generated.startDate !== null ? { start_date: generated.startDate } : {};
     if (
@@ -231,11 +248,56 @@ export function findEditedGeneratedTrackWarnings(
   });
 }
 
-export function validateAll(projectPath: string): ValidateResult {
+const MAX_REPORTED_HISTORICAL_TASKS = 3;
+
+export const LIST_HISTORICAL_EVENTS_COMMAND = "specdojo exec validate --list-historical-events";
+
+/** An event whose task_id is not in the current sch-*.yaml; state building ignores it. */
+export interface UnscheduledEvent {
+  file: string;
+  taskId: string;
+}
+
+export interface ValidateAllOptions {
+  /** Report each ignored historical event on its own line instead of one summary line. */
+  listHistoricalEvents?: boolean;
+}
+
+function historicalEventWarning(event: UnscheduledEvent): string {
+  return (
+    `${event.file}: task_id ${event.taskId} not found in current sch-*.yaml; ` +
+    `the historical event will be ignored when building state`
+  );
+}
+
+export function summarizeHistoricalEventWarnings(events: UnscheduledEvent[]): string | null {
+  if (events.length === 0) return null;
+  const taskIds = Array.from(new Set(events.map((event) => event.taskId))).sort();
+  const shown = taskIds.slice(0, MAX_REPORTED_HISTORICAL_TASKS);
+  const rest = taskIds.length - shown.length;
+  return (
+    `${events.length} historical event(s) of ${taskIds.length} task(s) not found in current ` +
+    `sch-*.yaml will be ignored when building state ` +
+    `(e.g. ${shown.join(", ")}${rest > 0 ? `, +${rest} more` : ""}). ` +
+    `List all: ${LIST_HISTORICAL_EVENTS_COMMAND}`
+  );
+}
+
+export function validateAll(projectPath: string, options: ValidateAllOptions = {}): ValidateResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
-  const schedule = buildScheduleIndex(projectPath);
+  let schedule: ScheduleIndex;
+  try {
+    schedule = buildScheduleIndex(projectPath);
+  } catch (error) {
+    return {
+      ok: false,
+      errors: [error instanceof Error ? error.message : String(error)],
+      warnings,
+      stats: { events: 0, event_files: 0, schedule_ids: 0, schedule_files: 0 },
+    };
+  }
   const scheduleIds = new Set<string>(Array.from(schedule.nodes.keys()));
 
   if (schedule.nodes.size === 0) {
@@ -262,6 +324,7 @@ export function validateAll(projectPath: string): ValidateResult {
 
   const files = listFilesRecursive(eventsDir).filter((p) => extname(p).toLowerCase() === ".json");
   let parsedEvents = 0;
+  const unscheduledEvents: UnscheduledEvent[] = [];
 
   for (const f of files) {
     let obj: unknown;
@@ -276,12 +339,14 @@ export function validateAll(projectPath: string): ValidateResult {
     if (isExecEventV1(obj, f)) {
       parsedEvents++;
       const ev = obj;
-      if (!scheduleIds.has(ev.task_id))
-        warnings.push(
-          `${f}: task_id ${ev.task_id} not found in current sch-*.yaml; ` +
-            `the historical event will be ignored when building state`,
-        );
+      if (!scheduleIds.has(ev.task_id)) unscheduledEvents.push({ file: f, taskId: ev.task_id });
     }
+  }
+  if (options.listHistoricalEvents) {
+    for (const event of unscheduledEvents) warnings.push(historicalEventWarning(event));
+  } else {
+    const summary = summarizeHistoricalEventWarnings(unscheduledEvents);
+    if (summary) warnings.push(summary);
   }
 
   return {
@@ -326,17 +391,20 @@ export function writeCpmFiles(
 
   writeJson(join(genDir, "cpm.json"), cpm);
 
+  const schedule = buildScheduleIndex(projectPath);
   const rows = Object.values(cpm.nodes).sort((a, b) => a.es - b.es || a.id.localeCompare(b.id));
   const lines: string[] = [];
   lines.push(`# CPM`);
   lines.push("");
   lines.push(`- project_duration_days: \`${formatDays(cpm.project_duration_days)}\``);
   lines.push("");
-  lines.push(`| id | owner | kind | dur | ES | EF | LS | LF | slack | depends_on |`);
-  lines.push(`|---|---|---:|---:|---:|---:|---:|---:|---:|---|`);
+  lines.push(
+    `| id | artifact / phase | owner | kind | dur | ES | EF | LS | LF | slack | depends_on |`,
+  );
+  lines.push(`|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|`);
   for (const r of rows) {
     lines.push(
-      `| \`${r.id}\` | ${r.owner ?? "-"} | ${r.kind} | ${formatDays(r.duration_days)} | ${formatDays(r.es)} | ${formatDays(r.ef)} | ${formatDays(r.ls)} | ${formatDays(r.lf)} | ${formatDays(r.slack)} | ${r.depends_on.join(", ")} |`,
+      `| \`${r.id}\` | ${scheduleTaskContext(schedule.nodes.get(r.id)).replaceAll("|", "\\|")} | ${r.owner ?? "-"} | ${r.kind} | ${formatDays(r.duration_days)} | ${formatDays(r.es)} | ${formatDays(r.ef)} | ${formatDays(r.ls)} | ${formatDays(r.lf)} | ${formatDays(r.slack)} | ${r.depends_on.join(", ")} |`,
     );
   }
   lines.push("");
@@ -354,14 +422,13 @@ export function writeCpmFiles(
     for (const id of cpm.critical_path) {
       const n = cpm.nodes[id];
       cp.push(
-        `- \`${id}\`${n.name ? ` — ${n.name}` : ""} (ES=${formatDays(n.es)}, EF=${formatDays(n.ef)})`,
+        `- \`${id}\` (${scheduleTaskContext(schedule.nodes.get(id))})${n.name ? ` — ${n.name}` : ""} (ES=${formatDays(n.es)}, EF=${formatDays(n.ef)})`,
       );
     }
   }
   cp.push("");
   writeFileSync(join(genDir, "critical-path.md"), cp.join("\n"), "utf8");
 
-  const schedule = buildScheduleIndex(projectPath);
   const allTaskRows = rows.filter((row) => row.kind === "task");
   const tasksState = stateSnapshot?.tasks ?? {};
   const readyAll = computeReadyIds(schedule, {

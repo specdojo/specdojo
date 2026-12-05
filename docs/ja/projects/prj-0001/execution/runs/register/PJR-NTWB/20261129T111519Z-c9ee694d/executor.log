@@ -1,0 +1,21 @@
+配る pre-commit の入口は、作業ツリーに `node_modules` が無いとき、主の作業ツリーの道具を使うようになりました。専用 worktree で `npm ci` を流す必要はなくなります。
+
+統合テストは `npx vitest run` でこの入口のテストファイルだけを流し、10 件とも通りました。`typecheck`・`lint:ts`・`test:unit` は実行していません。親の検証が流します。
+
+- **入口の変更**: `templates/lefthook/tools/specdojo-pre-commit.mjs` に `toolRoot()` を足しました。
+  - 今の作業ツリーに `node_modules` があれば、それを使います。
+  - 無ければ、`git rev-parse --git-common-dir` で求めた共通の `.git` の親（主の作業ツリー）の `node_modules` を使います。
+  - どちらにも無ければ、従来どおり `unavailable` を 1 行出力して飛ばします。
+  - 道具の場所だけを切り替えます。cwd と検査するファイルは今の作業ツリーのままで、symlink は作りません。markdownlint・prettier・specdojo CLI・`ignore` モジュールの探索に使っています。
+- **テスト追加**: `tests/templates/lefthook/tools/specdojo-pre-commit.integration.test.ts` に 3 件足しました。
+  - 主の道具が使われること。
+  - 今の作業ツリーに道具があればそちらが優先されること。
+  - どちらにも無ければ飛ばすこと。
+- **文書**: `docs/ja/specdojo/guides/register-operation-guide.md` に、専用 worktree では `npm ci` が要らないことを追記しました。
+- **個票**: 作業内容の表と対応結果を更新し、「CHANGELOG に書く事項」の小節を作りました（区分は Changed）。`CHANGELOG.md` と保護された設定は変えていません。
+
+個票の整形後に `markdownlint` を流した出力は空でした。エラーは出ていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"pre-commit の入口に toolRoot() を追加し、作業ツリーに node_modules が無ければ主の作業ツリーの道具を使うようにした。統合テスト 3 件とガイド追記、個票の更新を行った。","handoff":["判断: 主の作業ツリーは git rev-parse --git-common-dir の親とし、今の作業ツリーに node_modules があれば常にそちらを優先した。どちらにも無い場合の出力は既存の unavailable の 1 行を維持した。","CHANGELOG に書く事項（区分: Changed）: 配る pre-commit の入口が、作業ツリーに node_modules が無いとき主の作業ツリーの node_modules から道具を探す。専用 worktree で npm ci は不要。","保護された設定の変更は不要だった。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/templates/lefthook/tools/specdojo-pre-commit.integration.test.ts","status":"passed","summary":"10 件通過"},{"command":"npx prettier --write <changed files>","status":"passed","summary":"整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-ntwb-dist-hook-main-node-modules.md","status":"passed","summary":"エラーなし"}]}
+</specdojo_executor_evidence>

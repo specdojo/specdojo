@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e013d82fb32f4295baf77faf4c791f52
+  ts: "2026-12-01T14:26:50Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD をカタログに定める
+    - field: description
+      from: ""
+      to: dct-data-flow に、全体概要の 7 つのプロセスグループに対応するプロセスグループ別の CDFD を定め、古いグループ分けのアーカイブの項目を整理する。
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: approach
+      from: ""
+      to: catalog-planning
+    - field: targets
+      from: ""
+      to: '["domain:data-flow"]'
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+- v: 1
+  id: reg_eb92ad07f80d4fe5b0d3e8f486fc9dc8
+  ts: "2026-12-01T15:39:04Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e013d82fb32f4295baf77faf4c791f52
+- v: 1
+  id: reg_950b4da4f9194c4f8280fd67ce93ca77
+  ts: "2026-12-01T15:48:07Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: validate-schema"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: validate-schema"
+  previous_event_id: reg_eb92ad07f80d4fe5b0d3e8f486fc9dc8
+- v: 1
+  id: reg_d59ea70ab1574ba8aa1591347d075db2
+  ts: "2026-12-01T16:12:18Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: validate-schema"
+      to: "-"
+  previous_event_id: reg_950b4da4f9194c4f8280fd67ce93ca77
+- v: 1
+  id: reg_ed122578a7b144e0a18cc555a14a1b87
+  ts: "2026-12-01T16:14:04Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d59ea70ab1574ba8aa1591347d075db2
+- v: 1
+  id: reg_ef5d7239f72b47d2bd969121895c746d
+  ts: "2026-12-01T16:15:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: カタログの 7 項目と全体概要の詳細 CDFD 一覧を確かめ、2 回目で schema の行を直して親の検証（validate-schema を含む）が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: dct-data-flow に、全体概要の 7 つのプロセスグループに対応するプロセスグループ別の CDFD を 7 項目定めた。古いグループ分けの項目はアーカイブのまま残した。
+  previous_event_id: reg_ed122578a7b144e0a18cc555a14a1b87

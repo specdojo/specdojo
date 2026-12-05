@@ -1,0 +1,25 @@
+3 回目の作業は終わりました。CSpE の定義は `specdojo-philosophy` の新しい章 2 `分野: Continuous Specification Engineering` の 1 か所にまとまり、残り 3 文書はその章を参照するか、食い違いがないことを確かめました。`npm run validate:history-links` は全件 valid で通りました。`npm run -s lint:md` などの検査はまだ流しておらず、このあと親 runner が流します。
+
+**変えた内容**
+
+- **`specdojo-philosophy`**
+  - prj-0002 の commit `58d39fc6e3` にある分野の章を、意味を変えずに章 2 として取り込みました。取り込んだのは定義の文（日本語・英語）、近い概念との関係の表、略称の扱いです。
+  - 章の中の Markdown リンク 1 つは、この文書の本文に合わせて wikilink にしました。
+  - 章 1 の小節 `SpecDojo の答え: 記して、形にして、磨き続ける` から、CSpE の定義の言い換えと 2 回目に足した愛称の 1 文を外しました。代わりに分野の章を参照しています。
+  - それ以降の章番号は 1 つずつ繰り下げ、本文中の番号（`5.1 以降`、`5.3`・`5.7`・`5.9`、原則の表）も合わせました。
+- **`needs-to-implementation-philosophy`**: CSpE の参照先を分野の章に改め、分野の定義に沿う書き方にしました。
+- **`specdojo-overview-guide`**: PJR-N31G の直し方に沿って直しました。
+  - 冒頭を「SpecDojo は、Continuous Specification Engineering（CSpE）を実践する道場です。愛称は Spec道（仕様道）です。」とし、分野の章を参照させました。
+  - 小節 `解く課題と答え` では、重ねて書いていた愛称を外しました。
+  - 「目的別の次の読み物」で、philosophy の案内に CSpE の定義が含まれると分かるようにしました。
+- **`prj-overview`**: CSpE の記述がなく、食い違いもないため変えていません。
+- **個票**: 作業内容の 7〜9 行を `done` で足しました。対応結果に 3 回目の実施内容と決めたことを書き、CHANGELOG の文案を書き直しました。README・英語版・LP・`CHANGELOG.md` は変えていません。
+
+**私が決めたこと（理由は個票の対応結果にも書きました）**
+
+- **章の並び**: 分野の章は、理解の負債の章のすぐ後の章 2 に置きました。課題 → 答えとしての分野 → 基本方針の順で読め、課題を中心に置いた 1・2 回目の構成を保てるためです。
+- **愛称の扱い**: philosophy で Spec道 を CSpE の愛称と書くのは、分野の章の中だけにしました。章の中の「略称の扱い」にも愛称の 1 文がありますが、取り込む章の文言は変えない条件のため残しています。overview-guide の冒頭の愛称は、PJR-N31G の直し方に沿って残しました。どちらも気になる場合は確認してください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-6V26 の 3 回目: prj-0002 の分野 CSpE の章を specdojo-philosophy の章 2 に取り込み、CSpE の定義の正本にした。理解の負債の章から定義の言い換えと愛称の文を外し、分野の章を参照させた。needs-to-implementation-philosophy と specdojo-overview-guide の CSpE の記述を分野の定義に合わせ、PJR-N31G の直し方を overview-guide に反映した。prj-overview は食い違いがなく変えていない。個票の作業内容と対応結果、CHANGELOG の文案を更新した。","handoff":["分野の章は理解の負債の章（章 1）の直後の章 2 に置いた。課題→答えとしての分野→基本方針の順で読め、1・2 回目の課題中心の構成を保てるため。章 3 以降は番号を 1 つずつ繰り下げ、本文中の章番号も合わせた。","philosophy で Spec道 の愛称を書くのは分野の章だけにした。章の中の `略称の扱い` にある「日本語での愛称は Spec道 のまま残します。」は、取り込んだ章の文言を変えない条件のため残した（同じ章の中の 1 か所として扱った）。overview-guide の冒頭の愛称は PJR-N31G の直し方に沿って残した。","PJR-N31G の「仕様駆動開発のツールに対しては、その上流で…」は 1 回目に既存の道具との関係の表へまとめてあり、正本の関係の表と矛盾しないため残した。","CHANGELOG の文案（区分 Changed）は個票の対応結果 `CHANGELOG に書く事項` に、3 回目の変更を含めて書き直した。","残課題: シビックテック入門ガイドの定義の文を直すかの判断、英語版（`docs/en/`）の追従は翻訳の古さの検査で追う。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"全件 valid（違反なし）"},{"command":"npx prettier --write docs/ja/specdojo/guides/specdojo-overview-guide.md docs/ja/specdojo/philosophy/specdojo-philosophy.md docs/ja/specdojo/philosophy/needs-to-implementation-philosophy.md docs/ja/projects/prj-0001/controls/project-register/pjr-6v26-comprehension-debt-core-message.md","status":"passed","summary":"overview-guide の表を整形、ほかは変更なし"}]}
+</specdojo_executor_evidence>

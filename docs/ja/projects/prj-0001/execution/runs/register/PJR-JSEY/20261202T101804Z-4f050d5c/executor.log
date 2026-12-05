@@ -1,0 +1,10 @@
+個票の「対応結果」の表に、今回の実行を 1 行追記しました。変更したのは個票だけで、親 runner の検証はまだ流していません。
+
+- **追記した行:** 2026-12-02 19:19（JST）、確認対象は PJR-E338、agent は `sonnet-executor` です。
+- **確認対象の根拠:** 対象一覧のうち最も新しく統合されたのは PJR-E338 です。それ以降に統合された「図の lint の paths」と「check の型の列の検査」は、対象一覧の項目ではありません。
+- **併せて更新:** 作業内容の表のメモと、対応結果の表の下の説明文も、この実行に合わせて直しました。
+- **ほかの変更:** `git diff --stat` には、個票のほかに `pipeline-state.json` が出ています。これは runner が管理するファイルで、私は編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果表に 2026-12-02 19:19 / PJR-E338 / sonnet-executor の行を追記し、メモと説明文を更新した。変更ファイルは個票のみ。","handoff":["確認対象は対象一覧で最も新しく統合された PJR-E338 とした。その後の統合（図の lint の paths、check の型の列の検査）は対象一覧に含まれない。","親 runner の検証、reporter の result 記入、統合は後続段で確認する。"],"validations":[{"command":"npm run validate:history-links","status":"not_run","summary":"個票を変更したため適用対象だが、executor では実行していない。親の検証と後続段で確認する。"}]}
+</specdojo_executor_evidence>

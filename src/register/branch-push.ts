@@ -1,3 +1,4 @@
+import { existsSync, realpathSync } from "node:fs";
 import { gitOutput, gitResult, worktreeStatusPaths } from "../shared/git.js";
 import {
   branchPushCommand,
@@ -18,16 +19,16 @@ export type RegisterBranchPushOptions = { dryRun?: boolean };
 
 export type RegisterBranchPushOutcome = {
   /** 実際に行った（`--dry-run` では行う予定の）操作。 */
-  action: "create" | "track" | "publish" | "sync";
+  action: "create" | "track" | "publish" | "sync" | "refresh";
   /** 出力する行。 */
   lines: string[];
   /** `--dry-run` で、実際の実行が止まる理由（検査の違反・衝突・未 commit）があるとき true。 */
   wouldStop: boolean;
 };
 
-type PushCheck = { scopeViolations: string[]; shapeViolations: string[] };
+export type PushCheck = { scopeViolations: string[]; shapeViolations: string[] };
 
-type BranchState = {
+export type BranchState = {
   target: RegisterBranchTarget;
   timeZone: string;
   integrationBranch: string;
@@ -37,25 +38,25 @@ type BranchState = {
   fallback: string;
 };
 
-function short(commit: string): string {
+export function short(commit: string): string {
   return commit.slice(0, 12);
 }
 
-function revision(cwd: string, spec: string): string | undefined {
+export function revision(cwd: string, spec: string): string | undefined {
   const result = gitResult(cwd, ["rev-parse", "--verify", "--quiet", `${spec}^{commit}`]);
   return result.status === 0 ? String(result.stdout).trim() : undefined;
 }
 
-function hasObject(cwd: string, commit: string): boolean {
+export function hasObject(cwd: string, commit: string): boolean {
   return gitResult(cwd, ["cat-file", "-e", `${commit}^{commit}`]).status === 0;
 }
 
-function isAncestor(cwd: string, ancestor: string, descendant: string): boolean {
+export function isAncestor(cwd: string, ancestor: string, descendant: string): boolean {
   return gitResult(cwd, ["merge-base", "--is-ancestor", ancestor, descendant]).status === 0;
 }
 
 /** リモートのブランチ（省略時は register のブランチ）の先端。無ければ undefined。fetch はしない。 */
-function remoteBranchTip(
+export function remoteBranchTip(
   target: RegisterBranchTarget,
   branch: string = target.branch,
 ): string | undefined {
@@ -78,7 +79,7 @@ function outgoingCommits(cwd: string, remote: string, commit: string, base?: str
   return output ? output.split("\n") : [];
 }
 
-function describeRange(state: BranchState, commit: string, base?: string): string {
+export function describeRange(state: BranchState, commit: string, base?: string): string {
   const commits = outgoingCommits(state.target.repoRoot, state.target.remote, commit, base);
   const range = base
     ? `${short(base)}..${short(commit)}`
@@ -86,7 +87,7 @@ function describeRange(state: BranchState, commit: string, base?: string): strin
   return `${range}, ${commits.length} commit(s)`;
 }
 
-function runCheck(state: BranchState, commit: string, base?: string): PushCheck {
+export function runCheck(state: BranchState, commit: string, base?: string): PushCheck {
   const result = checkRegisterPush(state.target.projectId, state.timeZone, {
     commit,
     base,
@@ -98,11 +99,11 @@ function runCheck(state: BranchState, commit: string, base?: string): PushCheck 
   return { scopeViolations: result.scopeViolations, shapeViolations: result.shapeViolations };
 }
 
-function hasViolations(check: PushCheck): boolean {
+export function hasViolations(check: PushCheck): boolean {
   return check.scopeViolations.length > 0 || check.shapeViolations.length > 0;
 }
 
-function assertCheckPassed(state: BranchState, check: PushCheck, hint?: string): void {
+export function assertCheckPassed(state: BranchState, check: PushCheck, hint?: string): void {
   if (!hasViolations(check)) return;
   throw new Error(
     `Register push checks failed; nothing was pushed to ${state.target.remote}/${state.target.branch}.\n` +
@@ -151,7 +152,7 @@ export const INITIAL_CHECK_HINT =
   "On the first push, push the integration branch to the remote first so that only register " +
   "commits remain outside it.";
 
-function loadState(projectId: string, timeZone: string, kind: SyncBranchKind): BranchState {
+export function loadState(projectId: string, timeZone: string, kind: SyncBranchKind): BranchState {
   const target = resolveSyncBranchTarget(projectId, kind);
   if (!target) {
     throw new Error(
@@ -229,12 +230,24 @@ function initialBase(state: BranchState, dryRun: boolean): InitialBase {
   return { commit: fetched, label, remoteTip: fetched };
 }
 
+function isSamePath(left: string, right: string): boolean {
+  return existsSync(left) && existsSync(right) && realpathSync(left) === realpathSync(right);
+}
+
 function worktreeLine(state: BranchState, dryRun: boolean): string {
+  if (state.worktree && !isSamePath(state.worktree, state.fallback)) {
+    // The branch stays checked out in its existing worktree; it is never checked out twice.
+    // Moving it is left to the user once nothing is unpublished (PJR-P05C).
+    return (
+      `Worktree: ${state.worktree} (the configured place is ${state.fallback}; after this ` +
+      `command publishes cleanly, run git worktree remove ${state.worktree} to use it)`
+    );
+  }
   if (state.worktree) return `Worktree: ${state.worktree}`;
   return `Worktree: ${dryRun ? "would create" : "created"} ${state.fallback}`;
 }
 
-function ensureWorktree(state: BranchState): string {
+export function ensureWorktree(state: BranchState): string {
   if (state.worktree) return state.worktree;
   gitOutput(state.target.repoRoot, ["worktree", "add", "--", state.fallback, state.target.branch]);
   return state.fallback;
@@ -258,7 +271,7 @@ function pushNewBranch(state: BranchState, worktree: string): void {
   );
 }
 
-function describeDryRun(state: BranchState): RegisterBranchPushOutcome {
+export function describeDryRun(state: BranchState): RegisterBranchPushOutcome {
   const { target } = state;
   const lines = ["Dry run: nothing is changed."];
   if (!state.localTip && !state.remoteTip) {
@@ -367,7 +380,7 @@ function createBranch(state: BranchState): RegisterBranchPushOutcome {
   return { action: "create", lines, wouldStop: false };
 }
 
-function trackRemoteBranch(state: BranchState): RegisterBranchPushOutcome {
+export function trackRemoteBranch(state: BranchState): RegisterBranchPushOutcome {
   const { target } = state;
   gitOutput(target.repoRoot, ["fetch", "--", target.remote, `refs/heads/${target.branch}`]);
   const fetched = gitOutput(target.repoRoot, ["rev-parse", "FETCH_HEAD"]).trim();
@@ -398,7 +411,7 @@ function continueRebase(state: BranchState, worktree: string): string[] {
   return ["Continued the unfinished rebase."];
 }
 
-function syncBranch(state: BranchState): RegisterBranchPushOutcome {
+export function syncBranch(state: BranchState): RegisterBranchPushOutcome {
   const { target } = state;
   const lines = [worktreeLine(state, false)];
   const worktree = ensureWorktree(state);
@@ -478,15 +491,23 @@ export async function pushRegisterBranchForProject(
   });
 }
 
-/**
- * `register branch-push` の入口。`sync` を省くと専用ブランチを register → exec-events の順に
- * 1 本ずつ処理し、止まった時点で後のブランチには進まない（PJR-VKY2）。`register_sync`（1 本）の
- * project では `sync` の指定にかかわらずそのブランチだけを扱う。
- */
-export async function pushSyncBranchesForProject(
+export type SyncBranchAction = (
   projectId: string,
   timeZone: string,
-  options: RegisterBranchPushOptions & { sync?: SyncBranchKind } = {},
+  options: RegisterBranchPushOptions,
+  kind: SyncBranchKind,
+) => Promise<RegisterBranchPushOutcome>;
+
+/**
+ * `sync` を省くと専用ブランチを register → exec-events の順に 1 本ずつ処理し、止まった時点で
+ * 後のブランチには進まない（PJR-VKY2）。`register_sync`（1 本）の project では `sync` の指定に
+ * かかわらずそのブランチだけを扱う。
+ */
+export async function forEachSyncBranch(
+  projectId: string,
+  timeZone: string,
+  options: RegisterBranchPushOptions & { sync?: SyncBranchKind },
+  action: SyncBranchAction,
 ): Promise<RegisterBranchPushOutcome[]> {
   const targets = resolveSyncBranchTargets(projectId);
   const kinds: SyncBranchKind[] = options.sync
@@ -496,7 +517,7 @@ export async function pushSyncBranchesForProject(
       : ["register"];
   const outcomes: RegisterBranchPushOutcome[] = [];
   for (const kind of kinds) {
-    const outcome = await pushRegisterBranchForProject(projectId, timeZone, options, kind);
+    const outcome = await action(projectId, timeZone, options, kind);
     const branch = resolveSyncBranchTarget(projectId, kind)?.branch;
     outcomes.push(
       targets.length > 1 && branch
@@ -505,4 +526,13 @@ export async function pushSyncBranchesForProject(
     );
   }
   return outcomes;
+}
+
+/** `register branch-push` の入口。 */
+export async function pushSyncBranchesForProject(
+  projectId: string,
+  timeZone: string,
+  options: RegisterBranchPushOptions & { sync?: SyncBranchKind } = {},
+): Promise<RegisterBranchPushOutcome[]> {
+  return forEachSyncBranch(projectId, timeZone, options, pushRegisterBranchForProject);
 }

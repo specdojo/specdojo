@@ -75,6 +75,48 @@ describe("registerWorkTableIssues", () => {
   });
 });
 
+describe("registerWorkTableIssues with an English ticket", () => {
+  function englishTicket(rows: string[]): string {
+    return [
+      "---",
+      "specdojo:",
+      "  id: prj-0001:pjr-ab12-topic",
+      "  item_type: todo",
+      "---",
+      "",
+      "# PJR-AB12 Title",
+      "",
+      "## 4. Work items",
+      "",
+      "| No  | Work | Owner | State | Notes |",
+      "| --- | ---- | ----- | ----- | ----- |",
+      ...rows,
+      "",
+      "## 5. Results",
+      "",
+    ].join("\n");
+  }
+
+  it("reports a row that is not done and has no reason in Notes", () => {
+    const actual = registerWorkTableIssues(
+      englishTicket(["| 1   | Work | DEV   | open  | -     |"]),
+    );
+
+    expect(actual).toEqual(['row 1 is "open" without a reason in メモ']);
+  });
+
+  it("accepts done rows and open rows with a reason in Notes", () => {
+    const actual = registerWorkTableIssues(
+      englishTicket([
+        "| 1   | Work | DEV   | done  | -     |",
+        "| 2   | Run  | DEV   | open  | needs human |",
+      ]),
+    );
+
+    expect(actual).toEqual([]);
+  });
+});
+
 describe("registerWorkTableIssueMessage", () => {
   it("names the item, lists the issues, and states how to fix the table", () => {
     expect(registerWorkTableIssueMessage("PJR-AB12", ["row 1 still contains _TODO_"])).toBe(

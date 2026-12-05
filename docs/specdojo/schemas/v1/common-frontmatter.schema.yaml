@@ -82,14 +82,29 @@ properties:
     additionalProperties: false
     required:
       - locale
-      - commit
+    anyOf:
+      - properties:
+          source_hash: {}
+          date: {}
+        required: [source_hash, date]
+      - properties:
+          commit: {}
+        required: [commit]
     properties:
       locale:
         type: string
         pattern: "^[a-z]{2}(?:-[A-Z]{2})?$"
         description: "正本の言語（docs 直下のロケールディレクトリ名。例: ja）"
+      source_hash:
+        type: string
+        pattern: "^[0-9a-f]{64}$"
+        description: "翻訳時の正本ファイル全体の SHA-256"
+      date:
+        type: string
+        format: date
+        description: "翻訳した日付（YYYY-MM-DD）"
       commit:
         type: string
         pattern: "^[0-9a-f]{7,40}$"
-        description: "訳したときの正本の版（正本のファイルを最後に変えた commit）"
+        description: "旧形式の翻訳元 commit（鮮度判定には使用しない）"
     description: "翻訳元の正本の言語と版。正本の文書には書かない。"

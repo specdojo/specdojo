@@ -1,0 +1,35 @@
+3 回目の作業（レーンの背景色と図の中の凡例）を終えました。`cdfd-uc-sample`、業務の中身（ID と表）、2 回目に決めた囲みの分け方と位置は変えていません。親の検証（`lint:md`・`lint:d2` ほか）はまだ通っていないので、親 runner の結果で確かめます。
+
+**レーンの背景色**
+- `cdfd-sample` の 2 図の `lane` を、薄い紫の塗りと紫の枠（`#f3eef8` / `#9575cd`）にしました。
+- ノードの色（プロセスの青、イベントの橙、データストアの緑、外部主体のグレー）とも、全体概要のまとまりの薄いグレーとも重ならない色です。
+- 色に合わせて、`cdfd-d2-rulebook` の `lane` の例とスタイルの決まり、`cdfd-overview-sample` の凡例の文（「白地の枠」→「薄い紫の塗りの枠」）と表の色の列を直しました。
+
+**図の中の凡例**
+- `cdfd-overview-sample` の図と `cdfd-sample` の 2 図に、`vars` の `d2-legend` を置きました。
+- 載せたのは囲み（「業務のまとまり」または「担当のレーン」）と、その図で使う線種だけです。プロセスグループ別では、線のラベルの番号が手順を表すことも添えました。
+- ノードの形状と色は載せていません。絵文字とラベルで見分けられ、共通凡例が正本だからです。載せると凡例が大きくなり、図が横に広がります。
+- 凡例の線の見本は、透明度 0 の端点どうしを結んで描きました。D2 の凡例は、そのままだと端点のノードも項目として載せるためです。
+- 凡例の置き方は、`cdfd-d2-rulebook` の「凡例と可読性」に例付きで書きました。ユースケース別の `sequence_diagram` には囲みがないので、凡例は置かないとしました。
+
+**確かめた結果**
+- 文書サイトと同じ描き方（d2 v0.9.0、ELK）で、変更前後の 3 図を描いて比べました。本体の線の経路はどの図も変更前と一致しました（31 本、7 本、26 本）。
+- 凡例は図の右に置かれ、図の幅だけが広がりました（全体概要 1665 → 1887、P-01 972 → 1230、P-02 2456 → 2714）。2 回目に測った交差の数は変わりません。
+- 図を画像として目で見る確認はしていません。文書サイトでの確認は indie に残っています。
+
+**判断を仰ぎたい点**
+- `cdfd-rulebook` と `cdfd-overview-rulebook` には「詳細 CDFD に凡例を再掲しない」という決まりがあり、図の中の凡例と食い違います。今回の完了条件には含まれていませんが、1 回目の完了条件（主の rulebook を食い違わないようにする）に沿って、図の中の凡例を例外にしました。
+
+ticket には作業内容の 10〜12 行目、「3 回目の見直し」の節、残課題、CHANGELOG の文案（3 回目の分を含めて書き直したもの）を書きました。template に図の中の凡例とレーンの色がないことは、残課題として申し送ります。
+
+**変更したファイル**
+- `docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md`
+- `docs/ja/specdojo/rulebooks/cdfd-rulebook.md`
+- `docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md`
+- `docs/ja/specdojo/samples/cdfd-sample.md`
+- `docs/ja/specdojo/samples/cdfd-overview-sample.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 回目: cdfd-sample の担当のレーンに薄い紫の背景色（#f3eef8 / #9575cd）を付け、cdfd-overview-sample と cdfd-sample の図に d2-legend（囲みと使用線種）を置いた。cdfd-d2-rulebook に凡例の置き方とレーンの色、主 rulebook 2 つに図の中の凡例を再掲の例外とする記述を書いた。本体の線の経路は変更前と一致し、交差の数も変わらない。個票の作業内容・対応結果・CHANGELOG の文案を更新した。","handoff":["3 回目で決めた点: 図の中の凡例には、囲み（業務のまとまり／担当のレーン）と、その図で使う線種だけを載せた。ノードの形状と色は載せない。共通凡例が正本で、載せると凡例が大きくなり図が横に広がるため。線の見本は style.opacity: 0 の端点どうしを結んで描いた（D2 の凡例は端点のノードも項目に載せるため）。ユースケース別の sequence_diagram には凡例を置かない。","レーンの色は薄い紫（#f3eef8 / #9575cd）にした。ノードの大分類の色相とも、全体概要のまとまりの薄いグレー（#fafafa / #9e9e9e）とも重ならない。","cdfd-rulebook と cdfd-overview-rulebook の「詳細 CDFD に凡例を再掲しない」という決まりが図の中の凡例と食い違うため、図の中の凡例を例外にした。1 回目の完了条件（主 rulebook を食い違わないようにする）に沿った変更で、3 回目の完了条件の範囲外である。","確かめ方: 文書サイトと同じ renderD2（d2 v0.9.0、ELK）で変更前後の 3 図を描いた。本体の線の経路はすべて一致した（31 本、7 本、26 本）。凡例は図の右に置かれ、図の幅だけが広がった。画像を目で見る確認は indie が文書サイトで行う（作業内容 5）。","残課題: template（cdfd-overview-template・cdfd-template）に、図の中の凡例とレーンの背景色の骨組みがない。template をそろえる別の todo で合わせる。","CHANGELOG に書く事項の文案は、3 回目の変更を含めて個票の対応結果「CHANGELOG に書く事項」に書き直した。"],"validations":[{"command":"node tools/lint-d2.mjs docs/ja/specdojo/rulebooks/cdfd-*.md docs/ja/specdojo/samples/cdfd-*.md","status":"passed","summary":"[d2 0.9.0] 8 file(s), 14 diagram(s), 14 passed, 0 error"},{"command":"npx prettier --write (changed 6 Markdown files)","status":"passed","summary":"整形を適用した。個票だけが整形で変わり、ほかの 5 文書は変化なし"},{"command":"npm run -s validate:history-links","status":"passed","summary":"exit 0（変更した個票を含めて valid）"}]}
+</specdojo_executor_evidence>

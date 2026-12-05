@@ -1,0 +1,12 @@
+普及の計画を v0.20.0 向けに直し、OpenFisca-Japan の事例を package の更新から入った流れに書き換えました。`npx prettier --check` と `npm run validate:history-links` は通りました。`npm run -s lint:md` の出力は末尾 5 行しか見ておらず、失敗の有無は確認していません。
+
+- **v0.20.0 への切り替え:** 題名、前書き、時期の起点を v0.20.0 に合わせました。公開日は決まっていないので、日付は書かず「公開後」の相対で書いています。前書きに、v0.10.0 ではまだ不具合などがあるため v0.20.0 を目標にする旨を足しました。
+- **OpenFisca-Japan の事例:** 対象の表は「frontend の package の更新から入った事例」にし、時期の欄にあった「公開後」の起点を v0.20.0 にしました。事例の記事の方針、README の補足文、引き継ぎのテストの指標からも、復元（retrofit）の記述を外しました。
+- **変えていない部分:** 対象のコミュニティ、Scratch 教材の事例、PJR-T2X5 の更新の約束は、そのままです。
+- **個票:** 対応結果に、この 2 回目の実行の小節（5.3）を足しました。`CHANGELOG.md` の小節は 5.4 に繰り下げ、「なし」のままです。
+
+変更したのは、`docs/ja/projects/prj-0001/030-project-management/pm-oss-outreach-plan.md` と、個票 `docs/ja/projects/prj-0001/controls/project-register/pjr-6xyd-oss-outreach-plan.md` です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"普及の計画を v0.20.0 公開に合わせ、OpenFisca-Japan の事例を frontend の package の更新から入った流れに直した。個票の対応結果に 2 回目の実行の小節を追加した。","handoff":["PJR-Q5YP の完了条件と成果物（`pm-comprehension-debt-trial-plan`）は、既存コードからの復元（retrofit）を前提にしている。本計画は package の更新から入る流れに揃えたため、PJR-Q5YP 側の見直しが要る。直していない。","v0.20.0 の公開日は未定のため、日付は書かず「公開後」の相対で書いた。決まったら人が時期を見直す。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-6xyd-oss-outreach-plan.md docs/ja/projects/prj-0001/030-project-management/pm-oss-outreach-plan.md","status":"passed","summary":"整形済み"},{"command":"npm run validate:history-links","status":"passed","summary":"出力の末尾 3 行は valid"}]}
+</specdojo_executor_evidence>

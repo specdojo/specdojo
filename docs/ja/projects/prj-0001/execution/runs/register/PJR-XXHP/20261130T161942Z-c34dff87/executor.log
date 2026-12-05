@@ -1,0 +1,40 @@
+タスク実行（P-07）の BPS 4 件を、bps-rulebook と template に従って作りました。どれも `status: draft` です。中身は今の SpecDojo の動きから書いています。根拠は exec の運用・設定・worktree の各ガイド、`sf-task-execution`、状態定義です。読み取れない点は推測で埋めず、各文書の「未決事項」に `_ASSUMPTION_` か `_UNDECIDED_` と根拠のファイルで示しました。
+
+| 成果物 | 対応するプロセス | 扱う流れ |
+| --- | --- | --- |
+| `bps-task-selection-preparation`（実行受入） | `P-07-01` | 対象・実行計画・実行主体・隔離方法を決め、着手を記録する |
+| `bps-task-edit`（タスク遂行） | `P-07-02` | 成果候補を作り、遂行報告と証跡をそろえる。job 系の分岐も含む |
+| `bps-task-verification`（成果検証） | `P-07-03` | 作業主体とは別に検査を流し、申告と照らして統合可否を決める |
+| `bps-task-judgment-integration`（成果統合・実行結果記録） | `P-07-04`・`P-07-05` | 結果の記述、統合、実行状態の記録、後片付け |
+
+**検証:** 対象 5 ファイルの markdownlint・remark と `npm run validate:history-links` は通りました。`lint:md` と `lint:mermaid` の全体は、この後に親 runner が流します。型の grade は agent を起動するため流しておらず、個票の作業内容 8 行目を `open` のまま残しました。
+
+**食い違い（PJR-AK5V の照合の材料、どれも直していません）:**
+1. 今の cdfd-overview には `P-07-01`〜`05` の定義がありません。この ID が定義されているのは保管庫の旧 `cdfd-do` だけです。4 件は成果物カタログと旧 `cdfd-do` に合わせました。
+2. sf-index で、`SF-EXEC-02`（`P-08`）の代表の BPS が `bps-task-selection-preparation` になっています。
+3. カタログで、`br-review-verdict` が `bps-task-verification` に依存しています。レビューの判定は `P-11` が扱います。
+4. cdfd-overview に書かれた実行計画・実行記録の置き場が、今の配置と合っていません。
+5. register 系には、統合後のレビューで項目を自動で完了にする経路があります。これは、完了は人が判断するとする `bps-task-completion` と食い違います。
+6. cdfd-overview では実行計画を `P-04` が作りますが、今の runner は実行の開始時に作ります。
+7. `sf-task-execution` は、今回の 4 件をまだ「未作成」としています。
+
+bes-index の ID とは食い違いがありません。sf-index の `SF-ROUT-02` の注記（ジョブの実行は `bps-task-edit` に属する）とも合っています。
+
+**executor が決めたこと:**
+- 並行実行の BPS（`bps-parallel-*`）との境界：今回の 4 件は 1 タスクの流れとし、複数タスクの変更範囲の予約や統合の順番は `bps-parallel-*` に残しました。
+- 結果の記述（reporter）は `P-07-05` に置きました。今は結果を成果物と同じまとまりで統合するため、記述は統合の前にあります。
+- 受入・検証の担当は旧 CDFD どおり PM・owner ロールとし、runner は支援としました。今の動きでは runner が機械的に照合していて、人が判断した記録はありません。
+- `based_on` には、存在していて直接の根拠にした `bes-index` と、前段の BPS だけを入れました。
+
+成果物カタログ・sf-index・bes-index・`CHANGELOG.md`・保護された設定は変えていません。個票の対応結果には「CHANGELOG に書く事項」の小節を作り、「なし」と書きました。
+
+変更したファイル（`docs/ja/product/010-business-specs/030-business-model/` 配下に 4 件を新規作成）:
+- `bps-task-selection-preparation.md`
+- `bps-task-edit.md`
+- `bps-task-verification.md`
+- `bps-task-judgment-integration.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md`（作業内容・対応結果・関連ドキュメントを更新）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"P-07 の BPS 4 件（bps-task-selection-preparation・bps-task-edit・bps-task-verification・bps-task-judgment-integration）を bps-rulebook と template に従って status draft で作成し、今の動きから復元した内容と未決事項を記載した。個票の作業内容・対応結果（判断・食い違い・CHANGELOG 小節）・関連ドキュメントを更新した。型の grade は executor では流さず open で残した。","handoff":["型の grade（個票の作業内容 8 行目）は agent を起動するため executor では流していない。統合の後にオーケストレーターが 4 件の BPS について流す。","判断: 個別プロセス ID（`P-07-01`〜`P-07-05`）は、現行の cdfd-overview に定義がないため、成果物カタログの `overview` と保管庫の旧 CDFD（`archive/ja/product/trash/cdfd-do.md`）に従った。既存 BPS の `P-08-01`・`P-11-01` と同じ扱いにした。","判断: 並行実行の BPS（`bps-parallel-*`、未作成）との境界は、本 4 件を 1 タスクの流れ（そのタスクの隔離した作業場所の統合・片付けを含む）とし、複数タスクの変更範囲の予約・順番待ち・統合の順番を `bps-parallel-*` に残した。","判断: 結果の記述（reporter）は `sf-task-execution` の対応表に合わせて `bps-task-judgment-integration` の `P-07-05` に置き、現行の動きに合わせて統合の前に配置した（同書の未決事項に記載）。","判断: 受入・検証の担当は旧 CDFD の担当（PM・owner ロール）とし、runner を支援とした。現行は runner の機械的な照合で、人の判断の記録はない（各文書の未決事項に記載）。","PJR-AK5V の材料（食い違い、作る文書の側では直していない）: (1) cdfd-overview に `P-07-01`〜`05` の定義がなく、旧 `cdfd-do` にだけある。(2) sf-index で `SF-EXEC-02`（`P-08`）の代表の BPS が `bps-task-selection-preparation` になっている。(3) `dct-business-model-br` で `br-review-verdict` の `depends_on` が `bps-task-verification` だが、レビューの判定は `P-11`（`bps-task-completion`）が扱う。(4) cdfd-overview のデータストアの保管先（`execution/exec/plans/`・`execution/exec/results/`）が今の配置（`execution/runs/<出どころ>/<項目 ID>/<run ID>/`）と合わない。(5) register 系の統合後レビューで自動 close する経路が、人が完了を判断するとする `bps-task-completion` と食い違う。(6) cdfd-overview では実行計画を `P-04` が作るが、今の runner は実行の開始時に作る。(7) `sf-task-execution` が本 4 件を「未作成」としている。bes-index とは食い違いなし。","CHANGELOG に書く事項: なし（製品の文書の追加のため）。個票の対応結果にも小節を作った。"],"validations":[{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/product/010-business-specs/030-business-model/bps-task-*.md","status":"passed","summary":"新規 4 件の BPS で markdownlint のエラーなし"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md","status":"passed","summary":"更新した個票で markdownlint のエラーなし"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/ja/product/010-business-specs/030-business-model/bps-task-*.md\" --quiet --frail","status":"passed","summary":"新規 4 件の Frontmatter と参照の検査で exit 0"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md\" --quiet --frail","status":"passed","summary":"更新した個票の Frontmatter と参照の検査で exit 0"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴蓄積ファイルに Markdown リンクの違反なし（exit 0）"},{"command":"npx prettier --write (新規 4 件の BPS と個票)","status":"passed","summary":"表を整形した"}]}
+</specdojo_executor_evidence>

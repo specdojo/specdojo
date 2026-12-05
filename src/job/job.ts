@@ -9,6 +9,7 @@ import { listFilesRecursive, writeJson } from "../shared/fs.js";
 import { gitEnvironment } from "../shared/git.js";
 import { formatMarkdownFile } from "../shared/markdown-format.js";
 import { execTemplatePath, injectCommonConventions, MISSING } from "../shared/plan-templates.js";
+import { platformSpawnOptions, shellCommandSpawn } from "../shared/platform-spawn.js";
 import { selfRunCommand } from "../shared/spawn-self.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { expandTemplate } from "../shared/text.js";
@@ -212,10 +213,9 @@ export async function executeJobCommand(
     let timedOut = false;
     let timeout: NodeJS.Timeout | undefined;
     let killTimeout: NodeJS.Timeout | undefined;
-    const executable = process.platform === "win32" ? process.env.ComSpec || "cmd.exe" : "/bin/sh";
-    const args =
-      process.platform === "win32" ? ["/d", "/s", "/c", command] : ["-eu", "-c", command];
-    const child = spawn(executable, args, {
+    const invocation = shellCommandSpawn(command);
+    const child = spawn(invocation.command, invocation.args, {
+      ...platformSpawnOptions(invocation),
       cwd,
       env: gitEnvironment(),
       shell: false,

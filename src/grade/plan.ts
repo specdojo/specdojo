@@ -383,6 +383,12 @@ function renderGradePlanWithEmbedding(opts: RenderGradePlanOptions): {
     "",
     "参考資料は評価対象ではなく、成果物間整合を判定するための材料である。参考資料自体を評価しない。",
     "",
+    ...(references.some((reference) => reference.endsWith("-authoring-standard.md"))
+      ? [
+          "`-authoring-standard.md` で終わる参考資料は評価対象の種類の書き方の標準であり、章構成・記述・Frontmatter・禁止事項を判定する物差しとして使う。",
+          "",
+        ]
+      : []),
     ...(references.length > 0 ? references.map((reference) => `- \`${reference}\``) : ["- なし"]),
     "",
     // 比較リファレンスは任意である。指定がない場合は節ごと省略する。空の節を残すと

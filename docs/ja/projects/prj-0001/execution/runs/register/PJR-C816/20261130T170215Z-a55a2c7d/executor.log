@@ -1,0 +1,22 @@
+P-12 の BPS 3 件を `draft` で作り、個票 PJR-C816 の作業内容と対応結果も書きました。完了条件の作業はすべて終えています。型の grade だけは agent を起動するため流しておらず、作業表の該当行は `open` のまま、統合の後にオーケストレーターが流す前提です。
+
+**作ったもの**（置き場はカタログの指定どおり `docs/ja/product/010-business-specs/030-business-model/`）
+- `bps-config-change-evaluation.md`: 変更要求を受けて、変更対象がどの層（リポジトリ層・プロジェクト層・Kata の配置と版）に当たるか、変更が要るか、影響の範囲、承認の範囲を評価します。
+- `bps-config-change-proposal-approval.md`: 対象のパス・理由・提案差分・反映後の検証の 4 項目で構成案を作り、権限と安全の境界を確かめたうえで人間が承認します。
+- `bps-config-change-apply-verify.md`: 承認された変更を実行の外で反映して検証し、止まった実行の再開を求めます。反映の経路は申し送りの適用（`exec handoff apply`）、版の更新（`update`）、作業ブランチでの手作業の 3 つです。
+
+中身は 2026-12-01 時点のコード・ガイド・運用メモ・登録簿（PJR-BJH6・PJR-RCVS）から復元しました。読み取れなかった点は推測で埋めず、`_ASSUMPTION_` / `_UNDECIDED_` に根拠のファイルを添えています。
+
+**照合で見つけた食い違い**（文書の側では直さず、個票に PJR-AK5V の材料として書きました）
+- カタログは `P-12-01`・`P-12-02` と細かく分けていますが、CDFD には領域 `P-12` しかありません。
+- sf-index の `SF-SETUP-02` は代表 BPS を評価の文書にしていますが、照合表の概要「承認済みの変更だけの反映と、反映後の検査」は設定変更・検証の文書の中身に当たります。
+- 同じく `SF-SETUP-02` は CLI に `config`・`project` を挙げていますが、実際に反映しているのは `exec handoff apply`・`update`・`kata` です。
+- カタログは反映先に成果物カタログを含めますが、CDFD の `P-12` は成果物カタログに書きません。BPS では含めず `P-03` に任せました。
+- bes-index には `P-12` の起点イベントしかなく、承認・反映に当たるイベントがありません。
+- CDFD は `pm-members.yaml` を稼働構成に含めますが、保護機構では agent が書ける通常の成果物の扱いです。
+
+**検証**: 4 ファイルとも prettier で整形しました。`npx markdownlint-cli2` の指摘は 0 件、`npm run -s validate:history-links` は失敗なしでした。`lint:md`・`lint:mermaid` などは親の runner が流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"P-12 の BPS 3 件（`bps-config-change-evaluation`・`bps-config-change-proposal-approval`・`bps-config-change-apply-verify`）を draft で作り、個票 PJR-C816 の作業内容と対応結果を更新した。型の grade だけはオーケストレーターに残している。","handoff":["型の grade は agent を起動するため executor では流していない。統合の後にオーケストレーターが流す（個票の作業内容 No.6 は open のまま）。","決めた点: 3 件の境界は「評価（要否・影響・承認範囲）／構成案と人間の承認／実行の外での反映・検証・再開の要求」とした。CDFD プロセス列はカタログの概要に従い `P-12-01`・`P-12-02` とした（`_ASSUMPTION_`）。主担当は ARC、承認者のロールは未決（`_UNDECIDED_`）。","PJR-AK5V の材料: sf-index の `SF-SETUP-02` は代表 BPS を `bps-config-change-evaluation` とするが、照合表の概要は `bps-config-change-apply-verify` の内容に当たる。CLI 列の `config`・`project` は、現行の反映を担う `exec handoff apply`・`update`・`kata` と合わない。","PJR-AK5V の材料: カタログの `bps-config-change-apply-verify` の概要は反映先に成果物カタログを含めるが、CDFD の `P-12` は成果物カタログへ書かない。カタログの `P-12-01`/`P-12-02` は CDFD にない。bes-index には `P-12` の承認・反映に当たるイベントがない。CDFD は `pm-members.yaml` を稼働構成に含めるが、保護機構は通常の成果物として扱う。","CHANGELOG に書く事項: なし（個票の対応結果に記載）。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-config-change-*.md docs/ja/projects/prj-0001/controls/project-register/pjr-c816-bps-config.md","status":"passed","summary":"4 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-config-change-*.md docs/ja/projects/prj-0001/controls/project-register/pjr-c816-bps-config.md","status":"passed","summary":"0 issues"},{"command":"npm run -s validate:history-links","status":"passed","summary":"invalid の出力なし（個票を含む全履歴ファイルが valid）"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,28 @@
+調査を個票の対応結果にまとめました。変えたのは個票 `pjr-r2j1-orchestrator-skills-extraction.md` だけで、オーケストレーターの本文・skill・templates・運用メモ・`CHANGELOG.md` には触れていません。
+
+**結論**
+- **切り出す 5 つ**: `specdojo-onboarding`・`specdojo-exec-recover`・`specdojo-close-check`・`specdojo-criteria-writing`・`prj-0001-release`（prj-0001 専用で配布しない）。
+- **行数の見込み**: 本文は約 266 行から約 222 行になります。後回しにした `specdojo-exec-queue` も切り出すと約 215 行です。リリースの skill は本文ではなく運用メモが約 35 行減ります。
+- **切り出さないもの**: セッションの始めと終わりは毎回使い 7 行と短いので本文に残します。登録簿の type ごとの扱いと kata の扱いも今回は残します。
+- **基準**: 「特定の場面でだけ使う」「手順が長い・分岐が多い」「利用者に順に聞く」「版ごとに書き換えが多い」のうち 2 つ以上に当たれば切り出します。どの場面でも守る方針・禁止事項・短い毎回の手順・呼び出しの一文は本文に残します。
+
+**4 つの環境での呼び出し**
+- Claude Code は `.claude/skills` のラッパーから、Codex と Copilot は `.agents/skills` から呼べます。根拠は `src/shared/provider-scaffold.ts` の説明です。
+- Antigravity は公式の文書では `.agents/skills` を読みます。ただし agy は `init` の対象にないため、他の環境を選ばなかったリポジトリには skill が配られません。
+- そこで、呼び出しの一文には skill の名前と置き場のパスを両方書く案にしました。skill の仕組みで出てこない環境でも、そのファイルを読めば同じ手順に従えます。
+
+**実装の todo の分け方**: 土台 → onboarding → 止まったときと close の前 → 完了条件の書き方、の順に 1 件ずつ流します。どれも本文と skill の同期の一覧（`SKILL_COPIES`）を触るためです。リリースの skill は本文を触らないので、土台の後なら他と並べられます。onboarding で利用者に聞く 6 項目と順番も個票に書きました。
+
+**残っていること**
+- 作業内容の 4（実装の todo を起票して indie に見せる）は登録簿の記帳で executor の範囲の外なので、`open` のまま残しています。
+- Antigravity が skill を読むことは公式の文書の検索結果で確かめただけで、実物の agy では試していません。
+
+**検証**: `npm run -s validate:history-links` と、個票への markdownlint・prettier は通りました。lint などの親の検証は runner が流します。
+
+Sources:
+- <https://antigravity.google/docs/skills>
+- <https://codelabs.developers.google.com/getting-started-with-antigravity-skills>
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票 PJR-R2J1 の対応結果に、skill に切り出す基準と候補の表（名前・使う場面・今の記述の場所・呼び出しの一文・配布・使うコマンド・行数の見込み）、既存の skill の配り方と 4 つの環境での呼び出し、実装の todo の分け方、onboarding で聞く項目と順番、決めた点、CHANGELOG に書く事項（なし）を書いた。作業内容の 1〜3 を done にし、4 はオーケストレーターの起票が要るので open のまま理由を書いた。個票以外は変えていない。","handoff":["決めた点: セッションの始めと終わりは切り出さない（毎回使い 7 行と短い）。リリースは prj-0001 専用の skill `prj-0001-release` にし、templates と `SKILL_COPIES` に入れない。close の前の確かめ方は切り出し、事故に直結する 1 行は本文に残す。配る skill は名前を `specdojo-` で、prj-0001 専用は `prj-0001-` で始める。","実装の todo は 土台（`tools/validate-orchestrator-sync.mjs` の `SKILL_COPIES`・本文冒頭の『同じ名前の Skill を探して読まない』の文・運用ガイド）→ `specdojo-onboarding` → `specdojo-exec-recover` と `specdojo-close-check` → `specdojo-criteria-writing` の順に 1 件ずつ流す。`prj-0001-release` は土台の後なら並べてよい。どれも保護された設定（`.agents/skills/`・`.claude/`）を変えるため、`specdojo-exec-in-session` の手順で利用者の承認のもと feature ブランチで行う。","作業内容 4（実装の todo の起票と indie への提示）は登録簿の記帳で executor の範囲の外のため open のまま。オーケストレーターが個票の対応結果の『実装の todo の分け方』に従って起票する。","Antigravity がワークスペースの `.agents/skills/` を読むことは公式の文書の検索結果で確かめただけで、agy の実物では確かめていない。土台の todo で agy から skill を呼べるかを確かめる。"],"validations":[{"command":"npm run -s validate:history-links","status":"passed","summary":"変えた個票を含め、すべての履歴ファイルが valid"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-r2j1-orchestrator-skills-extraction.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-r2j1-orchestrator-skills-extraction.md","status":"passed","summary":"変えた個票を整形した"}]}
+</specdojo_executor_evidence>

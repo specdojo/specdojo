@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_aa45c6e9edfd4d2db0383ccc0c4ba8de
+  ts: "2026-12-01T22:57:49Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 遅い統合テストの pipeline-e2e と register-resume を分ける
+    - field: description
+      from: ""
+      to: PJR-N4R1 の後に test-integration の律速になった pipeline-e2e（約 78 秒）と register-resume（約 58 秒）を、共通の fixture と複数のファイルに分ける
+    - field: input
+      from: ""
+      to: '["PJR-N4R1 で register-pipeline-e2e を 4 つに分け、親の検証の test-integration は約 140 秒から約 80 秒になった。残る律速は pipeline-e2e と register-resume（N4R1 の対応結果の残課題）","2026-12-02 に利用者が、しばらく指示できない間に実行できる todo を続けて流すことを求めた。オーケストレーターが N4R1 の残課題から起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-N4R1"]'
+    - field: commit_type
+      from: ""
+      to: test
+    - field: commit_scope
+      from: ""
+      to: exec
+- v: 1
+  id: reg_b5facbbf358e4f538a285759da3475b7
+  ts: "2026-12-01T22:59:53Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_aa45c6e9edfd4d2db0383ccc0c4ba8de
+- v: 1
+  id: reg_f141b55ca5484abda94cee29c8b8df0b
+  ts: "2026-12-01T23:12:40Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-01T23:00:47.409Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b5facbbf358e4f538a285759da3475b7
+- v: 1
+  id: reg_d0464b518b274515bd1c02ca745f29ac
+  ts: "2026-12-01T23:15:59Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分がテストのファイルだけであること、テストの名前の一覧が前後で同じこと（pipeline-e2e 21・register-resume 2 の it の宣言）、個票の対応結果、親の検証の通過を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: pipeline-e2e と register-resume を共通の fixture と 8 つのファイルに分けた。テストの名前と件数は前後で同じ
+  previous_event_id: reg_f141b55ca5484abda94cee29c8b8df0b

@@ -102,3 +102,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_af4c38ba20e74e1bb73396aac6ac7574
+- v: 1
+  id: reg_94f7d08ec2aa4d90a2aa898fba564539
+  ts: "2026-11-30T12:31:51Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: fields updated
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-AK5V"]'
+  previous_event_id: reg_5cda3062b6ae4c719db564425d5c3398

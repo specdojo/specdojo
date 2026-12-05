@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "queue_id": "night-2026-12-01-rework-b",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-30T18:16:48.447Z",
+  "updated_at": "2026-11-30T18:45:12.872Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-AV2X",
+        "--executor-by",
+        "opus-executor",
+        "--fallback-executor-by",
+        "sonnet-executor",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-30T18:17:08.738Z",
+      "completed_at": "2026-11-30T18:32:08.690Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 2,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-EPYS",
+        "--executor-by",
+        "sol-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-30T18:32:08.692Z",
+      "completed_at": "2026-11-30T18:45:12.869Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_71fbdf244fdb478daff10112972459c1
+  ts: "2026-12-02T12:08:37Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: docs:dev が実行中の run のロックのファイルを写そうとして落ちる
+    - field: description
+      from: ""
+      to: docs:dev の監視が execution/exec/.locks の一時ファイルの変化を kata-staging の syncFile に渡し、写す前にファイルが消えると copyFileSync の ENOENT で開発サーバごと落ちる。syncFile に起動時と同じ複製の除外規則を当て、消えたファイルで落ちないようにする
+    - field: input
+      from: ""
+      to: '["2026-12-02 に利用者が npm run docs:dev でページを開くと、ENOENT: copyfile execution/exec/.locks/change-scopes/registry.lock/owner.json → .vitepress/kata-staging/... で落ちた（PJR-03EC の run の実行中）","v0.12.0 に入れる（2026-12-02 の利用者の判断。PJR-EKEJ の表示の確かめにも要る）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_8ce1e2460c094ae69afc05c513c8faa6
+  ts: "2026-12-02T12:08:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_71fbdf244fdb478daff10112972459c1
+- v: 1
+  id: reg_09b90f4c001e4bf2b41a023b57b76a3a
+  ts: "2026-12-02T12:11:20Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_8ce1e2460c094ae69afc05c513c8faa6
+- v: 1
+  id: reg_3fff30888ff447cfb538b64b92b5267f
+  ts: "2026-12-02T12:17:00Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: typecheck"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: typecheck"
+  previous_event_id: reg_09b90f4c001e4bf2b41a023b57b76a3a
+- v: 1
+  id: reg_781f199dcf06485d85e768bc906f0fed
+  ts: "2026-12-02T12:18:12Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: typecheck"
+      to: "-"
+  previous_event_id: reg_3fff30888ff447cfb538b64b92b5267f
+- v: 1
+  id: reg_2f4a8098f2714742b6f6b5fa599bb464
+  ts: "2026-12-02T12:21:20Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_781f199dcf06485d85e768bc906f0fed
+- v: 1
+  id: reg_59c4f239e07a4cee89c9293315d93e27
+  ts: "2026-12-02T12:27:29Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・親の検証・docs:dev での再現の確かめ
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: syncFile に起動時と同じ複製の除外規則を当て、写す間に消えたファイルは消えたものとして扱うようにした。docs:dev を起動し、実行の記録のロックのファイルを 20 回作っては消してもサーバが落ちず、4 つのページが開けることを確かめた
+  previous_event_id: reg_2f4a8098f2714742b6f6b5fa599bb464

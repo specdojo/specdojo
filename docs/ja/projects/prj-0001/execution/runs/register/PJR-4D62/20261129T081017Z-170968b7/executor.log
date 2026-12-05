@@ -1,0 +1,23 @@
+`docs-editing-guide` と `remote-host-development-guide` の記述を今の実装に合わせて直しました。個票の作業内容と対応結果も更新しました。実行したのは Prettier の整形と `npm run validate:history-links` です。`validate:history-links` は、出力の末尾 5 行がすべて `valid` で、失敗の表示はありませんでした。`lint:md` などの親検証は親 runner の結果を正とします。
+
+E2〜E6 と R1〜R5 は、`--help`、`package.json`、`lefthook.yml`、workflow、provider の settings と突き合わせてから直しました。
+
+**`docs-editing-guide`**
+- E2: VSIX の手順は SpecDojo 本体のリポジトリでだけ動くと明記しました。本体を持たない利用者向けの手順は、Marketplace 公開まで無いと書きました。
+- E3: D2 の検査の段落を「`lint:d2`・`check`・`lefthook.yml`・`exec-defaults.yaml`・`deploy.yml` へ反映済み」に直しました。
+- E4: 別のガイドのように読める参照を、本ガイド内の章名で指す書き方にしました。Prettier の記述は「使っているリポジトリ」に限りました。
+- E5: markdownlint（記法）と remark（frontmatter・文書構成の schema）の使い分けを足しました。検証コマンドは `specdojo-docs-lint` の `markdownlint`・`remark`・`glossary-references` に揃えました。
+- E6: `@mermaid-js/mermaid-cli ^12.0.0` と `layout: elk` を確かめました。記述と一致するため変更なしです。
+
+**`remote-host-development-guide`**
+- R1: 既定は人が再開し、`watch.remedies` で選んだ種類だけ見張りが自動で再開すると追記しました。
+- R2: 導入前の確認として `specdojo doctor --devcontainer --tmux` を案内しました。
+- R3: `remoteEnv` と `shutdownAction` の 2 節は削らず、旧版向けと冒頭に明記して残しました。
+- R4: E2E の節を、SpecDojo 本体の開発者向けと明示しました。
+- R5: Claude の edit・report・review の settings は `gh` を拒否し、orchestrator は読み取りだけ許可しています。Codex は全 `gh` を禁止しています。記述と一致するため変更なしです。
+
+個票の対応結果に、判断した点（remark の推奨維持、R3 の節を残したこと、Marketplace の扱い）と「CHANGELOG に書く事項」（なし）を書きました。個票を Prettier で整形したところ、個票が一度ディスク上で変わった旨の通知が出ました。整形による変更で、内容は上記のとおりです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"docs-editing-guide（E2〜E5）と remote-host-development-guide（R1〜R4）を実装に合わせて修正し、個票の作業内容・対応結果を更新した。E6・R5 は突き合わせの結果、記述が正しく変更なし。","handoff":["判断: remark を schema 検査の唯一の手段として推奨維持し、markdownlint との使い分けを docs-editing-guide に追記した。","判断: R3（remoteEnv・shutdownAction の 2 節）は削らず旧版向けと明記して残した。","未確認: SpecDojo 拡張の Marketplace 公開状況は外部の状態で確かめられないため、既存の「公開していない」の記述を維持した。公開時は 1.1 節の手順の差し替えが要る。","E6（Mermaid 12・ELK 既定）と R5（gh の権限）は突き合わせの結果、記述が実装と一致するため変更なし。","CHANGELOG に書く事項: なし。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/guides/docs-editing-guide.md docs/ja/specdojo/guides/remote-host-development-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-4d62-guides-fix-docs-editing-remote.md","status":"passed","summary":"整形済み。guide 2 本は変更なし、個票のみ整形された。"},{"command":"npm run validate:history-links","status":"passed","summary":"出力の末尾 5 行はすべて valid で、失敗の表示なし。"}]}
+</specdojo_executor_evidence>

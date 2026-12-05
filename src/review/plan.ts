@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { dump, load } from "../shared/yaml.js";
 import { resolveSpecdojoPath } from "../docs/template-resolution.js";
 import {
@@ -382,7 +383,8 @@ export function scaffoldViewpoints(opts: {
   if (existsSync(outputPath) && !force) return { written: false, skipped: true };
 
   const doc = buildViewpointsOverlay(commonPath, projectId);
-  const dir = outputPath.includes("/") ? outputPath.slice(0, outputPath.lastIndexOf("/")) : ".";
+  // dirname also splits Windows paths, which use `\` as the separator.
+  const dir = dirname(outputPath);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 
   writeFileSync(outputPath, dump(doc, { lineWidth: 120, noRefs: true }), "utf8");

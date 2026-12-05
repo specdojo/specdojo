@@ -60,7 +60,8 @@ describe("writeLocalTmuxScript", () => {
 
       const written = path.join(repoRoot, LOCAL_TMUX_SCRIPT);
       expect(await readFile(written, "utf8")).toContain("tmux new-session -d -s");
-      expect((await stat(written)).mode & 0o111).not.toBe(0);
+      // Windows files have no execute bit.
+      if (process.platform !== "win32") expect((await stat(written)).mode & 0o111).not.toBe(0);
     } finally {
       await rm(repoRoot, { recursive: true, force: true });
     }

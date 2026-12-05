@@ -20,6 +20,7 @@ import { readRegisterEventsFromContent, registerEventFilePath } from "../registe
 import type { PjrItem } from "../register/item.js";
 import { buildEvent, foldEventsToState, readAllEventFiles, writeEventFile } from "./events.js";
 import { listQueueRecords, queueLockPath, type QueueRecord } from "./queue.js";
+import { resolveRunRecordRef } from "../shared/run-records.js";
 import { buildInitialStateFromStrategy } from "./schedule/initial.js";
 import type { ExecEventV1 } from "./types.js";
 import {
@@ -369,7 +370,9 @@ export function collectScheduleObservations(
         ...(block && !meta?.pipeline_stage && meta?.limit_deferred === undefined
           ? { manual: true }
           : {}),
-        logs: evidence ? readRunLogs(dirname(resolve(context.root, evidence)), context.root) : [],
+        logs: evidence
+          ? readRunLogs(dirname(resolveRunRecordRef(resolve(context.root, evidence))), context.root)
+          : [],
       });
     } else if (state.state === "doing" && !context.runLive && isStale(context, state.last_ts)) {
       observations.push({
@@ -386,13 +389,19 @@ export function collectScheduleObservations(
   return observations;
 }
 
+function runOrderKey(name: string): string {
+  return name.match(/\d{8}T\d{6}/u)?.[0] ?? name;
+}
+
 function latestRegisterRunDir(executionPath: string, id: string): string | undefined {
   const directory = join(executionPath, "runs", "register", id);
   if (!existsSync(directory)) return undefined;
   const runs = readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .sort();
+    // Order by the run's UTC so short (`<UTC>-<rand>`) and legacy (`pjr-…-<UTC>-<rand>`)
+    // directories of one item compare by time, not by the repeated item ID (PJR-ZXC8).
+    .sort((a, b) => runOrderKey(a).localeCompare(runOrderKey(b)) || a.localeCompare(b));
   const last = runs[runs.length - 1];
   return last ? join(directory, last) : undefined;
 }

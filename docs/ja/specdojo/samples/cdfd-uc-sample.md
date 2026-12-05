@@ -69,23 +69,41 @@ specdojo:
 在庫が承認済みの補充依頼を仕入へ渡し、仕入が入荷数量・受入結果を記録して、販売が売場商品を引き受ける。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  process: {
+  process_purchasing: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_sales: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
+      font-color: "#000000"
+    }
+  }
+  process_inventory: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
       font-color: "#000000"
     }
   }
   event: {
     shape: hexagon
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      fill: "#fffde7"
+      stroke: "#f9a825"
       font-color: "#000000"
     }
   }
@@ -114,34 +132,66 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_purchasing: {
+    style: {
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_sales: {
+    style: {
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
+  flow_inventory: {
+    style: {
+      stroke: "#7b1fa2"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
   material_flow: {
     style: {
-      stroke-width: 3
+      stroke: "#6d4c41"
+      stroke-width: 4
+    }
+  }
+  event_flow: {
+    style: {
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
     }
   }
 }
 
 start: "⚡ 在庫が補充基準を\n下回った" { class: event }
-inventory: "📦 在庫\nP-05〜P-06" { class: process }
-purchasing: "🚚 仕入\nP-01〜P-02" { class: process }
-sales: "🛒 販売\nP-03〜P-04" { class: process }
-end: "⚡ 販売が売場商品を\n扱える" { class: event }
+inventory: "📦 在庫\nP-05〜P-06" { class: process_inventory }
+purchasing: "🚚 仕入\nP-01〜P-02" { class: process_purchasing }
+sales: "🛒 販売\nP-03〜P-04" { class: process_sales }
 product_master: "📐 商品台帳" { class: store_master }
 inventory_record: "📒 在庫記録" { class: store_transaction }
 purchase_record: "📒 仕入記録" { class: store_transaction }
 display_shelf: "🏬 売場棚" { class: physical_store }
+end: "⚡ 販売が売場商品を\n扱える" { class: event }
 
-start -> inventory: "起動条件"
-product_master -> inventory: "補充基準"
-product_master -> purchasing: "仕入先・発注単位"
-inventory_record -> inventory: "在庫数量"
-inventory -> purchasing: "補充依頼（商品・数量・承認）"
-purchasing -> purchase_record: "発注・受入結果"
-inventory_record <- purchasing: "入荷数量"
+start -> inventory: "起動条件" { class: event_flow }
+product_master -> inventory: "補充基準" { class: read_flow }
+inventory_record -> inventory: "在庫数量" { class: read_flow }
+inventory -> purchasing: "補充依頼（商品・数量・承認）" { class: flow_inventory }
+product_master -> purchasing: "仕入先・発注単位" { class: read_flow }
+purchasing -> purchase_record: "発注・受入結果" { class: flow_purchasing }
+purchasing -> inventory_record: "入荷数量" { class: flow_purchasing }
 purchasing -> display_shelf: "受入品" { class: material_flow }
-purchasing -> sales: "入荷数量・受入結果"
+purchasing -> sales: "入荷数量・受入結果" { class: flow_purchasing }
 display_shelf -> sales: "売場商品" { class: material_flow }
-sales -> end: "販売対象の引受結果"
+sales -> end: "販売対象の引受結果" { class: flow_sales }
 ```
 
 凡例は [[specdojo:cdfd-overview-sample|全体概要]] の「凡例（本プロダクト共通）」を参照する。次の図でも、在庫・仕入・販売は同じ代表ノードを使う。
@@ -151,28 +201,64 @@ sales -> end: "販売対象の引受結果"
 仕入は補充依頼の不足を在庫へ返し、販売は受入結果や売場配置の不一致を仕入へ返す。返された側は、補完・再判断した情報を再提示する。
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  process: {
+  process_purchasing: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_sales: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      stroke: "#1565c0"
       font-color: "#000000"
+    }
+  }
+  process_inventory: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
+      font-color: "#000000"
+    }
+  }
+  flow_purchasing: {
+    style: {
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_sales: {
+    style: {
+      stroke: "#1565c0"
+      stroke-width: 2
+    }
+  }
+  flow_inventory: {
+    style: {
+      stroke: "#7b1fa2"
+      stroke-width: 2
     }
   }
 }
 
-inventory: "📦 在庫\nP-05〜P-06" { class: process }
-purchasing: "🚚 仕入\nP-01〜P-02" { class: process }
-sales: "🛒 販売\nP-03〜P-04" { class: process }
+inventory: "📦 在庫\nP-05〜P-06" { class: process_inventory }
+purchasing: "🚚 仕入\nP-01〜P-02" { class: process_purchasing }
+sales: "🛒 販売\nP-03〜P-04" { class: process_sales }
 
-inventory <- purchasing: "不足項目・商品候補・現在庫・補充基準"
-inventory -> purchasing: "修正・再承認済みの補充依頼"
-purchasing <- sales: "数量の差異・未確定の受入結果・配置状況"
-purchasing -> sales: "照合・配置確認済みの入荷数量・受入結果"
+purchasing -> inventory: "不足項目・商品候補・現在庫・補充基準" { class: flow_purchasing }
+inventory -> purchasing: "修正・再承認済みの補充依頼" { class: flow_inventory }
+sales -> purchasing: "数量の差異・未確定の受入結果・配置状況" { class: flow_sales }
+purchasing -> sales: "照合・配置確認済みの入荷数量・受入結果" { class: flow_purchasing }
 ```
 
 凡例は [[specdojo:cdfd-overview-sample|全体概要]] を参照する。この図は例外時に戻る情報の線だけを描く。データストアと商品の流れは通常の図に、各グループ内部の例外は役割表の参照先に委ねる。

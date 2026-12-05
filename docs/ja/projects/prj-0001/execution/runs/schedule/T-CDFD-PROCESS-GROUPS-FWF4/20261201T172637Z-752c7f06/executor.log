@@ -1,0 +1,34 @@
+Orchestrator（P-14）のプロセスグループ別 CDFD がまだなかったので、`docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md` を新規に作成しました。Prettier と markdownlint は通っています。D2 の図は手元でコンパイルできていないため、図の構文は親 runner の `npm run lint:d2` で初めて確かめられます。
+
+**文書の中身**
+- **プロセス**: 4 つに分けました。
+  - `P-14-01` 運転の開始（必須）
+  - `P-14-02` 要求の決定（条件付き。対話型の運転だけ）
+  - `P-14-03` 要求の発行と結果の受け取り（必須）
+  - `P-14-04` 引き継ぎの記録（条件付き。対話型の運転だけ）
+
+  対話型の運転と自動運転は、どちらも `P-14-03` という同じプロセスで要求を出します。自動運転は `P-14-02` を通らず、routine 系に定時の起動を渡します。
+- **データストア**: 直接読み書きするのは稼働構成（参照）、Kata（参照）、登録簿（参照と更新）、実行記録（参照）です。6 つのグループへの要求は図と委譲表でグループ外の受け渡しとして示しました。
+- **主要例外**: `E-14-01`〜`E-14-05` で、対象プロジェクトが決まらない場合、承認待ち、実行ロックの競合、要求先の失敗、実行に使う SpecDojo 本体が古い場合を扱います。それぞれ検出条件と再開条件を書きました。
+- **状態遷移**: 登録簿の引き継ぎと判断待ちだけで、`stsd-register-entry` を参照しています。
+
+**判断の根拠**
+- `src/commands/orchestrator.ts` と `.claude/agents/specdojo-orchestrator.md` で確認できた動作は文書に反映しました。プロジェクトの決め方、宣言されたリポジトリだけを扱うこと、承認してから実行すること、引き継ぎと判断待ちの記録、ロックへの並び方です。
+- `src/routine/routine.ts` は定期実行の要否判定・多重起動ロック・busy 時の流し直しで、内容は routine 系の `P-05-02`/`P-05-03` に当たります。依存文書の `cdfd-routine` に合わせて、この判定は routine 系の責務のままにしました。
+
+**未決事項（文書の 9 章に記載）**
+- 実行機会の判定は routine 系と Orchestrator のどちらの責務か。`cdfd-uc-routine` は Orchestrator に委ねていて、扱いが食い違っています。
+- 全体概要の図にある稼働構成への「承認済構成」の書き込みを、`P-14` の責務とするか、`P-12-04` の責務とするか。
+- 定時の起動を誰が発行するか。
+
+**全体概要とのずれ（全体概要は変更していません）**
+- 全体概要の Orchestrator の図には、Kata の参照の線がありません。
+- 同じ図では、稼働構成への書き込みが `P-14` の直接の書き込みになっています。
+
+**調べていない範囲**
+- `orchestrator.ts` から登録されている `night-orchestrator`・`orchestrator-handoff`・`watch-scan`・`nightly-integration-tests` の中身は読んでいません。
+- 定時の起動を出す外部スケジューラの設定も確認していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-orchestrator.md を新設した（判断: 新設）。P-14 を 4 プロセス（P-14-01〜04）に分け、対話型の運転と自動運転は同じ P-14-03 で要求を出すと示した。データストアは稼働構成・Kata の参照、登録簿の参照・更新、実行記録の参照で、6 グループへの要求は図と委譲表でグループ外の受け渡しとして示した。主要例外 E-14-01〜05 にはロック競合・要求先の失敗・承認待ちを含め、検出条件と再開条件を書いた。evidence 3 件は全部読んだ。routine.ts の要否判定は cdfd-routine に合わせて routine 系の責務のままにした。D2 の図は手元でコンパイルできておらず、構文の確認は親 runner の lint:d2 による。","handoff":["乖離: 全体概要（cdfd-overview）の「Orchestrator による PDCA の調整」の図には orchestrator -> config「承認済構成」の線がある。一方 cdfd-project-config では、反映は P-12-04（担当: 人・対話型 Orchestrator）が行う。本書は稼働構成を参照だけとし、未決事項に載せた。全体概要の図を直すか、P-14 の責務とするかは ARC が判断する。","乖離: 実装（.claude/agents/specdojo-orchestrator.md）ではオーケストレーターが Kata（agent 向けの skill）を読む。全体概要の図 5.3 には Kata の参照の線がない。本書のデータストアには Kata（参照）を入れた。全体概要へ線を足すかどうかは後続の review で確かめる。","未決（引き継ぎ）: cdfd-routine の未決事項にある、実行機会の判定（時期・取りこぼし・busy）を routine 系と Orchestrator のどちらの責務とするかを本書で決めず、cdfd-routine に合わせて routine 系に置いた。決定時期は「本書の確定時」で、決定者は PM・ARC。カタログでは src/routine/routine.ts の evidence の目的が「自動運転での定期実行の due 判定と起動」となっており、決定に応じてカタログの evidence_refs の目的も見直す候補になる。","未確認範囲: orchestrator.ts から登録される night-orchestrator.ts・orchestrator-handoff.ts・watch-scan.ts・nightly-integration-tests.ts は evidence_refs の外にあり、読んでいない。定時の起動を出す外部スケジューラの設定も確認していない。自動運転の起動元と停止・再開の定め方は未決事項に載せた。","未確認範囲: D2 の図は手元でコンパイルできていない（tmp を使う複合コマンドが承認制限で実行できなかった）。図の構文は親 runner の npm run lint:d2 の結果を正とする。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md","status":"passed","summary":"対象ファイルを整形した（表の列幅をそろえた）"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴ファイルは変更していない","reason":"変更は docs/ja/product 配下の成果物だけで、plan・result・個票は変更していない"},{"command":"npm run validate:catalog","status":"not_applicable","summary":"カタログ・docs/ja/projects 配下の成果物は変更していない","reason":"変更は docs/ja/product 配下だけで、docs/ja/projects/ 配下の成果物は変更していない"}]}
+</specdojo_executor_evidence>

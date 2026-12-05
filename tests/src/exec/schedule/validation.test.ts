@@ -203,6 +203,55 @@ describe("findEditedGeneratedTracks", () => {
     expect(findEditedGeneratedTracks(dir, dir)).toEqual([]);
   });
 
+  it.each(["T-LAUNCH-doc-090", "T-LAUNCH-8CX4", "T-H01234567-0123456789abcdef"])(
+    "compares saved ID %s without hiding a direct agent edit",
+    (id) => {
+      writeStrategy(undefined);
+      writeGeneratedTrack();
+      const doc = load(readFileSync(trackPath, "utf8")) as {
+        tasks: Array<Record<string, unknown>>;
+      };
+      doc.tasks[0].id = id;
+      writeFileSync(trackPath, dump(doc), "utf8");
+      touchTrackNewer();
+
+      expect(findEditedGeneratedTracks(dir, dir)).toEqual([]);
+      writeGeneratedTrack();
+      expect(findEditedGeneratedTracks(dir, dir)).toEqual([]);
+
+      editTrackAgent("edited-executor");
+      expect(findEditedGeneratedTracks(dir, dir)).toEqual([
+        {
+          track: "launch",
+          strategyFile: strategyPath,
+          trackFile: trackPath,
+          differences: [`${id}: agent`],
+        },
+      ]);
+    },
+  );
+
+  it.each([
+    { field: "depends_on", value: ["T-LAUNCH-other-090"] },
+    { field: "duration_days", value: 99 },
+  ])("still detects $field edits in a track with implicit IDs", ({ field, value }) => {
+    writeStrategy(undefined);
+    writeGeneratedTrack();
+    const doc = load(readFileSync(trackPath, "utf8")) as { tasks: Array<Record<string, unknown>> };
+    doc.tasks[0][field] = value;
+    writeFileSync(trackPath, dump(doc), "utf8");
+    touchTrackNewer();
+
+    expect(findEditedGeneratedTracks(dir, dir)).toEqual([
+      {
+        track: "launch",
+        strategyFile: strategyPath,
+        trackFile: trackPath,
+        differences: [`doc-090 phase_set=review: ${field}`],
+      },
+    ]);
+  });
+
   it("reports the task and field of an agent edited directly into the track", () => {
     writeStrategy(undefined);
     writeGeneratedTrack();

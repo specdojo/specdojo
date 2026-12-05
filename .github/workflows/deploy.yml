@@ -119,6 +119,8 @@ jobs:
               const fs = require("node:fs");
               const file = ".specdojo/specdojo.config.json";
               const config = JSON.parse(fs.readFileSync(file, "utf8"));
+              // 同じ ID を external_projects にも持つと設定の検査で止まるため、重ねるビルドでは外す。
+              if (config.external_projects) delete config.external_projects["prj-0002"];
               config.projects["prj-0002"] = {
                 base_path: "docs/ja/projects/prj-0002",
                 project_register_path: "controls/project-register",

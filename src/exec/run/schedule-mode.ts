@@ -652,7 +652,14 @@ export async function runManualMode(opts: RunOpts): Promise<void> {
       inReadySnapshot = true;
     }
   }
-  // If task not in ready.json (e.g. already "doing"), derive local_id from task id pattern.
+  // Compact IDs carry no deliverable name. Recover explicit metadata for doing/blocked tasks.
+  if (!inReadySnapshot) {
+    const node = buildScheduleIndex(schedulePath).nodes.get(taskId);
+    if (node?.kind === "task") {
+      task = { ...task, ...node };
+    }
+  }
+  // Legacy tasks without explicit metadata can still derive local_id from their ID.
   if (!task.local_id) {
     const parts = taskId.split("-");
     const localId = extractLocalId(taskId);

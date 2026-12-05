@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-HFR7",
+  "run_id": "pjr-hfr7-20261203T131448Z-166d2869",
+  "updated_at": "2026-12-03T13:19:39.363Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-03T13:16:03.556Z",
+      "completed_at": "2026-12-03T13:19:02.601Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261203T131448Z-166d2869/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-03T13:19:19.879Z",
+      "completed_at": "2026-12-03T13:19:19.879Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261203T131448Z-166d2869/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-03T13:15:22.549Z",
+      "completed_at": "2026-12-03T13:16:03.553Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-03T13:19:19.890Z",
+      "completed_at": "2026-12-03T13:19:39.363Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261203T131448Z-166d2869/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HFR7/20261203T131448Z-166d2869/result.md"
+  }
+}

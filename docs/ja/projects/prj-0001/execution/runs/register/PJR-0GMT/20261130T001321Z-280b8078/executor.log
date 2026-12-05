@@ -1,0 +1,30 @@
+PJR-0GMT の改訂を終えました。テストの段の rulebook と sample 22 本を、対象別の文書をテストコードとテストのレポートから生成する方針に改めています。ただし、生成の手順は手作業の手順として書いてあり、実際の生成コマンド（PJR-32BZ）はまだありません。
+
+**変更したファイル**
+- rulebook 11 本:
+  - 対象別（`utc`・`itc`・`etc`・`stc`・`atc` の `-rulebook.md`）は全面改訂し、生成のビューの形にしました。章は「概要」「生成の前提」「テストの一覧」「実行結果のサマリ」「自動化しないテストのケース」です（etc だけ任意の「実行運用メモ」があります）。手で書くのは自動化しないテストのケースだけです。「トレース」の表、`trace_key`、自動化したテストの `case_id`・`perspective_key` はやめました。
+  - 概要（5 本の `-index-rulebook.md`）は、「ケース表の共通カラム」の章を「テストコードの共通規則」に置き換えました。分割基準の章には対象の表（根拠仕様または確かめる要求項目、テストコードの場所）を足しました。総合・受入は `@req:` tag と優先度の tag（`@p0`〜`@p2`）を規則にしています。
+  - `tsp-index-rulebook.md` は、SSOT の分担、位置づけの図、単体テストの範囲、自動化・回帰方針の要件を改めました。
+- 単体テストに、1 つの画面の部品を描画し API・状態管理・ルーターを差し替えるテストを含めました。除外の表は「ページをまたぐ遷移・見た目の回帰」に直しています。term を部品ごとに切らない決まり（悪い例の `utc-checkout-button`）は残しました。
+- sample 11 本も上の形に合わせました。対象別の sample は生成したビューの例で、検査で見つかる例（`todo`・`fixme`・存在しない ID・`未実施`）を入れています。
+- 個票 `pjr-0gmt-test-level-rulebooks-generated.md` は作業内容・対応結果・関連ドキュメントを埋めました。決めた内容、CHANGELOG に書く事項、残課題も個票にあります。登録簿の行と個票の状態は変えていません。
+- 保護された設定と `CHANGELOG.md` は変えていません。
+
+**検証**
+- `npm run validate:history-links` は 7416 件すべて valid でした。
+- 変更したファイルは Prettier で整形しました。
+- 親の検証（lint-md など）は runner に任せています。念のため変更したファイルだけに markdownlint をかけ、エラーはありませんでした。
+
+**残っていること**
+- 型の grade はまだです。agent を起動するので、統合の後にオーケストレーターが opus で流してください。
+- 生成コマンド（PJR-32BZ）ができたら、各対象別の rulebook の `_UNDECIDED_` と「生成の手順」をコマンドの手順に置き換えます。
+- 次の食い違いは本項目の範囲外なので直していません。それぞれ別の項目で揃えることを提案します。
+  - `test-document-scope-standard` に、対象別カタログを「ケースの SSOT」「`trace_key` の一次情報」とする記述と、「ケース表の共通カラム」が残っています。
+  - `trc-requirements-to-tests-sample` は、BAC-01 と AC-01 だけを受入・総合で確かめるとしています。総合の確かめる要求項目を TSP の出口条件に合わせたため、`stc-index-sample` とは食い違います（改訂前の根拠の列とも食い違っていました）。
+  - 同じ trc の sample は SC-01・AC-03 を自動の受入テストで確かめる例ですが、`atc-sample` では手動のケースにしました。
+  - trc の rulebook の生成手順はテストコードの `@req:` tag だけを集めます。総合・受入の手動ケースの「要求」列も生成元に含めるよう、trc の rulebook と PJR-32BZ に足す必要があります。
+  - `dct-test-specs.yaml` の目録の説明は変えていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Revised the rulebooks and samples for utc, itc, etc, stc, atc (detail and index) and tsp-index so detail docs are views generated from test code and reports. Only non-automated test cases are hand-written. Unit tests now include single UI component tests. Updated the ticket's work, results and related-document sections. The kata grade is left to the orchestrator.","handoff":["Run the kata grade with the opus evaluator after integration. It launches an agent, so the executor did not run it. If it does not pass, fix it as the next round of the same item.","After PJR-32BZ implements the generator command, replace the `_UNDECIDED_` notes and the manual 'generation steps' in utc-rulebook, itc-rulebook, etc-rulebook, stc-rulebook and atc-rulebook with steps that use the command. The command name, input options and output location are still undecided.","Proposal: split off a new item to revise `test-document-scope-standard`. It still calls the detail catalogs the case SSOT and the primary source of `trace_key`, and puts the case-table common columns in `*c-index`. Out of scope for this item, so it was not changed.","Proposal: align `trc-requirements-to-tests-sample` in a follow-up to PJR-JE7C. Its stage assignment (only BAC-01 and AC-01 at acceptance and system) conflicts with the requirement items in the `stc-index-sample` target table (BAC-02, BAC-03, AC-02 and AC-05 also at system). It also verifies SC-01 and AC-03 with automated acceptance tests, while `atc-sample` treats them as non-automated cases.","Proposal: extend the generation steps in `trc-requirements-to-tests-rulebook` and the PJR-32BZ command to also collect the requirement column of non-automated system and acceptance cases, which uses the `@req:<doc>:<item>` form.","`dct-test-specs.yaml` catalog descriptions of the detail catalogs were not changed. Review them when the catalog is next updated.","CHANGELOG draft (Changed): The detail catalogs for the test stages (utc, itc, etc, stc, atc) are now views generated from test code and test reports (JUnit XML, Playwright JSON). Only non-automated test cases are hand-written. The trace table, `trace_key` and the case-table common columns were removed, and the catalog index gained a target table and common test-code rules. Unit tests now include UI component tests."],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"All 7416 history files valid, including the updated PJR-0GMT ticket"},{"command":"npx prettier --write (changed rulebooks, samples and ticket)","status":"passed","summary":"Formatted the 22 changed docs and the ticket; no errors"}]}
+</specdojo_executor_evidence>

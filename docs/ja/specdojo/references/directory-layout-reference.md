@@ -25,7 +25,7 @@ SpecDojo Unit のプロジェクトドキュメントとプロダクトドキュ
 
 **詳細の参照先**
 
-- 分類・ライフサイクル・命名規約・構成方針（なぜこの配置か）は [ドキュメント構成ガイド](../guides/docs-structure-guide.md) を正本とします。本リファレンスは配置の一覧に徹します。
+- 分類・ライフサイクル・命名規約・構成方針（なぜこの配置か）は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] を正本とします。実行記録の配置は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。本リファレンスは配置の一覧に徹します。
 - 各成果物の目的・推奨ファイル名は [成果物リファレンス](deliverables-reference.md)、CLI 視点のリポジトリ構成は [遂行の技活用ガイド](../guides/waza-guide.md) を参照してください。
 
 本リファレンスのツリーは代表例です。ディレクトリ名のプレフィックス番号や横断ディレクトリの扱いなどの方針は [ドキュメント構成ガイド](../guides/docs-structure-guide.md) の `ディレクトリ・ファイルの命名ルール` と `プロジェクトドキュメントの構成` を参照してください。実際のパスは `.specdojo/specdojo.config.json` の project 設定で変更できます。
@@ -156,9 +156,15 @@ docs/
 │   │   │   │   └── job-<name>.yaml               # Job定義
 │   │   │   │
 │   │   │   ├── execution/                        # 実行管理 ※成果物カタログ管理対象外
+│   │   │   │   ├── runs/                         # 実行記録（1 run = 1 ディレクトリ）
+│   │   │   │   │   └── <出どころ>/<項目 ID>/<run ID>/ # 出どころは register / schedule / job。<run ID> の段は <UTC>-<rand>
+│   │   │   │   │       ├── plan.md               # 実行プラン
+│   │   │   │   │       ├── result.md             # 実行結果
+│   │   │   │   │       ├── evidence.json         # 検証の証跡
+│   │   │   │   │       ├── pipeline-state.json   # pipeline の再開state
+│   │   │   │   │       └── executor.log          # 段ごとのログ（reporter.log など）
+│   │   │   │   ├── conventions/                  # plan へ展開した共通規約の版
 │   │   │   │   ├── exec/                         # タスク実行ワークスペース
-│   │   │   │   │   ├── plans/                    # 実行プラン
-│   │   │   │   │   ├── results/                  # 実行結果
 │   │   │   │   │   ├── events/                   # イベントログ
 │   │   │   │   │   └── .locks/                   # 実行ロック
 │   │   │   │   ├── jobs/                         # job run履歴と派生state

@@ -1,0 +1,34 @@
+全体概要ガイド（`specdojo-overview-guide`）の 2 章を今の仕組みに合わせて直し、全章を philosophy の 2 文書と突き合わせました。個票の作業内容と対応結果も記入済みです。作業内容 4（indie による文面の確認）だけは人の作業なので `open` のまま残しています。
+
+**SpecDojo Unit と二種類の文書**
+- Unit の定義に型（Kata）を加えました。根拠は docs-structure-guide です。
+- 図は、Unit の中にプロダクトリポジトリ `app1/` とプロジェクトリポジトリ `app1-specdojo/` を置く、既定の別リポジトリ構成の形に描き直しました。
+- プロダクトリポジトリを変えるときの方法を 1 文足しました。project に `repos` を宣言し、exec の worktree 実行で統合します。
+- プロジェクトドキュメントのライフサイクルを「完了後はアーカイブする」にそろえました。
+
+**プロジェクトの基本的な流れ**
+- epic を、範囲（`domains`）・順序（`depends_on`）・期間を持つ全体計画の正本として書き、`dashboard build` で確かめる形にしました。
+- 子 todo の作り方を `--approach catalog-planning --target domain:<id>` と `--approach strategy-planning --target track:<id>` で書き、`schedule strategy generate`・`schedule build --track` で Schedule に展開する流れにしました。
+- `catalog_status` の記述は削りました。互換用 timeline の表示のための値で、strategy 作成の前提ではないからです。
+- 実行のコマンド（`exec run --auto`、`--track` で絞る、1 件なら `--task`）を書き、図に「改善点を次の項目へ」の戻りを足しました。手順 8 として、改善点の起票と maintenance 系の `approach` による型の見直しを加えています。
+
+**philosophy との突き合わせで直した 3 か所**
+- **流（Ryu）の導出:** 判断材料の「目的（`approach_rules`）」が抜けていたので足しました。register の todo は `--approach` で宣言することも書いています。
+- **基本方針の Ryu の行:** 「目的と型の整備状況に応じて」を補いました。
+- **型の役割:** 8 種類の文書のうち実践の型 4 種が、philosophy で Kata の実体とするものだと明記しました。
+
+ほかの章に食い違いはなく、確かめた結果を個票に書きました。philosophy・英語版・README・`CHANGELOG.md` は変えていません。理解の負債・CSpE・Spec道の記述も変えていません。
+
+**決めたこと（個票と `handoff` にも記載）**
+- 「成果物から実行管理への展開」の表にあった `exec run --track` も直しました。担当の 2 章の外ですが、`--track` は `--auto` と組み合わせて使う絞り込みで、事実と違っていたためです。
+- 型の種別数は、型の構成ガイドに合わせて 8 種のまま残しました。philosophy の「Kata は 4 種」との関係は本文に書きました。
+- philosophy 側に 1 文足す案と、CHANGELOG の区分（Changed）・行の文案は、個票の対応結果に書きました。
+
+**検証**
+- 変更した 2 ファイルの prettier と markdownlint は問題なしでした。
+- `npm run validate:history-links` は通りました。
+- `lint:md`・`lint:mermaid` などは親 runner の実行に任せています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"specdojo-overview-guide の「SpecDojo Unitと二種類の文書」「プロジェクトの基本的な流れ」を今の仕組みに合わせ（Unit に型を含め、図を別リポジトリ構成の配置で描き直し、epic・catalog-planning・strategy-planning・exec run --auto の流れへ改めた）、全章を philosophy の 2 文書と突き合わせて 3 か所を直した。個票の作業内容と対応結果（洗い出し表・突き合わせ表・philosophy の修正案・CHANGELOG の文案）を記入した。作業内容 4 の indie の確認は open のまま。","handoff":["作業内容 4（文面を indie が確かめる）は人の確認のため open のまま残した。","判断: 「成果物から実行管理への展開」の表の `exec run --track` / `--auto` は担当の 2 章の外だが、`--track` は `--auto` と組み合わせて使う絞り込みのため `exec run --auto`（`--track` で絞る）/ `--task` に直した。","判断: `catalog_status` は catalog-planning の todo から導く互換用 timeline・dashboard の表示の値で、strategy-planning の前提ではないため、入口の文書では触れないことにした。","判断: 型の種別数は型の構成ガイドに合わせて 8 種のまま残し、philosophy が Kata の実体とする実践の型 4 種との関係を本文に明記した（philosophy は変えない完了条件のため）。","philosophy の修正案: specdojo-philosophy の「三つの概念と役割」の表の下に、philosophy / standard / guide / reference は実践の型を支える文書で型の構成ガイドでは型の 8 種別に含める旨を 1 文足す（個票の対応結果に記載。本タスクでは未変更）。","CHANGELOG に書く事項（区分 Changed）: 全体概要ガイドの「SpecDojo Unitと二種類の文書」と「プロジェクトの基本的な流れ」を今の仕組みに合わせました。Unit に型を含め、図を別リポジトリ構成の配置で描き直し、epic・`catalog-planning`・`strategy-planning`・`exec run --auto` による流れに改めました。あわせて流（Ryu）の導出と型の 4 種・8 種の関係を SpecDojo の考え方とそろえました（PJR-R6XC）。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/guides/specdojo-overview-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-r6xc-overview-guide-refresh-against-philosophy.md","status":"passed","summary":"変更した 2 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-r6xc-overview-guide-refresh-against-philosophy.md docs/ja/specdojo/guides/specdojo-overview-guide.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0。違反なし"}]}
+</specdojo_executor_evidence>

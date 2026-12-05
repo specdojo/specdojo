@@ -62,6 +62,69 @@ function commit(root: string, content: string): string {
 }
 
 describe("guarded-push with a local bare remote", () => {
+  it("pushes matching expected tips for new and existing branches", async () => {
+    await fixture(async (root, remote) => {
+      const options = { project: "p", cwd: root, branch: "project/p/develop" };
+      const initial = git(root, "rev-parse", "HEAD");
+      expect(await runGuardedPush({ ...options, expect: initial })).toBe(0);
+      expect(git(remote, "rev-parse", "refs/heads/project/p/develop")).toBe(initial);
+      const tip = commit(root, "approved");
+      git(root, "switch", "-c", "feature/p/unapproved");
+      commit(root, "unapproved on another branch");
+      expect(await runGuardedPush({ ...options, expect: tip })).toBe(0);
+      expect(git(remote, "rev-parse", "refs/heads/project/p/develop")).toBe(tip);
+    });
+  });
+
+  it("prints a reusable dry-run tip and refuses extra commits after approval", async () => {
+    await fixture(async (root, remote) => {
+      const options = { project: "p", cwd: root };
+      await runGuardedPush(options);
+      const approved = commit(root, "approved");
+      const output = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      try {
+        expect(await runGuardedPush({ ...options, dryRun: true })).toBe(0);
+        const shown = output.mock.calls.map(([line]) => String(line)).join("");
+        const expected = /^Tip: ([a-f0-9]+)$/mu.exec(shown)?.[1];
+        expect(expected).toBe(approved);
+        const refs = git(remote, "for-each-ref");
+        commit(root, "unapproved 1");
+        const actual = commit(root, "unapproved 2");
+        for (const dryRun of [false, true]) {
+          await expect(runGuardedPush({ ...options, expect: expected, dryRun })).rejects.toThrow(
+            `Expected: ${approved}\nActual: ${actual}\nCommits between (symmetric difference): 2`,
+          );
+          expect(git(remote, "for-each-ref")).toBe(refs);
+        }
+      } finally {
+        output.mockRestore();
+      }
+    });
+  });
+
+  it("counts both sides of divergent tips and refuses unavailable expected commits", async () => {
+    await fixture(async (root, remote) => {
+      const initial = git(root, "rev-parse", "HEAD");
+      git(root, "switch", "-c", "feature/p/approved");
+      const approved = commit(root, "approved side");
+      git(root, "switch", "project/p/develop");
+      const actual = commit(root, "actual side");
+      const options = { project: "p", cwd: root, expect: approved };
+      await expect(runGuardedPush(options)).rejects.toThrow(
+        `Expected: ${approved}\nActual: ${actual}\nCommits between (symmetric difference): 2`,
+      );
+      await expect(runGuardedPush({ ...options, expect: initial })).rejects.toThrow(
+        "Commits between (symmetric difference): 1",
+      );
+      for (const expected of ["0".repeat(40), git(root, "rev-parse", "HEAD^{tree}")]) {
+        await expect(runGuardedPush({ ...options, expect: expected })).rejects.toThrow(
+          `Expected: ${expected}\nActual: ${actual}\nCommits between (symmetric difference): unavailable`,
+        );
+      }
+      expect(git(remote, "for-each-ref")).toBe("");
+    });
+  });
+
   it("creates develop and feature refs, ignores configured mirror/refspec/tag pushes, and shows the range", async () => {
     await fixture(async (root, remote) => {
       const output = vi.spyOn(process.stdout, "write");
@@ -146,27 +209,36 @@ describe("guarded-push with a local bare remote", () => {
     });
   });
 
-  it("sends the displayed commit even when a local branch changes before push", async () => {
-    await fixture(async (root, remote) => {
-      const displayed = git(root, "rev-parse", "HEAD");
-      let changed = false;
-      const output = vi.spyOn(process.stdout, "write").mockImplementation((line) => {
-        if (!changed && String(line).startsWith("Branch:")) {
-          changed = true;
-          commit(root, "changed after inspection");
+  it.each([false, true])(
+    "pins the displayed commit when a branch moves (expect: %s)",
+    async (checkExpected) => {
+      await fixture(async (root, remote) => {
+        const displayed = git(root, "rev-parse", "HEAD");
+        let changed = false;
+        const output = vi.spyOn(process.stdout, "write").mockImplementation((line) => {
+          if (!changed && String(line).startsWith("Branch:")) {
+            changed = true;
+            commit(root, "changed after inspection");
+          }
+          return true;
+        });
+        try {
+          expect(
+            await runGuardedPush({
+              project: "p",
+              cwd: root,
+              expect: checkExpected ? displayed : undefined,
+            }),
+          ).toBe(0);
+          expect(changed).toBe(true);
+          expect(git(root, "rev-parse", "HEAD")).not.toBe(displayed);
+          expect(git(remote, "rev-parse", "refs/heads/project/p/develop")).toBe(displayed);
+        } finally {
+          output.mockRestore();
         }
-        return true;
       });
-      try {
-        expect(await runGuardedPush({ project: "p", cwd: root })).toBe(0);
-        expect(changed).toBe(true);
-        expect(git(root, "rev-parse", "HEAD")).not.toBe(displayed);
-        expect(git(remote, "rev-parse", "refs/heads/project/p/develop")).toBe(displayed);
-      } finally {
-        output.mockRestore();
-      }
-    });
-  });
+    },
+  );
 
   it("rejects a remote tip not in local history, even when tracking refs claim otherwise", async () => {
     await fixture(async (root, remote) => {
@@ -203,43 +275,61 @@ describe("guarded-push with a local bare remote", () => {
     });
   });
 
-  it("queues behind the same lifecycle lock as runner writes", async () => {
-    await fixture(async (root, remote) => {
-      const holder = await acquirePoolSlot(registerLifecyclePoolPath(join(root, "execution")), 1, {
-        actor: "runner",
-      });
-      const env = gitEnvironment();
-      delete env[AGENT_ROLE_ENV];
-      const child = spawn(
-        process.execPath,
-        ["--import", loader, entry, "guarded-push", "--project", "p"],
-        {
-          cwd: root,
-          env,
-          stdio: ["ignore", "pipe", "pipe"],
-        },
-      );
-      const exited = new Promise<number | null>((done, reject) => {
-        child.once("error", reject);
-        child.once("close", done);
-      });
-      try {
-        await new Promise<void>((done, reject) => {
-          child.stderr.on("data", (chunk: Buffer) => {
-            if (chunk.toString().includes("Waiting for the exec-lifecycle lock")) done();
-          });
-          child.once("close", () => reject(new Error("Push exited before waiting for the lock")));
+  it.each([false, true])(
+    "checks after the lifecycle lock is acquired (tip changes: %s)",
+    async (changeTip) => {
+      await fixture(async (root, remote) => {
+        const expected = git(root, "rev-parse", "HEAD");
+        const holder = await acquirePoolSlot(
+          registerLifecyclePoolPath(join(root, "execution")),
+          1,
+          {
+            actor: "runner",
+          },
+        );
+        const env = gitEnvironment();
+        delete env[AGENT_ROLE_ENV];
+        const child = spawn(
+          process.execPath,
+          ["--import", loader, entry, "guarded-push", "--project", "p", "--expect", expected],
+          {
+            cwd: root,
+            env,
+            stdio: ["ignore", "pipe", "pipe"],
+          },
+        );
+        const exited = new Promise<number | null>((done, reject) => {
+          child.once("error", reject);
+          child.once("close", done);
         });
-        expect(git(remote, "for-each-ref")).toBe("");
-      } finally {
-        releaseLock(holder);
-      }
-      expect(await exited).toBe(0);
-      expect(git(remote, "rev-parse", "refs/heads/project/p/develop")).toBe(
-        git(root, "rev-parse", "HEAD"),
-      );
-    });
-  });
+        let stderr = "";
+        child.stderr.on("data", (chunk: Buffer) => {
+          stderr += chunk.toString();
+        });
+        try {
+          await new Promise<void>((done, reject) => {
+            child.stderr.on("data", (chunk: Buffer) => {
+              if (chunk.toString().includes("Waiting for the exec-lifecycle lock")) done();
+            });
+            child.once("close", () => reject(new Error("Push exited before waiting for the lock")));
+          });
+          expect(git(remote, "for-each-ref")).toBe("");
+          if (changeTip) commit(root, "integrated while waiting");
+        } finally {
+          releaseLock(holder);
+        }
+        expect(await exited).toBe(changeTip ? 1 : 0);
+        if (changeTip) {
+          expect(stderr).toContain(
+            `Expected: ${expected}\nActual: ${git(root, "rev-parse", "HEAD")}\nCommits between (symmetric difference): 1`,
+          );
+          expect(git(remote, "for-each-ref")).toBe("");
+        } else {
+          expect(git(remote, "rev-parse", "refs/heads/project/p/develop")).toBe(expected);
+        }
+      });
+    },
+  );
 });
 
 describe("agent process role propagation", () => {

@@ -8,9 +8,11 @@ specdojo:
     - prj-0001:pjr-index
   item_type: epic
   track: kata-wave-5
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-16T13:45:55Z"
+  completed_at: "2026-11-29T22:36:35Z"
+  conclusion: 型の整備 第 5 波の子の項目はすべて終わった
   depends_on:
     - PJR-HJ3H
 ---

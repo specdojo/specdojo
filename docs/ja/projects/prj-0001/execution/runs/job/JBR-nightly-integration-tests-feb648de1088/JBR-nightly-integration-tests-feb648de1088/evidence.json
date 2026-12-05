@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "task_id": "JBR-nightly-integration-tests-feb648de1088",
+  "run_id": "JBR-nightly-integration-tests-feb648de1088",
+  "stage": {
+    "role": "executor",
+    "actor": "specdojo-runner",
+    "status": "succeeded",
+    "started_at": "2026-11-27T19:00:37.670Z",
+    "completed_at": "2026-11-27T19:03:22.328Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/execution/reports/watch-scan/watch-scan-20261126.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/watch-events.jsonl",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-track-kata-review-calibration.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/jobs/runs/JBR-exec-cycle-ec6d82a63310.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/jobs/runs/JBR-nightly-integration-tests-fc1d6ff7831c.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/jobs/runs/JBR-nightly-integration-tests-feb648de1088.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/queues/grade-qr23-then-g5dy-2026-11-27.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/queues/kra-day4-2026-11-26.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/queues/night-2026-11-27.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/queues/night2-2026-11-27.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/queues/qr23-86rk-2026-11-27.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/reports/nightly-integration-tests/nightly-integration-tests-20261126T190033Z.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/reports/nightly-integration-tests/nightly-integration-tests-20261127T190037Z.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/reports/watch-scan/watch-scan-20261127.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/reports/watch-scan/watch-scan-20261128.md",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 15,
+    "summary": ".../reports/watch-scan/watch-scan-20261126.md      | 98 +++++-----------------\n .../prj-0001/execution/watch/watch-events.jsonl    | 57 +++++++++++++\n .../sch-track-kata-review-calibration.yaml         | 66 ++++++++++-----\n 3 files changed, 121 insertions(+), 100 deletions(-)"
+  },
+  "validations": [
+    {
+      "id": "job-command",
+      "source": "runner",
+      "command": "# integration-tests\n'/usr/local/bin/node' '/workspaces/specdojo-workspace/specdojo/dist/specdojo.js' orchestrator integration-tests --project \"prj-0001\" --scheduled-at \"2026-11-27T19:00:00.000Z\"",
+      "status": "passed",
+      "summary": "exit 0"
+    }
+  ],
+  "final_message": "Runner command exit 0.",
+  "command": {
+    "shell": "/bin/sh -eu",
+    "value": "# integration-tests\n'/usr/local/bin/node' '/workspaces/specdojo-workspace/specdojo/dist/specdojo.js' orchestrator integration-tests --project \"prj-0001\" --scheduled-at \"2026-11-27T19:00:00.000Z\"",
+    "exit_code": 0,
+    "stdout_ref": "docs/ja/projects/prj-0001/execution/runs/job/JBR-nightly-integration-tests-feb648de1088/JBR-nightly-integration-tests-feb648de1088/command.stdout.log",
+    "stderr_ref": "docs/ja/projects/prj-0001/execution/runs/job/JBR-nightly-integration-tests-feb648de1088/JBR-nightly-integration-tests-feb648de1088/command.stderr.log",
+    "stdout": "{\"steps\":[{\"id\":\"integration-tests\",\"status\":\"succeeded\",\"reason\":\"command exited 0\",\"started_at\":\"2026-11-27T19:00:37.672Z\",\"completed_at\":\"2026-11-27T19:03:20.858Z\",\"exit_code\":0,\"evidence_ref\":\"docs/ja/projects/prj-0001/execution/runs/job/JBR-nightly-integration-tests-feb648de1088/JBR-nightly-integration-tests-feb648de1088/evidence.step-attempt-1-integration-tests.json\"}]}",
+    "stderr": ""
+  },
+  "log_refs": [
+    {
+      "kind": "command-stdout",
+      "path": "docs/ja/projects/prj-0001/execution/runs/job/JBR-nightly-integration-tests-feb648de1088/JBR-nightly-integration-tests-feb648de1088/command.stdout.log",
+      "bytes": 378,
+      "truncated": false
+    },
+    {
+      "kind": "command-stderr",
+      "path": "docs/ja/projects/prj-0001/execution/runs/job/JBR-nightly-integration-tests-feb648de1088/JBR-nightly-integration-tests-feb648de1088/command.stderr.log",
+      "bytes": 0,
+      "truncated": false
+    }
+  ]
+}

@@ -232,7 +232,29 @@ export function resolveGradeReferencePathsFromCatalog(
       for (const id of item.references) add(byId.get(id));
     }
   }
-  return [...selected.values()].map((item) => item.path).sort();
+  const paths = [...selected.values()].map((item) => item.path);
+  const standard = authoringStandardReferencePath(targetMetadata, target);
+  if (standard && !paths.includes(standard)) paths.push(standard);
+  return paths.sort();
+}
+
+// Kata 以外の文書の種類は、rulebook ではなく種類ごとの書き方の標準を物差しにする（PJR-100S）。
+const AUTHORING_STANDARD_DOCUMENT_TYPES = new Set(["guide", "philosophy", "standard", "reference"]);
+
+// plan の参考資料はリポジトリ内に限られるため、利用リポジトリに標準が無い場合は付けない。
+function authoringStandardReferencePath(
+  metadata: Record<string, unknown>,
+  target: string,
+): string | undefined {
+  const type = typeof metadata.type === "string" ? metadata.type.trim() : "";
+  if (!AUTHORING_STANDARD_DOCUMENT_TYPES.has(type)) return undefined;
+  const path = join(
+    specdojoRootDir(),
+    "docs/ja/specdojo/standards",
+    `${type}-authoring-standard.md`,
+  );
+  if (path === target || !existsSync(path)) return undefined;
+  return path;
 }
 
 export function resolveGradeReferencePaths(path: string): string[] {

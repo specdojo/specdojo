@@ -1,0 +1,9 @@
+{
+  "key": "queue:release-0-10-removals-2026-11-21:stopped:2026-11-21T11:57:39.857Z",
+  "target": { "kind": "queue", "id": "release-0-10-removals-2026-11-21" },
+  "night": "2026-11-28",
+  "by": "watch-diagnoser",
+  "started_at": "2026-11-28T05:00:34.887Z",
+  "status": "proposed",
+  "proposal": "**診断:** 列は第1段の失敗記録のまま停止していますが、対象の PJR-GV43 はその後に修正・統合され、完了しています。第2段の PJR-N6FQ も個票上は完了済みです。列の記録と各項目の現在の記録にずれがあるため、列をそのまま続ける必要性は確認できません。\n\n**根拠:**\n\n- [列の記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/queues/release-0-10-removals-2026-11-21.json)は、第1段の PJR-GV43 が終了コード 1 で失敗し、第2段の PJR-N6FQ が `pending` のまま `stopped` と記録しています。\n- 初回の[統合テストログ](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-GV43/20261121T113556Z-f4c85a8d/parent-validation-attempt-1-test-integration.attempt-1.log)では、削除した `where` の別名を前提とするテストなど13件が失敗しています。\n- その後の[実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-GV43/20261121T113556Z-f4c85a8d/pipeline-state.json)にはテスト修正の再開指示と統合成功があり、[PJR-GV43 のイベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-gv43.yaml)には同日 `done` への close が記録されています。\n- [PJR-N6FQ の個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-n6fq-remove-antigravity-0-10.md)も `done` です。ただし、列の第2段として完了したという記録ではありません。\n\n**次の手の案:** 両項目が完了済みであることを踏まえ、この古い列は続行せず、取消しを候補とする。実施前に、必要なら登録簿の最新状態と、この列に別途継続すべき目的が残っていないかを人が確認する。\n\n**人が決める点:** この列を不要な残存記録として取り消すか、別の事情があって保持・継続するか。今回は読み取りのみで、列や登録簿の状態は変更していません。"
+}

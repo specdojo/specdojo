@@ -1,0 +1,11 @@
+I fixed the rulebook for the 5th run and added a 5th-run note to the ticket. I did not run the type grade, which is yours to run. I did not check how the `npm run -s lint:md` and `npm run validate:history-links` runs ended. The `validate:history-links` tail shows only `valid` lines, and the `lint:md` output is not visible.
+
+**Rulebook** (`trc-requirements-to-tests-rulebook.md`): I changed step 1 of the generation procedure. It now lists only headings and table rows that carry an item ID. It says items without an ID are not detected. Missing IDs are left to the rulebook rules and review on the requirements-document side (BAC, SAC and so on). This view does not record them. I also dropped the old instruction to record them under "ギャップと対応方針". I left the sentence about the command running the procedure (the "line 48" reference) unchanged. Line 57 has no separate claim about ID-less items, so no change was needed there.
+
+**Ticket** (`pjr-je7c-trc-tests-from-tags.md`): the 5th-run note under 5.1 records this change and your decision (案 B).
+
+The sample is unchanged. I touched no protected settings or `CHANGELOG.md`.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"rulebook の生成手順 1 を、項目 ID を持つ項目だけを列挙し、ID のない項目は本ビューで記録しない形に直し、個票に 5 回目の対応を記録した。","handoff":["型の grade（opus）は executor では流していない。統合後にオーケストレーターが流し、pass でなければ記録して止める。","個票の作業内容の表 No 4（型の grade）は agent を起動するため open のまま。","項目 ID のない項目の「ギャップと対応方針」への記録を削除し、ID の付け忘れは要求文書側の rulebook の決まりとレビューで見つけるものとした（indie の判断、案 B）。"],"validations":[{"command":"npm run -s lint:md","status":"not_run","summary":"出力の末尾は validate:history-links のものだけで、lint:md の結果は確認できていない。親 runner が実行する。"},{"command":"npm run validate:history-links","status":"passed","summary":"出力の末尾に valid の行のみ。失敗の表示は確認していない。"}]}
+</specdojo_executor_evidence>

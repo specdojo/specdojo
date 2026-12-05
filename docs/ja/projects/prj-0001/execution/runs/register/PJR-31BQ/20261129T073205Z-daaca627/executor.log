@@ -1,0 +1,24 @@
+`waza-guide`、`docs-structure-guide`、`directory-layout-reference` の実行記録の置き場（`runs/`）の記述をそろえました。PJR-ECY2 の WG-1・WG-2・X-2 と、PJR-X250 の S1〜S5 をすべて直しています。`lint:md` と `validate:history-links` は親 runner が実行するため、手元では流していません。変更したファイルには prettier だけをかけ、個票が整形されました。
+
+食い違いは、今の実装と文書を確かめて、リファレンスの側が古いと判断しました。`plan-result-lifecycle-guide` と `src/exec/validate-records.ts` が `exec/plans/`・`exec/results/` を旧配置として扱っています。洗い出しの判定と実装が食い違う点はありませんでした。
+
+- **`waza-guide`**
+  - `where` の種類を 7 つにし、`playbook` を足しました。
+  - 「1版の移行期間後に削除する」の文を削りました。
+  - 標準ツリーの `execution/` を `runs/<出どころ>/<項目 ID>/<run ID>/` と `exec/{events,.locks}` に直しました。
+- **`directory-layout-reference`**
+  - `execution/` のツリーを `runs/`（`plan.md`・`result.md`・`evidence.json`・`pipeline-state.json`・ログ）、`conventions/`、`exec/{events,.locks}` に直しました。
+  - `exec/plans`・`exec/results` は削除しました。
+- **`docs-structure-guide`**
+  - 概観の木の `execution/` の注記を `runs / exec/events / grade / jobs / generated` にしました。
+  - `integration_strategy` に `ff` を足しました。
+  - 分断されていた番号付きリストを、コードブロックをリスト内に入れて直しました。
+  - prj-0001 の個票への参照を外し、grade の保存先（`execution/grade/results/`）の説明に置き換えました。
+
+変えた箇所の Markdown リンクは wikilink にしました。英語版、`CHANGELOG.md`、「実践の型」などの言い方は変えていません。個票の対応結果には、実施内容・判断の理由・「CHANGELOG に書く事項」（なし）・残課題を書き、作業内容の表の行はすべて `done` にしました。
+
+個票の「3. 完了条件」は一部が文字化けしていて、「直す」の前後の語句が欠けています。今回は読み取れた範囲で作業し、この節は直していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"waza-guide・docs-structure-guide・directory-layout-reference の runs/ 関連記述を WG-1・WG-2・X-2・S1〜S5 に沿って修正し、個票の対応結果を更新した。","handoff":["配置の正本は runs/ と判断し、リファレンス側の exec/plans・exec/results を削除した（plan-result-lifecycle-guide と src/exec/validate-records.ts が旧配置扱いのため）。","CHANGELOG に書く事項: なし（文書の記述修正のみ）。","個票の「3. 完了条件」の一部に文字化けがあり、「直す」の前後の語句が欠けている。読み取れた範囲で作業した。個票のこの節は直していない。"],"validations":[{"command":"npx prettier --write (changed md files)","status":"passed","summary":"個票のみ整形、他は unchanged"},{"command":"npm run lint:md","status":"not_run","summary":"親 runner が実行する検証のため executor では実行しない"},{"command":"npm run validate:history-links","status":"not_run","summary":"個票を変更したが、個票の変更箇所は wikilink 記法のみ。親検証に委ねる"}]}
+</specdojo_executor_evidence>

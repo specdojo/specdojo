@@ -1,0 +1,211 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-init-optional
+path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 95
+graded_at: "2026-11-30T19:22:23.048Z"
+graded_by: opus-review-executor
+content_hash: 7c3bc5efc6972cbc18dae245e4b9a10549b7963ca88ac66d1cb8b7763b3f9a40
+source_hashes:
+  catalog-entry: c7f336c700867842e8e25a8e5dbaa8b256b4b1e36c29faf442a96c1618bea90c
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 75
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 100
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 4
+    score: 100
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 1
+  minor: 4
+  note: 0
+findings:
+  - id: F001
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 79
+    anchor: >-
+      | `E-01`  | `S-01`         | 委譲に provider がない、Dev Container なしでプリセットを指定、Git hook なしで main
+      保護を指定                                                                            | 流れ全体。何も書き込まない           | ARC 
+      | 委譲に provider がない場合だけ、対話では provider を問い直す。ほかは理由を示して停止する                             | 条件を直して必須プロセスの `S-02`
+      からやり直す                                                                         |
+    message: >-
+      条件どうしの整合を確かめる場所と、その扱いが bps-init-required と食い違っている。bps-init-required は S-02 で「値の形式と条件どうしの整合を、何も書き込む前にすべて確かめる」とし、同書
+      E-01 は不整合も含めて「対話では同じ質問を再提示する」と定める。本書は29行で必須側の S-02 を「形式の確かめ」に限り、S-01（51行）と E-01（79行）で整合を確かめ、対話で問い直すのは provider
+      がない場合だけとしている。整合チェックの責務をどちらか一方に置き、対話時の扱いを src/commands/init.ts に合わせて揃える必要がある。
+    message_ja: >-
+      条件どうしの整合を確かめる場所と、その扱いが bps-init-required と食い違っている。bps-init-required は S-02 で「値の形式と条件どうしの整合を、何も書き込む前にすべて確かめる」とし、同書
+      E-01 は不整合も含めて「対話では同じ質問を再提示する」と定める。本書は29行で必須側の S-02 を「形式の確かめ」に限り、S-01（51行）と E-01（79行）で整合を確かめ、対話で問い直すのは provider
+      がない場合だけとしている。整合チェックの責務をどちらか一方に置き、対話時の扱いを src/commands/init.ts に合わせて揃える必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 62
+    anchor: >-
+      再実施は失敗した配置へ直接戻らず、必須プロセスの `S-02`
+      から同じ導入条件を再入力し、共通構成を経て本書の順序をたどる。初期化は残った稼働構成から導入条件を復元せず、今回の入力から配置先を計算する（`src/commands/init.ts`）。既存ファイルは上書きしないため、未配置分の補完と既存ファイルの修復は区別する。
+    message: >-
+      段落冒頭の「必須プロセスの S-02
+      から同じ導入条件を再入力」する説明は29行の再開条件と重複するため、3章への参照にまとめられる。今回の入力から配置先を計算することと既存ファイルを自動修復しないことは、この段落固有の情報として残す。
+    message_ja: >-
+      段落冒頭の「必須プロセスの S-02
+      から同じ導入条件を再入力」する説明は29行の再開条件と重複するため、3章への参照にまとめられる。今回の入力から配置先を計算することと既存ファイルを自動修復しないことは、この段落固有の情報として残す。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 55
+    anchor: >-
+      | `S-05`      | `P-01`        | ARC  | カタログの規模                   |
+      作る場合、共通構成に登録したカタログの場所へ索引と規模別の雛形を置く。未解決の識別子を含む成果物は除外して警告を示す                                              |
+      索引と規模に応じた各領域の雛形が作成済みまたは既存保持となり、生成エラーがない。警告だけなら除外対象を示して `S-06` へ進む。作らない場合は後から整える案内を受ける | `E-03`、`E-04`、`E-05` |
+    message: >-
+      S-05 の完了条件にある「警告だけなら除外対象を示して S-06 へ進む」は、E-05（83行）の処置と再開条件に同じ判断があり、受入表99行でも言い直されている。S-05 は E-05 の参照にとどめ、継続の規則は E-05
+      にまとめられる。
+    message_ja: >-
+      S-05 の完了条件にある「警告だけなら除外対象を示して S-06 へ進む」は、E-05（83行）の処置と再開条件に同じ判断があり、受入表99行でも言い直されている。S-05 は E-05 の参照にとどめ、継続の規則は E-05
+      にまとめられる。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 初期セットアップ・条件付きプロセス"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.89 倍（7,217 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.89 倍（7,217 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 初期セットアップ・条件付きプロセス"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,520 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 21%（1,520 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-init-optional-grade-criteria
+size_metrics:
+  characters: 7217
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.89
+  previous_characters: 6455
+  growth_ratio: 1.12
+  operations_characters: 1520
+  operations_ratio: 0.21

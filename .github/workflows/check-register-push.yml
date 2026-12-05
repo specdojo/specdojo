@@ -1,11 +1,8 @@
 name: Check register branch push
+# 登録簿の専用ブランチの push のたびには動かさない。push の前の hook（tools/check-register-push.mjs）で
+# 同じ検査を済ませ、中身は develop の push で確かめる。疑わしいときに手で起動する（indie の判断、2026-11-30）。
 on:
-  push:
-    branches:
-      # project/<id>/register は sync への移し替えが済むまで残す。
-      - "project/*/register"
-      - "project/*/sync/register"
-      - "project/*/sync/exec-events"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -28,5 +25,8 @@ jobs:
         run: |
           project="${GITHUB_REF_NAME#project/}"
           project="${project%%/*}"
+          # 手で起動したときは before が無いため --base を渡さず、統合先に無い commit を調べる。
+          base_args=()
+          if [ -n "$BEFORE" ]; then base_args=(--base "$BEFORE"); fi
           node --import tsx src/specdojo.ts register branch-check --project "$project" \
-            --commit "$GITHUB_SHA" --base "$BEFORE" --remote-ref "$GITHUB_REF"
+            --commit "$GITHUB_SHA" "${base_args[@]}" --remote-ref "$GITHUB_REF"

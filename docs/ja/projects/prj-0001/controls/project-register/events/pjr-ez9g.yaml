@@ -42,3 +42,22 @@
       from: ""
       to: "-"
   legacy_commit: 3648966bca821bf8da59d6b3d185e95f8666f7cd
+- v: 1
+  id: reg_a79537291a1e4279b525bfa947bed983
+  ts: "2026-11-29T11:35:19Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: indie の指摘（2026-11-29）で前提を確かめた。sch-strategy-data-flow.yaml は 2026-09-15 以降変わっておらず設計は未反映、cdfd-init は今の型の体系に合わず、template は exec-templates へ移っている
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-29"
+    - field: conclusion
+      from: "-"
+      to: CDFD を全体概要・ユースケース別・プロセスグループ別に組み直し、型の品質は型の grade で確かめる運用になったため、sch-strategy-data-flow.yaml に human review の関門を足す設計は古くなった。対の todo（SDXB・AQMW）は done
+  previous_event_id: reg_4d56d315bf6760ed77f32470787b273b

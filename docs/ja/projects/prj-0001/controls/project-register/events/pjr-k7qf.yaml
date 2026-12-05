@@ -41,3 +41,22 @@
     - field: derived_from
       from: ""
       to: '["PJR-P318"]'
+- v: 1
+  id: reg_95df142e740b4f57b7f8ee0f76185063
+  ts: "2026-11-30T13:51:06Z"
+  action: reject
+  actor: indie
+  from_status: open
+  to_status: rejected
+  reason: indie の判断（2026-11-30、推奨どおり）
+  changes:
+    - field: status
+      from: open
+      to: rejected
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 2026-11-20 の Dependabot の minor・patch は古くなったため、今の PR（#35・#37・#38・#39・#44・#47）の取り込みに置き換える
+  previous_event_id: reg_8709f170d2bf464ba5071a70c9c62dbb

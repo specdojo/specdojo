@@ -3,12 +3,12 @@ version: 1
 document: specdojo:atc-rulebook
 path: docs/ja/specdojo/rulebooks/atc-rulebook.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
 score: 95
-graded_at: "2026-11-23T01:43:42.652Z"
+graded_at: "2026-11-30T01:28:38.107Z"
 graded_by: opus-review-executor
-content_hash: 2a2e0e954e7aac824ed446b0d61d7389c25f5ae543e29603e5ebafa9b12a0902
+content_hash: 0dcdec7d9356e273cb66aca863017780ec5173784ed5e515cbc0cf00a7642dd6
 categories:
   purpose:
     score: 100
@@ -104,30 +104,50 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 2
+  minor: 3
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 79
-    anchor: "| 受入観点とケース            | 観点ごとに `### 6.n. 観点：<観点名>`、その下に `#### 6.n.1. 意図` と `#### 6.n.2. 条件・ケース表` を置く       |"
+    line: 122
+    anchor: >-
+      4. `npx specdojo test-docs generate --config <設定のパス>` を実行する。コマンドは対象の表の行を「概要」に写し、tag
+      と状態をレポートから読んで「テストの一覧」と「実行結果のサマリ」を生成し、tag と「要求」列から `relations.verifies` を作り、前の版の「自動化しないテストのケース」を引き継ぐ。サマリは
+      `未実施`・`判定保留` を `passed` と別の列に数える。
     message: >-
-      本文要件は観点見出しの下に意図と条件・ケース表だけを定めており、perspective_key をどこに宣言するか（sample は観点見出しの直下に「`perspective_key`: `＜key＞`」行を置いている）が
-      rulebook にも atc-index-rulebook にも定められていないため、観点見出しの直下に perspective_key の宣言行を置くことを見出し構成の受入条件に加えること。
+      「実行結果のサマリ」の表の列が定められておらず、5.1・5.2 の結果の値（`flaky` を含む 7 種）のどれを列にするかが決まっていない（sample には `flaky`
+      の列がない）ため、サマリの表の列（優先度×結果の値と合計）を本文要件に明記し、flaky の数え方も定めること。
     message_ja: >-
-      本文要件は観点見出しの下に意図と条件・ケース表だけを定めており、perspective_key をどこに宣言するか（sample は観点見出しの直下に「`perspective_key`: `＜key＞`」行を置いている）が
-      rulebook にも atc-index-rulebook にも定められていないため、観点見出しの直下に perspective_key の宣言行を置くことを見出し構成の受入条件に加えること。
+      「実行結果のサマリ」の表の列が定められておらず、5.1・5.2 の結果の値（`flaky` を含む 7 種）のどれを列にするかが決まっていない（sample には `flaky`
+      の列がない）ため、サマリの表の列（優先度×結果の値と合計）を本文要件に明記し、flaky の数え方も定めること。
   - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 127
-    anchor: >-
-      - 判断基準: 観点は `atc-index` の観点の立て方に従い、条件が複数ぶら下がる粒度にまとめ、意図を 1〜2
-      行で書くこと。ケースは代表（`P0`）、重要な分岐（`P0`・`P1`）、重大なリスク（`P0`）の順に増やし、直積を避けること。
+    line: 85
+    anchor: "- 「生成の前提」には、リリース候補版（タグ）・生成元の版（コミット）・実施期間と CI run・レポートのパスと形式・受入確認記録の参照・生成の手段（手作業かコマンドか）を書く。"
     message: >-
-      記述ガイドは観点を atc-index の観点の立て方（観点名は「名詞＋成立/保証/整合」）に従わせているのに、宣言先の sample（atc-sample.md）の観点
-      6.2「主要操作の自力完了」はこの命名に従っておらず、型の完成例が規則に反しているため、sample の観点名を「主要操作の自力完了の成立」などの形式へ揃えるか、例外を認めるなら rulebook にその条件を明記すること。
+      「生成の前提」に CI run を書くと定めているのに、宣言先の sample（atc-sample.md）の「生成の前提」の表には CI run の項目がなく完成例が規則を満たしていないため、sample に CI run
+      の行を足すか、手作業の実施では CI run を省いてよい条件を rulebook に明記すること。
     message_ja: >-
-      記述ガイドは観点を atc-index の観点の立て方（観点名は「名詞＋成立/保証/整合」）に従わせているのに、宣言先の sample（atc-sample.md）の観点
-      6.2「主要操作の自力完了」はこの命名に従っておらず、型の完成例が規則に反しているため、sample の観点名を「主要操作の自力完了の成立」などの形式へ揃えるか、例外を認めるなら rulebook にその条件を明記すること。
+      「生成の前提」に CI run を書くと定めているのに、宣言先の sample（atc-sample.md）の「生成の前提」の表には CI run の項目がなく完成例が規則を満たしていないため、sample に CI run
+      の行を足すか、手作業の実施では CI run を省いてよい条件を rulebook に明記すること。
+  - id: F003
+    severity: minor
+    rule: vp-qe-kata-conformance
+    line: 117
+    anchor: "`specdojo test-docs generate` で生成する。設定の項目・検査の種別・手で書く章の引き継ぎは、コマンドリファレンスの `test-docs` を正本とする。"
+    message: >-
+      本書は `specdojo test-docs generate` で生成すると定め、コマンドも実装済み（src/test-docs/）だが、宣言先の
+      sample（atc-sample.md）の「生成の前提」は生成の手段を「手作業（生成のコマンドは未実装）」としており rulebook・実装と食い違うため、sample
+      をコマンドによる生成の完成例に更新するか、手作業で生成する場合の扱いを rulebook に明記すること。
+    message_ja: >-
+      本書は `specdojo test-docs generate` で生成すると定め、コマンドも実装済み（src/test-docs/）だが、宣言先の
+      sample（atc-sample.md）の「生成の前提」は生成の手段を「手作業（生成のコマンドは未実装）」としており rulebook・実装と食い違うため、sample
+      をコマンドによる生成の完成例に更新するか、手作業で生成する場合の扱いを rulebook に明記すること。
+size_metrics:
+  characters: 5579
+  previous_characters: 5396
+  growth_ratio: 1.03
+  operations_characters: 0
+  operations_ratio: 0

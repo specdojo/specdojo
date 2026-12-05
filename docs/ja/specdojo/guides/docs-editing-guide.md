@@ -23,7 +23,7 @@ SpecDojo で扱うドキュメントの編集に役立つ、Visual Studio Code�
 
 **次に読む文書**
 
-- 文書の配置は [ドキュメント構成ガイド](docs-structure-guide.md)、成果物の記述内容は対象の rulebook を参照してください。
+- 文書の配置は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]、成果物の記述内容は対象の rulebook を参照してください。
 
 ## 1. VS Code 拡張を準備する
 
@@ -43,8 +43,10 @@ SpecDojo 文書そのものを VS Code 以外のエディタで編集するこ�
 
 ### 1.1. SpecDojo 拡張を VSIX から導入する
 
-現時点では SpecDojo 拡張を Marketplace で公開していないため、リポジトリのルートで次を実行して
-VSIX を作成し、VS Code へインストールします。
+現時点では SpecDojo 拡張を Marketplace で公開していないため、VSIX を作成して VS Code へインストールします。
+次の手順は `packages/vscode-specdojo` を含む SpecDojo 本体のリポジトリでだけ動きます。
+本体のリポジトリを持たない利用者向けの導入手順は、Marketplace 公開まで用意していません。
+本体のリポジトリのルートで次を実行します。
 
 ```bash
 cd packages/vscode-specdojo
@@ -61,7 +63,7 @@ SpecDojo を追加します。
 ### 1.2. SpecDojo 拡張でできること
 
 SpecDojo 拡張は、ワークスペースの `.specdojo/doc-index.json` を使って文書 ID を解決します。
-リンクが解決されない場合は、リポジトリのルートで `npx tsx src/specdojo.ts index build` を実行して
+リンクが解決されない場合は、リポジトリのルートで `npx specdojo build --only index` を実行して
 インデックスを更新してください。
 
 | 機能                   | 操作                                                                                                |
@@ -76,7 +78,7 @@ SpecDojo 拡張は、ワークスペースの `.specdojo/doc-index.json` を使�
 
 別リポジトリにある project の文書も、別名を付けず project 修飾の doc id のまま `[[prj-0002:pjr-xxxx-topic|表示名]]` と記述します。文書サイトは `external_projects` に `source_url` を宣言した project の文書を相手のリポジトリの URL へ解決し、解決できない修飾付きの id は `[[...]]` のまま表示して、id と文書のパスを警告に出します。設定と解決の規則は [[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]] の「リポジトリをまたぐ wikilink」を参照してください。
 
-表整形の詳細と Prettier を併用する場合の注意点は「Markdown 表フォーマットガイド」を参照してください。
+表整形の詳細と Prettier を併用する場合の注意点は、本ガイドの「Markdown 表フォーマットガイド」の章を参照してください。
 
 ## 2. 見出しに番号を付与
 
@@ -200,7 +202,7 @@ VS Code の拡張機能で用意されている表のフォーマッターは多
 本機能は、表内の不要な差分を最小化することに特化しています。
 
 - 列数が少ない表（5列以下が目安）については、VS Code 標準の表フォーマッターを使ってください。
-- 列数が多い表については、本機能を使ってください。なお、本プロジェクトでは Prettier を使っているため、競合を避けるには表の直前に `<!-- prettier-ignore -->` のコメントを挿入してください。
+- 列数が多い表については、本機能を使ってください。なお、Prettier を使っているリポジトリ（SpecDojo 本体など）では、競合を避けるために表の直前に `<!-- prettier-ignore -->` のコメントを挿入してください。
 
 このガイドでは、本機能の使い方と設計思想を説明します。
 
@@ -295,7 +297,7 @@ SpecDojo: Format Markdown Table
 ### 4.5. 注意事項
 
 - 標準的な GitHub Flavored Markdown の表に対応しています
-- Prettier と競合するため、この機能を使う場合は、表の直前に `<!-- prettier-ignore -->` のコメントを挿入して Prettier の整形を無効化してください
+- Prettier を使っているリポジトリでは競合するため、この機能を使う場合は、表の直前に `<!-- prettier-ignore -->` のコメントを挿入して Prettier の整形を無効化してください
 - 表以外の文章には影響しません
 
 ## 5. 文書 lint を導入する
@@ -305,6 +307,8 @@ SpecDojo の schema と文書 lint を利用するリポジトリでは、CLI �
 ```bash
 npm install --save-dev specdojo @specdojo/docs-lint
 ```
+
+`@specdojo/docs-lint` の検査は 2 系統に分かれます。Markdown の記法は `markdownlint` サブコマンド（本リポジトリの `npm run lint:md`）、frontmatter と文書構成の schema 検査は remark（`remark` サブコマンド。本リポジトリの `npm run lint:fm`）が受け持ちます。schema 検査は remark のプラグインでしか動かないため、文書の frontmatter や構成を検査したい場合は remark の設定が要ります。
 
 リポジトリルートの `.remarkrc.yaml` では、remark プラグインを公開 export から参照します。次の例は、山括弧プレースホルダ、文書構成 schema、frontmatter schema を検査する構成です。
 
@@ -332,8 +336,10 @@ plugins:
 設定内の `docs/specdojo/` または `docs/ja/specdojo/` 配下の schema がリポジトリ内にない場合、プラグインと CLI は `specdojo` パッケージに同梱された schema を解決します。検証コマンドは次のように実行します。
 
 ```bash
-npx remark "docs/**/*.{md,mdx}" --quiet --frail
+npx specdojo-docs-lint markdownlint "**/*.md"
+npx specdojo-docs-lint remark "docs/**/*.{md,mdx}" --quiet --frail
 npx specdojo-docs-lint yaml-schema --modeline
+npx specdojo-docs-lint glossary-references
 npx specdojo-docs-lint rulebook-schema-enums
 npx specdojo-docs-lint history-links
 npx specdojo-docs-lint md-content \
@@ -439,7 +445,7 @@ client -> system.api: リクエスト
 
 生成だけを行う場合は `npx specdojo-docs-site d2 .` を使います。本リポジトリの構文検査は `node tools/lint-d2.mjs`、対象を絞る場合は `node tools/lint-d2.mjs '<Markdown のパスまたは glob>'` です。開始 fence の行番号とエラーを報告し、不正な図は終了コード 1 になります。D2 を含む文書がある場合、CLI が未導入・版違いでも失敗します。ブラウザは不要です。
 
-GitHub の Markdown 表示では D2 は図に変換されないため、文書サイトで確認します。npm の `lint:d2`・`check`、commit hook とこのリポジトリの親検証設定への登録、および CI の導入設定は、保護された設定の承認・反映後に有効になります。
+GitHub の Markdown 表示では D2 は図に変換されないため、文書サイトで確認します。本リポジトリでは、npm の `lint:d2`・`check`、commit hook（`lefthook.yml`）、親検証（`.specdojo/exec-defaults.yaml` の `lint-d2`）、CI（`.github/workflows/deploy.yml`）のすべてに D2 の検査を組み込み済みです。
 
 ### 6.4. プロダクトのリポジトリの文書を取り込む
 
@@ -480,3 +486,7 @@ jobs:
 ```
 
 private のリポジトリを宣言すると、その `docs/ja/product/` の内容も公開のサイトに出ます。公開してよい文書だけを置いているか確かめ、公開しない場合は公開用のビルドでそのリポジトリを checkout しないでください（警告を出して飛ばします）。
+
+### 6.5. 文書の変更の履歴を調べる
+
+登録簿の記帳の commit が多いプロジェクトでは、`git log` だけでは文書の改変が埋もれます。`specdojo index history <doc-id>` は、その文書に関わる commit だけを、名前の変更をたどって新しい順に出します。各行の `Refs:` の項目 ID から、登録簿の個票へたどれます。記帳の commit も見たいときは `--include-register` を付けます。文書サイトの各ページへの最終更新・履歴の表示は、ビルドごとに文書数だけ git を呼ぶ負荷と、浅い clone では履歴が欠ける問題があるため、現時点では組み込まず、このコマンドで補います。

@@ -1,0 +1,44 @@
+レビューを完了しました。判定は `incomplete` です。最新の grade が DC-003 を未充足としています。成果物・result は変更せず、記録内容を reporter に引き継ぎます。
+
+<specdojo_executor_evidence>
+{
+  "completion_status": "complete",
+  "final_message": "review の確認作業を完了。review verdict は incomplete。grade は最新で needs-work / score 86、finding は blocker 0・major 6・minor 1・note 0。DC-001・DC-002・DC-004 は grade の充足判定を採用し、DC-003 の未充足により完了不可とした。成果物の再評価や finding の追加は行っていない。確認できなかった範囲: 実際の init・update の実行、障害からの再開、人間の承認・登録簿への記録・統合後検証の運用、列挙された4ファイルの呼び出し先内部。成果物・実装・result は変更していない。",
+  "handoff": [
+    "reporter は review result の必須5章を記入し、decision の verdict を incomplete とする。executor 段階の指定に従い result は未編集。review 自体は完了しており、completion_status の complete は対象タスクの受入可能を意味しない。",
+    "評価結果の確認: サイドカーは docs/ja/projects/prj-0001/execution/grade/results/cdfd-project-config.yaml。grade list の --changed-only・--dependency-changed・--incomplete を開始時と判定直前に各1回実行し、全6回とも終了コード0・標準出力なし。評価対象や依存変更、未完了パイプラインは検出されなかった。サイドカーの verdict は needs-work、score 86、graded_at は 2026-12-01T19:00:49.790Z、finding_counts は blocker 0 / major 6 / minor 1 / note 0。",
+    "判断根拠: [[cdfd-project-config]] の作成は commit 19e8193124 と実ファイルで確認した。commit 0772b19c73 の対象文書差分はプロセス領域冒頭の重複1文削除だけである。先行記録は [[prj-0001:xer-t-cdfd-process-groups-b7e5-20261201t165434z-4d859bbb]]、[[prj-0001:xer-t-cdfd-process-groups-ejg1-20261201t174807z-b8d3b572]]、[[prj-0001:xer-t-cdfd-process-groups-k9yg-20261201t182633z-c2a8c6ce]]。各実行の evidence.json で親 runner の適用検査成功を確認した。対象外の成果物変更は確認されず、今回の git diff も空だった。",
+    "完了条件: grade の done_criteria と詳細サイドカーを読み、充足3/4、DC-003 のみ未充足という確定済み判定を採用した。F001・F003〜F007 が扱う部分配置後の再開条件の問題は DC-003 に直接関係するため、complete-with-findings にはできない。F002 は minor の改善事項として保持する。既存 finding を再評価・再起票しない。",
+    "未充足事項・改善指示: 修正対象候補は文書。既存 F001・F003〜F007 に従い、[[cdfd-project-config]] の P-01-01 と E-01-04 について、新規開始と部分配置後の再開を区別し、同じ導入条件で残存構成を利用できる条件、再開位置、P-12 へ変更要求を回す条件を整合させる。既存 F002 に従い、E-12-04 は申し送り適用・版更新・手作業反映それぞれの検出条件を区別する。修正後に grade を更新して再reviewする。",
+    "retrofit 対応記録の確認: B7E5 の申し送りには src/commands/init.ts・src/shared/specdojo-config.ts・src/exec/agent-config.ts・src/update/run.ts の全パスの現在動作が記録されている。ただし各パスと成果物のプロセス・例外の対応、および一致・乖離・確認不能・未確認の判定は明示されていない。後続の実行記録に対応箇所と判定を補う必要がある。以下は今回の静的照合で直接確認した範囲であり、先行 executor の自己申告だけを根拠にしていない。",
+    "src/commands/init.ts: writeNewFile は既存ファイルを上書きせず、runInit は入力確定後に共通構成・名簿・登録簿・provider・実行既定値・カタログを配置する。scaffoldCatalog は生成エラーを例外にする。P-01-02〜04、E-01-02〜04 の対応する動作を確認した。既存構成があるだけで初期化全体を拒否する分岐はなく、部分配置後の開始条件は既存 grade finding に従って文書側の修正候補とする。provider 配置内部と実動作は未確認。",
+    "src/shared/specdojo-config.ts: loadConfig の構造・プロジェクト設定検証、assertProtectedAgentMembersPath の配置先制約、validateAgentAliases の循環等の拒否、名簿のスキーマ検証と廃止 provider の拒否を確認した。稼働構成の読込と E-12-05 の検証失敗例に対応し、確認した静的範囲で一致。人間の判断や登録簿への記録まではこのファイルから確認できない。",
+    "src/exec/agent-config.ts: loadExecDefaultsConfig と projectParentValidationOverrides が実行既定値を読み、親検証の追加・除外と設定値を検証し、不正な除外等を拒否する。P-12-05・E-12-05 の構成検証に対応し、確認した静的範囲で一致。実 agent の起動と統合後の利用は未確認。",
+    "src/update/run.ts: runUpdate は依存の宣言・導入を要求し、版比較、CHANGELOG の表示、依存更新、配布ファイル差分の提示と対話時の適用を行う。runInstall は更新コマンド失敗を拒否し、writeSummary は commit を利用者へ案内する。P-12-04 と E-12-04 の版更新部分に対応し、確認した静的範囲で一致。P-12-03 の承認記録や P-12-05 の検証記録まで update 単体で保証されるとは判断していない。",
+    "先行記録にある乖離候補: [[cdfd-overview]] へのカタログ・登録簿初期ビューの書込線追加は文書側候補として根拠が記録されている。全体概要の現行フローと init の scaffoldCatalog・scaffoldRegister 呼出しを確認した。BPS のプロセス番号の付け直しも文書側候補として先行記録にあるが、今回 BPS 本文は未照合であり解消済みとは扱わない。対象外の環境構成を P-01 に含めるかは BA・ARC の意思決定候補として記録済み。",
+    "未確認範囲: 先行記録が明示した src/shared/provider-scaffold.ts・src/update/scaffold-drift.ts・src/exec/handoff.ts・src/kata/command.ts の内部は今回も確認していない。申し送り適用・Kata eject の詳細、人間の承認や登録簿記録、実環境での初期化・更新・障害復旧は未確認。grade finding に、実装から業務目的や将来方針を推測したという指摘はない。親検証は今回再実行しておらず、runner に委ねる。"
+  ],
+  "validations": [
+    {
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md --changed-only",
+      "status": "passed",
+      "summary": "開始時と判定直前の2回とも終了コード0・出力なし。対象変更による評価の陳腐化を検出しなかった。"
+    },
+    {
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md --dependency-changed",
+      "status": "passed",
+      "summary": "開始時と判定直前の2回とも終了コード0・出力なし。依存変更による評価の陳腐化を検出しなかった。"
+    },
+    {
+      "command": "node --import tsx src/specdojo.ts grade list --target deliverable --path docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md --incomplete",
+      "status": "passed",
+      "summary": "開始時と判定直前の2回とも終了コード0・出力なし。未完了の評価パイプラインを検出しなかった。"
+    },
+    {
+      "command": "git diff --exit-code && git status --short",
+      "status": "passed",
+      "summary": "追跡ファイルの差分なし。未追跡は開始時から存在する今回runの pipeline-state.json のみ。"
+    }
+  ]
+}
+</specdojo_executor_evidence>

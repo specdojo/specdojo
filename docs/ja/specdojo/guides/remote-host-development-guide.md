@@ -21,7 +21,7 @@ agent の実行を止めずに開発を続けるため、常時稼働するホ�
 
 **次に読む文書**
 
-- 定期実行の設定は [routine運用ガイド](routine-operation-guide.md)、agent の実行設定は [exec設定ガイド](exec-config-guide.md) を参照してください。
+- 定期実行の設定は [[specdojo:routine-operation-guide|routine運用ガイド]]、agent の実行設定は [[specdojo:exec-config-guide|exec設定ガイド]] を参照してください。
 
 ## 1. なぜ常時稼働ホストが要るか
 
@@ -34,7 +34,7 @@ SpecDojo は自律実行を前提とします。次の 2 つが作業端末の�
 
 ノート PC で作業する場合、蓋を閉じる、スリープする、移動する、といった操作で実行が止まります。作業端末とは別に、**動き続けるホストで実行する**構成にすると、この依存が切れます。
 
-`exec run --worktree` は worktree を保持するため、中断しても `--resume` で再開できます。ただし再開の操作は人が行う必要があり、夜間の `routine` では翌朝まで止まります。
+`exec run --worktree` は worktree を保持するため、中断しても `--resume` で再開できます。既定では再開の操作を人が行うため、夜間の `routine` では翌朝まで止まります。exec-defaults の `watch.remedies` で選んだ種類だけは、見張り（routine `rtn-exec-watch-scan`）が再開を自動で打ちます。詳しくは [[specdojo:register-operation-guide|register運用ガイド]] の「止まった実行に手当てを打つ」を参照してください。
 
 ## 2. 構成の要素
 
@@ -50,6 +50,8 @@ SpecDojo は自律実行を前提とします。次の 2 つが作業端末の�
 この文書では Tailscale + SSH + tmux + devcontainer の組み合わせを例にしますが、役割が満たせれば置き換えて構いません。
 
 ### 2.1. Dev Container を生成する（任意）
+
+導入前の前提は `npx specdojo doctor --devcontainer --tmux` で確かめられます。Docker、Dev Container CLI、tmux が足りなければ、入れ方を表示して終了コード 1 で終わります。詳細は [[specdojo:command-reference|コマンドリファレンス]] の `doctor` を参照してください。
 
 利用リポジトリに `.devcontainer/` がない場合は、指定した provider の CLI を含む最小構成を生成できます。まず dry-run で対象を確認します。
 
@@ -71,6 +73,13 @@ npx specdojo devcontainer scaffold --provider claude,codex --preset recommended
 既存の `.devcontainer/` は通常実行では上書きしません。置き換える場合だけ `--force` を指定します。生成設定は provider の設定ディレクトリを名前付きボリュームへ保存し、ホストの認証情報・秘密鍵・`.env` は既定でマウントしません。GitHub へのログインは自動では行わないため、利用者が必要なときだけコンテナ内で `gh auth login` を実行します。認証は同じリポジトリのコンテナを作り直しても名前付き volume に残りますが、同じ利用者で動く agent からも見えます。このため配布する agent 権限では `git push` と `gh` の書き込みを拒否します。pipeline executor・review executor・reporter は読み取りを含む全 `gh` を拒否し、対話型オーケストレーターは役割別設定を持てる Claude Code と OpenCode でだけ `gh pr view`・`gh run view` などの読み取りを許可します。Codex は権限が役割共通のため全 `gh` を拒否します。preset に個別の `--ollama`・`--cron`・`--tmux`・`--editor` を加えることもできます。本書の構成図のようにホスト側の tmux でコンテナ自体を包む場合、tmux を含めない `minimal` も選べます。
 
 生成する `devcontainer.json` は、利用リポジトリ単体ではなく、その親ディレクトリをホスト側と同じ名前の `/workspaces/<親名>` へマウントします。例えば `app1-workspace/app1-specdojo` の作業ディレクトリは `/workspaces/app1-workspace/app1-specdojo` です。別リポジトリ構成では `repos` の参照先（例: `../app1`）と `worktree_base`（例: `../app1-specdojo-worktrees`）が利用リポジトリの外にあるためです。これらの Git リポジトリと worktree は `safe.directory` の対象になります。一方、同じ親ディレクトリに置いたその他のファイルもコンテナから見えるため、秘密情報などコンテナへ公開しないファイルは別の場所へ置いてください。
+
+親ディレクトリの bind mount はファイルの読み書きが遅いため、exec の worktree の置き場（設定の `worktree_base`。登録簿の同期ブランチの専用 worktree も既定でその下の `.sync/` に置きます）と利用リポジトリの `node_modules` は、リポジトリ名を接頭辞にした名前付き volume（`<リポジトリ名>-specdojo-worktrees`・`<リポジトリ名>-specdojo-node-modules`）に置きます。`worktree_base` は生成時の `.specdojo/specdojo.config.json`（`init` では書き込む値）から読み、無ければ `../worktrees` とします。絶対パスなど親ディレクトリの外を指す場合は、警告を出して volume に置きません。
+
+- `post-create.sh` は、volume の置き場（中身は辿らない）の持ち主をコンテナの利用者にそろえ、`package-lock.json` があって `node_modules` の volume が空のときに `npm ci` を流します。作り直しでは volume が残るため、依存を更新するときは手で `npm ci` を流します。
+- volume の中の worktree はホストから見えません。ホストの `git gc` が worktree の記録を消さないよう、`post-create.sh` はリポジトリの `gc.worktreePruneExpire` を `never` にします。
+- volume の中身は、ホストから直接 `specdojo` を動かすときには使われません。ホストではホストの `worktree_base` と `node_modules` を使います。
+- `worktree_base` を後から変えた場合や、volume を持たない以前の生成物を使っている場合は、`devcontainer scaffold --force` で作り直すか、`devcontainer.json` の `mounts` と `post-create.sh` の `WORKTREE_DIR` を合わせて直します。コンテナの作り直しの前に、ホストの `worktree_base` の下にある未統合の worktree を統合・撤去しておきます。volume の置き場を mount すると、コンテナからはホストの同じディレクトリの中身が見えなくなるためです。
 
 親名に空白や `/` などがある場合は scaffold が停止するため、`--workspace-name <name>` で英数字・`.`・`_`・`-` だけの名前を指定します。また、コンテナ内で作成した Git worktree は絶対パスを記録します。ホスト側の親ディレクトリ名を変えて `.devcontainer/` を作り直す場合は、`--workspace-name` に以前の名前を指定し、コンテナ内のパスを維持してください。
 
@@ -97,7 +106,7 @@ scaffold は、常時稼働ホストへの接続と tmux セッションの維�
 
 ### 2.2. 生成した Dev Container をホストで実地確認する
 
-SpecDojo 本体の開発者は、Docker daemon と Dev Container CLI を利用できる Mac のホストで、次の E2E を実行できます。ホストとコンテナで `node_modules` を共有しているため `tsx` は使えません。スクリプトは Node の標準ライブラリだけを使っており、Node 22.18 以上（型を外して直接動かせる版）が必要です。
+この節は SpecDojo 本体のリポジトリの開発者向けです（利用リポジトリには `tools/e2e/` がありません）。SpecDojo 本体の開発者は、Docker daemon と Dev Container CLI を利用できる Mac のホストで、次の E2E を実行できます。ホストとコンテナで `node_modules` を共有しているため `tsx` は使えません。スクリプトは Node の標準ライブラリだけを使っており、Node 22.18 以上（型を外して直接動かせる版）が必要です。
 
 ```bash
 node tools/e2e/devcontainer-host-e2e.ts
@@ -183,7 +192,7 @@ npx specdojo exec run --project <project-id> --register <PJR-XXXX> --worktree
 0 * * * * cd /path/to/project && npx specdojo routine run --due >> /var/log/specdojo-routine.log 2>&1
 ```
 
-設定の詳細は [routine運用ガイド](routine-operation-guide.md) を参照してください。取りこぼした実行枠の扱い（`missed_run`）と重複起動の扱い（`overlap`）は routine 定義で指定します。
+設定の詳細は [[specdojo:routine-operation-guide|routine運用ガイド]] を参照してください。取りこぼした実行枠の扱い（`missed_run`）と重複起動の扱い（`overlap`）は routine 定義で指定します。
 
 ## 6. 既知の制限
 
@@ -242,7 +251,7 @@ ssh <ホスト名> 'printf "PATH=%s\n" "$PATH"; command -v node || true; command
 
 ### 6.3. コンテナ内の端末で ~/.local/bin の CLI が見つからない
 
-v0.4.0 などで生成した Dev Container 環境では、`devcontainer.json` に `remoteEnv` がないため、コンテナ作成後に開く端末や VS Code のターミナルで `~/.local/bin` が `PATH` に入らず、Claude Code などの CLI が見つからない場合があります。
+現在の `devcontainer scaffold` は `remoteEnv` を出力するため、この節は v0.4.0 などの旧版で生成した環境向けです。旧版で生成した Dev Container 環境では、`devcontainer.json` に `remoteEnv` がないため、コンテナ作成後に開く端末や VS Code のターミナルで `~/.local/bin` が `PATH` に入らず、Claude Code などの CLI が見つからない場合があります。
 
 既存の環境を修正するには、`.devcontainer/devcontainer.json` に `remoteEnv` を追加（または既存の `remoteEnv` に `PATH` を追加）し、コンテナをリビルドしてください。
 
@@ -256,7 +265,7 @@ v0.4.0 などで生成した Dev Container 環境では、`devcontainer.json` �
 
 ### 6.4. クライアント切断時にコンテナが停止する
 
-以前のバージョンで生成した Dev Container 環境では、`devcontainer.json` に `shutdownAction` が指定されていないため、VS Code などのクライアントを切断した際にコンテナが自動的に停止し、コンテナ内で実行中の tmux セッションやバックグラウンド処理が中断することがあります。
+現在の `devcontainer scaffold` は `shutdownAction: "none"` を出力するため、この節も旧版向けです。以前のバージョンで生成した Dev Container 環境では、`devcontainer.json` に `shutdownAction` が指定されていないため、VS Code などのクライアントを切断した際にコンテナが自動的に停止し、コンテナ内で実行中の tmux セッションやバックグラウンド処理が中断することがあります。
 
 既存の環境を修正するには、`.devcontainer/devcontainer.json` に `"shutdownAction": "none"` を追加してください。
 
@@ -275,7 +284,7 @@ v0.4.0 などで生成した Dev Container 環境では、`devcontainer.json` �
 - ネットワーク到達手段は認証付きのものを使う。SSH を公開する場合は鍵認証のみとし、パスワード認証を無効にする。
 - API key、SSH 秘密鍵、tailnet 名などをターミナルの scrollback やコマンド履歴へ残さない。
 - agent の認証状態は秘密情報として扱う。リポジトリや設定ファイルへ書かない。
-- agent の権限を広げる指定（全ツール許可、権限確認の省略、完全アクセス）は通常運用で使わない。境界は worktree、保護設定、commit 許可リストで作る。詳細は [exec設定ガイド](exec-config-guide.md) を参照してください。
+- agent の権限を広げる指定（全ツール許可、権限確認の省略、完全アクセス）は通常運用で使わない。境界は worktree、保護設定、commit 許可リストで作る。詳細は [[specdojo:exec-config-guide|exec設定ガイド]] を参照してください。
 
 常時稼働させる以上、ホスト自体の更新と監視は利用者の責任範囲です。
 

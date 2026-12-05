@@ -5,11 +5,18 @@ import { loadEnv, specdojoRootDir } from "../shared/specdojo-config.js";
 import {
   assertControlGeneratedIndexes,
   buildDocIndex,
+  collectDocIndexEntries,
   lookupDocIndex,
   replaceDocIndexRefs,
   type DocIndexMissingMode,
   type DocIndexReplaceFormat,
 } from "./doc-index.js";
+import { collectDocHistory, formatDocHistory } from "./doc-history.js";
+import {
+  DELIVERABLES_REFERENCE_PATH,
+  syncDeliverablesReference,
+} from "./deliverables-reference-kata.js";
+import { checkTranslationStaleness, formatTranslationStaleness } from "./translation-staleness.js";
 
 function printCommandError(error: unknown): void {
   const message = error instanceof Error ? error.message : String(error);
@@ -34,6 +41,41 @@ export function registerIndexCommands(program: Command): void {
         assertControlGeneratedIndexes(rootDir);
         const { count } = buildDocIndex(rootDir, outputPath, repoRoot);
         process.stdout.write(`Built index: ${count} entries → ${opts.output}\n`);
+        // 成果物リファレンスの「型」列は rulebook の frontmatter から生成するため、index の段で更新する。
+        const reference = syncDeliverablesReference(
+          repoRoot,
+          collectDocIndexEntries(rootDir, repoRoot),
+          { write: true },
+        );
+        if (reference.changed) process.stdout.write(`Updated ${reference.path}\n`);
+      } catch (error) {
+        printCommandError(error);
+      }
+    });
+
+  idx
+    .command("kata-column")
+    .description("Generate the kata column of the deliverables reference from rulebook frontmatter")
+    .option("--check", "Exit with code 1 when the column is stale instead of writing", false)
+    .option("--root <path>", "Root directory to scan", "docs")
+    .action((opts: { check: boolean; root: string }) => {
+      try {
+        loadEnv();
+        const repoRoot = specdojoRootDir();
+        const entries = collectDocIndexEntries(resolve(repoRoot, opts.root), repoRoot);
+        const result = syncDeliverablesReference(repoRoot, entries, { write: !opts.check });
+        if (result.missing) {
+          process.stdout.write(`Not found (skipped): ${result.path}\n`);
+        } else if (opts.check && result.changed) {
+          process.stdout.write(
+            `Stale: ${DELIVERABLES_REFERENCE_PATH} (run \`specdojo index kata-column\`)\n`,
+          );
+          process.exitCode = 1;
+        } else {
+          process.stdout.write(
+            result.changed ? `Updated ${result.path}\n` : `Up to date: ${result.path}\n`,
+          );
+        }
       } catch (error) {
         printCommandError(error);
       }
@@ -112,6 +154,56 @@ export function registerIndexCommands(program: Command): void {
         } else {
           process.stdout.write(result.content);
         }
+      } catch (error) {
+        printCommandError(error);
+      }
+    });
+
+  idx
+    .command("history <id>")
+    .description("Show the change history of a document by ID (follows renames)")
+    .option("--index <path>", "Index file path", ".specdojo/doc-index.json")
+    .option("--include-register", "Include register bookkeeping commits", false)
+    .option("--limit <n>", "Maximum number of commits to show")
+    .option("--json", "Print JSON instead of text", false)
+    .action((id: string, opts) => {
+      try {
+        loadEnv();
+        const repoRoot = specdojoRootDir();
+        const docPath = lookupDocIndex(id, resolve(repoRoot, opts.index as string));
+        if (!docPath) {
+          process.stdout.write(`ID not found: ${id}\n`);
+          process.exitCode = 1;
+          return;
+        }
+        const limit = opts.limit === undefined ? undefined : Number(opts.limit);
+        if (limit !== undefined && (!Number.isInteger(limit) || limit < 1)) {
+          throw new Error("--limit must be a positive integer");
+        }
+        const entries = collectDocHistory(repoRoot, docPath.replace(/^\//, ""), {
+          includeRegister: Boolean(opts.includeRegister),
+          limit,
+        });
+        process.stdout.write(
+          opts.json
+            ? JSON.stringify({ id, path: docPath, history: entries }, null, 2) + "\n"
+            : formatDocHistory(id, docPath, entries),
+        );
+      } catch (error) {
+        printCommandError(error);
+      }
+    });
+
+  idx
+    .command("stale-translations")
+    .description("List translations older than their source (translated_from.source_hash)")
+    .option("--strict", "Exit with code 1 when any translation is not fresh", false)
+    .action((opts: { strict: boolean }) => {
+      try {
+        loadEnv();
+        const rows = checkTranslationStaleness(specdojoRootDir());
+        process.stdout.write(formatTranslationStaleness(rows));
+        if (opts.strict && rows.some((row) => row.status !== "fresh")) process.exitCode = 1;
       } catch (error) {
         printCommandError(error);
       }

@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_7f8b18d5219145b9b4438e329c312ca7
+  ts: "2026-12-01T22:57:47Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: grade の結果の YAML を prettier と同じ書式で書き、review の統合が止まらないようにする
+    - field: description
+      from: ""
+      to: 値に二重引用符を含む finding の grade の結果が hook の前後で書式が変わり、review タスクの統合が非対象の変更で止まる不具合を直す（PJR-G09A の対応）
+    - field: input
+      from: ""
+      to: '["原因と観測は PJR-G09A の課題内容と入力にある（2026-12-02 の CDFD の track で review のタスク 3 件が止まった）","2026-12-02 に利用者が、しばらく指示できない間に実行できる todo を続けて流すことを求めた。オーケストレーターが G09A の対応方針から起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-G09A"]'
+    - field: commit_type
+      from: ""
+      to: fix
+    - field: commit_scope
+      from: ""
+      to: grade
+- v: 1
+  id: reg_d3f1a7e02c00416e8a8e7f74ed7e26d0
+  ts: "2026-12-01T22:58:38Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7f8b18d5219145b9b4438e329c312ca7
+- v: 1
+  id: reg_259fdba8b21d4ac4aed418f225d13171
+  ts: "2026-12-01T23:09:20Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d3f1a7e02c00416e8a8e7f74ed7e26d0
+- v: 1
+  id: reg_3ae217e2e06d431a890efb9467c136e2
+  ts: "2026-12-01T23:13:45Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_259fdba8b21d4ac4aed418f225d13171
+- v: 1
+  id: reg_aff234ca07e84667aceb8b18d639d195
+  ts: "2026-12-01T23:14:17Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_3ae217e2e06d431a890efb9467c136e2
+- v: 1
+  id: reg_51051422b36f44cf9ab6c9a8e0cc97d7
+  ts: "2026-12-01T23:24:13Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_aff234ca07e84667aceb8b18d639d195
+- v: 1
+  id: reg_3290344f4c5c4497ae63e014250d8691
+  ts: "2026-12-01T23:31:25Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_51051422b36f44cf9ab6c9a8e0cc97d7
+- v: 1
+  id: reg_ae519b4df0f54e4d92d9b9da74fc266f
+  ts: "2026-12-01T23:32:00Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-integration"
+      to: "-"
+  previous_event_id: reg_3290344f4c5c4497ae63e014250d8691
+- v: 1
+  id: reg_5e7f836adcd04d0086bc5eeae4b5713b
+  ts: "2026-12-01T23:36:43Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ae519b4df0f54e4d92d9b9da74fc266f
+- v: 1
+  id: reg_c708d35141e74edb851c4ea7ea63e3e5
+  ts: "2026-12-01T23:43:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（自前の引用符の規則を消し prettier の API へ替えた）、親の検証の通過、統合後の exec smoke の成功、実際の grade の結果が prettier --check を通り値に引用符を含む anchor が単引用符で書かれたことを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: grade の結果と criteria を、js-yaml で書いた直後に prettier の API（formatWithPrettier）で整えるようにし、checkpoint の後に index と root の写しを commit の版へ揃えるようにした
+  previous_event_id: reg_5e7f836adcd04d0086bc5eeae4b5713b

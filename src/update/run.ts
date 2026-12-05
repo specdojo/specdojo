@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { directoryLinkType } from "../shared/platform-spawn.js";
 import {
   buildInstallCommands,
   COMPANION_PACKAGES,
@@ -12,6 +13,7 @@ import {
   type InstallTarget,
   SPECDOJO_PACKAGE,
 } from "./package-manager.js";
+import { collectGeneratedDriftCandidates, type SkippedGenerated } from "./generated-drift.js";
 import {
   applyDriftCandidate,
   changelogTermsForPath,
@@ -69,11 +71,20 @@ export interface UpdateOutcome {
   updated: boolean;
   commands: InstallCommand[];
   candidates: DriftCandidate[];
+  skipped: SkippedGenerated[];
   applied: string[];
   changedFiles: string[];
 }
 
 const MAX_DIFF_LINES = 200;
+
+/** 設定から生成して配るファイルを、まとめて上書きするコマンド。 */
+const GENERATED_COMMANDS: Readonly<Record<string, string>> = {
+  lefthook: "config scaffold --lefthook --force",
+  "github-actions": "config scaffold --github-actions --force",
+  devcontainer:
+    "devcontainer scaffold --force (add the same --preset, --provider and --editor options)",
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -209,14 +220,22 @@ function writeCandidateList(deps: UpdateDeps, candidates: readonly DriftCandidat
       `  - ${candidate.entry.destinationRelPath} (${candidate.provider}; ${originLabel(candidate)})\n`,
     );
   }
-  const providers = [...new Set(candidates.map((candidate) => candidate.provider))].sort();
+  const groups = [...new Set(candidates.map((candidate) => candidate.provider))].sort();
   deps.write("To update them:\n");
   deps.write("  - Run specdojo update in a terminal to review each file and choose.\n");
-  for (const provider of providers) {
+  for (const group of groups) {
+    const command = GENERATED_COMMANDS[group] ?? `config scaffold --provider ${group} --force`;
     deps.write(
-      `  - Or overwrite all files of a provider: npx specdojo config scaffold --provider ${provider} --force` +
-        " (this also overwrites local edits)\n",
+      `  - Or overwrite all files of ${group}: npx specdojo ${command} (this also overwrites local edits)\n`,
     );
+  }
+}
+
+function writeSkipped(deps: UpdateDeps, skipped: readonly SkippedGenerated[]): void {
+  if (skipped.length === 0) return;
+  deps.write("Distributed files that were not compared (review them by hand):\n");
+  for (const item of skipped) {
+    deps.write(`  - ${item.path} (${item.group}): ${item.reason}\n`);
   }
 }
 
@@ -338,6 +357,15 @@ export async function runUpdate(options: UpdateOptions, deps: UpdateDeps): Promi
         { name: SPECDOJO_PACKAGE, version: target.version, tarballPath: target.tarballPath },
         temporaryDir,
       );
+      // 新しい版の dist が依存を引けるよう、利用リポジトリの node_modules を一時の置き場から見えるようにする。
+      const repoModules = path.join(options.repoRoot, "node_modules");
+      if (existsSync(repoModules)) {
+        await symlink(
+          repoModules,
+          path.join(temporaryDir, "node_modules"),
+          directoryLinkType(),
+        ).catch(() => undefined);
+      }
       const changelogPath = path.join(nextRoot, "CHANGELOG.md");
       if (existsSync(changelogPath)) {
         sections = changelogSectionsBetween(
@@ -358,6 +386,12 @@ export async function runUpdate(options: UpdateOptions, deps: UpdateDeps): Promi
       repoRoot: options.repoRoot,
     });
     const manager = detectPackageManager(options.repoRoot);
+    // 更新で今の版の dist が置き換わるため、今の版の描画は更新の前に済ませる。
+    const generated = await collectGeneratedDriftCandidates({
+      repoRoot: options.repoRoot,
+      nextRoot,
+      previousRoot: updated ? currentRoot : undefined,
+    });
     if (updated) {
       previousSources = await snapshotScaffoldSources({
         packageRoot: currentRoot,
@@ -383,12 +417,14 @@ export async function runUpdate(options: UpdateOptions, deps: UpdateDeps): Promi
     deps.write(
       `\nChecking distributed files for: ${providers.length > 0 ? providers.join(", ") : "(no provider files found)"}\n`,
     );
-    const candidates = await collectDriftCandidates({
+    const providerCandidates = await collectDriftCandidates({
       packageRoot: nextRoot,
       repoRoot: options.repoRoot,
       providers,
       previousSources,
     });
+    const candidates = [...providerCandidates, ...generated.candidates];
+    const skipped = generated.skipped;
     let applied: string[] = [];
     if (candidates.length === 0) {
       deps.write("Distributed files match the new version.\n");
@@ -397,6 +433,8 @@ export async function runUpdate(options: UpdateOptions, deps: UpdateDeps): Promi
     } else {
       applied = await reviewCandidatesInteractively(deps, candidates, sections);
     }
+
+    writeSkipped(deps, skipped);
 
     // lockfile の無いリポジトリでも、更新で lockfile ができることがあるため改めて調べる。
     const lockfileAfter = detectPackageManager(options.repoRoot).lockfile;
@@ -411,6 +449,7 @@ export async function runUpdate(options: UpdateOptions, deps: UpdateDeps): Promi
       updated: updated && !options.dryRun,
       commands,
       candidates,
+      skipped,
       applied,
       changedFiles,
     };

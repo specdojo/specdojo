@@ -1,0 +1,12 @@
+前回の作業で抜けていたスキーマ指定の行を、判定計画の YAML（`docs/ja/projects/prj-0001/010-deliverables-catalog/plans/dct-plan-data-flow.yaml`）の先頭に足しました。YAML のスキーマ検査（`validate:schema:yaml`）ではこのファイルが `valid` と出ました。`npm run validate:schema` 全体は親の runner が実行するため、ここでは流していません。
+
+- **足した行:** `# yaml-language-server: $schema=../../../../../specdojo/schemas/v1/dct-plan.schema.yaml`。ほかの YAML と同じ形で、`docs/specdojo/schemas/v1/dct-plan.schema.yaml` を指す相対パスです。
+- **判定計画の検査:** `catalog plan validate` は OK でした。`template_local_id` に雛形の置き換え用の文字（`cdfd-_TERM_`）が残っているという警告が出ますが、この形式では導出の元として使うだけなので問題ありません。
+- **カタログの検査:** `validate:catalog` は警告だけで、エラーは出ていません。警告は、どの rulebook からも参照されていない sample があるという内容で、今回の変更とは関係ありません。
+- **履歴ファイルのリンク検査:** `validate:history-links` を流し、出力の末尾まで `valid` でした。
+
+ほかの成果物（カタログ・全体概要の CDFD・個票）は前回の作業のままで、今回は触っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"判定計画 YAML の先頭に dct-plan スキーマを指す yaml-language-server の $schema 行を足しました。YAML のスキーマ検査でこのファイルは valid、判定計画とカタログの検査も通りました。ほかの成果物は前回の作業のままです。","handoff":[],"validations":[{"command":"npx specdojo catalog plan validate --project prj-0001 --domain data-flow","status":"passed","summary":"OK: dct-plan-data-flow.yaml（雛形の置き換え用文字 cdfd-_TERM_ が残っている警告のみ。導出の元として使うだけのため問題なし）"},{"command":"npm run validate:catalog","status":"passed","summary":"エラーなし。どの rulebook からも参照されていない sample の警告のみで、今回の変更とは関係なし"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴ファイルがすべて valid"}],"target_coverage":[{"target":"domain:data-flow","status":"changed","path":"docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-flow.yaml"}]}
+</specdojo_executor_evidence>

@@ -11,7 +11,7 @@ specdojo:
 
 Schedule Design Guide
 
-Schedule の役割、`sch-strategy` から `sch-track` への展開、タスク粒度、依存関係、CPM の考え方を説明します。コマンドの短い使い方は [CLIコマンドリファレンス](../references/command-reference.md) を参照します。
+Schedule の役割、`sch-strategy` から `sch-track` への展開、タスク粒度、依存関係、CPM の考え方を説明します。コマンドの短い使い方は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照します。
 
 **対象読者**
 
@@ -23,7 +23,7 @@ Schedule の役割、`sch-strategy` から `sch-track` への展開、タスク�
 
 **次に読む文書**
 
-- 実行手順は [Schedule実行運用ガイド](schedule-operation-guide.md)、exec 設定は [exec設定ガイド](exec-config-guide.md)、`approach` による実践の型の参照方針は [実践の進め方ガイド](ryu-guide.md) を参照してください。
+- 実行手順は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、exec 設定は [[specdojo:exec-config-guide|exec設定ガイド]]、`approach` による実践の型の参照方針は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 ## 1. Scheduleの基本
 
@@ -69,8 +69,8 @@ flowchart LR
 
 各層の詳細なルールは、それぞれの rulebook を正本とします。
 
-- 成果物カタログ: [成果物カタログ（ドメイン別）作成ルール](../rulebooks/dct-rulebook.md)
-- Schedule: [スケジュール作成ルール](../rulebooks/sch-rulebook.md)
+- 成果物カタログ: [[specdojo:dct-rulebook|成果物カタログ（ドメイン別）作成ルール]]
+- Schedule: [[specdojo:sch-rulebook|スケジュール作成ルール]]
 
 ### 1.2. Scheduleファイル
 
@@ -83,7 +83,7 @@ Schedule は用途別に4種類のファイルで管理します。
 | `sch-strategy-<track>.yaml` | track schedule の自動生成ルール                  |
 | `sch-track-<track>.yaml`    | 展開済みの Task / Milestone 定義                 |
 
-`sch-strategy-<track>.yaml` は `schedule build` の生成入力であり、DCT・Timeline・`approach_rules`・Kata grade・標準 profile から `schedule strategy generate` で更新できます。`schedule build` 後は `sch-track-<track>.yaml` が実行対象になります。
+`sch-strategy-<track>.yaml` は `schedule build` の生成入力であり、DCT・epic（旧 Timeline）・`approach_rules`・Kata grade・標準 profile から `schedule strategy generate` で更新できます。`schedule build` 後は `sch-track-<track>.yaml` が実行対象になります。
 
 strategy の scope は catalog と成果物の二段階で指定します。`scope.catalogs[].local_ids` を省略すると、従来どおりその catalog で `include_kinds` に一致する全成果物が対象です。指定した場合は一致する成果物との積集合だけが対象となり、`approach_rules` と `owner_rules` はその部分集合を重複なく網羅します。カタログに存在しない `local_id`、選択外の rule、rule の欠落・重複はエラーになります。
 
@@ -96,7 +96,7 @@ scope:
   include_kinds: [work]
 ```
 
-同じ成果物を複数 strategy が選択しても構いません。生成 task ID は `T-<TRACK>-<local_id>-<suffix>` なので、各 track の作成・レビュー・完了状態は `exec refresh` と dashboard で別々に扱われます。成果物カタログを定義する track は Timeline の `catalog_status: primary` で示し、別 track による再修正はその定義責任や所属ドメインを変更しません。`schedule strategy generate` は既存 strategy の catalog ごとの `local_ids` を維持し、選択外の成果物には rule やタスクを生成しません。
+同じ成果物を複数 strategy が選択しても構いません。生成 task ID は track ごとに分かれるため（短縮の規則は「タスクID」を参照）、各 track の作成・レビュー・完了状態は `exec refresh` と dashboard で別々に扱われます。成果物カタログを定義する track は `catalog_status: primary` の track です。`catalog_status` は登録簿から導き、track のドメインごとのカタログ計画（`approach: catalog-planning` の todo）がすべて `done` なら `primary` になります。旧 `tml-index.yaml` の値と食い違う場合は登録簿から導いた値を使い、警告を出します。別 track による再修正はその定義責任や所属ドメインを変更しません。`schedule strategy generate` は既存 strategy の catalog ごとの `local_ids` を維持し、選択外の成果物には rule やタスクを生成しません。
 
 計画成果物を Schedule に載せるプロジェクトでは、専用の `planning` ドメインと `planning` トラックを用います。人または agent が更新する計画入力は `kind: work`、track と milestones は `kind: generated` としてカタログへ登録します。ただし `sch-strategy-planning` 自身は `kind: control` とするか planning scope 外へ置き、strategy が自身の作成タスクを生成する循環を避けます。`dct-<domain>.yaml` 自身と `generated/` 配下の表示用生成物は Schedule 対象にしません。
 
@@ -109,7 +109,7 @@ strategy から track への生成フロー、展開する情報、反復、タ�
 `sch-track-<track>.yaml` は原則として手書きせず、次の流れで生成します。
 
 ```text
-成果物カタログ（dct-*.yaml）+ Timeline + strategy の approach_rules + Kata grade
+成果物カタログ（dct-*.yaml）+ epic（旧 Timeline）+ strategy の approach_rules + Kata grade
   -> specdojo schedule strategy generate --track <track>
   -> sch-strategy-<track>.yaml
   -> specdojo schedule build --track <track> --force
@@ -210,9 +210,16 @@ default_phase_sets: [first-pass, finalize-pass]
 
 ### 2.4. タスクID
 
-タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。`id:` フィールドは `sch-track` の YAML に書かず、自動導出します。
+タスク ID は `T-<TRACK>-<local_id>-<phase_suffix>` を基礎にし、反復する場合だけ `-C<cycle>` と `-I<iteration>` を末尾に付けます。新規の通常タスクで基本形式が 28 文字以内なら `id:` を省略し、自動導出します。
+
+28 文字を超える新規生成タスクは `T-<TRACK>-<4桁の乱数>`（例: `T-KATA-WAVE-6-PROJECT-8CX4`）に短縮し、`id:` を YAML に明記します。乱数は登録簿の項目 ID と同じ文字集合（`0123456789ABCDEFGHJKMNPQRSTVWXYZ`）を使い、track 内の既存・廃止 ID と重なれば引き直します。短縮しても28文字に収まらない track 名（21文字超）は、新しい組を追加する前に短い名前へ変更してください。`task_suffix` は段のメタデータとして維持します。
+
+`schedule build --force` でも、成果物と段（`local_id`・`phase_suffix`・`phase_set`・`phase_id`・`cycle`・`iteration`）が同じなら保存済みの ID を引き継ぎます。既存タスクに `id:` がない場合は従来の規則で導出した ID を引き継ぎ、再生成する YAML に明記します。横断 pass は `phase_id` で識別します。削除した ID は track の `retired_task_ids` に残し、使い回しません。この履歴を手で消さないでください。track 内で ID が重複すると `schedule build` と `exec validate` はエラーになります。`exec status`、ready と CPM の一覧は、ID の横に成果物と段を表示します。
+
+長い旧 ID と旧ハッシュ ID も再生成時に維持し、旧イベント・実行記録と状態の対応を保ちます。短縮は新しく追加する組だけに適用します。記録のパス長の目安と過去の記録の除外は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ```text
+# 基本形式（28文字を超える場合は短縮）
 # 反復なし
 T-LAUNCH-prj-overview-010
 
@@ -288,7 +295,7 @@ phase_sets:
 | `proficiency`  | 必要な習熟度を示す。`frontier` は明示要求時だけ自動選択の候補になる |
 | `agent`        | executor / reporter を nickname で指名する                          |
 
-`approach` の値ごとの意味と、rulebook / recipe / sample / template の参照方針は [実践の進め方ガイド](ryu-guide.md) を参照します。エージェント選択の詳細は [exec設定ガイド](exec-config-guide.md) を参照します。
+`approach` の値ごとの意味と、rulebook / recipe / sample / template の参照方針は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照します。エージェント選択の詳細は [[specdojo:exec-config-guide|exec設定ガイド]] を参照します。
 
 ### 3.2. executor / reporter pipeline
 
@@ -325,7 +332,7 @@ phase_sets:
 - 通常は `stage_role` と実行要件に一致する member を実行時に自動選択します。provider の利用枠を phase ごとに計画する場合は、phase の `agent.executor` / `agent.reporter` に `.specdojo/agent-members.yaml` の nickname を指定します。
 - `agent` と `agent_pipeline` は併用できます。`--executor-by` / `--reporter-by`、成果物単位に指名を上書きする `owner_rules[].phase_overrides[].agent`、phase の `agent`、stage の `capabilities` / `proficiency` による自動選択の順で解決します。ready の作り直し・タスクの表示・実行のどれでも同じ順で、strategy を持つトラックでは、トラックへ展開した `agent` を使いません（トラックへ展開する情報を参照）。
 - by-name の agent が rate limit になった場合は別 agent へ自動フォールバックせず、タスクを待機状態にします。再開時も同じ agent を使い、緊急の差し替えだけを CLI の stage override で行います。
-- 登録簿の項目（`exec run --register`）は per-item のパイプライン宣言を持たないため、`agent_pipeline` の YAML 定義は使いません。代わりに `--executor-by <nickname>` と `--reporter-by <nickname>` を両方指定すると、同じ executor/reporter 2段階（evidence の受け渡し・result 描画を含む）で実行します。詳細は [CLIコマンドリファレンス](../references/command-reference.md) の `exec run` を参照します。
+- 登録簿の項目（`exec run --register`）は per-item のパイプライン宣言を持たないため、`agent_pipeline` の YAML 定義は使いません。代わりに `--executor-by <nickname>` と `--reporter-by <nickname>` を両方指定すると、同じ executor/reporter 2段階（evidence の受け渡し・result 描画を含む）で実行します。詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] の `exec run` を参照します。
 
 ### 3.3. `bootstrap` と `retrofit` のフェーズ順序
 
@@ -358,7 +365,7 @@ sch-track task
 
 ### 3.5. intent 宣言と approach の決定論的導出
 
-phase や owner rule に書く `approach` は、タスクの目的と実践の型が使える状態かどうかで決まります。目的は strategy の `approach_rules`、利用可能性は Kata に保存された grade を正本とし、strategy 生成時に facts を収集して都度導出します。
+phase や owner rule に書く `approach` は、タスクの目的と実践の型が使える状態かどうかで決まります。目的は strategy の `approach_rules`、利用可能性は Kata に保存された grade（配布物の Kata の例外は後述）を正本とし、strategy 生成時に facts を収集して都度導出します。
 
 | 段階     | 正本・担当                             | 出力                                                         |
 | -------- | -------------------------------------- | ------------------------------------------------------------ |
@@ -369,7 +376,7 @@ phase や owner rule に書く `approach` は、タスクの目的と実践の�
 | 構造生成 | コード（`schedule strategy generate`） | scope・profile・owner・gate・依存・milestone を持つ strategy |
 
 - `TaskIntent` 8 種は `author-deliverable`、`draft-with-context`、`bootstrap-kata-set`、`reflect-implementation`、`deduplicate-across-deliverables`、`improve-kata`、`confirm-deliverable`、`confirm-with-kata-set` です。同じ track や owner rule 内でも成果物ごとに別の rule へ分けられます。
-- `author-deliverable` は grade が `pass` の Kata を利用可能とし、`fully-guided` / `recipe-guided` / `freeform` を導出します。他の intent は目的別の `bootstrap` / `retrofit` / 横断整理 / maintenance / finalize 系へ一意に写像します。
+- `author-deliverable` は grade が `pass` の Kata を利用可能とし、`fully-guided` / `recipe-guided` / `freeform` を導出します。npm package から解決された配布物の Kata（eject していないもの）は、project の grade の記録も frontmatter の grade も無ければ利用可能とみなし、そのことを `WARN:` の理由に示します。eject した Kata と project が書いた Kata は grade を必要とします。他の intent は目的別の `bootstrap` / `retrofit` / 横断整理 / maintenance / finalize 系へ一意に写像します。
 - `bootstrap` は `bootstrap_scope`（作成条件から必要と判断し、一式で初期整備する実践の型）と理由の記載が必要です。`not-needed` またはすべて利用可能な型を対象にできません。`retrofit` は解決済みの `evidence_refs` が 1 件以上必要です。
 - intent の欠落・重複、必要な grade や追加パラメータの欠落、参照切れがある場合は暫定 approach を使わず生成を停止します。
 - 標準 profile は `bootstrap`、`retrofit`、`draft`、`fully-guided`、`recipe-guided`、`freeform`、4種の maintenance、横断整理、`finalize` / `bootstrap-finalize` を、固定の phase ID・suffix・duration・execution・mode・agent pipeline へ写像します。`not-needed` の型に対応する maintenance は生成せず、成果物ごとに異なる profile は `owner_rules[].phase_sets` で分けます。
@@ -452,11 +459,11 @@ Slack が `0` の Task はクリティカルパスに乗ります。これらの
 
 ### 4.4. Anti-patterns
 
-| Anti-pattern                       | 問題                                                                              |
-| ---------------------------------- | --------------------------------------------------------------------------------- |
-| 巨大 Task（1日以上）               | 一度のエージェント実行で完了しにくい                                              |
-| 過剰依存チェーン                   | Ready タスクが少なくなり並列性が落ちる                                            |
-| `duration_days: 0` の Task         | ゼロ期間は Milestone を使う                                                       |
-| `depends_on` の省略                | 前提なしでも `[]` と明示する                                                      |
-| 成果物パスを Schedule に直接書く   | パスは成果物カタログが管理する                                                    |
-| `sch-strategy` に agent 個体を書く | strategy は作業要件を持ち、agent 個体は `.specdojo/agent-members.yaml` に集約する |
+| Anti-pattern                                                       | 問題                                                                                                                  |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| 巨大 Task（1日以上）                                               | 一度のエージェント実行で完了しにくい                                                                                  |
+| 過剰依存チェーン                                                   | Ready タスクが少なくなり並列性が落ちる                                                                                |
+| `duration_days: 0` の Task                                         | ゼロ期間は Milestone を使う                                                                                           |
+| `depends_on` の省略                                                | 前提なしでも `[]` と明示する                                                                                          |
+| 成果物パスを Schedule に直接書く                                   | パスは成果物カタログが管理する                                                                                        |
+| `sch-strategy` に agent の定義（provider・起動コマンドなど）を書く | strategy は作業要件と phase の `agent` による指名だけを持ち、agent の定義は `.specdojo/agent-members.yaml` に集約する |

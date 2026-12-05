@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  isBundledPackagePath,
   specdojoPackageRootDir,
   specdojoPackageVersion,
 } from "../../../src/shared/package-paths.js";
@@ -44,5 +45,28 @@ describe("specdojoPackageVersion", () => {
     // kata の解決先は差し替わるが、報告する版は実行中の CLI のものを保つ。
     expect(specdojoPackageRootDir()).toBe(other);
     expect(specdojoPackageVersion()).toBe(repositoryPackageVersion());
+  });
+});
+
+describe("isBundledPackagePath", () => {
+  const repoRoot = path.resolve("/work/user-repo");
+  const packageRoot = path.join(repoRoot, "node_modules", "specdojo");
+
+  it("treats a path under the installed package as bundled", () => {
+    const target = path.join(packageRoot, "docs/ja/specdojo/samples/opd-sample.md");
+
+    expect(isBundledPackagePath(repoRoot, target, packageRoot)).toBe(true);
+  });
+
+  it("does not treat a path in the user repository as bundled", () => {
+    expect(
+      isBundledPackagePath(repoRoot, "docs/ja/specdojo/samples/opd-sample.md", packageRoot),
+    ).toBe(false);
+  });
+
+  it("does not treat any path as bundled when the package root is the repository root", () => {
+    expect(isBundledPackagePath(repoRoot, "docs/ja/specdojo/samples/opd-sample.md", repoRoot)).toBe(
+      false,
+    );
   });
 });

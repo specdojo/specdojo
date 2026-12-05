@@ -1,0 +1,28 @@
+`docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md` を新しく作りました。このファイルだけを追加し、ほかのファイルは変えていません。この環境で確認したのは prettier による整形だけです。D2 の構文確認は許可が下りず実行できなかったので、図は親 runner の `lint:d2` に任せています。
+
+**判断**: 新設です。カタログ（`dct-data-flow.yaml`）に `path` と `done_criteria` は定義済みですが、ファイルがありませんでした。構成は `cdfd-rulebook`・テンプレート・既存の `cdfd-project-config` に合わせています。
+
+**根拠にしたもの**: 実装 4 件（`src/catalog/catalog.ts`・`src/schedule/build.ts`・`src/dashboard/dashboard.ts`・`src/commands/build.ts`）を読んで現在の動作を確かめました。意図された仕様は `cdfd-overview`・`cdfd-uc-schedule`・`prj-overview`、状態は `stsd-task-execution`・`stsd-deliverable` と照らし合わせています。
+
+**文書の中身**
+- **プロセス**: 4 領域に 9 プロセスを置きました。
+  - P-03: 成果物判定計画、カタログ定義確定
+  - P-04: スケジュール戦略整備、Schedule 展開、実行計画作成
+  - P-09: 実行・登録状況集約、進捗報告作成
+  - P-10: 生成対象確定、派生ビュー・索引生成
+- **データストアと図**: データストアは全体概要と同じ名前で、読み書きをプロセスごとに区別しました。D2 の図は 3 枚（P-03、P-04、P-09・P-10）で、担当ごとに分けて受け渡しに手順番号を付けています。
+- **状態遷移**: Schedule 展開がタスクの登録と依存の再判定（`stsd-task-execution` の T-01〜T-04）につながることを書きました。
+- **主要例外**: 13 件です。完了条件にあるカタログ検証の失敗・依存の循環・戦略と Kata grade の不整合・古い生成物は、検出条件と再開条件まで書きました。
+- **委譲先**: 実行サイクル、register、プロジェクト構成、Orchestrator の 4 つです。
+- **未決事項**: 2 件残しました。
+
+**実装と合わないところ・確かめていないところ**
+1. **状態記録が読めないときの欠落**: `dashboard.ts` は `ready.json`・`state.json` を読めないとエラーを捨て、要対応の行を出しません。報告には欠落が示されません。文書は意図された仕様のまま残し、未決事項にしました。報告側で明示するかを決める必要があります。
+2. **Kata grade の確認（E-04-01）**: この判定は `src/schedule/approach.ts` にあり、指定された 4 件に入っていません。文書には意図どおり書きましたが、根拠となる実装は確認していません。
+3. **実行計画作成（P-04-03）**: どのコードが実行計画を作るのかは指定された 4 件では確かめられませんでした。全体概要に合わせて P-04 に置き、作るタイミングを未決事項にしています。
+4. **クリティカルパス**: カタログの根拠参照の説明には書かれていますが、`dashboard.ts` には該当する処理が見当たりません。
+5. **前回生成の記録**: `--skip-fresh` で作り直すかを決めるための記録は `node_modules` の下にあり、全体概要のデータストアに含まれません。図からは外し、図の注記に理由を書きました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`cdfd-schedule.md` を新設した。P-03・P-04・P-09・P-10 の 9 プロセス、全体概要と同名のデータストアの読み書き、D2 の図 3 枚、状態遷移の参照、主要例外 13 件と委譲 4 件、未決事項 2 件を記載した。この環境で確認したのは prettier の整形だけで、D2 構文確認は許可が下りず親 runner の `lint:d2` に任せた。","handoff":["乖離候補（PJR 候補）: `src/dashboard/dashboard.ts` の `aggregateActionRequired` は `ready.json`・`state.json` の読み取りエラーを空の `catch` で捨て、要対応の行を黙って省く。文書は意図された仕様（確認済みの進捗）を保ち、未決事項に「欠落を明示するか」を残した。実装で明示するかを PM が判断する必要がある。","未確認範囲: strategy と Kata grade の不整合（`E-04-01`）の検出は `src/schedule/approach.ts`（`evidence_refs` 外）にあり、本タスクでは根拠として確認していない。カタログの `evidence_refs` に `src/schedule/approach.ts`・`src/schedule/schedule.ts` を追加するか検討が必要。","未確認範囲: `P-04-03` 実行計画作成（実行計画 / plan への書き込み）は `evidence_refs` の 4 件から確認できず、全体概要の意図に従って P-04 に置いた。作成のタイミングは未決事項に残した。","未確認範囲: カタログの `evidence_refs` の purpose にある『クリティカルパス』の生成は `src/dashboard/dashboard.ts` に見当たらない（ガントチャートへのリンクのみ）。purpose の記述か `evidence_refs` の見直しが必要。","省略: `--skip-fresh` の前回成功記録は `freshnessStatePath`（`src/commands/build-freshness.ts`、`node_modules` の下）にあり全体概要のデータストアに含まれないため、図から外し図直後の注記に理由を記載した。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/010-data-flow/cdfd-schedule.md","status":"passed","summary":"整形が終了コード 0 で完了した"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴ファイルを変更していない","reason":"変更は `docs/ja/product/` 配下の成果物 1 件だけで、plan・result・個票を変更していない"},{"command":"npm run validate:catalog","status":"not_applicable","summary":"カタログ検証の対象外","reason":"変更は `docs/ja/product/` 配下だけで、`docs/ja/projects/` 配下の成果物を変更していない"}]}
+</specdojo_executor_evidence>

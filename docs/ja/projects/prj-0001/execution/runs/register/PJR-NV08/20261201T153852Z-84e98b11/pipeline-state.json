@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-NV08",
+  "run_id": "pjr-nv08-20261201T153852Z-84e98b11",
+  "updated_at": "2026-12-01T16:14:11.111Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T16:12:34.612Z",
+      "completed_at": "2026-12-01T16:13:30.633Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NV08/20261201T153852Z-84e98b11/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-01T16:13:48.848Z",
+      "completed_at": "2026-12-01T16:13:48.848Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NV08/20261201T153852Z-84e98b11/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-01T16:13:52.136Z",
+      "completed_at": "2026-12-01T16:14:11.111Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NV08/20261201T153852Z-84e98b11/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NV08/20261201T153852Z-84e98b11/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-01T16:12:34.587Z",
+      "notes": [
+        "親の検証 validate-schema が落ちた。新しく作った docs/ja/projects/prj-0001/010-deliverables-catalog/plans/dct-plan-data-flow.yaml の先頭に yaml-language-server の $schema の行が無い。ほかの YAML と同じ形で、docs/specdojo/schemas/v1/dct-plan.schema.yaml を指す相対パスの $schema の行を先頭に足し、npm run validate:schema が通ることを確かめる。ほかの成果物は変えなくてよい。"
+      ]
+    }
+  ]
+}

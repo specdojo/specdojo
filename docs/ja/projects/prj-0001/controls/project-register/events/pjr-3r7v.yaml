@@ -38,3 +38,64 @@
     - field: derived_from
       from: ""
       to: '["PJR-F4MG"]'
+- v: 1
+  id: reg_7d6a2963102c4d7884223fd942a1ea65
+  ts: "2026-11-28T14:24:39Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: difficulty
+      from: "-"
+      to: hard
+  previous_event_id: reg_2656764ebfcc45029a49dabc493bf7b6
+- v: 1
+  id: reg_99c21c52cb014b6b84f6667fd641f627
+  ts: "2026-11-28T15:16:18Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7d6a2963102c4d7884223fd942a1ea65
+- v: 1
+  id: reg_df7b345b2a4d483196ddd166cfc3015e
+  ts: "2026-11-28T15:29:56Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_99c21c52cb014b6b84f6667fd641f627
+- v: 1
+  id: reg_ffc4f4726f294210a7c81013ec91338e
+  ts: "2026-11-29T21:18:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: v0.11.0 に入り、npm から入れた 0.11.0 で kata list の LOCALE 列を確かめた。check:release が通っている。後続（個票の英語の見出し、maintenance 系の許可範囲への docs/en の追加、init の既定の言語）は PJR-HTYM で扱いを決める
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 設定の kata_locale で kata の言語を選べるようにした
+  previous_event_id: reg_df7b345b2a4d483196ddd166cfc3015e

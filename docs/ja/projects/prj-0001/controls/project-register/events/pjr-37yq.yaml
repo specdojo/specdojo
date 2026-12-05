@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a889c0e1ba6242f8ad563410669ec6f5
+  ts: "2026-12-01T11:38:33Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: devcontainer の雛形に高速化を入れ、専用 worktree の既定の置き場を worktree\_base の下にする
+    - field: description
+      from: ""
+      to: 配る devcontainer は exec の worktree・node\_modules・登録簿の専用 worktree がすべて共有フォルダの上で遅い。worktree と node\_modules を named volume に置き、専用 worktree の既定の置き場を .git の下から worktree\_base の下へ移す。
+    - field: input
+      from: ""
+      to: '["prj-0001 の devcontainer では、exec の worktree と `node_modules` を named volume に置き（PJR-TATP）、専用 worktree を `sync_worktree_root` でコンテナの中に置いて、1 件の記帳が 33〜42 秒から 8〜10 秒になった（PJR-P05C）。配る雛形にはどちらも入っていない（2026-12-01 の確認）。","専用 worktree の既定の置き場は、exec の worktree と同じ `worktree_base`（既定 ../worktrees）の下にする（2026-12-01 の利用者の判断）。","v0.12.0 に入れる。PJR-268C（update が devcontainer の配布物も見る）の後に流す（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: depends_on
+      from: ""
+      to: '["PJR-268C"]'
+- v: 1
+  id: reg_87305d15feaf46c5a40eecdf46e68ec7
+  ts: "2026-12-01T12:05:34Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a889c0e1ba6242f8ad563410669ec6f5
+- v: 1
+  id: reg_ba863e2d8e2e4bc88ba152b85a2730b7
+  ts: "2026-12-01T12:28:16Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+  previous_event_id: reg_87305d15feaf46c5a40eecdf46e68ec7
+- v: 1
+  id: reg_ad92f6afb5134e7ea1c2a3562dda48e6
+  ts: "2026-12-01T12:29:41Z"
+  action: start
+  actor: gemma26-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: reporter resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+      to: "-"
+  previous_event_id: reg_ba863e2d8e2e4bc88ba152b85a2730b7
+- v: 1
+  id: reg_926e2b715cf94d4fb98b3c5f9ed74378
+  ts: "2026-12-01T12:31:02Z"
+  action: wait
+  actor: gemma26-reporter
+  from_status: in-progress
+  to_status: waiting
+  reason: "agent exited with non-zero code: executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "agent exited with non-zero code: executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+  previous_event_id: reg_ad92f6afb5134e7ea1c2a3562dda48e6
+- v: 1
+  id: reg_91a38fec78fc4bab8f495c6597d33980
+  ts: "2026-12-01T12:32:15Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "agent exited with non-zero code: executor validation failed or not run: shellcheck templates/devcontainer/post-create.sh"
+      to: "-"
+  previous_event_id: reg_926e2b715cf94d4fb98b3c5f9ed74378
+- v: 1
+  id: reg_1e0e8e105bcf471eb49316cd405827bd
+  ts: "2026-12-01T12:37:15Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_91a38fec78fc4bab8f495c6597d33980
+- v: 1
+  id: reg_5a4f28cbe1ae43709488f14e7854056b
+  ts: "2026-12-01T14:08:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と関係するテスト（単体 189 件・統合 76 件）を確かめ、空のリポジトリで init --devcontainer の生成物（volume・post-create の構文検査と shellcheck）を確かめ、exec smoke と check:release（5594 件）が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: "-"
+      to: 配る devcontainer で exec の worktree の置き場と node_modules を named volume に置き、登録簿の専用 worktree の既定の置き場を .git の下から worktree_base の下の .sync/ に移した。既存の .git の下の専用 worktree はそのまま使える。
+  previous_event_id: reg_1e0e8e105bcf471eb49316cd405827bd

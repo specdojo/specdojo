@@ -2,7 +2,7 @@ import { type spawn } from "node:child_process";
 import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { constants as osConstants, tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   buildOrchestratorLaunch,
@@ -10,6 +10,11 @@ import {
   runOrchestratorLaunch,
   type OrchestratorLaunch,
 } from "../../../src/commands/orchestrator.js";
+import { claudeRulePath } from "../../../src/exec/task-repos.js";
+import { resolvedSlashPath } from "../../helpers/platform-path.js";
+
+// Repository roots are resolved; on Windows `/workspace/app1` lands on the current drive.
+const claudeEdit = (root: string): string => `Edit(/${claudeRulePath(resolve(root))}/**)`;
 
 const originalCwd = process.cwd();
 const originalProject = process.env.SPECDOJO_PROJECT;
@@ -51,9 +56,9 @@ describe("buildOrchestratorLaunch", () => {
     });
     expect(launch.args).toEqual([
       "--add-dir",
-      repoRoots[0],
+      resolve(repoRoots[0]),
       "--allowedTools",
-      "Edit(//workspace/app1/**)",
+      claudeEdit("/workspace/app1"),
       "--add-dir",
       "/reference/library",
       "--disallowedTools",
@@ -74,7 +79,7 @@ describe("buildOrchestratorLaunch", () => {
     expect(launch.args).toEqual([
       "prompt",
       "--add-dir",
-      repoRoots[0],
+      resolve(repoRoots[0]),
       "--sandbox",
       "workspace-write",
       "-c",
@@ -133,8 +138,8 @@ describe("buildOrchestratorLaunch", () => {
     expect(config.autoupdate).toBe(false);
     expect(config.agent.orch.permission.external_directory).toEqual({
       "*": "deny",
-      "/workspace/app1/**": "allow",
-      "/reference/library/**": "allow",
+      [`${resolvedSlashPath("/workspace/app1")}/**`]: "allow",
+      [`${resolvedSlashPath("/reference/library")}/**`]: "allow",
     });
     expect(Object.entries(config.agent.orch.permission.edit)).toEqual([
       ["*", "allow"],
@@ -189,11 +194,11 @@ describe("buildOrchestratorLaunch", () => {
       "opus",
       "--verbose",
       "--add-dir",
-      "/workspace/app1",
-      "/workspace/admin-ui",
+      resolve("/workspace/app1"),
+      resolve("/workspace/admin-ui"),
       "--allowedTools",
-      "Edit(//workspace/app1/**)",
-      "Edit(//workspace/admin-ui/**)",
+      claudeEdit("/workspace/app1"),
+      claudeEdit("/workspace/admin-ui"),
     ]);
   });
 
@@ -215,9 +220,9 @@ describe("buildOrchestratorLaunch", () => {
         "original",
         "--user-option",
         "--add-dir",
-        "/workspace/app1",
+        resolve("/workspace/app1"),
         "--add-dir",
-        "/workspace/admin-ui",
+        resolve("/workspace/admin-ui"),
       ]);
     }
   });
@@ -252,8 +257,8 @@ describe("buildOrchestratorLaunch", () => {
     expect(config.agent.other).toEqual({});
     expect(config.agent["specdojo-orchestrator"].permission?.external_directory).toEqual({
       "*": "deny",
-      "/workspace/app1/**": "allow",
-      "/workspace/admin-ui/**": "allow",
+      [`${resolvedSlashPath("/workspace/app1")}/**`]: "allow",
+      [`${resolvedSlashPath("/workspace/admin-ui")}/**`]: "allow",
     });
     // OpenCode matches edit by the path relative to its cwd (PJR-08EK).
     expect(config.agent["specdojo-orchestrator"].permission?.edit).toEqual({

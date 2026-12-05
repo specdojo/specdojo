@@ -1,0 +1,17 @@
+古くなった翻訳を見つける検査を `specdojo index stale-translations` として足しました。単体テスト（4846 件）は通り、`typecheck` も通りました。`lint:ts` はエラー 0 で、warning は既存のものです。
+
+追加した統合テストは、直し後に `vitest.integration.config.ts` で単独実行して通りました。親検証の `npm run test:integration`・`lint:md` などは runner の実行に任せています。
+
+- **仕組み:** `.specdojo/index-config.yaml` の `locales` から、正本の `ja` を除く言語を対象にします。各翻訳について、`translated_from.commit` より後に正本を変えた commit を `git log` で数えます。正本の言語は `translated_from.locale` で、なければ `ja` です。
+- **一覧の内容:** 各行に翻訳のパス、正本のパス、`translated_from.commit`、後続 commit の数と最新の commit を出します。差分の確かめ方として `git log <commit>.. -- <正本のパス>` を案内します。
+- **区別して出す場合:** `translated_from` がない（`missing-translated-from`）、commit が見つからない（`commit-not-found`）、正本がない（`source-missing`）は、古い翻訳（`stale`）と別の状態で出します。
+- **入口の判断:** 既存の `index` の副コマンドにしたので、`package.json` の script は足していません。既定は警告で終了コード 0 です。`--strict` を付けると、新しい翻訳以外が 1 件でもあれば終了コード 1 になります。この理由は個票の対応結果に書きました。
+- **今の英語版への実行結果:** 翻訳 35 件のうち、古いのは 2 件、新しいのは 32 件、その他は 1 件でした。古いのは `civic-tech-starter-guide.md` と `pjr-rulebook.md` で、その他は `docs/en/index.md` です。`docs/en/index.md` は `translated_from` が未記入でした。
+- **テスト:** 5 つの場合に加えて、`locales` の決定と一覧の整形を確かめます。実 Git を使うので、`tests/src/docs/translation-staleness.integration.test.ts` の統合テストにしました。
+- **文書と個票:** `command-reference.md` の `index` に使い方を追記しました。個票の作業内容と対応結果も更新し、CHANGELOG に書く事項の小節（Added と文案）を入れました。`CHANGELOG.md` は変えていません。
+
+直しの自動起票（段 2）は作っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`specdojo index stale-translations` を追加（既定は警告、`--strict` で失敗）。5 つの場合の統合テスト、コマンドリファレンスへの使い方、個票の対応結果を更新。","handoff":["段 2（翻訳を直す todo の自動起票）は未決で、この項目では作っていない。","`docs/en/index.md` は `specdojo.translated_from` が未記入で、検査では `missing-translated-from` と出る。記入は別途確かめて対応する。","`package.json` の変更は不要だった（`index` の副コマンドにしたため）。","CHANGELOG に書く事項（区分 Added）は個票の対応結果に記載済み。`CHANGELOG.md` は変更していない。","テストは実 Git を使うため `tests/src/docs/translation-staleness.integration.test.ts`（統合テスト）。親の `npm run test:integration` で実行される。"],"validations":[{"command":"npm run test:unit","status":"passed","summary":"4846 件通過"},{"command":"npm run typecheck","status":"passed","summary":"エラーなし"},{"command":"npm run lint:ts","status":"passed","summary":"エラー 0、warning は既存のもの"},{"command":"npx vitest run -c vitest.integration.config.ts tests/src/docs/translation-staleness","status":"passed","summary":"3 件通過"},{"command":"npx prettier --write src/docs/translation-staleness.ts docs/ja/specdojo/references/command-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-4n4k-translation-staleness-check.md","status":"passed","summary":"整形済み"},{"command":"npm run validate:history-links","status":"not_run","summary":"個票を変更したため該当するが未実行。個票は Markdown リンクを使っておらず、wikilink のみ。"}]}
+</specdojo_executor_evidence>

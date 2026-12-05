@@ -3,12 +3,12 @@ version: 1
 document: specdojo:itc-sample
 path: docs/ja/specdojo/samples/itc-sample.md
 target: kata
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-11-23T02:00:44.630Z"
+score: 95
+graded_at: "2026-11-30T00:58:58.281Z"
 graded_by: opus-review-executor
-content_hash: 1bf7cde120a4641db6c3f828ebc3f97fdf2017c9218c76a3fa811b86e8ade02c
+content_hash: 4af835316df02b48b1ea256d9e765f252649c0e75b15c544857bccd26b9251d1
 categories:
   purpose:
     score: 100
@@ -21,7 +21,7 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 92
+    score: 100
   implementation:
     score: 100
   quality:
@@ -84,8 +84,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -104,53 +104,40 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 3
+  minor: 2
   note: 0
 findings:
   - id: F001
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 55
+    line: 33
     anchor: >-
-      [[specdojo:itc-index-sample|内部結合テストカタログ: 概要]] の観点の型のうち、「結合 I/F
-      の契約」は各観点の応答（確定結果・エラー種別）の期待値で担保し、独立した観点にしない。「状態遷移の整合性」は未確定のまま確定へ進まない保留の維持だけを「未確定の購入の保留」の観点で扱い、補完後の確定への遷移は扱わない。「依存障害時の挙動」は
-      DB の更新拒否を「確定できない会計のロールバック」で扱い、未保存を成功と応答しないことを `it-sales-checkout-transaction-boundary-020` で確かめる。DB
-      停止・接続断は採用しない（理由: 検証用コンテナ DB の停止は CI の他ケースを巻き込み再現性を保てない、代替: ST の障害・回復）。「セキュリティ境界」は該当なし（単一店舗・端末1台）。
+      | 未確定の購入の保留             | 商品が特定できない購入は `pending-product` を応答し、販売記録0件・在庫5個のまま                                  | 有効
+      | `passed` | `tests/it/sales-checkout/pending.it.test.ts`        |
     message: >-
-      itc-index-sample は「状態遷移の整合性」を `itc-sales-checkout`
-      で「未確定から確定への遷移」と割り当て、該当しない型には理由を1行残すよう求めているが、本書は「補完後の確定への遷移は扱わない」とするだけで理由も代わりに担うケースもない。補完後の確定は通常の会計確定と同じため
-      `it-sales-checkout-persistence-integrity-010` で担う、などの理由と代わりのケースを書き添える必要がある。
+      itc-index-sample の「観点の立て方（共通）」は `itc-sales-checkout`
+      の状態遷移の整合性を「未確定から確定への遷移」としているが、テストの一覧には未確定の購入を保留したままにするテストしかなく、商品・数量を補完した後に確定して販売記録が保存され在庫が減ることを確かめるテストがない。テストコードに遷移のテストを足して再生成するか、index
+      の割り当てを保留の維持に改めて、両者を揃える必要がある。
     message_ja: >-
-      itc-index-sample は「状態遷移の整合性」を `itc-sales-checkout`
-      で「未確定から確定への遷移」と割り当て、該当しない型には理由を1行残すよう求めているが、本書は「補完後の確定への遷移は扱わない」とするだけで理由も代わりに担うケースもない。補完後の確定は通常の会計確定と同じため
-      `it-sales-checkout-persistence-integrity-010` で担う、などの理由と代わりのケースを書き添える必要がある。
+      itc-index-sample の「観点の立て方（共通）」は `itc-sales-checkout`
+      の状態遷移の整合性を「未確定から確定への遷移」としているが、テストの一覧には未確定の購入を保留したままにするテストしかなく、商品・数量を補完した後に確定して販売記録が保存され在庫が減ることを確かめるテストがない。テストコードに遷移のテストを足して再生成するか、index
+      の割り当てを保留の維持に改めて、両者を揃える必要がある。
   - id: F002
     severity: minor
     rule: vp-qe-kata-conformance
-    line: 55
+    line: 31
     anchor: >-
-      [[specdojo:itc-index-sample|内部結合テストカタログ: 概要]] の観点の型のうち、「結合 I/F
-      の契約」は各観点の応答（確定結果・エラー種別）の期待値で担保し、独立した観点にしない。「状態遷移の整合性」は未確定のまま確定へ進まない保留の維持だけを「未確定の購入の保留」の観点で扱い、補完後の確定への遷移は扱わない。「依存障害時の挙動」は
-      DB の更新拒否を「確定できない会計のロールバック」で扱い、未保存を成功と応答しないことを `it-sales-checkout-transaction-boundary-020` で確かめる。DB
-      停止・接続断は採用しない（理由: 検証用コンテナ DB の停止は CI の他ケースを巻き込み再現性を保てない、代替: ST の障害・回復）。「セキュリティ境界」は該当なし（単一店舗・端末1台）。
+      | 確定できない会計のロールバック | 在庫5個で商品Aを6個確定すると、`out-of-stock` を応答し販売記録0件・在庫5個で差分がない                           | 有効 |
+      `passed` | `tests/it/sales-checkout/rollback.it.test.ts`       |
     message: >-
-      itc-index-sample の「観点の立て方（共通）」は `itc-sales-checkout` の「依存障害時の挙動」を「DB 停止時に未保存を成功表示しない」としているが、本書は DB
-      停止・接続断を不採用にしており、共通方針と食い違う。itc-index-sample の割り当てを更新拒否に改めるか、本書で DB 停止を扱うかのどちらかに揃える必要がある。
+      itc-index-sample の「テストコードの共通規則」は最上位の `describe`
+      に「観点の立て方（共通）」の観点名を付けると定めているが、テストの一覧の観点「確定できない会計のロールバック」「未確定の購入の保留」は index
+      の観点名「確定失敗時のロールバック」「未確定から確定への遷移」と一致しない。sample のテストコードの観点名を index に合わせるか、index の観点名を改めて、両者を揃える必要がある。
     message_ja: >-
-      itc-index-sample の「観点の立て方（共通）」は `itc-sales-checkout` の「依存障害時の挙動」を「DB 停止時に未保存を成功表示しない」としているが、本書は DB
-      停止・接続断を不採用にしており、共通方針と食い違う。itc-index-sample の割り当てを更新拒否に改めるか、本書で DB 停止を扱うかのどちらかに揃える必要がある。
-  - id: F003
-    severity: minor
-    rule: vp-ux-readability
-    line: 55
-    anchor: >-
-      [[specdojo:itc-index-sample|内部結合テストカタログ: 概要]] の観点の型のうち、「結合 I/F
-      の契約」は各観点の応答（確定結果・エラー種別）の期待値で担保し、独立した観点にしない。「状態遷移の整合性」は未確定のまま確定へ進まない保留の維持だけを「未確定の購入の保留」の観点で扱い、補完後の確定への遷移は扱わない。「依存障害時の挙動」は
-      DB の更新拒否を「確定できない会計のロールバック」で扱い、未保存を成功と応答しないことを `it-sales-checkout-transaction-boundary-020` で確かめる。DB
-      停止・接続断は採用しない（理由: 検証用コンテナ DB の停止は CI の他ケースを巻き込み再現性を保てない、代替: ST の障害・回復）。「セキュリティ境界」は該当なし（単一店舗・端末1台）。
-    message: >-
-      「テスト観点とケース」の導入段落が4つの観点の型の扱い（I/F
-      の契約、状態遷移、依存障害、セキュリティ境界）と不採用の理由・代わりのテストを1段落に詰め込んでおり、型と観点・ケースの対応を読み取りにくい。観点の型ごとに1項目の箇条書きか「観点の型／本書での扱い／理由・代わり」の表に分けると読みやすくなる。
-    message_ja: >-
-      「テスト観点とケース」の導入段落が4つの観点の型の扱い（I/F
-      の契約、状態遷移、依存障害、セキュリティ境界）と不採用の理由・代わりのテストを1段落に詰め込んでおり、型と観点・ケースの対応を読み取りにくい。観点の型ごとに1項目の箇条書きか「観点の型／本書での扱い／理由・代わり」の表に分けると読みやすくなる。
+      itc-index-sample の「テストコードの共通規則」は最上位の `describe`
+      に「観点の立て方（共通）」の観点名を付けると定めているが、テストの一覧の観点「確定できない会計のロールバック」「未確定の購入の保留」は index
+      の観点名「確定失敗時のロールバック」「未確定から確定への遷移」と一致しない。sample のテストコードの観点名を index に合わせるか、index の観点名を改めて、両者を揃える必要がある。
+size_metrics:
+  characters: 2092
+  operations_characters: 0
+  operations_ratio: 0

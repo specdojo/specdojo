@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "queue_id": "night-2026-11-29-fix",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-29T14:07:35.829Z",
+  "updated_at": "2026-11-29T14:35:00.728Z",
+  "state": "completed_with_failures",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "failed",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-37Z0",
+        "--resume",
+        "--resume-from",
+        "executor",
+        "--executor-by",
+        "sonnet-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-29T14:07:36.303Z",
+      "completed_at": "2026-11-29T14:34:50.215Z",
+      "exit_code": 1,
+      "summary": "exit code 1"
+    },
+    {
+      "index": 2,
+      "on_failure": "continue",
+      "status": "failed",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-SVKR",
+        "--executor-by",
+        "sonnet-executor",
+        "--fallback-executor-by",
+        "opus-executor",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-29T14:34:50.219Z",
+      "completed_at": "2026-11-29T14:35:00.726Z",
+      "exit_code": 1,
+      "summary": "exit code 1"
+    }
+  ]
+}

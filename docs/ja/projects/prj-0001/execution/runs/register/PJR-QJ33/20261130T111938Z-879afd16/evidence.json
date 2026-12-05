@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-QJ33",
+  "run_id": "pjr-qj33-20261130T111938Z-879afd16",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-11-30T11:21:12.228Z",
+    "completed_at": "2026-11-30T11:28:05.927Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-qj33-sync-branch-refresh-from-develop.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/register-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/register/branch-commands.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/register/branch-push.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/register/push-check.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/register/branch-refresh.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/register/register-branch-refresh.integration.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-qj33-sync-branch-refresh-from-develop.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/register-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/register/branch-commands.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/register/branch-push.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/register/push-check.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/register/branch-refresh.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/register/register-branch-refresh.integration.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 8,
+    "summary": ".../pjr-qj33-sync-branch-refresh-from-develop.md   | 55 ++++++++++++--\n .../pipeline-state.json                            | 10 +--\n .../ja/specdojo/guides/register-operation-guide.md | 11 ++-\n docs/ja/specdojo/references/command-reference.md   | 43 +++++------\n src/register/branch-commands.ts                    | 50 +++++++++++--\n src/register/branch-push.ts                        | 63 ++++++++++------\n src/register/push-check.ts                         | 83 +++++++++++++++++-----\n 7 files changed, 237 insertions(+), 78 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/register/register-branch-refresh.integration.test.ts",
+      "status": "passed",
+      "summary": "10 new integration tests passed (intake, publish before intake, no-op, dry-run, missing branch, check allow, direct-commit stop, non-develop merge stop, evil merge stop, branch-merge round trip)"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/register/ tests/templates/lefthook",
+      "status": "passed",
+      "summary": "11 files, 118 tests passed (regression check of existing register branch tests)"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc -b --noEmit",
+      "status": "passed",
+      "summary": "No type errors"
+    },
+    {
+      "source": "executor",
+      "command": "npx eslint src/register tests/src/register/register-branch-refresh.integration.test.ts",
+      "status": "passed",
+      "summary": "0 errors; 5 max-lines-per-function warnings, all in files this task did not change"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check src/register/*.ts tests/src/register/register-branch-refresh.integration.test.ts",
+      "status": "passed",
+      "summary": "Files formatted with prettier --write; no remaining style issues"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/register-operation-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-qj33-sync-branch-refresh-from-develop.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "The changed ticket pjr-qj33 is valid"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QJ33/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QJ33/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1122). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QJ33/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QJ33/src/shared/specdojo-config.ts\n  1275:1  warning  File has too many lines (1276). Maximum allowed is 1000  max-lines\n\n✖ 46 problems (0 errors, 46 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8259 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8259 file(s), 38 diagram(s), 38 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QJ33\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 7ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\",\"duration_ms\":7}\n[parent-val\n… output omitted …\nster-plan-escape.test.ts\",\"duration_ms\":1525}\n\n Test Files  19 passed (19)\n      Tests  515 passed (515)\n   Start at  20:28:28\n   Duration  2.73s (transform 7.64s, setup 638ms, import 10.15s, tests 6.32s, environment 1ms)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "related tests only (35 of 59 test files depend on the changed files): exit 0: > specdojo@0.11.0 test:integration\n> vitest run --config vitest.integration.config.ts tests/src/commands/git.integration.test.ts tests/src/commands/guarded-push.integration.test.ts tests/src/commands/watch-diagnosis.integration.test.ts tests/src/commands/watch-scan.integration.test.ts tests/src/commands/where.integration.test.ts tests/src/deliverable/trash.integration.test.ts tests/src/exec/catalogless-register.integration.test.ts tests/src/exec/cycle.integration.test.ts tests/\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match f…",
+      "test_selection": {
+        "mode": "related",
+        "reason": "35 of 59 test files depend on the changed files",
+        "selected_tests": [
+          "tests/src/commands/git.integration.test.ts",
+          "tests/src/commands/guarded-push.integration.test.ts",
+          "tests/src/commands/watch-diagnosis.integration.test.ts",
+          "tests/src/commands/watch-scan.integration.test.ts",
+          "tests/src/commands/where.integration.test.ts",
+          "tests/src/deliverable/trash.integration.test.ts",
+          "tests/src/exec/catalogless-register.integration.test.ts",
+          "tests/src/exec/cycle.integration.test.ts",
+          "tests/src/exec/job-sequence.integration.test.ts",
+          "tests/src/exec/kata-authoring.integration.test.ts",
+          "tests/src/exec/pipeline-e2e.integration.test.ts",
+          "tests/src/exec/plan-markdownlint.integration.test.ts",
+          "tests/src/exec/register-multiple-ids.integration.test.ts",
+          "tests/src/exec/register-pipeline-e2e.integration.test.ts",
+          "tests/src/exec/register-resume.integration.test.ts",
+          "tests/src/exec/register-worktree.integration.test.ts",
+          "tests/src/exec/release-reset-worktree.integration.test.ts",
+          "tests/src/exec/run/auto-run-stop.integration.test.ts",
+          "tests/src/exec/task-repos.integration.test.ts",
+          "tests/src/exec/worktree-command.integration.test.ts",
+          "tests/src/exec/worktree-ops.integration.test.ts",
+          "tests/src/exec/worktree.integration.test.ts",
+          "tests/src/grade/yaml.integration.test.ts",
+          "tests/src/register/commit.integration.test.ts",
+          "tests/src/register/cross-project.integration.test.ts",
+          "tests/src/register/external-project.integration.test.ts",
+          "tests/src/register/register-branch-merge.integration.test.ts",
+          "tests/src/register/register-branch-push.integration.test.ts",
+          "tests/src/register/register-branch-refresh.integration.test.ts",
+          "tests/src/register/register-branch.integration.test.ts",
+          "tests/src/register/sync-branches.integration.test.ts",
+          "tests/src/register/sync-lock-batch.integration.test.ts",
+          "tests/src/shared/lefthook-scaffold.integration.test.ts",
+          "tests/src/shared/local-config.integration.test.ts",
+          "tests/templates/lefthook/tools/specdojo-hooks.integration.test.ts"
+        ],
+        "omitted_tests": [
+          "tests/src/commands/build.integration.test.ts",
+          "tests/src/commands/init-agent-roster.integration.test.ts",
+          "tests/src/devcontainer/scaffold.integration.test.ts",
+          "tests/src/docs/translation-staleness.integration.test.ts",
+          "tests/src/exec/agent-git-state.integration.test.ts",
+          "tests/src/exec/job-worktree.integration.test.ts",
+          "tests/src/exec/kata-review-stage.integration.test.ts",
+          "tests/src/exec/parent-validation-output.integration.test.ts",
+          "tests/src/exec/parent-validation-timeout.integration.test.ts",
+          "tests/src/exec/run/agent-timeout.integration.test.ts",
+          "tests/src/exec/run/change-scope.integration.test.ts",
+          "tests/src/exec/trailing-records.integration.test.ts",
+          "tests/src/exec/validate-records-commit.integration.test.ts",
+          "tests/src/exec/watch-coexist.integration.test.ts",
+          "tests/src/exec/worktree-process.integration.test.ts",
+          "tests/src/exec/worktree-yaml-pages.integration.test.ts",
+          "tests/src/project/move-check.integration.test.ts",
+          "tests/templates/lefthook/tools/specdojo-pre-commit.integration.test.ts",
+          "tests/test-environment.integration.test.ts",
+          "tests/tools/check-evidence-secrets.integration.test.ts",
+          "tests/tools/commit-msg-merge.integration.test.ts",
+          "tests/tools/d2-cli.integration.test.ts",
+          "tests/tools/open-agent-worktree.integration.test.ts",
+          "tests/tools/src-move-codemod.integration.test.ts"
+        ]
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QJ33/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QJ33/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QJ33\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (73 tests) 288ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":288}\n[\n… output omitted …\n it as a baseline and review the diff before regenerating.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build."
+    }
+  ],
+  "final_message": "Added `specdojo register branch-refresh`. Under the sync-branch lock it publishes local bookkeeping, then merges the remote develop into the sync branch with --no-ff, checks and pushes it. `register branch-check` (used by pre-push and CI) now allows commits already on the remote develop and merges whose second parent is on it, judging such merges by their diff from that parent. Direct out-of-scope commits and merges of commits not on develop are still stopped. 10 new integration tests cover intake, allowance, stop cases and the `branch-merge` round trip. The register guide, command reference and ticket are updated.",
+  "completion_status": "complete",
+  "handoff": [
+    "Command shape: new subcommand `register branch-refresh [--sync <kind>] [--dry-run]` rather than an option on `register branch-push`, because branch-push promises to push bookkeeping commits only. `--sync` handling, branch order and stop behaviour are shared with branch-push through `forEachSyncBranch`.",
+    "The orchestrator verification in prj-0001 is still open (ticket work row 5). After integration and rebuilding `dist`: (1) confirm local develop equals origin develop; (2) `npx specdojo register branch-refresh --project prj-0001 --dry-run` shows `Would take in` for both branches with exit 0; (3) with user approval, run `npx specdojo register branch-refresh --project prj-0001`; (4) `git diff --stat origin/project/prj-0001/develop origin/project/prj-0001/sync/register -- .github/` is empty, and the same for sync/exec-events; (5) after the next bookkeeping push, `gh run list --branch project/prj-0001/sync/register --limit 5` shows no new push-triggered run; (6) after `register branch-merge`, `git diff --name-only HEAD^1 HEAD` lists only register and event paths.",
+    "Decision: intake is allowed based on the local remote-tracking ref `refs/remotes/<remote>/<integration_branch>`. branch-refresh updates it by fetch and CI has it through fetch-depth 0. If the ref is stale at pre-push, the intake is rejected, which is the safe side.",
+    "Remaining weakness: `register branch-guard --range` skips commits reachable from a sync ref, so it also skips develop commits taken in by branch-refresh. These are assumed to have passed develop's checks already. No hook currently runs `--range`.",
+    "`register branch-merge` after the intake shows only bookkeeping only if local develop contains the remote develop. The guide says to update develop first.",
+    "CHANGELOG (not edited), category Added: `register branch-refresh` を追加。リモートの統合ブランチを登録簿の専用ブランチ（`sync` の register・exec-events、互換の `register_sync`）へ `--no-ff` で取り込んで push し、develop で変えた workflow や設定を専用ブランチへ届けます。`register branch-check` と pre-push の検査は、この取り込みの merge と統合ブランチの commit を許します（PJR-QJ33）。",
+    "Protected configuration (.specdojo/, lefthook.yml, package.json, workflows) was not changed; no change is proposed."
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QJ33/20261130T111938Z-879afd16/executor.log",
+      "bytes": 9289,
+      "truncated": false
+    }
+  ]
+}

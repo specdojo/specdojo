@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-X1RW:review:2026-11-16T15:35:01Z",
+  "target": { "kind": "register-item", "id": "PJR-X1RW" },
+  "night": "2026-11-28",
+  "by": "watch-diagnoser",
+  "started_at": "2026-11-28T03:00:32.533Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-X1RW は close を保留し、最新の grade 指摘と QE 確認の扱いを人が判断する段階です。** 個票とイベントの最終状態は `review` です。実装結果が complete でも、完了条件を満たしたことまでは示していません。\n\n根拠は次のとおりです。\n\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-x1rw-bes-index-rework-grade-findings.md)には、11月17日の再 grade が needs-work・90 点で、再 grade の作業行が open と記録されています。\n- その後の[grade 結果の正本](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/grade/results/bes-index.yaml)は、11月22日時点で **needs-work・87 点、major 1 件・minor 10 件、完了条件 4 件中 3 件達成**です。未達は DC-004 の QE 確認です。個票の90点・2件未達という記載は、この最新結果と一致していません。\n- major の F008 は、元の領域との対応、PO の範囲承認、QE の網羅確認についてレビュー証跡を求めています。現行の[成果物](/workspaces/specdojo-workspace/specdojo/docs/ja/product/010-business-specs/030-business-model/bes-index.md:103)にも、テスト設計の観点としては未確認とあります。また、成果物の14領域とカタログの10領域の差、およびその追跡先も指摘されています。\n\n次の手の案は、担当者が最新 grade の F008 と未解消の指摘を確認し、QE の確認結果、PO 承認と領域対応の証跡、カタログ差異の担当・追跡先を整理することです。そのうえで成果物と個票の実績を揃え、必要な手直し後に再 grade の結果を確認します。PJR-AK5V の留保と、QE 確認やカタログ差異の追跡は、それぞれ範囲を確認する必要があります。\n\n**人が決める点**は、最新の指摘をこの項目でどこまで解消するか、対象外のカタログ差異と QE 確認を誰がどの項目で追うか、留保を残した状態を完了条件上受け入れられるかです。現時点の証拠では、close の推奨には至りません。"
+}

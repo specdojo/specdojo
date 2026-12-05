@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, sep } from "node:path";
 import { dump } from "../shared/yaml.js";
+import { formatWithPrettier } from "../shared/markdown-format.js";
 import { resolveSpecdojoPath } from "../docs/template-resolution.js";
 import type {
   StoredGradeTarget,
@@ -53,19 +54,27 @@ export {
 
 const GRADE_RESULT_SCHEMA = "docs/specdojo/schemas/v1/grade-result.schema.yaml";
 
-export function renderGradeResult(result: GradeResult, path: string): string {
+// 書いた YAML を commit hook と同じ prettier で整えてから返す。値に `"` を含む finding は
+// prettier が単引用符へ書き換えるため、整えずに書くと hook の前後で中身が変わり、review の
+// 統合が非対象の変更で止まる（PJR-G09A・PJR-E338）。
+export async function renderGradeResult(result: GradeResult, path: string): Promise<string> {
   const schemaRef = relative(dirname(path), resolveSpecdojoPath(GRADE_RESULT_SCHEMA))
     .split(sep)
     .join("/");
-  return `# yaml-language-server: $schema=${schemaRef}\n${dump(result, {
+  const rendered = `# yaml-language-server: $schema=${schemaRef}\n${dump(result, {
     lineWidth: 120,
     noRefs: true,
     quoteStyle: "double",
   })}`;
+  return formatWithPrettier(rendered, path);
 }
 
-export function writeGradeResult(path: string, result: GradeResult, dryRun = false): boolean {
-  const rendered = renderGradeResult(result, path);
+export async function writeGradeResult(
+  path: string,
+  result: GradeResult,
+  dryRun = false,
+): Promise<boolean> {
+  const rendered = await renderGradeResult(result, path);
   if (existsSync(path) && readFileSync(path, "utf8") === rendered) return false;
   if (!dryRun) {
     mkdirSync(dirname(path), { recursive: true });

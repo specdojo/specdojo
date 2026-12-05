@@ -109,3 +109,22 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_ecd50685e0a44be1a2e82a842930a92c
+- v: 1
+  id: reg_721555426a2f40db9aeb17b3a79832ff
+  ts: "2026-11-30T12:30:09Z"
+  action: reject
+  actor: indie
+  from_status: review
+  to_status: rejected
+  reason: indie の判断（2026-11-30）で閉じる
+  changes:
+    - field: status
+      from: review
+      to: rejected
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 0.10.0 で Antigravity（agy）の provider を外したため、agy のセッション別の権限の設定への対応は不要になった。exec-defaults の antigravity の起動の雛形の案も反映する先がない
+  previous_event_id: reg_1b15bb6d50ba4dc9a7a2efa6ffe2061d

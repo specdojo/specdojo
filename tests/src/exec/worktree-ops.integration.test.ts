@@ -25,6 +25,7 @@ import {
   commitWorktreeChanges,
   deliverableStatus,
   discardStaleExecWorktree,
+  FOLDED_COMMITS_TRAILER,
   isExecBranchMergedIntoCurrent,
   mergeWorktreeIntoCurrent,
   listOrphanedExecBranches,
@@ -433,6 +434,26 @@ describe("exec worktree ops", () => {
     }
   });
 
+  it("aligns the worktree index and the root copy with a checkpoint a hook reformatted (PJR-E338)", async () => {
+    const fixture = setupRepository();
+    const path = "execution/grade/results/doc.yaml";
+    writeFile(join(fixture.repo, path), 'anchor: "a: \\"b\\""\n');
+    // commit hook の prettier（stage_fixed）と同じく、作業ツリーを整えて stage し直す。
+    const hookPath = join(fixture.repo, ".git/hooks/pre-commit");
+    writeFile(
+      hookPath,
+      `#!/bin/sh\nprintf '%s\\n' "anchor: 'a: \\"b\\"'" > ${path}\ngit add ${path}\n`,
+    );
+    chmodSync(hookPath, 0o755);
+
+    const worktree = await prepare(fixture, "T-T-doc-010");
+
+    const committed = git(worktree.path, "show", `HEAD:${path}`);
+    expect(committed).toBe("anchor: 'a: \"b\"'");
+    expect(git(worktree.path, "status", "--porcelain", "--", path)).toBe("");
+    expect(readFileSync(join(fixture.repo, path), "utf8")).toBe(`${committed}\n`);
+  });
+
   it("carries grade result and criteria through checkpoint, update and merge", async () => {
     const fixture = setupRepository();
     const paths = ["execution/grade/results/doc.yaml", "execution/grade/criteria/doc.yaml"];
@@ -747,12 +768,30 @@ describe("exec worktree ops", () => {
     for (const path of releaseRootPaths) expect(existsSync(path)).toBe(true);
   });
 
-  it.each([false, true])(
-    "unrelated staged block event stops integration with recovery instructions (dry-run: %s)",
-    async (dryRun) => {
+  it.each([
+    { origin: "register", dryRun: false },
+    { origin: "schedule", dryRun: false },
+    { origin: "register", dryRun: true },
+  ] as const)(
+    "preserves staged work and unfinished grade during $origin integration (dry-run: $dryRun)",
+    async ({ origin, dryRun }) => {
       const fixture = setupRepository();
+      writeFileSync(join(fixture.repo, "binary.dat"), Buffer.from([0, 1, 2]));
+      writeFile(join(fixture.repo, "deleted.txt"), "delete only in index\n");
+      git(fixture.repo, "add", "binary.dat", "deleted.txt");
+      git(fixture.repo, "commit", "-m", "unrelated tracked fixtures");
       const taskId = "T-T-doc-010";
-      const worktree = await prepare(fixture, taskId);
+      const worktree = await prepare(
+        fixture,
+        taskId,
+        taskId,
+        planWithIdentity(taskId, { mode: "review", origin }),
+      );
+      const gradePaths = [
+        "execution/grade/results/unfinished.yaml",
+        "execution/grade/criteria/unfinished.yaml",
+      ];
+      for (const path of gradePaths) writeFile(join(fixture.repo, path), "unfinished: true\n");
       const event = "execution/exec/events/other-task-block.json";
       writeFile(join(fixture.repo, event), '{"type":"block"}\n');
       git(fixture.repo, "add", event);
@@ -760,6 +799,10 @@ describe("exec worktree ops", () => {
       writeFile(join(fixture.repo, "README.md"), "staged\n");
       git(fixture.repo, "add", "README.md");
       writeFile(join(fixture.repo, "README.md"), "unstaged\n");
+      writeFileSync(join(fixture.repo, "binary.dat"), Buffer.from([0, 3, 4]));
+      git(fixture.repo, "add", "binary.dat");
+      writeFileSync(join(fixture.repo, "binary.dat"), Buffer.from([0, 5, 6]));
+      git(fixture.repo, "rm", "--cached", "deleted.txt");
       const index = git(fixture.repo, "diff", "--cached", "--binary");
       const status = git(fixture.repo, "status", "--porcelain");
       const head = git(fixture.repo, "rev-parse", "HEAD");
@@ -774,12 +817,7 @@ describe("exec worktree ops", () => {
         taskId,
         releasePaths: releaseRootPaths,
       });
-      expect(
-        blockers.some(
-          ({ message }) =>
-            message.includes(event) && message.includes("git restore --staged -- <path>"),
-        ),
-      ).toBe(true);
+      expect(blockers).toEqual([]);
       await expect(
         mergeWorktreeIntoCurrent({
           context: fixture.context,
@@ -788,16 +826,24 @@ describe("exec worktree ops", () => {
           releaseRootPaths,
           dryRun,
         }),
-      ).rejects.toThrow(/Staged changes.*other-task-block\.json.*git restore --staged/);
-      expect(git(fixture.repo, "rev-parse", "HEAD")).toBe(head);
-      expect(git(fixture.repo, "status", "--porcelain")).toBe(status);
+      ).resolves.toBeUndefined();
+      if (dryRun) {
+        expect(git(fixture.repo, "rev-parse", "HEAD")).toBe(head);
+        expect(git(fixture.repo, "status", "--porcelain")).toBe(status);
+      }
       expect(git(fixture.repo, "diff", "--cached", "--binary")).toBe(index);
       expect(gitResult(fixture.repo, ["rev-parse", "--verify", "MERGE_HEAD"]).status).not.toBe(0);
 
-      git(fixture.repo, "restore", "--staged", "--", event, "README.md");
-      await mergeIntoRoot(fixture, worktree, taskId);
+      for (const path of gradePaths) {
+        expect(gitResult(fixture.repo, ["show", `HEAD:${path}`]).status).not.toBe(0);
+        expect(readFileSync(join(fixture.repo, path), "utf8")).toBe("unfinished: true\n");
+      }
       expect(readFileSync(join(fixture.repo, event), "utf8")).toBe('{"type":"block"}\n');
       expect(readFileSync(join(fixture.repo, "README.md"), "utf8")).toBe("unstaged\n");
+      expect(readFileSync(join(fixture.repo, "binary.dat"))).toEqual(Buffer.from([0, 5, 6]));
+      expect(readFileSync(join(fixture.repo, "deleted.txt"), "utf8")).toBe(
+        "delete only in index\n",
+      );
     },
   );
 
@@ -878,6 +924,106 @@ describe("exec worktree ops", () => {
     expect(readFileSync(join(wt2.path, "docs", "shared.md"), "utf8")).toBe(
       "produced by task 010\n",
     );
+  });
+
+  it("folds the exec branch into one commit so the merge adds only two commits (PJR-SX7G)", async () => {
+    const fixture = setupRepository();
+    const taskId = "T-T-doc-010";
+    const worktree = await prepare(fixture, taskId);
+    writeFile(join(worktree.path, "docs", "a.md"), "v1 from task 010\n");
+    commitWorktreeChanges({ context: fixture.context, worktree, taskId, message: "exec(T): work" });
+    writeFile(
+      taskRecordPaths(join(worktree.path, "execution"), taskId).result,
+      `# Result ${taskId}\n\nstatus: complete\n`,
+    );
+    commitWorktreeChanges({
+      context: fixture.context,
+      worktree,
+      taskId,
+      message: "exec(T): state",
+    });
+    const before = Number(git(fixture.repo, "rev-list", "--count", "HEAD"));
+    const tipTree = git(fixture.repo, "rev-parse", `${worktree.branch}^{tree}`);
+
+    await mergeWorktreeIntoCurrent({
+      context: fixture.context,
+      worktree,
+      taskId,
+      message: "exec(T): merge task",
+      foldMessage: "exec(T): task",
+      releaseRootPaths: [
+        taskRecordPaths(fixture.executionPath, taskId).plan,
+        taskRecordPaths(fixture.executionPath, taskId).result,
+        join(
+          fixture.executionPath,
+          "exec",
+          "events",
+          `20260613T000000Z_agent_${taskId}_claim.json`,
+        ),
+      ],
+    });
+
+    expect(Number(git(fixture.repo, "rev-list", "--count", "HEAD"))).toBe(before + 2);
+    expect(git(fixture.repo, "rev-parse", "HEAD^2")).toBe(
+      git(fixture.repo, "rev-parse", worktree.branch),
+    );
+    expect(git(fixture.repo, "rev-parse", "HEAD^2^{tree}")).toBe(tipTree);
+    expect(git(fixture.repo, "rev-parse", "HEAD^2^")).toBe(
+      git(fixture.repo, "rev-parse", "HEAD^1"),
+    );
+    expect(git(fixture.repo, "log", "-1", "--format=%B", "HEAD^2").split("\n")).toEqual([
+      "exec(T): task",
+      "",
+      `${FOLDED_COMMITS_TRAILER}: exec(${taskId}): prepare execution`,
+      `${FOLDED_COMMITS_TRAILER}: exec(T): work`,
+      `${FOLDED_COMMITS_TRAILER}: exec(T): state`,
+    ]);
+    expect(git(worktree.path, "status", "--porcelain")).toBe("");
+    expect(isExecBranchMergedIntoCurrent({ context: fixture.context, worktree })).toBe(true);
+    expect(readFileSync(join(fixture.repo, "docs", "a.md"), "utf8")).toBe("v1 from task 010\n");
+  });
+
+  it("puts the exec branch back to its unfolded tip when the folded merge conflicts", async () => {
+    const fixture = setupRepository();
+    const taskId = "T-T-doc-010";
+    const worktree = await prepare(fixture, taskId);
+    writeFile(join(fixture.repo, "docs", "conflict.md"), "root version\n");
+    git(fixture.repo, "add", "docs/conflict.md");
+    git(fixture.repo, "commit", "-m", "root edits conflict.md");
+    writeFile(join(worktree.path, "docs", "conflict.md"), "branch version\n");
+    commitWorktreeChanges({ context: fixture.context, worktree, taskId });
+    const tip = git(fixture.repo, "rev-parse", worktree.branch);
+    writeFile(join(fixture.repo, "README.md"), "staged during failed merge\n");
+    git(fixture.repo, "add", "README.md");
+    writeFile(join(fixture.repo, "README.md"), "working during failed merge\n");
+    const stagedBefore = git(fixture.repo, "diff", "--cached", "--binary");
+
+    await expect(
+      mergeWorktreeIntoCurrent({
+        context: fixture.context,
+        worktree,
+        taskId,
+        message: "exec(T): merge task",
+        foldMessage: "exec(T): task",
+        releaseRootPaths: [
+          taskRecordPaths(fixture.executionPath, taskId).plan,
+          taskRecordPaths(fixture.executionPath, taskId).result,
+          join(
+            fixture.executionPath,
+            "exec",
+            "events",
+            `20260613T000000Z_agent_${taskId}_claim.json`,
+          ),
+        ],
+      }),
+    ).rejects.toThrow(/git merge failed/);
+
+    expect(git(fixture.repo, "rev-parse", worktree.branch)).toBe(tip);
+    expect(git(fixture.repo, "diff", "--cached", "--binary")).toBe(stagedBefore);
+    expect(readFileSync(join(fixture.repo, "README.md"), "utf8")).toBe(
+      "working during failed merge\n",
+    );
+    expect(git(worktree.path, "status", "--porcelain")).toBe("");
   });
 
   it("aborts a conflicting merge so the tree is not left mid-merge", async () => {
@@ -1843,7 +1989,8 @@ describe("exec worktree ops", () => {
     rmSync(join(worktree.path, "docs/stray.md"));
     expect(() => assertCommitScope(fixture.context, worktree, taskId)).not.toThrow();
     expect(commitWorktreeChanges({ context: fixture.context, worktree, taskId }).targets).toContain(
-      `execution/runs/register/${taskId}/${stem}/integrate.log`,
+      // The run directory drops the repeated item ID from the stem (PJR-ZXC8).
+      `execution/runs/register/${taskId}/20261106T160500Z-aabbccdd/integrate.log`,
     );
   });
 
@@ -1993,6 +2140,56 @@ describe("exec worktree ops", () => {
       expect(committed.targets).not.toContain(otherTask);
     },
   );
+
+  it("blocks integration on legacy plan changes of another item and still commits the current result (PJR-FB3D)", async () => {
+    const fixture = setupRepository();
+    const taskId = "PJR-0137";
+    const stem = "pjr-0137-20261129T000000Z-aabbccdd";
+    const worktree = await prepare(
+      fixture,
+      stem,
+      stem,
+      planWithIdentity(taskId, { mode: "edit", origin: "register", targets: [] }),
+    );
+    const currentRecords = taskRecordPaths("execution", taskId, stem);
+    const legacyPlan = "execution/exec/plans/PJR-9999-plan.md";
+    const otherRunPlan = `execution/runs/register/${taskId}/run-2/plan.md`;
+    writeFile(join(worktree.path, "docs", "a.md"), "# deliverable\n");
+    writeFile(
+      join(worktree.path, currentRecords.result),
+      `# Result ${taskId}\n\nstatus: complete\n`,
+    );
+    writeFile(join(worktree.path, legacyPlan), "# legacy plan edited by agent\n");
+    writeFile(join(worktree.path, otherRunPlan), "# other run plan edited by agent\n");
+    const scopeLogPath = join(worktree.path, currentRecords.directory, "integrate.log");
+    const stdout = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const before = git(worktree.path, "rev-parse", "HEAD");
+
+    expect(() =>
+      commitWorktreeChanges({ context: fixture.context, worktree, taskId: stem, scopeLogPath }),
+    ).toThrow(/uncommitted=2;/);
+    const log = readFileSync(scopeLogPath, "utf8");
+    expect(log).toContain("commit-scope: integration blocked;");
+    expect(log).toContain(`  ${legacyPlan}`);
+    expect(log).toContain(`  ${otherRunPlan}`);
+    expect(stdout.mock.calls.map(([message]) => String(message)).join("")).toContain(legacyPlan);
+    expect(git(worktree.path, "rev-parse", "HEAD")).toBe(before);
+    expect(existsSync(worktree.path)).toBe(true);
+    expect(git(worktree.path, "status", "--porcelain", "-uall")).toContain(legacyPlan);
+
+    // 別の項目の旧い置き場の plan を確認して戻すと、今の run の result は従来どおり commit される。
+    rmSync(join(worktree.path, "execution", "exec", "plans"), { recursive: true });
+    rmSync(join(worktree.path, `execution/runs/register/${taskId}/run-2`), { recursive: true });
+    const committed = commitWorktreeChanges({
+      context: fixture.context,
+      worktree,
+      taskId: stem,
+      scopeLogPath,
+    });
+    expect(committed.committed).toBe(true);
+    expect(committed.targets).toEqual(expect.arrayContaining(["docs/a.md", currentRecords.result]));
+    expect(committed.targets).not.toContain(legacyPlan);
+  });
 
   it("blocks register commits until non-target additions are reviewed", async () => {
     const fixture = setupRepository();

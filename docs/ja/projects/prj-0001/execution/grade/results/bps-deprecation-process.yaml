@@ -1,0 +1,216 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-deprecation-process
+path: docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 93
+graded_at: "2026-11-30T15:31:18.078Z"
+graded_by: opus-review-executor
+content_hash: 7d792bf5f63b6ed20c532da07c1d738f0da0fd349b6e5104bf1eb249fb6192c9
+source_hashes:
+  catalog-entry: a3f2a64fd06d43b531341f287089c6d9992b5ba6b749c108d1c286f3ea424b78
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 88
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 100
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 3
+    score: 75
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 1
+  minor: 5
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 17
+    anchor: >-
+      _ASSUMPTION_: `P-13` の個別プロセス ID は CDFD に一覧がないため、成果物カタログ `dct-business-model-bps.yaml` の概要の範囲指定（本書は
+      `P-13-01`・`P-13-02`、保管は `P-13-02`・`P-13-03`）から、`P-13-01` を非推奨化判断・経路選択、`P-13-02` を非推奨化の反映、`P-13-03` を保管と置いた。保管済みの旧
+      CDFD `archive/ja/product/trash/cdfd-deprecation.md`（旧番号 `P-10-01`〜`P-10-04`）の分け方とも対応する。
+    message: 17 行目の _ASSUMPTION_ の段落は、未決事項の表（92 行目）で同じ仮定と根拠（カタログの概要、旧 CDFD）を繰り返しているため、どちらか一方にまとめ、もう一方は参照に置き換える。
+    message_ja: 17 行目の _ASSUMPTION_ の段落は、未決事項の表（92 行目）で同じ仮定と根拠（カタログの概要、旧 CDFD）を繰り返しているため、どちらか一方にまとめ、もう一方は参照に置き換える。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 62
+    anchor: >-
+      | 非推奨にした旧文書         | プロジェクト参加者 | `specdojo.status` が `deprecated` で、移行先または廃止理由が冒頭にある。状態の意味は `stsd-deliverable` の
+      `deprecated` に従う | 成果物 / deliverable     | [[bps-deprecation-storage\|保管]]    |
+    message: >-
+      出力表の「状態の意味は `stsd-deliverable` の `deprecated` に従う」と、66 行目の「状態変化は stsd-deliverable を参照し、本書で遷移を定義しない」は、同じ参照方針を 2
+      回書いているため、どちらか一方にまとめる。
+    message_ja: >-
+      出力表の「状態の意味は `stsd-deliverable` の `deprecated` に従う」と、66 行目の「状態変化は stsd-deliverable を参照し、本書で遷移を定義しない」は、同じ参照方針を 2
+      回書いているため、どちらか一方にまとめる。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 非推奨化"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,443 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 25%（1,443 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F004
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 86
+    anchor: >-
+      | 引き継ぎ先がない             | 引き継ぎと判断したが、引き継ぎ先の文書または新エントリがない          | 旧文書が `deprecated`
+      にならず、引き継ぎ先の作成依頼が残る（`E-02`・`E-03`）                           | 登録簿、旧文書の Frontmatter                            |
+    message: >-
+      検証の「引き継ぎ先がない」の行は `E-02` と `E-03` をまとめ、期待結果を「引き継ぎ先の作成依頼が残る」としているが、`E-02` の処置は判断の保留であり、作成依頼は `E-03` だけで出る。2
+      行に分け、`E-02` は判断保留の記録を、`E-03` は作成依頼の記録を、それぞれ期待結果にする。
+    message_ja: >-
+      検証の「引き継ぎ先がない」の行は `E-02` と `E-03` をまとめ、期待結果を「引き継ぎ先の作成依頼が残る」としているが、`E-02` の処置は判断の保留であり、作成依頼は `E-03` だけで出る。2
+      行に分け、`E-02` は判断保留の記録を、`E-03` は作成依頼の記録を、それぞれ期待結果にする。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 96
+    anchor: >-
+      | _UNDECIDED_: 非推奨化の反映を確かめる仕組みは確認できない。`src/deliverable/` には `specdojo.status` の変更や `supersedes`
+      の対応を検査する処理がなく、`deliverable trash` が `deprecated` でないときに警告するだけである | `S-03`・`S-04`、検証・受入観点 | 反映は editor
+      の手作業とし、確認は文書とカタログの目視による。システムが担う範囲は sf-index の `Q-03` で決める |
+    message: >-
+      未決事項に `src/deliverable/` の処理内容や `deliverable trash` の警告の挙動といった実装の詳細が書かれており、rulebook の禁止事項（実装クラスや CLI
+      を記載しない）に近い。「現在、反映を確かめる仕組みはない」という業務上の事実と、`sf-index` の `Q-03` への参照だけにする。
+    message_ja: >-
+      未決事項に `src/deliverable/` の処理内容や `deliverable trash` の警告の挙動といった実装の詳細が書かれており、rulebook の禁止事項（実装クラスや CLI
+      を記載しない）に近い。「現在、反映を確かめる仕組みはない」という業務上の事実と、`sf-index` の `Q-03` への参照だけにする。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-config-validity
+    line: 17
+    anchor: >-
+      _ASSUMPTION_: `P-13` の個別プロセス ID は CDFD に一覧がないため、成果物カタログ `dct-business-model-bps.yaml` の概要の範囲指定（本書は
+      `P-13-01`・`P-13-02`、保管は `P-13-02`・`P-13-03`）から、`P-13-01` を非推奨化判断・経路選択、`P-13-02` を非推奨化の反映、`P-13-03` を保管と置いた。保管済みの旧
+      CDFD `archive/ja/product/trash/cdfd-deprecation.md`（旧番号 `P-10-01`〜`P-10-04`）の分け方とも対応する。
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 5
+  total: 5
+  detail_ref: bps-deprecation-process-grade-criteria
+size_metrics:
+  characters: 5688
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.49
+  operations_characters: 1443
+  operations_ratio: 0.25

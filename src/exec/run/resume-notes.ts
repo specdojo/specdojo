@@ -32,9 +32,29 @@ export function resumeNoteOptionError(
   return undefined;
 }
 
+/**
+ * Wrap angle-bracket placeholders (e.g. `reporter-attempt-<n>`) in inline code so the plan passes
+ * the unescaped-placeholder lint. Existing code spans are left as they are (no double wrapping).
+ */
+export function escapeAnglePlaceholders(text: string): string {
+  const placeholder = /[A-Za-z0-9_.-]*(?:<[^<>\r\n`]+>[A-Za-z0-9_.-]*)+/g;
+  const codeSpan = /(`+)[\s\S]*?\1/g;
+  let result = "";
+  let lastIndex = 0;
+  const wrap = (segment: string): string => segment.replace(placeholder, (token) => `\`${token}\``);
+  for (const match of text.matchAll(codeSpan)) {
+    const index = match.index ?? 0;
+    result += wrap(text.slice(lastIndex, index)) + match[0];
+    lastIndex = index + match[0].length;
+  }
+  return result + wrap(text.slice(lastIndex));
+}
+
 /** Markdown section added to the plan; continuation lines stay inside their list item. */
 export function resumeNotesSection(entry: PipelineResumeNote): string {
-  const items = entry.notes.map((note) => `- ${note.trim().split(/\r?\n/).join("\n  ")}`);
+  const items = entry.notes.map(
+    (note) => `- ${escapeAnglePlaceholders(note.trim()).split(/\r?\n/).join("\n  ")}`,
+  );
   return [
     `## ${RESUME_NOTES_HEADING}（${entry.at}）`,
     "",

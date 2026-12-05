@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a1a404f32cd642e4a84e425ce73d23f2
+  ts: "2026-11-29T05:18:45Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: ガイドのコマンドの書き方を、今の入口にそろえる（docs-editing・register-operation・project-move）
+    - field: description
+      from: ""
+      to: docs-editing・register-operation・project-move の各ガイドで、内部互換の入口や古い書き方のコマンドを今の入口にそろえる
+    - field: input
+      from: ""
+      to: '["indie の承認（2026-11-29）: PJR-X250 の結果から、オーケストレーターがまとめた修正・実装の todo の 1 つとして起票した","担当は種類から入れた。期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-X250"]'
+- v: 1
+  id: reg_f24269136aaa4d93a194593b76588c29
+  ts: "2026-11-29T05:19:26Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_a1a404f32cd642e4a84e425ce73d23f2
+- v: 1
+  id: reg_ed09f20a5ef74f0a8a7510bcde6ae632
+  ts: "2026-11-29T05:44:11Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: due
+      from: _TODO_
+      to: "2026-12-31"
+  previous_event_id: reg_f24269136aaa4d93a194593b76588c29
+- v: 1
+  id: reg_162b9e9516d44db38c4999e2dfcdc842
+  ts: "2026-11-29T06:59:22Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ed09f20a5ef74f0a8a7510bcde6ae632
+- v: 1
+  id: reg_2a5c11c514ef450192be9c6250409524
+  ts: "2026-11-29T07:02:38Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_162b9e9516d44db38c4999e2dfcdc842
+- v: 1
+  id: reg_239480ae650b45239716083f564b3c42
+  ts: "2026-11-29T08:06:37Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_2a5c11c514ef450192be9c6250409524
+- v: 1
+  id: reg_4fe972304286414297a5a1e732e0b125
+  ts: "2026-11-29T21:14:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 変えたファイルが完了条件の対象の文書に収まり、対応結果に直した点と直さなかった点が書かれていることを確かめた（2026-11-30）。lint:md・validate:history-links と親の検証が通っている。対象は 3 冊
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: docs-editing-guide・register-operation-guide・project-move-guide のコマンドの書き方を今の入口にそろえた
+  previous_event_id: reg_239480ae650b45239716083f564b3c42

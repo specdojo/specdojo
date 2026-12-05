@@ -5,9 +5,11 @@ import { Command } from "commander";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as packagePaths from "../../../src/shared/package-paths.js";
 import * as specdojoConfig from "../../../src/shared/specdojo-config.js";
+import { resolveSpecdojoResourceIfExists } from "../../../src/shared/template-resolution.js";
 import {
   ejectKata,
   findKataResource,
+  formatKataLocale,
   installAllKata,
   listKataResources,
   registerKataCommands,
@@ -538,5 +540,144 @@ describe("kata commands", () => {
     for (const command of kata?.commands ?? []) {
       expect(command.options.some((option) => option.long === "--dry-run")).toBe(true);
     }
+  });
+});
+
+describe("kata_locale resolution", () => {
+  const rulebook = "docs/ja/specdojo/rulebooks/example-rulebook.md";
+  const englishRulebook = "docs/en/specdojo/rulebooks/example-rulebook.md";
+  const recipe = "docs/ja/specdojo/recipes/example-recipe.md";
+  let temporaryRoot: string;
+  let repositoryRoot: string;
+  let packageRoot: string;
+
+  beforeEach(() => {
+    temporaryRoot = mkdtempSync(join(tmpdir(), "specdojo-kata-locale-"));
+    repositoryRoot = join(temporaryRoot, "repository");
+    packageRoot = join(temporaryRoot, "package");
+    writeAt(packageRoot, rulebook, markdown("specdojo:example-rulebook", "日本語"));
+    writeAt(packageRoot, englishRulebook, markdown("specdojo:example-rulebook", "English"));
+    writeAt(packageRoot, recipe, markdown("specdojo:example-recipe", "日本語のみ"));
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    rmSync(temporaryRoot, { recursive: true, force: true });
+  });
+
+  function writeAt(root: string, relativePath: string, content: string): string {
+    const absolutePath = join(root, relativePath);
+    mkdirSync(join(absolutePath, ".."), { recursive: true });
+    writeFileSync(absolutePath, content, "utf8");
+    return absolutePath;
+  }
+
+  function useKataLocale(value: unknown): void {
+    writeAt(
+      repositoryRoot,
+      ".specdojo/specdojo.config.json",
+      JSON.stringify({ version: 1, kata_authority: "customer", kata_locale: value, projects: {} }),
+    );
+  }
+
+  const roots = (): { repositoryRoot: string; packageRoot: string } => ({
+    repositoryRoot,
+    packageRoot,
+  });
+
+  function listedLocales(): [string, string, string][] {
+    return listKataResources({ roots: roots() }).map((resource) => [
+      resource.id,
+      resource.relativePath,
+      formatKataLocale(resource),
+    ]);
+  }
+
+  it("resolves the Japanese kata when ja is selected", () => {
+    useKataLocale("ja");
+
+    expect(listedLocales()).toEqual([
+      ["specdojo:example-recipe", recipe, "ja"],
+      ["specdojo:example-rulebook", rulebook, "ja"],
+    ]);
+    expect(resolveSpecdojoResourceIfExists(rulebook, roots())).toEqual({
+      path: join(packageRoot, rulebook),
+      locale: "ja",
+      fallback: false,
+    });
+  });
+
+  it("resolves, shows, and ejects the English variant when en is selected", () => {
+    useKataLocale("en");
+
+    expect(listedLocales()).toContainEqual(["specdojo:example-rulebook", englishRulebook, "en"]);
+    expect(
+      readFileSync(findKataResource("example-rulebook", { roots: roots() }).resolvedPath, "utf8"),
+    ).toContain("# English");
+    expect(resolveSpecdojoResourceIfExists(rulebook, roots())).toEqual({
+      path: join(packageRoot, englishRulebook),
+      locale: "en",
+      fallback: false,
+    });
+
+    const result = ejectKata("example-rulebook", { roots: roots() });
+
+    expect(result).toMatchObject({ action: "copy", relativePath: englishRulebook });
+    expect(existsSync(join(repositoryRoot, englishRulebook))).toBe(true);
+    expect(existsSync(join(repositoryRoot, rulebook))).toBe(false);
+    expect(findKataResource("example-rulebook", { roots: roots() })).toMatchObject({
+      source: "repository",
+      difference: "same",
+      locale: "en",
+    });
+  });
+
+  it("falls back to ja and keeps an ejected Japanese kata ahead of the bundled variant", () => {
+    useKataLocale("en");
+    const ejectedJapanese = writeAt(
+      repositoryRoot,
+      rulebook,
+      markdown("specdojo:example-rulebook", "利用者が直した日本語"),
+    );
+
+    expect(listedLocales()).toEqual([
+      ["specdojo:example-recipe", recipe, "ja (fallback)"],
+      ["specdojo:example-rulebook", rulebook, "ja (fallback)"],
+    ]);
+    expect(resolveSpecdojoResourceIfExists(rulebook, roots())).toEqual({
+      path: ejectedJapanese,
+      locale: "ja",
+      fallback: true,
+    });
+    expect(ejectKata("example-recipe", { roots: roots() }).relativePath).toBe(recipe);
+  });
+
+  it("rejects an unsupported kata_locale", () => {
+    useKataLocale("fr");
+
+    expect(() => listKataResources({ roots: roots() })).toThrow(
+      'kata_locale must be one of ja | en (got "fr")',
+    );
+    expect(() => specdojoConfig.loadConfig(repositoryRoot)).toThrow(
+      'kata_locale must be one of ja | en (got "fr")',
+    );
+  });
+
+  it("prints the LOCALE column last without moving the existing columns", async () => {
+    useKataLocale("en");
+    vi.spyOn(packagePaths, "specdojoPackageRootDir").mockReturnValue(packageRoot);
+    vi.spyOn(specdojoConfig, "specdojoRootDir").mockReturnValue(repositoryRoot);
+    const output = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    const program = new Command();
+    registerKataCommands(program);
+
+    await program.parseAsync(["kata", "list", "--kind", "rulebook"], { from: "user" });
+
+    expect(output.mock.calls.map(([text]) => String(text)).join("")).toBe(
+      [
+        "KIND\tSOURCE\tEJECTABLE\tID\tPATH\tLOCALE\n",
+        `rulebook\tnode_modules\tyes\tspecdojo:example-rulebook\t${englishRulebook}\ten\n`,
+      ].join(""),
+    );
   });
 });

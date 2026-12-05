@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_24187762fa8343708428b0b5595f8ece
+  ts: "2026-11-29T09:42:56Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: guide・philosophy などを書き方の標準で grade し、改善の周期を回せるようにする
+    - field: description
+      from: ""
+      to: kata と同じく、guide・philosophy・standard・reference をそれぞれの書き方の標準で grade し、改善の todo につなげる周期を回せるようにする。grade の対象に足りない点があれば実装する
+    - field: input
+      from: ""
+      to: '["indie の提起（2026-11-29）: guide や philosophy も kata と同様、grade で評価して改善するサイクルを入れたほうがよい","オーケストレーターの確認（2026-11-29）: guide-authoring-standard と philosophy-authoring-standard はある。grade の --target は kata と deliverable で、guide は --path で選べるが、評価の物差しの対応は未確認","担当 ARC・期限 2026-12-31 は indie の指定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+- v: 1
+  id: reg_ec7305277ae14413868a2c5eaae81600
+  ts: "2026-11-29T09:44:00Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_24187762fa8343708428b0b5595f8ece
+- v: 1
+  id: reg_32a6775a907e487b94143c9c356bb875
+  ts: "2026-11-29T14:16:58Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ec7305277ae14413868a2c5eaae81600
+- v: 1
+  id: reg_234656d7b17f4b149dbbe7ce2a01bd97
+  ts: "2026-11-29T14:26:54Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_32a6775a907e487b94143c9c356bb875
+- v: 1
+  id: reg_c1ed6b931432445c954aa5d1644da27b
+  ts: "2026-11-29T21:05:19Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（src/grade の targets・plan、テスト、コマンドリファレンス）と対応結果を完了条件に照らした。2026-11-29 に specdojo-philosophy を grade run --target deliverable で評価し、philosophy の書き方の標準の構成の原則などを物差しにした指摘が出ることを確かめた（pass 93）。運用メモへの文案の反映は indie の承認のもとで行う
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: guide・philosophy・standard・reference を、type に合う書き方の標準を物差しにして grade できるようにした
+  previous_event_id: reg_234656d7b17f4b149dbbe7ce2a01bd97

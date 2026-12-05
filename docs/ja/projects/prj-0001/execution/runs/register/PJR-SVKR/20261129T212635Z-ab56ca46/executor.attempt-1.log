@@ -1,0 +1,12 @@
+`check:release` が docs-site の型検査も流すように変えました。ただし、その型検査を実際に流して、型の誤りで止まるところまでは確かめられていません。エージェントの sandbox では `npm --prefix packages/docs-site run typecheck` の実行が承認されませんでした。変更後のテストも流していません。
+
+- **`tools/run-checks-parallel.mjs`**: `check:release` が流す静的な検査の末尾に `docs-site:typecheck` を足しました。実体は `npm --prefix packages/docs-site run --silent typecheck` です。ルートの `package.json` は保護対象なので変えず、`tools/` 側で足しました。
+- **`tests/tools/run-checks-parallel.test.ts`**: 静的な検査の一覧の期待値に `docs-site:typecheck` を足しました。
+- **運用メモ**（`pm-orchestrator-playbook.md`、リリース手順 6）: 静的な検査が 11 段になり、docs-site の型検査を含むことを足しました。
+- **個票**: 対応結果を解決内容・確認結果・`package.json` の変更案・CHANGELOG に書く事項・再発防止策に分けて書きました。関連ドキュメントの `_TODO_` も埋めています。
+
+`npm run check` は `package.json` の script を直接つないでいるため、今回は変えていません。入れる場合の案は、`"check"` の `npm run typecheck &&` の直後に `npm --prefix packages/docs-site run typecheck &&` を足すことです。個票とこの報告の `handoff` に書いてあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"check:release の静的検査に docs-site の型検査 (docs-site:typecheck) を tools/run-checks-parallel.mjs へ追加し、テスト・運用メモ・個票を更新した。package.json は未変更。sandbox では docs-site の typecheck の実行が承認されず、実機での失敗確認は人の確認として残した。","handoff":["保護された package.json の変更案（任意）: npm run check の typecheck の直後に `npm --prefix packages/docs-site run typecheck &&` を足すと check にも入る。check:release は tools 側の変更で対応済みのため、check 側は indie の判断に任せる。","実機確認が未実施: packages/docs-site/.vitepress/config.mts に Config の型にないキー（例: specdojoChannel）を足して npm run check:release を流し、`[check] FAILED docs-site:typecheck` で止まること、戻すと通ることを確かめる。","CHANGELOG に書く事項（CHANGELOG.md は未変更）: 区分 Fixed。文案: check:release の静的な検査に docs-site の型検査を追加し、公開の workflow で初めて見つかっていた型の誤りをリリースの前に止めるようにした。","判断: package.json に script を足さず、tools/run-checks-parallel.mjs のカスタム引数で docs-site の typecheck を呼ぶ形にした（保護された設定を変えずに済むため）。"],"validations":[{"command":"npm --prefix packages/docs-site run typecheck","status":"requires_human","summary":"sandbox で実行が承認されず、docs-site の型の誤りで check:release が止まる実機確認は人の確認として残した"},{"command":"npm run docs:build","status":"not_applicable","reason":"docs の公開前確認は型の schedule の区切りと release の前にまとめて流す運用で、タスクごとには流さない"}]}
+</specdojo_executor_evidence>

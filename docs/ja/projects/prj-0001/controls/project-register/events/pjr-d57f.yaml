@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_23967c0513834df9a7301bfeecfbb68f
+  ts: "2026-12-01T14:27:02Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD の strategy と track を作る
+    - field: description
+      from: ""
+      to: track cdfd-process-groups の strategy を作り、schedule build で track を作る。
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: approach
+      from: ""
+      to: strategy-planning
+    - field: targets
+      from: ""
+      to: '["track:cdfd-process-groups"]'
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-NV08"]'
+- v: 1
+  id: reg_bd8319fa77d74ce0b204d5138812eb9d
+  ts: "2026-12-01T16:16:03Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_23967c0513834df9a7301bfeecfbb68f
+- v: 1
+  id: reg_81fc8bd6971845d0af6c7ad3b84115d2
+  ts: "2026-12-01T16:24:48Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_bd8319fa77d74ce0b204d5138812eb9d
+- v: 1
+  id: reg_3cd3d812ffc940518310a688e67b7d68
+  ts: "2026-12-01T16:26:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 生成した track のタスク ID・成果物・段を確かめ、exec refresh で retrofit の 6 件が ready になり、親の検証が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: track cdfd-process-groups の strategy と track を作った。7 文書 × 5 段の 35 タスクで、タスク ID は `T-CDFD-PROCESS-GROUPS-<4 桁>` の形になった。
+  previous_event_id: reg_81fc8bd6971845d0af6c7ad3b84115d2

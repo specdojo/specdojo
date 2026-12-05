@@ -1,84 +1,79 @@
 # SpecDojo
 
-## English overview
+English | [日本語](https://github.com/specdojo/specdojo/blob/main/README.ja.md)
 
-SpecDojo is an open-source toolkit that aims to make civic tech sustainable by reducing comprehension debt. Its kata provide patterns for reconstructing specifications and requirements from existing code and records, distinguishing evidence from assumptions, confirming them with people, and recording decisions.
+SpecDojo is a dojo for practicing Continuous Specification Engineering (CSpE, nicknamed Spec-Dō, "the way of specification"). For the definition of the field, see the "Field: Continuous Specification Engineering" chapter of [SpecDojo's philosophy](https://specdojo.github.io/specdojo/ja/specdojo/philosophy/specdojo-philosophy.html) (Japanese).
+It builds a system for creating specifications and designs and keeping them current through operations. You record decisions in a register, write deliverables in practice by following kata, keep training through grading, and judge completion through review. People and generative AI can create, verify, and update the same deliverables, and for spec-driven development tools, SpecDojo covers the specification and design system upstream of them.
 
-SpecDojo organizes specifications and design upstream of other spec-driven development tools, supporting both new work and the recovery of knowledge from existing systems.
+SpecDojo is an open-source toolkit that aims to make civic tech sustainable by reducing comprehension debt. Its kata provide patterns for reconstructing specifications and requirements from existing code and records, distinguishing evidence from assumptions, confirming them with people, and recording decisions. It supports both new work and the recovery of knowledge from existing systems.
 
-Start with the [Quick Start guide](https://specdojo.github.io/specdojo/en/specdojo/guides/quick-start-guide.html) and the [Civic Tech Starter Guide](https://specdojo.github.io/specdojo/en/specdojo/guides/civic-tech-starter-guide.html). The [English documentation](https://specdojo.github.io/specdojo/en/) includes five starter kata. The English edition is being built in stages; the full [documentation site](https://specdojo.github.io/specdojo/ja/) is in Japanese, which remains the source of truth.
+**Record, give it form, and keep sharpening it.**
 
-SpecDojo は、Spec道（仕様道）の道場です。
-仕様と設計を作り、運用まで保つための体系を整えます。判断を記帳し、型に沿って実戦で書き、評定で鍛え続け、講評で完了を判断します。人と生成 AI が同じ成果物を作成・検証・更新できるようにし、仕様駆動開発のツールに対しては、その上流で仕様と設計の体系を担います。
+**You can start with just the register.** Begin with two lines of configuration and expand only as you need to. You can try the whole flow through conversation: installation and Git flow setup, filing items in the register and running them with AI, and operating with a schedule and routines. For the steps, see the [Quick Start guide](https://specdojo.github.io/specdojo/en/specdojo/guides/quick-start-guide.html).
 
-**記して、形にして、磨き続ける。**
+Start with the [Quick Start guide](https://specdojo.github.io/specdojo/en/specdojo/guides/quick-start-guide.html) and the [Civic Tech Starter Guide](https://specdojo.github.io/specdojo/en/specdojo/guides/civic-tech-starter-guide.html). The [English documentation](https://specdojo.github.io/specdojo/en/) includes five starter kata. The English edition is being built in stages; the full [documentation site](https://specdojo.github.io/specdojo/ja/) is in Japanese, which remains the source of truth. Pages linked below without an English edition are Japanese.
 
-**記帳ひとつから始められます。** 設定 2 行で使い始め、必要になった分だけ広げられます。
-導入と Git flow の初期設定、register での起票と AI 実行、schedule・routine による運用までを対話で体験できます。手順は [Quick Start ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/quick-start-guide.html) を参照してください。
+| Dojo term | SpecDojo mechanism                                                                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kata (型) | Rulebooks, recipes, samples, and templates that define how to create deliverables                                                                         |
+| Waza (技) | The `specdojo` CLI: register to record decisions, practice to create deliverables, grading to check quality, review to check completion                   |
+| Ryu (流)  | The `approach` that connects deliverables, kata, and waza. It states, per task, how closely the kata is followed when using waza (shu-ha-ri and the like) |
 
-| 道場の言葉 | SpecDojo の仕組み                                                                                       |
-| ---------- | ------------------------------------------------------------------------------------------------------- |
-| 型（Kata） | 成果物の作り方を定める rulebook・recipe・sample・template                                               |
-| 技（Waza） | `specdojo` CLI。決定を残す記帳、成果物を作る実戦、品質を見る評定、完了を見る講評                        |
-| 流（Ryu）  | 成果物・型・技をつなぐ `approach`。タスクごとに型をどこまで基準にして技を使うか（守・破・離など）を表す |
+## What you can do
 
-## できること
+### Register — keep what you notice, in a defined form
 
-### 記帳 — 気づいたことを、型に沿って残せる
+Record not only work but also decisions, pending items, observations, risks, and change requests in the same register. Choosing the item type gives you a body structure, so a record such as "compare the options and write down the reason" keeps its shape.
+The source of truth is Markdown, so you can read it directly with `git log`, and still read it three years later without SpecDojo.
+Decision logs, issue logs, and risk registers are generated from these records.
 
-作業だけでなく、判断・保留・観測・リスク・変更要求も同じ登録簿へ記録します。種別を選ぶと
-本文の章構成が与えられるため、「選択肢を比較して理由を書く」といった記録が形を保ちます。
-正本は Markdown なので、`git log` でそのまま読め、3 年後も SpecDojo なしで読めます。
-決定ログ・課題ログ・リスク登録簿は、この記録から生成されます。
+### Work through conversation
 
-### 会話で進められる
+Once you place the bundled interactive orchestrator, you can make progress just by saying what you want to do.
+What you investigate and discuss becomes the body of the item file as it is, so you do not have to summarize it again.
+Operations that change state are presented for your approval before they run, and `git push` and destructive operations are never performed.
 
-同梱の対話型オーケストレーターを配置すると、やりたいことを話すだけで進みます。
-調査や議論の内容がそのまま個票の本文になるため、別途まとめ直す必要がありません。
-状態を変える操作は実行前に提示して承認を求め、`git push` や破壊的操作は行いません。
+### Kata and practice — expand into deliverable kata when you need them
 
-### 型と実戦 — 必要になったら、成果物の型へ広げられる
+SpecDojo has more than 100 writing rules, procedures, templates, and samples, covering requirements, design, testing, and operations.
+Declare only what you use in a catalog, and create deliverables in practice by following the kata. You do not need to prepare everything from the start.
 
-要件、設計、テスト、運用まで 100 種類以上の記述規則・手順・テンプレート・サンプルを持ちます。
-使うものだけをカタログで宣言し、型に沿った実戦で成果物を作れます。最初から全部を用意する必要はありません。
+### Grading and review — record quality evaluation and completion judgment separately
 
-### 評定と講評 — 品質評価と完了判断を分けて残せる
+`grade` evaluates the quality of a deliverable against common viewpoints, and `review` checks that result against the run records and completion criteria to decide whether the task may be completed. Quality findings and unmet task items are not mixed up, and the final confirmation to `ready` is made by a person.
 
-`grade` は成果物の品質を共通の観点で評価し、`review` はその結果と実行記録・完了条件を照合して、タスクを完了してよいかを判断します。品質の finding とタスクの未充足事項を混同せず、最終的な `ready` への確定は人が行います。
+In v0.3.0, `grade` is experimental. The npm package provides the building blocks such as `grade list` / `plan` / `apply` / `validate` / `result`, but the development script `tools/grade/run-per-document.sh` in the SpecDojo repository, which runs them end to end, is not included in the package. To evaluate deliverables, also set the project's `catalog_path`. For the steps to evaluate one document with the building blocks, see the [CLI Command Reference](docs/ja/specdojo/references/command-reference.md#81-npm-package-で-1-文書を評価する) (Japanese).
 
-v0.3.0 の `grade` は試験的な機能です。npm package では `grade list` / `plan` / `apply` / `validate` / `result` などの部品を利用できますが、これらを通しで実行する SpecDojo 本体リポジトリの開発用スクリプト `tools/grade/run-per-document.sh` は package に含まれません。成果物を評価するには、project の `catalog_path` も設定してください。1 文書を部品で評価する手順は [CLI コマンドリファレンス](docs/ja/specdojo/references/command-reference.md#81-npm-package-で-1-文書を評価する)を参照してください。
+[specdojo.org](https://specdojo.org/) introduces SpecDojo's philosophy and how to get started. Detailed documents are published on the [SpecDojo documentation site](https://specdojo.github.io/specdojo/ja/) (Japanese).
 
-[specdojo.org](https://specdojo.org/) では、SpecDojo の考え方と始め方を紹介しています。日本語の詳細文書は [SpecDojo ドキュメントサイト](https://specdojo.github.io/specdojo/ja/) で公開しています。
+## Role of this README
 
-## この README の役割
+This README shows people who visit the repository on GitHub or a package page an overview of SpecDojo, how to get it, and entry points to the detailed documents.
+The details of the document system and CLI operations are not duplicated here; the documentation site is the source of truth.
 
-この README は、GitHub やパッケージページでリポジトリを訪れた人に、SpecDojo の概要、入手方法、詳しい文書への入口を示します。
-文書体系や CLI 操作の詳細はここへ複製せず、ドキュメントサイトを正本とします。
+## Getting started
 
-## 使い始める
+Current changes are summarized in the [CHANGELOG](CHANGELOG.md). If you are updating from v0.2.1, the review viewpoints, rubrics, and review templates contain incompatible changes, so read the
+[v0.3.0 migration guide](docs/ja/specdojo/guides/release-v0-3-0-migration-guide.md) (Japanese) first.
 
-現在の変更点は [CHANGELOG](CHANGELOG.md) にまとめています。v0.2.1 から更新する場合は、
-レビュー観点、rubric、review テンプレートに互換性のない変更があるため、
-[v0.3.0 移行ガイド](docs/ja/specdojo/guides/release-v0-3-0-migration-guide.md)を先に確認してください。
+### Install with npm
 
-### npm で導入する
+Prepare Node.js 22.13 or later and Git. If you use Claude Code for the orchestrator, install it and log in as well. Other providers can also be chosen.
 
-Node.js 22.13 以上と Git を用意します。オーケストレーターに Claude Code を使う場合は、Claude Code も導入してログインしておきます。ほかの provider も選べます。
+By default, to keep SpecDojo's records out of the product's Git history, you start with the following **separate-repository layout**.
 
-既定では、SpecDojo の記録をプロダクトの Git 履歴に混ぜないため、次の **別リポジトリ構成**で始めます。
-
-- **プロダクトリポジトリ** `app1/`: ソースコードと、仕様・設計などのプロダクトドキュメントを置きます。
-- **プロジェクトリポジトリ** `app1-specdojo/`: 登録簿・計画・実行記録などのプロジェクトドキュメントと、文書の作り方を定める型（Kata）を置きます。1つのプロジェクトリポジトリに、複数のプロジェクトを格納できます。
-- **worktree 用ディレクトリ** `app1-specdojo-worktrees/`: タスクごとの変更を隔離して進めるために、Git worktree を作る場所です。名前はプロジェクトリポジトリのディレクトリ名から決まります。
+- **Product repository** `app1/`: holds the source code and product documents such as specifications and designs.
+- **Project repository** `app1-specdojo/`: holds project documents such as the register, plans, and run records, plus the kata that define how to write documents. One project repository can hold multiple projects.
+- **Worktree directory** `app1-specdojo-worktrees/`: where Git worktrees are created to isolate changes for each task. The name is derived from the project repository's directory name.
 
 ```text
 app1-workspace/
-├── app1/             # プロダクトリポジトリ
-├── app1-specdojo/    # プロジェクトリポジトリ
-└── app1-specdojo-worktrees/ # タスクごとの作業場所
+├── app1/             # product repository
+├── app1-specdojo/    # project repository
+└── app1-specdojo-worktrees/ # working area for each task
 ```
 
-既に開発している `app1/` と並べてプロジェクトリポジトリを作り、SpecDojo を導入します。
+Create the project repository next to the `app1/` you are already developing, and install SpecDojo.
 
 ```sh
 mkdir app1-workspace
@@ -90,86 +85,88 @@ npm install --save-dev specdojo
 npx specdojo init
 ```
 
-SpecDojo は開発時に使う文書・実行管理ツールなので、`--save-dev` で導入します。kata は、成果物を書くための規則・手順・テンプレート・サンプルの総称です。kata もインストールした package から参照されるため、`package-lock.json` によって SpecDojo と同じ版へ固定されます。
+SpecDojo is a document and run-management tool used during development, so install it with `--save-dev`. Kata is the collective name for the rules, procedures, templates, and samples used to write deliverables. Kata are also referenced from the installed package, so `package-lock.json` pins them to the same version as SpecDojo.
 
-`specdojo init` の質問に答えると、`prj-0001` の設定、登録簿、人と AI の名簿、AI に実行させる設定、オーケストレーターを起動する npm script がまとめて作られます。Claude Code で AI に作業を任せる例では、provider に `claude`、exec の質問に「はい」を選びます。既存ファイルは上書きせず、作成内容は `--dry-run` で先に確認できます。
+If you answer the questions from `specdojo init`, it creates the `prj-0001` configuration, the register, the roster of people and AI, the settings for AI execution, and the npm scripts that launch the orchestrator. In the example of delegating work to AI with Claude Code, choose `claude` as the provider and answer "yes" to the exec question. Existing files are not overwritten, and you can check what will be created beforehand with `--dry-run`.
 
-あわせて、`node_modules/` と SpecDojo の生成物（`docs/**/generated/*`、`.specdojo/doc-index.json` など）を Git の管理から外す行が `.gitignore` に用意されます。すでに `node_modules/` や生成物を Git で管理している場合は、表示される案内に従って管理から外し、コミットします。
+On Windows you can use Git Bash from Git for Windows as well as WSL. Run `git config --global core.longpaths true` before cloning, and set up with `npx specdojo init --no-tmux`. For line endings and checking the agent sandbox, see "Windows と Git Bash で使う" in the [Quick Start guide](docs/ja/specdojo/guides/quick-start-guide.md).
 
-版を上げるときは `npx specdojo update` を使います。今の版と上げる先の版の間の `CHANGELOG.md` を示してから更新し、`config scaffold` で配ったファイルが新しい版と違うときは、差分を示して適用するかを聞きます。`--dry-run` で先に確かめられます。`update` を持たない版（0.9.2 まで）から上げる最初の 1 回は、`npx specdojo@latest update`（版を指定する場合は `npx specdojo@<版> update`）で呼びます。
+It also adds lines to `.gitignore` that exclude `node_modules/` and SpecDojo's generated files (`docs/**/generated/*`, `.specdojo/doc-index.json`, and so on) from Git, and a `.gitattributes` that checks out text files with LF line endings. If you already track `node_modules/` or generated files in Git, follow the guidance shown, untrack them, and commit.
 
-`@specdojo/docs-lint` は必須ではありません。SpecDojo 文書向けの検査を使う場合だけ、[ドキュメント編集ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/docs-editing-guide.html)に従って追加します。
+To upgrade, use `npx specdojo update`. It shows the `CHANGELOG.md` entries between the current and target versions before updating, and when files distributed by `config scaffold` differ from the new version, it shows the differences and asks whether to apply them. You can check beforehand with `--dry-run`. For the first upgrade from a version without `update` (up to 0.9.2), call `npx specdojo@latest update` (or `npx specdojo@<version> update` to pick a version).
 
-### オーケストレーターを起動する
+`@specdojo/docs-lint` is not required. Add it only if you want checks for SpecDojo documents, following the [Docs Editing Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/docs-editing-guide.html) (Japanese).
 
-SpecDojo は、会話を CLI 操作へ変換する対話型オーケストレーターを同梱しています。`init` で Claude Code を選んだ場合は、追加された npm script で起動します。
+### Launch the orchestrator
+
+SpecDojo bundles an interactive orchestrator that turns conversation into CLI operations. If you chose Claude Code in `init`, launch it with the added npm script.
 
 ```sh
 npm run orch:opus
 ```
 
-`orch:sonnet` も追加されます。これらの script は `specdojo orchestrator launch --provider claude` を経由して Claude Code を起動します。provider ごとの詳しい設定は [オーケストレーター運用ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) を参照してください。
+`orch:sonnet` is also added. These scripts launch Claude Code through `specdojo orchestrator launch --provider claude`. For detailed settings for each provider, see the [Orchestrator Operation Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) (Japanese).
 
-| provider   | 配置先                                      | 起動（`package.json` がある場合） |
-| ---------- | ------------------------------------------- | --------------------------------- |
-| `claude`   | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` ほか          |
-| `opencode` | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`           |
-| `codex`    | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` ほか           |
+| provider   | Placed at                                   | Launch (when `package.json` exists) |
+| ---------- | ------------------------------------------- | ----------------------------------- |
+| `claude`   | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` and others      |
+| `opencode` | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`             |
+| `codex`    | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` and others       |
 
-各設定を個別に管理したい場合は、後述の「設定を個別に行う場合」にある `config init` と `config scaffold` を使います。
+To manage each setting separately, use `config init` and `config scaffold` described in "Configure settings individually" below.
 
-0.10.0 で、SpecDojo から Antigravity CLI（`agy`）を起動する対応を外しました。[Antigravity の FAQ](https://antigravity.google/docs/faq) が consumer plan の対象外としているのは、他社の agent や application の中に agy を包むこと（wrapping）です。利用者が agy を直接起動し、対話のオーケストレーターとして SpecDojo を操作することはできます。手順は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] の「agy を利用者が直接起動する」を参照してください。`.specdojo/agent-members.yaml` に provider が `antigravity` の member があるとエラーになるため、その member と向き先の別名を消し、`exec-defaults.yaml` の参照をほかの member へ替え、SpecDojo から agy を起動する npm script を消してください。
+In 0.10.0, support for launching the Antigravity CLI (`agy`) from SpecDojo was removed. What the [Antigravity FAQ](https://antigravity.google/docs/faq) excludes from the consumer plan is wrapping agy inside another company's agent or application. A user can still launch agy directly and operate SpecDojo through it as an interactive orchestrator. For the steps, see "Launching agy directly as a user" in the [Orchestrator Operation Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) (Japanese). Because a member whose provider is `antigravity` in `.specdojo/agent-members.yaml` causes an error, delete that member and its destination alias, replace references in `exec-defaults.yaml` with another member, and delete any npm script that launches agy from SpecDojo.
 
-#### Dev Container を使う場合（任意）
+#### Using a Dev Container (optional)
 
-利用環境として Dev Container を使う場合は、オーケストレーターの配置に加えて次のコマンドを実行すると、指定した provider の CLI が組み込まれた `.devcontainer/` を生成できます。
+If you use a Dev Container as your environment, running the following command in addition to placing the orchestrator generates a `.devcontainer/` with the CLI of the specified provider built in.
 
 ```sh
 npx specdojo devcontainer scaffold --provider claude --dry-run
 npx specdojo devcontainer scaffold --provider claude
 ```
 
-既存の `.devcontainer/` は上書きせず、置き換える場合だけ `--force` を指定します。生成設定は provider の設定ディレクトリを名前付きボリュームに保存し、ホストの認証情報・秘密鍵・`.env` はマウントしません。生成後、VS Code などでコンテナを立ち上げると、分離された環境ですぐにオーケストレーターを起動できます。Ollama 接続、cron、tmux はそれぞれ `--ollama`、`--cron`、`--tmux` で追加できます。
+An existing `.devcontainer/` is not overwritten; specify `--force` only when you want to replace it. The generated configuration stores the provider's configuration directory in a named volume and does not mount host credentials, private keys, or `.env`. After generation, start the container from VS Code or similar, and you can launch the orchestrator right away in an isolated environment. Ollama connection, cron, and tmux can be added with `--ollama`, `--cron`, and `--tmux` respectively.
 
-### 会話で操作する
+### Operate through conversation
 
-起動したら、やりたいことをそのまま伝えます。オーケストレーターがコマンドへ翻訳し、実行前に内容を提示します。
-
-```text
-あなた : このプロジェクトを始めたい。まず登録簿を用意して、最初の作業を起票して。
-オーケストレーター : 登録簿を用意し、todo を 1 件起票します。
-           ・中身: 種類 todo、タイトル「最初のタスク」、優先度 high
-           ・影響: 登録簿のファイルを作成し、develop へ commit します
-           よろしいですか？
-あなた : お願いします。
-```
-
-コマンドは既定では見せず、求めたときに見せます。状態を変える操作は承認を得てから実行し、`git push` や破壊的操作は行いません。起票した項目の
-実行、状況の確認、成果物の生成も同じ流れで進みます。
+Once launched, just say what you want to do. The orchestrator translates it into commands and shows you the content before running it.
 
 ```text
-PJR-XXXX を実行して
-今の状況は？
-kata の rulebook を確認したい
+You: I want to start this project. First set up the register and file the first task.
+Orchestrator: I'll set up the register and file one todo.
+           - Content: type todo, title "First task", priority high
+           - Impact: creates the register files and commits them to develop
+           Is that OK?
+You: Please go ahead.
 ```
 
-詳しい進め方は [オーケストレーター運用ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) を参照してください。
+Commands are not shown by default, only when you ask. Operations that change state run after your approval, and `git push` and destructive operations are never performed. Running a filed item,
+checking the status, and generating deliverables proceed in the same way.
 
-### CLI を直接使う
+```text
+Run PJR-XXXX
+What's the current status?
+I want to check the kata rulebook
+```
 
-オーケストレーターを使わずに操作することもできます。`init` が作成した登録簿へ、実施する作業を表す `todo` を起票し、一覧を生成します。
+For more on how to proceed, see the [Orchestrator Operation Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) (Japanese).
+
+### Use the CLI directly
+
+You can also operate without the orchestrator. File a `todo` that represents the work to be done in the register that `init` created, and generate the list.
 
 ```sh
 npx specdojo register add \
   --project prj-0001 \
   --type todo \
-  --title "最初のタスク"
+  --title "First task"
 npx specdojo register build --project prj-0001
 ```
 
-### プロダクトリポジトリをつないで実行する
+### Connect a product repository and run
 
-AI にプロダクトを変更させる前に、`.specdojo/specdojo.config.json` の `projects.prj-0001` へ、同じ workspace にあるプロダクトリポジトリを追加します。
+Before having AI change the product, add the product repository in the same workspace to `projects.prj-0001` in `.specdojo/specdojo.config.json`.
 
 ```json
 "repos": [
@@ -181,7 +178,7 @@ AI にプロダクトを変更させる前に、`.specdojo/specdojo.config.json`
 ]
 ```
 
-個票へ完了条件を書き、Claude Code の executor と reporter を指定して実行します。
+Write the completion criteria in the item file, and run with the Claude Code executor and reporter specified.
 
 ```sh
 npx specdojo exec run \
@@ -192,7 +189,7 @@ npx specdojo exec run \
   --reporter-by claude-reporter
 ```
 
-完了後は両方のリポジトリの commit とプロダクトの動作を確認します。
+After it finishes, check the commits in both repositories and the product's behavior.
 
 ```sh
 git -C ../app1 log --oneline -1
@@ -200,32 +197,32 @@ git log --oneline -1
 npm --prefix ../app1 run dev
 ```
 
-人が result と成果物を確認し、気づいた改善を次の `todo` や `issue` として残してから、元の登録項目を close します。
+A person reviews the result and deliverables, leaves any improvements they notice as the next `todo` or `issue`, and then closes the original register item.
 
 ```sh
 npx specdojo register add \
   --project prj-0001 \
   --type todo \
-  --title "次の改善" \
+  --title "Next improvement" \
   --commit
 npx specdojo register close \
   --project prj-0001 \
   --id PJR-XXXX \
-  --conclusion "完了条件を満たした" \
+  --conclusion "Completion criteria met" \
   --commit
 ```
 
-`exec run` と並行して記帳し、その変更だけを commit まで完了させる場合は、`register add` / `update` / `renumber` または状態遷移コマンドへ `--commit` を付けます。同じ project の `register lifecycle` 枠が空くまで待ち、ほかの未 commit 変更を含めずに記帳・一覧再生成・commit を行います。対象の個票や event に既存差分がある場合は、混在を避けるため記帳前に停止します。
+To record in the register alongside `exec run` and finish only that change through to commit, add `--commit` to `register add` / `update` / `renumber` or a state transition command. It waits until a `register lifecycle` slot of the same project is free, then records, regenerates the list, and commits without including other uncommitted changes. If the target item file or event already has a difference, it stops before recording to avoid mixing changes.
 
-ここまでの手順は、利用側へ kata をコピーせずに実行できます。生成された `todo` の個票が編集対象、
-`generated/pjr-index.md` が個票から作る一覧です。`register add` が表示した ID を使い、AI に作業を
-依頼する前に実行計画（exec plan）の内容まで確認できます。
+The steps so far run without copying kata into your repository. The generated `todo` item file is what you edit, and
+`generated/pjr-index.md` is the list built from the item files. Using the ID that `register add` printed, you can check the contents of the execution plan (exec plan)
+before asking AI to do the work.
 
 ```sh
 npx specdojo exec plan --project prj-0001 --register PJR-XXXX
 ```
 
-kata は既定で npm package 内のものを参照します。適用中の rulebook（成果物ごとの記述規則）を確認し、プロジェクトで変更する場合だけ `eject` でリポジトリへコピーします。
+Kata are referenced from the npm package by default. Check the rulebooks (the writing rules for each deliverable) in effect, and use `eject` to copy them into your repository only when you want to change them in your project.
 
 ```sh
 npx specdojo kata list --kind rulebook
@@ -233,46 +230,44 @@ npx specdojo kata show specdojo:pjr-rulebook
 npx specdojo kata eject --id specdojo:pjr-rulebook
 ```
 
-provider の設定を終えた後は、同じ登録項目を AI に実行させられます。成功後は人が実行結果（result）と成果物を確認し、登録項目を完了（close）します。
+After finishing the provider settings, you can have AI run the same register item. After a successful run, a person reviews the run result and deliverables and closes the register item.
 
 ```sh
 npx specdojo exec run --project prj-0001 --register PJR-XXXX
 ```
 
-AI による実行は数分から数十分かかり、定期処理として登録した `routine` は決めた時刻に実行されます。作業端末の状態に依存せず
-実行を続けたい場合は、常時稼働するホストへリモート接続する構成例を
-[常時稼働ホスト運用ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/remote-host-development-guide.html) に示しています。
+AI runs take from a few minutes to tens of minutes, and a `routine` registered as a recurring task runs at the set time. If you want runs to continue regardless of the state of your work machine, a sample configuration that connects remotely to an always-on host is shown in the
+[Always-on Host Operation Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/remote-host-development-guide.html) (Japanese).
 
-### 設定を個別に行う場合
+### Configure settings individually
 
-対話式の `init` を使わず、各設定を個別に管理したい場合は、`config init` と provider の `config scaffold` を順に実行します。
+If you prefer to manage each setting separately instead of using the interactive `init`, run `config init` and the provider's `config scaffold` in turn.
 
 ```sh
 npx specdojo config init
 npx specdojo config scaffold --provider claude
 ```
 
-`config init` が作る設定は、`prj-0001` の登録簿から始める最小構成です。別のプロジェクト ID や配置を使う場合は、`.specdojo/specdojo.config.json` を変更します。
+The configuration that `config init` creates is a minimal one that starts from the `prj-0001` register. To use a different project ID or layout, edit `.specdojo/specdojo.config.json`.
 
-- `current_project`: `--project` を省略したときに使うプロジェクトです。
-- `projects`: このプロジェクトリポジトリで扱うプロジェクトを定義します。複数登録できます。
-- `base_path`: 各プロジェクトの文書を置く基準パスです。
+- `current_project`: the project used when `--project` is omitted.
+- `projects`: defines the projects handled in this project repository. Multiple projects can be registered.
+- `base_path`: the base path where each project's documents are placed.
 
-成果物カタログやスケジュールへ進むときに追加する設定は、[SpecDojo設定リファレンス](https://specdojo.github.io/specdojo/ja/specdojo/references/specdojo-config-reference.html) を参照してください。
+For the settings to add when moving on to the deliverables catalog or schedule, see the [SpecDojo Configuration Reference](https://specdojo.github.io/specdojo/ja/specdojo/references/specdojo-config-reference.html) (Japanese).
 
-### テンプレートリポジトリとして導入する
+### Install as a template repository
 
-npm package の参照方式ではなく、SpecDojo のソースと文書体系一式を最初から配置して
-カスタマイズする場合は、このリポジトリの **Use this template** から新しいリポジトリを作成します。
-通常の利用開始には、更新差分を小さく保てる npm 導入を推奨します。
+If you want to place SpecDojo's source and the whole document system from the start and customize them, instead of referencing the npm package, create a new repository with **Use this template** on this repository.
+For normal use, the npm installation is recommended because it keeps update differences small.
 
-導入後の初期設定と、最初のタスクを完了するまでの手順は [Quick Start ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/quick-start-guide.html) を参照してください。
-全体像から確認する場合は [全体概要ガイド](https://specdojo.github.io/specdojo/ja/specdojo/guides/specdojo-overview-guide.html) を参照してください。
+For the initial setup after installation and the steps to complete the first task, see the [Quick Start guide](https://specdojo.github.io/specdojo/en/specdojo/guides/quick-start-guide.html).
+To start from the big picture, see the [SpecDojo Overview Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/specdojo-overview-guide.html) (Japanese).
 
-## ライセンス
+## License
 
-本リポジトリは MIT ライセンスです。詳細は [LICENSE](LICENSE) を参照してください。
+This repository is licensed under the MIT License. See [LICENSE](LICENSE) for details.
 
-## フィードバック
+## Feedback
 
-Issue または Pull Request を歓迎します。
+Issues and Pull Requests are welcome.

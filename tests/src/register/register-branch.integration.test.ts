@@ -85,7 +85,7 @@ describe("register branch synchronization", () => {
   let remote: string;
   let peer: string;
 
-  function fixture(sync: unknown = { enabled: true }): void {
+  function fixture(sync: unknown = { enabled: true }, repos?: unknown): void {
     parent = mkdtempSync(join(tmpdir(), "specdojo-register-sync-"));
     repo = join(parent, "repo");
     peer = join(parent, "peer");
@@ -105,6 +105,7 @@ describe("register branch synchronization", () => {
             schedule_path: "schedule",
             execution_path: "execution",
             register_sync: sync,
+            ...(repos === undefined ? {} : { repos }),
           },
         },
       }),
@@ -366,6 +367,114 @@ fi
     expect(git(repo, "status", "--porcelain")).toBe("");
   });
 
+  function syncWorktree(): string {
+    let path: string | undefined;
+    for (const line of git(repo, "worktree", "list", "--porcelain").split("\n")) {
+      if (line.startsWith("worktree ")) path = line.slice(9);
+      if (line === `branch refs/heads/${BRANCH}`) return path!;
+    }
+    throw new Error(`No worktree for ${BRANCH}`);
+  }
+
+  function captureStderr(): string[] {
+    const messages: string[] = [];
+    vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
+      messages.push(String(chunk));
+      return true;
+    });
+    return messages;
+  }
+
+  function updatePriority(priority: string): Promise<void> {
+    return register(
+      "update",
+      "--project",
+      PROJECT,
+      "--id",
+      "PJR-AB12",
+      "--priority",
+      priority,
+      "--commit",
+    );
+  }
+
+  it("scans the whole sync worktree only before the rebase and before the push of one update", async () => {
+    fixture();
+    await add("PJR-AB12", "first-item");
+    const trace = join(parent, "trace2.json");
+    vi.stubEnv("GIT_TRACE2_EVENT", trace);
+    try {
+      await updatePriority("high");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect(process.exitCode).toBeUndefined();
+    const statuses = readFileSync(trace, "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as { event?: string; argv?: string[] })
+      .filter((entry) => entry.event === "start" && entry.argv?.includes("status"))
+      .map((entry) => entry.argv!);
+    const whole = statuses.filter((argv) => !argv.includes("--"));
+    const limited = statuses.filter((argv) => argv.includes("--"));
+    expect(whole).toHaveLength(2);
+    // Commit candidates and the post-hook check inspect only the ticket and its event file.
+    expect(limited).toHaveLength(2);
+    for (const argv of limited) {
+      expect(argv.slice(argv.indexOf("--") + 1).every((path) => path.startsWith(REGISTER))).toBe(
+        true,
+      );
+    }
+    expect(git(remote, "show", `${BRANCH}:${ticket("PJR-AB12", "first-item")}`)).toContain(
+      "priority: high",
+    );
+  });
+
+  it("refuses to commit when the sync worktree has an untracked file outside the register", async () => {
+    fixture();
+    await add("PJR-AB12", "first-item");
+    const remoteHead = git(remote, "rev-parse", BRANCH);
+    write(join(syncWorktree(), "stray.txt"), "left behind\n");
+    const stderr = captureStderr();
+    await updatePriority("high");
+    expect(process.exitCode).toBe(1);
+    expect(stderr.join("")).toContain("Register worktree has uncommitted changes: stray.txt");
+    expect(git(remote, "rev-parse", BRANCH)).toBe(remoteHead);
+  });
+
+  it("refuses to commit when a register file in the sync worktree is already modified", async () => {
+    fixture();
+    await add("PJR-AB12", "first-item");
+    const remoteHead = git(remote, "rev-parse", BRANCH);
+    const path = ticket("PJR-AB12", "first-item");
+    const worktree = syncWorktree();
+    write(join(worktree, path), readFileSync(join(worktree, path), "utf8") + "\nUnsaved note\n");
+    const stderr = captureStderr();
+    await updatePriority("high");
+    expect(process.exitCode).toBe(1);
+    expect(stderr.join("")).toContain(`Register worktree has uncommitted changes: ${path}`);
+    expect(readFileSync(join(worktree, path), "utf8")).toContain("Unsaved note");
+    expect(git(remote, "rev-parse", BRANCH)).toBe(remoteHead);
+  });
+
+  it("refuses to push when a commit hook leaves a change outside the commit targets", async () => {
+    fixture();
+    await add("PJR-AB12", "first-item");
+    const remoteHead = git(remote, "rev-parse", BRANCH);
+    const hook = join(repo, ".git/hooks/pre-commit");
+    write(hook, "#!/bin/sh\necho hook > hook-output.txt\n");
+    const { chmodSync } = await import("node:fs");
+    chmodSync(hook, 0o755);
+    const stderr = captureStderr();
+    await updatePriority("high");
+    expect(process.exitCode).toBe(1);
+    expect(stderr.join("")).toContain("Register worktree has uncommitted changes: hook-output.txt");
+    expect(git(remote, "rev-parse", BRANCH)).toBe(remoteHead);
+    expect(git(syncWorktree(), "show", `HEAD:${ticket("PJR-AB12", "first-item")}`)).toContain(
+      "priority: high",
+    );
+  });
+
   it("writes locally without --commit even when synchronization is enabled", async () => {
     fixture();
     const head = git(remote, "rev-parse", BRANCH);
@@ -414,6 +523,28 @@ fi
       "create it from the project develop branch",
     );
     expect(existsSync(join(repo, ticket("PJR-AB12", "missing-branch")))).toBe(false);
+  });
+
+  it("commits bookkeeping in the sync worktree when repos paths exist only relative to the main worktree", async () => {
+    fixture({ enabled: true }, [{ name: "product", path: "../product-repo" }]);
+    mkdirSync(join(parent, "product-repo"));
+    await add("PJR-AB12", "repos-path");
+    expect(process.exitCode).toBeUndefined();
+    expect(git(remote, "show", `${BRANCH}:${ticket("PJR-AB12", "repos-path")}`)).toContain(
+      "repos-path",
+    );
+  });
+
+  it("does not claim bookkeeping is preserved when nothing was left behind", async () => {
+    fixture();
+    const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    const target = resolveRegisterBranchTarget(PROJECT)!;
+    await expect(
+      inRegisterBranch(target, async () => {
+        throw new Error("boom");
+      }),
+    ).rejects.toThrow(/nothing was committed or pushed/);
+    expect(stderr).not.toHaveBeenCalledWith(expect.stringContaining("preserved locally"));
   });
 
   it("does not create a worktree, fetch or push on dry-run", async () => {

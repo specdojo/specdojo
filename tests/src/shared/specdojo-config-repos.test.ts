@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   getProjectRepos,
   isMultiRepoProjectWorktree,
@@ -26,6 +26,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   process.chdir(originalCwd);
   try {
     rmSync(resolve(root, ".."), { recursive: true, force: true });
@@ -179,7 +180,7 @@ describe("validateProjectRepos", () => {
     ]);
   });
 
-  it("rejects a path that does not exist and shows where it was resolved", () => {
+  it("accepts a path that does not exist until an operation uses it", () => {
     const errors = validateProjectRepos(
       "prj-0001",
       withRepos([{ name: "app2", path: "../app2" }]),
@@ -187,9 +188,7 @@ describe("validateProjectRepos", () => {
       root,
     );
 
-    expect(errors).toEqual([
-      `projects.prj-0001.repos[0].path "../app2" does not exist (resolved to ${resolve(root, "../app2")})`,
-    ]);
+    expect(errors).toEqual([]);
   });
 
   it("rejects a path that points at a file instead of a directory", () => {
@@ -305,6 +304,15 @@ describe("resolveRepoQualifiedRef", () => {
 });
 
 describe("resolveRepoQualifiedPath", () => {
+  it("rejects use of a missing repository with its name, configured path and resolved root", () => {
+    const project = withRepos([{ name: "app2", path: "../app2" }]);
+
+    expect(() => resolveRepoQualifiedPath(root, project, "app2:src/new.ts")).toThrow(
+      `Product repository "app2" (repos[].path "../app2", resolved to ${resolve(root, "../app2")}) does not exist`,
+    );
+    expect(resolveRepoQualifiedPath(root, project, "prj-0001:pjr-index")).toBeNull();
+  });
+
   it("returns the absolute path inside the declared repository", () => {
     const project = withRepos([{ name: "app1", path: "../app1" }]);
 
@@ -324,6 +332,57 @@ describe("resolveRepoQualifiedPath", () => {
 });
 
 describe("loadConfig with repos", () => {
+  it("warns once on stderr for each missing declaration across projects and repeated loads", () => {
+    const projects = {
+      "prj-0001": withRepos([{ name: "app2", path: "../app2" }]),
+      "prj-0002": withRepos([{ name: "app3", path: "../app3" }]),
+    };
+    writeConfig(projects);
+    const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+
+    expect(loadConfig(root).config?.projects).toEqual(projects);
+    expect(loadConfig(root).config?.projects).toEqual(projects);
+
+    expect(stderr).toHaveBeenCalledTimes(2);
+    for (const [projectId, name] of [
+      ["prj-0001", "app2"],
+      ["prj-0002", "app3"],
+    ]) {
+      expect(stderr).toHaveBeenCalledWith(
+        `WARN: projects.${projectId}.repos[0].path "../${name}" does not exist ` +
+          `(repository "${name}", resolved to ${resolve(root, "..", name)}). ` +
+          "Operations using this repository will fail.\n",
+      );
+    }
+  });
+
+  it("warns only for missing paths after applying local overrides and additions", () => {
+    writeConfig({ "prj-0001": withRepos([{ name: "app1", path: "../missing-shared" }]) });
+    writeFileSync(
+      join(root, ".specdojo/specdojo.local.config.json"),
+      JSON.stringify({
+        version: 1,
+        projects: {
+          "prj-0001": {
+            repos: [
+              { name: "app1", path: "../app1" },
+              { name: "app2", path: "../app2" },
+            ],
+          },
+        },
+      }),
+    );
+    const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+
+    expect(loadConfig(root).config?.projects["prj-0001"].repos).toEqual([
+      { name: "app1", path: "../app1" },
+      { name: "app2", path: "../app2" },
+    ]);
+    expect(stderr).toHaveBeenCalledTimes(1);
+    expect(stderr.mock.calls[0]?.[0]).toContain('repos[1].path "../app2"');
+    expect(stderr.mock.calls[0]?.[0]).not.toContain("missing-shared");
+  });
+
   it("loads both product message templates", () => {
     const repo = {
       name: "app1",
@@ -378,7 +437,7 @@ describe("loadConfig with repos", () => {
   it("reports every invalid repository across projects with the config path", () => {
     writeConfig({
       "prj-0001": { repos: [{ name: "prj-0002", path: "../app1" }] },
-      "prj-0002": { repos: [{ name: "app9", path: "../app9" }] },
+      "prj-0002": { repos: [{ name: "app9", path: "../README.md" }] },
     });
     process.chdir(root);
 
@@ -393,7 +452,7 @@ describe("loadConfig with repos", () => {
     expect(message).toContain(
       'projects.prj-0001.repos[0].name "prj-0002" collides with project id "prj-0002"',
     );
-    expect(message).toContain('projects.prj-0002.repos[0].path "../app9" does not exist');
+    expect(message).toContain('projects.prj-0002.repos[0].path "../README.md" is not a directory');
   });
 });
 
@@ -462,5 +521,40 @@ describe("repository paths inside a multi-repository exec worktree", () => {
     expect(
       resolveRepoQualifiedPath(projectDir, config?.projects["prj-0001"] ?? {}, "app1:src/a.ts"),
     ).toEqual({ repo: "app1", path: "src/a.ts", absolutePath: join(app1Dir, "src", "a.ts") });
+  });
+});
+
+describe("resolveRepoRoot in a linked worktree", () => {
+  it("resolves path from the main working tree root, not the linked worktree", () => {
+    const linked = join(resolve(root, ".."), "linked-wt");
+    const gitdir = join(root, ".git", "worktrees", "linked-wt");
+    mkdirSync(linked, { recursive: true });
+    mkdirSync(gitdir, { recursive: true });
+    writeFileSync(join(linked, ".git"), `gitdir: ${gitdir}\n`, "utf8");
+
+    const actual = resolveRepoRoot(linked, { name: "app1", path: "../app1" });
+
+    expect(actual).toBe(resolve(root, "..", "app1"));
+  });
+
+  it("warns and rejects use at the main working tree path even when a worktree-relative directory exists", () => {
+    const linked = join(root, "nested", "linked-wt");
+    const gitdir = join(root, ".git", "worktrees", "linked-wt");
+    mkdirSync(join(linked, ".specdojo"), { recursive: true });
+    mkdirSync(gitdir, { recursive: true });
+    mkdirSync(resolve(linked, "../app2"));
+    writeFileSync(join(linked, ".git"), `gitdir: ${gitdir}\n`);
+    const project = withRepos([{ name: "app2", path: "../app2" }]);
+    writeFileSync(
+      join(linked, ".specdojo/specdojo.config.json"),
+      JSON.stringify({ version: 1, projects: { "prj-0001": project } }),
+    );
+    const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+
+    expect(loadConfig(linked).config?.projects["prj-0001"]).toEqual(project);
+    expect(stderr.mock.calls[0]?.[0]).toContain(`resolved to ${resolve(root, "../app2")}`);
+    expect(() => resolveRepoQualifiedPath(linked, project, "app2:src/new.ts")).toThrow(
+      `resolved to ${resolve(root, "../app2")}) does not exist`,
+    );
   });
 });

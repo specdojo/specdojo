@@ -1,0 +1,9 @@
+入門ガイド 1 章の「理解の負債」の定義の文を、正本 `specdojo-philosophy` の定義の要点に合わせて置き換えました。正本は wikilink で参照しています。`npm run -s lint:md` はエラーなしで通りました。
+
+- **ガイド本文:** 定義の文を、正本の「背景・意図・前提を十分に共有・記録・更新しないことで、将来の理解・変更・引き継ぎに余計な労力が要る状態」に置き換えました。プログラムを書かない人にも伝わるよう、元の「頭の中にしか残らず、その人が抜けると引き継げない」は「たとえば」の例として残しています。ほかの記述と英語版は変えていません。
+- **個票:** 対応結果の 5.1 に 3 回目の実行の内容を追記しました。作業内容の表と、`CHANGELOG` に書く事項（なし）は、前回までの記載のままです。
+- **未実施:** `npm run validate:history-links` と親の検証は、runner が実行するため私は流していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"入門ガイドの「理解の負債」の定義を正本 specdojo-philosophy の要点に合わせて置き換え、正本を wikilink で参照した。個票の対応結果を更新した。lint:md は通過。","handoff":["3 回目の実行: 定義の文を正本の要点に置換。元の「人の頭の中にしか残らない」は「たとえば」の例として残し、プログラムを書かない人への分かりやすさを保った。","validate:history-links と親の検証は runner が実行する。文面は indie が再確認する。"],"validations":[{"command":"npm run -s lint:md","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"not_run","summary":"runner が実行する。個票を変更したため適用対象。"}]}
+</specdojo_executor_evidence>

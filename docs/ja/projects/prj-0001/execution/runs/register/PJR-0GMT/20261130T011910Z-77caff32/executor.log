@@ -1,0 +1,28 @@
+「生成の手順」を、手作業の手順から `specdojo test-docs generate` を使う手順に置き換えました。対象は対象別の rulebook 5 本（utc・itc・etc・stc・atc）です。あわせて、各 rulebook の「生成のコマンドが未実装」という `_UNDECIDED_` を外しました。ほかの記述は変えていません。`npm run -s lint:md` と `npm run validate:history-links` は通っています。
+
+ただし etc だけは、コマンドの出力が rulebook の形式と合いません。コマンドは「テストの一覧」の「外部 ID」列を出さず、「実行運用メモ」の章も前の版から引き継ぎません（`src/test-docs/render.ts` が引き継ぐのは「自動化しないテストのケース」だけです）。
+
+完了条件の「ほかの記述は変えない」に従い、`etc-rulebook` の列と章は残しました。代わりに新しい `_UNDECIDED_` を書き、次の 2 点を当面の扱いにしています。
+
+- 生成した後に、外部 ID をレポートの annotation から写し、実行運用メモを前の版から戻す。
+- 手で補うと `--check` が `outdated` になるため、その間は etc の段を CI の `--check` から外す。
+
+**各 rulebook の新しい手順**
+1. レポートを出力する。utc・itc は JUnit XML、stc・atc は Playwright の JSON、etc はどちらか。
+2. 生成の設定（YAML）を書く。項目は `catalogs`（`level`・`index`・`out_dir`・`based_on`・`reports`・`format`・`path_prefix`・`context`）で、stc・atc はこれに `requirements` を加える。
+3. `npx specdojo test-docs generate --config <設定のパス>` を実行する。
+4. 「実行結果のサマリ」に名指しされたテストと要求を確かめる。stc・atc では、存在しない要求の ID（`unknown-id`）とテストの無い要求（`untested`）があると既定で終了コード 1 になることも書きました。
+5. CI では `--check` を付けて流す。
+
+設定の項目と検査の種別はコマンドリファレンスの `test-docs` を正本として参照し、rulebook には書き写していません。atc は、自動化しないケースの結果と証跡を受入確認記録から写す作業を、手で書く章のため生成の前に置きました。
+
+**個票**（`pjr-0gmt-test-level-rulebooks-generated.md`）
+- 作業内容の表: No5（1 回目の型の grade）を `done` にしました。No6（今回の置き換え）は `done`、No7（2 回目の型の grade）は `open` で追加しました。No7 は agent を起動するため executor では流していません。
+- 対応結果: 2 回目の実施内容と、決めた内容と理由（etc の扱い、「生成の手段（手作業かコマンドか）」を残した理由）を加えました。
+- 残課題: 古くなった項目を置き換え、etc の扱いを決める項目の提案を加えました。
+
+保護された設定と `CHANGELOG.md` は変えていません。差分に出る `pipeline-state.json` は、私の編集ではありません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"対象別の rulebook 5 本（utc・itc・etc・stc・atc）の「生成の手順」を `specdojo test-docs generate` を使う手順に置き換え、生成のコマンドが未実装という `_UNDECIDED_` を外した。etc はコマンドが「外部 ID」列と「実行運用メモ」の章を扱わないため、新しい `_UNDECIDED_` で当面の扱いを書いた。個票の作業内容と対応結果を更新した。","handoff":["2 回目の型の grade（opus）は agent を起動するため executor では流していない。統合後にオーケストレーターが流す（個票の作業内容 No7、状態は open）。","決めた内容: `specdojo test-docs generate` は etc の「テストの一覧」の「外部 ID」列を出さず、「実行運用メモ」の章も引き継がない（`src/test-docs/render.ts` が引き継ぐのは「自動化しないテストのケース」だけ）。完了条件の「ほかの記述は変えない」に従い `etc-rulebook` の列と章は残した。代わりに `_UNDECIDED_` で、生成した後に手で補うことと、その間は etc の段を CI の `--check` から外すことを書いた。コマンドで対応するか、rulebook の列と章を見直すかを決める項目を起こすことを提案する。","決めた内容: 「生成の前提」の「生成の手段（手作業かコマンドか）」の記述は変えていない。trc の rulebook が手作業の生成を認めているため。","CHANGELOG に書く事項（2 回目に追加する文案、区分 Changed）: テストの段の対象別カタログの rulebook（utc・itc・etc・stc・atc）の生成の手順を、`specdojo test-docs generate` を使う手順に改めた。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"個票を含む履歴ファイルの検査で違反なし（exit 0）"},{"command":"npx prettier --write (変更した Markdown 6 件)","status":"passed","summary":"変更した rulebook 5 本と個票を整形した"}]}
+</specdojo_executor_evidence>

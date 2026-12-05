@@ -1,0 +1,14 @@
+`opd-sample` を非推奨にして archive へ移し、カタログの `path` も直しました。`catalog validate` は error なしで通り、`opd-sample` の「no rulebook declares it」の WARN も消えました。`lint:md` も通りました。`exec validate` は error を出さず、WARN は過去の event が現行の schedule にないことなどを示すものでした。
+
+- **移動と非推奨化:** `docs/ja/specdojo/samples/opd-sample.md` は `id` を変えず `status: deprecated` にしました。本文は H1 と分冊の sample への案内だけに縮め、`archive/ja/specdojo/trash/opd-sample.md` へ移しました。
+- **置き場の理由:** `deliverable trash` が扱うのは `docs/ja/product/**` と `docs/ja/projects/<project-id>/**` だけで、kata には trash の決まりがありませんでした。`docs-structure-guide` は旧文書を `archive/` に置くと定めているので、`archive/ja/product/trash/` に倣いました。
+- **カタログ:** `dct-kata.yaml` の `opd-sample` は `local_id` を残し、`path` を `/archive/ja/specdojo/trash/opd-sample.md` にしました。
+- **型の schedule:** kata-review-all の strategy と track は変えていません。
+- **個票:** 作業内容の表を埋め、対応結果に置き場の理由と「CHANGELOG に書く事項」の小節を書きました。`CHANGELOG.md` は変えていません。
+- **移動の経路:** `git mv` は新しい置き場の mkdir が通らず使えませんでした。`Write` で新しい場所に作り、`git rm` で元のファイルを消しています。
+
+SpecDojo 自身のリポジトリの `catalog validate` には、`cdfd-lanes-sample` など `cdfd-*lanes-sample` 3 件の同種の WARN が別に出ています。今回の範囲外なので触っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"opd-sample を deprecated にして archive/ja/specdojo/trash/ へ移し、dct-kata.yaml の path を更新した。catalog validate で opd-sample の WARN が消え、lint:md は通り、exec validate は error なし。個票の作業内容・対応結果・CHANGELOG 文案を記入した。","handoff":["`deliverable trash` は kata（`docs/ja/specdojo/**`）の配置に未対応。今回は docs-structure-guide の archive 方針に倣い `archive/ja/specdojo/trash/` に置いた。コマンドの対応は別項目の候補。","CHANGELOG の区分は Deprecated。文案は個票の対応結果の小節に記載した。","`cdfd-lanes-sample`・`cdfd-overview-lanes-sample`・`cdfd-uc-lanes-sample` の「no rulebook declares it」の WARN は別件で未対応。"],"validations":[{"command":"npx specdojo catalog validate --project prj-0001","status":"passed","summary":"error なし。opd-sample の「no rulebook declares it」の WARN は消えた。"},{"command":"npx specdojo exec validate","status":"passed","summary":"error なし。過去の event が現行の schedule にないことなどを示す既存の WARN のみ。"},{"command":"npm run -s lint:md","status":"passed","summary":"出力なし、エラーなし。"}]}
+</specdojo_executor_evidence>

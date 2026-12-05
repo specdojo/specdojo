@@ -1,0 +1,24 @@
+3 回目の 2 点を、入門ガイド（ja）の第5章で直しました。変更したファイルは `docs/ja/specdojo/guides/quick-start-guide.md` だけです。個票は指示のとおり書き換えていません。
+
+1. **5.3 の strategy の生成（指摘 1）**
+   - 折りたたんだコマンドの `schedule strategy generate` を、`--dry-run` で差分を確かめてから `--force` で書く 2 行にしました。`--force` が要る理由をコメントに書いています。
+   - 「得られる結果と確認先」にも一文を足しました。先に `scope` と `approach_rules` を書いた strategy があるため、`--force` が無いと「already exists; use --force to overwrite」で書かれない、という内容です。
+
+2. **5.5 の前提（指摘 2）**
+   - 名簿（`.specdojo/agent-members.yaml`）に executor と reporter の agent が居ることを足しました。居ないと `exec run --auto` は「No agents found」で先へ進みません。
+   - 名簿の作り方を足しました。`init` の対話で exec に `y` と答えるか、`--yes` で流すときは `--exec --provider claude` のように渡すと作られます。`init --yes` だけでは作られません。
+   - `init` を流し直す場合の注意も足しました。既にあるファイルは「Skipped (already exists)」で書き換えないので、先に `init --exec --provider claude --dry-run` で書かれるファイルを確かめ、オプションは `init --help` で見る、という案内です。
+
+書いた内容は `npx specdojo init --help` と `src/commands/init.ts` の実装に照らして確かめました。
+
+**確かめていない点**
+- `init` を後から `--exec` 付きで流し直しても、`.specdojo/specdojo.config.json` が既にあると書き換えられません。そのため設定に `agent_members_path` が足されない可能性があります。これは実装を読んだ上での推測で、実際には流していません。その経路で agent が見つかるかは、オーケストレーターが空のリポジトリで確かめる必要があります。
+
+**検証**
+- `npx prettier --check` は通りました。
+- lint などの検査は親 runner が流します。
+- `npm run validate:history-links` は流していません。個票などの履歴ファイルを変えていないため、適用外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"入門ガイド（ja）の第5章で、3 回目の 2 点を直した。5.3 の `schedule strategy generate` の例を `--dry-run` の後に `--force` で書く形にし、`--force` が無いと書かれない理由を足した。5.5 の前提に、名簿に agent が居ることと、`init` の `--exec --provider` による作り方を足した。個票は指示のとおり変えていない。","handoff":["3 回目の直し: 5.3 の折りたたんだコマンドで `schedule strategy generate` を `--dry-run` の後に `--force` で書く形にし、「得られる結果と確認先」に `--force` が無いと「already exists; use --force to overwrite」で書かれないことを足した。","3 回目の直し: 5.5 の前提に、`.specdojo/agent-members.yaml` に executor と reporter の agent が居ること（居ないと「No agents found」）、名簿は `init` で exec に y と答えたとき（`--yes` なら `--exec --provider claude`）に作られ、`init --yes` だけでは作られないこと、流し直すと既にあるファイルは飛ばされるため先に `--dry-run` で確かめることを足した。`init --help` と `src/commands/init.ts` で確かめた。","確かめていない点: 既にある `.specdojo/specdojo.config.json` は `init` を流し直しても書き換えられず（`writeNewFile` が既にあるファイルを飛ばす）、`agent_members_path` が足されない可能性がある（実装を読んだ上での推測）。後から agent を足す経路で `exec run --auto` が agent を見つけるかは、オーケストレーターが空のリポジトリで確かめる必要がある。直す必要があれば別の項目にする。","指示のとおり個票は変えていない。作業内容 5（lint と親の検証）は親 runner が実行する。"],"validations":[{"command":"npx prettier --check docs/ja/specdojo/guides/quick-start-guide.md","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npm run validate:history-links","status":"not_applicable","summary":"履歴ファイルを変えていない","reason":"個票・plan・result など履歴として残すファイルを変えておらず、変えたのは `docs/ja/specdojo/guides/quick-start-guide.md` だけである"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_68a1a08cce874f2db249ac55d8f82993
+  ts: "2026-11-29T05:28:22Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 登録簿の専用ブランチの commit で、全体を作り直す hook を飛ばす
+    - field: description
+      from: ""
+      to: 専用ブランチの commit では index-build・register-build・catalog-validate を飛ばし、記帳 1 件の時間を減らす
+    - field: input
+      from: ""
+      to: '["indie の承認（2026-11-29）: PJR-4EFH の結果から、オーケストレーターがまとめた修正・実装の todo の 1 つとして起票した","担当は種類から入れた。期限は未定"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-4EFH"]'
+- v: 1
+  id: reg_42b7d79f9b594012ad29b781a50c3cc1
+  ts: "2026-11-29T05:29:03Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_68a1a08cce874f2db249ac55d8f82993
+- v: 1
+  id: reg_7fc7d54a54f34d40aed045b571c25fb0
+  ts: "2026-11-29T05:49:10Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: due
+      from: _TODO_
+      to: "2026-12-31"
+  previous_event_id: reg_42b7d79f9b594012ad29b781a50c3cc1
+- v: 1
+  id: reg_308fd0cc38a347b898e0b1391d894d1e
+  ts: "2026-11-29T06:36:50Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7fc7d54a54f34d40aed045b571c25fb0
+- v: 1
+  id: reg_a6311129d7ae4226b4ddce5f5ade2329
+  ts: "2026-11-29T06:40:02Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_308fd0cc38a347b898e0b1391d894d1e
+- v: 1
+  id: reg_ac4d5daa022444f69452eae73c10e120
+  ts: "2026-11-29T08:09:26Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_a6311129d7ae4226b4ddce5f5ade2329
+- v: 1
+  id: reg_f902d4221f7143bcbbd20c0ff3bef85c
+  ts: "2026-12-03T13:27:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: lefthook.yml への反映（def5fc55eb、2026-11-29）と専用ブランチでの skip を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: 専用ブランチ（project/*/sync/*）の commit で index-build・register-build・catalog-validate を飛ばす。反映は 2026-11-29 の def5fc55eb で済んでいた。lefthook dump で専用ブランチの worktree に skip の ref が効いていること、記帳 1 件（close）が全体で 9.3 秒で終わることを確かめた（PJR-4EFH では hook だけで 11.7〜16.3 秒）
+  previous_event_id: reg_ac4d5daa022444f69452eae73c10e120

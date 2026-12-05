@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { GIT_OUTPUT_MAX_BUFFER, gitEnvironment, gitOutput, gitResult } from "../shared/git.js";
 import { resolveSyncBranchTargets, type RegisterBranchTarget } from "../shared/register-branch.js";
+import { loadConfig } from "../shared/specdojo-config.js";
+import { resolveProjectIntegrationBranch } from "./cross-project.js";
 import { validateRegisterEventDocs } from "./events.js";
 import { validateRegisterItemDocs } from "./item.js";
 
@@ -57,24 +59,71 @@ function commitsToCheck(target: RegisterBranchTarget, input: RegisterPushCheckIn
   return lines ? lines.split("\n") : [];
 }
 
+/**
+ * リモートの統合ブランチ（`refs/remotes/<remote>/<integration_branch>`）の先端。手元に無ければ
+ * undefined で、統合ブランチの取り込み（`register branch-refresh`）を許さない。
+ */
+export function remoteIntegrationTip(target: RegisterBranchTarget): string | undefined {
+  const { config } = loadConfig(target.repoRoot);
+  const project = config?.projects[target.projectId] ?? {};
+  const branch = resolveProjectIntegrationBranch(target.projectId, project);
+  const result = gitResult(target.repoRoot, [
+    "rev-parse",
+    "--verify",
+    "--quiet",
+    `refs/remotes/${target.remote}/${branch}^{commit}`,
+  ]);
+  return result.status === 0 ? String(result.stdout).trim() : undefined;
+}
+
+function isAncestor(target: RegisterBranchTarget, ancestor: string, descendant: string): boolean {
+  return (
+    gitResult(target.repoRoot, ["merge-base", "--is-ancestor", ancestor, descendant]).status === 0
+  );
+}
+
+function changedPaths(
+  target: RegisterBranchTarget,
+  from: string | undefined,
+  to: string,
+): string[] {
+  return splitPaths(
+    gitOutput(
+      target.repoRoot,
+      from
+        ? ["diff", "--name-only", "-z", "--no-renames", from, to]
+        : ["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", "-z", to],
+    ),
+  );
+}
+
+/**
+ * 1 つの commit の範囲の外の変更。統合ブランチの取り込み（PJR-QJ33）は次の 2 つだけを許す。
+ * - リモートの統合ブランチにすでにある commit（取り込みで一緒に届く develop の commit）。
+ * - 親が 2 つで、2 つ目の親がリモートの統合ブランチにある merge。範囲の外は 2 つ目の親と同じ
+ *   内容でなければならず、merge で範囲の外を書き換えていれば、2 つ目の親との差を違反にする。
+ */
+function commitScopeViolations(
+  target: RegisterBranchTarget,
+  parents: readonly string[],
+  integration: string | undefined,
+): string[] {
+  const [commit, firstParent, ...otherParents] = parents as [string, ...string[]];
+  if (integration && isAncestor(target, commit, integration)) return [];
+  const merged = otherParents.length === 1 ? otherParents[0] : undefined;
+  const from =
+    merged && integration && isAncestor(target, merged, integration) ? merged : firstParent;
+  // commit ごとに調べる。正味の差分では、無関係な変更とその取り消しが隠れてしまう。
+  return findOutOfScopePaths(target, changedPaths(target, from, commit)).map(
+    (path) => `${commit.slice(0, 12)}: ${path}`,
+  );
+}
+
 function scopeViolations(target: RegisterBranchTarget, input: RegisterPushCheckInput): string[] {
-  const violations: string[] = [];
-  for (const line of commitsToCheck(target, input)) {
-    const [commit, firstParent] = line.split(" ") as [string, string | undefined];
-    // commit ごとに調べる。正味の差分では、無関係な変更とその取り消しが隠れてしまう。
-    const changed = splitPaths(
-      gitOutput(
-        target.repoRoot,
-        firstParent
-          ? ["diff", "--name-only", "-z", "--no-renames", firstParent, commit]
-          : ["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", "-z", commit],
-      ),
-    );
-    for (const path of findOutOfScopePaths(target, changed)) {
-      violations.push(`${commit.slice(0, 12)}: ${path}`);
-    }
-  }
-  return violations;
+  const integration = remoteIntegrationTip(target);
+  return commitsToCheck(target, input).flatMap((line) =>
+    commitScopeViolations(target, line.split(" "), integration),
+  );
 }
 
 function shapeViolations(target: RegisterBranchTarget, commit: string, timeZone: string): string[] {

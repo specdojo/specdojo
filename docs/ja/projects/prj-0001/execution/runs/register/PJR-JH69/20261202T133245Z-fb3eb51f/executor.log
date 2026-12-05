@@ -1,0 +1,38 @@
+3 つの比較版の図を、BPMN の縦版の形（担当ごとの列を左右に並べ、手順を上から時系列に並べる形）に描き直しました。ファイル名と id は変えず、H1 と冒頭の 1 文は縦のレーンの説明に直しました。元の sample、rulebook、文書サイトの描き方、`CHANGELOG.md` は変えていません。
+
+**elk と tala での結果**
+
+数字は、描いた SVG の座標から一時スクリプト（`tmp/` に置き、成果物にはしていません）で数えたものです。
+
+| 図 | elk（矢印どうし／ノード／回り込み） | tala（矢印どうし／ノード／回り込み） |
+| --- | --- | --- |
+| 仕入計画 | 0／0／0 | 0／0／1 |
+| 入荷検品 | 6／0／0 | 8／0／4 |
+| 全体概要 | 0／0／0 | 5／0／2 |
+| 欠品から売場補充まで | 0／0／0 | 1／0／2 |
+| 例外時の戻り | 0／0／0 | 0／0／0 |
+
+- PJR-756E で囲みを選んだ理由に当たる「矢印がノードを横切る」箇所は、空のマスと行の間隔で全図・両方の描き方とも 0 になりました。1 回目の帯の形の入荷検品は、同じ数え方で elk のノードとの重なりが 20、矢印どうしが 31 でした。
+- 入荷検品の elk の 6 件は、時点の離れた物の流れ（16・22）の間を 11・12・20 が横切るためです。並べ方を変えた案でも減りませんでした。
+- tala はどの図でも elk と同じか多く、描き方を替える利点は見つかりませんでした。
+- 縦のレーンにすると、図が縦に長くなり（入荷検品 17 行、全体概要 22 行）、描き直したノードも増えます（全体概要のデータストア 23 個）。
+
+**indie の確認が要る点**
+
+- **レーンの中を 2 列に分けました。** 対象は入荷検品の店主代表・家族利用者代表と、全体概要の商品の流れ・データストアです。1 列だと、時点の離れた受け渡しが途中の手順を貫くためです。全体概要のデータストアは締めが 8 つを使い、1 列に収まらないので 2 列にしました。指示の「データストアは 1 列にまとめる」から外れています。
+- **データストア以外も描き直しました。** 参加者（入荷検品の仕入先、全体概要の仕入先・顧客）と、例外時の戻りの仕入・販売の代表ノードです。同じノードとの往復の矢印が同じ直線に重なるためで、各図の下の注記に書きました。
+- **「レーンをまたぐ受け渡しは次の行へ」の例外が入荷検品に 3 件残っています（2・22・26）。**
+
+レーンの並べ方とその理由、決めたことの詳細、数え方の定義、作業内容の表の更新は個票の対応結果に書きました。作業内容 3 行目（lint）は親 runner が流す検証なので `open` のままです。
+
+**変更したファイル**
+- `docs/ja/specdojo/samples/cdfd-lanes-sample.md`
+- `docs/ja/specdojo/samples/cdfd-overview-lanes-sample.md`
+- `docs/ja/specdojo/samples/cdfd-uc-lanes-sample.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-jh69-cdfd-lane-shape-compare.md`
+
+**検証**：4 ファイルを `npx prettier --write` で整形しました（個票だけ書き換わりました）。`npm run -s validate:history-links` はすべて valid でした。`lint:md`・`lint:d2`・`lint:mermaid` は親 runner が実行します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 つの比較版（`cdfd-lanes-sample`・`cdfd-overview-lanes-sample`・`cdfd-uc-lanes-sample`）の図を BPMN の縦版の形に描き直した（ファイル名・id は変更なし、冒頭の 1 文を縦のレーンの説明に変更）。図ごとに elk と tala で描き、重なりと回り込みの数、レーンの並べ方と理由、決めたことを個票の対応結果に書いた。elk では矢印とノードの重なりは全図 0、矢印どうしの重なりは入荷検品の 6 件だけ。","handoff":["レーンの中を 2 列に分けた（入荷検品の店主代表・家族利用者代表、全体概要の商品の流れ・データストア）。全体概要のデータストアは締めが 8 つを使うため 1 列に収まらず 2 列にしており、指示の「データストアは 1 列にまとめる」から外れる。indie の確認が要る。","データストアに加えて、参加者（入荷検品の仕入先、全体概要の仕入先・顧客）と、例外時の戻りのプロセスの代表ノード（仕入・販売）も時点ごとに描き直した。同じノードとの往復の矢印が同じ直線に重なるのを避けるためで、indie が採否を決める。","「レーンをまたぐ受け渡しは次の行へ渡す」の例外を入荷検品に 3 件（2・22・26）残した。理由は個票の「縦のレーンで描いた結果」に書いた。","重なりの数は、`tmp/` の一時スクリプトで SVG の座標から数えた。スクリプトは成果物にしていない。tala はどの図でも elk と同じか多く、文書サイトの描き方を替える利点は見つからなかった。","次の回で、縦のレーン・囲みのどちらを採るかを indie が決め、採る形を rulebook・元の sample へ反映し、採らない方のファイルを削除する。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/samples/cdfd-lanes-sample.md docs/ja/specdojo/samples/cdfd-overview-lanes-sample.md docs/ja/specdojo/samples/cdfd-uc-lanes-sample.md docs/ja/projects/prj-0001/controls/project-register/pjr-jh69-cdfd-lane-shape-compare.md","status":"passed","summary":"4 ファイルを整形した（個票だけ書き換わった）"},{"command":"npm run -s validate:history-links","status":"passed","summary":"個票を含む履歴ファイルがすべて valid"}]}
+</specdojo_executor_evidence>

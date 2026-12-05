@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_814db8f8e77b45eca196314b64f0bac5
+  ts: "2026-11-30T11:17:58Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 登録簿の専用ブランチへ統合ブランチの新しい内容を取り込めるようにする
+    - field: description
+      from: ""
+      to: 専用ブランチは develop へ取り込むだけで develop の変更が入らず、workflow や設定のファイルが古いままになる。2026-11-30 の CI の変更も専用ブランチに届かず、記帳の push で CI が動き続けている。develop を専用ブランチへ取り込む手順を足す
+    - field: input
+      from: ""
+      to: '["オーケストレーターの観測（2026-11-30）: CI の変更（d8092a54e0）を develop へ push した後も、project/prj-0001/sync/register は古い workflow のままで、記帳の push で workflow が動いた。専用ブランチに develop を取り込む決まった手順がない","indie の選択（2026-11-30）: 案 A（取り込みの手順をコマンドに足し、取り込んだ merge を検査で許す）。担当 DEV・期限 2026-12-10 は提案どおり"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-30"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_ac5edbb369d94cfab121a2e82ec797ce
+  ts: "2026-11-30T11:18:40Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_814db8f8e77b45eca196314b64f0bac5
+- v: 1
+  id: reg_ab722350dd734af8a3006ee83264a5e6
+  ts: "2026-11-30T11:19:54Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ac5edbb369d94cfab121a2e82ec797ce
+- v: 1
+  id: reg_a4dfd0fcd70144a7bfb81bb9be7d24e2
+  ts: "2026-11-30T11:32:24Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ab722350dd734af8a3006ee83264a5e6
+- v: 1
+  id: reg_d18730740dd149c18c32312a26e03c22
+  ts: "2026-11-30T12:53:21Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec smoke（PJR-JSEY、2026-11-30）が通った。2026-11-30 に indie の承認のもと prj-0001 で branch-refresh を流し、2 本の専用ブランチの .github と lefthook.yml が develop と同じになり、その後の記帳の push で workflow が動かないことを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: specdojo register branch-refresh で、専用ブランチへ統合ブランチを取り込めるようにし、取り込んだ merge を専用ブランチの検査で許すようにした
+  previous_event_id: reg_a4dfd0fcd70144a7bfb81bb9be7d24e2

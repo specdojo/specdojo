@@ -1,7 +1,9 @@
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { changedProductStatuses } from "../../../src/exec/run/agent.js";
 import {
   agentExtraRootArguments,
+  claudeRulePath,
   integrationBranchOverrideRecord,
   parseIntegrationBranchOverrides,
   productAccessForMode,
@@ -20,10 +22,14 @@ import {
   withProductRepoPrompt,
   type ProductRepo,
 } from "../../../src/exec/task-repos.js";
+import { resolvedSlashPath } from "../../helpers/platform-path.js";
+
+// Product roots are resolved; on Windows `/work/task/app1` lands on the current drive.
+const claudeEdit = (root: string): string => `Edit(/${claudeRulePath(resolve(root))}/**)`;
 
 const products = [
-  { name: "app1", path: "/work/task/app1" },
-  { name: "admin-ui", path: "/work/task/admin-ui" },
+  { name: "app1", path: resolve("/work/task/app1") },
+  { name: "admin-ui", path: resolve("/work/task/admin-ui") },
 ];
 
 describe("repoEnvironmentVariableName", () => {
@@ -34,14 +40,14 @@ describe("repoEnvironmentVariableName", () => {
 
 describe("productRepoEnvironment", () => {
   it("returns no variables for a task without product worktrees", () => {
-    expect(productRepoEnvironment("/work/task/project", undefined)).toEqual({});
-    expect(productRepoEnvironment("/work/task/project", [])).toEqual({});
+    expect(productRepoEnvironment(resolve("/work/task/project"), undefined)).toEqual({});
+    expect(productRepoEnvironment(resolve("/work/task/project"), [])).toEqual({});
   });
 
   it("round-trips the product roots through productRootsFromEnvironment", () => {
-    const env = productRepoEnvironment("/work/task/project", products);
+    const env = productRepoEnvironment(resolve("/work/task/project"), products);
 
-    expect(env.SPECDOJO_REPO_PROJECT).toBe("/work/task/project");
+    expect(env.SPECDOJO_REPO_PROJECT).toBe(resolve("/work/task/project"));
     expect(productRootsFromEnvironment(env)).toEqual(products);
   });
 
@@ -56,17 +62,28 @@ describe("productRepoEnvironment", () => {
   });
 });
 
+describe("claudeRulePath", () => {
+  it("converts a Windows drive path to the POSIX form Claude Code matches rules against", () => {
+    expect(claudeRulePath("D:\\work\\task\\app1", "win32")).toBe("/d/work/task/app1");
+    expect(claudeRulePath("C:\\", "win32")).toBe("/c");
+  });
+
+  it("returns a POSIX path unchanged", () => {
+    expect(claudeRulePath("/work/task/app1", "linux")).toBe("/work/task/app1");
+  });
+});
+
 describe("agentExtraRootArguments", () => {
-  const dirs = ["/work/task/app1", "/work/task/admin-ui"];
+  const dirs = [resolve("/work/task/app1"), resolve("/work/task/admin-ui")];
 
   it("adds directories and absolute Edit rules for claude", () => {
     expect(agentExtraRootArguments("claude", dirs)).toEqual([
       "--add-dir",
-      "/work/task/app1",
-      "/work/task/admin-ui",
+      resolve("/work/task/app1"),
+      resolve("/work/task/admin-ui"),
       "--allowedTools",
-      "Edit(//work/task/app1/**)",
-      "Edit(//work/task/admin-ui/**)",
+      claudeEdit("/work/task/app1"),
+      claudeEdit("/work/task/admin-ui"),
     ]);
   });
 
@@ -74,9 +91,9 @@ describe("agentExtraRootArguments", () => {
     for (const provider of ["codex", "copilot"] as const) {
       expect(agentExtraRootArguments(provider, dirs)).toEqual([
         "--add-dir",
-        "/work/task/app1",
+        resolve("/work/task/app1"),
         "--add-dir",
-        "/work/task/admin-ui",
+        resolve("/work/task/admin-ui"),
       ]);
     }
   });
@@ -98,15 +115,16 @@ describe("withAgentExtraRoots", () => {
   });
 
   it("appends shell-quoted arguments so paths with quotes stay one word", () => {
+    const quoted = resolve("/tmp/it's here").replaceAll("'", "'\\''");
     expect(withAgentExtraRoots("codex exec", "codex", ["/tmp/it's here"])).toBe(
-      "codex exec '--add-dir' '/tmp/it'\\''s here'",
+      `codex exec '--add-dir' '${quoted}'`,
     );
   });
 
   it("keeps the claude, codex, and copilot arguments when cwd and env are given", () => {
-    const dirs = ["/work/task/app1"];
+    const dirs = [resolve("/work/task/app1")];
     const options = {
-      cwd: "/work/task/project",
+      cwd: resolve("/work/task/project"),
       env: { OPENCODE_CONFIG_CONTENT: '{"autoupdate":false}' },
     };
 
@@ -121,7 +139,7 @@ describe("withAgentExtraRoots", () => {
 
 describe("withAgentExtraRoots for opencode", () => {
   const command = "opencode run --agent opencode-executor --model local/qwen";
-  const cwd = "/work/task/project";
+  const cwd = resolve("/work/task/project");
 
   interface InjectedAgent {
     permission?: {
@@ -147,7 +165,7 @@ describe("withAgentExtraRoots for opencode", () => {
     const actual = withAgentExtraRoots(
       command,
       "opencode",
-      ["/work/task/app1", "/work/task/admin-ui"],
+      [resolve("/work/task/app1"), resolve("/work/task/admin-ui")],
       {
         cwd,
         env: {},
@@ -157,8 +175,8 @@ describe("withAgentExtraRoots for opencode", () => {
     const permission = injectedConfig(actual).agent["opencode-executor"].permission;
     expect(permission?.external_directory).toEqual({
       "*": "deny",
-      "/work/task/app1/**": "allow",
-      "/work/task/admin-ui/**": "allow",
+      [`${resolvedSlashPath("/work/task/app1")}/**`]: "allow",
+      [`${resolvedSlashPath("/work/task/admin-ui")}/**`]: "allow",
     });
     expect(permission?.edit).toEqual({
       "../app1/**": "allow",
@@ -175,7 +193,7 @@ describe("withAgentExtraRoots for opencode", () => {
       },
     });
 
-    const actual = withAgentExtraRoots(command, "opencode", ["/work/task/app1"], {
+    const actual = withAgentExtraRoots(command, "opencode", [resolve("/work/task/app1")], {
       cwd,
       env: { OPENCODE_CONFIG_CONTENT: inherited },
     });
@@ -186,7 +204,7 @@ describe("withAgentExtraRoots for opencode", () => {
     expect(config.agent["opencode-executor"].permission).toEqual({
       bash: "deny",
       edit: { "*": "deny", "../app1/**": "allow" },
-      external_directory: { "*": "deny", "/work/task/app1/**": "allow" },
+      external_directory: { "*": "deny", [`${resolvedSlashPath("/work/task/app1")}/**`]: "allow" },
     });
   });
 
@@ -196,7 +214,10 @@ describe("withAgentExtraRoots for opencode", () => {
 
   it("refuses to start when the command does not name the agent", () => {
     expect(() =>
-      withAgentExtraRoots("opencode run", "opencode", ["/work/task/app1"], { cwd, env: {} }),
+      withAgentExtraRoots("opencode run", "opencode", [resolve("/work/task/app1")], {
+        cwd,
+        env: {},
+      }),
     ).toThrow(/--agent <name>.*opencode run/);
   });
 });
@@ -211,7 +232,7 @@ describe("productRepoPromptSection", () => {
     const section = productRepoPromptSection(products);
 
     expect(section).toContain(
-      "- `app1`: /work/task/app1 (environment variable `SPECDOJO_REPO_APP1`)",
+      `- \`app1\`: ${resolve("/work/task/app1")} (environment variable \`SPECDOJO_REPO_APP1\`)`,
     );
     expect(section).toContain("`SPECDOJO_REPO_ADMIN_UI`");
     expect(section).toContain("`app1:src/index.ts`");
@@ -233,10 +254,10 @@ describe("resolveProductRepos", () => {
     });
 
     expect(actual).toEqual<ProductRepo[]>([
-      { name: "app1", repoRoot: "/work/app1", install: true, build: true },
+      { name: "app1", repoRoot: resolve("/work/app1"), install: true, build: true },
       {
         name: "app2",
-        repoRoot: "/work/app2",
+        repoRoot: resolve("/work/app2"),
         integrationBranch: "main",
         install: false,
         build: false,
@@ -318,9 +339,9 @@ describe("resolveProductRepos integration branch priority", () => {
     expect(resolveProductIntegrationBranch(project.repos[0]!, overrides)).toBe("topic");
     expect(resolveProductIntegrationBranch(project.repos[0]!, new Map())).toBe("main");
     expect(resolveProductIntegrationBranch(project.repos[1]!, overrides)).toBeUndefined();
-    expect(productIntegrationTarget({ repoRoot: "/work/app1", integrationBranch: "topic" })).toBe(
-      "topic",
-    );
+    expect(
+      productIntegrationTarget({ repoRoot: resolve("/work/app1"), integrationBranch: "topic" }),
+    ).toBe("topic");
   });
 });
 
@@ -352,7 +373,7 @@ describe("resumeIntegrationBranches", () => {
 });
 
 describe("read-only product access (review stage)", () => {
-  const dirs = ["/work/task/app1"];
+  const dirs = [resolve("/work/task/app1")];
 
   it("maps only the review mode to read access", () => {
     expect(productAccessForMode("review")).toBe("read");
@@ -361,8 +382,8 @@ describe("read-only product access (review stage)", () => {
   });
 
   it("announces read access through the environment only for review", () => {
-    const review = productRepoEnvironment("/work/task/project", products, "read");
-    const edit = productRepoEnvironment("/work/task/project", products);
+    const review = productRepoEnvironment(resolve("/work/task/project"), products, "read");
+    const edit = productRepoEnvironment(resolve("/work/task/project"), products);
 
     expect(productAccessFromEnvironment(review)).toBe("read");
     expect(productAccessFromEnvironment(edit)).toBe("write");
@@ -371,7 +392,7 @@ describe("read-only product access (review stage)", () => {
   it("gives claude --add-dir without any Edit allowance", () => {
     expect(agentExtraRootArguments("claude", dirs, "read")).toEqual([
       "--add-dir",
-      "/work/task/app1",
+      resolve("/work/task/app1"),
     ]);
   });
 
@@ -379,7 +400,7 @@ describe("read-only product access (review stage)", () => {
     for (const provider of ["codex", "copilot"] as const) {
       expect(agentExtraRootArguments(provider, dirs, "read")).toEqual([
         "--add-dir",
-        "/work/task/app1",
+        resolve("/work/task/app1"),
       ]);
     }
   });
@@ -393,7 +414,7 @@ describe("read-only product access (review stage)", () => {
 
   it("allows opencode to read the product worktree but adds no edit pattern", () => {
     const actual = withAgentExtraRoots("opencode run --agent opencode-reviewer", "opencode", dirs, {
-      cwd: "/work/task/project",
+      cwd: resolve("/work/task/project"),
       env: {},
       access: "read",
     });
@@ -405,7 +426,7 @@ describe("read-only product access (review stage)", () => {
     const permission = config.agent["opencode-reviewer"].permission;
     expect(permission.external_directory).toEqual({
       "*": "deny",
-      "/work/task/app1/**": "allow",
+      [`${resolvedSlashPath("/work/task/app1")}/**`]: "allow",
     });
     expect(permission.edit).toBeUndefined();
   });

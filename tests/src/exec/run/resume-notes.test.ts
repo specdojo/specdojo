@@ -17,6 +17,7 @@ import {
 } from "../../../../src/exec/pipeline-state.js";
 import {
   appendResumeNotesToPlan,
+  escapeAnglePlaceholders,
   nextResumeNotes,
   resumeNoteOptionError,
 } from "../../../../src/exec/run/resume-notes.js";
@@ -78,6 +79,30 @@ describe("appendResumeNotesToPlan", () => {
     expect(readFileSync(planPath, "utf8")).toMatch(
       /^# Edit Plan: X\n\n本文\n\n## 再開の指示（2026-11-20T15:00:00\.000Z）\n\n.+\n\n- 続ける\n$/,
     );
+  });
+});
+
+describe("escapeAnglePlaceholders", () => {
+  it("wraps bare placeholders in inline code and keeps existing code spans", () => {
+    const actual = escapeAnglePlaceholders("reporter-attempt-<n> と `<x>` と <y>");
+
+    expect(actual).toBe("`reporter-attempt-<n>` と `<x>` と `<y>`");
+  });
+
+  it("writes a plan whose resume note has placeholders without unescaped angle brackets", () => {
+    const root = tempRoot();
+    const planPath = join(root, "plan.md");
+    writeFileSync(planPath, "# Edit Plan: X\n\n本文\n", "utf8");
+
+    appendResumeNotesToPlan(planPath, {
+      at: "2026-11-20T15:00:00.000Z",
+      notes: ["reporter-attempt-<n> を見る\n`<done>` は済み"],
+    });
+
+    const plan = readFileSync(planPath, "utf8");
+    expect(plan).toContain("- `reporter-attempt-<n>` を見る\n  `<done>` は済み\n");
+    const outsideCode = plan.replace(/(`+)[\s\S]*?\1/g, "");
+    expect(outsideCode).not.toMatch(/<[^<>\r\n]+>/);
   });
 });
 

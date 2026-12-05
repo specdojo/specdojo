@@ -59,6 +59,7 @@ import {
 } from "../catalog/build-references.js";
 import { resolveBasePath } from "../catalog/paths.js";
 import { extractLocalId } from "../schedule/phase-sets.js";
+import { taskBelongsToTrack } from "../shared/schedule-task-id.js";
 import { buildScheduleIndex } from "../exec/schedule/schedule.js";
 import { type ScheduleNode } from "../shared/schedule-index.js";
 import { readReadySnapshot } from "../exec/schedule/ready.js";
@@ -211,6 +212,7 @@ export function formatTaskLink(
   taskId: string,
   paths: DashboardPaths,
   catalogDocMap: Map<string, string>,
+  taskLocalId?: string,
 ): string {
   const execDir = join(paths.executionGeneratedPath, "..");
   if (paths.schedulePath && existsSync(execDir)) {
@@ -229,7 +231,7 @@ export function formatTaskLink(
       // ignore run record lookup error
     }
   }
-  const localId = extractLocalId(taskId);
+  const localId = taskLocalId ?? extractLocalId(taskId);
   if (localId && catalogDocMap.has(localId)) {
     const docRel = catalogDocMap.get(localId)!;
     const docFull = join(paths.repoRoot ?? specdojoRootDir(), docRel);
@@ -446,7 +448,7 @@ export function aggregateActionRequired(
             rows.push({
               kind: "human",
               id: task.id,
-              link: formatTaskLink(task.id, paths, catalogDocMap),
+              link: formatTaskLink(task.id, paths, catalogDocMap, task.local_id),
               content: taskContent(
                 task.id,
                 task.name,
@@ -479,7 +481,12 @@ export function aggregateActionRequired(
             rows.push({
               kind: taskState.state === "blocked" ? "blocked" : "human",
               id: taskId,
-              link: formatTaskLink(taskId, paths, catalogDocMap),
+              link: formatTaskLink(
+                taskId,
+                paths,
+                catalogDocMap,
+                scheduleNodes.get(taskId)?.local_id,
+              ),
               content: taskContent(
                 taskId,
                 taskNames.get(taskId),
@@ -735,7 +742,7 @@ function renderActiveEpicsSection(
         (node) =>
           node.kind === "task" &&
           (node.schedule_file.includes(`sch-track-${track}.yaml`) ||
-            node.id.startsWith(`T-${track.toUpperCase()}-`)),
+            taskBelongsToTrack(node.id, track)),
       );
       if (trackTasks.length > 0) {
         const stages: Array<{ name: string; total: number; done: number }> = [];
@@ -768,14 +775,13 @@ function renderActiveEpicsSection(
       const nextForTrack = readyTasks
         .filter(
           (t) =>
-            t.schedule_file?.includes(`sch-track-${track}.yaml`) ||
-            t.id.startsWith(`T-${track.toUpperCase()}-`),
+            t.schedule_file?.includes(`sch-track-${track}.yaml`) || taskBelongsToTrack(t.id, track),
         )
         .slice(0, 3);
       if (nextForTrack.length > 0) {
         lines.push("- 次に流せるタスク:");
         for (const t of nextForTrack) {
-          lines.push(`  - ${formatTaskLink(t.id, paths, catalogDocMap)}`);
+          lines.push(`  - ${formatTaskLink(t.id, paths, catalogDocMap, t.local_id)}`);
         }
       } else {
         lines.push("- 次に流せるタスク: なし");

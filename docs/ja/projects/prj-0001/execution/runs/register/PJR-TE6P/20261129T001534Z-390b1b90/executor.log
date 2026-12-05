@@ -1,0 +1,29 @@
+PJR-TE6P の作業は終わりました。`cdfd-mermaid-rulebook` に図の種類ごとの描き方を足し、主の CDFD の rulebook 3 つの Mermaid の記述もそろえました。例の Mermaid 7 図は、文書サイトと同じ mermaid 12.3.0 の構文検査をすべて通っています。ただし実際の描画は確かめていません。統合の後にオーケストレーターが `docs:build` で確かめます。
+
+**変更したファイル**
+- `docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md`: 図の種類ごとの描き方を足しました。
+  - **全体概要:** `area` class の `subgraph` で業務のまとまりを囲み、主に読み書きするデータストアと物理保管も中に入れます。
+  - **プロセスグループ別:** `lane` class の `subgraph` で担当のレーンを作ります。データストアと物理保管はレーンの外に置き、受け渡しのラベルの先頭に手順の番号を付けます。
+  - **ユースケース別:** `sequenceDiagram` で描き、データストアは参加者の種類 `database` にします。
+  - これに合わせて、全体方針（方向）・本文構成・記述ガイドを直し、禁止事項は D2 の版にそろえて表にしました。プロセスのラベルに「（担当: ロール）」を付ける決まりは、担当をレーンで表すため外しました。
+- `cdfd-uc-rulebook.md`: ユースケース別を `flowchart TB` で描くという記述を `sequenceDiagram` に改めました。
+- `cdfd-rulebook.md`・`cdfd-overview-rulebook.md`: 「D2 では」に限っていた囲みと凡例の記述を、記法を問わない書き方に改めました。
+- 個票: 作業内容の表と対応結果（実施内容・決めた点・CHANGELOG の文案・残課題）、関連ドキュメントを書きました。
+
+`cdfd-d2-rulebook`、3 つの sample、製品の CDFD、`CHANGELOG.md` は変えていません。
+
+**私が決めた点（理由は個票と handoff に書きました）**
+- **開始・終了の出来事:** Mermaid の参加者は六角形にできないため、参加者の種類 `boundary` にしました。ほかの概念に使わない種類で、矢印の起点・終点にできるからです。ノートは矢印を結べないので使いません。
+- **ほかの参加者:** 物理保管は `collections`、外部主体は `actor` にしました。宣言は `participant ID@{ "type": "..." } as 表示ラベル` の形です。`database 名前` という書き方は mermaid 12.3.0 で構文エラーになりました。
+- **シーケンス図の線と色:** 線の太さを変えられないため、情報は `->>`（実線）、物は `-->>`（点線）にしました。`classDef` が使えないので色は付けません。
+- **囲みの色と凡例:** 囲みの色は D2 と同じにし、`subgraph` を置く図では `classDef` を必ず付けます。Mermaid には D2 の図の中の凡例に当たる仕組みがないため、囲みの種類と線種は図の直後の注記に書きます。
+- **戻りの線と配置制御:** flowchart には `a <- b` の書き方がない（構文エラーを確かめました）ので、渡す側から書きます。配置制御の線には `~~~` を使い、D2 と同じく、まとまりをまたぐ線やレーンどうしには引きません。
+- **ノード ID:** `end` は予約語なので使わない、と書き足しました。
+
+**残っていること**
+- 統合の後に `docs:build` で例の図の描画を確かめる（オーケストレーター）
+- 文面の確認（indie）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"cdfd-mermaid-rulebook に図の種類ごとの描き方（全体概要の area の subgraph、プロセスグループ別の lane の subgraph と手順番号、ユースケース別の sequenceDiagram）を足し、全体方針・本文構成・記述ガイド・禁止事項を直した。cdfd-uc-rulebook・cdfd-rulebook・cdfd-overview-rulebook の Mermaid の記述をそろえ、個票の作業内容・対応結果・CHANGELOG の文案・関連ドキュメントを書いた。例の 7 図は mermaid 12.3.0 の構文検査を通った。","handoff":["開始・終了の出来事は参加者の種類 `boundary` で表すと決めた。ほかの概念に使わない種類で矢印の起点・終点にできるため。ノートは矢印を結べず、既定の参加者ではプロセスと区別できない。","データストアは `database`、物理保管は `collections`、外部主体は `actor` とし、宣言は `participant ID@{ \"type\": \"...\" } as 表示ラベル` の形と決めた。`database 名前` のキーワードの形は mermaid 12.3.0 で構文エラーになる。","sequenceDiagram は線の太さを変えられないため、情報を `->>`、物を `-->>`（点線）にした。`classDef` を持たないため色は付けない。","Mermaid には `d2-legend` に当たる仕組みがないため、囲みの種類と線種の凡例は図直後の注記に書くと決めた。囲みの色は D2 と同じ `area`・`lane` とし、`subgraph` を置く図では `classDef` を必須にした。","flowchart に `a <- b` の構文がない（構文エラーを確かめた）ため、戻りも渡す側から書き、並びは ELK に任せると決めた。配置制御の線は `~~~` とし、まとまりをまたぐ線とレーンどうしの線には使わない。","残作業: 統合の後に orchestrator が `npm run docs:build` で例の図の描画を確かめる（個票の作業内容 4）。indie が文面を確かめる（同 5）。","CHANGELOG の文案は個票の「CHANGELOG に書く事項」にある（区分 Changed）。"],"validations":[{"command":"node tools/lint-mermaid.mjs docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md","status":"passed","summary":"mermaid 12.3.0: flowchart 6 passed, sequenceDiagram 1 passed"},{"command":"npx prettier --write docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md docs/ja/specdojo/rulebooks/cdfd-uc-rulebook.md docs/ja/specdojo/rulebooks/cdfd-rulebook.md docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md docs/ja/projects/prj-0001/controls/project-register/pjr-te6p-cdfd-mermaid-layout-align.md","status":"passed","summary":"整形した"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md docs/ja/projects/prj-0001/controls/project-register/pjr-te6p-cdfd-mermaid-layout-align.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含め、すべて valid"}]}
+</specdojo_executor_evidence>

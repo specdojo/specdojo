@@ -4,9 +4,12 @@ import { type Command } from "commander";
 import { load } from "../shared/yaml.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import {
+  kataLocaleVariantPath,
+  resolveKataLocale,
   type SpecdojoResolutionRoots,
   specdojoResourceCandidates,
 } from "../docs/template-resolution.js";
+import { DEFAULT_KATA_LOCALE, type KataLocale } from "../shared/kata-locale.js";
 import { getKataAuthority, loadConfig, specdojoRootDir } from "../shared/specdojo-config.js";
 import { parsePracticeId } from "../shared/practice-id.js";
 import {
@@ -45,6 +48,10 @@ export type KataResource = {
   source: KataResourceSource;
   state: KataResourceState;
   difference: KataResourceDifference;
+  /** Language of the resolved file; `-` for language-neutral resources. */
+  locale: KataLocale | "-";
+  /** True when `kata_locale` selected another language and no variant existed. */
+  fallback: boolean;
 };
 
 export type KataCopyResult = {
@@ -56,25 +63,32 @@ export type KataCopyResult = {
 
 export type KataEjectResult = KataCopyResult & { companions: KataCopyResult[] };
 
+// localized の種別は kata_locale の言語の variant（docs/<locale>/specdojo/...）を先に探す。
 type ResourceKindConfig =
-  | { kind: KataResourceKind; relativeDir: string; ejectable: true }
-  | { kind: "exec-template" | "schema"; relativeDir: string; ejectable: false };
+  | { kind: KataResourceKind; relativeDir: string; ejectable: true; localized: true }
+  | {
+      kind: "exec-template" | "schema";
+      relativeDir: string;
+      ejectable: false;
+      localized: false;
+    };
 
 type EjectableResourceKindConfig = Extract<ResourceKindConfig, { ejectable: true }>;
 
 const RESOURCE_KINDS: readonly ResourceKindConfig[] = [
-  { kind: "rulebook", relativeDir: "docs/ja/specdojo/rulebooks", ejectable: true },
-  { kind: "standard", relativeDir: "docs/ja/specdojo/standards", ejectable: true },
-  { kind: "recipe", relativeDir: "docs/ja/specdojo/recipes", ejectable: true },
-  { kind: "sample", relativeDir: "docs/ja/specdojo/samples", ejectable: true },
-  { kind: "template", relativeDir: "docs/ja/specdojo/templates", ejectable: true },
+  { kind: "rulebook", relativeDir: "docs/ja/specdojo/rulebooks", ejectable: true, localized: true },
+  { kind: "standard", relativeDir: "docs/ja/specdojo/standards", ejectable: true, localized: true },
+  { kind: "recipe", relativeDir: "docs/ja/specdojo/recipes", ejectable: true, localized: true },
+  { kind: "sample", relativeDir: "docs/ja/specdojo/samples", ejectable: true, localized: true },
+  { kind: "template", relativeDir: "docs/ja/specdojo/templates", ejectable: true, localized: true },
   {
     kind: "exec-template",
     relativeDir: "docs/ja/specdojo/exec-templates",
     ejectable: false,
+    localized: false,
   },
-  { kind: "schema", relativeDir: "docs/ja/specdojo/schemas", ejectable: false },
-  { kind: "schema", relativeDir: "docs/specdojo/schemas", ejectable: false },
+  { kind: "schema", relativeDir: "docs/ja/specdojo/schemas", ejectable: false, localized: false },
+  { kind: "schema", relativeDir: "docs/specdojo/schemas", ejectable: false, localized: false },
 ];
 
 function isEjectableKind(kind: KataListKind): kind is KataResourceKind {
@@ -133,12 +147,42 @@ function sameContents(first: string, second: string): boolean {
   return readFileSync(first).equals(readFileSync(second));
 }
 
-function pathsForConfig(
-  config: ResourceKindConfig,
-  roots: SpecdojoResolutionRoots,
-): { repositoryDir: string; bundledDir: string } {
-  const paths = specdojoResourceCandidates(config.relativeDir, roots);
-  return { repositoryDir: paths.repositoryPath, bundledDir: paths.bundledPath };
+// 1 つの種別の置き場所を言語ごとに表す。kata_locale の variant を先、既定の ja を後に並べる。
+type KataLayer = {
+  relativeDir: string;
+  locale: KataLocale | "-";
+  isVariant: boolean;
+  repositoryDir: string;
+  bundledDir: string;
+};
+
+function neutralOrDefaultLocale(relativeDir: string): KataLocale | "-" {
+  return relativeDir.startsWith(`docs/${DEFAULT_KATA_LOCALE}/`) ? DEFAULT_KATA_LOCALE : "-";
+}
+
+function layersForConfig(config: ResourceKindConfig, roots: SpecdojoResolutionRoots): KataLayer[] {
+  const defaultPaths = specdojoResourceCandidates(config.relativeDir, roots);
+  const defaultLayer: KataLayer = {
+    relativeDir: config.relativeDir,
+    locale: neutralOrDefaultLocale(config.relativeDir),
+    isVariant: false,
+    repositoryDir: defaultPaths.repositoryPath,
+    bundledDir: defaultPaths.bundledPath,
+  };
+  if (!config.localized) return [defaultLayer];
+  const locale = resolveKataLocale(roots);
+  const variantDir = kataLocaleVariantPath(config.relativeDir, locale);
+  if (!variantDir) return [defaultLayer];
+  return [
+    {
+      relativeDir: variantDir,
+      locale,
+      isVariant: true,
+      repositoryDir: resolve(defaultPaths.repositoryPath, relative(config.relativeDir, variantDir)),
+      bundledDir: resolve(defaultPaths.bundledPath, relative(config.relativeDir, variantDir)),
+    },
+    defaultLayer,
+  ];
 }
 
 function relativeFiles(root: string): string[] {
@@ -186,14 +230,27 @@ function enumerateConfig(
   config: ResourceKindConfig,
   roots: SpecdojoResolutionRoots,
 ): KataResource[] {
-  const { repositoryDir, bundledDir } = pathsForConfig(config, roots);
-  const repositoryFiles = relativeFiles(repositoryDir);
-  const bundledFiles = relativeFiles(bundledDir);
-  const relativePaths = [...new Set([...repositoryFiles, ...bundledFiles])].filter(isKataIdFile);
+  const layers = layersForConfig(config, roots).map((layer) => ({
+    ...layer,
+    repositoryFiles: relativeFiles(layer.repositoryDir),
+    bundledFiles: relativeFiles(layer.bundledDir),
+  }));
+  const hasVariant = layers.some((layer) => layer.isVariant);
+  const relativePaths = [
+    ...new Set(layers.flatMap((layer) => [...layer.repositoryFiles, ...layer.bundledFiles])),
+  ].filter(isKataIdFile);
   return relativePaths.sort().map((filePath) => {
-    const repositoryPath = resolve(repositoryDir, filePath);
-    const bundledPath = resolve(bundledDir, filePath);
-    const hasRepositoryFile = existsSync(repositoryPath);
+    // eject した利用リポジトリの kata を同梱より優先し、それぞれの中で variant を先に探す。
+    const repositoryLayer = layers.find((layer) =>
+      existsSync(resolve(layer.repositoryDir, filePath)),
+    );
+    const layer =
+      repositoryLayer ??
+      layers.find((candidate) => existsSync(resolve(candidate.bundledDir, filePath))) ??
+      layers[layers.length - 1];
+    const repositoryPath = resolve(layer.repositoryDir, filePath);
+    const bundledPath = resolve(layer.bundledDir, filePath);
+    const hasRepositoryFile = repositoryLayer !== undefined;
     const hasBundledFile = existsSync(bundledPath);
     const resolvedPath = hasRepositoryFile ? repositoryPath : bundledPath;
     const source: KataResourceSource = hasRepositoryFile ? "repository" : "node_modules";
@@ -201,7 +258,7 @@ function enumerateConfig(
       id: resourceId(resolvedPath),
       kind: config.kind,
       ejectable: config.ejectable,
-      relativePath: normalizeRelativePath(join(config.relativeDir, filePath)),
+      relativePath: normalizeRelativePath(join(layer.relativeDir, filePath)),
       repositoryPath: hasRepositoryFile ? repositoryPath : undefined,
       bundledPath: hasBundledFile ? bundledPath : undefined,
       resolvedPath,
@@ -210,11 +267,19 @@ function enumerateConfig(
       difference: hasRepositoryFile
         ? hasBundledFile
           ? sameContents(repositoryPath, bundledPath) &&
-            sameCompanions(filePath, repositoryDir, bundledDir, repositoryFiles, bundledFiles)
+            sameCompanions(
+              filePath,
+              layer.repositoryDir,
+              layer.bundledDir,
+              layer.repositoryFiles,
+              layer.bundledFiles,
+            )
             ? "same"
             : "modified"
           : "package-missing"
         : "-",
+      locale: layer.locale,
+      fallback: hasVariant && !layer.isVariant,
     };
   });
 }
@@ -250,6 +315,9 @@ function enumerateAuthoredResources(roots: SpecdojoResolutionRoots): KataResourc
               source: "repository" as const,
               state: "ejected" as const,
               difference: "-" as const,
+              // 利用者が作る kata は言語の variant を持たないため、fallback と扱わない。
+              locale: DEFAULT_KATA_LOCALE,
+              fallback: false,
             },
           ];
         });
@@ -355,16 +423,24 @@ function bundledResources(
   roots: SpecdojoResolutionRoots,
 ): BundledResource[] {
   return configs.flatMap((config) => {
-    const { repositoryDir, bundledDir } = pathsForConfig(config, roots);
-    return relativeFiles(bundledDir)
-      .filter(isKataIdFile)
-      .map((filePath) => ({
-        id: resourceId(resolve(bundledDir, filePath)),
-        config,
-        relativePath: normalizeRelativePath(join(config.relativeDir, filePath)),
-        sourcePath: resolve(bundledDir, filePath),
-        destinationPath: resolve(repositoryDir, filePath),
-      }));
+    // 同じファイル名は kata_locale の variant を先に採り、同じ ID を二重に数えない。
+    // 写し先は採った言語の置き場所とし、解決順で eject した版が優先されるようにする。
+    const selected = new Map<string, BundledResource>();
+    for (const layer of layersForConfig(config, roots)) {
+      for (const filePath of relativeFiles(layer.bundledDir).filter(isKataIdFile)) {
+        if (selected.has(filePath)) continue;
+        selected.set(filePath, {
+          id: resourceId(resolve(layer.bundledDir, filePath)),
+          config,
+          relativePath: normalizeRelativePath(join(layer.relativeDir, filePath)),
+          sourcePath: resolve(layer.bundledDir, filePath),
+          destinationPath: resolve(layer.repositoryDir, filePath),
+        });
+      }
+    }
+    return [...selected.entries()]
+      .sort(([first], [second]) => (first < second ? -1 : first > second ? 1 : 0))
+      .map(([, resource]) => resource);
   });
 }
 
@@ -446,6 +522,10 @@ export function installAllKata(
   return [...uniqueResources.values()].map((resource) => copyBundledResource(resource, options));
 }
 
+export function formatKataLocale(resource: Pick<KataResource, "locale" | "fallback">): string {
+  return resource.fallback ? `${resource.locale} (fallback)` : resource.locale;
+}
+
 function printCommandError(error: unknown): void {
   process.stdout.write(`${error instanceof Error ? error.message : String(error)}\n`);
   process.exitCode = 1;
@@ -469,10 +549,10 @@ export function registerKataCommands(program: Command): void {
     .option("--dry-run", "Read-only compatibility option", false)
     .action((opts) => {
       try {
-        process.stdout.write("KIND\tSOURCE\tEJECTABLE\tID\tPATH\n");
+        process.stdout.write("KIND\tSOURCE\tEJECTABLE\tID\tPATH\tLOCALE\n");
         for (const resource of listKataResources({ kind: opts.kind, all: opts.all })) {
           process.stdout.write(
-            `${resource.kind}\t${resource.source}\t${resource.ejectable ? "yes" : "no"}\t${resource.id}\t${resource.relativePath}\n`,
+            `${resource.kind}\t${resource.source}\t${resource.ejectable ? "yes" : "no"}\t${resource.id}\t${resource.relativePath}\t${formatKataLocale(resource)}\n`,
           );
         }
       } catch (error) {

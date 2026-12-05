@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   declaredIncludes,
   declaredKata,
+  kataDirsForKinds,
   resolveDeliverableSchemaRef,
   resolveIncludedRulebooks,
   resolveKataRefs,
@@ -15,6 +16,17 @@ import { validateRulebookKata } from "../../../src/catalog/build.js";
 // specdojoRootDir() は cwd から上方探索するため、temp ルートへ chdir して
 // docs/ja/specdojo/* を温度差なく解決できるようにする。
 const SPECDOJO = "docs/ja/specdojo";
+
+describe("kataDirsForKinds", () => {
+  it("includes both the ja and en kata directories", () => {
+    expect(kataDirsForKinds(["rulebook", "template"])).toEqual([
+      "docs/ja/specdojo/rulebooks",
+      "docs/ja/specdojo/templates",
+      "docs/en/specdojo/rulebooks",
+      "docs/en/specdojo/templates",
+    ]);
+  });
+});
 
 describe("kata", () => {
   let root: string;
@@ -588,6 +600,65 @@ describe("kata", () => {
 
       expect(warnings).toHaveLength(1);
       expect(warnings[0]).toContain("sample 'doc-sample' exists but no rulebook declares it");
+    });
+
+    function writeSample(dir: string, id: string): string {
+      const filePath = join(dir, `${id}.md`);
+      writeFileSync(
+        filePath,
+        `---\nspecdojo:\n  id: specdojo:${id}\n  type: sample\n  status: draft\n---\n\n# sample\n`,
+        "utf8",
+      );
+      return filePath;
+    }
+
+    function usePackageOutsideRepository(): string {
+      // 利用リポジトリの構成: package root（node_modules/specdojo）が repository root と異なる。
+      const packageRoot = join(root, "node_modules", "specdojo");
+      mkdirSync(join(packageRoot, SPECDOJO, "samples"), { recursive: true });
+      process.env.SPECDOJO_PACKAGE_ROOT = packageRoot;
+      return packageRoot;
+    }
+
+    it("利用リポジトリでは、配布物の宣言の無い sample を警告しない", () => {
+      writeRulebook(
+        "doc-rulebook",
+        ["id: doc-rulebook", "type: rulebook", "status: draft"].join("\n"),
+      );
+      const packageRoot = usePackageOutsideRepository();
+      writeSample(join(packageRoot, SPECDOJO, "samples"), "bundled-sample");
+      const catalogDir = writeCatalog("doc-rulebook");
+
+      expect(validateRulebookKata(catalogDir).warnings).toEqual([]);
+    });
+
+    it("利用リポジトリでも、利用リポジトリにある宣言の無い sample は警告する", () => {
+      writeRulebook(
+        "doc-rulebook",
+        ["id: doc-rulebook", "type: rulebook", "status: draft"].join("\n"),
+      );
+      const packageRoot = usePackageOutsideRepository();
+      writeSample(join(packageRoot, SPECDOJO, "samples"), "bundled-sample");
+      const userSample = writeSample(join(root, SPECDOJO, "samples"), "user-sample");
+      const catalogDir = writeCatalog("doc-rulebook");
+
+      expect(validateRulebookKata(catalogDir).warnings).toEqual([
+        `sample 'user-sample' exists but no rulebook declares it: ${userSample}`,
+      ]);
+    });
+
+    it("SpecDojo 自身のリポジトリ（package root が repository root）では宣言の無い sample を警告する", () => {
+      writeRulebook(
+        "doc-rulebook",
+        ["id: doc-rulebook", "type: rulebook", "status: draft"].join("\n"),
+      );
+      // beforeEach で SPECDOJO_PACKAGE_ROOT を repository root と同じ temp ルートにしている。
+      const ownSample = writeSample(join(root, SPECDOJO, "samples"), "own-sample");
+      const catalogDir = writeCatalog("doc-rulebook");
+
+      expect(validateRulebookKata(catalogDir).warnings).toEqual([
+        `sample 'own-sample' exists but no rulebook declares it: ${ownSample}`,
+      ]);
     });
 
     it("複数の sample がすべて宣言されていれば警告しない", () => {

@@ -77,3 +77,51 @@
       from: "-"
       to: exec plan の depends_on と targets の doc id を、カタログの解決済みパスと配置（product はローカル ID、project は project 修飾）から解決するようにした。data-flow-pdca の author タスクで Unresolved ID reference が消え、targets が cdfd-action、project 文書の plan では prj-0001:dct-index になることを確認した。
   previous_event_id: reg_222cfdc048ce4130997179d55ab40033
+- v: 1
+  id: reg_2c4dd6bc1db241919a8d95ae227914df
+  ts: "2026-12-02T21:17:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: section "概要" updated
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: description
+      from: src/exec-plans.ts は depends\_on と targets の doc id を常に `<project-id>`:`<local_id>` で組み立てるが、id-and-file-naming-standard ではプロダクト文書（docs/ja/product/）はローカル ID、プロジェクト文書は `<project-id>`:`<local-id>` である。product 配下の 17 文書はすべて修飾なしのため、cdfd-action など product 成果物の plan では depends\_on の [[prj-0001:cdfd-overview]] が索引で解決できず executor にパスが渡らない。plan frontmatter の targets も作成される文書の ID と食い違う。旧 cdfd 10 件だけが標準に反して修飾付きだったため表面化していなかった。カタログの解決済みパスから frontmatter の id を読むか、配置で修飾の有無を決めて解決する。
+      to: src/exec-plans.ts は depends\_on と targets の doc id を常に `<project-id>`:`<local_id>` で組み立てるが、id-and-file-naming-standard ではプロダクト文書（docs/ja/product/）はローカル ID、プロジェクト文書は `<project-id>`:`<local-id>` である。product 配下の 17 文書はすべて修飾なしのため、cdfd-action など product 成果物の plan では depends\_on の `prj-0001:cdfd-overview` が索引で解決できず executor にパスが渡らない。plan frontmatter の targets も作成される文書の ID と食い違う。旧 cdfd 10 件だけが標準に反して修飾付きだったため表面化していなかった。カタログの解決済みパスから frontmatter の id を読むか、配置で修飾の有無を決めて解決する。
+  previous_event_id: reg_b19808751bda417591f55e067b765f3c
+- v: 1
+  id: reg_134c34e58c8b4c468a5117a5a1302ad3
+  ts: "2026-12-02T21:18:17Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: section "概要" updated
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: description
+      from: src/exec-plans.ts は depends\_on と targets の doc id を常に `<project-id>`:`<local_id>` で組み立てるが、id-and-file-naming-standard ではプロダクト文書（docs/ja/product/）はローカル ID、プロジェクト文書は `<project-id>`:`<local-id>` である。product 配下の 17 文書はすべて修飾なしのため、cdfd-action など product 成果物の plan では depends\_on の `prj-0001:cdfd-overview` が索引で解決できず executor にパスが渡らない。plan frontmatter の targets も作成される文書の ID と食い違う。旧 cdfd 10 件だけが標準に反して修飾付きだったため表面化していなかった。カタログの解決済みパスから frontmatter の id を読むか、配置で修飾の有無を決めて解決する。
+      to: src/exec-plans.ts は depends\_on と targets の doc id を常に `<project-id>`:`<local_id>` で組み立てるが、id-and-file-naming-standard ではプロダクト文書（docs/ja/product/）はローカル ID、プロジェクト文書は `<project-id>`:`<local-id>` である。product 配下の 17 文書はすべて修飾なしのため、cdfd-action など product 成果物の plan では depends\_on の [[prj-0001:cdfd-overview]] が索引で解決できず executor にパスが渡らない。plan frontmatter の targets も作成される文書の ID と食い違う。旧 cdfd 10 件だけが標準に反して修飾付きだったため表面化していなかった。カタログの解決済みパスから frontmatter の id を読むか、配置で修飾の有無を決めて解決する。
+  previous_event_id: reg_2c4dd6bc1db241919a8d95ae227914df
+- v: 1
+  id: reg_02a79e1d06df49b4945cbaa2f5cbf23d
+  ts: "2026-12-02T21:21:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: section "概要" updated
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: description
+      from: src/exec-plans.ts は depends\_on と targets の doc id を常に `<project-id>`:`<local_id>` で組み立てるが、id-and-file-naming-standard ではプロダクト文書（docs/ja/product/）はローカル ID、プロジェクト文書は `<project-id>`:`<local-id>` である。product 配下の 17 文書はすべて修飾なしのため、cdfd-action など product 成果物の plan では depends\_on の [[prj-0001:cdfd-overview]] が索引で解決できず executor にパスが渡らない。plan frontmatter の targets も作成される文書の ID と食い違う。旧 cdfd 10 件だけが標準に反して修飾付きだったため表面化していなかった。カタログの解決済みパスから frontmatter の id を読むか、配置で修飾の有無を決めて解決する。
+      to: src/exec-plans.ts は depends\_on と targets の doc id を常に `<project-id>`:`<local_id>` で組み立てるが、id-and-file-naming-standard ではプロダクト文書（docs/ja/product/）はローカル ID、プロジェクト文書は `<project-id>`:`<local-id>` である。product 配下の 17 文書はすべて修飾なしのため、cdfd-action など product 成果物の plan では depends\_on の `[[prj-0001:cdfd-overview]]` が索引で解決できず executor にパスが渡らない。plan frontmatter の targets も作成される文書の ID と食い違う。旧 cdfd 10 件だけが標準に反して修飾付きだったため表面化していなかった。カタログの解決済みパスから frontmatter の id を読むか、配置で修飾の有無を決めて解決する。
+  previous_event_id: reg_134c34e58c8b4c468a5117a5a1302ad3

@@ -34,7 +34,7 @@ Document ID and File Naming Standard
 
 SpecDojo では、1つの `docs/` ルートを **SpecDojo Unit** として扱う。
 
-SpecDojo Unit は、原則として1つのプロダクト文脈を扱う管理単位である。
+SpecDojo Unit は、プロジェクトドキュメントと型（Kata）をまとめる管理単位である。別リポジトリ構成ではプロジェクトリポジトリの `docs/` ルートが Unit になり、1つの Unit に複数のプロジェクトを置ける。Unit とプロダクトは 1 対 1 ではなく、各プロジェクトが `repos` で変更するプロダクトリポジトリを宣言する。構成の正本は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] とする。
 
 例:
 
@@ -90,7 +90,7 @@ Kata の配置は authority と対応させる。SpecDojo core は `docs/ja/spec
 - 言語サブツリー: `docs/` 直下のロケールディレクトリ（例: `docs/ja/`、`docs/en/`）を言語スコープとする。ロケール集合は `.specdojo/index-config.yaml` の `locales` で宣言する。
 - 言語中立文書: ロケールディレクトリに属さない配下（例: `docs/specdojo/` 配下のスキーマ）は言語中立として Unit 全体で一意とする。言語中立IDと言語別IDに同一IDを用いてはならない。
 - 参照とID解決: 参照は言語を書かず `[[id]]` で行う。ID解決は参照元ファイルの言語と同一言語の variant を優先し、無ければ既定言語へフォールバックする。これにより翻訳時に本文中の参照を書き換える必要がない。
-- 翻訳元の版: 日本語を正本とし、翻訳の variant は frontmatter の `specdojo.translated_from` に正本の言語（`locale`）と、訳したときに正本のファイルを最後に変えた commit（`commit`）を書く。正本には書かない。正本の差分は `git log <commit>.. -- docs/ja/<path>` で追える。
+- 翻訳元の版: 日本語を正本とし、翻訳の `specdojo.translated_from` に正本の `locale`、翻訳時の正本ファイル全体の SHA-256 `source_hash`、翻訳日 `date`（`YYYY-MM-DD`）を書く。正本には書かない。旧形式の `commit` だけでは鮮度を判定できない。
 - `locales` 未宣言時: 言語スコープは無効となり、ID は Unit 全体で一意（従来動作）に扱う。
 
 ## 3. クイックサマリー（要点）
@@ -295,7 +295,7 @@ br-discount
 
 プロダクト文書には `product:` のような namespace を付けない。
 
-理由は、SpecDojo Unit 自体が1つのプロダクト文脈を表すためである。
+理由は、プロダクト文書を置く `docs/ja/product/` が1つのプロダクトに対応するためである。別リポジトリ構成ではプロダクトリポジトリごとに置き、同一リポジトリ構成では Unit が扱うプロダクトは1つである。
 
 ### 4.3. プロジェクト文書のID
 
@@ -776,20 +776,20 @@ specdojo deliverable trash --project prj-0001 --local-id cdfd-register-operation
 
 ## 10. NGパターン
 
-| パターン                                            | 理由                                                               |
-| --------------------------------------------------- | ------------------------------------------------------------------ |
-| `Order_API_v1`                                      | 大文字・アンダースコア・記号                                       |
-| `create-order-api`                                  | 動詞主導                                                           |
-| `sf-list`                                           | 一覧・入口は `index` を使う                                        |
-| `bdd-main`                                          | 役割が曖昧                                                         |
-| `ifx-inventory-api`                                 | kind は prefix 直後に置く                                          |
-| `product:sf-index`                                  | SpecDojo Unit がプロダクト文脈を表すため、product namespace は不要 |
-| `prj-overview` を複数プロジェクトの正本IDとして使う | プロジェクト間で衝突する                                           |
-| `prj-0001-prj-overview`                             | project-id と local-id の境界が曖昧                                |
-| `prj-0001:010-prj-overview`                         | 表示順をIDに含めている                                             |
-| `prj-0001:prj-overview-draft`                       | 状態をIDに含めている                                               |
-| `prj-0001:prj-overview.md`                          | ファイル名に namespace を含めている                                |
-| `specdojo-waza-guide`                               | authority と local-id の境界が曖昧。`specdojo:waza-guide` とする   |
+| パターン                                            | 理由                                                                            |
+| --------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `Order_API_v1`                                      | 大文字・アンダースコア・記号                                                    |
+| `create-order-api`                                  | 動詞主導                                                                        |
+| `sf-list`                                           | 一覧・入口は `index` を使う                                                     |
+| `bdd-main`                                          | 役割が曖昧                                                                      |
+| `ifx-inventory-api`                                 | kind は prefix 直後に置く                                                       |
+| `product:sf-index`                                  | プロダクト文書の配置先が1つのプロダクトに対応するため、product namespace は不要 |
+| `prj-overview` を複数プロジェクトの正本IDとして使う | プロジェクト間で衝突する                                                        |
+| `prj-0001-prj-overview`                             | project-id と local-id の境界が曖昧                                             |
+| `prj-0001:010-prj-overview`                         | 表示順をIDに含めている                                                          |
+| `prj-0001:prj-overview-draft`                       | 状態をIDに含めている                                                            |
+| `prj-0001:prj-overview.md`                          | ファイル名に namespace を含めている                                             |
+| `specdojo-waza-guide`                               | authority と local-id の境界が曖昧。`specdojo:waza-guide` とする                |
 
 ## 11. 運用指針
 

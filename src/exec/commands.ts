@@ -1,3 +1,4 @@
+import { scheduleTaskContext } from "../shared/schedule-task-id.js";
 import { type Command, Option } from "commander";
 import { existsSync } from "node:fs";
 import { join, resolve as pathResolve } from "node:path";
@@ -76,6 +77,7 @@ import {
   registerSlotsCommand,
 } from "./run/run.js";
 import { readReadySnapshot } from "./schedule/ready.js";
+import { registerShortenRunDirsCommand } from "./shorten-run-dirs.js";
 import {
   buildScheduleIndex,
   computeCpm,
@@ -244,6 +246,11 @@ export function registerExecCommands(program: Command): void {
       .conflicts("recordsOnly"),
   );
   vcmd.option(
+    "--list-historical-events",
+    "List each event whose task is not in the current sch-*.yaml, instead of one summary warning",
+    false,
+  );
+  vcmd.option(
     "--commit <rev>",
     "With --records-only, check the run records in the tree of <rev> instead of the working tree",
   );
@@ -275,7 +282,9 @@ export function registerExecCommands(program: Command): void {
         exitWithCode(layoutIssues.length === 0);
         return;
       }
-      const res = validateAll(schedulePath);
+      const res = validateAll(schedulePath, {
+        listHistoricalEvents: opts.listHistoricalEvents === true,
+      });
       for (const issue of layoutIssues) {
         const message = `${issue.path}: [${issue.reason}] ${issue.message}`;
         if (issue.reason !== "missing") res.errors.push(message);
@@ -474,6 +483,8 @@ export function registerExecCommands(program: Command): void {
       printCommandError(error, false);
     }
   });
+
+  registerShortenRunDirsCommand(exec);
 
   const scmd = exec
     .command("scheduler", { hidden: true })
@@ -780,7 +791,7 @@ export function registerExecCommands(program: Command): void {
       process.stdout.write(`${filterState} tasks${byMsg}:\n\n`);
 
       const rows = entries.map(([taskId, cs]) => ({
-        taskId,
+        taskId: `${taskId} (${scheduleTaskContext(schedule.nodes.get(taskId))})`,
         name: schedule.nodes.get(taskId)?.name ?? "-",
         by: claimOwnerOf(cs) ?? "-",
         ts: cs.last_ts ?? "-",

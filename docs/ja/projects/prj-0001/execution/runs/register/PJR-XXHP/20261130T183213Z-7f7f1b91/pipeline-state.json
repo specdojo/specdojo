@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XXHP",
+  "run_id": "pjr-xxhp-20261130T183213Z-7f7f1b91",
+  "updated_at": "2026-11-30T18:35:50.269Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-30T18:33:08.328Z",
+      "completed_at": "2026-11-30T18:35:18.005Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XXHP/20261130T183213Z-7f7f1b91/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-11-30T18:35:32.490Z",
+      "completed_at": "2026-11-30T18:35:32.490Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XXHP/20261130T183213Z-7f7f1b91/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-30T18:32:33.239Z",
+      "completed_at": "2026-11-30T18:33:08.326Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-11-30T18:35:32.501Z",
+      "completed_at": "2026-11-30T18:35:50.269Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XXHP/20261130T183213Z-7f7f1b91/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XXHP/20261130T183213Z-7f7f1b91/result.md"
+  }
+}

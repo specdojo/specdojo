@@ -12,7 +12,8 @@ vi.mock("../../../src/shared/specdojo-config.js", () => ({
   specdojoRootDir: () => ".",
 }));
 vi.mock("../../../src/shared/spawn-self.js", () => ({
-  selfRunArgs: (args: string[]) => ["specdojo", args],
+  // An executable, not a shim such as "specdojo", so Windows does not wrap it in cmd.exe.
+  selfRunArgs: (args: string[]) => ["node", args],
 }));
 
 const config: SpecDojoConfig = {

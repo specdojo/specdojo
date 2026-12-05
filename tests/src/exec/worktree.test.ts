@@ -18,9 +18,12 @@ import {
   summarizeGitHookFailure,
   summarizeGitArguments,
   type TransientGitRetryNotice,
+  execWorktreePath,
+  worktreeNameFromTaskId,
 } from "../../../src/exec/worktree.js";
 import { sanitizeRegisterConclusion } from "../../../src/exec/register.js";
 import { MARKDOWN_HOOK_ERROR, MARKDOWN_HOOK_FAILURE } from "../../helpers/git-hook-output.js";
+import { binShimName, tsxCliPath } from "../../../src/shared/platform-spawn.js";
 
 describe("transient git failure retry", () => {
   const dubiousOwnership =
@@ -630,20 +633,17 @@ describe("resolveWorktreeBuildCommand", () => {
   }
 
   it("prefers the worktree's own source entry run through its local tsx", () => {
+    // tsxCliPath and binShimName name the Windows entries (tsx/dist/cli.mjs, specdojo.cmd).
     const worktree = createWorktree([
       join("src", "specdojo.ts"),
-      join("node_modules", ".bin", "tsx"),
+      tsxCliPath(""),
       join("dist", "specdojo.js"),
     ]);
 
     try {
       expect(resolveWorktreeBuildCommand(worktree)).toEqual({
         command: process.execPath,
-        args: [
-          join(worktree, "node_modules", ".bin", "tsx"),
-          join(worktree, "src", "specdojo.ts"),
-          "build",
-        ],
+        args: [tsxCliPath(worktree), join(worktree, "src", "specdojo.ts"), "build"],
       });
     } finally {
       rmSync(worktree, { recursive: true, force: true });
@@ -651,12 +651,12 @@ describe("resolveWorktreeBuildCommand", () => {
   });
 
   it("falls back to the installed CLI binary, then to the built entry", () => {
-    const consumer = createWorktree([join("node_modules", ".bin", "specdojo")]);
+    const consumer = createWorktree([join("node_modules", ".bin", binShimName("specdojo"))]);
     const built = createWorktree([join("dist", "specdojo.js")]);
 
     try {
       expect(resolveWorktreeBuildCommand(consumer)).toEqual({
-        command: join(consumer, "node_modules", ".bin", "specdojo"),
+        command: join(consumer, "node_modules", ".bin", binShimName("specdojo")),
         args: ["build"],
       });
       expect(resolveWorktreeBuildCommand(built)).toEqual({
@@ -687,5 +687,18 @@ describe("formatWorktreeBuildFailure", () => {
     expect(actual).toContain("Worktree preparation failed: specdojo build exited with 1");
     expect(actual).toContain("/tmp/worktrees/prj-0001-PJR-E6QJ");
     expect(actual).toContain("not a task deliverable failure");
+  });
+});
+
+describe("worktreeNameFromTaskId", () => {
+  it("refuses the directory that holds the sync branch worktrees under worktree_base", () => {
+    expect(() => worktreeNameFromTaskId(".sync")).toThrow(
+      /\.sync is reserved for the sync branch worktrees/,
+    );
+    expect(() => execWorktreePath("/work/worktrees", ".sync")).toThrow(/reserved/);
+  });
+
+  it("keeps other dotted task names usable", () => {
+    expect(worktreeNameFromTaskId(".sync-2")).toBe(".sync-2");
   });
 });

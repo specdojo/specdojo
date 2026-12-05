@@ -1,0 +1,12 @@
+個票の対応結果に、直す箇所の一覧と文案を書きました。オーケストレーターの指示と写しは保護された設定のため、変えていません。変更したのは個票 `pjr-eq9j-orchestrator-sync-wording.md` だけです。この個票への markdownlint と prettier は通りました。
+
+- **直す箇所:** 正本 `.agents/specdojo-orchestrator.agent.md` の 13 行目と 152 行目です。配布用と配備用の写しも、各ファイルで基本方針の push の項目と、別の project への起票の段落の 2 か所ずつです。
+- **直さない箇所:** skill・ガイド・リファレンス・standards は `sync` を併記済みです。`pm-orchestrator-playbook.md` の 137 行目は 2026-11-25 時点の経緯の記録、`lefthook.yml` 11 行目はコメントなので、どちらも触っていません。
+- **文案:** 個票の 5.2 に、直した後の全文を書きました。どちらも「`sync`（または互換の `register_sync`）を有効にした project」の形です。
+- **CHANGELOG:** `CHANGELOG.md` は変えていません。個票の 5.4 に、区分 Fixed と行の文案を書きました。
+
+反映は、indie の承認のもとオーケストレーターが `npm run orchestrator:sync` と `npm run lint:orchestrator-sync` で行ってください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果に、直す箇所の一覧・直した後の全文の文案・CHANGELOG に書く事項を記載した。保護された指示・写しは変更していない。保護されていない文書に直すものはなかった。","handoff":["直す箇所は正本 `.agents/specdojo-orchestrator.agent.md`（13・152 行目）と、templates/ および .claude・.codex・.github の写し（各 2 か所）。文案は個票の 5.2 に記載済み。反映は indie の承認のもとオーケストレーターが `npm run orchestrator:sync` と `npm run lint:orchestrator-sync` で行う。","CHANGELOG に書く事項: 区分 Fixed、行は「オーケストレーターの指示が、専用ブランチへの push と develop への取り込みの 2 か所で互換の `register_sync` だけを挙げていたため、正規の `sync` も併記した（PJR-EQ9J）。」。詳細は個票の 5.4 に記載。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-eq9j-orchestrator-sync-wording.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-eq9j-orchestrator-sync-wording.md","status":"passed","summary":"整形済み"},{"command":"npm run validate:history-links","status":"not_run","reason":"個票に Markdown リンクを書いておらず、wikilink も使っていない。親 runner の検証と履歴リンクの規約で足りると判断した"}]}
+</specdojo_executor_evidence>

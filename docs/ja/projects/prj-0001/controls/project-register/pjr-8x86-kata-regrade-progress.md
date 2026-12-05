@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-8x86-kata-regrade-progress
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-23T01:41:09Z"
+  completed_at: "2026-11-29T13:19:45Z"
+  conclusion: 11-21 の型の grade のし直しの後の観測は、続きを第 4〜6 波の epic（HJ3H・JZ2F・G1M8・SBGQ・PYS2）と CPA8 へ移した
 ---
 
 # PJR-8X86 型の grade のし直し（2026-11-21）の後の、薄い型の直り具合

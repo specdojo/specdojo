@@ -13,6 +13,7 @@ import { validateGradedMarkdown } from "../grade/grade.js";
 import { readGradeResultForDocument, validateGradeResult } from "../grade/result.js";
 import { KATA_MISSING, loadRulebookRefs, resolveKataRefs, type KataRefs } from "../kata/kata.js";
 import type { Approach } from "../shared/agent-types.js";
+import { isBundledPackagePath } from "../shared/package-paths.js";
 
 export type KataKindKey = keyof KataRefs;
 export const KATA_KINDS: readonly KataKindKey[] = ["rulebook", "recipe", "sample", "template"];
@@ -49,6 +50,8 @@ type KataFact = {
   declaration: KataDeclaration;
   exists: boolean;
   broken_reference: boolean;
+  /** npm package から解決された配布物の Kata（eject していないもの）。 */
+  bundled: boolean;
   grade?: GradeFact;
 };
 type DeliverableFacts = {
@@ -71,7 +74,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function readGrade(repoRoot: string, relPath: string, projectId: string): GradeFact | undefined {
-  const filePath = join(repoRoot, relPath);
+  const filePath = resolve(repoRoot, relPath);
   if (!existsSync(filePath)) return undefined;
   try {
     const content = readFileSync(filePath, "utf8");
@@ -124,12 +127,13 @@ function kataFact(
   else if (declared) declaration = "declared";
   else if (path) declaration = "conventional";
   else declaration = "unresolved";
-  const exists = path ? existsSync(join(repoRoot, path)) : false;
+  const exists = path ? existsSync(resolve(repoRoot, path)) : false;
   const grade = path && exists ? readGrade(repoRoot, path, projectId) : undefined;
   return {
     declaration,
     exists,
     broken_reference: declaration === "declared" && !exists,
+    bundled: !!path && exists && isBundledPackagePath(repoRoot, path),
     ...(grade ? { grade } : {}),
   };
 }
@@ -303,9 +307,16 @@ export function resolveRecommendedApproach(input: {
   }
 }
 
+// grade の記録が無い配布物の Kata は、版とともに検証済みのものとして usable とみなす。
+// eject した Kata と project が書いた Kata は、これまでどおり grade を求める。
+function isAssumedUsableBundledKata(fact: KataFact): boolean {
+  return fact.declaration !== "not-needed" && fact.exists && fact.bundled && !fact.grade;
+}
+
 function usability(fact: KataFact): EffectiveUsability {
   if (fact.declaration === "not-needed") return "not-needed";
   if (!fact.exists) return "absent";
+  if (isAssumedUsableBundledKata(fact)) return "usable";
   if (!fact.grade) return "unknown";
   return fact.grade.verdict === "pass" ? "usable" : "unusable";
 }
@@ -315,6 +326,7 @@ export function deriveApproaches(opts: {
   rules: ApproachRule[];
 }): { deliverables: StrategyDeliverableApproach[]; errors: string[]; warnings: string[] } {
   const errors: string[] = [];
+  const warnings: string[] = [];
   const byId = new Map(opts.facts.map((item) => [item.local_id, item]));
   const ruleById = new Map<string, ApproachRule>();
   for (const rule of opts.rules) {
@@ -346,9 +358,21 @@ export function deriveApproaches(opts: {
       ...(rule.kata_target ? { kataTarget: rule.kata_target } : {}),
       ...(rule.bootstrap_scope ? { bootstrapScope: rule.bootstrap_scope } : {}),
     });
+    const assumedUsable = KATA_KINDS.filter((kind) =>
+      isAssumedUsableBundledKata(item.facts.kata[kind]),
+    );
+    const reasons = assumedUsable.length
+      ? [
+          ...decision.reasons,
+          `grade の記録が無い配布物の Kata を usable とみなした: ${assumedUsable.join(", ")}`,
+        ]
+      : decision.reasons;
     if (decision.approach === "undecided") {
-      errors.push(`${item.local_id}: approach を導出できない (${decision.reasons.join(" / ")})`);
+      errors.push(`${item.local_id}: approach を導出できない (${reasons.join(" / ")})`);
       continue;
+    }
+    if (assumedUsable.length) {
+      warnings.push(`${item.local_id}: approach ${decision.approach} (${reasons.join(" / ")})`);
     }
     deliverables.push({
       local_id: item.local_id,
@@ -359,5 +383,5 @@ export function deriveApproaches(opts: {
       ),
     });
   }
-  return { deliverables, errors, warnings: [] };
+  return { deliverables, errors, warnings };
 }

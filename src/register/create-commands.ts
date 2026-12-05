@@ -1,6 +1,6 @@
 import { normalizeRegisterInput } from "./input.js";
 import { applyTicketSections, pairSectionOptions, validateSectionFile } from "./section.js";
-import type { Command } from "commander";
+import type { Command, OptionValues } from "commander";
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { inlineCodeAnglePlaceholders } from "../shared/text.js";
@@ -22,7 +22,14 @@ import {
   type RegisterItemFieldUpdates,
 } from "./item.js";
 import { resolveSpecdojoTemplatePath } from "../docs/template-resolution.js";
-import type { RegisterAddFields, RegisterCommandDependencies } from "./command-types.js";
+import { REGISTER_TEMPLATE_ROOTS } from "./core.js";
+import type {
+  RegisterAddFields,
+  RegisterCommandDependencies,
+  RegisterMutationContext,
+  RegisterMutationResult,
+} from "./command-types.js";
+import { loadRegisterBatch, type RegisterBatchKind, type RegisterBatchSection } from "./batch.js";
 import { validateRegisterApproachTargetsForProject } from "./approach.js";
 import { normalizeDependsOn, validateRegisterDependencies } from "./dependency.js";
 import { normalizeDerivedFrom, validateDerivedFrom } from "./derivation.js";
@@ -58,6 +65,153 @@ function normalizedSources(
   }
   if (sources.length === 0) throw new Error("--source must contain a reference");
   return sources;
+}
+
+type RegisterMutation = (context: RegisterMutationContext) => RegisterMutationResult;
+
+// `--batch` の項目で指定する単体のオプション。`--batch` と同時に指定すると、どちらが効くか曖昧になる。
+const ADD_ITEM_OPTIONS = [
+  "type",
+  "track",
+  "domain",
+  "title",
+  "input",
+  "description",
+  "priority",
+  "difficulty",
+  "status",
+  "owner",
+  "registered",
+  "due",
+  "startOn",
+  "completed",
+  "conclusion",
+  "targetPath",
+  "targetRulebook",
+  "approach",
+  "target",
+  "source",
+  "from",
+  "dependsOn",
+  "commitType",
+  "commitScope",
+  "id",
+  "topic",
+  "section",
+  "sectionFile",
+];
+const UPDATE_ITEM_OPTIONS = [
+  "id",
+  "track",
+  "domain",
+  "title",
+  "description",
+  "priority",
+  "difficulty",
+  "owner",
+  "due",
+  "startOn",
+  "conclusion",
+  "blockReason",
+  "autopilot",
+  "targetPath",
+  "targetRulebook",
+  "approach",
+  "target",
+  "input",
+  "source",
+  "from",
+  "dependsOn",
+  "commitType",
+  "commitScope",
+  "topic",
+  "section",
+  "sectionFile",
+];
+
+function assertBatchOnly(command: Command, keys: readonly string[], kind: RegisterBatchKind): void {
+  for (const key of keys) {
+    if (command.getOptionValueSource(key) !== "cli") continue;
+    const flag = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+    throw new Error(
+      `--${flag} cannot be combined with --batch; write it in the batch file (register ${kind})`,
+    );
+  }
+}
+
+function silently<T>(run: () => T): T {
+  const original = process.stdout.write;
+  process.stdout.write = (() => true) as typeof process.stdout.write;
+  try {
+    return run();
+  } finally {
+    process.stdout.write = original;
+  }
+}
+
+// 項目ごとの指定を共通のオプション（--project・--commit・-m など）へ重ね、1 回の記帳として流す。
+// 1 件でも検査に落ちたら、どの項目も書かない（commit 時は記帳の runner が戻し、
+// commit なしでは最初の項目を書く前に全項目を dry-run で検査する）。
+async function runBatch(
+  dependencies: RegisterCommandDependencies,
+  kind: RegisterBatchKind,
+  opts: OptionValues,
+  callerDirectory: string,
+  build: (itemOpts: OptionValues, callerDirectory: string) => RegisterMutation,
+): Promise<void> {
+  let mutations: RegisterMutation[];
+  try {
+    const items = loadRegisterBatch(kind, opts.batch as string, callerDirectory);
+    if (kind === "update") {
+      const ids = items.map((item) => String(item.id));
+      const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+      if (duplicates.length > 0) {
+        throw new Error(
+          `Batch lists the same item more than once: ${[...new Set(duplicates)].join(", ")}`,
+        );
+      }
+    }
+    if (kind === "add") {
+      // 同じ batch の項目は検査の時点で個票が無く、dry-run と実書き込みで結果が割れるため参照できない。
+      const batchIds = new Set(
+        items.flatMap((item) => (typeof item.id === "string" ? [item.id] : [])),
+      );
+      items.forEach((item, index) => {
+        const refs = [
+          ...((item.dependsOn as string[] | undefined) ?? []),
+          ...((item.from as string[] | undefined) ?? []),
+        ];
+        const inBatch = refs.filter((ref) => batchIds.has(ref));
+        if (inBatch.length > 0) {
+          throw new Error(
+            `Batch item ${index + 1} refers to ${inBatch.join(", ")}, which is added in the same batch; ` +
+              `add the referenced item first, then reference it from a later add or an update batch`,
+          );
+        }
+      });
+    }
+    const { batch: _batch, ...shared } = opts;
+    const itemOpts = items.map((item) => ({ ...shared, ...item }) as OptionValues);
+    mutations = itemOpts.map((itemOption) => build(itemOption, callerDirectory));
+    if (!opts.commit && !opts.dryRun && itemOpts.length > 1) {
+      const real = mutations;
+      const dry = itemOpts.map((itemOption) =>
+        build({ ...itemOption, dryRun: true }, callerDirectory),
+      );
+      mutations = real.map((mutate, index) =>
+        index > 0
+          ? mutate
+          : (context) => {
+              silently(() => dry.forEach((check) => check(context)));
+              return mutate(context);
+            },
+      );
+    }
+  } catch (error) {
+    dependencies.printCommandError(error);
+    return;
+  }
+  await dependencies.runRegisterMutation(kind, opts, mutations);
 }
 
 export function registerCreateCommands(
@@ -115,14 +269,21 @@ export function registerCreateCommands(
   // --- add ---
   const addCmd = reg.command("add").description("Add a new item to pjr-index.md");
   addProjectOption(addCmd);
-  addCmd.requiredOption("--type <type>", `Item type: ${VALID_TYPES.join(" | ")}`);
+  addCmd.option(
+    "--batch <file>",
+    "YAML file listing several items (items: [{type, title, ...}]); records them in one register write and one commit",
+  );
+  addCmd.option(
+    "--type <type>",
+    `Item type: ${VALID_TYPES.join(" | ")} (required without --batch)`,
+  );
   addCmd.option("--track <track>", "Track governed by an epic (required for epic)");
   addCmd.option(
     "--domain <domain>",
     "Catalog domain governed by an epic (repeatable)",
     collectTarget,
   );
-  addCmd.requiredOption("--title <title>", "Short title for the item");
+  addCmd.option("--title <title>", "Short title for the item (required without --batch)");
   addCmd.option("--input <text>", "Premise recorded in the ticket (repeatable)", collectTarget);
   addCmd.option("--description <text>", "Description shown in the list", "_TODO_");
   addCmd.option("--priority <priority>", `Priority: ${VALID_PRIORITIES.join(" | ")}`, "medium");
@@ -193,16 +354,9 @@ export function registerCreateCommands(
     false,
   );
   addRegisterCommitOptions(addCmd);
-  addCmd.action(async (opts) => {
-    try {
-      if (delegateExternalRegisterAdd(opts)) return;
-    } catch (error) {
-      printCommandError(error);
-      return;
-    }
-    // 同期や別 project の記帳は作業場所を移してから mutate を呼ぶ。利用者が渡したファイルは移る前の cwd から読む。
-    const callerDirectory = process.cwd();
-    await runRegisterMutation("add", opts, ({ paths, assertCommitTargetsClean }) => {
+  const buildAddMutation =
+    (opts: OptionValues, callerDirectory: string): RegisterMutation =>
+    ({ paths, assertCommitTargetsClean }) => {
       const explicitTopic = opts.topic?.trim();
       const topic = explicitTopic || slugify(opts.title);
       const warnAboutDerivedTopic =
@@ -290,7 +444,10 @@ export function registerCreateCommands(
         ...(opts.commitType !== undefined ? { commitType: opts.commitType } : {}),
         ...(commitScope !== undefined ? { commitScope } : {}),
       };
-      const templatePath = resolveSpecdojoTemplatePath(`pjr-${opts.type}-template.md`);
+      const templatePath = resolveSpecdojoTemplatePath(
+        `pjr-${opts.type}-template.md`,
+        REGISTER_TEMPLATE_ROOTS,
+      );
 
       const { assignedId: displayId, ticketFilename } = planRegisterItem({
         existingIds: loadRegisterItems(paths).map((view) => view.id),
@@ -307,10 +464,13 @@ export function registerCreateCommands(
       if (derivedFrom !== undefined) fields.derivedFrom = derivedFrom;
       fields.dependsOn = normalizeDependsOn(opts.dependsOn);
 
-      const sections = pairSectionOptions(opts.section, opts.sectionFile).map((section) => ({
-        name: section.name,
-        content: validateSectionFile(section.file, callerDirectory),
-      }));
+      const sections = [
+        ...pairSectionOptions(opts.section, opts.sectionFile).map((section) => ({
+          name: section.name,
+          content: validateSectionFile(section.file, callerDirectory),
+        })),
+        ...((opts.sectionContents as RegisterBatchSection[] | undefined) ?? []),
+      ];
       const ticketPath = join(paths.projectRegisterPath, ticketFilename);
       const content = applyTicketSections(
         buildRegisterItemContent({
@@ -373,7 +533,33 @@ export function registerCreateCommands(
       }
       if (warnAboutDerivedTopic) printDerivedTopicWarning(topic);
       return { id: displayId, title: opts.title };
-    });
+    };
+
+  addCmd.action(async (opts, command: Command) => {
+    try {
+      if (opts.batch !== undefined) assertBatchOnly(command, ADD_ITEM_OPTIONS, "add");
+      if (delegateExternalRegisterAdd(opts)) return;
+    } catch (error) {
+      printCommandError(error);
+      return;
+    }
+    // 同期や別 project の記帳は作業場所を移してから mutate を呼ぶ。利用者が渡したファイルは移る前の cwd から読む。
+    const callerDirectory = process.cwd();
+    if (opts.batch !== undefined) {
+      await runBatch(dependencies, "add", opts, callerDirectory, buildAddMutation);
+      return;
+    }
+    try {
+      for (const key of ["type", "title"]) {
+        if (opts[key] === undefined) {
+          throw new Error(`required option '--${key} <${key}>' not specified (or use --batch)`);
+        }
+      }
+    } catch (error) {
+      printCommandError(error);
+      return;
+    }
+    await runRegisterMutation("add", opts, buildAddMutation(opts, callerDirectory));
   });
 }
 
@@ -388,6 +574,7 @@ export function registerUpdateCommand(
     assertRegisterItemCommitTargetsClean,
     loadItemForUpdate,
     planRetopic,
+    printCommandError,
     registerEventActor,
     registerTopicPattern,
     retopicPjrItem,
@@ -398,7 +585,11 @@ export function registerUpdateCommand(
   // --- update ---
   const updateCmd = reg.command("update").description("Update fields of a register item");
   addProjectOption(updateCmd);
-  updateCmd.requiredOption("--id <id>", "Item ID (PJR-XXXX)");
+  updateCmd.option(
+    "--batch <file>",
+    "YAML file listing several items (items: [{id, ...}]); updates them in one register write and one commit",
+  );
+  updateCmd.option("--id <id>", "Item ID (PJR-XXXX; required without --batch)");
   updateCmd.option("--track <track>", "Replace the track governed by an epic");
   updateCmd.option(
     "--domain <domain>",
@@ -466,20 +657,21 @@ export function registerUpdateCommand(
   );
   updateCmd.option(
     "--section <name>",
-    "Name of the ticket section to replace (without heading numbers, e.g., '完了条件')",
+    "Name of the ticket section to replace (without heading numbers, e.g., '完了条件'; repeatable, paired in order)",
+    collectTarget,
   );
   updateCmd.option(
     "--section-file <path>",
-    "Path to a markdown file containing the new section body",
+    "Path to a markdown file containing the new body of the paired --section (repeatable)",
+    collectTarget,
   );
   updateCmd.option("--by <actor>", "Actor recorded in the append-only register event");
   updateCmd.option("--reason <text>", "Reason recorded in the append-only register event");
   updateCmd.option("--dry-run", "Print change without writing", false);
   addRegisterCommitOptions(updateCmd);
-  updateCmd.action(async (opts) => {
-    // 同期や別 project の記帳は作業場所を移してから mutate を呼ぶ。利用者が渡したファイルは移る前の cwd から読む。
-    const callerDirectory = process.cwd();
-    await runRegisterMutation("update", opts, (context) => {
+  const buildUpdateMutation =
+    (opts: OptionValues, callerDirectory: string): RegisterMutation =>
+    (context) => {
       const { paths } = context;
       const view = loadItemForUpdate(paths, opts.id);
       const item = view.item;
@@ -510,6 +702,7 @@ export function registerUpdateCommand(
         "topic",
         "section",
         "sectionFile",
+        "sectionContents",
       ].some((key) => opts[key] !== undefined);
       if (!hasUpdates) {
         throw new Error(
@@ -558,25 +751,28 @@ export function registerUpdateCommand(
           `Invalid topic: "${topic}". Must use lowercase letters, numbers, and single hyphens`,
         );
       }
-      if ((opts.section !== undefined) !== (opts.sectionFile !== undefined)) {
-        throw new Error("--section and --section-file must be specified together");
+      // 組の数の不一致・空の値・同じ章の重複は、ファイルを読む前（記帳の前）に止める。
+      const sectionPairs = pairSectionOptions(opts.section, opts.sectionFile);
+      const seenSectionNames = new Set<string>();
+      for (const pair of sectionPairs) {
+        if (seenSectionNames.has(pair.name)) {
+          throw new Error(`--section "${pair.name}" must not be specified more than once`);
+        }
+        seenSectionNames.add(pair.name);
       }
-      const sectionName = opts.section?.trim();
-      if (opts.section !== undefined && sectionName === "") {
-        throw new Error("Section name must not be empty");
-      }
-      const sectionFilePath = opts.sectionFile?.trim();
-      if (opts.sectionFile !== undefined && sectionFilePath === "") {
-        throw new Error("Section file path must not be empty");
-      }
-      let sectionUpdate: { name: string; content: string } | undefined;
-      if (sectionName !== undefined && sectionFilePath !== undefined) {
-        const sectionContent = validateSectionFile(sectionFilePath, callerDirectory);
-        sectionUpdate = {
-          name: sectionName,
-          content: sectionContent,
-        };
-      }
+      const sectionUpdates = [
+        ...sectionPairs.map((pair) => ({
+          name: pair.name,
+          content: validateSectionFile(pair.file, callerDirectory),
+        })),
+        ...((opts.sectionContents as RegisterBatchSection[] | undefined) ?? []),
+      ];
+      const sectionAction =
+        sectionUpdates.length === 0
+          ? undefined
+          : sectionUpdates.length === 1
+            ? `section "${sectionUpdates[0]?.name}" updated`
+            : `sections ${sectionUpdates.map((section) => `"${section.name}"`).join(", ")} updated`;
       const blockReason = opts.blockReason?.trim();
       if (blockReason !== undefined && blockReason === "") {
         throw new Error("Block reason must not be empty; use - to remove it");
@@ -837,7 +1033,7 @@ export function registerUpdateCommand(
             : {}),
           ...(opts.title !== undefined ? { title: opts.title } : {}),
           ...(opts.description !== undefined ? { description: opts.description } : {}),
-          ...(sectionUpdate !== undefined ? { section: sectionUpdate } : {}),
+          ...(sectionUpdates.length > 0 ? { sections: sectionUpdates } : {}),
           actor: registerEventActor(opts),
           reason: opts.reason?.trim() || "",
         });
@@ -850,10 +1046,10 @@ export function registerUpdateCommand(
         updated,
         ...(inputs !== undefined ? { inputs } : {}),
         dryRun: opts.dryRun,
-        action: sectionUpdate ? `section "${sectionUpdate.name}" updated` : "fields updated",
+        action: sectionAction ?? "fields updated",
         ...(opts.title !== undefined ? { title: opts.title } : {}),
         ...(opts.description !== undefined ? { description: opts.description } : {}),
-        ...(sectionUpdate !== undefined ? { section: sectionUpdate } : {}),
+        ...(sectionUpdates.length > 0 ? { sections: sectionUpdates } : {}),
         ...(blockReasonUpdates || autopilotUpdates || Object.keys(approachTargetUpdates).length > 0
           ? {
               fieldUpdates: {
@@ -865,11 +1061,28 @@ export function registerUpdateCommand(
           : {}),
         eventAction: "update",
         eventActor: registerEventActor(opts),
-        eventReason:
-          opts.reason?.trim() ||
-          (sectionUpdate ? `section "${sectionUpdate.name}" updated` : "fields updated"),
+        eventReason: opts.reason?.trim() || (sectionAction ?? "fields updated"),
       });
       return { id: item.id, title: updated.title };
-    });
+    };
+
+  updateCmd.action(async (opts, command: Command) => {
+    // 同期や別 project の記帳は作業場所を移してから mutate を呼ぶ。利用者が渡したファイルは移る前の cwd から読む。
+    const callerDirectory = process.cwd();
+    if (opts.batch !== undefined) {
+      try {
+        assertBatchOnly(command, UPDATE_ITEM_OPTIONS, "update");
+      } catch (error) {
+        printCommandError(error);
+        return;
+      }
+      await runBatch(dependencies, "update", opts, callerDirectory, buildUpdateMutation);
+      return;
+    }
+    if (opts.id === undefined) {
+      printCommandError(new Error("required option '--id <id>' not specified (or use --batch)"));
+      return;
+    }
+    await runRegisterMutation("update", opts, buildUpdateMutation(opts, callerDirectory));
   });
 }

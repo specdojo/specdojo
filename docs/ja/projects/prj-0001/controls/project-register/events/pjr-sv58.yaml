@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_d5863db1d0ff4f60be632331de3299a9
+  ts: "2026-11-29T02:57:07Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 「実践の型」の言い方を「型」にそろえるか、範囲と移行の仕方を決める
+    - field: description
+      from: ""
+      to: 文書・template の見出し・src の文言に残る「実践の型」を「型」にそろえるか、どこまでそろえ、利用者の文書の見出しをどう移すかを決める
+    - field: input
+      from: ""
+      to: '["indie の指摘（2026-11-29）: 「実践の型」という言い方は「型」だけでよい気がする","PJR-9G9Y で、実践体系を「型（Kata）」、遂行体系を「技（Waza）」に改めると決めた。「実践の型」はその前の言い方が残ったものとみられる","2026-11-29 の数: docs/ja/specdojo の 54 ファイルに 248 か所。rulebook と template の見出し「実践の型の適用」が 33 か所。src では plan・result・カタログなどに書き出す文言の 6 ファイル（src/exec/plans-core.ts・src/exec/results.ts・src/exec/review-kata.ts・src/catalog/build.ts・src/schedule/strategy-profiles.ts・src/schedule/strategy-generate-document.ts）。用語集の Kata の項目にもある","決めること: 範囲（ガイドだけか、文書全体と src の文言と template の見出しまでか）、「遂行の技」「実践の進め方」も「技」「流」にそろえるか、文書のタイトル（例: 実践の型活用ガイド）を変えるか、template の見出しを変える場合の利用者の文書の移行。文書の id は変えない"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_daabd464ca9f4a608db1159d80eb0d94
+  ts: "2026-11-29T02:58:30Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "検討した選択肢" updated
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+  previous_event_id: reg_d5863db1d0ff4f60be632331de3299a9

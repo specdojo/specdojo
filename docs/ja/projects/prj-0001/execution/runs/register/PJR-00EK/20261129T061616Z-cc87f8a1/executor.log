@@ -1,0 +1,43 @@
+`register ... --commit` の 1 件で、作業ツリーの全体を調べる git status を 5 回から 2 回に減らしました。足した 4 件を含む統合テストは通っています。
+
+**直す前と後の回数**（`register update --commit` の 1 件、hook による整形なし、push が 1 回で通る場合）
+
+| 箇所 | 直す前 | 直した後 |
+| --- | --- | --- |
+| 専用ブランチを同期する前の確認 | 全体 1 回 | 全体 1 回 |
+| 記帳の開始時 | 全体 1 回 | 0 回（同期前の結果を使う） |
+| commit の対象を決めるとき | 全体 1 回 | 対象のファイルだけ 1 回 |
+| hook の後に対象が残っていないかの確認 | 全体 1 回 | 対象のファイルだけ 1 回 |
+| push の前の確認 | 全体 1 回 | 全体 1 回 |
+
+- 直した後の回数は、テストの中で git の起動を記録して数えました。直す前の 5 回はコードから数えた数で、実測ではありません。
+- PJR-4EFH が書いた「約 7 回」との差は、`git commit` と lefthook が中で行う走査だと見ています。この残りの 2 回分は確かめていません。
+- PJR-4EFH の測定（1 回 1.3〜1.5 s）から、1 件あたり約 4〜4.5 s 短くなる見込みです。対象のファイルだけを調べる status の時間は測っていません。
+
+**変えたこと**
+
+- `src/shared/git.ts`: status に調べるパスを渡せるようにしました。
+- `src/register/register.ts`: commit の対象を決める status と hook の後の確認を、対象のファイルに絞りました。もともと結果を対象のファイルで絞り込んでいたので、結果は変わりません。記帳の開始時は、専用ブランチの経路に限り、同期前の結果を使います。develop へ commit する経路は今のままです。
+- `src/shared/register-branch.ts`: 同期前に全体を確かめた結果を使ってよいという前提を、コメントに書きました。
+
+**未 commit の変更を見落とさないことの確かめ**
+
+`tests/src/register/register-branch.integration.test.ts` に 4 件を足しました。
+
+- 1 件の update での走査が、全体 2 回と対象だけ 2 回であること。
+- 登録簿の外に未追跡のファイルがあると、記帳を止めて push しないこと。
+- 個票が変更済みだと記帳を止め、その変更が残ること。
+- commit の hook が対象の外にファイルを残すと、push の前に止まること。
+
+**決めたこと**
+
+- 記帳の開始時の status は、範囲を絞って取り直さず、同期前の結果を使うことにしました。同期前の確認から記帳までの間に行うのは、clean なままの `pull --rebase` と、git が無視する `generated/` への書き込みだけだからです。生成物が無視されない設定では今も push の前に止まるので、止まる時点が変わるだけです。
+- push が拒まれて取り直すときの確認は、めったに通らない経路で、pre-push hook が残した変更を見つける役もあるため、変えませんでした。
+
+個票の作業内容と対応結果を埋め、「CHANGELOG に書く事項」に Changed の文案を書きました。保護された設定と `CHANGELOG.md` は変えていません。
+
+**検証**: `npx prettier --check`、個票の markdownlint、`npm run validate:history-links` が通りました。統合テストは `tests/src/register/` と `register-multiple-ids` の 82 件を個別に流して通っています。`typecheck`・`lint:ts`・`test:unit` は親の検証に任せ、ここでは実行していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"register の --commit 1 件で、作業ツリーの全体を調べる git status を 5 回から 2 回（ほかに commit の対象だけを調べる 2 回）に減らした。未 commit の変更を見落とさないことを確かめる統合テストを 4 件足し、個票の作業内容と対応結果を埋めた。","handoff":["直す前の全体の走査は 5 回（コードから数えた）。直した後は全体 2 回と対象だけ 2 回で、統合テストで `GIT_TRACE2_EVENT` から数えて確かめた。PJR-4EFH の約 7 回との差は `git commit` と lefthook の中の走査と見ており、確かめていない。","決めたこと: 専用ブランチの経路では、記帳の開始時の status（`preexisting`）を取り直さず、`inRegisterBranch` が同期の前に行った全体の `assertClean` の結果を使う。その後に行うのは clean なままの `pull --rebase` と、無視される `generated/` への書き込みだけだからである。push の前の全体の `assertClean` は残した。","CHANGELOG の文案（区分 Changed）: `register` の `--commit` で、専用ブランチの worktree の全体を調べる git status を 1 件 5 回から 2 回に減らした。commit の対象の確かめは、対象のファイルだけを調べる。","保護された設定は変えておらず、変える案も無い。"],"validations":[{"command":"npx prettier --check src/shared/git.ts src/register/register.ts src/shared/register-branch.ts tests/src/register/register-branch.integration.test.ts","status":"passed","summary":"All matched files use Prettier code style"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-00ek-register-commit-fewer-status.md","status":"passed","summary":"個票の markdownlint にエラーなし"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴ファイルのリンク記法の違反なし"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/register/ tests/src/exec/register-multiple-ids.integration.test.ts","status":"passed","summary":"8 ファイル 82 件が通った（足した 4 件を含む）"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: cdfd-project-config
+path: docs/ja/product/010-business-specs/010-data-flow/cdfd-project-config.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 94
+graded_at: "2026-12-01T19:50:32.803Z"
+graded_by: opus-review-executor
+content_hash: 27dbeda3c9c0d0426d8fc00f2d89ff15c0216ebcb849dfd9916b9c63518bf91e
+source_hashes:
+  catalog-entry: 4e28dae46e8423b879d7c301b3b4d6dbe4db484aab6ea294e7dff477af7dc2d3
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:cdfd-overview: 6e24352a0335fb4ae662c2025fa5aff910c59454abd75bf6a454e797319f3607
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 9f208cf37690fef968467f2b659664c22a41d490b4ac7bcc146c73510a3877ca
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 100
+  consistency:
+    score: 75
+  architecture:
+    score: 92
+  usability:
+    score: 100
+  implementation:
+    score: 100
+  quality:
+    score: 94
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 4
+    score: 100
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 4
+    score: 100
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 4
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 40
+    anchor: 全体概要の「データストア」から、プロジェクト構成の構築・管理グループが読み書きする行だけを同じ名称・区分で示す。各行は概念データフローの同名ノードと対応する。
+    message: >-
+      本書のデータストア章は成果物カタログ／catalog（更新）・登録簿／register（更新）・実行記録（参照）を本グループの読み書きとするが、cdfd-overview の概念データフロー（「PDCA
+      のプロセスとデータの関係」「プロセスを実行する設定・構成情報の流れ」）は「プロジェクト構成の構築・管理」から稼働構成と Kata
+      への受け渡ししか描いておらず、グループとデータストア間の受け渡しが上位と食い違うため、全体概要へ受け渡しを追加するか本書の読み書きを見直す必要がある。
+    message_ja: >-
+      本書のデータストア章は成果物カタログ／catalog（更新）・登録簿／register（更新）・実行記録（参照）を本グループの読み書きとするが、cdfd-overview の概念データフロー（「PDCA
+      のプロセスとデータの関係」「プロセスを実行する設定・構成情報の流れ」）は「プロジェクト構成の構築・管理」から稼働構成と Kata
+      への受け渡ししか描いておらず、グループとデータストア間の受け渡しが上位と食い違うため、全体概要へ受け渡しを追加するか本書の読み書きを見直す必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 315
+    anchor: >-
+      | `E-12-04` | `P-12-04`            |
+      提案差分がない・切り詰められている・保護されていない設定を含む、止まった実行が待機でない、反映先に未記録の変更がある、または版の更新で依存の宣言・導入がない・更新コマンドが失敗した | `P-12-05`
+      を含む以降のすべて                   | 承認していない変更を反映せず、理由を登録簿に記録する     | 前提が整った後に `P-12-04` から再開する。差分の問題は `P-12-02`
+      へ戻す                                                                                                               
+      |
+    message: >-
+      E-12-04
+      は申し送りの提案差分・待機状態に関する条件と版更新の条件を一つに並べ、前者が申し送り適用時だけの条件かを明示していない。図の13番・14番は別の条件付き経路なので、申し送り適用・版更新・手作業反映ごとに適用する検出条件を区別し、通常の版更新にも待機中の実行が必要だと誤読させないようにする必要がある。
+    message_ja: >-
+      E-12-04
+      は申し送りの提案差分・待機状態に関する条件と版更新の条件を一つに並べ、前者が申し送り適用時だけの条件かを明示していない。図の13番・14番は別の条件付き経路なので、申し送り適用・版更新・手作業反映ごとに適用する検出条件を区別し、通常の版更新にも待機中の実行が必要だと誤読させないようにする必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 22
+    anchor: >-
+      | `P-01-01`   | 導入条件確定       | 書き込む前に、プロジェクトの識別と導入する構成の組を矛盾なく一組に定める。                                | ARC（プロジェクト
+      ID・名称・最初のメンバーは PO が決定） | PO が新しいプロジェクトを立ち上げ、対象のリポジトリに稼働構成がまだない。または `E-01-04` で止まった初期化を再実施する（残る構成はその初期化が書き込んだ分だけ） |
+      全入力が形式を満たし、条件どうしが整合した導入条件が一組に定まっている。                                                                                        
+      | 必須                                                                              |
+    message: >-
+      P-01-01 の再実施の起動条件「残る構成はその初期化が書き込んだ分だけ」は、残った構成がその初期化由来か（例: P-01-05 による Git
+      への記録前か）を何で判定するかが書かれておらず、別経路で作られた既存構成との区別を pass / fail で判定できないため、判定の根拠を明示する必要がある。
+    message_ja: >-
+      P-01-01 の再実施の起動条件「残る構成はその初期化が書き込んだ分だけ」は、残った構成がその初期化由来か（例: P-01-05 による Git
+      への記録前か）を何で判定するかが書かれておらず、別経路で作られた既存構成との区別を pass / fail で判定できないため、判定の根拠を明示する必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 16
+    anchor: 領域 ID、名称、業務目的、主な担当、起点イベントは全体概要、受け渡しは概念データフローを正本とし、本章では領域ごとのプロセスを定める。
+    message: プロセス領域の冒頭文は正本関係だけを述べ、rulebook の記述ガイドが冒頭に求めるグループ名（プロジェクト構成の構築・管理）と引き継ぐ領域数（2領域）を示していないため、template の冒頭文に沿って補う必要がある。
+    message_ja: プロセス領域の冒頭文は正本関係だけを述べ、rulebook の記述ガイドが冒頭に求めるグループ名（プロジェクト構成の構築・管理）と引き継ぐ領域数（2領域）を示していないため、template の冒頭文に沿って補う必要がある。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 4
+  total: 4
+  detail_ref: cdfd-project-config-grade-criteria
+size_metrics:
+  characters: 11476
+  sample: specdojo:cdfd-sample
+  sample_characters: 8858
+  sample_ratio: 1.3
+  previous_characters: 11381
+  growth_ratio: 1.01
+  operations_characters: 296
+  operations_ratio: 0.03

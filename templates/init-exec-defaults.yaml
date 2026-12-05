@@ -96,6 +96,8 @@ providers:
     connection_error_detection:
       stderr_patterns: [Cannot connect to API, ECONNREFUSED, connection refused]
   copilot:
+    # "$(cat)" and the single quotes need a POSIX shell. On Windows the template runs in
+    # cmd.exe, so use claude, codex or opencode there (PJR-4RG8).
     command_params:
       by_proficiency:
         frontier: {}

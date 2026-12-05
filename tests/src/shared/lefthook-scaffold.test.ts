@@ -64,6 +64,60 @@ describe("lefthook scaffold", () => {
     expect(renderLefthookConfig(config)).not.toContain("catalog-validate");
   });
 
+  it("adds the sync branch guard, credential scan and pre-push checks without main protection by default", () => {
+    const parsed = load(renderLefthookConfig(configWithCatalog)) as {
+      "pre-commit": { commands: Record<string, { run: string }> };
+      "pre-push": { commands: Record<string, { run: string; use_stdin: boolean }> };
+    };
+
+    expect(parsed["pre-commit"].commands["register-branch-guard"].run).toBe(
+      "node tools/specdojo-pre-commit.mjs register-branch-guard",
+    );
+    expect(parsed["pre-commit"].commands["evidence-secret-scan"].run).toBe(
+      "node tools/specdojo-evidence-scan.mjs --staged",
+    );
+    expect(parsed["pre-push"].commands).toEqual({
+      "specdojo-checks": { run: "node tools/specdojo-pre-push.mjs", use_stdin: true },
+    });
+  });
+
+  it("passes --protect-main to the pre-push entry only when selected", () => {
+    const parsed = load(renderLefthookConfig(configWithCatalog, { protectMain: true })) as {
+      "pre-push": { commands: Record<string, { run: string }> };
+    };
+
+    expect(parsed["pre-push"].commands["specdojo-checks"].run).toBe(
+      "node tools/specdojo-pre-push.mjs --protect-main",
+    );
+  });
+
+  it("copies every hook entry referenced by the generated lefthook.yml", async () => {
+    const repoRoot = mkdtempSync(join(tmpdir(), "specdojo-lefthook-tools-"));
+    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    try {
+      await runLefthookScaffold({
+        packageRoot,
+        repoRoot,
+        config: configWithCatalog,
+        force: false,
+        dryRun: false,
+      });
+
+      const content = readFileSync(join(repoRoot, "lefthook.yml"), "utf8");
+      const referenced = [...content.matchAll(/node (tools\/[\w.-]+\.mjs)/gu)].map((m) => m[1]);
+      expect(new Set(referenced)).toEqual(
+        new Set([
+          "tools/specdojo-pre-commit.mjs",
+          "tools/specdojo-evidence-scan.mjs",
+          "tools/specdojo-pre-push.mjs",
+        ]),
+      );
+      for (const file of referenced) expect(existsSync(join(repoRoot, file!))).toBe(true);
+    } finally {
+      rmSync(repoRoot, { recursive: true, force: true });
+    }
+  });
+
   it("does not overwrite files or existing package entries without force", async () => {
     const repoRoot = mkdtempSync(join(tmpdir(), "specdojo-lefthook-scaffold-"));
     const output: string[] = [];

@@ -157,6 +157,12 @@ export const REGISTER_SECTION_RE = /^## 1\.\s/;
 // 一覧の言語は template 側の差し替えだけで切り替えられる。
 export const REGISTER_INDEX_TEMPLATE = "pjr-index-template.md";
 
+// 登録簿の template は kata_locale に関わらず日本語版を使う。個票の「入力」「完了条件」
+// 「作業内容」などの節は日本語の見出しで読み書きしており、英語版の個票では入力の差し込みが
+// 重複し、作業内容の表の検査が黙って外れるため（PJR-3R7V）。一覧と派生ビューも個票と
+// 同じ言語に揃える。英語の見出しへ対応したら、この固定を外す。
+export const REGISTER_TEMPLATE_ROOTS = { kataLocale: "ja" } as const;
+
 // ================================
 // Path Resolution
 // ================================

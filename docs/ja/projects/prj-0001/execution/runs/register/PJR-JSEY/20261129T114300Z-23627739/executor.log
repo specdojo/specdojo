@@ -1,0 +1,13 @@
+個票の「対応結果」の表に 1 行追記しました。変更したのは個票 `pjr-jsey-exec-run-split-smoke.md` だけです。
+
+- **追記した行:** `2026-11-29 20:48`（JST）、確認対象 `PJR-NTWB`、agent は `sonnet-executor`。
+- **確認対象の根拠:** 対象一覧のうち最も新しく統合されたのは `PJR-NTWB` です。merge commit `6fee890245`（2026-11-29 20:24 JST）で確認しました。
+- **併せて更新した箇所:** 表の下の説明文（対象を `PJR-8TPF` から `PJR-NTWB` へ）と、作業内容の表のメモです。
+
+個票の Prettier チェックは通りました。親の検証（lint・typecheck・test など）は runner が実行するため、ここでは流していません。
+
+`git diff --stat` には `pipeline-state.json` の差分も出ていますが、これは runner が管理するファイルで、私は編集していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票の対応結果表に PJR-NTWB（最新統合）の確認行を追記し、メモと説明文を更新した。","handoff":["親 runner の検証、reporter の result 記入、統合、review 遷移は後続段で確認する。"],"validations":[{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-jsey-exec-run-split-smoke.md","status":"passed","summary":"Prettier 準拠"}]}
+</specdojo_executor_evidence>

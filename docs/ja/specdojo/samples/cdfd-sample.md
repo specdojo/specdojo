@@ -63,28 +63,29 @@ specdojo:
 
 ## 5. 概念データフロー
 
-領域ごとの起点と出力、および `P-01` から `P-02` へ渡す発注内容を追跡しやすくするため、仕入計画と入荷検品の二図に分ける。
+領域ごとの起点と出力、および `P-01` から `P-02` へ渡す発注内容を追跡しやすくするため、仕入計画と入荷検品の二図に分ける。どちらもプロセス・外部主体・委譲先のグループ・データストアを縦の線にしたシーケンス図とする。
 
 ### 5.1. 仕入計画（P-01）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  process: {
+  process_purchasing: {
     shape: rectangle
     style: {
       border-radius: 8
-      fill: "#e3f2fd"
-      stroke: "#1e88e5"
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
       font-color: "#000000"
     }
   }
-  event: {
-    shape: hexagon
+  process_inventory: {
+    shape: rectangle
     style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      border-radius: 8
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
       font-color: "#000000"
     }
   }
@@ -112,48 +113,72 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_purchasing: {
+    style: {
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_inventory: {
+    style: {
+      stroke: "#7b1fa2"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
+  event_flow: {
+    style: {
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
+    }
+  }
 }
 
-inventory_group: "📦 在庫グループ" { class: actor }
-supplier: "🏭 仕入先" { class: actor }
-request_received: "⚡ 在庫グループから補充依頼を受けた" { class: event }
-order_approved: "⚡ 店主代表が発注内容を承認した" { class: event }
-order_determination: "🧮 発注内容確定\nP-01-01" { class: process }
-order_record_send: "📝 発注記録・送付\nP-01-02" { class: process }
+inventory_group: "📦 在庫グループ\nP-05〜P-06" { class: process_inventory }
+order_determination: "🧮 発注内容確定\nP-01-01（店主代表）" { class: process_purchasing }
+order_record_send: "📝 発注記録・送付\nP-01-02（店主代表）" { class: process_purchasing }
 product_master: "📐 商品台帳" { class: store_master }
 purchase_record: "📒 仕入記録" { class: store_transaction }
+supplier: "🏭 仕入先" { class: actor }
 
-inventory_group -> request_received: "補充依頼"
-request_received -> order_determination: "起動条件"
-product_master -> order_determination: "仕入先・発注単位"
-order_determination -> order_approved: "承認対象の発注内容"
-order_approved -> order_record_send: "起動条件"
-order_record_send -> purchase_record: "発注内容"
-order_record_send -> supplier: "発注"
+inventory_group -> order_determination: "1. 補充依頼" { class: flow_inventory }
+inventory_group -> order_determination: "2. ⚡ 在庫グループから補充依頼を受けた" { class: event_flow }
+product_master -> order_determination: "3. 仕入先・発注単位" { class: read_flow }
+order_determination -> order_record_send: "4. 承認対象の発注内容" { class: flow_purchasing }
+order_determination -> order_record_send: "5. ⚡ 店主代表が発注内容を承認した" { class: event_flow }
+order_record_send -> purchase_record: "6. 発注内容" { class: flow_purchasing }
+order_record_send -> supplier: "7. 発注" { class: flow_purchasing }
 ```
 
-凡例は全体概要の「凡例（本プロダクト共通）」を参照する。本図は情報の流れを通常線だけで描き、在庫グループは内部を省略した入力元とする。仕入記録は入荷検品の図と共有するデータストアである。
+凡例は全体概要の「凡例（本プロダクト共通）」を参照する。本図は情報の線・データストアから読む線・起点イベントの点線を使い、物の流れを対象外とする。在庫グループは内部を省略した委譲先とし、仕入記録は入荷検品の図と共有する縦の線である。
 
 ### 5.2. 入荷検品（P-02）
 
 ```d2
-direction: down
+shape: sequence_diagram
 
 classes: {
-  process: {
+  process_purchasing: {
+    shape: rectangle
+    style: {
+      border-radius: 8
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      font-color: "#000000"
+    }
+  }
+  process_sales: {
     shape: rectangle
     style: {
       border-radius: 8
       fill: "#e3f2fd"
-      stroke: "#1e88e5"
-      font-color: "#000000"
-    }
-  }
-  event: {
-    shape: hexagon
-    style: {
-      fill: "#fff3e0"
-      stroke: "#fb8c00"
+      stroke: "#1565c0"
       font-color: "#000000"
     }
   }
@@ -182,61 +207,79 @@ classes: {
       font-color: "#000000"
     }
   }
+  flow_purchasing: {
+    style: {
+      stroke: "#ef6c00"
+      stroke-width: 2
+    }
+  }
+  flow_actor: {
+    style: {
+      stroke: "#607d8b"
+      stroke-width: 2
+    }
+  }
+  read_flow: {
+    style: {
+      stroke: "#78909c"
+      stroke-width: 1
+    }
+  }
   material_flow: {
     style: {
-      stroke-width: 3
+      stroke: "#6d4c41"
+      stroke-width: 4
+    }
+  }
+  event_flow: {
+    style: {
+      stroke: "#f9a825"
+      stroke-width: 2
+      stroke-dash: 5
     }
   }
 }
 
 supplier: "🏭 仕入先" { class: actor }
-sales_group: "🛒 販売グループ" { class: actor }
-goods_delivered: "⚡ 仕入先から商品が納品された" { class: event }
-order_matched: "⚡ 納品と発注内容の対応付けが完了した" { class: event }
-inspection_done: "⚡ 検品が完了した" { class: event }
-accepted_goods_exist: "⚡ 仕入記録確定後に受入品がある" { class: event }
-rejected_goods_found: "⚡ 仕入記録確定後に返品対象がある" { class: event }
-record_confirmed: "⚡ 仕入記録が確定された" { class: event }
-receiving: "📥 入荷受入\nP-02-01" { class: process }
-inspection: "🔍 入荷検品\nP-02-02" { class: process }
-record_confirmation: "📝 仕入記録確定\nP-02-03" { class: process }
-shelf_replenishment: "📦 売場補充\nP-02-04" { class: process }
-return_handover: "↩️ 返品引渡し\nP-02-05" { class: process }
+receiving: "📥 入荷受入\nP-02-01（家族利用者代表）" { class: process_purchasing }
+inspection: "🔍 入荷検品\nP-02-02（家族利用者代表）" { class: process_purchasing }
+record_confirmation: "📝 仕入記録確定\nP-02-03（家族利用者代表）" { class: process_purchasing }
+shelf_replenishment: "📦 売場補充\nP-02-04（家族利用者代表）" { class: process_purchasing }
+return_handover: "↩️ 返品引渡し\nP-02-05（店主代表）" { class: process_purchasing }
 purchase_record: "📒 仕入記録" { class: store_transaction }
 inventory_record: "📒 在庫記録" { class: store_transaction }
 display_shelf: "🏬 売場棚" { class: physical_store }
+sales_group: "🛒 販売グループ\nP-03〜P-04" { class: process_sales }
 
-supplier -> goods_delivered: "納品情報"
-supplier -> receiving: "納品商品" { class: material_flow }
-goods_delivered -> receiving: "起動条件"
-receiving <- purchase_record: "発注内容"
-receiving -> order_matched: "照合済みの納品"
-receiving -> purchase_record: "受入日時・数量"
-receiving -> inspection: "検品対象商品" { class: material_flow }
-order_matched -> inspection: "起動条件"
-
-inspection -> inspection_done: "検品結果"
-inspection_done -> record_confirmation: "起動条件"
-record_confirmation -> purchase_record: "仕入内容・検品結果"
-record_confirmation -> inventory_record: "入荷数量"
-record_confirmation -> record_confirmed: "確定結果"
-record_confirmed -> accepted_goods_exist: "受入品あり"
-accepted_goods_exist -> shelf_replenishment: "起動条件"
-inspection -> shelf_replenishment: "受入品" { class: material_flow }
-shelf_replenishment -> display_shelf: "売場商品" { class: material_flow }
-shelf_replenishment <- purchase_record: "確定済みの入荷数量・受入結果"
-shelf_replenishment -> sales_group: "入荷数量・受入結果"
-
-record_confirmed -> rejected_goods_found: "返品対象あり"
-rejected_goods_found -> return_handover: "起動条件"
-inspection -> return_handover: "返品対象商品" { class: material_flow }
-return_handover <- purchase_record: "返品対象の検品結果"
-return_handover -> purchase_record: "返品情報"
-supplier <- return_handover: "返品連絡"
-supplier <- return_handover: "返品商品" { class: material_flow }
+supplier -> receiving: "1. 納品情報" { class: flow_actor }
+supplier -> receiving: "2. 納品商品" { class: material_flow }
+supplier -> receiving: "3. ⚡ 仕入先から商品が納品された" { class: event_flow }
+purchase_record -> receiving: "4. 発注内容" { class: read_flow }
+receiving -> inspection: "5. 照合済みの納品" { class: flow_purchasing }
+receiving -> purchase_record: "6. 受入日時・数量" { class: flow_purchasing }
+receiving -> inspection: "7. 検品対象商品" { class: material_flow }
+receiving -> inspection: "8. ⚡ 納品と発注内容の対応付けが完了した" { class: event_flow }
+inspection -> record_confirmation: "9. 検品結果" { class: flow_purchasing }
+inspection -> record_confirmation: "10. ⚡ 検品が完了した" { class: event_flow }
+record_confirmation -> purchase_record: "11. 仕入内容・検品結果" { class: flow_purchasing }
+record_confirmation -> inventory_record: "12. 入荷数量" { class: flow_purchasing }
+record_confirmation -> shelf_replenishment: "13. 確定結果" { class: flow_purchasing }
+record_confirmation -> shelf_replenishment: "14. 受入品あり" { class: flow_purchasing }
+record_confirmation -> shelf_replenishment: "15. ⚡ 仕入記録確定後に受入品がある" { class: event_flow }
+inspection -> shelf_replenishment: "16. 受入品" { class: material_flow }
+purchase_record -> shelf_replenishment: "17. 確定済みの入荷数量・受入結果" { class: read_flow }
+shelf_replenishment -> display_shelf: "18. 売場商品" { class: material_flow }
+shelf_replenishment -> sales_group: "19. 入荷数量・受入結果" { class: flow_purchasing }
+record_confirmation -> return_handover: "20. 返品対象あり" { class: flow_purchasing }
+record_confirmation -> return_handover: "21. ⚡ 仕入記録確定後に返品対象がある" { class: event_flow }
+inspection -> return_handover: "22. 返品対象商品" { class: material_flow }
+purchase_record -> return_handover: "23. 返品対象の検品結果" { class: read_flow }
+return_handover -> purchase_record: "24. 返品情報" { class: flow_purchasing }
+return_handover -> supplier: "25. 返品連絡" { class: flow_purchasing }
+return_handover -> supplier: "26. 返品商品" { class: material_flow }
 ```
 
-凡例は全体概要の「凡例（本プロダクト共通）」を参照する。通常線は情報、`material_flow` class の太線は商品の流れを表し、販売グループは内部を省略した委譲先とする。仕入記録の確定後に該当する条件付き経路（売場補充・返品引渡し）をすべて完了すると、グループが正常完了する。
+凡例は全体概要の「凡例（本プロダクト共通）」を参照する。情報の線・データストアから読む線・起点イベントの点線に加え、`material_flow` class の太線で商品の流れを描き、販売グループは内部を省略した委譲先とする。分かれる前の番号は 1〜13 で、仕入記録の確定後は、受入品の経路（14〜19）と返品の経路（20〜26）のうち該当するものをすべて完了すると、グループが正常完了する。
 
 ## 6. 個別プロセス主要入出力
 

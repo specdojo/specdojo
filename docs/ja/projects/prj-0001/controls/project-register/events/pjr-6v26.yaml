@@ -38,3 +38,336 @@
     - field: derived_from
       from: ""
       to: '["PJR-Y5RD"]'
+- v: 1
+  id: reg_dfb760e236e446208ce588e2d9767a31
+  ts: "2026-11-28T13:44:33Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 入力 を書く
+  changes:
+    - field: section
+      from: ""
+      to: 入力
+    - field: input
+      from: '["「理解の負債」が出てくるのは civic-tech-starter-guide（PJR-BXYM）と pm-comprehension-debt-trial-plan だけで、prj-0001 の prj-overview.md・specdojo-overview-guide.md・specdojo-philosophy.md・needs-to-implementation-philosophy.md には出てこない（2026-11-28 の確認）","位置づけは PJR-Y5RD で決めた（kata による理解の負債の解消で、シビックテックを持続可能にする）。測り方は PJR-Q5YP、Gas Town との対比は PJR-Q3W9 で扱う","全体的に記述の見直しが要る。まずは忘れないように起票し、見直しの範囲（README・英語版を含めるかなど）と完了条件は後で決める。それまで exec に流さない（indie の指示、2026-11-28）","担当 BA・期限 2026-12-31 は indie の指示（2026-11-28）"]'
+      to: '["「理解の負債」が出てくるのは civic-tech-starter-guide（PJR-BXYM）と pm-comprehension-debt-trial-plan だけで、prj-0001 の prj-overview.md・specdojo-overview-guide.md・specdojo-philosophy.md・needs-to-implementation-philosophy.md には出てこない（2026-11-28 の確認）","位置づけは PJR-Y5RD で決めた（kata による理解の負債の解消で、シビックテックを持続可能にする）。測り方は PJR-Q5YP、Gas Town との対比は PJR-Q3W9 で扱う","全体的に記述の見直しが要る。まずは忘れないように起票し、見直しの範囲（README・英語版を含めるかなど）と完了条件は後で決める。それまで exec に流さない（indie の指示、2026-11-28）","担当 BA・期限 2026-12-31 は indie の指示（2026-11-28）","範囲は日本語の 4 文書（prj-0001 の `prj-overview`、`specdojo-overview-guide`、`specdojo-philosophy`、`needs-to-implementation-philosophy`）とする。README と英語版（`docs/en/`）は含めず、英語版は翻訳の古さの検査で追う（indie の決定、2026-11-28）。","indie が作った LP の文案（2026-11-28）を参考にする。理解の負債の定義、「記して・形にして・磨き続ける」の 3 段、既存の道具と「競うよりつなぐ」関係を使う。「人類最大の借金」はブランドの比喩のため、文書には持ち込まない。文案の本文は prj-0002 の LP の書き直しの todo の入力に載せた。","Continuous Specification Engineering の略称は CSpE とする。CSE などの別の略称は使わない（indie の指示、2026-11-28）。","exec に流す前に、この完了条件を indie が確かめる。"]'
+  previous_event_id: reg_831bfcc4986d456bbed72f21d22c354e
+- v: 1
+  id: reg_421c4ad1ae99468685584726a278e80a
+  ts: "2026-11-28T13:45:32Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 完了条件 を書く
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_dfb760e236e446208ce588e2d9767a31
+- v: 1
+  id: reg_2cef4e6f6bd6456b90dacdcb86e3f581
+  ts: "2026-11-28T13:46:47Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 作業内容 を書く
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_421c4ad1ae99468685584726a278e80a
+- v: 1
+  id: reg_5272c29d0b53473e9a30b564953ba036
+  ts: "2026-11-28T13:47:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 関連ドキュメント を書く
+  changes:
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_2cef4e6f6bd6456b90dacdcb86e3f581
+- v: 1
+  id: reg_827417d899ff4740a38e70ea3adae2c3
+  ts: "2026-11-28T14:03:57Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 入力 に文案の柱を足す
+  changes:
+    - field: section
+      from: ""
+      to: 入力
+    - field: input
+      from: '["「理解の負債」が出てくるのは civic-tech-starter-guide（PJR-BXYM）と pm-comprehension-debt-trial-plan だけで、prj-0001 の prj-overview.md・specdojo-overview-guide.md・specdojo-philosophy.md・needs-to-implementation-philosophy.md には出てこない（2026-11-28 の確認）","位置づけは PJR-Y5RD で決めた（kata による理解の負債の解消で、シビックテックを持続可能にする）。測り方は PJR-Q5YP、Gas Town との対比は PJR-Q3W9 で扱う","全体的に記述の見直しが要る。まずは忘れないように起票し、見直しの範囲（README・英語版を含めるかなど）と完了条件は後で決める。それまで exec に流さない（indie の指示、2026-11-28）","担当 BA・期限 2026-12-31 は indie の指示（2026-11-28）","範囲は日本語の 4 文書（prj-0001 の `prj-overview`、`specdojo-overview-guide`、`specdojo-philosophy`、`needs-to-implementation-philosophy`）とする。README と英語版（`docs/en/`）は含めず、英語版は翻訳の古さの検査で追う（indie の決定、2026-11-28）。","indie が作った LP の文案（2026-11-28）を参考にする。理解の負債の定義、「記して・形にして・磨き続ける」の 3 段、既存の道具と「競うよりつなぐ」関係を使う。「人類最大の借金」はブランドの比喩のため、文書には持ち込まない。文案の本文は prj-0002 の LP の書き直しの todo の入力に載せた。","Continuous Specification Engineering の略称は CSpE とする。CSE などの別の略称は使わない（indie の指示、2026-11-28）。","exec に流す前に、この完了条件を indie が確かめる。"]'
+      to: '["「理解の負債」が出てくるのは civic-tech-starter-guide（PJR-BXYM）と pm-comprehension-debt-trial-plan だけで、prj-0001 の prj-overview.md・specdojo-overview-guide.md・specdojo-philosophy.md・needs-to-implementation-philosophy.md には出てこない（2026-11-28 の確認）","位置づけは PJR-Y5RD で決めた（kata による理解の負債の解消で、シビックテックを持続可能にする）。測り方は PJR-Q5YP、Gas Town との対比は PJR-Q3W9 で扱う","全体的に記述の見直しが要る。まずは忘れないように起票し、見直しの範囲（README・英語版を含めるかなど）と完了条件は後で決める。それまで exec に流さない（indie の指示、2026-11-28）","担当 BA・期限 2026-12-31 は indie の指示（2026-11-28）","範囲は日本語の 4 文書（prj-0001 の `prj-overview`、`specdojo-overview-guide`、`specdojo-philosophy`、`needs-to-implementation-philosophy`）とする。README と英語版（`docs/en/`）は含めず、英語版は翻訳の古さの検査で追う（indie の決定、2026-11-28）。","indie が作った LP の文案（2026-11-28）を参考にする。理解の負債の定義、「記して・形にして・磨き続ける」の 3 段、既存の道具と「競うよりつなぐ」関係を使う。「人類最大の借金」はブランドの比喩のため、文書には持ち込まない。文案の全文は次のとおり（末尾の「実装メモ」は LP 向けで、この todo では使わない）。prj-0002 の PJR-9GB9 の入力にも同じ全文を載せた。","Continuous Specification Engineering の略称は CSpE とする。CSE などの別の略称は使わない（indie の指示、2026-11-28）。","exec に流す前に、この完了条件を indie が確かめる。"]'
+  previous_event_id: reg_5272c29d0b53473e9a30b564953ba036
+- v: 1
+  id: reg_6085edd849e84db7af7aeb6a8aa9b790
+  ts: "2026-11-28T14:04:37Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 完了条件 に文案の柱を足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_827417d899ff4740a38e70ea3adae2c3
+- v: 1
+  id: reg_e2fc7a993071458785be1f2f6f23c2fe
+  ts: "2026-11-28T14:22:20Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: difficulty
+      from: "-"
+      to: hard
+  previous_event_id: reg_6085edd849e84db7af7aeb6a8aa9b790
+- v: 1
+  id: reg_9b7e464c3de342ce9c791ca0bb0f5cfc
+  ts: "2026-11-28T14:52:34Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e2fc7a993071458785be1f2f6f23c2fe
+- v: 1
+  id: reg_6ec86688cff045cb960d9c5197bbb1c6
+  ts: "2026-11-28T14:59:25Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9b7e464c3de342ce9c791ca0bb0f5cfc
+- v: 1
+  id: reg_ae02d0de1ecb444cbf32f3fccc0b7814
+  ts: "2026-11-28T23:22:09Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_6ec86688cff045cb960d9c5197bbb1c6
+- v: 1
+  id: reg_beb7df0b4dfb4c0bb6586374d622e4d5
+  ts: "2026-11-28T23:26:46Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_ae02d0de1ecb444cbf32f3fccc0b7814
+- v: 1
+  id: reg_141c67edf0ad4d11ad69f4504bf3746f
+  ts: "2026-11-28T23:30:36Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_beb7df0b4dfb4c0bb6586374d622e4d5
+- v: 1
+  id: reg_294da6352afe4b89b62b7543577e1032
+  ts: "2026-11-28T23:32:41Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_141c67edf0ad4d11ad69f4504bf3746f
+- v: 1
+  id: reg_ebab2bb1dc4b4b61acdc1ba20a96bf90
+  ts: "2026-11-28T23:36:41Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_294da6352afe4b89b62b7543577e1032
+- v: 1
+  id: reg_7592c430d5ac44ab9b5d290b3f79be79
+  ts: "2026-11-28T23:42:31Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ebab2bb1dc4b4b61acdc1ba20a96bf90
+- v: 1
+  id: reg_a62400de20814678bf4647573d5bc1ee
+  ts: "2026-11-29T09:33:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_7592c430d5ac44ab9b5d290b3f79be79
+- v: 1
+  id: reg_f4dfc0e2346b4041a93fb162d995440d
+  ts: "2026-11-29T09:41:18Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_a62400de20814678bf4647573d5bc1ee
+- v: 1
+  id: reg_18b9e91c7c0243dc9ca8c317d154f4d1
+  ts: "2026-11-29T09:47:21Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_f4dfc0e2346b4041a93fb162d995440d
+- v: 1
+  id: reg_cfbe6cd1982b4a3cb5c7a59dd788eef7
+  ts: "2026-11-30T11:38:07Z"
+  action: close
+  actor: indie
+  from_status: review
+  to_status: done
+  reason: indie が中身を確かめて OK とした（2026-11-30）。4 回目で頭書きの一文を 2 文に分けた。philosophy の grade（2026-11-29、opus）は pass 93 で、頭書きの概要の文の数などの指摘は記録として残る
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 理解の負債を中心の課題とし、CSpE の定義の正本を specdojo-philosophy の分野の章にそろえ、概要・ガイド・philosophy の記述と頭書きを見直した
+  previous_event_id: reg_18b9e91c7c0243dc9ca8c317d154f4d1
+- v: 1
+  id: reg_f26eec03c8d34ff9bf532f1698f87546
+  ts: "2026-11-30T14:25:55Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: philosophy の grade の指摘の手直しのため（indie の承認 2026-11-30）
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-11-30"
+      to: "-"
+  previous_event_id: reg_cfbe6cd1982b4a3cb5c7a59dd788eef7
+- v: 1
+  id: reg_ad8b93ed769d411b943f5274f1915ec2
+  ts: "2026-11-30T14:26:10Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_f26eec03c8d34ff9bf532f1698f87546
+- v: 1
+  id: reg_18870e8da9994b809ce42039b83684e5
+  ts: "2026-11-30T14:55:19Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ad8b93ed769d411b943f5274f1915ec2
+- v: 1
+  id: reg_f38185ca56be436cbe6cec2086f8fee9
+  ts: "2026-11-30T14:58:35Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_18870e8da9994b809ce42039b83684e5
+- v: 1
+  id: reg_c9468188c22a4eaa9f26e8186cf39327
+  ts: "2026-11-30T15:08:49Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 4 回目までは indie が確かめて OK とした（2026-11-30）。5 回目の後の philosophy の grade（opus、2026-12-01）が pass 94
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-01"
+    - field: conclusion
+      from: 理解の負債を中心の課題とし、CSpE の定義の正本を specdojo-philosophy の分野の章にそろえ、概要・ガイド・philosophy の記述と頭書きを見直した
+      to: 理解の負債を中心の課題とし、CSpE の定義の正本を specdojo-philosophy の分野の章にそろえた。5 回目で、philosophy の grade の明らかな誤り（頭書きの概要の文の数、典型的な誤りの欠け、章の番号での参照）を直した
+  previous_event_id: reg_f38185ca56be436cbe6cec2086f8fee9

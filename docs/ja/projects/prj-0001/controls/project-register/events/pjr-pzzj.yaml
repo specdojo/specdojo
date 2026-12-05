@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_16d9e7dbbe574d14afa05941ead4b4ef
+  ts: "2026-12-02T13:15:32Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 使い終わった data-flow・data-flow-pdca の track と tml-index.yaml を廃棄する
+    - field: description
+      from: ""
+      to: docs:dev の warning で、data-flow・data-flow-pdca の track が strategy から作り直した結果と食い違い、tml-index.yaml が非推奨と出る。使っていないことを確かめてから廃棄する
+    - field: input
+      from: ""
+      to: '["使っていなければ廃棄する（2026-12-02 の利用者の判断）。tml-index.yaml の先頭の「削除は利用者が判断する（PJR-VYSC・PJR-JM29）」の判断に当たる","data-flow と data-flow-pdca の track の最後のイベントは 2026-11-15。routine・job からは参照されていない（2026-12-02 のオーケストレーターの調べ）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_339360a9588e4ceca2978af5c988799e
+  ts: "2026-12-02T13:16:29Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_16d9e7dbbe574d14afa05941ead4b4ef
+- v: 1
+  id: reg_f9a193229af74f3eb882335f8dfb9bcb
+  ts: "2026-12-02T13:20:05Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_339360a9588e4ceca2978af5c988799e
+- v: 1
+  id: reg_6d06070fb1c648e383815df1d579196b
+  ts: "2026-12-02T13:30:20Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
+  previous_event_id: reg_f9a193229af74f3eb882335f8dfb9bcb
+- v: 1
+  id: reg_740270e5a6d446cdb86dfdd87b5bbecb
+  ts: "2026-12-02T13:35:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: fields updated
+  changes:
+    - field: input
+      from: '["使っていなければ廃棄する（2026-12-02 の利用者の判断）。tml-index.yaml の先頭の「削除は利用者が判断する（PJR-VYSC・PJR-JM29）」の判断に当たる","data-flow と data-flow-pdca の track の最後のイベントは 2026-11-15。routine・job からは参照されていない（2026-12-02 のオーケストレーターの調べ）"]'
+      to: '["使っていなければ廃棄する（2026-12-02 の利用者の判断）。tml-index.yaml の先頭の「削除は利用者が判断する（PJR-VYSC・PJR-JM29）」の判断に当たる","data-flow と data-flow-pdca の track の最後のイベントは 2026-11-15。routine・job からは参照されていない（2026-12-02 のオーケストレーターの調べ）","廃棄した track・strategy・milestone と tml-index.yaml は、新しい置き場ではなく docs/ja/projects/prj-0001/trash/ に移す。id を残し、過去の個票のリンクは書き換えない（2026-12-02 の利用者の判断）"]'
+  previous_event_id: reg_6d06070fb1c648e383815df1d579196b
+- v: 1
+  id: reg_05b35f4391424a9f83cee8a656d5b35c
+  ts: "2026-12-02T13:36:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_740270e5a6d446cdb86dfdd87b5bbecb
+- v: 1
+  id: reg_1efd2a1b513945a4a1cea18b4071484a
+  ts: "2026-12-02T13:37:47Z"
+  action: start
+  actor: opus-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-dctg-data-flow-dct-instance-analysis.md, docs/ja/projects/prj-0001/contro…"
+      to: "-"
+  previous_event_id: reg_05b35f4391424a9f83cee8a656d5b35c
+- v: 1
+  id: reg_65162ddc1b6849f898564c3283c241f8
+  ts: "2026-12-02T13:45:38Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_1efd2a1b513945a4a1cea18b4071484a
+- v: 1
+  id: reg_5319126a441f4f57b8aa5239ba24d9cd
+  ts: "2026-12-02T14:20:19Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と docs:dev の起動で確かめ、利用者の承認で close した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: data-flow・data-flow-pdca の strategy・track・milestone と tml-index.yaml を deprecated にして docs/ja/projects/prj-0001/trash/ へ移した。過去の個票は変えていない。docs:dev で track と strategy の食い違いと tml-index の非推奨の warning が消えたことを確かめた
+  previous_event_id: reg_65162ddc1b6849f898564c3283c241f8

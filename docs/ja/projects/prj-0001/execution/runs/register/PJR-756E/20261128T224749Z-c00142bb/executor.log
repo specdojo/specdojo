@@ -1,0 +1,48 @@
+2 回目の見直しは終わりました。全体概要とプロセスグループ別の図で、線どうしの交差を大きく減らしています。どちらの図も画像で目視はしていません（sandbox に SVG を画像にする道具がないため）。文書サイトで indie が確かめる作業（作業内容 5）は残っています。
+
+| 図 | 線どうしの交差 | 線の総延長（px） | 図の高さ（px） | 線がノードや囲みを横切る箇所 |
+| --- | --- | --- | --- | --- |
+| 全体概要 | 25 → 2 | 44517 → 36846 | 3319 → 3627 | 0 → 0 |
+| P-02（入荷検品） | 6 → 1 | 43804 → 38988 | 4791 → 4005 | 0 → 0 |
+| P-01（仕入計画） | 0 → 0 | 2985 → 2176 | 2012 → 1579 | 0 → 0 |
+
+全体概要の図は、縦が 3319 から 3627 に少し伸びています。
+
+**全体概要（`cdfd-overview-sample`）**
+- まとまりの分け方と名前（「商品の流れ」「つけと締め」）は変えていません。6 通りの分け方を比べましたが、交差がはっきり減る分け方はありませんでした。
+- 代わりに、データストアを主に使うまとまりの中へ入れました。五つのうち四つのグループが使う商品台帳だけは外に置いています。
+- まとまりをまたいで全グループを縦一列に並べていた透明の線を外しました。更新の線は `プロセス -> データストア` の向きで書いています。
+- 31 本の線のうち 16 本がまとまりの中で閉じ、図の下のデータストアへ向かって縦に走る線がなくなりました。
+
+**プロセスグループ別（`cdfd-sample`）**
+- 一番下にデータストアをまとめていた「記録・保管」の囲みをやめ、データストアはどの囲みにも入れずに置きました。
+- レーンの並びを固定していた透明の線も外しました。P-02 では、販売グループと店主代表のレーンが横に並びます。
+- P-02 では、片方だけ変えても交差は 5〜6 のままで、両方変えて 1 になりました。
+
+**rulebook**
+- `cdfd-d2-rulebook` の決まりを上の描き方に合わせました。データストアの置き場所、線の向き、透明の線を使わない場面、凡例・スタイル・禁止事項と例の図です。
+- `cdfd-overview-rulebook` では、まとまりにデータストアも入れられるとしました。
+
+**変えていないもの**
+- `cdfd-uc-sample`、業務の中身（線の始点・終点・ラベル・番号・物の流れ、ID、表）、`CHANGELOG.md`。
+- 各図の線の組が書き換えの前後で同じことは突き合わせて確かめました。
+
+**測り方**
+- 文書サイトと同じ d2 v0.9.0（ELK）で SVG を作り、座標を読む一時スクリプト（`tmp/` に置き、commit 対象外）で交差と線の長さを数えました。
+- 途中まで物の流れの太線を数え漏らしていたため、表の数値はすべて直した数え方で測り直したものです。
+
+**残っていること**
+- `cdfd-d2-rulebook` の「エッジ」には、製品の全体概要の代表ノードを Orchestrator から順に並べる記述と、その並びを透明の線で固定する例が残っています。PJR-T1D1 で見直す必要があります。
+- 親の検証（作業内容 4・9）と、indie の確認（作業内容 5）が未了です。
+- 個票の対応結果に、図ごとの見直し・確かめ方・rulebook の変更理由と、2 回目を含めた CHANGELOG の文案を書きました。
+
+変更したファイル:
+- `docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md`
+- `docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md`
+- `docs/ja/specdojo/samples/cdfd-overview-sample.md`
+- `docs/ja/specdojo/samples/cdfd-sample.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md`
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-756E 2 回目: cdfd-overview-sample と cdfd-sample の図の配置を見直して矢印の混み合いを減らし、cdfd-d2-rulebook・cdfd-overview-rulebook を新しい配置の決まりに合わせた。全体概要の交差 25→2、P-02 6→1、P-01 は 0 のまま総延長を短縮。線がノードや囲みを横切る箇所はどの図も 0。cdfd-uc-sample と業務の中身は変えていない。","handoff":["全体概要: まとまりの分け方と名前は変えず、データストア・物理保管を主に使うまとまりへ入れた（商品台帳は五つのうち四つのグループが使うため外）。まとまりをまたぐ配置制御用の線を外し、更新の線を `プロセス -> データストア` と書いた。理由と前後の数値は個票の対応結果「2 回目の見直し」に書いた。","プロセスグループ別: 「記録・保管」（`store_area`）の囲みをやめ、データストアと物理保管をどのコンテナにも入れずに一番外へ置いた。レーンの並びを固定する配置制御用の線も外した。片方だけでは P-02 の交差が 5〜6 のまま、両方で 1 になったため、両方を rulebook の決まりにした。","確かめ方: 文書サイトと同じ renderD2（d2 v0.9.0、ELK）で SVG を作り、`tmp/` の一時スクリプトで、線がノード・囲みを横切る箇所、線どうしの交差、線の総延長を数えた。sandbox に SVG を画像にする道具がないため、画像の目視確認はしていない。文書サイトでの indie の確認（作業内容 5）が残る。","`cdfd-d2-rulebook` の「エッジ」に、製品の全体概要の代表ノードを Orchestrator から順に並べる記述と、配置制御用の線の例が残る。PJR-T1D1 で、まとまりをまたがない並べ方と合わせて見直す。","CHANGELOG に書く事項の文案は、2 回目の変更を含めて個票の「CHANGELOG に書く事項」に書き直した（区分: 型と文書）。"],"validations":[{"command":"node tools/lint-d2.mjs docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md docs/ja/specdojo/samples/cdfd-overview-sample.md docs/ja/specdojo/samples/cdfd-sample.md docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md","status":"passed","summary":"4 files, 11 diagrams, 11 passed, 0 error (d2 0.9.0)"},{"command":"npx prettier --write docs/ja/specdojo/rulebooks/cdfd-d2-rulebook.md docs/ja/specdojo/rulebooks/cdfd-overview-rulebook.md docs/ja/specdojo/samples/cdfd-overview-sample.md docs/ja/specdojo/samples/cdfd-sample.md docs/ja/projects/prj-0001/controls/project-register/pjr-756e-cdfd-d2-layout-samples.md","status":"passed","summary":"Formatted; rulebooks and samples unchanged, ticket table realigned"},{"command":"npm run validate:history-links","status":"passed","summary":"All history files including pjr-756e ticket reported valid"}]}
+</specdojo_executor_evidence>

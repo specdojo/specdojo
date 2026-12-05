@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - "**"
+      # 登録簿の専用ブランチは specdojo のコマンドだけが push し、手元の hook で同じ検査を済ませる。
+      # 中身は develop へ取り込んで push するときに確かめる（PJR-25TB の後の indie の判断、2026-11-30）。
+      - "!project/*/sync/**"
+      - "!project/*/register"
   pull_request:
   workflow_dispatch:
 permissions:

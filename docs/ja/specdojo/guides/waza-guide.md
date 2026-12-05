@@ -9,7 +9,7 @@ specdojo:
 
 Waza Guide
 
-`specdojo` CLI の全体像、初期設定、代表的な実行フローを説明します。個別コマンドの詳細は [CLIコマンドリファレンス](../references/command-reference.md) を参照します。
+`specdojo` CLI の全体像、初期設定、代表的な実行フローを説明します。個別コマンドの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照します。
 
 SpecDojo は道場のメタファーとして、`specdojo` CLI のコマンド群を「Waza（遂行の技）」と呼びます。「Waza」は本ガイドで CLI 全体像を説明するための愛称・分類であり、CLI のコマンド名（`specdojo exec run` など）や frontmatter のフィールド名を変更するものではありません。実際のコマンド名・フィールド名は従来どおりです。
 
@@ -23,8 +23,8 @@ SpecDojo は道場のメタファーとして、`specdojo` CLI のコマンド�
 
 **次に読む文書**
 
-- 初期設定から1タスクの完了まで試す場合は [Quick Startガイド](quick-start-guide.md) を参照してください。
-- 計画設計は [Schedule設計ガイド](schedule-design-guide.md)、コマンド詳細は [CLIコマンドリファレンス](../references/command-reference.md) を参照してください。
+- 初期設定から1タスクの完了まで試す場合は [[specdojo:quick-start-guide|Quick Startガイド]] を参照してください。
+- 計画設計は [[specdojo:schedule-design-guide|Schedule設計ガイド]]、コマンド詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照してください。
 
 ## 1. CLIの役割
 
@@ -41,7 +41,7 @@ SpecDojo は道場のメタファーとして、`specdojo` CLI のコマンド�
 | 定期実行定義               | `rtn-*.yaml`               | `routine`      |
 | ドキュメントIDインデックス | `.specdojo/doc-index.json` | `index`        |
 
-保存先を確認するときは `specdojo where <種類> --project <id>` を使います。種類は `exec`・`catalog`・`schedule`・`timeline`・`job`・`routine` です。たとえば `specdojo where exec --project prj-0001` で実行記録の保存先を確認できます。旧 `<種類> where` は1版の移行期間後に削除するため、新しい構文へ置き換えてください。
+保存先を確認するときは `specdojo where <種類> --project <id>` を使います。種類は `exec`・`catalog`・`schedule`・`timeline`・`job`・`routine`・`playbook` の7つです。たとえば `specdojo where exec --project prj-0001` で実行記録の保存先を確認できます。
 
 ### 1.1. 技の名前
 
@@ -106,16 +106,16 @@ repo-root/
 │           │  ├─ project-register/
 │           │  └─ reviews/
 │           └─ execution/
+│              ├─ runs/
+│              │  └─ <出どころ>/<項目 ID>/<run ID>/   # plan.md・result.md など
 │              ├─ exec/
 │              │  ├─ events/
-│              │  ├─ plans/
-│              │  ├─ results/
 │              │  └─ .locks/
 │              └─ generated/
 └─ tools/
 ```
 
-実際のパスは `.specdojo/specdojo.config.json` の project 設定で変更できます。ファイル単位の完全なディレクトリ構成は [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) を参照してください。
+実際のパスは `.specdojo/specdojo.config.json` の project 設定で変更できます。ファイル単位の完全なディレクトリ構成は [[specdojo:directory-layout-reference|ディレクトリレイアウトリファレンス]] を参照してください。実行記録の配置は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照します。
 
 ## 3. 初期設定
 
@@ -160,7 +160,7 @@ VS Code 統合ターミナル以外では、必要に応じて次のように実
 }
 ```
 
-`base_path` を指定すると、`catalog_path`、`schedule_path`、`execution_path` などを `base_path` からの相対パスとして書けます。`run.exec_defaults` と `run.worktree_base` はリポジトリルート相対のまま扱います。`run.exec_defaults` が指すファイルの中身（エージェント、provider、権限、リトライ）は [exec設定ガイド](exec-config-guide.md) を参照します。
+`base_path` を指定すると、`catalog_path`、`schedule_path`、`execution_path` などを `base_path` からの相対パスとして書けます。`run.exec_defaults` と `run.worktree_base` はリポジトリルート相対のまま扱います。`run.exec_defaults` が指すファイルの中身（エージェント、provider、権限、リトライ）は [[specdojo:exec-config-guide|exec設定ガイド]] を参照します。
 
 `project_context` は、`depends_on` と独立して成果物の edit / review plan に渡すプロジェクト共通文書の ID リストです。省略時は `["prj-overview"]`、空配列 `[]` は opt-out を表します。project context は plan の参照範囲にだけ作用し、schedule、`based_on`、commit scope は変更しません。
 
@@ -210,7 +210,7 @@ specdojo exec run --project prj-0001 --auto --parallel 5
 specdojo build --project prj-0001
 ```
 
-register から成果物カタログへ移す手順は [Quick Startガイド](quick-start-guide.md)、成果物カタログのどの情報が Schedule のどのタスクになるかは [Schedule設計ガイド](schedule-design-guide.md) の `成果物カタログとの責務分担`、agent の最小設定は [exec設定ガイド](exec-config-guide.md) を参照します。
+register から成果物カタログへ移す手順は [[specdojo:quick-start-guide|Quick Startガイド]]、成果物カタログのどの情報が Schedule のどのタスクになるかは [[specdojo:schedule-design-guide|Schedule設計ガイド]] の `成果物カタログとの責務分担`、agent の最小設定は [[specdojo:exec-config-guide|exec設定ガイド]] を参照します。
 
 ### 6.1. deliverable scaffold の生成方針
 
@@ -228,11 +228,11 @@ template の要否と所在は rulebook frontmatter が正本です。`local_id`
 
 `deliverable scaffold` は成果物本体を一度だけ材料化し、以後は人手で記入・編集します。そのため、冪等な再生成をまとめる `specdojo build` には含めません（`build` に含めると記入済みの本文を上書きしてしまうため）。プロジェクト初期化時に `catalog scaffold` → `catalog validate` の後で 1 回だけ実行します。
 
-対象を特定のカタログに絞る場合は `--dct <name>` を使います。オプションの詳細は [CLIコマンドリファレンス](../references/command-reference.md) を参照します。
+対象を特定のカタログに絞る場合は `--dct <name>` を使います。オプションの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を参照します。
 
 ## 7. 定期実行と登録項目の実行
 
-register は立ち上げ時の未整理事項と進行中の計画外事項を扱い、schedule は成果物カタログから展開した計画済み作業を扱います。Jobは入力ごとに新しい反復作業のRunを生成し、routineはこれらを時刻条件で起動します。コマンドの詳細は [CLIコマンドリファレンス](../references/command-reference.md) を、使い分けは [exec運用ガイド](exec-operation-guide.md) の `実行経路の使い分け` を参照します。
+register は立ち上げ時の未整理事項と進行中の計画外事項を扱い、schedule は成果物カタログから展開した計画済み作業を扱います。Jobは入力ごとに新しい反復作業のRunを生成し、routineはこれらを時刻条件で起動します。コマンドの詳細は [[specdojo:command-reference|CLIコマンドリファレンス]] を、使い分けは [[specdojo:exec-operation-guide|exec運用ガイド]] の `実行経路の使い分け` を参照します。
 
 | 機能                  | 概要                                                                                                                              |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------- |

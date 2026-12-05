@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0ff899aea308409db7297c2b334d2e58
+  ts: "2026-12-01T21:37:34Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: npm run docs:dev の起動を速くする
+    - field: description
+      from: ""
+      to: docs:dev の起動の段ごとの時間を測り、変わっていない図の SVG を作り直さないなど、遅い段を直す
+    - field: input
+      from: ""
+      to: '["npm run docs:dev は、生成物の再生成（docs:generate:fresh）の後に docs-site の dev を起動する。以前の調べでは、起動時の Mermaid の SVG の作り直しが主な待ち時間とみられた（2026-12-02 は測り直していない）","2026-12-02 に利用者が推奨の案（まず段ごとに測り、遅い段を直す）で進めることを決めた"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: commit_type
+      from: ""
+      to: perf
+    - field: commit_scope
+      from: ""
+      to: docs-site
+- v: 1
+  id: reg_2cf33e1b9781430b970a3fe0da179ade
+  ts: "2026-12-01T21:39:28Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0ff899aea308409db7297c2b334d2e58
+- v: 1
+  id: reg_d969c86b78304f46b09996b6176add26
+  ts: "2026-12-01T22:37:12Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-01T21:40:19.580Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_2cf33e1b9781430b970a3fe0da179ade
+- v: 1
+  id: reg_82f5829ffd714cb8af555382a7079f03
+  ts: "2026-12-01T22:41:51Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（build-freshness.ts の判定から external_projects を外す）、個票の対応結果の段ごとの計測、親の検証、統合後の exec smoke の成功を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: docs:dev の前段の再生成が external_projects のある設定で毎回全段を作り直していたのを直した。変更が無い起動は約 31 秒から約 9 秒になった
+  previous_event_id: reg_d969c86b78304f46b09996b6176add26

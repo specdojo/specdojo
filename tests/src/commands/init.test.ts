@@ -109,7 +109,7 @@ describe("specdojo init", () => {
     "uses the Slidev default for $preset and accepts '$answer'",
     async ({ preset, answer, expected, defaultPrompt }) => {
       const prompts: string[] = [];
-      const answers = ["", "", "", "", "", "", "", "yes", preset, "", "", answer];
+      const answers = ["", "", "", "", "", "", "", "", "yes", preset, "", "", answer];
       const prompter: InitPrompter = {
         async question(prompt) {
           prompts.push(prompt);
@@ -173,6 +173,7 @@ describe("specdojo init", () => {
     const answers = [
       "prj-1234",
       "Example Project",
+      "",
       "yes",
       "alice",
       "Alice",
@@ -197,6 +198,7 @@ describe("specdojo init", () => {
     await expect(collectInitAnswers({}, prompter)).resolves.toEqual({
       projectId: "prj-1234",
       projectName: "Example Project",
+      kataLocale: "ja",
       register: true,
       nickname: "alice",
       displayName: "Alice",
@@ -208,7 +210,7 @@ describe("specdojo init", () => {
       slidev: false,
       tmux: false,
     });
-    expect(prompts).toHaveLength(11);
+    expect(prompts).toHaveLength(12);
     expect(prompts.some((prompt) => prompt.includes("Deliverables catalog"))).toBe(false);
     expect(closed).toBe(true);
   });
@@ -217,6 +219,7 @@ describe("specdojo init", () => {
     const answers = [
       "prj-1234",
       "Example Project",
+      "",
       "yes",
       "alice",
       "Alice",
@@ -241,6 +244,7 @@ describe("specdojo init", () => {
     await expect(collectInitAnswers({ catalog: "small" }, prompter)).resolves.toEqual({
       projectId: "prj-1234",
       projectName: "Example Project",
+      kataLocale: "ja",
       register: true,
       nickname: "alice",
       displayName: "Alice",
@@ -252,13 +256,13 @@ describe("specdojo init", () => {
       slidev: false,
       tmux: false,
     });
-    expect(prompts).toHaveLength(11);
+    expect(prompts).toHaveLength(12);
     expect(prompts.some((prompt) => prompt.includes("Deliverables catalog"))).toBe(false);
     expect(closed).toBe(true);
   });
 
   it("asks for a preset only after selecting a Dev Container and defaults to recommended", async () => {
-    const answers = ["", "", "", "", "", "", "", "yes", "", "", "", ""];
+    const answers = ["", "", "", "", "", "", "", "", "yes", "", "", "", ""];
     const prompts: string[] = [];
     const prompter: InitPrompter = {
       async question(prompt) {
@@ -279,7 +283,7 @@ describe("specdojo init", () => {
     expect(prompts.at(-3)).toBe("Keep agent sessions running with tmux (Dev Container)? [Y/n]: ");
     expect(prompts.at(-2)).toBe("Create Git hooks with lefthook? [y/N]: ");
     expect(prompts.at(-1)).toBe("Set up Slidev for kata? [y/N]: ");
-    expect(prompts).toHaveLength(12);
+    expect(prompts).toHaveLength(13);
   });
 
   it("interprets all Dev Container preset values and keeps none as a minimal alias", async () => {
@@ -305,7 +309,7 @@ describe("specdojo init", () => {
   });
 
   it("accepts full and retries an invalid interactive preset", async () => {
-    const answers = ["", "", "", "", "", "", "", "yes", "large", "full", ""];
+    const answers = ["", "", "", "", "", "", "", "", "yes", "large", "full", ""];
     const prompts: string[] = [];
     const errors: string[] = [];
     vi.spyOn(process.stderr, "write").mockImplementation((chunk) => {
@@ -333,6 +337,8 @@ describe("specdojo init", () => {
       "project-1234",
       "prj-1234",
       "Example Project",
+      "fr",
+      "en",
       "maybe",
       "yes",
       "Alice!",
@@ -367,6 +373,7 @@ describe("specdojo init", () => {
     await expect(collectInitAnswers({}, prompter)).resolves.toEqual({
       projectId: "prj-1234",
       projectName: "Example Project",
+      kataLocale: "en",
       register: true,
       nickname: "alice",
       displayName: "Alice",
@@ -380,6 +387,8 @@ describe("specdojo init", () => {
     });
     expect(prompts.filter((prompt) => prompt.startsWith("Project ID"))).toHaveLength(2);
     expect(prompts.filter((prompt) => prompt.startsWith("Project name"))).toHaveLength(1);
+    expect(prompts.filter((prompt) => prompt === "Kata language (ja / en) [ja]: ")).toHaveLength(2);
+    expect(errors.join("")).toContain("kata_locale must be one of ja | en");
     expect(prompts.filter((prompt) => prompt.startsWith("Orchestrator providers"))).toHaveLength(3);
     expect(prompts.filter((prompt) => prompt.startsWith("Delegate work"))).toHaveLength(1);
     expect(prompts.filter((prompt) => prompt.startsWith("Create a Dev Container"))).toHaveLength(2);
@@ -390,9 +399,21 @@ describe("specdojo init", () => {
     expect(closed).toBe(true);
   });
 
+  it("takes the kata language from --kata-locale without prompting", async () => {
+    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+
+    await expect(collectInitAnswers({ yes: true, kataLocale: "en" })).resolves.toMatchObject({
+      kataLocale: "en",
+    });
+    await expect(collectInitAnswers({ yes: true })).resolves.toMatchObject({ kataLocale: "ja" });
+  });
+
   it("still rejects invalid non-interactive options", async () => {
     await expect(collectInitAnswers({ provider: "claud" })).rejects.toThrow(
       "Unknown provider: claud",
+    );
+    await expect(collectInitAnswers({ kataLocale: "fr" })).rejects.toThrow(
+      'Invalid --kata-locale: kata_locale must be one of ja | en (got "fr")',
     );
     await expect(collectInitAnswers({ provider: "none", exec: true })).rejects.toThrow(
       "--exec requires at least one --provider",
@@ -451,6 +472,7 @@ describe("specdojo init", () => {
         "030-project-management/pm-members.yaml",
       );
       expect(config.agent_members_path).toBe(".specdojo/agent-members.yaml");
+      expect(config.kata_locale).toBe("ja");
       expect(config.projects["prj-1234"].run?.worktree_base).toBe(`../${basename(repo)}-worktrees`);
       expect(
         existsSync(
@@ -779,13 +801,24 @@ describe("specdojo init", () => {
         devcontainer.features?.["ghcr.io/rocker-org/devcontainer-features/apt-packages:1"]
           ?.packages,
       ).toContain("gh");
+      const worktreeDir = `/workspaces/stable-workspace/${basename(repo)}-worktrees`;
       expect(devcontainer.mounts).toEqual(
         expect.arrayContaining([
           expect.stringMatching(
             /^source=.+-specdojo-gh,target=\/home\/node\/\.config\/gh,type=volume$/,
           ),
+          // init writes run.worktree_base as ../<repository>-worktrees.
+          expect.stringMatching(
+            new RegExp(`^source=.+-specdojo-worktrees,target=${worktreeDir},type=volume$`, "u"),
+          ),
+          expect.stringMatching(
+            /^source=.+-specdojo-node-modules,target=\/workspaces\/stable-workspace\/\$\{localWorkspaceFolderBasename\}\/node_modules,type=volume$/,
+          ),
         ]),
       );
+      const postCreate = readFileSync(join(repo, ".devcontainer/post-create.sh"), "utf8");
+      expect(postCreate).toContain(`WORKTREE_DIR="${worktreeDir}"`);
+      expect(postCreate).toContain("npm ci --no-audit --no-fund");
       expect(existsSync(join(repo, ".devcontainer/vim/vimrc"))).toBe(true);
       expect(existsSync(join(repo, ".devcontainer/emacs/init.el"))).toBe(true);
       const extensions = JSON.parse(

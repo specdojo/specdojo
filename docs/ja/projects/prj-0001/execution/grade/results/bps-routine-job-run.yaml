@@ -1,0 +1,213 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bps-routine-job-run
+path: docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 93
+graded_at: "2026-11-30T15:39:58.444Z"
+graded_by: opus-review-executor
+content_hash: 4bf5457c956b49b2d3e9111597286ab083ae2cc078ac3238f75e4386c28418d5
+source_hashes:
+  catalog-entry: e49c5799232348937191a1c3ace7687dbad496670475c3347806e4efcc943623
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+categories:
+  purpose:
+    score: 88
+  operations:
+    score: 100
+  planning:
+    score: 100
+  business:
+    score: 92
+  consistency:
+    score: 88
+  architecture:
+    score: 100
+  usability:
+    score: 100
+  implementation:
+    score: 100
+  quality:
+    score: 81
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 3
+    score: 75
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-business-value:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 4
+    score: 100
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 4
+    score: 100
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 4
+    score: 100
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 4
+    score: 100
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 2
+    score: 50
+finding_counts:
+  blocker: 0
+  major: 1
+  minor: 4
+  note: 1
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-po-purpose-alignment
+    line: 46
+    anchor: >-
+      | `S-01`      | `P-06-01`     | 起案者、PM | 手順の要旨と成功条件、既存のジョブ定義 |
+      条件と順序が実行前に確定し入力から結果が一意に決まる部分を手順、観測結果の解釈や次の行動の決定を判断として分け、手順は runner の直接実行、判断は agent への委譲に割り当てる                     
+      | 手順と判断の区分、runner の直接実行か agent への委譲かの別、既存の定義の変更か新規作成かが決まっている | `E-01` |
+    message: >-
+      cdfd-uc-routine の P-06 は「register 系・schedule 系への要求を含めて再利用できる Job
+      にする」と定めているが、処理表（S-01〜S-04）にも対象外にも、両系統へ要求を出すジョブの定義方法がない。扱うのか対象外とするのかを明記すべきである。
+    message_ja: >-
+      cdfd-uc-routine の P-06 は「register 系・schedule 系への要求を含めて再利用できる Job
+      にする」と定めているが、処理表（S-01〜S-04）にも対象外にも、両系統へ要求を出すジョブの定義方法がない。扱うのか対象外とするのかを明記すべきである。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 22
+    anchor: >-
+      | `T-02`      | 定期実行定義の作成でジョブ定義の不足が判明し、定義要求が返された    | [[bps-routine-required\|定期実行定義]] |
+      不足する処理、必要な入力、求める成功条件                       | 不足する処理の手順と成功条件を示せる | 開始しない。定期実行定義の担当へ手順の確定を求める   |
+    message: >-
+      cdfd-uc-routine は実行サイクルからも P-06 へ定義の不足が返る流れを示すが、トリガーは T-01（手順確定）と T-02（P-05
+      からの要求）だけで、実行サイクル起点の定義要求がない。トリガーに加えるか、T-02 へ収束させる旨を記すべきである。
+    message_ja: >-
+      cdfd-uc-routine は実行サイクルからも P-06 へ定義の不足が返る流れを示すが、トリガーは T-01（手順確定）と T-02（P-05
+      からの要求）だけで、実行サイクル起点の定義要求がない。トリガーに加えるか、T-02 へ収束させる旨を記すべきである。
+    cause:
+      type: document
+  - id: F003
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# ジョブ定義"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 21%（891 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 21%（891 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F004
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 22
+    anchor: >-
+      | `T-02`      | 定期実行定義の作成でジョブ定義の不足が判明し、定義要求が返された    | [[bps-routine-required\|定期実行定義]] |
+      不足する処理、必要な入力、求める成功条件                       | 不足する処理の手順と成功条件を示せる | 開始しない。定期実行定義の担当へ手順の確定を求める   |
+    message: done_criteria の「トリガー…が業務観点で正確に記述されていること」に対し、CDFD が示す実行サイクルからの定義不足の戻りがトリガーに含まれず、記述が CDFD と完全には一致していない。
+    message_ja: done_criteria の「トリガー…が業務観点で正確に記述されていること」に対し、CDFD が示す実行サイクルからの定義不足の戻りがトリガーに含まれず、記述が CDFD と完全には一致していない。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 70
+    anchor: >-
+      | runner が直接実行する定義  | 手順が入口として存在し、判断を要さない | runner の直接実行として、入力・成功条件・識別規則を持つ定義が一件確定し、agent の指名を持たない |
+      ジョブ定義、検証結果         |
+    message: 受入観点に T-02（定期実行定義からの定義要求）を起点とする行がなく、T-02 が T-01 と同じ成果へ収束することを第三者が確かめられない。T-02 起点の観点を1行加えるべきである。
+    message_ja: 受入観点に T-02（定期実行定義からの定義要求）を起点とする行がなく、T-02 が T-01 と同じ成果へ収束することを第三者が確かめられない。T-02 起点の観点を1行加えるべきである。
+    cause:
+      type: document
+  - id: F006
+    severity: major
+    rule: vp-qe-config-validity
+    line: 81
+    anchor: >-
+      | _ASSUMPTION_: 定義を確定する者を PM とした。根拠は CDFD の主な担当（`PM（定義は全参加者）`）で、現行の Job 定義標準とガイドに確定・承認の手続きの記述はなく、変更はリポジトリへの commit
+      で残る | 概要、`S-04`         | PM の確定として扱う。承認の手続きが定められたら `S-04` の担当と記録を直す                          |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+  detail_ref: bps-routine-job-run-grade-criteria
+size_metrics:
+  characters: 4150
+  sample: specdojo:bps-sample
+  sample_characters: 3819
+  sample_ratio: 1.09
+  operations_characters: 891
+  operations_ratio: 0.21

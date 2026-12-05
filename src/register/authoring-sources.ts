@@ -4,7 +4,7 @@ import { collectDocIndexEntries } from "../docs/doc-index.js";
 import {
   getProjectRepos,
   resolveRepoQualifiedRef,
-  resolveRepoRoot,
+  requireRepoRoot,
   type SpecDojoProjectConfig,
   type SpecDojoRepoConfig,
 } from "../shared/specdojo-config.js";
@@ -148,7 +148,7 @@ export function resolveAuthoringSources(opts: {
     const qualified = resolveRepoQualifiedRef(ref, repos);
     if (qualified.kind === "repo") {
       const repo = configuredRepo(opts.project, qualified.repo);
-      const root = resolveRepoRoot(opts.repoRoot, repo);
+      const root = requireRepoRoot(opts.repoRoot, repo);
       for (const path of expandPath(root, qualified.path, ref)) {
         append({ ref, kind: "repo-path", repo: qualified.repo, path });
       }

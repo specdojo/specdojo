@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_014b669557b84fb39332c8ada88be055
+  ts: "2026-11-28T23:56:14Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: project を開発から運用・保守まで続けるか、運用・保守で分けるかの方針を決める
+    - field: description
+      from: ""
+      to: "SpecDojo の project（`prj-xxxx`）を、開発の後の運用・保守でも同じ project のまま続けるか、運用・保守を別の project（例: `ops-xxxx`）に分けるかの方針が、SpecDojo の文書に書かれていない。2026-11-29 に prj-0002 の範囲（prj-scope）を決めたときに、indie がこの点を問題にした。"
+    - field: input
+      from: ""
+      to: '["indie の依頼（2026-11-29、prj-0002 のセッション）。プロジェクトの運用・保守を含めた範囲の方針として prj-0001 に起票する。","indie の考え: 開発から運用・保守まで prj-xxxx で続け、大規模なバージョンアップで prj-yyyy にする。","2026-11-29 の時点で、SpecDojo の文書（guides・philosophy・rulebooks）にこの方針は見当たらなかった（specdojo-orchestrator が確かめた）。"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: PO
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_

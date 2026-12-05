@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e5ac7f26d8194782a92d11bbe121ebcb
+  ts: "2026-12-02T11:17:35Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: Windows の単体テストの失敗を直すか、POSIX に頼るものを外す
+    - field: description
+      from: ""
+      to: windows-latest と Git Bash の CI で単体テスト 292 ファイル中 49 ファイルが落ちた。子プロセスの終了コードが null、--target-path が区切りの \ を受け付けない、パスの比較の違いなど。製品の不具合は直し、POSIX の挙動に頼るテストは理由を付けて Windows で外す
+    - field: input
+      from: ""
+      to: "[\"2026-12-02 の push（4dd90bf7bd）の onboarding の windows-git-bash ジョブ（Actions の run 46868080353）で、npm run test:unit が 49 ファイル失敗した\",\"多い失敗は、子プロセスの終了コードが null（48 件）、--target-path must be a repository-relative path: docs\\\\ja\\\\product\\\\note.md（10 件）、パスの比較の違い、packages/docs-site の `MODULE_NOT_FOUND`\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-4RG8"]'
+- v: 1
+  id: reg_2a18b83f6eb447d78f80b8983526f7a8
+  ts: "2026-12-02T11:21:52Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sections "概要", "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: description
+      from: windows-latest と Git Bash の CI で単体テスト 292 ファイル中 49 ファイルが落ちた。子プロセスの終了コードが null、--target-path が区切りの \ を受け付けない、パスの比較の違いなど。製品の不具合は直し、POSIX の挙動に頼るテストは理由を付けて Windows で外す
+      to: windows-latest と Git Bash の CI（Actions の run 46868080353、2026-12-02、commit 4dd90bf7bd）で、`npm run test:unit` が 292 ファイル中 49 ファイル落ちた。製品の不具合は直し、POSIX の挙動に頼るテストは Windows でも通る書き方に直すか、理由を付けて Windows で外す。
+  previous_event_id: reg_e5ac7f26d8194782a92d11bbe121ebcb
+- v: 1
+  id: reg_b0da212259a74bf48a0bc19d1e7e18bc
+  ts: "2026-12-02T11:23:37Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_2a18b83f6eb447d78f80b8983526f7a8
+- v: 1
+  id: reg_63dea21196f2470b8ebe80125a5b31f9
+  ts: "2026-12-02T11:41:23Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b0da212259a74bf48a0bc19d1e7e18bc
+- v: 1
+  id: reg_16a7df0c16a045f6a9553efd76d558f7
+  ts: "2026-12-02T11:58:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_63dea21196f2470b8ebe80125a5b31f9
+- v: 1
+  id: reg_9fb1609df23e4661a8e68c46771ba161
+  ts: "2026-12-02T11:59:12Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_16a7df0c16a045f6a9553efd76d558f7
+- v: 1
+  id: reg_38d08da6f0ca439ea4d2302ff329d9cb
+  ts: "2026-12-02T12:09:55Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9fb1609df23e4661a8e68c46771ba161
+- v: 1
+  id: reg_af25521ddd2c4f5cb9e7b5a91bcdc31d
+  ts: "2026-12-03T13:23:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 3 回目の実行（Windows の残り 5 ファイル）を完了条件に足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_38d08da6f0ca439ea4d2302ff329d9cb
+- v: 1
+  id: reg_7049824bb98a4a2a81a0c6e5497db86d
+  ts: "2026-12-03T13:24:26Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_af25521ddd2c4f5cb9e7b5a91bcdc31d
+- v: 1
+  id: reg_06c9889fae504596a695b3c317ccc96b
+  ts: "2026-12-03T13:31:23Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7049824bb98a4a2a81a0c6e5497db86d
+- v: 1
+  id: reg_f1a5063c0b3f4275a0f8584a2799eaf5
+  ts: "2026-12-03T13:59:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 文書サイトのビルドが {…} を属性と読んで止まるため、エラーの文をコードの書式にした
+  changes:
+    - field: section
+      from: ""
+      to: 概要
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_06c9889fae504596a695b3c317ccc96b
+- v: 1
+  id: reg_7c06b2f8cf99475ab7cfdcb2116b1c8f
+  ts: "2026-12-03T14:38:57Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 3 回の実行の差分と、Windows の CI（run 47118301959）で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-03"
+    - field: conclusion
+      from: "-"
+      to: Windows の単体テストの失敗を 49 ファイルから 0 にした（直した 5 ファイルを含め、run 47118301959 で通った）。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れは別の項目で扱い、continue-on-error は Windows が安定して通るまで残す
+  previous_event_id: reg_f1a5063c0b3f4275a0f8584a2799eaf5
+- v: 1
+  id: reg_70a61e0dc44a4915b43802a888219d76
+  ts: "2026-12-03T14:39:31Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: done
+  reason: 結論の失敗の件数を正しくした
+  changes:
+    - field: conclusion
+      from: Windows の単体テストの失敗を 49 ファイルから 0 にした（直した 5 ファイルを含め、run 47118301959 で通った）。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れは別の項目で扱い、continue-on-error は Windows が安定して通るまで残す
+      to: Windows の単体テストの失敗を 49 ファイルから 1 ファイルに減らした。この項目で直した 48 ファイルは run 47118301959 で通った。製品の不具合（docs-lint・markdownlint の起動、--target-path の区切り、設定のパス、plan の規約の参照など）を直し、POSIX に頼るテストは Windows でも通る書き方にした。同じ run で落ちた generated-drift の準備の時間切れ（前の run では通っていた）は PJR-TZB4 で扱い、continue-on-error は Windows が安定して通るまで残す
+  previous_event_id: reg_7c06b2f8cf99475ab7cfdcb2116b1c8f

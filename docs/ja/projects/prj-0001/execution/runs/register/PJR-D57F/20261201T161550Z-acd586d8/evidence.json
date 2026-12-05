@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-D57F",
+  "run_id": "pjr-d57f-20261201T161550Z-acd586d8",
+  "stage": {
+    "role": "executor",
+    "actor": "sol-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-01T16:16:52.820Z",
+    "completed_at": "2026-12-01T16:24:12.191Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-d57f-cdfd-process-groups-strategy.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-strategy-cdfd-process-groups.yaml",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-track-cdfd-process-groups.yaml",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-d57f-cdfd-process-groups-strategy.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-strategy-cdfd-process-groups.yaml",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/schedule/sch-track-cdfd-process-groups.yaml",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 4,
+    "summary": ".../pjr-d57f-cdfd-process-groups-strategy.md       | 59 ++++++++++++++++++++--\n .../20261201T161550Z-acd586d8/pipeline-state.json  | 10 ++--\n .../projects/prj-0001/schedule/sch-milestones.yaml | 42 +++++++++++++++\n 3 files changed, 101 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run build",
+      "status": "passed",
+      "summary": "この checkout の CLI をビルドした。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- schedule strategy generate --project prj-0001 --track cdfd-process-groups --default-owner BA --force",
+      "status": "passed",
+      "summary": "35 タスク・4 マイルストーンの strategy を保存した。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- schedule build --project prj-0001 --track cdfd-process-groups",
+      "status": "passed",
+      "summary": "35 タスクの track を生成した。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- schedule strategy generate --project prj-0001 --track cdfd-process-groups --default-owner BA --dry-run",
+      "status": "passed",
+      "summary": "保存後の再生成は Unchanged。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- exec validate --project prj-0001",
+      "status": "passed",
+      "summary": "検証成功。旧 track・過去イベント等の警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
+      "status": "passed",
+      "summary": "カタログ検証成功。未作成文書等の警告あり。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/sch-strategy.schema.yaml --data docs/ja/projects/prj-0001/schedule/sch-strategy-cdfd-process-groups.yaml",
+      "status": "passed",
+      "summary": "strategy は schema に適合。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/sch-track.schema.yaml --data docs/ja/projects/prj-0001/schedule/sch-track-cdfd-process-groups.yaml",
+      "status": "passed",
+      "summary": "track は schema に適合。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/sch-milestones.schema.yaml --data docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
+      "status": "passed",
+      "summary": "milestones は schema に適合。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "個票記録後の履歴リンク検証に成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- register build --project prj-0001",
+      "status": "passed",
+      "summary": "登録簿の派生ビュー生成に成功。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-d57f-cdfd-process-groups-strategy.md docs/ja/projects/prj-0001/schedule/sch-strategy-cdfd-process-groups.yaml docs/ja/projects/prj-0001/schedule/sch-track-cdfd-process-groups.yaml docs/ja/projects/prj-0001/schedule/sch-milestones.yaml",
+      "status": "passed",
+      "summary": "変更した 4 ファイルの整形を確認。"
+    },
+    {
+      "source": "executor",
+      "command": "git diff --check",
+      "status": "passed",
+      "summary": "差分の空白エラーなし。"
+    },
+    {
+      "source": "executor",
+      "command": "npm start -- exec refresh --project prj-0001",
+      "status": "requires_human",
+      "summary": "検証後、sandbox 外の同期ロック作成で EROFS。ホスト側で再実行が必要。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8467 file(s), 93 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 68 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 1 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8467 file(s), 43 diagram(s), 43 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.11.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.11.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-D57F/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-D57F/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.11.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "7 件の CDFD の strategy と 35 タスクの track を生成し、個票に ID 対応表・判断・検証結果を記録しました。finalize は全件 human です。",
+  "completion_status": "complete",
+  "handoff": [
+    "全件を `reflect-implementation` とし、24 件の実装根拠を確認した。主担当・ゲート・マイルストーンの担当は BA に統一した。この intent の導出に追加の Kata grade は不要と判断した。",
+    "既存生成器のドメイン完了マイルストーンは Orchestrator の finalize だけを待つ。他 6 件の finalize は推移的に待たないため、epic 完了時は全 35 タスクを確認する。生成器の改善を別項目にするかはオーケストレーターが判断する。",
+    "`exec refresh` は sandbox 外の Git 共通領域への同期ロック作成で `EROFS` となった。ホスト側で `npm start -- exec refresh --project prj-0001` を再実行する。",
+    "Markdown lint を含む設定済みの親検証は後続 runner が実行する。result は変更しておらず、後続 reporter が記録する。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-D57F/20261201T161550Z-acd586d8/executor.log",
+      "bytes": 4411,
+      "truncated": false
+    }
+  ]
+}

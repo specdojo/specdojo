@@ -47,6 +47,24 @@ describe("guarded-push input boundary", () => {
   });
 
   it.each([
+    "HEAD",
+    "abc1234",
+    "--all",
+    "a".repeat(39),
+    "a".repeat(41),
+    "A".repeat(40),
+    "g".repeat(40),
+    "",
+  ])("refuses invalid expected SHA %j before Git starts", async (expected) => {
+    vi.stubEnv(AGENT_ROLE_ENV, undefined);
+    const sync = vi.spyOn(childProcess, "spawnSync");
+    await expect(runGuardedPush({ project: "p", expect: expected })).rejects.toThrow(
+      "requires a full lowercase commit SHA",
+    );
+    expect(sync).not.toHaveBeenCalled();
+  });
+
+  it.each([
     ["--force"],
     ["--force-with-lease"],
     ["--tags"],

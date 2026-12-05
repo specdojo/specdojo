@@ -35,8 +35,32 @@ pipeline:
       paths: ["packages/docs-lint/**", ".remarkrc*", "package.json"]
       parallel: true
     # Mermaid の構文エラーは docs:build まで分からないため、統合前に検出する（PJR-B5TY）。
-    - { id: lint-mermaid, parallel: true } # npm run lint:mermaid
-    - { id: lint-d2, parallel: true } # npm run lint:d2
+    # 図の lint は、文書・lint の道具・docs-site の図の処理を変えた run だけで流す（PJR-T1Q7）。
+    # 登録簿・実行の記録（controls/・execution/）は図を持たず、register の run が必ず変えるため外す。
+    - id: lint-mermaid # npm run lint:mermaid
+      paths:
+        [
+          "docs/*/specdojo/**/*.md",
+          "docs/*/product/**/*.md",
+          "docs/*/sample-gcs-product/**/*.md",
+          "docs/*/projects/*/0*/**/*.md",
+          "tools/lint-mermaid.mjs",
+          "tools/glob-markdown-files.mjs",
+          "packages/docs-site/**",
+        ]
+      parallel: true
+    - id: lint-d2 # npm run lint:d2
+      paths:
+        [
+          "docs/*/specdojo/**/*.md",
+          "docs/*/product/**/*.md",
+          "docs/*/sample-gcs-product/**/*.md",
+          "docs/*/projects/*/0*/**/*.md",
+          "tools/lint-d2.mjs",
+          "tools/glob-markdown-files.mjs",
+          "packages/docs-site/**",
+        ]
+      parallel: true
     # 実際の文書を読むテストは unit・integration から分けて、文書を変えた run で流す（PJR-50RQ）。
     - id: test-docs # npm run test:docs
       paths: ["docs/ja/specdojo/**", "docs/specdojo/**"]
@@ -58,8 +82,10 @@ pipeline:
           "tsconfig*.json",
         ]
     # 実際の文書を読むテストを test-docs に分けたため、コードを変えた run だけで流す（PJR-50RQ）。
+    # 変えたファイルに関係する単体テストだけを流す。判定できないときは全件に戻る（PJR-T1Q7）。
     - id: test-unit # npm run test:unit
       paths: ["{src,tests,tools,scripts,packages}/**", "vitest.*", "tsconfig*.json"]
+      related: true
   # 親の検証が passed のとき、統合の commit で同じ hook を流し直さない（PJR-T01P）。
   commit_hook_skips:
     - { hook: typecheck, covered_by: [typecheck] }
@@ -82,7 +108,7 @@ run:
 # difficulty のない個票は、従来どおり stage_role と priority で選ぶ。
 # - hard: Claude の opus。代わりは Claude の sonnet。
 # - medium: Claude の sonnet。代わりは Claude の opus。
-# - easy: ローカルの qwen。docs・src・tests の外を触らない小さな作業に限る。代わりは Claude の sonnet。
+# - easy: Claude の sonnet。代わりは Claude の opus。ローカルの qwen は時間がかかるため当面使わない（indie の依頼、2026-11-29）。
 # codex（sol）は 2026-11-21 から使えないため、routing から外した（indie の依頼）。
 routing:
   hard:
@@ -98,10 +124,10 @@ routing:
     fallback_executor_by: opus-executor
     fallback_reporter_by: sonnet-reporter
   easy:
-    executor_by: qwen-executor
+    executor_by: sonnet-executor
     reporter_by: gemma26-reporter
     on_rate_limit: fallback
-    fallback_executor_by: sonnet-executor
+    fallback_executor_by: opus-executor
     fallback_reporter_by: sonnet-reporter
 
 rate_limit_detection:

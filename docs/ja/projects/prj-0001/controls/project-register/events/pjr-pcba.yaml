@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_1479d81aa4cd46899631865c957beb51
+  ts: "2026-12-01T22:56:49Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 成果物リファレンスの表に、型（rulebook・sample・template・recipe）の列を生成する
+    - field: description
+      from: ""
+      to: deliverables-reference.md の表に ru・sa・te・re の型の列を足し、rulebook の frontmatter から生成して、どの型が整備されているかを一覧できるようにする
+    - field: input
+      from: ""
+      to: '["2026-12-02 に利用者から、どの型に sample・template・recipe が整備されているかを成果物リファレンスの表で一覧したいと要望があった","利用者が決めたこと（推奨案）は次のとおり。「型」の列を 1 つ足し、ru・sa・te・re の略語を文書へのリンクで並べる。無いものは —、not-needed は出さない。表の上に略語の凡例を置く。既存の「作成レシピ」の列は「型」の列にまとめて消す。列の中身は手で書かず、rulebook の frontmatter（sample・recipe・template）から生成し、古くなったら検査で分かるようにする","成果物リファレンスは手で書いた表で、rulebook へのリンクがある行は 87 行。rulebook は 115 件"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: commit_type
+      from: ""
+      to: feat
+    - field: commit_scope
+      from: ""
+      to: docs
+- v: 1
+  id: reg_269b08da5f024c6d8c18a707892df914
+  ts: "2026-12-01T22:57:32Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1479d81aa4cd46899631865c957beb51
+- v: 1
+  id: reg_e8d42b7bed834409af3db7795d9ae331
+  ts: "2026-12-01T23:03:19Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_269b08da5f024c6d8c18a707892df914
+- v: 1
+  id: reg_afa1c292714042c4b032cf80c9f3701c
+  ts: "2026-12-01T23:14:48Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_e8d42b7bed834409af3db7795d9ae331
+- v: 1
+  id: reg_f92d00f1e57141b5b6939d2ced0eb48a
+  ts: "2026-12-01T23:25:55Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_afa1c292714042c4b032cf80c9f3701c
+- v: 1
+  id: reg_a045948fcd284a89bfbbae99202b6ee7
+  ts: "2026-12-01T23:26:32Z"
+  action: start
+  actor: sonnet-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_f92d00f1e57141b5b6939d2ced0eb48a
+- v: 1
+  id: reg_b255b596f79649c7ba3f34f85bededb2
+  ts: "2026-12-01T23:29:44Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a045948fcd284a89bfbbae99202b6ee7
+- v: 1
+  id: reg_92322d4915ef4668b48fc187006a0eec
+  ts: "2026-12-01T23:43:13Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 手で書いた 5 列が 133 行すべてで変わらないこと、--check が Up to date を返すこと、build.integration.test.ts の通過、空のリポジトリでの index build・build の成功、統合後の exec smoke の成功を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 成果物リファレンスの表に rulebook の frontmatter から生成する型の列（ru・sa・te・re）を足し、index build で更新し index kata-column --check で古さを検査する。成果物リファレンスの無いリポジトリでは飛ばす
+  previous_event_id: reg_b255b596f79649c7ba3f34f85bededb2

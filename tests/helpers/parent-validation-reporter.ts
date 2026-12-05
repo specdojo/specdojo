@@ -5,7 +5,8 @@ import type { Reporter, TestModule } from "vitest/node";
 export default class ParentValidationReporter implements Reporter {
   private record(event: "start" | "end", module: TestModule): void {
     try {
-      const file = relative(process.cwd(), module.moduleId);
+      // Report `/`-separated paths on every platform, as the parent runner records them.
+      const file = relative(process.cwd(), module.moduleId).replaceAll("\\", "/");
       // The end event carries the file's own duration so the parent runner can record per-file times.
       const duration = event === "end" ? module.diagnostic?.().duration : undefined;
       const payload =

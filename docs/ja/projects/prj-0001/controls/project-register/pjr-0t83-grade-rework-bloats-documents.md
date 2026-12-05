@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-0t83-grade-rework-bloats-documents
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: done
   priority: medium
   owner: BA
   registered_at: "2026-11-16T22:28:27Z"
   due_on: "2026-12-31"
+  completed_at: "2026-11-29T21:26:48Z"
+  conclusion: grade の手直しの完了条件に直す範囲・大きさ・読みやすさ・止める条件を書く決まりを運用メモに足し、運用の記述を共通の正本への参照にする試行（8S4T）と展開の todo につないだ
   derived_from:
     - PJR-CPZH
   commit_type: docs
@@ -53,11 +55,49 @@ specdojo:
 | 依存事項 | grade の観点の定義（`pm-review-viewpoints.yaml`）、ドキュメントメタ情報標準、各 rulebook、型の確定（140）の進め方                                                                                                                                                                                                                                                                                                                                                        |
 | 完了条件 | 次の 4 つを満たす。(1) 手直しの完了条件の決まりが運用メモにある。(2) 運用の記述の正本と rulebook からの参照の形が決まり、sld で試した結果（大きさ、grade の結果、読みやすさの利用者の確認）が個票にある。(3) ほかの rulebook と sample へ広げる todo が起票されている。(4) CPZH と Y5AC で膨らんだ文書の扱い（作り直すか、そのままにするか）が決まっている                                                                                                               |
 
-## 5. 対応結果
+## 5. 作業内容
 
--
+| No  | 作業                                             | 担当 | 状態 | メモ                                                              |
+| --- | ------------------------------------------------ | ---- | ---- | ----------------------------------------------------------------- |
+| 1   | 手直しの完了条件と止め方を運用メモに書く         | BA   | done | 運用メモの「grade の指摘への手直しの範囲と止め方」へ追記          |
+| 2   | 共通の正本・sld の試行・観点の見直しを確認する   | BA   | done | PJR-8S4T・PJR-2Q0G の既存結果を下記に集約                         |
+| 3   | 他の型への展開項目が起票されていることを確認する | BA   | done | PJR-MNM5・PJR-DJZD・PJR-WYTX と既存の子 todo を確認。重複起票なし |
+| 4   | CPZH と Y5AC の文書の扱いを決める                | BA   | done | CPZH は 7WE7 の改訂版、Y5AC は現行版を維持する（理由は下記）      |
 
-## 6. 関連ドキュメント
+## 6. 対応結果
+
+### 6.1. 手直しの決まり
+
+2026-11-29、[[prj-0001:pm-orchestrator-playbook|運用メモ]] に、直す指摘の範囲、文書ごとの大きさの上限と計測方法、読みやすさの利用者確認、終了条件を書いた。完了条件の外の major は記録に留める一方、指定された合否条件を満たせない場合は利用者の判断へ戻す。既存の型の両文書を `pass` とする規則は維持した。
+
+### 6.2. 共通の正本と sld の試行
+
+共通の運用は [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]（承認・改訂・廃止・未決事項の引き継ぎ）と適用先のメンバー定義を正本とする。[[specdojo:sld-rulebook|sld-rulebook]] の全体方針にある「共通の運用」から参照し、sample には参照文も重ねない。文書の整形・lint はリポジトリの検証で扱い、業務の受入確認に入れない。型固有の判断・検証は残す。この境界と他の型への適用一覧は [[prj-0001:pjr-8s4t-sld-kata-slim-pilot|PJR-8S4T]] の対応結果を正とする。正本への追記は同項目で不要と確認済み。
+
+試行の結果（PJR-8S4T の記録から。今回の再 grade ではない）:
+
+- 大きさ: 空白と表の区切り行を除く文字数で、sample は 9,885 字から初回 5,928 字（60%）、利用者確認を反映した 3 回目は 5,879 字。rulebook は 24,503 B から初回 17,178 B、4 回目は 17,973 B。結論（保管場所・削除可否・復旧の経路など）は維持した。
+- grade: 初回の統合後は rulebook が needs-work 96・sample が pass 96。実行状態まで削除可とする例の誤りを直した後、最終は rulebook が pass 95・sample が pass 91。
+- 読みやすさ: 2026-11-22 の利用者の指摘で、隣接仕様の試験を外し、表が示す対応・確認内容を説明した。2026-11-23 に indie が 3・4 回目の 4 章を確認し OK とした（同個票の作業内容 No 12）。縮小だけで読みやすさの確認に代えていない。
+
+観点側は [[prj-0001:pjr-2q0g-grade-conciseness-metrics|PJR-2Q0G]] で見直し済み。共通レビュー観点一覧の `vp-po-decision-readiness`・`vp-ba-stakeholder-clarity` は文書の役割・承認の記載を求めず、`vp-arc-conciseness` は共通の運用の再掲を冗長と扱う。大きさの指標と減点の条件は [[specdojo:review-guide|レビューガイド]] を参照する。
+
+### 6.3. 他の型への展開
+
+展開先は起票済みの [[prj-0001:pjr-mnm5-kata-slim|PJR-MNM5]]（業務仕様までの rulebook・sample）、[[prj-0001:pjr-djzd-kata-slim-rulebook-recipe|PJR-DJZD]]（残りの rulebook・recipe）、[[prj-0001:pjr-wytx-kata-slim-sample-template|PJR-WYTX]]（sample・template）とする。todo は [[prj-0001:pjr-3mts-uis-open-document-by-id|PJR-3MTS]]（uis）や [[prj-0001:pjr-qwg7-kata-slim-mm-pr|PJR-QWG7]]（mm・pr）が起票・実施済み。完了条件 (3) はこれらの既存起票で満たし、同じ展開の todo は増やさない。展開全体の完了は本項目の終了条件に含めない。
+
+### 6.4. 膨らんだ文書の扱いと判断理由
+
+- CPZH の代替案比較は、[[prj-0001:pjr-7we7-comparison-of-alternatives-readability|PJR-7WE7]] で作り直した版を維持する。75,247 B から 29,903 B に縮小済みで、今回の `wc -c` でも 29,903 B。7WE7 の再 grade ではカタログの完了条件 4 件すべてを満たした。範囲外のセルごとの根拠を再び増やさない。
+- Y5AC の [[prj-0001:pm-quality-management-plan|品質管理計画]] は現行版を維持し、今回は作り直さない。現在 18,832 B。[[prj-0001:pjr-y5ac-pm-quality-management-plan-rework-grade-findings|PJR-Y5AC]] の最終記録は pass 100・完了条件 3 件すべて充足である。CPZH と異なり、追加した再観測と是正の手順はカタログの検証可能性の完了条件に対応していた。大きさだけを理由に戻すと判定に必要な手順を失うため、今後、利用者が読めない箇所や判断情報を失わずに削れる重複が具体化した時に、上記の決まりで範囲を定めて見直す。
+
+この扱いは executor の判断として記録した。既存の試行・起票・評価を再利用し、本項目では運用メモと本個票だけを変更する。新たな grade と保護された設定の変更は不要。残る作業は runner の検証・reporter の result 記入と、人による完了の判断である。
+
+### 6.5. CHANGELOG に書く事項
+
+なし（prj-0001 内の手直しの運用と既存対応の集約）。
+
+## 7. 関連ドキュメント
 
 - [[prj-0001:pjr-cpzh-prj-comparison-of-alternatives-rework-grade-findings]]
 - [[prj-0001:pjr-7we7-comparison-of-alternatives-readability]]

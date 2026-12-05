@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_25ec5d4b18c847a8a8ea6788750ad046
+  ts: "2026-12-01T19:31:45Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: schedule の review の段で grade の結果の書式がずれ、統合が非対象の変更で止まる
+    - field: description
+      from: ""
+      to: grade の書き出す YAML が prettier の書式と食い違うとき（値に `"` を含むとき）、prepare の commit は hook で整えた版になる一方、主の作業ツリーと review の worktree の index に整える前の版が残り、統合が非対象の変更として止まる。主の作業ツリーに残った版は、次の統合の妨げにもなる。
+    - field: input
+      from: ""
+      to: '["2026-12-02 の CDFD の track で、review のタスク T-CDFD-PROCESS-GROUPS-45EH・A9D5・VFFS が「integration failed uncommitted=1」で止まった。files は各タスクの grade の結果（cdfd-schedule・cdfd-register・cdfd-orchestrator）","止まった worktree では、HEAD（prepare の commit）と作業ツリーは prettier の書式（単引用符）、index は grade の書き出しの書式（二重引用符と escape）だった。主の作業ツリーにも同じ二重引用符の版が未 commit で残っていた","差分は、値に二重引用符を含む finding の anchor の 1 行だけだった。値に引用符を含まない文書の review は通った","オーケストレーターが worktree で restore --staged し、主の作業ツリーの残りを退避して消してから exec resume --task で統合した"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+- v: 1
+  id: reg_d76067e399524fddaba536494a04e8aa
+  ts: "2026-12-01T23:43:30Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: E338 の close の確かめによる
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: PJR-E338 で直した（grade の結果を prettier の API で整え、checkpoint の後に未 commit の版を残さない）
+  previous_event_id: reg_25ec5d4b18c847a8a8ea6788750ad046

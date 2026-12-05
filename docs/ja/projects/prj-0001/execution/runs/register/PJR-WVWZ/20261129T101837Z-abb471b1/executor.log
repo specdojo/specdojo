@@ -1,0 +1,17 @@
+sync の専用 worktree で `repos[].path` を解決できず `register ... --commit` が止まる不具合を直しました。直した内容は次のとおりです。
+
+- **path の解決:** `src/shared/specdojo-config.ts` で、`repos[].path` を主の作業ツリーから解決します。これは前回の実行で入れた変更です。
+- **失敗時の案内:** `src/shared/register-branch.ts` の `recoveryError` を変えました。記帳が残っていないときは「preserved locally」と案内せず、何も commit・push されていないと伝えます。remote のブランチが無いときは、今までどおり「create it from the project develop branch」の案内も出します。この案内を足したことで、落ちていた `stops with initialization guidance…` が通ります。
+- **追加したテスト:** `tests/src/register/register-branch.integration.test.ts` に 2 件足しました。
+  - sync を有効にし、主の作業ツリーから見た相対パス `../product-repo` の `repos` を宣言した一時リポジトリで `register add --commit` を実行します。remote の専用ブランチに個票が残ることを確かめます。
+  - 記帳が残っていない失敗のとき、`nothing was committed or pushed` と案内し、`preserved locally` とは案内しないことを確かめます。
+
+`npm run typecheck`、`npm run test:unit`(4866 件)、`register-branch.integration.test.ts`(26 件)は通りました。`npm run lint:ts` はエラー 0 です。警告は 45 件あり、その 1 つは `specdojo-config.ts` の `max-lines` です(1211 行で、目安の 1000 行を超えています)。
+
+「多リポジトリ task worktree の解決が変わらないこと」の専用テストは追加していません。既存の `tests/src/shared` のテストが通っていることで代えています。
+
+CHANGELOG に書く Fixed の文案は、個票の対応結果に記載済みです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"repos path の解決を主の作業ツリー基準に直し、記帳が残らない失敗の案内を直した。専用 worktree で repos を宣言した場合の commit と、案内文を確かめる統合テストを追加し、remote ブランチ欠落時の初期化案内を維持して既存テストを通した。","handoff":["多リポジトリ task worktree の解決が変わらないことの専用テストは追加していない。既存の tests/src/shared のテストが通っていることで代えた。","src/shared/specdojo-config.ts は max-lines の警告(1211 行)が出ている。分割は別項目で扱う。","CHANGELOG の Fixed 文案は個票の対応結果に記載済み。"],"validations":[{"command":"npm run typecheck","status":"passed","summary":"エラーなし"},{"command":"npm run lint:ts","status":"passed","summary":"エラー 0、警告 45 件(max-lines など)"},{"command":"npm run test:unit","status":"passed","summary":"276 ファイル 4866 件が通過"},{"command":"npx vitest run tests/src/register/register-branch.integration.test.ts","status":"passed","summary":"26 件が通過(追加 2 件と initialization guidance を含む)"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-wvwz-sync-worktree-repos-path.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-wvwz-sync-worktree-repos-path.md"},{"target":"src/shared/register-branch.ts","status":"changed","path":"src/shared/register-branch.ts"},{"target":"src/shared/specdojo-config.ts","status":"changed","path":"src/shared/specdojo-config.ts"},{"target":"tests/src/shared/specdojo-config-repos.test.ts","status":"changed","path":"tests/src/shared/specdojo-config-repos.test.ts"}]}
+</specdojo_executor_evidence>

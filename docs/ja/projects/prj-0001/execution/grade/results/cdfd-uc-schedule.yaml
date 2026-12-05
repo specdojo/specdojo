@@ -3,39 +3,39 @@ version: 1
 document: cdfd-uc-schedule
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-uc-schedule.md
 target: deliverable
-rubric: grade-rubric-v2
-verdict: pass
-score: 100
-graded_at: "2026-11-10T16:14:16.374Z"
-graded_by: flash-high-executor
-content_hash: c64e6c8be92f091bbaf4b739d9aa32b42b83bb4e24e5eb3ed65e0309a2ef38b9
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 81
+graded_at: "2026-11-30T16:07:09.990Z"
+graded_by: sol-review-executor
+content_hash: d9543d6eaeb0b9621b5d069fcc6239eeebeeeb8ad062045abde5f059f5dd1e3d
 source_hashes:
   catalog-entry: 105a8eb724c928570e05764305a506dee28941b9848b568317d13b87b21c5296
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:cdfd-overview: 0aecdaca4ce0a56ed8f672e9882bce4023abc8d4b6ec7cb5645fc181ca6ede74
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 04012afc4200d6818182c8456f8de807ea5bbe3f4471aa1ad474356633280281
+  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
 categories:
   purpose:
     score: 100
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
-    score: 100
+    score: 83
   consistency:
-    score: 100
+    score: 50
   architecture:
-    score: 100
+    score: 83
   usability:
-    score: 100
+    score: 75
   implementation:
     score: 100
   quality:
-    score: 100
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,20 +59,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -86,20 +86,20 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-qe-verifiability:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-readability:
     level: 4
     score: 100
   vp-ux-user-flow:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ux-language-consistency:
     level: 4
     score: 100
@@ -107,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -120,11 +120,145 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 0
+  major: 8
+  minor: 1
   note: 0
-findings: []
+findings:
+  - id: F001
+    severity: major
+    rule: vp-ba-requirements-completeness
+    line: 31
+    anchor: >-
+      | 3    | 実行サイクル（実行・評価・完了） | P-07〜P-08・P-11 | Do〜Action | PM が受入を担い task owner が実行計画に従って成果物を作成・更新し、editor から独立した
+      runner と QE が評価し、人間がマイルストーン・ゲート通過と完了可否を判断し、その確定に基づき完了記録を残して完成を確定（`status` の `ready`
+      更新）する。内部のプロセス・データストア読み書きは全体概要を正本とする。 | [[cdfd-overview\|概念データフロー図（全体概要）]] |
+    message: >-
+      P-07・P-08・P-11 が表でも図でも実行サイクル一つにまとめられ、各領域間の実行結果・評価要求・完了要求の受け渡しを確認できないため、DC-001
+      の領域単位の流れが不足している。共用領域の内部を実際に示す正本を定め、その表・図へ参照を接続する必要がある。
+    message_ja: >-
+      P-07・P-08・P-11 が表でも図でも実行サイクル一つにまとめられ、各領域間の実行結果・評価要求・完了要求の受け渡しを確認できないため、DC-001
+      の領域単位の流れが不足している。共用領域の内部を実際に示す正本を定め、その表・図へ参照を接続する必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 16
+    anchor: >-
+      ケース `C-02` は、schedule 系と実行サイクル（実行・評価・完了）の二つの区分を横断する。主経路は P-03 → P-04 → 実行サイクル（P-07〜P-08・P-11）の順に進み、P-09・P-10
+      は要求に応じて起動する提供経路とする。全体の調整は [[cdfd-overview|概念データフロー図（全体概要）]] の
+      Orchestrator（`P-14`）へ委ねる。複数の系統が共通して通る実行サイクルの内部は全体概要を正本とし、本書では 1 つのノードとして受け渡しの線だけを扱う。
+    message: >-
+      本書は実行サイクル内部の正本を cdfd-overview としているが、docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md の「2.
+      適用範囲」は内部処理・例外経路を詳細 CDFD へ委ね、同書の図も実行サイクルを一つに集約している。双方が詳細を相手へ委ねる状態を解消し、内部の読み書きと例外経路を保持する正本を一致させる必要がある。
+    message_ja: >-
+      本書は実行サイクル内部の正本を cdfd-overview としているが、docs/ja/product/010-business-specs/010-data-flow/cdfd-overview.md の「2.
+      適用範囲」は内部処理・例外経路を詳細 CDFD へ委ね、同書の図も実行サイクルを一つに集約している。双方が詳細を相手へ委ねる状態を解消し、内部の読み書きと例外経路を保持する正本を一致させる必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: major
+    rule: vp-arc-technical-constraints
+    line: 53
+    anchor: >-
+      | 実行記録             | P-09、P-10、実行サイクル（P-07〜P-08・P-11）             | 実行サイクルが
+      result・evidence・検証結果・実行状態および人間の確定に基づく完了記録を更新する。P-09・P-10 が記録済みの状態・結果を参照する。  |
+    message: >-
+      実行記録・成果物・評価結果の読み書きを実行サイクル全体へ割り当てており、P-07・P-08・P-11 のどこが各記録を更新するか、grade
+      の評価結果をどのレビューで照合して確定するかを識別できない。各領域の読み書き主体と評価・レビュー確定の分担を、参照可能な共用領域の正本に示す必要がある。
+    message_ja: >-
+      実行記録・成果物・評価結果の読み書きを実行サイクル全体へ割り当てており、P-07・P-08・P-11 のどこが各記録を更新するか、grade
+      の評価結果をどのレビューで照合して確定するかを識別できない。各領域の読み書き主体と評価・レビュー確定の分担を、参照可能な共用領域の正本に示す必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 137
+    anchor: "event: {"
+    message: >-
+      図5.2の137〜144行の event、図5.7の464〜471行の event と480〜487行の store_transaction、図5.8の523〜538行の event と store_master
+      は使用されていない。これらの class 定義を削除すれば、描画と判断情報を変えずに雛形の残存部分を減らせる。
+    message_ja: >-
+      図5.2の137〜144行の event、図5.7の464〜471行の event と480〜487行の store_transaction、図5.8の523〜538行の event と store_master
+      は使用されていない。これらの class 定義を削除すれば、描画と判断情報を変えずに雛形の残存部分を減らせる。
+    cause:
+      type: document
+  - id: F005
+    severity: major
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 概念データフロー図（スケジュール計画から完了まで）"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 3.71 倍（13,153 字、sample は 3,549 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:cdfd-uc-sample）の 3.71 倍（13,153 字、sample は 3,549 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F006
+    severity: major
+    rule: vp-qe-done-criteria
+    line: 31
+    anchor: >-
+      | 3    | 実行サイクル（実行・評価・完了） | P-07〜P-08・P-11 | Do〜Action | PM が受入を担い task owner が実行計画に従って成果物を作成・更新し、editor から独立した
+      runner と QE が評価し、人間がマイルストーン・ゲート通過と完了可否を判断し、その確定に基づき完了記録を残して完成を確定（`status` の `ready`
+      更新）する。内部のプロセス・データストア読み書きは全体概要を正本とする。 | [[cdfd-overview\|概念データフロー図（全体概要）]] |
+    message: >-
+      DC-001〜DC-003
+      が要求する領域別の流れ、読み書きとレビュー・gradeの分担、検証失敗・レビュー差し戻しの戻り先が本文では確認できず、参照先にも詳細がない。共用領域の正本を整備して参照を成立させ、これらの未充足条件を確認できる状態にする必要がある。
+    message_ja: >-
+      DC-001〜DC-003
+      が要求する領域別の流れ、読み書きとレビュー・gradeの分担、検証失敗・レビュー差し戻しの戻り先が本文では確認できず、参照先にも詳細がない。共用領域の正本を整備して参照を成立させ、これらの未充足条件を確認できる状態にする必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 504
+    anchor: >-
+      凡例は [[cdfd-overview|概念データフロー図（全体概要）]]
+      の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。P-03・P-04・実行サイクル・成果物カタログを「管理対象の確定から成果物カタログの整備まで」「スケジュール戦略からタスクと実行計画の展開まで」「完了判断と完了記録」と共有する。実行サイクル内部（`P-07`・`P-08`・`P-11`）の例外戻り（検証失敗・レビュー差し戻し）と内部の再試行手順は全体概要を参照する。
+    message: 検証失敗・レビュー差し戻しを全体概要へ委ねているが、同書には該当する戻りの図がなく、返す情報・補完する領域・再提示先を確認できない。また、依存未解決時の待機と依存定義の不整合による再計画も区別されていないため、これらの分岐と戻り先を共用領域の正本で明示する必要がある。
+    message_ja: 検証失敗・レビュー差し戻しを全体概要へ委ねているが、同書には該当する戻りの図がなく、返す情報・補完する領域・再提示先を確認できない。また、依存未解決時の待機と依存定義の不整合による再計画も区別されていないため、これらの分岐と戻り先を共用領域の正本で明示する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: major
+    rule: vp-ux-user-flow
+    line: 504
+    anchor: >-
+      凡例は [[cdfd-overview|概念データフロー図（全体概要）]]
+      の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。P-03・P-04・実行サイクル・成果物カタログを「管理対象の確定から成果物カタログの整備まで」「スケジュール戦略からタスクと実行計画の展開まで」「完了判断と完了記録」と共有する。実行サイクル内部（`P-07`・`P-08`・`P-11`）の例外戻り（検証失敗・レビュー差し戻し）と内部の再試行手順は全体概要を参照する。
+    message: 検証失敗やレビュー差し戻しを調べる読者を全体概要へ誘導しているが、その文書にも該当する詳細がないため、戻り先を探す導線が途切れる。例外経路を実際に掲載する文書と節を参照先として示す必要がある。
+    message_ja: 検証失敗やレビュー差し戻しを調べる読者を全体概要へ誘導しているが、その文書にも該当する詳細がないため、戻り先を探す導線が途切れる。例外経路を実際に掲載する文書と節を参照先として示す必要がある。
+    cause:
+      type: document
+  - id: F009
+    severity: major
+    rule: vp-ops-operability
+    line: 504
+    anchor: >-
+      凡例は [[cdfd-overview|概念データフロー図（全体概要）]]
+      の「凡例（本プロダクト共通）」を参照し、通常線は情報の流れを表し、物の流れは対象外とする。P-03・P-04・実行サイクル・成果物カタログを「管理対象の確定から成果物カタログの整備まで」「スケジュール戦略からタスクと実行計画の展開まで」「完了判断と完了記録」と共有する。実行サイクル内部（`P-07`・`P-08`・`P-11`）の例外戻り（検証失敗・レビュー差し戻し）と内部の再試行手順は全体概要を参照する。
+    message: 検証失敗・レビュー差し戻し後に、どの領域が修正を引き受け、何を再提示して評価・完了照合へ戻すかが本文にも指定された正本にもないため、停止後の作業を引き継げない。操作手順ではなく、修正対象・返す情報・再評価先の業務経路を共用領域の正本に示す必要がある。
+    message_ja: 検証失敗・レビュー差し戻し後に、どの領域が修正を引き受け、何を再提示して評価・完了照合へ戻すかが本文にも指定された正本にもないため、停止後の作業を引き継げない。操作手順ではなく、修正対象・返す情報・再評価先の業務経路を共用領域の正本に示す必要がある。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 4
+  satisfied: 1
   total: 4
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-002:
+      - ARC
+    DC-003:
+      - QE
   detail_ref: cdfd-uc-schedule-grade-criteria
+size_metrics:
+  characters: 13153
+  sample: specdojo:cdfd-uc-sample
+  sample_characters: 3549
+  sample_ratio: 3.71
+  operations_characters: 0
+  operations_ratio: 0

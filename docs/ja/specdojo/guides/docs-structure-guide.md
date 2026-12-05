@@ -24,34 +24,34 @@ SpecDojoで扱うドキュメントの全体構成について、以下のガイ
 
 **次に読む文書**
 
-- 要求・要件・仕様・設計・実装の違いは [要求から実装までの考え方](../philosophy/needs-to-implementation-philosophy.md) を参照してください。
-- トラックの構成と実行順序は [トラック設計ガイド](track-design-guide.md)、各成果物の目的は [成果物リファレンス](../references/deliverables-reference.md) を参照してください。
-- ファイル単位の完全なディレクトリ構成は [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) を参照してください。
+- 要求・要件・仕様・設計・実装の違いは [[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]] を参照してください。
+- トラックの構成と実行順序は [[specdojo:track-design-guide|トラック設計ガイド]]、各成果物の目的は [[specdojo:deliverables-reference|成果物リファレンス]] を参照してください。
+- ファイル単位の完全なディレクトリ構成は [[specdojo:directory-layout-reference|ディレクトリレイアウトリファレンス]] を参照してください。
 
 **この文書が扱わないこと**
 
 - 要求・要件・仕様・設計・実装の定義そのもの
 - プロジェクトで成果物を選定・検討する順序や GO/NOT GO の判断
-- Schedule 上の詳細な実行順序・担当者・日付・反復（構造的な関係ではなく運用の詳細は [Schedule設計ガイド](schedule-design-guide.md) / [Schedule実行運用ガイド](schedule-operation-guide.md) を参照）
+- Schedule 上の詳細な実行順序・担当者・日付・反復（構造的な関係ではなく運用の詳細は [[specdojo:schedule-design-guide|Schedule設計ガイド]] / [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]] を参照）
 
 本書の分類と構成は、文書の管理単位と配置を表します。開発工程や成果物の作成順を表すものではありません。
 
 目的に応じて、最初から全章を読む必要はありません。
 
-| 確認したいこと                    | 読む章                                                                            |
-| --------------------------------- | --------------------------------------------------------------------------------- |
-| 文書の分類と責任の考え方          | `SpecDojoで扱うドキュメントの全体構成`〜`ドキュメントオーナー`                    |
-| 成果物・DCT・Schedule・execの関係 | `成果物と型の関係`〜`成果物カタログ・Schedule・実行管理の関係`                    |
-| ディレクトリの命名・構成方針      | `ディレクトリ・ファイルの命名ルール` 以降                                         |
-| プロダクトと別リポジトリで運用    | `別リポジトリ構成`                                                                |
-| ファイル単位の完全な配置一覧      | [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) |
+| 確認したいこと                    | 読む章                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| 文書の分類と責任の考え方          | `SpecDojoで扱うドキュメントの全体構成`〜`ドキュメントオーナー`              |
+| 成果物・DCT・Schedule・execの関係 | `成果物と型の関係`〜`成果物カタログ・Schedule・実行管理の関係`              |
+| ディレクトリの命名・構成方針      | `ディレクトリ・ファイルの命名ルール` 以降                                   |
+| プロダクトと別リポジトリで運用    | `別リポジトリ構成`                                                          |
+| ファイル単位の完全な配置一覧      | [[specdojo:directory-layout-reference\|ディレクトリレイアウトリファレンス]] |
 
 ## 1. SpecDojoで扱うドキュメントの全体構成
 
-- SpecDojo は、1つの SpecDojo Unit で1つのプロダクト文脈を扱うことを基本とします。SpecDojo Unit とは、プロダクトドキュメント、プロジェクトドキュメント、型（Kata）をまとめて扱う論理的な管理境界です。
-- 1つの SpecDojo Unit には、対象プロダクトを構築・改修するための複数のプロジェクトが存在します。プロジェクトごとにプロジェクトドキュメントを作成します。
-- 既定の別リポジトリ構成では、プロダクトドキュメントをプロダクトリポジトリへ、プロジェクトドキュメントと型をプロジェクトリポジトリへ置きます。同一リポジトリ構成では、これらを1つのリポジトリの `docs/` ルートに置きます。
-- 1つのリポジトリで複数プロダクトを扱う場合は、プロダクトごとに文書の管理境界を分け、それぞれを独立した SpecDojo Unit として扱います。
+- SpecDojo Unit とは、1つのプロジェクトリポジトリ（1つの `docs/` ルート）にまとめるプロジェクトドキュメントと型（Kata）の管理境界です。SpecDojo CLI の実行、doc index の生成、成果物IDの一意性は Unit を単位とします。
+- 1つの SpecDojo Unit には複数のプロジェクトが存在し、プロジェクトごとにプロジェクトドキュメントを作成します。
+- Unit とプロダクトは 1 対 1 ではありません。各プロジェクトは `.specdojo/specdojo.config.json` の `repos` で、変更するプロダクトリポジトリを宣言します。同じプロダクトを複数のプロジェクトから管理することも、別のプロダクトを管理するプロジェクトを同じ Unit に足すこともできます（例: `app1-specdojo/` の prj-0001 と prj-0002 が `app1/` を、prj-0003 が `app1-lp/` を管理する）。
+- 既定の別リポジトリ構成では、プロダクトドキュメントを各プロダクトリポジトリへ、プロジェクトドキュメントと型をプロジェクトリポジトリへ置きます。同一リポジトリ構成では、プロダクトドキュメントも Unit の `docs/` ルートに置きます。
 - 成果物IDは、原則として SpecDojo Unit 内で一意にします。複数の SpecDojo Unit を横断して扱う場合は、必要に応じて Unit ID と成果物IDの組み合わせで識別します。
 
 ### 1.1. 構成の選び方
@@ -59,6 +59,8 @@ SpecDojoで扱うドキュメントの全体構成について、以下のガイ
 利用プロジェクトでは、SpecDojo の成果物更新、登録簿の状態遷移、exec の実行記録をプロダクトの Git 履歴から分離する **別リポジトリ構成を既定**とします。成果物と実装が同じ変更で動き、履歴も一体として扱う必要がある場合に限り、同一リポジトリ構成を選びます。CLI はどちらの構成も許容し、この選択を強制しません。
 
 別リポジトリ構成の配置と現行実装の制約は `別リポジトリ構成` を参照してください。
+
+翻訳を作成・更新するときは、確認した正本のファイル全体の SHA-256 と翻訳日を `translated_from` に記録します。古さの一覧と確認方法は [[specdojo:command-reference|コマンドリファレンス]] の `index stale-translations` を参照してください。
 
 ## 2. ドキュメントの分類
 
@@ -102,7 +104,7 @@ SpecDojoで扱うドキュメントの全体構成について、以下のガイ
 | ビジネスオーナー | 🧭   | BO   | 最終的な価値判断の主体     |
 | エンジニア       | ⚙️   | EN   | 技術的実現と品質判断の主体 |
 
-実際の責任は Role code で定義します。🧭 は主に `PO` / `BA`、⚙️ は主に `ARC` / `DEV` / `QE` に対応しますが、プロジェクトごとの責務分担を正とします。Role、Member、Task owner の定義は [人と組織の定義標準](../standards/people-and-organization-definition-standard.md) を参照してください。
+実際の責任は Role code で定義します。🧭 は主に `PO` / `BA`、⚙️ は主に `ARC` / `DEV` / `QE` に対応しますが、プロジェクトごとの責務分担を正とします。Role、Member、Task owner の定義は [[specdojo:people-and-organization-definition-standard|人と組織の定義標準]] を参照してください。
 
 ## 4. ドキュメントの構成
 
@@ -202,7 +204,7 @@ flowchart TB
 
 ## 5. 成果物と型の関係
 
-成果物と、その作成を支援する型（Kata、philosophy / standard / rulebook / recipe / template / sample / guide / reference）の関係、各種別の役割、成果物への紐付け方（解決の仕組み）は [型の構成ガイド](practice-system-composition-guide.md) を正本とします。`approach` に応じた rulebook / recipe / sample / template の参照方針は [実践の進め方ガイド](ryu-guide.md) を参照してください。
+成果物と、その作成を支援する型（Kata、philosophy / standard / rulebook / recipe / template / sample / guide / reference）の関係、各種別の役割、成果物への紐付け方（解決の仕組み）は [[specdojo:practice-system-composition-guide|型の構成ガイド]] を正本とします。`approach` に応じた rulebook / recipe / sample / template の参照方針は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
 
 ## 6. 成果物カタログ・Schedule・実行管理の関係
 
@@ -220,7 +222,7 @@ flowchart TB
             └─ タスク（成果物×フェーズ の実行アトム）
 ```
 
-内容分類軸は成果物の性質を表す静的な分類で、実行順序を固定しません。実行管理軸は、成果物をいつ・どの単位でまとめて進めるかを表す動的な管理構造です。要求・要件・仕様・設計・実装の違いは [要求から実装までの考え方](../philosophy/needs-to-implementation-philosophy.md) を参照してください。
+内容分類軸は成果物の性質を表す静的な分類で、実行順序を固定しません。実行管理軸は、成果物をいつ・どの単位でまとめて進めるかを表す動的な管理構造です。要求・要件・仕様・設計・実装の違いは [[specdojo:needs-to-implementation-philosophy|要求から実装までの考え方]] を参照してください。
 
 ### 6.1. dct・sch・execの対応
 
@@ -235,7 +237,7 @@ flowchart TB
 | 実行イベント        | claim / complete / block などの実行履歴を表す                        | `execution/exec/events/`                                 |
 | 実行生成物          | Ready、状態スナップショット、クリティカルパスなどを表す              | `execution/generated/`                                   |
 
-実行記録は次の配置で保持します。出どころは `register`・`schedule`・`job` です。項目 ID と run ID の決め方は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
+実行記録は次の配置で保持します。出どころは `register`・`schedule`・`job` です。`<run ID>` の段は項目 ID を繰り返さない `<UTC>-<rand>` で、リポジトリの根から 200 文字以内を目安にします。項目 ID と run ID の決め方、長さの目安と旧名のディレクトリの移し方は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ```text
 execution/
@@ -245,7 +247,8 @@ execution/
     evidence.json
     pipeline-state.json
     executor.log
-    reporter.log
+    reporter-attempt-<n>.stdout.log
+    reporter-attempt-<n>.stderr.log
   conventions/
   exec/events/
   grade/results/
@@ -275,7 +278,7 @@ flowchart LR
   DEL --> TASK
 ```
 
-成果物カタログと Schedule の関係、タスク設計は [Schedule設計ガイド](schedule-design-guide.md)、schedule実行の運用は [Schedule実行運用ガイド](schedule-operation-guide.md)、plan と result の管理は [plan/resultライフサイクルガイド](plan-result-lifecycle-guide.md) を参照してください。
+成果物カタログと Schedule の関係、タスク設計は [[specdojo:schedule-design-guide|Schedule設計ガイド]]、schedule実行の運用は [[specdojo:schedule-operation-guide|Schedule実行運用ガイド]]、plan と result の管理は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
 ## 7. ディレクトリ・ファイルの命名ルール
 
@@ -286,6 +289,8 @@ idと対応させない場合（日本語名称を使用する場合等）は、
 
 - `NNN-` 番号あり: 改訂しながら育てる計画・設計文書等のツリー。読む順序に意味があり、番号で表します（例: `020-project-definition/`）。
 - 番号なし: プロジェクトやプロダクト全体を横断する台帳・記録・実行状態。件数が時系列で増え、読む順序を持たず、`.specdojo/specdojo.config.json` からパスで直接参照されます（例: `controls/`、`execution/`）。
+
+版ごとの移行ガイドは作りません。各版の移行の注意は `CHANGELOG.md` の「移行の注意」に書きます（[[specdojo:release-v0-3-0-migration-guide]] は非推奨）。
 
 ## 8. プロジェクトドキュメントの構成
 
@@ -319,7 +324,7 @@ idと対応させない場合（日本語名称を使用する場合等）は、
 
 派生ビューは `controls/generated/`、`schedule/generated/` など横断ディレクトリの直下に置きます。旧 sch-assessment は廃止済みのため、専用のサブディレクトリは作りません。routine の状態・履歴・lock は [[specdojo:routine-operation-guide|routine 運用ガイド]] に従って Git の外の端末側へ保存し、exec の lock は Git が無視する `execution/exec/.locks/` に置きます。
 
-再利用可能なJob Definitionは`jobs/`、各回のjob runは`execution/jobs/`へ置きます。詳細は[Job実行設計](../../product/040-system-design/sysd-job-execution.md)を参照してください。
+再利用可能なJob Definitionは`jobs/`、各回のjob runは`execution/jobs/`へ置きます。詳細は[[sysd-job-execution|Job実行設計]]を参照してください。
 
 ### 8.2. ディレクトリ構成の概観
 
@@ -338,11 +343,11 @@ projects/<prj-id>/
 ├── schedule/                   # Schedule（sch-*.yaml）
 ├── routines/                   # 定期実行ルーチン（rtn-*.yaml）
 ├── jobs/                       # 再利用可能なJob Definition（job-*.yaml）
-├── execution/                  # 実行管理（plans / results / events / generated）
+├── execution/                  # 実行管理（runs / exec/events / grade / jobs / generated）
 └── reporting/                  # レポート（進捗報告・議事録）
 ```
 
-ファイル単位の完全なツリーは [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) の `プロジェクトドキュメントの構成` を参照してください。
+ファイル単位の完全なツリーは [[specdojo:directory-layout-reference|ディレクトリレイアウトリファレンス]] の `プロジェクトドキュメントの構成` を参照してください。
 
 `reporting/progress-reports/` は週報などの成果物を初めて保存するときに作成します。job・routine の定義を置くだけでは作成されません。agent 型 job は作業指示を exec plan に展開し、報告本文と保存先ディレクトリの作成を agent が行います。出力先は project の `base_path` からの相対パスです。
 
@@ -373,7 +378,7 @@ product/
 └── 090-operations/                   # 運用（方針・設計・手順）
 ```
 
-ファイル単位の完全なツリーは [ディレクトリレイアウトリファレンス](../references/directory-layout-reference.md) の `プロダクトドキュメントの構成` を参照してください。
+ファイル単位の完全なツリーは [[specdojo:directory-layout-reference|ディレクトリレイアウトリファレンス]] の `プロダクトドキュメントの構成` を参照してください。
 
 ## 10. 別リポジトリ構成
 
@@ -416,7 +421,7 @@ VS Code でプロジェクトリポジトリとプロダクトリポジトリを
 
 `app1-specdojo/` には `docs/ja/projects/` と `docs/ja/specdojo/` を置きます。前者はプロジェクト固有の目的・判断・計画・実行記録、後者は SpecDojo が配布する型と、種類ディレクトリ配下の authority サブディレクトリに置く利用者作成の rulebook / recipe / sample / template です。この境界により、プロダクトの内容と同じ revision が必要な文書は `app1/`、SpecDojo の記帳と再利用可能な型は `app1-specdojo/` の履歴に残ります。
 
-プロダクト文書の catalog `base_path` を別リポジトリへ解決する機能と、[[prj-0001:pjr-xkks-grade-sidecar|PJR-XKKS grade result のサイドカー化]] で定める成果物へ書き込まない grade 運用は、プロダクト文書を成果物として管理する場合の前提です。exec はプロダクト文書をファイルとして変更・統合できますが、catalog・grade・doc index の対象にはしません。
+プロダクト文書の catalog `base_path` を別リポジトリへ解決する機能と、成果物へ書き込まず、結果を文書別のサイドカー（`execution/grade/results/`）へ保存する grade 運用は、プロダクト文書を成果物として管理する場合の前提です。exec はプロダクト文書をファイルとして変更・統合できますが、catalog・grade・doc index の対象にはしません。
 
 ### 10.4. 現行実装の境界
 
@@ -505,11 +510,11 @@ rebase や squash により commit hash は変わるため、統合後の commit
 3. 統合後の app リポジトリで次を実行し、統合先ブランチから到達可能な commit が表示されることを
    確認する。
 
-```bash
-git log <target-branch> --grep='^Refs: prj-0001:PJR-XXXX$' --format='%H %s'
-```
+   ```bash
+   git log <target-branch> --grep='^Refs: prj-0001:PJR-XXXX$' --format='%H %s'
+   ```
 
-1. 表示された最終 hash と PR 番号または URL を result へ記録する。対象 commit が表示されなければ、
+4. 表示された最終 hash と PR 番号または URL を result へ記録する。対象 commit が表示されなければ、
    SpecDojo 側を統合せず、app 側のトレースキーを是正する。
 
 修飾形を導入する前の履歴も含めて検索する場合は、修飾なしの `Refs: PJR-XXXX` も対象にします。修飾なしの ID は別のプロジェクトの同じ ID にも一致し得るため、表示された commit がどのプロジェクトの項目かを result や期間で確かめます。
@@ -521,6 +526,16 @@ git log <target-branch> -E --grep='^Refs: (prj-0001:)?PJR-XXXX$' --format='%H %s
 この確認により、rebase や squash で hash が変わっても item ID から app の到達可能な履歴を検索
 できます。PR は squash 後の commit とレビュー経緯を結ぶ補助参照、hash は確認時点を固定する補助値
 です。
+
+merge の方式ごとに、`Refs:` と記録した SHA の残り方は次のとおりです。
+
+| merge の方式 | `Refs:`（プロダクト → プロジェクト）                                                                     | 記録した SHA（プロジェクト → プロダクト）                 |
+| ------------ | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| merge commit | 残る                                                                                                     | 統合先の祖先として残る                                    |
+| rebase merge | exec branch 上の commit の `Refs:` は残る。runner の merge commit は直線化で落ちる                       | SHA が変わると先祖ではなくなる                            |
+| squash merge | GitHub の設定次第。「Pull request title」だけでは消え、「Pull request title and commit details」なら残る | 統合先の祖先ではなくなる。GitHub では PR の参照から辿れる |
+
+squash merge を使う場合は、squash の commit メッセージに `Refs:` の行を残す設定（GitHub で「Pull request title and commit details」を選ぶなど）にします。`Refs: <project-id>:<item-id>` が消えると追跡が切れるためです。
 
 #### 10.5.2. 逆参照の範囲
 
@@ -561,7 +576,7 @@ app1-specdojo-worktrees/
 統合は次の順序で行います。
 
 1. 全リポジトリで commit 対象を commit し、merge するリポジトリでは merge 可否、`branch-only` では exec worktree に未 commit の変更が無いことを事前に検査する。1つでも検査に失敗したリポジトリがあれば、どのリポジトリも統合しない。
-2. 宣言順にプロダクトを処理する。`repos[].integration_strategy` が `merge`（既定）の場合は exec branch を統合先ブランチへ merge commit で統合し、`branch-only` の場合は merge せず exec branch を保持する。プロダクト側の commit と merge commit には `Refs: <project-id>:<item-id>` を付ける（register 項目の場合）。
+2. 宣言順にプロダクトを処理する。`repos[].integration_strategy` が `merge`（既定）の場合は exec branch を統合先ブランチへ merge commit で、`ff` の場合は早送りだけで統合し、`branch-only` の場合は merge せず exec branch を保持する。プロダクト側の commit と merge commit には `Refs: <project-id>:<item-id>` を付ける（register 項目の場合）。
 3. プロダクトの trace key、exec branch 名、状態、統合先の commit snapshot を、プロジェクト側の result 本文へ記録する（register 項目の場合）。`branch-only` は未統合と明示し、統合先の snapshot と PR は `not applicable` とする。
 4. プロジェクトの exec branch を `app1-specdojo/` の統合先ブランチへ統合する。
 5. 処理成功後に全リポジトリの worktree を撤去する。`merge` の exec branch とプロジェクトの exec branch は削除し、`branch-only` の exec branch は変更の有無によらず残す。

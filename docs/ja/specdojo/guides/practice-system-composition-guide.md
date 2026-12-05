@@ -24,14 +24,14 @@ SpecDojo の型（Kata、成果物の作成を支援する文書群）が、ど�
 
 **次に読む文書**
 
-- `approach` に応じた rulebook / recipe / sample / template の参照方法は [実践の進め方ガイド](ryu-guide.md) を参照してください。
-- 文書の分類・ライフサイクル・配置は [ドキュメント構成ガイド](docs-structure-guide.md) を参照してください。
+- `approach` に応じた rulebook / recipe / sample / template の参照方法は [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+- 文書の分類・ライフサイクル・配置は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] を参照してください。
 
 ## 1. 型とは
 
 SpecDojo は、成果物（プロダクトとプロジェクトの内容そのもの）と、その作成を支援する文書群を分けて管理します。後者を型（Kata）と呼びます。
 
-型は成果物を再掲するものではなく、成果物を「なぜ・何を・どう書くか」を支える別の役割を担います。本書は型の構成の正本であり、[全体概要ガイド](specdojo-overview-guide.md) の `型の役割` は本書の概要にあたります。
+型は成果物を再掲するものではなく、成果物を「なぜ・何を・どう書くか」を支える別の役割を担います。本書は型の構成の正本であり、[[specdojo:specdojo-overview-guide|全体概要ガイド]] の `型の役割` は本書の概要にあたります。
 
 npm package が所有する型の文書は、package ごとの authority を ID に付けます。SpecDojo core は `specdojo:`、業界固有の variant package は `construction-dojo:` などを使用します。authority は論理IDにだけ含め、ファイル名には含めません。利用プロジェクトへコピーした標準文書を override する場合は同じ完全IDを維持し、独自文書を追加する場合は別IDを付けます。
 
@@ -43,7 +43,9 @@ SpecDojo core の rulebook / standard / recipe / sample / template は、npm pac
 
 文書 ID のインデックスは、利用リポジトリの `docs/` と、resolver が返す package ルート配下の上記 5 種別のディレクトリを別スコープとして走査します。同一スコープ内で同じ ID が複数のファイルにあればエラーです。利用リポジトリと package の間で同じ ID がある場合は正常な override として利用リポジトリ側を採用します。どちらにも存在しない ID は未解決のままです。
 
-0.4.4 では移行互換として旧 `docs/ja/kata/<種類>s/` も読みます。旧配置を見つけた場合は authority サブディレクトリへの移動を案内し、新旧に同じ ID がある場合は新配置を優先して警告します。
+旧 `docs/ja/kata/<種類>s/` も移行互換として読みます。旧配置を見つけた場合は authority サブディレクトリへの移動を案内し、新旧に同じ ID がある場合は新配置を優先して警告します。
+
+上記の `docs/ja/specdojo/` は既定の言語 `ja` の配置です。設定の `kata_locale` で `en` を選ぶと `docs/en/specdojo/` の同じ ID・同じ相対パスの文書を先に探し、無ければ `ja` に戻ります。詳細は [[specdojo:specdojo-config-reference|設定リファレンス]] を参照してください。
 
 package の探索では `node_modules` 全体を再帰走査せず、resolver が返した SpecDojo package の対象ディレクトリだけを読みます。この解決結果は CLI の wikilink とカタログ検証に使います。VitePress で package 側文書を配信するためのステージングは、docs サイトのビルド責務として別に扱います。
 
@@ -105,13 +107,13 @@ flowchart TB
 
 ## 4. 実践の型サブセットと活用
 
-exec plan が実行時に参照するのは、型のうち rulebook / recipe / sample / template の4種（実践の型）です。これらをどこまで参照するか（`approach` に応じた参照方針）は [実践の進め方ガイド](ryu-guide.md) を正本とします。
+exec plan が実行時に参照するのは、型のうち rulebook / recipe / sample / template の4種（実践の型）です。これらをどこまで参照するか（`approach` に応じた参照方針）は [[specdojo:ryu-guide|実践の進め方ガイド]] を正本とします。
 
 philosophy / standard は全体に効く前提・共通規約として常に踏まえ、guide / reference は個別成果物に紐づかない横断文書として理解と参照に使います。
 
 ## 5. 関連ドキュメント
 
-- [全体概要ガイド](specdojo-overview-guide.md): 成果物・型・技を含む SpecDojo 全体像
-- [実践の進め方ガイド](ryu-guide.md): `approach` に応じた実践の型の参照方法
-- [ドキュメント構成ガイド](docs-structure-guide.md): 文書の分類、命名、ディレクトリ配置
-- [ドキュメントメタ情報標準](../standards/document-metadata-standard.md): 各種別の Frontmatter 規約
+- [[specdojo:specdojo-overview-guide|全体概要ガイド]]: 成果物・型・技を含む SpecDojo 全体像
+- [[specdojo:ryu-guide|実践の進め方ガイド]]: `approach` に応じた実践の型の参照方法
+- [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]: 文書の分類、命名、ディレクトリ配置
+- [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]]: 各種別の Frontmatter 規約

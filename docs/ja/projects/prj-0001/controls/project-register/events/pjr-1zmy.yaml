@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_631e45c9bf644a8a81e74184c132221a
+  ts: "2026-11-29T01:12:46Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: オーケストレーターの引き継ぎ（2026-11-29 01:12 UTC）
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: type
+      from: ""
+      to: handoff
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+- v: 1
+  id: reg_57e5902c96fa46019e2d611563c6a4bb
+  ts: "2026-11-29T01:13:25Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "引き継ぎ元と先" updated
+  changes:
+    - field: section
+      from: ""
+      to: 引き継ぎ元と先
+    - field: description
+      from: _TODO_
+      to: "- 引き継ぎ元: 2026-11-28〜29 の対話のオーケストレーターのセッション（Claude Code、Opus 5.5）。PJR-8NRN を受け取り、夜の列と朝の手直しまで行った。PJR-06Y5 はこのセッションが書き、この handoff で置き換えた。 - 引き継ぎ先: 次のオーケストレーターのセッション（LLM は問わない）。受け取ったら、受け取った主体を `--by` にして close する。"
+  previous_event_id: reg_631e45c9bf644a8a81e74184c132221a
+- v: 1
+  id: reg_ee2079fd88594437946e7dfeebefd8dd
+  ts: "2026-11-29T01:14:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "有効な承認の範囲" updated
+  changes:
+    - field: section
+      from: ""
+      to: 有効な承認の範囲
+  previous_event_id: reg_57e5902c96fa46019e2d611563c6a4bb
+- v: 1
+  id: reg_ede2f48c71ca4511a4c2087ab00a4bcc
+  ts: "2026-11-29T01:14:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "注意点" updated
+  changes:
+    - field: section
+      from: ""
+      to: 注意点
+  previous_event_id: reg_ee2079fd88594437946e7dfeebefd8dd
+- v: 1
+  id: reg_a2e129414e844b2eae54861a97afdade
+  ts: "2026-11-29T01:15:22Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "関連ドキュメント" updated
+  changes:
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_ede2f48c71ca4511a4c2087ab00a4bcc

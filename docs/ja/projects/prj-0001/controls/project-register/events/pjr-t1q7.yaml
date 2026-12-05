@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_5f6a6ec5caf9424695d7101422765938
+  ts: "2026-12-01T21:37:31Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 親の検証の test-unit を関係するテストだけにし、図の lint を文書を変えた run だけにする
+    - field: description
+      from: ""
+      to: exec-defaults.yaml の parent\_validations で test-unit に related を付け、lint-mermaid・lint-d2 に paths を付けて、コードを変えた run の親の検証を短くする
+    - field: input
+      from: ""
+      to: '["2026-12-02 の実測で、コードを変えた run の親の検証は約 230 秒（test-integration 140・test-unit 47・lint-ts 13・lint-mermaid 11・typecheck 8 秒）。文書だけの run は 12〜15 秒","test-integration は related で 62 ファイル中 37 ファイルに絞れている。test-unit は related を付けていない（runner は test-unit の related に対応済み）","lint-mermaid・lint-d2 は既定で `docs/**/*.md` を見るが、paths が無いのでコードだけの run でも流れる","2026-12-02 に利用者が推奨の案（A・D）で進めることを決めた。exec-defaults.yaml は保護された設定のため、オーケストレーターが feature ブランチで案を示し、承認を得て反映する"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: commit_type
+      from: ""
+      to: chore
+    - field: commit_scope
+      from: ""
+      to: exec
+- v: 1
+  id: reg_cc9555f233f44593a4806f166eaf764b
+  ts: "2026-12-01T23:15:38Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_5f6a6ec5caf9424695d7101422765938
+- v: 1
+  id: reg_c4740042f4534a29810f054d9d60854f
+  ts: "2026-12-02T10:00:43Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_cc9555f233f44593a4806f166eaf764b
+- v: 1
+  id: reg_cf1a25358ff44f719c9d29e703b5e44a
+  ts: "2026-12-02T10:20:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_c4740042f4534a29810f054d9d60854f
+- v: 1
+  id: reg_7393f086c99c465c90229c908a1d5216
+  ts: "2026-12-02T10:21:24Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_cf1a25358ff44f719c9d29e703b5e44a
+- v: 1
+  id: reg_73ab1a9501ca4453bf042c53b99939cf
+  ts: "2026-12-02T10:21:34Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: 反映と効き目を実際の run で確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: test-unit は related で絞り込み（47 秒→2 秒）、図の lint は図のある置き場だけに絞った。smoke の run で図の lint が飛ばされることを確かめた
+  previous_event_id: reg_7393f086c99c465c90229c908a1d5216

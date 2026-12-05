@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "queue_id": "guides-audit-2026-11-29",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-29T03:08:31.127Z",
+  "updated_at": "2026-11-29T04:28:42.815Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-ECY2",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-29T03:10:26.378Z",
+      "completed_at": "2026-11-29T03:28:48.334Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 2,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-XE6W",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-29T03:28:48.339Z",
+      "completed_at": "2026-11-29T04:03:19.802Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    },
+    {
+      "index": 3,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-X250",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-29T04:03:19.805Z",
+      "completed_at": "2026-11-29T04:28:42.812Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}

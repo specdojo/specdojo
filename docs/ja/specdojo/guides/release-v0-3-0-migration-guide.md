@@ -2,12 +2,14 @@
 specdojo:
   id: specdojo:release-v0-3-0-migration-guide
   type: guide
-  status: draft
+  status: deprecated
 ---
 
 # v0.3.0 移行ガイド
 
 Migration Guide for v0.3.0
+
+> このガイドは非推奨です。各版の移行の注意は `CHANGELOG.md` の「移行の注意」を正本とします。このガイドは v0.2.1 から v0.3.0 への移行だけを扱い、今の版には合わせていません。
 
 SpecDojo v0.2.1 から v0.3.0 へ更新するときに、利用者側の設定、overlay、コピー済みの実行
 テンプレート、既存の grade 結果を移行する手順を示します。既定値をそのまま参照している
@@ -183,11 +185,8 @@ worktree の配置、commit、統合は v0.2.1 と同じです。宣言しない
 | result                                | 本文の構成は変わらない                      | `repos` を宣言した project の register 項目は「トレーサビリティ」の章を末尾に持つ      |
 
 過去の commit の `Refs: <item-id>` は書き換えません。履歴を検索する script は、修飾形と
-修飾なしの両方を対象にします。
-
-```bash
-git log <target-branch> -E --grep='^Refs: (<project-id>:)?<item-id>$' --format='%H %s'
-```
+修飾なしの両方を対象にします。検索の書き方は
+[[specdojo:docs-structure-guide|ドキュメント構成ガイド]] の「rebase / squash merge 後の確認」を正本とします。
 
 プロダクトリポジトリを exec の対象にする場合は、次の順で移行します。
 

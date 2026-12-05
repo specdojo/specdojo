@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "queue_id": "cdfd3-2026-11-29",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-29T03:09:55.485Z",
+  "updated_at": "2026-11-29T03:20:23.441Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "stop",
+      "status": "succeeded",
+      "kind": "exec-run",
+      "argv": [
+        "exec",
+        "run",
+        "--register",
+        "PJR-756E",
+        "--worktree",
+        "--if-busy",
+        "wait",
+        "--on-rate-limit",
+        "fallback",
+        "--project",
+        "prj-0001"
+      ],
+      "started_at": "2026-11-29T03:10:24.137Z",
+      "completed_at": "2026-11-29T03:20:23.438Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { isCompactScheduleTaskId } from "../shared/schedule-task-id.js";
+
 export type PhaseSetReference = string | { phase_set: string; iterations?: number };
 
 export type PhaseSetSelection =
@@ -105,9 +107,11 @@ export function taskIterationSuffix(cycle?: number, iteration?: number): string 
 }
 
 export function extractPhaseSuffix(taskId: string): string | undefined {
+  if (isCompactScheduleTaskId(taskId)) return undefined;
   return taskId.match(/-(\d{3})(?:-C\d+)?(?:-I\d+)?$/)?.[1];
 }
 
 export function extractLocalId(taskId: string): string | undefined {
+  if (isCompactScheduleTaskId(taskId)) return undefined;
   return taskId.match(/^T-[^-]+-(.+)-\d{3}(?:-C\d+)?(?:-I\d+)?$/)?.[1];
 }

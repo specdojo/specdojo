@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0b1586ccd69d437a8de8cda210e0a967
+  ts: "2026-11-29T03:35:13Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: CI で project の repos の置き場がないと、設定の読み込みで exec validate が止まる
+    - field: description
+      from: ""
+      to: prj-0002 の repos（../specdojo-lp・../specdojo-assets）が CI に無く、設定の検証で Check execution record layout が prj-0002 の develop で毎回失敗する
+    - field: input
+      from: ""
+      to: "[\"由来: prj-0002 のオーケストレーターの対応中に見つけた（2026-11-29）。prj-0001 の同期の設定が prj-0002 を知らないため --from は使えない。\",\"GitHub の Check execution record layout（exec validate --project prj-0001 --records-only）が、project/prj-0002/develop への push で 2026-11-24 から 8 回すべて失敗している。project/prj-0001/develop では通っている。\",\"エラーは src/shared/specdojo-config.ts の repos の検証で出る: projects.prj-0002.repos[0].path \\\"../specdojo-lp\\\" does not exist、projects.prj-0002.repos[1].path \\\"../specdojo-assets\\\" does not exist（job 141200207107、commit 6402d586fc）。\",\"`external_projects` の置き場がない場合の同種の問題は PJR-PS0R で、置き場がないことは警告にとどめ使うときだけエラーにする案 B で直した。repos は PS0R の範囲に入っていない。\",\"直し方（対象の project だけ確かめる、--records-only では確かめない、PS0R と同じく警告にする、workflow で必要なリポジトリを checkout する、など）は prj-0001 で決める。\"]"
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_1cfec76462f2499cb9ec550093246085
+  ts: "2026-11-29T13:04:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-10"
+  previous_event_id: reg_0b1586ccd69d437a8de8cda210e0a967
+- v: 1
+  id: reg_4894ac9880544634b7baedfb33489d83
+  ts: "2026-11-29T13:19:08Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_1cfec76462f2499cb9ec550093246085
+- v: 1
+  id: reg_126782ba512c427198b8755e05c03c5c
+  ts: "2026-11-29T13:34:09Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-unit"
+  previous_event_id: reg_4894ac9880544634b7baedfb33489d83
+- v: 1
+  id: reg_3f30a03f1bf1454ab0a1201d2cdee586
+  ts: "2026-11-29T14:05:12Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: fields updated
+  changes:
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_126782ba512c427198b8755e05c03c5c
+- v: 1
+  id: reg_5568bc9015254d4b8a4b585ae008a296
+  ts: "2026-11-29T14:09:23Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-unit"
+      to: "-"
+  previous_event_id: reg_3f30a03f1bf1454ab0a1201d2cdee586
+- v: 1
+  id: reg_e956dc10c4df486485d34670e8bddaea
+  ts: "2026-11-29T14:15:10Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5568bc9015254d4b8a4b585ae008a296
+- v: 1
+  id: reg_2049d4fb2787406bbce92f1ae507af92
+  ts: "2026-11-29T21:04:27Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と対応結果を完了条件に照らした。exec validate --records-only が未配置の repos でも通ること、使う操作ではエラーになることを回帰テストで確かめている。1 回目は difficulty が無く codex で流れ、test-unit の既存のテストの期待値の更新を sonnet の再開で行った。親の検証が通っている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 置き場の無い repos を設定の読み込みでは警告にとどめ、そのリポジトリを使う操作でだけ名前と解決先の分かるエラーにした
+  previous_event_id: reg_e956dc10c4df486485d34670e8bddaea

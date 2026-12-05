@@ -129,7 +129,7 @@ groups:
         kind: work
         depends_on: [sch-defaults]
         overview: Data Flow トラックのフェーズ・担当・初期状態を定義
-        path: sch-strategy-data-flow.yaml
+        path: /docs/ja/projects/prj-0001/trash/sch-strategy-data-flow.yaml
         rulebook: specdojo:sch-rulebook
         done_criteria:
           - text: owner_rules・フェーズ定義・initial_state を含む戦略が妥当であること
@@ -143,5 +143,5 @@ groups:
         kind: generated
         depends_on: [sch-strategy-data-flow]
         overview: Data Flow トラックの strategy から生成する詳細スケジュール
-        path: sch-track-data-flow.yaml
+        path: /docs/ja/projects/prj-0001/trash/sch-track-data-flow.yaml
         rulebook: specdojo:sch-rulebook

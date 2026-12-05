@@ -1,0 +1,33 @@
+3 回目の手直しとして、`bps-init-optional` の E-03 まわりの major をすべて直しました。`bps-init-required` は変えていません。
+
+**init のコードで確かめた動き**
+- provider の起動入口の script、Git hook と Slidev が要る script・依存は、既存の `package.json` に足します。このとき同じ名前の項目は値を変えずに飛ばし、足りない分だけ足します。`package.json` が無いときは作らず、足す項目を案内するだけです。
+- それ以外の構成は、同じファイルが既にあればファイルごと飛ばします。対象は agent 定義・権限設定・skill、Dev Container と tmux の手順、Git hook・文書検査・CI・Prettier の設定、カタログの雛形です。
+
+**`bps-init-optional.md` の変更点**
+- E-03 の対象を、ファイルごと変えない構成だけにしました。
+- `package.json` に項目を足す扱いは、新しい E-06（止めずに続ける例外）に分けました。既にある E-04・E-05 の番号を変えないため、E-06 にしました。
+- 処理の S-03・S-07・S-08 の出力を、この 2 つの扱いに合わせました。出力の章の「provider ごとの雛形と起動入口」と「実行環境・検査の構成」の行も同様です。
+- 受入の章の「既存構成の保護」は「対象ファイルの差分なし」に改め、「既存値の保持」の行を足しました。後者では、`package.json` の差分が許した追加だけであることを確かめます。
+- 根拠のファイルに `lefthook-scaffold.ts` と `slidev-scaffold.ts` を足しました。
+
+2 回目までに直した点（停止と継続の分離、新規配置と既存保持の区別、再開の条件）は変えていません。
+
+**個票** `pjr-mp91-bps-init.md`
+- 作業内容の 3 行目のメモを更新し、対応結果に「3 回目の修正と検証」の節を足しました。
+- 直さなかった指摘と、CDFD の枝番の `_ASSUMPTION_` を残したこともそこに書きました。
+- 状態の欄、grade の結果の YAML、result は変えていません。
+
+**直さなかった点**
+- grade の minor 3 件（F003・F004・F005）は、major だけを直す範囲から外しました。
+- `package.json` の形式が壊れているとき（`scripts` が object でないなど）の動きは、grade の指摘になかったので BPS には書いていません。この場合、provider の起動入口の追加は終了コード 1 を残して続き、Git hook と Slidev は例外で止まります。
+- 個票の完了条件は、これを最後の手直しとしています。grade で指摘が残っても、続けるかは人が決めます。
+
+**検証**
+- 通ったもの：`npm run validate:history-links`、変更した 2 文書の Prettier 整形と markdownlint（問題 0 件）、`git diff --check`。
+- `lint:md`・`lint:mermaid` などの親の検証は、この後 runner が流します。
+- grade は agent を起動するため流していません。統合の後にオーケストレーターが流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"In bps-init-optional, E-03 now covers only whole-file skips, and the new E-06 adds missing package.json scripts/deps while keeping existing values. S-03/S-07/S-08, the outputs and the acceptance rows were aligned. The 3rd-run fix and the findings left open were recorded in the ticket.","handoff":["決めた点: 既存の `package.json` に項目を足す扱いは、E-03 から新しい例外 `E-06`（止めずに続ける）に分けた。既存の E-04・E-05 の番号を変えないため `E-06` にした。bps-init-required は既存構成の扱いを条件付きの BPS に従うとしているため、変えていない。","直さなかった指摘: bps-init-optional の minor F003・F004・F005（再開の説明の重複と文量の指標）は、major だけを直す範囲から外した。","範囲外の観察: 形式の壊れた `package.json`（`scripts` が object でないなど）では、provider の起動入口の追加は終了コード 1 を残して続き、Git hook と Slidev は例外で止まる。grade の指摘になかったため BPS には書いていない。次に手直しするときの材料にする。","CDFD のプロセス ID の枝番の `_ASSUMPTION_`（`U-01`）は、詳細の CDFD が無いため残した。人が決める。","型の grade は agent を起動するため executor では流していない。統合の後にオーケストレーターが流す。完了条件は今回を最後の手直しとしているため、指摘が残っても続けるかは人が決める。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"The history-link check passed, including the changed ticket pjr-mp91-bps-init.md."},{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md","status":"passed","summary":"Both changed files were formatted."},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md","status":"passed","summary":"0 issues in 2 files."},{"command":"git diff --check","status":"passed","summary":"No whitespace errors."}]}
+</specdojo_executor_evidence>

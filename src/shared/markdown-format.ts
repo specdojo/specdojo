@@ -30,22 +30,32 @@ function normalizeTrailingNewline(source: string): string {
   return `${source.replace(/[\r\n]+$/u, "")}\n`;
 }
 
-export async function formatMarkdownFile(filePath: string): Promise<void> {
+// 書き出す文字列を、commit hook の prettier と同じ設定（.prettierrc と .prettierignore）で
+// 整えて返す。parser は filePath の拡張子から決まるため、Markdown と YAML のどちらにも使える。
+// ignore の対象は整えず、末尾改行だけを揃える（PJR-E338）。
+export async function formatWithPrettier(source: string, filePath: string): Promise<string> {
+  const normalized = normalizeTrailingNewline(source);
   try {
-    const source = await readFile(filePath, "utf8");
-    const normalized = normalizeTrailingNewline(source);
-    // exec の plan / result は本文保護のため Prettier 対象外だが、runner が生成する
-    // Markdown として末尾改行だけは同じ書き出し経路で必ず正規化する。
-    if (await isPrettierIgnored(filePath)) {
-      if (normalized !== source) await writeFile(filePath, normalized, "utf8");
-      return;
-    }
+    if (await isPrettierIgnored(filePath)) return normalized;
     const config = await resolveConfig(filePath);
     const formatted = await format(normalized, {
       ...(config ?? {}),
       filepath: filePath,
     });
-    await writeFile(filePath, normalizeTrailingNewline(formatted), "utf8");
+    return normalizeTrailingNewline(formatted);
+  } catch (error) {
+    const cause = error instanceof Error ? `: ${error.message}` : "";
+    throw new Error(`Failed to format with Prettier: ${filePath}${cause}`, { cause: error });
+  }
+}
+
+export async function formatMarkdownFile(filePath: string): Promise<void> {
+  try {
+    const source = await readFile(filePath, "utf8");
+    // exec の plan / result は本文保護のため Prettier 対象外だが、runner が生成する
+    // Markdown として末尾改行だけは同じ書き出し経路で必ず正規化する。
+    const formatted = await formatWithPrettier(source, filePath);
+    if (formatted !== source) await writeFile(filePath, formatted, "utf8");
   } catch (error) {
     const cause = error instanceof Error ? `: ${error.message}` : "";
     throw new Error(`Failed to format Markdown with Prettier: ${filePath}${cause}`);

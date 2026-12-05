@@ -1,0 +1,132 @@
+parent validation: test-docs
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.10.0 test:docs
+> vitest run --config vitest.docs.config.ts
+
+
+ RUN  v4.1.12 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XFCT
+
+[parent-validation:test-file] {"event":"start","file":"tests/packages/docs-lint/yaml-deliverable-type.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts"}
+ ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 6ms
+[parent-validation:test-file] {"event":"end","file":"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts","duration_ms":6}
+[parent-validation:test-file] {"event":"start","file":"tests/docs/specdojo/schemas/dct-schema.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/packages/docs-site/kata-staging.test.ts"}
+ ✓ tests/docs/specdojo/schemas/dct-schema.test.ts (5 tests) 6ms
+[parent-validation:test-file] {"event":"end","file":"tests/docs/specdojo/schemas/dct-schema.test.ts","duration_ms":6}
+ ✓ tests/packages/docs-site/kata-staging.test.ts (6 tests) 23ms
+[parent-validation:test-file] {"event":"end","file":"tests/packages/docs-site/kata-staging.test.ts","duration_ms":23}
+[parent-validation:test-file] {"event":"start","file":"tests/packages/docs-lint/deliverable-type.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/packages/docs-lint/rulebook-schema-enums.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/docs/template-resolution.test.ts"}
+ ✓ tests/packages/docs-lint/rulebook-schema-enums.test.ts (5 tests) 16ms
+[parent-validation:test-file] {"event":"end","file":"tests/packages/docs-lint/rulebook-schema-enums.test.ts","duration_ms":16}
+ ✓ tests/src/docs/template-resolution.test.ts (7 tests) 15ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/docs/template-resolution.test.ts","duration_ms":15}
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/item.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/kata/command.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/docs/specdojo/schemas/job-schema.test.ts"}
+ ✓ tests/docs/specdojo/schemas/job-schema.test.ts (6 tests) 10ms
+[parent-validation:test-file] {"event":"end","file":"tests/docs/specdojo/schemas/job-schema.test.ts","duration_ms":10}
+[parent-validation:test-file] {"event":"start","file":"tests/docs/specdojo/schemas/pm-members-schema.test.ts"}
+ ✓ tests/docs/specdojo/schemas/pm-members-schema.test.ts (6 tests) 3ms
+[parent-validation:test-file] {"event":"end","file":"tests/docs/specdojo/schemas/pm-members-schema.test.ts","duration_ms":3}
+[parent-validation:test-file] {"event":"start","file":"tests/src/catalog/index.test.ts"}
+ ✓ tests/src/kata/command.test.ts (34 tests) 157ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/kata/command.test.ts","duration_ms":157}
+[parent-validation:test-file] {"event":"start","file":"tests/docs/specdojo/schemas/exec-defaults-schema.test.ts"}
+ ✓ tests/docs/specdojo/schemas/exec-defaults-schema.test.ts (20 tests) 6ms
+[parent-validation:test-file] {"event":"end","file":"tests/docs/specdojo/schemas/exec-defaults-schema.test.ts","duration_ms":6}
+ ✓ tests/src/catalog/index.test.ts (9 tests) 109ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/catalog/index.test.ts","duration_ms":109}
+ ✓ tests/src/register/item.test.ts (55 tests) 234ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/item.test.ts","duration_ms":234}
+[parent-validation:test-file] {"event":"start","file":"tests/src/grade/grade.test.ts"}
+ ✓ tests/packages/docs-lint/deliverable-type.test.ts (39 tests) 330ms
+[parent-validation:test-file] {"event":"end","file":"tests/packages/docs-lint/deliverable-type.test.ts","duration_ms":330}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/plans.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/run-records.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/docs/specdojo/schemas/sch-strategy-schema.test.ts"}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/register-plan-escape.test.ts"}
+ ✓ tests/docs/specdojo/schemas/sch-strategy-schema.test.ts (12 tests) 31ms
+[parent-validation:test-file] {"event":"end","file":"tests/docs/specdojo/schemas/sch-strategy-schema.test.ts","duration_ms":31}
+ ✓ tests/src/grade/grade.test.ts (70 tests) 289ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/grade/grade.test.ts","duration_ms":289}
+ ❯ tests/src/exec/run-records.test.ts (19 tests | 1 failed) 147ms
+     ✓ groups register records under the item and run 1ms
+     ✓ groups schedule records under the item and run 0ms
+     ✓ groups job records under the item and run 0ms
+     ✓ keeps review runs under the original register item or job execution 0ms
+     ✓ preserves long run identities and rejects traversal segments 0ms
+     × keeps the full plan-result-lifecycle-guide layout tree aligned with the path module 4ms
+     ✓ keeps the full docs-structure-guide layout tree aligned with the path module 1ms
+     ✓ reads run directories and ignores the retired layout 4ms
+     ✓ finds resume state only in the run directory, preserving long task ids 3ms
+     ✓ resolves commit records from the worktree after root copies have been released 8ms
+     ✓ writes a generated plan and its result together while preserving document ids 108ms
+     ✓ projects state paths into a worktree without changing the relative layout 0ms
+     ✓ keeps previous executor checkpoint evidence when resuming a run 2ms
+     ✓ moves stale failure logs and rewrites archived evidence without changing older refs 2ms
+     ✓ keeps logs referenced by retained evidence at their original paths 2ms
+     ✓ keeps dashboard rows distinct when tasks share the same run id 2ms
+     ✓ matches findRunRecord when the item has no record directory 2ms
+     ✓ selects the result with the latest started_at among several runs when unquoted (Date) 2ms
+     ✓ selects the result with the latest started_at among several runs when quoted (string) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/run-records.test.ts","duration_ms":147}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/plan-conventions.test.ts"}
+ ✓ tests/src/exec/plan-conventions.test.ts (15 tests) 144ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/plan-conventions.test.ts","duration_ms":144}
+ ✓ tests/packages/docs-lint/yaml-deliverable-type.test.ts (15 tests) 1527ms
+     ✓ checks explicit files even if their structural schema accepts everything  824ms
+[parent-validation:test-file] {"event":"end","file":"tests/packages/docs-lint/yaml-deliverable-type.test.ts","duration_ms":1527}
+ ✓ tests/src/exec/plans.test.ts (97 tests) 1723ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/plans.test.ts","duration_ms":1723}
+ ✓ tests/src/exec/register-plan-escape.test.ts (36 tests) 1526ms
+     ✓ approach の有無によらず、共通の規約は参照パスと要点だけを本文に載せる  823ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/register-plan-escape.test.ts","duration_ms":1526}
+
+ Test Files  1 failed | 18 passed (19)
+      Tests  1 failed | 511 passed (512)
+   Start at  15:33:55
+   Duration  2.49s (transform 4.89s, setup 841ms, import 7.22s, tests 6.30s, environment 1ms)
+
+
+
+--- stderr ---
+stderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata
+grade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/src/exec/run-records.test.ts > run record layout > keeps the full plan-result-lifecycle-guide layout tree aligned with the path module
+AssertionError: expected [ …(8) ] to deeply equal [ …(7) ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,8 @@
+    "execution/runs/<出どころ>/<項目 ID>/<run ID>/plan.md",
+    "execution/runs/<出どころ>/<項目 ID>/<run ID>/result.md",
+    "execution/runs/<出どころ>/<項目 ID>/<run ID>/evidence.json",
+    "execution/runs/<出どころ>/<項目 ID>/<run ID>/pipeline-state.json",
+    "execution/runs/<出どころ>/<項目 ID>/<run ID>/executor.log",
+-   "execution/runs/<出どころ>/<項目 ID>/<run ID>/reporter.log",
++   "execution/runs/<出どころ>/<項目 ID>/<run ID>/reporter-attempt-<n>.stdout.log",
++   "execution/runs/<出どころ>/<項目 ID>/<run ID>/reporter-attempt-<n>.stderr.log",
+  ]
+
+ ❯ tests/src/exec/run-records.test.ts:101:75
+     99|             .replace("PJR-TEST", "<項目 ID>")
+    100|             .replace("run-1", "<run ID>");
+    101|         expect(tree.filter((path) => path.startsWith("execution/runs/"…
+       |                                                                           ^
+    102|           `${normalize(records.directory)}/`,
+    103|           ...[
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

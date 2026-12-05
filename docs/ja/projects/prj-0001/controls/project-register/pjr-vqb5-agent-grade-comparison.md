@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-vqb5-agent-grade-comparison
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: note
-  item_status: open
+  item_status: done
   priority: medium
   owner: ARC
   registered_at: "2026-08-29T13:44:25Z"
   due_on: "2026-09-30"
+  completed_at: "2026-11-29T22:34:11Z"
+  conclusion: 8〜10 月の grade の agent の比較の記録で、今の agent の構成では古くなった
 ---
 
 <!-- markdownlint-disable no-chinese-glyphs -->

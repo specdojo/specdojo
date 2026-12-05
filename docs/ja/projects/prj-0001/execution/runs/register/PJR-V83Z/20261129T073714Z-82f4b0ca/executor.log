@@ -1,0 +1,23 @@
+skill `specdojo-criteria-writing` と本文の置き換えの全文の案を個票に書きました。skill のファイルはまだ作っておらず、本文も変えていません。置き場の `.agents/`・`.claude/` と本文は保護された設定なので、完了条件どおり案だけを個票に残しています。変えたのは個票 `pjr-v83z-orchestrator-skill-criteria-writing.md` だけです。
+
+**個票の対応結果に書いた案**
+- **skill の正本:** `.agents/skills/specdojo-criteria-writing/SKILL.md` の全文。今の本文の 9 項目をそのまま移し、手順（案を示す → `register update --section` で記帳 → `exec plan` で確かめる）と、素の URL の注意を足しました。
+- **Claude Code の入口:** `.claude/skills/specdojo-criteria-writing/SKILL.md` の全文。既存の `specdojo-exec-in-session` と同じく、正本を読ませるだけです。
+- **本文の置き換え:** 「完了条件の書き方」の章は、skill を呼ぶ一文と「検証できる形で書く」の 1 行にします。「登録簿の使い方」の段落は、章の名前を指す一文にします。12 行が 3 行になる見込みです。
+- **運用メモの直し:** 「登録簿項目の完了条件の書き方」の最初の段落の参照先を、本文から skill に変えます。
+- **CHANGELOG に書く事項:** 区分は Added で、行の文案も書きました。
+
+作業内容の表は、1 を `done` にし、反映（2）と運用メモの直し（3）は `open` のまま担当を orchestrator にしています。
+
+**決めた点**
+- 本文の「完了条件の書き方」の章は消さずに残しました。skill を呼ぶ行を 1 か所にし、事故に直結する要点 1 行も本文に残すためです。
+- 運用メモは私も書けるファイルですが、今は直していません。skill ができる前に直すと、無い skill を指す期間ができるからです。本文の反映と同じ commit で直す案にしました。
+
+**検証**
+- `npm run -s validate:history-links` と、個票への `npx prettier --check`・`npx markdownlint-cli2` は通りました。
+- `npm run orchestrator:sync` と `npm run lint:orchestrator-sync` は流していません。どちらも反映の後に流す検査です。
+- `npm run lint:md` などは、この後に親の runner が流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"skill `specdojo-criteria-writing` の正本・Claude Code の入口の全文と、本文の「完了条件の書き方」の章と「登録簿の使い方」の段落、運用メモの段落の置き換えの全文の案を個票の対応結果に書いた。保護された設定のため skill と本文は変えていない。変えたのは個票だけ。","handoff":["保護された設定の反映: 個票の対応結果の「保護された設定の変更の案」にある全文で、`.agents/skills/specdojo-criteria-writing/SKILL.md` と `.claude/skills/specdojo-criteria-writing/SKILL.md` を新しく作る。本文の正本 `.agents/specdojo-orchestrator.agent.md` の「完了条件の書き方」の章を、呼び出しの一文と要点の 1 行の計 2 行に置き換える。「登録簿の使い方」の段落（起票後は個票を開き〜）を、章の名前を指す一文に置き換える。indie の承認のもと、skill `specdojo-exec-in-session` の手順で feature ブランチで行う。","反映の後に `npm run orchestrator:sync` で配布原本と 4 つの環境のラッパーへ写し、`npm run lint:orchestrator-sync` と `npm run -s lint:md` を通す。PJR-DRD0 の走査の仕組みにより、写しの一覧は足さなくてよい。","運用メモ `pm-orchestrator-playbook` の「登録簿項目の完了条件の書き方（CHANGELOG を個票の申し送りでまとめる）」の最初の段落を、個票の「運用メモの変更の案」の全文に置き換える。skill が無い期間を作らないよう、本文の反映と同じ commit で行う（executor は直していない）。","決めた点: 本文の「完了条件の書き方」の章は消さずに、呼び出しの一文と要点（検証できる形で書く）の 1 行を残した。「登録簿の使い方」の段落は同じ一文を重ねず、章の名前で指すようにした。素の URL の注意は個票の本文全体に効くため、本文の「登録簿の使い方」にも残す。「実行の運び方」の保護された設定の箇条は範囲の外とし、変えない。","CHANGELOG に書く事項（個票の対応結果に記載）: 区分 Added。行の文案は「個票の完了条件の書き方を、オーケストレーターの skill `specdojo-criteria-writing` として配るようにした。オーケストレーターの本文の「完了条件の書き方」は、skill を呼ぶ一文と要点だけになった。」"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含め、履歴のファイルに違反なし"},{"command":"npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-v83z-orchestrator-skill-criteria-writing.md","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-v83z-orchestrator-skill-criteria-writing.md","status":"passed","summary":"0 issues"},{"command":"npm run lint:orchestrator-sync","status":"not_applicable","summary":"本文・skill・ラッパーは変えていない","reason":"保護された設定のため executor は本文と skill を変えておらず、同期の対象に変更がない。反映の後にオーケストレーターが流す（handoff）"}]}
+</specdojo_executor_evidence>

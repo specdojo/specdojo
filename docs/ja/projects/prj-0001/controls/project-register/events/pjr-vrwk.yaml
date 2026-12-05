@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_43c2e67052274aa2ac3439109afbefd8
+  ts: "2026-11-29T13:07:30Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 再開の指示の山括弧が plan に素のまま入り、lint で親の検証が落ちないようにする
+    - field: description
+      from: ""
+      to: exec run の --resume-note の文を plan に書くとき、山括弧のプレースホルダが素のまま入り lint-fm-changed で親の検証が落ちるため、plan に書く前に安全な形にする
+    - field: input
+      from: ""
+      to: '["オーケストレーターの観測（2026-11-29）: PJR-XFCT の再開で、指示文の reporter-attempt と山括弧の n が plan の 72 行目に素のまま入り、lint-fm-changed で止まった。plan の行を手で直して流し直した","担当 DEV・期限 2026-12-10 は indie の承認（推奨どおり）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-11-29"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-XFCT"]'
+- v: 1
+  id: reg_785b22da744842da8c09cf325d7f6164
+  ts: "2026-11-29T13:08:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_43c2e67052274aa2ac3439109afbefd8
+- v: 1
+  id: reg_7064961d33b34b76af946854e3492f2f
+  ts: "2026-11-29T13:49:09Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_785b22da744842da8c09cf325d7f6164
+- v: 1
+  id: reg_56b0744e409244f4ae3a15fdb8cf1aec
+  ts: "2026-11-29T13:56:06Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7064961d33b34b76af946854e3492f2f
+- v: 1
+  id: reg_9919d5c56c7c454fb5ebd0505a435d75
+  ts: "2026-11-29T21:03:35Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（src/exec/run/resume-notes.ts、テスト 2 件、コマンドリファレンス）と対応結果を完了条件に照らした。既存のコードスパンを二重に囲まないこともテストで確かめている。親の検証が通っている
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: --resume-note の山括弧を含む語を、plan に書く前にインラインコードで囲むようにした
+  previous_event_id: reg_56b0744e409244f4ae3a15fdb8cf1aec

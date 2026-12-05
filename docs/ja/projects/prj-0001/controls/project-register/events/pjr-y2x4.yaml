@@ -35,3 +35,45 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_cff2e14cd1bf4a258b6f1939eab49f11
+  ts: "2026-11-30T13:51:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "対応方針" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_a721c6727cd84782b383b6c96b2a7225
+- v: 1
+  id: reg_7ba1c8b5ab0b49af8e60f4e8e4dbdc0f
+  ts: "2026-11-30T15:14:29Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_cff2e14cd1bf4a258b6f1939eab49f11
+- v: 1
+  id: reg_b1063b99645b4b64b0f146ce6bd6c60c
+  ts: "2026-11-30T15:17:46Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7ba1c8b5ab0b49af8e60f4e8e4dbdc0f

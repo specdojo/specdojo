@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8eafff9fc4204c679a13faf92c17b1cd
+  ts: "2026-12-01T13:57:45Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: exec run --register の途中の記帳の commit を畳む
+    - field: description
+      from: ""
+      to: 1 回の exec run --register で、start・wait・review・結果の公開・統合などの commit が約 10 件 develop に入る。途中の状態の commit を畳み、成功した実行で 2〜3 件にする。
+    - field: input
+      from: ""
+      to: '["直近 2,000 件の commit のうち約 1,960 件が記帳で、exec の実行の途中の commit が多い（2026-12-01 の調べ）。v0.12.0 に入れる（2026-12-01 の利用者の判断）。"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-01"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+- v: 1
+  id: reg_ccf42fa1da45437ab56cd3d389acb325
+  ts: "2026-12-01T14:19:36Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: input
+      from: '["直近 2,000 件の commit のうち約 1,960 件が記帳で、exec の実行の途中の commit が多い（2026-12-01 の調べ）。v0.12.0 に入れる（2026-12-01 の利用者の判断）。"]'
+      to: '["直近 2,000 件の commit のうち約 1,960 件が記帳で、exec の実行の途中の commit が多い（2026-12-01 の調べ）。v0.12.0 に入れる（2026-12-01 の利用者の判断）。","CDFD の残りを epic の track で流す前に、schedule のタスクの実行も対象に含めて流す（2026-12-01 の利用者の判断）。"]'
+  previous_event_id: reg_8eafff9fc4204c679a13faf92c17b1cd
+- v: 1
+  id: reg_8f5801312c3a4d3aac00c7b7f4e6883d
+  ts: "2026-12-01T14:20:29Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_ccf42fa1da45437ab56cd3d389acb325
+- v: 1
+  id: reg_45a713029c244c329d5a798ccb41c5f9
+  ts: "2026-12-01T14:41:58Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_8f5801312c3a4d3aac00c7b7f4e6883d
+- v: 1
+  id: reg_c3a25e385e6a4351b7864bd57d647b51
+  ts: "2026-12-01T16:12:36Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と結果を確かめ、統合の後に流した TTVM・PEZN・RCZK の commit の数（各 4 件、develop の first-parent は 1 件）と、exec smoke が通ったことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 統合の直前に exec ブランチの途中の commit を 1 件に畳み、成功した 1 回の実行で develop に入る commit を約 10 件から 2〜3 件（first-parent では 1 件）にした。register の項目と schedule のタスクの worktree 実行が対象。
+  previous_event_id: reg_45a713029c244c329d5a798ccb41c5f9

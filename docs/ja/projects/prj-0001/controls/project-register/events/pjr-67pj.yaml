@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8836430fc3b34fb5be955c87701fd5ef
+  ts: "2026-12-01T19:24:08Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: プロセスグループ別の CDFD（Orchestrator）の grade の major を直す
+    - field: description
+      from: ""
+      to: cdfd-orchestrator の最新の grade（needs-work）の major の指摘を直す手直しの 1 回目
+    - field: input
+      from: ""
+      to: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-02"
+    - field: due
+      from: ""
+      to: "2026-12-10"
+    - field: derived_from
+      from: ""
+      to: '["PJR-0YZX"]'
+    - field: commit_type
+      from: ""
+      to: docs
+    - field: commit_scope
+      from: ""
+      to: cdfd
+- v: 1
+  id: reg_0acf8e32d22246acba5b36d42a6b39a2
+  ts: "2026-12-01T19:45:21Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_8836430fc3b34fb5be955c87701fd5ef
+- v: 1
+  id: reg_46710384630a4ec797acdee4207456aa
+  ts: "2026-12-01T19:47:52Z"
+  action: wait
+  actor: terra-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 応答経路を修正したが、F001・F002 の責務の不一致と応答内容の実装確認が未解決。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 応答経路を修正したが、F001・F002 の責務の不一致と応答内容の実装確認が未解決。"
+  previous_event_id: reg_0acf8e32d22246acba5b36d42a6b39a2
+- v: 1
+  id: reg_56d80b082f724c67910432664445e50b
+  ts: "2026-12-01T20:18:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_46710384630a4ec797acdee4207456aa
+- v: 1
+  id: reg_8959d835036a47ea93ae080dfd16b8c4
+  ts: "2026-12-01T20:22:20Z"
+  action: start
+  actor: terra-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: 応答経路を修正したが、F001・F002 の責務の不一致と応答内容の実装確認が未解決。"
+      to: "-"
+  previous_event_id: reg_56d80b082f724c67910432664445e50b
+- v: 1
+  id: reg_5981f5c8a7a64cd28a47af6fbea7f3ea
+  ts: "2026-12-01T20:23:57Z"
+  action: review
+  actor: terra-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: terra-executor -> sonnet-executor at 2026-12-01T20:23:07.376Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_8959d835036a47ea93ae080dfd16b8c4
+- v: 1
+  id: reg_0f176ee1a9aa48a3bda2a80c865739ce
+  ts: "2026-12-01T20:29:54Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_5981f5c8a7a64cd28a47af6fbea7f3ea
+- v: 1
+  id: reg_4a7f1277bad542aa9f3d3efbb93dc7f2
+  ts: "2026-12-01T20:30:10Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_0f176ee1a9aa48a3bda2a80c865739ce
+- v: 1
+  id: reg_cf7b54b2b7a647ad9907cccfc2412bac
+  ts: "2026-12-02T10:26:02Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: input
+      from: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）"]'
+      to: '["夜間の手直しは 2 回までとし、major と明らかな誤りだけを直す（2026-12-01 夜の承認）","2026-12-02 の判断 a: 実行機会の判定（予定の時刻・取りこぼし・busy）は routine 系が担う。実装に合わせ、ユースケース別の CDFD を直す（利用者の判断）","2026-12-02 の判断 c: Orchestrator は人の承認を条件に稼働構成へ書いてよい。P-12 の作業の代行として全体概要に足す（利用者の判断）"]'
+  previous_event_id: reg_4a7f1277bad542aa9f3d3efbb93dc7f2
+- v: 1
+  id: reg_f06d7d77483142daa9b5ee8468d66973
+  ts: "2026-12-02T10:43:18Z"
+  action: start
+  actor: opus-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_cf7b54b2b7a647ad9907cccfc2412bac
+- v: 1
+  id: reg_ecfad1676f1c4462aef81ee2f66a00c5
+  ts: "2026-12-02T10:46:39Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_f06d7d77483142daa9b5ee8468d66973
+- v: 1
+  id: reg_6b21c7a35434468baa82e9e2aac6c32c
+  ts: "2026-12-02T10:55:18Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分と再 grade の結果で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-02"
+    - field: conclusion
+      from: "-"
+      to: 利用者の判断 a・c に従い、実行機会の判定は routine 系が担い、Orchestrator は承認を受けた稼働構成の書き込みを P-12 の代行として行うと、Orchestrator の CDFD と全体概要に書いた。再 grade は pass 91（major 0）
+  previous_event_id: reg_ecfad1676f1c4462aef81ee2f66a00c5

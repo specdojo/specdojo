@@ -62,7 +62,8 @@ onBeforeUnmount(stopObserving);
   line-height: 1.5;
   text-align: center;
   color: var(--vp-c-warning-1);
-  background-color: var(--vp-c-warning-soft);
+  /* `--vp-c-warning-soft` は半透明のため、固定表示の帯の下を本文が透ける。不透明なページの背景色の上に重ねる。 */
+  background: linear-gradient(var(--vp-c-warning-soft), var(--vp-c-warning-soft)), var(--vp-c-bg);
   border-bottom: 1px solid var(--vp-c-warning-2);
 }
 

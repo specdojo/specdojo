@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_bf898cbcfadd497bb46278effcab4299
+  ts: "2026-11-28T14:35:59Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: register の記帳の --commit が 1 件に 1 分前後かかる原因を調べる
+    - field: description
+      from: ""
+      to: register update/close --commit が 1 件に 50〜90 秒かかる。時間の内訳を測り、原因と短くする案をまとめる（調査のみ）
+    - field: input
+      from: ""
+      to: '["indie の指摘（2026-11-28）: register の起票・記帳に時間がかかりすぎる","観測（2026-11-28 23:15〜23:26 JST）: 専用ブランチ project/prj-0001/sync/register への commit の間隔が、連続した register update --commit 1 件ごとに約 47〜90 秒だった。1 件（PJR-6V26 の update）はシェルの 120 秒の時間切れを超えた","出力には、1 件の記帳ごとに専用ブランチの worktree で pjr-index などの生成物の一式を作り直す Generated の行が並ぶ","担当・期限は未定（indie が朝に決める）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-11-28"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_59e78cc1a0b140e5a1db04d27f133845
+  ts: "2026-11-28T14:37:00Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_bf898cbcfadd497bb46278effcab4299
+- v: 1
+  id: reg_c5c1cc7d2cfa47108cb729c4e1bb4b76
+  ts: "2026-11-28T14:38:09Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_59e78cc1a0b140e5a1db04d27f133845
+- v: 1
+  id: reg_aa8b165b38c8412083bd2be190882fad
+  ts: "2026-11-29T03:17:29Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: difficulty
+      from: "-"
+      to: hard
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-07"
+  previous_event_id: reg_c5c1cc7d2cfa47108cb729c4e1bb4b76
+- v: 1
+  id: reg_4fcdb35de2504e30b9e9d24b95470792
+  ts: "2026-11-29T04:03:53Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_aa8b165b38c8412083bd2be190882fad
+- v: 1
+  id: reg_c78bbc8e8ba249f8a6241d93e69e7159
+  ts: "2026-11-29T04:18:35Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_4fcdb35de2504e30b9e9d24b95470792
+- v: 1
+  id: reg_c1881d16e1094007a8a79aea2357c30a
+  ts: "2026-11-30T12:27:55Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: section "作業内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_c78bbc8e8ba249f8a6241d93e69e7159
+- v: 1
+  id: reg_99ed1cf405254153bb6af5e1b2cde679
+  ts: "2026-11-30T12:29:02Z"
+  action: close
+  actor: indie
+  from_status: review
+  to_status: done
+  reason: indie の判断（2026-11-30）で close する。続きは M1SQ・NTWB・8AT2・P05C で進めた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-11-30"
+    - field: conclusion
+      from: "-"
+      to: 記帳 1 件が遅い原因（hook の作り直し、status の回数、bind mount の上のファイル操作、ロックの待ち）を調べ、案を 25TB・00EK・XRR7 で入れた
+  previous_event_id: reg_c1881d16e1094007a8a79aea2357c30a

@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-VEHX:review:2026-11-16T15:27:14Z",
+  "target": { "kind": "register-item", "id": "PJR-VEHX" },
+  "night": "2026-11-27",
+  "by": "watch-diagnoser",
+  "started_at": "2026-11-28T00:00:31.857Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-VEHX は close を見送り、指摘を整理して差し戻す案が妥当です。** 最新の成果物 grade は `needs-work` で、留保だけでは説明できない機能の責務境界の指摘も残っています。\n\n**根拠**\n\n- [登録イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-vehx.yaml) の最新状態は、2026-11-16 15:27 UTC から `review` です。\n- [最新の sf-index grade](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/grade/results/sf-index.yaml) は 11月22日実施で、81点、major 6件、完了条件は5件中2件達成です。評価対象のハッシュは現在の `sf-index.md` と一致します。ただし、評価に使った他の入力の現在性までは確認していません。\n- major には、BPS 対応・ORCH の代表 BPS の未解決に加え、登録項目の状態とタスク・Job Run の実行状態の記録責務が曖昧という指摘があります。後者に関する記述は[現行成果物](/workspaces/specdojo-workspace/specdojo/docs/ja/product/010-business-specs/050-system-functions/sf-index.md:72)にも残っています。\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-vehx-sf-index-rework-grade-findings.md)の再 grade 行は open で、記載は11月17日の85点までです。正本の11月22日の結果とは時点が異なります。[PJR-AK5V](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-ak5v-bps-mapping-check-after-bps.md)も open で、照合作業の完了条件などは未記入です。\n\n**次の手の案**\n\n1. 11月22日の grade を基に、責務境界の修正と、BPS 未作成に伴う留保・追跡作業を分けて整理する。AK5V や Schedule の現状を確認し、個票の結果を最新評価と照合する。\n2. 修正と追跡方法が整った後、成果物を再評価し、未達が留保の範囲だけかを確認してから close を判断する。\n\n**人が決める点**\n\n- PO：ORCH の代表 BPS を依存に加えるか、対象外とするか。また、BPS 未作成に伴う未達をどの範囲で留保するか。\n- PM・ARC：照合作業の担当・順序・期限と、実行記録の責務境界をどう扱うか。最新の指摘を同じ項目で対応するかも含めて決める。\n\n指定の `npx specdojo where playbook` は読み取り専用環境で npm がキャッシュ用ディレクトリを作れず失敗したため、指定された運用メモのファイルを直接読みました。ファイルの変更や状態遷移は行っていません。"
+}

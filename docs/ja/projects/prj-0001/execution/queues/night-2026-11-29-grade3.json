@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "queue_id": "night-2026-11-29-grade3",
+  "project_id": "prj-0001",
+  "created_at": "2026-11-29T14:02:20.653Z",
+  "updated_at": "2026-11-29T14:03:51.352Z",
+  "state": "succeeded",
+  "steps": [
+    {
+      "index": 1,
+      "on_failure": "continue",
+      "status": "succeeded",
+      "kind": "grade",
+      "argv": [
+        "grade",
+        "run",
+        "--project",
+        "prj-0001",
+        "--target",
+        "kata",
+        "--run-id",
+        "cdfd-uc-sample-2026-11-29",
+        "--by",
+        "opus-review-executor",
+        "--fallback-by",
+        "sonnet-review-executor",
+        "--path",
+        "docs/ja/specdojo/samples/cdfd-uc-sample.md"
+      ],
+      "started_at": "2026-11-29T14:02:21.209Z",
+      "completed_at": "2026-11-29T14:03:51.349Z",
+      "exit_code": 0,
+      "summary": "exit code 0"
+    }
+  ]
+}
