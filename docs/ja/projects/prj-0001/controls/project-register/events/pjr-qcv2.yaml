@@ -103,3 +103,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_025be54b085145c8983611051a91bed2
+- v: 1
+  id: reg_bde6e9da435a4c929c29fea6d3e868b2
+  ts: "2026-12-05T15:02:16Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: CHANGELOG の節と版の案を 2 回の run で作り、オーケストレーターが版を上げてリリースの前の検査（npm ci・check:release・audit・docs:build・tarball の導入）を通した。publish.mjs は gh 2.46 で gh pr checks --json が無く止まったため、statusCheckRollup から読むよう直して流し直した。利用者がスクリプトで PR・merge・タグ・公開の待ちを進め、npm の承認を行った。公開の 3 つの workflow と Pages の deploy は success、npm の latest は 3 つとも新しい版で provenance あり、npm から入れた 0.14.0 で init・register add・kata list・移行のスクリプトの --help が動いた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: "v0.14.0 を公開した（specdojo 0.14.0・@specdojo/docs-site 0.9.1・@specdojo/docs-lint 0.6.1。PR #55 を main に merge し 5a83130ffc にタグ）。初めて tools/release/publish.mjs で公開した"
+  previous_event_id: reg_09e031e612094e9d884b03628b63f4a0

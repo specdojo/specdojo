@@ -6,16 +6,16 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 90
-graded_at: "2026-12-04T17:03:28.490Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:33:56.443Z"
+graded_by: opus-review-executor
 content_hash: 500ab2eea94b5ed9e0f46b1a8b67c49cd6a5bbc4053dc9b93f455caa60c76125
 source_hashes:
   catalog-entry: f0d9e92eee367d2c6da35450d14e2f24d68525d1f9d31ebf060be17fbf0bb459
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-reporting-monitoring-detection: 96ed624c7d2c3b6e1677b03fc93827357f9f47ff225dfcc23dea4f18dac5a82f
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -288,7 +288,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.2
-  previous_characters: 4606
+  previous_characters: 4583
   growth_ratio: 1
   operations_characters: 827
   operations_ratio: 0.18

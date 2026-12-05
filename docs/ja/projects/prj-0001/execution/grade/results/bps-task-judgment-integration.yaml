@@ -6,16 +6,16 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 91
-graded_at: "2026-12-04T17:21:53.400Z"
+graded_at: "2026-12-05T15:25:24.285Z"
 graded_by: opus-review-executor
 content_hash: c5086ebeaac0ef38977c2cee57bcaa758a0ac1afbb8f12d9c8d9753507ab36b1
 source_hashes:
   catalog-entry: be05960cf19ed55aac09844cebd91521ff6104d6e3928d915c7124c39797847e
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-task-verification: 7f9558c6d1c9d6e56d308cb9275119531900e748e817fb9052e5482702bc3a81
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 11
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -173,6 +173,24 @@ findings:
       type: document
   - id: F004
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 52
+    anchor: >-
+      | `S-05`      | `P-07-04`     | runner                             | 結果、統合の成否、停止の記録             |
+      実行状態を記録する。状態を追跡する schedule 系は、作業の成功、結果の確認、検証と統合の成功がそろった場合だけ完了を、それ以外は中断と止まった段を記録する。register 系は審査待ちまたは待機中へ遷移させる。job
+      系はジョブの実行の結果を記録する。状態を追跡しない実行は状態を変えない | 実行状態と、止まった場合の段と理由と再開の方法を確認できる                                 | -      |
+    message: >-
+      cdfd-exec-cycle の P-07-04 は、Job では job run の結果（成功・部分成功・失敗・処理不要）を記録し、ジョブ定義が定める結果のときだけ checkpoint を進めると定め、レビュー対象の
+      Job は統合前に P-11-01 で統合可否を記録するとしているが、本書の S-05 は「job 系はジョブの実行の結果を記録する」だけで checkpoint の扱いとレビュー対象 Job
+      の統合可否の入手を欠くため、CDFD に合わせて S-05・トリガー・入力に足すか、対象外として委譲先を示すべきである。
+    message_ja: >-
+      cdfd-exec-cycle の P-07-04 は、Job では job run の結果（成功・部分成功・失敗・処理不要）を記録し、ジョブ定義が定める結果のときだけ checkpoint を進めると定め、レビュー対象の
+      Job は統合前に P-11-01 で統合可否を記録するとしているが、本書の S-05 は「job 系はジョブの実行の結果を記録する」だけで checkpoint の扱いとレビュー対象 Job
+      の統合可否の入手を欠くため、CDFD に合わせて S-05・トリガー・入力に足すか、対象外として委譲先を示すべきである。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
     rule: vp-arc-conciseness
     line: 15
     anchor: >-
@@ -186,7 +204,7 @@ findings:
     message_ja: 「本書が記録する完了は…タスク完了の判断を置き換えない」は、7行目（業務目的）・13行目（対象外）・56行目（S-05 の補足）と同じ判断の言い直しである。1か所（S-05 の補足など）にまとめ、ほかは削ってよい。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 25
@@ -199,7 +217,7 @@ findings:
       の開始条件・入力で読み取れる内容の繰り返しなので、削るか表へまとめられる。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -210,7 +228,7 @@ findings:
     message_ja: >-
       大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.63 倍（6,234 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-qe-verifiability
     line: 72
@@ -222,7 +240,7 @@ findings:
     message_ja: E-01 の検出条件「記法の検査に決められた回数だけ通らない」は回数の正本や参照先がなく、pass / fail を判定できない。値を決める文書を参照するか、未決事項に挙げるべきである。
     cause:
       type: document
-  - id: F008
+  - id: F009
     severity: minor
     rule: vp-qe-verifiability
     line: 83
@@ -234,7 +252,7 @@ findings:
     message_ja: S-05 で記録する schedule・register・job の3系統のうち、job 系（ジョブの実行の結果の記録）を確かめる受入観点の行がない。
     cause:
       type: document
-  - id: F009
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 48
@@ -247,7 +265,7 @@ findings:
     message_ja: S-01 の出力「成否（成功、停止）」には、成果検証が統合不可と判定したときの失敗が含まれない。82行目の受入観点「結果に失敗または停止の理由が残り」と食い違うので、成否の値をそろえるべきである。
     cause:
       type: document
-  - id: F010
+  - id: F011
     severity: minor
     rule: vp-ux-readability
     line: 52
@@ -259,7 +277,7 @@ findings:
     message_ja: S-05 の活動・判断セルに schedule 系・register 系・job 系・状態を追跡しない実行の4分岐が1セルで並び判断点を追いにくいので、系統ごとの扱いを表の下の箇条へ分けるべきである。
     cause:
       type: document
-  - id: F011
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
     line: 30
@@ -277,7 +295,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.63
-  previous_characters: 6559
-  growth_ratio: 0.95
+  previous_characters: 6234
+  growth_ratio: 1
   operations_characters: 1115
   operations_ratio: 0.18

@@ -2,15 +2,17 @@
 specdojo:
   id: prj-0001:pjr-1zmy-orchestrator-handoff-20261129-0112
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-11-29T01:12:44Z"
   due_on: null
+  completed_at: "2026-12-05T15:50:08Z"
+  conclusion: 受け取った。内容は 2026-12-05 のセッションで更新済み（codex の休止は期限切れ、routine は CJNV で一部再開、review の項目の取り決めは新しい handoff に引き継ぐ）
 ---
 
 # PJR-1ZMY オーケストレーターの引き継ぎ（2026-11-29 01:12 UTC）

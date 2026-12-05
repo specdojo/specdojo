@@ -2,8 +2,8 @@
 id: bps-parallel-main-promotion-grade-criteria
 document: bps-parallel-main-promotion
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md
-graded_at: "2026-12-04T16:28:20.088Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:32:30.733Z"
+graded_by: opus-review-executor
 content_hash: 6c4eb13bded905429f0bc29790ac73954a70086705b3fc3aa8852ee499a3ad3e
 summary:
   satisfied: 3
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: T-03が使用しない枠・予約の記録まで必須とされ、トリガー別の前提・入力と処理範囲が一致していない。
+    reason: 入力「予約した変更範囲と実行の枠」と前提（本文31行）が全トリガー必須のままで、T-03（S-06のみ）の受領情報・処理範囲と一致していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -35,7 +35,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: E-04の記録確定拒否と、原因解消後に残した記録を再確定する経路に対応した受入観点が不足している。
+    reason: E-04の「記録の確定が拒まれる」経路と、復旧後に残した記録が再確定される期待結果に対応する受入観点がない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

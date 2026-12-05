@@ -5,24 +5,24 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-task-selection-p
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 89
-graded_at: "2026-12-04T17:23:50.733Z"
+score: 88
+graded_at: "2026-12-05T15:20:44.104Z"
 graded_by: opus-review-executor
 content_hash: 20fd17242666788f9267c8afa59c0ed0277c1e7467bc969bd1fb1ed1e5cbd1b0
 source_hashes:
   catalog-entry: 9d2413bdf85b02e2c655874561c72c16608d06d78658798804a3380778160701
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-planning-schedule-event-update: 8fb9471f01ca179e3ca78def4e97ccd40b059feabcff23e363a20f7554a551d0
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 88
   operations:
-    score: 100
+    score: 88
   planning:
     score: 100
   business:
@@ -105,8 +105,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ops-release-readiness:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-ops-operability:
     level: 4
     score: 100
@@ -121,7 +121,7 @@ viewpoints:
     score: 50
 finding_counts:
   blocker: 0
-  major: 1
+  major: 2
   minor: 12
   note: 0
 findings:
@@ -282,6 +282,19 @@ findings:
       type: document
   - id: F013
     severity: major
+    rule: vp-ops-release-readiness
+    line: 98
+    anchor: >-
+      | _ASSUMPTION_: register 系の実行計画は `P-04` が生成する入力として扱った。CDFD は schedule 系の実行計画を `P-04-03`、Job 計画を `P-07-01`
+      が記録すると定めるが、register 系の実行計画を作るプロセスを定めていない。現行の runner は register
+      系では実行の開始時に実行計画を生成する（`docs/ja/specdojo/guides/exec-operation-guide.md` の「plan生成」） | 前提条件、入力、`S-02` | register
+      系の開始時の生成も `P-04` の計画生成を呼ぶものとみなす。CDFD が register 系の計画生成の境界を定めたら `S-02` の担当と入手元を直す |
+    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+    cause:
+      type: document
+  - id: F014
+    severity: major
     rule: vp-qe-config-validity
     line: 98
     anchor: >-
@@ -300,7 +313,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.63
-  previous_characters: 6344
-  growth_ratio: 0.98
+  previous_characters: 6227
+  growth_ratio: 1
   operations_characters: 1511
   operations_ratio: 0.24

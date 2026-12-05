@@ -6,7 +6,7 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
 score: 85
-graded_at: "2026-12-05T02:29:15.699Z"
+graded_at: "2026-12-05T15:27:15.838Z"
 graded_by: opus-review-executor
 content_hash: ee1eb6821c2438828208008c02896eca450f66a70f2fe5912a8593023d5e756c
 source_hashes:
@@ -15,7 +15,7 @@ source_hashes:
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-planning-schedule-event-update: 8fb9471f01ca179e3ca78def4e97ccd40b059feabcff23e363a20f7554a551d0
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 2
-  minor: 17
+  minor: 16
   note: 0
 findings:
   - id: F001
@@ -167,17 +167,6 @@ findings:
       type: document
   - id: F004
     severity: minor
-    rule: vp-arc-cross-document-consistency
-    line: 64
-    anchor: >-
-      | 順番待ちの記録                 | PM、Orchestrator         |
-      待たせた対象、先行タスク、重なった範囲、待ち始めた時点を確認できる                                 | 実行記録 | 先行タスクの統合後に `S-03` から再判定         |
-    message: 本書の出力表は順番待ちの記録の後続を「先行タスクの統合後に`S-03`から再判定」とするが、`docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md`のT-02は待ち解除を受けて直接同書S-01（作業場所の用意）を開始し、本書での再判定・予約の取り直しを経ない。待ち解除後にどちらの文書が予約と枠の再判定を担うかを一方に定め、両文書の起点をそろえる必要がある。
-    message_ja: 本書の出力表は順番待ちの記録の後続を「先行タスクの統合後に`S-03`から再判定」とするが、`docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md`のT-02は待ち解除を受けて直接同書S-01（作業場所の用意）を開始し、本書での再判定・予約の取り直しを経ない。待ち解除後にどちらの文書が予約と枠の再判定を担うかを一方に定め、両文書の起点をそろえる必要がある。
-    cause:
-      type: document
-  - id: F005
-    severity: minor
     rule: vp-arc-conciseness
     line: 24
     anchor: >-
@@ -189,29 +178,29 @@ findings:
     message_ja: 繰り延べた候補が上限件数を消費せず選択イベントが発生しないという判断が、24行・53行（S-06）・83行（受入観点）の3か所で言い直されている。正本をS-06に寄せ、24行は「S-02〜S-06へ通す」までに留めて重複を削る必要がある。また28行の前提条件はT-01の開始条件とE-03を言い直しているため、参照に置き換えられる。
     cause:
       type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 並行実行受入"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.04 倍（7,808 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.04 倍（7,808 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 並行実行受入"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.04 倍（7,808 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,816 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 2.04 倍（7,808 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
-      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,816 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
   - id: F007
-    severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 並行実行受入"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 23%（1,816 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 23%（1,816 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F008
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 22
@@ -227,7 +216,7 @@ findings:
       `E-03`、実行枠の競合の場合は `E-01` と分け、実装時の分岐を一意にする必要がある。
     cause:
       type: document
-  - id: F009
+  - id: F008
     severity: minor
     rule: vp-dev-testability
     line: 81
@@ -241,7 +230,7 @@ findings:
     message_ja: 重なる対象を待たせる検証はあるが、56行と65行が定める「先行成果の統合後に再判定して着手する」経路の期待結果がない。先行の統合後に予約が解放され、統合後の内容を起点として後続を一度だけ着手させる受入ケースを追加する必要がある。
     cause:
       type: document
-  - id: F010
+  - id: F009
     severity: minor
     rule: vp-qe-done-criteria
     line: 81
@@ -255,7 +244,7 @@ findings:
     message_ja: DC-004について、56行・65行が定める統合後の再判定と後続着手に対応する受入ケースが第8章にない。予約解放、統合後の内容からの準備、後続の一度だけの着手を確認する入力条件・期待結果・記録を追加し、受入条件との対応を完成させる必要がある。
     cause:
       type: document
-  - id: F011
+  - id: F010
     severity: minor
     rule: vp-qe-done-criteria
     line: 49
@@ -268,7 +257,7 @@ findings:
     message_ja: DC-001について、64行の統合後再判定を起動する受領情報・開始条件と、S-02の候補なし終了に対応する成果・受け手・確定条件がない。開始から条件付き終了までの業務定義を補完する必要がある。
     cause:
       type: document
-  - id: F012
+  - id: F011
     severity: minor
     rule: vp-qe-verifiability
     line: 89
@@ -281,7 +270,7 @@ findings:
     message_ja: E-04の受入観点は「順に進める」扱いだけで、「推定できた範囲だけで判定する」扱い、S-06の名前の指名とschedule再開に上限を当てはめない経路、S-02の候補なしの終了には判定行がない。条件付き経路ごとに入力条件・期待成果・記録の行を追加する必要がある。
     cause:
       type: document
-  - id: F013
+  - id: F012
     severity: minor
     rule: vp-qe-verifiability
     line: 85
@@ -297,7 +286,7 @@ findings:
       または順番待ち」となっており、正常に実行中の先行を誤って不受理にする場合や、応答停止・状態不明の先行を待ち続ける場合も合格できてしまう。正常稼働中の予約では順番待ち、応答停止・状態確認不能などE-02の条件では不受理となるよう、入力条件と期待結果を分ける必要がある。
     cause:
       type: document
-  - id: F014
+  - id: F013
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 49
@@ -310,7 +299,7 @@ findings:
     message_ja: S-02の「範囲内に候補がなければ着手せずに終える」条件付き終了が、終了点（12行）と出力表に対応する成果・記録として定義されていない。rulebookの「業務成果と引き渡し」に従い、候補なしで終えた記録と受け手を出力に追加する必要がある。
     cause:
       type: document
-  - id: F015
+  - id: F014
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 22
@@ -322,7 +311,7 @@ findings:
     message_ja: T-02の開始条件不成立時はE-01とされる一方、E-03には隔離方式でない実行への合流が明記されている。非隔離への合流と実行枠の競合で適用する例外を分け、トリガー表と例外表の対応をそろえる必要がある。
     cause:
       type: document
-  - id: F016
+  - id: F015
     severity: minor
     rule: vp-ux-readability
     line: 53
@@ -338,7 +327,7 @@ findings:
     message_ja: S-06の活動・判断セルに、枠の確認・自動選択の並べ替え・繰り延べと予約取り消し・再判定・名前指名時の待ち・上限の適用除外・着手記録の直列化が1セルに詰め込まれ、分岐を読み取りにくい。分岐条件と行き先を表の後の箇条書きへ分けるべきである。
     cause:
       type: document
-  - id: F017
+  - id: F016
     severity: minor
     rule: vp-ux-language-consistency
     line: 55
@@ -352,7 +341,7 @@ findings:
     message_ja: 本文全体で「実行主体」と書いているのに、56行だけ「作業主体の終了」と表記しており、同じ概念か別の概念かが読み取れない。「実行主体」に統一するか、違いを定義する必要がある。
     cause:
       type: document
-  - id: F018
+  - id: F017
     severity: major
     rule: vp-ops-release-readiness
     line: 95
@@ -365,7 +354,7 @@ findings:
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     cause:
       type: document
-  - id: F019
+  - id: F018
     severity: major
     rule: vp-qe-config-validity
     line: 95
@@ -390,7 +379,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 2.04
-  previous_characters: 7546
-  growth_ratio: 1.03
+  previous_characters: 7808
+  growth_ratio: 1
   operations_characters: 1816
   operations_ratio: 0.23

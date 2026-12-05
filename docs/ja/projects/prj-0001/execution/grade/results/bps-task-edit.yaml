@@ -5,17 +5,17 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-task-edit.md
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 93
-graded_at: "2026-12-04T17:30:51.698Z"
+score: 91
+graded_at: "2026-12-05T15:22:26.342Z"
 graded_by: opus-review-executor
 content_hash: 10d84fbd08bc8fd7a86bad8cbf6c2875aeab2eb1832d358bfecfcbdd962bdf76
 source_hashes:
   catalog-entry: fee00e9a7fdeccdebcb7d6f336ab3dba26a0c8fb9897a29ea1b5b712338ef259
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   dependency:bps-task-selection-preparation: 20fd17242666788f9267c8afa59c0ed0277c1e7467bc969bd1fb1ed1e5cbd1b0
-  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
@@ -28,7 +28,7 @@ categories:
   business:
     score: 92
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -66,8 +66,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 8
   note: 0
 findings:
   - id: F001
@@ -136,6 +136,23 @@ findings:
       type: document
   - id: F002
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 72
+    anchor: >-
+      | `E-02`  | `S-03`、`S-04` | 実行主体が異常終了した、または未完了と申告した                                                         |
+      対象タスクの検証以降                           | owner ロール |
+      停止の理由、証跡、既存の成果を保持し、検証へ進めない                                                     | 原因または未完了の作業を解消し、`T-02` で `S-01`
+      から再開する。やり直す場合は着手を解放して実行受入から始める                            |
+    message: >-
+      E-02 の検出条件が cdfd-exec-cycle の E-07-04（未完了の報告に加え、approach の必須項目の欠落・変更が必要な対象の未変更・権限の拒否）より狭く、E-03 も E-07-02
+      との対応を示していないので、15行目の E-01 と同様に CDFD 例外 ID との対応を示し、E-02 の検出条件を E-07-04 の範囲に揃えるか差を明記する。
+    message_ja: >-
+      E-02 の検出条件が cdfd-exec-cycle の E-07-04（未完了の報告に加え、approach の必須項目の欠落・変更が必要な対象の未変更・権限の拒否）より狭く、E-03 も E-07-02
+      との対応を示していないので、15行目の E-01 と同様に CDFD 例外 ID との対応を示し、E-02 の検出条件を E-07-04 の範囲に揃えるか差を明記する。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
     rule: vp-arc-conciseness
     line: 55
     anchor: "- `S-02` の作業の担当は、結果の記述、タスクの状態の変更、変更の確定（commit）を行わない。これらは [[bps-task-judgment-integration|成果統合・実行結果記録]] の担当が行う。"
@@ -143,7 +160,7 @@ findings:
     message_ja: 「作業の担当は結果の記述・状態の変更・確定を行わない」を業務目的（本文7行目）と受入観点（本文80行目）でも言い直しているので、判断は1か所に置き、他の箇所は参照にまとめる。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 56
@@ -152,7 +169,7 @@ findings:
     message_ja: 「未完了の申告があれば完了とみなさない」を S-04 の活動欄と E-02 の検出条件でも示しているので、S-04 補足の文は削るか E-02 への参照にまとめる。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-verifiability
     line: 81
@@ -163,7 +180,7 @@ findings:
     message_ja: register 系の作業（登録項目の作業内容と対応結果を更新する経路）の受入観点の行を追加し、期待する成果と確認できる記録を示す。
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 72
@@ -176,7 +193,7 @@ findings:
     message_ja: E-02 の担当が owner ロールだが、異常終了と未完了の申告を検出して停止を判定するのは S-04 の runner なので、検出・停止の担当と原因解消の担当を分けて記載する。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-ux-user-flow
     line: 13
@@ -191,7 +208,7 @@ findings:
       wikilink（[[bps-parallel-isolation-work|分離と作業]]）にして、並行時の作業場所の割り当てへ辿れるようにする。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 22
@@ -211,7 +228,7 @@ size_metrics:
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.43
-  previous_characters: 5846
-  growth_ratio: 0.93
+  previous_characters: 5461
+  growth_ratio: 1
   operations_characters: 975
   operations_ratio: 0.18
