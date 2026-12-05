@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f1e378552129495c9a62f238c1290bf4
+  ts: "2026-12-05T10:52:38Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる
+    - field: description
+      from: ""
+      to: 外部の project から本家の prj-0001 へ `register add --commit` で起票すると、同期用の worktree での commit が `markdownlint-cli is not installed (needed for markdownlint)` で止まる。`specdojo-docs-lint.js` の `packageBin` が自分の置き場所から上の階層だけを探し、リポジトリの外の `<worktree_base>/.sync/` にある worktree では `node_modules` が見つからない
+    - field: input
+      from: ""
+      to: '["利用側（coderdojo-lessons-specdojo、specdojo 0.13.0）から、`external_projects` で本家の prj-0001 へ `register add --project specdojo --commit` を流した（2026-12-05）。個票とイベントは `/workspaces/coderdojo-lessons-workspace/worktrees/.sync/<hash>/sync/register/<hash>/worktree` に書かれたが、commit が失敗し、`Register commit failed for PJR-CX0J: git commit failed: … Error: markdownlint-cli is not installed (needed for markdownlint)` と出た。","失敗したのは本家の `lefthook.yml` の Markdown の段（`node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint {staged_files}`）。`packageBin` は `packageRoot` から親の階層へ `node_modules/<package>/package.json` を探し、ルートまで見つからないと例外にする。本家の主の作業ツリー（`../specdojo`）には `node_modules/markdownlint-cli` がある。","0.12.0（PJR-37YQ）で同期用の worktree の既定の置き場が `<worktree_base>/.sync/` へ移り、リポジトリの外になったため、親をたどっても主の作業ツリーの `node_modules` に届かない。0.11.0（PJR-NTWB）で利用者に配る pre-commit の入口には主の作業ツリーの `node_modules` を探す修正が入ったが、本家自身の hook の `specdojo-docs-lint.js` には当たっていない。","利用側は、同期用の worktree に本家の `node_modules` への symlink を置いて commit し、`register branch-push --project prj-0001 --sync register` で送って回避した。手当てをしない間は、止まった記帳の復旧を終えるまで次の `register add` も `A previous register sync failed with unpublished bookkeeping` で拒まれる。"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_

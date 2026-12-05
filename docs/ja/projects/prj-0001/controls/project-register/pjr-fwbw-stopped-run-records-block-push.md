@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T10:19:07Z"
   due_on: "2026-12-17"
+  block_reason: 'executor produced no changes and no output (0 changed files, empty final_message); provider stderr: jetski: no output produced — a tool required the "read_file" permission that headless mode cannot pr…'
 ---
 
 # PJR-FWBW 止まって統合されなかった run の記録が、records-only と pre-push の検査で止まる
