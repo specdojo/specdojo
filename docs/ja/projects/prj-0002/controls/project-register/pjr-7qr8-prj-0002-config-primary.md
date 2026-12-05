@@ -155,6 +155,14 @@ npx specdojo register build
 
 なし
 
+### 5.6. 反映と確認（specdojo-orchestrator、2026-12-05）
+
+- 反映の前に、prj-0001 の develop を 2 回取り込んだ（`9bcfde7a28` で QX7H・BPYT、`1305228ef8` で B0R8）。1 回目の後に試しに当てたところ、`derived_from` の確認が `external_projects` を見ず `register build` が止まったため、prj-0001 に PJR-B0R8 を起票して待った。
+- indie の承認のもと、`feature/prj-0002/prj-0002-primary-config` で 5.2. の案のとおり直し（`a03552e74a`）、develop へ `--no-ff` で取り込んだ（`be52ae9e84`）。`projects.prj-0002` は変えていない。
+- 本体の作業ツリー（`../specdojo`）が prj-0001 の端末のため、prj-0002 の worktree の手元の設定（git の管理外）で `external_projects.prj-0001.path` を `.` にした。運用メモの「prj-0001 との分担」に書いた。
+- 5.1. の表で「あり」とした `lefthook.yml`・`index-config.yaml`・cron・`tools/grade` は、prj-0001 の PJR-BPYT で決め打ちがなくなっており、prj-0002 の側では変えていない。
+- 確認: `config show`（エラー・警告なし）、`register build`（`--project` の有無とも）、`register add --dry-run`（`--project` なしで prj-0002 に起票）、`exec validate --records-only`（`--project` の有無とも）、`where playbook`、`exec run --register --dry-run` が通った。prj-0001 の作業ツリーの `config show` に影響はなかった。
+
 ## 6. 関連ドキュメント
 
 - [[prj-0002:pjr-index]]
