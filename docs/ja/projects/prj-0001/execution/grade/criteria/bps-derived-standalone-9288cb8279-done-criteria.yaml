@@ -2,8 +2,8 @@
 id: bps-derived-standalone-grade-criteria
 document: bps-derived-standalone
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md
-graded_at: "2026-12-04T16:14:41.495Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:38:16.183Z"
+graded_by: opus-review-executor
 content_hash: 33323eca73ea519cf679887bb2e205fce2a6ab1d7dbe02534d25e291bf985726
 summary:
   satisfied: 4
@@ -28,7 +28,9 @@ criteria:
       - ARC
     viewpoint: vp-arc-technical-constraints
     status: unsatisfied
-    reason: サイト生成 S-04 の P-10-02 への対応が暫定であり、CDFD の主要出力と一致した設計入力として確定していない。
+    reason: >-
+      処理表の CDFD プロセス対応（S-04 のサイト生成を P-10-02 に当てている点、P-10-01 の古い・欠けたものだけを作り直す責務が S-01・S-02 にない点）が cdfd-schedule
+      の定義と一致しておらず、設計の入力としてそのまま参照できない。
   - id: DC-004
     text: テストシナリオ設計・受入条件との対応が確認できること
     roles:
