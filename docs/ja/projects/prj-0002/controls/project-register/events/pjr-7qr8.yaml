@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c2ca78a142e74e3da48ecdb1e41fe197
+  ts: "2026-12-05T04:35:38Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: prj-0002 の develop の設定を、prj-0002 を主にし prj-0001 を外部の project とする形に直す
+    - field: description
+      from: ""
+      to: prj-0002 の develop の .specdojo/specdojo.config.json が current\_project を prj-0001 のままにし、prj-0001 を同じリポジトリの project として定義している。prj-0002 を主にし、prj-0001 を external\_projects として宣言する形に直す
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: 別の Windows の端末で、本体の作業ツリー（specdojo）に project/prj-0002/develop を checkout して prj-0002（specdojo-lp）の開発を続け、prj-0001 は必要なときに worktree（../specdojo-prj-0001）で置く。そのために prj-0002 の develop の設定を直す。担当は OPS、期限は 12/17","オーケストレーターの調べ（2026-12-05）: prj-0002 の develop の設定は projects に prj-0001 と prj-0002 の両方を定義し、`current_project` が prj-0001、`external_projects` は無い。prj-0001 の develop の設定は projects に prj-0001 だけを定義し、`external_projects.prj-0002`（path ../specdojo-prj-0002）を宣言している。prj-0002 の作業ツリーで --project を付け忘れると prj-0001 を対象に動き、prj-0002 の作業ツリーにある古い prj-0001 の記録を相手にするおそれがある","オーケストレーターの確認（2026-12-05）: prj-0002 の develop の設定に、手元の設定で `external_projects.prj-0001` を足すと「`external_projects.prj-0001` collides with local project id prj-0001」で止まった","prj-0001 の側では、手元の設定を worktree ごとに持てるようにする todo（prj-0001:PJR-QX7H）を起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: OPS
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
