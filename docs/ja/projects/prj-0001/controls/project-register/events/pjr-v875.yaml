@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_f15a9999c92744f899bf17737203b96b
+- v: 1
+  id: reg_9a657beb4128460392dd52d38a8d880b
+  ts: "2026-12-05T01:02:19Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit 24cb682f7c の差分、両文書の印が 0 件で status は draft のまま、fifo の定義の本文を確認。親の検証は統合で通った。executor は claude sonnet。最初の run は着手の記帳の commit が hook で失敗して止まり、記帳を手で commit してから流し直した）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: bes-task-ready-selected の 3 件と br-task-selection-strategy の U-02〜U-07 を、2026-12-05 の indie の決定どおりに本文へ反映し、両文書の _UNDECIDED_・_ASSUMPTION_ を 0 件にした。fifo は 3.1.3 で Ready になった順（同じ時刻は phase_suffix → track の中の並び → ID の文字コード順）と定義した。並列選択の識別子は制限事項として残した。実装の直しは PJR-JSSA で行う
+  previous_event_id: reg_ee900b8070f5425caa3e84c95f8d8b3a
