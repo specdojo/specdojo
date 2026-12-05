@@ -2,8 +2,8 @@
 id: bps-deprecation-process-grade-criteria
 document: bps-deprecation-process
 path: docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md
-graded_at: "2026-12-04T23:08:00.909Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:47:28.058Z"
+graded_by: opus-review-executor
 content_hash: 3d134f04b3fee001017d8066c59e3ef2c313c0fa61338f537524c364134ea813
 summary:
   satisfied: 4
@@ -34,7 +34,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: E-02 の判断保留と E-03 の作成依頼について、個別の入力条件・期待結果・確認記録が対応付けられていない。
+    reason: 受入観点で E-02（判断保留）と E-03（作成依頼）が1行にまとめられ、例外ごとの受入条件との対応が確認できない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
