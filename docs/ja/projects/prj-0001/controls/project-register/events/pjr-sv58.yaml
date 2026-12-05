@@ -48,3 +48,28 @@
       from: ""
       to: 検討した選択肢
   previous_event_id: reg_d5863db1d0ff4f60be632331de3299a9
+- v: 1
+  id: reg_eb543cc2c71c41e69d399781c0067e5d
+  ts: "2026-12-05T00:02:45Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: indie の決定（2026-12-05）を記録する
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+    - field: section
+      from: ""
+      to: 決定内容
+    - field: section
+      from: ""
+      to: 採択理由
+    - field: section
+      from: ""
+      to: 承認
+    - field: section
+      from: ""
+      to: 影響範囲とフォローアップ
+  previous_event_id: reg_daabd464ca9f4a608db1159d80eb0d94
