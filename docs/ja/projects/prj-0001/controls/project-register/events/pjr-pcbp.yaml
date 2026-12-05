@@ -60,3 +60,16 @@
       from: _TODO_
       to: "2026-12-17"
   previous_event_id: reg_efdce07047624ef5a940d7f2e1a3d608
+- v: 1
+  id: reg_0c5dbbe4772642f99ffe02b48d98a511
+  ts: "2026-12-05T11:23:08Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_724ffaaeef7b42ecb8ab4f964f448dcc
