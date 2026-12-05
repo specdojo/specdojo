@@ -9,7 +9,10 @@ specdojo:
   item_type: issue
   item_status: open
   priority: high
+  difficulty: medium
+  owner: DEV
   registered_at: "2026-12-05T10:19:07Z"
+  due_on: "2026-12-17"
 ---
 
 # PJR-FWBW 止まって統合されなかった run の記録が、records-only と pre-push の検査で止まる
@@ -27,22 +30,34 @@ plan・result・pipeline-state はあるが evidence.json がない、止まっ�
 
 ## 3. 影響範囲
 
-| 観点         | 影響   |
-| ------------ | ------ |
-| スコープ     | _TODO_ |
-| スケジュール | _TODO_ |
-| コスト       | _TODO_ |
-| 品質         | _TODO_ |
-| 関係者       | _TODO_ |
+| 観点         | 影響                                                                                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| スコープ     | 実行記録の欠けの判定（`src/exec/validate-records.ts` の `missingRunRecords`）と、それを使う `exec validate`（通常・`--records-only`・`--commit`）と pre-push の検査 |
+| スケジュール | prj-0002 の develop は、この直しが入るまで push できない（prj-0002:PJR-5KEP）。期限 12/17                                                                           |
+| コスト       | 判定の条件の追加と単体テスト、コマンドリファレンスの除外条件の追記                                                                                                  |
+| 品質         | 止まった run の記録を受け入れつつ、成功した run の evidence の欠けは今までどおり止める                                                                              |
+| 関係者       | DEV（実装）、prj-0002 のオーケストレーター（直しの取り込み）                                                                                                        |
 
 ## 4. 対応方針
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 原因     | _TODO_ |
-| 対応策   | _TODO_ |
-| 依存事項 | _TODO_ |
-| 完了条件 | _TODO_ |
+| 項目     | 内容                                                                                                                                                                                                                                                                    |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 原因     | v0.13.0 で pre-push の検査を `--project prj-0001` から `--all-projects` にした（PJR-BPYT）ため、これまで検査されていなかった prj-0002 の実行記録が初めて検査され、executor の段で止まって統合されなかった古い run（evidence がない）が除外条件に当たらず ERROR になった |
+| 対応策   | 案 A（利用者の判断、2026-12-05）: 除外条件に「止まった run」を足す。plan・result・state があり、evidence がなく、state の段が `blocked` または `failed` で終わっている run は、記録の欠けとしない                                                                       |
+| 依存事項 | prj-0002 への取り込みは、リリースを待たずに直しの commit を prj-0002 の develop へ取り込む形を利用者が検討している（prj-0002 のオーケストレーターが行う）                                                                                                               |
+| 完了条件 | 下の一覧                                                                                                                                                                                                                                                                |
+
+完了条件:
+
+- `missingRunRecords`（`src/exec/validate-records.ts`）に、止まった run の除外を足す。条件は、`plan.md`・`result.md`・`pipeline-state.json` が通常のファイルとしてあり、`evidence.json` がなく、`pipeline-state.json` を読んで、いずれかの段の `status` が `blocked` または `failed` で、`running` の段が無いこと。読めない・形の違う `pipeline-state.json` は除外しない（今までどおり欠けとする）。`--commit <rev>` の検査（commit の tree の内容を読む経路）でも同じ判定になるようにする。
+- 単体テストで次を確かめる。
+  - prj-0002 の PJR-AEDP・PJR-TC7V と同じ形（executor が `blocked`、reporter が `pending`、prepare が `succeeded`、evidence なし）の記録は欠けとしない。
+  - 段がすべて `succeeded` で evidence だけがない記録は、今までどおり欠けとして ERROR になる。
+  - `failed` で止まった記録は欠けとしない。`running` の段が残る記録と、`pipeline-state.json` が壊れている記録は欠けとする。
+  - `exec validate --records-only` と `--records-only --commit <rev>` の両方で同じ結果になる（後者は commit の tree を使う既存のテストの形に合わせる）。
+- コマンドリファレンスの `exec validate` の除外条件の段落に、止まった run の条件を足す。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 5. 対応結果
 
