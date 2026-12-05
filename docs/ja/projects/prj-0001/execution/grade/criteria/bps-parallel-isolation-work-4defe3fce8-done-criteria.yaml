@@ -2,8 +2,8 @@
 id: bps-parallel-isolation-work-grade-criteria
 document: bps-parallel-isolation-work
 path: docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md
-graded_at: "2026-12-04T16:25:03.853Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:28:49.015Z"
+graded_by: opus-review-executor
 content_hash: d450b341560c854aff8bdee9b20da708edabb43a92313c04ec92fb2c40598e12
 summary:
   satisfied: 4
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: T-02 の受領経路と再判定後の開始条件が曖昧で、トリガーから準備への正確な接続を確定できない。
+    reason: T-02 の発生元と受領経路（直接受領か、並行実行受入での再判定を経るか）が確定しておらず、1 件だけの隔離実行の入口もトリガーにないため、トリガーを正確に記述しているとは言えない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
