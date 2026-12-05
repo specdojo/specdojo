@@ -57,8 +57,38 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 解決内容、確認結果、再発防止策を記載する。未解決の場合は `-` とする。
+### 5.1. 実施内容と検証
+
+- `packages/docs-lint/bin/specdojo-docs-lint.js` の依存探索を拡張した。従来の親ディレクトリの探索を優先し、見つからない場合だけ `git rev-parse --git-common-dir` で共通の `.git` の親を求め、主の作業ツリーの `node_modules` を探す。Node 標準だけで判定し、cwd・引数・ローカルの追加ルールはそのまま使う。Git が使えない場合や主の作業ツリーを特定できない場合の未導入エラーも維持した。
+- PJR-NTWB の `templates/lefthook/tools/specdojo-pre-commit.mjs` の `toolRoot()` を確認した。配布用 hook は利用先へ単体でコピーされ、docs-lint は独立した npm パッケージとして配布されるため、相互 import による共通化はしない。共通の `.git` から主の作業ツリーを求める方式と、hook 由来の Git 環境変数を除いて探索する方式をそろえた。docs-lint は既存の探索順とパッケージごとの未導入エラーを保つ。
+- `tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts` に 11 件の回帰テストを追加した。実 Git でリポジトリ外の `.sync/hash/sync/register/hash/worktree` を作り、実物の markdownlint によるファイル・設定の検査、markdownlint / remark の探索、既存の `node_modules` に対象パッケージが無い場合、親の依存の優先、Git 不在、未導入、別リポジトリの Git 環境変数、bin 宣言の不備、主の作業ツリーを求められない構成を対象とする。依存へのリンクはテスト用の主の作業ツリーにだけ置き、linked worktree に置かない。
+- 初回の親の統合テストは 11 件中 10 件が通過し、実物の markdownlint の出力に `error` が挟まるため 1 件が期待値の不一致で失敗した。再開時にファイル・行番号の `input.md:3` とルール ID の `MD001` をそれぞれ検査する形へ直した。終了コード 1 の検査は維持し、統合テストの再実行は親 runner に委ねる。
+- Prettier、変更した JS / TS の `node --check`、`npm run validate:history-links`、`node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build` は通過した。カタログ検査は未変更の参照先について警告を出したが、エラーはない。登録簿の生成は `tsx` の IPC が sandbox で拒否されたため、規約に従って Node の import 経由で実行した。統合テスト、型検査、TypeScript / Markdown / frontmatter 等の親検証は pipeline の指定に従って親 runner に委ねる。合否は runner が追加する evidence を正とする。
+
+### 5.2. pre-commit の入口の確認
+
+| 入口・道具                                            | 同期用 worktree での依存探索と対応                                                                                                                              |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `format` / `markdown` の `npx prettier`               | 主の作業ツリーの依存を明示的に探す入口がない。npm のキャッシュ等に頼らない起動への変更は `lefthook.yml` を含むため、下の申し送りへ記録した                      |
+| `markdown` の docs-lint                               | 親の探索に主の作業ツリーへのフォールバックを追加した                                                                                                            |
+| `markdown` の Mermaid                                 | `tools/lint-mermaid.mjs` が `unified` / remark を静的 import するため、同様に失敗し得る。図があれば docs-site 側の Mermaid の解決も必要。下の申し送りへ記録した |
+| `markdown` の D2                                      | `tools/lint-d2.mjs` が読み込む docs-site の `d2.mjs` が `markdown-it` を入口で解決するため、同様に失敗し得る。下の申し送りへ記録した                            |
+| Git lock 警告・登録簿 branch guard・trace 警告        | build 済みの `dist/specdojo.js` を使い、無ければ飛ばす。開発依存の読込み前に存在を確認するため、今回と同じ探索の問題はない                                      |
+| `orchestrator-sync` / `evidence-secret-scan`          | Node 標準だけで起動する。今回と同じ問題はない                                                                                                                   |
+| `typecheck` / `test`                                  | ローカル依存を要するが、同期で変更する個票・イベントは対象 glob に該当しない                                                                                    |
+| `register-build` / `catalog-validate` / `index-build` | 同期用ブランチでは skip する。通常の worktree で使う `tsx` の探索は別途の入口整備の対象                                                                         |
+| `catalog-build` / `exec-refresh`                      | `tsx` を要するが、同期する個票・イベントは対象 glob に該当しない                                                                                                |
+
+### 5.3. 申し送り
+
+残る入口の対策はオーケストレーターが別項目として起票・範囲を確定する。案は、Node 標準だけで動く本家用の入口で現在と主の作業ツリーの依存を解決し、Prettier と Mermaid / D2 へ委譲すること。Mermaid / D2 は入口の import に加えて docs-site 側の依存解決も関係するため、単純な bin 探索の追加では直らない。保護対象の `lefthook.yml` の起動先変更を伴う案は本 executor では実施していない。今回の markdownlint の修正だけで pre-commit 全体の無依存起動を保証するものではない。
+
+### 5.4. CHANGELOG に書く事項
+
+- 区分: Fixed
+- 文案: 本家の docs-lint が、リポジトリ外の同期用 worktree から主の作業ツリーの `node_modules` にある markdownlint を探せず、登録簿の commit が止まる不具合を修正。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-ntwb-dist-hook-main-node-modules|PJR-NTWB 配る pre-commit の入口で主の作業ツリーの道具を使う]]
+- [[sysd-cross-cutting-policy|横断方針]]（保護設定の変更とモジュール境界）
