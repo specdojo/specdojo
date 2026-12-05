@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-1sn2-kata-term-unify-and-heading-compat
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-12-05T00:03:07Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T02:07:52Z"
+  conclusion: docs/ja/specdojo・用語集・src の書き出しの文言の「実践の型」「遂行の技」「実践の進め方」を「型」「技」「流（進め方）」にそろえ、exec-templates の見出しを「進め方と型の適用」に変えた。runner は新旧の見出しを読み、古い見出しは非推奨（外す版は _UNDECIDED_）。executor が保護された設定のため残したオーケストレーターの本文の 2 か所は、オーケストレーターが feature ブランチで直し orchestrator:sync で wrapper と雛形を作り直した（bd73e77fb8）。置き換え後に残るのは src の互換の読み取りと非推奨の説明の 3 か所だけ
   derived_from:
     - PJR-SV58
   depends_on:
