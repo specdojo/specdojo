@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4j1y-sync-worktree-other-hook-tools
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T11:34:19Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T12:41:56Z"
+  conclusion: pre-commit の Prettier・Mermaid・D2 を、依存を今の作業ツリーと親の階層、最後に主の作業ツリーから探す tools/hook-tool.mjs から起動するようにし、lefthook.yml の format と markdown を替えた
   derived_from:
     - PJR-3ZT2
 ---

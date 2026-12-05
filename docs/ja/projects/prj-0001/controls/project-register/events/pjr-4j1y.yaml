@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_c0a5e1c0a2f04c23b5e6184cf771a35f
+- v: 1
+  id: reg_3fa6c153f0eb48c1a03d1fe0bfde0b3e
+  ts: "2026-12-05T12:41:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で tools/hook-tool.mjs と統合テストを作り、親の検証が通った。lefthook.yml は feature/prj-0001/hook-tool-lefthook で反映して develop に取り込んだ。lefthook validate、通常の作業ツリーでの pre-commit（Mermaid の図を含む md と mjs）、同期用 worktree からの Prettier・Mermaid・D2 の起動がすべて通ることを確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: pre-commit の Prettier・Mermaid・D2 を、依存を今の作業ツリーと親の階層、最後に主の作業ツリーから探す tools/hook-tool.mjs から起動するようにし、lefthook.yml の format と markdown を替えた
+  previous_event_id: reg_14a5c6c9368148c9b9769f6af7a8ef49
