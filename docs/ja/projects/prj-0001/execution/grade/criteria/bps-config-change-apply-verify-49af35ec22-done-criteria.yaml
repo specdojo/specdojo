@@ -2,8 +2,8 @@
 id: bps-config-change-apply-verify-grade-criteria
 document: bps-config-change-apply-verify
 path: docs/ja/product/010-business-specs/030-business-model/bps-config-change-apply-verify.md
-graded_at: "2026-12-04T15:48:22.589Z"
-graded_by: sol-review-executor
+graded_at: "2026-12-05T15:45:53.820Z"
+graded_by: opus-review-executor
 content_hash: bd57e46c990747e8c7440ee674b0302d0161bf1c795106ebef0ebc51288bd153
 summary:
   satisfied: 3
@@ -16,7 +16,7 @@ criteria:
       - BA
     viewpoint: vp-ba-requirements-completeness
     status: unsatisfied
-    reason: E-01 の経路別適用条件と版の更新失敗時の処置、および E-02 の修正後の再検証への戻り先が不足している。
+    reason: E-02 の修正後に再検証する戻り先、E-01 の経路ごとの適用条件、版の更新が失敗したときの処置、S-01 で確認なしに終えたときの出力が書かれておらず、処理と出力の正確さが足りない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -35,7 +35,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 止まった実行がない場合の条件付き終了と、反映先が作業場所である場合の非起動について、受入条件と確認記録の対応がない。
+    reason: 止まった実行がない場合の終了と、作業場所のため開始しない場合の受入観点（入力条件、期待成果、記録）がない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:
