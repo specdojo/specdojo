@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-05T02:23:03.992Z",
-    "completed_at": "2026-12-05T02:31:13.366Z",
+    "started_at": "2026-12-05T02:33:05.754Z",
+    "completed_at": "2026-12-05T02:40:41.299Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -17,11 +17,19 @@
       "status": "M"
     },
     {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
       "path": "docs/ja/specdojo/references/specdojo-config-reference.md",
       "status": "M"
     },
     {
       "path": "docs/specdojo/schemas/v1/dct.schema.yaml",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/.vitepress/product-repos.ts",
       "status": "M"
     },
     {
@@ -37,11 +45,43 @@
       "status": "M"
     },
     {
+      "path": "src/catalog/plan.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/dashboard/dashboard.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/deliverable/trash.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/docs/doc-index.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/docs/index-command.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/plans-core.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/run/change-scope.ts",
+      "status": "M"
+    },
+    {
       "path": "src/shared/catalog-paths.ts",
       "status": "M"
     },
     {
       "path": "src/shared/specdojo-config.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/docs-site/product-repos.test.ts",
       "status": "M"
     },
     {
@@ -53,6 +93,14 @@
       "status": "M"
     },
     {
+      "path": "tests/src/deliverable/trash.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/docs/repo-doc-ids.ts",
+      "status": "??"
+    },
+    {
       "path": "src/shared/repo-ref.ts",
       "status": "??"
     },
@@ -61,7 +109,15 @@
       "status": "??"
     },
     {
+      "path": "tests/src/docs/repo-doc-ids.test.ts",
+      "status": "??"
+    },
+    {
       "path": "tests/src/shared/repo-ref.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/shared/repo-resolver.integration.test.ts",
       "status": "??"
     },
     {
@@ -75,23 +131,43 @@
       "status": "M"
     },
     {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
       "path": "docs/ja/specdojo/references/specdojo-config-reference.md",
       "status": "M"
     },
     {
-      "path": "docs/specdojo/schemas/v1/dct.schema.yaml",
+      "path": "packages/docs-site/.vitepress/product-repos.ts",
       "status": "M"
     },
     {
-      "path": "src/catalog/build.ts",
+      "path": "src/catalog/plan.ts",
       "status": "M"
     },
     {
-      "path": "src/catalog/catalog.ts",
+      "path": "src/dashboard/dashboard.ts",
       "status": "M"
     },
     {
-      "path": "src/catalog/plan-generate.ts",
+      "path": "src/deliverable/trash.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/docs/doc-index.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/docs/index-command.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/plans-core.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/exec/run/change-scope.ts",
       "status": "M"
     },
     {
@@ -99,19 +175,15 @@
       "status": "M"
     },
     {
-      "path": "src/shared/specdojo-config.ts",
+      "path": "tests/packages/docs-site/product-repos.test.ts",
       "status": "M"
     },
     {
-      "path": "tests/src/catalog/build.test.ts",
+      "path": "tests/src/deliverable/trash.integration.test.ts",
       "status": "M"
     },
     {
-      "path": "tests/src/catalog/paths.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/shared/repo-ref.ts",
+      "path": "src/docs/repo-doc-ids.ts",
       "status": "??"
     },
     {
@@ -119,7 +191,11 @@
       "status": "??"
     },
     {
-      "path": "tests/src/shared/repo-ref.test.ts",
+      "path": "tests/src/docs/repo-doc-ids.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/shared/repo-resolver.integration.test.ts",
       "status": "??"
     },
     {
@@ -128,74 +204,254 @@
     }
   ],
   "diff_summary": {
-    "files_changed": 14,
-    "summary": ".../pjr-kgzy-repo-docid-common-resolver.md         |  53 ++++-\n .../20261205T022157Z-c137bffb/pipeline-state.json  |  10 +-\n .../references/specdojo-config-reference.md        |  13 +-\n docs/specdojo/schemas/v1/dct.schema.yaml           |   2 +\n src/catalog/build.ts                               | 215 ++++++++++++++-------\n src/catalog/catalog.ts                             |  26 ++-\n src/catalog/plan-generate.ts                       |   5 +-\n src/shared/catalog-paths.ts                        |  33 +++-\n src/shared/specdojo-config.ts                      |  41 +---\n tests/src/catalog/build.test.ts                    |  93 +++++++++\n tests/src/catalog/paths.test.ts                    |  18 ++\n 11 files changed, 381 insertions(+), 128 deletions(-)"
+    "files_changed": 28,
+    "summary": ".../pjr-kgzy-repo-docid-common-resolver.md         |  61 +++++-\n .../20261205T022157Z-c137bffb/pipeline-state.json  |  30 +--\n .../PJR-KGZY/20261205T022157Z-c137bffb/plan.md     |   6 +\n docs/ja/specdojo/references/command-reference.md   |   2 +\n .../references/specdojo-config-reference.md        |  15 +-\n docs/specdojo/schemas/v1/dct.schema.yaml           |   2 +\n packages/docs-site/.vitepress/product-repos.ts     |  29 ++-\n src/catalog/build.ts                               | 215 ++++++++++++++-------\n src/catalog/catalog.ts                             |  26 ++-\n src/catalog/plan-generate.ts                       |   5 +-\n src/catalog/plan.ts                                |  22 ++-\n src/dashboard/dashboard.ts                         |   4 +\n src/deliverable/trash.ts                           |   9 +\n src/docs/doc-index.ts                              |   5 +\n src/docs/index-command.ts                          |  16 +-\n src/exec/plans-core.ts                             |  14 +-\n src/exec/run/change-scope.ts                       |  30 +++\n src/shared/catalog-paths.ts                        |  38 +++-\n src/shared/specdojo-config.ts                      |  41 +---\n tests/packages/docs-site/product-repos.test.ts     |  30 +++\n tests/src/catalog/build.test.ts                    |  93 +++++++++\n tests/src/catalog/paths.test.ts                    |  18 ++\n tests/src/deliverable/trash.integration.test.ts    |  18 ++\n 23 files changed, 579 insertions(+), 150 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx tsc --noEmit -p tsconfig.build.json",
+      "command": "npx tsc -b",
       "status": "passed",
-      "summary": "No type errors in src (sandbox pre-check; parent typecheck is authoritative)"
+      "summary": "No type errors"
     },
     {
       "source": "executor",
-      "command": "npx tsc --noEmit -p tsconfig.test.json",
+      "command": "npx eslint src tests/src/shared tests/src/docs/repo-doc-ids.test.ts tests/src/deliverable",
       "status": "passed",
-      "summary": "No type errors in src, tests and scripts"
+      "summary": "0 errors (existing max-lines warnings only)"
     },
     {
       "source": "executor",
-      "command": "npx eslint src/catalog/build.ts src/shared/repo-resolver.ts src/shared/repo-ref.ts tests/src/shared/repo-resolver.test.ts tests/src/shared/repo-ref.test.ts",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/catalog tests/src/shared tests/src/docs tests/src/exec/plans tests/src/dashboard tests/packages/docs-site",
       "status": "passed",
-      "summary": "No errors or warnings; validateDctDoc was split up so it no longer triggers the max-lines-per-function warning"
+      "summary": "73 files, 1326 tests passed"
     },
     {
       "source": "executor",
-      "command": "npx vitest run tests/src/catalog tests/src/shared/repo-ref.test.ts tests/src/shared/repo-resolver.test.ts tests/src/shared/specdojo-config-repos.test.ts tests/src/register tests/src/exec/repo-integration.test.ts",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/exec tests/src/register tests/src/grade tests/src/schedule",
       "status": "passed",
-      "summary": "52 files, 1009 tests passed"
+      "summary": "157 files, 2942 tests passed"
     },
     {
       "source": "executor",
-      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-kgzy-repo-docid-common-resolver.md docs/ja/specdojo/references/specdojo-config-reference.md",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/shared/repo-resolver.integration.test.ts tests/src/deliverable/trash.integration.test.ts tests/src/exec/run/change-scope.integration.test.ts",
+      "status": "passed",
+      "summary": "15 tests passed (6 new multi-repository tests, 1 new trash rejection test, 8 existing tests)"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check (changed src, tests, docs)",
+      "status": "passed",
+      "summary": "All matched files formatted"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 (ticket, specdojo-config-reference, command-reference)",
       "status": "passed",
       "summary": "0 issues"
     },
     {
       "source": "executor",
-      "command": "npx prettier --write (changed .ts/.md/.yaml files)",
-      "status": "passed",
-      "summary": "Formatted all changed files"
-    },
-    {
-      "source": "executor",
       "command": "npm run validate:history-links",
       "status": "passed",
-      "summary": "exit 0; the changed ticket is valid"
+      "summary": "All history files valid"
     },
     {
-      "source": "executor",
-      "command": "npm run validate:catalog",
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
       "status": "passed",
-      "summary": "exit 0, no ERROR lines for prj-0001; warnings are re-export and based_on warnings, believed pre-existing but not compared with the output before the change"
+      "summary": "exit 0: > specdojo@0.12.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1130). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY/src/shared/specdojo-config.ts\n  1265:1  warning  File has too many lines (1263). Maximum allowed is 1000  max-lines\n\n✖ 50 problems (0 errors, 50 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8801 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8801 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 9ms\n[parent-validation:test-file] \n… output omitted …\n{\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":1989}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  11:41:08\n   Duration  2.82s (transform 43%, tests 42%, import 12%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml): exit 0: > specdojo@0.12.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/register-branch.integration.test.ts\"}\n[\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.m…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.12.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.12.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.12.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-KGZY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/devcontainer/scaffold.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/plans.test.ts\"}\n ✓ tests/src/devcontainer/scaffold.test.ts (53 tests) 197ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/devcontainer/scaffold.test.ts\n… output omitted …\nect will fail.\nWARN: projects.prj-0002.repos[0].path \"../app2\" does not exist (repository \"app2\", resolved to /tmp/specdojo-repo-resolver-dMhzy8/app2). Operations using this repository will fail.\nWARN: projects.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-repo-resolver-T2GmFW/other). Operations using this repository will fail.\nWARN: tml-index.…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/dct.schema.yaml"
+      }
     }
   ],
-  "final_message": "Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_refs now resolve through it (undeclared repos, escaping paths and missing repositories are rejected; existence and re-export checks run inside the declared repository). Added unit tests, updated the config reference and the dct schema description, and recorded the design in the ticket. Still to do: route the doc index, docs-site wikilinks and exec doc-id targets through resolveDocIdAcrossRepos; make catalog consumers resolve `<repo>:` paths to real paths; add the multi-repository integration test.",
-  "completion_status": "incomplete",
-  "handoff": [
-    "Remaining (ticket work rows 4-6): (4) The CLI has no way to collect doc ids from declared repositories (only packages/docs-site/.vitepress/product-repos.ts does, with its own project-first-and-warn rule). Move doc-index/wikilink/exec doc-id `targets` onto `resolveDocIdAcrossRepos`, which rejects ids that appear in more than one product repository. (5) Callers of `resolveBasePath`/`resolveDeliverablePath` that check files (dashboard, deliverable/trash, exec/plans-core, catalog/plan) still treat `<repo>:<path>` as a project path; pass it through `resolveRepoPathValue`. (6) Add an integration test (`*.integration.test.ts`) that creates real Git repositories and worktrees.",
-    "Decision taken (also in ticket 5.2): when a repository is not available locally, operations that read or check its files fail with the repository name and resolved root (`requireAvailable`); `evidence_refs` reports this separately from 'path does not exist'. Config loading and operations that do not use the repository keep running.",
-    "Open point for PJR-BEQ7: `#symbol` is not supported yet; `#` is currently treated as part of the path. Before implementing `<repo>:<path>#<symbol>`, decide whether to split at the last `#` before resolving (which would make filenames containing `#` unusable).",
-    "Docs-site difference to align: packages/docs-site product-repos.ts keeps its own project-first rule. Its behaviour for the same unqualified id in two product repositories has not been checked against the new rejection.",
-    "No change to protected configuration is needed. The CHANGELOG draft is in ticket section 5.5 (Added). The scratch file tmp/extract_evidence.py remains because rm needed approval; tmp/ is excluded from commits."
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-kgzy-repo-docid-common-resolver.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-kgzy-repo-docid-common-resolver.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/references/specdojo-config-reference.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/references/specdojo-config-reference.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/specdojo/schemas/v1/dct.schema.yaml",
+      "status": "changed",
+      "path": "docs/specdojo/schemas/v1/dct.schema.yaml",
+      "reason": ""
+    },
+    {
+      "target": "src/catalog/build.ts",
+      "status": "changed",
+      "path": "src/catalog/build.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/catalog/catalog.ts",
+      "status": "changed",
+      "path": "src/catalog/catalog.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/catalog/plan-generate.ts",
+      "status": "changed",
+      "path": "src/catalog/plan-generate.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/shared/catalog-paths.ts",
+      "status": "changed",
+      "path": "src/shared/catalog-paths.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/shared/specdojo-config.ts",
+      "status": "changed",
+      "path": "src/shared/specdojo-config.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/catalog/build.test.ts",
+      "status": "changed",
+      "path": "tests/src/catalog/build.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/catalog/paths.test.ts",
+      "status": "changed",
+      "path": "tests/src/catalog/paths.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/shared/repo-ref.ts",
+      "status": "changed",
+      "path": "src/shared/repo-ref.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/shared/repo-resolver.ts",
+      "status": "changed",
+      "path": "src/shared/repo-resolver.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/shared/repo-ref.test.ts",
+      "status": "changed",
+      "path": "tests/src/shared/repo-ref.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/shared/repo-resolver.test.ts",
+      "status": "changed",
+      "path": "tests/src/shared/repo-resolver.test.ts",
+      "reason": ""
+    }
   ],
-  "block_reason": "executor reported incomplete: Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_refs now resolve through it (undeclared repos, escaping paths and missing repositories are rejected; existence and re-export checks run inside the declared repository). Added unit tests, updated the config reference and the dct schema description, and recorded the design in the ticket. Still to do: route the doc index, docs-site wikilinks and exec doc-id targets through resolveDocIdAcrossRepos; make catalog consumers resolve `<repo>:` paths to real paths; add the multi-repository integration test.",
+  "final_message": "Finished ticket rows 4-6. Doc ids, wikilinks and exec doc-id targets now resolve across declared repositories through resolveDocIdAcrossRepos (src/docs/repo-doc-ids.ts, used by index lookup and inferChangeScope); the docs site rejects ambiguous ids the same way. Catalog consumers resolve <repo>:<path> through resolveCatalogFilePath (plans-core, catalog/plan); trash rejects declared-repository documents and the dashboard does not link them. Added a real-Git multi-repository/worktree integration test, unit tests, updated the config/command references, and recorded the results and CHANGELOG draft in the ticket.",
+  "completion_status": "complete",
+  "handoff": [
+    "Validation row 8 of the ticket stays open: npm run typecheck / lint:ts / test:unit / validate:schema / lint:md are parent validations; confirm them with the parent runner results.",
+    "Grade results for declared-repository documents are not supported: plans-core gradeFindingsText/gradeResultRef treat <repo>:<path> documents as having no grade results because where those result files should live is undecided. Handle it in a separate item if needed.",
+    "PJR-BEQ7 open point (unchanged): #symbol is not implemented; `#` is part of the path. Before implementing <repo>:<path>#<symbol>, decide whether to split at the last `#` (which would forbid `#` in filenames).",
+    "index replace still expands [[id]] only from the project index; product-repository ids are resolved by index lookup, exec targets and the docs site.",
+    "CHANGELOG draft is in ticket section 5.5 (Added: catalog <repo>:<path>, cross-repository doc id resolution; Changed: docs site ambiguous ids). No protected configuration change is needed.",
+    "tmp/extract_evidence.py could not be deleted because rm needed approval; it is under tmp/ and excluded from commits."
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-KGZY/20261205T022157Z-c137bffb/executor.log",
-      "bytes": 9344,
+      "bytes": 7905,
       "truncated": false
     }
   ]

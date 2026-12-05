@@ -1,0 +1,44 @@
+PJR-KGZY は途中まで進めたところで止めました。共通の解決を作り、カタログの検査をそれに通すところまでは終わっています。完了条件のうち doc id の索引・wikilink への適用、カタログの利用側の対応、統合テストが残っているため、結果は `incomplete` とします。
+
+**作ったもの**
+- **`src/shared/repo-ref.ts`（新規）**: 設定やファイルに依存しない解析です。
+  - `parseRepoRef` は `<repo>:<path>` を分け、空のパス・絶対パス・リポジトリの外へ出るパスを誤りにします。カタログのパスや `evidence_refs` のように doc id を書かない場所では、宣言していないリポジトリ名も誤りにします。
+  - `resolveDocIdAcrossRepos` は `<repo>:<id>` ならそのリポジトリだけを引きます。それ以外はプロジェクトの索引を先に引き、複数のプロダクトリポジトリにある同名の id は曖昧として誤りにします。
+  - 既存の `resolveRepoQualifiedRef` はこの解析へ委ねる形にしたので、exec の `targets` も同じ規則を使います。
+- **`src/shared/repo-resolver.ts`（新規）**: リポジトリの識別、参照する版（実行中のタスクの worktree か本体か）、読み書きの権限、手元にあるかどうかを返します。
+  - 読むだけの参照が書き込みの許可に変わることはありません。
+  - 単一リポジトリのタスク worktree から宣言済みリポジトリへの書き込みは、本体の checkout を指してしまうため拒否します。
+  - `external_projects` への書き込みは常に拒否します。
+  - symlink を辿ってリポジトリの外へ出るパスも拒否します。
+- **カタログへの適用**
+  - `evidence_refs[].path` の存在と re-export の検査を、宣言したリポジトリの中で行うようにしました（`src/catalog/build.ts`）。
+  - `base_path`・`path` に宣言していないリポジトリが書かれていたら誤りにします。
+  - `catalog validate` とカタログ生成時の検証には、project の `repos` を渡すようにしました（`catalog.ts`・`plan-generate.ts`）。
+  - `catalog-paths.ts` は `<repo>:<path>` の形を保ったまま、下の階層のパスを同じリポジトリの中で組み立てます。
+- **リポジトリが手元に無いとき**: ファイルを読む・確かめる操作はエラーにし、「パスが無い」とは区別して報告します。確かめられない参照を通すと、実装を指していない根拠を見逃すためです。設定の読み込みや、そのリポジトリを使わない操作は止めません。
+- **今の構成への影響**: prj-0001 のような単一リポジトリの構成では `repos` が空で、カタログのパスにも `:` が無いため、動きと出力は変わりません。
+
+**文書**
+- 設定リファレンスの `repos` の節に、使える書き方・版と権限・手元に無いときの扱いを書きました。
+- `dct.schema.yaml` は `evidence_refs[].path` の説明だけを足しました。
+- 個票の作業内容と対応結果を更新しました。設計、手元に無いときの扱い、PJR-BEQ7 との整合、残課題、「CHANGELOG に書く事項」の小節を含みます。
+
+**検証**
+- `tsc`（src と tests の両方）、変更した TS への `eslint`、関連する `vitest` 52 ファイル・1009 件、markdownlint、`validate:history-links`、`validate:catalog` が通りました。
+- `validate:catalog` の警告は based_on と re-export のもので、変更前からあるものだと見ていますが、変更前の出力とは比べていません。
+- 新しいテストは、単一リポジトリ・宣言済みリポジトリ・曖昧さ・範囲外・手元に無い場合と、複数リポジトリのタスク worktree を確かめています。
+
+**残っている作業**
+1. doc の索引・文書サイトの wikilink・exec の doc id の `targets` を `resolveDocIdAcrossRepos` に通すこと。今は CLI にプロダクトリポジトリの doc id を集める仕組みが無く、文書サイトの `product-repos.ts` だけが集めて独自の規則を持っています。
+2. カタログの利用側（dashboard・trash・plans-core など）で `<repo>:<path>` を実際のパスに解決すること。今は文字列のまま渡るので、ファイルの存在を確かめる利用側はプロジェクトのパスとして扱ってしまいます。
+3. 実際に Git の複数リポジトリを作る統合テスト（`*.integration.test.ts`）。
+
+PJR-BEQ7 では、`#symbol` をどこで分けるかを決める必要があります。今は `#` もパスの一部として扱っています。
+
+作業用のスクリプト `tmp/extract_evidence.py` を消そうとしましたが、`rm` が承認待ちになったため残っています。`tmp/` はコミット対象外です。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"Built the common repository resolver (src/shared/repo-ref.ts, src/shared/repo-resolver.ts) and moved resolveRepoQualifiedRef onto it. Catalog base_path/path and evidence_refs now resolve through it (undeclared repos, escaping paths and missing repositories are rejected; existence and re-export checks run inside the declared repository). Added unit tests, updated the config reference and the dct schema description, and recorded the design in the ticket. Still to do: route the doc index, docs-site wikilinks and exec doc-id targets through resolveDocIdAcrossRepos; make catalog consumers resolve `<repo>:` paths to real paths; add the multi-repository integration test.","handoff":["Remaining (ticket work rows 4-6): (4) The CLI has no way to collect doc ids from declared repositories (only packages/docs-site/.vitepress/product-repos.ts does, with its own project-first-and-warn rule). Move doc-index/wikilink/exec doc-id `targets` onto `resolveDocIdAcrossRepos`, which rejects ids that appear in more than one product repository. (5) Callers of `resolveBasePath`/`resolveDeliverablePath` that check files (dashboard, deliverable/trash, exec/plans-core, catalog/plan) still treat `<repo>:<path>` as a project path; pass it through `resolveRepoPathValue`. (6) Add an integration test (`*.integration.test.ts`) that creates real Git repositories and worktrees.","Decision taken (also in ticket 5.2): when a repository is not available locally, operations that read or check its files fail with the repository name and resolved root (`requireAvailable`); `evidence_refs` reports this separately from 'path does not exist'. Config loading and operations that do not use the repository keep running.","Open point for PJR-BEQ7: `#symbol` is not supported yet; `#` is currently treated as part of the path. Before implementing `<repo>:<path>#<symbol>`, decide whether to split at the last `#` before resolving (which would make filenames containing `#` unusable).","Docs-site difference to align: packages/docs-site product-repos.ts keeps its own project-first rule. Its behaviour for the same unqualified id in two product repositories has not been checked against the new rejection.","No change to protected configuration is needed. The CHANGELOG draft is in ticket section 5.5 (Added). The scratch file tmp/extract_evidence.py remains because rm needed approval; tmp/ is excluded from commits."],"validations":[{"command":"npx tsc --noEmit -p tsconfig.build.json","status":"passed","summary":"No type errors in src (sandbox pre-check; parent typecheck is authoritative)"},{"command":"npx tsc --noEmit -p tsconfig.test.json","status":"passed","summary":"No type errors in src, tests and scripts"},{"command":"npx eslint src/catalog/build.ts src/shared/repo-resolver.ts src/shared/repo-ref.ts tests/src/shared/repo-resolver.test.ts tests/src/shared/repo-ref.test.ts","status":"passed","summary":"No errors or warnings; validateDctDoc was split up so it no longer triggers the max-lines-per-function warning"},{"command":"npx vitest run tests/src/catalog tests/src/shared/repo-ref.test.ts tests/src/shared/repo-resolver.test.ts tests/src/shared/specdojo-config-repos.test.ts tests/src/register tests/src/exec/repo-integration.test.ts","status":"passed","summary":"52 files, 1009 tests passed"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-kgzy-repo-docid-common-resolver.md docs/ja/specdojo/references/specdojo-config-reference.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write (changed .ts/.md/.yaml files)","status":"passed","summary":"Formatted all changed files"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0; the changed ticket is valid"},{"command":"npm run validate:catalog","status":"passed","summary":"exit 0, no ERROR lines for prj-0001; warnings are re-export and based_on warnings, believed pre-existing but not compared with the output before the change"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

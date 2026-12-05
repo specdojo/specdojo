@@ -34,6 +34,8 @@ import { gradeResultPathForDocument, readGradeResultForDocument } from "../share
 import { MISSING } from "../shared/plan-templates.js";
 import { qualifyPracticeId, SPECDOJO_PRACTICE_AUTHORITY } from "../shared/practice-id.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 import { load } from "../shared/yaml.js";
 import { planGradeFindingText } from "./plans-grade-findings.js";
 import type { RoleDefinition, RolesDoc } from "./role-types.js";
@@ -447,6 +449,14 @@ export function kataRefState(refPath: string): "existing" | "missing" | "unresol
   return existsSync(resolve(specdojoRootDir(), refPath)) ? "existing" : "missing";
 }
 
+// 成果物の解決済みパス（`<repo>:<path>` を含む）を、読む・有無を確かめるための絶対パスへ解決する。
+// 宣言したリポジトリの文書はそのリポジトリの中で探し、手元に無いリポジトリは誤りにする。
+function deliverableFilePath(resolvedPath: string): string {
+  const rootDir = specdojoRootDir();
+  if (!isRepoQualifiedPath(resolvedPath)) return resolve(rootDir, resolvedPath);
+  return resolveCatalogFilePath(repoResolverContextForProject(rootDir, undefined), resolvedPath);
+}
+
 // 対象成果物の depends_on を、依存先 doc の [[id]] 参照の入れ子リストで提示する。
 // id は依存先の frontmatter、未作成なら配置規約から解決する。markMissing の場合は
 // 未作成の依存をインラインコードで示す。agent へ plan を渡すときに
@@ -466,7 +476,7 @@ export function deliverableDependsOn(
   const lines = deps.map((dep) => {
     const info = findDeliverableInfo(catalogPath, dep);
     const id = deliverableDocId(projectId, dep, info?.resolvedPath);
-    if (markMissing && (!info || !existsSync(resolve(specdojoRootDir(), info.resolvedPath)))) {
+    if (markMissing && (!info || !existsSync(deliverableFilePath(info.resolvedPath)))) {
       return `  - \`${id}\`（未作成）`;
     }
     return `  - [[${id}]]`;
@@ -477,7 +487,7 @@ export function deliverableDependsOn(
 // based_on is declared evidence, not a new dependency edge. Keep the document's IDs verbatim.
 export function deliverableBasedOn(deliverable: DeliverableInfo | null): string {
   if (!deliverable) return "なし";
-  const path = resolve(specdojoRootDir(), deliverable.resolvedPath);
+  const path = deliverableFilePath(deliverable.resolvedPath);
   if (!/\.(md|mdx|yaml|yml|json)$/.test(path) || !existsSync(path)) return "なし";
   let metadata: Record<string, unknown> | null;
   try {
