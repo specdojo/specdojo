@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-05T10:36:42Z"
   due_on: "2026-12-17"
-  block_reason: "parent validation failed: test-integration"
 ---
 
 # PJR-CX0J 配布の雛形の agy の member が、agy で使えない Gemini 3.8 の model を指す
