@@ -104,3 +104,22 @@
       from: ""
       to: 影響範囲とフォローアップ
   previous_event_id: reg_115a85a6f6484e4992e572a6d4741f03
+- v: 1
+  id: reg_29aa61bf388143babf8838f99faf21f3
+  ts: "2026-12-05T04:57:34Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: indie が会話で決めた（2026-12-05）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "対応はカタログの evidence_refs を正本とし、任意の項目 symbol で範囲を絞る（path#symbol は採らない）。別のリポジトリは path: `<repo>`:`<path>`。照らした版の記録（grade の pass と人の確認で更新）、古くなった文書の一覧（trace stale）、hook・CI・dashboard・routine での警告を作る。実装は 2 件の todo で v0.13.0 に含める"
+  previous_event_id: reg_2b09c75af1eb4f418e6fc11dccfa8af1

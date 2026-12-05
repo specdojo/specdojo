@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-beq7-doc-impl-staleness-detection
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: medium
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-05T00:46:19Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T04:57:34Z"
+  conclusion: "対応はカタログの evidence_refs を正本とし、任意の項目 symbol で範囲を絞る（path#symbol は採らない）。別のリポジトリは path: `<repo>`:`<path>`。照らした版の記録（grade の pass と人の確認で更新）、古くなった文書の一覧（trace stale）、hook・CI・dashboard・routine での警告を作る。実装は 2 件の todo で v0.13.0 に含める"
   derived_from:
     - PJR-PSXJ
 ---
