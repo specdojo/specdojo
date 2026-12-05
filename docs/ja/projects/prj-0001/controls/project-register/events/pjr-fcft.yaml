@@ -29,3 +29,31 @@
     - field: registered
       from: ""
       to: "2026-12-06"
+- v: 1
+  id: reg_64a26705f8804ce2bb5b02de2a080958
+  ts: "2026-12-05T15:50:56Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 引き継ぎの中身を書く
+  changes:
+    - field: section
+      from: ""
+      to: 引き継ぎ元と先
+    - field: section
+      from: ""
+      to: 有効な承認の範囲
+    - field: section
+      from: ""
+      to: 進行中
+    - field: section
+      from: ""
+      to: 判断待ち
+    - field: section
+      from: ""
+      to: 注意点
+    - field: description
+      from: _TODO_
+      to: "- 引き継ぎ元: 2026-12-05〜06 の対話のオーケストレーターのセッション（Claude Code、Opus 5.5）。v0.13.0 と v0.14.0 のリリース、PJR-FWBW・3ZT2・CX0J・4J1Y・NE6A・WG00・QKZT・B9FC・V303・B0R8・5KRY の実行と close、BPS の grade の夜の列を行った。古い handoff PJR-1ZMY を受け取って close した。 - 引き継ぎ先: 次のオーケストレーターのセッション（LLM は問わない）。受け取ったら、受け取った主体を `--by` にして close する。"
+  previous_event_id: reg_367c413f4a7848458ef79aa24dcc14a8

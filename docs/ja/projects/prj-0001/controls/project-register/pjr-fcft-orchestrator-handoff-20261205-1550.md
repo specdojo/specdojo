@@ -17,45 +17,40 @@ specdojo:
 
 ## 1. 引き継ぎ元と先
 
-_TODO_: どのセッション・どの LLM から、誰へ引き継ぐかを記載する。
+- 引き継ぎ元: 2026-12-05〜06 の対話のオーケストレーターのセッション（Claude Code、Opus 5.5）。v0.13.0 と v0.14.0 のリリース、PJR-FWBW・3ZT2・CX0J・4J1Y・NE6A・WG00・QKZT・B9FC・V303・B0R8・5KRY の実行と close、BPS の grade の夜の列を行った。古い handoff PJR-1ZMY を受け取って close した。
+- 引き継ぎ先: 次のオーケストレーターのセッション（LLM は問わない）。受け取ったら、受け取った主体を `--by` にして close する。
 
 ## 2. 有効な承認の範囲
 
-_TODO_: 夜の間に close してよい条件、使わない agent など、引き継ぎ先が従う承認の範囲を記載する。長く効くものは playbook や個票の入力へ移す。ない場合は `-` とする。
+- codex（sol・terra・luna）は週間上限が近いため使わない（利用者、2026-12-05 夜）。executor・reporter・grade の評価者とも claude（opus・sonnet）と agy（neon・carbon・hydrogen）で回し、fallback にも codex を入れない。agy の同時実行は 1。
+- push は `npx specdojo guarded-push` だけで行い、送るたびに利用者の承認を得る。main への merge・タグ・npm の承認は利用者が `node tools/release/publish.mjs` で行う。
+- prj-0001 のオーケストレーターは prj-0002 の作業を代わりにしない（許されるのは `register add --project prj-0002 --commit`、依頼時の main の取り込み、承認済みの push）。
+- BPS の grade の結果を受けた close と手直しの流し直しは、利用者の判断を待つ（利用者に「朝に判断する」と伝えた）。
+- review の項目のうち PJR-756E・TE6P・6V26・R6XC・3FPD・AQJE・4N4K・3R7V は、利用者の確かめまで close しない（PJR-1ZMY からの引き継ぎ）。
 
 ## 3. 進行中
 
-- in-progress の項目:
-  - [[prj-0001:pjr-6pd7-cdfd-overview|PJR-6PD7]] 詳細 CDFD をプロセスグループ別・ユースケース別へ再作成する
-- review の項目:
-  - [[prj-0001:pjr-26jz-bps-deprecation|PJR-26JZ]] 非推奨化保管（P-13）の BPS を作る
-  - [[prj-0001:pjr-5tzs-kata-presets-by-scale|PJR-5TZS]] 規模別の kata の組を用意する
-  - [[prj-0001:pjr-6xyd-oss-outreach-plan|PJR-6XYD]] v0.10.0 の後の普及の計画を作る
-  - [[prj-0001:pjr-7hjc-bps-planning|PJR-7HJC]] 成果物カタログとスケジュール計画（P-03・P-04）の BPS を作る
-  - [[prj-0001:pjr-aqje-civic-guide-glossary|PJR-AQJE]] シビックテック入門ガイドに用語の説明とリンクを足す
-  - [[prj-0001:pjr-av2x-bps-parallel|PJR-AV2X]] タスク実行の並行（P-07）の BPS を作る
-  - [[prj-0001:pjr-c816-bps-config|PJR-C816]] 稼働構成管理（P-12）の BPS を作る
-  - [[prj-0001:pjr-epys-bps-derived|PJR-EPYS]] 派生生成閲覧提供（P-10）の BPS を作る
-  - [[prj-0001:pjr-f0c7-bps-routine|PJR-F0C7]] 定期実行・ジョブ・オーケストレーター（P-05・P-06・P-14）の BPS を作る
-  - [[prj-0001:pjr-mp91-bps-init|PJR-MP91]] 初期セットアップ（P-01）の BPS を作る
-  - [[prj-0001:pjr-nrtz-bps-reporting|PJR-NRTZ]] 進捗可視化報告（P-09）の BPS を作る
-  - [[prj-0001:pjr-pbkp-bps-register|PJR-PBKP]] 登録簿定義（P-02）の BPS を作る
-  - [[prj-0001:pjr-r6xc-overview-guide-refresh-against-philosophy|PJR-R6XC]] 全体概要ガイドの SpecDojo Unit と基本的な流れを今の仕組みに合わせ、philosophy と突き合わせる
-  - [[prj-0001:pjr-v681-bes-task-ready-selected-refine-grade|PJR-V681]] 代表の bes-task-ready-selected を、grade の指摘で磨き込む
-  - [[prj-0001:pjr-vehx-sf-index-rework-grade-findings|PJR-VEHX]] sf-index を grade の指摘で手直しする（P-06 の境界のずれとテスト対象との照合）
-  - [[prj-0001:pjr-x1rw-bes-index-rework-grade-findings|PJR-X1RW]] bes-index を grade の指摘で手直しする（イベントからのテストの網羅）
-  - [[prj-0001:pjr-xxhp-bps-task|PJR-XXHP]] タスク実行（P-07）の BPS を作る
-  - [[prj-0001:pjr-y2x4-sysd-critical-flows-conformance|PJR-Y2X4]] 重要フローの実装・運用への適合を確かめる（sysd-critical-flows の CF-U02〜04）
+- BPS の grade の列 `q-bps-grade-20261205` は 29/29 が終わった（評価者は opus-review-executor、結果は 1 本ずつ develop に commit 済み）。
+  - 全部 pass の todo（close の候補）: PJR-PBKP（register 3 本）・PJR-7HJC（planning 2 本）・PJR-NRTZ（reporting 3 本）・PJR-EPYS（derived 3 本）・PJR-C816（config-change 3 本）・PJR-26JZ（deprecation 2 本）。
+  - needs-work が残る todo: PJR-MP91（bps-init-optional、91 点）・PJR-F0C7（bps-routine-job-run、88 点）・PJR-XXHP（bps-task-selection-preparation、88 点）・PJR-AV2X（bps-parallel-required 85・isolation-work 85・sync-integration 89・main-promotion 88）。指摘は `execution/grade/results/bps-<名前>.yaml`。手直しは同じ todo に 2 回目の完了条件を足して流し直す案。
+- prj-0001 の develop は origin より先に進んでいる（QCV2 の close、BPS の grade の結果、1ZMY の close、この handoff）。push は範囲を示して利用者の承認を得る。
+- prj-0002: v0.14.0 を main から取り込めば PJR-7QR8（prj-0002 を主にする設定）を反映できる。取り込みは利用者の依頼で行う。prj-0002 には handoff PJR-JJ3G（FWBW の直しの取り込み）・PJR-VJK8（古い実行記録の移行、済み）を起票済み。
 
 ## 4. 判断待ち
 
-- 開いている question:
-  - [[prj-0001:pjr-mxqb-gui-wireframe-design-rules|PJR-MXQB]] GUI のワイヤーフレームとデザインのルールをどの型で定めるか
-  - [[prj-0001:pjr-pst5-docs-site-auth-and-delivery|PJR-PST5]] 文書サイトの閲覧の認証と配信（構築環境・配信先・公開範囲）をどうするか
+- 上の BPS の 6 件の close と、4 件の手直しの進め方（利用者）。
+- prj-0001 の develop の push（利用者の承認）。
+- prj-0002 への v0.14.0 の取り込みの依頼（利用者）。
+- PJR-6PD7（9-13 から in-progress）を続けるか取り下げるか（利用者）。
+- open の todo のうち人の作業が要るもの: PJR-CJQM（branch protection）・PJR-0143（Marketplace）・PJR-DQ9E（デモのリポジトリ）・PJR-X055（PO の判断）。
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+- 本体の作業ツリーには監視の routine の出力（`execution/watch/`・`execution/reports/` の 5 ファイル）が commit されずに残る。リリースのスクリプトは clean の確認から外す。
+- この Debian の gh は 2.46 で `gh pr checks --json` が無い。リリースのスクリプトは statusCheckRollup から読むよう直した。
+- `!` で流したコマンドには確認の入力が届かない。リリースのスクリプトは端末で流してもらう。
+- run の最中は `specdojo git` の書き込みがロックの解放を待つ。feature の worktree の追加や commit は run の合間に行う。
+- 親の検証で止まった run の後に index に古い実行記録が残る件は PJR-QKZT で直した（実際の止まった run での確かめはまだ）。
 
 ## 6. 関連ドキュメント
 
