@@ -4,30 +4,33 @@ specdojo:
   type: exec-result
   task_id: PJR-WG00
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-WG00/20261205T113555Z-693ec65e/plan.md
   started_at: "2026-12-05T11:36:04.668Z"
-  completed_at: "2026-12-05T11:47:02.443Z"
+  completed_at: "2026-12-05T11:54:39.431Z"
   agent: sol-executor
-  block_reason: "1 tool permission denial(s) in executor output (first: docs/ja/specdojo/guides/exec-config-guide.md:704:- edit の executor が `complete` と報告しても、runner は次のどちらかに当たる場合は成功とせず、同じく e…); executor reported comp…"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- 既存変更を完了条件と照合し、本実行直前の移行先ディレクトリの衝突検出と統合テストを補強しました。build・配布内容・文書検査は成功しました。単体・統合テストなどの指定検査は親 runner が実行します。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- `docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`: 変更、+49 / -1 行
+- `src/migrations/migrate-run-records.ts`: 追加、+419 / -0 行
+- `tests/src/migrations/migrate-run-records.integration.test.ts`: 追加、+398 / -0 行
+- `tests/src/migrations/migrate-run-records.test.ts`: 追加、+98 / -0 行
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- オーケストレーターは plan/resultライフサイクルガイドの「npm tarball からの導入確認」に従い、tarball を空リポジトリへ導入して確認してください。executor では npm pack の dry-run による移行用 JS の収録まで確認済みです。個票にも記載しました。
+- 不足する元記録は生成しません。孤立した evidence や human 以外の result のみの run は、移行後も配置検査で欠落となります。元記録を補うか、対象外として保管するかの判断が必要です。個票にも記載しました。
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。

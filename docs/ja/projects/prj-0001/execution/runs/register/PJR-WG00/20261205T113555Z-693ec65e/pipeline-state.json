@@ -2,35 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-WG00",
   "run_id": "pjr-wg00-20261205T113555Z-693ec65e",
-  "updated_at": "2026-12-05T11:47:02.439Z",
+  "updated_at": "2026-12-05T11:54:59.005Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "sol-executor",
-      "attempts": 1,
-      "started_at": "2026-12-05T11:37:07.372Z",
-      "completed_at": "2026-12-05T11:47:02.439Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T113555Z-693ec65e/evidence.json"
-    },
-    "reporter": {
-      "status": "pending",
-      "actor": "sonnet-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
-    },
-    "prepare": {
       "status": "succeeded",
       "actor": "sol-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T11:36:23.329Z",
-      "completed_at": "2026-12-05T11:37:07.370Z",
+      "started_at": "2026-12-05T11:50:27.248Z",
+      "completed_at": "2026-12-05T11:53:48.479Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T113555Z-693ec65e/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T11:54:36.354Z",
+      "completed_at": "2026-12-05T11:54:36.354Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T113555Z-693ec65e/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T11:54:39.437Z",
+      "completed_at": "2026-12-05T11:54:59.005Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T113555Z-693ec65e/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WG00/20261205T113555Z-693ec65e/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T11:50:27.233Z",
+      "notes": [
+        "前回の executor の作業は worktree に残っている。runner が、最後のメッセージに引用したガイドの 1 行（docs/ja/specdojo/guides/exec-config-guide.md:704 の、権限の拒否について説明した行）をツールの権限の拒否と誤って判定して止めた。残った作業を完了条件に照らして確かめ、足りなければ仕上げる。最後のメッセージや出力に、grep の結果などで権限の拒否・rate limit などの文言を含む行をそのまま貼らない。"
+      ]
+    }
+  ]
 }
