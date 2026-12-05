@@ -105,3 +105,19 @@
       from: "executor reported incomplete: 旧版パッケージをオフラインで取得できず、指定された再現と修正は未完了。個票に試行結果と次の作業を記録した。"
       to: "-"
   previous_event_id: reg_fa2e29a3487a440c96cfbcd4e4f6dca9
+- v: 1
+  id: reg_e9beb0229f9548109e99298edb6b57e0
+  ts: "2026-12-05T11:31:18Z"
+  action: wait
+  actor: terra-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 実際の npm 更新はオフライン依存不足で停止し、tarball の展開で代替した試行でも現象を再現できなかったため、修正は未完了。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 実際の npm 更新はオフライン依存不足で停止し、tarball の展開で代替した試行でも現象を再現できなかったため、修正は未完了。"
+  previous_event_id: reg_b8a3847fa58e46da8e8a5565ec360659
