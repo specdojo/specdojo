@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a92d6aaf903a485d99b37dc23ca06d41
+  ts: "2026-12-05T00:21:51Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: routine の実行履歴の記録が routine-run.schema.yaml に合わない（skip\_reason・retry\_pending）
+    - field: description
+      from: ""
+      to: 実装は routine の実行履歴（routine-runs.jsonl）に skip\_reason と retry\_pending を書くが、routine-run.schema.yaml はこの 2 項目を持たず additionalProperties が false のため、記録を schema で検証すると落ちる
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: routine の実行履歴の食い違いを issue として起票して流す。担当は DEV、期限は 12/17","PJR-1EZX で業務データ辞書 bdd-routine-definition を作ったときに、実装と schema の食い違いとして `_UNDECIDED_` に残した","オーケストレーターの確認（2026-12-05）: src/routine/definition.ts の実行履歴の型は reason・`skip_reason`・`retry_pending`（任意）を持つ。docs/specdojo/schemas/v1/routine-run.schema.yaml は additionalProperties: false で、`skip_reason`・`retry_pending` を持たない。手元の routine-runs.jsonl には `skip_reason` か `retry_pending` を持つ行が 7 行あった。src・tools・tests から routine-run.schema.yaml で記録を検証している箇所は見つからなかった"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-1EZX"]'
