@@ -1,0 +1,19 @@
+`PJR-GYAW` について、`bes-task-ready-selected` の未決 2 件・仮定 1 件と `br-task-selection-strategy` の `U-01`〜`U-07`（計 10 件）を現行実装および上流文書と照合し、対応を完了しました。
+
+### 実施内容
+
+- **[br-task-selection-strategy.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYAW/docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md)**
+  - 作成済みの [bps-task-selection-preparation.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYAW/docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md)（概要、`T-02`、`S-01`、未決事項）と照合し、適用場面・前提・対象外の境界が完全に整合することを確認したため、`U-01` の `_ASSUMPTION_` を除去して `[[bps-task-selection-preparation|実行受入]]` へリンク化しました（`status` は `draft` のまま維持）。
+- **[pjr-gyaw-task-selection-pending-options.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYAW/docs/ja/projects/prj-0001/controls/project-register/pjr-gyaw-task-selection-pending-options.md)**
+  - 全 10 件について、選択肢（2〜3 案）・利点・懸念・推奨とその理由・根拠（実装 `src/` および上流文書のファイルと行番号）・文書への反映状況を「5. 対応結果」の表に整理しました。
+  - 人の判断が要る 9 件（`bes-task-ready-selected` の 3 件および `br-task-selection-strategy` の `U-02`〜`U-07`）は対象文書を変更せず、表の推奨案の提示に留めています。
+  - 「4. 作業内容」「5. 対応結果（`CHANGELOG に書く事項`: なし）」「6. 関連ドキュメント」を更新しました。
+
+### 検証について
+
+- 親 runner が実行する許可リスト検査（`lint:md`、`lint:fm`、`validate:schema` 等）は親側へ委ねています。
+- sandbox 内のコマンド実行が接続エラー（`connecting to sandbox server: read unix @->@: recvmsg: connection reset by peer`）で失敗したため、親検証に含まれない `prettier`・`validate:history-links`・`validate:catalog` は `requires_human` として記録しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bes-task-ready-selected の未決 2 件・仮定 1 件と br-task-selection-strategy の U-01〜U-07 の計 10 件について、現行実装と上流文書を根拠に選択肢・利点・懸念・推奨と理由を個票へ整理した。作成済み BPS と照合して解消できた U-01 のみ br-task-selection-strategy を更新して `_ASSUMPTION_` を外し、人の判断が要る 9 件は文書未変更で推奨案の提示に留めた。","handoff":["人の判断が必要な 9 件（bes-task-ready-selected の 29 行目・46 行目・101 行目、br-task-selection-strategy の U-02〜U-07）について、個票の対応結果の表をもとに採否判断を行い、決定後に両文書へ反映する。","U-01 の解消により br-task-selection-strategy を更新したため、オーケストレーター側で必要に応じて再 grade を実施する（status は draft 維持）。","調査で見つかった実装・スキーマ上のギャップ（src/exec/run/schedule-mode.ts の --strategy 未検証、pm-members.schema.yaml / agent-members.schema.yaml の未実装 `scheduler_strategy` 値、src/exec/schedule/ready.ts の無指定 localeCompare）は、人の判断後に別タスクとして対応を検討する。","CHANGELOG.md への記載事項はなし。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md docs/ja/projects/prj-0001/controls/project-register/pjr-gyaw-task-selection-pending-options.md","status":"requires_human","summary":"agent sandbox サーバーへの接続エラー（connection reset by peer）により実行不可。ホストまたは pre-commit 側での整形確認が必要。"},{"command":"npm run validate:history-links","status":"requires_human","summary":"agent sandbox サーバーへの接続エラーにより実行不可。個票のリンク検査をホスト側で確認する必要がある。"},{"command":"npm run validate:catalog","status":"requires_human","summary":"agent sandbox サーバーへの接続エラーにより実行不可。catalog validate をホスト側で確認する必要がある。"}]}
+</specdojo_executor_evidence>
