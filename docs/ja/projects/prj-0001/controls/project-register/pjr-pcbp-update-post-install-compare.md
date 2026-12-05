@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: open
+  item_status: waiting
   priority: low
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T10:41:29Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: 旧版パッケージをオフラインで取得できず、指定された再現と修正は未完了。個票に試行結果と次の作業を記録した。"
 ---
 
 # PJR-PCBP 版を上げた後の update が、配ったファイルの差分を見落とす

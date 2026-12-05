@@ -60,3 +60,32 @@
       from: _TODO_
       to: "2026-12-17"
   previous_event_id: reg_efdce07047624ef5a940d7f2e1a3d608
+- v: 1
+  id: reg_0c5dbbe4772642f99ffe02b48d98a511
+  ts: "2026-12-05T11:23:08Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_724ffaaeef7b42ecb8ab4f964f448dcc
+- v: 1
+  id: reg_fa2e29a3487a440c96cfbcd4e4f6dca9
+  ts: "2026-12-05T11:25:47Z"
+  action: wait
+  actor: terra-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 旧版パッケージをオフラインで取得できず、指定された再現と修正は未完了。個票に試行結果と次の作業を記録した。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 旧版パッケージをオフラインで取得できず、指定された再現と修正は未完了。個票に試行結果と次の作業を記録した。"
+  previous_event_id: reg_0c5dbbe4772642f99ffe02b48d98a511
