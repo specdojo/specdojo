@@ -38,3 +38,19 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_0de4dd233af4415b92e5b9bd6b29be55
+  ts: "2026-12-05T09:28:18Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 影響範囲と対応方針（完了条件）を埋める
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+  previous_event_id: reg_4dbf8968408842759511536fd37fa30f
