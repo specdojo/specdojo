@@ -67,4 +67,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-05T11:17:51.466Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の統合テストで tests/packages/docs-lint/specdojo-docs-lint-worktree.integration.test.ts の「runs real markdownlint from an external linked worktree using its files and config」だけが落ちた。markdownlint-cli の実際の出力は 'input.md:3 error MD001/heading-increment Heading levels should only increment by one level at a time [Expected: h2; Actual: h3]' で、期待値 'input.md:3 MD001' を含まない。実装（道具の探し方）は動いているので、期待値を出力の形に依存しすぎない確かめ方（例: 'input.md:3' と 'MD001' をそれぞれ含む、または正規表現）に直す。ほかの 10 件は通っている。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
