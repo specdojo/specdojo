@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-PCBP",
+  "run_id": "pjr-pcbp-20261205T112243Z-52501e23",
+  "updated_at": "2026-12-05T11:25:44.817Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T11:24:08.880Z",
+      "completed_at": "2026-12-05T11:25:44.817Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-PCBP/20261205T112243Z-52501e23/evidence.json"
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "hydrogen-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "terra-executor",
+      "attempts": 1,
+      "started_at": "2026-12-05T11:23:23.130Z",
+      "completed_at": "2026-12-05T11:24:08.877Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-PCBP/20261205T112243Z-52501e23/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-PCBP/20261205T112243Z-52501e23/result.md"
+  }
+}

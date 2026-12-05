@@ -4,10 +4,10 @@
   "run_id": "pjr-pcbp-20261205T112243Z-52501e23",
   "stage": {
     "role": "executor",
-    "actor": "terra-executor",
+    "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-05T11:28:49.955Z",
-    "completed_at": "2026-12-05T11:31:00.558Z",
+    "started_at": "2026-12-05T11:57:28.773Z",
+    "completed_at": "2026-12-05T11:57:44.185Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -25,32 +25,129 @@
   ],
   "diff_summary": {
     "files_changed": 1,
-    "summary": ".../pjr-pcbp-update-post-install-compare.md        | 12 ++++++--\n .../20261205T112243Z-52501e23/pipeline-state.json  | 32 +++++++++++-----------\n .../PJR-PCBP/20261205T112243Z-52501e23/plan.md     |  6 ++++\n 3 files changed, 32 insertions(+), 18 deletions(-)"
+    "summary": ".../pjr-pcbp-update-post-install-compare.md        | 22 ++++++++++++++++++++--\n .../20261205T112243Z-52501e23/pipeline-state.json  | 22 ++++++++++++++--------\n .../PJR-PCBP/20261205T112243Z-52501e23/plan.md     |  6 ++++++\n 3 files changed, 40 insertions(+), 10 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "./node_modules/.bin/prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-pcbp-update-post-install-compare.md",
-      "status": "passed",
-      "summary": "個票を整形した。"
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "コードを変更しておらず、親 runner が実行する。"
     },
     {
       "source": "executor",
-      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-pcbp-update-post-install-compare.md",
-      "status": "passed",
-      "summary": "個票の Markdown 検査に成功した。"
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "コードを変更しておらず、親 runner が実行する。"
     },
     {
       "source": "executor",
-      "command": "npm run validate:history-links",
-      "status": "passed",
-      "summary": "履歴リンク検査に成功した。"
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "コードを変更しておらず、親 runner が実行する。"
     },
     {
       "source": "executor",
-      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
+      "command": "npm run -s lint:md",
+      "status": "not_applicable",
+      "summary": "",
+      "reason": "親 runner が実行する。"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
       "status": "passed",
-      "summary": "カタログ検査に成功した。既存の参照警告あり。"
+      "summary": "exit 0: > specdojo@0.13.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.13.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.13.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.13.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-PCBP/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-PCBP/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.13.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
     }
   ],
   "target_coverage": [
@@ -61,18 +158,18 @@
       "reason": ""
     }
   ],
-  "final_message": "実際の npm 更新はオフライン依存不足で停止し、tarball の展開で代替した試行でも現象を再現できなかったため、修正は未完了。",
-  "completion_status": "incomplete",
+  "final_message": "報告の現象は 3 通りの条件で再現できなかった。完了条件に従い、試した条件と結果を個票の対応結果に表で書いて止めた。コードは変えていない。",
+  "completion_status": "complete",
   "handoff": [
-    "依存を導入できる環境で利用側に近い構成を用意し、実際の npm 更新の前後を比較して再現し、原因を特定して修正と統合テストを行う。"
+    "利用側（coderdojo-lessons-specdojo）に次の 3 点を確かめてもらう。provider の内訳、上げる前と上げた後の `update` の出力の全文、init した版と手で直したファイルの有無。",
+    "再現できていないため、原因は未確定。修正・統合テスト・CHANGELOG の事項はない。利用側の情報が届いたら、再度この項目を再現から始める。"
   ],
-  "block_reason": "executor reported incomplete: 実際の npm 更新はオフライン依存不足で停止し、tarball の展開で代替した試行でも現象を再現できなかったため、修正は未完了。",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-PCBP/20261205T112243Z-52501e23/executor.log",
-      "bytes": 65536,
-      "truncated": true
+      "bytes": 2758,
+      "truncated": false
     }
   ]
 }

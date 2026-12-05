@@ -4,30 +4,34 @@ specdojo:
   type: exec-result
   task_id: PJR-PCBP
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-PCBP/20261205T112243Z-52501e23/plan.md
   started_at: "2026-12-05T11:23:00.131Z"
-  completed_at: "2026-12-05T11:31:14.018Z"
+  completed_at: "2026-12-05T11:57:54.158Z"
   agent: terra-executor
-  block_reason: "executor reported incomplete: 実際の npm 更新はオフライン依存不足で停止し、tarball の展開で代替した試行でも現象を再現できなかったため、修正は未完了。"
 ---
 
 # Edit Result
 
 ## 1. 実施内容
 
-_TODO_: 実施した内容の要約を記入する。
+- 報告の現象は 3 通りの条件で再現できなかった。完了条件に従い、試した条件と結果を個票の対応結果に表で書いて止めた。コードは変えていない。
 
 ## 2. 変更ファイル
 
-_TODO_: 変更したファイルのパスを記入する。
+- なし
 
 ## 3. 申し送り
 
-_TODO_: 後続タスクへの申し送り事項を記入する（なければ削除）。
+- 利用側（coderdojo-lessons-specdojo）に次の 3 点を確かめてもらう。provider の内訳、上げる前と上げた後の `update` の出力の全文、init した版と手で直したファイルの有無。
+- 再現できていないため、原因は未確定。修正・統合テスト・CHANGELOG の事項はない。利用側の情報が届いたら、再度この項目を再現から始める。
+- 適用外の検証: `npm run typecheck`（コードを変更しておらず、親 runner が実行する。）
+- 適用外の検証: `npm run lint:ts`（コードを変更しておらず、親 runner が実行する。）
+- 適用外の検証: `npm run test:unit`（コードを変更しておらず、親 runner が実行する。）
+- 適用外の検証: `npm run -s lint:md`（親 runner が実行する。）
 
 ## 4. 進め方
 
-_TODO_: どう進めたか、根拠にした文書や規約を記入する。
+reporter を使わず、runner が executor の報告（`final_message`・`handoff`）と証跡から機械的に作成した（`pipeline.mechanical_result`）。
