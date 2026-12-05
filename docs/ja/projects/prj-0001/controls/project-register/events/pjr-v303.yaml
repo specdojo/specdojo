@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_2c81c5188d734bc690cb60d37320041a
+  ts: "2026-12-05T13:44:24Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 移行のスクリプトが、dry-run で移せないと示した記録を実際には移す
+    - field: description
+      from: ""
+      to: dist/migrations/migrate-run-records.js は dry-run で missing（plan がない）と示した result を実際の実行では今の置き場へ移し、移した先で exec validate --records-only が plan と evidence の欠落の ERROR になる
+    - field: input
+      from: ""
+      to: '["由来: prj-0002 の PJR-VJK8（prj-0001 の PJR-WG00 のスクリプトで、prj-0002 の古い置き場の記録を移す、2026-12-05）。","dry-run の結果は moves 166・updates 93・missing 1・skipped 0 で、missing は stem pjr-g4qn-20261011T082829Z-0c63（missing: plan）だった。実際に流した結果も同じ件数を出したが、その result（execution/exec/results/pjr-g4qn-20261011T082829Z-0c63-result.md）も execution/runs/register/PJR-G4QN/20261011T082829Z-0c63/result.md へ移していた。","移した後、exec validate --project prj-0002 --records-only が、その run の evidence.json と plan.md の欠落（[missing] required run record is missing or not a regular file）で失敗した。prj-0002 では、その 1 件だけを古い置き場へ戻して検査を通し、165 ファイルの移行を commit した（7ebb4fdd00）。","ほかの project で流しても同じことが起きる見込み。直し方（missing の記録を移さない、移した件数と dry-run の件数の違いを示す、など）は prj-0001 で決める。"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_0e0f007a4e6d4f49b58e8f73cbcc08e1
+  ts: "2026-12-05T13:52:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者の判断（推奨どおり、担当 DEV、期限 12/17）で影響範囲と完了条件を埋める
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: difficulty
+      from: "-"
+      to: easy
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_2c81c5188d734bc690cb60d37320041a
+- v: 1
+  id: reg_3cc4481c02d44518a17a3f0c4f7dcfb9
+  ts: "2026-12-05T13:54:09Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0e0f007a4e6d4f49b58e8f73cbcc08e1
+- v: 1
+  id: reg_9dc1a997581842bfb0a8ec7b334322e1
+  ts: "2026-12-05T14:02:13Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3cc4481c02d44518a17a3f0c4f7dcfb9
+- v: 1
+  id: reg_896d5207531a4a029121cc817f63a0eb
+  ts: "2026-12-05T14:07:00Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: agy の neon を executor にした exec run で直し、親の検証が通った。prj-0002 の作業ツリーで直した dist の --dry-run を流し、移すもの 0・missing 1（pjr-g4qn、残すファイルと理由つき）を示した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: plan か result が欠けた組は移す対象と参照の書き換えから外して古い置き場に残し、missing に残したファイルと理由を出すようにした。--dry-run と実際の実行で同じ組を示す
+  previous_event_id: reg_9dc1a997581842bfb0a8ec7b334322e1

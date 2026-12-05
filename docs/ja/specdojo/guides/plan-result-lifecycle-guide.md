@@ -172,22 +172,23 @@ node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-
 ```
 
 1. 対象 project の自動実行を止め、対象項目の exec worktree を片付けます。移行元は Git で追跡済みにし、作業中の差分は先に保存します。
-2. `--dry-run` の JSON で、`moves`（元と先）、`updates`（参照を書き換えるファイル）、`missing`（plan または result がない組）、`skipped`（項目や run を決められない記録と理由）を確認します。行き先の衝突、対象の worktree、書けない Git index、未追跡の移行元、判定できない記録があれば終了コード 1 で止まります。`skipped` があれば名前・Frontmatter・checkpoint の不整合を確認し、もう一度試します。
+2. `--dry-run` の JSON で、`moves`（元と先）、`updates`（参照を書き換えるファイル）、`missing`（plan または result が欠けており旧配置に残す組とファイル一覧・理由）、`skipped`（項目や run を決められない記録と理由）を確認します。行き先の衝突、対象の worktree、書けない Git index、未追跡の移行元、判定できない記録があれば終了コード 1 で止まります。`skipped` があれば名前・Frontmatter・checkpoint の不整合を確認し、もう一度試します。
 3. `--dry-run` を外して実行します。全体の事前確認の後、`git mv` で `runs/<出どころ>/<項目>/<run>/` へ移します。run 名は本体と同じ短い名前です。plan/result は checkpoint の明示的な参照を優先し、共有される組は最も新しい checkpoint に寄せ、古い evidence の run は残します。一意に結び付かない組は元のファイル名の stem を run 名として残します。
 4. `specdojo exec validate --project prj-0002 --records-only` と `specdojo build --only dashboard --project prj-0002` で配置と一覧を確認します。もう一度 `--dry-run` を流し、`moves` が空であることを確認します。
 5. `git diff` と stage 済みの差分を確認し、参照の書き換えも stage してから通常の手順で commit します。スクリプトは commit しません。
 
 JSON の参照フィールドと `log_refs` 内の `path`、plan/result の Frontmatter の参照、job run の参照を移動先へ書き換えます。共通規約の旧相対リンクも移動先に合わせます。ID、本文、ログ、変更履歴の `changes[].path`、exec のイベント、登録簿の既存リンクは書き換えません。必要な既存リンクは差分確認時に直してください。
 
-`missing` は、項目と run は決まったものの plan または result が欠けている組です。移動を止める `skipped` と異なり、本実行では存在する result や evidence だけでも移します。たとえば `pjr-g4qn-20261011T082829Z-0c63` の plan がない場合は、`missing: "plan"` と表示し、result と対応する evidence を `moves` に挙げます。欠けた記録は作りません。
+`missing` は、項目と run は決まったものの plan または result が欠けている組です。`missing` に属するファイル（残っている plan または result と、結び付く evidence）は `moves` と `updates` から外し、旧配置のまま残します。JSON の `missing` には、`stem`・欠けた種別（`missing`）・旧配置に残したファイル一覧（`files`）・残した理由（`reason`）を出力します。`--dry-run` と本実行で同じ `moves`・`updates`・`missing` を示します。欠けた記録は作らず、他のそろった組の移動は止めません。
 
-`missing` が出たら、本実行の前に次のいずれかを選んでください。
+旧配置は `exec validate --records-only` の検査対象外のため、欠けた組を旧配置に残したまま本実行しても、移した先の配置検査は通ります。再実行時の `--dry-run` では `moves` が空になり、旧配置に残した組だけが引き続き `missing` に出ます。
 
-- Git の履歴や元の worktree に欠けた記録が残っている場合は、実物を元の置き場に復元して追跡対象にし、もう一度 `--dry-run` で確認します。
-- 不完全な履歴のまま移す場合は、本実行後の `exec validate --records-only` が欠落を報告して終了コード 1 になることを確認し、残る欠落と対応方針を記録します。欠落を隠すために plan を作ったり、`execution: human` に変えたりしません。
-- 旧配置に残す場合は、本実行を見送ります。このスクリプトに個別の run を除外する機能はなく、本実行では `moves` の全件を移します。旧配置を残す間は、通常の一覧に出ない制約が続きます。
+`missing` が出た場合は、次のいずれかで扱います。
 
-result だけの human 記録や、同じ項目の plan/result が別の run にある過去の evidence は、そのままの形で移しても配置検査の例外になります（「1.3. 配置の検査」を参照）。事前確認後にディスク障害などで止まった場合は、表示された一覧と Git の差分を確認してから復旧します。
+- そのまま旧配置に残す: 他のそろった組だけを本実行で移します。旧配置に残した記録は通常の一覧に出ない制約が続きます。
+- Git の履歴や元の worktree に欠けた記録が残っている場合: 実物を元の置き場に復元して追跡対象にし、もう一度 `--dry-run` で `moves` に入ったことを確認してから移します。欠落を隠すために plan を作ったり、`execution: human` に変えたりしません。
+
+result だけの `execution: human` 記録は plan を必要としないため `missing` にせずそのまま移し、同じ項目の plan/result が別の run にある過去の evidence とともに配置検査の例外になります（「1.3. 配置の検査」を参照）。事前確認後にディスク障害などで止まった場合は、表示された一覧と Git の差分を確認してから復旧します。
 
 ##### npm tarball からの導入確認（オーケストレーター）
 

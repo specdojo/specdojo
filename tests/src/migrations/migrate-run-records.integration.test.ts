@@ -227,8 +227,13 @@ describe("legacy record migration", () => {
 
   it("checks the complete batch before moving when the Git index is locked", () => {
     const f = fixture();
-    for (const task of ["T-FIRST", "T-SECOND"])
+    for (const task of ["T-FIRST", "T-SECOND"]) {
       f.write(`execution/exec/plans/${task}-plan.md`, `---\nspecdojo:\n  task_id: ${task}\n---\n`);
+      f.write(
+        `execution/exec/results/${task}-result.md`,
+        `---\nspecdojo:\n  task_id: ${task}\n---\n`,
+      );
+    }
     f.git("add", ".");
     const plan = planRecordMigration(f.root, f.execution);
     const before = f.git("ls-files", "--stage");
@@ -240,36 +245,125 @@ describe("legacy record migration", () => {
     for (const move of plan.moves) expect(existsSync(join(f.root, move.from))).toBe(true);
   });
 
-  it("moves a result and evidence with a missing plan and preserves the validation finding", () => {
+  it("leaves missing pairs in legacy paths with identical dry-run/apply output and passes records-only validation", () => {
     const f = fixture();
-    const run = "pjr-g4qn-20261011T082829Z-0c63";
-    const result = `execution/exec/results/${run}-result.md`;
-    const evidence = `execution/exec/evidence/PJR-G4QN/${run}/evidence.json`;
-    f.write(result, "---\nspecdojo:\n  task_id: PJR-G4QN\n---\noriginal result\n");
-    f.write(evidence, JSON.stringify({ task_id: "PJR-G4QN", run_id: run }));
-    f.git("add", ".");
-    const plan = planRecordMigration(f.root, f.execution);
-    expect(plan.missing).toEqual([{ stem: run, missing: "plan" }]);
-    expect(plan.skipped).toEqual([]);
-    expect(plan.moves).toHaveLength(2);
-    applyRecordMigration(f.root, plan);
-    const next = join(f.execution, "runs/register/PJR-G4QN/20261011T082829Z-0c63");
-    expect(readFileSync(join(next, "result.md"), "utf8")).toContain("original result");
-    expect(existsSync(join(next, "evidence.json"))).toBe(true);
-    expect(existsSync(join(next, "plan.md"))).toBe(false);
-    expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: f.execution })).toEqual([
-      expect.objectContaining({
-        path: "execution/runs/register/PJR-G4QN/20261011T082829Z-0c63/plan.md",
-        reason: "missing",
+    const base = "docs/ja/projects/prj-0002";
+    const execution = `${base}/execution`;
+    const completeRun = "pjr-ab12-20261011T080000Z-aaaa";
+    const completePlan = `${execution}/exec/plans/${completeRun}-plan.md`;
+    const completeResult = `${execution}/exec/results/${completeRun}-result.md`;
+    const completeEvidence = `${execution}/exec/evidence/PJR-AB12/${completeRun}/evidence.json`;
+    const missingOnlyRun = "pjr-g4qn-20261011T082829Z-0c63";
+    const missingOnlyResult = `${execution}/exec/results/${missingOnlyRun}-result.md`;
+    const missingWithEvRun = "pjr-h5ro-20261011T090000Z-1111";
+    const missingWithEvResult = `${execution}/exec/results/${missingWithEvRun}-result.md`;
+    const missingWithEvFile = `${execution}/exec/evidence/PJR-H5RO/${missingWithEvRun}/evidence.json`;
+    const missingJobRef = `${execution}/jobs/runs/missing-ref.json`;
+
+    f.write(
+      ".specdojo/specdojo.config.json",
+      JSON.stringify({
+        version: 1,
+        current_project: "prj-0002",
+        projects: { "prj-0002": { base_path: base } },
       }),
+    );
+    f.write(completePlan, "---\nspecdojo:\n  task_id: PJR-AB12\n---\ncomplete plan\n");
+    f.write(
+      completeResult,
+      `---\nspecdojo:\n  task_id: PJR-AB12\n  plan_ref: exec/plans/${completeRun}-plan.md\n---\ncomplete result\n`,
+    );
+    f.write(completeEvidence, JSON.stringify({ task_id: "PJR-AB12", run_id: completeRun }));
+    f.write(
+      missingOnlyResult,
+      `---\nspecdojo:\n  task_id: PJR-G4QN\n  plan_ref: exec/plans/${missingOnlyRun}-plan.md\n---\noriginal result\n`,
+    );
+    f.write(
+      missingWithEvResult,
+      "---\nspecdojo:\n  task_id: PJR-H5RO\n---\nresult with evidence\n",
+    );
+    f.write(missingWithEvFile, JSON.stringify({ task_id: "PJR-H5RO", run_id: missingWithEvRun }));
+    f.write(
+      missingJobRef,
+      JSON.stringify({ result_ref: `exec/results/${missingOnlyRun}-result.md` }),
+    );
+    f.git("add", ".");
+
+    const launch = (entry: string, args: string[]) =>
+      spawnSync(process.execPath, ["--import", tsx, entry, ...args], {
+        cwd: f.root,
+        env: gitEnvironment(),
+        encoding: "utf8",
+      });
+    const dry = launch(migrationEntry, ["--project", "prj-0002", "--dry-run"]);
+    expect(dry.status, dry.stderr).toBe(0);
+    const dryReport = JSON.parse(dry.stdout);
+    const applied = launch(migrationEntry, ["--project", "prj-0002"]);
+    expect(applied.status, applied.stderr).toBe(0);
+    const appliedReport = JSON.parse(applied.stdout);
+
+    expect(appliedReport).toEqual(dryReport);
+    expect(appliedReport.moves).toHaveLength(3);
+    expect(appliedReport.moves.map(({ from }: { from: string }) => from)).toEqual(
+      [completeEvidence, completePlan, completeResult].sort(),
+    );
+    expect(appliedReport.updates).toEqual([
+      `${execution}/runs/register/PJR-AB12/20261011T080000Z-aaaa/result.md`,
     ]);
-    expect(planRecordMigration(f.root, f.execution).moves).toEqual([]);
+    expect(appliedReport.skipped).toEqual([]);
+    expect(appliedReport.missing).toEqual([
+      {
+        stem: missingOnlyRun,
+        missing: "plan",
+        files: [missingOnlyResult],
+        reason: expect.stringContaining("plan"),
+      },
+      {
+        stem: missingWithEvRun,
+        missing: "plan",
+        files: [missingWithEvFile, missingWithEvResult].sort(),
+        reason: expect.stringContaining("plan"),
+      },
+    ]);
+
+    expect(existsSync(join(f.root, missingOnlyResult))).toBe(true);
+    expect(readFileSync(join(f.root, missingOnlyResult), "utf8")).toContain(
+      `plan_ref: exec/plans/${missingOnlyRun}-plan.md`,
+    );
+    expect(existsSync(join(f.root, missingWithEvResult))).toBe(true);
+    expect(existsSync(join(f.root, missingWithEvFile))).toBe(true);
+    expect(existsSync(join(f.root, execution, "runs/register/PJR-G4QN"))).toBe(false);
+    expect(existsSync(join(f.root, execution, "runs/register/PJR-H5RO"))).toBe(false);
+    expect(JSON.parse(readFileSync(join(f.root, missingJobRef), "utf8")).result_ref).toBe(
+      `exec/results/${missingOnlyRun}-result.md`,
+    );
+    expect(
+      validateRunRecordLayout({ repoRoot: f.root, executionPath: join(f.root, execution) }),
+    ).toEqual([]);
+    const validation = launch(cliEntry, [
+      "exec",
+      "validate",
+      "--project",
+      "prj-0002",
+      "--records-only",
+    ]);
+    expect(validation.status, validation.stdout + validation.stderr).toBe(0);
+
+    const again = launch(migrationEntry, ["--project", "prj-0002", "--dry-run"]);
+    expect(again.status, again.stderr).toBe(0);
+    expect(JSON.parse(again.stdout)).toEqual({
+      moves: [],
+      updates: [],
+      missing: appliedReport.missing,
+      skipped: [],
+    });
   });
 
   it("refuses a tracked destination deleted from the worktree before moving", () => {
     const f = fixture();
     const source = "execution/exec/plans/T-TEST-plan.md";
     f.write(source, "---\nspecdojo:\n  task_id: T-TEST\n---\n");
+    f.write("execution/exec/results/T-TEST-result.md", "---\nspecdojo:\n  task_id: T-TEST\n---\n");
     const plan = planRecordMigration(f.root, f.execution);
     f.write(plan.moves[0].to, "tracked destination");
     f.git("add", ".");
@@ -283,6 +377,10 @@ describe("legacy record migration", () => {
     () => {
       const f = fixture();
       f.write("execution/exec/plans/T-TEST-plan.md", "---\nspecdojo:\n  task_id: T-TEST\n---\n");
+      f.write(
+        "execution/exec/results/T-TEST-result.md",
+        "---\nspecdojo:\n  task_id: T-TEST\n---\n",
+      );
       f.git("add", ".");
       const plan = planRecordMigration(f.root, f.execution);
       const index = join(f.root, ".git/index");
@@ -300,6 +398,7 @@ describe("legacy record migration", () => {
   it("refuses unresolved records even when other files could be moved", () => {
     const f = fixture();
     f.write("execution/exec/plans/T-TEST-plan.md", "---\nspecdojo:\n  task_id: T-TEST\n---\n");
+    f.write("execution/exec/results/T-TEST-result.md", "---\nspecdojo:\n  task_id: T-TEST\n---\n");
     f.write("execution/exec/results/unknown-result.md", "---\nspecdojo:\n  id: unknown\n---\n");
     f.git("add", ".");
     const plan = planRecordMigration(f.root, f.execution);
@@ -310,8 +409,13 @@ describe("legacy record migration", () => {
 
   it("rechecks destinations and every source before applying a prepared plan", () => {
     const f = fixture();
-    for (const task of ["T-FIRST", "T-SECOND"])
+    for (const task of ["T-FIRST", "T-SECOND"]) {
       f.write(`execution/exec/plans/${task}-plan.md`, `---\nspecdojo:\n  task_id: ${task}\n---\n`);
+      f.write(
+        `execution/exec/results/${task}-result.md`,
+        `---\nspecdojo:\n  task_id: ${task}\n---\n`,
+      );
+    }
     const plan = planRecordMigration(f.root, f.execution);
     f.git("add", plan.moves[0].from);
     expect(() => applyRecordMigration(f.root, plan)).toThrow("not tracked");
@@ -324,8 +428,13 @@ describe("legacy record migration", () => {
 
   it("refuses a run directory created after planning before moving any file", () => {
     const f = fixture();
-    for (const task of ["T-FIRST", "T-SECOND"])
+    for (const task of ["T-FIRST", "T-SECOND"]) {
       f.write(`execution/exec/plans/${task}-plan.md`, `---\nspecdojo:\n  task_id: ${task}\n---\n`);
+      f.write(
+        `execution/exec/results/${task}-result.md`,
+        `---\nspecdojo:\n  task_id: ${task}\n---\n`,
+      );
+    }
     f.git("add", ".");
     const plan = planRecordMigration(f.root, f.execution);
     const before = f.git("ls-files", "--stage");
@@ -346,6 +455,10 @@ describe("legacy record migration", () => {
     const f = fixture();
     const plan = `execution/exec/plans/${task}-plan.md`;
     f.write(plan, `---\nspecdojo:\n  task_id: ${task}\n---\n`);
+    f.write(
+      `execution/exec/results/${task}-result.md`,
+      `---\nspecdojo:\n  task_id: ${task}\n---\n`,
+    );
     vi.spyOn(worktrees, "listRegisteredWorktrees").mockReturnValue([{ path: f.root, branch }]);
     expect(() => planRecordMigration(f.root, f.execution, "test")).toThrow(
       `Migration target ${task} has a retained exec worktree: ${f.root} (${branch})`,
@@ -370,13 +483,14 @@ describe("legacy record migration", () => {
   it("allows unrelated project/task worktrees, stale entries, and already migrated records", () => {
     const f = fixture();
     f.write("execution/exec/plans/T-TEST-plan.md", "---\nspecdojo:\n  task_id: T-TEST\n---\n");
+    f.write("execution/exec/results/T-TEST-result.md", "---\nspecdojo:\n  task_id: T-TEST\n---\n");
     const listing = vi.spyOn(worktrees, "listRegisteredWorktrees").mockReturnValue([
       { path: f.root, branch: "exec/other-T-TEST" },
       { path: f.root, branch: "exec/test-T-OTHER" },
       { path: join(f.root, "removed"), branch: "exec/test-T-TEST" },
     ]);
     const migration = planRecordMigration(f.root, f.execution, "test");
-    expect(migration.moves).toHaveLength(1);
+    expect(migration.moves).toHaveLength(2);
     f.git("add", ".");
     applyRecordMigration(f.root, migration, "test");
     listing.mockReturnValue([{ path: f.root, branch: "exec/test-T-TEST" }]);
@@ -453,7 +567,7 @@ describe("legacy record migration", () => {
     },
   );
 
-  it("preserves unpaired records and refuses collisions before moving anything", () => {
+  it("leaves unpaired records in legacy paths and refuses collisions on complete pairs before moving anything", () => {
     const f = fixture();
     for (const [task, kind] of [
       ["T-TEST", "plan"],
@@ -464,14 +578,30 @@ describe("legacy record migration", () => {
         `---\nspecdojo:\n  task_id: ${task}\n---\n`,
       );
     }
+    f.write("execution/exec/plans/PJR-AB12-plan.md", "---\nspecdojo:\n  task_id: PJR-AB12\n---\n");
+    f.write(
+      "execution/exec/results/PJR-AB12-result.md",
+      "---\nspecdojo:\n  task_id: PJR-AB12\n---\n",
+    );
     const migration = planRecordMigration(f.root, f.execution);
     expect(migration.missing).toEqual([
-      { stem: "T-TEST", missing: "result" },
-      { stem: "JBR-job-review", missing: "plan" },
+      {
+        stem: "T-TEST",
+        missing: "result",
+        files: ["execution/exec/plans/T-TEST-plan.md"],
+        reason: expect.stringContaining("result"),
+      },
+      {
+        stem: "JBR-job-review",
+        missing: "plan",
+        files: ["execution/exec/results/JBR-job-review-result.md"],
+        reason: expect.stringContaining("plan"),
+      },
     ]);
-    expect(migration.moves.find((move) => move.from.includes("JBR-job-review"))?.to).toContain(
-      "runs/job/JBR-job/JBR-job-review/result.md",
-    );
+    expect(migration.moves.map((move) => move.from)).toEqual([
+      "execution/exec/plans/PJR-AB12-plan.md",
+      "execution/exec/results/PJR-AB12-result.md",
+    ]);
     f.write(migration.moves[0].to, "existing");
     expect(() => planRecordMigration(f.root, f.execution)).toThrow("already exists");
     expect(existsSync(join(f.root, migration.moves[0].from))).toBe(true);
@@ -480,7 +610,9 @@ describe("legacy record migration", () => {
   it("keeps older checkpoints separate and places a shared pair with the latest checkpoint", () => {
     const f = fixture();
     const plan = "execution/exec/plans/T-TEST-plan.md";
+    const result = "execution/exec/results/T-TEST-result.md";
     f.write(plan, "---\nspecdojo:\n  task_id: T-TEST\n---\n");
+    f.write(result, "---\nspecdojo:\n  task_id: T-TEST\n---\n");
     for (const run of ["run-1", "run-2"])
       f.write(
         `execution/exec/evidence/T-TEST/${run}/pipeline-state.json`,
@@ -488,7 +620,7 @@ describe("legacy record migration", () => {
           task_id: "T-TEST",
           run_id: run,
           updated_at: run,
-          artifacts: { plan_ref: plan },
+          artifacts: { plan_ref: plan, result_ref: result },
         }),
       );
     const migration = planRecordMigration(f.root, f.execution);

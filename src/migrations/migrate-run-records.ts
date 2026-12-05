@@ -28,12 +28,12 @@ import { qualifyTaskId } from "../exec/shared.js";
 import { listRegisteredWorktrees, worktreeNameFromTaskId } from "../exec/worktree.js";
 
 type Move = { from: string; to: string };
-type Pair = { stem: string; task: string; plan?: string; result?: string };
+type Pair = { stem: string; task: string; plan?: string; result?: string; human?: boolean };
 type Group = { task: string; run: string; files: string[]; refs: string[]; updated: string };
 export type RecordMigration = {
   moves: Move[];
   updates: { path: string; content: string }[];
-  missing: { stem: string; missing: "plan" | "result" }[];
+  missing: { stem: string; missing: "plan" | "result"; files: string[]; reason: string }[];
   skipped: { path: string; reason: string }[];
 };
 const posix = (path: string) => path.split(sep).join("/");
@@ -124,6 +124,7 @@ export function planRecordMigration(
         if (pair[kind] || pair.task !== fm.task_id) throw new Error(`Ambiguous pair: ${stem}`);
         taskRecordPaths(execution, pair.task, stem);
         pair[kind] = path;
+        if (kind === "result" && fm.execution === "human") pair.human = true;
         pairs.set(stem, pair);
       } catch (error) {
         skipped.push({
@@ -178,35 +179,79 @@ export function planRecordMigration(
   const tasks = new Set([...pairs.values(), ...groups].map(({ task }) => task));
   rejectRetainedWorktrees(root, tasks, projectId);
 
+  const pairCandidates = new Map<string, Group[]>();
+  const completePairs: Pair[] = [];
+  const missingPairs: Pair[] = [];
+  const claimedGroups = new Set<Group>();
+  const excludedGroups = new Set<Group>();
+  const pairCountByTask = new Map<string, number>();
+  for (const pair of pairs.values())
+    pairCountByTask.set(pair.task, (pairCountByTask.get(pair.task) ?? 0) + 1);
+
+  for (const pair of pairs.values()) {
+    // Exact checkpoint refs are authoritative. For pre-checkpoint records, associate only
+    // an unambiguous task/pair; otherwise retain separate runs instead of guessing by time.
+    const pairPaths = [
+      pair.plan ?? join(execution, "exec", "plans", `${pair.stem}-plan.md`),
+      pair.result ?? join(execution, "exec", "results", `${pair.stem}-result.md`),
+    ];
+    let candidates = groups.filter((group) =>
+      group.refs.some((ref) =>
+        pairPaths.some((path) => ref === repoRef(path) || ref === posix(relative(execution, path))),
+      ),
+    );
+    if (candidates.length === 0)
+      candidates = groups.filter(
+        (group) => group.task === pair.task && group.refs.length === 0 && group.run === pair.stem,
+      );
+    if (candidates.length === 0 && pairCountByTask.get(pair.task) === 1)
+      candidates = groups.filter((group) => group.task === pair.task && group.refs.length === 0);
+    pairCandidates.set(pair.stem, candidates);
+
+    const isComplete = Boolean(pair.result && (pair.plan || pair.human));
+    if (isComplete) {
+      completePairs.push(pair);
+      for (const group of candidates) claimedGroups.add(group);
+    } else {
+      missingPairs.push(pair);
+    }
+  }
+  for (const pair of missingPairs) {
+    for (const group of pairCandidates.get(pair.stem) ?? []) {
+      if (!claimedGroups.has(group)) excludedGroups.add(group);
+    }
+  }
+
   const virtualRefs: Move[] = [];
   const moves: Move[] = [];
   const add = (from: string, to: string) => moves.push({ from: repoRef(from), to: repoRef(to) });
   for (const group of groups) {
+    if (excludedGroups.has(group)) continue;
     const records = taskRecordPaths(execution, group.task, group.run);
     if (existsSync(records.directory))
       throw new Error(`Migration destination already exists: ${repoRef(records.directory)}`);
     for (const path of group.files) add(path, records.log(basename(path)));
     virtualRefs.push({ from: repoRef(dirname(group.files[0])), to: repoRef(records.directory) });
   }
-  const missing: RecordMigration["missing"] = [];
-  for (const pair of pairs.values()) {
-    if (!pair.plan || !pair.result)
-      missing.push({ stem: pair.stem, missing: pair.plan ? "result" : "plan" });
-    // Exact checkpoint refs are authoritative. For pre-checkpoint records, associate only
-    // an unambiguous task/pair; otherwise retain separate runs instead of guessing by time.
-    let candidates = groups.filter((group) =>
-      group.refs.some((ref) =>
-        [pair.plan, pair.result].some(
-          (path) => path && (ref === repoRef(path) || ref === posix(relative(execution, path))),
-        ),
-      ),
-    );
-    if (
-      candidates.length === 0 &&
-      [...pairs.values()].filter((p) => p.task === pair.task).length === 1
-    )
-      candidates = groups.filter((group) => group.task === pair.task && group.refs.length === 0);
-    const latest = candidates
+  const missing: RecordMigration["missing"] = missingPairs.map((pair) => {
+    const missingKind = pair.plan ? "result" : "plan";
+    const leftFiles = [
+      ...(pair.plan ? [repoRef(pair.plan)] : []),
+      ...(pair.result ? [repoRef(pair.result)] : []),
+      ...(pairCandidates.get(pair.stem) ?? [])
+        .filter((group) => excludedGroups.has(group))
+        .flatMap((group) => group.files.map(repoRef)),
+    ].sort();
+    return {
+      stem: pair.stem,
+      missing: missingKind,
+      files: leftFiles,
+      reason: `Missing ${missingKind}; left in legacy location to avoid incomplete run in runs/`,
+    };
+  });
+  for (const pair of completePairs) {
+    const candidates = pairCandidates.get(pair.stem) ?? [];
+    const latest = [...candidates]
       .sort((a, b) => a.updated.localeCompare(b.updated) || a.run.localeCompare(b.run))
       .at(-1);
     const records = taskRecordPaths(execution, pair.task, latest?.run ?? pair.stem);

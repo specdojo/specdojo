@@ -4,6 +4,33 @@ SpecDojo の利用者に影響する変更を記録します。
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-05
+
+### 追加
+
+- npm 配布物に、旧実行記録を移す独立スクリプト `dist/migrations/migrate-run-records.js` を追加しました。`--project` と `--dry-run` で対象を確認し、`execution/exec/plans`・`results`・`evidence` を短い `execution/runs/` の配置へ `git mv` で移せます。plan または result が欠けた組は `moves`・`updates` から外して旧配置に残し、残したファイル一覧と理由を `missing` に出します。`--dry-run` と本実行で同じ組を示します。使い方は [[specdojo:plan-result-lifecycle-guide|plan・result ライフサイクルガイド]] を参照してください（PJR-WG00・PJR-V303）。
+
+### 不具合修正
+
+- `exec validate`（通常・`--records-only`・`--commit`）と pre-push の検査が、段が `blocked` か `failed` で止まり、`running` の段がない未統合の run（plan・result・pipeline-state があり evidence がない記録）を、記録の欠けとして止めないようにしました。成功した run の evidence の欠けや、読めない pipeline-state は引き続き報告します（PJR-FWBW）。
+- `@specdojo/docs-lint` が、リポジトリ外の同期用 worktree でも主の作業ツリーの `node_modules` から markdownlint・remark を探し、登録簿の commit を検査できるようにしました（PJR-3ZT2）。
+- 本体の pre-commit の Prettier・Mermaid・D2 の検査が、リポジトリ外の同期用 worktree でも主の作業ツリーの依存を見つけて動くようにしました。`lefthook.yml` の `format`・`markdown` は `tools/hook-tool.mjs` から起動します（PJR-4J1Y）。
+- Antigravity（agy）の配布スニペット・`init` の既定名簿・オーケストレーター起動スクリプトの model を、廃止された `gemini-3.8-flash-*`・`gemini-4-argon-medium`・`gpt-oss-120b-medium` から、Gemini 4（`gemini-4-neon-*`・`gemini-4-carbon-*`・`gemini-4-hydrogen-*`）と `gemini-pro-orchestrator` 系へ更新しました（PJR-CX0J）。
+- `agent launch --provider antigravity` が、Dev Container など agy のターミナルの sandbox が動かない環境（`/proc` の下が覆われている、user namespace が使えない）を起動前に判定し、`--sandbox` を外して起動するようにしました。外したことと理由を標準エラーへ出します。外さずに止めるには `SPECDOJO_AGY_SANDBOX_FALLBACK=fail` を設定してください（PJR-NE6A）。
+- `exec run --register` が親の検証などで止まった後、統合先の index に整形前の実行記録が残り、次の run や `register branch-merge` が「Register merge requires no staged changes」で止まる不具合を直しました。実行記録だけのずれを片付け、ほかの staged の変更があれば対象と解除のコマンドを示して止まります（PJR-QKZT）。
+- `exec run` のツール権限拒否の検出が、executor の出力に引用された grep 結果やコード・文書の説明行を実際の拒否と誤認し、run を `waiting` にする不具合を直しました。JSON / JSONL はエラー項目と `permission_denials` を判定し、平文はコードや引用などを除いて拒否を検出します（PJR-B9FC）。
+- 夜間の統合テスト報告で、失敗メッセージやテスト名にバックスラッシュとパイプが並ぶと表の列が崩れる不具合を直しました（PJR-FY4Q）。
+- `register build`・`register add`・`register update` の `derived_from` の確認で、`external_projects` の project（alias または `project_id`）の項目を、相手のリポジトリの統合ブランチと、`sync` が有効なら登録簿の専用ブランチから確かめるようにしました。相手のリポジトリがないなどで確かめられないときは、止めずに警告を出します。確かめられて項目がないときは引き続き誤りにします（PJR-B0R8）。
+
+### 依存関係
+
+- `@specdojo/docs-site` の dompurify を 3.5.1 に更新し、high の脆弱性を修正しました。ルートと `packages/docs-lint`・`packages/docs-site`・`packages/vscode-specdojo` の lockfile の minimatch を 11.0.10 に更新し、`@types/node`・`eslint-config-prettier` も更新しました（登録簿項目なし、`18ffd8ccf9`）。
+
+### 移行の注意
+
+- 0.10.0 の「移行用の 4 コマンドに代わるコマンドはなく、旧記録は `git mv` で移す」への補足として、npm 導入先で `node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run` を使えるようになりました。対象 project の実行を止め、残る exec worktree を片付けてから、ガイドに従って移してください。`exec migrate-records` は復活させていません（PJR-WG00）。
+- 既存の `orch:flash`・`orch:argon` は自動で上書き・削除されません。`config scaffold --provider antigravity` を再実行し、新しい `orch:agy`・`orch:agy-neon` へ手動で移行してください（PJR-CX0J）。
+
 ## [0.13.0] - 2026-12-05
 
 ### 追加
