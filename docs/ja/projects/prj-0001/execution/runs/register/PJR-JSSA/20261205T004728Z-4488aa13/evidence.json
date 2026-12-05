@@ -6,12 +6,16 @@
     "role": "executor",
     "actor": "sol-executor",
     "status": "succeeded",
-    "started_at": "2026-12-05T00:49:33.200Z",
-    "completed_at": "2026-12-05T01:00:47.523Z",
+    "started_at": "2026-12-05T02:06:10.315Z",
+    "completed_at": "2026-12-05T02:12:08.062Z",
     "exit_code": 0,
     "attempts": 1
   },
   "changes": [
+    {
+      "path": "docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md",
+      "status": "M"
+    },
     {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md",
       "status": "M"
@@ -73,10 +77,6 @@
       "status": "M"
     },
     {
-      "path": "src/schedule/schedule.ts",
-      "status": "M"
-    },
-    {
       "path": "tests/docs/specdojo/schemas/pm-members-schema.test.ts",
       "status": "M"
     },
@@ -86,10 +86,6 @@
     },
     {
       "path": "tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/exec/plan-markdownlint.integration.test.ts",
       "status": "M"
     },
     {
@@ -119,6 +115,10 @@
   ],
   "attempt_changes": [
     {
+      "path": "docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md",
+      "status": "M"
+    },
+    {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md",
       "status": "M"
     },
@@ -127,83 +127,11 @@
       "status": "M"
     },
     {
-      "path": "docs/ja/specdojo/references/command-reference.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/rulebooks/pm-members-rulebook.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/samples/pm-members-sample.yaml",
-      "status": "M"
-    },
-    {
-      "path": "docs/specdojo/schemas/v1/agent-members.schema.yaml",
-      "status": "M"
-    },
-    {
-      "path": "docs/specdojo/schemas/v1/pm-members.schema.yaml",
-      "status": "M"
-    },
-    {
       "path": "src/exec/commands.ts",
       "status": "M"
     },
     {
       "path": "src/exec/events.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/run/register-command.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/run/schedule-mode.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/schedule/cpm.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/schedule/ready.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/schedule/schedule.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/exec/types.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/schedule/schedule.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/docs/specdojo/schemas/pm-members-schema.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap",
-      "status": "M"
-    },
-    {
-      "path": "tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/exec/plan-markdownlint.integration.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/exec/run/track-filter.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/exec/schedule/cpm.test.ts",
       "status": "M"
     },
     {
@@ -224,70 +152,88 @@
     }
   ],
   "diff_summary": {
-    "files_changed": 26,
-    "summary": ".../pjr-jssa-task-selection-decisions-impl.md      | 38 +++++++++++++---\n .../20261205T004728Z-4488aa13/pipeline-state.json  | 10 ++---\n .../ja/specdojo/guides/schedule-operation-guide.md |  6 +++\n docs/ja/specdojo/references/command-reference.md   |  2 +-\n docs/ja/specdojo/rulebooks/pm-members-rulebook.md  | 22 ++++-----\n docs/ja/specdojo/samples/pm-members-sample.yaml    |  2 +-\n docs/specdojo/schemas/v1/agent-members.schema.yaml |  2 +-\n docs/specdojo/schemas/v1/pm-members.schema.yaml    |  2 +-\n src/exec/commands.ts                               | 25 +++++++----\n src/exec/events.ts                                 |  4 +-\n src/exec/run/register-command.ts                   |  3 ++\n src/exec/run/schedule-mode.ts                      |  9 ++--\n src/exec/schedule/cpm.ts                           |  5 ++-\n src/exec/schedule/ready.ts                         | 18 +++++---\n src/exec/schedule/schedule.ts                      |  2 +-\n src/exec/types.ts                                  |  1 +\n src/schedule/schedule.ts                           |  2 +\n .../specdojo/schemas/pm-members-schema.test.ts     | 19 ++++++++\n .../yaml-pages/specdojo--pm-members-sample.md.snap |  2 +-\n .../yaml-pages/specdojo--pm-members-sample.yaml    |  2 +-\n .../src/exec/plan-markdownlint.integration.test.ts |  7 ++-\n tests/src/exec/run/track-filter.test.ts            | 39 +++++++++++++++-\n tests/src/exec/schedule/cpm.test.ts                | 10 +++++\n tests/src/exec/schedule/ready.test.ts              | 39 ++++++++++++++++\n tests/src/exec/scheduler-command.test.ts           | 52 ++++++++++++++++++++++\n 25 files changed, 271 insertions(+), 52 deletions(-)"
+    "files_changed": 25,
+    "summary": ".../br-task-selection-strategy.md                  |  2 +-\n .../pjr-jssa-task-selection-decisions-impl.md      | 41 ++++++++++++++---\n .../20261205T004728Z-4488aa13/pipeline-state.json  | 38 ++++++++--------\n .../PJR-JSSA/20261205T004728Z-4488aa13/plan.md     |  6 +++\n .../ja/specdojo/guides/schedule-operation-guide.md |  6 +++\n docs/ja/specdojo/references/command-reference.md   |  2 +-\n docs/ja/specdojo/rulebooks/pm-members-rulebook.md  | 22 ++++-----\n docs/ja/specdojo/samples/pm-members-sample.yaml    |  2 +-\n docs/specdojo/schemas/v1/agent-members.schema.yaml |  2 +-\n docs/specdojo/schemas/v1/pm-members.schema.yaml    |  2 +-\n src/exec/commands.ts                               | 23 ++++++----\n src/exec/events.ts                                 |  2 +-\n src/exec/run/register-command.ts                   |  3 ++\n src/exec/run/schedule-mode.ts                      |  9 ++--\n src/exec/schedule/cpm.ts                           |  5 ++-\n src/exec/schedule/ready.ts                         | 18 +++++---\n src/exec/schedule/schedule.ts                      |  2 +-\n src/exec/types.ts                                  |  1 +\n .../specdojo/schemas/pm-members-schema.test.ts     | 19 ++++++++\n .../yaml-pages/specdojo--pm-members-sample.md.snap |  2 +-\n .../yaml-pages/specdojo--pm-members-sample.yaml    |  2 +-\n tests/src/exec/run/track-filter.test.ts            | 39 +++++++++++++++-\n tests/src/exec/schedule/cpm.test.ts                | 10 +++++\n tests/src/exec/schedule/ready.test.ts              | 47 +++++++++++++++++--\n tests/src/exec/scheduler-command.test.ts           | 52 ++++++++++++++++++++++\n 25 files changed, 287 insertions(+), 70 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx prettier --check src/exec/{commands.ts,events.ts,types.ts,run/{register-command.ts,schedule-mode.ts},schedule/{fifo.ts,ready.ts,cpm.ts,schedule.ts}} src/schedule/schedule.ts tests/src/exec/{scheduler-command.test.ts,plan-markdownlint.integration.test.ts,run/track-filter.test.ts,schedule/{fifo,ready,cpm}.test.ts} tests/docs/specdojo/schemas/pm-members-schema.test.ts docs/specdojo/schemas/v1/{pm-members,agent-members}.schema.yaml docs/ja/specdojo/{references/command-reference.md,guides/schedu…",
+      "command": "npm run build",
       "status": "passed",
-      "summary": "対象ファイルの整形を確認した。"
+      "summary": "変更後のソースをビルドできました。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md docs/ja/specdojo/guides/schedule-operation-guide.md docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/rulebooks/pm-members-rulebook.md docs/ja/specdojo/samples/pm-members-sample.yaml docs/specdojo/schemas/v1/agent-members.schema.yaml docs/specdojo/schemas/v1/pm-members.schema.yaml sr…",
+      "status": "passed",
+      "summary": "変更したソース・テスト・文書・YAML を整形しました。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md",
+      "status": "passed",
+      "summary": "検証結果を追記した個票を整形しました。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write tests/src/exec/schedule/ready.test.ts",
+      "status": "passed",
+      "summary": "テスト名の修正後も整形済みです。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/pm-members.schema.yaml --data docs/ja/specdojo/samples/pm-members-sample.yaml",
+      "status": "passed",
+      "summary": "配布サンプルは更新後の schema に適合しています。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/pm-members.schema.yaml --data tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml",
+      "status": "passed",
+      "summary": "fixture は更新後の schema に適合しています。"
     },
     {
       "source": "executor",
       "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/pm-members.schema.yaml --data docs/ja/projects/prj-0001/030-project-management/pm-members.yaml",
       "status": "passed",
-      "summary": "既存の人の名簿が修正後の schema に適合した。"
+      "summary": "既存の人の名簿は更新後の schema に適合しています。"
     },
     {
       "source": "executor",
       "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/agent-members.schema.yaml --data .specdojo/agent-members.yaml",
       "status": "passed",
-      "summary": "既存の agent 名簿が修正後の schema に適合した。"
+      "summary": "既存の agent 名簿は更新後の schema に適合しています。"
     },
     {
       "source": "executor",
-      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/pm-members.schema.yaml --data docs/ja/specdojo/samples/pm-members-sample.yaml --data tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml",
+      "command": "npm start -- catalog validate --project prj-0001",
       "status": "passed",
-      "summary": "配布サンプルと fixture が schema に適合した。"
-    },
-    {
-      "source": "executor",
-      "command": "node --import tsx tools/catalog-validate-if-configured.mjs",
-      "status": "passed",
-      "summary": "終了コード 0。既存の参照先未作成・re-export 参照の警告あり。"
+      "summary": "終了コード 0。既存の参照先未作成・re-export 参照の警告があります。"
     },
     {
       "source": "executor",
       "command": "npm run validate:history-links",
       "status": "passed",
-      "summary": "履歴リンクの検査を通過した。"
+      "summary": "履歴リンク検査に成功しました。"
     },
     {
       "source": "executor",
-      "command": "node --import tsx src/specdojo.ts register build --project prj-0001",
+      "command": "npm start -- register build --project prj-0001",
       "status": "passed",
-      "summary": "登録簿ビューの検証と生成を通過した。"
-    },
-    {
-      "source": "executor",
-      "command": "node tools/check-evidence-secrets.mjs --staged",
-      "status": "passed",
-      "summary": "対象 0 ファイル、検出 0 件。"
+      "summary": "登録簿の派生ビューを生成できました。"
     },
     {
       "source": "executor",
       "command": "git diff --check",
       "status": "passed",
-      "summary": "差分の空白エラーなし。"
+      "summary": "差分の空白エラーはありません。"
     },
     {
       "id": "lint-ts",
       "source": "runner",
       "command": "npm run lint:ts",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1128). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA/src/shared/specdojo-config.ts\n  1271:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 49 problems (0 errors, 49 warnings)"
+      "summary": "exit 0: > specdojo@0.12.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA/src/catalog/catalog.ts\n  539:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA/src/dashboard/dashboard.ts\n  1144:1  warning  File has too many lines (1128). Maximum allo\n… output omitted …\n). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA/src/schedule/strategy-generate-document.ts\n  87:8  warning  Function 'buildStrategyDocument' has too many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA/src/shared/specdojo-config.ts\n  1271:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 50 problems (0 errors, 50 warnings)"
     },
     {
       "id": "lint-md-changed",
@@ -324,28 +270,28 @@
       "source": "runner",
       "command": "npm run lint:mermaid",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8786 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+      "summary": "exit 0: > specdojo@0.12.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8795 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
     },
     {
       "id": "lint-d2",
       "source": "runner",
       "command": "npm run lint:d2",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8786 file(s), 49 diagram(s), 49 passed, 0 error"
+      "summary": "exit 0: > specdojo@0.12.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8795 file(s), 49 diagram(s), 49 passed, 0 error"
     },
     {
       "id": "test-docs",
       "source": "runner",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 11ms\n[parent-validation:test-file]\n… output omitted …\n{\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":2133}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  10:01:20\n   Duration  3.19s (transform 46%, tests 39%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+      "summary": "exit 0: > specdojo@0.12.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-site/kata-staging.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/rulebook-schema-enums.test.ts\"}\n[parent-\n… output omitted …\n{\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":1746}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  11:12:35\n   Duration  2.15s (tests 56%, transform 22%, import 19%, setup 3%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
     },
     {
       "id": "test-integration",
       "source": "runner",
       "command": "npm run test:integration",
-      "status": "failed",
-      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/agent-members.schema.yaml, docs/specdojo/schemas/v1/pm-members.schema.yaml, tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap, tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml): exit 1: > specdojo@0.12.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/register-branch.integration.test.ts\"}\n[\n… output omitted …\n exec resume --task and completes it\nAssertionError: expected [ 'block', 'claim', 'note' ] to deeply equal [ 'block', 'claim' ]\n\n- Expected\n+ Received\n\n  [\n    \"block\",\n    \"claim\",\n+   \"note\",\n  ]\n\n ❯ tests/src/e…",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/agent-members.schema.yaml, docs/specdojo/schemas/v1/pm-members.schema.yaml, tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap, tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml): exit 0: > specdojo@0.12.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/worktree-ops.integration.test.ts\"}\nSkipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-s3LWFP/T-T-doc-\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register ite…",
       "test_selection": {
         "mode": "full",
         "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/agent-members.schema.yaml, docs/specdojo/schemas/v1/pm-members.schema.yaml, tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap, tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml"
@@ -370,20 +316,180 @@
       "source": "runner",
       "command": "npm run test:unit",
       "status": "passed",
-      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/agent-members.schema.yaml, docs/specdojo/schemas/v1/pm-members.schema.yaml, tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap, tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (74 tests) 441ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":441}\n[p\n… output omitted …\n it as a baseline and review the diff before regenerating.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nWARN: tml-index.yaml is deprecated. Move t…",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/agent-members.schema.yaml, docs/specdojo/schemas/v1/pm-members.schema.yaml, tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap, tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml): exit 0: > specdojo@0.12.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-JSSA\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/grade-per-document.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/catalogless-target.test.ts\"}\n ✓ tests/src/register/catalogless-target.test.ts (27 tests) 3074ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/regist\n… output omitted …\ne dashboard build.\n[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed\n[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed\nWARN: external_projects.customer.path \"external-proj…",
       "test_selection": {
         "mode": "full",
         "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/agent-members.schema.yaml, docs/specdojo/schemas/v1/pm-members.schema.yaml, tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap, tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml"
       }
     }
   ],
-  "final_message": "Ready 到着順の fifo、文字コード順の ID 比較、auto の戦略検証、schema・サンプル・文書・回帰テストを更新した。指定された親検証は runner が実行する。",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-jssa-task-selection-decisions-impl.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/schedule-operation-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/schedule-operation-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/references/command-reference.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/rulebooks/pm-members-rulebook.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/rulebooks/pm-members-rulebook.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/samples/pm-members-sample.yaml",
+      "status": "changed",
+      "path": "docs/ja/specdojo/samples/pm-members-sample.yaml",
+      "reason": ""
+    },
+    {
+      "target": "docs/specdojo/schemas/v1/agent-members.schema.yaml",
+      "status": "changed",
+      "path": "docs/specdojo/schemas/v1/agent-members.schema.yaml",
+      "reason": ""
+    },
+    {
+      "target": "docs/specdojo/schemas/v1/pm-members.schema.yaml",
+      "status": "changed",
+      "path": "docs/specdojo/schemas/v1/pm-members.schema.yaml",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/commands.ts",
+      "status": "changed",
+      "path": "src/exec/commands.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/events.ts",
+      "status": "changed",
+      "path": "src/exec/events.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/run/register-command.ts",
+      "status": "changed",
+      "path": "src/exec/run/register-command.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/run/schedule-mode.ts",
+      "status": "changed",
+      "path": "src/exec/run/schedule-mode.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/schedule/cpm.ts",
+      "status": "changed",
+      "path": "src/exec/schedule/cpm.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/schedule/ready.ts",
+      "status": "changed",
+      "path": "src/exec/schedule/ready.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/schedule/schedule.ts",
+      "status": "changed",
+      "path": "src/exec/schedule/schedule.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/types.ts",
+      "status": "changed",
+      "path": "src/exec/types.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/schedule/schedule.ts",
+      "status": "unchanged",
+      "reason": "案 C に従って到着記録の import と呼び出しを除去し、実行イベントを書かない元の実装に戻したため、累積差分はありません。"
+    },
+    {
+      "target": "tests/docs/specdojo/schemas/pm-members-schema.test.ts",
+      "status": "changed",
+      "path": "tests/docs/specdojo/schemas/pm-members-schema.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap",
+      "status": "changed",
+      "path": "tests/fixtures/yaml-pages/specdojo--pm-members-sample.md.snap",
+      "reason": ""
+    },
+    {
+      "target": "tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml",
+      "status": "changed",
+      "path": "tests/fixtures/yaml-pages/specdojo--pm-members-sample.yaml",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/exec/plan-markdownlint.integration.test.ts",
+      "status": "unchanged",
+      "reason": "到着記録の note を許容する変更を取り除き、実行イベントが増えない既存の期待に戻したため、累積差分はありません。"
+    },
+    {
+      "target": "tests/src/exec/run/track-filter.test.ts",
+      "status": "changed",
+      "path": "tests/src/exec/run/track-filter.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/exec/schedule/cpm.test.ts",
+      "status": "changed",
+      "path": "tests/src/exec/schedule/cpm.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/exec/schedule/ready.test.ts",
+      "status": "changed",
+      "path": "tests/src/exec/schedule/ready.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/exec/scheduler-command.test.ts",
+      "status": "changed",
+      "path": "tests/src/exec/scheduler-command.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/exec/schedule/fifo.ts",
+      "status": "changed",
+      "path": "src/exec/schedule/fifo.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/exec/schedule/fifo.test.ts",
+      "status": "changed",
+      "path": "tests/src/exec/schedule/fifo.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md",
+      "status": "changed",
+      "path": "docs/ja/product/010-business-specs/030-business-model/br-task-selection-strategy.md",
+      "reason": ""
+    }
+  ],
+  "final_message": "案 C に合わせて FIFO・回帰テスト・文書・個票を修正しました。到着記録のイベント追加を除去し、ビルドと個別検査は成功しました。単体・統合テストなどは親 runner の再検証に委ねます。",
   "completion_status": "complete",
   "handoff": [
-    "到着時刻の記録がない旧タスクは最初の既存イベント時刻で補完する。イベントもない記録前の直接選択では時刻不明として先に置き、計画順で決める。過去の実際の到着時刻は復元できない。この扱いを個票と運用ガイドに記載した。",
-    "未実装の dependency-first・manual は schema 検査でもエラーとした。従来も scheduler では実行時エラーになる値であり、利用可能な機能の廃止には当たらないと判断した。既存名簿の検査は通過し、保護された設定の変更は不要。",
-    "CHANGELOG の文案を個票に記録した。Changed:「タスク選択の fifo を Ready になった順に変更。同時刻は計画順で選び、ID 比較をロケールに依存しない文字コード順に統一した。」Fixed:「exec run --auto --strategy の不正値を scheduler と同じエラーで拒否するよう修正し、名簿 schema から未実装の dependency-first・manual を除いた。」",
-    "型検査・lint・単体／統合テスト・schema 一括検査など、指定された親検証は重複実行していない。親 runner の結果で確認する。業務仕様への決定反映は既存の PJR-V875 が担当する。"
+    "先行なしタスクは最初から Ready として計画順に並べ、`reopen` 後はその時刻を使います。`recordScheduleEntries` と呼び出し、`schedule_entry` の専用除外を削除しました。前回失敗した統合テストを含め、指定された親検証を再実行してください。result は編集していません。",
+    "`dependency-first`・`manual` は未実装だったため、利用者の U-03 の決定に従って schema 検査でもエラーにします。互換性の判断理由と CHANGELOG の文案は個票に記載済みです。既存名簿は個別 schema 検査に成功し、保護された設定への変更は不要です。"
   ],
   "log_refs": [
     {
@@ -391,12 +497,6 @@
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/executor.log",
       "bytes": 65536,
       "truncated": true
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-JSSA/20261205T004728Z-4488aa13/parent-validation-attempt-1-test-integration.log",
-      "bytes": 576832,
-      "truncated": false
     }
   ]
 }
