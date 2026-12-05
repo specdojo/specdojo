@@ -16,7 +16,7 @@ import {
 
 // Vitest はリポジトリ直下を cwd にして実行される。
 const REPO_ROOT = resolve(process.cwd());
-const PROVIDERS = ["claude", "codex", "opencode", "copilot"] as const;
+const PROVIDERS = ["claude", "codex", "copilot", "opencode", "antigravity"] as const;
 
 const tempDirs: string[] = [];
 
@@ -110,6 +110,9 @@ describe("specdojo init and config scaffold agent rosters", () => {
         "opencode-executor",
         "opencode-review-executor",
         "opencode-reporter",
+        "agy-executor",
+        "agy-review-executor",
+        "agy-reporter",
       ]);
       for (const alias of roster?.aliases ?? []) {
         const member = resolveAgentMember(roster, alias.nickname);

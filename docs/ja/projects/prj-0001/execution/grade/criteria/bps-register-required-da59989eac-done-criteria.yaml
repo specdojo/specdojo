@@ -2,12 +2,12 @@
 id: bps-register-required-grade-criteria
 document: bps-register-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-register-required.md
-graded_at: "2026-11-30T17:29:02.188Z"
-graded_by: opus-review-executor
-content_hash: 6a1a11ef5fa634b30229252241005a5ebfdf884f9b56b3611803ae16a8aac4de
+graded_at: "2026-12-04T23:18:17.798Z"
+graded_by: sol-review-executor
+content_hash: b98b6618e918fa3a77f1c916afb0e008ddb3ac4725b5b7798e801dacdd7eefa8
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -33,7 +33,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 承認済み対応要求の受領者による参照可能性と、decision の確定結果・計画引き渡しを確認する受入条件が不足している。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

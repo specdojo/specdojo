@@ -2,9 +2,9 @@
 id: bps-init-required-grade-criteria
 document: bps-init-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
-graded_at: "2026-11-30T18:55:46.696Z"
+graded_at: "2026-12-04T16:21:29.202Z"
 graded_by: sol-review-executor
-content_hash: 44b09b8a019762ffbfc1a2b113df1dbedf7c54affd59837911796376a85d6a09
+content_hash: 9ca675a5e281fc0eda7e4a0ccf90cda254664440117fcf6feda6a79b2e9256f1
 summary:
   satisfied: 5
   unsatisfied: 0

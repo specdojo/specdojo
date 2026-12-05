@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-1J3X",
+  "run_id": "pjr-1j3x-20261203T223150Z-c29c4662",
+  "updated_at": "2026-12-03T23:19:04.882Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-03T23:07:40.275Z",
+      "completed_at": "2026-12-03T23:16:31.933Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1J3X/20261203T223150Z-c29c4662/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-03T23:18:44.597Z",
+      "completed_at": "2026-12-03T23:18:44.597Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1J3X/20261203T223150Z-c29c4662/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 2,
+      "started_at": "2026-12-03T23:07:02.583Z",
+      "completed_at": "2026-12-03T23:07:40.272Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-03T23:18:44.607Z",
+      "completed_at": "2026-12-03T23:19:04.882Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1J3X/20261203T223150Z-c29c4662/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-1J3X/20261203T223150Z-c29c4662/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-03T23:06:35.883Z",
+      "notes": [
+        "親の検証の test-unit で tests/src/cli-verb-taxonomy.test.ts の「rejects exec scaffold --global ... before writing」5 件が、期待した --global is not supported のエラーの文が空で落ちた。exec scaffold の --global を指定したときも、書き込む前に同じエラーの文を出して失敗するように実装を直す（ヘルプから隠しても受け付けて失敗させる）。テストの期待値は変えず、npm run test:unit を通す"
+      ]
+    }
+  ]
+}

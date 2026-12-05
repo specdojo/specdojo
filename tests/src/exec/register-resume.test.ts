@@ -1050,6 +1050,15 @@ describe("registerResumeConflictPaths", () => {
     );
   });
 
+  it("sets aside the run records and resolves the uncommitted ticket with the target (PJR-XQHG)", () => {
+    const runDir = "docs/ja/projects/test/execution/runs/register/PJR-AB12/20261204T000000Z-abcd";
+
+    const actual = registerResumeConflictPaths(repoRoot, [], ticketRel, [runDir]);
+
+    expect(actual.projectRunnerOwnedPaths).toEqual([runDir]);
+    expect([...actual.projectUncommittedResolvers.keys()]).toEqual([ticketRel]);
+  });
+
   it("keeps every bookkeeping path on the target side when the item has no ticket", () => {
     const actual = registerResumeConflictPaths(repoRoot, [path.join(repoRoot, eventRel)], null);
 

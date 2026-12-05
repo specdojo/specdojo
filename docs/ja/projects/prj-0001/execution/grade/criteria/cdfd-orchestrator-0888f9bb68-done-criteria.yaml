@@ -2,9 +2,9 @@
 id: cdfd-orchestrator-grade-criteria
 document: cdfd-orchestrator
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-orchestrator.md
-graded_at: "2026-12-02T10:54:03.268Z"
+graded_at: "2026-12-03T15:31:20.871Z"
 graded_by: sol-review-executor
-content_hash: e7e0d6a35a1ab51096f49a4923b103442f001565bfd8669496a85b911f56d708
+content_hash: 12e9b57c33a37b5c57539fb4fee4c51ac12e6cb0eab489129cd986392c857c4f
 summary:
   satisfied: 2
   unsatisfied: 1
@@ -28,4 +28,4 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: E-14-03 の対象に直接記帳する P-14-01・P-14-04 が含まれず、引き継ぎの受け取り・起票時のロック競合へ停止・再開条件を適用できるか確定できない。
+    reason: E-14-03 の対象に直接記帳する P-14-01・P-14-04 が含まれず、運転開始・引き継ぎ時の記帳競合に適用する停止・再開条件を確定できない。

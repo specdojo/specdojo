@@ -46,6 +46,16 @@ function makeSchedule(
 }
 
 describe("topoSort", () => {
+  it("uses code-unit ID order for topology and critical path ties", () => {
+    const schedule = makeSchedule([
+      { id: "T-a" },
+      { id: "T-A" },
+      { id: "T-b", depends_on: ["T-A"] },
+      { id: "T-B", depends_on: ["T-A"] },
+    ]);
+    expect(topoSort(schedule).order).toEqual(["T-A", "T-B", "T-a", "T-b"]);
+    expect(computeCpm(schedule, "/dummy").critical_path).toEqual(["T-A", "T-B"]);
+  });
   it("タスクが1件の場合はそのまま返す", () => {
     const schedule = makeSchedule([{ id: "A" }]);
     const { order, cycle } = topoSort(schedule);

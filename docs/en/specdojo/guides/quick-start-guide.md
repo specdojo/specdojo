@@ -5,8 +5,8 @@ specdojo:
   status: draft
   translated_from:
     locale: ja
-    source_hash: 0edd054eecbeafa018a4f565c4f275dca2c9480f5452705623ae45f2bfd85d88
-    date: "2026-12-02"
+    source_hash: 3e62bc7a7bdac6d1722d8739ed701b695cba32689e9c843baadae3892f60e3b3
+    date: "2026-12-04"
 ---
 
 # Quick Start Guide
@@ -44,9 +44,45 @@ Each step has the same structure:
 - For starting the orchestrator and its safety design, see the [[specdojo:orchestrator-operation-guide|Orchestrator Operation Guide (Japanese)]].
 - For isolated runs, see the [[specdojo:exec-worktree-guide|exec worktree Guide (Japanese)]]; for branch rules, see the [[specdojo:branch-workflow-guide|Branch Workflow Guide (Japanese)]].
 
+## Prerequisites
+
+### Prepare for your OS
+
+SpecDojo requires Node.js 22.17 or later. Install it together with npm from <https://nodejs.org/en/download>, then check `node --version` and `npm --version`. On Linux and WSL, use a method such as nvm from that page and select a version that meets this requirement.
+
+| Environment           | What to install                                                                                                                                                                                                           | Example installation                                                                                                                                                                                                                                                                                                                                              | Check after installing SpecDojo                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| macOS                 | Node.js and npm, Git, an agent CLI; tmux if you want to keep sessions alive                                                                                                                                               | Use the Node.js page above. With Homebrew (<https://brew.sh/>) installed, run `brew install git`, and `brew install tmux` if needed. See below for Git settings and agent CLIs                                                                                                                                                                                    | `npx specdojo doctor`, or `npx specdojo doctor --tmux` when using tmux                                                                                                |
+| Windows with Git Bash | Windows Node.js and npm, Git for Windows (including Git Bash), an agent CLI                                                                                                                                               | Install Node.js from the page above and Git from <https://gitforwindows.org/>, then open Git Bash. See below for Git settings and agent CLIs, and "Using Windows and Git Bash" for long paths and line endings                                                                                                                                                    | Run `npx specdojo doctor` in Git Bash. Do not use tmux                                                                                                                |
+| Linux and WSL         | Node.js and npm, Git, an agent CLI in Linux; tmux if you want to keep sessions alive                                                                                                                                      | On Ubuntu and Debian, run `sudo apt install git`, and `sudo apt install tmux` if needed. Use the appropriate package manager on other distributions. Configure Git and install the agent CLI on the Linux side too                                                                                                                                                | Run `npx specdojo doctor` in the Linux or WSL terminal, or `npx specdojo doctor --tmux` when using tmux                                                               |
+| Dev Container         | Host Node.js and npm, Git, and an agent CLI for initial setup and doctor checks, Docker; Node.js and npm, Git, and an agent CLI inside the container. For host tmux sessions, also install tmux and the Dev Container CLI | Install Docker Desktop on macOS or Windows (enable WSL integration for WSL), or Docker Engine on Linux: <https://docs.docker.com/get-docker/>. Install the Dev Container CLI with `npm install -g @devcontainers/cli`; it is optional when opening only through VS Code. The container generated by `init` includes Node.js, Git, and the selected provider's CLI | On the host, run `npx specdojo doctor --devcontainer`, or `npx specdojo doctor --devcontainer --tmux` with host tmux. Inside the container, run `npx specdojo doctor` |
+
+Host tmux for Dev Containers runs on macOS, Linux, or WSL; use the installation example in the corresponding OS row. For the CLI, see <https://github.com/devcontainers/cli>. For container configuration and entry steps, see the [[specdojo:remote-host-development-guide|Always-on Host Development Guide (Japanese)]]. Check the Git settings and agent login below inside the container too.
+
+### Git name and email
+
+The person creating commits sets these in the terminal of the environment where they work. Replace the example name and email with your own.
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+### Install and sign in to an agent CLI
+
+Install at least one provider CLI in the environment that runs the orchestrator and executor. If you assign a different provider to either role, install that CLI too. These npm examples follow the doctor hints; the official instructions were checked on 2026-12-04.
+
+| CLI         | Installation example                       | Sign in                                                                                                               | Official instructions                                                                                          |
+| ----------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Claude Code | `npm install -g @anthropic-ai/claude-code` | Start `claude` and follow the first-run browser sign-in prompts. To sign in again, use `/login` inside the session    | <https://code.claude.com/docs/en/setup#install-with-npm>, <https://code.claude.com/docs/en/quickstart>         |
+| Codex       | `npm install -g @openai/codex`             | Start `codex`, select "Sign in with ChatGPT", and follow the prompts                                                  | <https://github.com/openai/codex#installing-and-running-codex-cli>, <https://developers.openai.com/codex/cli/> |
+| OpenCode    | `npm install -g opencode-ai`               | Start `opencode`, select a provider with `/connect`, and follow its authentication steps, such as entering an API key | <https://opencode.ai/docs/>                                                                                    |
+
+`doctor` checks the Node.js version, Git name and email, agent CLI `--version` output, and other prerequisites. It does not verify agent login or API access, so start your chosen CLI and complete authentication yourself.
+
 ## 1. Installation and starting the orchestrator
 
-Prepare Node.js 22.17 or later and Git. To keep deliverable updates, register state transitions, and run records out of the product's Git history, SpecDojo uses a **separate-repository layout (Detached Unit)** by default.
+To keep deliverable updates, register state transitions, and run records out of the product's Git history, SpecDojo uses a **separate-repository layout (Detached Unit)** by default.
 
 ```text
 landing-page-workspace/
@@ -66,8 +102,7 @@ The OS-side setting needs administrator permissions. Set `LongPathsEnabled` (DWO
 #### Prerequisites
 
 - The workspace directory contains the existing product repository `landing-page/`.
-- Node.js 22.17 or later, npm, and Git are available.
-- The CLI of the AI provider you use for the orchestrator (Claude Code, Codex, OpenCode, and so on) is installed and logged in.
+- Complete the OS setup, Git settings, and agent CLI login in "Prerequisites" above. After installing SpecDojo, run the doctor command listed there.
 
 #### Install and start commands
 
@@ -173,39 +208,36 @@ landing-page-specdojo/
 
 ### 1.2. Environment patterns
 
-In `init`, you choose whether to use a Dev Container and whether to keep sessions alive with tmux. That gives the seven combinations below. First check the prerequisites with `npx specdojo doctor` (Node.js, Git name and email, the agent CLI, and, depending on the pattern, Docker, the Dev Container CLI, or tmux), and install anything missing as shown.
+In `init`, you choose whether to use a Dev Container and whether to keep sessions alive with tmux. That gives the seven combinations below. For tool installation and doctor checks, see "Prerequisites" above.
 
-| Pattern             | `init` answer / option                                           | Prerequisite check                          | What is created / how to enter                                                                                                                                                   |
-| ------------------- | ---------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Dev Container       | `--devcontainer --devcontainer-preset minimal`                   | `npx specdojo doctor --devcontainer`        | `.devcontainer/`. Open it with "Dev Containers: Reopen in Container" in VS Code                                                                                                  |
-| Dev Container, tmux | `--devcontainer` (the recommended and full presets include tmux) | `npx specdojo doctor --devcontainer --tmux` | `.devcontainer/` and `.specdojo/host/devcontainer-tmux.sh`. For always-on hosts, see the [[specdojo:remote-host-development-guide\|Always-on Host Development Guide (Japanese)]] |
-| macOS               | Default (neither Dev Container nor tmux)                         | `npx specdojo doctor`                       | Use it directly in your local terminal                                                                                                                                           |
-| macOS, tmux         | `--tmux`                                                         | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`. Enter the session with `bash .specdojo/host/local-tmux.sh`                                                                                       |
-| WSL                 | Default                                                          | `npx specdojo doctor`                       | Use it directly in the WSL terminal                                                                                                                                              |
-| WSL, tmux           | `--tmux`                                                         | `npx specdojo doctor --tmux`                | `.specdojo/host/local-tmux.sh`. Enter the session with `bash .specdojo/host/local-tmux.sh`                                                                                       |
-| Windows, Git Bash   | `--no-tmux`                                                      | `npx specdojo doctor`                       | Use it directly in the Git Bash terminal. For steps and cautions, see "Using Windows and Git Bash"                                                                               |
+| Pattern             | `init` answer / option                                           | What is created / how to enter                                                                                                                                                   |
+| ------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dev Container       | `--devcontainer --devcontainer-preset minimal`                   | `.devcontainer/`. Open it with "Dev Containers: Reopen in Container" in VS Code                                                                                                  |
+| Dev Container, tmux | `--devcontainer` (the recommended and full presets include tmux) | `.devcontainer/` and `.specdojo/host/devcontainer-tmux.sh`. For always-on hosts, see the [[specdojo:remote-host-development-guide\|Always-on Host Development Guide (Japanese)]] |
+| macOS               | Default (neither Dev Container nor tmux)                         | Use it directly in your local terminal                                                                                                                                           |
+| macOS, tmux         | `--tmux`                                                         | `.specdojo/host/local-tmux.sh`. Enter the session with `bash .specdojo/host/local-tmux.sh`                                                                                       |
+| WSL                 | Default                                                          | Use it directly in the WSL terminal                                                                                                                                              |
+| WSL, tmux           | `--tmux`                                                         | `.specdojo/host/local-tmux.sh`. Enter the session with `bash .specdojo/host/local-tmux.sh`                                                                                       |
+| Windows, Git Bash   | `--no-tmux`                                                      | Use it directly in the Git Bash terminal. For steps and cautions, see "Using Windows and Git Bash"                                                                               |
 
 Whatever the pattern, the goal for the first 10 minutes is to file your first todo and run it through an agent.
 
 ```bash
-npx specdojo doctor --tmux          # change the options to match your pattern
 npx specdojo init --tmux            # you can also answer interactively
 bash .specdojo/host/local-tmux.sh   # tmux patterns only; detach with Ctrl-b d
 npm run orch:opus                   # ask the orchestrator to "file the first todo and run it"
 ```
 
 - With the tmux patterns, the orchestrator and any `exec run` started inside the session keep running even if you close the terminal or lose the connection. Run the same script to re-enter.
-- On WSL, keep the working tree in the Linux home directory (for example `~/src`), not on the Windows side (under `/mnt/c`). Paths under `/mnt/c` are slow and prone to file permission problems; `doctor` warns about this. If you use a Dev Container, enable the WSL integration in Docker Desktop.
-- Install tmux with `brew install tmux` on macOS, and with `sudo apt install tmux` on WSL and Linux.
+- On WSL, keep the working tree in the Linux home directory (for example `~/src`), not on the Windows side (under `/mnt/c`). Paths under `/mnt/c` are slow and prone to file permission problems; `doctor` warns about this.
 
 ### 1.3. Using Windows and Git Bash
 
-You can use SpecDojo from Git Bash, which comes with Git for Windows, without installing WSL. Install the Windows version of Node.js (22.13 or later), and check that `node` and `npm` are found from Git Bash.
+You can use SpecDojo from Git Bash, which comes with Git for Windows, without installing WSL. For tools to install and checks to run, see the Windows row in "Prerequisites" above.
 
 ```bash
 git config --global core.longpaths true   # once, before cloning
 git config --global core.autocrlf false   # leave line endings to .gitattributes
-npx specdojo doctor
 npx specdojo init --yes --no-tmux         # Git Bash has no tmux, so do not use it
 ```
 

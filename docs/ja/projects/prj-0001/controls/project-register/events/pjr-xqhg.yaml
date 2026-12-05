@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a51d7338d5d246c4bcb3f50162762521
+  ts: "2026-12-04T12:09:54Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: waiting の項目の再開で、runner が書いた個票と実行の記録が統合先とぶつかって止まる
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["2026-12-04 の観測 1（41MS・C67R）: waiting の間に同じファイルを変える別の項目が develop に統合されると、再開の前の同期が「uncommitted executor changes conflict with project/prj-0001/develop」で止まった。worktree に、executor の変更と、develop の wait の commit と同じ中身の実行の記録（pipeline-state.json・result.md・evidence.json）が未 commit のまま残っていた","2026-12-04 の観測 2（X0TD）: executor から再開して親の検証が通った後、統合の段が「Concurrent register ticket edits conflict」で止まった。再開のとき runner が worktree の個票に `block_reason` を書き、その後の develop の取り込みが「Your local changes … would be overwritten by merge」で失敗した。exec のブランチと develop の間で、同じ run の pipeline-state.json も食い違っていた（git merge-tree で CONFLICT）","オーケストレーターの回避: 個票の記録を登録簿へ移し、develop と同じ中身の実行の記録を戻してから再開した（tmp/orchestrator/prep-resume.sh）。観測 2 はそれでも止まり、--force-restart で作り直した","似た不具合の PJR-CTV4・PJR-R0XA は直っている。今回は、再開の前の同期と統合の段で起きる別の経路","利用者の判断（2026-12-04）: 起票する。担当 DEV、期限 2026-12-17"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-41MS","PJR-C67R","PJR-X0TD"]'
+- v: 1
+  id: reg_5ad7d36bb0fe46dc9f76d50add8132af
+  ts: "2026-12-04T14:43:48Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_a51d7338d5d246c4bcb3f50162762521
+- v: 1
+  id: reg_c8ebcd94617b4021b6eaa5a1b4d5cd33
+  ts: "2026-12-04T15:04:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:44:46.358Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5ad7d36bb0fe46dc9f76d50add8132af
+- v: 1
+  id: reg_8231fb18c2514fceb7fb81a5f06e68f3
+  ts: "2026-12-04T15:20:53Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 統合の段からの再開で同じぶつかりが残ったため 2 回目を足した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c8ebcd94617b4021b6eaa5a1b4d5cd33
+- v: 1
+  id: reg_9fa7cdd278674e73ac35a8f38e636779
+  ts: "2026-12-04T15:21:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 2 回目の観測に、ログに無い文言を書いていたため事実だけに直した
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8231fb18c2514fceb7fb81a5f06e68f3
+- v: 1
+  id: reg_baf6238df7b749ceae8a9215a97866d4
+  ts: "2026-12-04T15:22:14Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_9fa7cdd278674e73ac35a8f38e636779
+- v: 1
+  id: reg_0f604a8891da48439c5e17db13cb3345
+  ts: "2026-12-04T15:33:58Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T15:23:07.685Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_baf6238df7b749ceae8a9215a97866d4
+- v: 1
+  id: reg_7fa194233acb45d0976049210521efc7
+  ts: "2026-12-04T15:51:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 2 回の差分と、統合後の実際の再開（AK5V の executor からの再開、ZPT3 の統合の段からの再開）で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: waiting の項目の再開で、runner が worktree に残る実行の記録と個票を統合先とそろえてから同期・統合するようにした。統合後、AK5V を executor から、ZPT3 を統合の段から、どちらも回避の手順（個票の記録を登録簿へ移す、同じ中身の記録を戻す）を使わずに再開し、ぶつからずに統合まで通った
+  previous_event_id: reg_0f604a8891da48439c5e17db13cb3345

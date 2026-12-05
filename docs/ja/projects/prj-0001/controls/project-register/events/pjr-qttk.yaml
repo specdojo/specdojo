@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4da2a3e393c64dfc9df209c7633a2748
+  ts: "2026-12-05T04:58:12Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 照らした版の記録と、古くなった文書の一覧（trace stale）を作る（BEQ7 の 1）
+    - field: description
+      from: ""
+      to: evidence\_refs に任意の項目 symbol を足し、文書を照らしたとき（grade の pass・人の確認）に根拠の内容のハッシュを記録して、今の実装と比べて根拠が変わった文書を一覧にするコマンドを作る
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: BEQ7 を推奨どおり決め、実装を 2 件の todo に分けて v0.13.0 に含める。担当は ARC、期限は 12/17","BEQ7 の決定: 対応はカタログの `evidence_refs` を正本とし、要素に任意の項目 symbol を足して範囲を絞る（path#symbol は採らない）。別のリポジトリの実装は path: `<repo>`:`<path>` と symbol の組。照らした版の記録は grade の結果に足す案を第一とし、grade の pass または人の確認（理由を残す確認のコマンド）で更新する。TypeScript は関数・クラスの単位でハッシュを取り、整形だけの変更は無視する。コード以外はファイル全体のハッシュ","PJR-KGZY で共通の解決（src/shared/repo-ref.ts・repo-resolver.ts）を実装済み。`evidence_refs` の `<repo>`:`<path>` の存在と re-export の検査は宣言したリポジトリの中で行う。手元に無いリポジトリは requireAvailable で誤りにする。宣言したリポジトリの文書の grade の結果の参照は KGZY で据え置いた"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-BEQ7"]'
+- v: 1
+  id: reg_51ee66bd8c504cb89b06c4e2648f890d
+  ts: "2026-12-05T05:00:54Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_4da2a3e393c64dfc9df209c7633a2748
+- v: 1
+  id: reg_08bb382475ae48b19f2fac6f475b64ac
+  ts: "2026-12-05T05:16:59Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_51ee66bd8c504cb89b06c4e2648f890d
+- v: 1
+  id: reg_53b3e8928e1544e9906539124c7a211c
+  ts: "2026-12-05T05:30:06Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の対応結果、統合 commit df8ed5990f の差分、schema・単体・統合テスト。親の検証は統合で通った。executor は claude opus）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: evidence_refs に任意の symbol（トップレベルの関数・クラスなど、TypeScript・JavaScript だけ）を足し、prettier の typescript-estree で整形を除いた構文の単位のハッシュを取る。照らした版の記録（evidence_baseline）を grade の結果に置き、grade の pass と trace confirm（理由と --by を残す）で更新する。trace stale が、変わった・足した・外した根拠と、その後に根拠を変えた commit を一覧にする。今のリポジトリでは記録はまだ 0 件（no-baseline 66）
+  previous_event_id: reg_08bb382475ae48b19f2fac6f475b64ac

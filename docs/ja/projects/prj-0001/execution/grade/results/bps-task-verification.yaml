@@ -4,25 +4,25 @@ document: bps-task-verification
 path: docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 91
-graded_at: "2026-11-30T19:07:58.077Z"
+verdict: pass
+score: 95
+graded_at: "2026-12-04T17:25:36.092Z"
 graded_by: opus-review-executor
-content_hash: c4cabb415a2fc5e84ab187ee54aa657fa3995a772c272ae702b81edae4f9d3a5
+content_hash: 7f9558c6d1c9d6e56d308cb9275119531900e748e817fb9052e5482702bc3a81
 source_hashes:
   catalog-entry: 3b3de179dbd1b4b4d63a1d48b56bc421f83f21b4d045d8f325126c88ab9b8c4e
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
-  dependency:bps-task-edit: 82a8cce8f3497a3a2d834ff0165c996fde2a8498023aab067b3986764dd5d37d
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bps-task-edit: 10d84fbd08bc8fd7a86bad8cbf6c2875aeab2eb1832d358bfecfcbdd962bdf76
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
@@ -32,11 +32,11 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 81
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 81
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -102,11 +102,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -117,12 +117,12 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 8
+  major: 0
+  minor: 6
   note: 0
 findings:
   - id: F001
@@ -130,8 +130,8 @@ findings:
     rule: vp-arc-conciseness
     line: 15
     anchor: >-
-      本書は [[cdfd-overview|概念データフロー図（全体概要）]] の `P-07` のうち、成果の検証を具体化する。内容は現行の SpecDojo の動きから復元した。根拠は
-      [[specdojo:exec-operation-guide|exec運用ガイド]] の executor / reporter pipeline
+      本書は [[cdfd-exec-cycle|概念データフロー図（プロセスグループ別）: 実行サイクル（実行・評価・完了）]] の「タスク実行（P-07）」の `P-07-03` を具体化する。内容は現行の SpecDojo
+      の動きから復元した。根拠は [[specdojo:exec-operation-guide|exec運用ガイド]] の executor / reporter pipeline
       の節、[[specdojo:exec-config-guide|exec設定ガイド]] の「evidence とログの引き渡し方針」、[[sf-task-execution|システム化機能（タスク実行）]]
       の「親検証・reporter」である。本書の検証は作業の手順どおりかを確かめる。成果物の品質は `P-08` が一度だけ評価し、本書では評価しない。
     message: 「成果物の品質は P-08 が一度だけ評価し、本書では評価しない」は概要の対象外（13行目）で成果物評価を除外済みのため、同じ判断の言い直しを削るか対象外の項目に統合する。
@@ -149,17 +149,6 @@ findings:
       type: document
   - id: F003
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# 成果検証"
-    message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 27%（1,276 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-    message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 27%（1,276 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F004
-    severity: minor
     rule: vp-qe-verifiability
     line: 79
     anchor: >-
@@ -169,7 +158,7 @@ findings:
     message_ja: T-02 の再開で統合先の変更を取り込んでおらず失敗もない場合に保存済みの検査の結果を再利用する経路（24行目）に対応する受入の行がないため、再利用が採用され証跡に出どころが残ることを確かめる行を追加する。
     cause:
       type: document
-  - id: F005
+  - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 77
@@ -180,7 +169,7 @@ findings:
     message_ja: 受入観点は適用外の理由が申し送りに残ると期待しているが、出力（62行目）と S-03 の申し送りは人の確認が要る検査だけを対象としており、適用外の理由の記録先が一致しないため、出力の確定条件か受入の記録のどちらかを揃える。
     cause:
       type: document
-  - id: F006
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 13
@@ -196,13 +185,13 @@ findings:
       の「同じ領域にある他の流れとの境界を説明」する要件を満たさないため、並行に固有の順番・枠・同期は同書が扱う旨を対象外に加える。
     cause:
       type: document
-  - id: F007
+  - id: F006
     severity: minor
     rule: vp-ux-readability
     line: 69
     anchor: >-
-      | `E-02`  | `S-03`、`S-04`         | 適用される検査を流していない、または適用外の申告に理由がないか、適用条件を満たすと確かめられた       | 対象タスクの統合以降 | owner ロール
-      | 申告を受け入れず未実行として扱い、統合不可とする               | 検査を流すか、作業を直して [[bps-task-edit\|タスク遂行]]
+      | `E-02`  | `S-03`、`S-04`         | 適用される検査を流していない、または適用外の申告に理由がないか、適用条件を満たすと確かめられた       | 対象タスクの統合以降 | PM   |
+      申告を受け入れず未実行として扱い、統合不可とする               | 検査を流すか、作業を直して [[bps-task-edit\|タスク遂行]]
       から再開する                                                                                         |
     message: >-
       E-02
@@ -212,51 +201,16 @@ findings:
       の検出条件「適用外の申告に理由がないか、適用条件を満たすと確かめられた」は否定と肯定が混在し主語も省略されて読み取りにくいため、「適用外と申告した検査に理由がない、または変更の種類から適用されると確かめられた」のように条件を分けて書く。
     cause:
       type: document
-  - id: F008
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 22
-    anchor: >-
-      | `T-02`      | 検証だけをやり直す再開が要求された | 人（PM、task owner）、Orchestrator | 再開する実行、保存済みの証跡、作業場所が取り込んだ統合先の変更 |
-      保存済みの証跡が再開する実行と同じタスク・実行のものである | 開始しない。新しい実行としてやり直す   |
-    message: 担当を「owner ロール」（概要・処理・例外）と「task owner」（T-02 の発生元、申し送りの受け手）で呼び分けており、同一の役割か別の主体かが読み取れないため、表記を統一するか関係を明示する。
-    message_ja: 担当を「owner ロール」（概要・処理・例外）と「task owner」（T-02 の発生元、申し送りの受け手）で呼び分けており、同一の役割か別の主体かが読み取れないため、表記を統一するか関係を明示する。
-    cause:
-      type: document
-  - id: F009
-    severity: major
-    rule: vp-ops-release-readiness
-    line: 87
-    anchor: >-
-      | _ASSUMPTION_: `P-07-03`
-      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）と旧
-      CDFD（`archive/ja/product/trash/cdfd-do.md`）に従った                               | 処理                 | `P-07-03`
-      とする。全体概要か詳細 CDFD が定めたら ID と名称を照合して直す                                      |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    cause:
-      type: document
-  - id: F010
-    severity: major
-    rule: vp-qe-config-validity
-    line: 87
-    anchor: >-
-      | _ASSUMPTION_: `P-07-03`
-      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）と旧
-      CDFD（`archive/ja/product/trash/cdfd-do.md`）に従った                               | 処理                 | `P-07-03`
-      とする。全体概要か詳細 CDFD が定めたら ID と名称を照合して直す                                      |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: bps-task-verification-grade-criteria
 size_metrics:
-  characters: 4776
+  characters: 4425
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.25
-  previous_characters: 4967
-  growth_ratio: 0.96
-  operations_characters: 1276
-  operations_ratio: 0.27
+  sample_ratio: 1.16
+  previous_characters: 4776
+  growth_ratio: 0.93
+  operations_characters: 829
+  operations_ratio: 0.19

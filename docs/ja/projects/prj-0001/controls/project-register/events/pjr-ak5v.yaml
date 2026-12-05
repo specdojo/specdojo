@@ -35,3 +35,128 @@
     - field: due
       from: ""
       to: _TODO_
+- v: 1
+  id: reg_d5b0422224614317b89389e9c85bccbc
+  ts: "2026-12-03T21:45:30Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: BPS の grade の指摘をこの照合で扱う判断を入力に足した
+  changes:
+    - field: input
+      from: '["kata-wave-1 で sf-index と bes-index を確定するとき、BPS が未作成のため照合できない項目を期限付きの留保とした（indie が 2026-11-15 に承認、PJR-TN43）","sf-index: Q-01（BPS・clis-index との対応が暫定）、Q-03（非推奨化の反映をシステムが担う範囲）。bes-index: 主体（誰が／何が）の推定、事実データと正本のデータモデル・schema の照合、bes-routine-due と P-14 の対応"]'
+      to: '["kata-wave-1 で sf-index と bes-index を確定するとき、BPS が未作成のため照合できない項目を期限付きの留保とした（indie が 2026-11-15 に承認、PJR-TN43）","sf-index: Q-01（BPS・clis-index との対応が暫定）、Q-03（非推奨化の反映をシステムが担う範囲）。bes-index: 主体（誰が／何が）の推定、事実データと正本のデータモデル・schema の照合、bes-routine-due と P-14 の対応","利用者の判断（2026-12-04）: BPS の 10 件（26JZ・7HJC・AV2X・C816・EPYS・F0C7・MP91・NRTZ・PBKP・XXHP）の 29 文書の grade（run id bps-2026-12-04、pass 6・needs-work 23、major 1〜4 件）の指摘は、この照合とまとめて扱う"]'
+  previous_event_id: reg_04061612b8c04fb7ae00ca64454fc26e
+- v: 1
+  id: reg_65ce89fa2c494981a00a3e73ac1cfd8d
+  ts: "2026-12-04T14:35:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者の判断（今晩流す）で対応方針と完了条件を書いた
+  changes:
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: difficulty
+      from: "-"
+      to: hard
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_d5b0422224614317b89389e9c85bccbc
+- v: 1
+  id: reg_60a11a148ad947619af6dbd37539ac01
+  ts: "2026-12-04T14:36:23Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が決めていない期限を書いていたため外した
+  changes:
+    - field: due
+      from: "2026-12-17"
+      to: "-"
+  previous_event_id: reg_65ce89fa2c494981a00a3e73ac1cfd8d
+- v: 1
+  id: reg_fedc675b7fbe4098b1534dae5943781e
+  ts: "2026-12-04T15:11:29Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_60a11a148ad947619af6dbd37539ac01
+- v: 1
+  id: reg_8384cce77d39483696a715c3e401066d
+  ts: "2026-12-04T15:31:06Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: BPS の 29 文書を CDFD・src と照合し、29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新した。CDFD 列の ID はすべて CDFD に定義のある ID になった。sf-index の Q-03 と、bes-index の主体の推定と bes-routine-due の留…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: BPS の 29 文書を CDFD・src と照合し、29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新した。CDFD 列の ID はすべて CDFD に定義のある ID になった。sf-index の Q-03 と、bes-index の主体の推定と bes-routine-due の留…"
+  previous_event_id: reg_fedc675b7fbe4098b1534dae5943781e
+- v: 1
+  id: reg_71cb279c3be44ede8e706e33a026617a
+  ts: "2026-12-04T15:39:11Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: BPS の 29 文書を CDFD・src と照合し、29 文書・sf-index・bes-index の本文と PJR-AK5V の個票の対応結果を更新した。CDFD 列の ID はすべて CDFD に定義のある ID になった。sf-index の Q-03 と、bes-index の主体の推定と bes-routine-due の留…"
+      to: "-"
+  previous_event_id: reg_8384cce77d39483696a715c3e401066d
+- v: 1
+  id: reg_33e5a6d023f2471d829ea6dfccddd6e5
+  ts: "2026-12-04T15:41:14Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T15:39:31.846Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_71cb279c3be44ede8e706e33a026617a
+- v: 1
+  id: reg_e461f019f6084f6fbab014dc310fec37
+  ts: "2026-12-04T17:32:03Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（対応表・留保の結果・major の扱いの表が個票にあり、統合 commit 44409165e3 で文書の status・カタログ・CHANGELOG を変えていない。親の検証の lint:md は統合で通った）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: BPS の 29 文書と sf-index・bes-index を CDFD と実装に照らして対応表を作り、食い違いと grade の major を直した。grade し直し（run id ak5v-after-2026-12-05 と -r2）で、BPS は pass 6・needs-work 23 から pass 16・needs-work 13 に、major は 49 件から 23 件に減った。sf-index の major は 7 件から 4 件に減り、bes-index は 1 件から 5 件に増えた。増えた分は、更新後の cdfd-overview の P-05（定時の起動・即時実行の指示）と P-11（登録項目の完了照合）が起点の一覧に入っていないという新しい指摘で、別の項目で扱う
+  previous_event_id: reg_33e5a6d023f2471d829ea6dfccddd6e5

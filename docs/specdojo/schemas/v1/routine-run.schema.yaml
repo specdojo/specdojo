@@ -37,3 +37,7 @@ properties:
   reason:
     type: string
     minLength: 1
+  skip_reason:
+    enum: [busy, precondition]
+  retry_pending:
+    type: boolean

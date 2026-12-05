@@ -1,0 +1,339 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bdd-exec-plan-result
+path: docs/ja/product/010-business-specs/020-data-model/bdd-exec-plan-result.yaml
+target: deliverable
+rubric: grade-rubric-v3
+verdict: needs-work
+score: 81
+graded_at: "2026-12-05T00:20:26.165Z"
+graded_by: neon-review-executor
+content_hash: a76b9b0c8c4ad28eb027a3d77a04ccbbf402adc82d7c3a68fbe930b74abe6bb6
+source_hashes:
+  catalog-entry: 7d9a74ab1e0d42d9bf7cb84ad3577dad7b306f99ca1e48274e4a39522f7dc39c
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 88
+  operations:
+    score: 94
+  planning:
+    score: 92
+  business:
+    score: 88
+  consistency:
+    score: 50
+  architecture:
+    score: 92
+  usability:
+    score: 81
+  implementation:
+    score: 75
+  quality:
+    score: 88
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 3
+    score: 75
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 3
+    score: 75
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 2
+    score: 50
+  vp-arc-technical-constraints:
+    level: 3
+    score: 75
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 3
+    score: 75
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
+  vp-qe-verifiability:
+    level: 3
+    score: 75
+  vp-qe-omissions-consistency:
+    level: 2
+    score: 50
+  vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
+    level: 3
+    score: 75
+  vp-ux-language-consistency:
+    level: 3
+    score: 75
+  vp-ops-release-readiness:
+    level: 3
+    score: 75
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 2
+  minor: 14
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 18
+    anchor: "_UNDECIDED_: schema の説明は配置を `exec/plans/<task-id>-plan.md` と書くが、実装は上記の run ごとのディレクトリへ置く。schema の説明を直すかは判断が要る。"
+    message: >-
+      `_UNDECIDED_`（L18・L19・L76）に判断時の影響範囲と次アクションが明示されておらず、さらに `exec_result` の
+      `block_reason`（L116）が参照先スキーマに未定義である論点が未決事項として挙がっていないため、PO が承認・保留・差し戻しを判断できる材料を補う必要がある。
+    message_ja: >-
+      `_UNDECIDED_`（L18・L19・L76）に判断時の影響範囲と次アクションが明示されておらず、さらに `exec_result` の
+      `block_reason`（L116）が参照先スキーマに未定義である論点が未決事項として挙がっていないため、PO が承認・保留・差し戻しを判断できる材料を補う必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: >-
+      `exec_result` の `block_reason` が参照先スキーマ `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml` に未定義で
+      `src/exec/types.ts` にのみ存在する乖離が課題・変更要求候補（`_UNDECIDED_` 等）として識別されていないため追記する必要がある。
+    message_ja: >-
+      `exec_result` の `block_reason` が参照先スキーマ `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml` に未定義で
+      `src/exec/types.ts` にのみ存在する乖離が課題・変更要求候補（`_UNDECIDED_` 等）として識別されていないため追記する必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 12
+    anchor: "description: >-"
+    message: >-
+      `exec_plan`（L12-19）および `exec_result`（L71-76）の説明に、正本スキーマの全項目のうち注釈対象を絞った選定理由と省略項目（`approach`・`condense_records`
+      等）の扱いが明記されていないため、対象範囲と対象外の境界を追記する必要がある。
+    message_ja: >-
+      `exec_plan`（L12-19）および `exec_result`（L71-76）の説明に、正本スキーマの全項目のうち注釈対象を絞った選定理由と省略項目（`approach`・`condense_records`
+      等）の扱いが明記されていないため、対象範囲と対象外の境界を追記する必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: >-
+      `bdd-exec-plan-result.yaml`（L77・L116-118）は `schema_ref` に
+      `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml#/properties/specdojo` を宣言しつつ `block_reason`
+      を注釈しているが、突き合わせ先の `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml` の `properties.specdojo.properties`
+      には `block_reason` が存在しないため、スキーマへの追加検討（`_UNDECIDED_` の明記）または正本との整合が必要である。
+    message_ja: >-
+      `bdd-exec-plan-result.yaml`（L77・L116-118）は `schema_ref` に
+      `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml#/properties/specdojo` を宣言しつつ `block_reason`
+      を注釈しているが、突き合わせ先の `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml` の `properties.specdojo.properties`
+      には `block_reason` が存在しないため、スキーマへの追加検討（`_UNDECIDED_` の明記）または正本との整合が必要である。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 33
+    anchor: "- logical_name: 作業区分"
+    message: >-
+      `bdd-exec-plan-result.yaml` の `mode` の論理名「作業区分」（L33）および `origin` の論理名「タスク出自」（L47）が、突き合わせ先の
+      `docs/ja/product/010-business-specs/060-glossary/gl-execution.yaml` の `tm-task-mode`（`term: 作業モード`）および
+      `tm-task-origin`（`term: タスク起点`）と不一致であるため、用語集の正本名称へ合わせる必要がある。
+    message_ja: >-
+      `bdd-exec-plan-result.yaml` の `mode` の論理名「作業区分」（L33）および `origin` の論理名「タスク出自」（L47）が、突き合わせ先の
+      `docs/ja/product/010-business-specs/060-glossary/gl-execution.yaml` の `tm-task-mode`（`term: 作業モード`）および
+      `tm-task-origin`（`term: タスク起点`）と不一致であるため、用語集の正本名称へ合わせる必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: >-
+      `block_reason` が参照先スキーマの `properties` には未定義であり `src/exec/types.ts` の `ExecResultMeta`
+      側で運用されている技術的前提が記述されていないため、正本スキーマと実装型の差異を明記する必要がある。
+    message_ja: >-
+      `block_reason` が参照先スキーマの `properties` には未定義であり `src/exec/types.ts` の `ExecResultMeta`
+      側で運用されている技術的前提が記述されていないため、正本スキーマと実装型の差異を明記する必要がある。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: >-
+      `block_reason` が `schema_ref` 先のスキーマには未定義で
+      `ExecResultMeta`（`src/exec/types.ts`）のみに存在する事実が明記されておらず、スキーマを基準にした実装・モデル変更時に齟齬が生じるため、所在と制約を明記する必要がある。
+    message_ja: >-
+      `block_reason` が `schema_ref` 先のスキーマには未定義で
+      `ExecResultMeta`（`src/exec/types.ts`）のみに存在する事実が明記されておらず、スキーマを基準にした実装・モデル変更時に齟齬が生じるため、所在と制約を明記する必要がある。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: "`block_reason` が `exec-result-frontmatter.schema.yaml` に未定義である点に伴う schema・検証処理への変更影響が識別されていないため、影響箇所として追記する必要がある。"
+    message_ja: "`block_reason` が `exec-result-frontmatter.schema.yaml` に未定義である点に伴う schema・検証処理への変更影響が識別されていないため、影響箇所として追記する必要がある。"
+    cause:
+      type: document
+  - id: F009
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: >-
+      `block_reason` が参照先スキーマ `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml` に未定義であるため
+      DC-004（データ検証ルール・制約の確認）を完全に満たせておらず、その未充足点も明示されていないため整理する必要がある。
+    message_ja: >-
+      `block_reason` が参照先スキーマ `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml` に未定義であるため
+      DC-004（データ検証ルール・制約の確認）を完全に満たせておらず、その未充足点も明示されていないため整理する必要がある。
+    cause:
+      type: document
+  - id: F010
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: >-
+      `block_reason` が `schema_ref` 先のスキーマに定義されていないため、正本スキーマと照合して同項目のデータ検証ルール・制約の pass/fail
+      を確認できない状態であり、スキーマとの対応を明確にする必要がある。
+    message_ja: >-
+      `block_reason` が `schema_ref` 先のスキーマに定義されていないため、正本スキーマと照合して同項目のデータ検証ルール・制約の pass/fail
+      を確認できない状態であり、スキーマとの対応を明確にする必要がある。
+    cause:
+      type: document
+  - id: F011
+    severity: major
+    rule: vp-qe-omissions-consistency
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: >-
+      `exec_result` の `fields` に `block_reason` を定義しているが、`schema_ref`（L77）が指す
+      `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml#/properties/specdojo` に `block_reason`
+      が実在しないため、参照先スキーマとの整合（スキーマ側の追加または未決事項としての明示）を取る必要がある。
+    message_ja: >-
+      `exec_result` の `fields` に `block_reason` を定義しているが、`schema_ref`（L77）が指す
+      `docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml#/properties/specdojo` に `block_reason`
+      が実在しないため、参照先スキーマとの整合（スキーマ側の追加または未決事項としての明示）を取る必要がある。
+    cause:
+      type: document
+  - id: F012
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 12
+    anchor: "description: >-"
+    message: >-
+      `exec_plan`（L12）および `exec_result`（L71）の `description` に注釈するフィールドの選定理由が記載されておらず、`bdd-rulebook.md` 5.
+      本文要件を満たすよう選定基準を追記する必要がある。
+    message_ja: >-
+      `exec_plan`（L12）および `exec_result`（L71）の `description` に注釈するフィールドの選定理由が記載されておらず、`bdd-rulebook.md` 5.
+      本文要件を満たすよう選定基準を追記する必要がある。
+    cause:
+      type: document
+  - id: F013
+    severity: minor
+    rule: vp-ux-readability
+    line: 12
+    anchor: "description: >-"
+    message: >-
+      `exec_plan`（L12）および `exec_result`（L71）の説明に注釈対象の選定方針が書かれていないため、正本スキーマにある他の項目（`approach`・`condense_records`
+      等）が省略されている理由を初見の読者が判断できるよう補足する必要がある。
+    message_ja: >-
+      `exec_plan`（L12）および `exec_result`（L71）の説明に注釈対象の選定方針が書かれていないため、正本スキーマにある他の項目（`approach`・`condense_records`
+      等）が省略されている理由を初見の読者が判断できるよう補足する必要がある。
+    cause:
+      type: document
+  - id: F014
+    severity: minor
+    rule: vp-ux-user-flow
+    line: 71
+    anchor: "description: >-"
+    message: >-
+      `exec_result` の `description`（L71-76）に正本区分・更新責務の参照先 `[[cdsd-execution|概念データストア定義（プロジェクト実行）]]`
+      が記載されていないため、`exec_plan` と同様に参照リンクを補う必要がある。
+    message_ja: >-
+      `exec_result` の `description`（L71-76）に正本区分・更新責務の参照先 `[[cdsd-execution|概念データストア定義（プロジェクト実行）]]`
+      が記載されていないため、`exec_plan` と同様に参照リンクを補う必要がある。
+    cause:
+      type: document
+  - id: F015
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 33
+    anchor: "- logical_name: 作業区分"
+    message: >-
+      L33 の「作業区分」および L47・L49 の「タスク出自」「出自」が、用語集 `gl-execution.yaml`
+      の正本用語「作業モード」（`tm-task-mode`）および「タスク起点」（`tm-task-origin`）と表記ゆれしているため統一する必要がある。
+    message_ja: >-
+      L33 の「作業区分」および L47・L49 の「タスク出自」「出自」が、用語集 `gl-execution.yaml`
+      の正本用語「作業モード」（`tm-task-mode`）および「タスク起点」（`tm-task-origin`）と表記ゆれしているため統一する必要がある。
+    cause:
+      type: document
+  - id: F016
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 116
+    anchor: "- logical_name: 中断理由"
+    message: "`exec_result` の `block_reason` が参照先スキーマに未定義である点が `ready` 化前の未解決事項として明示されていないため、判断前提として追記する必要がある。"
+    message_ja: "`exec_result` の `block_reason` が参照先スキーマに未定義である点が `ready` 化前の未解決事項として明示されていないため、判断前提として追記する必要がある。"
+    cause:
+      type: document
+done_criteria:
+  satisfied: 3
+  total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
+  detail_ref: bdd-exec-plan-result-grade-criteria

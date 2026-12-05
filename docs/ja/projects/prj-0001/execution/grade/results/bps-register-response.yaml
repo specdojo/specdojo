@@ -5,18 +5,18 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-register-respons
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 95
-graded_at: "2026-11-30T17:30:13.809Z"
-graded_by: opus-review-executor
-content_hash: b821198f7db9db5d42980ba1754982cfcc23c6df939ed7b87e13e315a318b50f
+score: 93
+graded_at: "2026-12-04T16:56:52.781Z"
+graded_by: sol-review-executor
+content_hash: 7920c72bc9b226b403c0a2e695019dd8477ba9974017a589fc1bb048668dd0d9
 source_hashes:
   catalog-entry: 600c502881ac412128aab61e1e3879f3a3ade36f27a6dccf8bff581e7e26b032
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -27,7 +27,7 @@ categories:
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
@@ -65,8 +65,8 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -121,10 +121,25 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 7
+  minor: 8
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 52
+    anchor: >-
+      `T-02` は `S-02` から入る。先行条件が未充足なら `S-01` で実行せず終了し、先行完了後に再提示する。`S-03` が補完待ちなら `S-04` へ進まず終了し、補完後の結果を `S-02`
+      で受け取る。実行失敗時の未検証の個票本文は再開用の作業場所に保持し、共有済みの結果とは区別する。個別番号の対応は [[bps-register-required|登録簿・必須プロセス]] の `U-01` と同じく未確定である。
+    message: >-
+      本文は番号対応を「bps-register-required の U-01 と同じく未確定」とするが、bps-register-required の9章は「未決事項はない」とし、5章の番号を cdfd-register
+      と照合済みとしているため、解消済みの U-01 への参照を削り、本書に残る対応付けの論点は9章の U-02 を参照する形に直す。
+    message_ja: >-
+      本文は番号対応を「bps-register-required の U-01 と同じく未確定」とするが、bps-register-required の9章は「未決事項はない」とし、5章の番号を cdfd-register
+      と照合済みとしているため、解消済みの U-01 への参照を削り、本書に残る対応付けの論点は9章の U-02 を参照する形に直す。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-arc-conciseness
     line: 15
@@ -133,7 +148,7 @@ findings:
     message_ja: 1.1「復元の根拠」はソースファイル一覧と照合の経緯を述べる作成の記録で、流れの判断に寄与しないため、登録簿の個票（PJR-PBKP など）への参照に置き換えて削る。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-arc-conciseness
     line: 62
@@ -144,18 +159,18 @@ findings:
     message_ja: 6章末の段落の「直接対応では実行していない着手の事実を後から追加せず、個票に実施経路・検証を記録する」は、8章「直接対応」の行（78行）と同じ判断の言い直しなので、どちらか一方にまとめる。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 登録簿・対応・調査"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 21%（919 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 27%（1,332 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 21%（919 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 27%（1,332 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 17
@@ -169,7 +184,7 @@ findings:
     message_ja: "`src/exec/register.ts` などのソースファイル名を本文に挙げており、rulebook の禁止事項「実装クラス…を記載しません」に抵触するおそれがあるため、運用ガイドなどの文書参照にとどめる。"
     cause:
       type: document
-  - id: F005
+  - id: F006
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 85
@@ -177,13 +192,14 @@ findings:
       - `U-01` _UNDECIDED_: [[bps-task-completion|タスク完了]] と [[cdfd-uc-register|登録簿系 CDFD]] は人間の完了判断を定める。一方、現行 runner
       は統合後 review が完了可能と判定し、作業表の不備がなく、runner 実装の変更でない todo・issue を自動 close
       する（`src/exec/run/register-post-review.ts`、[[specdojo:exec-operation-guide|exec運用ガイド]]
-      2.7）。どの人間の承認をこの経路の根拠とするかはこれらだけでは確定できない。本書は完了判断への引き渡しまでとし、業務上の承認と自動化の整合判断は
-      [[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]] の照合材料として残す。結果の記録は継続できるが、自動 close を人間の承認済みとみなす受入判断は留保する。
+      2.7）。どの人間の承認をこの経路の根拠とするかはこれらだけでは確定できない。[[prj-0001:pjr-ak5v-bps-mapping-check-after-bps|PJR-AK5V]]
+      の照合でも、[[cdfd-exec-cycle|実行サイクルの CDFD]] の完了確定（`P-11-02`）が人間の判断と定め、AI Agent に判断させないとしており、実装と食い違う。判断に要る点は、自動 close を
+      `P-11-02` の人間の判断の事前の委任とみなす条件を定めるか、自動 close をやめるかであり、PO が決める。本書は完了判断への引き渡しまでとし、決まるまで自動 close を人間の承認済みとみなす受入判断は留保する。
     message: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
     message_ja: 9章の未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）ではなく箇条書きで書かれ、影響する章・ステップが列として示されていないため、表形式にそろえる。
     cause:
       type: document
-  - id: F006
+  - id: F007
     severity: minor
     rule: vp-ux-readability
     line: 62
@@ -194,12 +210,12 @@ findings:
     message_ja: 「executor」「reporter」「runner」を定義や参照なしで使っており、初見の読者が役割の違いを理解できないため、用語の正本（exec運用ガイドなど）への参照か短い説明を添える。
     cause:
       type: document
-  - id: F007
+  - id: F008
     severity: minor
     rule: vp-ux-language-consistency
     line: 48
     anchor: >-
-      | `S-02`      | `P-02`        | 対応者                           | 返却された成果・調査結果、検証記録 |
+      | `S-02`      | -（`U-02`）   | 対応者                           | 返却された成果・調査結果、検証記録 |
       個票へ実施内容、作業行ごとの実績、結論案と未解決事項を反映し、根拠を対応付ける               | 完了した作業と未完了の理由を区別でき、結果の出典を追える | `E-02`         |
     message: 「作業行」（48・76行）と「作業表」（85行）が同じ対象を指すのか読み取れないため、用語を統一するか関係を明記する。
     message_ja: 「作業行」（48・76行）と「作業表」（85行）が同じ対象を指すのか読み取れないため、用語を統一するか関係を明記する。
@@ -210,9 +226,11 @@ done_criteria:
   total: 5
   detail_ref: bps-register-response-grade-criteria
 size_metrics:
-  characters: 4408
+  characters: 4928
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.15
-  operations_characters: 919
-  operations_ratio: 0.21
+  sample_ratio: 1.29
+  previous_characters: 4408
+  growth_ratio: 1.12
+  operations_characters: 1332
+  operations_ratio: 0.27

@@ -2,12 +2,12 @@
 id: bps-routine-required-grade-criteria
 document: bps-routine-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md
-graded_at: "2026-11-30T15:43:04.597Z"
+graded_at: "2026-12-04T17:18:45.321Z"
 graded_by: opus-review-executor
-content_hash: 79cedb542276cda58716d987ef00a1b1032b150d1d326f0b4231d6b15675da79
+content_hash: b1634973663d3aaf1e62fa6e60a86fca6d9b6da6d5d0aebcb1868acf0b2ee60c
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 3
+  unsatisfied: 2
   total: 5
 criteria:
   - id: DC-001
@@ -15,7 +15,8 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: S-01 が段の対象をジョブに限り、CDFD の P-05-01 と schema が認める操作（specdojoAction）の段の扱いを記述していない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -33,7 +34,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: 検証・受入観点に、E-02 と、S-03 の取りこぼし・重複起動の扱いを確かめる行がない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

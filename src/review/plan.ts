@@ -1,15 +1,19 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
-import { dump, load } from "../shared/yaml.js";
-import { resolveSpecdojoPath } from "../docs/template-resolution.js";
+import { readFileSync } from "node:fs";
+import { load } from "../shared/yaml.js";
 import {
   GRADE_LEVEL_REVIEW_VERDICTS,
   REVIEW_VERDICTS,
   describeInvalidReviewVerdict,
 } from "./types.js";
 import type { ReviewViewpoint, ReviewViewpointsDoc, ViewpointEvaluation } from "./types.js";
+import { COMMON_VIEWPOINTS_ID, commonViewpointsPath } from "../shared/viewpoints-scaffold.js";
 
-export const COMMON_VIEWPOINTS_ID = "specdojo:pm-review-viewpoints";
+export {
+  COMMON_VIEWPOINTS_ID,
+  buildViewpointsOverlay,
+  commonViewpointsPath,
+  scaffoldViewpoints,
+} from "../shared/viewpoints-scaffold.js";
 
 type DocumentMetadata = Record<string, unknown>;
 
@@ -298,10 +302,6 @@ function validateResolvedInheritance(doc: Record<string, unknown>, projectPath: 
   }
 }
 
-export function commonViewpointsPath(): string {
-  return resolveSpecdojoPath("docs/ja/specdojo/defaults/pm-review-viewpoints.yaml");
-}
-
 /**
  * Resolve one inheritance level: common collections are loaded first, project arrays upsert by
  * id (or role), and disabled keys are removed last. A project cannot upsert and disable the same
@@ -347,46 +347,4 @@ export function resolveViewpointsDoc(
   validateVerdictVocabulary(project, projectPath);
   validateResolvedInheritance(resolved, projectPath);
   return resolved as ReviewViewpointsDoc;
-}
-
-export function buildViewpointsOverlay(
-  commonPath: string,
-  projectId: string,
-): Record<string, unknown> {
-  const common = loadYamlMapping(commonPath);
-  if (common["id"] !== COMMON_VIEWPOINTS_ID) {
-    throw new Error(`Common review viewpoints id must be '${COMMON_VIEWPOINTS_ID}': ${commonPath}`);
-  }
-  return {
-    id: `${projectId}:pm-review-viewpoints`,
-    type: "project",
-    status: "draft",
-    title: "レビュー観点一覧",
-    rulebook: "none",
-    version: 1,
-    project_id: projectId,
-    extends: COMMON_VIEWPOINTS_ID,
-    viewpoints: [],
-    role_viewpoint_sets: [],
-    disabled: { viewpoints: [], role_viewpoint_sets: [] },
-  };
-}
-
-export function scaffoldViewpoints(opts: {
-  commonPath: string;
-  projectId: string;
-  outputPath: string;
-  force: boolean;
-}): { written: boolean; skipped: boolean } {
-  const { commonPath, projectId, outputPath, force } = opts;
-
-  if (existsSync(outputPath) && !force) return { written: false, skipped: true };
-
-  const doc = buildViewpointsOverlay(commonPath, projectId);
-  // dirname also splits Windows paths, which use `\` as the separator.
-  const dir = dirname(outputPath);
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-
-  writeFileSync(outputPath, dump(doc, { lineWidth: 120, noRefs: true }), "utf8");
-  return { written: true, skipped: false };
 }

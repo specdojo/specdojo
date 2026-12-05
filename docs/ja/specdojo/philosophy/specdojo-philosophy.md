@@ -26,7 +26,7 @@ SpecDojo Philosophy
 **次に読む文書**
 
 - 文書の分類と配置は [ドキュメント構成ガイド](../guides/docs-structure-guide.md)、メタデータの規定は [ドキュメントメタ情報標準](../standards/document-metadata-standard.md) を参照してください。
-- Kata・Waza・Ryu それぞれの使い方は [実践の型活用ガイド](../guides/kata-guide.md)、[遂行の技活用ガイド](../guides/waza-guide.md)、[実践の進め方ガイド](../guides/ryu-guide.md) を参照してください。
+- Kata・Waza・Ryu それぞれの使い方は [[specdojo:kata-guide|型の活用ガイド]]、[[specdojo:waza-guide|技の全体ガイド]]、[[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
 ## 1. SpecDojo が解く課題: 理解の負債
 
@@ -125,7 +125,7 @@ SpecDojo が提唱し実践する分野の正式名称は Continuous Specificati
 SpecDojo の基本方針は次の3つです。理解の負債を増やさないために、「コードと同じ規律で管理し、型に沿って作成し、人と AI の双方が読める」ドキュメンテーションを目指します。
 
 - **Docs as Code**: 正本を Git に置き、構造化・単一正本・生成・機械検証で、コードと同じ規律で管理する。
-- **Kata・Waza・Ryu（型・技・流）**: 成果物の作り方を Kata（実践の型: rulebook / recipe / sample / template）として整え、Waza（遂行の技: `specdojo` CLI）で計画・実行・検証し、Ryu（流: `approach`）で型の整備状況と目的に応じた進め方を選ぶ。
+- **Kata・Waza・Ryu（型・技・流）**: 成果物の作り方を Kata（型）として整えて exec plan で rulebook / recipe / sample / template を適用し、Waza（技: `specdojo` CLI）で計画・実行・検証し、Ryu（流: `approach`）で型の整備状況と目的に応じた進め方を選ぶ。
 - **Human & AI Readability**: 人が判断理由を理解でき、AI とツールが解析・生成・検証できる構造にする。
 
 各方針を構造化ドキュメントへ適用する原則と判断基準は `ドキュメントの設計と運用の原則` にまとめます。Kata・Waza・Ryu の三つを分けて結び付ける理由は `道場のメタファー: Kata・Waza・Ryu` で示し、それぞれの詳細は各 guide を正本とします。
@@ -138,11 +138,11 @@ SpecDojo の特色は、この三つを別々の正本として保守しなが�
 
 ### 4.1. 三つの概念と役割
 
-| 概念 | 読み | 答える問い                                                 | SpecDojo 上の実体                                                                                           | 正本                                                                                                            |
-| ---- | ---- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Kata | 型   | この成果物には何を書き、どう作り、完成形はどうなるか       | 実践の型: rulebook / recipe / sample / template                                                             | [型の構成ガイド](../guides/practice-system-composition-guide.md)、[実践の型活用ガイド](../guides/kata-guide.md) |
-| Waza | 技   | 計画・実行・状態管理・機械検証をどう遂行するか             | `specdojo` CLI: catalog / schedule / exec / register / routine / grade など                                 | [遂行の技活用ガイド](../guides/waza-guide.md)、[CLIコマンドリファレンス](../references/command-reference.md)    |
-| Ryu  | 流   | 型の整備状況と目的に応じて、型をどこまで基準にして進めるか | `approach`: fully-guided / recipe-guided / freeform と、retrofit / bootstrap / maintenance 系 / finalize 系 | [実践の進め方ガイド](../guides/ryu-guide.md)、[Schedule設計ガイド](../guides/schedule-design-guide.md)          |
+| 概念 | 読み | 答える問い                                                 | SpecDojo 上の実体                                                                                           | 正本                                                                                                      |
+| ---- | ---- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Kata | 型   | この成果物には何を書き、どう作り、完成形はどうなるか       | 型の適用: rulebook / recipe / sample / template                                                             | [型の構成ガイド](../guides/practice-system-composition-guide.md)、[[specdojo:kata-guide\|型の活用ガイド]] |
+| Waza | 技   | 計画・実行・状態管理・機械検証をどう遂行するか             | `specdojo` CLI: catalog / schedule / exec / register / routine / grade など                                 | [[specdojo:waza-guide\|技の全体ガイド]]、[CLIコマンドリファレンス](../references/command-reference.md)    |
+| Ryu  | 流   | 型の整備状況と目的に応じて、型をどこまで基準にして進めるか | `approach`: fully-guided / recipe-guided / freeform と、retrofit / bootstrap / maintenance 系 / finalize 系 | [[specdojo:ryu-guide\|流（進め方）ガイド]]、[Schedule設計ガイド](../guides/schedule-design-guide.md)      |
 
 Kata は「何を・どう書くか」の基準を文書として持ちます。Waza は基準そのものを定義せず、成果物カタログから Schedule・タスク・plan・result へ展開して遂行し、結果を記録・検証します。Ryu は両者の間に立ち、今回のタスクで Kata をどこまで基準にするかを決めます。
 

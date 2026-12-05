@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_3120fae32c0d43adbd413ef94b79a6a0
+  ts: "2026-12-05T00:03:09Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 「実践の型」「遂行の技」「実践の進め方」の語と雛形の見出しをそろえ、runner に新旧の見出しを読ませる（SV58 の 3）
+    - field: description
+      from: ""
+      to: 文書・src の書き出しの文言・用語集・exec-templates の見出しを「型」「技」「流（進め方）」にそろえ、見出し「進め方と実践の型の適用」を「進め方と型の適用」に変える。runner は新旧どちらの見出しも読む
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: SV58 は案 B。担当は BA、期限は 12/17","2026-12-05 の数: docs/ja/specdojo の約 56 ファイルに「実践の型」、48 か所に「遂行の技」「実践の進め方」。見出し「進め方と実践の型の適用」は docs/ja/specdojo/exec-templates の 11 ファイル。src の書き出しの文言は 6 ファイル（src/exec/plans-core.ts・src/exec/results.ts・src/exec/review-kata.ts・src/catalog/build.ts・src/schedule/strategy-profiles.ts・src/schedule/strategy-generate-document.ts）","src/exec/results.ts は 265・351・918 行付近で見出し「## 4. 進め方と実践の型の適用」を文字列で書き出し・探している","PJR-T2X5 の決定: v1.0 まで破壊的な変更をしない。消す・変えるときは先に非推奨にして少なくとも 1 つの minor の版のあいだ残す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-SV58"]'
+- v: 1
+  id: reg_089baa2964f7427c93699532bf03cee2
+  ts: "2026-12-05T00:03:29Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 全体概要ガイドの語の定義を先に書くため
+  changes:
+    - field: depends_on
+      from: "-"
+      to: '["PJR-V6SP"]'
+  previous_event_id: reg_3120fae32c0d43adbd413ef94b79a6a0
+- v: 1
+  id: reg_8457e6cbebec472aa39e9fd9665eccc3
+  ts: "2026-12-05T00:58:36Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_089baa2964f7427c93699532bf03cee2
+- v: 1
+  id: reg_af98daf80e9a4562b03cab9ce9a9c261
+  ts: "2026-12-05T01:08:43Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_8457e6cbebec472aa39e9fd9665eccc3
+- v: 1
+  id: reg_a438a5fd49a14063a86416d8695bb41f
+  ts: "2026-12-05T02:07:52Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（統合 commit e35fe2e812 の差分と単体テスト、yaml-pages を作り直した後の検索で docs/ja/specdojo・templates・.agents は 0 件、src は互換の 3 か所。親の検証は統合で通った。executor は claude opus）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: docs/ja/specdojo・用語集・src の書き出しの文言の「実践の型」「遂行の技」「実践の進め方」を「型」「技」「流（進め方）」にそろえ、exec-templates の見出しを「進め方と型の適用」に変えた。runner は新旧の見出しを読み、古い見出しは非推奨（外す版は _UNDECIDED_）。executor が保護された設定のため残したオーケストレーターの本文の 2 か所は、オーケストレーターが feature ブランチで直し orchestrator:sync で wrapper と雛形を作り直した（bd73e77fb8）。置き換え後に残るのは src の互換の読み取りと非推奨の説明の 3 か所だけ
+  previous_event_id: reg_af98daf80e9a4562b03cab9ce9a9c261

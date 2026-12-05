@@ -1,0 +1,213 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a10bb9d7e0d64803b78bb0d995edc1b9
+  ts: "2026-12-03T15:28:14Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 文書サイトのビルドを壊す個票の書き方を lint で見つける
+    - field: description
+      from: ""
+      to: 個票の表の行末の {…} を、文書サイト（markdown-it の属性の書き方）が属性と読んでビルドが止まった。登録簿の個票など文書サイトに載る Markdown で、ビルドを壊す書き方を commit の前の lint で見つけ、site/next へ送るまで気づけない状態をなくす
+    - field: input
+      from: ""
+      to: '["2026-12-03、03EC の個票の概要の表の行末の `AssertionError: ... StringContaining{…}` を、文書サイトのビルドが属性と読み、rollup の Unexpected character ''…'' で止まった。手元の docs:build と、タグ v0.12.0 の deploy の Build the next site（run 47132600008）で落ち、本番の公開も飛ばされた","個票の該当の行はコードの書式にして直した（7bf71a1e50）。site/next は 12-02 から同じ原因で落ちていたと見られる","利用者の判断（2026-12-04）: 再発を防ぐ todo を起票する。担当 DEV、期限 2026-12-31"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: "2026-12-31"
+    - field: derived_from
+      from: ""
+      to: '["PJR-03EC"]'
+- v: 1
+  id: reg_b574a6350c7148efa9f959397f42ae59
+  ts: "2026-12-03T15:28:35Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+    - field: difficulty
+      from: "-"
+      to: medium
+  previous_event_id: reg_a10bb9d7e0d64803b78bb0d995edc1b9
+- v: 1
+  id: reg_a2e9f5b01dc7476c94ed72ccf6ac99c6
+  ts: "2026-12-04T14:36:33Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_b574a6350c7148efa9f959397f42ae59
+- v: 1
+  id: reg_caeab0acbc314989be3a30d8fce944fa
+  ts: "2026-12-04T14:47:58Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-md; rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:37:37.978Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-md; rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:37:37.978Z"
+  previous_event_id: reg_a2e9f5b01dc7476c94ed72ccf6ac99c6
+- v: 1
+  id: reg_f22fc2a2e6144f3c9aaaf33fed9f9d79
+  ts: "2026-12-04T15:08:45Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: sections "作業内容", "対応結果" updated
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_caeab0acbc314989be3a30d8fce944fa
+- v: 1
+  id: reg_a214e2b11bd14ee38f87f50dac7fb041
+  ts: "2026-12-04T15:09:22Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: lint-md; rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:37:37.978Z"
+      to: "-"
+  previous_event_id: reg_f22fc2a2e6144f3c9aaaf33fed9f9d79
+- v: 1
+  id: reg_5f4ae8d49ec9402a9bcb329fafcc5ae5
+  ts: "2026-12-04T15:14:26Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md; resolve and resume No register b…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md; resolve and resume No register b…"
+  previous_event_id: reg_a214e2b11bd14ee38f87f50dac7fb041
+- v: 1
+  id: reg_939945a2762c406fb0a6cb7133c0a47c
+  ts: "2026-12-04T15:35:41Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md; resolve and resume No register b…"
+      to: "-"
+  previous_event_id: reg_5f4ae8d49ec9402a9bcb329fafcc5ae5
+- v: 1
+  id: reg_b3b10f64671f479f88dfb6dd2ff21162
+  ts: "2026-12-04T15:44:12Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md; integrated repositories: none; not integrated…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md; integrated repositories: none; not integrated…"
+  previous_event_id: reg_939945a2762c406fb0a6cb7133c0a47c
+- v: 1
+  id: reg_b98e9a52458b4ac2b17402632bd66a20
+  ts: "2026-12-04T15:45:59Z"
+  action: start
+  actor: gemma26-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: integration resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: project: Register edits cannot enter an exec commit: docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md; integrated repositories: none; not integrated…"
+      to: "-"
+  previous_event_id: reg_b3b10f64671f479f88dfb6dd2ff21162
+- v: 1
+  id: reg_7a9645a0b6fc4bb981077bc08b291b91
+  ts: "2026-12-04T15:49:22Z"
+  action: review
+  actor: gemma26-reporter
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b98e9a52458b4ac2b17402632bd66a20
+- v: 1
+  id: reg_7c29c29c0f124326a0bac7d5f9140c16
+  ts: "2026-12-04T15:50:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・個票・統合後の lint の実物で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: markdownlint の独自の規則 MD062（no-trailing-attribute-braces）を足し、lint:md・lint:md:changed（親の検証）・pre-commit・runner の result の検査で、コードの書式の外の行末の {...} を見つけて止めるようにした。統合後の lint で、表の中の StringContaining{…} が MD062 で見つかることを確かめた。登録簿の専用ブランチの commit も hook を通るので個票も見る。lint が見つけた 03EC の個票の書き方は、登録簿の記帳で直した
+  previous_event_id: reg_7a9645a0b6fc4bb981077bc08b291b91

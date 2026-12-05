@@ -4,19 +4,19 @@ document: bps-derived-project-scoped
 path: docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 91
-graded_at: "2026-11-30T18:50:29.571Z"
+verdict: pass
+score: 90
+graded_at: "2026-12-04T23:11:29.033Z"
 graded_by: sol-review-executor
-content_hash: 7393d286fe666b0e56b04538a43be2465794d434fbae7b3303fa15c1dc32cec7
+content_hash: 859f03db5b635985daebc7a037bc3d05bfffc1402a00fa3cea2e80735e455d83
 source_hashes:
   catalog-entry: abb24ca18c40a38059cbd5d1f4bb736703ed81f61e581d4d4abdc1a6afe281db
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
@@ -25,17 +25,17 @@ categories:
   planning:
     score: 100
   business:
-    score: 100
+    score: 92
   consistency:
     score: 75
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 88
   implementation:
     score: 100
   quality:
-    score: 75
+    score: 81
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -59,20 +59,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -89,11 +89,11 @@ viewpoints:
     level: 3
     score: 75
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -101,8 +101,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -116,55 +116,95 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 3
-  note: 1
+  major: 0
+  minor: 9
+  note: 0
 findings:
   - id: F001
-    severity: note
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 81
+    anchor: "| 変更なし・予定確認 | 鮮度判定で変更なし、または予定確認だけの要求 | 第 5 章の分岐どおり既存表示の利用または予定を返す | 判定結果、生成前後の差分       |"
+    message: 52行の鮮度判定で「判定できない段や依存する前段を作り直す段は再生成する」と定めているのに、受入観点は変更なしと予定確認だけを扱っており、再生成される条件を利用者が確認できる受入行が欠けているため追加する必要がある。
+    message_ja: 52行の鮮度判定で「判定できない段や依存する前段を作り直す段は再生成する」と定めているのに、受入観点は変更なしと予定確認だけを扱っており、再生成される条件を利用者が確認できる受入行が欠けているため追加する必要がある。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 8
+    anchor: >-
+      - プロセス領域: schedule 系の派生生成閲覧提供（`P-10`）の生成対象確定（`P-10-01`）と派生ビュー・索引生成（`P-10-02`）。領域とデータストア名は [[cdfd-overview|CDFD
+      全体概要]]、個別プロセスは [[cdfd-schedule|概念データフロー図（プロセスグループ別）: schedule 系]] の「派生生成閲覧提供（P-10）」、領域間の引き渡しは
+      [[cdfd-uc-schedule|スケジュール計画から完了まで]] に従う。
+    message: >-
+      前回の登録簿ビュー生成を P-10-02 に割り当てた問題は S-02R の P-09-01
+      への委譲で解消済みだが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の本成果物の overview
+      は対象を「P-10-01〜03」とし、本文と cdfd-schedule が定義する P-10-01・P-10-02 と一致していない。後続の対象プロセスの照合で存在しない P-10-03
+      を要求しないよう、カタログの対応範囲を更新する必要がある。
+    message_ja: >-
+      前回の登録簿ビュー生成を P-10-02 に割り当てた問題は S-02R の P-09-01
+      への委譲で解消済みだが、docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml の本成果物の overview
+      は対象を「P-10-01〜03」とし、本文と cdfd-schedule が定義する P-10-01・P-10-02 と一致していない。後続の対象プロセスの照合で存在しない P-10-03
+      を要求しないよう、カタログの対応範囲を更新する必要がある。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 64
+    anchor: 生成時の `status` の扱いは [[specdojo:document-metadata-standard|ドキュメントメタ情報標準]] 第 7 章、評価・完了の責務は本書第 1 章に従う。
+    message: >-
+      「生成時の status
+      の扱いはドキュメントメタ情報標準第7章、評価・完了の責務は本書第1章に従う」は共通の正本の再掲と第1章の対象外の言い直しで判断情報を持たないため、削除するか対象外の記述に統合する必要がある（24行の「重なりの数え方は第9章に留保する」も未決事項と重複している）。
+    message_ja: >-
+      「生成時の status
+      の扱いはドキュメントメタ情報標準第7章、評価・完了の責務は本書第1章に従う」は共通の正本の再掲と第1章の対象外の言い直しで判断情報を持たないため、削除するか対象外の記述に統合する必要がある（24行の「重なりの数え方は第9章に留保する」も未決事項と重複している）。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# project 構成依存の派生生成"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 27%（1,237 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,088 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 27%（1,237 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 23%（1,088 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F002
+  - id: F005
     severity: minor
     rule: vp-dev-testability
-    line: 80
+    line: 81
     anchor: "| 変更なし・予定確認 | 鮮度判定で変更なし、または予定確認だけの要求 | 第 5 章の分岐どおり既存表示の利用または予定を返す | 判定結果、生成前後の差分       |"
     message: 鮮度判定の受入観点が「変更なし」に限られ、52行で定める入力変更、出力欠落、判定不能、依存する前段の再生成によって対象段を再生成する経路が確認項目にない。各条件で再生成され、成功後に表示と生成結果を確認できる受入行を追加する必要がある。
     message_ja: 鮮度判定の受入観点が「変更なし」に限られ、52行で定める入力変更、出力欠落、判定不能、依存する前段の再生成によって対象段を再生成する経路が確認項目にない。各条件で再生成され、成功後に表示と生成結果を確認できる受入行を追加する必要がある。
     cause:
       type: document
-  - id: F003
+  - id: F006
     severity: minor
     rule: vp-qe-done-criteria
-    line: 80
+    line: 81
     anchor: "| 変更なし・予定確認 | 鮮度判定で変更なし、または予定確認だけの要求 | 第 5 章の分岐どおり既存表示の利用または予定を返す | 判定結果、生成前後の差分       |"
     message: 鮮度判定の再生成経路に対応する受入観点がなく、DC-004 の未充足も未決事項に記載されていない。受入条件を補うか、残る確認範囲を未充足として追跡できるように明示する必要がある。
     message_ja: 鮮度判定の再生成経路に対応する受入観点がなく、DC-004 の未充足も未決事項に記載されていない。受入条件を補うか、残る確認範囲を未充足として追跡できるように明示する必要がある。
     cause:
       type: document
-  - id: F004
-    severity: major
-    rule: vp-qe-omissions-consistency
-    line: 89
-    anchor: >-
-      | _ASSUMPTION_: CDFD の個別 ID は未定義。[[prj-0001:dct-business-model-bps\|BPS カタログ]] の概要の `P-10-01〜03` を処理表へ仮対応した | 処理の
-      CDFD プロセス列 | 領域の分割を変えず、CDFD で定義された時点で照合する                               |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+  - id: F007
+    severity: minor
+    rule: vp-qe-verifiability
+    line: 81
+    anchor: "| 変更なし・予定確認 | 鮮度判定で変更なし、または予定確認だけの要求 | 第 5 章の分岐どおり既存表示の利用または予定を返す | 判定結果、生成前後の差分       |"
+    message: 「変更なし・予定確認」行は変更なしと予定確認の二つの分岐を一行にまとめ、期待成果を「既存表示の利用または予定を返す」と選択的に書いているため、分岐ごとに行を分け、それぞれで生成済みと扱わないことなどを判定できる期待成果にする必要がある。
+    message_ja: 「変更なし・予定確認」行は変更なしと予定確認の二つの分岐を一行にまとめ、期待成果を「既存表示の利用または予定を返す」と選択的に書いているため、分岐ごとに行を分け、それぞれで生成済みと扱わないことなどを判定できる期待成果にする必要がある。
     cause:
       type: document
-  - id: F005
+  - id: F008
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 12
@@ -173,30 +213,34 @@ findings:
     message_ja: 終了点がビューと生成結果の所在の提供、または失敗結果の返却に限られ、52行で定める予定確認だけの正常終了を含んでいない。第6章の条件付きの生成結果と対応するよう、実行予定を返した時点も終了点へ追加する必要がある。
     cause:
       type: document
-  - id: F006
-    severity: major
-    rule: vp-qe-config-validity
-    line: 89
+  - id: F009
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 21
     anchor: >-
-      | _ASSUMPTION_: CDFD の個別 ID は未定義。[[prj-0001:dct-business-model-bps\|BPS カタログ]] の概要の `P-10-01〜03` を処理表へ仮対応した | 処理の
-      CDFD プロセス列 | 領域の分割を変えず、CDFD で定義された時点で照合する                               |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
+      | `T-01`      | `bes-derived-content-requested`：全体または区分を指定した生成要求が出された | 人間の参加者、生成を要する処理 |
+      project、生成区分、生成元、要求者、要求時点 | 対象の正本が存在し、構成から適用区分を特定できる | 適用判定は第 3 章に従う                       |
+    message: >-
+      「適用判定は第 3
+      章に従う」をはじめ、24・50・52・63・93行の章参照が章番号（第N章・第6.3節）で書かれており、章番号が変わると参照が古くなるため、「前提条件」「例外・代替経路」など章タイトルによる参照へ統一する必要がある。
+    message_ja: >-
+      「適用判定は第 3
+      章に従う」をはじめ、24・50・52・63・93行の章参照が章番号（第N章・第6.3節）で書かれており、章番号が変わると参照が古くなるため、「前提条件」「例外・代替経路」など章タイトルによる参照へ統一する必要がある。
+    cause:
+      type: document
 done_criteria:
-  satisfied: 3
+  satisfied: 4
   total: 5
   unsatisfied:
-    DC-003:
-      - ARC
     DC-004:
       - QE
   detail_ref: bps-derived-project-scoped-grade-criteria
 size_metrics:
-  characters: 4650
+  characters: 4765
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.22
-  previous_characters: 5005
-  growth_ratio: 0.93
-  operations_characters: 1237
-  operations_ratio: 0.27
+  sample_ratio: 1.25
+  previous_characters: 4515
+  growth_ratio: 1.06
+  operations_characters: 1088
+  operations_ratio: 0.23

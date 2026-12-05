@@ -63,8 +63,8 @@ export function buildSpecdojoSidebarItems(specdojoDir: string): SidebarItem[] {
           "型で作る",
           [
             guide("型の構成", "practice-system-composition-guide"),
-            guide("実践の進め方", "ryu-guide"),
-            guide("実践の型活用", "kata-guide"),
+            guide("流（進め方）", "ryu-guide"),
+            guide("型の活用", "kata-guide"),
             guide("レビュー", "review-guide"),
           ],
           false,
@@ -72,7 +72,7 @@ export function buildSpecdojoSidebarItems(specdojoDir: string): SidebarItem[] {
         group(
           "技で回す",
           [
-            guide("遂行の技活用", "waza-guide"),
+            guide("技の全体", "waza-guide"),
             guide("オーケストレーター運用", "orchestrator-operation-guide"),
             guide("exec運用", "exec-operation-guide"),
             guide("登録簿運用", "register-operation-guide"),

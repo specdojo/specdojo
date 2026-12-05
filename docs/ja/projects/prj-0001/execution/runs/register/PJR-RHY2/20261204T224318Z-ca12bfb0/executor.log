@@ -1,0 +1,580 @@
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"BPS 5文書と一覧2文書を修正し、major 32件の扱いを個票へ記録しました。17件を修正、1件を修正済みと確認し、14件は理由と判断先を残しました。executor の検査は通過しています。","handoff":["統合後、bps-deprecation-process・bps-derived-project-scoped・bps-parallel-required・bps-register-required・bps-routine-register-schedule-cycle・sf-index・bes-index と、修正済み確認の bps-planning-catalog-strategy-update を grade し直してください。","留保した14件は個票第5.1節に記録しました。初期化の U-04、並行実行・差戻し・実行受入の仮定は、AK5V の判断を継承しています。担当者による正本の判断・別項目への起票が必要です。","sf-index の Q-02・Q-04 は未解消です。bes-index の更新後の範囲に対する PO の承認と QE のカバレッジ確認も未実施であり、完了済みとは扱っていません。","カタログ側の概要・依存と bes-routine-due の改訂、事実データとデータモデル・schema の照合は別途必要です。","親に設定された検査（npm run lint:md を含む）は runner が実行してください。result の編集と登録簿の状態変更は行っていません。CHANGELOG に書く事項は「なし」です。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bes-index.md docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md docs/ja/product/010-business-specs/030-business-model/bps-register-required.md docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md docs/ja/product/010-business-specs/050-system-functions/sf-index.md docs/ja/projects/prj-0001/controls/project-register/pjr-rhy2-bps-regrade-remaining-majors.md","status":"passed","summary":"変更した Markdown 8文書を整形。後続の変更箇所も再整形済み。"},{"command":"node --import tsx tools/catalog-validate-if-configured.mjs","status":"passed","summary":"エラーなし。未作成文書・既存の根拠参照に関する警告あり。"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴リンク検証に成功。"},{"command":"node --import tsx src/specdojo.ts register build --project prj-0001","status":"passed","summary":"登録簿ビューの生成に成功。"},{"command":"node --import tsx tmp/rhy2/verify.ts","status":"passed","summary":"major 32件、BES 18 ID・14領域、SF 14 ID・追加7コマンド、Frontmatter 維持、表の列数を確認。一時スクリプトは検査後に削除。sf-index は7,374字、sample 比2.21倍。"},{"command":"git diff --check","status":"passed","summary":"差分の空白エラーなし。"},{"command":"npm run validate:schema:file","status":"not_applicable","summary":"対象となる YAML 変更なし。","reason":"変更した成果物は Markdown のみ。"}]}
+</specdojo_executor_evidence>
+
+Reading prompt from stdin...
+OpenAI Codex v0.174.0
+--------
+workdir: /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-RHY2
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2433a-ea92-72a2-b17d-37b056898a86
+--------
+user
+---
+specdojo:
+  id: prj-0001:xep-pjr-rhy2-20261204t224318z-ca12bfb0
+  type: exec-plan
+  rulebook: none
+  task_id: PJR-RHY2
+  name: "BPS と sf-index・bes-index の grade し直しで残った major を直す"
+  mode: edit
+  status: ready
+  project_id: prj-0001
+  origin: register
+  owner: BA
+---
+
+# Edit Plan: PJR-RHY2 BPS と sf-index・bes-index の grade し直しで残った major を直す
+
+## 1. このタスクで行うこと
+
+プロジェクト登録簿の項目 PJR-RHY2「BPS と sf-index・bes-index の grade し直しで残った major を直す」に対応する。
+
+AK5V の後の grade し直し（run id ak5v-after-2026-12-05）で残った BPS 12 文書と sf-index・bes-index の major を直す
+
+## 2. 対象項目
+
+- `id`: PJR-RHY2
+- `type`: todo
+- `priority`: medium
+- `owner`: BA
+- `due`: 2026-12-17
+- `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-rhy2-bps-regrade-remaining-majors.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-RHY2/20261204T224318Z-ca12bfb0/result.md`
+
+## 個票の入力（前提）
+
+次の入力を作業の前提として参照する。完了条件は別節に従う。
+
+- 利用者の判断（2026-12-05）: AK5V の後の grade し直しで残った major を直す todo を起票して流す。担当は BA、期限は 12/17
+- grade し直しの結果（run id ak5v-after-2026-12-05・ak5v-after-2026-12-05-r2）: BPS の 29 文書は pass 16・needs-work 13、major 23 件。sf-index は major 4 件、bes-index は major 5 件
+- bes-index の major の多くは、後で更新された cdfd-overview の P-05 の起点（定時の起動・人の即時実行の指示）と P-11 の経路（登録項目の完了照合）が、起点の一覧に入っていないという指摘
+- AK5V の個票の対応結果（照合表・留保の結果・major の扱いの表）を前提とし、そこで「直さない」とした扱いを覆す必要はない
+
+## 3. 進め方
+
+1. 個票（存在する場合）を読み、目的・完了条件・制約を把握する。登録簿の一覧は大きいため読まない。
+2. 個票に完了条件がある場合はそれを作業の基準にする。無い場合はタイトルと説明から完了条件の仮説を立て、記録する。pipeline では個票の対応結果と executor の報告の `handoff` に書き、result を直接書ける実行形式では result に明記する。
+3. 関連する成果物・設計書・実装を確認し、対象ファイルを特定して変更する。
+4. 個票が存在する場合は、個票の作業内容・対応結果セクションを実施内容で更新する。作業内容の表は、各行の状態とメモを実績に合わせる。終えた行は状態を `done` にし、`_TODO_` を残さない。executor が実行できない行（grade の起動など）は状態を `open` のまま残し、その理由をメモに書く。理由のない `done` 以外の行や `_TODO_` の残る行があると、post-review と `register close` は完了にしない。
+5. 個票の完了条件が result への記載を求める場合、pipeline の executor は個票の対応結果と報告の `handoff` の両方に書く。reporter と runner が result の申し送りへ反映する。executor は result を直接編集しない。
+6. 判断に迷う箇所は _TODO_ / _ASSUMPTION_ で残し、根拠と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。
+
+### grade result から展開された finding
+
+- なし
+
+plan に展開された finding は、message と同じ viewpoint ID の判定根拠に照らして解消する。未解消、根拠不足、または判断不能の場合は、理由と次のアクションを記録する。pipeline では個票の対応結果と報告の `handoff` に書き、result を直接書ける実行形式では result に書く。grade result サイドカーは再評価時に更新されるため、本タスクでは直接編集しない。
+
+## 4. 完了手順
+
+1. 「進め方」に従って対応を完了する。
+2. 共通規約に従って、必要な整形・静的検査を実行する。
+3. result に実施内容・変更ファイル・申し送りを記入する。pipeline では executor は実施内容・変更ファイル・検証結果を報告し、申し送りを `handoff` に記載する。reporter と runner が result を記入する。これはタスク完了に必須であり、_TODO_ を残したまま終了しない（詳細は共通規約を参照）。
+4. 登録簿（`pjr-index.md`）の行と個票のステータス項目は変更しない。状態遷移（review / close など）は runner と人間が行う。
+
+## 5. 異常終了の条件
+
+- 前提不足・対象ファイル不明・静的検査未解消の場合は異常終了する（終了コード 1）。
+- 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
+- agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
+
+## 共通: 記法・成果物規約
+
+作業を始める前に、共通の規約の詳細 `docs/ja/specdojo/exec-templates/xp-common-conventions-template.md`、`docs/ja/specdojo/exec-templates/xep-common-conventions-template.md` を読み、その内容に従う。次の箇条書きは、そのうち守らないと失敗に直結する要点である。
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+- 冗長さの判定は docs/ja/specdojo/defaults/pm-review-viewpoints.yaml の `vp-arc-conciseness` を正本とする。
+- 同じ主張の繰り返し、表と本文の二重の説明、図をなぞる文、目的に要らない背景、正本の再掲は書かず、既存の記述は削る・まとめる・参照に置き換える。
+- 判断に要る背景・制約・例外・完了条件は残し、長さだけでは削らない。
+
+---
+
+# Pipeline executor stage instructions
+
+This invocation is the executor stage of an executor/reporter pipeline. Edit and validate the
+artifacts required by the plan, but do not create or update the result file. Any plan instruction
+that assigns result writing or lifecycle transitions to the agent belongs to the later reporter or
+runner stage and does not apply here.
+
+Put unresolved decisions, proposed protected-configuration changes, and next actions in the
+report's optional `handoff` array (up to 100 non-empty strings, each at most 4000 characters).
+For register tasks, also record them in the ticket's response/results section. If a completion
+condition asks for a note in the result, write it in both places instead of editing the result.
+The runner preserves `handoff` in the edit result's handoff section after the reporter stage.
+Use an empty array when there are no handoff notes. Reports without this field remain valid.
+
+Report task completion in `completion_status`: use `complete` only when all work required by
+the plan is done. If you stop with unfinished work, use `incomplete`, summarize the reason in
+`final_message`, and list the remaining work in `handoff`. A zero exit code and passing parent
+validations do not override `incomplete`; the runner preserves the worktree for executor resume.
+Omitting this field is supported for legacy reports and implies `complete`.
+
+The parent runner owns Git commits and repository configuration. Do not run git commit or change
+local, global, or system Git configuration, including user.name and user.email. A Git state change
+will stop the pipeline before validation, reporting, commit, or merge.
+
+Do not create disposable or scratch files at the repository root; place them in `tmp/` within
+the worktree or outside the repository. Files under `tmp/` are excluded from commits.
+
+When writing Markdown in the final evidence, wrap identifiers or field names containing an
+underscore in inline code (for example, `depends_on`).
+
+The SpecDojo parent runner will execute these allowlisted validations after you exit: lint-ts, lint-md-changed, lint-fm-changed, lint-md, lint-fm, lint-mermaid, lint-d2, test-docs, test-integration, validate-schema, typecheck, test-unit (npm run lint:ts, npm run lint:md:changed, npm run lint:fm:changed, npm run lint:md, npm run lint:fm, npm run lint:mermaid, npm run lint:d2, npm run test:docs, npm run test:integration, npm run validate:schema, npm run typecheck, npm run test:unit). Do not run those commands inside the agent sandbox or report duplicate executor results for them. If you still list one, use one validation entry per command with its exact command; never combine several parent validations into one entry. Run only the remaining sandbox-safe validations required by the plan. Parent-run results will be appended to evidence with source=runner and are authoritative.
+
+
+
+
+Use validation status `requires_human` only for a check that cannot run from the agent sandbox,
+such as launching a real agent CLI, consuming a usage quota or incurring a charge, or requiring
+credentials or a host-side operation. Do not use it for a check that could run but was skipped;
+report that as `not_run`. A `requires_human` check is carried into the result as a human handoff
+and does not block pipeline completion.
+
+Use validation status `not_applicable` when the repository does not meet a check's applicability
+conditions, and include a non-empty `reason`. The runner carries it into the result without
+blocking completion, but rejects the claim when it can confirm the check applies:
+- `npm run <script>` / `npm test`: the script exists in package.json and any change-type
+  condition below is met. The placeholder `test` script that `npm init` writes
+  (`echo "Error: no test specified" && exit 1`) counts as absent.
+- `npx <package>`: the package is in package.json dependencies or devDependencies and any
+  change-type condition below is met.
+- `npm run validate:schema:file` requires a changed `*.yaml` or `*.yml` file; Prettier
+  requires a changed `*.md`, `*.ts`, `*.js`, `*.json`, `*.yaml`, or `*.yml` file;
+  markdownlint requires a changed `*.md` file; `npm run validate:history-links` requires a
+  changed history file (`docs/ja/projects/**/controls/project-register/pjr-*.md` excluding
+  `pjr-index.md`, or an existing `plan.md` / `result.md` under
+  `execution/runs/<origin>/<item>/<run>/` or legacy `exec/plans/**/*.md` /
+  `exec/results/**/*.md` that you changed yourself).
+- A command that targets a declared product repository (a `<repo>:<path>` argument or
+  `--prefix <repo>`) is judged by that repository's package.json, not the project repository's.
+- `specdojo catalog validate` / `npm run validate:catalog`: the run's target project (or
+  `--project <id>`) sets `catalog_path` and your deliverable changes reach `docs/ja/projects/`.
+  Runner-managed files under `exec/` (`plans/`, `results/`, `evidence/`, `events/`, `.locks/`)
+  do not count as your changes. A project without `catalog_path`, or changes
+  outside `docs/ja/projects/`, is a valid reason; state it in `reason`.
+
+Do not run or report `specdojo index build`. It writes `.specdojo/doc-index.json`, which the
+agent may not write, and the runner regenerates the index while preparing the worktree and before
+integration.
+
+For a plan with approach `condense`, also include `condense_records` in this envelope
+as specified by the plan (an empty array if there are no candidates). The runner writes those
+validated executor facts to the result frontmatter and table; do not edit the result yourself.
+
+End the final response with exactly one machine-readable report using this envelope. Do not place
+Markdown fences around the JSON.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete|incomplete","final_message":"concise outcome","handoff":[],"validations":[{"command":"exact command","status":"passed|failed|not_run|not_applicable|requires_human","summary":"concise result or required human check","reason":"required when status is not_applicable"}]}
+</specdojo_executor_evidence>
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+個票・共通規約と前回の grade 指摘を確認し、対象文書を修正します。result の記入と登録簿の状態変更は、後続の reporter／runner に引き継ぎます。
+
+exec
+/bin/bash -lc "pwd
+rg --files -g 'AGENTS.md' -g '*rhy2*' -g '*ak5v*' -g '*bps*' -g '*sf-index*' -g '*bes-index*' -g '*common-conventions*' -g 'package.json' -g '*lefthook*' -g '*specdojo.config*'" in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-RHY2
+ succeeded in 0ms:
+/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-RHY2
+package.json
+lefthook.yml
+AGENTS.md
+packages/docs-lint/package.json
+packages/vscode-specdojo/package.json
+packages/docs-site/package.json
+tools/install-lefthook.mjs
+src/shared/lefthook-scaffold.ts
+tests/fixtures/yaml-pages/prj-0001--dct-business-model-bps.yaml
+tests/fixtures/yaml-pages/prj-0001--dct-business-model-bps.md.snap
+docs/ja/product/010-business-specs/050-system-functions/sf-index.md
+docs/ja/product/010-business-specs/030-business-model/bps-config-change-evaluation.md
+docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md
+docs/ja/product/010-business-specs/030-business-model/bps-register-resume-audit.md
+docs/ja/product/010-business-specs/030-business-model/bps-config-change-proposal-approval.md
+docs/ja/product/010-business-specs/030-business-model/bps-task-verification.md
+docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
+docs/ja/product/010-business-specs/030-business-model/bps-reporting-consistency-delegation.md
+docs/ja/product/010-business-specs/030-business-model/bps-parallel-required.md
+docs/ja/product/010-business-specs/030-business-model/bps-register-required.md
+docs/ja/product/010-business-specs/030-business-model/bps-deprecation-process.md
+docs/ja/product/010-business-specs/030-business-model/bps-routine-register-schedule-cycle.md
+docs/ja/product/010-business-specs/030-business-model/bps-config-change-apply-verify.md
+docs/ja/product/010-business-specs/030-business-model/bps-derived-project-scoped.md
+docs/ja/product/010-business-specs/030-business-model/bps-planning-catalog-strategy-update.md
+docs/ja/product/010-business-specs/030-business-model/bps-deliverable-evaluation.md
+docs/ja/product/010-business-specs/030-business-model/bps-task-completion.md
+docs/ja/product/010-business-specs/030-business-model/bps-derived-standalone.md
+docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md
+docs/ja/product/010-business-specs/030-business-model/bps-parallel-sync-integration.md
+docs/ja/product/010-business-specs/030-business-model/bps-planning-schedule-event-update.md
+docs/ja/product/010-business-specs/030-business-model/bps-parallel-main-promotion.md
+docs/ja/product/010-business-specs/030-business-model/bps-reporting-monitoring-detection.md
+docs/ja/product/010-business-specs/030-business-model/bps-reporting-conditional.md
+docs/ja/product/010-business-specs/030-business-model/bps-derived-document-wide.md
+docs/ja/product/010-business-specs/030-business-model/bps-parallel-isolation-work.md
+docs/ja/product/010-business-specs/030-business-model/bps-task-edit.md
+docs/ja/product/010-business-specs/030-business-model/bes-index.md
+docs/ja/product/010-business-specs/030-business-model/bps-task-judgment-integration.md
+docs/ja/product/010-business-specs/030-business-model/bps-init-required.md
+docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md
+docs/ja/product/010-business-specs/030-business-model/bps-deprecation-storage.md
+docs/ja/product/010-business-specs/030-business-model/bps-register-response.md
+tests/src/shared/lefthook-scaffold.test.ts
+tests/src/shared/lefthook-scaffold.integration.test.ts
+docs/ja/specdojo/rulebooks/sf-index-rulebook.md
+docs/ja/specdojo/rulebooks/bps-rulebook.md
+docs/ja/specdojo/rulebooks/bes-index-rulebook.md
+docs/en/specdojo/rulebooks/sf-index-rulebook.md
+docs/en/specdojo/samples/sf-index-sample.md
+docs/ja/specdojo/exec-templates/xrp-common-conventions-template.md
+docs/ja/specdojo/exec-templates/xep-common-conventions-template.md
+docs/ja/specdojo/exec-templates/xp-common-conventions-template.md
+docs/ja/specdojo/recipes/bps-recipe.md
+templates/lefthook/tools/install-lefthook.mjs
+docs/ja/specdojo/templates/dct-business-model-bps-template.yaml
+docs/ja/specdojo/templates/bps-template.md
+docs/ja/specdojo/templates/generated/dct-business-model-bps-template.md
+docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml
+docs/ja/projects/prj-0001/010-deliverables-catalog/generated/dct-business-model-bps.md
+docs/ja/specdojo/samples/sf-index-sample.md
+docs/ja/specdojo/samples/bes-index-sample.md
+docs/ja/specdojo/samples/bps-sample.md
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-reporting-monitoring-detection-c8d43899df-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/queues/night-2026-12-01-bps-a.json
+docs/ja/projects/prj-0001/execution/queues/night-2026-12-01-bps-b.json
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-planning-catalog-strategy-update-14a5c29ee3-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/queues/day-2026-11-30-bps.json
+docs/ja/projects/prj-0001/execution/grade/criteria/bes-index-6a2ea014a5-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-init-optional-205e714640-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-config-change-proposal-approval-d365441b27-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-config-change-evaluation-43b807db3b-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-planning-schedule-event-update-fd8322dc22-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-config-change-apply-verify-49af35ec22-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-parallel-main-promotion-57ac69ad99-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-parallel-sync-integration-9254b304b7-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-reporting-conditional-c7684e8519-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-routine-job-run-1a7b854560-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-derived-document-wide-19fafe3e83-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-task-edit-0bd45dbcab-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-derived-project-scoped-ad01ad8e34-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-routine-register-schedule-cycle-e3ba73c16b-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-parallel-isolation-work-4defe3fce8-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-parallel-required-38e0cf3f2b-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-task-judgment-integration-a4b3c05e1c-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-deprecation-storage-d6520ddb88-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-config-change-evaluation.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-deliverable-evaluation.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-parallel-sync-integration.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-parallel-isolation-work.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-task-completion.yaml
+docs/ja/projects/prj-0001/execution/grade/results/sf-index.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-reporting-conditional.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.bes-index-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/sf-index-ff65ac4d80-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-deprecation-process-417f85b121-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-routine-required-b99e4c15de-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-deliverable-evaluation-e8ef6378e7-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-task-verification-280e6ee29c-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-init-required-70a44f33da-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-task-completion-d17c24e4f4-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-register-resume-audit-a7b8277201-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-derived-standalone-9288cb8279-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-task-selection-preparation-d65fb13af4-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-register-required-da59989eac-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-reporting-consistency-delegation-eb213018a0-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/bps-register-response-55dc5a3e76-done-criteria.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-parallel-main-promotion.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-reporting-monitoring-detection.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.bps-recipe.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.sf-index-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-init-optional.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-config-change-apply-verify.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-planning-schedule-event-update.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-pbkp-bps-register.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-8ten-bps-sample-bps-template-bps-recipe.md
+docs/ja/projects/prj-0001/execution/grade/results/bps-register-required.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-task-edit.yaml
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-init-optional-205e714640-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bes-index-6a2ea014a5-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-planning-schedule-event-update-fd8322dc22-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-task-completion-d17c24e4f4-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-routine-required-b99e4c15de-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-routine-register-schedule-cycle-e3ba73c16b-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-register-response-55dc5a3e76-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-derived-standalone-9288cb8279-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-parallel-main-promotion-57ac69ad99-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-routine-job-run-1a7b854560-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-derived-document-wide-19fafe3e83-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-task-verification-280e6ee29c-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-task-judgment-integration-a4b3c05e1c-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-config-change-proposal-approval-d365441b27-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-parallel-sync-integration-9254b304b7-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-config-change-apply-verify-49af35ec22-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-task-edit-0bd45dbcab-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-deprecation-storage-d6520ddb88-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-reporting-monitoring-detection-c8d43899df-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-derived-project-scoped-ad01ad8e34-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/sf-index-ff65ac4d80-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-parallel-required-38e0cf3f2b-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-deprecation-process-417f85b121-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-register-resume-audit-a7b8277201-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-task-selection-preparation-d65fb13af4-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-deliverable-evaluation-e8ef6378e7-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-planning-catalog-strategy-update-14a5c29ee3-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-config-change-evaluation-43b807db3b-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-reporting-conditional-c7684e8519-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-register-required-da59989eac-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-reporting-consistency-delegation-eb213018a0-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-init-required-70a44f33da-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/criteria/generated/bps-parallel-isolation-work-4defe3fce8-done-criteria.md
+docs/ja/projects/prj-0001/execution/grade/results/bps-task-verification.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-task-judgment-integration.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-register-resume-audit.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-planning-catalog-strategy-update.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-routine-register-schedule-cycle.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-deprecation-storage.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-derived-standalone.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bes-index.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-derived-project-scoped.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-config-change-proposal-approval.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-register-response.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.bes-index-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.bps-sample.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.bps-template.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-derived-document-wide.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.sf-index-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-parallel-required.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-reporting-consistency-delegation.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-routine-required.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-7h7n-lefthook-scaffold-for-users.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-wa3r-exec-plan-common-conventions-reference.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-vehx-sf-index-rework-grade-findings.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-6v3d-bps-sample.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-ak5v-bps-mapping-check-after-bps.md
+docs/ja/projects/prj-0001/execution/grade/results/bps-routine-job-run.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-init-required.yaml
+docs/ja/projects/prj-0001/execution/grade/results/specdojo.bps-rulebook.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-task-selection-preparation.yaml
+docs/ja/projects/prj-0001/execution/grade/results/bps-deprecation-process.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-h5z7-cdfd-3-bps-2-grade-finding.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-26jz-bps-deprecation.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-fqz5-br-bps-guide-split.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-epys-bps-derived.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-av2x-bps-parallel.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-c816-bps-config.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-f0c7-bps-routine.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-nrtz-bps-reporting.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-7hjc-bps-planning.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-a12b-remove-dead-lefthook-docs-build.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-mh9e-bps-29-cdfd-14.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-t3nn-bps-rulebook-rulebook-authoring-standard.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-62t2-lefthook-markdownlint-empty-files.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-rhy2-bps-regrade-remaining-majors.md
+docs/ja/projects/prj-0001/controls/project-register/events/pjr-ak5v.yaml
+docs/ja/projects/prj-0001/controls/project-register/events/pjr-rhy2.yaml
+docs/ja/projects/prj-0001/controls/project-register/pjr-h4h7-bps-grade-review.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-5rs9-bps-review-finalize-and-cdfd-overview.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-x1rw-bes-index-rework-grade-findings.md
+docs/ja/projects/prj-0001/controls/project-register/pjr-bwyw-bps-2-grade.md
+docs/ja/projects/prj-0001/execution/exec/events/20261117T150854Z_opus-executor_T-KATA-SLIM-bes-index-050_complete_cf1ed4ec.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T001204Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-130_claim_aba20fc6.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T101327Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-150_complete_18fa3b90.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T194816Z_sol-executor_T-KATA-WAVE-1-sf-index-050_claim_804ed2e6.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T164245Z_opus-executor_T-KATA-WAVE-1-sf-index-005_block_9354a428.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T000638Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-130_claim_0a0f18db.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T170456Z_opus-executor_T-KATA-WAVE-1-bes-index-005_block_67dbc1a3.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T131810Z_luna-executor_T-KATA-WAVE-1-sf-index-080_claim_87db4021.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T001601Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-130_complete_e7d82d57.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T090149Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-110_complete_29aee18d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T070445Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-150_claim_4cfe01ad.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T091120Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-110_complete_aef4e0e4.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T145412Z_sol-executor_T-KATA-SLIM-bes-index-040_complete_c8fe0de1.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T154648Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-120_claim_262dd0ee.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T161908Z_opus-executor_T-KATA-SLIM-sf-index-050_claim_3d2b684f.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T171629Z_opus-executor_T-KATA-WAVE-1-bes-index-080_complete_ca53cb4f.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T193808Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-060_unblock_6b93b5d8.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T034245Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-140_claim_23e480c8.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T160016Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-120_complete_6cb73f34.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T174631Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-050_claim_6ae1f352.json
+docs/ja/projects/prj-0001/execution/exec/events/20261115T111115Z_indie_T-KATA-WAVE-1-bes-index-140_block_462f7d75.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T152906Z_indie_T-KATA-WAVE-1-sf-index-005_release_07fab14d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T200547Z_sonnet-executor_T-KATA-WAVE-6-DESIGN-bps-sample-080_complete_13ce11f9.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T034209Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-140_complete_9994dda6.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T232157Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-120_claim_9fca7e70.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T161225Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-120_complete_a6b73c84.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T002328Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-130_complete_197c20c0.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T212729Z_sol-executor_T-KATA-WAVE-1-bes-index-050_claim_ebee02aa.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T175806Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-050_complete_d3dfd27d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T185243Z_sol-executor_T-KATA-WAVE-1-sf-index-040_claim_a0d5aa35.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T200737Z_sonnet-review-executor_T-KATA-WAVE-6-DESIGN-bps-sample-090_claim_bb09902d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T151620Z_sol-executor_T-KATA-SLIM-bps-init-required-040_block_c7fb1bf3.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T095852Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-150_claim_3ecc8562.json
+docs/ja/projects/prj-0001/execution/exec/events/20261115T103051Z_indie_T-KATA-WAVE-1-bes-index-140_claim_49142f41.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T172238Z_opus-executor_T-KATA-WAVE-1-bes-index-005_unblock_8e8b24f2.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T183246Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-060_claim_a9df1a01.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T033146Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-140_claim_7ad2d600.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T025950Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-130_complete_1658fc5f.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T185222Z_sol-executor_T-KATA-WAVE-1-bes-index-040_block_236d0060.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T071529Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-150_complete_0b3cc5c9.json
+docs/ja/projects/prj-0001/execution/exec/events/20261115T011721Z_qwen-review-executor_T-KATA-WAVE-1-bes-index-090_complete_c7821e03.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T142139Z_opus-executor_T-KATA-WAVE-1-sf-index-005_block_a412aba0.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T144942Z_agy-opus-executor_T-KATA-WAVE-1-bes-index-005_block_8edbc999.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T211528Z_sol-executor_T-KATA-WAVE-1-bes-index-045_claim_de795a3c.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T145435Z_sol-executor_T-KATA-SLIM-bps-init-required-040_claim_8644cc5c.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T172434Z_opus-executor_T-KATA-WAVE-1-bes-index-005_complete_e290412a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T063223Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-140_complete_05ddeed3.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T165415Z_opus-executor_T-KATA-WAVE-1-bes-index-005_unblock_ec2982c8.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T183710Z_opus-executor_T-KATA-SLIM-bps-init-required-050_complete_2eab67fc.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T183444Z_sol-executor_T-KATA-WAVE-1-bes-index-040_claim_379fd685.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T090346Z_sonnet-executor_T-KATA-WAVE-1-sf-index-070_claim_28fa5c4c.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T161731Z_qwen-executor_T-KATA-WAVE-1-bes-index-080_unblock_172849d7.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T071607Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-150_claim_53620b1a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T233247Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-120_complete_b9cb23d3.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T092442Z_qwen-executor_T-KATA-WAVE-1-bes-index-070_complete_87783dc6.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T221001Z_sol-executor_T-KATA-WAVE-1-bes-index-060_complete_2b9b0b57.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T180806Z_opus-executor_T-KATA-SLIM-bps-init-required-050_claim_b5058575.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T191407Z_sol-executor_T-KATA-WAVE-1-sf-index-040_complete_fc91c60a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T192121Z_sol-executor_T-KATA-WAVE-1-sf-index-045_claim_75b1ddd3.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T094930Z_sonnet-executor_T-KATA-WAVE-1-sf-index-070_block_153f5fb3.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T175200Z_sol-executor_T-KATA-WAVE-1-bes-index-040_claim_72c5f228.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T182745Z_luna-review-executor_T-KATA-WAVE-1-sf-index-090_unblock_df56667c.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T175528Z_sol-executor_T-KATA-WAVE-1-sf-index-040_release_d5e0efd7.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T193931Z_sol-executor_T-KATA-WAVE-1-sf-index-045_complete_9ffb02cd.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T174817Z_opus-executor_T-KATA-WAVE-1-sf-index-005_complete_5f9f512c.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T200720Z_sol-executor_T-KATA-WAVE-1-sf-index-050_complete_1dd8a6c8.json
+docs/ja/projects/prj-0001/execution/exec/events/20261115T103054Z_indie_T-KATA-WAVE-1-sf-index-140_claim_e045a824.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T184010Z_luna-review-executor_T-KATA-WAVE-1-sf-index-090_complete_5d393218.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T072936Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-150_complete_77ad72d4.json
+docs/ja/projects/prj-0001/execution/exec/events/20261115T111114Z_indie_T-KATA-WAVE-1-sf-index-140_block_dca78e24.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T143917Z_luna-review-executor_T-KATA-WAVE-1-sf-index-090_claim_34d5cd9d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T162806Z_qwen-executor_T-KATA-WAVE-1-bes-index-080_block_75af0562.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T155407Z_luna-review-executor_T-KATA-WAVE-1-sf-index-090_block_a3bab3f9.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T184743Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-060_block_534c9f4d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T155935Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-120_claim_2ba2a786.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T104817Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-040_complete_5ada3f30.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T203731Z_sol-executor_T-KATA-WAVE-1-sf-index-060_complete_d38eccae.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T153622Z_sol-executor_T-KATA-SLIM-sf-index-040_claim_3ac26d5f.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T143917Z_sol-executor_T-KATA-SLIM-bes-index-040_claim_cc6092cb.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T210219Z_sol-executor_T-KATA-WAVE-1-bes-index-040_unblock_79447c82.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T111029Z_sonnet-executor_T-KATA-WAVE-1-sf-index-070_unblock_86080139.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T153009Z_indie_T-KATA-WAVE-1-bes-index-005_release_c89d6a88.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T202005Z_sol-executor_T-KATA-WAVE-1-sf-index-060_claim_44d26036.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T152335Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-110_complete_07433cd7.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T175334Z_sol-executor_T-KATA-WAVE-1-bes-index-040_release_9c35c4e8.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T224411Z_qwen-review-executor_T-KATA-WAVE-1-bes-index-090_claim_2549fc56.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T161418Z_opus-executor_T-KATA-WAVE-1-bes-index-005_block_78a3557e.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T165845Z_opus-executor_T-KATA-SLIM-sf-index-050_complete_da89c680.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T150928Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-110_claim_5780dff2.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T135448Z_qwen-executor_T-KATA-WAVE-1-bes-index-080_block_b6a73b82.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T102609Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-040_claim_4da55c5a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T175349Z_sol-executor_T-KATA-WAVE-1-sf-index-040_claim_4d5a3f6d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T161432Z_opus-executor_T-KATA-WAVE-1-sf-index-005_claim_f8a0cb00.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T173516Z_opus-executor_T-KATA-WAVE-1-sf-index-005_unblock_8a6d829f.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T161845Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-045_complete_fa911c82.json
+docs/ja/projects/prj-0001/execution/exec/events/20261118T010316Z_opus-executor_T-KATA-SLIM-2-bps-init-required-060_complete_f667743a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T142141Z_luna-executor_T-KATA-WAVE-1-sf-index-080_complete_afe0625d.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T152151Z_sol-executor_T-KATA-SLIM-bps-init-required-040_complete_5694d0d4.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T170538Z_qwen-executor_T-KATA-WAVE-1-bes-index-080_release_80fbac1e.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T075954Z_qwen-executor_T-KATA-WAVE-1-bes-index-070_claim_c894b61a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T111151Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-045_claim_574478cc.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T025026Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-130_claim_b2a27ba5.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T202429Z_sonnet-review-executor_T-KATA-WAVE-6-DESIGN-bps-sample-090_complete_50e749fc.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T135801Z_agy-opus-executor_T-KATA-WAVE-1-bes-index-005_claim_eca00369.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T170538Z_opus-executor_T-KATA-WAVE-1-bes-index-080_claim_6837909a.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T195959Z_sonnet-executor_T-KATA-WAVE-6-DESIGN-bps-sample-080_claim_86d932df.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T155152Z_opus-executor_T-KATA-WAVE-1-bes-index-005_claim_ee64ade1.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T124017Z_qwen-executor_T-KATA-WAVE-1-bes-index-080_claim_8025284e.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T211334Z_sol-executor_T-KATA-WAVE-1-bes-index-040_complete_9d69f529.json
+docs/ja/projects/prj-0001/execution/exec/events/20261123T194041Z_opus-executor_T-KATA-WAVE-6-DESIGN-bps-sample-060_complete_3de876d4.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T145709Z_opus-executor_T-KATA-SLIM-bes-index-050_claim_a820399c.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T160805Z_sol-executor_T-KATA-SLIM-sf-index-040_complete_6a9c2930.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T214810Z_sol-executor_T-KATA-WAVE-1-bes-index-060_claim_ce67a7cf.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T085325Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-110_claim_9fcc24fc.json
+docs/ja/projects/prj-0001/execution/exec/events/20261114T112050Z_sonnet-executor_T-KATA-WAVE-1-sf-index-070_complete_4955e664.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T035515Z_opus-executor_T-KATA-REVIEW-ALL-bps-sample-140_complete_fe0bd9fb.json
+docs/ja/projects/prj-0001/execution/exec/events/20261118T004835Z_opus-executor_T-KATA-SLIM-2-bps-init-required-060_claim_9e765d27.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T212707Z_sol-executor_T-KATA-WAVE-1-bes-index-045_complete_36f7f694.json
+docs/ja/projects/prj-0001/execution/exec/events/20261117T152033Z_sol-executor_T-KATA-SLIM-bps-init-required-040_unblock_4709b028.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T214752Z_sol-executor_T-KATA-WAVE-1-bes-index-050_complete_51a86c09.json
+docs/ja/projects/prj-0001/execution/exec/events/20261113T141907Z_opus-executor_T-KATA-WAVE-1-sf-index-005_claim_db32ccfc.json
+docs/ja/projects/prj-0001/execution/exec/events/20261126T062216Z_opus-executor_T-KATA-REVIEW-ALL-sf-index-sample-140_claim_9d8cebae.json
+docs/ja/projects/prj-0001/execution/exec/events/20261125T084531Z_opus-executor_T-KATA-REVIEW-ALL-bes-index-sample-110_claim_5cfb6060.json
+
+exec
+/bin/bash -lc 'cat AGENTS.md docs/ja/specdojo/exec-templates/xp-common-conventions-template.md docs/ja/specdojo/exec-templates/xep-common-conventions-template.md' in /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-RHY2
+ succeeded in 0ms:
+# Agent Instructions
+
+## Language
+
+- 回答は原則として日本語で行う。
+
+## Project Policy
+
+- 変更前に関連する設計書を確認する。
+- タスクに関係しない変更を行わない。
+- prj-0001 を扱う対話型オーケストレーターは、作業の前に `npx specdojo where playbook --project prj-0001` で引いた運用メモ（`docs/ja/projects/prj-0001/030-project-management/pm-orchestrator-playbook.md`）を読む。
+
+## Safety
+
+- 認証情報、秘密鍵、`.env`、`secrets/` を読み込まない。
+- 破壊的変更や `git push` を行わない。push は、対話型オーケストレーターに限り `npx specdojo guarded-push --project <project-id>` で行う。`project/<project-id>/develop` と `feature/<project-id>/*` の範囲で、先に `--dry-run` で送るブランチ・remote・commit の範囲と件数を示し、送るたびに利用者の承認を得る。直接の `git push`、main・タグ・履歴を書き換える push は行わない。executor・reporter はこの入口も使わない。登録簿などの同期専用ブランチへの push は、specdojo のコマンド（`register ... --commit`・`exec run`・`register branch-push`）に任せる。
+## 共通: 記法・成果物規約
+
+この規約は、生成される全 exec plan に共通で適用される。result の完了条件、他文書を参照する際のリンク記法、成果物の状態（status）の扱いを統一する。
+
+要点（次の `plan-essentials` マーカーの間の箇条書き）は、plan の本文にもそのまま転記される。plan に転記するとき、`_SCHEMA_REF_` はタスクごとに解決した schema のパスに置き換わり、schema の無いタスクではその行が除かれる。
+
+<!-- plan-essentials:start -->
+
+- result（review plan の場合は review result）への記入は、タスク完了に必須の作業である。成果物の編集とは別に、最後に必ず実施する。
+- 終了コード 0 で完了する前に、result の必須セクションをすべて実際の内容で埋め、プレースホルダ（_TODO_ など）や未記入のセクションを残さない。
+- 文書へのリンクは、対象文書が既に存在する場合は `[[id|title]]` 形式で記載し、`id` は参照先の frontmatter の `specdojo.id` をそのまま使う。project の文書（`docs/ja/projects/<project-id>/`）は project 修飾 ID（例: `prj-0001:prj-overview`）、product の文書（`docs/ja/product/`）は project を付けない ID（例: `cdfd-overview`）、型の文書（`docs/ja/specdojo/`）は `specdojo:` の ID（例: `specdojo:cdfd-overview-rulebook`）とする。
+- リンクを表（テーブル）のセル内に置く場合は、区切りの `|` を `[[id\|title]]` のようにエスケープする。エスケープしないと列がずれて表が壊れ、prettier 整形でセルが分割されて固定化される。
+- まだ存在しない文書を参照する場合は、`[[...]]` ではなく `` `id` `` または `` `filename` `` のようにバッククォートで仮置きする。
+- Markdown の自由記述では、`_` を含む識別子・フィールド名（例: `depends_on`）を必ずインラインコードで囲む。result に描画される executor evidence や reporter の自由記述も同じ記法にする。
+- 成果物 frontmatter の `status` を `ready` に変更しない。`ready` への昇格は人間のみが行うため、`draft` のまま据え置く（exec のコミット時ガードでも昇格はブロックされる）。
+- ファイルの読み取り・書き込み・編集は、作業ディレクトリ（カレントディレクトリ）からの相対パスで指定する。絶対パスを自分で組み立てたり、作業ディレクトリ名を推測して指定したりしない（作業ディレクトリ名の取り違えは外部パス扱いになり拒否される）。
+- 検査を実行する前に、リポジトリの `package.json`、`.specdojo/specdojo.config.json`、hook 設定（`lefthook.yml` など）を読み、本共通規約の詳細にある検査表の適用条件で、実行する検査を決める。
+- 適用条件を満たさない検査は実行せず、executor evidence の validations に `not_applicable` と非適用の理由を `reason` へ記録する。適用される検査が 1 つもない場合も同じく、該当する検査ごとに `not_applicable` と理由を記録する。
+- `not_run` は、適用される検査を実行できたのに実行しなかった場合だけに使う。runner は `not_run` を検証失敗として扱い、タスクを先へ進めない。
+- `pipeline.parent_validations` に設定された検査は executor evidence の validations に含めなくてよい。executor が同じ検査を `not_run` または `not_applicable` として含めても、同じリポジトリで実行した親 runner の結果を正とする。含める場合は検査ごとに 1 行ずつ、実際のコマンド（例: `npm run lint:md`）で書き、複数の検査を 1 行にまとめない。
+
+<!-- plan-essentials:end -->
+
+- 成果物に変更が不要と判断した場合でも、result の記入は省略しない。変更不要と判断した理由と根拠を result に記入してから完了する。
+- result の変更ファイル欄には、変更したファイル（成果物・ソース・テストなど）ごとの実施内容を具体的に記入する。
+- result が未記入・プレースホルダのまま終了コード 0 で終了すると、runner は成果物未完了（block）として扱い、タスクはやり直しになる。完了前に result の記入漏れがないことを必ず確認する。
+- result の frontmatter は scaffold 済みの構造を正本とする。`id` / `task_id` / `mode` / `project_id` / `plan_ref` / `agent` / `execution` / `approach` / `targets` はキーの追加・削除・改名をせず、scaffold された値のまま維持する。見出し構成（`# Edit Result` などの H1、`## 1.` 以降の章立て）も独自の構成に置き換えない。埋めるのは本文セクションの `_TODO_` プレースホルダの中身だけである。`status` と `completed_at` は完了処理（runner 側）が更新するため、自分で書き換えない。
+- 編集・書き込みが作業ディレクトリ外（`external_directory`）として拒否された場合、原因はパス指定の誤り（誤った絶対パス・ディレクトリ名の取り違え）である。bash の heredoc などへ回避的に切り替えず、相対パスに直したうえで同じ編集ツールで再実行する。
+- 作業用のファイル（編集用スクリプト、検証用の一時データなど）はリポジトリの外（一時ディレクトリ）または worktree の `tmp/` 配下に置き、終了前に削除する。使い捨てのファイルを最上位に作らない。`tmp/` 配下のファイルは commit の対象から除外される。
+- 整形・静的検査は、この plan の完了手順または本共通規約で明示されたコマンドを実行する。変更対象に必要な test、build、schema 検証は、plan に個別記載がなくても実行してよい。同じ test script では対象限定と全件を同一 executor run 内で連続実行せず、どちらか一方に絞る。下表、plan、またはプロジェクト標準が全件 test を求める場合は、全件を1回だけ実行して対象限定の実行を省く。この制約は executor が sandbox 内で実行する test script の回数に対するものであり、親検証に設定された ID のコマンドは対象外である（親 runner が別途実行する）。実行したコマンド・対象・結果は result に記録する。
+- executor / reporter pipeline で親 runner の検証が設定されている場合、executor は設定済み ID に対応するコマンドを sandbox 内で実行せず、executor 終了後に親 runner が固定許可リストから実行して evidence へ追記する。`validate-schema` は `npm run validate:schema`、`test-unit` は `npm run test:unit`、`test-integration` は `npm run test:integration` に対応する。executor は親検証と同じコマンドの対象限定版も追加せず、二重実行しない。executor が親検証のコマンドを validations に含めた場合も、同じリポジトリで実行された親 runner の結果を正とし、executor の `not_run` / `not_applicable` は pipeline を失敗させない。
+- 適用条件の判定と `not_applicable` / `not_run` の使い分けは、要点に記した規則に従う。誤って `not_run` と記録しても、npm script・依存 package の不在、または SpecDojo サブコマンドの設定上の非適用を runner が機械的に確定できる場合は適用外として扱われるが、この救済を前提に記録を省略しない。
+- 依存パッケージの有無は、対象リポジトリの `package.json` の `dependencies` / `devDependencies` と、リポジトリに固定された package manager の設定を基準に判断する。`npx` が未導入パッケージをネットワークから一時取得できることは、導入済みとはみなさない。設定ファイルがない、壊れているなどの理由で適用条件を確定できない検査は実行せず、validations に `not_applicable` として理由と次の確認事項を記録する。
+- `npm init` が `package.json` に入れる仮の `test` script（`echo "Error: no test specified" && exit 1` と、引用符の有無・種類や空白だけが違う変種）は、常に失敗する仮置きであり、`test` script がないものとみなす。`npm test` は実行せず、validations に `not_applicable` と、仮の script である旨を `reason` に記録する。runner も同じ判断で `not_applicable` を受け付ける。本物の test script がある場合は適用される。
+- 終了する前に、コミット時に実行される検査（pre-commit 相当）のうち、現在のリポジトリに設定され、上記の適用条件を満たすものを先回りで実行する。適用した検査の失敗はすべて修正してから完了する。
+- 実行対象は、executor 自身が変更したファイルの種別で判断する。runner が生成・更新する実行管理ファイル（`exec/plans/`・`exec/results/`・`exec/evidence/`・`exec/events/`・`exec/.locks/`、および状態遷移で書き換わる `pjr-index.md`）は、executor の変更ファイルには含めない。下表のうち、変更したファイルが該当し、かつ適用条件を満たす行の検査を実行する。該当行がない場合や適用条件を満たさない場合は追加の検査は不要である。ただし親検証に設定された ID のコマンドは下表よりも優先し、executor は実行しない。下表に同じコマンドが挙がっていても、親 runner の実行に委ねる。
+- 検査コマンドの正本はリポジトリの hook 設定（`lefthook.yml` など）である。下表と設定が食い違う場合は、適用条件を満たす設定側のコマンドに合わせ、実行したコマンドと結果を result に記録する。`specdojo` コマンドは、リポジトリで定められた起動方法（`npx specdojo <subcommand>`、`npx tsx src/specdojo.ts <subcommand>` など）で実行する。ただし、sandbox 環境で `tsx` の IPC エラー（`EPERM`）が発生する場合は、代わりに `node --import tsx src/specdojo.ts <subcommand>` を使用して実行する。
+
+| 変更したファイル                                      

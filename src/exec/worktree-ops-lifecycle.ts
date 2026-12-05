@@ -325,7 +325,7 @@ async function checkpointAndEnsureProjectWorktree(
       generateArtifacts: () => undefined,
     });
     await ensureSiblingWorktrees();
-    await generateWorktreeArtifacts(worktree.path);
+    await generateWorktreeArtifacts(worktree.path, undefined, context.repoRoot);
     return worktree;
   };
 
@@ -336,7 +336,7 @@ async function checkpointAndEnsureProjectWorktree(
     // 前回の準備がプロダクト worktree の作成前に失敗した場合に備え、先にそれらを揃える。
     if (params.resumeCheckpoint) await installWorktreeDependencies(existing.path);
     await ensureSiblingWorktrees();
-    await generateWorktreeArtifacts(existing.path);
+    await generateWorktreeArtifacts(existing.path, undefined, context.repoRoot);
     if (params.resumeCheckpoint) {
       await commitCheckpointPaths(
         context.repoRoot,

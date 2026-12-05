@@ -3,24 +3,25 @@ version: 1
 document: stsd-routine-run
 path: docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md
 target: deliverable
-rubric: grade-rubric-v2
+rubric: grade-rubric-v3
 verdict: needs-work
 score: 92
-graded_at: "2026-11-05T15:20:26.823Z"
-graded_by: sol-review-executor
-content_hash: 21e215665be348c1b169e24944feb5b7bd125a1587f630cc0f7518d2086747ec
+graded_at: "2026-12-05T00:41:56.113Z"
+graded_by: neon-review-executor
+content_hash: a778fab7710aaf711a68eb83287a2c463e6300e9b32c793ac6cef9eb6ca4e42e
 source_hashes:
   catalog-entry: 7cf213354aca7dd5d7b57a2a61fff76efbe5ef1a9cc531cb4f6489330e5d9af1
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
-  deliverable:pm-raci: ab7147b8df8a593d395865f4ee74fdb1f86ebac84fabb22e47aef24fd474dd28
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  dependency:bdd-routine-definition: d81a7f5cbbc69c81659180a8f5f6fc3b91a6074adda73ce6a2855b0c5f2ba415
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 7613b8ab5d2b966fa5a7c35f5a19d1539b663a5ba1172b683fc00639bf45ce7d
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 88
+    score: 100
   operations:
-    score: 88
+    score: 100
   planning:
     score: 100
   business:
@@ -30,15 +31,15 @@ categories:
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
-    score: 100
+    score: 88
   quality:
     score: 88
 viewpoints:
   vp-po-purpose-alignment:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-po-decision-readiness:
     level: 4
     score: 100
@@ -64,14 +65,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -79,8 +80,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-dev-testability:
     level: 2
     score: 50
@@ -91,8 +92,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -106,8 +107,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ops-operability:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-agent-boundary:
     level: 4
     score: 100
@@ -119,64 +120,115 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 3
-  minor: 1
+  major: 1
+  minor: 5
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-po-purpose-alignment
-    line: 15
+    rule: vp-arc-cross-document-consistency
+    line: 126
     anchor: >-
-      判定・更新規則の実装エビデンスは `src/routine/routine.ts`、型と実行機会の選択の実装エビデンスは `src/routine/definition.ts` である。先行する業務データ辞書
-      `bdd-routine-definition` は未作成のため、業務定義との整合は未確認であり、参照済みの根拠を示す `based_on` は空のままとする（検討項目
-      `M-04`）。実装の現在動作の確認を業務承認の代わりにはしない。
-    message: 成果物カタログが依存先とする `bdd-routine-definition` が未作成で `based_on` も空のため、主要な状態・遷移を上位の業務定義から必要と説明できる参照を追加する必要がある。
-    message_ja: 成果物カタログが依存先とする `bdd-routine-definition` が未作成で `based_on` も空のため、主要な状態・遷移を上位の業務定義から必要と説明できる参照を追加する必要がある。
+      | `M-04` | 解消: 先行依存の辞書を作成し、対象の項目・用語・実行機会の選び方・結果の値と意味が本書と食い違わないことを照合した          | 全状態・全遷移                 |
+      `based_on` に辞書を反映した。辞書に残る実行履歴の schema と実装の食い違いは状態と遷移に影響しないため、辞書側で扱う |
+    message: >-
+      前回の `bdd-routine-definition` 未作成と `based_on: []` の不整合は解消されたが、Frontmatter の `based_on` が
+      `prj-0001:bdd-routine-definition`
+      と記述されており、`docs/ja/product/010-business-specs/020-data-model/bdd-routine-definition.yaml` の `id:
+      bdd-routine-definition` および `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-stsd.yaml` の
+      `depends_on: bdd-routine-definition`（本文 21 行目の参照とも）と ID 接頭辞が一致していないため、`bdd-routine-definition` にそろえる必要がある。
+    message_ja: >-
+      前回の `bdd-routine-definition` 未作成と `based_on: []` の不整合は解消されたが、Frontmatter の `based_on` が
+      `prj-0001:bdd-routine-definition`
+      と記述されており、`docs/ja/product/010-business-specs/020-data-model/bdd-routine-definition.yaml` の `id:
+      bdd-routine-definition` および `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-stsd.yaml` の
+      `depends_on: bdd-routine-definition`（本文 21 行目の参照とも）と ID 接頭辞が一致していないため、`bdd-routine-definition` にそろえる必要がある。
     cause:
       type: document
   - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 15
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 123
     anchor: >-
-      判定・更新規則の実装エビデンスは `src/routine/routine.ts`、型と実行機会の選択の実装エビデンスは `src/routine/definition.ts` である。先行する業務データ辞書
-      `bdd-routine-definition` は未作成のため、業務定義との整合は未確認であり、参照済みの根拠を示す `based_on` は空のままとする（検討項目
-      `M-04`）。実装の現在動作の確認を業務承認の代わりにはしない。
+      | `M-01` | 決定: 開始後の例外で試行中が残る場合、または結果と履歴が不一致の場合は、人が確かめて再実行する。自動で失敗へ補正しない      | 試行中、`T-03`〜`T-06`、`T-11` | OPS が第
+      6.1 節で確認する                                                                                           |
     message: >-
-      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-stsd.yaml` は `depends_on:
-      bdd-routine-definition` を宣言する一方、対象の Frontmatter は `based_on: []` で本文も同文書を未作成としており、カタログと成果物の依存関係が一致していない。
+      第6章の `M-01`〜`M-03`
+      の決定欄は、第3章で定義済みの試行中残存・lock・欠損記録の扱いを再掲している。決定表には決定根拠・影響する遷移・適用先の参照を残し、規則の説明を第3章へ集約すると、判断情報を失わず重複を減らせる。
     message_ja: >-
-      `docs/ja/projects/prj-0001/010-deliverables-catalog/dct-data-model-stsd.yaml` は `depends_on:
-      bdd-routine-definition` を宣言する一方、対象の Frontmatter は `based_on: []` で本文も同文書を未作成としており、カタログと成果物の依存関係が一致していない。
+      第6章の `M-01`〜`M-03`
+      の決定欄は、第3章で定義済みの試行中残存・lock・欠損記録の扱いを再掲している。決定表には決定根拠・影響する遷移・適用先の参照を残し、規則の説明を第3章へ集約すると、判断情報を失わず重複を減らせる。
     cause:
       type: document
   - id: F003
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# ステータス定義（定期処理の実行結果）"
+    message: >-
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.39 倍（7,599 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 本文が宣言された sample（specdojo:stsd-sample）の 2.39 倍（7,599 字、sample は 3,184 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
+  - id: F004
+    severity: minor
+    rule: vp-dev-change-impact
+    line: 21
+    anchor: >-
+      判定・更新規則の実装エビデンスは `src/routine/routine.ts`、型と実行機会の選択の実装エビデンスは `src/routine/definition.ts`
+      である。定期処理定義・実行状態・実行履歴の項目の業務的な意味は [[bdd-routine-definition|業務データ辞書（定期処理定義・実行状態）]]
+      を正とし、本書と照合済みである（`M-04`）。本書で採用した現行動作の決定根拠は第 6 章に示す。
+    message: >-
+      状態値・結果集約・遷移を変更したときの追従先として、`src/routine/definition.ts` の状態型、`docs/specdojo/schemas/v1/routine-run.schema.yaml`
+      の完了結果、`tests/src/routine/routine.test.ts` の検証、および関連 CDFD の確認箇所を対応付ける必要がある。現在は実装エビデンスの列挙にとどまり、変更の波及先を判断しにくい。
+    message_ja: >-
+      状態値・結果集約・遷移を変更したときの追従先として、`src/routine/definition.ts` の状態型、`docs/specdojo/schemas/v1/routine-run.schema.yaml`
+      の完了結果、`tests/src/routine/routine.test.ts` の検証、および関連 CDFD の確認箇所を対応付ける必要がある。現在は実装エビデンスの列挙にとどまり、変更の波及先を判断しにくい。
+    cause:
+      type: kata
+      kind: rulebook
+      location: stsd-rulebook.md 第5章「本文要件」（59-69行目）・第6.8節「改訂時の影響確認」（177-179行目）
+  - id: F005
     severity: major
     rule: vp-dev-testability
-    line: 117
+    line: 21
     anchor: >-
-      本書の業務承認には `M-01`〜`M-04` の解消が必要である。BA が辞書との整合、ARC が結果対応と例外時の境界、QE が状態・遷移の検証結果を確認し、PO
-      が正常・例外経路の業務妥当性を承認する。公開前にはその証跡と静的検査結果を確認する。`ready` への昇格は人間が行う。
+      判定・更新規則の実装エビデンスは `src/routine/routine.ts`、型と実行機会の選択の実装エビデンスは `src/routine/definition.ts`
+      である。定期処理定義・実行状態・実行履歴の項目の業務的な意味は [[bdd-routine-definition|業務データ辞書（定期処理定義・実行状態）]]
+      を正とし、本書と照合済みである（`M-04`）。本書で採用した現行動作の決定根拠は第 6 章に示す。
     message: 状態遷移変更後に実行するテスト、lint、schema または生成コマンド、対象ファイル、期待結果、失敗時対応が記載されておらず、実装変更の確認手順として利用できない。
     message_ja: 状態遷移変更後に実行するテスト、lint、schema または生成コマンド、対象ファイル、期待結果、失敗時対応が記載されておらず、実装変更の確認手順として利用できない。
     cause:
-      type: document
-  - id: F004
-    severity: major
-    rule: vp-ops-operability
-    line: 115
+      type: kata
+      kind: rulebook
+      location: stsd-rulebook.md 第1章「全体方針」（29行目）・第5章「本文要件」（59-69行目）
+  - id: F006
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 21
     anchor: >-
-      `M-01` の運用案では、運用担当が試行中の記録と実行の生存を別に確認し、開始時刻・予定時刻・結果値、委譲先の通知、取得できた履歴を証跡候補として ARC に調査を依頼する。生存確認ができない場合の再実行・結果補正の可否と
-      PM へのエスカレーションは PO の判断対象であり、自動検知の閾値や確定した復旧手順はまだない。
-    message: 試行記録後に例外終了して `running` 相当で残った routine の検知方法、確認証跡、再試行または結果補正の手順、実施担当、問い合わせ・エスカレーション先を定義する必要がある。
-    message_ja: 試行記録後に例外終了して `running` 相当で残った routine の検知方法、確認証跡、再試行または結果補正の手順、実施担当、問い合わせ・エスカレーション先を定義する必要がある。
+      判定・更新規則の実装エビデンスは `src/routine/routine.ts`、型と実行機会の選択の実装エビデンスは `src/routine/definition.ts`
+      である。定期処理定義・実行状態・実行履歴の項目の業務的な意味は [[bdd-routine-definition|業務データ辞書（定期処理定義・実行状態）]]
+      を正とし、本書と照合済みである（`M-04`）。本書で採用した現行動作の決定根拠は第 6 章に示す。
+    message: >-
+      Frontmatter の `based_on` は `prj-0001:bdd-routine-definition` としている一方、本文では
+      `[[bdd-routine-definition|業務データ辞書（定期処理定義・実行状態）]]` と接頭辞なしで参照しており、文書内の参照 ID 表記に矛盾があるため統一する必要がある。
+    message_ja: >-
+      Frontmatter の `based_on` は `prj-0001:bdd-routine-definition` としている一方、本文では
+      `[[bdd-routine-definition|業務データ辞書（定期処理定義・実行状態）]]` と接頭辞なしで参照しており、文書内の参照 ID 表記に矛盾があるため統一する必要がある。
     cause:
       type: document
 done_criteria:
-  satisfied: 4
+  satisfied: 5
   total: 5
-  unsatisfied:
-    DC-002:
-      - PO
   detail_ref: stsd-routine-run-grade-criteria
+size_metrics:
+  characters: 7599
+  sample: specdojo:stsd-sample
+  sample_characters: 3184
+  sample_ratio: 2.39
+  previous_characters: 7640
+  growth_ratio: 0.99
+  operations_characters: 0
+  operations_ratio: 0

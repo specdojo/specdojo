@@ -2,12 +2,12 @@
 id: stsd-routine-run-grade-criteria
 document: stsd-routine-run
 path: docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md
-graded_at: "2026-11-05T15:20:26.823Z"
-graded_by: sol-review-executor
-content_hash: 21e215665be348c1b169e24944feb5b7bd125a1587f630cc0f7518d2086747ec
+graded_at: "2026-12-05T00:41:56.113Z"
+graded_by: neon-review-executor
+content_hash: a778fab7710aaf711a68eb83287a2c463e6300e9b32c793ac6cef9eb6ca4e42e
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -21,10 +21,7 @@ criteria:
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: unsatisfied
-    reason: >-
-      Business approval explicitly requires resolution of M-01–M-04, including recovery, overlap, legacy-record
-      handling, and reconciliation with the missing business dictionary.
+    status: satisfied
   - id: DC-003
     text: 状態遷移実装の基礎として参照できること
     roles:

@@ -89,7 +89,7 @@ export const STRATEGY_PHASE_SETS: Record<string, StrategyPhaseDefinition[]> = {
   "bootstrap-pass": [
     {
       id: "bootstrap",
-      name: "代表成果物・実践の型の初期整備",
+      name: "代表成果物・型の初期整備",
       task_suffix: "005",
       duration_days: 0.5,
       execution: "agent",
@@ -97,7 +97,7 @@ export const STRATEGY_PHASE_SETS: Record<string, StrategyPhaseDefinition[]> = {
       approach: "bootstrap",
       pipeline: EXPERT_PIPELINE,
       description:
-        "実践の型の作成条件から要否を判断し、代表成果物と必要な rulebook / recipe / sample / template を" +
+        "型の作成条件から要否を判断し、代表成果物と必要な rulebook / recipe / sample / template を" +
         "同じタスクで初期整備する。不要な3種は rulebook frontmatter へ not-needed と宣言し、必要な一式の構造・" +
         "用語・粒度を整合させる。代表が既存なら型との整合に必要な範囲だけ直し、業務判断は確定しない。" +
         "判断できない前提は推測せず result に残す。\n\n" +
@@ -138,7 +138,7 @@ export const STRATEGY_PHASE_SETS: Record<string, StrategyPhaseDefinition[]> = {
   "guided-pass": [
     {
       id: "draft",
-      name: "草案作成（実践の型に沿う）",
+      name: "草案作成（型に沿う）",
       task_suffix: "020",
       duration_days: 0.5,
       execution: "agent",
@@ -147,7 +147,7 @@ export const STRATEGY_PHASE_SETS: Record<string, StrategyPhaseDefinition[]> = {
       pipeline: NORMAL_PIPELINE,
       description:
         "必要と宣言され、整備済みの rulebook / recipe / sample / template に沿って草案を作成する。" +
-        "利用可能な実践の型を正本とし、根拠を確認できない内容は書かずに result へ確認事項として残す。",
+        "利用可能な型を正本とし、根拠を確認できない内容は書かずに result へ確認事項として残す。",
     },
   ],
   "recipe-guided-pass": [
@@ -176,7 +176,7 @@ export const STRATEGY_PHASE_SETS: Record<string, StrategyPhaseDefinition[]> = {
       approach: "freeform",
       pipeline: EXPERT_PIPELINE,
       description:
-        "基準にできる実践の型が無い状態で草案を作成する。成果物カタログの done_criteria、対応 schema、" +
+        "基準にできる型が無い状態で草案を作成する。成果物カタログの done_criteria、対応 schema、" +
         "既存の類似成果物を根拠にし、参考にした文書と決めきれなかった論点を result に明示する。",
     },
   ],
@@ -195,7 +195,7 @@ export const STRATEGY_PHASE_SETS: Record<string, StrategyPhaseDefinition[]> = {
       approach: "fully-guided",
       pipeline: NORMAL_PIPELINE,
       description:
-        "整備済みの実践の型と先行・隣接成果物を参照し、既存の草案を保守的に磨き込む。責務境界と depends_on に" +
+        "整備済みの型と先行・隣接成果物を参照し、既存の草案を保守的に磨き込む。責務境界と depends_on に" +
         "沿った情報の受け渡しを確認し、不足や不整合だけを最小限修正して done_criteria を満たす状態へ整える。",
     },
   ],
@@ -225,7 +225,7 @@ export const STRATEGY_PHASE_SETS: Record<string, StrategyPhaseDefinition[]> = {
       approach: "fully-guided",
       pipeline: NORMAL_PIPELINE,
       description:
-        "完成版を変更せず、実践の型と done_criteria、先行成果物との整合を照合する。判定結果と修正対象候補を" +
+        "完成版を変更せず、型と done_criteria、先行成果物との整合を照合する。判定結果と修正対象候補を" +
         "根拠付きで review result に記録する。",
     },
   ],

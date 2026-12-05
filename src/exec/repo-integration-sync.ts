@@ -1,5 +1,5 @@
-import { existsSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { productIntegrationTarget } from "./task-repos.js";
 import { abortMerge } from "./worktree-ops.js";
 import { gitOutput, gitResult, type ExecWorktree } from "./worktree.js";
@@ -17,6 +17,15 @@ export type IntegrationTargetSyncStatus = "merged" | "up-to-date" | "skipped";
 // Combines both sides of a conflicted file: the exec branch content and the integration target
 // content. Throwing aborts the sync and leaves the exec branch unchanged.
 export type IntegrationConflictResolver = (execContent: string, targetContent: string) => string;
+
+// Combines an uncommitted worktree file with the merged HEAD. `base` is the file at the original
+// HEAD and `head` at the merged HEAD (undefined when absent). Throwing aborts the sync and restores
+// the original worktree.
+export type UncommittedChangeResolver = (contents: {
+  base: string | undefined;
+  head: string | undefined;
+  worktree: string;
+}) => string;
 
 export type IntegrationTargetSync = {
   repo: string;
@@ -105,34 +114,92 @@ function classifyTrackedStashedUntrackedPaths(
   return { identical, conflicting };
 }
 
+// PJR-XQHG: an uncommitted worktree file kept out of the stash and the merge. `content` is
+// undefined when the worktree deleted the file.
+type SetAsidePath = { path: string; content: Buffer | undefined };
+
+function isUnderAnyPath(path: string, prefixes: readonly string[]): boolean {
+  return prefixes.some((prefix) => {
+    const normalized = prefix.replace(/\/+$/u, "");
+    return path === normalized || path.startsWith(`${normalized}/`);
+  });
+}
+
+function writeSetAsidePath(cwd: string, path: string, content: Buffer | string | undefined): void {
+  const file = resolve(cwd, path);
+  if (content === undefined) {
+    rmSync(file, { force: true });
+    return;
+  }
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, content);
+}
+
+// Save the worktree content of `paths` and return them to HEAD so that neither the stash nor the
+// merge sees them. The caller writes them back after the merge.
+function setAsideWorktreePaths(cwd: string, paths: readonly string[]): SetAsidePath[] {
+  const entries = paths.map((path) => {
+    const file = resolve(cwd, path);
+    return { path, content: existsSync(file) ? readFileSync(file) : undefined };
+  });
+  const tracked = paths.filter((path) => hasPathAt(cwd, "HEAD", path));
+  if (tracked.length > 0) {
+    gitOutput(cwd, ["restore", "--source=HEAD", "--staged", "--worktree", "--", ...tracked]);
+  }
+  for (const path of paths.filter((candidate) => !tracked.includes(candidate))) {
+    gitResult(cwd, ["rm", "--cached", "--quiet", "--ignore-unmatch", "--", path]);
+    rmSync(resolve(cwd, path), { force: true });
+  }
+  return entries;
+}
+
+function fileAt(cwd: string, ref: string, path: string): string | undefined {
+  return hasPathAt(cwd, ref, path) ? gitOutput(cwd, ["show", `${ref}:${path}`]) : undefined;
+}
+
 function restoreOriginalWorktree(params: {
   cwd: string;
   repo: string;
   originalHead: string;
-  stash: StashedWorktree;
+  stash: StashedWorktree | undefined;
+  setAside: readonly SetAsidePath[];
   reason: string;
 }): never {
+  const preserved = params.stash
+    ? `; executor changes remain preserved in stash ${params.stash.oid}`
+    : "";
   const reset = gitResult(params.cwd, ["reset", "--hard", params.originalHead]);
-  if (reset.status === 0 && params.stash.untrackedPaths.length > 0) {
+  if (reset.status === 0 && params.stash && params.stash.untrackedPaths.length > 0) {
     gitResult(params.cwd, ["clean", "-d", "-f", "--", ...params.stash.untrackedPaths]);
   }
   if (reset.status !== 0) {
     const detail = gitFailure(reset) || `exit ${reset.status ?? "unknown"}`;
     throw new Error(
-      `${params.repo}: ${params.reason}; failed to restore the original HEAD: ${detail}; ` +
-        `executor changes remain preserved in stash ${params.stash.oid}`,
+      `${params.repo}: ${params.reason}; failed to restore the original HEAD: ${detail}${preserved}`,
     );
   }
-  const restored = applyStashedWorktree(params.cwd, params.stash.oid);
-  if (restored.status !== 0) {
-    const detail = gitFailure(restored) || `exit ${restored.status ?? "unknown"}`;
-    throw new Error(
-      `${params.repo}: ${params.reason}; failed to restore executor changes: ${detail}; ` +
-        `executor changes remain preserved in stash ${params.stash.oid}`,
-    );
+  if (params.stash) {
+    const restored = applyStashedWorktree(params.cwd, params.stash.oid);
+    if (restored.status !== 0) {
+      const detail = gitFailure(restored) || `exit ${restored.status ?? "unknown"}`;
+      throw new Error(
+        `${params.repo}: ${params.reason}; failed to restore executor changes: ${detail}${preserved}`,
+      );
+    }
+    dropStash(params.cwd, params.stash.oid);
   }
-  dropStash(params.cwd, params.stash.oid);
+  for (const entry of params.setAside) writeSetAsidePath(params.cwd, entry.path, entry.content);
   throw new Error(`${params.repo}: ${params.reason}`);
+}
+
+// `git stash apply --quiet` prints nothing on a conflict; name the conflicted files instead.
+function stashApplyFailure(cwd: string, result: ReturnType<typeof gitResult>): string {
+  const conflicted = zeroSeparated(cwd, ["diff", "--name-only", "--diff-filter=U", "-z"]);
+  const output = gitFailure(result);
+  if (conflicted.length > 0) {
+    return `conflicting files: ${conflicted.join(", ")}` + (output ? ` (${output})` : "");
+  }
+  return output || `exit ${result.status ?? "unknown"}`;
 }
 
 /**
@@ -143,6 +210,12 @@ function restoreOriginalWorktree(params: {
  * write the resolver's combination of both sides (when either side deleted the file, the target
  * side is taken). Any other committed conflict aborts the merge. If restoring the stash conflicts,
  * the merge commit is rolled back and the executor changes are restored on the original HEAD.
+ *
+ * PJR-XQHG: uncommitted changes under `runnerOwnedPaths` (the runner's records of the run, as
+ * repository-relative files or directories) stay out of the stash and the merge and are written
+ * back unchanged after it; their committed conflicts take the target side. Uncommitted changes on
+ * `uncommittedResolvers` paths stay out the same way and are written back as the resolver's
+ * combination with the merged HEAD.
  */
 export function syncWorktreeWithIntegrationTarget(params: {
   repo: string;
@@ -152,12 +225,33 @@ export function syncWorktreeWithIntegrationTarget(params: {
   theirsPaths?: readonly string[];
   oursPaths?: readonly string[];
   resolvedPaths?: ReadonlyMap<string, IntegrationConflictResolver>;
+  runnerOwnedPaths?: readonly string[];
+  uncommittedResolvers?: ReadonlyMap<string, UncommittedChangeResolver>;
 }): IntegrationTargetSync {
   const { repo, cwd, target, message } = params;
   if (isAncestor(cwd, target, "HEAD")) return { repo, target, status: "up-to-date" };
 
   const originalHead = gitOutput(cwd, ["rev-parse", "HEAD"]).trim();
-  const stash = stashWorktreeChanges(cwd, repo);
+  const runnerOwned = params.runnerOwnedPaths ?? [];
+  const uncommittedResolvers =
+    params.uncommittedResolvers ?? new Map<string, UncommittedChangeResolver>();
+  const setAside = setAsideWorktreePaths(
+    cwd,
+    [...dirtyPaths(cwd)]
+      .filter((path) => isUnderAnyPath(path, runnerOwned) || uncommittedResolvers.has(path))
+      .sort(),
+  );
+  let stash: StashedWorktree | undefined;
+  try {
+    stash = stashWorktreeChanges(cwd, repo);
+  } catch (error) {
+    for (const entry of setAside) writeSetAsidePath(cwd, entry.path, entry.content);
+    throw error;
+  }
+  const hasPreserved = stash !== undefined || setAside.length > 0;
+  function restore(reason: string): never {
+    return restoreOriginalWorktree({ cwd, repo, originalHead, stash, setAside, reason });
+  }
 
   const merge = gitResult(cwd, [
     "merge",
@@ -171,15 +265,16 @@ export function syncWorktreeWithIntegrationTarget(params: {
   if (merge.status !== 0 && !mergeInProgress(cwd)) {
     const output = gitFailure(merge);
     const reason = `cannot merge ${target} into the exec branch` + (output ? `: ${output}` : "");
-    if (stash) {
-      restoreOriginalWorktree({ cwd, repo, originalHead, stash, reason });
-    }
+    if (hasPreserved) restore(reason);
     throw new Error(`${repo}: ${reason}`);
   }
 
   try {
     const conflicted = zeroSeparated(cwd, ["diff", "--name-only", "--diff-filter=U", "-z"]);
-    const theirs = new Set(params.theirsPaths ?? []);
+    const theirs = new Set([
+      ...(params.theirsPaths ?? []),
+      ...conflicted.filter((path) => isUnderAnyPath(path, runnerOwned)),
+    ]);
     const ours = new Set(params.oursPaths ?? []);
     const resolvers = params.resolvedPaths ?? new Map<string, IntegrationConflictResolver>();
     const unexpected = conflicted.filter(
@@ -213,14 +308,8 @@ export function syncWorktreeWithIntegrationTarget(params: {
     gitOutput(cwd, ["commit", "--no-verify", "-m", message]);
   } catch (error) {
     if (mergeInProgress(cwd)) abortMerge(cwd);
-    if (stash) {
-      restoreOriginalWorktree({
-        cwd,
-        repo,
-        originalHead,
-        stash,
-        reason: error instanceof Error ? error.message.replace(`${repo}: `, "") : String(error),
-      });
+    if (hasPreserved) {
+      restore(error instanceof Error ? error.message.replace(`${repo}: `, "") : String(error));
     }
     throw error;
   }
@@ -228,15 +317,10 @@ export function syncWorktreeWithIntegrationTarget(params: {
   if (stash) {
     const trackedUntracked = classifyTrackedStashedUntrackedPaths(cwd, stash);
     if (trackedUntracked.conflicting.length > 0) {
-      restoreOriginalWorktree({
-        cwd,
-        repo,
-        originalHead,
-        stash,
-        reason:
-          `uncommitted executor changes conflict with ${target}: ` +
+      restore(
+        `uncommitted executor changes conflict with ${target}: ` +
           `untracked files differ from tracked integration files: ${trackedUntracked.conflicting.join(", ")}`,
-      });
+      );
     }
     if (trackedUntracked.identical.length > 0) {
       const removed = gitResult(cwd, [
@@ -248,41 +332,42 @@ export function syncWorktreeWithIntegrationTarget(params: {
       ]);
       if (removed.status !== 0) {
         const detail = gitFailure(removed) || `exit ${removed.status ?? "unknown"}`;
-        restoreOriginalWorktree({
-          cwd,
-          repo,
-          originalHead,
-          stash,
-          reason: `cannot prepare identical untracked files for restore: ${detail}`,
-        });
+        restore(`cannot prepare identical untracked files for restore: ${detail}`);
       }
     }
     const restored = applyStashedWorktree(cwd, stash.oid);
     if (restored.status !== 0) {
-      const detail = gitFailure(restored) || `exit ${restored.status ?? "unknown"}`;
-      restoreOriginalWorktree({
-        cwd,
-        repo,
-        originalHead,
-        stash,
-        reason: `uncommitted executor changes conflict with ${target}: ${detail}`,
-      });
+      restore(
+        `uncommitted executor changes conflict with ${target}: ${stashApplyFailure(cwd, restored)}`,
+      );
     }
     if (trackedUntracked.identical.length > 0) {
       const resolved = gitResult(cwd, ["checkout", "HEAD", "--", ...trackedUntracked.identical]);
       if (resolved.status !== 0) {
         const detail = gitFailure(resolved) || `exit ${resolved.status ?? "unknown"}`;
-        restoreOriginalWorktree({
-          cwd,
-          repo,
-          originalHead,
-          stash,
-          reason: `cannot finish restoring identical untracked files: ${detail}`,
-        });
+        restore(`cannot finish restoring identical untracked files: ${detail}`);
       }
     }
-    dropStash(cwd, stash.oid);
   }
+  for (const entry of setAside) {
+    const resolver = uncommittedResolvers.get(entry.path);
+    if (!resolver || entry.content === undefined) {
+      writeSetAsidePath(cwd, entry.path, entry.content);
+      continue;
+    }
+    let combined: string;
+    try {
+      combined = resolver({
+        base: fileAt(cwd, originalHead, entry.path),
+        head: fileAt(cwd, "HEAD", entry.path),
+        worktree: entry.content.toString("utf8"),
+      });
+    } catch (error) {
+      restore(error instanceof Error ? error.message : String(error));
+    }
+    writeSetAsidePath(cwd, entry.path, combined);
+  }
+  if (stash) dropStash(cwd, stash.oid);
   return { repo, target, status: "merged" };
 }
 
@@ -304,6 +389,12 @@ export function syncTaskWorktreesWithIntegrationTargets(params: {
   projectOursPaths?: readonly string[];
   // project worktree からの相対パス。競合時は exec branch と統合先の内容を resolver で組み合わせる。
   projectResolvedPaths?: ReadonlyMap<string, IntegrationConflictResolver>;
+  // project worktree からの相対パス（ファイルまたはディレクトリ）。runner の実行の記録で、未 commit の
+  // 内容を取り込みの外へ避け、取り込みの後にそのまま戻す（PJR-XQHG）。
+  projectRunnerOwnedPaths?: readonly string[];
+  // project worktree からの相対パス。未 commit の内容を取り込みの外へ避け、取り込み後の HEAD と
+  // resolver で組み合わせて戻す（PJR-XQHG）。
+  projectUncommittedResolvers?: ReadonlyMap<string, UncommittedChangeResolver>;
   // PJR-6RN3: 前回の統合段で統合済み（merged / unchanged）と記録されたプロダクト名。
   integratedProducts?: ReadonlySet<string>;
 }): IntegrationTargetSync[] {
@@ -357,6 +448,8 @@ export function syncTaskWorktreesWithIntegrationTargets(params: {
       theirsPaths: params.projectTheirsPaths,
       oursPaths: params.projectOursPaths,
       resolvedPaths: params.projectResolvedPaths,
+      runnerOwnedPaths: params.projectRunnerOwnedPaths,
+      uncommittedResolvers: params.projectUncommittedResolvers,
     }),
   );
   return synced;

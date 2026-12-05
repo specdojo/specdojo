@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-t8ep-grade-commit-pipeline-deletion
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: low
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-03T13:41:14Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-03T16:56:26Z"
+  conclusion: grade run --commit が、git に入っていた途中の状態のファイルの削除を、その文書の結果と同じ commit に入れるようにした。cdt-sample の grade で、cdt-sample-a0374cb5bf51.json の削除が結果と一緒に commit され、作業ツリーに削除が残らないことを確かめた
   derived_from:
     - PJR-2QBJ
 ---
@@ -39,14 +41,32 @@ grade run --commit は grade の結果を commit するが、終わって消し�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                             | 担当 | 状態 | メモ                                                                          |
+| --- | -------------------------------- | ---- | ---- | ----------------------------------------------------------------------------- |
+| 1   | 完了時の削除と commit 対象を修正 | DEV  | done | 対象文書の JSON を commit 前に削除し、再開用の対象パスにも保存する            |
+| 2   | 統合テストとコマンド説明を更新   | DEV  | done | 追跡の有無、旧形式・分離保存、再開、hook 失敗、無関係な変更の保持を対象にする |
+| 3   | 整形・文書検査                   | DEV  | done | Prettier、markdownlint、履歴リンク、catalog 検証、register build が成功       |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 実施内容
+
+- `src/grade/pipeline-state.ts` の文書別パス算出を共有し、`src/grade/run.ts` がそのパスだけを `commitPaths` に保存する。完了時の JSON 削除を commit 前へ移し、追跡されている削除を結果・criteria と同じ commit に含める。未追跡の JSON は削除後に Git の変更がないため commit 対象にならない。
+- 同じ run ID の再開時も commit 前に JSON を削除する。以前の run 記録に結果・criteria しか保存されていない場合も、その文書の JSON パスを補う。
+- `tests/src/grade/commit.integration.test.ts` に実 Git の回帰ケースを追加した。追跡済みの削除が commit に入り、index と作業ツリーに残らないこと、未追跡の削除では結果・criteria だけが commit されることを検査する。旧 3 段構成と分離保存、評価し直さない再開、hook 失敗後の再開、別文書の staged 削除と無関係な staged・未 staged 内容の保持も検査する。
+- [[specdojo:command-reference|CLIコマンドリファレンス]] の `grade run --commit` の対象を更新した。
+
+### 検証・申し送り
+
+- executor の Prettier、変更した Markdown の markdownlint、`npm run validate:history-links`、`node --import tsx tools/catalog-validate-if-configured.mjs`、`node --import tsx src/specdojo.ts register build --project prj-0001`、`git diff --check` が成功した。catalog 検証は既存の参照先などの警告があるが終了コード 0。
+- 親 runner が `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run test:integration` を含む指定済みの検査を実行する。executor は同じ検査を重複実行せず、追加した統合テストの実行結果は親の evidence で確認する。
+
+### CHANGELOG に書く事項
+
+- 区分: 修正（v0.12.0 には含めず、次回リリース時に反映）。`CHANGELOG.md` は変更していない。
+- 行の文案: `grade run --commit` が、完了時に削除した対象文書の追跡済み pipeline JSON を、結果と criteria と同じ commit に含めるようにしました。削除が作業ツリーに残りません（PJR-T8EP）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]（grade の保存先・再開・commit 範囲）
+- [[sysd-cross-cutting-policy|SpecDojo システム設計横断ルール]]（保存状態の保護と再試行の境界）

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  emptyExecutorRunFailure,
   executorOutcomeFailure,
+  knownNoOutputLines,
   noProductChangeWarnings,
   targetedProductRepos,
   toolPermissionDenials,
@@ -131,5 +133,99 @@ describe("noProductChangeWarnings", () => {
       "PJR-ZZ99 (register, waiting): no product changes in app1",
       "T-1 (blocked): no product changes in app2",
     ]);
+  });
+});
+
+describe("emptyExecutorRunFailure", () => {
+  const AGY_STDERR =
+    'jetski: no output produced — a tool required the "command" permission that headless mode cannot prompt for, so it was auto-denied';
+  const HINT = "specdojo exec run --register PJR-AB12 --worktree --resume --resume-from executor";
+
+  it("rejects an edit run without changes or final message and quotes the known stderr", () => {
+    const reason = emptyExecutorRunFailure({
+      mode: "edit",
+      evidence: { changes: [], attempt_changes: [], final_message: "" },
+      stderr: `loading\n${AGY_STDERR}\n`,
+      resumeHint: HINT,
+    });
+
+    expect(reason).toBe(
+      "executor produced no changes and no output (0 changed files, empty final_message); " +
+        `provider stderr: ${AGY_STDERR}; next: ${HINT}`,
+    );
+  });
+
+  it("states that no known stderr was found when the provider printed none", () => {
+    const reason = emptyExecutorRunFailure({
+      mode: undefined,
+      evidence: { changes: [], final_message: "  " },
+      stderr: "",
+      resumeHint: HINT,
+    });
+
+    expect(reason).toMatch(
+      /^executor produced no changes and no output .*; no known provider stderr; next: /u,
+    );
+  });
+
+  it("passes a run whose final message explains that nothing needed to change", () => {
+    const reason = emptyExecutorRunFailure({
+      mode: "edit",
+      evidence: { changes: [], final_message: "変える必要が無かった。" },
+      stderr: AGY_STDERR,
+      resumeHint: HINT,
+    });
+
+    expect(reason).toBeUndefined();
+  });
+
+  it("passes a run that changed files during this attempt", () => {
+    const reason = emptyExecutorRunFailure({
+      mode: "edit",
+      evidence: {
+        changes: [],
+        attempt_changes: [{ path: "docs/a.md", status: " M" }],
+        final_message: "",
+      },
+      stderr: "",
+      resumeHint: HINT,
+    });
+
+    expect(reason).toBeUndefined();
+  });
+
+  it("uses the attempt delta, not changes left by an earlier attempt", () => {
+    const reason = emptyExecutorRunFailure({
+      mode: "edit",
+      evidence: {
+        changes: [{ path: "docs/a.md", status: " M" }],
+        attempt_changes: [],
+        final_message: "",
+      },
+      stderr: "",
+      resumeHint: HINT,
+    });
+
+    expect(reason).toMatch(/^executor produced no changes and no output/u);
+  });
+
+  it("does not apply to review runs", () => {
+    const reason = emptyExecutorRunFailure({
+      mode: "review",
+      evidence: { changes: [], final_message: "" },
+      stderr: "",
+      resumeHint: HINT,
+    });
+
+    expect(reason).toBeUndefined();
+  });
+});
+
+describe("knownNoOutputLines", () => {
+  it("returns distinct agy no-output lines and ignores unrelated stderr", () => {
+    const line = "jetski: no output produced — auto-denied";
+
+    expect(knownNoOutputLines(`warning: slow\n${line}\n${line}\n`)).toEqual([line]);
+    expect(knownNoOutputLines("Error: permission denied\n")).toEqual([]);
   });
 });

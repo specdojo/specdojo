@@ -2,9 +2,9 @@
 id: cdfd-register-grade-criteria
 document: cdfd-register
 path: docs/ja/product/010-business-specs/010-data-flow/cdfd-register.md
-graded_at: "2026-12-01T19:52:46.613Z"
+graded_at: "2026-12-03T15:44:23.065Z"
 graded_by: sol-review-executor
-content_hash: 7e3d7dcd75887084280c839a7eba64588c48a8568a7806224c4f6fc6278ba13d
+content_hash: b7b0bbb6a08165d733b53edbc80d7568b0dad49e615abff65651046b21adce7c
 summary:
   satisfied: 3
   unsatisfied: 1
@@ -28,7 +28,7 @@ criteria:
       - ARC
     viewpoint: vp-arc-document-structure
     status: unsatisfied
-    reason: E-02-04 が状態変更の許否条件を再掲しており、STSD への参照に留まっていない。
+    reason: E-02-04 が状態変更の許否条件を列挙しており、STSD への参照に留まっていない。
   - id: DC-004
     text: ID の競合、必須項目の不足、同期の失敗など、後続の対応を変える主要例外の検出条件と再開条件が判定できること
     roles:

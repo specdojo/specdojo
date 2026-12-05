@@ -32,7 +32,7 @@ members:
     focus:
       - 作業順序・参加負荷の調整と業務・利用者確認
       - 実装・データ設計と技術的な是正判断
-    scheduler_strategy: dependency-first
+    scheduler_strategy: fifo
     note: 管理・業務確認・開発を兼務する。利用者の確認と QE の照合を受け、作業記録と判断記録を分ける。作業は放課後と週末に限る。
   - nickname: peer-reviewer
     display_name: 同行レビュー担当

@@ -5,25 +5,25 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-register-resume-
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 92
-graded_at: "2026-11-30T17:31:33.076Z"
-graded_by: opus-review-executor
-content_hash: 910a69ff65fa3d2fd97ea26b78c8e00689f0dcd0ed6ad9283159686c69ef63be
+score: 91
+graded_at: "2026-12-04T17:00:27.483Z"
+graded_by: sol-review-executor
+content_hash: e5212b7d3bb5549c0480167d89b040acc16198472f16a4c4f98ea456432086ad
 source_hashes:
   catalog-entry: 8214c40e801b596e041ded2250d101d9884c743e6d33f983e551366b226d4c6a
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
     score: 100
   planning:
-    score: 92
+    score: 83
   business:
     score: 92
   consistency:
@@ -50,8 +50,8 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 3
     score: 75
@@ -121,10 +121,26 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 8
-  note: 0
+  minor: 11
+  note: 1
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 55
+    anchor: >-
+      監査だけなら `S-01` → `S-05`、識別復旧は `S-02` を追加し、終了済み項目の再開は `S-03` → `S-04`、活動中の中断実行は `S-03` を省いて `S-04` へ進む。再開しない判断でも
+      `S-05` へ進む。実行再開では最新 run の必要記録が欠けても古い run へ遡って代用せず、記録の復旧を求める。個別番号の対応は [[bps-register-required|登録簿・必須プロセス]] の `U-01`
+      と同じく未確定である。
+    message: >-
+      前回の「個別番号の留保を本書の未決事項に載せていない」という問題は U-02 の追加で解消したが、55行は現在の bps-register-required に存在しない U-01
+      を未確定の根拠として参照しているため、この参照を本書の U-02 と現在の照合結果に置き換える。
+    message_ja: >-
+      前回の「個別番号の留保を本書の未決事項に載せていない」という問題は U-02 の追加で解消したが、55行は現在の bps-register-required に存在しない U-01
+      を未確定の根拠として参照しているため、この参照を本書の U-02 と現在の照合結果に置き換える。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-pm-control-reporting
     line: 90
@@ -136,18 +152,18 @@ findings:
     message_ja: U-01 は決定の担当と期限を登録簿で追う前提だが、引き継ぎ先の PJR 個票が示されておらず、bps-register-required の U-01 が PJR-AK5V を示すのと揃っていないため、追跡先の項目を明記する。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-ba-requirements-completeness
     line: 50
     anchor: >-
-      | `S-02`      | `P-02`        | PM                            | 不整合と復旧案               |
+      | `S-02`      | -（`U-02`）   | PM                            | 不整合と復旧案               |
       識別復旧が必要な場合、対象と移動先・参照への影響を事前確認し、個票と履歴・参照を整合させる               | 旧 ID と新 ID の対応が履歴に残り、対象と参照を一意に追える | `E-03` |
     message: S-02 は担当を PM としているが、U-01（90行）では対象選定を「担当者」が判断するとしており、ID 重複時の移動対象を誰が判断し誰が記帳するかが区別されていないため、判断主体を明記する。
     message_ja: S-02 は担当を PM としているが、U-01（90行）では対象選定を「担当者」が判断するとしており、ID 重複時の移動対象を誰が判断し誰が記帳するかが区別されていないため、判断主体を明記する。
     cause:
       type: document
-  - id: F003
+  - id: F004
     severity: minor
     rule: vp-arc-cross-document-consistency
     line: 26
@@ -164,7 +180,48 @@ findings:
       不成立時の扱い）を経由する旨を明記する。
     cause:
       type: document
-  - id: F004
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 8
+    anchor: >-
+      - プロセス領域: Plan の登録簿定義（`P-02`）の終了・再開判断（`P-02-04`）と、履歴の監査・ID の復旧（`U-02`）。境界は [[cdfd-overview|全体概要]]、個別プロセスは
+      [[cdfd-register|概念データフロー図（プロセスグループ別）: register 系]]、実行サイクルとの受け渡しは [[cdfd-uc-register|登録簿起票から完了まで]] を参照する。
+    message: >-
+      docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml は本書の再開・履歴監査・識別復旧を P-02-01
+      のフローとする一方、本書は再開を P-02-04、監査・識別復旧を対応なしとするため、カタログとの差を U-02 の影響範囲に含めて整合させる。
+    message_ja: >-
+      docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml は本書の再開・履歴監査・識別復旧を P-02-01
+      のフローとする一方、本書は再開を P-02-04、監査・識別復旧を対応なしとするため、カタログとの差を U-02 の影響範囲に含めて整合させる。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 52
+    anchor: >-
+      | `S-04`      | `P-02-04`     | PM（実行再開の記帳は runner） | 再開判断、現在値、実行記録   |
+      終了済みなら旧結論を保持して再開を記録する。中断実行なら最新の実行と保持成果を確認して実行サイクルへ渡す | 再開理由と対象、または再開を見送った理由が残る             | `E-02` |
+    message: >-
+      cdfd-register の P-02-04 は終了済み項目の再評価を対象とするが、本書の S-04 は活動中項目の中断実行の再開も P-02-04
+      に対応付けているため、項目再開と実行再開の対応先を分け、実行再開の対応先が未確定なら U-02 に追記する。
+    message_ja: >-
+      cdfd-register の P-02-04 は終了済み項目の再評価を対象とするが、本書の S-04 は活動中項目の中断実行の再開も P-02-04
+      に対応付けているため、項目再開と実行再開の対応先を分け、実行再開の対応先が未確定なら U-02 に追記する。
+    cause:
+      type: document
+  - id: F007
+    severity: note
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 登録簿・再開・監査・ID復旧"
+    message: >-
+      大きさの指標: 文書の運用・検証の章が本文の 20%（979 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+    message_ja: >-
+      大きさの指標: 文書の運用・検証の章が本文の 20%（979 字）を占め、上限（minor 20%・major
+      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+  - id: F008
     severity: minor
     rule: vp-arc-single-responsibility
     line: 26
@@ -175,7 +232,7 @@ findings:
     message_ja: 項目再開と ID・参照の復旧は確定する成果と変更理由が独立しうるのに、両起点が一つの確認結果へ収束する根拠が一文だけのため、一文書にまとめる理由を補うか、境界候補（再開と識別復旧）をカタログの見直し材料として残す。
     cause:
       type: document
-  - id: F005
+  - id: F009
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 17
@@ -192,7 +249,7 @@ findings:
       の参照に留めるか、実装照合は実行記録側へ移す。
     cause:
       type: document
-  - id: F006
+  - id: F010
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 90
@@ -204,7 +261,7 @@ findings:
     message_ja: 未決事項が template の表形式（論点・影響する章・ステップ・当面の扱い）でなく箇条書きであり、影響する章・ステップの欄が分かれていないため、template の表に揃える。
     cause:
       type: document
-  - id: F007
+  - id: F011
     severity: minor
     rule: vp-ux-readability
     line: 73
@@ -215,7 +272,7 @@ findings:
     message_ja: E-02 は記録不足・同期競合・再開後の再失敗の三事象を一行に混在させ、処置と再開条件も「拒否と待機を区別する」と併記しているため、事象ごとに停止範囲と再開条件の対応が読み取りにくく、行を分けるか対応を明示する。
     cause:
       type: document
-  - id: F008
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
     line: 82
@@ -235,9 +292,11 @@ done_criteria:
   total: 5
   detail_ref: bps-register-resume-audit-grade-criteria
 size_metrics:
-  characters: 4603
+  characters: 4953
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.21
-  operations_characters: 740
-  operations_ratio: 0.16
+  sample_ratio: 1.3
+  previous_characters: 4603
+  growth_ratio: 1.08
+  operations_characters: 979
+  operations_ratio: 0.2

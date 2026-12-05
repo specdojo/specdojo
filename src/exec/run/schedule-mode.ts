@@ -11,6 +11,7 @@ import {
 import { buildInitialStateFromStrategy } from "../schedule/initial.js";
 import { scheduleTrackNames } from "../schedule/gantt-chart-scope.js";
 import { readReadySnapshot } from "../schedule/ready.js";
+import { resolveSchedulerStrategy } from "../core.js";
 import { specdojoRootDir } from "../../shared/specdojo-config.js";
 import { type ReadyTaskView, type ScheduleIndex } from "../types.js";
 import { type CurrentState } from "../types.js";
@@ -117,6 +118,8 @@ export async function rebuildStaleGeneratedTracksForCycle(
 }
 
 export async function runBatchMode(opts: RunOpts): Promise<void> {
+  // Validate before reading derived views, even if there are no Ready candidates.
+  const strategy = resolveSchedulerStrategy(opts, "");
   const resolvedPaths = resolveProjectPaths({ project: opts.project });
   activateResolvedProjectPaths(resolvedPaths);
   const { schedulePath, executionPath, catalogPath, rolesPath, viewpointsPath, projectContext } =
@@ -159,7 +162,6 @@ export async function runBatchMode(opts: RunOpts): Promise<void> {
   const loop = !!opts.loop;
   const maxRounds = opts.maxRounds ? Math.max(1, parseInt(opts.maxRounds, 10) || 1) : null;
   const dryRun = !!opts.dryRun;
-  const strategy = opts.strategy ?? "critical-first";
   const scopeGate = new ChangeScopeGate(
     executionPath,
     parseUnknownScopePolicy(opts.unknownScope),
@@ -203,10 +205,7 @@ export async function runBatchMode(opts: RunOpts): Promise<void> {
     }
 
     const readySnapshot = readReadySnapshot(readyJsonPath);
-    const strategyIds: string[] =
-      strategy === "fifo"
-        ? readySnapshot.strategies.fifo.ordered_task_ids
-        : readySnapshot.strategies["critical-first"].ordered_task_ids;
+    const strategyIds = readySnapshot.strategies[strategy].ordered_task_ids;
 
     const taskMap = new Map(readySnapshot.tasks.map((t) => [t.id, t]));
     // Filter every snapshot before preparation, so setup failures and loop refills cannot

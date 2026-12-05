@@ -1,0 +1,36 @@
+PJR-ZPT3 の検査を作り直しました。実装は終わっていますが、型検査・ESLint・単体テストの全件・`lint:md` の結果は、このあと親の runner が流す検査で決まります。
+
+**作り直した理由:** 個票の作業内容はすべて `done` でしたが、ルールのファイルもテストもこのブランチにありませんでした。1 回目の実行は統合で個票がぶつかって止まり（個票の `block_reason`）、そのとき実装が統合先に入らなかったと見ています。そこで個票に書かれた設計のまま書き直しました。
+
+**検査の中身:**
+- 文書サイトは `config.mts` で `attrs` を指定していないため、VitePress が markdown-it-attrs を既定の設定（区切りは `{` と `}`、属性名の制限なし）で読み込みます。
+- 新しいルール MD062（`no-trailing-attribute-braces`）は、markdown-it-attrs と同じ判定で、次の 2 つを見つけます。コードの書式の中は対象外です。
+  - 表のセル・箇条書き・段落・見出しの行末の `{...}`
+  - 強調・リンク・インラインコード・画像のすぐ後ろの `{...}`
+- 見つけたときは、ファイルと行と「コードの書式で囲むか、波括弧の後ろに文字を続ける」という直し方を示し、終了コード 1 で止まります。
+- このルールを `specdojo-docs-lint markdownlint` に足したので、`lint:md`・`lint:md:changed`・pre-commit の `markdown` のどれでも流れます。登録簿の commit（`src/register/register.ts`）は `--no-verify` を付けないので、個票も pre-commit で検査されます。`lefthook.yml` は変えていません。
+- runner が result を書く前の検査（`src/exec/result-markdownlint.ts`）にも MD062 を足し、reporter へ返す直し方の文も足しました。
+
+**今のリポジトリでの結果:**
+- 全 Markdown に流すと、03EC の個票の表の 3 行（47・54・63 行）だけが見つかりました。この 3 行はコードの書式にして直し、直したあとは 0 件です。
+- ビルドを止めた修正前（7bf71a1e50 の直前）の 03EC の個票に流すと、`StringContaining{…}` の行を含む 5 件が見つかりました。
+
+**テスト:** `tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts` を足し、result の検査のテストにも MD062 の例を 1 つ足しました。関係する 3 つのテストファイルは 21 件すべて通っています。
+
+**片づけられなかった作業用ファイル:** `tmp/` の中のファイルは削除の権限がなく消せませんでした。`tmp/old-03ec.md` は `lint:md` に当たる内容だったので、当たらない短い文に上書きしました。`tmp/dbg.ts` と `tmp/dbg.test.ts` も残っていますが、`tmp/` は commit されず、型検査とテストの対象にも入りません。
+
+**変更したファイル:**
+- `packages/docs-lint/src/markdownlint-rule-no-trailing-attribute-braces.cjs`（新規）
+- `packages/docs-lint/bin/specdojo-docs-lint.js`
+- `src/exec/result-markdownlint.ts`
+- `tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts`（新規）
+- `tests/src/exec/result-markdownlint.test.ts`
+- `docs/ja/specdojo/guides/exec-operation-guide.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-03ec-windows-unit-tests.md`
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md`（2 回目の実行の記録を足し、関連ドキュメントの `_TODO_` を埋めた）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"MD062（`no-trailing-attribute-braces`）を作り直した。1 回目の実装は統合で失われていた。markdownlint の入口と result の書く前の検査に足し、03EC の個票の 3 行をコードの書式にした。単体テストと運用ガイドの記述も足した。リポジトリ全体の検出は 0 件、修正前の 03EC の個票では 5 件を検出した。","handoff":["1 回目の実行（20261204T143602Z-95439695）の実装は、統合が個票の競合で止まったため統合先に残っていなかった。2 回目の実行で同じ設計のまま作り直し、個票の対応結果にその旨を書いた。","_ASSUMPTION_: 登録簿の専用 worktree（`/home/node/.cache/specdojo-sync`）は、自分の checkout の `packages/docs-lint` を使うと見ている。統合のあと、専用ブランチの commit で MD062 が流れるかを確かめ、古ければ `register branch-refresh` で作り直す。","CHANGELOG に書く事項（区分は「追加」）: Markdown の lint（`lint:md`・pre-commit・result の書く前の検査）に MD062（`no-trailing-attribute-braces`）を足した。文書サイトが markdown-it-attrs の属性と読んでビルドを壊す行末の `{...}` を、コードの書式の外で見つけて止める（PJR-ZPT3）。","`tmp/` の作業用ファイル（`tmp/old-03ec.md`・`tmp/dbg.ts`・`tmp/dbg.test.ts`）は削除の権限がなく残った。`tmp/old-03ec.md` は lint に当たらない内容に上書き済み。どれも commit されず、型検査とテストの対象外。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/packages/docs-lint/markdownlint-rule-no-trailing-attribute-braces.test.ts tests/src/exec/result-markdownlint.test.ts tests/packages/docs-lint/markdownlint-rule-no-chinese-glyphs.test.ts","status":"passed","summary":"3 ファイル・21 件すべて通過"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'","status":"passed","summary":"03EC の 3 行を直したあとは MD062 を含め違反 0 件。修正前の 03EC の個票（7bf71a1e50 の直前）では MD062 を 5 件検出した"},{"command":"npx prettier --check (変更した md・cjs・js・ts)","status":"passed","summary":"整形の差分なし"},{"command":"npm run -s validate:history-links","status":"passed","summary":"変更した個票を含め valid"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

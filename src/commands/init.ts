@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import type { Command } from "commander";
+import { warnDeprecated } from "../shared/deprecation.js";
 import { dump, load } from "../shared/yaml.js";
 import { runScaffold, type ProjectSize } from "../catalog/scaffold.js";
 import { runDevcontainerScaffold, type DevcontainerPreset } from "../devcontainer/scaffold.js";
@@ -45,7 +46,7 @@ import {
   writeLocalTmuxScript,
 } from "../init/environment.js";
 
-const PROVIDERS = ["claude", "codex", "opencode", "copilot"] as const;
+const PROVIDERS = ["claude", "codex", "opencode", "copilot", "antigravity"] as const;
 type InitProvider = (typeof PROVIDERS)[number];
 
 const PARENT_VALIDATION_SCRIPTS = {
@@ -167,6 +168,18 @@ function parseDevcontainerPreset(value: string | undefined): DevcontainerPreset 
   );
 }
 
+/** Parse the --devcontainer-preset option, warning about the none / - aliases of minimal. */
+function parseDevcontainerPresetOption(value: string | undefined): DevcontainerPreset | undefined {
+  const normalized = value?.trim().toLowerCase();
+  if (normalized === "none" || normalized === "-") {
+    warnDeprecated(
+      `init --devcontainer-preset ${normalized}`,
+      "Use --devcontainer-preset minimal instead (e.g. `specdojo init --devcontainer --devcontainer-preset minimal`).",
+    );
+  }
+  return parseDevcontainerPreset(value);
+}
+
 function validateProjectId(projectId: string): string {
   if (!/^prj-[0-9]{4,}$/.test(projectId)) {
     throw new Error(`Invalid project ID: ${projectId}. Expected prj-0001 style`);
@@ -231,7 +244,7 @@ export async function collectInitAnswers(
 ): Promise<InitAnswers> {
   if (!prompter) {
     const devcontainer = !!options.devcontainer;
-    const explicitPreset = parseDevcontainerPreset(options.devcontainerPreset);
+    const explicitPreset = parseDevcontainerPresetOption(options.devcontainerPreset);
     const devcontainerPreset = devcontainer
       ? options.devcontainerPreset === undefined
         ? "recommended"
@@ -285,7 +298,7 @@ export async function collectInitAnswers(
     const execDefault = !!options.exec;
     const devcontainerDefault = !!options.devcontainer;
     const lefthookDefault = !!options.lefthook;
-    const explicitDevcontainerPreset = parseDevcontainerPreset(options.devcontainerPreset);
+    const explicitDevcontainerPreset = parseDevcontainerPresetOption(options.devcontainerPreset);
     const providerPrompt = `Orchestrator providers (${PROVIDERS.join(", ")}) [${providerDefault}]: `;
     const projectId = await promptUntilValid(
       prompter,
@@ -875,7 +888,9 @@ export async function runInit(
       ? "orch:opus"
       : firstProvider === "codex"
         ? "orch:sol"
-        : `orch:${firstProvider}`;
+        : firstProvider === "antigravity"
+          ? "orch:flash"
+          : `orch:${firstProvider}`;
   process.stdout.write(
     "Next steps:\n" +
       (firstProvider
@@ -930,7 +945,7 @@ export function registerInitCommand(program: Command): void {
     .option("--no-slidev", "Skip Slidev setup, including with the full preset")
     .option(
       "--devcontainer-preset <name>",
-      "Apply a Dev Container preset when creating it (minimal|recommended|full; none aliases minimal)",
+      "Apply a Dev Container preset when creating it (minimal|recommended|full; none and - are deprecated aliases of minimal)",
     )
     .option("--tmux", "Keep agent sessions with tmux (default with the recommended or full preset)")
     .option("--no-tmux", "Do not set up tmux, including with the recommended or full preset")

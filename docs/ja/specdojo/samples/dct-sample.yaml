@@ -130,7 +130,7 @@ groups:
           - text: 解決アプローチごとに、効果を確かめる方法が記載されていること
             roles: [QE]
             viewpoint: vp-qe-verifiability
-      # 用語集は 1 ページの一覧で足り、専用の実践の型を設けないと判断したため not-needed とする。
+      # 用語集は 1 ページの一覧で足り、専用の型を設けないと判断したため not-needed とする。
       - local_id: prj-glossary
         name: プロジェクト用語集
         kind: control
@@ -140,7 +140,7 @@ groups:
         path: prj-glossary.md
         rulebook: not-needed
         note: つけ・商品区分など店舗の業務用語は glossary ドメインで定義し、本書では重複して定義しない
-      # generated は kind から実践の型を適用しないため、rulebook を書かない。
+      # generated は kind から型を適用しないため、rulebook を書かない。
       - local_id: prj-definition-summary
         name: 定義サマリー
         kind: generated

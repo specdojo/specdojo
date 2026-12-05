@@ -4,38 +4,38 @@ document: bps-planning-catalog-strategy-update
 path: docs/ja/product/010-business-specs/030-business-model/bps-planning-catalog-strategy-update.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: pass
-score: 98
-graded_at: "2026-11-30T18:10:30.517Z"
+verdict: needs-work
+score: 89
+graded_at: "2026-12-04T16:40:23.371Z"
 graded_by: sol-review-executor
-content_hash: 2307ac118edd86cf2da6bc75afa37fc1496a569c2726f9550d7bcbb97febe997
+content_hash: 004c510e71d7c0bb1e42a0832192b96f0d1470ffb3aea79694431476087d0f4e
 source_hashes:
   catalog-entry: 82d65ff68fff34f0b1f54ad1ebf98db80137695fde483c51f337468cbb212a4a
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
     score: 100
   operations:
     score: 94
   planning:
-    score: 100
+    score: 83
   business:
-    score: 100
+    score: 92
   consistency:
-    score: 100
+    score: 63
   architecture:
     score: 100
   usability:
-    score: 100
+    score: 94
   implementation:
     score: 100
   quality:
-    score: 94
+    score: 88
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
@@ -47,11 +47,11 @@ viewpoints:
     level: 4
     score: 100
   vp-pm-plan-feasibility:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-dependency-risk:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-pm-control-reporting:
     level: 4
     score: 100
@@ -59,14 +59,14 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 2
+    score: 50
   vp-arc-technical-constraints:
     level: 4
     score: 100
@@ -86,14 +86,14 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-done-criteria:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-verifiability:
     level: 3
     score: 75
   vp-qe-omissions-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-readability:
     level: 4
     score: 100
@@ -101,8 +101,8 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ops-release-readiness:
     level: 4
     score: 100
@@ -120,11 +120,79 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 0
-  minor: 2
+  major: 1
+  minor: 8
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-pm-plan-feasibility
+    line: 45
+    anchor: >-
+      | `S-03`      | `P-03-02`                               | runner | 定義案、条件付きの判定計画           |
+      型と参照の整合を検証する。判定計画を使う場合は検証済みの入力からカタログを生成し、既存との差分を提示する                                       | 検証結果、警告、差分を BA
+      が確認できる。既存との競合時は置換しない       | `E-02`、`E-03` |
+    message: S-03 の担当が実行手段の runner であり、検証作業の完了に責任を持つ Role code を特定できない。BA などの責任主体を担当欄に置き、runner の利用は活動欄に記述する。
+    message_ja: S-03 の担当が実行手段の runner であり、検証作業の完了に責任を持つ Role code を特定できない。BA などの責任主体を担当欄に置き、runner の利用は活動欄に記述する。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-pm-dependency-risk
+    line: 90
+    anchor: >-
+      - 領域・入出力・イベント: [[cdfd-overview|CDFD 全体概要]]、[[cdfd-schedule|schedule 系の CDFD]]、[[cdfd-uc-schedule|schedule
+      系の横断フロー]]、[[bes-index|業務イベント一覧]]。
+    message: >-
+      プロセス ID の正本であるグループ別 CDFD（cdfd-schedule）が「復元の根拠」にも based_on にも挙がっておらず、P-03-01／P-03-02
+      の定義が変わったときの影響を追えない。cdfd-schedule を根拠に加え、依存として識別する。
+    message_ja: >-
+      プロセス ID の正本であるグループ別 CDFD（cdfd-schedule）が「復元の根拠」にも based_on にも挙がっておらず、P-03-01／P-03-02
+      の定義が変わったときの影響を追えない。cdfd-schedule を根拠に加え、依存として識別する。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 44
+    anchor: >-
+      | `S-02`      | `P-03-02`（判定計画の保存は `P-03-01`） | BA     | 対象と根拠、定義の型                 |
+      ID・名称・配置・依存・完了条件を記述し、実装から復元する対象には実装の根拠を対応付ける。判定計画を使う場合は、その判定を検証可能な形で保存する | 対象ごとに定義と根拠がそろい、未確定の論点を確定事項から区別できる      
+      | `E-01`、`E-03` |
+    message: 開始点と S-01 は成果物の除外を扱うが、S-02 の活動・完了条件は対象ごとの定義をそろえる記述だけである。除外時に管理対象から外す情報、残存する定義の依存を補正する範囲、除外完了の状態を分岐として明示する。
+    message_ja: 開始点と S-01 は成果物の除外を扱うが、S-02 の活動・完了条件は対象ごとの定義をそろえる記述だけである。除外時に管理対象から外す情報、残存する定義の依存を補正する範囲、除外完了の状態を分岐として明示する。
+    cause:
+      type: document
+  - id: F004
+    severity: major
+    rule: vp-arc-cross-document-consistency
+    line: 43
+    anchor: >-
+      | `S-01`      | `P-03-02`                               | BA     | 管理対象の判断、現行定義、上流成果物 |
+      変更対象と理由を照合し、確定した判断を成果物ごとの追加・変更・除外へ対応付ける                                                                 |
+      対象、区分、根拠が対応付いている                                         | `E-01`         |
+    message: >-
+      処理表は S-01〜S-05 をすべて CDFD プロセス P-03-01 に対応付けているが、cdfd-schedule の「成果物カタログ定義（P-03）」節では P-03-01
+      は任意の「成果物判定計画」、カタログの定義確定と検証は必須の P-03-02「カタログ定義確定」である。各ステップを P-03-01／P-03-02 に対応付け直し、判定計画を使わない経路では P-03-01
+      を通らないことを示す（dct-business-model-bps.yaml の overview「（P-03-01）」も合わせて見直す）。
+    message_ja: >-
+      処理表は S-01〜S-05 をすべて CDFD プロセス P-03-01 に対応付けているが、cdfd-schedule の「成果物カタログ定義（P-03）」節では P-03-01
+      は任意の「成果物判定計画」、カタログの定義確定と検証は必須の P-03-02「カタログ定義確定」である。各ステップを P-03-01／P-03-02 に対応付け直し、判定計画を使わない経路では P-03-01
+      を通らないことを示す（dct-business-model-bps.yaml の overview「（P-03-01）」も合わせて見直す）。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 75
+    anchor: >-
+      | 新規定義               | 管理対象の判断と上流の根拠がそろう                               | 対象の ID・配置・依存・検証可能な完了条件がそろい、PM へ渡せる     |
+      判断記録、カタログ、検証結果、整備範囲 |
+    message: DC-001 が求める処理の記述には除外時の具体的な処理・完了状態が不足し、DC-004 が求める受入条件との対応には除外ケースが不足している。除外処理と、それに対応する入力条件・期待成果・確認記録を整備する。
+    message_ja: DC-001 が求める処理の記述には除外時の具体的な処理・完了状態が不足し、DC-004 が求める受入条件との対応には除外ケースが不足している。除外処理と、それに対応する入力条件・期待成果・確認記録を整備する。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-qe-verifiability
     line: 75
@@ -139,12 +207,35 @@ findings:
       は管理対象の「除外」も扱うが、第8章には除外後の結果を確認する受入ケースがない。除外対象が管理対象から外れ、残存する定義の依存が解決でき、意図しない定義を変更していないことを確かめる入力条件・期待成果・記録を追加する。
     cause:
       type: document
-  - id: F002
+  - id: F007
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 59
+    anchor: >-
+      | 不足・競合の記録                                   | BA、判断元 | 未確定の範囲、理由、補完事項、再開条件が残る                                    
+      | 登録簿 / register の対応結果         | 判断または入力を補完して `S-01` から再開 |
+    message: 「不足・競合の記録」の後続処理は一律に S-01 から再開するとしているが、E-03 は方針確定後に S-02 へ戻ると定めている。判断・入力の補完時と競合方針の確定時を区別し、出力表と例外表の再開先を一致させる。
+    message_ja: 「不足・競合の記録」の後続処理は一律に S-01 から再開するとしているが、E-03 は方針確定後に S-02 へ戻ると定めている。判断・入力の補完時と競合方針の確定時を区別し、出力表と例外表の再開先を一致させる。
+    cause:
+      type: document
+  - id: F008
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 45
+    anchor: >-
+      | `S-03`      | `P-03-02`                               | runner | 定義案、条件付きの判定計画           |
+      型と参照の整合を検証する。判定計画を使う場合は検証済みの入力からカタログを生成し、既存との差分を提示する                                       | 検証結果、警告、差分を BA
+      が確認できる。既存との競合時は置換しない       | `E-02`、`E-03` |
+    message: "S-03 の担当が Role code ではない「runner」になっており、他ステップの担当表記（BA・PM）と混在している。検証の責任を負う Role（例: BA）を担当とし、runner は活動の中で使う手段として書く。"
+    message_ja: "S-03 の担当が Role code ではない「runner」になっており、他ステップの担当表記（BA・PM）と混在している。検証の責任を負う Role（例: BA）を担当とし、runner は活動の中で使う手段として書く。"
+    cause:
+      type: document
+  - id: F009
     severity: minor
     rule: vp-ops-operability
     line: 47
     anchor: >-
-      | `S-05`      | `P-03-01`     | BA     | 確認済みカタログ、決定・検証の記録   | PM
+      | `S-05`      | `P-03-02`                               | BA     | 確認済みカタログ、決定・検証の記録   | PM
       へ整備済みの範囲を渡す                                                                                                                     
       | `bes-catalog-prepared` の成立を確認でき、PM が同じ定義を参照できる       | -              |
     message: >-
@@ -156,13 +247,20 @@ findings:
     cause:
       type: document
 done_criteria:
-  satisfied: 5
+  satisfied: 3
   total: 5
+  unsatisfied:
+    DC-001:
+      - BA
+    DC-004:
+      - QE
   detail_ref: bps-planning-catalog-strategy-update-grade-criteria
 size_metrics:
-  characters: 4663
+  characters: 4673
   sample: specdojo:bps-sample
   sample_characters: 3819
   sample_ratio: 1.22
-  operations_characters: 800
-  operations_ratio: 0.17
+  previous_characters: 4573
+  growth_ratio: 1.02
+  operations_characters: 683
+  operations_ratio: 0.15

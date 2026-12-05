@@ -58,12 +58,14 @@ import {
   type ResolvedDeliverable,
 } from "../catalog/build-references.js";
 import { resolveBasePath } from "../catalog/paths.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
 import { extractLocalId } from "../schedule/phase-sets.js";
 import { taskBelongsToTrack } from "../shared/schedule-task-id.js";
 import { buildScheduleIndex } from "../exec/schedule/schedule.js";
 import { type ScheduleNode } from "../shared/schedule-index.js";
 import { readReadySnapshot } from "../exec/schedule/ready.js";
 import { findRunRecord, RunRecordIndex } from "../shared/run-records.js";
+import { renderTraceStaleLines } from "./trace-stale.js";
 
 // ================================
 // Types
@@ -234,6 +236,9 @@ export function formatTaskLink(
   const localId = taskLocalId ?? extractLocalId(taskId);
   if (localId && catalogDocMap.has(localId)) {
     const docRel = catalogDocMap.get(localId)!;
+    // A `<repo>:<path>` document lives in another checkout; a relative link from the generated
+    // dashboard would point outside the project repository, so it is shown as code instead.
+    if (isRepoQualifiedPath(docRel)) return `\`${taskId}\``;
     const docFull = join(paths.repoRoot ?? specdojoRootDir(), docRel);
     if (existsSync(docFull)) {
       const rel = relative(paths.executionGeneratedPath, docFull).replaceAll("\\", "/");
@@ -951,6 +956,7 @@ function renderGradeSection(paths: DashboardPaths): string[] {
     .join(", ");
   lines.push(`- verdict 別件数: \`${verdictSummary}\``);
   lines.push("");
+  lines.push(...renderTraceStaleLines({ rootDir: paths.repoRoot, projectId: paths.projectId }));
 
   const lowest5 = [...results]
     .sort((a, b) => a.score - b.score || a.document.localeCompare(b.document))

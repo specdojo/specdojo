@@ -822,6 +822,7 @@ export function agentExtraRootArguments(
         ...absolute.map((dir) => `Edit(/${claudeRulePath(dir)}/**)`),
       ];
     case "codex":
+    case "antigravity":
     case "copilot":
       // 起動の引数に読み取り専用の追加ディレクトリはない。review でも `--add-dir` は書き込みを
       // 許すため、runner が review 後のプロダクトの変更を検出して止める。

@@ -2,12 +2,12 @@
 id: bps-reporting-conditional-grade-criteria
 document: bps-reporting-conditional
 path: docs/ja/product/010-business-specs/030-business-model/bps-reporting-conditional.md
-graded_at: "2026-11-30T17:33:37.636Z"
-graded_by: opus-review-executor
-content_hash: 32b245b447bc5b68e06ac2ed6ecf5758f24b45b7cb798069dc8bf1c58346e7f4
+graded_at: "2026-12-04T17:03:28.490Z"
+graded_by: sol-review-executor
+content_hash: 500ab2eea94b5ed9e0f46b1a8b67c49cd6a5bbc4053dc9b93f455caa60c76125
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 3
+  unsatisfied: 2
   total: 5
 criteria:
   - id: DC-001
@@ -15,7 +15,8 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: 会議記録未入手時のトリガーと E-03 の対応、および費用・参加負荷の根拠と S-03 の入力対応が不足している。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
@@ -33,7 +34,8 @@ criteria:
     roles:
       - QE
     viewpoint: vp-qe-verifiability
-    status: satisfied
+    status: unsatisfied
+    reason: エスカレーションの期待成果にある PM の再計画案について、入力または生成する処理との対応を確認できない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

@@ -4,7 +4,11 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { resolveOrchestratorLaunch } from "../../../src/commands/orchestrator.js";
 import { resolveProductRepos } from "../../../src/exec/task-repos.js";
-import { formatConfigShow, LOCAL_CONFIG_ENV } from "../../../src/shared/local-config.js";
+import {
+  formatConfigShow,
+  LOCAL_CONFIG_ENV,
+  localConfigEnvironment,
+} from "../../../src/shared/local-config.js";
 import { resolveReferences } from "../../../src/shared/reference-directories.js";
 import { loadConfig } from "../../../src/shared/specdojo-config.js";
 import { claudeRulePath } from "../../../src/exec/task-repos.js";
@@ -171,9 +175,10 @@ describe("read-only reference directories", () => {
     ).toThrow("overlaps writable repository");
   });
 
-  it("uses main-checkout local overrides in a linked worktree for show and launch", () => {
-    const worktree = join(parent, "worktrees/task/project");
-    const gitdir = join(root, ".git/worktrees/task");
+  it("inherits main-checkout local overrides in a linked worktree and layers worktree overrides", () => {
+    mkdirSync(join(parent, "wt-reference"));
+    const worktree = join(parent, "worktrees/prj-wt");
+    const gitdir = join(root, ".git/worktrees/prj-wt");
     mkdirSync(gitdir, { recursive: true });
     mkdirSync(worktree, { recursive: true });
     writeFileSync(join(worktree, ".git"), `gitdir: ${gitdir}\n`);
@@ -184,16 +189,24 @@ describe("read-only reference directories", () => {
     });
     writeJson(join(root, ".specdojo/specdojo.local.config.json"), {
       version: 1,
-      references: { library: { path: "../alternate" } },
+      references: { library: { path: "../alternate" }, extra: { path: "../added" } },
     });
-    // A worktree-local file must never supply the override.
+
+    // Without a worktree file, main's overrides apply unchanged.
+    const inherited = loadConfig(worktree);
+    expect(resolveReferences(worktree, inherited.config!)[0].root).toBe(join(parent, "alternate"));
+    expect(formatConfigShow(inherited)).toContain(`-> ${join(parent, "alternate")}`);
+
+    // With a worktree file, the worktree's key overrides main's while non-overridden keys stay.
     writeJson(join(worktree, ".specdojo/specdojo.local.config.json"), {
       version: 1,
-      references: { library: { path: "../missing" } },
+      references: { library: { path: "../wt-reference" } },
     });
-    const result = loadConfig(worktree);
-    expect(resolveReferences(worktree, result.config!)[0].root).toBe(join(parent, "alternate"));
-    expect(formatConfigShow(result)).toContain(`-> ${join(parent, "alternate")}`);
+    const layered = loadConfig(worktree);
+    expect(resolveReferences(worktree, layered.config!)).toEqual([
+      { alias: "library", path: "../wt-reference", root: join(parent, "wt-reference") },
+      { alias: "extra", path: "../added", root: join(parent, "added") },
+    ]);
     process.chdir(worktree);
     const launch = resolveOrchestratorLaunch({
       provider: "claude",
@@ -203,9 +216,44 @@ describe("read-only reference directories", () => {
     expect(launch.cwd).toBe(worktree);
     expect(launch.args).toEqual([
       "--add-dir",
-      join(parent, "alternate"),
+      join(parent, "wt-reference"),
+      join(parent, "added"),
       "--disallowedTools",
-      `Edit(/${claudeRulePath(join(parent, "alternate"))}/**)`,
+      `Edit(/${claudeRulePath(join(parent, "wt-reference"))}/**)`,
+      `Edit(/${claudeRulePath(join(parent, "added"))}/**)`,
     ]);
+  });
+
+  it("ignores a task worktree's own local config when SPECDOJO_LOCAL_CONFIG is passed", () => {
+    const taskWorktree = join(parent, "worktrees/task/project");
+    const gitdir = join(root, ".git/worktrees/task");
+    mkdirSync(gitdir, { recursive: true });
+    mkdirSync(taskWorktree, { recursive: true });
+    writeFileSync(join(taskWorktree, ".git"), `gitdir: ${gitdir}\n`);
+    writeJson(join(taskWorktree, ".specdojo/specdojo.config.json"), {
+      version: 1,
+      projects: { local: {} },
+      references: { library: { path: "../reference" } },
+    });
+    writeJson(join(root, ".specdojo/specdojo.local.config.json"), {
+      version: 1,
+      references: { library: { path: "../alternate" } },
+    });
+    writeJson(join(taskWorktree, ".specdojo/specdojo.local.config.json"), {
+      version: 1,
+      references: { library: { path: "../missing" } },
+    });
+
+    const previous = process.env[LOCAL_CONFIG_ENV];
+    process.env[LOCAL_CONFIG_ENV] = localConfigEnvironment(root, {})[LOCAL_CONFIG_ENV];
+    try {
+      const result = loadConfig(taskWorktree);
+      expect(resolveReferences(taskWorktree, result.config!)[0].root).toBe(
+        join(parent, "alternate"),
+      );
+    } finally {
+      if (previous === undefined) delete process.env[LOCAL_CONFIG_ENV];
+      else process.env[LOCAL_CONFIG_ENV] = previous;
+    }
   });
 });

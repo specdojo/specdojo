@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_18ee2422083345a4844c68fde1511c50
+  ts: "2026-12-04T22:55:17Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: agy のセッションの設定を Windows のパスで正しく組み立て、テストを Windows で通す
+    - field: description
+      from: ""
+      to: Windows の CI で antigravity-session と orchestrator の agy のテスト 9 件が、POSIX のパスを期待して落ちる。実装が Windows で agy に渡す許可・deny の形を確かめて直す
+    - field: input
+      from: ""
+      to: "[\"利用者の判断（2026-12-05）: Windows の CI の失敗を直す todo を起票して流す。担当は DEV、期限は 12/17\",\"GitHub Actions の Onboarding（run 47440355872、develop の 0b1bc16e81）で、windows-git-bash の npm run test:unit が失敗した。失敗は tests/src/exec/antigravity-session.test.ts の 8 件と tests/src/commands/orchestrator.test.ts の 1 件（launches agy with one session profile and read-only references）で、ほかの 5041 件は通った。macOS と Linux の job は通った\",\"失敗の例: 期待値の `write_file(C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\specdojo-agy-session-xxxx/package.json)` が deny に無い。args に /product が 1 つあることを期待したが 0 だった。テストは /product や ${cwd}/package.json の POSIX のパスで期待値を組み立てている\",\"12/4 に Windows の test:unit の continue-on-error を外して必須にした（feature/prj-0001/windows-unit-required）ため、失敗が CI の失敗として出るようになった\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+- v: 1
+  id: reg_2c40c8c2ed8b40ebbcbee76dfb51f338
+  ts: "2026-12-04T22:56:21Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_18ee2422083345a4844c68fde1511c50
+- v: 1
+  id: reg_fa1b0ff7880745bf863f614e855c6346
+  ts: "2026-12-04T23:05:15Z"
+  action: wait
+  actor: sol-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-ts"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-ts"
+  previous_event_id: reg_2c40c8c2ed8b40ebbcbee76dfb51f338
+- v: 1
+  id: reg_d119f8ef776149ed949bac25cc5df892
+  ts: "2026-12-04T23:06:43Z"
+  action: start
+  actor: sol-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: lint-ts"
+      to: "-"
+  previous_event_id: reg_fa1b0ff7880745bf863f614e855c6346
+- v: 1
+  id: reg_f88cd95c957d4ddfb9f2894515a09541
+  ts: "2026-12-04T23:12:19Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d119f8ef776149ed949bac25cc5df892
+- v: 1
+  id: reg_1a71c100c1f14c38900934a8880b7caf
+  ts: "2026-12-04T23:35:32Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが完了条件を実物で確かめた（個票の入力と組み立ての例の表、公式の文書の記述を WebFetch で確認、統合 commit b26def7e86 の親の検証が成功、Windows の CI が成功）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: agy に渡す許可・deny の read_file・write_file のパスを、公式の照合の規則（ドライブ文字を除き、区切りを / にそろえる）に合わせ、ドライブ直下の作業の場所の引数を C:/ のまま渡すよう直した。テストは OS によらず通る形に直し、Windows の形を Linux の上でも確かめる回帰テストを足した。push 後の Onboarding（run 47447479299、develop の 2bdd73ae9a）で、windows-git-bash を含む 5 つの job がすべて通った。照合の規則のため、別のドライブの同じパス（C:\work と D:\work）は agy の上で同じ指定になる
+  previous_event_id: reg_f88cd95c957d4ddfb9f2894515a09541

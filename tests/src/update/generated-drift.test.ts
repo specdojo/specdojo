@@ -1,10 +1,13 @@
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { renderDevcontainerFiles } from "../../../src/devcontainer/scaffold.js";
 import { renderGithubActionsWorkflow } from "../../../src/shared/github-actions-scaffold.js";
-import { renderLefthookConfig } from "../../../src/shared/lefthook-scaffold.js";
+import {
+  LEFTHOOK_TOOL_FILES,
+  renderLefthookConfig,
+} from "../../../src/shared/lefthook-scaffold.js";
 import type { SpecDojoConfig } from "../../../src/shared/specdojo-config.js";
 import { collectGeneratedDriftCandidates } from "../../../src/update/generated-drift.js";
 import { applyDriftCandidate } from "../../../src/update/scaffold-drift.js";
@@ -42,10 +45,21 @@ beforeEach(async () => {
   oldRoot = path.join(dir, "old");
   newRoot = path.join(dir, "new");
   repoRoot = path.join(dir, "repo");
+  // このテストの生成条件で読む原本だけを写し、Windows での準備の I/O を抑える。
+  const templates: Record<string, string> = {};
+  for (const relPath of [
+    "devcontainer/devcontainer.json",
+    "devcontainer/post-create.sh",
+    "devcontainer/remote-host/specdojo-tmux.sh.sample",
+    ...LEFTHOOK_TOOL_FILES.map((filename) => `lefthook/tools/${filename}`),
+  ]) {
+    templates[`templates/${relPath}`] = await readFile(
+      path.join(process.cwd(), "templates", ...relPath.split("/")),
+      "utf8",
+    );
+  }
   for (const root of [oldRoot, newRoot]) {
-    await cp(path.join(process.cwd(), "templates"), path.join(root, "templates"), {
-      recursive: true,
-    });
+    await writeFiles(root, templates);
   }
   const newPost = path.join(newRoot, "templates", "devcontainer", "post-create.sh");
   await writeFile(newPost, `${await readFile(newPost, "utf8")}# new in this version\n`, "utf8");
@@ -55,7 +69,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  await rm(dir, { recursive: true, force: true });
+  await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
 describe("collectGeneratedDriftCandidates", () => {

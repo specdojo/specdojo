@@ -186,6 +186,30 @@ export function isExecBusySkipOutput(output: string): boolean {
   return /^\[[a-z-]+\] skipped: exec busy$/m.test(output);
 }
 
+export function buildRoutineRunHistoryEntry(params: {
+  routineId: string;
+  scheduledFor: string;
+  startedAt: string;
+  completedAt: string;
+  result: RoutineExecutionResult;
+  jobRunIds: string[];
+  settlement: Pick<RoutineSkipSettlement, "entry" | "skipReason" | "retryPending">;
+}): RoutineRunHistoryEntry {
+  const historyReason = params.settlement.entry.last_reason;
+  return {
+    version: 1,
+    routine_id: params.routineId,
+    scheduled_for: params.scheduledFor,
+    started_at: params.startedAt,
+    completed_at: params.completedAt,
+    result: params.result,
+    job_run_ids: params.jobRunIds,
+    ...(historyReason ? { reason: historyReason } : {}),
+    ...(params.settlement.skipReason ? { skip_reason: params.settlement.skipReason } : {}),
+    ...(params.settlement.retryPending ? { retry_pending: true } : {}),
+  };
+}
+
 export function appendRoutineRunHistory(runsPath: string, entry: RoutineRunHistoryEntry): void {
   ensureDir(resolve(runsPath, ".."));
   appendFileSync(runsPath, `${JSON.stringify(entry)}\n`, "utf8");
@@ -766,19 +790,15 @@ export function registerRoutineCommands(program: Command): void {
               `[routine] ${entry.doc.id}: busy skip ${settlement.entry.busy_skip_count}/${ROUTINE_BUSY_RETRY_LIMIT}, retried on the next routine run --due\n`,
             );
           }
-          const historyReason = settlement.entry.last_reason;
-          const history: RoutineRunHistoryEntry = {
-            version: 1,
-            routine_id: entry.doc.id,
-            scheduled_for: scheduledAt.toISOString(),
-            started_at: startedAt,
-            completed_at: nowUtcIsoSeconds(),
+          const history = buildRoutineRunHistoryEntry({
+            routineId: entry.doc.id,
+            scheduledFor: scheduledAt.toISOString(),
+            startedAt,
+            completedAt: nowUtcIsoSeconds(),
             result,
-            job_run_ids: execution.jobRunIds,
-            ...(historyReason ? { reason: historyReason } : {}),
-            ...(settlement.skipReason ? { skip_reason: settlement.skipReason } : {}),
-            ...(settlement.retryPending ? { retry_pending: true } : {}),
-          };
+            jobRunIds: execution.jobRunIds,
+            settlement,
+          });
           appendRoutineRunHistory(paths.runsPath, history);
           recordRoutineFailure(specdojoRootDir(), paths.failuresPath, history);
         }

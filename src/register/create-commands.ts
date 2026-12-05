@@ -3,6 +3,7 @@ import { applyTicketSections, pairSectionOptions, validateSectionFile } from "./
 import type { Command, OptionValues } from "commander";
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { warnDeprecated } from "../shared/deprecation.js";
 import { inlineCodeAnglePlaceholders } from "../shared/text.js";
 import { APPROACHES, type Approach } from "../shared/agent-types.js";
 import { appendRegisterEvent, buildRegisterEvent, registerEventFilePath } from "./events.js";
@@ -214,6 +215,14 @@ async function runBatch(
   await dependencies.runRegisterMutation(kind, opts, mutations);
 }
 
+/** Warn when *-authoring exemplars follow the document in --target instead of using --source. */
+function warnLegacyAuthoringSources(command: "add" | "update"): void {
+  warnDeprecated(
+    "register --target with *-authoring exemplars after the first target",
+    `Pass the document once with --target and each exemplar with --source (e.g. \`specdojo register ${command} ... --target <doc-id> --source <exemplar>\`).`,
+  );
+}
+
 export function registerCreateCommands(
   reg: Command,
   dependencies: RegisterCommandDependencies,
@@ -395,6 +404,7 @@ export function registerCreateCommands(
       const rawTargets = normalizedTargets(opts.target);
       const authoring = isAuthoringApproach(opts.approach);
       const legacySources = authoring ? (rawTargets ?? []).slice(1) : [];
+      if (legacySources.length > 0) warnLegacyAuthoringSources("add");
       const targets = authoring ? rawTargets?.slice(0, 1) : rawTargets;
       const explicitSources = normalizedSources(opts.source);
       const sources =
@@ -623,7 +633,7 @@ export function registerUpdateCommand(
   );
   updateCmd.option(
     "--target <target>",
-    "Replace target document ids (repeatable; legacy authoring exemplars may follow; use - to remove)",
+    "Replace target document ids (repeatable; authoring exemplars after the first target are deprecated, use --source; use - to remove)",
     collectTarget,
   );
   updateCmd.option(
@@ -828,6 +838,7 @@ export function registerUpdateCommand(
       const providedTargets =
         opts.target === undefined ? undefined : normalizedTargets(opts.target);
       const providedLegacySources = authoring ? (providedTargets ?? []).slice(1) : [];
+      if (providedLegacySources.length > 0) warnLegacyAuthoringSources("update");
       const nextTargets =
         opts.target === undefined
           ? authoring

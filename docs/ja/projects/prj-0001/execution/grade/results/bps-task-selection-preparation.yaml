@@ -5,22 +5,22 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-task-selection-p
 target: deliverable
 rubric: grade-rubric-v3
 verdict: needs-work
-score: 90
-graded_at: "2026-11-30T17:39:58.918Z"
+score: 89
+graded_at: "2026-12-04T17:23:50.733Z"
 graded_by: opus-review-executor
-content_hash: 0d4fce5e8a4a1d929c5524fd5290233471f59cf24c9d5e85f83e5b7110927074
+content_hash: 20fd17242666788f9267c8afa59c0ed0277c1e7467bc969bd1fb1ed1e5cbd1b0
 source_hashes:
   catalog-entry: 9d2413bdf85b02e2c655874561c72c16608d06d78658798804a3380778160701
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
-  dependency:bes-index: 1db08939e9aaad9652328a8344658ae3303e863893b24707302d8d48d6ef4dc3
-  dependency:bps-planning-schedule-event-update: 1e4aa47bc079e3e15b02a556029b90e58b1be98eb6be6df8b201b8ee37daae6b
+  dependency:bes-index: a4f68d65b0824ded10cb76804d23c4aa837c6f8aed29210331e2056c0cbc9872
+  dependency:bps-planning-schedule-event-update: 8fb9471f01ca179e3ca78def4e97ccd40b059feabcff23e363a20f7554a551d0
   members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
-  schedule: 66312ab6acb017646634b0f146fece4c34f2db6278fb308c4bba6b974bb77165
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 100
+    score: 88
   operations:
     score: 100
   planning:
@@ -42,8 +42,8 @@ viewpoints:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -122,10 +122,27 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 1
-  minor: 8
+  minor: 12
   note: 0
 findings:
   - id: F001
+    severity: minor
+    rule: vp-po-decision-readiness
+    line: 100
+    anchor: >-
+      | _UNDECIDED_: 受入の判断者を PM とした根拠は CDFD の主な担当だけで、現行の動きでは runner
+      が機械的に照合し、人が受入を判断する記録はない（`docs/ja/specdojo/guides/exec-operation-guide.md`）                                                                                                                                                          
+      | 概要、処理の担当       | runner の照合結果を PM の受入とみなす。人の判断を要する受入の条件が決まったら、`S-04` の担当と記録を分ける                                
+      |
+    message: >-
+      未決事項の _ASSUMPTION_（P-07-01 の定義なし）は、見直し条件の「詳細 CDFD が個別プロセスを定めたら」がすでに成り立っている（cdfd-exec-cycle の 3.1 節が P-07-01
+      を定義）ため、照合して行を閉じるか当面の扱いを更新してください。101行目の _UNDECIDED_ も cdfd-exec-cycle の主な担当「PM（自動実行は runner）」に照らして決められるか見直してください。
+    message_ja: >-
+      未決事項の _ASSUMPTION_（P-07-01 の定義なし）は、見直し条件の「詳細 CDFD が個別プロセスを定めたら」がすでに成り立っている（cdfd-exec-cycle の 3.1 節が P-07-01
+      を定義）ため、照合して行を閉じるか当面の扱いを更新してください。101行目の _UNDECIDED_ も cdfd-exec-cycle の主な担当「PM（自動実行は runner）」に照らして決められるか見直してください。
+    cause:
+      type: document
+  - id: F002
     severity: minor
     rule: vp-ba-requirements-completeness
     line: 37
@@ -136,20 +153,52 @@ findings:
     message_ja: S-05 の実行方式、S-06 の状態を追跡するかどうか、S-01 の mode の入手元が入力の表と T-01 の受領情報にないため、実行指示の行に実行方式と状態追跡の有無を加えるか、稼働構成の行の利用目的に含めてください。
     cause:
       type: document
-  - id: F002
+  - id: F003
     severity: minor
     rule: vp-arc-cross-document-consistency
-    line: 8
-    anchor: "- プロセス領域: 実行サイクルのタスク実行（`P-07`）のうち、実行受入（`P-07-01`）"
+    line: 60
+    anchor: "- job 系の着手の記録は、ジョブの実行記録（[[stsd-job-run|ステータス定義（job run）]]）の開始として残す。"
     message: >-
-      `P-07-01` は cdfd-overview に定義がなく（同書は `P-07` タスク実行だけを定義）、rulebook の「BPS だけでプロセス ID を追加しない」と食い違うため、CDFD
-      側で個別プロセスを定めるか、P-07 への対応に留めてください。
+      cdfd-exec-cycle の P-07-01 完了条件にある Job の job run の照合・生成と、失敗・実行中の job run への試行の追加・再利用が S-01〜S-06 と注記にないため、job
+      系の着手の扱いを処理に加えるか、遂行側への委譲を明記してください。
     message_ja: >-
-      `P-07-01` は cdfd-overview に定義がなく（同書は `P-07` タスク実行だけを定義）、rulebook の「BPS だけでプロセス ID を追加しない」と食い違うため、CDFD
-      側で個別プロセスを定めるか、P-07 への対応に留めてください。
+      cdfd-exec-cycle の P-07-01 完了条件にある Job の job run の照合・生成と、失敗・実行中の job run への試行の追加・再利用が S-01〜S-06 と注記にないため、job
+      系の着手の扱いを処理に加えるか、遂行側への委譲を明記してください。
     cause:
       type: document
-  - id: F003
+  - id: F004
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 53
+    anchor: >-
+      | `S-03`      | `P-07-01`     | PM（runner が支援） | 対象、実行計画、メンバー定義・agent 名簿・実行既定値     | 対象の実行区分（人か agent か）を判定し、agent
+      の場合は難易度と作業要件から作業の担当と記録の担当を割り当てる。割り当てた主体が必要な操作の権限を持ち、利用制限にかかっていないことを確認する      |
+      実行主体（人、または作業の担当と記録の担当の組）が確定し、権限を確認できる                  | `E-01`         |
+    message: >-
+      cdfd-exec-cycle の E-07-01 は「タスクと実行者のロールが明示の許可なく一致しない」場合に着手を拒否すると定めるが、S-03 の活動と E-01・E-02 の検出条件にロールの照合がないため、S-03
+      にロール一致（または明示の許可）の確認を加え、不一致時の例外を対応付けてください。
+    message_ja: >-
+      cdfd-exec-cycle の E-07-01 は「タスクと実行者のロールが明示の許可なく一致しない」場合に着手を拒否すると定めるが、S-03 の活動と E-01・E-02 の検出条件にロールの照合がないため、S-03
+      にロール一致（または明示の許可）の確認を加え、不一致時の例外を対応付けてください。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 78
+    anchor: >-
+      | `E-04`  | `S-04`、`S-05` | 同じプロジェクトで別の実行が進んでいて合流できない、または隔離した作業場所を用意できない                           |
+      指示全体               | PM   | 指示された扱いに従い、着手せずに終える、空くまで待つ、または不受理として記録するのどれかを選ぶ | 競合が解消し、作業場所を用意できた後に `S-01`
+      から再開する。着手せずに終えた場合は次の指示を代替成果とする |
+    message: >-
+      cdfd-exec-cycle の E-07-08（Job の処理の対象なし）と E-07-09（同じ実行機会の job run が成功・部分成功・処理不要で記録済み）は P-07-01
+      で着手せずに要求元へ返す経路だが、本書の例外の表と正常な非起動の説明に対応がないため、job 系の非起動の経路として追加するか、委譲先を明記してください。
+    message_ja: >-
+      cdfd-exec-cycle の E-07-08（Job の処理の対象なし）と E-07-09（同じ実行機会の job run が成功・部分成功・処理不要で記録済み）は P-07-01
+      で着手せずに要求元へ返す経路だが、本書の例外の表と正常な非起動の説明に対応がないため、job 系の非起動の経路として追加するか、委譲先を明記してください。
+    cause:
+      type: document
+  - id: F006
     severity: minor
     rule: vp-arc-conciseness
     line: 29
@@ -158,29 +207,46 @@ findings:
     message_ja: 前提条件の実行計画の特定（29行目）と実行の競合（31行目）は、S-02・S-04 の判断と E-03・E-04 の検出条件の言い直しで、処理と例外の表で同じ判断をしているため、前提条件からは外すか参照だけにまとめてください。
     cause:
       type: document
-  - id: F004
+  - id: F007
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 56
+    anchor: >-
+      | `S-06`      | `P-07-01`     | runner              | 受入済みタスク                                           |
+      状態を追跡する実行では、着手を記録する。schedule 系は着手宣言、register
+      系は対応中への遷移とする。状態を追跡しない単発の実行では記録しない                                                         |
+      状態を追跡する実行では、着手の記録と実行主体を確認できる。受入済みタスクが遂行へ渡っている  | -              |
+    message: >-
+      S-06 の活動にある「schedule 系は着手宣言、register 系は対応中への遷移とする」は 59行目の注記（stsd-task-execution の T-05、stsd-register-entry
+      の対応中への遷移）と同じ対応を二重に説明しているため、どちらか一方にまとめてください。
+    message_ja: >-
+      S-06 の活動にある「schedule 系は着手宣言、register 系は対応中への遷移とする」は 59行目の注記（stsd-task-execution の T-05、stsd-register-entry
+      の対応中への遷移）と同じ対応を二重に説明しているため、どちらか一方にまとめてください。
+    cause:
+      type: document
+  - id: F008
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 実行受入"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.66 倍（6,344 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.63 倍（6,227 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.66 倍（6,344 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.63 倍（6,227 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
-  - id: F005
+  - id: F009
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 実行受入"
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 26%（1,657 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 24%（1,511 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 26%（1,657 字）を占め、上限（minor 20%・major
+      大きさの指標: 文書の運用・検証の章が本文の 24%（1,511 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F006
+  - id: F010
     severity: minor
     rule: vp-qe-verifiability
     line: 85
@@ -191,7 +257,7 @@ findings:
     message_ja: 確認可能な記録に挙げた「選択の記録」は出力の表にも S-01 の出力・完了条件にもないため、S-01 の出力に選択結果（順位と選んだ対象）の記録を加えるか、記録名を出力の表の記録に合わせてください。
     cause:
       type: document
-  - id: F007
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 54
@@ -203,7 +269,7 @@ findings:
     message_ja: E-02 の検出条件にある「人の承認が要る対象で承認を確認できない」に対応する承認の確認が S-04 の活動・判断にないため、S-04 に承認の確認を加えるか、E-02 の検出条件から外してください。
     cause:
       type: document
-  - id: F008
+  - id: F012
     severity: minor
     rule: vp-ux-language-consistency
     line: 21
@@ -214,15 +280,15 @@ findings:
     message_ja: T-01 の発生元「task owner」は概要と出力の「owner ロール」と表記が違い、同じ役割か読み手が迷うため、「owner ロール」に揃えてください。
     cause:
       type: document
-  - id: F009
+  - id: F013
     severity: major
     rule: vp-qe-config-validity
     line: 98
     anchor: >-
-      | _ASSUMPTION_: CDFD プロセス `P-07-01`
-      は現行の全体概要に定義がなく、成果物カタログ（`docs/ja/projects/prj-0001/010-deliverables-catalog/dct-business-model-bps.yaml`）と保管庫の旧
-      CDFD（`archive/ja/product/trash/cdfd-do.md`）の個別プロセスに従った | 処理                   | `P-07-01` として対応付ける。全体概要または詳細 CDFD
-      が個別プロセスを定めたら、ID と名称を照合して直す            |
+      | _ASSUMPTION_: register 系の実行計画は `P-04` が生成する入力として扱った。CDFD は schedule 系の実行計画を `P-04-03`、Job 計画を `P-07-01`
+      が記録すると定めるが、register 系の実行計画を作るプロセスを定めていない。現行の runner は register
+      系では実行の開始時に実行計画を生成する（`docs/ja/specdojo/guides/exec-operation-guide.md` の「plan生成」） | 前提条件、入力、`S-02` | register
+      系の開始時の生成も `P-04` の計画生成を呼ぶものとみなす。CDFD が register 系の計画生成の境界を定めたら `S-02` の担当と入手元を直す |
     message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
     message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
@@ -230,9 +296,11 @@ done_criteria:
   total: 5
   detail_ref: bps-task-selection-preparation-grade-criteria
 size_metrics:
-  characters: 6344
+  characters: 6227
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.66
-  operations_characters: 1657
-  operations_ratio: 0.26
+  sample_ratio: 1.63
+  previous_characters: 6344
+  growth_ratio: 0.98
+  operations_characters: 1511
+  operations_ratio: 0.24

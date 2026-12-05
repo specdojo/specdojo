@@ -58,7 +58,7 @@ Current changes are summarized in the [CHANGELOG](CHANGELOG.md). If you are upda
 
 ### Install with npm
 
-Prepare Node.js 22.13 or later and Git. If you use Claude Code for the orchestrator, install it and log in as well. Other providers can also be chosen.
+Prepare Node.js 22.17 or later, npm, Git, and your chosen agent CLI. For OS-specific installation examples, Git name and email settings, CLI sign-in, and checks, see "Prerequisites" in the [Quick Start guide](https://specdojo.github.io/specdojo/en/specdojo/guides/quick-start-guide.html).
 
 By default, to keep SpecDojo's records out of the product's Git history, you start with the following **separate-repository layout**.
 
@@ -107,15 +107,16 @@ npm run orch:opus
 
 `orch:sonnet` is also added. These scripts launch Claude Code through `specdojo orchestrator launch --provider claude`. For detailed settings for each provider, see the [Orchestrator Operation Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) (Japanese).
 
-| provider   | Placed at                                   | Launch (when `package.json` exists) |
-| ---------- | ------------------------------------------- | ----------------------------------- |
-| `claude`   | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` and others      |
-| `opencode` | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`             |
-| `codex`    | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` and others       |
+| provider      | Placed at                                   | Launch (when `package.json` exists) |
+| ------------- | ------------------------------------------- | ----------------------------------- |
+| `claude`      | `.claude/agents/specdojo-orchestrator.md`   | `npm run orch:opus` and others      |
+| `opencode`    | `.opencode/agents/specdojo-orchestrator.md` | `npm run orch:opencode`             |
+| `antigravity` | `.specdojo/antigravity/orchestrator.md`     | `npm run orch:flash`                |
+| `codex`       | `.specdojo/codex/orchestrator.md`           | `npm run orch:sol` and others       |
 
 To manage each setting separately, use `config init` and `config scaffold` described in "Configure settings individually" below.
 
-In 0.10.0, support for launching the Antigravity CLI (`agy`) from SpecDojo was removed. What the [Antigravity FAQ](https://antigravity.google/docs/faq) excludes from the consumer plan is wrapping agy inside another company's agent or application. A user can still launch agy directly and operate SpecDojo through it as an interactive orchestrator. For the steps, see "Launching agy directly as a user" in the [Orchestrator Operation Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) (Japanese). Because a member whose provider is `antigravity` in `.specdojo/agent-members.yaml` causes an error, delete that member and its destination alias, replace references in `exec-defaults.yaml` with another member, and delete any npm script that launches agy from SpecDojo.
+Antigravity CLI (`agy`) provider support, removed in 0.10.0, is restored. The [Antigravity FAQ](https://antigravity.google/docs/faq) (checked 2026-12-04) permits running the unmodified official `agy -p` under your own login, including as a tool or subagent called by another harness. Direct use of credentials or entitlements inside third-party software, modifying or bypassing the runtime, turning it into a raw model proxy for an external agent loop, and sharing, pooling, or reselling entitlements are prohibited. Use `init --provider antigravity --exec` or `config scaffold --provider antigravity` for repository settings; user-level generation (`--global`) remains unsupported. See the [Orchestrator Operation Guide](https://specdojo.github.io/specdojo/ja/specdojo/guides/orchestrator-operation-guide.html) (Japanese) for launch and migration steps.
 
 #### Using a Dev Container (optional)
 

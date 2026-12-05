@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_1581f4d98f484894aeebcb2b96f47d21
+  ts: "2026-12-05T00:46:23Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 実装が変わったときに古くなった文書に気づく仕組みと、文書と実装の対応の書き場所を決める
+    - field: description
+      from: ""
+      to: 文書と実装の対応はカタログの evidence\_refs を正本とし path#symbol で範囲を絞れるようにする案と、照らした版の記録・古くなった文書の一覧・警告の仕組みを決める（PJR-PSXJ の案 C の続き）
+    - field: input
+      from: ""
+      to: '["利用者の依頼（2026-12-05）: 実装が変わったときに古くなった文書に気づきたい。`evidence_refs` に対応を書くやり方が適切か、ソースコードのコメントに埋め込む案もあるが、成果物がソースコードに限られない場合もあるので悩ましい","利用者の判断（2026-12-05）: オーケストレーターの案の方向（書き場所は `evidence_refs` を正本に path#symbol を足し、将来コメントを任意の補助にする。照らした版の記録・一覧・警告を作る）で decision を起票する。担当は ARC、期限は 12/17","これまでの決定: PJR-PSXJ（2026-11-03）は案 A（`evidence_refs` の存在しないパスと re-export を警告、カタログの見直しで本体を確認）を採り、案 B（参照の置き換え）と案 C（照合した版の記録と根拠が変わった文書の一覧）を後に回した。PJR-ABBM・PJR-VEQ4 で A と陳腐化の検知を実装済み。PJR-RJV2 でトレースの表は生成のビューにすると決め、要求→仕様（trace specs）と要求→テスト（test-docs generate）を実装済み","オーケストレーターの調べ（2026-12-05）: `evidence_refs` はカタログで 140 か所、kind は implementation。schema（dct.schema.yaml）では retrofit のタスクが読む根拠として定義され、ファイル単位。文書どうしの関係は frontmatter（`based_on`・relations.satisfies）にある。grade の結果は文書の `content_hash` を持つ"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-PSXJ"]'
+- v: 1
+  id: reg_5fd16eae5a564a95b21e4543771ee50c
+  ts: "2026-12-05T00:46:49Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 選択肢と推奨を書く
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+    - field: section
+      from: ""
+      to: 決定内容
+    - field: section
+      from: ""
+      to: 採択理由
+    - field: section
+      from: ""
+      to: 影響範囲とフォローアップ
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+  previous_event_id: reg_1581f4d98f484894aeebcb2b96f47d21
+- v: 1
+  id: reg_115a85a6f6484e4992e572a6d4741f03
+  ts: "2026-12-05T00:55:47Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: プロダクトリポジトリを分けた場合の対応を範囲に足す（利用者の依頼）
+  changes:
+    - field: section
+      from: ""
+      to: 決定内容
+    - field: section
+      from: ""
+      to: 影響範囲とフォローアップ
+    - field: input
+      from: '["利用者の依頼（2026-12-05）: 実装が変わったときに古くなった文書に気づきたい。`evidence_refs` に対応を書くやり方が適切か、ソースコードのコメントに埋め込む案もあるが、成果物がソースコードに限られない場合もあるので悩ましい","利用者の判断（2026-12-05）: オーケストレーターの案の方向（書き場所は `evidence_refs` を正本に path#symbol を足し、将来コメントを任意の補助にする。照らした版の記録・一覧・警告を作る）で decision を起票する。担当は ARC、期限は 12/17","これまでの決定: PJR-PSXJ（2026-11-03）は案 A（`evidence_refs` の存在しないパスと re-export を警告、カタログの見直しで本体を確認）を採り、案 B（参照の置き換え）と案 C（照合した版の記録と根拠が変わった文書の一覧）を後に回した。PJR-ABBM・PJR-VEQ4 で A と陳腐化の検知を実装済み。PJR-RJV2 でトレースの表は生成のビューにすると決め、要求→仕様（trace specs）と要求→テスト（test-docs generate）を実装済み","オーケストレーターの調べ（2026-12-05）: `evidence_refs` はカタログで 140 か所、kind は implementation。schema（dct.schema.yaml）では retrofit のタスクが読む根拠として定義され、ファイル単位。文書どうしの関係は frontmatter（`based_on`・relations.satisfies）にある。grade の結果は文書の `content_hash` を持つ"]'
+      to: '["利用者の依頼（2026-12-05）: 実装が変わったときに古くなった文書に気づきたい。`evidence_refs` に対応を書くやり方が適切か、ソースコードのコメントに埋め込む案もあるが、成果物がソースコードに限られない場合もあるので悩ましい","利用者の判断（2026-12-05）: オーケストレーターの案の方向（書き場所は `evidence_refs` を正本に path#symbol を足し、将来コメントを任意の補助にする。照らした版の記録・一覧・警告を作る）で decision を起票する。担当は ARC、期限は 12/17","これまでの決定: PJR-PSXJ（2026-11-03）は案 A（`evidence_refs` の存在しないパスと re-export を警告、カタログの見直しで本体を確認）を採り、案 B（参照の置き換え）と案 C（照合した版の記録と根拠が変わった文書の一覧）を後に回した。PJR-ABBM・PJR-VEQ4 で A と陳腐化の検知を実装済み。PJR-RJV2 でトレースの表は生成のビューにすると決め、要求→仕様（trace specs）と要求→テスト（test-docs generate）を実装済み","オーケストレーターの調べ（2026-12-05）: `evidence_refs` はカタログで 140 か所、kind は implementation。schema（dct.schema.yaml）では retrofit のタスクが読む根拠として定義され、ファイル単位。文書どうしの関係は frontmatter（`based_on`・relations.satisfies）にある。grade の結果は文書の `content_hash` を持つ","オーケストレーターの調べ（2026-12-05、利用者の依頼で確認）: `evidence_refs` の path は schema（dct.schema.yaml の EvidenceRef）でリポジトリのルートからの相対パスとだけ定義され、src/catalog/build.ts の catalog validate は常にプロジェクトリポジトリのルート（specdojoRootDir()）から存在を確かめる。プロダクトリポジトリを分けた project では実装のファイルを指せない。個票・job の targets・paths は `<repo>`:`<path>` で宣言したリポジトリのパスを指せるが、`evidence_refs` は対応していない（app1:src/... と書くと形の検査は通り、存在しないとして落ちる）"]'
+  previous_event_id: reg_5fd16eae5a564a95b21e4543771ee50c
+- v: 1
+  id: reg_2b09c75af1eb4f418e6fc11dccfa8af1
+  ts: "2026-12-05T04:57:17Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: indie の決定（2026-12-05）を記録する
+  changes:
+    - field: section
+      from: ""
+      to: 決定内容
+    - field: section
+      from: ""
+      to: 承認
+    - field: section
+      from: ""
+      to: 影響範囲とフォローアップ
+  previous_event_id: reg_115a85a6f6484e4992e572a6d4741f03
+- v: 1
+  id: reg_29aa61bf388143babf8838f99faf21f3
+  ts: "2026-12-05T04:57:34Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: indie が会話で決めた（2026-12-05）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: "対応はカタログの evidence_refs を正本とし、任意の項目 symbol で範囲を絞る（path#symbol は採らない）。別のリポジトリは path: `<repo>`:`<path>`。照らした版の記録（grade の pass と人の確認で更新）、古くなった文書の一覧（trace stale）、hook・CI・dashboard・routine での警告を作る。実装は 2 件の todo で v0.13.0 に含める"
+  previous_event_id: reg_2b09c75af1eb4f418e6fc11dccfa8af1

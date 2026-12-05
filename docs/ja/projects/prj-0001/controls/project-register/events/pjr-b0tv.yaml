@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_2211174c95614a39a9f544eda57f5c2d
+  ts: "2026-12-04T12:45:07Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: executor が何もせず出力も空で終わったのを成功とし、stderr を記録に残さない
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: "[\"2026-12-04、PJR-X0TD の 3 回目を agy の neon-executor で流すと、executor は 26 秒で終了コード 0 を返し、変更は 0 件、`final_message` と executor.log は空だった。runner は stage を succeeded とし、項目を review に進めた。reporter（hydrogen-reporter）は変更が無いことを正しく報告した\",\"オーケストレーターの再現: 同じ plan を agy に渡すと、stderr に「jetski: no output produced — a tool required the \\\"command\\\" permission that headless mode cannot prompt for, so it was auto-denied」と出た。run の executor.log にはこの stderr が残っていなかった\",\"利用者の判断（2026-12-04）: 起票する。担当 DEV、期限 2026-12-17\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-04"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-X0TD"]'
+- v: 1
+  id: reg_3cff89dccfe84e889aaea72431376ef7
+  ts: "2026-12-04T14:31:06Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_2211174c95614a39a9f544eda57f5c2d
+- v: 1
+  id: reg_3649845f6579403c9928061847b853d0
+  ts: "2026-12-04T14:41:23Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: sol-executor -> opus-executor at 2026-12-04T14:32:11.129Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3cff89dccfe84e889aaea72431376ef7
+- v: 1
+  id: reg_6d793b65f1bc4ddfbc71ac3527cb23ed
+  ts: "2026-12-04T15:51:16Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・単体テストと統合テスト、統合後の実際の run で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: edit の executor が終了コード 0 でも、変更が 0 件で最後のメッセージも空なら waiting にし、理由を block_reason に書くようにした。executor と reporter の stderr を終了コードによらず記録に残す。単体テストと統合テストで確かめ、統合後の実際の run（ZPT3・AK5V・XQHG・53TK）が今までどおり成功で進むことを確かめた
+  previous_event_id: reg_3649845f6579403c9928061847b853d0

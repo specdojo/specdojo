@@ -1,16 +1,21 @@
 import { scheduleTaskContext } from "../shared/schedule-task-id.js";
+import { localProjectIds } from "../shared/local-projects.js";
 import { type Command, Option } from "commander";
 import { existsSync } from "node:fs";
 import { join, resolve as pathResolve } from "node:path";
 import { validateCatalogLocalIds, validateRulebookKata } from "../catalog/build.js";
 import { resolveRegisterPaths } from "../register/core.js";
 import { loadRegisterItemDocs } from "../register/item.js";
-import { commonViewpointsPath, scaffoldViewpoints } from "../review/plan.js";
-import { runProviderScaffold, specdojoPackageRootDir } from "../shared/provider-scaffold.js";
+import { runViewpointsScaffold } from "../shared/viewpoints-scaffold.js";
+import {
+  GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE,
+  runProviderScaffold,
+  specdojoPackageRootDir,
+} from "../shared/provider-scaffold.js";
 import {
   assertValidExecActor,
+  getProjectExecutionPath,
   getProjectRegisterPath,
-  getProjectViewpointsPath,
   getProjectRoutinesPath,
   loadConfig,
   specdojoRootDir,
@@ -98,6 +103,7 @@ import { exitQuietlyOnClosedStdout } from "../shared/stdout-epipe.js";
 import { registerExecQueueCommands, writeActiveQueueSummary } from "./queue-command.js";
 import { registerExecStopCommand, writeStopRequestSummary } from "./stop-command.js";
 import type { ExecEventType, ExecEventV1, StateSnapshot } from "./types.js";
+import { buildInitialStateFromStrategy } from "./schedule/initial.js";
 import { registerExecWatchCommand } from "./watch-command.js";
 import { registerExecWorktreeCommands } from "./worktree-command.js";
 import { validateRunRecordLayout } from "./validate-records.js";
@@ -122,6 +128,14 @@ export function printExecPaths(opts: { project?: string }): void {
   } catch (error) {
     printCommandError(error, false);
   }
+}
+
+/** Point the deprecated exec scaffold entry at the config scaffold option that replaces it. */
+export function execScaffoldDeprecationMessage(provider: unknown): string {
+  const replacement = provider
+    ? `specdojo config scaffold --provider ${String(provider)}`
+    : "specdojo config scaffold --viewpoints";
+  return `WARN: exec scaffold is deprecated. Use: ${replacement}`;
 }
 
 export function registerExecCommands(program: Command): void {
@@ -239,6 +253,11 @@ export function registerExecCommands(program: Command): void {
     .command("validate")
     .description("Validate schedule, events and run record layout");
   addProjectOptions(vcmd);
+  vcmd.addOption(
+    new Option("--all-projects", "With --records-only, check every local project").conflicts(
+      "project",
+    ),
+  );
   vcmd.option("--records-only", "Check only run record layout and runtime lock exclusion", false);
   vcmd.addOption(
     new Option("--schedule-only", "Check only schedule and events (used before running tasks)")
@@ -256,32 +275,49 @@ export function registerExecCommands(program: Command): void {
   );
   vcmd.action((opts) => {
     try {
-      const { schedulePath, catalogPath, executionPath } = resolveProjectContext(opts);
-      const { config } = loadConfig();
-      const project = config?.projects[resolveProjectId(opts)];
-      const routinesPath = project && getProjectRoutinesPath(project);
+      if (opts.allProjects && !opts.recordsOnly)
+        throw new Error("--all-projects requires --records-only");
       if (opts.commit !== undefined && !opts.recordsOnly)
         throw new Error("--commit requires --records-only");
+      const { config } = loadConfig();
+      if (opts.recordsOnly) {
+        const ids = opts.allProjects ? localProjectIds(config) : [resolveProjectId(opts)];
+        let ok = true;
+        for (const id of ids) {
+          const project = config?.projects[id];
+          const executionPath = opts.allProjects
+            ? pathResolve(specdojoRootDir(), getProjectExecutionPath(project!))
+            : resolveProjectContext(opts).executionPath;
+          const routinesPath = project && getProjectRoutinesPath(project);
+          const layoutOptions = {
+            executionPath,
+            repoRoot: specdojoRootDir(),
+            ...(routinesPath ? { routinesPath: pathResolve(specdojoRootDir(), routinesPath) } : {}),
+          };
+          const issues =
+            typeof opts.commit === "string"
+              ? validateRunRecordLayoutAtCommit({ ...layoutOptions, commit: opts.commit })
+              : validateRunRecordLayout(layoutOptions);
+          for (const issue of issues)
+            process.stdout.write(`ERROR: ${issue.path}: [${issue.reason}] ${issue.message}\n`);
+          if (!issues.length)
+            process.stdout.write(
+              `OK: run record layout validation passed${opts.allProjects ? ` [${id}]` : ""}${typeof opts.commit === "string" ? ` (${opts.commit})` : ""}\n`,
+            );
+          ok = ok && issues.length === 0;
+        }
+        exitWithCode(ok);
+        return;
+      }
+      const { schedulePath, catalogPath, executionPath } = resolveProjectContext(opts);
+      const project = config?.projects[resolveProjectId(opts)];
+      const routinesPath = project && getProjectRoutinesPath(project);
       const layoutOptions = {
         executionPath,
         repoRoot: specdojoRootDir(),
         ...(routinesPath ? { routinesPath: pathResolve(specdojoRootDir(), routinesPath) } : {}),
       };
-      const layoutIssues = opts.scheduleOnly
-        ? []
-        : typeof opts.commit === "string"
-          ? validateRunRecordLayoutAtCommit({ ...layoutOptions, commit: opts.commit })
-          : validateRunRecordLayout(layoutOptions);
-      if (opts.recordsOnly) {
-        for (const issue of layoutIssues)
-          process.stdout.write(`ERROR: ${issue.path}: [${issue.reason}] ${issue.message}\n`);
-        if (!layoutIssues.length)
-          process.stdout.write(
-            `OK: run record layout validation passed${typeof opts.commit === "string" ? ` (${opts.commit})` : ""}\n`,
-          );
-        exitWithCode(layoutIssues.length === 0);
-        return;
-      }
+      const layoutIssues = opts.scheduleOnly ? [] : validateRunRecordLayout(layoutOptions);
       const res = validateAll(schedulePath, {
         listHistoricalEvents: opts.listHistoricalEvents === true,
       });
@@ -450,7 +486,7 @@ export function registerExecCommands(program: Command): void {
 
   const archiveCmd = exec
     .command("archive")
-    .description("Keep a completed run plan in its run directory, or delete it");
+    .description("Delete a run plan with --delete; retaining it is deprecated and has no effect");
   addProjectOptions(archiveCmd);
   archiveCmd.option("--task <taskId>", "Scheduled task ID whose plan to archive");
   archiveCmd.option(
@@ -474,6 +510,11 @@ export function registerExecCommands(program: Command): void {
           ? (opts.task as string).trim()
           : resolveDeliverableTarget(catalogPath ?? "", (opts.deliverable as string).trim()).slug;
 
+      if (!opts.delete) {
+        process.stderr.write(
+          "WARN: exec archive without --delete is deprecated and has no effect. Run records remain in their run directory without this command.\n",
+        );
+      }
       const result = archivePlan({ executionPath, slug, delete: !!opts.delete });
       process.stdout.write(
         result.deleted ? `Deleted: ${result.from}\n` : `Archived: ${result.from} -> ${result.to}\n`,
@@ -529,13 +570,6 @@ export function registerExecCommands(program: Command): void {
 
       const ready = computeReadyIds(state.schedule, state.snapshot);
 
-      let cpm = null;
-      try {
-        cpm = computeCpm(state.schedule, schedulePath);
-      } catch {
-        cpm = null;
-      }
-
       // Collect all valid owner labels for this actor.
       // Single-role actors use claimOwner; multi-role actors (e.g. indie) check every role.
       const actorAllRoles =
@@ -586,7 +620,20 @@ export function registerExecCommands(program: Command): void {
         }
       }
 
-      const next = selectNextTask(readyForMode, cpm, strategy);
+      // Derived-view errors and an empty candidate set take precedence over CPM fallback.
+      let cpm = null;
+      if (readyForMode.length > 0) {
+        try {
+          cpm = computeCpm(state.schedule, schedulePath);
+        } catch {
+          cpm = null;
+        }
+      }
+      const next = selectNextTask(readyForMode, cpm, strategy, {
+        schedule: state.schedule,
+        events: state.events,
+        initialTasks: buildInitialStateFromStrategy(schedulePath, state.schedule),
+      });
       if (!next) {
         if (readyForOwner.length > 0 && (actorMode || isAgent)) {
           process.stdout.write(
@@ -675,11 +722,11 @@ export function registerExecCommands(program: Command): void {
   registerExecWorktreeCommands(exec);
   registerExecTrialCommands(exec);
 
-  // exec scaffold: creates project setup files (viewpoints etc.) or provider templates
+  // exec scaffold: deprecated compatibility entry for config scaffold --provider / --viewpoints
   const scaffoldCmd = exec
     .command("scaffold")
     .description(
-      "Scaffold project setup files (pm-review-viewpoints.yaml) or provider templates (--provider)",
+      "(deprecated) Use config scaffold --viewpoints or config scaffold --provider <name>",
     );
   addProjectOptions(scaffoldCmd);
   scaffoldCmd.option("--force", "Overwrite existing files", false);
@@ -688,16 +735,17 @@ export function registerExecCommands(program: Command): void {
     "Copy the provider's agent/settings templates (templates/<name>) into the repository",
   );
   scaffoldCmd.option("--dry-run", "Show planned files without writing", false);
-  scaffoldCmd.option(
-    "--global",
-    "Merge provider permissions into user-level settings (no provider currently supports it)",
-    false,
+  scaffoldCmd.addOption(
+    new Option("--global", "Unsupported user-level settings option").default(false).hideHelp(),
   );
   scaffoldCmd.action(async (opts) => {
+    if (opts.global) {
+      process.stderr.write(`${GLOBAL_SCAFFOLD_UNSUPPORTED_MESSAGE}\n`);
+      process.exitCode = 1;
+      return;
+    }
+    process.stderr.write(`${execScaffoldDeprecationMessage(opts.provider)}\n`);
     try {
-      if (opts.global && !opts.provider) {
-        throw new Error("--global requires --provider <name>");
-      }
       if (opts.provider) {
         await runProviderScaffold(String(opts.provider), {
           packageRoot: specdojoPackageRootDir(),
@@ -709,42 +757,12 @@ export function registerExecCommands(program: Command): void {
         return;
       }
 
-      const { config } = loadConfig();
-      if (!config) throw new Error("specdojo.config.json not found. Run: specdojo config init");
-
-      const projectId =
-        opts.project?.trim() ||
-        process.env.SPECDOJO_PROJECT?.trim() ||
-        config.current_project?.trim() ||
-        Object.keys(config.projects)[0] ||
-        "";
-      if (!projectId) throw new Error("No project specified. Use --project <id>.");
-
-      const project = config.projects[projectId];
-      if (!project) throw new Error(`Unknown project: ${projectId}`);
-
-      const baseDir = specdojoRootDir();
-      const commonPath = commonViewpointsPath();
-
-      const viewpointsRel = getProjectViewpointsPath(project);
-      if (viewpointsRel) {
-        const outputPath = pathResolve(baseDir, viewpointsRel);
-        const result = scaffoldViewpoints({
-          commonPath,
-          projectId,
-          outputPath,
-          force: !!opts.force,
-        });
-        if (result.written) {
-          process.stdout.write(`Written: ${outputPath}\n`);
-        } else {
-          process.stdout.write(`Skipped (already exists): ${outputPath}\n`);
-        }
-      } else {
-        process.stdout.write(
-          `viewpoints_path not set for project '${projectId}'; using specdojo:pm-review-viewpoints (${commonPath}).\n`,
+      if (opts.dryRun) {
+        process.stderr.write(
+          "WARN: exec scaffold ignores --dry-run without --provider and writes files; config scaffold --viewpoints --dry-run does not write.\n",
         );
       }
+      runViewpointsScaffold({ projectId: opts.project, force: !!opts.force, dryRun: false });
     } catch (error) {
       printCommandError(error, false);
     }

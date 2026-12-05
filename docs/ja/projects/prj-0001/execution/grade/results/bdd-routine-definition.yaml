@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml
+version: 1
+document: bdd-routine-definition
+path: docs/ja/product/010-business-specs/020-data-model/bdd-routine-definition.yaml
+target: deliverable
+rubric: grade-rubric-v3
+verdict: pass
+score: 92
+graded_at: "2026-12-05T00:32:40.626Z"
+graded_by: neon-review-executor
+content_hash: d81a7f5cbbc69c81659180a8f5f6fc3b91a6074adda73ce6a2855b0c5f2ba415
+source_hashes:
+  catalog-entry: ce7fc93c05e57f419d7717674066cf50c2b3d5315e7c037ca94086683d137ed7
+  deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
+  deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
+  members: b7c50808ef9d4b9fbf321dd9f0128b0bdea1c6ae9eea3e93f61861ac36d76152
+  roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
+  schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
+categories:
+  purpose:
+    score: 100
+  operations:
+    score: 94
+  planning:
+    score: 100
+  business:
+    score: 88
+  consistency:
+    score: 75
+  architecture:
+    score: 100
+  usability:
+    score: 94
+  implementation:
+    score: 88
+  quality:
+    score: 94
+viewpoints:
+  vp-po-purpose-alignment:
+    level: 4
+    score: 100
+  vp-po-decision-readiness:
+    level: 4
+    score: 100
+  vp-po-publication-accountability:
+    level: 4
+    score: 100
+  vp-pm-plan-feasibility:
+    level: 4
+    score: 100
+  vp-pm-dependency-risk:
+    level: 4
+    score: 100
+  vp-pm-control-reporting:
+    level: 4
+    score: 100
+  vp-ba-requirements-completeness:
+    level: 3
+    score: 75
+  vp-ba-stakeholder-clarity:
+    level: 4
+    score: 100
+  vp-arc-cross-document-consistency:
+    level: 3
+    score: 75
+  vp-arc-technical-constraints:
+    level: 4
+    score: 100
+  vp-arc-conciseness:
+    level: 4
+    score: 100
+  vp-arc-single-responsibility:
+    level: 4
+    score: 100
+  vp-dev-implementation-readiness:
+    level: 3
+    score: 75
+  vp-dev-change-impact:
+    level: 4
+    score: 100
+  vp-dev-testability:
+    level: 4
+    score: 100
+  vp-qe-done-criteria:
+    level: 3
+    score: 75
+  vp-qe-verifiability:
+    level: 4
+    score: 100
+  vp-qe-omissions-consistency:
+    level: 3
+    score: 75
+  vp-ux-readability:
+    level: 3
+    score: 75
+  vp-ux-user-flow:
+    level: 4
+    score: 100
+  vp-ux-language-consistency:
+    level: 4
+    score: 100
+  vp-ops-release-readiness:
+    level: 3
+    score: 75
+  vp-ops-operability:
+    level: 4
+    score: 100
+  vp-ops-agent-boundary:
+    level: 4
+    score: 100
+  vp-arc-document-structure:
+    level: 4
+    score: 100
+  vp-qe-config-validity:
+    level: 4
+    score: 100
+finding_counts:
+  blocker: 0
+  major: 0
+  minor: 7
+  note: 0
+findings:
+  - id: F001
+    severity: minor
+    rule: vp-ba-requirements-completeness
+    line: 40
+    anchor: 重なりの扱い（`overlap`）は lock が取れなければ記録せずに止めることを明示する値で、未指定でも同じ動作になる。
+    message: >-
+      `policy.overlap` の「lock が取れなければ記録せずに止める」が `routine run` 多重起動ロックと `exec run` ロック（115〜116 行目の `last_skip_reason:
+      busy` として記録・流し直しする動作）のどちらを指すか明記し、両者の違いが誤読されないようにする。
+    message_ja: >-
+      `policy.overlap` の「lock が取れなければ記録せずに止める」が `routine run` 多重起動ロックと `exec run` ロック（115〜116 行目の `last_skip_reason:
+      busy` として記録・流し直しする動作）のどちらを指すか明記し、両者の違いが誤読されないようにする。
+    cause:
+      type: document
+  - id: F002
+    severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 54
+    anchor: "key_fields: [kind]"
+    message: >-
+      `routine_action` の `key_fields: [kind]` は参照先 `docs/specdojo/schemas/v1/routine.schema.yaml`（45〜56
+      行目）の配列内で一意な識別子にならないため、段の識別単位（1 始まりの並び順等）と `kind` が種別区分である旨を `description` に補足するか `key_fields` の扱いを見直す。
+    message_ja: >-
+      `routine_action` の `key_fields: [kind]` は参照先 `docs/specdojo/schemas/v1/routine.schema.yaml`（45〜56
+      行目）の配列内で一意な識別子にならないため、段の識別単位（1 始まりの並び順等）と `kind` が種別区分である旨を `description` に補足するか `key_fields` の扱いを見直す。
+    cause:
+      type: document
+  - id: F003
+    severity: minor
+    rule: vp-dev-implementation-readiness
+    line: 54
+    anchor: "key_fields: [kind]"
+    message: >-
+      `routine_action` の `key_fields: [kind]` だけでは配列内の複数段を一意に識別できないため、モデル設計時に `kind` を一意キーと誤認しないよう、並び順（1
+      始まりの段番号）で識別される旨を明記する。
+    message_ja: >-
+      `routine_action` の `key_fields: [kind]` だけでは配列内の複数段を一意に識別できないため、モデル設計時に `kind` を一意キーと誤認しないよう、並び順（1
+      始まりの段番号）で識別される旨を明記する。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
+    rule: vp-qe-done-criteria
+    line: 130
+    anchor: >-
+      _UNDECIDED_: 実装はスキップの内訳（`skip_reason`）と流し直し待ち（`retry_pending`）を履歴に書くが、schema はこの 2 項目を持たず追加の項目を許さない。そのため、この 2
+      項目を含む履歴は schema に照らすと合わない（履歴を schema で検査する処理は今はない）。運用ガイドは実装と同じく 2 項目を書く前提で説明している。schema へ足すか、履歴へ書くのをやめるかは判断が要る。
+    message: >-
+      `routine_run_history` の `skip_reason`・`retry_pending` を履歴スキーマに含めるかが `_UNDECIDED_`
+      のまま未確定であり、DC-002（データスコープの確定・承認）を満たすため方針決定と記述の確定が必要である。
+    message_ja: >-
+      `routine_run_history` の `skip_reason`・`retry_pending` を履歴スキーマに含めるかが `_UNDECIDED_`
+      のまま未確定であり、DC-002（データスコープの確定・承認）を満たすため方針決定と記述の確定が必要である。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-qe-omissions-consistency
+    line: 54
+    anchor: "key_fields: [kind]"
+    message: >-
+      `bdd-rulebook.md` 6.5.2 のキー識別意味の一致要件に対し、`routine_action` の `key_fields: [kind]`
+      は配列内の段を一意に識別できないため、識別方法の補足またはキー定義の見直しを行う。
+    message_ja: >-
+      `bdd-rulebook.md` 6.5.2 のキー識別意味の一致要件に対し、`routine_action` の `key_fields: [kind]`
+      は配列内の段を一意に識別できないため、識別方法の補足またはキー定義の見直しを行う。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-ux-readability
+    line: 40
+    anchor: 重なりの扱い（`overlap`）は lock が取れなければ記録せずに止めることを明示する値で、未指定でも同じ動作になる。
+    message: >-
+      40 行目の `policy.overlap` のロック説明が 115〜116 行目の `busy` スキップのロック説明と別のロックを指すことが初見の読者にも分かるよう、対象となるロック（`routine run`
+      多重起動ロック）を明記する。
+    message_ja: >-
+      40 行目の `policy.overlap` のロック説明が 115〜116 行目の `busy` スキップのロック説明と別のロックを指すことが初見の読者にも分かるよう、対象となるロック（`routine run`
+      多重起動ロック）を明記する。
+    cause:
+      type: document
+  - id: F007
+    severity: minor
+    rule: vp-ops-release-readiness
+    line: 5
+    anchor: "status: draft"
+    message: >-
+      `status: draft` であり 130 行目の `_UNDECIDED_`（`routine-run.schema.yaml` と実装の 2 項目不整合）が未解決のため、`ready`
+      化前に方針決定と正本への反映を完了させる必要がある。
+    message_ja: >-
+      `status: draft` であり 130 行目の `_UNDECIDED_`（`routine-run.schema.yaml` と実装の 2 項目不整合）が未解決のため、`ready`
+      化前に方針決定と正本への反映を完了させる必要がある。
+    cause:
+      type: document
+done_criteria:
+  satisfied: 4
+  total: 5
+  unsatisfied:
+    DC-002:
+      - PO
+  detail_ref: bdd-routine-definition-grade-criteria

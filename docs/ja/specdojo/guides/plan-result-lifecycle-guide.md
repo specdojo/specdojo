@@ -21,7 +21,7 @@ Plan and Result Lifecycle Guide
 
 **次に読む文書**
 
-- 実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]]、plan が参照する資料の使い分けは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照してください。
+- 実行手順は [[specdojo:exec-operation-guide|exec運用ガイド]]、plan が参照する資料の使い分けは [[specdojo:ryu-guide|流（進め方）ガイド]] を参照してください。
 
 ## 1. planとresultの基本
 
@@ -36,9 +36,9 @@ plan と result が持つ役割と、それぞれの配置場所を示します�
 
 plan と result は git 管理対象の通常ファイルとして扱います。`generated/` のような再生成物ではありません。
 
-plan / result の frontmatter には `targets`（対象文書の doc id リスト）を必須項目として焼き込みます。通常タスクの先頭は対象成果物の配置に対応する doc id（プロダクト文書は `<local-id>`、プロジェクト文書は `<project-id>:<local-id>`）、以降は `approach` に応じて変更・確定の対象になる実践の型の doc id です。既存の成果物は frontmatter の `specdojo.id` を正本とし、未作成の成果物はカタログで解決した配置から ID 形式を決めます。`bootstrap` / `bootstrap-finalize` は rulebook / recipe / sample / template、`<kind>-maintenance` は対象の 1 種を含め、解決できない実践の型は含めません。`cross-deliverable-dedup` では schedule の `target_local_ids` に対応する複数成果物だけを列挙し、実践の型は変更対象に含めません。いずれも doc-index（`index lookup`）でパスへ解決できます。agent は plan、human は result を正本にするため、schedule やファイル名の命名規約に依存せず対象文書を機械的に取得できます。
+plan / result の frontmatter には `targets`（対象文書の doc id リスト）を必須項目として焼き込みます。通常タスクの先頭は対象成果物の配置に対応する doc id（プロダクト文書は `<local-id>`、プロジェクト文書は `<project-id>:<local-id>`）、以降は `approach` に応じて変更・確定の対象になる型の doc id です。既存の成果物は frontmatter の `specdojo.id` を正本とし、未作成の成果物はカタログで解決した配置から ID 形式を決めます。`bootstrap` / `bootstrap-finalize` は rulebook / recipe / sample / template、`<kind>-maintenance` は対象の 1 種を含め、解決できない型は含めません。`cross-deliverable-dedup` では schedule の `target_local_ids` に対応する複数成果物だけを列挙し、型は変更対象に含めません。いずれも doc-index（`index lookup`）でパスへ解決できます。agent は plan、human は result を正本にするため、schedule やファイル名の命名規約に依存せず対象文書を機械的に取得できます。
 
-`bootstrap` と `<kind>-maintenance` の edit plan 本文には、成果物のパスに加えて、rulebook frontmatter の宣言から解決した実践の型の repo 相対パスと状態を記載します。状態は、既存文書を編集する `existing`、宣言済みパスへ新規作成する `missing`、宣言からパスを解決できず前提確認が必要な `unresolved` の3値です。`unresolved` のときは命名規則から対象を推測しません。
+`bootstrap` と `<kind>-maintenance` の edit plan 本文には、成果物のパスに加えて、rulebook frontmatter の宣言から解決した型の repo 相対パスと状態を記載します。状態は、既存文書を編集する `existing`、宣言済みパスへ新規作成する `missing`、宣言からパスを解決できず前提確認が必要な `unresolved` の3値です。`unresolved` のときは命名規則から対象を推測しません。
 
 ### 1.2. 配置
 
@@ -217,7 +217,7 @@ register のカタログなしの成果物 plan は、個票の `target_path`・
 
 `draft`・`fully-guided`・`recipe-guided` の edit plan にも `evidence_refs` を読み取り専用で展開します。未指定・カタログなしでは「なし」と示し、生成を拒否しません。これらの plan の `depends_on` は、既存文書を wikilink、未作成文書をインラインコードと「未作成」で表示します。未作成の依存の内容は推測せず _TODO_ / _ASSUMPTION_ として残し、存在しないことだけを理由に実行を止めません。`condense` など他 approach と review の plan は従来のままです。
 
-実践の型の扱いは [[specdojo:ryu-guide|実践の進め方ガイド]] を参照します。
+型の扱いは [[specdojo:ryu-guide|流（進め方）ガイド]] を参照します。
 
 #### 3.2.1. condense の記録
 
@@ -279,13 +279,9 @@ worktree を再利用する `exec resume` では、再開直前の worktree resu
 
 ### 4.1. アーカイブ
 
-`exec archive` は完了した plan を同じ run ディレクトリに保持します。`exec complete`、`exec run --track-state` の成功時、`--archive-on-success` でも保存先は変わりません。
+実行記録は通常の run ディレクトリにそのまま残るため、保存の操作は不要です。`exec archive`（`--delete` なし）と `exec run --archive-on-success` は非推奨です。引き続き受け付けますが、無作用であることと、指定しなくても記録が run ディレクトリに残ることを警告します。`exec complete` や `exec run --track-state` の成功時も保存先は変わりません。
 
-```bash
-specdojo exec archive --project <project-id> --task <task-id>
-```
-
-不要な plan は `--delete` で削除できます。result は実行記録として残ります。
+不要な plan は `exec archive --delete` で従来どおり削除でき、非推奨の警告は出ません。result は実行記録として残ります。記録の保管期間は変わりません。
 
 ### 4.2. 再実行
 

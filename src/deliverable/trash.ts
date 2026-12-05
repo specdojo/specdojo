@@ -14,6 +14,7 @@ import { basename, dirname, join, relative } from "node:path";
 import { load } from "../shared/yaml.js";
 import { isDctCatalogFileName, type DctDoc, type DctSection } from "../catalog/types.js";
 import { resolveBasePath, resolveDeliverablePath } from "../catalog/paths.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import { gitOutput } from "../shared/git.js";
 import { escapeRegExp } from "../shared/text.js";
@@ -74,6 +75,14 @@ function locateDeliverable(
 // docs/ja/product/** and docs/ja/projects/<project-id>/** are supported (2026-08:
 // the two content trees this convention currently applies to).
 function resolveTrashDestination(oldDocPath: string, projectId: string): string {
+  // Moving a document of a declared repository would change another checkout from the project
+  // repository; trash it with a task that owns that repository instead.
+  if (isRepoQualifiedPath(oldDocPath)) {
+    throw new Error(
+      `Unsupported location for trash: ${oldDocPath} is in a declared repository; ` +
+        `move it in that repository and update the catalog path`,
+    );
+  }
   const name = basename(oldDocPath);
   if (oldDocPath.startsWith("docs/ja/product/")) return `docs/ja/product/trash/${name}`;
   const projectPrefix = `docs/ja/projects/${projectId}/`;

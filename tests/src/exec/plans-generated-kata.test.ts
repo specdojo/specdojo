@@ -63,7 +63,7 @@ function writeCatalog(catalogPath: string): void {
   );
 }
 
-describe("kind: generated の成果物の実践の型の解決", () => {
+describe("kind: generated の成果物の型の解決", () => {
   let root: string;
   let catalogPath: string;
   let executionPath: string;
@@ -122,7 +122,7 @@ describe("kind: generated の成果物の実践の型の解決", () => {
     ).toEqual(["test:pjr-index", "specdojo:pjr-rulebook"]);
   });
 
-  it("型の整備以外の段では generated の実践の型を今までどおり解決しない", () => {
+  it("型の整備以外の段では generated の型を今までどおり解決しない", () => {
     expect(
       targetDocIdsForDeliverable(catalogPath, "pjr-index", "test", "bootstrap-finalize"),
     ).toEqual(["test:pjr-index"]);

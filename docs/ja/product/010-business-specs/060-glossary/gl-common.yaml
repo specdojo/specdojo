@@ -17,7 +17,7 @@ terms:
     englishName: kata
     aliases: [型]
     definition: 成果物の作成・更新・レビューを支える方針、規約、手順、具体例、雛形などの文書の集合。
-    notes: rulebook・recipe・sample・template の 4 種を実践の型と呼ぶ。
+    notes: exec plan が rulebook・recipe・sample・template の 4 種を基準にして成果物を作ることを型の適用と呼ぶ。4 種に別の呼び名は作らない。
     category: tm-data-store
     relatedTerms: [tm-rulebook, tm-recipe, tm-sample, tm-template, tm-deliverable]
     source: "[[specdojo:specdojo-overview-guide|SpecDojo概要ガイド]]"
@@ -25,28 +25,28 @@ terms:
     term: rulebook
     englishName: rulebook
     aliases: [作成規範, ルールブック]
-    definition: 成果物に必要な構成・項目・記述規則を定める実践の型。
+    definition: 成果物に必要な構成・項目・記述規則を定める型。
     category: tm-kata
     relatedTerms: [tm-deliverable, tm-recipe]
   - id: tm-recipe
     term: recipe
     englishName: recipe
     aliases: [作成手順, レシピ]
-    definition: 成果物を作成・更新するための手順と判断の進め方を示す実践の型。
+    definition: 成果物を作成・更新するための手順と判断の進め方を示す型。
     category: tm-kata
     relatedTerms: [tm-rulebook]
   - id: tm-sample
     term: sample
     englishName: sample
     aliases: [記述例, サンプル]
-    definition: 完成した成果物の具体的な記述を示す実践の型。
+    definition: 完成した成果物の具体的な記述を示す型。
     category: tm-kata
     relatedTerms: [tm-template]
   - id: tm-template
     term: template
     englishName: template
     aliases: [雛形, テンプレート]
-    definition: 新しい成果物を書き始めるための構造を提供する実践の型。
+    definition: 新しい成果物を書き始めるための構造を提供する型。
     category: tm-kata
     relatedTerms: [tm-sample]
   - id: tm-deliverable-catalog
@@ -105,7 +105,7 @@ terms:
     englishName: plan
     aliases: [実行計画]
     definition: タスクごとの実施手順や対象文書、完了条件の定義。
-    notes: 登録簿の項目に進め方を指定する場合は対象成果物と結び付け、実践の型を新規作成する場合は参照元も扱う。対象・参照元の条件は登録簿個票の schema を正本とする。
+    notes: 登録簿の項目に進め方を指定する場合は対象成果物と結び付け、型を新規作成する場合は参照元も扱う。対象・参照元の条件は登録簿個票の schema を正本とする。
     category: tm-data-store
     relatedTerms: [tm-task, tm-deliverable, tm-kata]
     source: "`docs/specdojo/schemas/v1/register-item-frontmatter.schema.yaml`、`docs/specdojo/schemas/v1/exec-common.schema.yaml`"

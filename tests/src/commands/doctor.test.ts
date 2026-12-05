@@ -50,6 +50,13 @@ describe("runDoctorChecks", () => {
     expect(status(checks, "git user.name")).toBe("ok");
   });
 
+  it("accepts an agy-only installation as an agent CLI", () => {
+    const { claude: _claude, ...withoutClaude } = BASE;
+    const checks = runDoctorChecks({}, context({ ...withoutClaude, agy: "1.4.12" }));
+    expect(status(checks, "agent CLI")).toBe("ok");
+    expect(checks.find((check) => check.name === "agent CLI")?.detail).toBe("agy");
+  });
+
   it("requires at least one agent CLI", () => {
     const { claude: _claude, ...withoutAgent } = BASE;
     const checks = runDoctorChecks({}, context(withoutAgent));

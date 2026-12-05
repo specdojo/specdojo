@@ -19,6 +19,7 @@ import {
   type JobReviewAgentNomination,
   type JobRunRecord,
 } from "../../job/job.js";
+import { localConfigEnvironment } from "../../shared/local-config.js";
 import { spawnInvocation } from "../../shared/platform-spawn.js";
 import { selfRunArgs } from "../../shared/spawn-self.js";
 import { specdojoRootDir, type MemberRoster } from "../../shared/specdojo-config.js";
@@ -650,6 +651,7 @@ async function runJobWorktreeMode(opts: RunOpts): Promise<void> {
     cwd: worktree.path,
     env: {
       ...gitEnvironment(),
+      ...localConfigEnvironment(repoRoot),
       [ROUTINE_EXEC_ENV]: trigger === "routine" ? "1" : "0",
       [JOB_REVIEW_WORKTREE_CHILD_ENV]: "1",
     },

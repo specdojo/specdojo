@@ -1,0 +1,13 @@
+parent validation: typecheck
+exit code: 2
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.12.0 typecheck
+> tsc -b --noEmit
+
+tests/src/commands/deprecated-options.test.ts(29,63): error TS2344: Type '"write"' does not satisfy the constraint '"timeout" | "readable" | "pending" | "rows" | "columns" | "closed" | "isTTY" | "autoSelectFamilyAttemptedAddresses" | "bufferSize" | "bytesRead" | "bytesWritten" | "connecting" | ... 27 more ... | "fd"'.
+
+
+--- stderr ---

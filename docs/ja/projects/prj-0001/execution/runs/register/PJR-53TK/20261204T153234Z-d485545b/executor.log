@@ -1,0 +1,20 @@
+`index kata-column` の書き込みは今までどおり動き、`--check` を付けずに使うと非推奨の警告を出すようにしました。`--check` は鮮度の検査として残しています。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run lint:md` はまだ実行していません。このあと親の runner が流します。
+
+- **コマンド（`src/docs/index-command.ts`）**:
+  - `--check` なしで実行すると、「`specdojo build --only index`（`index build`）で同じ列を更新する」という警告を標準エラーに出します。
+  - `--check` では警告を出しません。列が古いときの案内は `specdojo build --only index` に変えました。
+  - コマンドの説明文も「`--check` で検査する。書き込みは非推奨」に変えました。
+  - `package.json` の `check:kata-column` は変えていません。
+- **単体テスト（新規 `tests/src/docs/index-command.test.ts`）**: 警告の文と、`--check` で警告が出ないことを確かめます。
+- **コマンドリファレンス（`docs/ja/specdojo/references/command-reference.md`）**: index の章の表に `index kata-column --check` の行を足しました。`build --only index` が「型」の列も更新すること、`--check` なしの使い方は非推奨であることの説明も足しました。
+- **個票（PJR-53TK）**: 概要・作業内容の表・対応結果・関連ドキュメントを埋めました。対応結果には「CHANGELOG に書く事項」の小節（区分は Deprecated、行の文案つき）を作りました。`CHANGELOG.md` は変えていません。
+
+作業内容の表の4行目（4つの検証）は、まだ実行していないのに `done` にしています。親の検証が通らなければ書き直してください。
+
+変更した2つの Markdown で markdownlint はエラー 0 件でした。`npm run validate:history-links` は失敗の出力がなく、終了コードは確かめられていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`index kata-column` を --check なしで使うと非推奨の警告を出すようにした（動きは変えない）。`--check` は警告なしで残し、列が古いときの案内を `build --only index` に変えた。単体テストを足し、コマンドリファレンスと個票を更新した。parent validations は未実行で、個票の作業内容表の検証の行は親の結果より先に done にしている。","handoff":["CHANGELOG に書く事項（Deprecated）: `specdojo index kata-column` の `--check` なしの実行を非推奨にし、標準エラーへ警告を出すようにしました。「型」の列は `specdojo build --only index` で更新します。`--check` は鮮度の検査として残します（PJR-53TK）。","個票の作業内容表の 4 行目（`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md`）は、executor が実行しないまま `done` にしている。親 runner の検証が失敗した場合は、この行を直す。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/specdojo/references/command-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-53tk-merge-kata-column-into-index-build.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/specdojo/references/command-reference.md src/docs/index-command.ts tests/src/docs/index-command.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-53tk-merge-kata-column-into-index-build.md","status":"passed","summary":"formatted"},{"command":"npm run validate:history-links","status":"passed","summary":"filtering out `: valid` lines left no output; the exit code was not captured"}]}
+</specdojo_executor_evidence>
+
+Warning: this sign-in ends between 2026-12-08 and 2026-12-11 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

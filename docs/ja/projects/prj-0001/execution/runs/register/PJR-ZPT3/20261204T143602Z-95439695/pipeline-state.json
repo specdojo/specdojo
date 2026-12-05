@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-ZPT3",
+  "run_id": "pjr-zpt3-20261204T143602Z-95439695",
+  "updated_at": "2026-12-04T15:14:23.525Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 2,
+      "started_at": "2026-12-04T15:10:11.022Z",
+      "completed_at": "2026-12-04T15:12:09.727Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T143602Z-95439695/evidence.json",
+      "rate_limit_events": [
+        {
+          "action": "fallback",
+          "trigger": "rate_limit",
+          "from_actor": "sol-executor",
+          "to_actor": "opus-executor",
+          "resumed_at": "2026-12-04T15:10:14.044Z"
+        }
+      ]
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma26-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-04T15:14:21.885Z",
+      "completed_at": "2026-12-04T15:14:21.885Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T143602Z-95439695/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 2,
+      "started_at": "2026-12-04T15:09:32.506Z",
+      "completed_at": "2026-12-04T15:10:11.019Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "failed",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-04T15:14:21.896Z",
+      "completed_at": "2026-12-04T15:14:23.525Z",
+      "artifact_ref": null,
+      "repos": {
+        "project": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "Concurrent register ticket edits conflict: docs/ja/projects/prj-0001/controls/project-register/pjr-zpt3-lint-docs-site-breaking-markdown.md; resolve and resume\nNo register bookkeeping was left in worktree /home/node/.cache/specdojo-sync/c27251a17ae48a5a/sync/register/58dcb83dc5fcd08e/worktree or branch project/prj-0001/sync/register; nothing was committed or pushed. If the remote branch is missing, create it from the project develop branch with specdojo register branch-push --project prj-0001 --sync register. Otherwise fix the cause above and run the command again."
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T143602Z-95439695/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-ZPT3/20261204T143602Z-95439695/result.md"
+  }
+}

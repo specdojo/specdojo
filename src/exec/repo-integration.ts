@@ -622,6 +622,7 @@ export type {
   IntegrationConflictResolver,
   IntegrationTargetSync,
   IntegrationTargetSyncStatus,
+  UncommittedChangeResolver,
 } from "./repo-integration-sync.js";
 
 // ── 統合段 ─────────────────────────────────────────────────────────────────

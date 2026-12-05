@@ -7,7 +7,11 @@ import { registerRunCommand } from "../../../../src/exec/run/register-command.js
 import { runBatchMode } from "../../../../src/exec/run/schedule-mode.js";
 import { prepareSingleTask, type PreparedTask } from "../../../../src/exec/run/schedule-prepare.js";
 import { runPreparedTaskSafely } from "../../../../src/exec/run/schedule-task.js";
-import { spawnIndexBuild, spawnRefresh } from "../../../../src/exec/run/mode-shared.js";
+import {
+  spawnIndexBuild,
+  spawnRefresh,
+  spawnValidate,
+} from "../../../../src/exec/run/mode-shared.js";
 import type { ReadyTaskView } from "../../../../src/exec/types.js";
 import {
   createQueueRecord,
@@ -36,6 +40,7 @@ vi.mock(import("../../../../src/exec/run/mode-shared.js"), async (importOriginal
   ...(await importOriginal()),
   spawnIndexBuild: vi.fn(() => true),
   spawnRefresh: vi.fn(() => true),
+  spawnValidate: vi.fn(() => true),
 }));
 
 const originalCwd = process.cwd();
@@ -141,6 +146,38 @@ afterEach(() => {
 });
 
 describe("exec run --auto --track", () => {
+  it("rejects invalid strategy at the CLI before validate or refresh", async () => {
+    const program = new Command();
+    registerRunCommand(program.command("exec"));
+    await program.parseAsync(["exec", "run", "--auto", "--strategy", "manual"], { from: "user" });
+    expect(process.exitCode).toBe(1);
+    expect(output.join("")).toContain(
+      "Invalid --strategy value: manual. Use one of: critical-first|fifo.",
+    );
+    expect(spawnValidate).not.toHaveBeenCalled();
+    expect(spawnRefresh).not.toHaveBeenCalled();
+  });
+  it.each(["missing", "broken", "empty"])(
+    "rejects an invalid strategy before a %s Ready view",
+    async (view) => {
+      const path = join(repo, "execution/generated/ready.json");
+      if (view === "missing") rmSync(path);
+      else if (view === "broken") writeFileSync(path, "{}");
+      else writeReady([]);
+      await expect(runBatchMode({ auto: true, strategy: "manual", dryRun: true })).rejects.toThrow(
+        "Invalid --strategy value: manual. Use one of: critical-first|fifo.",
+      );
+      expect(prepareSingleTask).not.toHaveBeenCalled();
+    },
+  );
+
+  it("rejects a broken view before treating an empty track as no candidates", async () => {
+    writeFileSync(join(repo, "execution/generated/ready.json"), "{}");
+    await expect(runBatchMode({ auto: true, track: "empty", dryRun: true })).rejects.toThrow(
+      "Invalid ready.json",
+    );
+    expect(prepareSingleTask).not.toHaveBeenCalled();
+  });
   it("resumes a stopped queue after a failed task without rerunning it", async () => {
     const executionPath = join(repo, "execution");
     const recordPath = queueRecordPath(executionPath, "nightly");

@@ -7,6 +7,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { parseProject, pushProjects } from "./push-projects.mjs";
+export { parseProject } from "./push-projects.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ZERO_OBJECT = /^0+$/u;
@@ -20,13 +22,6 @@ export function pushedCommits(input) {
     .filter((fields) => fields.length >= 4 && !ZERO_OBJECT.test(fields[1]))
     .map((fields) => fields[1]);
   return [...new Set(commits)];
-}
-
-export function parseProject(argv) {
-  const index = argv.indexOf("--project");
-  const project = index >= 0 ? argv[index + 1] : undefined;
-  if (!project || project.startsWith("-")) throw new Error("--project <project-id> is required");
-  return project;
 }
 
 function validateCommit(root, project, commit) {
@@ -70,8 +65,10 @@ export async function runCheckRunRecordLayoutPush({
   }
 
   let failed = 0;
-  for (const commit of commits) {
-    if (validate(root, project, commit) !== 0) failed += 1;
+  for (const id of await pushProjects(root, project)) {
+    for (const commit of commits) {
+      if (validate(root, id, commit) !== 0) failed += 1;
+    }
   }
   if (failed === 0) return 0;
   report(
