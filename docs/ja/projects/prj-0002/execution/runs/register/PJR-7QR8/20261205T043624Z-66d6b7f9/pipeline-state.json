@@ -2,35 +2,60 @@
   "schema_version": 1,
   "task_id": "PJR-7QR8",
   "run_id": "pjr-7qr8-20261205T043624Z-66d6b7f9",
-  "updated_at": "2026-12-05T04:39:34.857Z",
+  "updated_at": "2026-12-05T05:14:24.140Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T04:37:46.357Z",
-      "completed_at": "2026-12-05T04:39:09.495Z",
+      "started_at": "2026-12-05T05:13:31.206Z",
+      "completed_at": "2026-12-05T05:13:44.165Z",
       "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-7QR8/20261205T043624Z-66d6b7f9/evidence.json"
     },
     "reporter": {
-      "status": "failed",
-      "actor": "luna-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-05T04:39:21.503Z",
-      "completed_at": "2026-12-05T04:39:34.857Z",
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-05T05:13:58.180Z",
+      "completed_at": "2026-12-05T05:13:58.180Z",
       "artifact_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-7QR8/20261205T043624Z-66d6b7f9/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-05T04:36:41.628Z",
-      "completed_at": "2026-12-05T04:37:46.353Z",
-      "artifact_ref": null
+      "started_at": "2026-12-05T05:14:04.731Z",
+      "completed_at": "2026-12-05T05:14:24.140Z",
+      "artifact_ref": null,
+      "repos": {
+        "specdojo-lp": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "specdojo-assets": {
+          "status": "unchanged",
+          "commit": null,
+          "merged_at": null
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-05T05:14:20.007Z"
+        }
+      }
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-7QR8/20261205T043624Z-66d6b7f9/plan.md",
     "result_ref": "docs/ja/projects/prj-0002/execution/runs/register/PJR-7QR8/20261205T043624Z-66d6b7f9/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-05T05:13:31.190Z",
+      "notes": [
+        "npx specdojo config show・register build・register add --dry-run は設定を反映した後でないと流せないため、validations には status を requires_human として記録し、summary に「反映後に orchestrator が流して確かめる」と書く。not_run にしない。個票の対応結果と案は変えない。"
+      ]
+    }
+  ]
 }
