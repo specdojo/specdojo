@@ -1,0 +1,22 @@
+`npm run validate:history-links` の完了を待機している。
+型の grade（`docs/ja/projects/prj-0001/execution/grade/results/bps-init-optional.yaml`、needs-work 91 点）の全 8 件の指摘（F001〜F008）を確認し、[bps-init-optional.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-MP91/docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md) を修正したうえ、個票 [pjr-mp91-bps-init.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-MP91/docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md) の作業内容・対応結果を更新した。
+
+### 主な実施内容
+
+- **F001・F007（major）**: 上位の `cdfd-project-config`（2章・3.1節）に従い、開発環境そのもの（Dev Container・tmux・Git hook・main 保護・CI・Slidev の構成）の配置と後からの追加を1章の対象外へ移し、3章〜8章の該当記述（旧 `S-06`・`S-07` など）と9章の `U-03`・`U-04` を取り除いた。旧 `S-08` は `S-06` に繰り上げ、未決事項がなくなったため `specdojo:bps-rulebook` 6.8 に従い9章を外した。
+- **F002・F003・F004・F005・F006（minor）**: 5章末尾の再実施説明を3章参照へ、`S-05` 完了条件の除外警告を `E-05` 参照へ、6章「既存構成との差」を `S-06` 参照へそれぞれまとめ、重複表現を削った。本文は 5,638 字（`sample_ratio` 1.48）、運用・検証の章は 983 字（`operations_ratio` 0.17）となり、いずれも minor 上限未満に収まった。
+- **F008（minor）**: 導入文を「整合を確認済みの条件付き導入条件が選ばれたことを受け」に改め、3章の責務分担と揃えた。
+- **個票の更新**: `pjr-mp91-bps-init.md` に 5.10 節を追加し、F001〜F008 の判断・修正箇所を表で記録した。grade の結果ファイル、`bps-init-required`、成果物カタログ・sf-index・bes-index・保護された設定・`CHANGELOG.md`・個票のステータス項目は変更していない。
+
+### 検証結果
+
+- `npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md`: 通過
+- `npm run validate:history-links`: 通過
+- `node --import tsx tools/catalog-validate-if-configured.mjs`: 通過（`dct-business-model-bps.yaml`・`dct-index.yaml` とも OK）
+- 親検証（`lint:md`・`lint:fm`・`lint:mermaid` 等）は runner に委ね、型の grade は統合後にオーケストレーターが再実行する。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bps-init-optional の型の grade 指摘 8 件（F001〜F008）をすべて解消し、個票 pjr-mp91-bps-init.md の対応結果へ表と申し送りを記録した。","handoff":["上位の cdfd-project-config（2章・3.1節）に従い、開発環境そのもの（Dev Container・tmux・Git hook・main 保護・CI・Slidev）を bps-init-optional の対象外として旧 S-06・S-07 を外し、旧 S-08 を S-06 に繰り上げた。これにより U-03・U-04 がともに解消したため、9章「未決事項」を外した。","今回の完了条件により pass 済みの bps-init-required は編集していない。次回の改訂時に、同文書の1章対象外にある「実行環境・Git hook」の言及と、5章の「条件付きプロセスの S-03〜S-08」（新範囲は S-03〜S-06）を合わせる必要がある。","CHANGELOG.md に書く事項はなし（製品仕様文書の修正のみのため）。","統合の後にオーケストレーターが bps-init-optional の型の grade を再実行する。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md","status":"passed","summary":"変更した 2 文書を Prettier で整形した"},{"command":"npm run validate:history-links","status":"passed","summary":"履歴蓄積ファイルのリンク検査を通過した"},{"command":"node --import tsx tools/catalog-validate-if-configured.mjs","status":"passed","summary":"カタログ検証を通過した（dct-business-model-bps.yaml・dct-index.yaml とも OK、対象外カタログの既存警告のみ）"}]}
+</specdojo_executor_evidence>
+
+specdojo agent launch: dropped --sandbox because the agy terminal sandbox is unusable: /proc has overmounted paths (/proc/bus, /proc/fs, /proc/interrupts, ...), so the sandbox cannot mount proc. Session permission rules still apply.
