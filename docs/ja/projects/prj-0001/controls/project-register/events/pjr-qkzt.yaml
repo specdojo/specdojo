@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_434a853597fe41f7afeb781e164d42a8
+  ts: "2026-12-05T13:09:37Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 親の検証で止まった run の後、統合先の index に整形する前の実行記録が残り、次の run と登録簿の取り込みが止まる
+    - field: description
+      from: ""
+      to: 親の検証で run が止まった後、統合先（本体の作業ツリー）の index に、commit の hook で整形する前の evidence.json が残り、HEAD と作業ツリー（整形後で同じ中身）と食い違う。残ると次の exec run と register branch-merge が「Register merge requires no staged changes」で始まる前に止まる
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: runner が統合先の index に古い実行記録を残す件を issue として起票する。担当は DEV、期限は 12/17","オーケストレーターの観測（2026-12-05）: PJR-WG00（2 回目）と PJR-5KRY（1 回目）が親の検証で止まった後、本体の作業ツリーの git status が MM（index と作業ツリーの両方が HEAD と違う）になった。5KRY では、HEAD と作業ツリーの execution/runs/register/PJR-5KRY/20261205T125522Z-2d168906/evidence.json は整形後の同じ中身（`selected_tests` の配列が 1 行）で、index だけが整形前の中身（配列が複数行）だった","影響: 残っている間、次の exec run（PJR-NE6A・PJR-5KRY の再開）が「register branch merge failed before resume: Register merge requires no staged changes」で始まる前に止まり、register branch-merge も同じ理由で止まった。オーケストレーターが specdojo git -- restore --staged で index を HEAD に戻して片付けた","見立て（確かめていない）: runner が実行記録を commit するとき、pre-commit の整形（lefthook の format・markdown の `stage_fixed`）が commit には反映されるが、その後の何かの処理で index に整形前の中身が戻る。WG00 の件は lefthook.yml の format の起動を hook-tool に替える前（PJR-4J1Y の反映の前）に起きたため、その変更が原因ではない"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-WG00","PJR-5KRY"]'
+- v: 1
+  id: reg_5e24ab77397d4f7db65996bb5fcf96f8
+  ts: "2026-12-05T13:20:34Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_434a853597fe41f7afeb781e164d42a8
+- v: 1
+  id: reg_55edbebfab6544ee833fc8c9ef2412b8
+  ts: "2026-12-05T13:27:47Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_5e24ab77397d4f7db65996bb5fcf96f8
+- v: 1
+  id: reg_14b26f033a07473c932180eb21b9e1af
+  ts: "2026-12-05T13:37:19Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で統合テスト（実 Git と整形して git add する pre-commit hook）で再現し、直しを外すとテストが失敗することも確かめ、親の検証が通った。差分（register-state.ts・register-merge.ts・統合テスト）を確かめた。直した後の B9FC の run の後も本体の作業ツリーの index は汚れていなかった（B9FC は wait を通らないため、止まった run の経路は統合テストで確かめた）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 止まった run の記帳が pathspec commit の一時 index で整形され、本来の index に整形前の実行記録が残っていた。記帳の後に commit した対象の index を HEAD に戻し、登録簿の取り込みは実行記録だけのずれなら片付けて進み、それ以外は片付け方を示して止まるようにした
+  previous_event_id: reg_55edbebfab6544ee833fc8c9ef2412b8

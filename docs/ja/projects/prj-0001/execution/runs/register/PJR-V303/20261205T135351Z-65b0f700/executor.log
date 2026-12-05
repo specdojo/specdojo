@@ -1,0 +1,14 @@
+PJR-V303 の対応を完了しました。
+
+### 実施内容
+
+- [migrate-run-records.ts](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-V303/src/migrations/migrate-run-records.ts): plan または result が欠けた組（`missing`）に属するファイル（残っている plan/result と結び付く evidence）を `moves` と `updates` から外して旧配置に残すように修正しました。`execution: human` の result 単独記録は `missing` とせず移行対象に含めます。`missing` の出力には旧配置に残したファイル一覧（`files`）と理由（`reason`）を追加しました。
+- [migrate-run-records.test.ts](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-V303/tests/src/migrations/migrate-run-records.test.ts) / [migrate-run-records.integration.test.ts](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-V303/tests/src/migrations/migrate-run-records.integration.test.ts): 欠落組の単体テストおよび実 Git の統合テストを追加・更新しました。prj-0002 の `pjr-g4qn-20261011T082829Z-0c63` と同形の fixture を含め、`--dry-run` と本実行の出力一致、欠落組と参照の未変更、移行後の `exec validate --records-only` 通過を確認する構成としています。
+- [plan-result-lifecycle-guide.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-V303/docs/ja/specdojo/guides/plan-result-lifecycle-guide.md): 2.3.2 節の `missing` の扱い、出力項目（`files`・`reason`）、配置検査および再実行時の挙動を更新しました。
+- [pjr-v303-migrate-run-records-moves-missing.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-V303/docs/ja/projects/prj-0001/controls/project-register/pjr-v303-migrate-run-records-moves-missing.md): 対応結果（CHANGELOG に書く事項を含む）と関連ドキュメントを更新しました（`CHANGELOG.md` 本体は未変更）。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"plan または result が欠けた組（missing）に属するファイルを moves・updates から除外して旧配置に残し、files と reason を出力するよう migrate-run-records.ts を修正した。単体・実 Git 統合テスト、ライフサイクルガイド、個票の対応結果（CHANGELOG 文案含む）を更新した。","handoff":[],"validations":[{"command":"npx prettier --write src/migrations/migrate-run-records.ts tests/src/migrations/migrate-run-records.test.ts tests/src/migrations/migrate-run-records.integration.test.ts docs/ja/specdojo/guides/plan-result-lifecycle-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-v303-migrate-run-records-moves-missing.md","status":"passed","summary":"変更した 5 ファイルすべて整形済みで終了コード 0"},{"command":"npm run build","status":"passed","summary":"dist/migrations/migrate-run-records.js を含むビルドが終了コード 0 で成功"},{"command":"node dist/migrations/migrate-run-records.js --project prj-0001 --dry-run","status":"passed","summary":"ビルド済みスクリプトが終了コード 0 で実行され、moves/updates/missing/skipped とも空配列を出力"},{"command":"npm run validate:history-links","status":"passed","summary":"全履歴リンク検証が終了コード 0 で通過"},{"command":"node --import tsx src/specdojo.ts catalog validate","status":"passed","summary":"カタログ検証が終了コード 0 で通過（既存の WARN のみ）"}]}
+</specdojo_executor_evidence>
+
+specdojo agent launch: dropped --sandbox because the agy terminal sandbox is unusable: /proc has overmounted paths (/proc/bus, /proc/fs, /proc/interrupts, ...), so the sandbox cannot mount proc. Session permission rules still apply.

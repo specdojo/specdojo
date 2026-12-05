@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_33e2c394d7324601bc683559008332c5
+  ts: "2026-12-05T13:43:36Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: v0.14.0 をリリースする
+    - field: description
+      from: ""
+      to: v0.13.0 の後に close した項目の「CHANGELOG に書く事項」を集めて 0.14.0 の節にまとめ、版を上げる案と main への PR の本文の案を作る。公開は利用者が tools/release/publish.mjs で行う
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: v0.13.0 の後の直しを v0.14.0 としてリリースする（機能の追加があるため minor を上げる）。担当は DEV、期限は 12/17。公開は PJR-5KRY で作った tools/release/publish.mjs を使う","オーケストレーターの洗い出し（2026-12-05）: v0.13.0 の後に close した主な項目は PJR-FWBW・PJR-3ZT2・PJR-CX0J・PJR-4J1Y・PJR-NE6A・PJR-WG00・PJR-QKZT・PJR-B9FC・PJR-FY4Q。PJR-5KRY は prj-0001 だけで使う道具で CHANGELOG は「なし」。PJR-PCBP は reject（利用側の報告の誤り）","登録簿の項目の無い変更: feature/prj-0001/deps-2026-12-05（develop の 18ffd8ccf9）で dompurify 3.5.1（docs-site、high の脆弱性の修正）・minimatch 11.0.10（4 つの lockfile）・@types/node・eslint-config-prettier を上げ、puppeteer 26・@types/vscode・@vscode/vsce の major などを dependabot.yml で除外した。lefthook.yml の format・markdown を tools/hook-tool.mjs から起動するよう替えた（PJR-4J1Y の反映）","skill prj-0001-release（.agents/skills/prj-0001-release/SKILL.md）の手順に従う。手順 9 は、利用者が project/prj-0001/develop で node tools/release/publish.mjs --version `<版>` --body `<PR の本文のファイル>` を流す形になった"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+- v: 1
+  id: reg_9f16bbec35534598903a2776573845ed
+  ts: "2026-12-05T13:44:39Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_33e2c394d7324601bc683559008332c5
+- v: 1
+  id: reg_531de34ea4464306b05f0d3bbd9c31b4
+  ts: "2026-12-05T13:51:33Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_9f16bbec35534598903a2776573845ed
+- v: 1
+  id: reg_27ca889294654932851dce7163127142
+  ts: "2026-12-05T14:07:44Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: V303 と B0R8 を v0.14.0 に足す 2 回目の完了条件
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_531de34ea4464306b05f0d3bbd9c31b4
+- v: 1
+  id: reg_025be54b085145c8983611051a91bed2
+  ts: "2026-12-05T14:08:19Z"
+  action: start
+  actor: sol-executor
+  from_status: review
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: review
+      to: in-progress
+  previous_event_id: reg_27ca889294654932851dce7163127142
+- v: 1
+  id: reg_09e031e612094e9d884b03628b63f4a0
+  ts: "2026-12-05T14:13:42Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_025be54b085145c8983611051a91bed2

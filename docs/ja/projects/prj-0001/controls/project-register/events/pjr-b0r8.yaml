@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_9ec858079d0e44648c2ca51082b8b678
+  ts: "2026-12-05T13:47:04Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: derived\_from が external\_projects の project の項目を確かめられず、register build が止まる
+    - field: description
+      from: ""
+      to: src/register/derivation.ts の derived\_from の確認は config.projects の project しか見ないため、prj-0001 を external\_projects にした prj-0002 の設定では、prj-0001 の項目を --from で指す個票があると register build が止まる
+    - field: input
+      from: ""
+      to: '["由来: prj-0002 の PJR-7QR8（prj-0002 の develop の設定を、`current_project` を prj-0002 にし prj-0001 を `external_projects` として宣言する形に直す、期限 12/17）を feature ブランチで試しに当てた（2026-12-05、prj-0001 の develop 1ba752cc68 を取り込んだ後）。","試しに当てた設定: 共有の設定で `current_project` を prj-0002 にし、projects.prj-0001 を外し、`external_projects.prj-0001`（`project_id` prj-0001、path ../specdojo-prj-0001）を足した。linked worktree の手元の設定で `external_projects.prj-0001.path` を . にした。QX7H の手元の設定の重ね合わせと、BPYT の hook の --all-projects は期待どおり動き、--project を付けないときは prj-0002 を相手に動いた。","register build --project prj-0002 が exit 1 で止まった。Invalid register item files として、`derived_from` で prj-0001 の項目を指す 5 件（pjr-7mb3・pjr-9gb9・pjr-jj3g・pjr-ns33・pjr-vjk8）が「Cannot verify `derived_from` item: unknown project prj-0001」になった。configuredItemIds は config.projects[projectId] が無いと例外を投げ、`external_projects` を見ない。","直し方（`external_projects` の project の登録簿を相手のリポジトリやブランチから確かめる、確かめられないときは警告にする、など）は prj-0001 で決める。prj-0002 の 7QR8 は、これが prj-0002 の develop に入るまで設定を反映しない。試しに当てた設定は元に戻した。"]'
+    - field: type
+      from: ""
+      to: issue
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
+- v: 1
+  id: reg_8768f709bf364a0480a0585cb9d32d7c
+  ts: "2026-12-05T13:53:05Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者の判断（推奨どおり、担当 DEV、期限 12/17）で影響範囲と完了条件を埋める
+  changes:
+    - field: section
+      from: ""
+      to: 影響範囲
+    - field: section
+      from: ""
+      to: 対応方針
+    - field: difficulty
+      from: "-"
+      to: medium
+    - field: owner
+      from: _TODO_
+      to: DEV
+    - field: due
+      from: _TODO_
+      to: "2026-12-17"
+  previous_event_id: reg_9ec858079d0e44648c2ca51082b8b678
+- v: 1
+  id: reg_3358cc0116b04e65944783ece265ce2f
+  ts: "2026-12-05T13:55:27Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_8768f709bf364a0480a0585cb9d32d7c
+- v: 1
+  id: reg_4eb4c67a93724b3892ddf18687ad9f0f
+  ts: "2026-12-05T14:04:30Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_3358cc0116b04e65944783ece265ce2f
+- v: 1
+  id: reg_7ce6578a420c42bdad1ca719ddd54b23
+  ts: "2026-12-05T14:07:10Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run で直し、親の検証が通った。prj-0002 の develop を一時的な worktree に取り出し、7QR8 と同じ形の設定（current_project を prj-0002、prj-0001 を external_projects、手元の設定で path を差し替え）にして直した dist で register build --project prj-0002 を流した。置き場が正しいと通り、無い ID は誤り、置き場が無いと項目ごとの警告で通った。試しの worktree は消した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: derived_from が external_projects の project を指すとき、宣言した置き場のリポジトリの登録簿で確かめ、確かめられないときは警告にした
+  previous_event_id: reg_4eb4c67a93724b3892ddf18687ad9f0f

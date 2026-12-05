@@ -1,11 +1,14 @@
 import { existsSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { gitOutput, gitResult } from "../shared/git.js";
+import { registerSyncBranchName } from "../shared/register-branch.js";
 import {
   getProjectRegisterPath,
   loadConfig,
+  requireExternalProjectRoot,
   specdojoRootDir,
   type SpecDojoConfig,
+  type SpecDojoExternalProjectConfig,
 } from "../shared/specdojo-config.js";
 import {
   displayIdFromTicketFilename,
@@ -54,13 +57,105 @@ export function normalizeDerivedFrom(
   return refs;
 }
 
+/** IDs of the register tickets under `registerPath` in each ref, merged. */
+function itemIdsInRefs(
+  repoRoot: string,
+  refs: readonly string[],
+  registerPath: string,
+): Set<string> {
+  const ids = new Set<string>();
+  for (const ref of refs) {
+    const files = gitOutput(repoRoot, [
+      "ls-tree",
+      "-r",
+      "--name-only",
+      ref,
+      "--",
+      registerPath.replaceAll("\\", "/"),
+    ]);
+    for (const path of files.split(/\r?\n/)) {
+      const id = displayIdFromTicketFilename(basename(path));
+      if (id !== undefined) ids.add(id);
+    }
+  }
+  return ids;
+}
+
+function refExists(repoRoot: string, ref: string): boolean {
+  return gitResult(repoRoot, ["show-ref", "--verify", "--quiet", ref]).status === 0;
+}
+
+/**
+ * The item IDs could not be read (repository missing, config unreadable, no ref). The caller
+ * warns instead of failing, so another repository's state does not stop this project's register.
+ */
+type UnverifiableProject = { unverifiable: string };
+
+type ProjectItemIds = Set<string> | UnverifiableProject;
+
+function findExternalProject(
+  config: SpecDojoConfig,
+  projectId: string,
+): { alias: string; project: SpecDojoExternalProjectConfig } | undefined {
+  const entries = Object.entries(config.external_projects ?? {});
+  const found =
+    entries.find(([alias]) => alias === projectId) ??
+    entries.find(([, project]) => project.project_id === projectId);
+  return found ? { alias: found[0], project: found[1] } : undefined;
+}
+
+/**
+ * Read the IDs of an `external_projects` project from the Git refs of its repository, resolved
+ * like cross-repository `register add` (local config `path` overrides included).
+ *
+ * The working tree is not read: the external checkout may be on any branch (with `path: "."` it
+ * is the caller's own main checkout). The integration branch carries items already taken in; when
+ * the target enables `sync` / `register_sync`, items are published on the register sync branch
+ * first and reach the integration branch only after intake, so that branch (local and
+ * remote-tracking) is read as well and the union is used.
+ */
+function externalItemIds(
+  alias: string,
+  externalProject: SpecDojoExternalProjectConfig,
+): ProjectItemIds {
+  const targetId = externalProject.project_id;
+  try {
+    const repoRoot = requireExternalProjectRoot(specdojoRootDir(), alias, externalProject);
+    const { config: targetConfig, configPath } = loadConfig(repoRoot);
+    const project = targetConfig?.projects[targetId];
+    if (!project) {
+      return { unverifiable: `project ${targetId} is not configured in ${configPath}` };
+    }
+    const registerPath = getProjectRegisterPath(project);
+    if (!registerPath) {
+      return { unverifiable: `project_register_path is not set for ${targetId} in ${configPath}` };
+    }
+    const candidates = [`refs/heads/${resolveProjectIntegrationBranch(targetId, project)}`];
+    const sync = registerSyncBranchName(targetId, project);
+    if (sync) {
+      candidates.push(`refs/heads/${sync.branch}`, `refs/remotes/${sync.remote}/${sync.branch}`);
+    }
+    const refs = candidates.filter((ref) => refExists(repoRoot, ref));
+    if (refs.length === 0) {
+      return { unverifiable: `none of ${candidates.join(", ")} exists in ${repoRoot}` };
+    }
+    return itemIdsInRefs(repoRoot, refs, registerPath);
+  } catch (error) {
+    return { unverifiable: error instanceof Error ? error.message : String(error) };
+  }
+}
+
 function configuredItemIds(
   config: SpecDojoConfig,
   projectId: string,
   currentProjectId: string,
-): Set<string> {
+): ProjectItemIds {
   const project = config.projects[projectId];
-  if (!project) throw new Error(`Cannot verify derived_from item: unknown project ${projectId}`);
+  if (!project) {
+    const external = findExternalProject(config, projectId);
+    if (external) return externalItemIds(external.alias, external.project);
+    throw new Error(`Cannot verify derived_from item: unknown project ${projectId}`);
+  }
   const registerPath = getProjectRegisterPath(project);
   if (!registerPath) {
     throw new Error(
@@ -70,27 +165,13 @@ function configuredItemIds(
   if (projectId !== currentProjectId) {
     const repoRoot = specdojoRootDir();
     const branch = resolveProjectIntegrationBranch(projectId, project);
-    const exists = gitResult(repoRoot, ["show-ref", "--verify", "--quiet", `refs/heads/${branch}`]);
-    if (exists.status !== 0) {
+    if (!refExists(repoRoot, `refs/heads/${branch}`)) {
       throw new Error(
         `Cannot verify derived_from item in project ${projectId}: ` +
           `integration branch does not exist locally: ${branch}`,
       );
     }
-    const files = gitOutput(repoRoot, [
-      "ls-tree",
-      "-r",
-      "--name-only",
-      branch,
-      "--",
-      registerPath.replaceAll("\\", "/"),
-    ]);
-    return new Set(
-      files
-        .split(/\r?\n/)
-        .map((path) => displayIdFromTicketFilename(basename(path)))
-        .filter((id): id is string => id !== undefined),
-    );
+    return itemIdsInRefs(repoRoot, [branch], registerPath);
   }
   const absolutePath = resolve(specdojoRootDir(), registerPath);
   return new Set(loadRegisterItemDocs(absolutePath).map((doc) => doc.id));
@@ -103,7 +184,7 @@ function validateDerivedFromWithConfig(
     derivedFrom: readonly string[];
   },
   config: SpecDojoConfig,
-  idsByProject: Map<string, Set<string> | undefined>,
+  idsByProject: Map<string, ProjectItemIds>,
 ): void {
   for (const ref of opts.derivedFrom) {
     const parsed = parseRegisterItemRef(ref, opts.projectId);
@@ -114,11 +195,18 @@ function validateDerivedFromWithConfig(
       throw new Error(`Item ${opts.itemId} cannot derive from itself`);
     }
     let ids = idsByProject.get(parsed.projectId);
-    if (!idsByProject.has(parsed.projectId)) {
+    if (ids === undefined) {
       ids = configuredItemIds(config, parsed.projectId, opts.projectId);
       idsByProject.set(parsed.projectId, ids);
     }
-    if (!ids?.has(parsed.itemId)) {
+    if (!(ids instanceof Set)) {
+      process.stderr.write(
+        `WARN: ${opts.itemId}: cannot verify derived_from ${ref} ` +
+          `in external project ${parsed.projectId}: ${ids.unverifiable}\n`,
+      );
+      continue;
+    }
+    if (!ids.has(parsed.itemId)) {
       throw new Error(
         `Derived-from item not found: ${ref} (searched configured project ${parsed.projectId})`,
       );
@@ -151,7 +239,7 @@ export function validateDerivedFromDocs(paths: RegisterPaths): string[] {
   if (!config) return ["derived_from: register commands require specdojo.config.json"];
 
   const errors: string[] = [];
-  const idsByProject = new Map<string, Set<string> | undefined>([
+  const idsByProject = new Map<string, ProjectItemIds>([
     [paths.projectId, new Set(docs.map((doc) => doc.id))],
   ]);
   for (const doc of derivedDocs) {

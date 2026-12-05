@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ne6a-agy-1525-headless-stops
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T11:25:24Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T13:07:21Z"
+  conclusion: agy 1.5.25 の --sandbox が Dev Container の中で /proc を mount できずコマンドの起動が失敗していた。specdojo agent launch が起動の前に sandbox が使えるかを判定し、使えない環境では --sandbox を外して起動し、理由を標準エラーと実行の記録に残すようにした
   derived_from:
     - PJR-FWBW
     - PJR-CX0J
