@@ -25,6 +25,17 @@ updates:
       # @types/node は engines と CI の Node に合わせ、major は手で上げる（PJR-R8Q3）。
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # @types/vscode は拡張の engines.vscode（^1.85.0）より新しくすると vsce package が止まるため、
+      # engine を上げるときに手で合わせる（2026-12-05、Dependabot #53 から外した）。
+      - dependency-name: "@types/vscode"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # @vscode/vsce 4 は破壊的な変更を確かめてから、拡張を作り直すときに上げる（Dependabot #53 から外した）。
+      - dependency-name: "@vscode/vsce"
+        update-types: ["version-update:semver-major"]
+      # puppeteer 26 は @mermaid-js/mermaid-cli 12.2.0 の peer（^25）と合わないため、
+      # mermaid-cli が対応するまで 25 系に留める（Dependabot #54 を見送った）。
+      - dependency-name: puppeteer
+        update-types: ["version-update:semver-major"]
     groups:
       development-dependencies:
         applies-to: version-updates
