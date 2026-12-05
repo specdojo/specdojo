@@ -112,6 +112,7 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 | ---------- | ---- | ---------------------------------------------------------- |
 | `kind`     | ○    | エビデンス種別。現在は `implementation` のみ               |
 | `path`     | ○    | リポジトリルート相対のファイルまたは限定されたディレクトリ |
+| `symbol`   | 任意 | TypeScript・JavaScript のファイル内の宣言で範囲を絞る      |
 | `purpose`  | ○    | この参照から確認する現在動作・制約                         |
 
 ### 5.5. `done_criteria[]`（完了条件）
@@ -164,6 +165,8 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 - `approach: retrofit` の edit / review plan に「実装エビデンス」として展開される調査入力である。`depends_on` のような成果物間の根拠・実行順序や、`based_on` のような文書 ID 参照には使わない。
 - `path` は先頭スラッシュなしのリポジトリルート相対パスとする。`catalog validate` が存在と同一成果物内の重複を検証する。
 - `path` は責務単位に限定し、`src`・`tools`・`docs`・リポジトリルートのような広い範囲を指定しない。状態遷移・判定・検証の本体を含むファイルを参照し、入口が re-export だけなら転送先をたどる（`catalog validate` は re-export だけのファイルを警告する）。
+- 大きなファイルの一部だけが根拠なら `symbol` で絞る。書けるのは、トップレベルの関数・クラス・interface・type・enum・変数・export の名前（既定の export は `default`）と、クラス・interface のメンバー（`Class.member`）である。同じファイルを `symbol` 違いで並べてよい。`catalog validate` は、宣言の無い `symbol`、転送（re-export）だけの `symbol`、ディレクトリや TypeScript・JavaScript 以外のファイルの `symbol` をエラーにする。それ以外のファイルはファイル全体を根拠にする。
+- `evidence_refs` は、文書を照らした版の記録（baseline）と `trace stale` の比較の単位でもある。根拠を広く取るほど、文書に関係しない変更で一覧に出る。使い方は [[specdojo:command-reference|コマンドリファレンス]] の「trace」を参照する。
 - `purpose` はファイル名の言い換えではなく、入出力・状態遷移・例外など、その参照から何を確認するかを記載する。
 - 実装エビデンスは読み取り専用であり、plan の `targets`、worktree の変更許可範囲、commit 許可リストへ追加しない。
 
@@ -226,7 +229,7 @@ YAML 成果物のため、ファイル先頭のトップレベルキーとして
 | 検査                   | 確認内容                                                                                             | 通過の条件                             |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | schema 検査            | `dct.schema.yaml` に対する必須キー・型・列挙値                                                       | エラー 0 件                            |
-| `catalog validate`     | `rulebook` の完全 ID と `evidence_refs.path` の実在、re-export だけのファイル                        | エラー 0 件、警告は理由を確認済み      |
+| `catalog validate`     | `rulebook` の完全 ID と `evidence_refs.path`・`symbol` の実在、re-export だけのファイル              | エラー 0 件、警告は理由を確認済み      |
 | `build --only catalog` | 物理分割のマージ、`local_id` の重複、`work` の `done_criteria` の有無                                | `generated/dct-<domain>.md` が生成済み |
 | レビュー               | `groups` と `deliverables` の排他、`type: project` に `min_size` がないこと（schema で検出できない） | 該当 0 件                              |
 

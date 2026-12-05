@@ -49,12 +49,17 @@ import {
   assertRubric,
   createGradeSourceContext,
   gradeSourceHashes,
+  sourceCatalogEntry,
+  type GradeSourceContext,
   repoRelativePath,
   resolveSafeMarkdownPath,
   resolveSafeRepositoryPath,
 } from "./targets.js";
 import type { ReviewViewpointsDoc } from "../review/types.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
+import { buildEvidenceBaseline } from "../shared/evidence-baseline.js";
+import type { EvidenceBaseline } from "../shared/grade-result.js";
+import { repoResolverContextForProject } from "../shared/repo-resolver.js";
 import { resolveSpecdojoPath } from "../docs/template-resolution.js";
 import { findingCause, isFindingCause } from "../shared/finding-cause.js";
 import { combineSizeFindings, documentSizeMetrics } from "./size-metrics.js";
@@ -749,6 +754,39 @@ export async function renderDoneCriteriaDetail(
   return formatWithPrettier(rendered, detailPath);
 }
 
+// A pass records the evidence the document was checked against (PJR-QTTK); any other verdict
+// keeps the previous baseline, because the document was not confirmed against the new evidence.
+function gradeEvidenceBaseline(
+  result: GradeResult,
+  previous: GradeResult | undefined,
+  sourceContext: GradeSourceContext | undefined,
+  documentPath: string,
+  opts: { runId?: string; project?: string },
+): EvidenceBaseline | undefined {
+  const kept = previous?.evidence_baseline;
+  if (result.verdict !== "pass") return kept;
+  if (result.target !== "deliverable" || !sourceContext) return kept;
+  const refs = sourceCatalogEntry(sourceContext, documentPath)?.evidenceRefs;
+  if (!refs || refs.length === 0) return undefined;
+  try {
+    return buildEvidenceBaseline({
+      refs,
+      context: repoResolverContextForProject(specdojoRootDir(), opts.project),
+      contentHash: result.content_hash,
+      recordedAt: result.graded_at,
+      method: "grade",
+      runId: opts.runId,
+      by: result.graded_by,
+    });
+  } catch (err) {
+    // The grade itself stays valid; only the baseline cannot cover evidence that is not checked out.
+    process.stderr.write(
+      `warning: ${result.path}: evidence baseline not updated: ${err instanceof Error ? err.message : String(err)}\n`,
+    );
+    return kept;
+  }
+}
+
 export async function applyGradeSubmission(opts: {
   submission: GradeSubmission;
   viewpoints: ReviewViewpointsDoc;
@@ -761,6 +799,8 @@ export async function applyGradeSubmission(opts: {
   criteriaDirectory?: string;
   resultsDirectory?: string;
   project?: string;
+  /** grade run id recorded in the evidence baseline of a pass. */
+  runId?: string;
 }): Promise<string[]> {
   const issues = validateGradeSubmission(opts.submission, opts.viewpoints, opts.target, {
     doneCriteriaByPath: opts.doneCriteriaByPath,
@@ -889,6 +929,8 @@ export async function applyGradeSubmission(opts: {
           : {}),
         ...(size ? { size_metrics: size.metrics } : {}),
       };
+      const baseline = gradeEvidenceBaseline(result, previous, sourceContext, absolute, opts);
+      if (baseline) result.evidence_baseline = baseline;
       if (criteriaResults && definitions && detailPath && detailRef) {
         const resultById = new Map(criteriaResults.map((criterion) => [criterion.id, criterion]));
         const criteria = definitions.map((definition) => {

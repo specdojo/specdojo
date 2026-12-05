@@ -1,6 +1,8 @@
 import { type Command } from "commander";
+import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { DEFAULT_SPEC_FAIL_ON, SPEC_FINDING_KINDS, generateSpecTrace } from "./specs-generate.js";
 import type { SpecFindingKind } from "./specs-types.js";
+import { formatTraceStaleReport, traceConfirm, traceStale } from "./stale.js";
 
 function parseFailOn(value: string): SpecFindingKind[] {
   if (value.trim() === "none") return [];
@@ -55,6 +57,62 @@ export function registerTraceCommands(program: Command): void {
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         process.stderr.write(`trace specs: ${message}\n`);
+        process.exitCode = 1;
+      }
+    });
+
+  group
+    .command("stale")
+    .description(
+      "List deliverables whose evidence_refs changed since the document was last checked (grade pass or trace confirm)",
+    )
+    .option("--project <id>", "Project ID (defaults to current_project)")
+    .option("--json", "Print the report as JSON", false)
+    .option("--verbose", "Also list documents without a baseline", false)
+    .option("--fail-on-stale", "Exit 1 when a stale document is found", false)
+    .action((opts: { project?: string; json: boolean; verbose: boolean; failOnStale: boolean }) => {
+      try {
+        const report = traceStale({ rootDir: specdojoRootDir(), project: opts.project });
+        process.stdout.write(
+          opts.json
+            ? `${JSON.stringify(report, null, 2)}\n`
+            : formatTraceStaleReport(report, opts.verbose),
+        );
+        if (opts.failOnStale && report.stale.length > 0) process.exitCode = 1;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        process.stderr.write(`trace stale: ${message}\n`);
+        process.exitCode = 1;
+      }
+    });
+
+  group
+    .command("confirm")
+    .description(
+      "Record that a document needs no change for its current evidence_refs (updates the evidence baseline in its grade result)",
+    )
+    .argument(
+      "<path>",
+      "Deliverable path as in the catalog (<repo>:<path> for a declared repository)",
+    )
+    .requiredOption("--reason <text>", "Why the document needs no change")
+    .requiredOption("--by <name>", "Person who confirmed")
+    .option("--project <id>", "Project ID (defaults to current_project)")
+    .action(async (path: string, opts: { reason: string; by: string; project?: string }) => {
+      try {
+        const { resultPath, baseline } = await traceConfirm({
+          rootDir: specdojoRootDir(),
+          path,
+          reason: opts.reason,
+          by: opts.by,
+          project: opts.project,
+        });
+        process.stdout.write(
+          `confirmed: ${path} refs=${baseline.refs.length} recorded_at=${baseline.recorded_at}\nupdated: ${resultPath}\n`,
+        );
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        process.stderr.write(`trace confirm: ${message}\n`);
         process.exitCode = 1;
       }
     });

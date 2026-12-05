@@ -173,6 +173,15 @@ $defs:
           Absolute paths, dot segments, backslashes, duplicate separators, and whitespace are forbidden.
           Prefix "<repo>:" (a name declared in projects.<project-id>.repos) to point inside that
           repository; catalog validate checks existence and re-exports there.
+      symbol:
+        type: string
+        pattern: "^[A-Za-z_$][A-Za-z0-9_$]*(?:\\.#?[A-Za-z_$][A-Za-z0-9_$]*)?$"
+        description: >
+          Optional declaration that narrows the evidence to part of a TypeScript / JavaScript file:
+          a top-level function, class, interface, type, enum, variable, or export name ("default"
+          for the default export), or "Class.member". catalog validate rejects a symbol that the
+          file does not declare, a symbol that is only re-exported, and a symbol on a directory or on
+          any other file type. The baseline hash for trace stale covers only that declaration.
       purpose:
         type: string
         minLength: 1
