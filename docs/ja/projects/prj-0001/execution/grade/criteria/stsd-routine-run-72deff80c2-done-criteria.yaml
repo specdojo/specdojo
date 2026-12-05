@@ -2,12 +2,12 @@
 id: stsd-routine-run-grade-criteria
 document: stsd-routine-run
 path: docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md
-graded_at: "2026-12-04T11:05:44.504Z"
-graded_by: sol-review-executor
-content_hash: a297aa39ca694fd7d996c4a0da7671b61024c80476823d736eca8e78ee5911c0
+graded_at: "2026-12-05T00:41:56.113Z"
+graded_by: neon-review-executor
+content_hash: a778fab7710aaf711a68eb83287a2c463e6300e9b32c793ac6cef9eb6ca4e42e
 summary:
-  satisfied: 4
-  unsatisfied: 1
+  satisfied: 5
+  unsatisfied: 0
   total: 5
 criteria:
   - id: DC-001
@@ -21,8 +21,7 @@ criteria:
     roles:
       - PO
     viewpoint: vp-po-purpose-alignment
-    status: unsatisfied
-    reason: 本文21行と M-04 にあるとおり、先行する業務データ辞書との照合が未完了で、全状態・全遷移の業務的妥当性を承認する根拠が不足している。
+    status: satisfied
   - id: DC-003
     text: 状態遷移実装の基礎として参照できること
     roles:
