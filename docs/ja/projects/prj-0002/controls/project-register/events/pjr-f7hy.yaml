@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_701a7eefc29044899ec10b2bea9f6fe7
+  ts: "2026-12-05T04:50:28Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: prj-0001 のオーケストレーターが prj-0002 で行った操作の引き継ぎ（2026-12-05）
+    - field: description
+      from: ""
+      to: prj-0001 のオーケストレーターが prj-0002 の作業ツリーで行った操作（main の取り込み、名簿への collab-a の追加、NS33 の close、7QR8 の起票と実行）を、prj-0002 のオーケストレーターへ引き継ぐ。7QR8 の確認・close・設定の反映は prj-0002 のオーケストレーターが行う
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-05）: prj-0001 のオーケストレーターが流した PJR-7QR8 の run は最後まで流し、その後の確認・close・設定の反映は prj-0002 のオーケストレーターに引き継ぐ（案 A）","prj-0001 の運用メモ（別の project との分担）では、prj-0001 のオーケストレーターは prj-0002 の作業を代わりに流さない。今回の 7QR8 の実行と、prj-0002 の作業ツリーでの直接の起票・close はこれに沿っていなかった","main（v0.12.0）を prj-0002 の develop に取り込んだ（c8249c3a8b、利用者の依頼）。specdojo-philosophy のぶつかりは NS33 のとおり main を採った。prj-0002 の作業ツリーで npm ci と npm run build を済ませた。理由は、prj-0002 の develop の CLI が手元の設定の新しいキー `sync_worktree_root` を知らず、hook と orch:opus が落ちたため","prj-0002 の名簿に協力者 collab-a（BA・DEV・UX）を足した（7b0ca1462e・fd29a4a0b8、利用者の承認）。別の Windows の端末から specdojo-lp の開発を続けるため。prj-0001 の名簿にも collab-a（BA）を足した","prj-0002 の develop を c8249c3a8b まで push した（利用者の承認）。その後の NS33 の記帳 2 件と 7QR8 の起票は、まだ push していない","PJR-NS33 を close した（main の取り込みで共有の文書が prj-0001 の版になったため）","PJR-7QR8（prj-0002 の設定を、`current_project` を prj-0002 にし prj-0001 を `external_projects` として宣言する形に直す、担当 OPS、期限 12/17）を起票し、sonnet-executor で実行した。.specdojo/ は保護された設定のため、executor は変更の全文の案を個票の対応結果に書く。反映は利用者の承認のもと、prj-0002 のオーケストレーターが feature ブランチで行う","関連: prj-0001 の PJR-QX7H（手元の設定を worktree ごとに持てるようにする）。別の端末で本体を prj-0002 にし、prj-0001 を worktree（../specdojo-prj-0001）に置く形を支える"]'
+    - field: type
+      from: ""
+      to: handoff
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: _TODO_
