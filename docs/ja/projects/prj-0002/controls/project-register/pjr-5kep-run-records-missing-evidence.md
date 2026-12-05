@@ -7,13 +7,14 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T09:59:13Z"
   due_on: "2026-12-17"
-  block_reason: prj-0001 の PJR-FWBW（止まった run の記録を検査が受け入れる）が prj-0001 の develop に入るのを待つ（indie の判断、2026-12-05）
+  completed_at: "2026-12-05T13:32:40Z"
+  conclusion: 記録は変えず、prj-0001 の FWBW の直しを取り込んで prj-0002 の記録の検査を通した
 ---
 
 # PJR-5KEP evidence.json のない 2 つの run の記録を直し、prj-0002 の記録の検査を通す

@@ -96,3 +96,25 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_ffa3eae5e9f84808a4fe0a141adf5935
+- v: 1
+  id: reg_5a309ccdf75b4c448952b29fff29e36f
+  ts: "2026-12-05T13:32:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: done
+  reason: prj-0001 の develop を取り込んだ後、exec validate --project prj-0002 --records-only が作業ツリーと HEAD の両方で通ることを確かめた
+  changes:
+    - field: status
+      from: waiting
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: 記録は変えず、prj-0001 の FWBW の直しを取り込んで prj-0002 の記録の検査を通した
+    - field: block_reason
+      from: prj-0001 の PJR-FWBW（止まった run の記録を検査が受け入れる）が prj-0001 の develop に入るのを待つ（indie の判断、2026-12-05）
+      to: "-"
+  previous_event_id: reg_3cd1accdd30e4f9aadbaddf8e588b11a
