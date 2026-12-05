@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3zt2-sync-worktree-docs-lint-bin
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: issue
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T10:52:24Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T11:33:28Z"
+  conclusion: docs-lint の packageBin が、親の階層で見つからないとき git の共通ディレクトリから主の作業ツリーの node_modules を探すようにした。Prettier・Mermaid・D2 の入口の残りは別の issue に分けた
 ---
 
 # PJR-3ZT2 登録簿の同期用 worktree で、本家の pre-commit の markdownlint が道具を見つけられず commit が止まる
