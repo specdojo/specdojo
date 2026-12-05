@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0002:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-05T13:06:19Z"
+  completed_at: "2026-12-05T13:42:19Z"
+  conclusion: 移行のスクリプトで古い置き場の記録 165 ファイルを今の置き場へ移した（7ebb4fdd00）。plan のない PJR-G4QN の result 1 件は、スクリプトが dry-run では移せないと示しながら実際には移し、records-only の検査で止まったため古い置き場に戻した
   derived_from:
     - prj-0001:PJR-WG00
 ---
