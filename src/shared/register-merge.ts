@@ -6,6 +6,7 @@ import {
   withSyncRepositoryLockSync,
   type RegisterBranchTarget,
 } from "./register-branch.js";
+import { isRunRecordPath } from "./run-records.js";
 
 /** Outcome per sync branch; `source` is the sync branch, `branch` the current branch. */
 export type RegisterBranchMergeOutcome =
@@ -61,15 +62,59 @@ export function mergeRegisterBranch(projectId: string): RegisterMergeOutcome {
   return { status: "checked", branches: targets.map((target) => mergeOneBranch(target, branch)) };
 }
 
+/**
+ * A merge needs a clean index. A runner's pathspec commit (`git commit -- <path>`) runs the
+ * pre-commit formatting in a temporary index, so a run record can stay staged with its
+ * pre-format content while HEAD and the working tree hold the formatted one (PJR-QKZT). Such a
+ * run record is reset to HEAD here; it carries no work, because the working tree equals HEAD.
+ * Any other staged change belongs to someone else, so the merge stops and names the paths.
+ */
+function clearRunRecordIndexDrift(worktree: string): void {
+  const staged = splitPaths(
+    gitOutput(worktree, ["diff", "--cached", "--name-only", "-z", "--no-renames"]),
+  );
+  if (!staged.length) return;
+  const literal = (path: string): string => `:(top,literal)${path}`;
+  const differsFromHead = new Set(
+    splitPaths(
+      gitOutput(worktree, [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        "HEAD",
+        "--",
+        ...staged.map(literal),
+      ]),
+    ),
+  );
+  const drift = staged.filter((path) => isRunRecordPath(path) && !differsFromHead.has(path));
+  const others = staged.filter((path) => !drift.includes(path));
+  if (others.length) {
+    throw new Error(
+      `Register merge requires no staged changes; commit or unstage them first: ` +
+        `${others.join(", ")}. To unstage without changing the files, run ` +
+        `specdojo git -- restore --staged -- <path> for each listed path` +
+        (drift.length
+          ? `; stale staged run records equal to HEAD can be unstaged the same way: ${drift.join(", ")}`
+          : "") +
+        ".",
+    );
+  }
+  gitOutput(worktree, ["reset", "--quiet", "--", ...drift.map(literal)]);
+  process.stderr.write(
+    `warning: unstaged ${drift.length} run record(s) whose staged content differed from HEAD ` +
+      `while the working tree matched HEAD: ${drift.join(", ")}\n`,
+  );
+}
+
 function mergeOneBranch(target: RegisterBranchTarget, branch: string): RegisterBranchMergeOutcome {
   const worktree = target.repoRoot;
   const isRegisterPath = (path: string): boolean => isInBranchScope(target, path);
   if (revision(worktree, "MERGE_HEAD")) {
     throw new Error("Register merge cannot start while another merge is in progress.");
   }
-  if (gitResult(worktree, ["diff", "--cached", "--quiet"]).status !== 0) {
-    throw new Error("Register merge requires no staged changes; commit or unstage them first.");
-  }
+  clearRunRecordIndexDrift(worktree);
   const dirty = splitPaths(
     gitOutput(worktree, [
       "status",
