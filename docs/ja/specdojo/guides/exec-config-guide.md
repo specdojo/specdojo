@@ -312,7 +312,7 @@ routing:
     fallback_executor_by: opus-executor
     fallback_reporter_by: sonnet-reporter
   medium:
-    executor_by: flash-high-executor
+    executor_by: neon-executor
     reporter_by: gemma26-reporter
     on_rate_limit: fallback
     fallback_executor_by: sol-executor
@@ -321,7 +321,7 @@ routing:
     executor_by: qwen-executor
     reporter_by: gemma26-reporter
     on_rate_limit: fallback
-    fallback_executor_by: flash-high-executor
+    fallback_executor_by: neon-executor
     fallback_reporter_by: sonnet-reporter
 ```
 

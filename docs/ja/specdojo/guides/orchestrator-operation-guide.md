@@ -60,7 +60,7 @@ CLI を直接操作する場合の代表フローは [[specdojo:waza-guide|技�
 | `orch:gemma`        | OpenCode / Gemma 4     | なし                                            |
 | `orch:gemma:work`   | OpenCode / Gemma 4     | `../worktrees/gemma-work`（無ければ自動作成）   |
 
-`specdojo init` と `config scaffold` が利用者の `package.json` へ追加するスクリプトは、Claude Code が `orch:opus`・`orch:sonnet`、Codex が `orch:sol`（`gpt-6.1-sol`）・`orch:luna`（`gpt-6-luna`）、OpenCode が `orch:opencode` です。Codex のスクリプトは、名前に対応するモデルを起動コマンドで明示します。
+`specdojo init` と `config scaffold` が利用者の `package.json` へ追加するスクリプトは、Claude Code が `orch:opus`・`orch:sonnet`、Codex が `orch:sol`（`gpt-6.1-sol`）・`orch:luna`（`gpt-6-luna`）、Antigravity が `orch:agy`（`gemini-pro-orchestrator`）・`orch:agy-neon`（`gemini-pro-orchestrator-neon`）、OpenCode が `orch:opencode` です。Codex と Antigravity のスクリプトは、名前に対応するモデルを起動コマンドで明示します。
 
 0.4.0 以前に作った `orch:codex` は自動では削除・上書きされません。`config scaffold --provider codex` を再実行して新しいスクリプトを追加し、新しい名前で起動できることを確認してから、旧スクリプトを `package.json` から削除してください。
 
@@ -128,9 +128,9 @@ VS Code の各種 AI 拡張機能からオーケストレーターを利用す�
 ```bash
 npx specdojo config scaffold --provider antigravity --dry-run
 npx specdojo config scaffold --provider antigravity
-npm run orch:flash
+npm run orch:agy
 # または
-specdojo orchestrator launch --provider antigravity -- --model gemini-3.8-flash-high \
+specdojo orchestrator launch --provider antigravity -- --model gemini-pro-orchestrator \
   -i "$(cat .specdojo/antigravity/orchestrator.md)"
 ```
 
@@ -138,7 +138,7 @@ specdojo orchestrator launch --provider antigravity -- --model gemini-3.8-flash-
 
 非対話の executor / reporter は `specdojo agent launch --provider antigravity --role <edit|review|report> -- <agy 引数>` を使います。`init --provider antigravity --exec` は対応する member と command template も作ります。`devcontainer scaffold --provider antigravity` は公式 CLI の導入と設定の永続化を用意します。モデルは利用者自身の `agy models` で確認してください。
 
-`--global` は復元しません。user-level 設定が必要な場合は `templates/antigravity/README.md` の手動手順に従います。旧 `--dangerously-skip-permissions` と直接起動の script は上記へ移行します。scaffold は既存 npm script を上書きしません。
+`--global` は復元しません。user-level 設定が必要な場合は `templates/antigravity/README.md` の手動手順に従います。旧 `--dangerously-skip-permissions` と直接起動の script、および旧名の `orch:flash`・`orch:argon` は上記へ移行します。scaffold は既存 npm script を上書き・削除しないため、再実行で追加された `orch:agy`・`orch:agy-neon` の起動を確認してから旧 script を手動削除してください。
 
 既存設定との配列マージ・優先順位、shell 経由の拒否範囲は実機で確認が必要です。無害なファイルによる役割別の検証手順と制約は [[sysd-antigravity-agent-settings|Antigravity CLI エージェント設定]] に従います。
 

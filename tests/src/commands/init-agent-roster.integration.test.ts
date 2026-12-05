@@ -113,6 +113,8 @@ describe("specdojo init and config scaffold agent rosters", () => {
         "agy-executor",
         "agy-review-executor",
         "agy-reporter",
+        "agy-expert-executor",
+        "agy-expert-review-executor",
       ]);
       for (const alias of roster?.aliases ?? []) {
         const member = resolveAgentMember(roster, alias.nickname);

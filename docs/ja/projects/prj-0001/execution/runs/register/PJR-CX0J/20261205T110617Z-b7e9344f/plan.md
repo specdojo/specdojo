@@ -72,4 +72,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 前回の agy の executor は、雛形・init・provider-scaffold・ガイド・README・テスト・個票を Gemini 4 と gemini-pro-orchestrator 系へ書き換えたが、sandbox でコマンドを起動できず（connecting to sandbox の失敗）、検査も result も済んでいない。worktree に残った変更を完了条件に照らして確かめ、足りないところを直し、grep での確認と指定の検査を流して result と個票の対応結果を仕上げる。
 
+## 再開の指示（2026-12-05T11:28:24.159Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の統合テスト tests/src/commands/init-agent-roster.integration.test.ts の「generates a two-level roster whose aliases resolve to concrete members with a model」だけが落ちた。init が作る名簿の alias に agy-expert-executor と agy-expert-review-executor が増えたが、テストの期待（99 行目の alias の一覧）が古いまま。増やしたのが意図どおり（Gemini 4 の carbon を expert に当てる）なら期待を新しい名簿に合わせ、そうでなければ名簿を直す。どちらにしたかと理由を個票の対応結果に書く。この統合テストを手元で流して通ることを確かめる。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
