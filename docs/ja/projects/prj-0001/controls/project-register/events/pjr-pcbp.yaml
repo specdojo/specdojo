@@ -73,3 +73,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_724ffaaeef7b42ecb8ab4f964f448dcc
+- v: 1
+  id: reg_fa2e29a3487a440c96cfbcd4e4f6dca9
+  ts: "2026-12-05T11:25:47Z"
+  action: wait
+  actor: terra-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 旧版パッケージをオフラインで取得できず、指定された再現と修正は未完了。個票に試行結果と次の作業を記録した。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 旧版パッケージをオフラインで取得できず、指定された再現と修正は未完了。個票に試行結果と次の作業を記録した。"
+  previous_event_id: reg_0c5dbbe4772642f99ffe02b48d98a511
