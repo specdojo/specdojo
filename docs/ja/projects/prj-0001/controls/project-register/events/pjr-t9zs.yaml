@@ -83,3 +83,16 @@
       from: "-"
       to: "executor reported incomplete: サブコマンドの実装を packages/docs-lint/src に置き bin に追加したが、packages/*/package.json の編集が権限で拒否され、依存・exports・tools の薄い入口化・テスト・README・設定案が未実施。既存の tools と docs-site は元のまま。"
   previous_event_id: reg_90c18fd3bb2e4f38a32b2ff2196f2fb3
+- v: 1
+  id: reg_32ce52d15960460ab1790ca47bbd19b9
+  ts: "2026-12-06T23:05:09Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: d2 の版は依存を足さずにテストでそろえる形に直し、package.json の反映済みを書く
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_8c2c395a8fa84bfd8b7d0e1f7e3cde04
