@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ayqn-schema-version-policy
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-06T09:35:59Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-06T10:06:27Z"
+  conclusion: schema の版を上げる規則を標準 specdojo:schema-versioning-standard（draft）に定め、検査が版で schema を選ぶかを確かめ、v2 を足すときに足りない処理の todo 案 3 件を個票に残した
   derived_from:
     - PJR-XFVY
     - PJR-9KF7
