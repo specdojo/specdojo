@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_578a5bd621b940e58a76d2c43fca6d1d
+  ts: "2026-12-06T00:00:59Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: npm で配る部分をプロダクトリポジトリ（specdojo-cli）に分け、今のリポジトリをプロジェクトリポジトリにするか
+    - field: description
+      from: ""
+      to: 今のリポジトリは、prj-0001 のプロジェクトリポジトリと、specdojo のプロダクトリポジトリ（npm のリリース）を兼ねている。main がリリースのブランチのため、prj-0002 は別の統合ブランチ（`project/prj-0002/develop`）に分かれ、main からの取り込みだけを受けている。その結果、prj-0002 のブランチに古い prj-0001 の写しが残り、共有の設定（`.specdojo/specdojo.config.json`）がブランチごとに違い、main を取り込むたびに衝突しうる。2026-12-05〜06 の PJR-FWBW・PJR-B0R8・PJR-7QR8 はこの同居から起きた。
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-06）: 恒久対策として、npm で配る部分を specdojo-cli としてリポジトリを分ける方向で decision を起票する。担当は ARC、期限は 12/24","きっかけ（2026-12-05〜06）: prj-0002 の develop には main から取り込んだ古い prj-0001 の写し（18,000 ファイルほど）が残り、PJR-FWBW（止まった run の記録の検査）・PJR-B0R8（`derived_from` が外部の project を確かめられない）・PJR-7QR8（prj-0002 を主にする設定）・共有の設定のブランチごとの違いと main の取り込みの衝突が起きた。main には prj-0001 だけが入り、prj-0002 の develop は main に merge されていない","オーケストレーターの整理: 原因はプロジェクトリポジトリとプロダクトリポジトリの同居で、main がリリースのブランチのため project ごとに統合ブランチが分かれていること。SpecDojo の構成（1 つのプロジェクトリポジトリが複数の project と複数のプロダクトリポジトリ repos を管理する）そのものの無理ではない","比べる案: A 今のまま（prj-0002 の運用メモに「main の取り込みでは設定を prj-0002 側から採る」と書く）。C prj-0002 だけを別のリポジトリに移す。D 同居のまま `current_project` をブランチの名前（project/`<id>`/…）から決め、統合ブランチでない project を検査・生成から外し、そのディレクトリへの commit を止める。E 配る部分を specdojo-cli に分け、今のリポジトリをプロジェクトリポジトリにして prj-0001・prj-0002 を 1 つの develop に並べる（恒久対策の第一候補）","E の分け方の案: specdojo-cli に src・tests・tools・templates・`packages/*`・配る型と文書（docs/ja/specdojo・docs/en/specdojo・docs/specdojo/schemas）・CHANGELOG.md・package.json。プロジェクトリポジトリに docs/ja/projects/prj-0001・prj-0002 と製品の設計書（docs/ja/product）。specdojo-cli は prj-0001 の repos の 1 つ","利用者の当面の運用: 移すまでの間は A か D でしのぐ。段階は、decision で形と移し方を決める → 別のリポジトリを相手にした run・grade・文書サイトの組み立てを小さく試す → 移す"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-24"
