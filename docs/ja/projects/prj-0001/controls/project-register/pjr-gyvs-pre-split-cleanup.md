@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gyvs-pre-split-cleanup
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-06T22:17:15Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-06T22:44:44Z"
+  conclusion: SEC-01・NAM-02・POL-06・OTH-03 を直した。autoApprove の削除、.gitkeep と古い README の削除、ignore の残骸の削除、LICENSE の年と docs-site の engines・files をそろえた
   derived_from:
     - PJR-R2R4
 ---

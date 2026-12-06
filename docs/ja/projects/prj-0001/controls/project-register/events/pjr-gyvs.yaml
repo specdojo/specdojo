@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_0f4666c32b554312ae03e3c1ade43d15
+- v: 1
+  id: reg_27c5be432cee464eb163a4f5e95f5dcb
+  ts: "2026-12-06T22:44:44Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 5 件を実物で確認し、親の検証（lint-md・test-unit・test-integration など）がすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: SEC-01・NAM-02・POL-06・OTH-03 を直した。autoApprove の削除、.gitkeep と古い README の削除、ignore の残骸の削除、LICENSE の年と docs-site の engines・files をそろえた
+  previous_event_id: reg_bc8bf4dcdba44cc1965738acceb61151
