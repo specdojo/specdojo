@@ -118,3 +118,19 @@
       from: "executor reported incomplete: 前回の実装（register・job の run ID、Job の記録の配置、昔の記録の互換、schema、shorten-run-dirs の移行、prj-0001 の移行、ガイド、テスト）は worktree のまま残した。今回は個票を直し、対応結果に「据え置き・申し送り」として JBR-nightly-integration-tes…"
       to: "-"
   previous_event_id: reg_fa4055f06310419b84a9a0ab481ec448
+- v: 1
+  id: reg_7163cbe20bae4b158d069774cb13a4b2
+  ts: "2026-12-06T09:33:26Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-integration"
+  previous_event_id: reg_54ccd42e68ae4dd2bc559a037e41e0d8
