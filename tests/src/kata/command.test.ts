@@ -690,6 +690,30 @@ describe("kata_locale resolution", () => {
     expect(ejectKata("example-recipe", { roots: roots() }).relativePath).toBe(recipe);
   });
 
+  it("treats the language-specific schemas per language and keeps them non-ejectable", () => {
+    const jaSchema = "docs/ja/specdojo/schemas/v1/example-content.schema.yaml";
+    const enSchema = "docs/en/specdojo/schemas/v1/example-content.schema.yaml";
+    writeAt(packageRoot, jaSchema, "title: 日本語\n");
+    useKataLocale("ja");
+    const listSchemas = (): [string, string, boolean][] =>
+      listKataResources({ all: true, kind: "schema", roots: roots() }).map((resource) => [
+        resource.relativePath,
+        formatKataLocale(resource),
+        resource.ejectable,
+      ]);
+
+    expect(listSchemas()).toEqual([[jaSchema, "ja", false]]);
+
+    useKataLocale("en");
+    expect(listSchemas()).toEqual([[jaSchema, "ja (fallback)", false]]);
+
+    writeAt(packageRoot, enSchema, "title: English\n");
+    expect(listSchemas()).toEqual([[enSchema, "en", false]]);
+    expect(() => ejectKata("example-content.schema", { roots: roots() })).toThrow(
+      "Cannot eject schema",
+    );
+  });
+
   it("rejects an unsupported kata_locale", () => {
     useKataLocale("fr");
 

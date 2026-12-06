@@ -3,11 +3,11 @@ const path = require("node:path");
 const { createRequire } = require("node:module");
 const { load, YAML11_SCHEMA, DEFAULT_SCHEMA } = require("js-yaml");
 // Resolve the shared asset from the source checkout or the installed SpecDojo package.
-const yamlMetadataPath = path.resolve(__dirname, "../../../docs/specdojo/lib/yaml-metadata.cjs");
+const yamlMetadataPath = path.resolve(__dirname, "../../../lib/yaml-metadata.cjs");
 function loadYamlMetadataReader() {
   if (fs.existsSync(yamlMetadataPath)) return require(yamlMetadataPath);
   try {
-    return require("specdojo/docs/specdojo/lib/yaml-metadata.cjs");
+    return require("specdojo/lib/yaml-metadata.cjs");
   } catch (error) {
     if (error.code !== "MODULE_NOT_FOUND") throw error;
     // Preserve standalone docs-lint and compatibility with older SpecDojo releases.

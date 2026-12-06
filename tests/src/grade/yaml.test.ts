@@ -7,7 +7,7 @@ import { gradeDocumentId, markdownDocumentId } from "../../../src/shared/grade-r
 import type { ReviewViewpointsDoc } from "../../../src/review/types.js";
 
 const require = createRequire(import.meta.url);
-const selectMetadata = require("../../../docs/specdojo/lib/yaml-metadata.cjs") as (
+const selectMetadata = require("../../../lib/yaml-metadata.cjs") as (
   value: unknown,
 ) => Record<string, unknown> | undefined;
 const metadata = { id: "test:data", type: "data", status: "draft", rulebook: "none" };

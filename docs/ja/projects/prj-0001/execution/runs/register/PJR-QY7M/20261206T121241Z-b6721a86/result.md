@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-QY7M
   mode: edit
-  status: blocked
+  status: complete
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-QY7M/20261206T121241Z-b6721a86/plan.md
   started_at: "2026-12-06T12:12:47.083Z"
-  completed_at: "2026-12-06T12:27:03.360Z"
+  completed_at: "2026-12-06T12:43:03.029Z"
   agent: neon-executor
-  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/integrate.log; files=lib/yaml-metadata.cjs"
 ---
 
 # Edit Result

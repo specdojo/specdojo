@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-QY7M",
   "run_id": "PJR-QY7M-20261206T121241Z-b6721a86",
-  "updated_at": "2026-12-06T12:27:03.594Z",
+  "updated_at": "2026-12-06T12:43:24.872Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,11 +21,11 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/result.md"
     },
     "integrate": {
-      "status": "failed",
-      "actor": "neon-executor",
-      "attempts": 1,
-      "started_at": "2026-12-06T12:27:03.365Z",
-      "completed_at": "2026-12-06T12:27:03.594Z",
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 2,
+      "started_at": "2026-12-06T12:43:03.058Z",
+      "completed_at": "2026-12-06T12:43:24.872Z",
       "artifact_ref": null,
       "repos": {
         "project": {

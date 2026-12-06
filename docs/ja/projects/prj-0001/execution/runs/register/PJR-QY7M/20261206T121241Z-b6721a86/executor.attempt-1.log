@@ -1,0 +1,22 @@
+作業は未完了です。`package.json` の `files` に `"lib"` を足す編集が、権限設定で拒否されました。足すまでは、配布物に `lib/yaml-metadata.cjs` が入りません。`tests/package-distribution.integration.test.ts` に足した確認は、この間は失敗するはずです。この統合テストはまだ流していません。
+
+終えた作業は次のとおりです。
+
+- **コードの移動:** `docs/specdojo/lib/yaml-metadata.cjs` を、リポジトリ直下の `lib/yaml-metadata.cjs` へ移しました。
+  - `src/shared/document-metadata.ts`、`packages/docs-lint/src/deliverable-type.cjs`、`tests/src/grade/yaml.test.ts` の参照も直しました。
+  - 直下の `lib/` を選んだ理由は、個票の対応結果に書きました。`dist` は tsc の出力で `.cjs` を複写せず、`src/` に置くと docs-lint から届きにくいためです。
+  - `lib/` なら `src/shared` と `dist/shared` のどちらからも `../../lib/` で参照できます。
+- **schema の扱い:** `docs/ja/specdojo/schemas` を、`src/kata/command.ts` で言語ごとの扱い（`localized: true`、`ejectable: false`）にしました。`src/shared/template-resolution.ts` の `LOCALIZED_KATA_DIRS` にも `schemas` を足しました。置き場は変えていません。`tests/src/kata/command.test.ts` に、言語・fallback・eject 不可を確かめるテストを足しました。
+- **ガイド:** `docs-structure-guide.md` に、リポジトリ直下の `templates/` と型の template の違いを書きました。コードを文書のツリーに置かない旨も添えています。
+- **個票:** 作業内容と対応結果を埋めました。CHANGELOG に書く事項は対応結果に書きました。
+
+確認の結果です。
+
+- `npm run typecheck` は通りました。
+- `tests/src/kata`、`tests/src/grade/yaml.test.ts`、`tests/packages/docs-lint/deliverable-type.test.ts` の 127 件は通りました。
+- Prettier は、個票の整形だけ指摘されたので `--write` で直しました。
+- `test-unit`・`test-integration`・`lint` 系は、親の検証で確かめます。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に \"lib\" を足す編集が権限で拒否され、配布物に lib が入らない。","handoff":["人間または権限のある担当が package.json の files に \"lib\" を追加する（templates の直前）。追加するまで tests/package-distribution.integration.test.ts の lib/yaml-metadata.cjs の確認が失敗し、npm pack の配布物に lib が入らず、導入先の CLI が document-metadata.ts の require で失敗する。","CHANGELOG の Unreleased に書く事項: yaml-metadata.cjs を docs/specdojo/lib/ からリポジトリ直下の lib/ へ移した。docs/<locale>/specdojo/schemas の schema を kata_locale の言語ごとの variant として扱う。","置き場の案と理由は個票の対応結果に記載済み。"],"validations":[{"command":"npm run typecheck","status":"passed","summary":"型エラーなし"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/kata tests/src/grade/yaml.test.ts tests/packages/docs-lint/deliverable-type.test.ts","status":"passed","summary":"4 ファイル 127 件が通過"},{"command":"npx prettier --check docs/ja/specdojo/guides/docs-structure-guide.md src/kata/command.ts src/shared/template-resolution.ts tests/src/kata/command.test.ts","status":"passed","summary":"整形済み。個票は --write で整形した"}]}
+</specdojo_executor_evidence>

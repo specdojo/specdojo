@@ -649,3 +649,5 @@ PR レビューを必須にするプロダクトは、[[specdojo:specdojo-config
 - CI でサイトを組み立てる前に、相手のリポジトリを `path` の位置に checkout し、相手で `specdojo index build` を流します。checkout していない場合、ビルドは止まらず、相手の project ごとの警告（`[external-links] skip external project ...`・`[project-nav] skip external project ...`）と、未解決の wikilink の警告を出します。リンク切れを見逃さないよう、ビルドの成功だけでなく警告も確かめます。
 - 配る文書（`docs/<locale>/specdojo/`）から `docs/<locale>/projects/` へパスでリンクしません。
 - npm で配る package には、CLI の実装（`dist`）・型（`docs/<locale>/specdojo/`）・schema（`docs/specdojo/`）・`templates/` を入れ、project とプロダクトの文書と設定（`docs/ja/projects/`・`docs/ja/product/`・`.specdojo/`）を入れません。利用者は配布物の型だけで `init`・登録簿の記帳・型の参照を行えます。
+- `templates/`（リポジトリ直下）は `init` などが利用者へ配る雛形で、`docs/<locale>/specdojo/templates/` は成果物を作る型の template です。名前は同じでも別物で、置き場を取り違えません。
+- コードは文書のツリーに置きません。CLI と `@specdojo/docs-lint` が共有するコードは、リポジトリ直下の `lib/` に置きます。
