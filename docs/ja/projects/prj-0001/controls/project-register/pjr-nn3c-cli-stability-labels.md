@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-nn3c-cli-stability-labels
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T09:35:47Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-06T10:06:07Z"
+  conclusion: 区分の正本を src/shared/command-stability.ts に置き、--help に [stable]・[experimental] を表示し、コマンドリファレンスに区分の表を足した。表と正本の一致をテストで確かめる。区分は PJR-9KF7 の案のまま入れ、確定は PJR-XFVY で行う。experimental を使っても警告は出さない
   derived_from:
     - PJR-XFVY
     - PJR-9KF7

@@ -112,3 +112,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_a4e0f4308a4240f98fda083784736895
+- v: 1
+  id: reg_5f1227155cfa4bf0a63823626831f32f
+  ts: "2026-12-06T10:06:07Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・テスト・対応結果で確かめ、親の検証（再開後）がすべて通り、統合後の dist の --help に区分が出ることを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 区分の正本を src/shared/command-stability.ts に置き、--help に [stable]・[experimental] を表示し、コマンドリファレンスに区分の表を足した。表と正本の一致をテストで確かめる。区分は PJR-9KF7 の案のまま入れ、確定は PJR-XFVY で行う。experimental を使っても警告は出さない
+  previous_event_id: reg_f14c79798e434d45856b8fecf35adcfc
