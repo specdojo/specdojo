@@ -434,9 +434,9 @@ VS Code でプロジェクトリポジトリとプロダクトリポジトリを
 
 - `version`（`1`）と `entries`（doc id → 場所）が必須です。`localized`（doc id → ロケール → 場所）は `locales` を設定し言語別の文書があるときだけ付きます。
 - 場所は `<path>`、`<path>:<line>`（YAML 内の項目）、`<repo>:<path>`（`repos` に宣言した作業版の型のリポジトリ）のいずれかです。パスはリポジトリルートからの相対で、`/` 区切りです。
-- VS Code の拡張（`packages/vscode-specdojo`）が読むのは `version` と `entries` だけで、場所は上の 3 形を解釈します。
+- VS Code の拡張は別のリポジトリ（`specdojo/specdojo-vscode`）で管理します。読むのは `version` と `entries` だけで、場所は上の 3 形を解釈します。移行が終わるまでは、このリポジトリの `packages/vscode-specdojo` に同じ内容を置きます。
 
-拡張を別のリポジトリに分けるときは、この schema を契約として共有します。拡張の読むキーを増やすときは schema に同じキーがあることをテスト（`tests/src/docs/doc-index-schema.test.ts`）で確かめ、必須キーの追加や意味の変更は `version` を上げて行います。
+拡張と CLI は、この schema を契約として共有します。拡張は README に、依存する schema の版と対応する CLI の版を書きます。拡張の読むキーを増やすときは schema に同じキーがあることをテスト（`tests/src/docs/doc-index-schema.test.ts`）で確かめ、必須キーの追加や意味の変更は `version` を上げて行います。
 
 ### 10.4. 現行実装の境界
 
