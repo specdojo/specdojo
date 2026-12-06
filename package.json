@@ -11,6 +11,7 @@
   },
   "files": [
     "dist",
+    "lib",
     "docs/ja/specdojo",
     "!docs/ja/specdojo/**/generated/**",
     "docs/en/specdojo",
