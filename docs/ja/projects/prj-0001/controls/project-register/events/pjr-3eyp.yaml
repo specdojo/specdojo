@@ -86,3 +86,19 @@
       from: "executor reported incomplete: 拡張の表整形テストの移動、README・ドキュメント構成ガイドの更新、個票への案の記載は完了した。sandbox で npm と rm の実行が承認待ちとなり、拡張の build・test・vsce package は未実測。旧テストの削除と、保護された拡張の package.json への test script 追加もできていない。"
       to: "-"
   previous_event_id: reg_9ce8864368a546a7991a71746edb5fa1
+- v: 1
+  id: reg_e0ae9c94fd444c059f26ffb4d12355ca
+  ts: "2026-12-06T13:48:38Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-md-changed"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-md-changed"
+  previous_event_id: reg_c6b1fae9751a46d694cb10a1bf5f3eaa
