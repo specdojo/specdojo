@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0afbf31be2334ee38542bf66eec894e2
+  ts: "2026-12-06T09:36:20Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: exec のイベントの schema と、event の版を上げるときの移行の道を定める
+    - field: description
+      from: ""
+      to: "PJR-XFVY の材料（PJR-9KF7）で見つかった v0.20.0 の前に足りない約束ごと: exec のイベントの schema と、event の版を上げるときの移行の道"
+    - field: input
+      from: ""
+      to: '["PJR-9KF7 の約束ごとの一覧で、形を確かめる手段か移行の道が足りないと分かった（2026-12-06）","specdojo-cli と specdojo-specdojo へ移す（PJR-S3PZ）前に進めたい（2026-12-06、利用者）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-XFVY","PJR-9KF7"]'
