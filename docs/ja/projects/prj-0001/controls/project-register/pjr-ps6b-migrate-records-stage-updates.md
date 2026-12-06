@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ps6b-migrate-records-stage-updates
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-06T07:00:38Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T07:43:13Z"
+  conclusion: migrate-run-records の本実行が参照の書き換えも stage するようにし（git status に RM などが残らないことを統合テストで確認）、--help・お知らせ run-records-relocation の手順と確かめ（dashboard の build と 2 回目の --dry-run、exec status は使わない）・ガイド・リファレンスを直した
   derived_from:
     - PJR-XDAY
 ---
