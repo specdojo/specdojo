@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-g2cc-exec-events-per-task
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T11:53:14Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T14:10:40Z"
+  conclusion: exec の event を exec/events/`<タスク ID>`/`<UTC>-<乱数>.json` に置き、by と type を名前から外し、昔の置き場も読めるようにし、移す道具 exec move-events を作った。2 回目で、専用ブランチを有効にした project では専用ブランチの worktree で移して stage するようにし、案内を直し、入口（PJR-0E58）の deferred の手順と両立させた。prj-0001 の 4,001 件は専用ブランチで移した（8eec8fbdfc）
   derived_from:
     - PJR-HXZ9
     - PJR-S3PZ

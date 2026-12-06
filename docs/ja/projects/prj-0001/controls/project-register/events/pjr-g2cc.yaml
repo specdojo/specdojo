@@ -164,3 +164,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_6c695b58c71b460e8cd6d4fdcdda3fde
+- v: 1
+  id: reg_64bb0a9981c347788d434e446b7e8f66
+  ts: "2026-12-06T14:10:40Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・テスト・対応結果で 2 回分の完了条件を確かめ、親の検証（test-unit・test-integration・typecheck）が通り、統合後の dist で move-events の dry-run が移すもの 0 件で、HEAD の records-only の検査が通ることを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: exec の event を exec/events/`<タスク ID>`/`<UTC>-<乱数>.json` に置き、by と type を名前から外し、昔の置き場も読めるようにし、移す道具 exec move-events を作った。2 回目で、専用ブランチを有効にした project では専用ブランチの worktree で移して stage するようにし、案内を直し、入口（PJR-0E58）の deferred の手順と両立させた。prj-0001 の 4,001 件は専用ブランチで移した（8eec8fbdfc）
+  previous_event_id: reg_041a3bee3b64469aa8909463d32f2047
