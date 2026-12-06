@@ -189,3 +189,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_dcdc3fb2cd1d49da956e2e6bc47aa519
+- v: 1
+  id: reg_0a91de305e754a7b9d5df4b9d8b62a1d
+  ts: "2026-12-06T23:25:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 7 件を実物で確認（docs-lint に docs-site・puppeteer の参照が無いこと、npm pack の中身、bin のサブコマンド、版の一致のテスト）。親の検証（lint-mermaid・lint-d2・test-unit・test-integration など）がすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: specdojo-docs-lint に changed・mermaid・d2 のサブコマンドを足し、tools/lint-*.mjs は自分の置き場から docs-lint を呼ぶ薄い入口にした。mermaid は mermaid 12.3.0 の parse だけで検査し、ブラウザ・docs-site に依存しない。D2_VERSION と mermaid の版の一致はテストで確かめる。specdojo-specdojo 側は scripts から specdojo-docs-lint を直接呼ぶ案を個票に書いた
+  previous_event_id: reg_eecaf050f7c34db1810d4463b83a1373
