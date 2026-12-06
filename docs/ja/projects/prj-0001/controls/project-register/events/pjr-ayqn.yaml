@@ -80,3 +80,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_2d2841369bc3493a87e43ca8d58e32c8
+- v: 1
+  id: reg_ec32a0ae5d2f4a34bc1768c2e1e82fa1
+  ts: "2026-12-06T10:06:27Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・個票の対応結果で確かめ、親の検証が通ったため。todo 案は PJR-XFVY で起票するかを決める
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: schema の版を上げる規則を標準 specdojo:schema-versioning-standard（draft）に定め、検査が版で schema を選ぶかを確かめ、v2 を足すときに足りない処理の todo 案 3 件を個票に残した
+  previous_event_id: reg_0c12430b984c445aa16074598ce5b8d7
