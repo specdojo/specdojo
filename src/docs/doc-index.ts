@@ -17,6 +17,7 @@ import {
   type SpecdojoResolutionRoots,
 } from "./template-resolution.js";
 import { parsePracticeId } from "../shared/practice-id.js";
+import { assertDocIndexSchema } from "./doc-index-schema.js";
 
 export interface DocIndex {
   version: number;
@@ -553,6 +554,9 @@ export function buildDocIndex(
     entries,
     ...(Object.keys(localized).length > 0 ? { localized } : {}),
   };
+
+  // schema を通らない形は書かない（拡張・docs site・CLI が同じ形を読むため）。
+  assertDocIndexSchema(index, outputPath);
 
   const outDir = dirname(outputPath);
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });

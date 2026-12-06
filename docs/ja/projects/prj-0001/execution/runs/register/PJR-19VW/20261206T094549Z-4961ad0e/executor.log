@@ -1,0 +1,27 @@
+`doc-index.json` の形を schema に定め、`index build` が書く前にその schema で検査するようにしました。追加したテスト 5 件と既存の `doc-index.test.ts` は通り、`tsc --noEmit` と ESLint にも指摘はありませんでした。`npm test` 相当（test-unit・test-integration・typecheck）は親の検証に任せています。
+
+## 検査の方式
+検査のコマンドは足さず、`buildDocIndex` が書く前に Ajv で検査する方式にしました。通らない形は書かずに、書き込み先を含むエラーで失敗します。`build` と `index replace --build` は同じ入口を通るため、どちらから呼んでも不正な形は残りません。この方式と理由は個票の対応結果に書きました。
+
+## 変更ファイル
+- `docs/specdojo/schemas/v1/doc-index.schema.yaml`（新規）: `version`・`entries`・`localized` を定め、場所の値は `<path>`・`<path>:<line>`・`<repo>:<path>` の 3 形を受け付けます。
+- `src/docs/doc-index-schema.ts`（新規）と `src/docs/doc-index.ts`: schema を読み込んで検査し、`buildDocIndex` から呼びます。
+- `tests/src/docs/doc-index-schema.test.ts`（新規）: 次の 5 件を確かめます。
+  - 1 つのリポジトリの形が schema を通ること。
+  - `workingKataRepo` を渡した形（`repos` 宣言相当）で `<repo>:<path>` の値が出て、schema を通ること。
+  - `locales` 設定時の `localized` が schema を通ること。
+  - VS Code 拡張が読むキーが schema に含まれ、`version` と `entries` が必須であること。
+  - 通らない形を検出して拒否すること。
+- `docs-structure-guide.md` に「doc-index.json の約束ごと」の節を足しました。拡張を別リポジトリに分けるときの契約として書いています。
+- `command-reference.md` の `build --only index` に、書く前に検査することを追記しました。
+- 個票: 作業内容の表と対応結果を埋めました。表の 4 行目（test-unit・test-integration・typecheck）は親の検証が担うため、`open` のままにして理由をメモに書きました。
+
+CHANGELOG の `[Unreleased]` に書く事項は、個票の対応結果に書きました。
+
+## 申し送り
+- schema の `location` は、リポジトリ外のファイルが絶対パスで入る既存の挙動を許すため、パターンを緩めてあります。厳しくする場合は、絶対パスが入る経路を先に整理してください。
+- 「`repos` を宣言した形」は、設定ファイル経由ではなく `workingKataRepo` を直接渡して再現しました。設定を読む経路のテストは足していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"doc-index.schema.yaml を新設し、buildDocIndex が書く前に Ajv で検査するようにした。テスト・ガイド・コマンドリファレンス・個票を更新した。","handoff":["検査の方式は、検査コマンドを足さず buildDocIndex が書く前に検査して通らない形は書かずに失敗させる方式にした。index build の全呼び出し（build と index replace --build）が同じ入口を通り、不正な形が残らないため。","CHANGELOG [Unreleased] に書く事項: .specdojo/doc-index.json の形を doc-index.schema.yaml に定めた。specdojo build --only index は書く前に検査し、通らない形は書かずに失敗する。","schema の location パターンは、リポジトリ外のファイルが絶対パスで入る既存の挙動を許すため緩めてある。厳しくするなら絶対パスが入る経路を先に整理する。","repos を宣言した形は設定ファイル経由ではなく workingKataRepo を直接渡して再現した。設定を読む経路のテストは足していない。","npm test 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。個票の作業内容 4 行目は open のまま。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/docs/doc-index-schema.test.ts tests/src/docs/doc-index.test.ts","status":"passed","summary":"2 ファイル 33 テストが通った"},{"command":"npx tsc --noEmit -p tsconfig.json","status":"passed","summary":"型エラーなし"},{"command":"npx eslint src/docs/doc-index-schema.ts tests/src/docs/doc-index-schema.test.ts","status":"passed","summary":"指摘なし"},{"command":"npx prettier --write <変更ファイル>","status":"passed","summary":"変更した md・ts・yaml を整形した"}]}
+</specdojo_executor_evidence>
