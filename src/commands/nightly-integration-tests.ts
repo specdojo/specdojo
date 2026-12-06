@@ -6,7 +6,12 @@ import type { Command } from "commander";
 import { resolveProjectPaths } from "../exec/project.js";
 import { gitEnvironment } from "../shared/git-environment.js";
 import { npmExecutable, platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
-import { specdojoRootDir } from "../shared/specdojo-config.js";
+import {
+  getProjectRepos,
+  loadConfig,
+  requireRepoRoot,
+  specdojoRootDir,
+} from "../shared/specdojo-config.js";
 
 export type FailedIntegrationTest = {
   file: string;
@@ -144,12 +149,15 @@ export type NightlyIntegrationReportOptions = {
   exitCode: number;
   summary?: IntegrationTestSummary;
   outputTail?: string;
+  /** Declared repository whose suite ran; omitted for the project repository. */
+  repo?: string;
 };
 
 export function renderNightlyIntegrationReport(options: NightlyIntegrationReportOptions): string {
   const stamp = options.startedAt.replace(/[-:.]/gu, "").replace(/\d{3}Z$/u, "Z");
   const { summary } = options;
   const result = options.exitCode === 0 ? "success" : "failure";
+  const repoLine = options.repo ? `\n- 対象のリポジトリ: \`${options.repo}\`` : "";
   const counts = summary
     ? `- 件数: 合計 ${summary.total}、成功 ${summary.passed}、失敗 ${summary.failed}、skip ${summary.skipped}`
     : "- 件数: 取得できなかった（Vitest の JSON 報告がない）";
@@ -184,7 +192,7 @@ specdojo:
 - 開始: \`${options.startedAt}\`
 - 完了: \`${options.completedAt}\`
 - 結果: ${result}（終了コード ${options.exitCode}）
-- コマンド: \`npm run test:integration\`
+- コマンド: \`npm run test:integration\`${repoLine}
 ${counts}
 
 ## 1. 集計
@@ -201,13 +209,32 @@ ${failureSection}${tailSection}`
     .concat("\n");
 }
 
+/**
+ * Directory whose `npm run test:integration` the command runs. Without `repoName` it is the
+ * SpecDojo root (the project repository); with it, the declared repository of the project, so a
+ * project repository separated from the product runs the product's suite.
+ */
+export function resolveIntegrationTestRoot(
+  projectId: string,
+  repoName: string | undefined,
+  rootDir: string = specdojoRootDir(),
+): string {
+  if (!repoName) return rootDir;
+  const project = loadConfig(rootDir).config?.projects[projectId];
+  if (!project) throw new Error(`Unknown project: ${projectId}`);
+  const repo = getProjectRepos(project).find((candidate) => candidate.name === repoName);
+  if (!repo) throw new Error(`--repo ${repoName} is not declared in projects.${projectId}.repos`);
+  return requireRepoRoot(rootDir, repo);
+}
+
 async function runIntegrationSuite(
   jsonPath: string,
+  cwd: string,
 ): Promise<{ code: number; outputTail: string }> {
   return await new Promise((resolveRun, reject) => {
     const invocation = platformSpawn(npmExecutable(), integrationTestArgs(jsonPath));
     const child = spawn(invocation.command, invocation.args, {
-      cwd: specdojoRootDir(),
+      cwd,
       ...platformSpawnOptions(invocation),
       env: gitEnvironment(),
       stdio: "pipe",
@@ -231,18 +258,20 @@ export function registerNightlyIntegrationTestsCommand(orchestrator: Command): v
     .description("Run the full integration test suite and write a morning report")
     .option("--project <projectId>", "Project id in specdojo.config.json")
     .option("--scheduled-at <iso>", "Scheduled time recorded in the report")
-    .action(async (options: { project?: string; scheduledAt?: string }) => {
+    .option("--repo <name>", "Run the suite of this declared repository (projects.<id>.repos)")
+    .action(async (options: { project?: string; scheduledAt?: string; repo?: string }) => {
       const workDirectory = mkdtempSync(join(tmpdir(), "specdojo-integration-"));
       try {
         const resolved = resolveProjectPaths({ project: options.project });
         const projectId = resolved.projectId ?? options.project ?? "project";
+        const suiteRoot = resolveIntegrationTestRoot(projectId, options.repo);
         const startedAt = new Date().toISOString();
         const jsonPath = join(workDirectory, "vitest.json");
-        const { code, outputTail } = await runIntegrationSuite(jsonPath);
+        const { code, outputTail } = await runIntegrationSuite(jsonPath, suiteRoot);
         let summary: IntegrationTestSummary | undefined;
         if (existsSync(jsonPath)) {
           try {
-            summary = parseVitestJsonReport(readFileSync(jsonPath, "utf8"), specdojoRootDir());
+            summary = parseVitestJsonReport(readFileSync(jsonPath, "utf8"), suiteRoot);
           } catch (error) {
             process.stderr.write(
               `[integration-tests] cannot read the Vitest report: ${error instanceof Error ? error.message : String(error)}\n`,
@@ -263,6 +292,7 @@ export function registerNightlyIntegrationTestsCommand(orchestrator: Command): v
             exitCode,
             ...(summary ? { summary } : {}),
             outputTail,
+            ...(options.repo ? { repo: options.repo } : {}),
           }),
           "utf8",
         );

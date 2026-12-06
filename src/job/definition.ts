@@ -2,13 +2,16 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { load } from "../shared/yaml.js";
 import { listFilesRecursive, readJson } from "../shared/fs.js";
+import { REPO_NAME_PATTERN } from "../shared/repo-ref.js";
 import {
   getProjectExecutionPath,
   getProjectJobsPath,
+  getProjectRepos,
   loadConfig,
   loadEnv,
   specdojoRootDir,
   type SpecDojoProjectConfig,
+  type SpecDojoRepoConfig,
 } from "../shared/specdojo-config.js";
 import {
   isProficiency,
@@ -113,6 +116,12 @@ export type JobDefinition = {
   id: string;
   name: string;
   description?: string;
+  /**
+   * Declared repository (`projects.<id>.repos[].name`) the Job examines. Git revision inputs
+   * resolve there, `{{repo}}` / `{{repo_root}}` expand to it, and the checkpoint is bound to it.
+   * Omit it for a Job that examines the project repository.
+   */
+  repo?: string;
   inputs?: Record<string, JobInputDefinition>;
   task: JobTaskDefinition;
   run: { idempotency_key: string };
@@ -166,6 +175,8 @@ export type JobRunRecord = {
   task: JobTaskDefinition;
   checkpoint_before: Record<string, unknown>;
   checkpoint_after?: Record<string, unknown>;
+  /** Repository the Run examined; absent for the project repository. */
+  repo?: string;
   plan_ref: string;
   result_ref: string;
   attempts: JobRunAttempt[];
@@ -174,6 +185,9 @@ export type JobRunRecord = {
 
 export type JobPaths = {
   projectId: string;
+  /** SpecDojo root (project repository checkout or exec worktree). */
+  rootDir: string;
+  repos: SpecDojoRepoConfig[];
   jobsPath: string;
   executionPath: string;
   runsPath: string;
@@ -209,7 +223,13 @@ export type JobStateFile = {
   version: 1;
   jobs: Record<
     string,
-    { checkpoint: Record<string, unknown>; last_run_id: string; updated_at: string }
+    {
+      checkpoint: Record<string, unknown>;
+      last_run_id: string;
+      updated_at: string;
+      /** Repository the checkpoint revisions belong to; absent for the project repository. */
+      repo?: string;
+    }
   >;
 };
 
@@ -533,6 +553,7 @@ function isJobRunRecord(value: unknown): value is JobRunRecord {
     isJobTaskDefinition(value.task) &&
     isRecord(value.checkpoint_before) &&
     (value.checkpoint_after === undefined || isRecord(value.checkpoint_after)) &&
+    (value.repo === undefined || typeof value.repo === "string") &&
     (value.review === undefined || isJobRunReview(value.review)) &&
     Array.isArray(value.attempts) &&
     value.attempts.every(isJobRunAttempt)
@@ -587,6 +608,9 @@ export function parseJobDefinition(
     errors.push(`id "${id}" must match the file name base "${expectedId}"`);
   const name = typeof value.name === "string" ? value.name.trim() : "";
   if (!name) errors.push("name is required");
+  const repo = typeof value.repo === "string" ? value.repo.trim() : undefined;
+  if (value.repo !== undefined && (!repo || !REPO_NAME_PATTERN.test(repo)))
+    errors.push("repo must be a repository name declared in the project's repos");
 
   const inputDefinitions: Record<string, JobInputDefinition> = {};
   if (value.inputs !== undefined) {
@@ -931,6 +955,7 @@ export function parseJobDefinition(
       id,
       name,
       ...(typeof value.description === "string" ? { description: value.description } : {}),
+      ...(repo ? { repo } : {}),
       ...(Object.keys(inputDefinitions).length ? { inputs: inputDefinitions } : {}),
       task,
       run: { idempotency_key: idempotencyKey },
@@ -960,6 +985,8 @@ export function resolveJobPaths(projectId?: string): JobPaths {
   const absoluteJobsPath = resolve(root, jobsPath);
   return {
     projectId: id,
+    rootDir: root,
+    repos: getProjectRepos(project),
     jobsPath: absoluteJobsPath,
     executionPath,
     runsPath: join(executionPath, "jobs", "runs"),
@@ -1033,45 +1060,4 @@ export function parseInputValue(value: unknown, type: JobInputType, key: string)
     .filter(Boolean);
 }
 
-export function getPath(source: Record<string, unknown>, path: string): unknown {
-  let current: unknown = source;
-  for (const part of path.split(".")) {
-    if (!isRecord(current) || !Object.hasOwn(current, part)) return undefined;
-    current = current[part];
-  }
-  return current;
-}
-
-function templateValue(value: unknown): string {
-  return Array.isArray(value) ? value.join(",") : String(value ?? "");
-}
-
-export function renderJobTemplate(
-  template: string,
-  context: {
-    job_id: string;
-    job_run_id?: string;
-    project_id: string;
-    specdojo: string;
-    scheduled_at: string;
-    inputs: Record<string, unknown>;
-    checkpoint: Record<string, unknown>;
-  },
-): string {
-  return template.replace(/\{\{\s*([a-z_][a-z0-9_.]*)\s*\}\}/gi, (_match, path: string) => {
-    if (path === "job_id") return context.job_id;
-    if (path === "job_run_id") {
-      if (!context.job_run_id) {
-        throw new Error("Job template value job_run_id is unavailable before Run identity exists");
-      }
-      return context.job_run_id;
-    }
-    if (path === "project_id") return context.project_id;
-    if (path === "specdojo") return context.specdojo;
-    if (path === "scheduled_at") return context.scheduled_at;
-    if (path.startsWith("inputs.")) return templateValue(getPath(context.inputs, path.slice(7)));
-    if (path.startsWith("checkpoint."))
-      return templateValue(getPath(context.checkpoint, path.slice(11)));
-    throw new Error(`Unknown job template value: ${path}`);
-  });
-}
+export { getPath, renderJobTemplate } from "./template.js";

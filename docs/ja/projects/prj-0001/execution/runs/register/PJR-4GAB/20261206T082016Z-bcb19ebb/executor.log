@@ -1,0 +1,31 @@
+PJR-4GAB の作業は終わりました。ただし `npm test` の全件は流していません。親 runner の `test:unit`・`test:integration` の結果で確かめる取り決めのため、個票の作業内容 No.8 は `open` のまま残しています。手元では関係する単体テスト 2,298 件と統合テスト 38 件が通りました。
+
+**やったこと**
+- **Job が調べるリポジトリ**: Job の最上位に `repo: <name>` を書くと、`repos` で宣言したそのリポジトリを調べます。revision の入力（`resolve: git_head`・`git_revision: true`）もそのリポジトリの Git で解決します。これまでは常にプロジェクトリポジトリで解決していました。宣言していない名前は、Run を作る前に誤りにします。
+- **checkpoint とリポジトリの照合**: Run と checkpoint は、調べたリポジトリを記録します。Job の `repo` と最新の checkpoint のリポジトリが違う場合は、Run を作らずに止めます。これまでは入力の既定値（`HEAD~1` など）から始まり、未処理の分が黙って落ちえました。
+- **未処理の分の引き継ぎ**: 新しく `job checkpoint seed --carry-from <旧リポジトリ>` を足しました（表示用の `job checkpoint show` も追加）。新しい側の基点に、旧 checkpoint 時点の `task.paths` の内容を重ねた親なしの commit を作り、それを checkpoint にします。次の Run の差分には、旧 checkpoint から移した時点までの変更と、移した後の変更の両方が入ります。新しい側のブランチ・作業ツリー・Git の設定は変えません。
+- **本体のテスト**: `orchestrator integration-tests` に `--repo <name>` を足し、宣言したリポジトリで統合テストの全件を流せるようにしました。
+- **型の定期の grade**: `job-grade-kata.yaml` の種別の絞り込みが本体の作業版の型（`../<repo>/docs/ja/specdojo/...`）を落としていたので、両方を通すように直しました。冪等キーは `command-v11` に上げています。
+
+**テスト**
+統合テスト `tests/src/job/job-repository.integration.test.ts`（11 件）で次を確かめました。
+- 引き継いだ差分が、旧 checkpoint から移した時点までの変更とちょうど一致する。
+- 新しい側の HEAD・作業ツリー・履歴が変わらない。
+- Run が成功すると、checkpoint が新しい側の HEAD に進む。
+- prj-0001 の型と成果物の grade の Job が、宣言したリポジトリのパスを選ぶ。
+
+単体テストも足しました。
+
+**文書**: コマンドリファレンス、構成のガイドの「現行実装の境界」、Job 定義標準（「調べるリポジトリと checkpoint」の節）、Job 実行設計を直しました。schema（`job`・`job-run`）にも `repo` を足しています。個票には作業内容・対応結果・CHANGELOG に書く事項を書きました。
+
+**引き継ぎ事項**
+- prj-0001 の Job は、本体を `repos` に宣言していない今の構成のまま変えていません。移行（PEZN の案 E・G）のときに次の作業が要ります。
+  - 翻訳の Job（`job-translate-updated-docs`）を本体の文書とプロジェクトの文書に分け、本体の側に `repo` を書く。
+  - 本体のテストの Job（`job-nightly-integration-tests`）の command に `--repo` を足す。
+  - `job checkpoint seed --carry-from` で checkpoint を移す。
+- 型と成果物の grade の Job は、最初に `npm run build` を実行します。分けた後のプロジェクトリポジトリにはこの script がありません。外すか本体で組み立てるかを案 E で決める必要があります。
+- 引き継ぎの commit は、seed を実行したホストのリポジトリにだけあります。別のホストで Run を作ると、revision が見つからずに止まります（黙って落とすことはありません）。seed は定期の Job を動かすホストで実行してください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Job の最上位の `repo` で調べるリポジトリを宣言できるようにし、revision の入力の解決先と checkpoint をそのリポジトリに結び付けた。違うリポジトリの checkpoint では Run を作らずに止める。`job checkpoint seed --carry-from` で旧 checkpoint の未処理の変更を新しい側へ引き継ぐ。`orchestrator integration-tests --repo` を足し、`job-grade-kata` の種別の絞り込みを本体の作業版の型に対応させた。統合テスト 11 件と単体テストを足し、コマンドリファレンス・構成のガイド・Job 定義標準・Job 実行設計・schema・個票を更新した。`npm test` の全件（個票の作業内容 No.8）は親 runner の結果で確かめる。","handoff":["個票の作業内容 No.8（`npm test`）は `open` のまま。executor は親の検証を実行しない取り決めのため、親 runner の `test:unit`・`test:integration` の結果で確かめる。手元では関係する単体テスト 2,298 件と統合テスト 38 件が通った。","prj-0001 の Job は、本体を `repos` に宣言していない今の構成のまま変えていない（`job-grade-kata` の絞り込みの修正だけは入れた）。移行（PEZN の案 E・G）で、`job-translate-updated-docs` を本体の文書とプロジェクトの文書に分けて本体の側に `repo` と `<repo>:<path>` の `task.paths` を書き、`job-nightly-integration-tests` の command に `--repo <name>` を足し、`job checkpoint seed --carry-from` で checkpoint を移す。","`job-grade-kata`・`job-grade-deliverable` の command の最初の `npm run build` は、分けた後のプロジェクトリポジトリには script が無い。外すか本体で組み立てるかを PEZN の案 E で決める。","引き継ぎの commit は seed を実行したホストの新しい側のリポジトリにだけあり、`refs/specdojo/job-checkpoints/...` は push されない。別のホストで Run を作ると revision の解決で止まる（黙って落とさない）。seed は定期の Job を動かすホストで実行する。","CHANGELOG に書く事項は個票の対応結果「CHANGELOG に書く事項」にある（Added: Job の `repo`、`job checkpoint show`・`seed`、`orchestrator integration-tests --repo`。Changed: checkpoint のリポジトリが違う場合に止める。Fixed: `git_revision` の入力が commit 以外の object を受け付けていた問題）。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/job tests/src/exec/job-sequence.integration.test.ts tests/src/exec/job-worktree.integration.test.ts","status":"passed","summary":"新しい job-repository の統合テスト 11 件を含む 3 ファイル 38 件が通った"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/job tests/src/commands/nightly-integration-tests.test.ts tests/src/exec tests/src/routine","status":"passed","summary":"123 ファイル 2,298 件が通った"},{"command":"npx vitest run --config vitest.docs.config.ts tests/docs/specdojo/schemas/job-schema.test.ts","status":"passed","summary":"6 件が通った"},{"command":"npx tsx src/specdojo.ts job validate --project prj-0001","status":"passed","summary":"Validated: 10 job(s), 0 error(s)"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/job.schema.yaml --data docs/ja/projects/prj-0001/jobs/job-grade-kata.yaml","status":"passed","summary":"valid"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0（個票を含む）"},{"command":"npm run validate:catalog -- --project prj-0001","status":"passed","summary":"OK。既存の based_on の WARN 2 件だけで、今回の変更とは無関係"},{"command":"npm run check:src-imports","status":"passed","summary":"src の import は dependencies に宣言済み"},{"command":"npx prettier --check (changed files)","status":"passed","summary":"変更した ts・md・yaml がすべて Prettier の書式どおり"},{"command":"npx markdownlint-cli2 (changed Markdown files)","status":"passed","summary":"変更した Markdown 5 ファイルで 0 issues"}]}
+</specdojo_executor_evidence>

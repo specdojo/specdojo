@@ -161,6 +161,7 @@ export function validateRunRecordLayout(options: {
     "grade/results",
     "grade/generated",
     "jobs/runs",
+    "jobs/seeds",
     "exec/events",
     "exec/trials",
     "exec/stops",

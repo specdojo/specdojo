@@ -1483,11 +1483,17 @@ watch の `--scope` は `exec`、`catalog`、`register`、`index`、`all` を指
 
 `job`は再利用可能な`job-*.yaml`と、その定義からmaterializeされたjob runを扱います。実行自体は`exec run --job`を使います。
 
-| コマンド       | 用途                                       | 例                                         |
-| -------------- | ------------------------------------------ | ------------------------------------------ |
-| `job list`     | Job Definitionと最終Runを表示する          | `specdojo job list --project prj-0001`     |
-| `job validate` | `job-*.yaml`を検証する                     | `specdojo job validate --project prj-0001` |
-| `where job`    | Job Definition・Run・stateのパスを表示する | `specdojo where job --project prj-0001`    |
+| コマンド              | 用途                                                   | 例                                                                                                    |
+| --------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `job list`            | Job Definitionと最終Runを表示する                      | `specdojo job list --project prj-0001`                                                                |
+| `job validate`        | `job-*.yaml`を検証する                                 | `specdojo job validate --project prj-0001`                                                            |
+| `job checkpoint show` | 最新の checkpoint と、それが属するリポジトリを表示する | `specdojo job checkpoint show job-translate-updated-docs --project prj-0001`                          |
+| `job checkpoint seed` | 調べるリポジトリの checkpoint を記録する               | `specdojo job checkpoint seed job-translate-updated-docs --project prj-0001 --carry-from ../specdojo` |
+| `where job`           | Job Definition・Run・stateのパスを表示する             | `specdojo where job --project prj-0001`                                                               |
+
+Job の最上位に `repo: <name>` を書くと、`projects.<id>.repos` で宣言したそのリポジトリを調べます。`resolve: git_head` と `git_revision: true` の入力はそのリポジトリの Git で解決し、template では `{{repo}}`（名前）と `{{repo_root}}`（ルートの絶対パス）を参照できます。Run JSON と checkpoint はリポジトリを `repo` に記録し、Job の `repo` と最新の checkpoint のリポジトリが違う場合は Run を作らずに止まります。
+
+`job checkpoint seed <job-id>` は、checkpoint から Git の revision を読む入力（`from_checkpoint` と `git_revision: true`）のキーを、調べるリポジトリの `--revision`（既定 `HEAD`）に設定した checkpoint を `<execution-path>/jobs/seeds/` に記録します。`--carry-from <path>` を付けると、そのリポジトリにある今の checkpoint の revision（または `--carry-revision`）から、`--path`（省略時は `task.paths` の宣言したリポジトリの部分）の内容を取り出し、基点の tree に重ねた親なしの commit を調べるリポジトリに作ります。その commit を checkpoint にするため、次の Run の差分は旧 checkpoint から移した時点までの未処理の変更と、その後の変更を合わせたものになります。commit は `refs/specdojo/job-checkpoints/<job-id>/<key>` から参照し、ブランチ・index・作業ツリーは変えません。`--dry-run` は記録も commit も作らずに内容を表示します。
 
 `exec run --job`の`--input <key=value...>`はJob入力を指定し、`--scheduled-at`はroutineやCIが論理実行枠を渡す場合に使います。入力定義の `enum` は string / integer / boolean の値、または list の各要素を制限し、integer の `minimum` / `maximum` は値域を制限します。command template では `{{project_id}}` で解決済みプロジェクトIDを、`{{specdojo}}` で現在のrunnerと同じCLI entryを、`{{job_run_id}}` で確定済みjob run IDを参照できます。`job_run_id`は`run.idempotency_key`では参照できません。同じidempotency keyの完了済みRunは再実行せず、失敗済みRunは同じRun IDの次attemptとして実行します。job runは現在in-place実行に対応し、`--worktree`との併用は未対応です。
 
@@ -1587,10 +1593,12 @@ specdojo orchestrator night --project prj-0001 \
 
 各 wave は worktree と post-review を必須にし、成功は close、未完了は `waiting` にします。`--max-items` は一晩の件数、`--parallel` は wave の同時数、`--max-consecutive-failures` は次の wave を止める閾値です。`--on-rate-limit fallback` では fallback executor の指定が必須です。失敗を含む朝報告を保存できた場合は部分成功を表す終了コード 2、コマンド自体の異常は 1 を返します。
 
-`orchestrator integration-tests` は統合テストの全件（`npm run test:integration`）を固定の引数で流し、結果を `execution/reports/nightly-integration-tests/` の朝報告 1 文書へ残します。親の検証の `test-integration` は変えたファイルに関係するテストだけを流すため、その取りこぼしを毎晩 1 回の全件実行で補います。報告には成功・失敗の件数と、失敗したテストのファイル・名前・メッセージの要約を表で残します。Vitest の JSON 報告を読めない場合は出力の末尾を残します。全件成功は終了コード 0、失敗・異常は 1 を返します。
+`orchestrator integration-tests` は統合テストの全件（`npm run test:integration`）を固定の引数で流し、結果を `execution/reports/nightly-integration-tests/` の朝報告 1 文書へ残します。親の検証の `test-integration` は変えたファイルに関係するテストだけを流すため、その取りこぼしを毎晩 1 回の全件実行で補います。報告には成功・失敗の件数と、失敗したテストのファイル・名前・メッセージの要約を表で残します。Vitest の JSON 報告を読めない場合は出力の末尾を残します。全件成功は終了コード 0、失敗・異常は 1 を返します。`--repo <name>` を付けると、`projects.<id>.repos` で宣言したそのリポジトリで全件を流し、朝報告に対象のリポジトリを書きます。報告の置き場所はプロジェクト側のままです。宣言していない名前は誤りにします。
 
 ```bash
 specdojo orchestrator integration-tests --project prj-0001
+# プロジェクトリポジトリと分けた本体のテストを流す
+specdojo orchestrator integration-tests --project prj-0001 --repo cli
 ```
 
 `orchestrator watch-scan` は、止まったものを見つけて理由の種類に分け、見張りのイベントの記録と朝報告に残します。exec-defaults の `watch.remedies` で手当てを選んだ種類（使用量の上限・負荷による時間切れ・統合先の同期）だけ、再開のコマンドを切り離して 1 件起動します。既定は手を打たず、commit はしません。見る対象・分け方・記録の項目・報告の形は [[specdojo:register-operation-guide|登録簿運用ガイド]] の「止まった実行を見張る」、手当ては同じガイドの「止まった実行に手当てを打つ」、見張りの対象外の見分け方と停止・再開は「立ち上げたままのオーケストレーターと共存する」に従います。見張りの対象外には記録も手当ても行いません。見張りは exec の実行ロックを取らないため、実行中の run を待たずに動きます。別の run が実行ロックを持つ間は手当てを次の回に回します。

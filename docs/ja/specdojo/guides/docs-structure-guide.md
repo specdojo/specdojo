@@ -427,17 +427,18 @@ VS Code でプロジェクトリポジトリとプロダクトリポジトリを
 
 `repos` を宣言した project では、exec がプロジェクトリポジトリと宣言したプロダクトリポジトリを1つのタスクとして扱います。現行実装が扱う範囲と、扱わない範囲は次のとおりです。
 
-| 論点              | 現行実装の扱い                                                                                                                                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 編集対象の解決    | `targets`・`paths` の `<repo>:<path>`（例: `app1:src/auth/token.ts`）をプロダクトリポジトリのパスとして解決する。カタログの成果物が `<repo>:<path>` なら、schedule のタスクの `targets` も同じ形にする。接頭辞の無い値は従来どおり解決する |
-| worktree の隔離   | タスクごとに全リポジトリの worktree を作り、agent はプロジェクト worktree を `cwd` としてプロダクト worktree へ書き込む                                                                                                                    |
-| 依存の導入        | プロダクト worktree の作成時に、追跡されている `package-lock.json` ごとにプロジェクト側と同じ `npm ci` を実行する。lock が無い場合は導入せずログに残す。`setup.install: false` のリポジトリと、再利用する worktree では導入しない          |
-| 統合              | runner がリポジトリごとに commit し、宣言順のプロダクト、最後にプロジェクトの順で統合する                                                                                                                                                  |
-| commit のスコープ | 変更ファイルと commit 対象をリポジトリごとに計算し、evidence にはプロダクト側を `<repo>:<path>` で記録する                                                                                                                                 |
-| 親検証の実行場所  | `pipeline.parent_validations` の `{ id, repo }` で検証ごとにリポジトリを割り当てる                                                                                                                                                         |
-| 保護設定の検査    | 保護設定と Git 状態の検査を全リポジトリの worktree に適用する                                                                                                                                                                              |
-| 型の解決          | 宣言したリポジトリが SpecDojo 本体（型のディレクトリを持つ）なら、型と plan の資源を「利用リポジトリ → 本体の作業版 → npm 同梱」の順に解決する。plan の参照・`targets` は `<repo>:<path>`、grade の参考資料と対象は本体の作業版を使う      |
-| agent の書き込み  | claude・codex・agy・copilot は起動引数でタスクのプロダクト worktree だけを追加し、opencode は `OPENCODE_CONFIG_CONTENT` で同じ範囲を許す。review の段の claude は読み取りだけにする                                                        |
+| 論点              | 現行実装の扱い                                                                                                                                                                                                                                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 編集対象の解決    | `targets`・`paths` の `<repo>:<path>`（例: `app1:src/auth/token.ts`）をプロダクトリポジトリのパスとして解決する。カタログの成果物が `<repo>:<path>` なら、schedule のタスクの `targets` も同じ形にする。接頭辞の無い値は従来どおり解決する                                                                                                              |
+| worktree の隔離   | タスクごとに全リポジトリの worktree を作り、agent はプロジェクト worktree を `cwd` としてプロダクト worktree へ書き込む                                                                                                                                                                                                                                 |
+| 依存の導入        | プロダクト worktree の作成時に、追跡されている `package-lock.json` ごとにプロジェクト側と同じ `npm ci` を実行する。lock が無い場合は導入せずログに残す。`setup.install: false` のリポジトリと、再利用する worktree では導入しない                                                                                                                       |
+| 統合              | runner がリポジトリごとに commit し、宣言順のプロダクト、最後にプロジェクトの順で統合する                                                                                                                                                                                                                                                               |
+| commit のスコープ | 変更ファイルと commit 対象をリポジトリごとに計算し、evidence にはプロダクト側を `<repo>:<path>` で記録する                                                                                                                                                                                                                                              |
+| 親検証の実行場所  | `pipeline.parent_validations` の `{ id, repo }` で検証ごとにリポジトリを割り当てる                                                                                                                                                                                                                                                                      |
+| 保護設定の検査    | 保護設定と Git 状態の検査を全リポジトリの worktree に適用する                                                                                                                                                                                                                                                                                           |
+| 型の解決          | 宣言したリポジトリが SpecDojo 本体（型のディレクトリを持つ）なら、型と plan の資源を「利用リポジトリ → 本体の作業版 → npm 同梱」の順に解決する。plan の参照・`targets` は `<repo>:<path>`、grade の参考資料と対象は本体の作業版を使う                                                                                                                   |
+| agent の書き込み  | claude・codex・agy・copilot は起動引数でタスクのプロダクト worktree だけを追加し、opencode は `OPENCODE_CONFIG_CONTENT` で同じ範囲を許す。review の段の claude は読み取りだけにする                                                                                                                                                                     |
+| Job と routine    | Job の最上位の `repo` で、調べるリポジトリを宣言したリポジトリから選ぶ。revision の入力はそのリポジトリの Git で解決し、checkpoint はそのリポジトリに属する。本体のテストは `orchestrator integration-tests --repo <name>` で宣言したリポジトリの全件を流す。定期の grade は宣言したリポジトリの成果物と型を `grade list` の `../<repo>/...` のまま渡す |
 
 次の範囲は扱いません。
 
@@ -448,6 +449,8 @@ VS Code でプロジェクトリポジトリとプロダクトリポジトリを
 - 宣言していないリポジトリの変更。`app1/` を agent のサンドボックス外から直接更新したり、手動の Git 操作で exec の管理外の worktree を作ったりしません。
 
 `repos` を宣言しない project（同一リポジトリ構成を含む）の worktree の配置、commit、統合は従来と変わりません。
+
+同じリポジトリの構成から別リポジトリ構成へ移すと、移す前の Job の checkpoint は古いリポジトリの revision を指したまま残ります。Job に `repo` を書いた後、その checkpoint で Run を作ろうとすると止まるため、`specdojo job checkpoint seed <job-id> --carry-from <旧リポジトリ>` で新しい側の checkpoint を記録してから再開します。旧 checkpoint から移した時点までの未処理の変更は、新しい側の基点に旧 checkpoint の `task.paths` の内容を重ねた親なしの commit として引き継ぎ、次の Run の差分に含まれます。この commit は新しい側のリポジトリの `refs/specdojo/job-checkpoints/<job-id>/<key>` だけから参照され、ブランチの履歴には入りません。手順と値の規則は [[specdojo:job-definition-standard|Job 定義標準]] を参照します。
 
 ### 10.5. result によるトレーサビリティ
 
