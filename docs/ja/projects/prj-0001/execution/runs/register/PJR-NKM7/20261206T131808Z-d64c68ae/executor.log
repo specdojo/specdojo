@@ -1,0 +1,21 @@
+2 回目の作業を終えました。状態の JSON（`job-run.json`）だけを持つ昔の Job の run を、配置の検査で通すようにしました。prj-0001 の HEAD で `exec validate --records-only --commit HEAD` を流し、9/8 の 2 件は通りました。残った欠けは実行中の本 run の `evidence.json` 1 件だけで、完了条件が除外している記録です。
+
+**移行の道具で直す案を採らなかった理由**
+- 状態の JSON は run ID からディレクトリを引きます（`jobRunStatePath`・`listJobRunIds`）。最初の試行のディレクトリへ置くと run ID とディレクトリ名がずれ、続きの run と一覧が読めなくなります。
+- prj-0001 の記録は既に移してあり、置き場を変えると移し直しになります。
+
+**変更したファイル**
+- `src/exec/validate-records.ts`: `runs/job/` の下で plan・result・state・evidence がどれもなく、`job-run.json` の `plan_ref`・`result_ref`・`attempts[].result_ref` のどれかが同じ Job の別の run にある既存のファイルを指す場合は、欠けとして扱いません。参照がない・参照先がない・自分を指す場合は、これまでどおり止めます。
+- `src/exec/validate-records-commit.ts`: `--commit` で commit の tree を書き出すときに、`job-run.json` の中身も書き出すようにしました。
+- テスト: `tests/src/exec/validate-records.test.ts` に作業ツリーでの通す・止める例を、`tests/src/exec/validate-records-commit.integration.test.ts` に commit の tree で判定する例を足しました。この 2 ファイルは worktree で流して 50 件すべて通りました。
+- `docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`: 検査で止めない記録の一覧に、この形を足しました。
+- 個票: 1 回目の作業内容・対応結果・関連ドキュメントが、commit `9c4edf53c9`（`exec(register): publish response`）で雛形に戻っていました。1 回目の commit `f728b22c04` から戻し、2 回目の行（No.12）、2 回目の対応結果、CHANGELOG の Fixed を足しました。
+
+**検証**
+- 2 ファイルの prettier と markdownlint はエラーなしです。
+- `npm run validate:history-links` は、valid 以外の行が出ませんでした。終了コードは記録できていません。
+- 親の検証（`test:unit`・`test:integration`・`typecheck`・lint）は、このあと runner が流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目: 状態の JSON（`job-run.json`）だけを持ち、同じ Job の別の run の試行を参照する昔の Job の run を、配置の検査（作業ツリーと `--commit` の両方）で通すようにした。テストとガイドを足した。prj-0001 の HEAD で `exec validate --records-only --commit HEAD` を流し、9/8 の 2 件は通った。残った欠けは実行中の本 run の `evidence.json` だけ。commit `9c4edf53c9` の publish で雛形に戻っていた個票の 1 回目の内容を戻し、2 回目の内容と CHANGELOG の事項を足した。","handoff":["方針: 移行の道具で状態の JSON を最初の試行のディレクトリへ置く案は採らず、配置の検査で通した。状態の JSON は run ID からディレクトリを引く（`jobRunStatePath`・`listJobRunIds`）ため、試行のディレクトリへ置くと続きの run と一覧が読めなくなる。prj-0001 の記録も既に移してある。","prj-0001 の HEAD での `exec validate --project prj-0001 --records-only --commit HEAD` の欠けは、実行中の本 run の `runs/register/PJR-NKM7/20261206T131808Z-d64c68ae/evidence.json` だけだった。統合の後にもう一度流して、0 件になることを確かめる。","不具合の疑い: 1 回目の統合の後の commit `9c4edf53c9`（`exec(register): publish response for pjr-nkm7-record-layout-alignment.md`）が、個票の作業内容・対応結果・関連ドキュメントを雛形に戻していた。今回は commit `f728b22c04` から戻した。publish response の処理が対応結果を消す原因は調べておらず、別の項目として起票するかを決める必要がある。","CHANGELOG に足す事項（個票にも記載）: Fixed: `exec validate --records-only` が、試行の記録が別のディレクトリにある昔の Job の run（状態の JSON だけのディレクトリ）を欠けとして止めないようにした。","作業内容 No.10（prj-0001 の記録を移す）と No.11（`npm test` 相当）は 1 回目からの `open` のまま。No.11 は親の検証の結果を確かめてから done にする。"],"validations":[{"command":"npx vitest run tests/src/exec/validate-records.test.ts tests/src/exec/validate-records-commit.integration.test.ts","status":"passed","summary":"2 files, 50 tests passed"},{"command":"npx tsx src/specdojo.ts exec validate --project prj-0001 --records-only --commit HEAD","status":"passed","summary":"Only missing record is the in-progress run's own evidence.json (excluded by the completion criteria); the two 9/8 job-grade-kata runs pass"},{"command":"npx prettier --write (changed md/ts files)","status":"passed","summary":"Formatted; no further changes"},{"command":"npx markdownlint-cli2 (ticket and lifecycle guide)","status":"passed","summary":"0 issues in 2 files"},{"command":"npm run validate:history-links","status":"passed","summary":"Every line reported valid (non-valid lines filtered out, none shown); the exit code was not captured"}]}
+</specdojo_executor_evidence>
