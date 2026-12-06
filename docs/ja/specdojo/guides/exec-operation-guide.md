@@ -631,13 +631,13 @@ reporter 段の再開の入力は、`pipeline-state.json`（stage 状態と plan
 
 register の統合で許可外の追加など commit 対象外の変更が見つかると、成果物の commit・merge を止め、項目を `waiting` にして worktree を保持します。`block_reason` に未 commit の件数・先頭3件のパス・worktree 内の `integrate.log` の場所、run の最後の要約に `uncommitted=<件数>` を表示します。ログには全対象パスが残ります。移動元の削除が許可内でも、移動先が許可外なら同じ扱いです。
 
-新しい最上位ディレクトリへの移動など必要な変更の場合は、ログと差分を確認し、利用者の承認後に保持した worktree で対象パスを明示して commit します。次は `docs/ja/product/trash/` から `archive/ja/product/trash/` への移動の例です。`<worktree-path>` は停止時に表示された場所に置き換えます。
+新しい最上位ディレクトリへの移動など必要な変更の場合は、ログと差分を確認し、利用者の承認後に保持した worktree で対象パスを明示して commit します。次は `<移動元>` から `<移動先>` への移動の例です。`<worktree-path>` は停止時に表示された場所に置き換えます。
 
 ```bash
 git -C <worktree-path> status --short --untracked-files=all
-git -C <worktree-path> diff -- docs/ja/product/trash/
-# 移動先の内容と links.json も確認し、利用者の承認を得てから実行する
-git -C <worktree-path> add -A -- docs/ja/product/trash/ archive/ja/product/trash/
+git -C <worktree-path> diff -- <移動元>/
+# 移動先の内容も確認し、利用者の承認を得てから実行する
+git -C <worktree-path> add -A -- <移動元>/ <移動先>/
 git -C <worktree-path> diff --cached --stat
 git -C <worktree-path> commit -m "Archive documents approved by user"
 ```

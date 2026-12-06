@@ -362,7 +362,7 @@ prj-0001 の `job-weekly-report.yaml` はこの出力先を指定しています
 - doc index には残します。ID と本文を変えないため、過去の plan・result・個票からの wikilink は壊れません。
 - カタログの `path` は移動先を指します。カタログの現行文書の探索と grade の対象には戻しません。
 
-リポジトリ直下の `archive/` と `archive/ja/product/trash/links.json` の旧 ID の対応表は、この決まりより前の置き場です。`trash/` へ移した後は使いません。
+リポジトリ直下の `archive/` と `archive/ja/product/trash/links.json` の旧 ID の対応表は、この決まりより前の置き場でした。prj-0001 は 2026-12-06 に `trash/` へ移し、どちらも使っていません。
 
 ## 9. プロダクトドキュメントの構成
 
