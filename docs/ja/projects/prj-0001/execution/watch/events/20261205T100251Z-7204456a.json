@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T10:02:51Z",
+  "event": "cleared",
+  "key": "register-item:PJR-6PD7:in-progress:2026-09-13T02:11:37Z",
+  "target": { "kind": "register-item", "id": "PJR-6PD7" },
+  "state": "in-progress",
+  "by": "watch-scan"
+}

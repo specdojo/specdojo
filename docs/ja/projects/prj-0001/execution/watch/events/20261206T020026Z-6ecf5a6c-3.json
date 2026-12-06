@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-06T02:00:26Z",
+  "event": "stalled",
+  "key": "register-item:PJR-XXHP:review:2026-12-06T01:36:04Z",
+  "target": { "kind": "register-item", "id": "PJR-XXHP" },
+  "state": "review",
+  "since": "2026-12-06T01:36:04Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-xxhp.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-27T23:48:20Z",
+  "event": "stalled",
+  "key": "register-item:PJR-0WE7:review:2026-11-27T23:44:06Z",
+  "target": { "kind": "register-item", "id": "PJR-0WE7" },
+  "state": "review",
+  "since": "2026-11-27T23:44:06Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-0we7.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

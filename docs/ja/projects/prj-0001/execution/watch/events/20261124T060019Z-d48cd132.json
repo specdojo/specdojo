@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T06:00:19Z",
+  "event": "stalled",
+  "key": "register-item:PJR-F4TG:review:2026-11-24T05:27:04Z",
+  "target": { "kind": "register-item", "id": "PJR-F4TG" },
+  "state": "review",
+  "since": "2026-11-24T05:27:04Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-f4tg.yaml",
+    "excerpt": "目合わせの 15 タスクの実行後に報告の見本を確かめた結果を記録する"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

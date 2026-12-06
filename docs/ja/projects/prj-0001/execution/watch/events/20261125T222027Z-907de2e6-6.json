@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-25T22:20:27Z",
+  "event": "stalled",
+  "key": "register-item:PJR-Q5YP:review:2026-11-25T13:11:22Z",
+  "target": { "kind": "register-item", "id": "PJR-Q5YP" },
+  "state": "review",
+  "since": "2026-11-25T13:11:22Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-q5yp.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-28T06:00:35Z",
+  "event": "stalled",
+  "key": "register-item:PJR-VM2S:review:2026-11-28T05:35:18Z",
+  "target": { "kind": "register-item", "id": "PJR-VM2S" },
+  "state": "review",
+  "since": "2026-11-28T05:35:18Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-vm2s.yaml",
+    "excerpt": "section \"対応結果\" updated"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

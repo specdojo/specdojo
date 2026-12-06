@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "ts": "2026-11-25T13:00:29Z",
+  "event": "cleared",
+  "key": "schedule-task:T-KATA-REVIEW-ALL-imp-data-sample-110:blocked:2026-11-25T11:18:48Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-REVIEW-ALL-imp-data-sample-110" },
+  "by": "watch-scan"
+}

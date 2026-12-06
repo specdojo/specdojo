@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T01:00:29Z",
+  "event": "stalled",
+  "key": "queue:morning-a2-2026-11-22:stopped:2026-11-22T00:23:25.013Z",
+  "target": { "kind": "queue", "id": "morning-a2-2026-11-22" },
+  "state": "stopped",
+  "since": "2026-11-22T00:23:25.013Z",
+  "category": "needs_decision",
+  "detail": "queue_step_failed",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/queues/morning-a2-2026-11-22.json",
+    "excerpt": "step 2 (exec-run): specdojo exec run --register PJR-HCHH --worktree --if-busy wait --on-rate-limit fallback --project prj-0001"
+  },
+  "next_action": "止まった段の対象の止まりを先に片付け、`specdojo exec queue run` で列を続けるか `exec queue cancel` で止める",
+  "by": "watch-scan"
+}

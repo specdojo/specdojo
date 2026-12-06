@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T03:00:43Z",
+  "event": "cleared",
+  "key": "queue:pp4x-2026-11-22:stopped:2026-11-22T02:38:06.031Z",
+  "target": { "kind": "queue", "id": "pp4x-2026-11-22" },
+  "state": "cancelled",
+  "by": "watch-scan"
+}

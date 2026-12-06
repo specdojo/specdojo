@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-27T11:00:29Z",
+  "event": "stalled",
+  "key": "register-item:PJR-VKY2:waiting:2026-11-27T10:38:33Z",
+  "target": { "kind": "register-item", "id": "PJR-VKY2" },
+  "state": "waiting",
+  "since": "2026-11-27T10:38:33Z",
+  "category": "needs_decision",
+  "detail": "executor_incomplete",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-vky2.yaml",
+    "excerpt": "executor reported incomplete: Implemented the split of the sync branches into project/`<id>`/sync/register and project/`<id>`/sync/exec-events. Added the new `sync` config with per-kind `branches` and…"
+  },
+  "next_action": "executor の報告の残りの作業（handoff）を読み、続けるか手直しの項目を起こすかを決める",
+  "by": "watch-scan"
+}

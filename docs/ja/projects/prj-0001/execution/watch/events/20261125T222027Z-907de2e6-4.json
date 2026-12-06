@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-25T22:20:27Z",
+  "event": "stalled",
+  "key": "register-item:PJR-6PD7:in-progress:2026-09-13T02:11:37Z",
+  "target": { "kind": "register-item", "id": "PJR-6PD7" },
+  "state": "in-progress",
+  "since": "2026-09-13T02:11:37Z",
+  "category": "interrupted",
+  "detail": "stale_in-progress",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-6pd7.yaml",
+    "excerpt": "state=in-progress since=2026-09-13T02:11:37Z"
+  },
+  "next_action": "実行中のプロセスがないことを確かめ、`specdojo exec resume` で再開する",
+  "by": "watch-scan"
+}

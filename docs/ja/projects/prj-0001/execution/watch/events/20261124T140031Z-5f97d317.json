@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T14:00:31Z",
+  "event": "stalled",
+  "key": "register-item:PJR-G2XJ:review:2026-11-24T13:50:14Z",
+  "target": { "kind": "register-item", "id": "PJR-G2XJ" },
+  "state": "review",
+  "since": "2026-11-24T13:50:14Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-g2xj.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

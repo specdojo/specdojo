@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T15:00:34Z",
+  "event": "stalled",
+  "key": "register-item:PJR-QCV2:review:2026-12-05T14:13:42Z",
+  "target": { "kind": "register-item", "id": "PJR-QCV2" },
+  "state": "review",
+  "since": "2026-12-05T14:13:42Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-qcv2.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

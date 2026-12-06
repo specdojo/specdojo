@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T03:00:43Z",
+  "event": "cleared",
+  "key": "queue:morning-a-2026-11-22:stopped:2026-11-21T23:24:06.976Z",
+  "target": { "kind": "queue", "id": "morning-a-2026-11-22" },
+  "state": "cancelled",
+  "by": "watch-scan"
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-26T16:00:19Z",
+  "event": "stalled",
+  "key": "register-item:PJR-V8ND:waiting:2026-11-26T15:54:04Z",
+  "target": { "kind": "register-item", "id": "PJR-V8ND" },
+  "state": "waiting",
+  "since": "2026-11-26T15:54:04Z",
+  "category": "needs_decision",
+  "detail": "validation_failure",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-v8nd.yaml",
+    "excerpt": "parent validation failed: test-unit"
+  },
+  "next_action": "失敗した検査のログを読み、成果物を直すか検査を直すかを決める",
+  "by": "watch-scan"
+}

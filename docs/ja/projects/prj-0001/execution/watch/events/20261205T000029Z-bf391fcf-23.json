@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T00:00:29Z",
+  "event": "cleared",
+  "key": "register-item:PJR-B0B8:review:2026-11-25T11:31:21Z",
+  "target": { "kind": "register-item", "id": "PJR-B0B8" },
+  "state": "rejected",
+  "by": "watch-scan"
+}

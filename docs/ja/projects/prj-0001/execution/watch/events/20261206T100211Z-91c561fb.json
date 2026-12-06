@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-06T10:02:11Z",
+  "event": "stalled",
+  "key": "register-item:PJR-19VW:review:2026-12-06T09:55:42Z",
+  "target": { "kind": "register-item", "id": "PJR-19VW" },
+  "state": "review",
+  "since": "2026-12-06T09:55:42Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-19vw.yaml",
+    "excerpt": "rate limit fallback: neon-executor -> sonnet-executor at 2026-12-06T09:47:48.028Z"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

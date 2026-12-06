@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T03:00:43Z",
+  "event": "cleared",
+  "key": "queue:kra-day1-2026-11-25:running:2026-11-24T21:53:39.301Z",
+  "target": { "kind": "queue", "id": "kra-day1-2026-11-25" },
+  "state": "cancelled",
+  "by": "watch-scan"
+}

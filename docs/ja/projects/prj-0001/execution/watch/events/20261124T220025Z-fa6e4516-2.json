@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T22:00:25Z",
+  "event": "cleared",
+  "key": "schedule-task:T-KATA-REVIEW-ALL-atc-index-sample-110:deferred:2026-11-24T17:17:07Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-REVIEW-ALL-atc-index-sample-110" },
+  "by": "watch-scan"
+}

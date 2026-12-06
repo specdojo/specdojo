@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T01:00:29Z",
+  "event": "stalled",
+  "key": "queue:morning-c-2026-11-22:stopped:2026-11-21T23:49:55.650Z",
+  "target": { "kind": "queue", "id": "morning-c-2026-11-22" },
+  "state": "stopped",
+  "since": "2026-11-21T23:49:55.650Z",
+  "category": "needs_decision",
+  "detail": "queue_step_failed",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/queues/morning-c-2026-11-22.json",
+    "excerpt": "step 3 (exec-run): specdojo exec run --task T-KATA-WAVE-3-trc-requirements-to-tests-sample-050 --resume --resume-from executor --fallback-executor-by sonnet-executor --exec-defaults tmp/orchestrator/e"
+  },
+  "next_action": "止まった段の対象の止まりを先に片付け、`specdojo exec queue run` で列を続けるか `exec queue cancel` で止める",
+  "by": "watch-scan"
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T00:00:29Z",
+  "event": "stalled",
+  "key": "register-item:PJR-PBKP:review:2026-11-30T16:11:30Z",
+  "target": { "kind": "register-item", "id": "PJR-PBKP" },
+  "state": "review",
+  "since": "2026-11-30T16:11:30Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-pbkp.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

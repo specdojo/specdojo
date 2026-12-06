@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-11-27T12:00:27Z",
+  "event": "cleared",
+  "key": "register-item:PJR-EJFF:review:2026-11-27T10:48:07Z",
+  "target": { "kind": "register-item", "id": "PJR-EJFF" },
+  "state": "done",
+  "by": "watch-scan"
+}

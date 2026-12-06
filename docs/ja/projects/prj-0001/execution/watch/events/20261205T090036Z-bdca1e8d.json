@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T09:00:36Z",
+  "event": "stalled",
+  "key": "register-item:PJR-79FE:review:2026-12-05T08:45:46Z",
+  "target": { "kind": "register-item", "id": "PJR-79FE" },
+  "state": "review",
+  "since": "2026-12-05T08:45:46Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-79fe.yaml",
+    "excerpt": "版の反映・リリース前の検査・配布物の確かめの結果を記録"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

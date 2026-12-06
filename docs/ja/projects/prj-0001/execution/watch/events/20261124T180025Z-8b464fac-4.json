@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T18:00:25Z",
+  "event": "cleared",
+  "key": "register-item:PJR-G2XJ:review:2026-11-24T13:50:14Z",
+  "target": { "kind": "register-item", "id": "PJR-G2XJ" },
+  "by": "watch-scan"
+}

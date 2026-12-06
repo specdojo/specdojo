@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-26T05:00:28Z",
+  "event": "stalled",
+  "key": "schedule-task:T-KATA-REVIEW-ALL-imp-interface-sample-140:blocked:2026-11-26T04:31:22Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-REVIEW-ALL-imp-interface-sample-140" },
+  "state": "blocked",
+  "since": "2026-11-26T04:31:22Z",
+  "category": "needs_decision",
+  "detail": "validation_failure",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/exec/events/20261126T043122Z_opus-executor_T-KATA-REVIEW-ALL-imp-interface-sample-140_block_76b91492.json",
+    "excerpt": "parent validation failed: lint-fm-changed"
+  },
+  "next_action": "失敗した検査のログを読み、成果物を直すか検査を直すかを決める",
+  "by": "watch-scan"
+}

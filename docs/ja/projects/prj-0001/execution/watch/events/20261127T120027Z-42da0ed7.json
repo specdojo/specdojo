@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-27T12:00:27Z",
+  "event": "stalled",
+  "key": "register-item:PJR-86RK:review:2026-11-27T11:02:13Z",
+  "target": { "kind": "register-item", "id": "PJR-86RK" },
+  "state": "review",
+  "since": "2026-11-27T11:02:13Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-86rk.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

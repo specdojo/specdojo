@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-11-27T23:00:33Z",
+  "event": "cleared",
+  "key": "schedule-task:T-KATA-WAVE-1-sf-index-140:blocked:2026-11-15T11:11:14Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-WAVE-1-sf-index-140" },
+  "state": "gone",
+  "by": "watch-scan"
+}

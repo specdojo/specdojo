@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T02:00:25Z",
+  "event": "stalled",
+  "key": "register-item:PJR-JSSA:waiting:2026-12-05T01:04:03Z",
+  "target": { "kind": "register-item", "id": "PJR-JSSA" },
+  "state": "waiting",
+  "since": "2026-12-05T01:04:03Z",
+  "category": "needs_decision",
+  "detail": "validation_failure",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-jssa.yaml",
+    "excerpt": "parent validation failed: test-integration"
+  },
+  "next_action": "失敗した検査のログを読み、成果物を直すか検査を直すかを決める",
+  "by": "watch-scan"
+}

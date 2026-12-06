@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T02:00:22Z",
+  "event": "cleared",
+  "key": "schedule-task:T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060:blocked:2026-11-23T08:38:13Z",
+  "target": {
+    "kind": "schedule-task",
+    "id": "T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060"
+  },
+  "by": "watch-scan"
+}

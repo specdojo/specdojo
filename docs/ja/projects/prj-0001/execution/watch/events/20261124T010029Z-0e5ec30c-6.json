@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T01:00:29Z",
+  "event": "stalled",
+  "key": "schedule-task:T-KATA-WAVE-6-PROJECT-pm-members-sample-060:blocked:2026-11-23T12:32:32Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-WAVE-6-PROJECT-pm-members-sample-060" },
+  "state": "blocked",
+  "since": "2026-11-23T12:32:32Z",
+  "category": "needs_decision",
+  "detail": "validation_failure",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/exec/events/20261123T123232Z_opus-executor_T-KATA-WAVE-6-PROJECT-pm-members-sample-060_block_6f7562bb.json",
+    "excerpt": "executor validation failed or not run: npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/pm-members.schema.yaml --data docs/ja/specdojo/templates/pm-members-template.yaml"
+  },
+  "next_action": "失敗した検査のログを読み、成果物を直すか検査を直すかを決める",
+  "by": "watch-scan"
+}

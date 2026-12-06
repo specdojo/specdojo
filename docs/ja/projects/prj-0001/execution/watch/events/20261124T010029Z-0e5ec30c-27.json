@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T01:00:29Z",
+  "event": "stalled",
+  "key": "queue:pp4x-2026-11-22:stopped:2026-11-22T02:38:06.031Z",
+  "target": { "kind": "queue", "id": "pp4x-2026-11-22" },
+  "state": "stopped",
+  "since": "2026-11-22T02:38:06.031Z",
+  "category": "needs_decision",
+  "detail": "queue_step_failed",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/queues/pp4x-2026-11-22.json",
+    "excerpt": "step 1 (exec-run): specdojo exec run --register PJR-PP4X --worktree --if-busy wait --on-rate-limit fallback --project prj-0001"
+  },
+  "next_action": "止まった段の対象の止まりを先に片付け、`specdojo exec queue run` で列を続けるか `exec queue cancel` で止める",
+  "by": "watch-scan"
+}

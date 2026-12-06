@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-11-28T01:00:26Z",
+  "event": "cleared",
+  "key": "register-item:PJR-CSRM:review:2026-11-26T16:24:57Z",
+  "target": { "kind": "register-item", "id": "PJR-CSRM" },
+  "state": "deferred",
+  "by": "watch-scan"
+}

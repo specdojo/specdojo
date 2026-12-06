@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-25T12:00:26Z",
+  "event": "stalled",
+  "key": "register-item:PJR-B0B8:review:2026-11-25T11:31:21Z",
+  "target": { "kind": "register-item", "id": "PJR-B0B8" },
+  "state": "review",
+  "since": "2026-11-25T11:31:21Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-b0b8.yaml",
+    "excerpt": "section \"完了条件\" updated"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

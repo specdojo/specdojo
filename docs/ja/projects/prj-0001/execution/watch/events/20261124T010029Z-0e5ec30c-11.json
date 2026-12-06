@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T01:00:29Z",
+  "event": "stalled",
+  "key": "schedule-task:T-STSD-PILOT-stsd-task-execution-140:blocked:2026-11-15T12:20:48Z",
+  "target": { "kind": "schedule-task", "id": "T-STSD-PILOT-stsd-task-execution-140" },
+  "state": "blocked",
+  "since": "2026-11-15T12:20:48Z",
+  "category": "needs_decision",
+  "detail": "manual_block",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/exec/events/20261115T122048Z_indie_T-STSD-PILOT-stsd-task-execution-140_block_6cfce93d.json",
+    "excerpt": "差し戻し: 完了条件が未充足のため、手直しの todo の後に確定に戻す（PJR-TN43）"
+  },
+  "next_action": "手で止めた人の理由を読み、その指示（手直しの todo など）が済んでから再開する",
+  "by": "watch-scan"
+}

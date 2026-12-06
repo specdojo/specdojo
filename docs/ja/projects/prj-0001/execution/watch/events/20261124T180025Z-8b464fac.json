@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T18:00:25Z",
+  "event": "stalled",
+  "key": "schedule-task:T-KATA-REVIEW-ALL-atc-index-sample-110:deferred:2026-11-24T17:17:07Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-REVIEW-ALL-atc-index-sample-110" },
+  "state": "deferred",
+  "since": "2026-11-24T17:17:07Z",
+  "category": "usage_limit",
+  "detail": "quota_exhausted",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/exec/events/20261124T171707Z_sol-executor_T-KATA-REVIEW-ALL-atc-index-sample-110_block_afc0ad38.json",
+    "excerpt": "limit_kind=quota_exhausted limit_resume_at=2026-11-25T17:17:00.000Z"
+  },
+  "next_action": "解除の時刻を待って `specdojo exec resume` で再開するか、別の agent で流し直す",
+  "by": "watch-scan"
+}

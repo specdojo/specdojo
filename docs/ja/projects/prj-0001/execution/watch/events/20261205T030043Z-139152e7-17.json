@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T03:00:43Z",
+  "event": "cleared",
+  "key": "register-item:PJR-JSSA:waiting:2026-12-05T01:04:03Z",
+  "target": { "kind": "register-item", "id": "PJR-JSSA" },
+  "state": "done",
+  "by": "watch-scan"
+}

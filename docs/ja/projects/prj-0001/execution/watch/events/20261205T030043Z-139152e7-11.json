@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T03:00:43Z",
+  "event": "cleared",
+  "key": "queue:wave3-pilot-tsp-index-2026-11-21:stopped:2026-11-21T08:49:54.944Z",
+  "target": { "kind": "queue", "id": "wave3-pilot-tsp-index-2026-11-21" },
+  "state": "cancelled",
+  "by": "watch-scan"
+}

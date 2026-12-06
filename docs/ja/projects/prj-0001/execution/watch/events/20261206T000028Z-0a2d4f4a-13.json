@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-06T00:00:28Z",
+  "event": "cleared",
+  "key": "register-item:PJR-NRTZ:review:2026-11-30T16:50:51Z",
+  "target": { "kind": "register-item", "id": "PJR-NRTZ" },
+  "state": "done",
+  "by": "watch-scan"
+}

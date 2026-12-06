@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T01:00:29Z",
+  "event": "stalled",
+  "key": "queue:wave3-pilot-tsp-index-2026-11-21:stopped:2026-11-21T08:49:54.944Z",
+  "target": { "kind": "queue", "id": "wave3-pilot-tsp-index-2026-11-21" },
+  "state": "stopped",
+  "since": "2026-11-21T08:49:54.944Z",
+  "category": "needs_decision",
+  "detail": "queue_step_failed",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/queues/wave3-pilot-tsp-index-2026-11-21.json",
+    "excerpt": "step 3 (exec-run): specdojo exec run --task T-KATA-WAVE-3-tsp-index-sample-080 --worktree --if-busy wait --on-rate-limit fallback --fallback-executor-by sol-executor --exec-defaults tmp/orchestrator/e"
+  },
+  "next_action": "止まった段の対象の止まりを先に片付け、`specdojo exec queue run` で列を続けるか `exec queue cancel` で止める",
+  "by": "watch-scan"
+}

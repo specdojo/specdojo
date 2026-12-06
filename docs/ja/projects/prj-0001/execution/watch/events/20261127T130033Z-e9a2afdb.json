@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-27T13:00:33Z",
+  "event": "stalled",
+  "key": "register-item:PJR-7VTZ:review:2026-11-27T12:57:34Z",
+  "target": { "kind": "register-item", "id": "PJR-7VTZ" },
+  "state": "review",
+  "since": "2026-11-27T12:57:34Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-7vtz.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

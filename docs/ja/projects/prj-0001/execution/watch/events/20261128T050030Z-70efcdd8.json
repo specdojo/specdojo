@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-28T05:00:30Z",
+  "event": "stalled",
+  "key": "register-item:PJR-D5RS:review:2026-11-28T04:43:11Z",
+  "target": { "kind": "register-item", "id": "PJR-D5RS" },
+  "state": "review",
+  "since": "2026-11-28T04:43:11Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-d5rs.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

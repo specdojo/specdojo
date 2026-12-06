@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-25T17:00:20Z",
+  "event": "stalled",
+  "key": "schedule-task:T-KATA-REVIEW-ALL-cop-sample-120:blocked:2026-11-25T16:28:48Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-REVIEW-ALL-cop-sample-120" },
+  "state": "blocked",
+  "since": "2026-11-25T16:28:48Z",
+  "category": "unknown",
+  "detail": "unknown",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/exec/events/20261125T162848Z_opus-executor_T-KATA-REVIEW-ALL-cop-sample-120_block_41e69bba.json",
+    "excerpt": "agent exited with non-zero code"
+  },
+  "next_action": "記録とログを読み、止まった理由を確かめる",
+  "by": "watch-scan"
+}

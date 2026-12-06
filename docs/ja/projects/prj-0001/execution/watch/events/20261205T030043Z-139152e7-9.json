@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-05T03:00:43Z",
+  "event": "cleared",
+  "key": "queue:release-0-10-removals-2026-11-21:stopped:2026-11-21T11:57:39.857Z",
+  "target": { "kind": "queue", "id": "release-0-10-removals-2026-11-21" },
+  "state": "cancelled",
+  "by": "watch-scan"
+}

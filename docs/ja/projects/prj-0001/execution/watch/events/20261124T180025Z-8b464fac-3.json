@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-24T18:00:25Z",
+  "event": "stalled",
+  "key": "queue:kra-night1-2026-11-24:running:2026-11-24T13:56:57.633Z",
+  "target": { "kind": "queue", "id": "kra-night1-2026-11-24" },
+  "state": "running",
+  "since": "2026-11-24T13:56:57.633Z",
+  "category": "interrupted",
+  "detail": "stale_running",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/queues/kra-night1-2026-11-24.json",
+    "excerpt": "state=running since=2026-11-24T13:56:57.633Z"
+  },
+  "next_action": "実行中のプロセスがないことを確かめ、`specdojo exec resume` で再開する",
+  "by": "watch-scan"
+}

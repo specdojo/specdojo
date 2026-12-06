@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-26T11:00:34Z",
+  "event": "stalled",
+  "key": "schedule-task:T-KATA-REVIEW-ALL-imp-interface-sample-140:blocked:2026-11-26T10:43:42Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-REVIEW-ALL-imp-interface-sample-140" },
+  "state": "blocked",
+  "since": "2026-11-26T10:43:42Z",
+  "category": "unknown",
+  "detail": "unknown",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/exec/events/20261126T104342Z_opus-executor_T-KATA-REVIEW-ALL-imp-interface-sample-140_block_41574910.json",
+    "excerpt": "resumed executor target coverage has duplicate entries: specdojo:imp-interface-sample; specdojo exec resume --task T-KATA-REVIEW-ALL-imp-interface-sample-140 --resume-from executor (add --executor-by "
+  },
+  "next_action": "記録とログを読み、止まった理由を確かめる",
+  "by": "watch-scan"
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-11-27T12:00:27Z",
+  "event": "stalled",
+  "key": "register-item:PJR-QR23:review:2026-11-27T11:41:50Z",
+  "target": { "kind": "register-item", "id": "PJR-QR23" },
+  "state": "review",
+  "since": "2026-11-27T11:41:50Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-qr23.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

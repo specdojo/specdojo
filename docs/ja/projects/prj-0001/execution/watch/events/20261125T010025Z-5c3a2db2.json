@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "ts": "2026-11-25T01:00:25Z",
+  "event": "stalled",
+  "key": "schedule-task:T-KATA-REVIEW-ALL-trc-requirements-to-tests-sample-130:blocked:2026-11-25T00:54:08Z",
+  "target": {
+    "kind": "schedule-task",
+    "id": "T-KATA-REVIEW-ALL-trc-requirements-to-tests-sample-130"
+  },
+  "state": "blocked",
+  "since": "2026-11-25T00:54:08Z",
+  "category": "needs_decision",
+  "detail": "validation_failure",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/execution/exec/events/20261125T005408Z_opus-executor_T-KATA-REVIEW-ALL-trc-requirements-to-tests-sample-130_block_2196addd.json",
+    "excerpt": "reporter output invalid after 3 format attempts: result Markdown notation violation before writing (fix the JSON prose that produced these rendered lines; do not put Markdown headings, code fences, ba…"
+  },
+  "next_action": "失敗した検査のログを読み、成果物を直すか検査を直すかを決める",
+  "by": "watch-scan"
+}

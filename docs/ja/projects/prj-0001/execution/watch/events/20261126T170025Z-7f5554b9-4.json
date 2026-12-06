@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-11-26T17:00:25Z",
+  "event": "cleared",
+  "key": "register-item:PJR-V8ND:waiting:2026-11-26T15:54:04Z",
+  "target": { "kind": "register-item", "id": "PJR-V8ND" },
+  "state": "review",
+  "by": "watch-scan"
+}

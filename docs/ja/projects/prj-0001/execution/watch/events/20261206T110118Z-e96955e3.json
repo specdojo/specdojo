@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-06T11:01:18Z",
+  "event": "cleared",
+  "key": "register-item:PJR-19VW:review:2026-12-06T09:55:42Z",
+  "target": { "kind": "register-item", "id": "PJR-19VW" },
+  "state": "done",
+  "by": "watch-scan"
+}

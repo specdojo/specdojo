@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-11-26T13:00:30Z",
+  "event": "cleared",
+  "key": "schedule-task:T-KATA-REVIEW-ALL-cop-index-sample-120:blocked:2026-11-25T16:25:27Z",
+  "target": { "kind": "schedule-task", "id": "T-KATA-REVIEW-ALL-cop-index-sample-120" },
+  "state": "doing",
+  "by": "watch-scan"
+}

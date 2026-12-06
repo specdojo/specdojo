@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-11-26T23:00:32Z",
+  "event": "cleared",
+  "key": "register-item:PJR-NDM7:review:2026-11-26T21:04:07Z",
+  "target": { "kind": "register-item", "id": "PJR-NDM7" },
+  "state": "done",
+  "by": "watch-scan"
+}
