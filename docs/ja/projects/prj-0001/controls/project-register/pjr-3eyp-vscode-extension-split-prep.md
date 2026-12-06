@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T12:51:28Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: 拡張の表整形テストの移動、README・ドキュメント構成ガイドの更新、個票への案の記載は完了した。sandbox で npm と rm の実行が承認待ちとなり、拡張の build・test・vsce package は未実測。旧テストの削除と、保護された拡張の package.json への test script 追加もできていない。"
   derived_from:
     - PJR-DK3Q
     - PJR-S3PZ
