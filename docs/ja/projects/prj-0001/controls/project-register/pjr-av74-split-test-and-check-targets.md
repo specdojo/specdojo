@@ -48,15 +48,18 @@ PJR-R2R4 の監査（BRK-01・BRK-02・BRK-03・BRK-04・BRK-07・NAM-09）と�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                     | 担当               | 状態 | メモ                                                                                                                         |
-| --- | ---------------------------------------------------------------------------------------- | ------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `sch-strategy-schema.test.ts` と `grade.test.ts` を実文書から切り離す（BRK-01）          | DEV                | done | strategy は `tests/fixtures/project-docs/prj-0001/schedule/` を読む。grade apply の 2 件は一時ディレクトリの最小設定で動かす |
-| 2   | `project-docs-boundary.test.ts` の検出を複数引数の `join` と任意の root 変数名に広げる   | DEV                | done | 検出・許可のテストケースを追加。意図的な読み取りは許可の目印で除外                                                           |
-| 3   | docs-site の `chat.test.ts`・`doc-index-schema.test.ts` から拡張のソースの import を外す | DEV                | done | 共有 helper と fixture へ寄せ、拡張側のテストは `tests/packages/vscode-specdojo/` に分けた                                   |
-| 4   | 横断テスト 4 件を `tests/repo/` へ移し、置き場を規則に書く（NAM-09）                     | DEV                | done | `.github/instructions/vitest.instructions.md` のファイル配置と命名に追記                                                     |
-| 5   | 移すときに要る設定の案をまとめる（BRK-02・03・04・07）                                   | DEV                | done | 対応結果の「設定の案」。保護された設定は変えていない                                                                         |
-| 6   | `typecheck`・`lint:ts`・`test:unit` の確認                                               | DEV                | done | 親の検証で流す。executor では変えたテストの対象分と `tsc -p tsconfig.test.json` を確認                                       |
-| 7   | 統合の後に 3 つのリポジトリの試しを流し直す                                              | オーケストレーター | open | 統合の後にオーケストレーターが行う（executor は試しを流せない）                                                              |
+| No  | 作業                                                                                            | 担当               | 状態 | メモ                                                                                                                         |
+| --- | ----------------------------------------------------------------------------------------------- | ------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `sch-strategy-schema.test.ts` と `grade.test.ts` を実文書から切り離す（BRK-01）                 | DEV                | done | strategy は `tests/fixtures/project-docs/prj-0001/schedule/` を読む。grade apply の 2 件は一時ディレクトリの最小設定で動かす |
+| 2   | `project-docs-boundary.test.ts` の検出を複数引数の `join` と任意の root 変数名に広げる          | DEV                | done | 検出・許可のテストケースを追加。意図的な読み取りは許可の目印で除外                                                           |
+| 3   | docs-site の `chat.test.ts`・`doc-index-schema.test.ts` から拡張のソースの import を外す        | DEV                | done | 共有 helper と fixture へ寄せ、拡張側のテストは `tests/packages/vscode-specdojo/` に分けた                                   |
+| 4   | 横断テスト 4 件を `tests/repo/` へ移し、置き場を規則に書く（NAM-09）                            | DEV                | done | `.github/instructions/vitest.instructions.md` のファイル配置と命名に追記                                                     |
+| 5   | 移すときに要る設定の案をまとめる（BRK-02・03・04・07）                                          | DEV                | done | 対応結果の「設定の案」。保護された設定は変えていない                                                                         |
+| 6   | `typecheck`・`lint:ts`・`test:unit` の確認                                                      | DEV                | done | 親の検証で流す。executor では変えたテストの対象分と `tsc -p tsconfig.test.json` を確認                                       |
+| 7   | 統合の後に 3 つのリポジトリの試しを流し直す                                                     | オーケストレーター | open | 統合の後にオーケストレーターが行う（executor は試しを流せない）                                                              |
+| 8   | 2 回目: `grade.test.ts` の 5 件と `triggers.test.ts` の 14 件を一時ディレクトリの設定だけで通す | DEV                | done | grade の project 解決を渡された root の設定で行うよう直し、plan の 3 件は型の文書を写した一時ディレクトリで動かす            |
+| 9   | 2 回目: テストがリポジトリの中にディレクトリを残さないようにする                                | DEV                | done | docs-lint の remark テストと grade の `logs/` を、作ったディレクトリごと消す helper で直した                                 |
+| 10  | 2 回目: 統合の後に試しを流し直し、`test:unit`・`test:docs`・`docs:build` を確かめる             | オーケストレーター | open | 統合の後にオーケストレーターが行う（executor は試しを流せない）。`test:unit` は親の検証で流す                                |
 
 ## 5. 対応結果
 
@@ -66,6 +69,9 @@ PJR-R2R4 の監査（BRK-01・BRK-02・BRK-03・BRK-04・BRK-07・NAM-09）と�
 - 境界の検査（`tests/repo/project-docs-boundary.test.ts`）: 値が `import.meta` か `process.cwd()` から来る変数と、それを `join`・`resolve`・`dirname` した変数を実リポジトリの root とみなし、そこから `"projects"`・`".specdojo"` へ届く複数引数・複数行の `join` を検出する。検出 3 件・許可 4 件のテストケースを足した。prj-0001 の実際の記録を意図して読み、無ければ飛ばす `tests/src/exec/event-records.test.ts` は、`project-docs-boundary: allow` の目印と理由で除外する。
 - 拡張との結合: chat の振る舞いのテストを `tests/helpers/chat-renderer-suite.ts` に置き、docs-site と拡張の一致は両者が `tests/fixtures/chat/renderer-parity.json` の期待出力と一致することで確かめる。`doc-index.schema.yaml` の確認は、拡張が読むキーを `tests/fixtures/doc-index/extension-read-keys.json` に置き、CLI 側は schema と、拡張側（`tests/packages/vscode-specdojo/doc-index-contract.test.ts`）は拡張のソースと突き合わせる。拡張のソースは変えていない。
 - NAM-09: 4 件を `tests/repo/` へ移して相対パスを直し、置き場の規則を vitest の記述ルールに書いた。`vitest.unit.config.ts` の Windows で外す一覧に、docs-site の依存を読む `tests/packages/vscode-specdojo/chat.test.ts` を足した。
+- 2 回目（完了条件 8）: `src/grade/targets.ts` の `resolveProject` が root を受けず作業ディレクトリの設定を読んでいたため、`discoverGradeTargets` に渡した root の設定ではなくリポジトリの設定で project を引いていた。`resolveProject` に root を足し、`loadDeliverableCatalog`・`loadViewpointsIfConfigured`・`createGradeSourceContext` と `src/grade/target-discovery.ts` の `--unreviewed` から渡す。`triggers.test.ts` の一時の設定には、これまでリポジトリの設定から借りていた `members_path`・`viewpoints_path` を足した。`grade.test.ts` の `writeGradePlans` の 3 件は、使う型の文書だけを写した一時ディレクトリへ `chdir` して動かす（plan の出力先はリポジトリの中に限られるため）。
+- 2 回目（完了条件 9）: リポジトリの中に空のディレクトリを残していたのは、`tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts`（`docs/ja/projects/prj-0001/controls/project-register`・`execution/grade/generated/runs`）と `grade.test.ts` の `logs/grade-apply-criteria-test`（`logs/`）だった。`.remarkignore` の照合のためリポジトリの中に置く必要があるため、作る前に無かったいちばん上のディレクトリごと後片付けで消す `tests/helpers/repository-directory.ts` を足して使う。
+- 2 回目の確かめ: `projects: {}` の `specdojo-cli.config.json` を当て、`docs/ja/projects` を持たない一時の root へ `chdir` する一時の vitest 設定（`tmp/` に置き、commit しない）で単体テスト全件を流した。19 件はすべて通り、328 のテストファイルのどれも root に新しいファイルやディレクトリを残さなかった（直す前は remark テストの `docs/ja/projects` と grade の `logs/` が残った）。同じ設定で落ちる他のテストは、`docs/ja/specdojo` をシンボリックリンクで置いた再現の都合（リポジトリの外と判定される）によるもので、試しのログ（`tmp/orchestrator/logs/staging2/cli-test-unit.log`）では落ちていない。
 
 ### 5.2. 設定の案
 
@@ -93,6 +99,7 @@ PJR-R2R4 の監査（BRK-01・BRK-02・BRK-03・BRK-04・BRK-07・NAM-09）と�
 - 完了条件 7: 統合の後にオーケストレーターが試し（`tmp/orchestrator/staging-trial.sh`）を流し直す。`specdojo-cli` の振り分けから `packages/vscode-specdojo` に加えて `tests/packages/vscode-specdojo/`（拡張のテスト。PJR-3EYP で拡張へ移る）も外し、root の `tsconfig.json` から拡張の参照を外し、上の `index-config.yaml`・`specdojo.config.json` を当てる。
 - `tests/packages/vscode-specdojo/` の 3 件を拡張へ移すとき、`tests/helpers/chat-renderer-suite.ts` と `tests/fixtures/chat/`・`tests/fixtures/doc-index/` の写しも持っていく（[[prj-0001:pjr-3eyp-vscode-extension-split-prep|PJR-3EYP]]）。`tests/src/exec/worktree.integration.test.ts` の拡張との結合は本項目では扱っていない。
 - `@specdojo/docs-lint` に `lint-changed`・`mermaid`・`d2` を足す項目を起こすか、利用者の判断が要る。
+- 完了条件 10: 統合の後にオーケストレーターが `tmp/orchestrator/staging-trial-v2.sh` を流し直し、`specdojo-cli` の `test:unit`・`test:docs`・`docs:build` が通ること、単体テストの後に `docs/ja/projects/` が残らないことを確かめる。
 
 ## 6. 関連ドキュメント
 
