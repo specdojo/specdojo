@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-AV74"]'
+- v: 1
+  id: reg_20c9894eab8d4b9bb9d6bcf41ab4bf33
+  ts: "2026-12-06T22:54:34Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者の指示で、置き場を docs-lint に決め、重い部品に依存しない形にする
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_92cdf74804d943cf80b8107605610e07
