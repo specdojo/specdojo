@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -42,14 +42,37 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                                   | 担当               | 状態 | メモ                                                                                                           |
+| --- | ---------------------------------------------------------------------------------------------------------------------- | ------------------ | ---- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | 記録の移行の 1 つの入口 `src/migrations/migrate-records.ts`（`dist/migrations/migrate-records.js`）を作る              | DEV                | done | 5 段を決まった順番で流す。`--dry-run`・stage まで・失敗した段で止まる                                          |
+| 2   | `migrate-record-layout` が `JBR-` の Job の状態を先に移さないようにする                                                | DEV                | done | `skipped` に理由を出して残す。`run-dirs` 段が改名してから移す                                                  |
+| 3   | 0.10 と 0.14 の形の記録を持つ fixture で、1 回で移り 2 回目の `--dry-run` が空になることをテストする                   | DEV                | done | `tests/src/migrations/migrate-records.integration.test.ts`                                                     |
+| 4   | お知らせの条件に `dir_has_direct_files`・`files_match` を足し、0.15.0 のお知らせを作る                                 | DEV                | done | `records-migration-0-15`。`run-records-relocation` はまとめて消した                                            |
+| 5   | 個々の道具を残すかを決め、plan-result のガイド・記録のイベントの版と移行ガイド・CLI リファレンスなどを入口の手順にする | DEV                | done | 残す。理由は対応結果                                                                                           |
+| 6   | prj-0001 で入口を流し、移すものが無いことを確かめる                                                                    | オーケストレーター | open | 統合の後にオーケストレーターが行う（完了条件）。この worktree の prj-0001 にはまだ 0.14 の形の記録が残っている |
+| 7   | `npm test` 相当（test-unit・test-integration・typecheck）を確かめる                                                    | DEV                | open | 親の検証で確かめる（完了条件）。executor は関係するテストだけを流して通った                                    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 1 つの入口 `node node_modules/specdojo/dist/migrations/migrate-records.js --project <id> [--dry-run]` を作った。段は `run-records`（`migrate-run-records`）→ `run-dirs`（`exec shorten-run-dirs`）→ `events`（`exec move-events`）→ `record-layout`（`migrate-record-layout`）→ `trial-records`（`migrate-trial-records`）。出力は JSON で、段ごとに `moves`・`updates`・`missing`・`skipped`・`notes` を示す。本番は各段を移して stage まで行い、commit はしない。段が失敗したら `failed`（段と理由）と標準エラー出力 `blocked: stage <段> failed: ...` を出し、終了コード 1 で止まる。
+- `exec shorten-run-dirs` は作業ツリーの rename だけで stage しないため、入口では移す前に追跡していたファイルを控え、移した後にその移動と書き換えを stage するようにした（ignore されたログは移すだけ）。次の段が `git mv` と `ls-files` で正しい index を見るため。専用ブランチの project では、`.env` を読まないよう設定の JSON から exec のイベントの置き場を求めて書き換えから外す。
+- `migrate-record-layout` は `jobs/runs/JBR-*.json` を `skipped` に出して残すようにした。先に移すと `run-dirs` 段の改名の前提（`jobs/runs/<JBR>.json`）が崩れるため。
+- 判断: 個々の道具は残す。理由は、1 つの段だけを調べ直す・流し直すときに使えること、各道具に既存のテストと利用者向けの記述があり消す利点が小さいこと。ガイド・お知らせ・CLI リファレンスは、版を上げたときの移行を入口だけで案内し、個々の道具は段の詳しい扱いとして書いた。
+- お知らせの条件に `dir_has_direct_files`（直下にファイルがある）と `files_match`（区切りごとの `*`・`?`・`[...]` と `**` の glob に合う普通のファイルがある。symlink は辿らない）を足した。0.15.0 のお知らせ `records-migration-0-15`（`versions.min: 0.15.0`）を作り、0.10 の形と 0.14 の形の条件・入口での手順・確かめ方・同じ project を扱う全員の CLI の版をそろえる注意（PJR-G2CC）を書いた。`run-records-relocation` はこのお知らせにまとめて消した。統合テストで、移す前は当てはまり、移し終えた後は当てはまらないことを確かめた。
+- _ASSUMPTION_: register の項目 ID を繰り返す run の条件は `pjr-*Z-????????` と `pjr-*Z-????????-review` に絞った。`pjr-xxxx-<UTC>-<rand>-post-review` は `run-dirs` 段が移さずに残すため、`pjr-*` だけにすると移し終えた project にも当てはまり続ける（prj-0001 で確かめた）。
+- _ASSUMPTION_: `--dry-run` は各段を今の作業ツリーで見積もる。前の段が移すと後の段の件数が変わるため、その段の `notes` に書き出す。前の段の結果を前提にした正確な見積もりは、作業ツリーの写しで流す必要があり、今回は入れていない。
+- 変更した文書: plan-result のガイドの「既存記録の移行」を入口の手順と段の表にまとめ、段ごとの節を段の扱いに直した。記録のイベントの版と移行ガイドの「昔の置き場から移す」「移行の道具」「移行のお知らせ」を入口とお知らせの新しい条件に合わせた。CLI リファレンスのお知らせの条件と表、`exec shorten-run-dirs`・`exec move-events` の行、exec 運用ガイドの比較記録の移行を入口へ向けた。
+- CHANGELOG に書く事項（0.15.0）:
+  - 追加: 版を上げたときの記録の移行の入口 `dist/migrations/migrate-records.js` を追加した。5 つの移行の道具を決まった順番で流し、`--dry-run` で段ごとの移すもの・書き換えるもの・移せないものを示す。本番は stage まで行い commit しない。失敗した段で止まり、その段を示す（PJR-0E58）。
+  - 追加: 移行のお知らせの条件に `dir_has_direct_files` と `files_match`（glob）を追加した（PJR-0E58）。
+  - 追加: 0.15.0 の移行のお知らせ `records-migration-0-15` を追加し、`run-records-relocation` をまとめた（PJR-0E58）。
+  - 変更: `migrate-record-layout.js` は `JBR-` の Job の状態を移さず `skipped` に出す（`exec shorten-run-dirs` が先に改名する）（PJR-0E58）。
+  - 移行の注意: 0.15.0 へ上げたら、同じ project を扱う全員の CLI を 0.15.0 以上にそろえてから `migrate-records.js` を流す。`notice:run-records-relocation` で起票済みの project にも新しいお知らせが出る。
+- 残課題: prj-0001 で入口を流して移すものが無いことを確かめる（統合の後にオーケストレーター）。この worktree の prj-0001 には 0.14 の形の記録（直下の event・`jobs/runs`・`exec/stops` の直下・昔の名前の reports と routines の failures・`watch-events.jsonl`・古い trials）が残っており、お知らせが当てはまる。移す必要がある。`npm test` 相当は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:plan-result-lifecycle-guide|plan・result ライフサイクルガイド]]: 「既存記録の移行」を 1 つの入口の手順にまとめた。
+- [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]]: 移行の道具とお知らせの節を入口とお知らせの新しい条件に合わせた。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]・[[specdojo:exec-operation-guide|exec運用ガイド]]: お知らせの条件と表、移行の道具の案内を更新した。
+- 追跡元: PJR-G2CC・PJR-NKM7・PJR-4N8Z・PJR-XDAY。
