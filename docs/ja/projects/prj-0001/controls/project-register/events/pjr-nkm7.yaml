@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_79566824a31d49fb918746f998542d6f
+  ts: "2026-12-06T11:53:28Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: Job の状態・reports・routines・stops・watch・queue の記録の置き場と名前をそろえる
+    - field: description
+      from: ""
+      to: Job の状態の JSON、reports の時刻、routines の failures、stops、watch の event、queue の ID を、実行記録と同じ規則にそろえ、昔の記録を移す道具を作る
+    - field: input
+      from: ""
+      to: '["specdojo-specdojo を履歴なしで作るため、名前を変える commit を新しいリポジトリに残さないよう、移す前に記録の置き場と名前をそろえる（2026-12-06、利用者）","対象は 2026-12-06 の execution の置き場の棚卸しで見つかった 6 つ"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-HXZ9","PJR-S3PZ"]'
