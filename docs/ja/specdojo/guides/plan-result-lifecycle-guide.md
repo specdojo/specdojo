@@ -173,9 +173,9 @@ node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-
 
 1. 対象 project の自動実行を止め、対象項目の exec worktree を片付けます。移行元は Git で追跡済みにし、作業中の差分は先に保存します。
 2. `--dry-run` の JSON で、`moves`（元と先）、`updates`（参照を書き換えるファイル）、`missing`（plan または result が欠けており旧配置に残す組とファイル一覧・理由）、`skipped`（項目や run を決められない記録と理由）を確認します。行き先の衝突、対象の worktree、書けない Git index、未追跡の移行元、判定できない記録があれば終了コード 1 で止まります。`skipped` があれば名前・Frontmatter・checkpoint の不整合を確認し、もう一度試します。
-3. `--dry-run` を外して実行します。全体の事前確認の後、`git mv` で `runs/<出どころ>/<項目>/<run>/` へ移します。run 名は本体と同じ短い名前です。plan/result は checkpoint の明示的な参照を優先し、共有される組は最も新しい checkpoint に寄せ、古い evidence の run は残します。一意に結び付かない組は元のファイル名の stem を run 名として残します。
+3. `--dry-run` を外して実行します。全体の事前確認の後、`git mv` で `runs/<出どころ>/<項目>/<run>/` へ移し、参照を書き換えたファイルも `git add` で stage します。run 名は本体と同じ短い名前です。plan/result は checkpoint の明示的な参照を優先し、共有される組は最も新しい checkpoint に寄せ、古い evidence の run は残します。一意に結び付かない組は元のファイル名の stem を run 名として残します。
 4. `specdojo exec validate --project prj-0002 --records-only` と `specdojo build --only dashboard --project prj-0002` で配置と一覧を確認します。もう一度 `--dry-run` を流し、`moves` が空であることを確認します。
-5. `git diff` と stage 済みの差分を確認し、参照の書き換えも stage してから通常の手順で commit します。スクリプトは commit しません。
+5. `git status --porcelain` で、2 文字目が空白でない状態（`RM`・`AM`・`MM` など）が残っていないことと、stage 済みの差分を確認し、通常の手順で commit します。スクリプトは commit しません。
 
 JSON の参照フィールドと `log_refs` 内の `path`、plan/result の Frontmatter の参照、job run の参照を移動先へ書き換えます。共通規約の旧相対リンクも移動先に合わせます。ID、本文、ログ、変更履歴の `changes[].path`、exec のイベント、登録簿の既存リンクは書き換えません。必要な既存リンクは差分確認時に直してください。
 

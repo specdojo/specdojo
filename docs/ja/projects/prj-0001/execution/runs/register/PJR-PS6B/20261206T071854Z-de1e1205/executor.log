@@ -1,0 +1,11 @@
+移行スクリプトの本実行が、参照を書き換えたファイルも stage するようになりました。commit はしません。移行の統合テストとお知らせのテスト（49 件）は通り、`npm run typecheck` も通りました。`npm test` の全件は流していません。親 runner の検証で確認してください。
+
+- **本体:** `src/migrations/migrate-run-records.ts` の `applyRecordMigration` が、書き換えたファイルを `git add` します。`--help` の説明は「stages moves and rewritten references; does not commit」にしました。
+- **統合テスト:** `tests/src/migrations/migrate-run-records.integration.test.ts` に、本実行後の `git status --porcelain` で 2 文字目が空白でない状態が残らない確認を足しました。
+- **お知らせ:** `templates/notices/run-records-relocation.yaml` の手順に、書き換えも stage することと、`git status --porcelain` で未 stage が残らないことの確認を入れました。確かめには `npx specdojo build --only dashboard --project {project_id}` と、もう一度 `--dry-run` を流して `moves` が空になることを入れました。`exec status` は確かめに使いません。
+- **ガイドとリファレンス:** `docs/ja/specdojo/guides/plan-result-lifecycle-guide.md` の節 2.3.2 の手順 3 と 5、`docs/ja/specdojo/references/command-reference.md` のお知らせ表の説明を、新しい動きに合わせました。
+- **個票:** `pjr-ps6b-migrate-records-stage-updates.md` の作業内容の表と対応結果を埋めました。CHANGELOG に書く事項も対応結果に入れてあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"migrate-run-records の本実行が参照の書き換えも stage するようにし、テスト・お知らせ・ガイド・リファレンス・個票を更新した。","handoff":["CHANGELOG: migrate-run-records.js の本実行が、参照を書き換えたファイルも stage する（git status に RM が残らない）。--help の説明も更新。お知らせ run-records-relocation の確かめを、dashboard の build と 2 回目の --dry-run（moves が空）に変更し、exec status は確かめの手段にしない。"],"validations":[{"command":"npx vitest run tests/src/migrations tests/src/notice","status":"passed","summary":"4 files, 49 tests passed"},{"command":"npx prettier --check templates/notices/run-records-relocation.yaml src/migrations tests/src/migrations docs/ja/specdojo/guides/plan-result-lifecycle-guide.md","status":"passed","summary":"all formatted"}]}
+</specdojo_executor_evidence>
