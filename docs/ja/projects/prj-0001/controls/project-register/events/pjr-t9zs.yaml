@@ -54,3 +54,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_92cdf74804d943cf80b8107605610e07
+- v: 1
+  id: reg_90c18fd3bb2e4f38a32b2ff2196f2fb3
+  ts: "2026-12-06T22:58:23Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_20c9894eab8d4b9bb9d6bcf41ab4bf33
