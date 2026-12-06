@@ -93,3 +93,32 @@
       from: review
       to: in-progress
   previous_event_id: reg_ae9b8712905c4d2ea5bb886d5d02e5a2
+- v: 1
+  id: reg_b345a176820345aeaa48a1e87a4b54ab
+  ts: "2026-12-06T13:42:33Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_06bbc1c23d004debaa2fdd0b49c863ba
+- v: 1
+  id: reg_d62c5d629f934075810f6897bd211371
+  ts: "2026-12-06T13:42:55Z"
+  action: wait
+  actor: opus-executor
+  from_status: review
+  to_status: waiting
+  reason: "integrate failed: git merge failed: CONFLICT (content): Merge conflict in docs/ja/specdojo/guides/plan-result-lifecycle-guide.md"
+  changes:
+    - field: status
+      from: review
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: git merge failed: CONFLICT (content): Merge conflict in docs/ja/specdojo/guides/plan-result-lifecycle-guide.md"
+  previous_event_id: reg_b345a176820345aeaa48a1e87a4b54ab
