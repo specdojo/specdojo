@@ -147,6 +147,8 @@ export type AgentExecution = {
   limit?: AgentLimitSignal;
   // The runner stopped the agent at its configured time limit (PJR-K8F1).
   timedOut?: true;
+  // The caller aborted the agent before it finished (PJR-GWQJ: grade run on SIGINT / SIGTERM).
+  aborted?: true;
 };
 
 // Mode-specific agent overrides from --edit-by / --review-by. Each value is an agent

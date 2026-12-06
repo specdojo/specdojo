@@ -33,6 +33,8 @@ export type GradeAgentRuntime = {
     project?: string;
     execDefaultsPath?: string;
     quiet?: boolean;
+    /** Aborted on SIGINT / SIGTERM; the agent is stopped and the execution marked `aborted`. */
+    signal?: AbortSignal;
   }) => Promise<{
     command: string;
     actor: string;
@@ -41,9 +43,33 @@ export type GradeAgentRuntime = {
       exitCode: number | null;
       stdout: string;
       stderr: string;
+      aborted?: true;
     };
   }>;
   /** `run.grade_execution` from exec-defaults; omitted keeps the in-place behavior. */
   resolveExecution?: (opts: { project: string; execDefaultsPath?: string }) => GradeExecution;
   worktree?: GradeWorktreeRuntime;
+  /** `exec stop` requests for this grade run; omitted runs ignore them. */
+  watchStop?: (opts: { repoRoot: string; project: string; runId: string }) => GradeStopWatch;
+};
+
+/** How a grade run stopped early, for the stop record and the integration commit (PJR-GWQJ). */
+export type GradeStopSummary = {
+  /** `exec stop (...): <message>` or the signal name. */
+  reason: string;
+  graded: number;
+  remaining: string[];
+};
+
+/** Watches the `exec stop` requests (grade run id or queue) that apply to one grade run. */
+export type GradeStopWatch = {
+  /** Reason of an applicable stop request, re-read at each call; undefined when none. */
+  pending: () => string | undefined;
+  /**
+   * Remove the request this run owns and keep the stop under `exec/stops/` when `record` is set
+   * (in-place runs; a worktree run records it in the integration commit instead). Returns the
+   * record path, if written.
+   */
+  finish: (summary: GradeStopSummary, record: boolean) => string | undefined;
+  unregister: () => void;
 };

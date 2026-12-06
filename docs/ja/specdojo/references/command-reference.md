@@ -772,7 +772,7 @@ kata authoring は register 専用です。Schedule の task は対象成果物�
 | `exec cycle`            | 延期 task 再開・doc-index 再構築・古い track の再生成・状態再計算・`--auto` loop を単一ロック内で順次実行する                                                                                              | `specdojo exec cycle --project prj-0001 --loop`                                                         |
 | `exec status`           | 実行状態を表示する                                                                                                                                                                                         | `specdojo exec status --project prj-0001 --state blocked`                                               |
 | `exec queue`            | grade・`exec run`・統合の後の処理を混ぜた順番を予約し、順に流す（「実行の予約（exec queue）」を参照）                                                                                                      | `specdojo exec queue add nightly --project prj-0001 --step "exec run --register PJR-XXXX"`              |
-| `exec stop`             | 走っている `exec run --auto`・`exec cycle`・予約の列を、走っているタスクを終えてから止める（「走っている run を区切りで止める（exec stop）」を参照）                                                       | `specdojo exec stop --project prj-0001 --msg "exec-defaults を変える"`                                  |
+| `exec stop`             | 走っている `exec run --auto`・`exec cycle`・予約の列・`grade run` を、走っているタスクを終えてから止める（「走っている run を区切りで止める（exec stop）」を参照）                                         | `specdojo exec stop --project prj-0001 --msg "exec-defaults を変える"`                                  |
 | `exec watch`            | 見張りの記録に指定した種類のイベントが新しく足されるまで待ち、内容を出して終わる（「見張りのイベントを待つ（exec watch）」を参照）                                                                         | `specdojo exec watch --project prj-0001 --event stalled --timeout 2h`                                   |
 | `exec scaffold`         | 非推奨。`config scaffold --viewpoints` または `config scaffold --provider <name>` へ移行する                                                                                                               | `specdojo config scaffold --viewpoints --project prj-0001`                                              |
 | `exec plan`             | plan だけを生成する                                                                                                                                                                                        | `specdojo exec plan --project prj-0001 --task <task-id>`                                                |
@@ -1077,12 +1077,13 @@ runner は自分が起動した子プロセスの終了を待ってから次の�
 
 `exec stop` は、走っている `exec run --auto`（`--loop` を含む）・`exec cycle` に、新しいタスクを claim せず、走っているタスクを統合（reporter と記帳を含む）まで終えてから抜けるよう指示します。設定の変更・feature ブランチの統合・dist の作り直しを、タスクを途中で切らずに区切りで行うために使います。SIGTERM で止めた場合と違い、`exec resume` での手当ては要りません。
 
-| コマンド                                                     | 内容                                                                                     |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `exec stop --msg <text>`                                     | project のすべての auto run に止める指示を出す                                           |
-| `exec stop --track <track> --msg <text>`                     | `--track <track>` で起動した auto run だけに指示を出す                                   |
-| `exec stop --queue <queue-id> --msg <text>`                  | 予約の列と、その列の段として走っている auto run に指示を出す                             |
-| `exec stop --cancel [--track <track> \| --queue <queue-id>]` | 指示を取り消す。まだ抜けていない run は、次のタスクが終わった区切りから claim を再開する |
+| コマンド                                                                         | 内容                                                                                                    |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `exec stop --msg <text>`                                                         | project のすべての auto run に止める指示を出す                                                          |
+| `exec stop --track <track> --msg <text>`                                         | `--track <track>` で起動した auto run だけに指示を出す                                                  |
+| `exec stop --queue <queue-id> --msg <text>`                                      | 予約の列と、その列の段として走っている auto run・`grade run` に指示を出す                               |
+| `exec stop --grade <run-id> --msg <text>`                                        | `--run-id <run-id>` で流している `grade run` に指示を出す（「grade」の `grade run` の中断の説明を参照） |
+| `exec stop --cancel [--track <track> \| --queue <queue-id> \| --grade <run-id>]` | 指示を取り消す。まだ抜けていない run は、次のタスクが終わった区切りから claim を再開する                |
 
 - 指示は `exec/.locks/stop-requests/` に置かれ、run は各タスクが終わるたび（と、タスクを準備する前）に読みます。指示を見た run は `[run] stop requested ...` を出し、走っているタスクが終わるのを待ちます。
 - 止まった run は、止めた記録を `<execution_path>/exec/stops/<日時>-<対象>.json`（対象・理由・指示と停止の時刻）に残し、`[run] stopped by exec stop ...` を出して終了コード 76 で終わります。先に失敗したタスクがあっても終了コードは 76 で、タスクの失敗記録は残ります。`exec cycle` は要約に `auto=stopped` を出し、同じく 76 で終わります。記録は run の終わりの記帳の commit に含めます。
@@ -1197,7 +1198,19 @@ specdojo grade run --target deliverable --project prj-0001 --path <document.md> 
 
 worktree のときは、現在のブランチから `exec/<project-id>-grade-<run-id>` の worktree を `run.worktree_base` 配下に作り（同じ run ID の再開では残っている worktree を使います）、その中で評価します。`--commit` の有無にかかわらず、文書ごとの結果・criteria・pipeline の記録を worktree のブランチへ commit します。commit しないと worktree を消したときに結果が失われるためです。run の最後に、ブランチの commit を 1 件に畳んで現在のブランチへ 1 回で取り込みます。件名は `chore(grade): record <run-id> (<件数> documents)` で、本文に評価した文書の一覧（20 件を超える分は件数だけ）を書きます。現在のブランチが worktree を作った時点から進んでいなければ fast-forward、進んでいれば同じメッセージの `--no-ff` merge です。流している間、現在の作業ツリーには Git の管理外の run 記録（`run.json` など）と lock 以外を書きません。
 
-途中で止まった場合（agent の失敗・連続失敗の上限・rate limit）も、済んだ文書の分を取り込んでから元の終了コードで止まり、失敗した文書の pipeline の記録も同じ取り込みに含めます。取り込みの後は worktree とブランチを消し、run 記録を現在の作業ツリーに写すため、同じ `--run-id` の再実行で残りから再開できます。統合先で同じ結果が先に変わっていて取り込めない場合や、process が強制終了された場合は、取り込まずに worktree を残します。前者は残した worktree とブランチ、片付けのコマンド（`git worktree remove --force <path> && git branch -D <branch>`）を標準エラーに出して終了コード 1 で止まります。原因を解いてから同じ `--run-id` で再実行すると、残した worktree から取り込みます。
+途中で止まった場合（agent の失敗・連続失敗の上限・rate limit・中断の合図）も、済んだ文書の分を取り込んでから元の終了コードで止まり、失敗した文書の pipeline の記録も同じ取り込みに含めます。取り込みの後は worktree とブランチを消し、run 記録を現在の作業ツリーに写すため、同じ `--run-id` の再実行で残りから再開できます。統合先で同じ結果が先に変わっていて取り込めない場合や、process が強制終了された場合は、取り込まずに worktree を残します。前者は残した worktree とブランチ、片付けのコマンド（`git worktree remove --force <path> && git branch -D <branch>`）を標準エラーに出して終了コード 1 で止まります。原因を解いてから同じ `--run-id` で再実行すると、残した worktree から取り込みます。
+
+`grade run` は、worktree・in-place のどちらでも、中断の合図を受けると新しい文書の評価を始めず、済んだ文書の分を取り込んでから終了コード 76 で止まります。残りは同じ `--run-id` の再実行で続けます。
+
+| 合図                                     | 走っている評価                                                                      |
+| ---------------------------------------- | ----------------------------------------------------------------------------------- |
+| `exec stop --grade <run-id> --msg ...`   | 最後まで終えて取り込む（文書と文書の間で指示を読む）                                |
+| `exec stop --queue <queue-id> --msg ...` | 同上。予約の列の段として流れているときに届く                                        |
+| SIGINT・SIGTERM（1 回目）                | agent の process group を止め、その文書は結果を残さず、再開のときに最初から評価する |
+| SIGINT・SIGTERM（2 回目）                | 直ちに 130・143 で終わる。取り込みの途中なら、取り込みを終えてから終わる            |
+
+- 止まった理由と済んだ文書の数は、worktree では取り込みの commit の本文（`Stopped by <理由>` と `Graded <n>, remaining <m>`）に書きます。in-place では `<execution_path>/exec/stops/<日時>-grade-<run-id>.json`（`stopped_by: grade-run`・`graded_documents`・`remaining_documents`）に残します。予約の列への指示は列の runner が記録します。
+- project 全体（`exec stop --msg`）と `--track` の指示は `exec run --auto`・`exec cycle` 向けで、`grade run` は止めません。
 
 夜の列で複数の文書を評価するときは、文書ごとに `grade run` を並べず、`--path` を繰り返して 1 回の run で流します。
 

@@ -19,20 +19,27 @@ type StopOpts = {
   project?: string;
   track?: string;
   queue?: string;
+  grade?: string;
   msg?: string;
   cancel?: boolean;
 };
 
-// `exec stop`: drain a running `exec run --auto` / `exec cycle` or exec queue (PJR-32PN).
+// `exec stop`: drain a running `exec run --auto` / `exec cycle` or exec queue (PJR-32PN), or a
+// `grade run` (PJR-GWQJ).
 export function registerExecStopCommand(exec: Command): void {
   const cmd = exec
     .command("stop")
     .description(
-      "Ask a running exec run --auto / exec cycle (or exec queue) to claim no new tasks, " +
-        `finish the running ones through integration, and exit with code ${EXEC_STOP_EXIT_CODE}`,
+      "Ask a running exec run --auto / exec cycle (or exec queue, or grade run with --grade) to " +
+        "claim no new tasks, finish the running ones through integration, " +
+        `and exit with code ${EXEC_STOP_EXIT_CODE}`,
     )
     .option("--track <track>", "Stop only the auto run started with this --track")
-    .option("--queue <queueId>", "Stop the exec queue (and its running auto run step)")
+    .option("--queue <queueId>", "Stop the exec queue (and its running auto run or grade run step)")
+    .option(
+      "--grade <runId>",
+      "Stop the grade run with this --run-id after its current document; it integrates the graded documents",
+    )
     .option("--msg <message>", "Reason for stopping (required unless --cancel)")
     .option("--cancel", "Withdraw the stop request; a run that has not exited keeps going", false);
   addProjectOptions(cmd);
@@ -59,14 +66,18 @@ export function registerExecStopCommand(exec: Command): void {
       for (const run of runs) {
         const scope = run.track ? ` --track ${run.track}` : "";
         const queue = run.queue_id ? ` (queue ${run.queue_id})` : "";
-        process.stdout.write(
-          `  exec ${run.command} --auto${scope}${queue}: pid ${run.pid}, started ${run.started_at}\n`,
-        );
+        const command =
+          run.command === "grade"
+            ? `grade run --run-id ${run.grade_run_id ?? "?"}`
+            : `exec ${run.command} --auto${scope}`;
+        process.stdout.write(`  ${command}${queue}: pid ${run.pid}, started ${run.started_at}\n`);
       }
       process.stdout.write(
-        "  It claims no new tasks and exits after the running tasks integrate. " +
-          'Watch it with "exec status"; withdraw with "exec stop --cancel".\n',
+        target.kind === "grade"
+          ? "  It starts no new document and exits after integrating the graded ones. "
+          : "  It claims no new tasks and exits after the running tasks integrate. ",
       );
+      process.stdout.write('Watch it with "exec status"; withdraw with "exec stop --cancel".\n');
       process.stdout.write(`  ${formatStopRequest(request, runs)}\n`);
     } catch (error) {
       printCommandError(error);

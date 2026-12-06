@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
-import type { GradeAgentRuntime, GradeExecution } from "../shared/agent-plan.js";
+import type { GradeAgentRuntime, GradeExecution, GradeStopSummary } from "../shared/agent-plan.js";
 import { gitResult } from "../shared/git.js";
 import { getProjectExecutionPath, specdojoRootDir } from "../shared/specdojo-config.js";
 import { delay, LOCK_POLL_MS, tryAcquireLock, releaseLock } from "../shared/cross-process-lock.js";
@@ -18,6 +18,7 @@ import { discoverGradeTargets } from "./target-discovery.js";
 import { CrossProcessMutex } from "../shared/cross-process-lock.js";
 import { registerLifecyclePoolPath } from "../register/lifecycle-lock.js";
 import { commitGradePaths } from "./commit.js";
+import { GRADE_RUN_STOP_EXIT_CODE, GradeRunInterruption } from "./interruption.js";
 import {
   loadViewpoints,
   repoRelativePath,
@@ -79,15 +80,33 @@ type RunState = { version: 1; request: string; documents: DocumentRun[] };
 export class GradeRunIncompleteError extends Error {
   constructor(
     message: string,
-    readonly exitCode: 1 | 2 | 75,
+    readonly exitCode: 1 | 2 | 75 | 76,
   ) {
     super(message);
     this.name = "GradeRunIncompleteError";
   }
 }
 
+/** A run that stopped on `exec stop` or a signal after taking in the graded documents. */
+export class GradeRunStoppedError extends GradeRunIncompleteError {
+  constructor(
+    readonly summary: GradeStopSummary,
+    runId: string,
+  ) {
+    super(
+      [
+        `grade run stopped by ${summary.reason}: graded=${summary.graded} remaining=${summary.remaining.length} run_id=${runId}; rerun with the same --run-id to resume`,
+        ...summary.remaining.map((path) => `grade run remaining: ${path}`),
+      ].join("\n"),
+      GRADE_RUN_STOP_EXIT_CODE,
+    );
+    this.name = "GradeRunStoppedError";
+  }
+}
+
 export const GRADE_RUN_PARTIAL_EXIT_CODE = 2;
 export const GRADE_RUN_RATE_LIMIT_EXIT_CODE = 75;
+export { GRADE_RUN_STOP_EXIT_CODE };
 
 const PER_KIND_REFERENCES: Record<string, string> = {
   rulebooks: "docs/ja/specdojo/rulebooks/prj-overview-rulebook.md",
@@ -183,7 +202,8 @@ export async function runGrade(
     process.stdout.write(`[dry-run] execution=${execution}\n`);
     return runGradeUnlocked(opts, runtime);
   }
-  const { project } = resolveProject(opts.project);
+  if (!RUN_ID_PATTERN.test(opts.runId)) throw new Error("Invalid --run-id");
+  const { id: projectId, project } = resolveProject(opts.project);
   const lockPath = resolveSafeRepositoryPath(
     join(getProjectExecutionPath(project), "grade", "generated", "run.lock"),
     "grade lock",
@@ -200,21 +220,39 @@ export async function runGrade(
   }
   if (!lock)
     throw new Error("grade run is busy for this project; retry after the active run finishes");
+  let control: GradeRunInterruption | undefined;
   try {
+    control = new GradeRunInterruption(
+      runtime.watchStop?.({ repoRoot: specdojoRootDir(), project: projectId, runId: opts.runId }),
+    );
+    control.install();
     return execution === "worktree"
-      ? await runGradeInWorktree(opts, runtime)
-      : await runGradeUnlocked(opts, runtime);
+      ? await runGradeInWorktree(opts, runtime, control)
+      : await runGradeUnlocked(opts, runtime, opts, control);
+  } catch (error) {
+    if (error instanceof GradeRunStoppedError && control) {
+      // A worktree run keeps the stop in the integration commit. Review preparation runs in a
+      // task worktree whose commit the runner owns, so it leaves no record there either.
+      const record = execution === "in-place" && !opts.isolatePipelineState;
+      const path = control.finish(error.summary, record);
+      if (path) process.stdout.write(`grade run: stop recorded: ${path}\n`);
+    }
+    throw error;
   } finally {
+    control?.dispose();
     releaseLock(lock);
   }
 }
+
+const RUN_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
 async function runGradeUnlocked(
   opts: GradeRunOptions,
   runtime: GradeAgentRuntime,
   requestOptionsSource: GradeRunOptions = opts,
+  control?: GradeRunInterruption,
 ): Promise<{ documents: DocumentRun[] }> {
-  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(opts.runId)) throw new Error("Invalid --run-id");
+  if (!RUN_ID_PATTERN.test(opts.runId)) throw new Error("Invalid --run-id");
   const kind = opts.kind ?? "all";
   if (!["all", "rulebook", "recipe", "sample", "template"].includes(kind))
     throw new Error("Invalid --kind");
@@ -417,6 +455,10 @@ async function runGradeUnlocked(
     },
   );
   const failures: string[] = [];
+  // Set once the run stops starting documents; resumed complete ones are still taken in.
+  let stopped: string | undefined;
+  const critical = <T>(section: () => Promise<T>): Promise<T> =>
+    control ? control.critical(section) : section();
   let rateLimited = false;
   let rateLimitedActor: string | undefined;
   let currentActor = actor;
@@ -439,28 +481,32 @@ async function runGradeUnlocked(
       });
     if (document.status === "complete") {
       if (opts.commit) {
-        await lifecycle.runExclusive(async () => {
-          assertCurrentContext(document, reference);
-          const result = readGradeResultForDocument({
-            documentPath: document.path,
-            project: projectId,
-          });
-          if (!result || digest(result) !== document.resultHash)
-            throw new Error(
-              `${document.path}: completed grade was replaced or removed; use a new --run-id`,
-            );
-          // Include older run records whose pending paths only listed the sidecars.
-          document.commitPaths = [...new Set([...(document.commitPaths ?? []), pipelinePath])];
-          writeState(statePath, state);
-          completePipeline();
-          await commitGradePaths(specdojoRootDir(), document.commitPaths, opts.runId);
-          delete document.commitPaths;
-          writeState(statePath, state);
-        });
+        await critical(() =>
+          lifecycle.runExclusive(async () => {
+            assertCurrentContext(document, reference);
+            const result = readGradeResultForDocument({
+              documentPath: document.path,
+              project: projectId,
+            });
+            if (!result || digest(result) !== document.resultHash)
+              throw new Error(
+                `${document.path}: completed grade was replaced or removed; use a new --run-id`,
+              );
+            // Include older run records whose pending paths only listed the sidecars.
+            document.commitPaths = [...new Set([...(document.commitPaths ?? []), pipelinePath])];
+            writeState(statePath, state);
+            completePipeline();
+            await commitGradePaths(specdojoRootDir(), document.commitPaths, opts.runId);
+            delete document.commitPaths;
+            writeState(statePath, state);
+          }),
+        );
       } else completePipeline();
       process.stdout.write(`resumed complete: ${document.path}\n`);
       continue;
     }
+    stopped ??= control?.stopReason();
+    if (stopped) continue;
     const prior = readGradePipelineState({
       directory: pipelineStateDirectory,
       target: opts.target,
@@ -508,9 +554,11 @@ async function runGradeUnlocked(
           project: projectId,
           execDefaultsPath,
           quiet: true,
+          ...(control ? { signal: control.signal } : {}),
         });
       let { execution, actor: actualActor } = await execute();
       if (
+        !execution?.aborted &&
         execution?.result === "rate_limit" &&
         fallbackActor !== undefined &&
         currentActor !== fallbackActor
@@ -526,6 +574,14 @@ async function runGradeUnlocked(
       }
       document.actor = actualActor;
       if (!execution) throw new Error("Agent returned no execution result");
+      if (execution.aborted) {
+        // Interrupted mid-evaluation: keep no result, and grade it from the start on resume.
+        document.status = "pending";
+        writeState(statePath, state);
+        stopped = control?.stopReason() ?? "agent aborted";
+        process.stdout.write(`grade run: stopped while grading ${document.path}\n`);
+        continue;
+      }
       if (execution.result === "rate_limit") {
         // A rate limit is not a document failure: keep the stage retryable in this run id.
         document.status = "pending";
@@ -605,8 +661,7 @@ async function runGradeUnlocked(
           `graded: ${document.path} actor=${actualActor} verdict=${result.verdict} score=${result.score} findings=${gradeFindingCount(result)}\n`,
         );
       };
-      if (opts.commit) await lifecycle.runExclusive(apply);
-      else await apply();
+      await critical(() => (opts.commit ? lifecycle.runExclusive(apply) : apply()));
     } catch (error) {
       if (error instanceof GradeRunIncompleteError) throw error;
       document.status = "failed";
@@ -646,6 +701,18 @@ async function runGradeUnlocked(
       process.stdout.write(`  ${name}: ${verdictJa} (${verdictEn})\n`);
     }
   }
+  if (stopped) {
+    throw new GradeRunStoppedError(
+      {
+        reason: stopped,
+        graded: state.documents.filter((document) => document.status === "complete").length,
+        remaining: state.documents
+          .filter((document) => document.status !== "complete")
+          .map((document) => document.path),
+      },
+      opts.runId,
+    );
+  }
   if (rateLimited) {
     const unstarted = state.documents
       .filter((item) => item.status !== "complete")
@@ -672,11 +739,18 @@ const INTEGRATION_MESSAGE_LISTED = 20;
 // commitlint の body-max-line-length（100）に収める。
 const INTEGRATION_MESSAGE_LINE_MAX = 100;
 
-/** Message of the single integration commit: run id, document count, and a bounded list. */
-export function gradeIntegrationMessage(runId: string, paths: string[]): string {
+/**
+ * Message of the single integration commit: run id, document count, and a bounded list. A run
+ * that stopped early also states why and how many documents are left (PJR-GWQJ).
+ */
+export function gradeIntegrationMessage(
+  runId: string,
+  paths: string[],
+  stop?: GradeStopSummary,
+): string {
   const noun = paths.length === 1 ? "document" : "documents";
   const subject = `chore(grade): record ${runId} (${paths.length} ${noun})`;
-  if (paths.length === 0) return subject;
+  if (paths.length === 0 && !stop) return subject;
   const line = (text: string) => {
     const chars = [...text];
     return chars.length <= INTEGRATION_MESSAGE_LINE_MAX
@@ -685,7 +759,16 @@ export function gradeIntegrationMessage(runId: string, paths: string[]): string 
   };
   const listed = paths.slice(0, INTEGRATION_MESSAGE_LISTED).map((path) => line(`- ${path}`));
   const rest = paths.length - listed.length;
-  return [subject, "", ...listed, ...(rest > 0 ? [`- … and ${rest} more`] : [])].join("\n");
+  const stopLines = stop
+    ? [
+        line(`Stopped by ${stop.reason}`),
+        line(`Graded ${stop.graded}, remaining ${stop.remaining.length}; rerun --run-id ${runId}`),
+        "",
+      ]
+    : [];
+  const body = [...stopLines, ...listed, ...(rest > 0 ? [`- … and ${rest} more`] : [])];
+  while (body.at(-1) === "") body.pop();
+  return [subject, "", ...body].join("\n");
 }
 
 function readRunDocuments(statePath: string): DocumentRun[] {
@@ -708,10 +791,10 @@ function isIgnoredInRepository(repoRoot: string, path: string): boolean {
 async function runGradeInWorktree(
   opts: GradeRunOptions,
   runtime: GradeAgentRuntime,
+  control: GradeRunInterruption,
 ): Promise<{ documents: DocumentRun[] }> {
   const worktreeRuntime = runtime.worktree;
   if (!worktreeRuntime) throw new Error("grade run --worktree is not available in this runtime");
-  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(opts.runId)) throw new Error("Invalid --run-id");
   const repoRoot = specdojoRootDir();
   const { id: projectId, project } = resolveProject(opts.project);
   const runDirectory = relative(repoRoot, gradeRunDirectory(opts, project));
@@ -745,7 +828,7 @@ async function runGradeInWorktree(
   process.chdir(worktree.path);
   try {
     try {
-      outcome = await runGradeUnlocked(worktreeOptions, runtime, opts);
+      outcome = await runGradeUnlocked(worktreeOptions, runtime, opts, control);
     } catch (error) {
       failure = error;
     }
@@ -763,7 +846,9 @@ async function runGradeInWorktree(
         ),
       );
     if (failedPipelinePaths.length > 0)
-      await commitGradePaths(worktree.path, failedPipelinePaths, opts.runId);
+      await control.critical(() =>
+        commitGradePaths(worktree.path, failedPipelinePaths, opts.runId),
+      );
   } finally {
     process.chdir(repoRoot);
   }
@@ -783,14 +868,17 @@ async function runGradeInWorktree(
         process.stdout.write("grade integrate: waiting for the register lifecycle lock\n"),
     },
   );
+  const stop = failure instanceof GradeRunStoppedError ? failure.summary : undefined;
   try {
-    await lifecycle.runExclusive(() =>
-      worktreeRuntime.integrate({
-        repoRoot,
-        project: projectId,
-        worktree,
-        message: gradeIntegrationMessage(opts.runId, graded),
-      }),
+    await control.critical(() =>
+      lifecycle.runExclusive(() =>
+        worktreeRuntime.integrate({
+          repoRoot,
+          project: projectId,
+          worktree,
+          message: gradeIntegrationMessage(opts.runId, graded, stop),
+        }),
+      ),
     );
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
