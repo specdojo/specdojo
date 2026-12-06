@@ -108,7 +108,7 @@ git worktree add ../specdojo-edit -b <edit-branch>
 
 | 記帳の commit に入るもの        | 条件                                                                                      |
 | ------------------------------- | ----------------------------------------------------------------------------------------- |
-| `exec/events/*.json`            | `by` が `.specdojo/agent-members.yaml` の agent（runner が書いたイベント）                |
+| `exec/events/**/*.json`         | `by` が `.specdojo/agent-members.yaml` の agent（runner が書いたイベント）                |
 | `runs/schedule/<task-id>/` 配下 | 上のイベントの task の plan・result・evidence・pipeline-state・ログ（退避した試行を含む） |
 | `conventions/` 配下             | 上の run の記録を 1 件以上含む場合                                                        |
 

@@ -633,6 +633,11 @@ describe("run record layout audit", () => {
       join(events, "20261201T000000Z_indie_T-A-doc-010_claim_0011aabb.json"),
       JSON.stringify(event),
     );
+    // PJR-G2CC: new events live in the task directory next to legacy flat events.
+    f.write(
+      join(events, "T-A-doc-010", "20261201T000000Z-0011aabb.json"),
+      JSON.stringify({ ...event, type: "note" }),
+    );
     process.chdir(f.repoRoot);
     let output = "";
     vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {

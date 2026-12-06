@@ -825,6 +825,7 @@ kata authoring は register 専用です。Schedule の task は対象成果物�
 | `exec plan`             | plan だけを生成する                                                                                                                                                                                        | `specdojo exec plan --project prj-0001 --task <task-id>`                                                |
 | `exec archive`          | `--delete` で plan を削除する。保存操作（`--delete` なし）は非推奨・無作用                                                                                                                                 | `specdojo exec archive --project prj-0001 --task <task-id> --delete`                                    |
 | `exec shorten-run-dirs` | 項目 ID を繰り返す run のディレクトリを `<UTC>-<rand>` へ移し、記録の中のパスを書き換える。専用ブランチの範囲（exec のイベント）は書き換えず、読むときに読み替える（`--dry-run` で件数と最長のパスを示す） | `specdojo exec shorten-run-dirs --project prj-0001 --dry-run`                                           |
+| `exec move-events`      | `exec/events/` の直下の昔の名前のイベントを `exec/events/<task_id>/<UTC>-<rand>.json` へ移し、移した元と先を stage する（commit はしない）。`--dry-run` で移す元と先、移さないファイルと理由を示す         | `specdojo exec move-events --project prj-0001 --dry-run`                                                |
 
 カタログの成果物を対象にする plan（`exec plan --task`・`exec run` の schedule のタスク）は、`local_id` がカタログで見つからない場合、plan を書かずに終了コード 1 で停止します。`repos` で宣言したリポジトリの成果物（カタログのパスが `<repo>:<path>`）は、plan と result の `targets` を `<repo>:<path>` にし、evidence と commit も同じリポジトリで扱います（[[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]] の `repos` を参照）。
 
@@ -850,7 +851,7 @@ kata authoring は register 専用です。Schedule の task は対象成果物�
 
 通常時と `--records-only` は実行記録と exec のイベントのパス長も検査し、リポジトリの根から160文字を超えたパスを `[path-too-long]` と終了コード 1 で報告します。過去の記録の除外条件と Windows の配置の計算は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] を参照してください。
 
-`--records-only` は、`execution_path/exec/events/` の各 `*.json` を `docs/specdojo/schemas/v1/exec-event.schema.yaml` で検査し、違反を `[invalid-event]`、`ts`・`by`・`task_id`・`type` と合わないファイル名を `[event-filename]` として終了コード 1 で報告します。`--commit <rev>` では `<rev>` の tree にあるイベントの内容を検査します。形・ファイル名の規則・昔の形の読み替えは [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]] を参照してください。
+`--records-only` は、`execution_path/exec/events/` の各 `*.json` を `docs/specdojo/schemas/v1/exec-event.schema.yaml` で検査し、違反を `[invalid-event]`、`task_id` のディレクトリと `ts` に合わない置き場・ファイル名を `[event-filename]` として終了コード 1 で報告します。`exec/events/` の直下の昔の名前（`ts`・`by`・`task_id`・`type` を含む名前）も通します。`--commit <rev>` では `<rev>` の tree にあるイベントの内容を検査します。形・ファイル名の規則・昔の形の読み替えは [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]] を参照してください。
 
 今の `sch-*.yaml` に無いタスクの古いイベントは、状態を作るときに読み飛ばし、イベントの件数・タスクの数・タスクの例を数件だけ示す 1 行の警告にまとめます。1 件ずつの一覧は `specdojo exec validate --list-historical-events` で出します。
 

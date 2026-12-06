@@ -20,7 +20,8 @@ export function isHistoricalRecordPath(executionRelativePath: string, startedAt?
     );
   }
   if (parts[0] === "exec" && parts[1] === "events") {
-    const timestamp = parts.at(-1)?.match(/^(\d{8}T\d{6}Z)_/)?.[1];
+    // Legacy flat names use `<UTC>_`; task-directory names use `<UTC>-` (PJR-G2CC).
+    const timestamp = parts.at(-1)?.match(/^(\d{8}T\d{6}Z)[_-]/)?.[1];
     return timestamp !== undefined && timestamp < RECORD_PATH_BUDGET_SINCE;
   }
   return false;

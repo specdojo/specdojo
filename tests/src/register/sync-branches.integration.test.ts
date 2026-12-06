@@ -163,7 +163,10 @@ describe("sync branches split into register and exec-events", () => {
     expect(registerPaths.length).toBeGreaterThan(0);
     expect(registerPaths.every((path) => path.startsWith(`${REGISTER}/`))).toBe(true);
     expect(eventPaths).toHaveLength(1);
-    expect(eventPaths[0]!.startsWith(`${EVENTS}/`)).toBe(true);
+    // PJR-G2CC: the sync branch records the event in its task directory.
+    expect(eventPaths[0]).toMatch(
+      new RegExp(`^${EVENTS}/T-001/20261123T000000Z-[0-9a-f]{8}\\.json$`),
+    );
     expect(git(repo, "rev-parse", "HEAD")).toBe(base);
   });
 

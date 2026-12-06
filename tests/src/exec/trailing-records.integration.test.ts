@@ -142,6 +142,33 @@ describe("selectTrailingRunRecords", () => {
     expect(selection.paths).not.toContain(relativePaths(fixture, [humanRun.result])[0]);
   });
 
+  it("selects runner events in task directories with the run records of their tasks", () => {
+    const fixture = setupRepository();
+    const event = (taskId: string, by: string): string => {
+      const path = join(
+        fixture.context.executionPath,
+        "exec",
+        "events",
+        taskId,
+        "20261115T000000Z-0011aabb.json",
+      );
+      writeFile(
+        path,
+        `${JSON.stringify({ v: 1, ts: "2026-11-15T00:00:00Z", type: "block", task_id: taskId, by, msg: "block" }, null, 2)}\n`,
+      );
+      return path;
+    };
+    const block = event("T-B-doc-010", RUNNER);
+    event("T-C-doc-010", HUMAN);
+    const runnerRun = writeRunRecords(fixture, "T-B-doc-010", "T-B-doc-010-20261115T000000Z-aaaa");
+
+    const selection = selectTrailingRunRecords(fixture.context);
+
+    expect(selection.paths).toEqual(
+      relativePaths(fixture, [block, runnerRun.plan, runnerRun.result]),
+    );
+  });
+
   it("selects the records of runs stopped by exec stop", () => {
     const fixture = setupRepository();
     const stop = join(

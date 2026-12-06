@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { registerWatchScanCommand } from "../../../src/commands/watch-scan.js";
+import { readEventFilesFromDirectory } from "../../../src/exec/events.js";
 import { findTargetProcess, listProcesses } from "../../../src/exec/watch-control.js";
 
 // PJR-3M4M: 2026-11-13〜14 の夜に止まった実例のうち、codex の使用量の上限（解除の時刻つきの
@@ -243,8 +244,9 @@ describe("orchestrator watch-scan remedies with the 2026-11-13 to 14 night", () 
     expect(await waitForContent(join(repo, first[0]!.log!))).toBe(
       `exec resume --project test --task ${LIMIT_TASK} --if-busy skip --due\n`,
     );
-    const notes = readdirSync(join(repo, EVENTS_REL)).filter((name) =>
-      name.includes(`_watch-scan_${LIMIT_TASK}_note_`),
+    const notes = readEventFilesFromDirectory(join(repo, EVENTS_REL)).filter(
+      ({ event }) =>
+        event.by === "watch-scan" && event.task_id === LIMIT_TASK && event.type === "note",
     );
     expect(notes).toHaveLength(1);
     await waitForRemedyExit(LIMIT_TASK);

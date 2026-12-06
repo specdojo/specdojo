@@ -917,10 +917,49 @@ describe("readAllEventFiles", () => {
       const first = writeEventFile(projectPath, event, dependencies);
       const second = writeEventFile(projectPath, event, dependencies);
 
-      expect(first).toMatch(/_claim_0123abcd\.json$/);
-      expect(second).toMatch(/_claim_0123abcd-1\.json$/);
+      expect(first).toMatch(/[\\/]T-001[\\/]20260601T000000Z-0123abcd\.json$/);
+      expect(second).toMatch(/[\\/]T-001[\\/]20260601T000000Z-0123abcd-1\.json$/);
       expect(readFileSync(first, "utf8")).toBe(`${JSON.stringify(event, null, 2)}\n`);
       expect(readFileSync(second, "utf8")).toBe(`${JSON.stringify(event, null, 2)}\n`);
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(dir, { recursive: true, force: true });
+      restoreEnv();
+    }
+  });
+
+  it("writes a new event to <task>/<UTC>-<rand>.json without by and type in the name", () => {
+    const { dir, projectPath, eventsDir } = setupEventsRepo();
+    try {
+      const path = writeEventFile(
+        projectPath,
+        makeEvent({ task_id: "PJR-AB12", by: "opus-executor", type: "block" }),
+        { randomHex: () => "00ff00ff" },
+      );
+
+      expect(path).toBe(join(eventsDir, "PJR-AB12", "20260601T000000Z-00ff00ff.json"));
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(dir, { recursive: true, force: true });
+      restoreEnv();
+    }
+  });
+
+  it("reads legacy flat events and task-directory events together in time order", () => {
+    const { dir, projectPath, eventsDir } = setupEventsRepo();
+    try {
+      const schedule = makeSchedule([{ id: "T-001" }]);
+      writeFileSync(
+        join(eventsDir, "20260601T000000Z_agent-1_T-001_claim_1a2b.json"),
+        JSON.stringify(makeEvent()),
+        "utf8",
+      );
+      writeEventFile(projectPath, makeEvent({ ts: "2026-06-01T00:00:05Z", type: "complete" }));
+
+      const events = readAllEventFiles(projectPath);
+
+      expect(events.map((item) => item.event.type)).toEqual(["claim", "complete"]);
+      expect(foldEventsToState(events, schedule, projectPath).tasks["T-001"]?.state).toBe("done");
     } finally {
       process.chdir(originalCwd);
       rmSync(dir, { recursive: true, force: true });

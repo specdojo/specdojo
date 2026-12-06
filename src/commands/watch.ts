@@ -238,10 +238,11 @@ function addWatcher(
   dir: string,
   watchers: FSWatcher[],
   onChange: (filename: string, watchedDir: string) => void,
+  options: { recursive?: boolean } = {},
 ): void {
   if (!existsSync(dir)) return;
   try {
-    const w = fsWatch(dir, (_event, filename) => {
+    const w = fsWatch(dir, { recursive: options.recursive ?? false }, (_event, filename) => {
       if (filename) onChange(filename, dir);
     });
     w.on("error", () => {
@@ -296,11 +297,17 @@ function setupWatchers(
           });
         }
         if (ctx.eventsPath) {
-          addWatcher(ctx.eventsPath, watchers, (filename, watchedDir) => {
-            if (matchesExec(filename, watchedDir, ctx)) {
-              triggerScope("exec", join(watchedDir, filename), debounceMs, ctx, states);
-            }
-          });
+          // Events live in `<task>/` subdirectories (PJR-G2CC); legacy events stay flat.
+          addWatcher(
+            ctx.eventsPath,
+            watchers,
+            (filename, watchedDir) => {
+              if (matchesExec(filename, watchedDir, ctx)) {
+                triggerScope("exec", join(watchedDir, filename), debounceMs, ctx, states);
+              }
+            },
+            { recursive: true },
+          );
         }
         break;
       }

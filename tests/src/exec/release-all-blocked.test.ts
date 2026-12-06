@@ -1,13 +1,4 @@
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  utimesSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Command } from "commander";
@@ -20,6 +11,7 @@ import {
   EXEC_RUN_LOCK_TOKEN_ENV,
 } from "../../../src/exec/run/lock.js";
 import type { ExecEventV1 } from "../../../src/exec/types.js";
+import { readEventFilesFromDirectory } from "../../../src/exec/events.js";
 
 const originalCwd = process.cwd();
 const ENV_KEYS = ["SPECDOJO_PROJECT", "SPECDOJO_SCHEDULE_PATH", "SPECDOJO_EXECUTION_PATH"];
@@ -125,9 +117,10 @@ function block(repo: string, taskId: string, by: string): void {
 }
 
 function releaseEventTaskIds(repo: string): string[] {
-  return readdirSync(join(repo, EVENTS_REL))
-    .filter((name) => name.includes("_release"))
-    .map((name) => name.replace(/^\d+T\d+Z_[^_]+_/, "").replace(/_release.*$/, ""));
+  return readEventFilesFromDirectory(join(repo, EVENTS_REL))
+    .filter((item) => item.event.type === "release")
+    .map((item) => item.event.task_id)
+    .sort();
 }
 
 afterEach(() => {
@@ -210,10 +203,9 @@ describe("orchestrator forced release safety", () => {
       lock(execRunLockPath(join(repo, "execution")), deadPid, true);
       await release();
       expect(process.exitCode).toBe(0);
-      const name = readdirSync(join(repo, EVENTS_REL)).find((entry) =>
-        entry.includes("_release_"),
+      const { event } = readEventFilesFromDirectory(join(repo, EVENTS_REL)).find(
+        (item) => item.event.type === "release",
       )!;
-      const event = JSON.parse(readFileSync(join(repo, EVENTS_REL, name), "utf8"));
       expect(event.by).toBe("specdojo-orchestrator");
       expect(event.meta).toMatchObject({
         release_stopped_claim_run: run,

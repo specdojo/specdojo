@@ -250,7 +250,7 @@ execution/
     reporter-attempt-<n>.stdout.log
     reporter-attempt-<n>.stderr.log
   conventions/
-  exec/events/
+  exec/events/<task-id>/
   grade/results/
   jobs/runs/
   generated/

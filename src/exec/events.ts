@@ -19,13 +19,12 @@ import {
   randomHex,
   readJson,
   requireNonEmpty,
-  safeSlug,
   sleepMs,
   toArtifactPath,
-  tsForFilenameUtc,
   writeJson,
 } from "./shared.js";
 import { eventsDirForProject, executionRootForProject } from "./project.js";
+import { eventFilePrefix, eventOrderName, eventTaskDirectoryName } from "./event-paths.js";
 import {
   gitOutput,
   repoRelative,
@@ -348,6 +347,10 @@ export function readEventFilesFromDirectory(dir: string): { path: string; event:
     const orderA = typeOrder[a.event.type] ?? 99;
     const orderB = typeOrder[b.event.type] ?? 99;
     if (orderA !== orderB) return orderA - orderB;
+    // Compare the legacy file names so moving events into task directories keeps the order.
+    const nameA = eventOrderName(a.path, a.event);
+    const nameB = eventOrderName(b.path, b.event);
+    if (nameA !== nameB) return nameA < nameB ? -1 : 1;
     return a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
   });
   orderSameTimestampEventsByState(items);
@@ -429,18 +432,17 @@ function writeEventToDirectory(
   event: ExecEventV1,
   dependencies: { randomHex?: (bytes: number) => string },
 ): string {
-  ensureDir(execDir);
+  // `<task>/<UTC>-<rand>[-<n>].json` (PJR-G2CC): `by` and `type` live only in the contents.
+  const taskDir = join(execDir, eventTaskDirectoryName(event.task_id));
+  ensureDir(taskDir);
 
-  const tsPart = tsForFilenameUtc(event.ts);
-  const byPart = safeSlug(event.by);
-  const idPart = safeSlug(event.task_id);
   const makeRandomHex = dependencies.randomHex ?? randomHex;
-  const base = `${tsPart}_${byPart}_${idPart}_${event.type}_${makeRandomHex(4)}`;
+  const base = `${eventFilePrefix(event)}${makeRandomHex(4)}`;
   const contents = JSON.stringify(event, null, 2) + "\n";
 
   for (let sequence = 0; ; sequence += 1) {
     const filename = `${base}${sequence === 0 ? "" : `-${sequence}`}.json`;
-    const fullpath = join(execDir, filename);
+    const fullpath = join(taskDir, filename);
     try {
       // `wx` preserves the append-only event contract even if another writer wins the name.
       writeFileSync(fullpath, contents, { encoding: "utf8", flag: "wx" });

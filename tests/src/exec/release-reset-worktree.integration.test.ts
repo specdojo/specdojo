@@ -155,7 +155,7 @@ describe("exec release --reset-worktree", () => {
 
       const output = stdout.join("");
       expect(output).toContain("reset worktree: discarded exec/test-T-TEST-doc-010");
-      expect(output).toContain("_release_");
+      expect(output).toMatch(/T-TEST-doc-010[\\/]\d{8}T\d{6}Z-[0-9a-f]{8}\.json/);
       // The worktree and its branch are gone.
       expect(findExecWorktree(repo, worktreeTaskId)).toBeNull();
       expect(() =>
@@ -195,7 +195,7 @@ describe("exec release --reset-worktree", () => {
 
       const output = stdout.join("");
       expect(output).toContain("reset worktree: no worktree or branch for test:T-TEST-doc-010");
-      expect(output).toContain("_release_");
+      expect(output).toMatch(/T-TEST-doc-010[\\/]\d{8}T\d{6}Z-[0-9a-f]{8}\.json/);
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });

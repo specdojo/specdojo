@@ -19,7 +19,6 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
-  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -27,6 +26,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readEventFilesFromDirectory } from "../../src/exec/events.js";
 import { gitEnvironment } from "../../src/exec/worktree.js";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -245,10 +245,10 @@ function run(): void {
 
     // A complete event must be recorded for the task. Events are not committed, so read the
     // working-tree events directory rather than the git index.
-    const events = readdirSync(join(repo, "execution", "exec", "events"));
+    const events = readEventFilesFromDirectory(join(repo, "execution", "exec", "events"));
     assert(
-      events.some((name) => name.includes(`${TASK_ID}_complete`)),
-      `complete event recorded (events: ${events.join(", ")})`,
+      events.some(({ event }) => event.task_id === TASK_ID && event.type === "complete"),
+      `complete event recorded (events: ${events.map((item) => item.path).join(", ")})`,
     );
 
     process.stdout.write("e2e exec run: PASS\n");
