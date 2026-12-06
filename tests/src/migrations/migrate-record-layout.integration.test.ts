@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { collectDocIndexEntries } from "../../../src/docs/doc-index.js";
 import { listStopRecords } from "../../../src/exec/stop-request.js";
 import { readWatchEvents } from "../../../src/exec/watch-scan.js";
 import { listJobRunStatePaths } from "../../../src/job/run-state.js";
@@ -212,10 +213,10 @@ describe("record layout migration", () => {
         join(f.execution, "reports/night-orchestrator/night-orchestrator-20261111T142811Z.md"),
         "utf8",
       ),
-    ).toContain("id: prj-0001:night-orchestrator-report-20261111t142811z\n");
+    ).toContain("id: prj-0001:night-orchestrator-report-20261111t142811594z\n");
     expect(
       readFileSync(join(f.execution, "reports/watch-scan/watch-scan-20261205T150000Z.md"), "utf8"),
-    ).toContain("id: prj-0001:watch-scan-report-20261205t150000z\n");
+    ).toContain("id: prj-0001:watch-scan-report-20261206\n");
     const failure = plan.moves.find((move) => move.kind === "routine-failure")!;
     const record = JSON.parse(readFileSync(join(f.root, failure.to), "utf8"));
     expect(`${record.run_id}.json`).toBe(failure.to.split("/").pop());
@@ -224,6 +225,22 @@ describe("record layout migration", () => {
       splits: [],
       skipped: [],
     });
+  });
+
+  it("keeps the report ids so that wikilinks to the moved reports still resolve", () => {
+    const f = fixture();
+    f.git("-c", "commit.gpgsign=false", "commit", "-q", "-m", "legacy records");
+    const plan = planRecordLayoutMigration(f.root, f.execution, "Asia/Tokyo");
+
+    applyRecordLayoutMigration(f.root, plan);
+
+    const entries = collectDocIndexEntries(f.root, f.root);
+    expect(entries["prj-0001:watch-scan-report-20261206"]).toBe(
+      "execution/reports/watch-scan/watch-scan-20261205T150000Z.md",
+    );
+    expect(entries["prj-0001:night-orchestrator-report-20261111t142811594z"]).toBe(
+      "execution/reports/night-orchestrator/night-orchestrator-20261111T142811Z.md",
+    );
   });
 
   it("refuses to split a watch log with a broken line", () => {

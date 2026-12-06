@@ -3,7 +3,7 @@
 // 移して stage する。commit はしない。何度流しても同じ結果になり、2 回目は移すものが 0 件になる。
 //
 // - Job の状態の JSON: `jobs/runs/<run ID>.json` → その run のディレクトリの `job-run.json`
-// - reports: `<種類>-<ミリ秒付きの時刻>.md`・`<種類>-<日付>.md` → `<種類>-<UTC>.md`（文書 id も合わせる）
+// - reports: `<種類>-<ミリ秒付きの時刻>.md`・`<種類>-<日付>.md` → `<種類>-<UTC>.md`（文書 id は変えない）
 // - routines の failures: `<routine-id>/<UUID>.json` → `<routine-id>/<UTC>-<乱数>.json`（`run_id` も合わせる）
 // - stops: `exec/stops/<UTC>-<対象>.json` → `exec/stops/<対象>/<UTC>-<乱数>.json`
 // - watch の event: `watch/watch-events.jsonl` → `watch/events/<UTC>-<乱数>[-<連番>].json`
@@ -147,17 +147,11 @@ function planReports(
         plan.skipped.push({ path, reason: `unknown report time: ${stamp}` });
         continue;
       }
-      const content = readFileSync(source, "utf8");
-      // 文書 id（`<project>:<種類>-report-<時刻を小文字>`）を、新しい名前の時刻に合わせる。
-      const idPattern = new RegExp(`^(\\s+id:\\s+\\S*-report-)${stamp.toLowerCase()}\\s*$`, "m");
-      const rewritten = idPattern.test(content)
-        ? content.replace(idPattern, `$1${next.toLowerCase()}`)
-        : undefined;
+      // 文書 id は変えない。ファイル名を変えても id を保つ運用で、wikilink が id で引いているため。
       plan.moves.push({
         kind: "report",
         from: path,
         to: posix(relative(repoRoot, join(reports, kind, `${kind}-${next}.md`))),
-        ...(rewritten !== undefined ? { content: rewritten } : {}),
       });
     }
   }
