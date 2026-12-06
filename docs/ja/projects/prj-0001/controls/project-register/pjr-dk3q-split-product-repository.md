@@ -67,6 +67,8 @@ E で分ける範囲と進め方（2026-12-06、利用者の指示で整理）:
 
 - npm のパッケージ名は `specdojo` のまま変えない。導入前の `npx specdojo init`・`npx specdojo@<版> update` が名前で取りに行くこと、利用する側の依存と `specdojo update` の移行の手間、付属品を `@specdojo/*` に置く今の形が広く使われる形であることによる（2026-12-06、利用者の決定）。リポジトリ名 `specdojo-cli` とは別に決め、`package.json` の `repository` を `specdojo-cli` へ向ける。
 
+- `specdojo-cli` のブランチは git flow を軽くした形で管理する。`main`（公開した版）・`develop`（1 本）・`feature/<project-id>/<topic>`・`exec/*` を使い、公開後の急ぎの修正だけ `hotfix/*` を切る。`release/*` は使わず、`develop` から `main` へ取り込んで版を付ける。push の範囲と規範（ブランチの標準）の更新は PEZN E で行う（2026-12-06、利用者の決定）。
+
 ## 5. 採択理由
 
 - 原因（プロダクトとプロジェクトの文書が同じリポジトリに同居し、main に prj-0001 だけが入り、prj-0002 の develop に prj-0001 の古い写しと別の設定が残る）を根から無くせる。SpecDojo が既定とする別リポジトリ構成を自分で使える。

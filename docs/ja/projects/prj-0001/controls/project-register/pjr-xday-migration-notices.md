@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-xday-migration-notices
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T00:11:20Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-06T06:20:13Z"
+  conclusion: notice list / apply と doctor・update の表示を入れ、一時リポジトリで判定・dry-run・起票・2 回目を起票しないことを確かめた。オーケストレーターの定義と skill specdojo-onboarding の変更は利用者の承認のもと feature/prj-0001/notice-orchestrator（34114d8d7a）で反映し、develop へ取り込んだ（cf438d577a）
 ---
 
 # PJR-XDAY 版に付けて配る「移行のお知らせ」を作り、当てはまる project の登録簿に起票できるようにする

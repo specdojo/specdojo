@@ -131,3 +131,16 @@
       from: ""
       to: 決定内容
   previous_event_id: reg_27fd3baa711e4bd790e0048565eb9d86
+- v: 1
+  id: reg_5cc95294bd74450eabd67ca0cfd34b47
+  ts: "2026-12-06T06:19:53Z"
+  action: update
+  actor: SpecDojo
+  from_status: decided
+  to_status: decided
+  reason: section "決定内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 決定内容
+  previous_event_id: reg_10931215c6194ba2baabe560e2318def

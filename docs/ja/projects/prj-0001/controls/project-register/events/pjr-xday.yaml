@@ -96,3 +96,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_a9d9f70f00ca4c6eaeee1a6734b4ed3f
+- v: 1
+  id: reg_1509cca7a8534031aa1935b7647712a1
+  ts: "2026-12-06T06:20:13Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run の成果を完了条件ごとに実物で確かめ、残課題の保護された設定を反映したため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: notice list / apply と doctor・update の表示を入れ、一時リポジトリで判定・dry-run・起票・2 回目を起票しないことを確かめた。オーケストレーターの定義と skill specdojo-onboarding の変更は利用者の承認のもと feature/prj-0001/notice-orchestrator（34114d8d7a）で反映し、develop へ取り込んだ（cf438d577a）
+  previous_event_id: reg_69ad26f85109448da48c83303f2e90c2
