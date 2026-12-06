@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-8FC9",
+  "run_id": "PJR-8FC9-20261206T224445Z-30f1dc86",
+  "stage": {
+    "role": "executor",
+    "actor": "terra-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T22:46:15.048Z",
+    "completed_at": "2026-12-06T22:46:46.522Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [],
+  "attempt_changes": [],
+  "diff_summary": {
+    "files_changed": 0,
+    "summary": ".../PJR-8FC9/20261206T224445Z-30f1dc86/pipeline-state.json     | 10 +++++-----\n 1 file changed, 5 insertions(+), 5 deletions(-)"
+  },
+  "validations": [],
+  "final_message": "移行ツールの実装と検証は未完了。個票・共通規約・運用メモを確認したが、成果物は変更していない。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "カタログのパス書き換えと grade 結果の移動、冪等性と対象外を含む単体テスト、CLI とガイドを実装する。",
+    "prj-0001 に dry-run を実行して件数を個票に記録し、必要な検査を実行する。",
+    "指定の npx コマンドは npm キャッシュのディレクトリ作成に失敗した。運用メモは指定パスから直接確認済み。"
+  ],
+  "block_reason": "executor reported incomplete: 移行ツールの実装と検証は未完了。個票・共通規約・運用メモを確認したが、成果物は変更していない。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-8FC9/20261206T224445Z-30f1dc86/executor.log",
+      "bytes": 65534,
+      "truncated": true
+    }
+  ]
+}
