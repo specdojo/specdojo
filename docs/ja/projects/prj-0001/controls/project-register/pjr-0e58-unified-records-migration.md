@@ -41,6 +41,9 @@ specdojo:
 - `npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。CHANGELOG に書く事項を個票の対応結果に書く。
 
 - 2 回目（2026-12-06）: exec-events の専用ブランチを有効にした project では、1 つの入口の `events` の段が統合ブランチの index に event の移動を stage すると、`register-branch-guard` が commit を止める。専用ブランチを有効にした project では、`events` の段を専用ブランチの worktree で行う（または段を分けて手順を示す）ようにし、案内の文言を直す。PJR-G2CC の 2 回目の直しと同じ扱いにそろえ、専用ブランチを有効にした fixture でテストする。
+- 3 回目（2026-12-07、coderdojo-lessons-specdojo の 0.14.0 への移行の申し送り）:
+  - plan も result も無く evidence（`integrate.log` など）だけがある組（例: `exec/evidence/PJR-BR5A/20261024T113909750Z-5a0bf557/`）を、`migrate-run-records`（と入口の `run-records` 段）が `missing` に出さずに移し、移した後の `exec validate --records-only` が plan・result・evidence の欠けで止まった。plan と result のどちらも無い evidence だけの組も `missing` に理由とともに出し、古い置き場に残す。移さないことと、2 回目の `--dry-run` で `moves` に出ないことをテストで確かめる。
+  - run ID がタスク ID と同じ（時刻を持たない）昔の schedule の run が、`runs/schedule/<タスク ID>/<タスク ID>/` に移り、項目 ID を繰り返すディレクトリになる（申し送りで 7 件、prj-0001 にも 256 件ある）。run ID の規則（`<項目 ID>-<UTC>-<識別子>`）に合わせ、こうした run のディレクトリを `<UTC>-<識別子>`（時刻は result の `started_at` などの記録から、識別子は昔の名前から決まった形で作る）へ移す段を入口に足し、参照を書き換えて stage する。昔の名前でも読めることと、何度流しても同じ結果になることをテストで確かめる。prj-0001 の 256 件を移すのは、統合の後にオーケストレーターが行う。
 
 ## 4. 作業内容
 
