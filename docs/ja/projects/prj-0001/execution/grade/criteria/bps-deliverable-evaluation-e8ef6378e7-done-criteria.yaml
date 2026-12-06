@@ -2,12 +2,12 @@
 id: bps-deliverable-evaluation-grade-criteria
 document: bps-deliverable-evaluation
 path: docs/ja/product/010-business-specs/030-business-model/bps-deliverable-evaluation.md
-graded_at: "2026-11-04T16:38:42.667Z"
-graded_by: flash-high-executor
+graded_at: "2026-12-06T06:26:42.388Z"
+graded_by: opus-review-executor
 content_hash: 4e896f90131ef061ae0441a1d1d4ecf8ca0aac3020907a6b51d0c7751f2a8848
 summary:
-  satisfied: 5
-  unsatisfied: 0
+  satisfied: 4
+  unsatisfied: 1
   total: 5
 criteria:
   - id: DC-001
@@ -15,7 +15,8 @@ criteria:
     roles:
       - BA
     viewpoint: vp-ba-requirements-completeness
-    status: satisfied
+    status: unsatisfied
+    reason: CDFD の P-08-01 が確定する「完了条件ごとの判定」が出力・処理の出力に記述されておらず、出力が業務観点で正確に記述されていない。
   - id: DC-002
     text: プロセスのスコープと業務的妥当性を承認できること
     roles:
