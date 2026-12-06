@@ -172,6 +172,7 @@ describe("validateExecEventRecords", () => {
 // prj-0001 の既存の exec のイベント（約 4,000 件）が v1 の schema を通り、読み替えに頼るものが
 // 決まった集合に閉じていることを確かめる。記録を別リポジトリへ移した後（PJR-S3PZ）は置き場が無く飛ばす。
 const repoRoot = join(import.meta.dirname, "../../..");
+// project-docs-boundary: allow — prj-0001 の実際の記録を確かめ、記録が無いリポジトリでは飛ばす。
 const prj0001Execution = join(repoRoot, "docs/ja/projects/prj-0001/execution");
 const prj0001Events = join(prj0001Execution, "exec/events");
 

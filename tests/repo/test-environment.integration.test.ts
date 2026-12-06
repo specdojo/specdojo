@@ -4,12 +4,12 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import unitConfig from "../vitest.unit.config.js";
-import integrationConfig from "../vitest.integration.config.js";
-import { gitEnvironment } from "../src/shared/git-environment.js";
+import unitConfig from "../../vitest.unit.config.js";
+import integrationConfig from "../../vitest.integration.config.js";
+import { gitEnvironment } from "../../src/shared/git-environment.js";
 
 const tsxLoader = createRequire(import.meta.url).resolve("tsx");
-const catalogModule = new URL("../src/catalog/catalog.ts", import.meta.url).href;
+const catalogModule = new URL("../../src/catalog/catalog.ts", import.meta.url).href;
 
 describe("Vitest の project 環境隔離", () => {
   it.each([
@@ -35,7 +35,7 @@ describe("Vitest の project 環境隔離", () => {
       if (!Array.isArray(setupFiles)) throw new Error("Expected setupFiles to be an array");
       const setupArguments = setupFiles.flatMap((file) => [
         "--import",
-        new URL(`../${file}`, import.meta.url).href,
+        new URL(`../../${file}`, import.meta.url).href,
       ]);
       // 別プロセスへ意図的に未知の project を渡し、実際の setup を test module より先に読む。
       // setup が除去し忘れると resolveCatalogPath が Unknown project で失敗する。

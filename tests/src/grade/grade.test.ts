@@ -1741,6 +1741,32 @@ LEVEL: 4
   });
 });
 
+// grade apply は作業ディレクトリの .specdojo 設定と成果物カタログを読む。リポジトリ自身の
+// project 設定と実文書に頼らないよう、カタログを持たない最小の project 設定を置いた一時ディレクトリで動かす。
+function enterGradeProjectRoot(): { leave: () => void } {
+  const root = mkdtempSync(join(tmpdir(), "specdojo-grade-apply-"));
+  mkdirSync(join(root, ".specdojo"), { recursive: true });
+  writeFileSync(
+    join(root, ".specdojo/specdojo.config.json"),
+    JSON.stringify({
+      version: 1,
+      current_project: "prj-0001",
+      projects: {
+        "prj-0001": { base_path: "docs/ja/projects/prj-0001", execution_path: "execution" },
+      },
+    }),
+    "utf8",
+  );
+  const previous = process.cwd();
+  process.chdir(root);
+  return {
+    leave: () => {
+      process.chdir(previous);
+      rmSync(root, { recursive: true, force: true });
+    },
+  };
+}
+
 describe("grade done_criteria for deliverables", () => {
   const deliverablePath = "docs/ja/specdojo/rulebooks/pm-quality-management-plan-rulebook.md";
   const doneCriteria: GradeDoneCriterion[] = [
@@ -2145,13 +2171,14 @@ DC-002: unsatisfied: 承認時点の記載がない。
   });
 
   it("writes the latest result sidecar without changing the deliverable", async () => {
-    const directory = "logs/grade-apply-sidecar-test";
+    const root = enterGradeProjectRoot();
+    const directory = "grade-apply-sidecar-test";
     const documentPath = `${directory}/example-doc.md`;
     const resultsDirectory = `${directory}/results`;
     const criteriaDirectory = `${directory}/criteria`;
-    mkdirSync(directory, { recursive: true });
-    writeFileSync(documentPath, deliverableMarkdown, "utf8");
     try {
+      mkdirSync(directory, { recursive: true });
+      writeFileSync(documentPath, deliverableMarkdown, "utf8");
       const before = readFileSync(documentPath, "utf8");
       const changed = await applyGradeSubmission({
         submission: {
@@ -2178,18 +2205,19 @@ DC-002: unsatisfied: 承認時点の記載がない。
         `content_hash: ${createHash("sha256").update(before).digest("hex")}`,
       );
     } finally {
-      rmSync(directory, { recursive: true, force: true });
+      root.leave();
     }
   });
 
   it("carries severity by the canonical English message, not the Japanese display text", async () => {
-    const directory = "logs/grade-canonical-message-test";
+    const root = enterGradeProjectRoot();
+    const directory = "grade-canonical-message-test";
     const documentPath = `${directory}/example-doc.md`;
     const resultsDirectory = `${directory}/results`;
-    mkdirSync(directory, { recursive: true });
-    writeFileSync(documentPath, deliverableMarkdown, "utf8");
     const canonical = "The approval timing is missing.";
     try {
+      mkdirSync(directory, { recursive: true });
+      writeFileSync(documentPath, deliverableMarkdown, "utf8");
       const base: GradeSubmission = {
         rubric: "grade-rubric-v1",
         documents: [
@@ -2257,7 +2285,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
         message_ja: "承認時点がありません。",
       });
     } finally {
-      rmSync(directory, { recursive: true, force: true });
+      root.leave();
     }
   });
 });

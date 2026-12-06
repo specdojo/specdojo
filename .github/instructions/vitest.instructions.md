@@ -20,6 +20,7 @@ applyTo: "tests/**/*.test.ts"
 - 単体テストのファイル名は `*.test.ts`、実 Git リポジトリ・worktree・CLI 子プロセスを使う統合テストは `*.integration.test.ts` とし、`*.spec.ts` は使わない。
 - 実 agent（claude CLI など）を呼ぶテストは `*.agent.test.ts` とし、`npm test` に入れず `vitest.agent.config.ts` で任意に流す。
 - テスト対象の本番コードのパスが分かるように、`tests/` 配下のディレクトリ構造を対応させる。
+- 本番コードのファイルと 1 対 1 に対応しない、リポジトリ全体の決まりを確かめる横断テスト（配布物の中身、テストの環境の隔離、Vitest 設定、テストが project の文書を読まないことなど）は `tests/repo/` に置く。`tests/` 直下にテストファイルを置かない。
 - テストデータや fixture を分ける場合は、関連するテストに近い `tests/` 配下へ置く。
 - 同じ対象の単体テストと統合テストが混在する場合は、純粋な解析・整形・選択ロジックを `*.test.ts`、実プロセスや実 Git を必要とする契約を `*.integration.test.ts` へ分離する。
 
@@ -32,6 +33,7 @@ packages/docs-lint/src/validate-md-content.ts
 tests/packages/docs-lint/validate-md-content.test.ts
 scripts/validate-templates.ts
 tests/scripts/validate-templates.test.ts
+tests/repo/package-distribution.integration.test.ts
 ```
 
 ## 3. import と Vitest API

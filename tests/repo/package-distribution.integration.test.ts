@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync }
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { gitEnvironment } from "../src/shared/git-environment.js";
+import { gitEnvironment } from "../../src/shared/git-environment.js";
 
 // PJR-W008: after PJR-DK3Q the npm package is built in the product repository (specdojo-cli) and
 // the project documents live in the project repository (specdojo-specdojo). Pack the package the

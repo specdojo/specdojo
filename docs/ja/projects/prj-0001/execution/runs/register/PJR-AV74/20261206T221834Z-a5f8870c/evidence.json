@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-AV74",
+  "run_id": "PJR-AV74-20261206T221834Z-a5f8870c",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T22:19:48.139Z",
+    "completed_at": "2026-12-06T22:29:01.197Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": ".github/instructions/vitest.instructions.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-av74-split-test-and-check-targets.md",
+      "status": "M"
+    },
+    {
+      "path": "tests/docs/specdojo/schemas/sch-strategy-schema.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/docs-site/chat.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/project-docs-boundary.test.ts",
+      "status": "D"
+    },
+    {
+      "path": "tests/package-distribution.integration.test.ts -> tests/repo/package-distribution.integration.test.ts",
+      "status": "RM"
+    },
+    {
+      "path": "tests/test-environment.integration.test.ts -> tests/repo/test-environment.integration.test.ts",
+      "status": "RM"
+    },
+    {
+      "path": "tests/vitest-config.test.ts -> tests/repo/vitest-config.test.ts",
+      "status": "RM"
+    },
+    {
+      "path": "tests/src/docs/doc-index-schema.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/event-records.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/grade/grade.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "vitest.unit.config.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/fixtures/chat/renderer-parity.json",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/doc-index/extension-read-keys.json",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-launch.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/helpers/chat-renderer-suite.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/chat.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/doc-index-contract.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/repo/project-docs-boundary.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": ".github/instructions/vitest.instructions.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-av74-split-test-and-check-targets.md",
+      "status": "M"
+    },
+    {
+      "path": "tests/docs/specdojo/schemas/sch-strategy-schema.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/docs-site/chat.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/project-docs-boundary.test.ts",
+      "status": "D"
+    },
+    {
+      "path": "tests/package-distribution.integration.test.ts -> tests/repo/package-distribution.integration.test.ts",
+      "status": "RM"
+    },
+    {
+      "path": "tests/test-environment.integration.test.ts -> tests/repo/test-environment.integration.test.ts",
+      "status": "RM"
+    },
+    {
+      "path": "tests/vitest-config.test.ts -> tests/repo/vitest-config.test.ts",
+      "status": "RM"
+    },
+    {
+      "path": "tests/src/docs/doc-index-schema.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/exec/event-records.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/grade/grade.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "vitest.unit.config.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/fixtures/chat/renderer-parity.json",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/doc-index/extension-read-keys.json",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-launch.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/helpers/chat-renderer-suite.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/chat.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/doc-index-contract.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/repo/project-docs-boundary.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 19,
+    "summary": ".github/instructions/vitest.instructions.md        |   2 +\n .../pjr-av74-split-test-and-check-targets.md       |  52 +++-\n .../20261206T221834Z-a5f8870c/pipeline-state.json  |  10 +-\n .../specdojo/schemas/sch-strategy-schema.test.ts   |   5 +-\n tests/packages/docs-site/chat.test.ts              | 314 +--------------------\n tests/project-docs-boundary.test.ts                |  70 -----\n .../package-distribution.integration.test.ts       |   2 +-\n .../test-environment.integration.test.ts           |  10 +-\n tests/{ => repo}/vitest-config.test.ts             |  12 +-\n tests/src/docs/doc-index-schema.test.ts            |  13 +-\n tests/src/exec/event-records.test.ts               |   1 +\n tests/src/grade/grade.test.ts                      |  44 ++-\n vitest.unit.config.ts                              |   1 +\n 13 files changed, 127 insertions(+), 409 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/repo tests/packages tests/src/docs/doc-index-schema.test.ts tests/src/grade tests/src/exec/event-records.test.ts",
+      "status": "passed",
+      "summary": "変更に関わる単体テスト 50 ファイル・633 件が通った（全件は親の test-unit で確かめる）"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.docs.config.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts",
+      "status": "passed",
+      "summary": "12 件が fixture の strategy で通った"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc -p tsconfig.test.json --noEmit",
+      "status": "passed",
+      "summary": "tests の型エラーなし（全体は親の typecheck で確かめる）"
+    },
+    {
+      "source": "executor",
+      "command": "npx eslint tests/repo tests/helpers/chat-renderer-suite.ts tests/packages/docs-site/chat.test.ts tests/packages/vscode-specdojo tests/src/docs/doc-index-schema.test.ts tests/src/grade/grade.test.ts tests/docs/specdojo/schemas/sch-strategy-schema.test.ts tests/src/exec/event-records.test.ts",
+      "status": "passed",
+      "summary": "変更したテストにエラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check .github/instructions/vitest.instructions.md vitest.unit.config.ts tests/packages tests/fixtures/chat tests/fixtures/doc-index tests/fixtures/project-docs tests/repo tests/helpers",
+      "status": "passed",
+      "summary": "整形の差分なし（個票と新しいファイルは prettier --write を当てた）"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "個票を含む履歴ファイルがすべて valid"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AV74/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AV74/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AV74/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AV74/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 53 problems (0 errors, 53 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-av74-split-test-and-check-targets\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: high\n  difficulty: hard\n  owner: DEV\n  registered_at: \"2026-12-06T22:16:43Z\"\n  due_on: \"2026-12-08\"\n  derived_from:\n    - PJR-R2R4\n---\n\n# PJR-AV74 分けた後の検査とテストの実行先を整える（試しで残った 4 件を含む）\n\n## 1. 概要\n\nPJ\n… output omitted …\non.test.ts` の拡張との結合は本項目では扱っていない。\n- `@specdojo/docs-lint` に `lint-changed`・`mermaid`・`d2` を足す項目を起こすか、利用者の判断が要る。\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-r2r4-pre-split-audit|PJR-R2R4]]: BRK-01〜04・BRK-07・NAM-09 の出どころ。\n- \\[\\[prj-0001:pjr-ww5x-split-config-sync-ci|PJR-WW5X]]: 設定の案と境界の検査の元。\n- \\[\\[prj-0001:pjr-s3pz-move-to-split-repos|PJR-S3PZ]]: 設定の案を反映する移行の項目。\n- \\[\\[prj-0001:pjr-3eyp-vscode-extension-split-prep|PJR-3EYP]]: 拡張のテストを移す先の項目。\n- \\[\\[prj-0001:pm-orchestrator-playbook|運用メモ]]: 切り替え表の対象。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: tests/fixtures/chat/renderer-parity.json, tests/fixtures/doc-index/extension-read-keys.json, tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-launch.yaml, tests/helpers/chat-renderer-suite.ts, vitest.unit.config.ts): exit 0: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AV74\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.\n… output omitted …\n\":\"yaml-pages-build\",\"duration_ms\":2020,\"event_loop_delay_max_ms\":4}\n{\"event\":\"worktree-operation-timing\",\"at\":\"2026-12-06T22:30:24.988Z\",\"operation\":\"fixture\",\"duration_ms\":2,\"event_loop_delay_max_ms\":0}\n{\"even…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: tests/fixtures/chat/renderer-parity.json, tests/fixtures/doc-index/extension-read-keys.json, tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-launch.yaml, tests/helpers/chat-renderer-suite.ts, vitest.unit.config.ts"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AV74/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AV74/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: tests/fixtures/chat/renderer-parity.json, tests/fixtures/doc-index/extension-read-keys.json, tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-launch.yaml, tests/helpers/chat-renderer-suite.ts, vitest.unit.config.ts): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-AV74\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (75 tests) 297ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":297}\n[p\n… output omitted …\n, resolved to /tmp/specdojo-repo-resolver-Y0B8af/app2). Operations using this repository will fail.\nWARN: projects.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-r…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: tests/fixtures/chat/renderer-parity.json, tests/fixtures/doc-index/extension-read-keys.json, tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-launch.yaml, tests/helpers/chat-renderer-suite.ts, vitest.unit.config.ts"
+      }
+    }
+  ],
+  "final_message": "完了条件 1〜6 の作業を終えた。BRK-01 の 2 テストを fixture と一時ディレクトリへ切り離し、境界の検査を複数引数の join と任意の root 変数名に広げて検出・許可のテストケースを足した。docs-site の chat・doc-index テストから拡張の import を共有 helper と fixture へ寄せ、横断テスト 4 件を tests/repo/ へ移して vitest の記述ルールに置き場を書いた。設定の案（BRK-02・03・04・07）は個票の対応結果に書いた。完了条件 7 の試しの流し直しは、統合の後にオーケストレーターが行う。",
+  "completion_status": "complete",
+  "handoff": [
+    "完了条件 7: 統合の後にオーケストレーターが tmp/orchestrator/staging-trial.sh を流し直す。specdojo-cli の振り分けから packages/vscode-specdojo に加えて tests/packages/vscode-specdojo/（拡張のテスト 3 件。PJR-3EYP で拡張へ移る）も外し、root の tsconfig.json から拡張の参照を外し、.specdojo/index-config.yaml を `locales: [ja, en]` だけに、specdojo.config.json を tests/fixtures/project-docs/specdojo-cli.config.json（`projects: {}`）にして流す。",
+    "specdojo-cli の設定の案（BRK-02）: .specdojo/index-config.yaml は `locales: [ja, en]` だけにする（`nested_id_files` の pm-review-viewpoints は specdojo-specdojo に残す）。specdojo.config.json は tests/fixtures/project-docs/specdojo-cli.config.json を使う。projects が空なら specdojo build は yaml-pages build と index build だけを流す（src/build/build.ts の `isStepApplicable`）ため、試しの docs:build を止めた exec refresh の失敗は起きない。コードを読んで判断しただけで、実行はしていない。",
+    "specdojo-specdojo の .remarkrc.yaml の案（BRK-02）: plugins を @specdojo/docs-lint/remark/no-unescaped-angle-placeholder と @specdojo/docs-lint/remark/frontmatter-ajv2020 に替える。`schemaRules` は docs/ja/projects/** を対象にする規則だけを残す。schema は入れた specdojo パッケージから解決される（`resolveSpecdojoAssetPath`）ため、specdojo と @specdojo/docs-lint を devDependencies に入れる。remark-md-content は入れない。",
+    "`parent_validations` の案（BRK-03）: specdojo-specdojo の exec-defaults.yaml で、project には lint-md-changed・lint-fm-changed・lint-md・lint-fm・validate-schema を置く。repo: cli には lint-ts・typecheck・test-unit・test-integration・test-docs に加えて lint-md-changed・lint-fm-changed・lint-mermaid・lint-d2・validate-schema を置く（paths は cli 側のパスとして使い、docs/*/projects/*/0*/**/*.md は外す）。PJR-WW5X の案の repo: core は cli に読み替える。",
+    "tools/lint-*.mjs の代わり（BRK-03）: @specdojo/docs-lint に lint-changed・mermaid・d2 のサブコマンドを足す項目を起こすのを推す。起こすかは利用者の判断が要る。入るまでは project の lint:md:changed・lint:fm:changed を node_modules の specdojo-docs-lint へ変えたファイルを渡す script で代え、project 文書の lint-mermaid・lint-d2 は割り当てない。",
+    "`post_integration` と trace touched の案（BRK-04）: specdojo-specdojo の exec-defaults.yaml から `post_integration` を外し、dist は specdojo-cli の post-merge hook（tools/build-if-stale.mjs）と `repos[].setup.build` で保つ。trace touched は日次の rtn-trace-stale-report を主にし、trace-touched.yml と hook の検査は両方のリポジトリから外す。",
+    "BRK-07 の切り替え表は個票の対応結果（設定の案）にある。catalog-validate-if-configured.mjs・check-*-push.mjs・check-evidence-secrets.yml・`orch:*` と `vscode:*` の scripts・運用メモの `npm start --`（6 か所）と `node dist/specdojo.js`（1 か所）・.claude/settings.json の許可が対象。.github/workflows/ と .claude/settings.json は読めない設定だったため、監査の記載をもとに書いた。",
+    "PJR-3EYP への申し送り: tests/packages/vscode-specdojo/ の 3 件を拡張へ移すとき、tests/helpers/chat-renderer-suite.ts と tests/fixtures/chat/・tests/fixtures/doc-index/ の写しも持っていく。tests/src/exec/worktree.integration.test.ts の拡張との結合は本項目では扱っていない。",
+    "完了条件に無い追加: prj-0001 の実際の記録を意図して読み、記録が無ければ飛ぶ tests/src/exec/event-records.test.ts が新しい検出に引っかかったため、`project-docs-boundary: allow` の目印と理由で除外できるようにした。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-AV74/20261206T221834Z-a5f8870c/executor.log",
+      "bytes": 9686,
+      "truncated": false
+    }
+  ]
+}

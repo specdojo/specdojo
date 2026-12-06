@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import agentConfig from "../vitest.agent.config.js";
-import integrationConfig from "../vitest.integration.config.js";
-import unitConfig from "../vitest.unit.config.js";
-import { TEST_GIT_SETUP_FILE } from "./helpers/git-environment.js";
+import agentConfig from "../../vitest.agent.config.js";
+import integrationConfig from "../../vitest.integration.config.js";
+import unitConfig from "../../vitest.unit.config.js";
+import { TEST_GIT_SETUP_FILE } from "../helpers/git-environment.js";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -24,7 +24,7 @@ describe("vitest config", () => {
     vi.stubEnv("SPECDOJO_PROJECT", "prj-0002");
     vi.resetModules();
 
-    await import("./setup/git-environment.js");
+    await import("../setup/git-environment.js");
 
     expect(process.env.SPECDOJO_PROJECT).toBeUndefined();
   });
@@ -33,7 +33,7 @@ describe("vitest config", () => {
     // 設定は読み込みのときに VITEST_MAX_WORKERS を読むため、値を決めてから読み込み直す。
     vi.stubEnv("VITEST_MAX_WORKERS", value);
     vi.resetModules();
-    return (await import("../vitest.config.js")).default;
+    return (await import("../../vitest.config.js")).default;
   }
 
   it("runs unit and integration projects with two workers by default", async () => {
