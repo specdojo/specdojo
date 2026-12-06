@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-06T09:43:35.639Z",
-    "completed_at": "2026-12-06T09:45:32.199Z",
+    "started_at": "2026-12-06T09:57:09.492Z",
+    "completed_at": "2026-12-06T09:57:23.120Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -39,52 +39,20 @@
   ],
   "attempt_changes": [
     {
-      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-nn3c-cli-stability-labels.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/references/command-reference.md",
-      "status": "M"
-    },
-    {
-      "path": "src/specdojo.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/commands/cli-program.ts",
-      "status": "??"
-    },
-    {
-      "path": "src/shared/command-stability.ts",
-      "status": "??"
-    },
-    {
       "path": "tests/src/shared/command-stability.test.ts",
       "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 6,
-    "summary": ".../pjr-nn3c-cli-stability-labels.md               | 38 +++++++++--\n .../20261206T094143Z-276d6f50/pipeline-state.json  | 10 +--\n docs/ja/specdojo/references/command-reference.md   | 44 +++++++++++++\n src/specdojo.ts                                    | 75 +---------------------\n 4 files changed, 84 insertions(+), 83 deletions(-)"
+    "summary": ".../pjr-nn3c-cli-stability-labels.md               | 38 +++++++++--\n .../20261206T094143Z-276d6f50/pipeline-state.json  | 39 +++++------\n .../PJR-NN3C/20261206T094143Z-276d6f50/plan.md     |  7 ++\n docs/ja/specdojo/references/command-reference.md   | 44 +++++++++++++\n src/specdojo.ts                                    | 75 +---------------------\n 5 files changed, 106 insertions(+), 97 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npx vitest run tests/src/shared/command-stability.test.ts tests/src/cli-verb-taxonomy.test.ts",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/shared/command-stability.test.ts",
       "status": "passed",
-      "summary": "2 ファイル 28 件が通過"
-    },
-    {
-      "source": "executor",
-      "command": "npx eslint src/shared/command-stability.ts src/commands/cli-program.ts src/specdojo.ts tests/src/shared/command-stability.test.ts",
-      "status": "passed",
-      "summary": "エラーなし"
-    },
-    {
-      "source": "executor",
-      "command": "npx prettier --write src/shared/command-stability.ts src/commands/cli-program.ts src/specdojo.ts tests/src/shared/command-stability.test.ts docs/ja/specdojo/references/command-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-nn3c-cli-stability-labels.md",
-      "status": "passed",
-      "summary": "対象ファイルを整形した"
+      "summary": "1 file, 6 tests passed"
     },
     {
       "id": "lint-ts",
@@ -128,21 +96,21 @@
       "source": "runner",
       "command": "npm run lint:mermaid",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8932 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8934 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
     },
     {
       "id": "lint-d2",
       "source": "runner",
       "command": "npm run lint:d2",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8932 file(s), 49 diagram(s), 49 passed, 0 error"
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8934 file(s), 49 diagram(s), 49 passed, 0 error"
     },
     {
       "id": "test-docs",
       "source": "runner",
       "command": "npm run test:docs",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-NN3C\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ t\n… output omitted …\n.07s (tests 43%, transform 42%, import 12%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-NN3C\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-site/kata-staging.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/spe\n… output omitted …\n.70s (tests 61%, import 19%, transform 18%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
     },
     {
       "id": "test-integration",
@@ -273,11 +241,11 @@
       "id": "test-unit",
       "source": "runner",
       "command": "npm run test:unit",
-      "status": "failed",
-      "summary": "related tests only (8 of 318 test files depend on the changed files): exit 1: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/src/exec/post-integration.test.ts tests/src/exec/related-tests.test.ts tests/src/exec/reporter.test.ts tests/src/register/external-project.test.ts tests/src/shared/command-stability.test.ts tests/src/shared/dist-freshness.test.ts tests/src/shared/platform-spawn.test.ts tests/src/shared/spawn-self.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-NN3C\n\n[parent-validation:test\n… output omitted …\nutine\": \"experimental\",\n-   \"schedule\": \"experimental\",\n-   \"test-docs\": \"experimental\",\n-   \"trace\": \"experimental\",\n-   \"update\": \"stable\",\n-   \"watch\": \"experimental\",\n-   \"where\": \"experimental\",\n-   \"yaml-pages\": \"experimental\",\n  }\n\n ❯ tests/src/shared/command-stability.test.ts:45:20\n     43|     const actual = readReferenceTable();\n     44|\n     45|     expect(actual).toEqual(commandStability);\n       |      …",
+      "status": "passed",
+      "summary": "related tests only (8 of 319 test files depend on the changed files): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts tests/src/exec/post-integration.test.ts tests/src/exec/related-tests.test.ts tests/src/exec/reporter.test.ts tests/src/register/external-project.test.ts tests/src/shared/command-stability.test.ts tests/src/shared/dist-freshness.test.ts tests/src/shared/platform-spawn.test.ts tests/src/shared/spawn-self.test.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-NN3C\n\n[parent-validation:test\n… output omitted …\n59:12\n   Duration  1.07s (import 40%, transform 30%, tests 22%, setup 7%, worker 1%)\n\n\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register-unit-fpNF2d/target). Operations using this external project will fail.\nWARN: external_projects.customer.path \"../target\" does not exist (project_id \"target\", resolved to /tmp/specdojo-external-register…",
       "test_selection": {
         "mode": "related",
-        "reason": "8 of 318 test files depend on the changed files",
+        "reason": "8 of 319 test files depend on the changed files",
         "selected_tests": [
           "tests/src/exec/post-integration.test.ts",
           "tests/src/exec/related-tests.test.ts",
@@ -362,6 +330,7 @@
           "tests/src/devcontainer/host-script.test.ts",
           "tests/src/devcontainer/scaffold.test.ts",
           "tests/src/docs/deliverables-reference-kata.test.ts",
+          "tests/src/docs/doc-index-schema.test.ts",
           "tests/src/docs/doc-index.test.ts",
           "tests/src/docs/index-command.test.ts",
           "tests/src/docs/repo-doc-ids.test.ts",
@@ -603,26 +572,51 @@
       }
     }
   ],
-  "final_message": "CLI のコマンドの stable / experimental 区分の正本（src/shared/command-stability.ts）を作り、createProgram() で --help に [stable] / [experimental] を表示するようにした。コマンドリファレンスに区分の表を足し、正本との一致をテストで確かめる。個票の作業内容と対応結果（区分の一覧、警告を出さない理由、CHANGELOG 事項）を記入した。",
-  "completion_status": "complete",
-  "handoff": [
-    "区分は PJR-9KF7 の案のまま。案に名前のなかった where・doctor・config などは「ほかは experimental」に従って入れており、日常で使うため PJR-XFVY で stable に上げる余地がある（_ASSUMPTION_）。",
-    "オプション単位の区分の例外（optionStability）は 0 件で始めた。確定は PJR-XFVY。",
-    "experimental のコマンドを使ったときの警告は出さない。標準出力・標準エラーの追加が agent・hook・CI の出力解析を壊しうるため。警告が要る場合は PJR-XFVY で決める。",
-    "CHANGELOG の追加事項は個票の対応結果 5.4 に記載した。CHANGELOG 自体は編集していない。",
-    "npm test 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。"
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-nn3c-cli-stability-labels.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-nn3c-cli-stability-labels.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/references/command-reference.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "reason": ""
+    },
+    {
+      "target": "src/specdojo.ts",
+      "status": "changed",
+      "path": "src/specdojo.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/commands/cli-program.ts",
+      "status": "changed",
+      "path": "src/commands/cli-program.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/shared/command-stability.ts",
+      "status": "changed",
+      "path": "src/shared/command-stability.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/shared/command-stability.test.ts",
+      "status": "changed",
+      "path": "tests/src/shared/command-stability.test.ts",
+      "reason": ""
+    }
   ],
+  "final_message": "リファレンス表を読むテストの正規表現が prettier の整形後の空白を許していなかったため、空白を許す形に修正した。command-stability.test.ts は 6 件すべて通った。",
+  "completion_status": "complete",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NN3C/20261206T094143Z-276d6f50/executor.log",
-      "bytes": 4302,
-      "truncated": false
-    },
-    {
-      "kind": "parent-validation-output",
-      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NN3C/20261206T094143Z-276d6f50/parent-validation-attempt-1-test-unit.log",
-      "bytes": 5335,
+      "bytes": 2140,
       "truncated": false
     }
   ]

@@ -51,6 +51,50 @@ specdojo where playbook --project prj-0001
 
 `specdojo playbook scaffold --project <id>` は、`where playbook` が表示するパスへ、運用メモの template（`pm-orchestrator-playbook-template`）から雛形を作ります。`_PROJECT_ID_` と `_PROJECT_NAME_` はプロジェクト ID に置き換え、残りの `_TODO_` は利用者が埋めます。既存のファイルは上書きせず失敗します。`--dry-run` で書かずに内容を表示します。章立ての決まりは [[specdojo:pm-orchestrator-playbook-rulebook|運用メモの rulebook]] を参照します。
 
+### 1.3. 安定度の区分（stable / experimental）
+
+コマンドは、約束ごとの安定度で 2 つに分けます。`--help` のコマンド一覧と各コマンドの説明の末尾に `[stable]` か `[experimental]` を付けます。表にサブコマンドの経路がないものは、親のコマンドと同じ区分です。オプションは、属するコマンドと同じ区分とし、異なるものだけを正本（`src/shared/command-stability.ts` の `optionStability`）に書いて、そのオプションの説明にも印を付けます。現在、区分が異なるオプションはありません。
+
+- stable: 互換を壊す変更には、移行の道（`notice` か移行のコマンド）を付けます。
+- experimental: 運用の形がまだ動いているため、次の版で名前・オプション・出力が変わることがあります。使っても警告は出しません。
+
+初期値は PJR-9KF7 の案です。確定は PJR-XFVY で行います。この表は `src/shared/command-stability.ts` の `commandStability` と一致することをテストで確かめます。
+
+| コマンド             | 区分         |
+| -------------------- | ------------ |
+| `build`              | stable       |
+| `catalog validate`   | stable       |
+| `exec run`           | stable       |
+| `init`               | stable       |
+| `kata`               | stable       |
+| `register`           | stable       |
+| `update`             | stable       |
+| `agent`              | experimental |
+| `catalog`            | experimental |
+| `config`             | experimental |
+| `dashboard`          | experimental |
+| `deliverable`        | experimental |
+| `devcontainer`       | experimental |
+| `doctor`             | experimental |
+| `exec`               | experimental |
+| `git`                | experimental |
+| `grade`              | experimental |
+| `guarded-push`       | experimental |
+| `index`              | experimental |
+| `job`                | experimental |
+| `night-orchestrator` | experimental |
+| `notice`             | experimental |
+| `orchestrator`       | experimental |
+| `playbook`           | experimental |
+| `project`            | experimental |
+| `routine`            | experimental |
+| `schedule`           | experimental |
+| `test-docs`          | experimental |
+| `trace`              | experimental |
+| `watch`              | experimental |
+| `where`              | experimental |
+| `yaml-pages`         | experimental |
+
 ## 2. init / config / project
 
 | コマンド          | 用途                                                                                                                | 例                                        |
