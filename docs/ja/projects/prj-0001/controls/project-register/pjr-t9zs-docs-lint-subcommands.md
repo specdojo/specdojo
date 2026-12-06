@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T22:50:36Z"
   due_on: "2026-12-08"
-  block_reason: "parent validation failed: lint-mermaid, test-integration, test-unit"
   derived_from:
     - PJR-AV74
 ---

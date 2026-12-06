@@ -128,3 +128,19 @@
       from: "-"
       to: "parent validation failed: lint-mermaid, test-integration, test-unit"
   previous_event_id: reg_2de83f93738944e89989ef8509568762
+- v: 1
+  id: reg_71d484548d29498f8d855865c8f41ed4
+  ts: "2026-12-06T23:15:18Z"
+  action: start
+  actor: sonnet-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: reporter resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: lint-mermaid, test-integration, test-unit"
+      to: "-"
+  previous_event_id: reg_dc317f0391b94785912c0c5df4b36d98
