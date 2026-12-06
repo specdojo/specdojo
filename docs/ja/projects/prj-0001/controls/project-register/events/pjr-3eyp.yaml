@@ -118,3 +118,19 @@
       from: "parent validation failed: lint-md-changed"
       to: "-"
   previous_event_id: reg_e0ae9c94fd444c059f26ffb4d12355ca
+- v: 1
+  id: reg_5a89ca3d63f04f018adc12b69c707771
+  ts: "2026-12-06T14:00:40Z"
+  action: wait
+  actor: sonnet-reporter
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/plan.md"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/plan.md"
+  previous_event_id: reg_b47cb94a734e4682971087395c8e099d
