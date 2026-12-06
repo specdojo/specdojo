@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-QY7M",
+  "run_id": "PJR-QY7M-20261206T121241Z-b6721a86",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T12:13:53.338Z",
+    "completed_at": "2026-12-06T12:15:47.629Z",
+    "exit_code": 0,
+    "attempts": 2
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-qy7m-docs-tree-code-and-schemas.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/specdojo/lib/yaml-metadata.cjs",
+      "status": "D"
+    },
+    {
+      "path": "packages/docs-lint/src/deliverable-type.cjs",
+      "status": "M"
+    },
+    {
+      "path": "src/kata/command.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/document-metadata.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/template-resolution.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/package-distribution.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/grade/yaml.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/kata/command.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "lib/yaml-metadata.cjs",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-qy7m-docs-tree-code-and-schemas.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/specdojo/lib/yaml-metadata.cjs",
+      "status": "D"
+    },
+    {
+      "path": "packages/docs-lint/src/deliverable-type.cjs",
+      "status": "M"
+    },
+    {
+      "path": "src/kata/command.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/document-metadata.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/shared/template-resolution.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/package-distribution.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/grade/yaml.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/kata/command.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "lib/yaml-metadata.cjs",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 11,
+    "summary": ".../pjr-qy7m-docs-tree-code-and-schemas.md         | 19 ++++++++++++-----\n .../20261206T121241Z-b6721a86/pipeline-state.json  | 10 ++++-----\n docs/ja/specdojo/guides/docs-structure-guide.md    |  2 ++\n docs/specdojo/lib/yaml-metadata.cjs                |  7 -------\n packages/docs-lint/src/deliverable-type.cjs        |  4 ++--\n src/kata/command.ts                                |  4 ++--\n src/shared/document-metadata.ts                    |  2 +-\n src/shared/template-resolution.ts                  | 14 ++++++++++---\n tests/package-distribution.integration.test.ts     |  1 +\n tests/src/grade/yaml.test.ts                       |  2 +-\n tests/src/kata/command.test.ts                     | 24 ++++++++++++++++++++++\n 11 files changed, 63 insertions(+), 26 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "型エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/kata tests/src/grade/yaml.test.ts tests/packages/docs-lint/deliverable-type.test.ts",
+      "status": "passed",
+      "summary": "4 ファイル 127 件が通過"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/specdojo/guides/docs-structure-guide.md src/kata/command.ts src/shared/template-resolution.ts tests/src/kata/command.test.ts",
+      "status": "passed",
+      "summary": "整形済み。個票は --write で整形した"
+    }
+  ],
+  "rate_limit_events": [
+    {
+      "action": "fallback",
+      "trigger": "rate_limit",
+      "from_actor": "neon-executor",
+      "to_actor": "sonnet-executor",
+      "resumed_at": "2026-12-06T12:14:04.311Z"
+    }
+  ],
+  "final_message": "yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に \"lib\" を足す編集が権限で拒否され、配布物に lib が入らない。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "人間または権限のある担当が package.json の files に \"lib\" を追加する（templates の直前）。追加するまで tests/package-distribution.integration.test.ts の lib/yaml-metadata.cjs の確認が失敗し、npm pack の配布物に lib が入らず、導入先の CLI が document-metadata.ts の require で失敗する。",
+    "CHANGELOG の Unreleased に書く事項: yaml-metadata.cjs を docs/specdojo/lib/ からリポジトリ直下の lib/ へ移した。docs/<locale>/specdojo/schemas の schema を kata_locale の言語ごとの variant として扱う。",
+    "置き場の案と理由は個票の対応結果に記載済み。"
+  ],
+  "block_reason": "executor reported incomplete: yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に \"lib\" を足す編集が権限で拒否され、配布物に lib が入らない。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/executor.log",
+      "bytes": 3751,
+      "truncated": false
+    }
+  ]
+}
