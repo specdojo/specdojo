@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-gwqj-grade-run-stop-signal
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   owner: DEV
   registered_at: "2026-12-06T04:38:37Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-06T06:27:20Z"
+  conclusion: 実物の grade run（opus、3 本）で 1 本目の評価中に exec stop --grade を出し、1 本目を終えて取り込み（01c07a0796）、残り 2 本を示して終了コード 76 で止まり、worktree と停止の要求が片付くことを確かめた。2 本の試しでは評価中の最後の文書を終えて取り込むことを確かめた（980d747700）
   derived_from:
     - PJR-SG6X
 ---

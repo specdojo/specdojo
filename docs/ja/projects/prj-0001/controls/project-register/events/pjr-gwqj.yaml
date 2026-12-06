@@ -77,3 +77,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ff79e3fb1c3542b0ab87f2912bd3bec8
+- v: 1
+  id: reg_0897be551ff04516a90aea2f94b6bf35
+  ts: "2026-12-06T06:27:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件を実装・テスト・実物の grade run で確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 実物の grade run（opus、3 本）で 1 本目の評価中に exec stop --grade を出し、1 本目を終えて取り込み（01c07a0796）、残り 2 本を示して終了コード 76 で止まり、worktree と停止の要求が片付くことを確かめた。2 本の試しでは評価中の最後の文書を終えて取り込むことを確かめた（980d747700）
+  previous_event_id: reg_c128245249194cb79eee7a4f8e8522d5
