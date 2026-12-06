@@ -65,6 +65,8 @@ E で分ける範囲と進め方（2026-12-06、利用者の指示で整理）:
 - VS Code の拡張（`vscode-specdojo`）は後の段階で別のリポジトリに分ける。その前に `.specdojo/doc-index.json` の形を schema にする。
 - 時期は v0.20.0 の前とする。それまでのしのぎは案 A（prj-0002 は main の取り込みで設定を prj-0002 側から採る）とする。
 
+- npm のパッケージ名は `specdojo` のまま変えない。導入前の `npx specdojo init`・`npx specdojo@<版> update` が名前で取りに行くこと、利用する側の依存と `specdojo update` の移行の手間、付属品を `@specdojo/*` に置く今の形が広く使われる形であることによる（2026-12-06、利用者の決定）。リポジトリ名 `specdojo-cli` とは別に決め、`package.json` の `repository` を `specdojo-cli` へ向ける。
+
 ## 5. 採択理由
 
 - 原因（プロダクトとプロジェクトの文書が同じリポジトリに同居し、main に prj-0001 だけが入り、prj-0002 の develop に prj-0001 の古い写しと別の設定が残る）を根から無くせる。SpecDojo が既定とする別リポジトリ構成を自分で使える。
