@@ -54,3 +54,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_5a94580f71cd4f7a805e95d11826de69
+- v: 1
+  id: reg_0842a0d48aba406ea50f115ac94a95e5
+  ts: "2026-12-06T08:14:04Z"
+  action: review
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: carbon-executor -> opus-executor at 2026-12-06T08:01:12.669Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_922702db26ad4784b9b7c98b784a60f8
