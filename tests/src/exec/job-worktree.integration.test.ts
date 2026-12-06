@@ -19,6 +19,8 @@ const REAL_REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", ".
 const TSX = join(REAL_REPO_ROOT, "node_modules", ".bin", "tsx");
 const CLI = join(REAL_REPO_ROOT, "src", "specdojo.ts");
 const tempDirs: string[] = [];
+// Job run ID since PJR-HXZ9: <Job definition ID>-<scheduled UTC>-<idempotency hash>.
+const JOB_RUN_ID = /job-sample-\d{8}T\d{6}Z-[0-9a-f]{12}/;
 
 function git(cwd: string, ...args: string[]): string {
   const result = spawnSync("git", ["-C", cwd, ...args], {
@@ -40,7 +42,7 @@ function reviewResultContent(repo: string): string {
 function jobWorktreePath(repo: string): string {
   const entry = git(repo, "worktree", "list", "--porcelain")
     .split("\n\n")
-    .find((candidate) => candidate.includes("JBR-"));
+    .find((candidate) => JOB_RUN_ID.test(candidate));
   const worktree = entry?.match(/^worktree (.+)$/m)?.[1];
   if (!worktree) throw new Error("job run worktree not found");
   return worktree;
@@ -272,7 +274,7 @@ describe("job run worktree integration", () => {
     expect(git(parentJob, "log", "-1", "--pretty=%P").split(" ")).toHaveLength(2);
     expect(git(fixture.repo, "rev-parse", "HEAD")).toBe(rootHead);
     expectSingleTrailingNewline(reviewResultContent(parentJob));
-    expect(git(parentJob, "worktree", "list", "--porcelain")).not.toContain("JBR-");
+    expect(git(parentJob, "worktree", "list", "--porcelain")).not.toMatch(JOB_RUN_ID);
   }, 120_000);
 
   it.each([true, false])(
@@ -283,7 +285,7 @@ describe("job run worktree integration", () => {
       expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
       expect(String(result.stdout)).toContain("[routine-job] noop state=noop");
       expect(git(fixture.repo, "rev-parse", "HEAD")).toBe(fixture.head);
-      expect(git(fixture.repo, "worktree", "list", "--porcelain")).not.toContain("JBR-");
+      expect(git(fixture.repo, "worktree", "list", "--porcelain")).not.toMatch(JOB_RUN_ID);
       expect(git(fixture.repo, "status", "--porcelain")).toBe("M unrelated.txt");
       expect(git(fixture.repo, "diff", "--cached", "--name-only")).toBe("");
       const again = runJob(fixture.repo, fixture.worktrees, { worktreeFlag: false });
@@ -305,7 +307,7 @@ describe("job run worktree integration", () => {
     // 利用者の変更は stage されず、作業ツリーの変更として残る。
     expect(git(fixture.repo, "diff", "--name-only")).toBe("unrelated.txt");
     expect(git(fixture.repo, "diff", "--cached", "--name-only")).toBe("");
-    expect(git(fixture.repo, "worktree", "list", "--porcelain")).not.toContain("JBR-");
+    expect(git(fixture.repo, "worktree", "list", "--porcelain")).not.toMatch(JOB_RUN_ID);
     expectSingleTrailingNewline(reviewResultContent(fixture.repo));
   }, 120_000);
 
@@ -377,7 +379,7 @@ describe("job run worktree integration", () => {
 
     expect(result.status).toBe(1);
     expect(git(fixture.repo, "rev-parse", "HEAD")).toBe(fixture.head);
-    expect(git(fixture.repo, "worktree", "list", "--porcelain")).toContain("JBR-");
+    expect(git(fixture.repo, "worktree", "list", "--porcelain")).toMatch(JOB_RUN_ID);
     expect(existsSync(join(fixture.repo, "output/run.txt"))).toBe(false);
     expect(`${result.stdout}\n${result.stderr}`).toContain("[routine-job] waiting");
     const reviewResult = reviewResultContent(jobWorktreePath(fixture.repo));
@@ -407,10 +409,10 @@ describe("job run worktree integration", () => {
 
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     const output = String(result.stdout);
-    const parentRunId = output.match(/Running job run (JBR-[^ ]+) in /)?.[1];
-    const completedRunId = output.match(/job run complete: (JBR-\S+)/)?.[1];
-    const mergedRunId = output.match(/\[routine-job\] merged run_id=(JBR-\S+)/)?.[1];
-    expect(parentRunId).toMatch(/^JBR-/);
+    const parentRunId = output.match(/Running job run (job-[^ ]+) in /)?.[1];
+    const completedRunId = output.match(/job run complete: (job-\S+)/)?.[1];
+    const mergedRunId = output.match(/\[routine-job\] merged run_id=(job-\S+)/)?.[1];
+    expect(parentRunId).toMatch(new RegExp(`^${JOB_RUN_ID.source}$`));
     expect(completedRunId).toBe(parentRunId);
     expect(mergedRunId).toBe(parentRunId);
     expect(git(fixture.repo, "ls-files", `execution/jobs/runs/${parentRunId}.json`)).toBe(

@@ -71,7 +71,7 @@ describe("exec run --register --worktree --resume", () => {
     },
   );
 
-  it.each(["recorded", "legacy"])(
+  it.each(["recorded", "legacy", "lowercase"])(
     "resumes %s preparation after an older run was integrated, then runs executor and parent validation before reporting",
     { timeout: 180_000 },
     async (format) => {
@@ -160,11 +160,26 @@ describe("exec run --register --worktree --resume", () => {
           git(root, "add", stateRel);
           git(root, "commit", "-m", "simulate a legacy preparation checkpoint");
         }
+        // A run recorded before PJR-HXZ9 keeps the lowercase run ID it was recorded with.
+        const expectedRunId = format === "lowercase" ? `pjr-cd34-${runId}` : `PJR-CD34-${runId}`;
+        if (format === "lowercase") {
+          for (const base of [root, worktreePath]) {
+            const recorded = JSON.parse(
+              readFileSync(join(base, stateRel), "utf8"),
+            ) as PipelineState;
+            writeFileSync(
+              join(base, stateRel),
+              `${JSON.stringify({ ...recorded, run_id: expectedRunId }, null, 2)}\n`,
+            );
+          }
+          git(root, "add", stateRel);
+          git(root, "commit", "-m", "simulate a preparation checkpoint recorded before PJR-HXZ9");
+        }
         stdout.length = 0;
         await runExec([...args, "--resume"]);
         expect(process.exitCode ?? 0).toBe(0);
-        // The directory drops the item ID; the run ID keeps it (PJR-ZXC8).
-        expect(stdout.join("")).toContain(`Resuming preparation of run pjr-cd34-${runId}`);
+        // The directory drops the item ID; the run ID keeps it (PJR-ZXC8) as recorded (PJR-HXZ9).
+        expect(stdout.join("")).toContain(`Resuming preparation of run ${expectedRunId}`);
         expect(stdout.join("")).not.toContain("before integrate resume");
         expect(readdirSync(runsDir).sort()).toEqual([previousRun, runId].sort());
         expect(readFileSync(join(runsDir, previousRun, "pipeline-state.json"), "utf8")).toBe(
@@ -178,7 +193,8 @@ describe("exec run --register --worktree --resume", () => {
         const evidence = JSON.parse(
           readFileSync(join(runsDir, runId, "evidence.json"), "utf8"),
         ) as ExecEvidence;
-        expect(evidence.run_id).toBe(`pjr-cd34-${runId}`);
+        expect(evidence.run_id).toBe(expectedRunId);
+        expect(resumed.run_id).toBe(expectedRunId);
         expect(evidence.validations).toContainEqual(
           expect.objectContaining({
             source: "runner",

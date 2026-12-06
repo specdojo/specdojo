@@ -6,9 +6,13 @@ import { collectExecRecords } from "../../../src/dashboard/exec-records.js";
 import { pipelineStateLocation } from "../../../src/exec/pipeline-state.js";
 import { generateSinglePlan } from "../../../src/exec/plans.js";
 import { scaffoldResult } from "../../../src/exec/results.js";
+import { validateRunRecordLayout } from "../../../src/exec/validate-records.js";
 import { taskPaths } from "../../../src/exec/worktree-ops-commit.js";
 import {
   findRunRecord,
+  isJobRunId,
+  jobRunId,
+  resolveRunRecordRef,
   RunRecordIndex,
   listRunRecords,
   recordIdentity,
@@ -381,7 +385,7 @@ describe("RunRecordIndex", () => {
 });
 
 describe("short run directories (PJR-ZXC8)", () => {
-  const stem = "pjr-ab12-20261130T134900Z-6fa94ebb";
+  const stem = "PJR-AB12-20261130T134900Z-6fa94ebb";
 
   it.each([
     ["PJR-AB12", stem, "20261130T134900Z-6fa94ebb"],
@@ -389,6 +393,9 @@ describe("short run directories (PJR-ZXC8)", () => {
     ["PJR-AB12", "20261103T130253379Z-7595f210", "20261103T130253379Z-7595f210"],
     ["T-TEST-doc-010", "T-TEST-doc-010", "T-TEST-doc-010"],
     ["PJR-AB12", "PJR-AB12-post-review", "PJR-AB12-post-review"],
+    ["PJR-AB12", "pjr-ab12-20261130T134900Z-6fa94ebb", "20261130T134900Z-6fa94ebb"],
+    ["job-x", "job-x-20261205T190000Z-21cc17f82b57", "20261205T190000Z-21cc17f82b57"],
+    ["job-x", "job-x-20261205T190000Z-21cc17f82b57-review", "20261205T190000Z-21cc17f82b57-review"],
   ])("names the run of %s / %s as %s", (item, run, expected) => {
     expect(runDirectoryName(item, run)).toBe(expected);
   });
@@ -452,5 +459,143 @@ describe("short run directories (PJR-ZXC8)", () => {
     expect(runRecordLocation(executionPath, join(item, stem))).toBeDefined();
     expect(runRecordLocation(executionPath, join(item, "bad name"))).toBeUndefined();
     expect(runRecordLocation(executionPath, join(item, "run", "nested"))).toBeUndefined();
+  });
+});
+
+describe("run ID naming rule (PJR-HXZ9)", () => {
+  const jobRun = "job-nightly-integration-tests-20261205T190000Z-21cc17f82b57";
+
+  it("builds a Job run ID from the definition ID, the scheduled time and the hash", () => {
+    expect(
+      jobRunId("job-nightly-integration-tests", "2026-12-05T19:00:00.051Z", "21cc17f82b57"),
+    ).toBe(jobRun);
+    expect(() => jobRunId("JBR-x", "2026-12-05T19:00:00Z", "21cc17f82b57")).toThrow(
+      /Invalid Job definition ID/,
+    );
+  });
+
+  it("groups new Job runs and their reviews below the Job definition ID", () => {
+    expect(recordIdentity(jobRun)).toEqual({
+      origin: "job",
+      itemId: "job-nightly-integration-tests",
+    });
+    expect(recordIdentity(`prj-0001:${jobRun}-review`)).toEqual({
+      origin: "job",
+      itemId: "job-nightly-integration-tests",
+    });
+    expect(taskRecordPaths("execution", jobRun, jobRun).directory).toBe(
+      join(
+        "execution",
+        "runs",
+        "job",
+        "job-nightly-integration-tests",
+        "20261205T190000Z-21cc17f82b57",
+      ),
+    );
+    expect(isJobRunId(jobRun)).toBe(true);
+    expect(isJobRunId("JBR-nightly-integration-tests-21cc17f82b57")).toBe(true);
+    expect(isJobRunId("T-TEST-doc-010")).toBe(false);
+  });
+
+  it("restores the run ID of a short Job run directory as its stem", () => {
+    const executionPath = join(fixture(), "execution");
+    const records = taskRecordPaths(executionPath, jobRun, jobRun);
+
+    expect(recordStem(records.plan)).toBe(jobRun);
+    expect(findRunRecord(executionPath, "plan", jobRun)).toBeUndefined();
+    write(records.plan, `---\nspecdojo:\n  task_id: ${jobRun}\n---\n`);
+    expect(findRunRecord(executionPath, "plan", jobRun)).toBe(records.plan);
+  });
+
+  it("keeps the lowercase run ID that a register run recorded before PJR-HXZ9", () => {
+    const executionPath = join(fixture(), "execution");
+    const legacyId = "pjr-ab12-20261130T134900Z-6fa94ebb";
+    const records = taskRecordPaths(executionPath, "PJR-AB12", legacyId);
+    write(records.state, JSON.stringify({ run_id: legacyId }));
+
+    expect(records.directory).toBe(
+      join(executionPath, "runs", "register", "PJR-AB12", "20261130T134900Z-6fa94ebb"),
+    );
+    expect(recordStem(records.plan)).toBe(legacyId);
+    expect(taskRecordPaths(executionPath, "PJR-AB12", legacyId).directory).toBe(records.directory);
+  });
+
+  it("names a new register run with the item ID as written when no state is recorded", () => {
+    const executionPath = join(fixture(), "execution");
+    const records = taskRecordPaths(
+      executionPath,
+      "PJR-AB12",
+      "PJR-AB12-20261206T085946Z-d7a3eab8",
+    );
+
+    expect(recordStem(records.result)).toBe("PJR-AB12-20261206T085946Z-d7a3eab8");
+  });
+
+  it("reads a legacy Job run path through to the moved directory", () => {
+    const executionPath = join(fixture(), "execution");
+    const legacy = "JBR-nightly-integration-tests-21cc17f82b57";
+    const moved = join(
+      executionPath,
+      "runs",
+      "job",
+      "job-nightly-integration-tests",
+      "20261205T190000Z-21cc17f82b57",
+    );
+    write(join(moved, "evidence.json"), "{}");
+    write(join(`${moved}-review`, "result.md"), "---\n---\n");
+
+    expect(
+      resolveRunRecordRef(join(executionPath, "runs", "job", legacy, legacy, "evidence.json")),
+    ).toBe(join(moved, "evidence.json"));
+    expect(
+      resolveRunRecordRef(
+        join(executionPath, "runs", "job", legacy, `${legacy}-review`, "result.md"),
+      ),
+    ).toBe(join(`${moved}-review`, "result.md"));
+    expect(
+      resolveRunRecordRef(join(executionPath, "runs", "job", legacy, "attempt-1", "evidence.json")),
+    ).toBe(join(moved, "evidence.json"));
+  });
+
+  it("reads new and legacy run IDs side by side in the dashboard, lookup and layout check", () => {
+    const root = fixture();
+    const executionPath = join(root, "execution");
+    const runs: [string, string][] = [
+      ["PJR-AB12", "pjr-ab12-20261130T134900Z-6fa94ebb"],
+      ["PJR-CD34", "PJR-CD34-20261206T085946Z-d7a3eab8"],
+      ["JBR-nightly-integration-tests-21cc17f82b57", "JBR-nightly-integration-tests-21cc17f82b57"],
+      [jobRun, jobRun],
+    ];
+    for (const [taskId, runId] of runs) {
+      const records = taskRecordPaths(executionPath, taskId, runId);
+      const frontmatter = (type: string) =>
+        `---\nspecdojo:\n  type: ${type}\n  task_id: ${taskId}\n  started_at: "2026-12-06T00:00:00Z"\n---\n`;
+      write(records.plan, frontmatter("exec-plan"));
+      write(records.result, frontmatter("exec-result"));
+      write(records.evidence, JSON.stringify({ task_id: taskId, run_id: runId }));
+      write(records.state, JSON.stringify({ task_id: taskId, run_id: runId }));
+    }
+
+    const rows = collectExecRecords(join(executionPath, "exec"));
+    const index = new RunRecordIndex(executionPath);
+
+    expect(rows.map((row) => [row.stem, row.taskId]).sort()).toEqual(
+      [
+        [
+          "runs/job/JBR-nightly-integration-tests-21cc17f82b57/JBR-nightly-integration-tests-21cc17f82b57",
+          "JBR-nightly-integration-tests-21cc17f82b57",
+        ],
+        [`runs/job/job-nightly-integration-tests/20261205T190000Z-21cc17f82b57`, jobRun],
+        ["runs/register/PJR-AB12/20261130T134900Z-6fa94ebb", "PJR-AB12"],
+        ["runs/register/PJR-CD34/20261206T085946Z-d7a3eab8", "PJR-CD34"],
+      ].sort(),
+    );
+    for (const [taskId, runId] of runs) {
+      const records = taskRecordPaths(executionPath, taskId, runId);
+      expect(findRunRecord(executionPath, "result", runId)).toBe(records.result);
+      expect(index.find("result", runId)).toBe(records.result);
+      expect(recordStem(records.result)).toBe(runId);
+    }
+    expect(validateRunRecordLayout({ repoRoot: root, executionPath })).toEqual([]);
   });
 });

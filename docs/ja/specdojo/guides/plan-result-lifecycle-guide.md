@@ -56,6 +56,11 @@ execution/
     reporter-attempt-<n>.stderr.log
 ```
 
+名前の表記は、それが何の名前かで決めます。
+
+- 文書のファイル名は、文書の id（小文字の kebab-case）に合わせます。
+- 実行記録のディレクトリ名・ファイル名は、それが表す識別子の表記に合わせます。項目 ID は書いたとおり（`PJR-ZXC8`・`T-...`・`job-...`）、時刻は ISO 8601 の基本形式（`20261206T064502Z`）です。小文字へは変えません。
+
 ログは実行した段に応じて保存し、親検証・統合のログも同じディレクトリに置きます。reporter のログは失敗した形式試行ごとの `reporter-attempt-<n>.stdout.log`・`reporter-attempt-<n>.stderr.log` だけで、成功した reporter のログは残しません。human の実行は result のみです。完了しても保存先は変わりません。共通規約の版は `execution/conventions/`、成果物ごとの評価結果は `execution/grade/results/`、job の状態管理 JSON は `execution/jobs/runs/` に残します。
 
 ### 1.3. 配置の検査
@@ -91,19 +96,29 @@ specdojo exec validate --project <project-id> --records-only --commit <rev>
 
 ### 2.1. 出どころと項目 ID
 
-| 出どころ   | 項目 ID                    |
-| ---------- | -------------------------- |
-| `register` | 登録項目 ID（`PJR-XXXX`）  |
-| `schedule` | タスク ID（`T-...`）       |
-| `job`      | job の実行 ID（`JBR-...`） |
+| 出どころ   | 項目 ID                      |
+| ---------- | ---------------------------- |
+| `register` | 登録項目 ID（`PJR-XXXX`）    |
+| `schedule` | タスク ID（`T-...`）         |
+| `job`      | Job の定義の ID（`job-...`） |
 
 review は元の項目の下の別 run とします。plan と result の文書 ID は frontmatter の `specdojo.id` を正本とし、ファイルの移動で変更しません。
 
 ### 2.2. run ID
 
-新しい plan の生成では `<slug>-<UTC>-<rand>` のユニークな run ID を採番します。`<rand>` は4バイト（16進8桁）で、同一プロセス内で重複した場合は連番を加えます。job の attempt など、呼び出し側が run ID を指定する場合も同じ配置モジュールを通します。
+run ID は、どの出どころでも `<項目 ID>-<UTC>-<識別子>` です。plan と result の文書 ID は `xep-<run ID を小文字にしたもの>` です。
 
-run のディレクトリ名（配置の `<run ID>` の段）は、run ID から先頭の項目 ID を除いた `<UTC>-<rand>` です（例: `runs/register/PJR-ZXC8/20261130T134900Z-6fa94ebb/`）。項目 ID は親のディレクトリが持つため繰り返しません。項目 ID で始まらない run ID（`<UTC>-<rand>` の形でないものを含む）は、そのままディレクトリ名にします。plan の文書 ID と state・evidence の `run_id` は項目 ID を含む run ID のままで、ディレクトリから run ID を戻すときは項目 ID を補います（register は小文字の `pjr-xxxx-`）。
+| 出どころ   | run ID の例                                                   | `<UTC>`              | `<識別子>`                                |
+| ---------- | ------------------------------------------------------------- | -------------------- | ----------------------------------------- |
+| `register` | `PJR-ZXC8-20261130T134900Z-6fa94ebb`                          | 採番した時刻         | 4バイトの乱数（16進8桁）                  |
+| `schedule` | `T-TEST-doc-010-20261130T134900Z-6fa94ebb`                    | 採番した時刻         | 4バイトの乱数（16進8桁）                  |
+| `job`      | `job-nightly-integration-tests-20261205T190000Z-21cc17f82b57` | 予定の時刻（秒まで） | 冪等キーの SHA-256 の先頭12桁（乱数なし） |
+
+乱数が同一プロセス内で重複した場合は連番を加えます。予定の時刻を持たない Job は、初めて始めた時刻を `jobs/runs/` の状態の JSON（`scheduled_at`）に残し、同じ冪等キーで続きを流すと同じ run ID に戻ります。review の run は元の run ID に `-review` を付けます。
+
+run のディレクトリ名（配置の `<run ID>` の段）は、run ID から先頭の項目 ID を除いた `<UTC>-<識別子>` です（例: `runs/register/PJR-ZXC8/20261130T134900Z-6fa94ebb/`、`runs/job/job-nightly-integration-tests/20261205T190000Z-21cc17f82b57/`）。項目 ID は親のディレクトリが持つため繰り返しません。項目 ID で始まらない run ID（`<UTC>-<識別子>` の形でないものを含む）は、そのままディレクトリ名にします。state・evidence の `run_id` は項目 ID を含む run ID のままで、ディレクトリから run ID を戻すときは、run の `pipeline-state.json` の `run_id` があればそれを、なければ親のディレクトリの項目 ID を補います。
+
+この規則より前の記録は、昔の run ID のまま読めます。register の小文字の `pjr-xxxx-<UTC>-<rand>` は移さず、再開・watch・dashboard・`exec validate --records-only` で今の記録と同じに扱います。Job の `JBR-<slug>-<ハッシュ>` の run（`runs/job/JBR-.../JBR-.../` や `attempt-<n>/`）は、移すまで元の置き場で続きを流せ、`exec shorten-run-dirs` で新しい配置へ移せます。
 
 置き場の長さの目安は、リポジトリの根から **160 文字以内**です。Windows の終端を除く 259 文字から、clone 先と exec の worktree の根の分として 99 文字を残します。例えばユーザー名が10文字、app 名が `specdojo`（8文字）、project が `prj-0001`、タスク ID が最大28文字なら、`C:\Users\<name>\workspaces\specdojo-workspace\specdojo\` は59文字、`C:\Users\<name>\workspaces\specdojo-workspace\worktrees\prj-0001-<task>\` は98文字で、最長でも `98 + 160 = 258` 文字です。より長い名前・深い配置・複数リポジトリの worktree を使う場合は、実際の根の長さに合わせて clone 先と worktree の配置を浅くしてください。run ID の UTC・rand とログのファイル名は維持します。
 
@@ -140,6 +155,7 @@ longest path: 263 -> 195 characters
 - execution 配下の `*.json`・`*.jsonl`・`*.md`・`*.yaml`・`*.yml` にある `runs/<出どころ>/<項目 ID>/<run>` の参照を新しい名前へ書き換えます。ログ（`*.log`）の本文と、execution の外（個票など）の記述は変えません。
 - 作業中の exec worktree が残っている項目の run と、移し先が既にある run は飛ばし、`skipped:` に理由を出します。run の実行中には流さず、worktree を片付けてから流し直します。
 - ファイルの無い run のディレクトリ（途中で止まった run の残り）は移さず、`empty run directories left in place:` に件数を出します。`exec validate --records-only` は空のディレクトリを記録の欠けとして誤りにするため、中身が無いことを確かめて消してから検査します。
+- Job の昔の run（`runs/job/JBR-<slug>-<ハッシュ>/` 配下の `JBR-...`・`JBR-...-review`・`attempt-<n>`）は、`jobs/runs/JBR-....json` の `job_id` と `scheduled_at` から新しい run ID を導き、`runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>[-review]/` へ移して状態の JSON も新しい run ID の名前へ改名します。記録の `id`・`task_id`・`run_id` などの ID の項目も新しい run ID に書き換え、実行したコマンドとログの本文は変えません。状態の JSON が読めない run は `skipped:` に理由を出して残します。移した後も、イベントなどに残る昔の置き場の参照は読むときに新しい置き場へ読み替えます。
 - 2 回目以降は移すものがなく、何も書き換えません。
 
 #### 2.3.1. 専用ブランチを有効にした project

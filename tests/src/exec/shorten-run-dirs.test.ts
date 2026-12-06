@@ -163,3 +163,137 @@ describe("applyRunDirectoryShortening", () => {
     expect(again.updates).toEqual([]);
   });
 });
+
+describe("legacy Job runs (PJR-HXZ9)", () => {
+  const HASH = "21cc17f82b57";
+  const OLD = `JBR-nightly-integration-tests-${HASH}`;
+  const NEW = `job-nightly-integration-tests-20261205T190000Z-${HASH}`;
+  const DIR = `runs/job/job-nightly-integration-tests/20261205T190000Z-${HASH}`;
+
+  function jobFixture() {
+    const root = mkdtempSync(join(tmpdir(), "specdojo-shorten-job-runs-"));
+    roots.push(root);
+    const executionPath = join(root, "docs", "ja", "projects", "prj-0001", "execution");
+    const write = (relativePath: string, content: string) => {
+      const path = join(executionPath, relativePath);
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, content, "utf8");
+    };
+    const read = (relativePath: string) => readFileSync(join(executionPath, relativePath), "utf8");
+    const run = `runs/job/${OLD}/${OLD}`;
+    const command = `npm run test:integration -- --run-id ${OLD}`;
+    write(
+      `jobs/runs/${OLD}.json`,
+      `${JSON.stringify(
+        {
+          version: 1,
+          run_id: OLD,
+          job_id: "job-nightly-integration-tests",
+          scheduled_at: "2026-12-05T19:00:00.000Z",
+          task: { mode: "command", command },
+          plan_ref: `${run}/plan.md`,
+          result_ref: `${run}/result.md`,
+        },
+        null,
+        2,
+      )}\n`,
+    );
+    const frontmatter = (type: string, prefix: string) =>
+      `---\nspecdojo:\n  id: prj-0001:${prefix}-${OLD.toLowerCase()}\n  type: ${type}\n  task_id: ${OLD}\n  origin: job\n  job_id: job-nightly-integration-tests\n  run_id: ${OLD}\n---\n`;
+    write(`${run}/plan.md`, `${frontmatter("exec-plan", "xep")}\n\`\`\`sh\n${command}\n\`\`\`\n`);
+    write(`${run}/result.md`, frontmatter("exec-result", "xep"));
+    write(
+      `${run}/evidence.json`,
+      `${JSON.stringify({ task_id: OLD, run_id: OLD, log_refs: [{ path: `docs/ja/projects/prj-0001/execution/${run}/evidence.step-attempt-1-integration-tests.json` }] }, null, 2)}\n`,
+    );
+    write(`${run}/evidence.step-attempt-1-integration-tests.json`, `{"run_id": "${OLD}"}\n`);
+    write(`${run}/command.stdout.log`, `run ${OLD}\n`);
+    for (const kind of ["plan", "result"])
+      write(
+        `runs/job/${OLD}/${OLD}-review/${kind}.md`,
+        `---\nspecdojo:\n  id: prj-0001:xrp-${OLD.toLowerCase()}-review\n  task_id: ${OLD}-review\n  run_id: ${OLD}\n---\n`,
+      );
+    return { root, executionPath, read, command };
+  }
+
+  it("moves the run below the Job definition ID and renames its run ID", () => {
+    const f = jobFixture();
+    const before = planRunDirectoryShortening(f.root, f.executionPath);
+    expect(before.longestBefore.length).toBeGreaterThan(160);
+
+    applyRunDirectoryShortening(f.root, before);
+
+    expect(existsSync(join(f.executionPath, "runs", "job", OLD))).toBe(false);
+    expect(existsSync(join(f.executionPath, "jobs", "runs", `${OLD}.json`))).toBe(false);
+    const state = JSON.parse(f.read(`jobs/runs/${NEW}.json`));
+    expect(state).toMatchObject({
+      run_id: NEW,
+      plan_ref: `${DIR}/plan.md`,
+      result_ref: `${DIR}/result.md`,
+      task: { command: f.command },
+    });
+    const plan = f.read(`${DIR}/plan.md`);
+    expect(plan).toContain(`id: prj-0001:xep-${NEW.toLowerCase()}`);
+    expect(plan).toContain(`task_id: ${NEW}\n`);
+    expect(plan).toContain(`run_id: ${NEW}\n`);
+    expect(plan).toContain(f.command);
+    expect(JSON.parse(f.read(`${DIR}/evidence.json`))).toMatchObject({
+      task_id: NEW,
+      run_id: NEW,
+      log_refs: [
+        {
+          path: `docs/ja/projects/prj-0001/execution/${DIR}/evidence.step-attempt-1-integration-tests.json`,
+        },
+      ],
+    });
+    expect(f.read(`${DIR}/command.stdout.log`)).toBe(`run ${OLD}\n`);
+    expect(f.read(`${DIR}-review/result.md`)).toContain(`task_id: ${NEW}-review`);
+    expect(findRunRecord(f.executionPath, "plan", NEW)).toBe(join(f.executionPath, DIR, "plan.md"));
+    const after = planRunDirectoryShortening(f.root, f.executionPath);
+    expect(after.longestAfter.length).toBeLessThanOrEqual(160);
+    expect(after.moves).toEqual([]);
+    expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: f.executionPath })).toEqual(
+      [],
+    );
+  });
+
+  it("moves the old attempt-<n> layout and skips a run without its state", () => {
+    const f = jobFixture();
+    const grade = `JBR-grade-deliverable-${"a".repeat(12)}`;
+    const orphan = `JBR-grade-deliverable-${"b".repeat(12)}`;
+    const runs = join(f.executionPath, "runs", "job");
+    mkdirSync(join(runs, grade, "attempt-2"), { recursive: true });
+    writeFileSync(join(runs, grade, "attempt-2", "result.md"), "x");
+    writeFileSync(
+      join(f.executionPath, "jobs", "runs", `${grade}.json`),
+      JSON.stringify({
+        run_id: grade,
+        job_id: "job-grade-deliverable",
+        scheduled_at: "2026-09-16T10:42:57.051Z",
+        plan_ref: `runs/job/${grade}/attempt-2/plan.md`,
+      }),
+    );
+    mkdirSync(join(runs, orphan, "attempt-1"), { recursive: true });
+    writeFileSync(join(runs, orphan, "attempt-1", "result.md"), "x");
+
+    const plan = planRunDirectoryShortening(f.root, f.executionPath);
+
+    expect(plan.skipped).toEqual([
+      {
+        path: `docs/ja/projects/prj-0001/execution/runs/job/${orphan}`,
+        reason: expect.stringMatching(new RegExp(`^Job run state ${orphan}\\.json: `)),
+      },
+    ]);
+    expect(plan.moves).toContainEqual({
+      from: `docs/ja/projects/prj-0001/execution/runs/job/${grade}/attempt-2`,
+      to: `docs/ja/projects/prj-0001/execution/runs/job/job-grade-deliverable/20260916T104257Z-${"a".repeat(12)}`,
+    });
+    applyRunDirectoryShortening(f.root, plan);
+    expect(
+      JSON.parse(f.read(`jobs/runs/job-grade-deliverable-20260916T104257Z-${"a".repeat(12)}.json`)),
+    ).toMatchObject({
+      run_id: `job-grade-deliverable-20260916T104257Z-${"a".repeat(12)}`,
+      plan_ref: `runs/job/job-grade-deliverable/20260916T104257Z-${"a".repeat(12)}/plan.md`,
+    });
+  });
+});

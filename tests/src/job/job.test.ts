@@ -1,8 +1,17 @@
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { RUN_RECORD_PATH_BUDGET } from "../../../src/exec/record-path-budget.js";
 import { localJobNoopPath } from "../../../src/job/noop.js";
+import { readSpecdojoNamespace } from "../../../src/shared/frontmatter-namespace.js";
+import { taskRecordPaths } from "../../../src/shared/run-records.js";
+import { buildValidator, formatErrors } from "../../helpers/schema.js";
+
+const schemaPath = (name: string): string =>
+  fileURLToPath(new URL(`../../../docs/specdojo/schemas/v1/${name}`, import.meta.url));
 import {
   completeJobRun,
   deriveJobState,
@@ -875,6 +884,134 @@ describe("job run lifecycle", () => {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
     }
+  });
+
+  it("names the Run <job-id>-<scheduled UTC>-<hash> and places it below the Job definition ID", async () => {
+    const repo = setupRepo();
+    try {
+      const first = await materializeJobRun({
+        projectId: "test",
+        jobId: "job-translate",
+        inputs: ["to_revision=abc123"],
+        scheduledAt: "2026-12-05T19:00:00.123Z",
+      });
+      const hash = createHash("sha256")
+        .update("job-translate:initial:abc123")
+        .digest("hex")
+        .slice(0, 12);
+
+      expect(first.record.run_id).toBe(`job-translate-20261205T190000Z-${hash}`);
+      expect(first.record.plan_ref).toBe(`runs/job/job-translate/20261205T190000Z-${hash}/plan.md`);
+      expect(first.runPath).toBe(
+        join(resolveJobPaths("test").runsPath, `job-translate-20261205T190000Z-${hash}.json`),
+      );
+      const validateRun = buildValidator(schemaPath("job-run.schema.yaml"));
+      const validatePlan = buildValidator(schemaPath("exec-plan-frontmatter.schema.yaml"));
+      const plan = { specdojo: readSpecdojoNamespace(readFileSync(first.planPath, "utf8")) };
+      const runFile: unknown = JSON.parse(readFileSync(first.runPath, "utf8"));
+      expect(validateRun(runFile), formatErrors(validateRun.errors)).toBe(true);
+      expect(validatePlan(plan), formatErrors(validatePlan.errors)).toBe(true);
+      // Records written before PJR-HXZ9 keep the JBR- run ID and stay valid.
+      const legacy = `JBR-translate-${hash}`;
+      expect(validateRun({ ...(runFile as object), run_id: legacy })).toBe(true);
+      expect(
+        validatePlan({ specdojo: { ...plan.specdojo, task_id: legacy, run_id: legacy } }),
+      ).toBe(true);
+      expect(validateRun({ ...(runFile as object), run_id: "jbr-translate" })).toBe(false);
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
+  it("returns to the same run ID and directory when a Job without a scheduled time continues", async () => {
+    const repo = setupRepo();
+    try {
+      const first = await materializeJobRun({
+        projectId: "test",
+        jobId: "job-translate",
+        inputs: ["to_revision=abc123"],
+      });
+      completeJobRun({ projectId: "test", runPath: first.runPath, status: "failed" });
+      await new Promise((resolveDelay) => setTimeout(resolveDelay, 1100));
+
+      const retry = await materializeJobRun({
+        projectId: "test",
+        jobId: "job-translate",
+        inputs: ["to_revision=abc123"],
+      });
+
+      expect(retry.record.run_id).toBe(first.record.run_id);
+      expect(retry.record.scheduled_at).toBe(first.record.scheduled_at);
+      expect(retry.planPath).toBe(first.planPath);
+      expect(retry.record.attempts).toHaveLength(2);
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
+  it("continues a legacy JBR- Run under its recorded run ID", async () => {
+    const repo = setupRepo();
+    try {
+      const hash = createHash("sha256")
+        .update("job-translate:initial:abc123")
+        .digest("hex")
+        .slice(0, 12);
+      const legacyId = `JBR-translate-${hash}`;
+      const preview = await materializeJobRun({
+        projectId: "test",
+        jobId: "job-translate",
+        inputs: ["to_revision=abc123"],
+        scheduledAt: "2026-08-07T08:00:00Z",
+        dryRun: true,
+      });
+      const runsPath = resolveJobPaths("test").runsPath;
+      mkdirSync(runsPath, { recursive: true });
+      writeFileSync(
+        join(runsPath, `${legacyId}.json`),
+        JSON.stringify({
+          ...preview.record,
+          run_id: legacyId,
+          state: "failed",
+          plan_ref: `runs/job/${legacyId}/${legacyId}/plan.md`,
+          result_ref: `runs/job/${legacyId}/${legacyId}/result.md`,
+          attempts: [{ attempt: 1, started_at: "2026-08-07T08:00:00Z", status: "failed" }],
+        }),
+      );
+
+      const retry = await materializeJobRun({
+        projectId: "test",
+        jobId: "job-translate",
+        inputs: ["to_revision=abc123"],
+        scheduledAt: "2026-08-07T09:00:00Z",
+      });
+
+      expect(retry.record.run_id).toBe(legacyId);
+      expect(retry.record.plan_ref).toBe(`runs/job/${legacyId}/${legacyId}/plan.md`);
+      expect(retry.record.attempts).toHaveLength(2);
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(repo, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps a nightly Job step log within the 160-character record path budget", () => {
+    const executionPath = "docs/ja/projects/prj-0001/execution";
+    const runId = "job-nightly-integration-tests-20261205T190000Z-21cc17f82b57";
+    const records = taskRecordPaths(executionPath, runId, runId, "job");
+    const stepLog = records
+      .log("evidence.step-attempt-1-integration-tests.json")
+      .replaceAll("\\", "/");
+    const review = taskRecordPaths(executionPath, `${runId}-review`, `${runId}-review`, "job");
+
+    expect(stepLog).toBe(
+      "docs/ja/projects/prj-0001/execution/runs/job/job-nightly-integration-tests/20261205T190000Z-21cc17f82b57/evidence.step-attempt-1-integration-tests.json",
+    );
+    expect(stepLog.length).toBeLessThanOrEqual(RUN_RECORD_PATH_BUDGET);
+    expect(review.directory.replaceAll("\\", "/")).toBe(
+      "docs/ja/projects/prj-0001/execution/runs/job/job-nightly-integration-tests/20261205T190000Z-21cc17f82b57-review",
+    );
   });
 
   it("derives checkpoints and duplicate detection from local no-op Runs after Git artifacts are removed", async () => {

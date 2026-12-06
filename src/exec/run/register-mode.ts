@@ -224,7 +224,7 @@ export async function runRegisterMode(opts: RunOpts): Promise<void> {
       const itemOpts = optsForItem(pjrId);
       const { item } = resolveRegisterRunTarget(projectId, pjrId);
       const category = requireRunnableRegisterItem(item);
-      const stem = buildInPlaceStem(pjrId.toLowerCase());
+      const stem = buildInPlaceStem(pjrId.toUpperCase());
       process.stdout.write(
         `[dry-run] register item: ${item.id} — ${unescapeMarkdownCell(item.title)}  [${item.type}/${category}]\n`,
       );

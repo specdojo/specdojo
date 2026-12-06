@@ -91,7 +91,8 @@ properties:
 
       run_id:
         type: string
-        pattern: "^JBR-[A-Za-z0-9-]+$"
+        pattern: "^(?:job-[a-z0-9][a-z0-9-]*-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{12}|JBR-[A-Za-z0-9-]+)$"
+        description: "Job run ID: <Job definition ID>-<scheduled UTC>-<idempotency hash>. The JBR- form is the legacy run ID."
 
       rulebook:
         type: string

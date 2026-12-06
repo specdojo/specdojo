@@ -723,7 +723,7 @@ export async function runSingleRegisterItemWorktree(
         provider: undefined as AgentProvider | undefined,
       };
   const resolvedProvider = provider ?? resolveAgentMember(context.roster, actor)?.provider;
-  const stem = preparation?.state.run_id ?? buildInPlaceStem(pjrId.toLowerCase());
+  const stem = preparation?.state.run_id ?? buildInPlaceStem(pjrId.toUpperCase());
   const worktreeTaskId = qualifyTaskId(projectId, item.id);
   const pipelineRunId = pipelineAgents ? stem : undefined;
   // PJR-98G4: repos を宣言した project では、プロダクトの worktree も同じタスクの下に作る。

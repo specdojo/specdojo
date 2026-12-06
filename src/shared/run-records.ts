@@ -42,13 +42,47 @@ export function runRecordLocation(executionPath: string, directory: string) {
 }
 
 // The part of a run ID that follows the item ID: `<UTC>-<rand>[-<sequence>]`
-// (`buildInPlaceStem` uses seconds, the pipeline run ID also keeps milliseconds).
-const SHORT_RUN_DIRECTORY = /^\d{8}T\d{6}(?:\d{3})?Z-[A-Za-z0-9]+(?:-\d+)?$/;
+// (`buildInPlaceStem` uses seconds, the pipeline run ID also keeps milliseconds). A Job run
+// uses its scheduled time and the 12-digit idempotency hash; its review run adds `-review`.
+const SHORT_RUN_DIRECTORY = /^\d{8}T\d{6}(?:\d{3})?Z-[A-Za-z0-9]+(?:-\d+)?(?:-review)?$/;
+
+// Job run ID (PJR-HXZ9): `<Job definition ID>-<scheduled UTC>-<idempotency hash>[-review]`.
+const JOB_RUN_ID = /^(job-[a-z0-9-]+?)-(\d{8}T\d{6}Z)-([0-9a-f]{12})(-review)?$/;
+// Job run ID before PJR-HXZ9: `JBR-<slug>-<idempotency hash>[-review]`.
+const LEGACY_JOB_RUN_ID = /^JBR-([A-Za-z0-9-]+?)-([0-9a-f]{12})(-review)?$/;
+
+/** Whether a run ID names a Job run, in the current or the legacy (`JBR-`) form. */
+export function isJobRunId(runId: string): boolean {
+  return JOB_RUN_ID.test(runId) || LEGACY_JOB_RUN_ID.test(runId);
+}
+
+/** ISO 8601 basic form of a UTC time in seconds (`20261205T190000Z`). */
+export function compactUtc(iso: string): string {
+  const time = new Date(iso);
+  if (!Number.isFinite(time.getTime())) throw new Error(`Invalid UTC time: ${iso}`);
+  return time
+    .toISOString()
+    .replace(/\.\d{3}Z$/, "Z")
+    .replace(/[-:]/g, "");
+}
+
+/**
+ * Run ID of a Job run (PJR-HXZ9): the Job definition ID, the scheduled time and the first
+ * 12 hex digits of the idempotency key hash. No random part is added, so the same key and
+ * scheduled time always name the same run.
+ */
+export function jobRunId(jobId: string, scheduledAt: string, idempotencyHash: string): string {
+  if (!/^job-[a-z0-9-]+$/.test(jobId)) throw new Error(`Invalid Job definition ID: ${jobId}`);
+  if (!/^[0-9a-f]{12}$/.test(idempotencyHash))
+    throw new Error(`Invalid Job idempotency hash: ${idempotencyHash}`);
+  return `${jobId}-${compactUtc(scheduledAt)}-${idempotencyHash}`;
+}
 
 /**
  * Directory name of a run below its item directory (PJR-ZXC8). A run ID that starts with the
- * item ID (`pjr-ab12-<UTC>-<rand>` under `PJR-AB12/`) drops the repeated item ID so the path
- * stays within the Windows 260-character limit. Other run IDs are kept as they are.
+ * item ID (`PJR-AB12-<UTC>-<rand>` under `PJR-AB12/`, `job-x-<UTC>-<hash>` under `job-x/`)
+ * drops the repeated item ID so the path stays within the Windows 260-character limit. Other
+ * run IDs are kept as they are.
  */
 export function runDirectoryName(itemId: string, runId: string): string {
   const item = pathSegment(itemId);
@@ -87,6 +121,8 @@ export function resolveRunRecordRef(path: string): string {
   const match = RUN_REF_IN_PATH.exec(path);
   if (!match) return path;
   const [, itemDirectory = "", item = "", run = "", rest = ""] = match;
+  const legacyJob = LEGACY_JOB_RUN_ID.exec(item);
+  if (legacyJob) return resolveLegacyJobRef(path, itemDirectory, legacyJob, run, rest);
   let short: string;
   try {
     short = runDirectoryName(item, run);
@@ -96,6 +132,39 @@ export function resolveRunRecordRef(path: string): string {
   if (short === run) return path;
   const candidate = `${itemDirectory}${short}${rest}`;
   return existsSync(candidate) ? candidate : path;
+}
+
+/**
+ * A legacy Job run (`runs/job/JBR-<slug>-<hash>/<run>/`) moved by `exec shorten-run-dirs` to
+ * `runs/job/job-<slug>/<UTC>-<hash>[-review]/` (PJR-HXZ9). The scheduled time is not part of
+ * the legacy ID, so the moved directory is found by its idempotency hash.
+ */
+function resolveLegacyJobRef(
+  path: string,
+  itemDirectory: string,
+  legacy: RegExpExecArray,
+  run: string,
+  rest: string,
+): string {
+  const [, slug = "", hash = ""] = legacy;
+  const jobDirectory = join(dirname(itemDirectory), `job-${slug.toLowerCase()}`);
+  if (!existsSync(jobDirectory)) return path;
+  // A review run named by its own `<UTC>-<rand>` run ID keeps its name.
+  const own = join(jobDirectory, run);
+  if (SHORT_RUN_DIRECTORY.test(run) && existsSync(`${own}${rest}`)) return `${own}${rest}`;
+  const names = readdirSync(jobDirectory);
+  const find = (suffix: string): string | undefined => {
+    const pattern = new RegExp(`^\\d{8}T\\d{6}Z-${hash}${suffix}$`);
+    const moved = names.filter((name) => pattern.test(name));
+    return moved.length === 1 ? `${join(jobDirectory, moved[0]!)}${rest}` : undefined;
+  };
+  // An attempt the state did not refer to keeps its number (`<UTC>-<hash>-attempt-<n>`).
+  const candidates = run.endsWith("-review")
+    ? [find("-review")]
+    : /^attempt-\d+$/.test(run)
+      ? [find(`-${run}`), find("")]
+      : [find("")];
+  return candidates.find((candidate) => candidate !== undefined && existsSync(candidate)) ?? path;
 }
 
 function recordPathsIn(directory: string) {
@@ -140,12 +209,19 @@ export function runRecordPaths(
 export function recordIdentity(taskId: string, origin?: RunOrigin) {
   const local = taskId.replace(/^[^:]+:/, "");
   const inferred =
-    origin ?? (/^pjr-/i.test(local) ? "register" : /^JBR-/i.test(local) ? "job" : "schedule");
+    origin ??
+    (/^pjr-/i.test(local)
+      ? "register"
+      : /^JBR-/i.test(local) || JOB_RUN_ID.test(local)
+        ? "job"
+        : "schedule");
+  // A Job run lives below its definition ID; a legacy `JBR-` run keeps its own directory.
+  const jobItem = (): string => JOB_RUN_ID.exec(local)?.[1] ?? local.replace(/-review$/, "");
   const itemId =
     inferred === "register"
       ? (local.match(/^pjr-[a-z0-9]+/i)?.[0] ?? local).toUpperCase()
       : inferred === "job"
-        ? local.replace(/-review$/, "")
+        ? jobItem()
         : local;
   return { origin: inferred, itemId };
 }
@@ -308,17 +384,32 @@ export function isRunRecordPath(path: string): boolean {
   return /(?:^|\/)runs\/(?:register|schedule|job)\/[^/]+\/[^/]+\//.test(path.replaceAll("\\", "/"));
 }
 /**
- * Run ID of a record. A short run directory (`<UTC>-<rand>`) gets its item ID back
- * (`pjr-ab12-<UTC>-<rand>` for register, `<task ID>-<UTC>-<rand>` otherwise), so the stem
+ * Run ID of a record. A short run directory (`<UTC>-<rand>`) gets its item ID back as written
+ * (`PJR-AB12-<UTC>-<rand>`, `job-x-<UTC>-<hash>`, `<task ID>-<UTC>-<rand>`), so the stem
  * keeps the doc id unique and maps back to the same directory through `runRecordPaths`.
+ * The run ID kept in the run's `pipeline-state.json` wins, so a run recorded with the
+ * lowercase register prefix before PJR-HXZ9 (`pjr-ab12-…`) keeps its own run ID.
  */
 export function recordStem(path: string): string {
   if (!isRunRecordPath(path)) return basename(path).replace(/-(plan|result)\.md$/, "");
   const run = basename(dirname(path));
   if (!SHORT_RUN_DIRECTORY.test(run)) return run;
   const item = basename(dirname(dirname(path)));
-  const origin = basename(dirname(dirname(dirname(path))));
-  return `${origin === "register" ? item.toLowerCase() : item}-${run}`;
+  const recorded = recordedRunId(dirname(path));
+  if (recorded && isRunDirectoryOf(item, recorded, run)) return recorded;
+  return `${item}-${run}`;
+}
+
+function recordedRunId(directory: string): string | undefined {
+  const state = join(directory, "pipeline-state.json");
+  if (!existsSync(state)) return undefined;
+  try {
+    const runId: unknown = JSON.parse(readFileSync(state, "utf8")).run_id;
+    return typeof runId === "string" ? runId : undefined;
+  } catch {
+    // A malformed state is diagnosed by its reader; the directory name still names the run.
+    return undefined;
+  }
 }
 
 /** Whether a record under runs/ belongs to a run named by a stem or a run ID. */
