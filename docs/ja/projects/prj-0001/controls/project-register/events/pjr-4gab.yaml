@@ -44,3 +44,29 @@
     - field: depends_on
       from: ""
       to: '["PJR-WAXV","PJR-2H8W"]'
+- v: 1
+  id: reg_d011b92fc55a4043b887f659d87d4dfc
+  ts: "2026-12-06T08:20:36Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_8d8e5fe436284221be2db8a4fbd45342
+- v: 1
+  id: reg_8177bd02351149a98fedf9c76db0ff82
+  ts: "2026-12-06T08:39:02Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_d011b92fc55a4043b887f659d87d4dfc
