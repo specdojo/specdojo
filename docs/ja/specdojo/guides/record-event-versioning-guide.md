@@ -62,7 +62,7 @@ PJR-G2CC より前の CLI は `exec/events/` の直下に `<ts>_<by>_<task_id>_<
 - `--dry-run` は移す元と先、移さないファイルとその理由（昔の名前の規則に合わない、移す先が既にある）を `events` 段の `moves`・`skipped` に示し、何も書きません。何度流しても同じ結果になり、移した後は移す件数が 0 になります。
 - `<random>` と連番はそのまま引き継ぐため、4 桁の乱数の名前も移せます。中身は書き換えないため、Git では内容の同じ改名（`R100`）になります。
 - 読み手は、同じ秒のイベントを両方の置き場で同じ昔の名前の順に並べます。そのため、移す前後でタスクの状態と並び順は変わりません。
-- 専用ブランチ（`sync`）を有効にした project では、イベントは exec-events のブランチから読みます。統合ブランチで移した commit をリモートへ push した後、`specdojo register branch-refresh --sync exec-events` で専用ブランチへ取り込みます。取り込むまでは専用ブランチの昔の置き場を読み続けます。
+- exec-events の専用ブランチ（`sync`・`register_sync`）を有効にした project では、統合ブランチで event を移すと `register-branch-guard` が commit を止めます。入口は統合ブランチでは `events` 段を移さず `deferred` に手順を示し、専用ブランチの worktree で流したときだけ `events` 段を移します。その worktree で commit して `register branch-push --sync exec-events` で送り、統合ブランチへ `register branch-merge` で取り込みます（手順は plan・result ライフサイクルガイドの「専用ブランチを有効にした project」）。取り込むまでは昔の置き場を読み続けます。
 
 ### 1.3. type ごとの状態遷移と meta
 
