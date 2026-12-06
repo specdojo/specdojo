@@ -43,11 +43,14 @@ import {
   type SpecDojoProjectConfig,
 } from "../shared/specdojo-config.js";
 
-export function resolveProject(projectOption?: string): {
+export function resolveProject(
+  projectOption?: string,
+  rootDir: string = specdojoRootDir(),
+): {
   id: string;
   project: SpecDojoProjectConfig;
 } {
-  const { config } = loadConfig();
+  const { config } = loadConfig(rootDir);
   if (!config) throw new Error("grade commands require .specdojo/specdojo.config.json");
   const id =
     projectOption?.trim() || config.current_project || Object.keys(config.projects)[0] || "";
@@ -67,7 +70,7 @@ export function loadViewpointsIfConfigured(
   projectOption: string | undefined,
   rootDir: string,
 ): ReviewViewpointsDoc | undefined {
-  const path = getProjectViewpointsPath(resolveProject(projectOption).project);
+  const path = getProjectViewpointsPath(resolveProject(projectOption, rootDir).project);
   if (!path) return resolveViewpointsDoc(commonViewpointsPath());
   if (!existsSync(resolve(rootDir, path))) return undefined;
   return resolveViewpointsDoc(resolve(rootDir, path));
@@ -481,7 +484,7 @@ export function loadDeliverableCatalog(
   projectOption?: string,
   root = specdojoRootDir(),
 ): Map<string, DeliverableCatalogEntry> {
-  const { id: projectId, project } = resolveProject(projectOption);
+  const { id: projectId, project } = resolveProject(projectOption, root);
   const catalog = getProjectCatalogPath(project);
   if (!catalog) throw new Error("catalog_path is required for deliverable grading");
   const entries = new Map<string, DeliverableCatalogEntry>();
@@ -573,7 +576,7 @@ export function createGradeSourceContext(
 ): GradeSourceContext {
   return {
     rootDir,
-    project: resolveProject(projectOption).project,
+    project: resolveProject(projectOption, rootDir).project,
     projectOption,
     hashes: new Map(),
   };
