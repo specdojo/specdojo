@@ -1,0 +1,35 @@
+PJR-0E58 の作業は終わり、1 つの入口・お知らせ・テスト・文書がそろいました。残りは 2 つで、`npm test` 相当（親の検証）と、統合の後に prj-0001 で入口を流すことです。関係するテストだけを流して、unit 30 件・integration 39 件が通りました。
+
+**1 つの入口 `dist/migrations/migrate-records.js`**
+- 次の順番で流します: `migrate-run-records` → `exec shorten-run-dirs` → `exec move-events` → `migrate-record-layout` → `migrate-trial-records`。
+- `--dry-run` は段ごとの `moves`・`updates`・`missing`・`skipped` を JSON で示します。本番は stage までで、commit はしません。
+- ある段が失敗するとそこで止まり、JSON の `failed` と標準エラー出力に止まった段を出して、終了コード 1 で終わります。
+- `exec shorten-run-dirs` は単独では stage しないため、入口が移した後にその移動と書き換えを stage します。後の段が正しい index を見るためです。
+- `migrate-record-layout` は、`JBR-` の Job の状態を移さずに `skipped` へ出すようにしました。先に移すと、`shorten-run-dirs` での改名が崩れるためです。
+
+**テスト（`tests/src/migrations/migrate-records.integration.test.ts`）**
+- 0.10 の形と 0.14 の形の記録を持つ fixture で、1 回流すと `exec validate --records-only` 相当の検査（`validateRunRecordLayout` と `validateExecEventRecords`）が通ります。
+- 2 回目の `--dry-run` はどの段も空になります。
+- 失敗した段で止まり、その段を示すことも確かめました。
+
+**お知らせ**
+- 条件に `dir_has_direct_files`（直下にファイルがある）と `files_match`（glob に合うファイルがある）を足しました。
+- 0.15.0 のお知らせ `records-migration-0-15` を作り、`run-records-relocation` はこれにまとめて削除しました。
+- 移す前は当てはまり、移し終えた後は当てはまらないことをテストで確かめました。
+
+**決めたこと**
+- 個々の道具は残しました。1 つの段だけを調べ直すときに使えるためです。版を上げたときの移行は、ガイド・お知らせ・CLI リファレンスで入口だけを案内しています。理由は個票の対応結果に書きました。
+
+**文書**
+- plan・result ライフサイクルガイド、記録のイベントの版と移行ガイド、CLI リファレンス、exec 運用ガイドを入口の手順に合わせました。
+- 個票の作業内容・対応結果・CHANGELOG に書く事項・関連ドキュメントを埋めました。
+
+**注意が要ること**
+- **意図しない stage:** `templates/notices/run-records-relocation.yaml` を `git rm` で消したため、削除が index に stage されています。取り消す操作の権限がなかったので、runner 側で扱いを確認してください。
+- **`--dry-run` の見積もり:** 各段は今の作業ツリーで見積もるため、前の段が移すと後の段の件数は変わります。その旨は段の `notes` に出ます。
+- **お知らせの条件の絞り込み:** `run-dirs` 段は `...-post-review` の run を移さずに残します。そのため register の run の条件を `pjr-*Z-????????`（`-review` 付きを含む）に絞りました。`pjr-*` のままだと、移し終えた project にも当てはまり続けます。
+- **prj-0001:** この worktree の prj-0001 には 0.14 の形の記録がまだ残っていて、お知らせが当てはまります。統合の後に入口を流すと、移すものが出るはずです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"記録の移行の 1 つの入口 src/migrations/migrate-records.ts（5 段を順番に流す・--dry-run・stage まで・失敗した段で止まる）を作り、migrate-record-layout に JBR- の状態のガードを足した。notice の条件 dir_has_direct_files・files_match と 0.15.0 のお知らせ records-migration-0-15 を作り、run-records-relocation をまとめた。統合テスト・notice のテスト・ガイド・CLI リファレンス・個票を更新した。prj-0001 での確かめと npm test 相当は完了条件どおり統合の後・親の検証に残る。","handoff":["prj-0001 で `node dist/migrations/migrate-records.js --project prj-0001 --dry-run` を流すのは、統合の後にオーケストレーターが行う（完了条件）。この worktree の prj-0001 には 0.14 の形の記録（exec/events の直下の event、jobs/runs、exec/stops の直下、昔の名前の reports と routines の failures、watch-events.jsonl、古い trials）が残っており、お知らせ `records-migration-0-15` が当てはまる。「移すものが無い」とはならず、移す作業が要る見込み。","executor が `git rm` で templates/notices/run-records-relocation.yaml の削除を index に stage した。取り消し（git restore --staged）は権限がなく実行できなかった。削除は意図したもの（お知らせ records-migration-0-15 にまとめた）なので、commit に含めてよいかを runner で確かめる。","CHANGELOG（0.15.0）に書く事項を個票の対応結果に書いた: 入口 migrate-records.js の追加、notice の条件 dir_has_direct_files・files_match の追加、お知らせ records-migration-0-15 の追加と run-records-relocation の統合、migrate-record-layout が JBR- の状態を skipped にする変更、全員の CLI の版をそろえる移行の注意。","_ASSUMPTION_: --dry-run は各段を今の作業ツリーで見積もる（前の段の結果は反映しない。その旨を段の notes に出す）。前の段の結果を前提にした正確な見積もりが要るなら、作業ツリーの写しで流す仕組みが別に必要。","_ASSUMPTION_: お知らせの register の条件は `pjr-*Z-????????` と `pjr-*Z-????????-review` に絞った。`...-post-review` の run は run-dirs 段が移さず残すため、`pjr-*` だと移し終えた project にも当てはまり続ける。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/notice tests/src/migrations tests/src/exec/shorten-run-dirs.integration.test.ts tests/src/exec/move-events.integration.test.ts","status":"passed","summary":"7 files, 39 tests passed（新しい migrate-records の統合テストを含む）"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/notice tests/src/migrations","status":"passed","summary":"3 files, 30 tests passed"},{"command":"npx eslint src/migrations/migrate-records.ts src/migrations/migrate-record-layout.ts src/notice/notice.ts tests/src/migrations/migrate-records.integration.test.ts tests/src/notice/notice.test.ts","status":"passed","summary":"no issues"},{"command":"npx tsc --noEmit -p tsconfig.build.json","status":"passed","summary":"no type errors in src"},{"command":"npx prettier --write (changed ts/yaml/md files)","status":"passed","summary":"formatted changed files"},{"command":"npx markdownlint-cli2 (changed guides, command reference and ticket)","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"no invalid history files reported"}]}
+</specdojo_executor_evidence>

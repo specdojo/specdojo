@@ -1,7 +1,8 @@
 // 版に付けて配る「移行のお知らせ」（PJR-XDAY）。
 //
 // お知らせは package の templates/notices/<id>.yaml に置き、notice.schema.yaml で検査する。
-// 当てはまるかの判定は宣言的な条件（ファイルやディレクトリの有無、設定のキーの有無）だけで書き、
+// 当てはまるかの判定は宣言的な条件（ファイルやディレクトリの有無、ディレクトリの直下のファイル、
+// 名前の形（glob）に合うファイル、設定のキーの有無）だけで書き、
 // 配った定義から利用者の環境でコマンドを流すことはしない。起票済みかどうかは、登録簿の個票に
 // 残した印（`notice:<id>`）で見分ける。
 
@@ -34,6 +35,8 @@ export type NoticeCondition = {
   path_exists?: string;
   path_missing?: string;
   dir_has_files?: string;
+  dir_has_direct_files?: string;
+  files_match?: string;
   config_key_present?: string;
   config_key_missing?: string;
 };
@@ -191,6 +194,65 @@ function hasRegularFile(directory: string): boolean {
   return false;
 }
 
+function hasDirectRegularFile(directory: string): boolean {
+  if (!existsSync(directory) || !lstatSync(directory).isDirectory()) return false;
+  return readdirSync(directory, { withFileTypes: true }).some((entry) => entry.isFile());
+}
+
+/** 1 つの区切りの glob（`*`・`?`・`[...]`）を正規表現にする。`/` はまたがない。 */
+function globSegmentPattern(segment: string): RegExp {
+  let source = "";
+  for (let index = 0; index < segment.length; index += 1) {
+    const char = segment[index] as string;
+    if (char === "*") source += "[^/]*";
+    else if (char === "?") source += "[^/]";
+    else if (char === "[") {
+      const end = segment.indexOf("]", index + 2);
+      if (end < 0) {
+        source += "\\[";
+        continue;
+      }
+      const body = segment.slice(index + 1, end);
+      const negated = body.startsWith("!");
+      const members = (negated ? body.slice(1) : body).replace(/[\\\]^]/gu, "\\$&");
+      source += `[${negated ? "^" : ""}${members}]`;
+      index = end;
+    } else source += char.replace(/[.+^${}()|\\\]]/gu, "\\$&");
+  }
+  return new RegExp(`^${source}$`, "u");
+}
+
+/**
+ * glob（区切りごとの `*`・`?`・`[...]` と、任意の深さの `**`）に合う普通のファイルがあるか。
+ * symlink は辿らない。
+ */
+function hasMatchingFile(directory: string, segments: readonly string[]): boolean {
+  if (segments.length === 0) return false;
+  if (!existsSync(directory) || !lstatSync(directory).isDirectory()) return false;
+  const [head, ...rest] = segments as [string, ...string[]];
+  const entries = readdirSync(directory, { withFileTypes: true });
+  if (head === "**") {
+    if (hasMatchingFile(directory, rest)) return true;
+    return entries.some(
+      (entry) => entry.isDirectory() && hasMatchingFile(path.join(directory, entry.name), segments),
+    );
+  }
+  const pattern = globSegmentPattern(head);
+  return entries.some((entry) => {
+    if (!pattern.test(entry.name)) return false;
+    if (rest.length === 0) return entry.isFile();
+    return entry.isDirectory() && hasMatchingFile(path.join(directory, entry.name), rest);
+  });
+}
+
+/** glob の前の、ワイルドカードを含まない区切りまでを置き場とし、残りを glob の区切りとする。 */
+function splitGlob(template: string): { base: string; segments: string[] } {
+  const parts = template.split("/");
+  const first = parts.findIndex((part) => /[*?[]/u.test(part));
+  if (first < 0) return { base: parts.slice(0, -1).join("/") || ".", segments: parts.slice(-1) };
+  return { base: parts.slice(0, first).join("/") || ".", segments: parts.slice(first) };
+}
+
 function hasConfigKey(project: SpecDojoProjectConfig, key: string): boolean {
   let current: unknown = project;
   for (const part of key.split(".")) {
@@ -210,13 +272,24 @@ export function evaluateNoticeCondition(
   if (condition.config_key_missing !== undefined) {
     return !hasConfigKey(project.project, condition.config_key_missing);
   }
-  const template = condition.path_exists ?? condition.path_missing ?? condition.dir_has_files;
+  if (condition.files_match !== undefined) {
+    const { base, segments } = splitGlob(condition.files_match);
+    const directory = resolveConditionPath(base, project);
+    if (directory === undefined) return false;
+    return hasMatchingFile(directory, segments);
+  }
+  const template =
+    condition.path_exists ??
+    condition.path_missing ??
+    condition.dir_has_files ??
+    condition.dir_has_direct_files;
   if (template === undefined) return false;
   // 置き換えの値が無い（登録簿の置き場が無いなど）ときは、どの条件も当てはまらないとみなす。
   const target = resolveConditionPath(template, project);
   if (target === undefined) return false;
   if (condition.path_exists !== undefined) return existsSync(target);
   if (condition.path_missing !== undefined) return !existsSync(target);
+  if (condition.dir_has_direct_files !== undefined) return hasDirectRegularFile(target);
   return hasRegularFile(target);
 }
 

@@ -1,0 +1,240 @@
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { validateExecEventRecords } from "../../../src/exec/event-records.js";
+import { validateRunRecordLayout } from "../../../src/exec/validate-records.js";
+import {
+  isStageEmpty,
+  MIGRATION_STAGES,
+  migrateRecords,
+  type RecordsMigrationContext,
+} from "../../../src/migrations/migrate-records.js";
+import { loadNotices, noticeConditionsApply } from "../../../src/notice/notice.js";
+import { gitEnvironment } from "../../../src/shared/git-environment.js";
+
+const PROJECT = "sample";
+const EXECUTION = "docs/sample/execution";
+const HASH = "21cc17f82b57";
+const JBR = `JBR-nightly-integration-tests-${HASH}`;
+const JOB_DIR = `${EXECUTION}/runs/job/job-nightly-integration-tests/20261205T190000Z-${HASH}`;
+const LEGACY_TRIAL = "PJR-0FCT-2026-08-27T13_24_27.677Z-07ab8891";
+const NOTICE_ID = "records-migration-0-15";
+const sourceRoot = resolve(import.meta.dirname, "../../..");
+
+const roots: string[] = [];
+afterEach(() => {
+  for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
+});
+
+function json(value: unknown): string {
+  return `${JSON.stringify(value, null, 2)}\n`;
+}
+
+/** A repository with the records of 0.10 (exec/plans …) and of 0.14 (JBR- runs, direct events …). */
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), "specdojo-migrate-records-"));
+  roots.push(root);
+  const write = (path: string, content: string) => {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), content, "utf8");
+  };
+  const git = (...args: string[]) => {
+    const result = spawnSync("git", args, { cwd: root, encoding: "utf8", env: gitEnvironment() });
+    if (result.status !== 0) throw new Error(`${args.join(" ")}: ${result.stderr}`);
+    return result.stdout;
+  };
+  git("init", "-q");
+  const project = {
+    base_path: "docs/sample",
+    project_register_path: "controls/project-register",
+    execution_path: "execution",
+  };
+  write(
+    ".specdojo/specdojo.config.json",
+    JSON.stringify({ version: 1, current_project: PROJECT, projects: { [PROJECT]: project } }),
+  );
+  write(".gitignore", "**/exec/.locks/\n**/*.log\n");
+
+  // 0.10: the old exec/plans, results and evidence.
+  const oldRun = "pjr-ab12-20260901T120000Z-a1b2c3d4";
+  write(`${EXECUTION}/exec/plans/${oldRun}-plan.md`, "---\nspecdojo:\n  task_id: PJR-AB12\n---\n");
+  write(
+    `${EXECUTION}/exec/results/${oldRun}-result.md`,
+    "---\nspecdojo:\n  task_id: PJR-AB12\n---\n",
+  );
+  write(
+    `${EXECUTION}/exec/evidence/PJR-AB12/${oldRun}/evidence.json`,
+    json({ task_id: "PJR-AB12", run_id: oldRun }),
+  );
+
+  // 0.14: a run directory that repeats the item ID, with an ignored log.
+  const longRun = `${EXECUTION}/runs/register/PJR-CD34/pjr-cd34-20261130T134900Z-6fa94ebb`;
+  write(`${longRun}/plan.md`, "---\nspecdojo:\n  task_id: PJR-CD34\n---\n");
+  write(`${longRun}/result.md`, "---\nspecdojo:\n  task_id: PJR-CD34\n---\n");
+  write(`${longRun}/executor.log`, "ignored log\n");
+
+  // 0.14: a JBR- Job run with its state in jobs/runs.
+  const jobRun = `${EXECUTION}/runs/job/${JBR}/${JBR}`;
+  write(
+    `${EXECUTION}/jobs/runs/${JBR}.json`,
+    json({
+      version: 1,
+      run_id: JBR,
+      job_id: "job-nightly-integration-tests",
+      scheduled_at: "2026-12-05T19:00:00.000Z",
+      state: "succeeded",
+      plan_ref: `runs/job/${JBR}/${JBR}/plan.md`,
+      result_ref: `runs/job/${JBR}/${JBR}/result.md`,
+    }),
+  );
+  for (const kind of ["plan", "result"])
+    write(`${jobRun}/${kind}.md`, `---\nspecdojo:\n  task_id: ${JBR}\n  run_id: ${JBR}\n---\n`);
+
+  // 0.14: an event directly below exec/events.
+  write(
+    `${EXECUTION}/exec/events/20261103T134327Z_indie_PJR-CD34_claim_0123abcd.json`,
+    json({
+      v: 1,
+      ts: "2026-11-03T13:43:27Z",
+      type: "claim",
+      task_id: "PJR-CD34",
+      by: "indie",
+      msg: "claim",
+    }),
+  );
+
+  // 0.14: report, routine failure, stop and watch events with the old names.
+  write(
+    `${EXECUTION}/reports/watch-scan/watch-scan-20261206.md`,
+    "---\nspecdojo:\n  id: sample:watch-scan-report-20261206\n  type: project\n---\n\n# 報告\n",
+  );
+  write(
+    `${EXECUTION}/routines/failures/rtn-grade/4585bcf0-ceac-4957-9ebb-62e253ef6f56.json`,
+    json({
+      version: 1,
+      routine_id: "rtn-grade",
+      started_at: "2026-11-30T21:00:00Z",
+      completed_at: "2026-11-30T21:00:05Z",
+      run_id: "4585bcf0-ceac-4957-9ebb-62e253ef6f56",
+    }),
+  );
+  write(
+    `${EXECUTION}/exec/stops/20261125T134755Z-queue-night.json`,
+    json({ version: 1, target: { kind: "queue", queueId: "night" }, stopped_by: "queue" }),
+  );
+  write(
+    `${EXECUTION}/watch/watch-events.jsonl`,
+    `${JSON.stringify({ v: 1, ts: "2026-11-14T00:00:00Z", event: "paused", key: "watch-control:*", target: { kind: "watch-control", id: "*" }, by: "indie" })}\n`,
+  );
+
+  // 0.14: a trial comparison in exec/trials/<comparison>/.
+  const trial = `${EXECUTION}/exec/trials/${LEGACY_TRIAL}`;
+  write(
+    `${trial}/comparison.json`,
+    json({
+      schema_version: 1,
+      comparison_id: LEGACY_TRIAL,
+      task_id: "PJR-0FCT",
+      created_at: "2026-08-27T13:24:27.800Z",
+      trials: [{ executor: { evidence_ref: `${trial}/trials/qwen/evidence.json` } }],
+    }),
+  );
+  write(`${trial}/trials/qwen/evidence.json`, "{}\n");
+
+  git("add", "-A");
+  git("-c", "commit.gpgsign=false", "commit", "-q", "-m", "legacy records");
+  const context: RecordsMigrationContext = { repoRoot: root, projectId: PROJECT, project };
+  return { root, execution: join(root, EXECUTION), context, git, write };
+}
+
+function noticeApplies(context: RecordsMigrationContext): boolean {
+  const notice = loadNotices(sourceRoot).find((item) => item.id === NOTICE_ID);
+  if (!notice) throw new Error(`notice not found: ${NOTICE_ID}`);
+  return noticeConditionsApply(notice, context);
+}
+
+describe("migrateRecords", () => {
+  it("lists every stage on a dry run without changing files", () => {
+    const f = fixture();
+
+    const report = migrateRecords(f.context, { dryRun: true });
+
+    expect(report.failed).toBeUndefined();
+    expect(report.stages.map((stage) => stage.stage)).toEqual([...MIGRATION_STAGES]);
+    expect(report.stages.every((stage) => !isStageEmpty(stage))).toBe(true);
+    expect(report.stages.find((stage) => stage.stage === "run-dirs")?.moves).toEqual(
+      expect.arrayContaining([
+        {
+          from: `${EXECUTION}/runs/register/PJR-CD34/pjr-cd34-20261130T134900Z-6fa94ebb`,
+          to: `${EXECUTION}/runs/register/PJR-CD34/20261130T134900Z-6fa94ebb`,
+        },
+      ]),
+    );
+    // The JBR- state is left to run-dirs, which renames the run first.
+    expect(report.stages.find((stage) => stage.stage === "record-layout")?.skipped).toEqual([
+      {
+        path: `${EXECUTION}/jobs/runs/${JBR}.json`,
+        reason: "legacy Job run (JBR-); exec shorten-run-dirs renames it first",
+      },
+    ]);
+    expect(f.git("status", "--porcelain")).toBe("");
+  });
+
+  it("moves 0.10 and 0.14 records in one run, stages them, and has nothing left on the second dry run", () => {
+    const f = fixture();
+    expect(noticeApplies(f.context)).toBe(true);
+    const head = f.git("rev-parse", "HEAD");
+
+    const report = migrateRecords(f.context, { dryRun: false });
+
+    expect(report.failed).toBeUndefined();
+    expect(f.git("rev-parse", "HEAD")).toBe(head);
+    expect(f.git("diff", "--name-only")).toBe("");
+    expect(f.git("status", "--porcelain", "--untracked-files=all")).not.toMatch(/^\?\?/mu);
+    expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: f.execution })).toEqual([]);
+    expect(validateExecEventRecords({ repoRoot: f.root, executionPath: f.execution })).toEqual([]);
+    expect(JSON.parse(readFileSync(join(f.root, JOB_DIR, "job-run.json"), "utf8"))).toMatchObject({
+      run_id: `job-nightly-integration-tests-20261205T190000Z-${HASH}`,
+    });
+    expect(
+      readFileSync(
+        join(f.root, EXECUTION, "runs/register/PJR-CD34/20261130T134900Z-6fa94ebb/executor.log"),
+        "utf8",
+      ),
+    ).toBe("ignored log\n");
+    expect(existsSync(join(f.root, EXECUTION, "exec/events/PJR-CD34"))).toBe(true);
+    expect(noticeApplies(f.context)).toBe(false);
+
+    const again = migrateRecords(f.context, { dryRun: true });
+
+    expect(again.failed).toBeUndefined();
+    expect(again.stages.map((stage) => [stage.stage, isStageEmpty(stage)])).toEqual(
+      MIGRATION_STAGES.map((stage) => [stage, true]),
+    );
+    expect(again.stages.flatMap((stage) => [...stage.missing, ...stage.skipped])).toEqual([]);
+  });
+
+  it("stops at the failing stage and names it", () => {
+    const f = fixture();
+    // An untracked legacy trial cannot be moved with git mv.
+    f.write(
+      `${EXECUTION}/exec/trials/manual-trial/comparison.json`,
+      json({
+        comparison_id: "manual-trial",
+        task_id: "PJR-0FCT",
+        created_at: "2026-08-27T00:00:00Z",
+      }),
+    );
+
+    const report = migrateRecords(f.context, { dryRun: false });
+
+    expect(report.failed).toEqual({
+      stage: "trial-records",
+      message: expect.stringMatching(/Migration source is not tracked/u),
+    });
+    expect(report.stages.map((stage) => stage.stage)).toEqual([...MIGRATION_STAGES]);
+    expect(f.git("ls-files", "--", `${EXECUTION}/exec/plans`)).toBe("");
+  });
+});

@@ -109,7 +109,7 @@ run の外の記録も、実行記録と同じ規則（項目ごとのディレ�
 - `<対象>` は `project`・`track-<名前>`・`queue-<ID>`・`grade-<run ID>` です。
 - 見張りの event の連番は、同じ秒の中で書いた順です（1 件目は付けず、2 件目から `-2`、`-3`…）。読むときは時刻・連番・乱数の順に並べ、昔の `watch-events.jsonl` の行をその前に読みます。`exec watch` は待ち始めたときにあったファイルと昔の記録の終わりを覚え、その後に足された event だけを返します。
 - 新しい queue の ID は `<YYYYMMDD>-<topic>`（例: `20261206-night-grade`）にします。`exec queue add` は形に合わない ID でも列を作り、日付を頭に付けた ID を標準エラーで案内します。既存の queue の ID は変えません。
-- 昔の置き場の記録は移さなくても読めます。移すときは「既存記録の移行」の `migrate-record-layout.js` を使います。
+- 昔の置き場の記録は移さなくても読めます。移すときは「既存記録の移行」の 1 つの入口 `migrate-records.js` を使います。
 
 ## 2. 命名規則
 
@@ -137,7 +137,7 @@ run ID は、どの出どころでも `<項目 ID>-<UTC>-<識別子>` です。p
 
 run のディレクトリ名（配置の `<run ID>` の段）は、run ID から先頭の項目 ID を除いた `<UTC>-<識別子>` です（例: `runs/register/PJR-ZXC8/20261130T134900Z-6fa94ebb/`、`runs/job/job-nightly-integration-tests/20261205T190000Z-21cc17f82b57/`）。項目 ID は親のディレクトリが持つため繰り返しません。項目 ID で始まらない run ID（`<UTC>-<識別子>` の形でないものを含む）は、そのままディレクトリ名にします。state・evidence の `run_id` は項目 ID を含む run ID のままで、ディレクトリから run ID を戻すときは、run の `pipeline-state.json` の `run_id` があればそれを、なければ親のディレクトリの項目 ID を補います。
 
-この規則より前の記録は、昔の run ID のまま読めます。register の小文字の `pjr-xxxx-<UTC>-<rand>` は移さず、再開・watch・dashboard・`exec validate --records-only` で今の記録と同じに扱います。Job の `JBR-<slug>-<ハッシュ>` の run（`runs/job/JBR-.../JBR-.../` や `attempt-<n>/`）は、移すまで元の置き場で続きを流せ、`exec shorten-run-dirs` で新しい配置へ移せます。
+この規則より前の記録は、昔の run ID のまま読めます。register の小文字の `pjr-xxxx-<UTC>-<rand>` は移さず、再開・watch・dashboard・`exec validate --records-only` で今の記録と同じに扱います。Job の `JBR-<slug>-<ハッシュ>` の run（`runs/job/JBR-.../JBR-.../` や `attempt-<n>/`）は、移すまで元の置き場で続きを流せ、「既存記録の移行」の 1 つの入口で新しい配置へ移せます。
 
 置き場の長さの目安は、リポジトリの根から **160 文字以内**です。Windows の終端を除く 259 文字から、clone 先と exec の worktree の根の分として 99 文字を残します。例えばユーザー名が10文字、app 名が `specdojo`（8文字）、project が `prj-0001`、タスク ID が最大28文字なら、`C:\Users\<name>\workspaces\specdojo-workspace\specdojo\` は59文字、`C:\Users\<name>\workspaces\specdojo-workspace\worktrees\prj-0001-<task>\` は98文字で、最長でも `98 + 160 = 258` 文字です。より長い名前・深い配置・複数リポジトリの worktree を使う場合は、実際の根の長さに合わせて clone 先と worktree の配置を浅くしてください。run ID の UTC・rand とログのファイル名は維持します。
 
@@ -155,17 +155,39 @@ state と evidence は元も残し、ログは退避先へ移します。退避�
 
 exec のイベントも run と同じく、項目のディレクトリの下に時刻と乱数を並べます（PJR-G2CC）。置き場は `exec/events/<タスク ID>/<UTC>-<乱数 8 桁>[-<連番>].json` で、`by` と `type` はファイルの中身だけに持ちます。1 つのタスクのイベントは `exec/events/<タスク ID>/` を見れば揃います。
 
-それより前の `exec/events/<UTC>_<by>_<タスク ID>_<type>_<乱数>.json` もそのまま読め、`exec move-events` で新しい置き場へ移せます。名前の規則・タスクごとの探し方・移す手順の正本は [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]] です。
+それより前の `exec/events/<UTC>_<by>_<タスク ID>_<type>_<乱数>.json` もそのまま読め、「既存記録の移行」の 1 つの入口で新しい置き場へ移せます。名前の規則・タスクごとの探し方・移す手順の正本は [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]] です。
 
 ### 2.4. 既存記録の移行
 
-項目 ID を繰り返す run のディレクトリは、`exec shorten-run-dirs` で短い名前へ移せます。移さなくても CLI は読めますが、パスが長いままだと Windows で clone できないことがあります。まず `--dry-run` で、移す run の件数・飛ばす run・書き換える記録の件数と、runs 配下の最長のパスが何文字から何文字に縮むかを確かめます。
+版を上げて記録の置き場や名前が変わったときは、npm で導入した specdojo の `dist/migrations/migrate-records.js` を対象リポジトリで流します（PJR-0E58）。CLI のサブコマンドではありません。project は `--project`、`SPECDOJO_PROJECT`、設定の `current_project`、設定の先頭の project の順で選び、`.env` は読みません。
 
 ```bash
-specdojo exec shorten-run-dirs --project <project-id> --dry-run
-specdojo exec shorten-run-dirs --project <project-id>
-git add -A docs/ja/projects/<project-id>/execution
+node node_modules/specdojo/dist/migrations/migrate-records.js --project <project-id> --dry-run
+node node_modules/specdojo/dist/migrations/migrate-records.js --project <project-id>
 ```
+
+入口は次の段を決まった順番で流します。各段は何度流しても同じ結果になり、移し終えた段は何もしません。
+
+| 段              | 移すもの                                                                          | 段の詳しい扱い                                                                  |
+| --------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `run-records`   | 古い `exec/plans`・`results`・`evidence` を `runs/` へ                            | 「`exec/plans`・`results`・`evidence` からの移行」                              |
+| `run-dirs`      | 項目 ID を繰り返す run のディレクトリと、`JBR-` の Job の run                     | 「run のディレクトリ名と Job の run」                                           |
+| `events`        | `exec/events/` の直下の event をタスクのディレクトリへ                            | [[specdojo:record-event-versioning-guide\|記録のイベントの版と移行ガイド]]      |
+| `record-layout` | Job の状態・朝報告・routine の失敗・止めた記録・見張りの event                    | 「記録の置き場と名前の移行」                                                    |
+| `trial-records` | `exec/trials/<comparison>/` の比較記録を `exec/trials/<項目 ID>/<UTC>-<乱数>/` へ | [[specdojo:exec-operation-guide\|exec運用ガイド]] の「同一planによるagent比較」 |
+
+1. 同じ project を扱う全員（人・CI・別の clone）の specdojo CLI を同じ版にそろえます。古い CLI は移した後の event の名前を `exec validate --records-only` で `[event-filename]` として扱います。
+2. 対象 project の `exec run`・`exec queue`・見張り（`orchestrator watch-scan`）を止め、残る exec worktree を `exec worktree remove` で片付けます。移す元は Git で追跡済みにし、作業中の差分は先に保存します。
+3. `--dry-run` の JSON の `stages` で、段ごとの `moves`（元と先）・`updates`（中身を書き換えるファイル）・`missing`（plan または result が欠けて元の置き場に残すファイルと理由）・`skipped`（移せない記録と理由）を確かめます。各段は今の作業ツリーで見積もるため、前の段が移すと後の段の件数が変わります（`notes` に出ます）。
+4. `--dry-run` を外して流します。各段を移して stage まで行い、commit はしません。`run-dirs` 段は作業ツリーの rename の後に、Git で追跡していたファイルの移動と書き換えを stage します（`.gitignore` で除いたログは移すだけです）。
+5. ある段が失敗したら、そこで止まります。JSON の `failed` と標準エラー出力（`blocked: stage <段> failed: ...`）に止まった段と理由が出て、終了コードは 1 です。前の段の移動は stage されたまま残るため、原因を片付けて同じコマンドを流し直します。
+6. もう一度 `--dry-run` を流してどの段も `moves` と `updates` が空であることと、`specdojo exec validate --project <project-id> --records-only` が通ることを確かめます。`git status --porcelain` で 2 文字目が空白でない状態が残っていないことを確かめてから commit します。
+
+段ごとの道具（`migrate-run-records.js`・`exec shorten-run-dirs`・`exec move-events`・`migrate-record-layout.js`・`migrate-trial-records.js`）も残しており、1 つの段だけを調べ直すときに使えます。版を上げたときの移行は、段の順番を守るため入口を使います。
+
+#### 2.4.1. run のディレクトリ名と Job の run
+
+`run-dirs` 段（`exec shorten-run-dirs`）は、項目 ID を繰り返す run のディレクトリを短い名前へ移します。移さなくても CLI は読めますが、パスが長いままだと Windows で clone できないことがあります。段だけを流す `exec shorten-run-dirs --dry-run` は、移す run の件数・飛ばす run・書き換える記録の件数と、runs 配下の最長のパスが何文字から何文字に縮むかを示します。
 
 ```text
 [dry-run] run directories: 1928 moved, 2 skipped; reference files updated: 7792
@@ -175,7 +197,7 @@ sync branch files left unchanged (legacy references are read through): 0
 longest path: 263 -> 195 characters
 ```
 
-- 移すのは作業ツリーの rename だけで、Git の index は変えません。stage と commit は利用者が行います。
+- 段だけを流したときは作業ツリーの rename だけで、Git の index は変えません。stage と commit は利用者が行います。入口から流したときは入口が stage します。
 - rename なので、git の管理外のファイル（`.gitignore` で除いた `post-integration.log` など）も run と一緒に移ります。
 - execution 配下の `*.json`・`*.jsonl`・`*.md`・`*.yaml`・`*.yml` にある `runs/<出どころ>/<項目 ID>/<run>` の参照を新しい名前へ書き換えます。ログ（`*.log`）の本文と、execution の外（個票など）の記述は変えません。
 - 作業中の exec worktree が残っている項目の run と、移し先が既にある run は飛ばし、`skipped:` に理由を出します。run の実行中には流さず、worktree を片付けてから流し直します。
@@ -183,40 +205,32 @@ longest path: 263 -> 195 characters
 - Job の昔の run（`runs/job/JBR-<slug>-<ハッシュ>/` 配下の `JBR-...`・`JBR-...-review`・`attempt-<n>`）は、`jobs/runs/JBR-....json` の `job_id` と `scheduled_at` から新しい run ID を導き、`runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>[-review]/` へ移して状態の JSON も新しい run ID の名前へ改名します。記録の `id`・`task_id`・`run_id` などの ID の項目も新しい run ID に書き換え、実行したコマンドとログの本文は変えません。状態の JSON が読めない run は `skipped:` に理由を出して残します。移した後も、イベントなどに残る昔の置き場の参照は読むときに新しい置き場へ読み替えます。
 - 2 回目以降は移すものがなく、何も書き換えません。
 
-#### 2.4.1. 専用ブランチを有効にした project
+#### 2.4.2. 専用ブランチを有効にした project
 
 登録簿の専用ブランチ（`sync`・`register_sync`）を有効にした project では、専用ブランチの範囲のファイル（`execution/exec/events/` の exec のイベント）を書き換えません。イベントは追記だけの記録で、統合先で書き換えると `register-branch-guard` が commit を止めるためです。書き換えずに残したファイルの件数は `sync branch files left unchanged` に出ます。イベントに残る古い置き場の参照（`pipeline_state_ref`・`evidence_ref` など）は、読むときに新しい置き場へ読み替えます。そのため移し替えの後も、`exec run` の再開・`exec status`・`exec watch` は古い記録も新しい記録も読めます。
 
-手順は専用ブランチを使わない project と同じで、統合先（`project/<project-id>/develop` など）で流して commit します。
+手順は専用ブランチを使わない project と同じで、統合先（`project/<project-id>/develop` など）で入口を流して commit します。
 
 1. `exec run`・`exec cycle`・予約の列が走っていないことを確かめ、残っている exec worktree を片付ける。
-2. `--dry-run` で、移す件数・飛ばす run・空の run・書き換えずに残す専用ブランチのファイルの件数を確かめる。
-3. 本番を流し、`git add -A docs/ja/projects/<project-id>/execution` で stage する。イベントは変わらないため stage されず、`register-branch-guard` を通って commit できる。
+2. `--dry-run` で、移す件数・飛ばす run・書き換えずに残す専用ブランチのファイルの件数（`run-dirs` 段の `notes`）を確かめる。
+3. 本番を流して commit し、統合ブランチへ push する。`run-dirs` 段はイベントを書き換えないため、`register-branch-guard` を通って commit できる。`events` 段で event を移したときは、`specdojo register branch-refresh --sync exec-events` で event の専用ブランチへ取り込む。
 4. `specdojo exec validate --project <project-id> --records-only` と、もう一度 `--dry-run` を流し、移すものが 0 件であることを確かめる。
 
 項目 ID を繰り返す配置より前の旧配置の扱いは次のとおりです。
 
-旧配置（`exec/plans/`・`exec/results/`・`exec/evidence/`）の記録は CLI の通常の探索では使いません。移行コマンド `exec migrate-records` は 0.10.0 で削除しました。旧記録を読み取りの対象に戻す場合は、次節の独立した移行スクリプトで `runs/` へ移せます。移さない場合の制約は次のとおりです。
+旧配置（`exec/plans/`・`exec/results/`・`exec/evidence/`）の記録は CLI の通常の探索では使いません。移行コマンド `exec migrate-records` は 0.10.0 で削除しました。旧記録を読み取りの対象に戻す場合は、1 つの入口の `run-records` 段で `runs/` へ移せます。移さない場合の制約は次のとおりです。
 
 - `exec run --register ... --resume` と schedule の executor 再開は、`runs/` 内の checkpoint を候補にするため旧 `exec/evidence/` の run を発見しません。schedule の通常実行・統合再開も、plan・result の通常の探索では旧配置を参照しません。保存済みイベントや checkpoint の明示的なパス参照を読む経路はありますが、旧配置を自動探索する互換機能ではありません。
 - `specdojo build --only dashboard` の実行記録一覧と plan・result 件数には、旧配置の記録が含まれません。`exec archive` や task ID からの plan・result の取得も `runs/` のみを探索します。
 - `specdojo build --only register` は個票とイベントから派生ビューを作り、旧記録の探索やリンクの移行はしません。個票にある既存リンクは元ファイルが残れば利用できますが、検査の成功によって補完・更新されることはありません。
 
-#### 2.4.2. `exec/plans`・`results`・`evidence` からの移行
+#### 2.4.3. `exec/plans`・`results`・`evidence` からの移行
 
-npm で導入した specdojo の `dist/migrations/migrate-run-records.js` を、対象リポジトリで実行します。CLI のサブコマンドではありません。`--project` を省くと、`SPECDOJO_PROJECT`、設定の `current_project`、設定の先頭の project の順で選びます。保存先は `.specdojo/specdojo.config.json` の対象 project から解決し、`.env` は読みません。
+`run-records` 段（`dist/migrations/migrate-run-records.js`）の扱いです。
 
-```bash
-node node_modules/specdojo/dist/migrations/migrate-run-records.js --help
-node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-0002 --dry-run
-node node_modules/specdojo/dist/migrations/migrate-run-records.js --project prj-0002
-```
-
-1. 対象 project の自動実行を止め、対象項目の exec worktree を片付けます。移行元は Git で追跡済みにし、作業中の差分は先に保存します。
-2. `--dry-run` の JSON で、`moves`（元と先）、`updates`（参照を書き換えるファイル）、`missing`（plan または result が欠けており旧配置に残す組とファイル一覧・理由）、`skipped`（項目や run を決められない記録と理由）を確認します。行き先の衝突、対象の worktree、書けない Git index、未追跡の移行元、判定できない記録があれば終了コード 1 で止まります。`skipped` があれば名前・Frontmatter・checkpoint の不整合を確認し、もう一度試します。
-3. `--dry-run` を外して実行します。全体の事前確認の後、`git mv` で `runs/<出どころ>/<項目>/<run>/` へ移し、参照を書き換えたファイルも `git add` で stage します。run 名は本体と同じ短い名前です。plan/result は checkpoint の明示的な参照を優先し、共有される組は最も新しい checkpoint に寄せ、古い evidence の run は残します。一意に結び付かない組は元のファイル名の stem を run 名として残します。
-4. `specdojo exec validate --project prj-0002 --records-only` と `specdojo build --only dashboard --project prj-0002` で配置と一覧を確認します。もう一度 `--dry-run` を流し、`moves` が空であることを確認します。
-5. `git status --porcelain` で、2 文字目が空白でない状態（`RM`・`AM`・`MM` など）が残っていないことと、stage 済みの差分を確認し、通常の手順で commit します。スクリプトは commit しません。
+- 行き先の衝突、対象の worktree、書けない Git index、未追跡の移行元、判定できない記録（`skipped`）があれば段が失敗して止まります。`skipped` があれば名前・Frontmatter・checkpoint の不整合を確認し、もう一度試します。
+- 全体の事前確認の後、`git mv` で `runs/<出どころ>/<項目>/<run>/` へ移し、参照を書き換えたファイルも `git add` で stage します。run 名は本体と同じ短い名前です。plan/result は checkpoint の明示的な参照を優先し、共有される組は最も新しい checkpoint に寄せ、古い evidence の run は残します。一意に結び付かない組は元のファイル名の stem を run 名として残します。
+- 移した記録は `specdojo build --only dashboard --project <project-id>` の実行記録の一覧でも確かめられます。
 
 JSON の参照フィールドと `log_refs` 内の `path`、plan/result の Frontmatter の参照、job run の参照を移動先へ書き換えます。共通規約の旧相対リンクも移動先に合わせます。ID、本文、ログ、変更履歴の `changes[].path`、exec のイベント、登録簿の既存リンクは書き換えません。必要な既存リンクは差分確認時に直してください。
 
@@ -249,30 +263,23 @@ node -e 'require("node:fs").writeFileSync(".specdojo/specdojo.config.json", JSON
 printf '%s\n' '---' 'specdojo:' '  task_id: PJR-AB12' '---' 'plan' > execution/exec/plans/pjr-ab12-20260901T120000Z-a1-plan.md
 printf '%s\n' '---' 'specdojo:' '  task_id: PJR-AB12' '---' 'result' > execution/exec/results/pjr-ab12-20260901T120000Z-a1-result.md
 git add .specdojo execution
-node node_modules/specdojo/dist/migrations/migrate-run-records.js --help
-node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run
+node node_modules/specdojo/dist/migrations/migrate-records.js --help
+node node_modules/specdojo/dist/migrations/migrate-records.js --dry-run
 git diff --cached --name-only
-node node_modules/specdojo/dist/migrations/migrate-run-records.js --project smoke
+node node_modules/specdojo/dist/migrations/migrate-records.js --project smoke
 npx specdojo exec validate --project smoke --records-only
-node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run
+node node_modules/specdojo/dist/migrations/migrate-records.js --dry-run
 ```
 
-最初の `--dry-run` は 2 ファイルの移動を表示し、元のファイルと index を保ちます。本実行後は `execution/runs/register/PJR-AB12/20260901T120000Z-a1/` に plan/result があり、配置検査が通り、最後の `moves` が空になることを確認します。一時リポジトリは確認後に片付けます。
+最初の `--dry-run` は `run-records` 段に 2 ファイルの移動を表示し、元のファイルと index を保ちます。本実行後は `execution/runs/register/PJR-AB12/20260901T120000Z-a1/` に plan/result があり、配置検査が通り、最後の `--dry-run` でどの段も `moves` が空になることを確認します。一時リポジトリは確認後に片付けます。
 
-#### 2.4.3. 記録の置き場と名前の移行
+#### 2.4.4. 記録の置き場と名前の移行
 
-「記録の置き場と名前の一覧」の昔の置き場の記録は、npm で導入した specdojo の `dist/migrations/migrate-record-layout.js` で新しい置き場へ移します。project の選び方は `migrate-run-records.js` と同じです。
+「記録の置き場と名前の一覧」の昔の置き場の記録は、`record-layout` 段（`dist/migrations/migrate-record-layout.js`）で新しい置き場へ移します。
 
-```bash
-node node_modules/specdojo/dist/migrations/migrate-record-layout.js --project <project-id> --dry-run
-node node_modules/specdojo/dist/migrations/migrate-record-layout.js --project <project-id>
-```
-
-1. 自動実行・見張り（`orchestrator watch-scan`）・予約の列を止めます。
-2. `--dry-run` の JSON で `moves`（Job の状態・朝報告・routine の失敗・止めた記録の元と先）、`splits`（`watch-events.jsonl` から分けるファイル）、`skipped`（読めない記録と理由）を確かめます。移す先が既にあれば終了コード 1 で止まります。
-3. `--dry-run` を外して流します。追跡済みの記録は `git mv`、追跡していない記録は rename で移し、移した先を `git add` します。`watch-events.jsonl` は 1 件ずつのファイルに分けて stage し、元を `git rm` します。commit はしません。
-4. もう一度 `--dry-run` を流し、`moves` と `splits` が空であることを確かめてから commit します。
-
+- 入口の JSON では、`watch-events.jsonl` から分けるファイルも `moves` に 1 件ずつ出ます（段だけを流したときは `splits`）。移す先が既にあれば段が失敗して止まります。
+- 追跡済みの記録は `git mv`、追跡していない記録は rename で移し、移した先を `git add` します。`watch-events.jsonl` は 1 件ずつのファイルに分けて stage し、元を `git rm` します。
+- `JBR-` の Job の run の状態は `run-dirs` 段が新しい run ID へ改名してから移すため、この段だけを先に流すと `skipped` に出て残ります。
 - 朝報告は文書の id もファイル名の時刻に合わせます。日付だけの watch-scan の朝報告は、設定の `run.register_date_timezone` の時間帯でその日の始まりを UTC にします。
 - routine の失敗は `run_id` をファイル名に合わせます。乱数は移す元のパスのハッシュから決めるため、`--dry-run` と本番で同じ名前になります。
 - `watch-events.jsonl` に読めない行があれば分けずに残し、`skipped` に行番号を出します。
