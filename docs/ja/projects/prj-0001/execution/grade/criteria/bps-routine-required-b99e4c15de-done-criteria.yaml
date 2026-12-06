@@ -2,7 +2,7 @@
 id: bps-routine-required-grade-criteria
 document: bps-routine-required
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-required.md
-graded_at: "2026-12-05T15:16:03.611Z"
+graded_at: "2026-12-06T06:23:38.379Z"
 graded_by: opus-review-executor
 content_hash: b1634973663d3aaf1e62fa6e60a86fca6d9b6da6d5d0aebcb1868acf0b2ee60c
 summary:
@@ -34,7 +34,7 @@ criteria:
       - QE
     viewpoint: vp-qe-verifiability
     status: unsatisfied
-    reason: 検証・受入観点に E-02 と S-03（取りこぼし・重複起動の扱い）を確かめる行がなく、例外と処理の各経路と受入観点の対応を全数確認できない。
+    reason: 検証・受入観点に E-02 の例外経路と、S-03 の取りこぼし・重複起動の扱いを確かめる行がなく、経路と受入観点の対応が全数そろっていない。
   - id: DC-005
     text: 実装設計（サービス・ユースケース）の基礎として参照できること
     roles:

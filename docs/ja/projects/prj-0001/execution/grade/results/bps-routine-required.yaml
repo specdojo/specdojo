@@ -5,8 +5,8 @@ path: docs/ja/product/010-business-specs/030-business-model/bps-routine-required
 target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
-score: 91
-graded_at: "2026-12-05T15:16:03.611Z"
+score: 90
+graded_at: "2026-12-06T06:23:38.379Z"
 graded_by: opus-review-executor
 content_hash: b1634973663d3aaf1e62fa6e60a86fca6d9b6da6d5d0aebcb1868acf0b2ee60c
 source_hashes:
@@ -14,7 +14,7 @@ source_hashes:
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
   deliverable:pm-raci: 2c88dff750f6ba825018a44d00dc148f996dbed108c921f5ece9dc352bff0f1b
   dependency:bes-index: d45fe82383980b834f55446aa8fccb6dcd3f9bc9e82c844c441536f54437a588
-  dependency:bps-routine-job-run: acadaff818745a85038c5ba1c6087c4571d80d090aa1eeb18f18c2095cda55e9
+  dependency:bps-routine-job-run: ef8742eda8691bb65f82bd713f8d1d6e8d80b66a30a6b721efb5fb1328e10f9d
   members: d0a6d65adcc4262bf9a5c98f443bb252e1cce158129e5578a6eff92f2c531d6c
   roles: f9c37aca1c19fd766eb333c947191a407d4c059145e255ffa17961e6297b2841
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
@@ -30,7 +30,7 @@ categories:
   consistency:
     score: 75
   architecture:
-    score: 100
+    score: 92
   usability:
     score: 94
   implementation:
@@ -69,8 +69,8 @@ viewpoints:
     level: 3
     score: 75
   vp-arc-technical-constraints:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-conciseness:
     level: 3
     score: 75
@@ -122,7 +122,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 10
+  minor: 12
   note: 0
 findings:
   - id: F001
@@ -178,6 +178,38 @@ findings:
       type: document
   - id: F004
     severity: minor
+    rule: vp-arc-technical-constraints
+    line: 45
+    anchor: >-
+      | `S-03`      | `P-05-01`     | PM、OPS | `S-02` の時期                           |
+      停止中に過ぎた予定時刻を流さない・最新の一回だけ流す・すべて流すのいずれとするか、前回の実行が続いている間の重複起動を見送るかを決める                                   |
+      取りこぼしの扱いと重複起動の扱いが定まっている                                           | -      |
+    message: >-
+      S-03 は前回の実行中の重複起動を「見送るか」決めるとしているが、routine.schema.yaml の policy.overlap は const: skip
+      で見送り以外を選べないため、重複起動は常に見送る制約として記述し、選択肢のように読める表現を改める。
+    message_ja: >-
+      S-03 は前回の実行中の重複起動を「見送るか」決めるとしているが、routine.schema.yaml の policy.overlap は const: skip
+      で見送り以外を選べないため、重複起動は常に見送る制約として記述し、選択肢のように読める表現を改める。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-arc-technical-constraints
+    line: 47
+    anchor: >-
+      | `S-05`      | `P-05-01`     | PM、OPS | 検証済みの定期実行定義                  |
+      定義を有効にして期日の一括判定に含めるか、無効のまま残すかを決める。無効の定義は期日の一括判定から外れ、明示した実行だけを受け付ける                                     |
+      有効・無効の別と、無効にした理由が定義に記録されている                                   | -      |
+    message: >-
+      S-05 は無効にした理由を定義に記録することを完了条件とするが、routine.schema.yaml には理由専用の項目がなく（enabled と description
+      のみ）、記録先が読み取れないため、理由をどの項目に残すかを明記する。
+    message_ja: >-
+      S-05 は無効にした理由を定義に記録することを完了条件とするが、routine.schema.yaml には理由専用の項目がなく（enabled と description
+      のみ）、記録先が読み取れないため、理由をどの項目に残すかを明記する。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
     rule: vp-arc-conciseness
     line: 15
     anchor: >-
@@ -194,7 +226,7 @@ findings:
       の主な担当（PM、OPS）に従う」は同じ判断の言い直しのため、根拠（CDFD の P-05-01 の担当）を対象者の項へ寄せて一か所にまとめる。
     cause:
       type: document
-  - id: F005
+  - id: F007
     severity: minor
     rule: vp-arc-conciseness
     line: 1
@@ -205,7 +237,7 @@ findings:
     message_ja: >-
       大きさの指標: 文書の運用・検証の章が本文の 20%（770 字）を占め、上限（minor 20%・major
       30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
-  - id: F006
+  - id: F008
     severity: minor
     rule: vp-dev-implementation-readiness
     line: 46
@@ -221,7 +253,7 @@ findings:
       の段（読み取りと生成だけの操作に限るなど）を定義する場合の検証項目がないため、実装設計の入力として段の種類ごとの検証条件を補うか、対象外と明記する。
     cause:
       type: document
-  - id: F007
+  - id: F009
     severity: minor
     rule: vp-qe-done-criteria
     line: 66
@@ -233,7 +265,7 @@ findings:
     message_ja: 完了条件 DC-004 に対し、検証・受入観点が E-02 と S-03（取りこぼし・重複起動の扱い）を確かめる行を欠き、出力と例外の各経路と受入観点の対応を全数確認できない。
     cause:
       type: document
-  - id: F008
+  - id: F010
     severity: minor
     rule: vp-qe-verifiability
     line: 66
@@ -249,7 +281,7 @@ findings:
       で決める取りこぼしの扱い（流さない・最新1回・すべて）と重複起動の見送りを確かめる行もない。これらの行を追加し、第三者が pass / fail を判定できるようにする。
     cause:
       type: document
-  - id: F009
+  - id: F011
     severity: minor
     rule: vp-qe-omissions-consistency
     line: 43
@@ -265,7 +297,7 @@ findings:
       は1ステップに一つの責任主体を求めているので、主責任の役割を一つに定めるか、承認・引き渡しでステップを分ける。
     cause:
       type: document
-  - id: F010
+  - id: F012
     severity: minor
     rule: vp-ops-operability
     line: 27
