@@ -39,14 +39,22 @@ migrate-run-records が書き換えた参照を stage せず git status に RM �
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                              | 担当 | 状態 | メモ                                                                          |
+| --- | --------------------------------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------- |
+| 1   | `applyRecordMigration` が書き換えたファイルを `git add` し、`--help` の説明を直す | DEV  | done | `src/migrations/migrate-run-records.ts`                                       |
+| 2   | 統合テストに本実行後の `git status --porcelain` で未 stage が残らない検査を追加   | DEV  | done | `tests/src/migrations/migrate-run-records.integration.test.ts`                |
+| 3   | お知らせ `run-records-relocation` の手順・確かめを直す                            | DEV  | done | dashboard の build と 2 回目の `--dry-run` で確かめ、`exec status` は使わない |
+| 4   | ライフサイクルガイドとコマンドリファレンスを直す                                  | DEV  | done | 節 2.3.2 の手順 3・5、お知らせ表の説明                                        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+移行スクリプトの本実行が、`git mv` に加えて参照を書き換えたファイルも stage するようにした。commit はしない。統合テスト・お知らせ・ガイド・リファレンスを合わせて直した。残課題なし。
+
+CHANGELOG に書く事項:
+
+- `migrate-run-records.js` の本実行が、参照を書き換えたファイルも stage する（git status に `RM` が残らない）。`--help` の説明も更新。
+- お知らせ `run-records-relocation` の確かめを、dashboard の build と 2 回目の `--dry-run`（`moves` が空）に変更。`exec status` は確かめの手段にしない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:plan-result-lifecycle-guide]]
