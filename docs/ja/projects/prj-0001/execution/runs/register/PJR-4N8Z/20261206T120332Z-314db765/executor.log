@@ -1,0 +1,24 @@
+PJR-4N8Z のコードとドキュメントの作業は終わりました。完了条件のとおり、prj-0001 の trials の記録と archive のファイルはまだ移していません。統合の後にオーケストレーターが移します。手元では、新しく足したテストと関係するテスト（計 53 件）、ESLint、tsc（本体・テスト・docs-site）、Prettier、markdownlint、`validate:history-links` が通りました。全件のテストと lint は親 runner の結果を待ちます。`docs:build` はまだ流していません。
+
+**比較実験の記録（exec/trials）**
+- 置き場は `exec/trials/<項目 ID>/<UTC>-<乱数>/comparison.json` になり、agent の組ごとの記録はその直下に置きます。`trials` の二重とミリ秒付きの時刻の書き方はなくなりました。置き場を決める処理は `src/exec/trial-layout.ts` にまとめました。
+- `exec trial run` の `--comparison` は `<UTC>-<乱数>` の形だけを受け付けます。`wje6-gemma31` のような名前はエラーになるため、ここは今までと使い方が変わります。
+- `status`・`rate`・`adopt`・`discard` は、新しい ID、`<項目 ID>/<ID>`、昔の置き場の記録、移した記録の旧 ID のどれでも引けます。
+- 移す道具は `src/migrations/migrate-trial-records.ts` です。`--dry-run` と本番があり、本番は `git mv` で移して stage までで止め、commit はしません。
+- worktree の中で prj-0001 に `--dry-run` を流し、7 件（40 ファイル）が問題なく移せることを確かめました。
+
+**archive を trash にそろえるための確かめ**
+- e99db1519b は、PJR-XD12 の統合で落ちた 22 件を戻した commit です。archive に置いたのは、文書サイトと doc index の走査から外すためでした。
+- カタログと grade はどちらもパスに `trash` があるかで判定しているので、archive でも docs/ の trash/ でも扱いは変わりません。
+- 足りなかったのは文書サイトでした。今まで `docs/` の trash/ をサイドバーに「廃止済み」として出していました。trash/ をサイトから外し、trash の文書への wikilink と Markdown リンクを GitHub のソースへ向けるように直しました。
+- `links.json` の 22 件の旧 ID は、各ファイルの id と全部一致していました。docs/ へ移せば doc index に入るので、この対応表は要らなくなります。
+- この変更で、今ある `docs/ja/projects/prj-0001/trash/` の生成ページもサイトに出なくなります。
+
+**ガイド**
+- ドキュメント構成ガイドの「公開しない旧文書の保管」を、trash/ の決まりの説明に書き直しました。比較の記録の置き場も、exec 運用ガイドとコマンドリファレンスで直しました。
+
+個票には、作業内容の表、両方の移し方の手順、CHANGELOG に書く事項を書きました。オーケストレーターの作業 2 行は理由付きで `open` のままです。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"exec/trials を `<項目 ID>/<UTC>-<乱数>/<agent の組>/` に置くよう trial の書く処理・読む処理を直し（昔の置き場と旧 ID も読める）、移行スクリプト `src/migrations/migrate-trial-records.ts`（`--dry-run`、本番は `git mv` と stage、commit なし）を作った。prj-0001 の 7 件を `--dry-run` で確かめ、記録は移していない。archive の調査では、カタログと grade は `isTrashedPath` で置き場によらず同じ扱いと確かめた。文書サイトが `docs/` の trash/ を出していたのが足りない点で、`srcExclude`・サイドバーから外し、wikilink と Markdown リンクをソースの URL へ向けるよう直した。ドキュメント構成ガイドの「公開しない旧文書の保管」を trash/ の決まりに書き直し、個票の作業内容・対応結果・CHANGELOG に書く事項を更新した。","handoff":["統合の後、オーケストレーターが元の作業ツリーで `npm run build` の後に `node dist/migrations/migrate-trial-records.js --project prj-0001 --dry-run` で 7 件（40 ファイル、22 ファイルの書き換え）を確かめ、`--dry-run` を外して移して commit する。移す先の一覧は個票の対応結果「trials を移す道具と prj-0001 での移し方」にある。","統合の後、オーケストレーターが archive を移す: `archive/ja/product/trash/*.md` を `docs/ja/product/trash/` へ、`archive/ja/specdojo/trash/opd-sample.md` を `docs/ja/specdojo/trash/` へ `git mv` で移し、`links.json` は `git rm` する。`dct-data-flow.yaml` の 15 件と `dct-kata.yaml` の `opd-sample` の `path` を直し、`bps-deprecation-storage` の `_UNDECIDED_` の行と `sysd-critical-flows` の本文の archive への言及を合わせる。その後 `npx specdojo index build`・`npm run validate:catalog`・`npm run docs:build` で確かめる。","移した後、`packages/docs-site/.vitepress/archive-links.ts` とそのテストは不要になる（`links.json` がなければ空を返すので、残しても動く）。消すのは別の項目で扱う。","この変更で、文書サイトは `docs/ja/projects/prj-0001/trash/` の生成ページも出さなくなる。`npm run docs:build` はまだ流していないので、区切りでオーケストレーターが確かめる。","`exec trial run --comparison` は `<UTC>-<8 桁の 16 進数>` の形だけを受け付ける（使い方が変わる）。CHANGELOG に書く事項は個票の対応結果「CHANGELOG に書く事項」にある。CHANGELOG 自体は編集していない。","保護された設定の案（変えていない）: `docs/ja/specdojo/trash/` を npm の配布物に入れないよう、`package.json` の `files` に `!docs/ja/specdojo/trash/**` を足す。"],"validations":[{"command":"npx vitest run tests/src/exec/trial-layout.test.ts tests/src/migrations/migrate-trial-records.test.ts tests/src/exec/trial.test.ts tests/packages/docs-site/trash-paths.test.ts tests/packages/docs-site/exec-record-links.test.ts","status":"passed","summary":"5 ファイル、53 件のテストが通った（追加・変更した対象だけ。全件は親の test-unit が正）"},{"command":"npx vitest run -c vitest.integration.config.ts tests/src/migrations/migrate-trial-records.integration.test.ts","status":"passed","summary":"2 件が通った（git mv と stage、commit しないこと、旧 ID で引けること、追跡されていない記録を移さないこと）"},{"command":"npx tsc -p packages/docs-site/.vitepress/tsconfig.json --noEmit","status":"passed","summary":"docs-site の型エラーなし（ルートの typecheck の対象外のため個別に実行）"},{"command":"npx prettier --check (changed files)","status":"passed","summary":"変更した ts・mts・md がすべて Prettier の書式どおり"},{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含め、履歴ファイルに Markdown リンクの違反なし"},{"command":"npx tsx src/migrations/migrate-trial-records.ts --project prj-0001 --dry-run","status":"passed","summary":"prj-0001 の 7 件、40 件の移動、22 件の書き換え、skipped なし。ファイルは移していない"}]}
+</specdojo_executor_evidence>

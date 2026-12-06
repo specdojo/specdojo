@@ -31,6 +31,7 @@ import {
   isExecRecordPath,
 } from "./exec-record-paths";
 import { loadArchiveLinks, resolveArchiveWikilink } from "./archive-links";
+import { TRASH_SRC_EXCLUDE, isTrashedSitePath } from "./trash-paths";
 import { channelHeadTags, resolveSiteChannel } from "./site-channel";
 import {
   buildProductRepoSidebarSection,
@@ -736,6 +737,8 @@ const transformSidebar = (
     // 肥大化してビルドがメモリ不足になる。plan / result は生成一覧から GitHub の正本へ辿る。
     // 表示名の解決（ファイル読み込み）より前に除外し、不要な I/O も避ける。
     .filter((it) => !isExecRecordPath(it.link))
+    // 非推奨化した文書（trash/）は公開しない。srcExclude と同じ規則でサイドバーからも外す。
+    .filter((it) => !isTrashedSitePath(it.link))
     .map((it) => {
       const next: SidebarItem = { ...it };
 
@@ -967,6 +970,7 @@ export default defineConfigWithTheme<SpecDojoThemeConfig>({
     "templates/**",
     "logs/**",
     "packages/**",
+    ...TRASH_SRC_EXCLUDE,
     // dev では plan / result 以外の実行記録も外す（--with-exec-records で含める）。build は変えない。
     ...resolveExecRecordSrcExclude({
       command: process.env.SPECDOJO_DOCS_COMMAND,

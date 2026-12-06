@@ -355,9 +355,15 @@ prj-0001 の `job-weekly-report.yaml` はこの出力先を指定しています
 
 ### 8.3. 公開しない旧文書の保管
 
-現行の文書ツリーから外す旧文書は、リポジトリ直下の `archive/` に保管します。prj-0001 で廃止したプロダクト文書22件は `archive/ja/product/trash/` に置きます。`docs/` と project の外に置くことで、文書サイトのページ・サイドバー・検索と doc index の走査対象から外します。`trash` のパス区分は残し、カタログの現行文書探索や grade の対象に戻さないようにします。
+非推奨にした旧文書は、文書ツリーの中の `trash/` に保管します。置き場所は `docs/ja/product/trash/`（プロダクト文書）、`docs/ja/projects/<project-id>/trash/`（プロジェクト文書）、`docs/ja/specdojo/trash/`（型の文書）です。プロダクト文書とプロジェクト文書は `specdojo deliverable trash` で移します。手順は [[specdojo:id-and-file-naming-standard|ID・ファイル命名標準]] の「`trash` ディレクトリへの移動」を参照してください。
 
-カタログの `path` は移動先を指し、ID と本文は保持します。過去の文書からの wikilink は `archive/ja/product/trash/links.json` で旧IDと移動先を対応付け、サイトではリポジトリ上のソースへ解決します。この対応表は公開 doc index には追加しません。
+`trash` のパス区分を持つ文書は、次のように扱います。
+
+- 文書サイトのページ・サイドバー・検索に出しません。wikilink と Markdown リンクは、リポジトリ上のソースへ解決します。
+- doc index には残します。ID と本文を変えないため、過去の plan・result・個票からの wikilink は壊れません。
+- カタログの `path` は移動先を指します。カタログの現行文書の探索と grade の対象には戻しません。
+
+リポジトリ直下の `archive/` と `archive/ja/product/trash/links.json` の旧 ID の対応表は、この決まりより前の置き場です。`trash/` へ移した後は使いません。
 
 ## 9. プロダクトドキュメントの構成
 
