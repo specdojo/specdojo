@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_7a0bbee2d39045af953200cd3fa52923
+  ts: "2026-12-06T04:38:40Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: grade run が中断の合図で済んだ文書を取り込んでから止まるようにする
+    - field: description
+      from: ""
+      to: grade run（worktree）が exec stop などの中断の合図を見ず、強制終了後は同じ --run-id の再実行が要る。合図を受けたら済んだ文書の分を取り込んでから止まるようにする
+    - field: input
+      from: ""
+      to: '["SG6X の完了条件のうち、中断の合図で止まったときの取り込みが未実装のまま残った（2026-12-06、SG6X を close して別に起票すると利用者が判断）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-24"
+    - field: derived_from
+      from: ""
+      to: '["PJR-SG6X"]'

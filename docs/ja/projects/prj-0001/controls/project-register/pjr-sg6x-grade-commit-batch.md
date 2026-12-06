@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-sg6x-grade-commit-batch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-05T23:11:27Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T04:39:02Z"
+  conclusion: grade run に --worktree・--in-place と run.grade_execution を足し、worktree では結果を 1 回で取り込むようにした。prj-0001 は worktree を既定にした。中断の合図での取り込みは PJR-GWQJ で追う
 ---
 
 # PJR-SG6X grade run を worktree で流せるようにし、結果を 1 回で取り込む
