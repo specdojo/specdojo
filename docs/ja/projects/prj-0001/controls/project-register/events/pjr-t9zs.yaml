@@ -67,3 +67,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_20c9894eab8d4b9bb9d6bcf41ab4bf33
+- v: 1
+  id: reg_8c2c395a8fa84bfd8b7d0e1f7e3cde04
+  ts: "2026-12-06T23:01:43Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: サブコマンドの実装を packages/docs-lint/src に置き bin に追加したが、packages/*/package.json の編集が権限で拒否され、依存・exports・tools の薄い入口化・テスト・README・設定案が未実施。既存の tools と docs-site は元のまま。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: サブコマンドの実装を packages/docs-lint/src に置き bin に追加したが、packages/*/package.json の編集が権限で拒否され、依存・exports・tools の薄い入口化・テスト・README・設定案が未実施。既存の tools と docs-site は元のまま。"
+  previous_event_id: reg_90c18fd3bb2e4f38a32b2ff2196f2fb3
