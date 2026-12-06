@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-av74-split-test-and-check-targets
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T22:16:43Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-06T23:48:09Z"
+  conclusion: 実文書を読むテストを fixture へ、拡張のソースを読むテストを外し、横断テストを tests/repo/ へ移した。2 回目で grade の project の解決を root の設定に直し、テストがリポジトリに残すディレクトリを無くした。移すときの設定の案（index-config・specdojo.config・remarkrc・parent_validations・post_integration・切り替え表）は個票にある
   derived_from:
     - PJR-R2R4
 ---

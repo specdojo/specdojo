@@ -106,3 +106,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_861a1ce682a24b578c4f3d8193bf1aaf
+- v: 1
+  id: reg_4dcbe14ffd33451589f6732fbfe91bad
+  ts: "2026-12-06T23:48:09Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 3 つのリポジトリの試し（staging3）で specdojo-cli の typecheck・lint-ts・test-unit・test-integration・test-docs・validate-schema・pack・docs:build がすべて通り、テストの後の残りは 0 件。exec status は試しに remote が無いためで想定どおり
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: 実文書を読むテストを fixture へ、拡張のソースを読むテストを外し、横断テストを tests/repo/ へ移した。2 回目で grade の project の解決を root の設定に直し、テストがリポジトリに残すディレクトリを無くした。移すときの設定の案（index-config・specdojo.config・remarkrc・parent_validations・post_integration・切り替え表）は個票にある
+  previous_event_id: reg_367c4aad8f894fed9c18af84a33467a6
