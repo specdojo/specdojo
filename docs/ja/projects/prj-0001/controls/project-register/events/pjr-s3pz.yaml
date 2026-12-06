@@ -83,3 +83,19 @@
       from: '["PJR-PEZN の移行の前の todo の案 G を、PJR-DK3Q の決定（履歴なしで specdojo-cli と specdojo-specdojo を作る）に合わせて起票した"]'
       to: '["PJR-PEZN の移行の前の todo の案 G を、PJR-DK3Q の決定（履歴なしで specdojo-cli と specdojo-specdojo を作る）に合わせて起票した","利用者の決定（2026-12-06）: プロダクトリポジトリの名前は specdojo-cli のまま（specdojo-core にしない）。repos の名前は cli とし、repos の名前はリポジトリ名から specdojo- を除いたものにする規則とする（後で分ける拡張は specdojo-vscode → vscode）。E・F の案の core は cli に読み替える","利用者の決定（2026-12-06）: docs/ja/product は specdojo-cli に置く。specdojo-lp の文書を文書サイトに出し続けるかは、移した後に決める。GitHub のリポジトリ specdojo/specdojo-cli と specdojo/specdojo-specdojo は利用者が作る"]'
   previous_event_id: reg_1b04592b61bc40aeb5095af0478dc3c5
+- v: 1
+  id: reg_26bb69caea334cc6910bd8a28cd4bec5
+  ts: "2026-12-06T11:53:50Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: input
+      from: '["PJR-PEZN の移行の前の todo の案 G を、PJR-DK3Q の決定（履歴なしで specdojo-cli と specdojo-specdojo を作る）に合わせて起票した","利用者の決定（2026-12-06）: プロダクトリポジトリの名前は specdojo-cli のまま（specdojo-core にしない）。repos の名前は cli とし、repos の名前はリポジトリ名から specdojo- を除いたものにする規則とする（後で分ける拡張は specdojo-vscode → vscode）。E・F の案の core は cli に読み替える","利用者の決定（2026-12-06）: docs/ja/product は specdojo-cli に置く。specdojo-lp の文書を文書サイトに出し続けるかは、移した後に決める。GitHub のリポジトリ specdojo/specdojo-cli と specdojo/specdojo-specdojo は利用者が作る"]'
+      to: '["PJR-PEZN の移行の前の todo の案 G を、PJR-DK3Q の決定（履歴なしで specdojo-cli と specdojo-specdojo を作る）に合わせて起票した","利用者の決定（2026-12-06）: プロダクトリポジトリの名前は specdojo-cli のまま（specdojo-core にしない）。repos の名前は cli とし、repos の名前はリポジトリ名から specdojo- を除いたものにする規則とする（後で分ける拡張は specdojo-vscode → vscode）。E・F の案の core は cli に読み替える","利用者の決定（2026-12-06）: docs/ja/product は specdojo-cli に置く。specdojo-lp の文書を文書サイトに出し続けるかは、移した後に決める。GitHub のリポジトリ specdojo/specdojo-cli と specdojo/specdojo-specdojo は利用者が作る","利用者の決定（2026-12-06）: 実装者は specdojo-orchestrator（会話の中で手順に沿って進める）。移す前に PJR-G2CC・PJR-NKM7 で記録の置き場と名前をそろえ、昔の長いパスの実行記録 230 件は改名せず Windows 向けの注意書き（core.longpaths か WSL）を書く。移すのは 2026-12-07 の午後か 12-08"]'
+    - field: depends_on
+      from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH"]'
+      to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7"]'
+  previous_event_id: reg_1f46ecc4459649249665e743f23b5530
