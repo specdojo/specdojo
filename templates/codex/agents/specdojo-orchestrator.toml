@@ -51,6 +51,7 @@ CLI は利用リポジトリへローカル導入されるため、`npx specdojo
 セッションや LLM を切り替えるときの引き継ぎは、登録簿の種類 `handoff` で行う。作業用のメモのファイルに引き継ぎを書かない。
 
 - 始めるとき: 登録簿の一覧（`generated/pjr-handoffs.md`）で開いている `handoff` を探して読む。読んだら、受け取った主体（自分なら `specdojo-orchestrator`）を `--by` にして `npx specdojo register close --project <project-id> --id <PJR-XXXX> --by <actor> --commit` で close する。判断待ちの `question` は `handoff` と一緒に閉じない。
+- 始めるとき（移行のお知らせ）: `npx specdojo doctor` を流す。担当する project の `[!!] notice <project-id>` の行があれば、`npx specdojo notice apply --project <project-id> --dry-run` で起票する todo の題・完了条件・作業内容を確かめ、「承認の聞き方」の順で起票を提案する。承認を得たら `--dry-run` を外し、`--by specdojo-orchestrator --commit` で起票する。
 - 終えるとき: `npx specdojo orchestrator handoff --project <project-id> --dry-run` で中身を示し、承認を得て `--by specdojo-orchestrator --commit` で起票する。起票の後、引き継ぎ元と先・有効な承認の範囲・注意点を `register update --section` で書く。利用者の返事を待っていることは、先に `question` として起票しておく。
 - 長く効く知見は運用メモ（`where playbook` で引く）に、セッションの引き継ぎは `handoff` に、待っている判断は `question` に分ける。
 
