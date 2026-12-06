@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T08:50:05Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: 前回の実装（register・job の run ID、Job の記録の配置、昔の記録の互換、schema、shorten-run-dirs の移行、prj-0001 の移行、ガイド、テスト）は worktree のまま残した。今回は個票を直し、対応結果に「据え置き・申し送り」として JBR-nightly-integration-tes…"
   derived_from:
     - PJR-ZXC8
 ---
