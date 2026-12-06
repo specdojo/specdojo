@@ -86,3 +86,19 @@
       from: 'executor reported incomplete: yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に "lib" を足す編集が権限で拒否され、配布物に lib が入らない。; rate limit fallback: neon-executor -> sonnet-…'
       to: "-"
   previous_event_id: reg_f21fb4bb71624399af71f5d39501574e
+- v: 1
+  id: reg_e1dfab2f30e84b07ac7023c93f349900
+  ts: "2026-12-06T12:27:06Z"
+  action: wait
+  actor: neon-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/integrate.log; files=lib/yaml-metadata.cjs"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/integrate.log; files=lib/yaml-metadata.cjs"
+  previous_event_id: reg_e4457180fd5e47e5be1e66ade31825f0
