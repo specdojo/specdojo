@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-Y2X4:review:2026-11-30T15:17:46Z",
+  "target": { "kind": "register-item", "id": "PJR-Y2X4" },
+  "night": "2026-12-06",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-06T05:00:29.932Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-Y2X4 は実行失敗ではなく、review の判断待ちです。** 証跡候補の整理は記録されていますが、post-review の結果は今回確認できず、close の可否は保留が妥当です。\n\n根拠は次のとおりです。\n\n- [イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-y2x4.yaml)の最新状態は、2026-11-30 から `review` です。run の [pipeline-state](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-Y2X4/20261130T151415Z-1e6c835d/pipeline-state.json) では executor と統合が成功し、run の記録は現在の develop の履歴に含まれています。\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-y2x4-sysd-critical-flows-conformance.md)には AC-01〜05 の対応表、証跡がない点と判断が必要な点、CHANGELOG「なし」があります。完了条件は証跡候補の整理であり、AC 自体の充足判断は ARC・PO に委ねています。\n- [result](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-Y2X4/20261130T151415Z-1e6c835d/result.md)は機械生成で、「変更ファイルなし」と記載しています。一方、[evidence](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-Y2X4/20261130T151415Z-1e6c835d/evidence.json)と履歴には個票の変更が記録されています。result だけでは差分を正しく把握できません。\n- 個票と result は、hosting の実設定、全体並列枠、競合 claim 等のテストや V-02〜05 の実行結果を未確認としています。親検証で unit・integration テストは変更種別により省略されています。\n\n**次の手の案：** 担当者が post-review の有無を確認し、個票の各完了条件を差分・result・証跡と照合するのがよいです。特に対応表の参照が判断に十分具体的か、result の変更ファイル欄の不一致をどう扱うかを確認します。そのうえで、調査項目として完了条件を満たすなら close を検討し、不足があれば不足箇所を明示して差し戻します。\n\n**人が決める点：** ARC・PO は、未確認の hosting 設定やテストの穴をどう検証し、許容または追加対応するかを決める必要があります。これは証跡整理の項目を close できるかという判断と分けて扱えます。\n\n今回は読み取りのみで、状態変更や記帳はしていません。"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-AQJE:review:2026-11-30T15:13:21Z",
+  "target": { "kind": "register-item", "id": "PJR-AQJE" },
+  "night": "2026-12-06",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-06T04:00:32.555Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-AQJE は実行失敗ではなく、review 後の人による確認待ちです。** 現時点では close を勧めるだけの根拠がそろっていません。\n\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-aqje-civic-guide-glossary.md)は `review` で、3 回目の修正後に文面を indie が再確認することを完了条件にしています。今回確認した記録からは、その確認結果を特定できませんでした。\n- [3 回目の実行結果](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-AQJE/20261130T151106Z-6135e17e/result.md)は complete、[実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-AQJE/20261130T151106Z-6135e17e/pipeline-state.json)では統合も成功しています。入門ガイドの定義は[正本](/workspaces/specdojo-workspace/specdojo/docs/ja/specdojo/philosophy/specdojo-philosophy.md:35)と一致し、todo を先にする流れも[ガイド](/workspaces/specdojo-workspace/specdojo/docs/ja/specdojo/guides/civic-tech-starter-guide.md:121)に見られます。\n- 検証には確認が必要です。実行結果は `lint:md` 通過を報告していますが、親の検証では全体の `lint-md` は変更種別により省略され、変更ファイル向け検査が通っています。`validate:history-links` も適用外として省略されています。個票は両コマンドの通過を明記しています。\n\n次の手の案は、担当者が post-review の有無と結果を確認し、個票の全完了条件を差分・実行結果と照合することです。特に indie の文面確認と、省略された検証を完了条件上どう扱うかを確認してください。不足があれば必要な検証や修正を行い、その結果を踏まえて close または差し戻しを判断します。\n\n**人が決める点**は、修正後の文面を受け入れられるか、検証の省略を条件充足として扱えるか、そして最終的に close するか差し戻すかです。ファイルの書き込み、状態変更、再開は行っていません。"
+}

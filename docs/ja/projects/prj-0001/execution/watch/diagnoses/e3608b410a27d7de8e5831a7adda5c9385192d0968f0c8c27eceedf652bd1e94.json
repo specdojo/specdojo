@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-6XYD:review:2026-11-30T12:29:36Z",
+  "target": { "kind": "register-item", "id": "PJR-6XYD" },
+  "night": "2026-12-05",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-05T04:00:36.573Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-6XYD は review のまま判断待ちです。現時点では close の判断を保留するのが妥当です。** 2 回目の実行と統合は成功していますが、計画内容について PO（indie）が再確認した記録と、完了条件で指定された全体 lint の成功証跡を確認できませんでした。\n\n根拠は次のとおりです。\n\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-6xyd-oss-outreach-plan.md)は、2 回目の実行後に PO が計画を再び確認することを要求しています。[イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-6xyd.yaml)の最新状態は、2026-11-30 の `ready for review` です。確認した実行ディレクトリには post-review の結果が見当たらず、PO の確認完了も確認できませんでした。\n- [成果物の計画](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/030-project-management/pm-oss-outreach-plan.md)には、公開目標 v0.20.0、公開後の相対時期、OpenFisca-Japan の package 更新から始める事例が反映されています。\n- [検証証跡](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-6XYD/20261130T122511Z-e6b8b603/evidence.json)では親の検証が通り、変更ファイル対象の Markdown・frontmatter lint と履歴リンク検査は成功しています。一方、全体の `lint:md`・`lint:fm` は親の検証ではスキップされています。[実行ログ](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-6XYD/20261130T122511Z-e6b8b603/executor.log)も、全体の `lint:md` の成否を確認できていないと記しています。\n- 個票が申し送るとおり、[PJR-Q5YP](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-q5yp-comprehension-debt-measurement.md)の試行計画には既存コードからの復元が残っており、普及計画との整合を判断する必要があります。\n\n**次の手の案：** 担当者が PO に成果物の再確認を依頼し、指定された全体 lint の成功証跡を確認または必要に応じて検証する。そのうえで完了条件を差分・個票・result と照合し、満たしていれば close、修正が必要なら差し戻す。Q5YP との食い違いは、試行計画の見直し先を定めて追跡する。\n\n**人が決める点：** 修正後の普及計画を受け入れるか、Q5YP 側をどのように整合させるか、確認結果を踏まえて close するか差し戻すか。\n\n今回は読み取りのみを行い、状態変更やファイルへの書き込みはしていません。"
+}

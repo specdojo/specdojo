@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-V681:review:2026-11-30T12:31:16Z",
+  "target": { "kind": "register-item", "id": "PJR-V681" },
+  "night": "2026-12-05",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-05T05:01:19.128Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-V681 は review に留め、現時点では close を勧めません。** 完了条件の grade pass が未達です。11 月の診断から状況が進み、適用範囲と発生時点は決定されていますが、並列要求の相関項目とカタログ整合が残っています。\n\n**根拠**\n\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-v681-bes-task-ready-selected-refine-grade.md)は `review` で、grade の pass を完了条件にしています。[最新 grade](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/grade/results/bes-task-ready-selected.yaml)は 12 月 5 日 02:27 UTC の **needs-work・85 点**、完了条件は 5 件中 3 件充足、major は 1 件です。評価時の本文ハッシュは現行の対象文書と一致します。\n- [対象文書](/workspaces/specdojo-workspace/specdojo/docs/ja/product/010-business-specs/030-business-model/bes-task-ready-selected.md)では、12 月 5 日に適用範囲を schedule 系に限定し、自動選択の発生時点を対象確定時と決定済みです。一方、辞書を照合した結果、既存の `run_id` は一括要求の識別子には使えず、対応項目は未決です。カタログとの内容整合も未確認です。\n- [イベント記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-v681.yaml)の 11 月 30 日の更新は依存先 PJR-AK5V の追加で、review への遷移ではありません。依存先の個票は `done` です。PJR-V681 の実行記録には独立した post-review の結果を確認できませんでした。\n\n**次の手の案**\n\n担当者が最新 grade の major 指摘と未達条件を確認し、辞書の要求単位の項目をどう扱うか、カタログとの整合をどう確認するかを整理します。その結果を踏まえて対象文書を見直し、統合後に再 grade して pass と各完了条件を確認する流れが考えられます。\n\n**人が決める点**\n\n要求単位の識別子を新設するか、`run_id` の定義を変更するか、または別の方法を採るかを、影響先を含めて判断する必要があります。あわせて、現在の「grade pass」を維持して対応を続けるか、未決事項を別途追跡する前提で完了条件を見直すかを決める必要があります。"
+}
