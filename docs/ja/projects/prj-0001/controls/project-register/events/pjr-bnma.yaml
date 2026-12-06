@@ -44,3 +44,16 @@
     - field: depends_on
       from: ""
       to: '["PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS"]'
+- v: 1
+  id: reg_e4ec93e3e12145cca62cf8ae92d5cd03
+  ts: "2026-12-06T23:48:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 試しの結果を完了条件の本文に書く（tmp は worktree から読めないため）
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c6985a531c86419fb53e51c9d0bebf8d
