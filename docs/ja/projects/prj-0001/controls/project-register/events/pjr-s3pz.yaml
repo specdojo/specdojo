@@ -99,3 +99,16 @@
       from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH"]'
       to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7"]'
   previous_event_id: reg_1f46ecc4459649249665e743f23b5530
+- v: 1
+  id: reg_6ae4487806014611b974130def0def68
+  ts: "2026-12-06T12:03:00Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: depends_on
+      from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7"]'
+      to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z"]'
+  previous_event_id: reg_26bb69caea334cc6910bd8a28cd4bec5
