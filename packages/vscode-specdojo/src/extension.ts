@@ -3,6 +3,8 @@ import * as path from "path";
 import * as fs from "fs";
 import { formatMarkdownTable } from "./markdown-table";
 import { extendChatMarkdownIt } from "./chat-preview";
+import { loadRepoConfig, type RepoConfig } from "./repo-config";
+import { DEFAULT_LAYOUT, missingRepoMessage, resolveIndexLocation } from "./repo-path";
 
 interface DocIndex {
   version: number;
@@ -10,6 +12,8 @@ interface DocIndex {
 }
 
 const INDEX_REL = ".specdojo/doc-index.json";
+const CONFIG_GLOB = "**/.specdojo/specdojo{,.local}.config.json";
+const SHOW_UNRESOLVED_COMMAND = "specdojo.showUnresolvedLocation";
 
 // [[id]] / [[id|alt]] / [[id\|alt]] in any file — group1=id, group2=separator
 // (`|` or table-escaped `\|`, undefined when absent), group3=alt (undefined when absent).
@@ -27,9 +31,11 @@ const YAML_LIST_ITEM_RE =
 let _wsUri: vscode.Uri | undefined; // full workspace URI (correct for remote/devcontainer)
 let _workspaceRoot = ""; // fsPath — used only for fs operations
 let _index: Record<string, string> = {};
+let _repoConfig: RepoConfig = { repos: new Map(), layout: DEFAULT_LAYOUT };
 
 function loadIndex(): void {
   if (!_workspaceRoot) return;
+  _repoConfig = loadRepoConfig(_workspaceRoot);
   const indexPath = path.join(_workspaceRoot, INDEX_REL);
   if (!fs.existsSync(indexPath)) return;
   try {
@@ -40,14 +46,45 @@ function loadIndex(): void {
   }
 }
 
-function entryToUri(entry: string): vscode.Uri | undefined {
+type EntryTarget =
+  { ok: true; uri: vscode.Uri; fsPath: string; line: number } | { ok: false; message: string };
+
+function absoluteUri(fsPath: string): vscode.Uri {
+  return _wsUri && _wsUri.scheme !== "file"
+    ? _wsUri.with({ path: fsPath })
+    : vscode.Uri.file(fsPath);
+}
+
+// Resolve a doc-index entry (`<path>`, `<path>:<line>`, `<repo>:<path>[:<line>]`) to the file to
+// open, or to a message naming the repository and config files when it cannot be resolved.
+function resolveEntryTarget(entry: string): EntryTarget | undefined {
   if (!_wsUri) return undefined;
-  const colonIdx = entry.lastIndexOf(":");
-  const hasLine = colonIdx > 0 && /^\d+$/.test(entry.slice(colonIdx + 1));
-  const filePath = hasLine ? entry.slice(0, colonIdx) : entry;
-  const lineNumber = hasLine ? parseInt(entry.slice(colonIdx + 1), 10) - 1 : 0;
-  const uri = vscode.Uri.joinPath(_wsUri, filePath);
-  return lineNumber > 0 ? uri.with({ fragment: `L${lineNumber + 1}` }) : uri;
+  const resolved = resolveIndexLocation(entry, _repoConfig.repos, _repoConfig.layout);
+  if (!resolved.ok) return { ok: false, message: resolved.message };
+  const toFsPath = (value: string) =>
+    resolved.absolute ? value : path.join(_workspaceRoot, value);
+  if (resolved.repo !== undefined && resolved.repoRoot !== undefined) {
+    const repoRoot = toFsPath(resolved.repoRoot);
+    if (!fs.existsSync(repoRoot)) {
+      return { ok: false, message: missingRepoMessage(resolved.repo, entry, repoRoot) };
+    }
+  }
+  const uri = resolved.absolute
+    ? absoluteUri(resolved.path)
+    : vscode.Uri.joinPath(_wsUri, resolved.path);
+  return { ok: true, uri, fsPath: toFsPath(resolved.path), line: resolved.line ?? 1 };
+}
+
+// Link target of an entry: the file (with `#L<line>` for YAML items), or a command link that
+// shows why the entry cannot be opened.
+function entryToUri(entry: string): vscode.Uri | undefined {
+  const target = resolveEntryTarget(entry);
+  if (!target) return undefined;
+  if (!target.ok) {
+    const args = encodeURIComponent(JSON.stringify([target.message]));
+    return vscode.Uri.parse(`command:${SHOW_UNRESOLVED_COMMAND}?${args}`);
+  }
+  return target.line > 1 ? target.uri.with({ fragment: `L${target.line}` }) : target.uri;
 }
 
 // The namespace prefix of the containing document's own id (e.g. `prj-0001` from
@@ -156,11 +193,21 @@ export function activate(context: vscode.ExtensionContext) {
     ),
   );
 
-  const watcher = vscode.workspace.createFileSystemWatcher(`**/${INDEX_REL}`);
+  // Reload when the index or the repos[] of either config changes.
+  for (const glob of [`**/${INDEX_REL}`, CONFIG_GLOB]) {
+    const watcher = vscode.workspace.createFileSystemWatcher(glob);
+    context.subscriptions.push(
+      watcher,
+      watcher.onDidChange(() => provider.reloadIndex()),
+      watcher.onDidCreate(() => provider.reloadIndex()),
+      watcher.onDidDelete(() => provider.reloadIndex()),
+    );
+  }
+
   context.subscriptions.push(
-    watcher,
-    watcher.onDidChange(() => provider.reloadIndex()),
-    watcher.onDidCreate(() => provider.reloadIndex()),
+    vscode.commands.registerCommand(SHOW_UNRESOLVED_COMMAND, (message: string) => {
+      vscode.window.showWarningMessage(message);
+    }),
   );
 
   context.subscriptions.push(
@@ -180,12 +227,14 @@ export function activate(context: vscode.ExtensionContext) {
         vscode.window.showWarningMessage(`ID not found: ${id}`);
         return;
       }
-      const colonIdx = entry.lastIndexOf(":");
-      const hasLine = colonIdx > 0 && /^\d+$/.test(entry.slice(colonIdx + 1));
-      const filePath = hasLine ? entry.slice(0, colonIdx) : entry;
-      const lineNumber = hasLine ? parseInt(entry.slice(colonIdx + 1), 10) - 1 : 0;
-      const uri = vscode.Uri.joinPath(_wsUri, filePath);
-      const doc = await vscode.workspace.openTextDocument(uri);
+      const target = resolveEntryTarget(entry);
+      if (!target) return;
+      if (!target.ok) {
+        vscode.window.showWarningMessage(target.message);
+        return;
+      }
+      const lineNumber = target.line - 1;
+      const doc = await vscode.workspace.openTextDocument(target.uri);
       await vscode.window.showTextDocument(doc, {
         selection: new vscode.Range(lineNumber, 0, lineNumber, 0),
       });
@@ -270,21 +319,18 @@ export function extendMarkdownIt(md: any): any {
     if (!silent) {
       const entry = _wsUri ? resolveEntry(id, _currentNamespace) : undefined;
 
-      if (entry) {
-        const colonIdx = entry.lastIndexOf(":");
-        const hasLine = colonIdx > 0 && /^\d+$/.test(entry.slice(colonIdx + 1));
-        const filePath = hasLine ? entry.slice(0, colonIdx) : entry;
+      const target = entry ? resolveEntryTarget(entry) : undefined;
 
+      if (target?.ok) {
         // Compute relative path from current document to target.
         // VS Code's preview resolves hrefs relative to the current document's directory.
         let href: string;
         if (_currentRenderFsPath && _workspaceRoot) {
           const currentDir = path.dirname(_currentRenderFsPath);
-          const targetAbs = path.join(_workspaceRoot, filePath);
-          href = path.relative(currentDir, targetAbs).replace(/\\/g, "/");
-          if (!href.startsWith(".")) href = "./" + href;
+          href = path.relative(currentDir, target.fsPath).replace(/\\/g, "/");
+          if (!href.startsWith(".") && !path.isAbsolute(href)) href = "./" + href;
         } else {
-          href = vscode.Uri.joinPath(_wsUri!, filePath).toString();
+          href = target.uri.toString();
         }
         let token = state.push("link_open", "a", 1);
         token.attrSet("href", href);
@@ -293,6 +339,16 @@ export function extendMarkdownIt(md: any): any {
         token.content = displayText;
 
         state.push("link_close", "a", -1);
+      } else if (target) {
+        // The preview does not run command links, so show the reason as a tooltip instead.
+        let token = state.push("span_open", "span", 1);
+        token.attrSet("title", target.message);
+        token.attrSet("class", "specdojo-unresolved");
+
+        token = state.push("text", "", 0);
+        token.content = `[[${inner}]]`;
+
+        state.push("span_close", "span", -1);
       } else {
         const token = state.push("text", "", 0);
         token.content = `[[${inner}]]`;

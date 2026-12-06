@@ -1,8 +1,16 @@
 src/**
+test/**
 node_modules/**
+out-test/**
 out/**/*.map
 out/**/*.test.js
 *.vsix
+.editorconfig
+.gitattributes
 .gitignore
+.prettierignore
+.prettierrc.yaml
+eslint.config.mjs
 package-lock.json
 tsconfig.json
+tsconfig.test.json

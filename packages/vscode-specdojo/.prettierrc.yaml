@@ -1,0 +1,3 @@
+# Same settings as the SpecDojo repository: Prettier defaults with a wider line.
+proseWrap: "preserve"
+printWidth: 100
