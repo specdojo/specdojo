@@ -33,7 +33,12 @@ type Group = { task: string; run: string; files: string[]; refs: string[]; updat
 export type RecordMigration = {
   moves: Move[];
   updates: { path: string; content: string }[];
-  missing: { stem: string; missing: "plan" | "result"; files: string[]; reason: string }[];
+  missing: {
+    stem: string;
+    missing: "plan" | "result" | "plan-and-result";
+    files: string[];
+    reason: string;
+  }[];
   skipped: { path: string; reason: string }[];
 };
 const posix = (path: string) => path.split(sep).join("/");
@@ -225,8 +230,15 @@ export function planRecordMigration(
   const virtualRefs: Move[] = [];
   const moves: Move[] = [];
   const add = (from: string, to: string) => moves.push({ from: repoRef(from), to: repoRef(to) });
+  // Evidence that no complete plan/result pair claims (for example only `integrate.log`) would be
+  // a run without plan and result in runs/, which `exec validate --records-only` rejects (PJR-0E58).
+  const evidenceOnly: Group[] = [];
   for (const group of groups) {
     if (excludedGroups.has(group)) continue;
+    if (!claimedGroups.has(group)) {
+      evidenceOnly.push(group);
+      continue;
+    }
     const records = taskRecordPaths(execution, group.task, group.run);
     if (existsSync(records.directory))
       throw new Error(`Migration destination already exists: ${repoRef(records.directory)}`);
@@ -249,6 +261,14 @@ export function planRecordMigration(
       reason: `Missing ${missingKind}; left in legacy location to avoid incomplete run in runs/`,
     };
   });
+  for (const group of evidenceOnly)
+    missing.push({
+      stem: group.run,
+      missing: "plan-and-result",
+      files: group.files.map(repoRef).sort(),
+      reason:
+        "Missing plan and result (evidence only); left in legacy location to avoid incomplete run in runs/",
+    });
   for (const pair of completePairs) {
     const candidates = pairCandidates.get(pair.stem) ?? [];
     const latest = [...candidates]

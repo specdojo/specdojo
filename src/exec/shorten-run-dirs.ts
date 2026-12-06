@@ -82,7 +82,10 @@ function longest(paths: readonly string[]): LongestPath {
   );
 }
 
-function retainedItems(repoRoot: string, projectId: string | undefined): (item: string) => boolean {
+export function retainedItems(
+  repoRoot: string,
+  projectId: string | undefined,
+): (item: string) => boolean {
   let branches: string[] = [];
   try {
     branches = listRegisteredWorktrees(repoRoot)

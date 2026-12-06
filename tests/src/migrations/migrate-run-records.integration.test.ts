@@ -482,7 +482,16 @@ describe("legacy record migration", () => {
       "retained exec worktree",
     );
     listing.mockReturnValue([]);
-    expect(planRecordMigration(f.root, f.execution, "test").moves).toHaveLength(1);
+    const migration = planRecordMigration(f.root, f.execution, "test");
+    expect(migration.moves).toEqual([]);
+    expect(migration.missing).toEqual([
+      {
+        stem: "run-1",
+        missing: "plan-and-result",
+        files: ["execution/exec/evidence/T-TEST/run-1/executor.log"],
+        reason: expect.stringContaining("Missing plan and result"),
+      },
+    ]);
   });
 
   it("allows unrelated project/task worktrees, stale entries, and already migrated records", () => {
