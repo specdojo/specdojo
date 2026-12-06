@@ -9,7 +9,9 @@ specdojo:
   item_type: decision
   item_status: open
   priority: high
+  owner: PO
   registered_at: "2026-12-06T06:36:20Z"
+  due_on: "2026-12-24"
   derived_from:
     - PJR-DK3Q
   depends_on:

@@ -41,3 +41,19 @@
     - field: depends_on
       from: ""
       to: '["PJR-S3PZ"]'
+- v: 1
+  id: reg_d07383bc76c14758a80d118c5a7907e6
+  ts: "2026-12-06T06:41:27Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: owner
+      from: _TODO_
+      to: PO
+    - field: due
+      from: _TODO_
+      to: "2026-12-24"
+  previous_event_id: reg_1255cd34fb0740019b48bfc090460f03
