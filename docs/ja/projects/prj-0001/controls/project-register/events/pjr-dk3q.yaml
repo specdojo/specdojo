@@ -99,3 +99,22 @@
       from: ""
       to: 影響範囲とフォローアップ
   previous_event_id: reg_42c8ab10cca94bd49fd6397d72a50f77
+- v: 1
+  id: reg_27fd3baa711e4bd790e0048565eb9d86
+  ts: "2026-12-06T04:44:28Z"
+  action: close
+  actor: indie
+  from_status: open
+  to_status: decided
+  reason: 対話で利用者が案 E に決定（2026-12-06）
+  changes:
+    - field: status
+      from: open
+      to: decided
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: "案 E: specdojo/specdojo を残して archive にし、specdojo-cli（プロダクト）と specdojo-specdojo（プロジェクト）を履歴なしで新しく作って v0.20.0 の前に移す。拡張は後の段階で分ける"
+  previous_event_id: reg_9d795520c27b4dbebd9a08809b4c5331

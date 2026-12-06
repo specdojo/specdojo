@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-06T00:00:57Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-06T04:44:28Z"
+  conclusion: "案 E: specdojo/specdojo を残して archive にし、specdojo-cli（プロダクト）と specdojo-specdojo（プロジェクト）を履歴なしで新しく作って v0.20.0 の前に移す。拡張は後の段階で分ける"
 ---
 
 # PJR-DK3Q npm で配る部分をプロダクトリポジトリ（specdojo-cli）に分け、今のリポジトリをプロジェクトリポジトリにするか
