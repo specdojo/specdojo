@@ -45,6 +45,8 @@ Job の状態の JSON、reports の時刻、routines の failures、stops、watc
 
 - 2 回目（2026-12-06）: 試行ごとに記録のディレクトリが分かれていた昔の Job の run（prj-0001 の 9/8 の job-grade-kata の 2 件、`runs/job/job-grade-kata/20260908T132015Z-af81b6da6930/`・`20260908T133429Z-3af1683afadd/`）は、移した後に状態の JSON（`job-run.json`）だけのディレクトリになり、`exec validate --records-only` が plan・result・evidence の欠けとして止める。状態の JSON だけを持つ Job の run のディレクトリを、試行の記録が別のディレクトリにある昔の形として配置の検査で通す（または移行の道具が状態の JSON を最初の試行のディレクトリへ置く）。どちらにしたかと理由を対応結果に書き、prj-0001 の HEAD で `exec validate --records-only --commit HEAD` が通ることを確かめる（実行中の run の記録を除く）。
 
+- 3 回目（2026-12-06）: `migrate-record-layout` は朝報告の名前をそろえるときに文書の id もファイル名の時刻に合わせて書き換え、BPS からの wikilink（`[[prj-0001:watch-scan-report-20261128]]` など）を切った。ファイル名を変えても文書の id は変えない運用（ドキュメント構成ガイド）に合わせ、朝報告を移すときは id を変えないようにする。ガイドの「記録の置き場と名前の一覧」の朝報告の行を「id は移す前の値を保つ」に直す。移した後も wikilink が解決することをテストで確かめる。prj-0001 の 12 件はオーケストレーターが id を戻した（89c3dbdad9）。新しく書く朝報告の id は今の決まりのままでよい。
+
 ## 4. 作業内容
 
 | No  | 作業                                                               | 担当                  | 状態 | メモ                                                                                                                    |
