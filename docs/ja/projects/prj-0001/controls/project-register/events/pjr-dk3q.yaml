@@ -51,3 +51,16 @@
       from: ""
       to: 検討した選択肢
   previous_event_id: reg_578a5bd621b940e58a76d2c43fca6d1d
+- v: 1
+  id: reg_a975db88c1ff437cbed4982b4d003ac5
+  ts: "2026-12-06T04:32:49Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 案 E を、今のリポジトリを残して specdojo-cli と specdojo-specdojo を新しく作る形に書き直す（利用者の判断）
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+  previous_event_id: reg_85b32c1eaf1442178d5d6e66610a7ceb
