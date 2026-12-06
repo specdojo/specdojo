@@ -44,3 +44,16 @@
     - field: depends_on
       from: ""
       to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB"]'
+- v: 1
+  id: reg_8bbf99a748f54f759196cc56e9de4ca4
+  ts: "2026-12-06T08:41:25Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_17b7fd8942334ed58959f427df9c510c
