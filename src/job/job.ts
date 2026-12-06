@@ -1,10 +1,10 @@
 import type { Command } from "commander";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { buildSpecdojoFrontmatter } from "../docs/frontmatter-namespace.js";
-import { recordRef, taskRecordPaths } from "../shared/run-records.js";
+import { jobRunId, recordRef, taskRecordPaths } from "../shared/run-records.js";
 import { listFilesRecursive, writeJson } from "../shared/fs.js";
 import { gitEnvironment } from "../shared/git.js";
 import { formatMarkdownFile } from "../shared/markdown-format.js";
@@ -220,10 +220,31 @@ function qualifyTargets(projectId: string, targets: string[]): string[] {
   return targets.map((target) => (target.includes(":") ? target : `${projectId}:${target}`));
 }
 
-function runIdFor(definition: JobDefinition, idempotencyKey: string): string {
-  const slug = definition.id.slice(4);
+/**
+ * Run ID for an idempotency key (PJR-HXZ9): `<Job definition ID>-<scheduled UTC>-<hash>`.
+ * A run already recorded for the same key keeps its run ID, including a legacy `JBR-` run, so
+ * continuing a Job without a scheduled time returns to the time it first started.
+ */
+function runIdFor(
+  paths: JobPaths,
+  definition: JobDefinition,
+  idempotencyKey: string,
+  scheduledAt: string,
+): string {
   const digest = createHash("sha256").update(idempotencyKey).digest("hex").slice(0, 12);
-  return `JBR-${slug}-${digest}`;
+  const legacy = `JBR-${definition.id.slice(4)}-${digest}`;
+  const existing = [paths.runsPath, jobNoopDirectory(paths.executionPath)]
+    .flatMap((directory) => (existsSync(directory) ? readdirSync(directory) : []))
+    .map((name) => name.replace(/\.json$/, ""))
+    .filter(
+      (runId) =>
+        runId === legacy ||
+        (runId.startsWith(`${definition.id}-`) &&
+          runId.endsWith(`-${digest}`) &&
+          /^\d{8}T\d{6}Z$/.test(runId.slice(definition.id.length + 1, -digest.length - 1))),
+    )
+    .sort();
+  return existing[0] ?? jobRunId(definition.id, scheduledAt, digest);
 }
 
 function repoRelative(absPath: string): string {
@@ -564,7 +585,7 @@ export async function materializeJobRun(opts: {
   const idempotencyKey = renderJobTemplate(definition.run.idempotency_key, identityContext);
   if (!idempotencyKey.trim())
     throw new Error(`Resolved idempotency key is empty: ${definition.id}`);
-  const runId = runIdFor(definition, idempotencyKey);
+  const runId = runIdFor(paths, definition, idempotencyKey, scheduledAt);
   const context = { ...identityContext, job_run_id: runId };
   const runPath = join(paths.runsPath, `${runId}.json`);
   const targets = definition.task.targets

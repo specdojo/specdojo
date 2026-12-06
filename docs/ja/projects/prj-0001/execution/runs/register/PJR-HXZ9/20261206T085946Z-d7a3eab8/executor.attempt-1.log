@@ -1,0 +1,39 @@
+PJR-HXZ9 の作業はほぼ終わりました。残りは 2 件です。2026-12-06 に commit から外した `JBR-nightly-integration-tests-21cc17f82b57` の記録の移行と、`npm test` の確認です。そのため報告は `incomplete` にしています。
+
+**実施内容**
+- **register**: 新しい run ID を `PJR-XXXX-<UTC>-<rand>` にしました（`exec plan` と `exec run` の 4 か所）。
+- **Job の run ID**: `<Job の定義の ID>-<予定の時刻（秒まで）>-<冪等キーのハッシュ 12 桁>` にし、乱数は足していません。同じハッシュの状態の JSON があればその run ID を使うので、予定の時刻を持たない Job も続きを流すと同じ run ID とディレクトリに戻ります。`JBR-` の run の続きは昔の ID のまま流れます。
+- **Job の記録の置き場**: `runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>[-review]/` にしました。nightly の step のログは 151 文字で、160 文字に収まります。
+- **no-op の破棄**: 1 つの Job の run が同じディレクトリに並ぶため、消す範囲をその run のディレクトリに絞りました。前のままだと過去の run まで消えるところでした。
+- **昔の記録との互換**:
+  - 小文字の `pjr-xxxx-` の run は、run の `pipeline-state.json` に残る `run_id` をそのまま使います。
+  - `JBR-` の置き場への参照は、読むときに新しい置き場へ読み替えます。
+  - schema 4 本（`job-run`・`routine-run`・exec の plan と result の frontmatter）は新旧どちらの ID も受け付けます。
+- **移行の道具**: `exec shorten-run-dirs` を拡張しました。prj-0001 には 4 種類の古い配置があり、すべて移します。
+  - `JBR-…` 自身、または状態の JSON が指す `attempt-<n>` は `<UTC>-<ハッシュ>` へ移します。
+  - review の run は `-review` を付けて移します。
+  - 状態の JSON が指していない attempt は `-attempt-<n>` を付けて残します。
+  - 自分の run ID を持つ `<UTC>-<rand>` の review の run は名前のまま移します。
+  - 状態の JSON は新しい run ID の名前に変え、記録の `id`・`task_id`・`run_id` を書き換えます。実行したコマンド、ログの本文、Git のブランチ名は変えません。
+- **prj-0001 の移行**: 実際に流し、294 件を移して 782 ファイルの参照を書き換えました。飛ばしたのは、作業中の worktree が残る schedule の項目 1 件（今回と無関係）だけです。
+  - `runs/job/` 配下で 160 文字を超えるファイルは 0 件になりました。
+  - `exec validate --records-only` のエラーは、実行中のこの run の `evidence.json` の欠けだけでした。
+  - 移動は作業ツリー上の rename のみで、stage はしていません。
+- **ガイド**: `plan-result-lifecycle-guide` の「配置」と「run ID」に名前の規則を書きました。
+  - 文書のファイル名は id、実行記録の名前は識別子の表記に合わせます。
+  - run ID は `<項目の ID>-<UTC>-<識別子>`、文書 ID は `xep-<小文字>` です。
+  - register の小文字の例外の記述は消し、Job の移行手順を足しました。
+- **個票**: 作業内容、対応結果、残課題、CHANGELOG に書く事項を記入しました。お知らせ（`templates/notices/`）は足さない判断とし、その理由も対応結果に書いています。
+- **テスト**: 追加・修正したテストは、新旧の run ID、配置、続きの流し直し、160 文字の上限、schema、dashboard、再開、移行を確かめます。`job-worktree.integration.test.ts` の `JBR-` 前提も直しました。
+
+**検証**: prettier、markdownlint、`validate:history-links`、`validate:catalog`（既存の警告のみ）は通りました。開発中に関係する範囲だけ流した `vitest`（2663 件）、`tsc`、`eslint` も通っています。全件の `test:unit`・`test:integration`・`typecheck` などは親 runner が流します。
+
+**残っていること**
+- `JBR-nightly-integration-tests-21cc17f82b57` の記録はこの worktree に無く、executor からは元の作業ツリーに届きません。統合した後、元の作業ツリーで `specdojo exec shorten-run-dirs --project prj-0001` を `--dry-run` 付きで流してから本番を流し、新しい配置で commit してください。
+- runner の commit は、`runs/job/` 配下の大量の改名と `jobs/runs/*.json` の改名を含みます。commit の許可範囲で弾かれないか確かめてください。
+- Job の worktree 名は run ID が長くなった分 18 文字伸びます（nightly で 68 文字）。Windows で worktree を使う場合は、clone 先と worktree の根に残す 99 文字の側に収まるか確かめてください。
+- お知らせを作るなら、先に `notice.schema.yaml` に glob の条件を足す必要があります。今の条件はパスの有無だけで、移した後の project にも出続けるためです。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"run ID を <項目の ID>-<UTC>-<識別子> にそろえ（register は PJR-XXXX-、job は <Job の定義の ID>-<予定の時刻>-<ハッシュ 12 桁>）、Job の記録を runs/job/<job-id>/<UTC>-<ハッシュ>/ に置くようにした。昔の記録（小文字の `pjr-xxxx-`、JBR-）の読み取りの互換、schema 4 本の新旧 ID の受け付け、`exec shorten-run-dirs` での Job の昔の run の移行、prj-0001 の実際の移行（294 件、runs/job の最長 151 文字）、ガイドの規則の追記、テストの追加、個票の更新を行った。commit から外した JBR-nightly-integration-tests-21cc17f82b57 の記録はこの worktree に無いため移せていない。`npm test` は親 runner の検証で確かめる。","handoff":["2026-12-06 に commit から外した `JBR-nightly-integration-tests-21cc17f82b57` の記録はこの task の worktree に無い。統合後に元の作業ツリーで `specdojo exec shorten-run-dirs --project prj-0001 --dry-run` と本番を流し、`runs/job/job-nightly-integration-tests/<UTC>-21cc17f82b57/` へ移して stage・commit する（個票の作業内容 No.7 は open）。","個票の作業内容 No.10（`npm test`）は open のまま。`test:unit`・`test:integration` は親 runner が流すため、result の evidence で通ったことを確かめてから done にする。","prj-0001 の移行で `docs/ja/projects/prj-0001/execution/runs/job/` 配下の改名と `execution/jobs/runs/*.json` の改名（JBR-… → job-…）が作業ツリーに出ている（rename のみ、stage はしていない）。runner の commit の許可範囲で弾かれないか確認する。","Job の worktree とブランチの名前（`prj-0001-<run ID>`）は run ID が 18 文字長くなる（nightly で 68 文字）。clone と worktree の根に残す 99 文字の側に効くため、Windows で Job の worktree を使う場合は配置の浅さを確かめる。","お知らせ（`templates/notices/`）は足さなかった。条件がパスの有無だけで `runs/job/JBR-*` を見分けられず、移した後の project にも出続けるため。作るなら先に `notice.schema.yaml` に glob の条件を足す。","CHANGELOG に書く事項は個票の対応結果に記載済み（register の run ID の大文字化、Job の run ID と置き場の変更、`exec shorten-run-dirs` の Job の移行、昔の記録の互換と schema）。"],"validations":[{"command":"npx prettier --write (changed .ts/.yaml/.md files)","status":"passed","summary":"変更した src・tests・schema・guide・個票を整形した"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-hxz9-run-id-naming-rule.md docs/ja/specdojo/guides/plan-result-lifecycle-guide.md","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"passed","summary":"個票と移行で書き換えた run の plan・result を含め違反なし"},{"command":"npm run validate:catalog -- --project prj-0001","status":"passed","summary":"OK（based_on の既存の WARN のみ）"},{"command":"npx tsx src/specdojo.ts exec validate --project prj-0001 --records-only","status":"passed","summary":"移行後の配置で、エラーは実行中の本 run（PJR-HXZ9）の evidence.json の欠けだけ（runner が後で書く）"}]}
+</specdojo_executor_evidence>

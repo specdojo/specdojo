@@ -451,7 +451,7 @@ export async function runSingleRegisterItem(
   const resolvedProvider = pipelineAgents
     ? pipelineAgents.executor.provider
     : resolveAgentMember(context.roster, actor)?.provider;
-  const stem = buildInPlaceStem(pjrId.toLowerCase());
+  const stem = buildInPlaceStem(pjrId.toUpperCase());
 
   // ID単位 commit のため、この項目が変更を生じる前の作業ツリー状態を記録する。
   const preexisting = context.registerCommit ? worktreeStatusPaths(repoRoot) : [];

@@ -423,9 +423,7 @@ export function registerExecCommands(program: Command): void {
       if (hasRegister) {
         const pjrId = normalizePjrId(opts.register as string);
         const { registerPaths, item } = resolveRegisterRunTarget(projectId, pjrId);
-        const stem = outOverride
-          ? stemFromPlanPath(outOverride)
-          : buildInPlaceStem(pjrId.toLowerCase());
+        const stem = outOverride ? stemFromPlanPath(outOverride) : buildInPlaceStem(pjrId);
         const generated = await generateRegisterPlan({
           executionPath,
           projectId,

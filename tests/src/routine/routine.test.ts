@@ -708,6 +708,12 @@ describe("routine-run.schema.yaml alignment", () => {
           jobRunIds: [],
           reason: "exec busy",
         },
+        {
+          // Run ID since PJR-HXZ9: <Job definition ID>-<scheduled UTC>-<idempotency hash>.
+          result: "success",
+          busySkipped: false,
+          jobRunIds: ["job-nightly-integration-tests-20261205T190000Z-21cc17f82b57"],
+        },
       ];
 
       for (const [index, scenario] of scenarios.entries()) {

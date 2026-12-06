@@ -724,8 +724,9 @@ describe("loadRegisterResumeCandidates / findResumableRegisterRun", () => {
               kind: "resumable",
               target: {
                 stage: "prepare",
-                // The short run directory gets its item ID back, as the runner does (PJR-ZXC8).
-                runId: `${TASK_ID.toLowerCase()}-${runId}`,
+                // The short run directory gets its item ID back as written, as the runner
+                // names new runs (PJR-ZXC8, PJR-HXZ9).
+                runId: `${TASK_ID}-${runId}`,
                 state: { stages: { executor: { status: "pending" } } },
               },
             },
@@ -886,6 +887,33 @@ describe("resolveRegisterResumeArtifacts", () => {
       planRef: `${runRef}/plan.md`,
       resultRef: `${runRef}/result.md`,
       stem: state.run_id,
+    });
+  });
+
+  it.each([
+    ["the lowercase run ID recorded before PJR-HXZ9", "pjr-ab12-20261130T134900Z-6fa94ebb"],
+    ["the run ID with the item ID as written", "PJR-AB12-20261206T085946Z-d7a3eab8"],
+  ])("restores the stem of a short run directory from %s", (_label, runId) => {
+    const runRef = `${EXECUTION_REL.split(path.sep).join("/")}/runs/register/${TASK_ID}/${runId.slice(TASK_ID.length + 1)}`;
+    const state: PipelineState = {
+      ...makeState({ runId }),
+      artifacts: { plan_ref: `${runRef}/plan.md`, result_ref: `${runRef}/result.md` },
+    };
+    mkdirSync(path.join(root, runRef), { recursive: true });
+    writeFileSync(path.join(root, runRef, "pipeline-state.json"), JSON.stringify(state), "utf8");
+
+    const actual = resolveRegisterResumeArtifacts({
+      repoRoot: root,
+      worktreePath: root,
+      executionPath: path.join(root, EXECUTION_REL),
+      taskId: TASK_ID,
+      state,
+    });
+
+    expect(actual).toEqual({
+      planRef: `${runRef}/plan.md`,
+      resultRef: `${runRef}/result.md`,
+      stem: runId,
     });
   });
 

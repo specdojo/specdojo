@@ -574,7 +574,8 @@ export function resolveRegisterResumeArtifacts(input: {
     ) {
       return null;
     }
-    const stem = recordStem(artifacts.result_ref);
+    // Read the run's own state so a run recorded as `pjr-xxxx-…` keeps its run ID (PJR-HXZ9).
+    const stem = recordStem(join(input.worktreePath, artifacts.result_ref));
     return { planRef: artifacts.plan_ref, resultRef: artifacts.result_ref, stem };
   }
 

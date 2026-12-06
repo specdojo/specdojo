@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-HXZ9",
   "run_id": "pjr-hxz9-20261206T085946Z-d7a3eab8",
-  "updated_at": "2026-12-06T09:44:25.850Z",
+  "updated_at": "2026-12-06T09:52:18.276Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -21,11 +21,11 @@
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HXZ9/20261206T085946Z-d7a3eab8/result.md"
     },
     "integrate": {
-      "status": "failed",
-      "actor": "opus-executor",
-      "attempts": 1,
-      "started_at": "2026-12-06T09:44:25.587Z",
-      "completed_at": "2026-12-06T09:44:25.850Z",
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 2,
+      "started_at": "2026-12-06T09:51:56.971Z",
+      "completed_at": "2026-12-06T09:52:18.276Z",
       "artifact_ref": null,
       "repos": {
         "project": {

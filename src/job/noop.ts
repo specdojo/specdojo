@@ -16,7 +16,9 @@ import { localStateDirectory } from "../shared/local-state.js";
 import {
   listRunRecords,
   planConventionsDirectory,
+  recordIdentity,
   runItemDirectory,
+  taskRecordPaths,
 } from "../shared/run-records.js";
 import { planConventionsFiles } from "../shared/plan-conventions.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
@@ -48,7 +50,13 @@ function fingerprint(file: string): string {
 
 /** Only this Run's bookkeeping is excluded; nested exec events and grade results are output. */
 export function jobBookkeepingPaths(executionPath: string, record: JobRunRecord): string[] {
-  const directory = runItemDirectory(executionPath, "job", record.run_id);
+  // Runs of one Job share `runs/job/<Job definition ID>/` (PJR-HXZ9); only this run's
+  // directory is bookkeeping, so a discarded no-op never removes an earlier run. A legacy
+  // `JBR-` run owns its whole item directory, including the old `attempt-<n>/` layout.
+  const owned = recordIdentity(record.run_id, "job").itemId === record.run_id;
+  const directory = owned
+    ? runItemDirectory(executionPath, "job", record.run_id)
+    : taskRecordPaths(executionPath, record.run_id, record.run_id, "job").directory;
   const paths = [
     ...new Set([
       join(executionPath, "jobs", "runs", `${record.run_id}.json`),
