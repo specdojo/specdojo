@@ -56,6 +56,15 @@ specdojo:
   - 型の grade（2026-12-05 夜、opus-review-executor）が needs-work とした `bps-init-optional`（91 点、`docs/ja/projects/prj-0001/execution/grade/results/bps-init-optional.yaml`） の指摘を 1 件ずつ確かめ、直すか、直さない理由を個票の対応結果に表（指摘・判断・直した箇所）で書く。grade の結果のファイルは変えない。
   - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
   - 直した文書の型の grade は、統合の後にオーケストレーターが流す。
+- 3 回目の実行（2026-12-06、再 grade の指摘への対応。利用者の判断）: 再 grade で `bps-init-optional` が 92 点の needs-work になった。`bps-init-optional` と、委ねる範囲をそろえるために要る `bps-init-required` の該当箇所だけを直す。
+  - major: `bps-init-required` は実行環境・Git hook などの条件付きの構成を本書へ委ね、本書の「S-03〜S-08」を行うとしているが、本書は開発環境の配置を扱わないと定め、処理は S-06 で終わる。両文書の委ねる範囲と、ステップ ID の参照をそろえる。
+  - minor: 条件付きの導入条件の整合の正本が両文書で互いを指している。正本をどちらか一方に定め、もう一方は参照にする。
+  - minor: 例外表が E-02 から始まっている。E-01 から振り直すか、欠番の理由を示す。本書の E-01 と、必須プロセスの E-01 への参照を読み分けられるようにする。
+  - minor: 入力の「登録簿を作らない選択」が、どの処理ステップの入力か分かるようにする。
+  - 型の grade の再評価（run-id `g-bps-rework-20261206`、opus-review-executor）の結果の YAML（`docs/ja/projects/prj-0001/execution/grade/results/<文書の id>.yaml`）を読んで指摘を確かめ、直すか、直さない理由を個票の対応結果に表（指摘・判断・直した箇所）で書く。grade の結果のファイルは変えない。
+  - 2 回目までに直した点を崩さない。これを最後の手直しとし、残った指摘は個票の対応結果に書いて止める。
+  - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。直した文書の型の grade は、統合の後にオーケストレーターが流す。
 
 ## 4. 作業内容
 
