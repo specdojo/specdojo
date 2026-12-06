@@ -19,7 +19,7 @@ export {
 } from "../shared/plan-templates.js";
 
 import { existsSync, readFileSync } from "node:fs";
-import { basename, join, relative, resolve } from "node:path";
+import { basename, relative, resolve } from "node:path";
 import { resolveBasePath, resolveDeliverablePath } from "../catalog/paths.js";
 import { isDctPlanFileName } from "../catalog/plan.js";
 import type { CriteriaItem, DctDeliverableItem, DctDoc, DctSection } from "../catalog/types.js";
@@ -35,7 +35,11 @@ import { MISSING } from "../shared/plan-templates.js";
 import { qualifyPracticeId, SPECDOJO_PRACTICE_AUTHORITY } from "../shared/practice-id.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
-import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
+import {
+  repoResolverContextForProject,
+  resolveCatalogFilePath,
+  resolveRepoPathValue,
+} from "../shared/repo-resolver.js";
 import { load } from "../shared/yaml.js";
 import { planGradeFindingText } from "./plans-grade-findings.js";
 import type { RoleDefinition, RolesDoc } from "./role-types.js";
@@ -284,11 +288,10 @@ export function gradeFindingsText(
   targetPath: string,
   includeCause = false,
 ): string {
-  if (!targetPath || targetPath === MISSING || !existsSync(join(specdojoRootDir(), targetPath))) {
-    return "- なし";
-  }
+  const documentPath = existingSubjectFilePath(targetPath);
+  if (!documentPath) return "- なし";
   try {
-    const result = readGradeResultForDocument({ documentPath: targetPath, project: projectId });
+    const result = readGradeResultForDocument({ documentPath, project: projectId });
     if (!result || result.findings.length === 0) return "- なし";
     return result.findings
       .map((finding) => `- ${finding.id} ${planGradeFindingText(finding, includeCause)}`)
@@ -427,15 +430,25 @@ export function reviewGradeSummaryText(
   );
 }
 
+// 評価対象（`<repo>:<path>` を含む）の実在するファイルの絶対パス。未作成・未解決・手元に無い
+// リポジトリの文書は undefined にする。評価結果はプロジェクト側の保存先から引く（PJR-WAXV）。
+function existingSubjectFilePath(subjectPath: string): string | undefined {
+  if (!subjectPath || subjectPath === MISSING) return undefined;
+  try {
+    const path = deliverableFilePath(subjectPath);
+    return existsSync(path) ? path : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 // 評価対象に対応する評価結果サイドカーのリポジトリ相対パス。評価対象が未作成、または
 // frontmatter の id を解決できない場合は MISSING を返す（サイドカーの有無は問わない）。
 export function gradeResultRef(projectId: string, subjectPath: string): string {
-  if (!subjectPath || subjectPath === MISSING) return MISSING;
-  if (!existsSync(join(specdojoRootDir(), subjectPath))) return MISSING;
+  const documentPath = existingSubjectFilePath(subjectPath);
+  if (!documentPath) return MISSING;
   try {
-    return repoRelativePath(
-      gradeResultPathForDocument({ documentPath: subjectPath, project: projectId }),
-    );
+    return repoRelativePath(gradeResultPathForDocument({ documentPath, project: projectId }));
   } catch {
     return MISSING;
   }
@@ -672,6 +685,28 @@ function qualifiedDocId(projectId: string, localId: string): string {
   return projectId ? `${projectId}:${localId}` : localId;
 }
 
+// plan / result の targets に書く成果物の参照。宣言したリポジトリの成果物（`<repo>:<path>`）は
+// そのパスで書き、commit の範囲・evidence・変更範囲が同じリポジトリを指すようにする
+// （プロジェクトの索引に無い doc id では、プロジェクト側の対象として解決できない）。宣言して
+// いないリポジトリやリポジトリの外へ出るパスは、推測せずに誤りにする（PJR-WAXV）。
+export function deliverableTargetRef(
+  projectId: string,
+  localId: string,
+  resolvedPath: string | undefined,
+): string {
+  if (resolvedPath && isRepoQualifiedPath(resolvedPath)) {
+    const location = resolveRepoPathValue(
+      repoResolverContextForProject(specdojoRootDir(), projectId || undefined),
+      resolvedPath,
+    );
+    if (location.identity.kind !== "repo" || location.path === ".") {
+      throw new Error(`${localId}: catalog path ${resolvedPath} does not name a repository file`);
+    }
+    return `${location.identity.name}:${location.path}`;
+  }
+  return deliverableDocId(projectId, localId, resolvedPath);
+}
+
 // タスクが対象とする文書の doc id リスト。先頭は対象成果物（配置に対応する doc id）、
 // 以降は approach に応じて変更・確定しうる型の doc id。いずれも doc-index で
 // パスへ解決できる id にし、schedule やファイル名の命名規約に依存せず対象を機械的に
@@ -688,7 +723,7 @@ export function targetDocIds(
     return fallbackLocalId ? [qualifiedDocId(projectId, fallbackLocalId)] : [];
   }
   const ids = [
-    deliverableDocId(projectId, deliverable.deliverable.local_id, deliverable.resolvedPath),
+    deliverableTargetRef(projectId, deliverable.deliverable.local_id, deliverable.resolvedPath),
   ];
   const kinds = approach ? (TARGET_REF_KINDS[approach] ?? []) : [];
   if (kinds.length === 0) return ids;
@@ -709,7 +744,7 @@ export function targetDocIdsForTask(
   if (task.target_local_ids && task.target_local_ids.length > 0) {
     return [...new Set(task.target_local_ids)].map((localId) => {
       const info = crossDeliverables.get(localId);
-      return deliverableDocId(projectId, localId, info?.resolvedPath);
+      return deliverableTargetRef(projectId, localId, info?.resolvedPath);
     });
   }
   return targetDocIds(projectId, deliverable, task.approach, task.local_id);
@@ -770,7 +805,7 @@ export function targetDocIdsForScheduledTask(
   if (task.target_local_ids && task.target_local_ids.length > 0) {
     const ids = [...new Set(task.target_local_ids)].map((localId) => {
       const info = findDeliverableInfo(catalogPath, localId);
-      return deliverableDocId(projectId, localId, info?.resolvedPath);
+      return deliverableTargetRef(projectId, localId, info?.resolvedPath);
     });
     return ids.length > 0 ? ids : undefined;
   }

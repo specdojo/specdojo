@@ -382,6 +382,8 @@ GitHub flow などで PR レビューを必須にするリポジトリには、`
 - カタログの `<repo>:` の `base_path` の下にある相対の `base_path`・`path` は、同じリポジトリの中に解決します。先頭が `/` の値は従来どおりプロジェクトリポジトリのルートに戻ります。
 - `evidence_refs[].path` の存在と re-export だけのファイルの検査は、宣言したリポジトリの中で行います。
 - プロダクトリポジトリの文書の doc id は `.specdojo/doc-index.json` に入りません。`index lookup` と exec の doc id の `targets` は、プロジェクトの索引に無い id を宣言したリポジトリの `docs/` から探し、`<repo>:<path>` に解決します。`<repo>:<id>` はそのリポジトリだけを探します。プロジェクトの索引にある id はプロジェクト側を優先します。修飾しない id が 2 つ以上のリポジトリにある場合は曖昧としてエラーにし（exec では変更範囲を不明として扱います）、`<repo>:<id>` で書くよう求めます。文書サイトの wikilink も同じ規則です（「文書サイトへの取り込み」を参照）。
+- カタログの成果物が `<repo>:<path>` に解決される場合、schedule のタスクの exec plan と result の `targets` はその `<repo>:<path>` になります。commit はそのリポジトリの task worktree で行い、evidence の変更も同じ `<repo>:<path>` で記録します。plan と result はプロジェクトリポジトリの `execution_path` に置きます。
+- `grade list`・`grade run` のカタログ探索は、宣言したリポジトリの成果物をそのリポジトリで読みます。評価結果（指摘と最新の grade）はプロジェクトの `<execution_path>/grade/results/<repo>/` に保存し、宣言したリポジトリには書きません。手元に無いリポジトリの成果物は探索から落とさずエラーにします。
 
 解決は、リポジトリの識別（プロジェクトリポジトリ・`repos`・`external_projects`）、参照する版（実行中の exec の task worktree か、統合先の本体の作業ツリーか）、読み書きの権限（読むだけか、exec が変えてよいか）を返します。カタログ・wikilink・`evidence_refs` の参照は読むだけで、別の checkout を変えません。exec が変えてよいのは、プロジェクトリポジトリと、実行中のタスクの worktree に含まれる宣言済みリポジトリ（worktree を使わない実行では本体）だけです。`external_projects` は常に読むだけです。
 

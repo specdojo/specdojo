@@ -447,6 +447,14 @@ export function buildScheduleTrack(
     }
   }
 
+  // A scope that yields no deliverables would write an empty track and report success; treat it
+  // as a configuration error, like grade and exec do for zero targets (PJR-WAXV).
+  if (errors.length === 0 && allDeliverables.length === 0) {
+    errors.push(
+      `scope.catalogs resolved no deliverables (include_kinds: ${(strategy.scope.include_kinds ?? []).join(", ") || "-"})`,
+    );
+  }
+
   const hasDeliverableSelection = strategy.scope.catalogs.some(
     (catalog) => catalog.local_ids !== undefined,
   );

@@ -8,6 +8,8 @@ import { load } from "../shared/yaml.js";
 import { listFilesRecursive } from "../shared/fs.js";
 import { isDctPlanFileName } from "./plan.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 
 export type DeliverableInfo = {
   catalogless?: boolean;
@@ -21,6 +23,18 @@ export type ResolvedDeliverable = {
   info: DeliverableInfo;
 };
 
+// Absolute path of a resolved catalog path. A `<repo>:<path>` value resolves inside its declared
+// repository; an undeclared or unavailable repository yields undefined so the id falls back to
+// the placement convention (callers that need the file reject those values themselves).
+function deliverableAbsolutePath(repoRoot: string, resolvedPath: string): string | undefined {
+  if (!isRepoQualifiedPath(resolvedPath)) return resolve(repoRoot, resolvedPath);
+  try {
+    return resolveCatalogFilePath(repoResolverContextForProject(repoRoot, undefined), resolvedPath);
+  } catch {
+    return undefined;
+  }
+}
+
 // Existing document metadata is authoritative; uncreated product docs use a bare id.
 export function deliverableDocId(
   projectId: string,
@@ -29,8 +43,8 @@ export function deliverableDocId(
   repoRoot: string = specdojoRootDir(),
 ): string {
   if (resolvedPath) {
-    const absolutePath = resolve(repoRoot, resolvedPath);
-    if (existsSync(absolutePath)) {
+    const absolutePath = deliverableAbsolutePath(repoRoot, resolvedPath);
+    if (absolutePath && existsSync(absolutePath)) {
       try {
         const id = readSpecdojoNamespace(readFileSync(absolutePath, "utf8")).id;
         if (typeof id === "string" && id.trim()) return id.trim();
@@ -38,7 +52,10 @@ export function deliverableDocId(
         // Invalid metadata falls back to the placement convention.
       }
     }
-    const normalized = resolvedPath.replaceAll("\\", "/").replace(/^\/+/, "");
+    const normalized = resolvedPath
+      .replace(/^[a-z0-9-]+:/, "")
+      .replaceAll("\\", "/")
+      .replace(/^\/+/, "");
     if (/^docs\/[a-z]{2}\/product(?:\/|$)/.test(normalized)) return localId;
   }
   return projectId ? `${projectId}:${localId}` : localId;

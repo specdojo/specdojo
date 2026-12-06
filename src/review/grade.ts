@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gitEnvironment } from "../shared/git-environment.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 import { fileURLToPath } from "node:url";
 import type { GradeResult } from "../shared/grade-result.js";
 import {
@@ -73,7 +75,16 @@ export function reviewGradeFreshness(opts: {
 }): ReviewGradeFreshness {
   const { subjectPath, projectId, rootDir } = opts;
   if (!subjectPath) return { state: "unresolved", reason: "評価対象のパスを解決できない" };
-  const absolute = join(rootDir, subjectPath);
+  // 宣言したリポジトリの評価対象（`<repo>:<path>`）はそのリポジトリの中で読み、評価結果は
+  // プロジェクト側の保存先から引く（PJR-WAXV）。
+  let absolute: string;
+  try {
+    absolute = isRepoQualifiedPath(subjectPath)
+      ? resolveCatalogFilePath(repoResolverContextForProject(rootDir, projectId), subjectPath)
+      : join(rootDir, subjectPath);
+  } catch (error) {
+    return { state: "unresolved", reason: errorMessage(error) };
+  }
   if (!existsSync(absolute)) {
     return { state: "unresolved", reason: `評価対象が存在しない: ${subjectPath}` };
   }
@@ -82,7 +93,7 @@ export function reviewGradeFreshness(opts: {
   try {
     content = readFileSync(absolute, "utf8");
     sidecarPath = gradeResultPathForDocument({
-      documentPath: subjectPath,
+      documentPath: absolute,
       project: projectId,
       rootDir,
     });

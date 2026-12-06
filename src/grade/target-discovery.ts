@@ -39,6 +39,17 @@ import {
 import type { ReviewViewpointsDoc } from "../review/types.js";
 import { getProjectExecutionPath, specdojoRootDir } from "../shared/specdojo-config.js";
 
+// Enumerated targets (the catalog, or the kata directories) that come out empty mean a broken
+// configuration, for example a catalog whose paths no longer resolve. Report it instead of a
+// successful run over nothing (PJR-WAXV). Selection filters may still narrow the result to zero.
+function noTargetsError(target: GradeTarget): Error {
+  return new Error(
+    target === "kata"
+      ? "No kata documents to grade were found under docs/ja/specdojo; eject kata or pass --path"
+      : "No deliverables to grade were found in the catalog; check catalog_path, the deliverable paths and the declared repos",
+  );
+}
+
 export function discoverGradeTargets(
   opts: {
     target: GradeTarget;
@@ -108,6 +119,7 @@ export function discoverGradeTargets(
       }
     })
     .sort();
+  if (unique.length === 0 && !opts.paths?.length && !hasKata) throw noTargetsError(opts.target);
   if (
     !opts.changedOnly &&
     !opts.dependencyChanged &&

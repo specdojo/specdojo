@@ -815,3 +815,43 @@ describe("buildScheduleIndex start_date precedence", () => {
     }
   });
 });
+
+describe("buildScheduleTrack with no deliverables in scope", () => {
+  it("reports an error instead of an empty track when the scope resolves no deliverables", () => {
+    const dir = mkdtempSync(join(tmpdir(), "specdojo-schedule-empty-"));
+    try {
+      writeCatalog(dir);
+      const strategyPath = join(dir, "sch-strategy-empty.yaml");
+      writeFileSync(
+        strategyPath,
+        dump({
+          kind: "strategy",
+          id: "prj-test:sch-strategy-empty",
+          type: "project",
+          status: "draft",
+          track: "empty",
+          // The catalog has only a `work` deliverable, so this kind filter selects nothing.
+          scope: {
+            catalogs: [{ id: "prj-test:catalog", path: "/catalog.yaml" }],
+            include_kinds: ["document"],
+          },
+          phase_sets: {
+            review: [{ id: "review", name: "Review", task_suffix: "090", duration_days: 1 }],
+          },
+          default_phase_sets: ["review"],
+          owner_rules: [{ local_ids: ["doc"], owner: "ARC" }],
+        }),
+        "utf8",
+      );
+
+      const result = buildScheduleTrack(strategyPath, dir);
+
+      expect(result.tasks).toEqual([]);
+      expect(result.errors).toEqual([
+        "scope.catalogs resolved no deliverables (include_kinds: document)",
+      ]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

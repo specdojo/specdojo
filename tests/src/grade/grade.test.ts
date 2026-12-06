@@ -175,9 +175,10 @@ describe("grade target filters", () => {
     writeFileSync(generatedPath, markdown, "utf8");
 
     try {
-      const targets = discoverGradeTargets({ target: "kata" }, directory);
-
-      expect(targets).toEqual([]);
+      // Only a generated document exists, so enumeration finds nothing to grade and fails.
+      expect(() => discoverGradeTargets({ target: "kata" }, directory)).toThrow(
+        /No kata documents to grade were found/,
+      );
       expect(() =>
         discoverGradeTargets(
           { target: "kata", paths: ["docs/ja/specdojo/samples/generated/example.md"] },
@@ -262,6 +263,65 @@ describe("grade target filters", () => {
           directory,
         ),
       ).toThrow("docs/ja/product/trash/retired.md: trashed documents cannot be graded");
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("fails instead of grading nothing when the catalog resolves no documents", () => {
+    const directory = mkdtempSync(join(tmpdir(), "specdojo-grade-target-"));
+    const catalogRoot = join(directory, "docs/ja/projects/prj-0001/010-deliverables-catalog");
+    mkdirSync(catalogRoot, { recursive: true });
+    mkdirSync(join(directory, ".specdojo"), { recursive: true });
+    const writeConfig = (repos: unknown[]) =>
+      writeFileSync(
+        join(directory, ".specdojo/specdojo.config.json"),
+        JSON.stringify({
+          version: 1,
+          current_project: "prj-0001",
+          projects: {
+            "prj-0001": {
+              base_path: "docs/ja/projects/prj-0001",
+              catalog_path: "010-deliverables-catalog",
+              execution_path: "execution",
+              repos,
+            },
+          },
+        }),
+      );
+    const writeCatalog = (basePath: string) =>
+      writeFileSync(
+        join(catalogRoot, "dct-test.yaml"),
+        dump({
+          id: "prj-0001:dct-test",
+          type: "project",
+          status: "draft",
+          rulebook: "specdojo:dct-rulebook",
+          base_path: basePath,
+          groups: [
+            {
+              deliverables: [
+                { local_id: "pending", name: "Pending", kind: "work", path: "pending.md" },
+              ],
+            },
+          ],
+        }),
+        "utf8",
+      );
+
+    try {
+      // The only deliverable is not created yet, so the catalog yields no document.
+      writeConfig([]);
+      writeCatalog("/docs/ja/product");
+      expect(() => discoverGradeTargets({ target: "deliverable" }, directory)).toThrow(
+        /No deliverables to grade were found in the catalog/,
+      );
+      // A deliverable in a declared repository that is not checked out is reported, not dropped.
+      writeConfig([{ name: "core", path: "../missing-core" }]);
+      writeCatalog("core:docs/ja/product");
+      expect(() => discoverGradeTargets({ target: "deliverable" }, directory)).toThrow(
+        /repository "core" for "core:docs\/ja\/product\/pending.md" is not available locally/,
+      );
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
