@@ -7,6 +7,7 @@ import { resolveProjectPaths } from "../exec/project.js";
 import { loadRegisterItems, resolveRegisterPaths, type PjrItem } from "../register/register.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { gitEnvironment } from "../shared/git-environment.js";
+import { reportStamp } from "../shared/record-names.js";
 
 export type NightRunOutcome = {
   id: string;
@@ -83,10 +84,7 @@ export function renderNightReport(options: {
   approvalIssues: ReadonlyMap<string, string>;
   stopReason?: string;
 }): string {
-  const stamp = options.startedAt
-    .replace(/[-:.]/gu, "")
-    .replace(/\.\d+Z$/u, "Z")
-    .toLowerCase();
+  const stamp = reportStamp(options.startedAt).toLowerCase();
   const byId = new Map(options.outcomes.map((outcome) => [outcome.id, outcome]));
   const rows = options.selected.map((item) => {
     const outcome = byId.get(item.id);
@@ -360,7 +358,7 @@ export function registerNightOrchestratorCommand(orchestrator: Command): void {
         const completedAt = new Date().toISOString();
         const reportsPath = join(resolved.executionPath, "reports", "night-orchestrator");
         mkdirSync(reportsPath, { recursive: true });
-        const reportName = `night-orchestrator-${startedAt.replace(/[-:.]/gu, "").replace(/\.\d+Z$/u, "Z")}.md`;
+        const reportName = `night-orchestrator-${reportStamp(startedAt)}.md`;
         const reportPath = join(reportsPath, reportName);
         writeFileSync(
           reportPath,

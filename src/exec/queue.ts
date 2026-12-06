@@ -91,6 +91,25 @@ export function validateQueueId(queueId: string): string {
   return queueId;
 }
 
+// 新しい queue の ID の付け方（PJR-NKM7）: `<YYYYMMDD>-<topic>`（例: `20261206-night-grade`）。
+// 日付を頭に置き、ファイル名の並びが作った日の順になるようにする。既存の ID は変えずに使える。
+const QUEUE_ID_NAMING = /^\d{8}-[a-z0-9][a-z0-9-]*$/;
+
+/**
+ * `exec queue add` の案内。ID が `<YYYYMMDD>-<topic>` の形でなければ、`now` の UTC の日付を
+ * 頭に付けた ID を勧める文を返す。形に合っていれば undefined。
+ */
+export function queueIdNamingAdvice(queueId: string, now: Date = new Date()): string | undefined {
+  if (QUEUE_ID_NAMING.test(queueId)) return undefined;
+  const date = now.toISOString().slice(0, 10).replaceAll("-", "");
+  const topic = queueId.replace(/(?:^|-)\d{4}-\d{2}-\d{2}(?=-|$)/g, "").replace(/^-+|-+$/g, "");
+  const suggestion = `${date}-${topic || "queue"}`.slice(0, 64).replace(/-+$/, "");
+  return (
+    `Queue id ${queueId} does not follow <YYYYMMDD>-<topic>; ` +
+    `name new queues like ${suggestion} so they sort by the day they were made`
+  );
+}
+
 function hasOption(argv: readonly string[], option: string): boolean {
   return argv.some((token) => token === option || token.startsWith(`${option}=`));
 }

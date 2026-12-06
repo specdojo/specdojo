@@ -2,6 +2,7 @@
 // evidence changed since they were last checked, next to the other morning reports.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { reportStamp } from "../shared/record-names.js";
 import { getProjectExecutionPath, loadConfig } from "../shared/specdojo-config.js";
 import type { TraceStaleReport } from "./stale.js";
 
@@ -22,7 +23,7 @@ export function renderTraceStaleMarkdown(opts: {
   rootDir?: string;
 }): string {
   const { report } = opts;
-  const stamp = opts.generatedAt.replace(/[-:.]/gu, "").replace(/\d{3}Z$/u, "Z");
+  const stamp = reportStamp(opts.generatedAt);
   const lines = [
     "---",
     "specdojo:",
@@ -84,8 +85,7 @@ export function writeTraceStaleReport(opts: {
   const generatedAt = (opts.now ?? new Date()).toISOString();
   const directory = join(opts.rootDir, getProjectExecutionPath(project), "reports", "trace-stale");
   mkdirSync(directory, { recursive: true });
-  const stamp = generatedAt.replace(/[-:.]/gu, "").replace(/\d{3}Z$/u, "Z");
-  const path = join(directory, `trace-stale-${stamp}.md`);
+  const path = join(directory, `trace-stale-${reportStamp(generatedAt)}.md`);
   writeFileSync(
     path,
     renderTraceStaleMarkdown({

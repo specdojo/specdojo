@@ -1,0 +1,21 @@
+=== 2026-12-06T12:17:32.682Z git merge --no-ff -m exec(register PJR-NKM7): Job の状態・reports・routines・stops・watch・queue の記録の置き場と名前をそろえる
+
+Transition: start → review
+Executor: opus-executor
+Reporter: sonnet-reporter
+Refs: prj-0001:PJR-NKM7 exec/prj-0001-PJR-NKM7 ===
+exit: 1
+--- stdout ---
+Auto-merging docs/ja/specdojo/guides/docs-structure-guide.md
+Auto-merging docs/ja/specdojo/guides/plan-result-lifecycle-guide.md
+CONFLICT (content): Merge conflict in docs/ja/specdojo/guides/plan-result-lifecycle-guide.md
+Auto-merging docs/ja/specdojo/references/command-reference.md
+Auto-merging tests/src/commands/watch-scan.integration.test.ts
+Automatic merge failed; fix conflicts and then commit the result.
+
+--- stderr ---
+
+--- merge --abort ---
+exit: 0
+
+

@@ -61,7 +61,7 @@ execution/
 - 文書のファイル名は、文書の id（小文字の kebab-case）に合わせます。
 - 実行記録のディレクトリ名・ファイル名は、それが表す識別子の表記に合わせます。項目 ID は書いたとおり（`PJR-ZXC8`・`T-...`・`job-...`）、時刻は ISO 8601 の基本形式（`20261206T064502Z`）です。小文字へは変えません。
 
-ログは実行した段に応じて保存し、親検証・統合のログも同じディレクトリに置きます。reporter のログは失敗した形式試行ごとの `reporter-attempt-<n>.stdout.log`・`reporter-attempt-<n>.stderr.log` だけで、成功した reporter のログは残しません。human の実行は result のみです。完了しても保存先は変わりません。共通規約の版は `execution/conventions/`、成果物ごとの評価結果は `execution/grade/results/`、job の状態管理 JSON は `execution/jobs/runs/` に残します。
+ログは実行した段に応じて保存し、親検証・統合のログも同じディレクトリに置きます。reporter のログは失敗した形式試行ごとの `reporter-attempt-<n>.stdout.log`・`reporter-attempt-<n>.stderr.log` だけで、成功した reporter のログは残しません。human の実行は result のみです。完了しても保存先は変わりません。共通規約の版は `execution/conventions/`、成果物ごとの評価結果は `execution/grade/results/` に残します。Job の状態の JSON は、その run のディレクトリの `job-run.json` に置きます（「記録の置き場と名前の一覧」を参照）。
 
 ### 1.3. 配置の検査
 
@@ -80,7 +80,7 @@ specdojo exec validate --project <project-id> --records-only
 
 このほか `execution: human` を明記した result は単独で正常とします。それ以外で `plan.md`・`result.md`・`evidence.json` が欠けた run は、通常は警告、`--records-only` では `ERROR:` と終了コード 1 で報告します。生成直後の plan 単独や中断中の run も含みます。ログと checkpoint は実行段に応じた任意の記録で、退避した試行も同じ run に保持できます。
 
-run の外の plan・result・evidence・checkpoint・ログ、不正な出どころや深さは、上の例外を除き両モードでエラーにします。`exec/events/`・`exec/trials/`、規約の版、`grade/results/`・`grade/generated/`、job の状態、生成物、routine の失敗記録は独立した形式として検査から除きます。runtime lock は `git check-ignore` で確認し、追跡済みや無視されていない lock、Git で確認できない場合は両モードで終了コード 1 を返します。旧 `routines/.locks/` も設定された routine のディレクトリで検査しますが、ファイルのない lock のディレクトリは対象外です。
+run の外の plan・result・evidence・checkpoint・ログ、不正な出どころや深さは、上の例外を除き両モードでエラーにします。`exec/events/`・`exec/trials/`、規約の版、`grade/results/`・`grade/generated/`、昔の置き場の job の状態（`jobs/runs/`）、生成物、routine の失敗記録、止めた記録は独立した形式として検査から除きます。run のディレクトリの `job-run.json` は run の中の通常のファイルとして扱います。runtime lock は `git check-ignore` で確認し、追跡済みや無視されていない lock、Git で確認できない場合は両モードで終了コード 1 を返します。旧 `routines/.locks/` も設定された routine のディレクトリで検査しますが、ファイルのない lock のディレクトリは対象外です。
 
 検査は記録を書き換えず、欠けたファイルも生成しません。CI で `--records-only` を使う場合は、実行が終了して記録がそろった revision を対象にしてください。
 
@@ -91,6 +91,25 @@ specdojo exec validate --project <project-id> --records-only --commit <rev>
 ```
 
 `exec run` と `exec cycle` の事前検証は `exec validate --schedule-only` で schedule・event だけを調べます。生成途中や中断中の run と、取得中の runtime lock があっても、実行・再開を妨げません。`--schedule-only` と `--records-only` は併用できません。
+
+### 1.4. 記録の置き場と名前の一覧
+
+run の外の記録も、実行記録と同じ規則（項目ごとのディレクトリの下に `<UTC>-<乱数>`、時刻は ISO 8601 の基本形式で秒まで、乱数は16進8桁）で置きます。置き場は `execution/` からの相対です。
+
+| 記録                | 置き場と名前の形                                           | 中身                                                 | 昔の置き場（読み続ける）                                     |
+| ------------------- | ---------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------ |
+| Job の状態          | `runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>/job-run.json` | run の状態・試行・checkpoint（`job-run` の schema）  | `jobs/runs/<run ID>.json`。そこにある run は続きもそこへ書く |
+| 朝報告              | `reports/<種類>/<種類>-<UTC>.md`                           | 文書。id は `<project>:<種類>-report-<UTC を小文字>` | ミリ秒付き（`...T142811594Z`）と日付だけ（`...-20261206`）   |
+| watch-scan の朝報告 | `reports/watch-scan/watch-scan-<その日の始まりの UTC>.md`  | 登録簿の日付の時間帯で 1 日 1 つを書き直す           | `watch-scan-<YYYYMMDD>.md`                                   |
+| routine の失敗      | `routines/failures/<routine-id>/<UTC>-<乱数>.json`         | 失敗した回の履歴。`run_id` はファイル名と同じ        | `<routine-id>/<UUID>.json`                                   |
+| 止めた記録          | `exec/stops/<対象>/<UTC>-<乱数>.json`                      | `exec stop` の対象・理由・止めた時刻                 | `exec/stops/<UTC>-<対象>.json`                               |
+| 見張りの event      | `watch/events/<UTC>-<乱数>[-<連番>].json`                  | 1 件の event（`stalled`・`cleared`・`paused` など）  | `watch/watch-events.jsonl`（1 行 1 件の追記）                |
+| 予約の列            | `queues/<queue の ID>.json`                                | 列の段と状態                                         | ID の付け方の前の ID もそのまま使う                          |
+
+- `<対象>` は `project`・`track-<名前>`・`queue-<ID>`・`grade-<run ID>` です。
+- 見張りの event の連番は、同じ秒の中で書いた順です（1 件目は付けず、2 件目から `-2`、`-3`…）。読むときは時刻・連番・乱数の順に並べ、昔の `watch-events.jsonl` の行をその前に読みます。`exec watch` は待ち始めたときにあったファイルと昔の記録の終わりを覚え、その後に足された event だけを返します。
+- 新しい queue の ID は `<YYYYMMDD>-<topic>`（例: `20261206-night-grade`）にします。`exec queue add` は形に合わない ID でも列を作り、日付を頭に付けた ID を標準エラーで案内します。既存の queue の ID は変えません。
+- 昔の置き場の記録は移さなくても読めます。移すときは「既存記録の移行」の `migrate-record-layout.js` を使います。
 
 ## 2. 命名規則
 
@@ -114,7 +133,7 @@ run ID は、どの出どころでも `<項目 ID>-<UTC>-<識別子>` です。p
 | `schedule` | `T-TEST-doc-010-20261130T134900Z-6fa94ebb`                    | 採番した時刻         | 4バイトの乱数（16進8桁）                  |
 | `job`      | `job-nightly-integration-tests-20261205T190000Z-21cc17f82b57` | 予定の時刻（秒まで） | 冪等キーの SHA-256 の先頭12桁（乱数なし） |
 
-乱数が同一プロセス内で重複した場合は連番を加えます。予定の時刻を持たない Job は、初めて始めた時刻を `jobs/runs/` の状態の JSON（`scheduled_at`）に残し、同じ冪等キーで続きを流すと同じ run ID に戻ります。review の run は元の run ID に `-review` を付けます。
+乱数が同一プロセス内で重複した場合は連番を加えます。予定の時刻を持たない Job は、初めて始めた時刻を Job の状態の JSON（`job-run.json` の `scheduled_at`）に残し、同じ冪等キーで続きを流すと同じ run ID に戻ります。review の run は元の run ID に `-review` を付けます。
 
 run のディレクトリ名（配置の `<run ID>` の段）は、run ID から先頭の項目 ID を除いた `<UTC>-<識別子>` です（例: `runs/register/PJR-ZXC8/20261130T134900Z-6fa94ebb/`、`runs/job/job-nightly-integration-tests/20261205T190000Z-21cc17f82b57/`）。項目 ID は親のディレクトリが持つため繰り返しません。項目 ID で始まらない run ID（`<UTC>-<識別子>` の形でないものを含む）は、そのままディレクトリ名にします。state・evidence の `run_id` は項目 ID を含む run ID のままで、ディレクトリから run ID を戻すときは、run の `pipeline-state.json` の `run_id` があればそれを、なければ親のディレクトリの項目 ID を補います。
 
@@ -239,6 +258,25 @@ node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run
 ```
 
 最初の `--dry-run` は 2 ファイルの移動を表示し、元のファイルと index を保ちます。本実行後は `execution/runs/register/PJR-AB12/20260901T120000Z-a1/` に plan/result があり、配置検査が通り、最後の `moves` が空になることを確認します。一時リポジトリは確認後に片付けます。
+
+#### 2.4.3. 記録の置き場と名前の移行
+
+「記録の置き場と名前の一覧」の昔の置き場の記録は、npm で導入した specdojo の `dist/migrations/migrate-record-layout.js` で新しい置き場へ移します。project の選び方は `migrate-run-records.js` と同じです。
+
+```bash
+node node_modules/specdojo/dist/migrations/migrate-record-layout.js --project <project-id> --dry-run
+node node_modules/specdojo/dist/migrations/migrate-record-layout.js --project <project-id>
+```
+
+1. 自動実行・見張り（`orchestrator watch-scan`）・予約の列を止めます。
+2. `--dry-run` の JSON で `moves`（Job の状態・朝報告・routine の失敗・止めた記録の元と先）、`splits`（`watch-events.jsonl` から分けるファイル）、`skipped`（読めない記録と理由）を確かめます。移す先が既にあれば終了コード 1 で止まります。
+3. `--dry-run` を外して流します。追跡済みの記録は `git mv`、追跡していない記録は rename で移し、移した先を `git add` します。`watch-events.jsonl` は 1 件ずつのファイルに分けて stage し、元を `git rm` します。commit はしません。
+4. もう一度 `--dry-run` を流し、`moves` と `splits` が空であることを確かめてから commit します。
+
+- 朝報告は文書の id もファイル名の時刻に合わせます。日付だけの watch-scan の朝報告は、設定の `run.register_date_timezone` の時間帯でその日の始まりを UTC にします。
+- routine の失敗は `run_id` をファイル名に合わせます。乱数は移す元のパスのハッシュから決めるため、`--dry-run` と本番で同じ名前になります。
+- `watch-events.jsonl` に読めない行があれば分けずに残し、`skipped` に行番号を出します。
+- ログ・evidence・個票の本文に残る昔のパスと文書 id は書き換えません。
 
 ### 2.5. deliverable指定の解決
 

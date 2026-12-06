@@ -19,6 +19,7 @@ import {
   taskRecordPaths,
 } from "../../../../src/exec/run-records.js";
 import * as execWorktree from "../../../../src/exec/worktree.js";
+import { listJobRunStatePaths } from "../../../../src/job/run-state.js";
 
 const originalCwd = process.cwd();
 const ENV_KEYS = ["SPECDOJO_PROJECT", "SPECDOJO_SCHEDULE_PATH", "SPECDOJO_EXECUTION_PATH"];
@@ -427,7 +428,7 @@ describe("exec run (in-place, default)", () => {
 
         expect(process.exitCode).toBe(75);
         expect(existsSync(join(repo, "command-ran.txt"))).toBe(false);
-        expect(existsSync(join(executionPath, "jobs", "runs"))).toBe(false);
+        expect(listJobRunStatePaths(executionPath)).toEqual([]);
         expect(existsSync(join(executionPath, "exec", "plans"))).toBe(false);
         expect(existsSync(join(executionPath, "exec", "results"))).toBe(false);
         expect(existsSync(join(executionPath, "exec", "evidence", "JBR-command-empty"))).toBe(
@@ -474,10 +475,8 @@ describe("exec run (in-place, default)", () => {
         await runExec(["run", "--project", "test", "--job", "job-command"]);
 
         expect(readFileSync(join(repo, "command-artifact.txt"), "utf8")).toBe("done\n");
-        const runs = readdirSync(join(executionPath, "jobs", "runs"));
-        const run = JSON.parse(
-          readFileSync(join(executionPath, "jobs", "runs", runs[0]), "utf8"),
-        ) as {
+        const runs = listJobRunStatePaths(executionPath);
+        const run = JSON.parse(readFileSync(runs[0]!, "utf8")) as {
           state: string;
           task: { mode: string; command: string };
           attempts: Array<{ exit_code: number; evidence_ref: string }>;
@@ -569,10 +568,8 @@ describe("exec run (in-place, default)", () => {
         await runExec(["run", "--project", "test", "--job", "job-command-failure"]);
 
         expect(existsSync(join(repo, "reporter-ran.txt"))).toBe(false);
-        const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
-        const run = JSON.parse(
-          readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
-        ) as {
+        const runFile = listJobRunStatePaths(executionPath)[0]!;
+        const run = JSON.parse(readFileSync(runFile, "utf8")) as {
           run_id: string;
           state: string;
           attempts: Array<{ exit_code: number; evidence_ref: string }>;
@@ -649,10 +646,8 @@ describe("exec run (in-place, default)", () => {
         const prompt = readFileSync(join(repo, "partial-reporter-prompt.txt"), "utf8");
         expect(prompt).toContain('"exit_code": 2');
         expect(prompt).toContain('"stdout": "one passed, one failed\\n"');
-        const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
-        const run = JSON.parse(
-          readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
-        ) as {
+        const runFile = listJobRunStatePaths(executionPath)[0]!;
+        const run = JSON.parse(readFileSync(runFile, "utf8")) as {
           run_id: string;
           state: string;
           attempts: Array<{ exit_code: number; evidence_ref: string }>;
@@ -742,10 +737,8 @@ describe("exec run (in-place, default)", () => {
         expect(reporterPrompt).toContain('"stderr_ref"');
         expect(reporterPrompt).toContain('"stdout": "analysis input\\n"');
         expect(reporterPrompt).toContain('"stderr": "analysis warning\\n"');
-        const runFile = readdirSync(join(executionPath, "jobs", "runs"))[0];
-        const run = JSON.parse(
-          readFileSync(join(executionPath, "jobs", "runs", runFile), "utf8"),
-        ) as { run_id: string; state: string };
+        const runFile = listJobRunStatePaths(executionPath)[0]!;
+        const run = JSON.parse(readFileSync(runFile, "utf8")) as { run_id: string; state: string };
         expect(run.state).toBe("succeeded");
         const result = readFileSync(recordPathForRead(executionPath, "result", run.run_id), "utf8");
         expect(result).toContain("status: complete");

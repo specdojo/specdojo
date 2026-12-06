@@ -818,7 +818,7 @@ kata authoring は register 専用です。Schedule の task は対象成果物�
 | `exec resume`           | `doing`、reporter・統合段で停止した task、または due な利用制限延期 task を既存 worktree で再開する                                                                                                        | `specdojo exec resume --project prj-0001 --due`                                                         |
 | `exec cycle`            | 延期 task 再開・doc-index 再構築・古い track の再生成・状態再計算・`--auto` loop を単一ロック内で順次実行する                                                                                              | `specdojo exec cycle --project prj-0001 --loop`                                                         |
 | `exec status`           | 実行状態を表示する                                                                                                                                                                                         | `specdojo exec status --project prj-0001 --state blocked`                                               |
-| `exec queue`            | grade・`exec run`・統合の後の処理を混ぜた順番を予約し、順に流す（「実行の予約（exec queue）」を参照）                                                                                                      | `specdojo exec queue add nightly --project prj-0001 --step "exec run --register PJR-XXXX"`              |
+| `exec queue`            | grade・`exec run`・統合の後の処理を混ぜた順番を予約し、順に流す（「実行の予約（exec queue）」を参照）                                                                                                      | `specdojo exec queue add 20261206-nightly --project prj-0001 --step "exec run --register PJR-XXXX"`     |
 | `exec stop`             | 走っている `exec run --auto`・`exec cycle`・予約の列・`grade run` を、走っているタスクを終えてから止める（「走っている run を区切りで止める（exec stop）」を参照）                                         | `specdojo exec stop --project prj-0001 --msg "exec-defaults を変える"`                                  |
 | `exec watch`            | 見張りの記録に指定した種類のイベントが新しく足されるまで待ち、内容を出して終わる（「見張りのイベントを待つ（exec watch）」を参照）                                                                         | `specdojo exec watch --project prj-0001 --event stalled --timeout 2h`                                   |
 | `exec scaffold`         | 非推奨。`config scaffold --viewpoints` または `config scaffold --provider <name>` へ移行する                                                                                                               | `specdojo config scaffold --viewpoints --project prj-0001`                                              |
@@ -1098,10 +1098,12 @@ close は人が各項目の完了条件を確認して `register close --commit`
 
 | コマンド                                     | 内容                                                            |
 | -------------------------------------------- | --------------------------------------------------------------- |
-| `exec queue add <queue-id> --step <spec>...` | 予約を作る。既にある ID は拒否する                              |
+| `exec queue add <queue-id> --step <spec>...` | 予約を作る。既にある ID は拒否する。ID の付け方は下を参照する   |
 | `exec queue run <queue-id>`                  | 予約を順に流す。止まった予約は止まった段から再開する            |
 | `exec queue status [queue-id]`               | 予約の一覧、または 1 件の各段の状態・終了コード・理由を表示する |
 | `exec queue cancel <queue-id> --msg <text>`  | 予約を取り消す。流れている予約は次の段を始める前に止まる        |
+
+新しい予約の ID は `<YYYYMMDD>-<topic>`（例: `20261206-nightly`）にします。日付を頭に置くと、`queues/` のファイルが作った日の順に並びます。`exec queue add` は形に合わない ID でも予約を作り、日付を頭に付けた ID を標準エラーで案内します。既存の予約の ID はそのまま使えます。
 
 段は `--step <spec>`（失敗したら予約を止める）と `--step-continue <spec>`（失敗しても次の段へ進む）で、指定した順に並べます。`<spec>` は次の許可リストのどれかで、空白だけで区切ります。引用符とバックスラッシュは拒否し、シェルを通さず specdojo の CLI へ argv として渡します。`--project` を書かない段には予約の project を足します。
 
@@ -1113,12 +1115,12 @@ close は人が各項目の完了条件を確認して `register close --commit`
 | `post-integration build-dist`      | 統合の後の処理の `build-dist`（`npm run build` の固定 argv）を、project の exec のロックを待って取ってから流す。失敗時の印も統合の後と同じ扱い |
 
 ```bash
-specdojo exec queue add nightly --project prj-0001 \
+specdojo exec queue add 20261206-nightly --project prj-0001 \
   --step "exec run --register PJR-AAAA PJR-BBBB" \
   --step-continue "grade run --kind rulebook --if-busy wait" \
   --step "post-integration build-dist"
-specdojo exec queue run nightly --project prj-0001
-specdojo exec queue status nightly --project prj-0001
+specdojo exec queue run 20261206-nightly --project prj-0001
+specdojo exec queue status 20261206-nightly --project prj-0001
 ```
 
 runner は自分が起動した子プロセスの終了を待ってから次の段を始めます。プロセス名の検索で待つことはしません。各段の状態（`pending`・`running`・`succeeded`・`failed`）・開始と終了の時刻・終了コードは段ごとに予約ファイルへ書きます。予約の状態は `succeeded`・`completed_with_failures`（`--step-continue` の段だけが失敗）・`stopped`（`stopped_step` と `reason` を記録）・`cancelled` のどれかで終わり、`exec queue run` は `succeeded` のときだけ終了コード 0 を返します。同じ予約は `exec/.locks/queue-<queue-id>.lock` で 1 つの runner だけが流します。runner が落ちて `running` のまま残った予約は、`status` に `running (runner not alive)` と出て、`exec queue run` で途中の段からやり直します。終わっていない予約は `exec status` の末尾の `queues:` にも 1 行ずつ出ます。`exec queue status` と `exec status` の出力を `head` などで途中で切っても、EPIPE の例外を出さずに終了コード 0 で終わります。
@@ -1138,7 +1140,7 @@ runner は自分が起動した子プロセスの終了を待ってから次の�
 | `exec stop --cancel [--track <track> \| --queue <queue-id> \| --grade <run-id>]` | 指示を取り消す。まだ抜けていない run は、次のタスクが終わった区切りから claim を再開する                |
 
 - 指示は `exec/.locks/stop-requests/` に置かれ、run は各タスクが終わるたび（と、タスクを準備する前）に読みます。指示を見た run は `[run] stop requested ...` を出し、走っているタスクが終わるのを待ちます。
-- 止まった run は、止めた記録を `<execution_path>/exec/stops/<日時>-<対象>.json`（対象・理由・指示と停止の時刻）に残し、`[run] stopped by exec stop ...` を出して終了コード 76 で終わります。先に失敗したタスクがあっても終了コードは 76 で、タスクの失敗記録は残ります。`exec cycle` は要約に `auto=stopped` を出し、同じく 76 で終わります。記録は run の終わりの記帳の commit に含めます。
+- 止まった run は、止めた記録を `<execution_path>/exec/stops/<対象>/<UTC>-<乱数>.json`（対象・理由・指示と停止の時刻）に残し、`[run] stopped by exec stop ...` を出して終了コード 76 で終わります。先に失敗したタスクがあっても終了コードは 76 で、タスクの失敗記録は残ります。`exec cycle` は要約に `auto=stopped` を出し、同じく 76 で終わります。記録は run の終わりの記帳の commit に含めます。
 - 予約の列への指示は、走っている段が終わった区切りで列を `stopped` にします（`reason` は `stopped by exec stop: <text>`）。終了コード 76 で抜けた段は失敗とせず `pending` に戻すため、`--step-continue` の段でも飛ばされません。同じ `exec queue run <queue-id>` で、止めた段から再開します。project や track への指示で段の auto run が止まった場合も、列は同じくその段で止まります。
 - `exec status` の末尾の `stop requests:` と、`exec queue status` の `stop=requested (<text>)` に、開いている指示が出ます。run が指示を見た後は `draining: no new tasks; waiting for <n> running task(s) (<task-id>...)` と、終わりを待っているタスクを示します。
 - 走っている auto run（予約の列なら列の runner）がない対象への指示は `Nothing to stop: ...` で、同じ対象への二重の指示は `A stop request ... already exists` で拒否し、どちらも終了コード 1 で終わります。指示のない対象の `--cancel` も `No stop request for ...` で終了コード 1 です。
@@ -1156,7 +1158,7 @@ specdojo exec queue run nightly --project prj-0001
 
 ### 7.5. 見張りのイベントを待つ（exec watch）
 
-`exec watch` は、見張り（`orchestrator watch-scan`）の記録 `execution/watch/watch-events.jsonl` を読み、指定した種類のイベントが新しく足されるまで待ちます。当たった行を出して終了コード 0 で終わります。記録を読むだけで、記録・状態・worktree を変えません。待ち始めた後に足された行だけを見るため、前に起きたイベントも拾う場合は `--since` を付けます。イベントは見張りが動いた回に足されるため、待つ時間の細かさは見張りの間隔で決まります。見張りの記録は [[specdojo:register-operation-guide|登録簿運用ガイド]] の「止まった実行を見張る」、オーケストレーターの使い方は同じガイドの「立ち上げたままのオーケストレーターと共存する」に従います。
+`exec watch` は、見張り（`orchestrator watch-scan`）の記録 `execution/watch/events/`（昔の `execution/watch/watch-events.jsonl` も）を読み、指定した種類のイベントが新しく足されるまで待ちます。当たった行を出して終了コード 0 で終わります。記録を読むだけで、記録・状態・worktree を変えません。待ち始めた後に足された行だけを見るため、前に起きたイベントも拾う場合は `--since` を付けます。イベントは見張りが動いた回に足されるため、待つ時間の細かさは見張りの間隔で決まります。見張りの記録は [[specdojo:register-operation-guide|登録簿運用ガイド]] の「止まった実行を見張る」、オーケストレーターの使い方は同じガイドの「立ち上げたままのオーケストレーターと共存する」に従います。
 
 | オプション                | 内容                                                                                                                                                                                                                |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

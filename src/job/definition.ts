@@ -190,7 +190,10 @@ export type JobPaths = {
   repos: SpecDojoRepoConfig[];
   jobsPath: string;
   executionPath: string;
+  /** Root of the Job run records (`runs/job/`). A run's state is `<run directory>/job-run.json`. */
   runsPath: string;
+  /** State JSON before PJR-NKM7 (`jobs/runs/<run ID>.json`); still read, and kept for its runs. */
+  legacyRunsPath: string;
   statePath: string;
 };
 
@@ -989,7 +992,8 @@ export function resolveJobPaths(projectId?: string): JobPaths {
     repos: getProjectRepos(project),
     jobsPath: absoluteJobsPath,
     executionPath,
-    runsPath: join(executionPath, "jobs", "runs"),
+    runsPath: join(executionPath, "runs", "job"),
+    legacyRunsPath: join(executionPath, "jobs", "runs"),
     statePath: join(executionPath, "jobs", "generated", "job-state.json"),
   };
 }

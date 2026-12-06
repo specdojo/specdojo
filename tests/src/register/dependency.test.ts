@@ -237,7 +237,7 @@ describe("register execution dependencies", () => {
         { from: "user" },
       );
       const report = readFileSync(
-        "execution/reports/night-orchestrator/night-orchestrator-20261028T000000000Z.md",
+        "execution/reports/night-orchestrator/night-orchestrator-20261028T000000Z.md",
         "utf8",
       );
       expect(report).toContain(

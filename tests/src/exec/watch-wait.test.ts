@@ -1,14 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { appendFile, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { WatchLogLine } from "../../../src/exec/watch-scan.js";
+import {
+  listWatchEventFiles,
+  watchEventCursor,
+  watchEventsDirectory,
+  watchEventsLogPath,
+  writeWatchEvents,
+} from "../../../src/exec/watch-events.js";
+import { readWatchEvents, type WatchLogLine } from "../../../src/exec/watch-scan.js";
 import {
   formatWatchEvent,
   matchesWatchEvent,
   readWatchLogFrom,
   waitForWatchEvents,
-  watchLogSize,
 } from "../../../src/exec/watch-wait.js";
 
 const STALLED: WatchLogLine = {
@@ -114,14 +120,15 @@ describe("watch log reading", () => {
 
   beforeEach(async () => {
     dir = await mkdtemp(path.join(tmpdir(), "specdojo-watch-wait-"));
-    logPath = path.join(dir, "watch-events.jsonl");
+    await mkdir(path.join(dir, "watch"), { recursive: true });
+    logPath = watchEventsLogPath(dir);
   });
 
   afterEach(async () => {
     await rm(dir, { recursive: true, force: true });
   });
 
-  it("leaves a half-written last line for the next read", async () => {
+  it("leaves a half-written last line of the legacy log for the next read", async () => {
     await writeFile(logPath, `${jsonl(STALLED)}{"v":1`, "utf8");
 
     const actual = readWatchLogFrom(logPath, 0);
@@ -130,7 +137,7 @@ describe("watch log reading", () => {
     expect(actual.offset).toBe(jsonl(STALLED).length);
   });
 
-  it("reads from the start again when the log became shorter", async () => {
+  it("reads the legacy log from the start again when it became shorter", async () => {
     await writeFile(logPath, jsonl(CLEARED), "utf8");
 
     const actual = readWatchLogFrom(logPath, 10_000);
@@ -138,14 +145,53 @@ describe("watch log reading", () => {
     expect(actual.lines).toEqual([CLEARED]);
   });
 
-  it("returns only events added after it started waiting", async () => {
+  it("writes one file per event under watch/events and reads them after the legacy log", async () => {
     await writeFile(logPath, jsonl(STALLED), "utf8");
-    const offset = watchLogSize(logPath);
+    const randoms = ["ffffffff", "0000000a"];
+
+    const first = writeWatchEvents(dir, [CLEARED, STALLED], () => randoms.shift()!);
+    // A later scan in the same second sorts after the earlier one whatever its random part.
+    const second = writeWatchEvents(dir, [CLEARED], () => randoms.shift()!);
+
+    expect(
+      [...first, ...second].map((file) => path.relative(watchEventsDirectory(dir), file)),
+    ).toEqual([
+      "20261114T010000Z-ffffffff.json",
+      "20261114T000000Z-ffffffff.json",
+      "20261114T010000Z-0000000a-2.json",
+    ]);
+    expect(listWatchEventFiles(dir)).toEqual([
+      "20261114T000000Z-ffffffff.json",
+      "20261114T010000Z-ffffffff.json",
+      "20261114T010000Z-0000000a-2.json",
+    ]);
+    expect(readWatchEvents(dir).lines).toEqual([STALLED, STALLED, CLEARED, CLEARED]);
+  });
+
+  it("returns only events added after it started waiting, in either place", async () => {
+    await writeFile(logPath, jsonl(STALLED), "utf8");
+    writeWatchEvents(dir, [STALLED]);
+    const cursor = watchEventCursor(dir);
 
     const actual = await waitForWatchEvents({
-      logPath,
+      executionPath: dir,
       filter: { events: new Set(["stalled", "cleared"]) },
-      offset,
+      cursor,
+      intervalMs: 1,
+      sleep: async () => {
+        writeWatchEvents(dir, [CLEARED]);
+      },
+    });
+
+    expect(actual).toEqual({ status: "matched", lines: [CLEARED], warnings: [] });
+  });
+
+  it("still sees a line appended to the legacy log after it started waiting", async () => {
+    await writeFile(logPath, jsonl(STALLED), "utf8");
+
+    const actual = await waitForWatchEvents({
+      executionPath: dir,
+      filter: { events: new Set(["cleared"]) },
       intervalMs: 1,
       sleep: () => appendFile(logPath, jsonl(CLEARED), "utf8"),
     });
@@ -154,10 +200,11 @@ describe("watch log reading", () => {
   });
 
   it("also returns earlier events at or after --since", async () => {
-    await writeFile(logPath, jsonl(STALLED, CLEARED), "utf8");
+    await writeFile(logPath, jsonl(STALLED), "utf8");
+    writeWatchEvents(dir, [CLEARED]);
 
     const actual = await waitForWatchEvents({
-      logPath,
+      executionPath: dir,
       filter: { events: new Set(["stalled", "cleared"]) },
       since: "2026-11-14T00:30:00Z",
       intervalMs: 1,
@@ -170,7 +217,7 @@ describe("watch log reading", () => {
     let clock = 0;
 
     const actual = await waitForWatchEvents({
-      logPath,
+      executionPath: dir,
       filter: { events: new Set(["stalled"]) },
       timeoutMs: 3_000,
       intervalMs: 1_000,

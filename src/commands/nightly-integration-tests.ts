@@ -5,6 +5,7 @@ import { join, relative } from "node:path";
 import type { Command } from "commander";
 import { resolveProjectPaths } from "../exec/project.js";
 import { gitEnvironment } from "../shared/git-environment.js";
+import { reportStamp } from "../shared/record-names.js";
 import { npmExecutable, platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
 import {
   getProjectRepos,
@@ -154,7 +155,7 @@ export type NightlyIntegrationReportOptions = {
 };
 
 export function renderNightlyIntegrationReport(options: NightlyIntegrationReportOptions): string {
-  const stamp = options.startedAt.replace(/[-:.]/gu, "").replace(/\d{3}Z$/u, "Z");
+  const stamp = reportStamp(options.startedAt);
   const { summary } = options;
   const result = options.exitCode === 0 ? "success" : "failure";
   const repoLine = options.repo ? `\n- 対象のリポジトリ: \`${options.repo}\`` : "";
@@ -281,8 +282,10 @@ export function registerNightlyIntegrationTestsCommand(orchestrator: Command): v
         const exitCode = code === 0 && summary && summary.failed > 0 ? 1 : code;
         const reportsPath = join(resolved.executionPath, "reports", "nightly-integration-tests");
         mkdirSync(reportsPath, { recursive: true });
-        const stamp = startedAt.replace(/[-:.]/gu, "").replace(/\d{3}Z$/u, "Z");
-        const reportPath = join(reportsPath, `nightly-integration-tests-${stamp}.md`);
+        const reportPath = join(
+          reportsPath,
+          `nightly-integration-tests-${reportStamp(startedAt)}.md`,
+        );
         writeFileSync(
           reportPath,
           renderNightlyIntegrationReport({

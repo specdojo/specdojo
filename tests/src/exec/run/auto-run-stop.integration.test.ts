@@ -1,12 +1,4 @@
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Command } from "commander";
@@ -28,6 +20,7 @@ import {
   EXEC_QUEUE_ID_ENV,
   EXEC_STOP_EXIT_CODE,
   finishStopRequest,
+  listStopRecords,
   readStopRequest,
 } from "../../../../src/exec/stop-request.js";
 import type { ReadyTaskView } from "../../../../src/exec/types.js";
@@ -124,13 +117,7 @@ function claimed(): string[] {
 }
 
 function stopRecords(): Array<Record<string, unknown>> {
-  const directory = join(repo, "execution/exec/stops");
-  if (!existsSync(directory)) return [];
-  return readdirSync(directory)
-    .sort()
-    .map(
-      (name) => JSON.parse(readFileSync(join(directory, name), "utf8")) as Record<string, unknown>,
-    );
+  return listStopRecords(join(repo, "execution")).map(({ record }) => record);
 }
 
 beforeEach(() => {

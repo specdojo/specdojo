@@ -11,6 +11,7 @@ import {
   loadQueueRecord,
   parseQueueStepSpec,
   QueueBusyError,
+  queueIdNamingAdvice,
   queueLockPath,
   queueRecordPath,
   runQueue,
@@ -411,5 +412,21 @@ describe("runQueue", () => {
     expect(
       formatQueueSummary(record, queueLockPath(executionPath, "nightly"), "update settings"),
     ).toBe("nightly\tpending\t0/3\tstop=requested (update settings)");
+  });
+});
+
+describe("queueIdNamingAdvice", () => {
+  const now = new Date("2026-12-06T11:00:00Z");
+
+  it("accepts an id in the <YYYYMMDD>-<topic> form", () => {
+    expect(queueIdNamingAdvice("20261206-night-grade", now)).toBeUndefined();
+  });
+
+  it("suggests the dated form for an existing style id and drops its embedded date", () => {
+    expect(queueIdNamingAdvice("day-a-2026-12-04", now)).toBe(
+      "Queue id day-a-2026-12-04 does not follow <YYYYMMDD>-<topic>; " +
+        "name new queues like 20261206-day-a so they sort by the day they were made",
+    );
+    expect(queueIdNamingAdvice("night", now)).toContain("like 20261206-night ");
   });
 });

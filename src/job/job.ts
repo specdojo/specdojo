@@ -2,7 +2,7 @@ import type { Command } from "commander";
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { buildSpecdojoFrontmatter } from "../docs/frontmatter-namespace.js";
 import { jobRunId, recordRef, taskRecordPaths } from "../shared/run-records.js";
 import { listFilesRecursive, writeJson } from "../shared/fs.js";
@@ -39,6 +39,7 @@ import {
   type MaterializedJobRun,
 } from "./definition.js";
 import { jobNoopDirectory, localJobNoopPath } from "./noop.js";
+import { listJobRunIds, listJobRunStatePaths, resolveJobRunStatePath } from "./run-state.js";
 import { resolveJobRepository, type JobRepository } from "./repository.js";
 import {
   buildCarryOverSnapshot,
@@ -99,11 +100,11 @@ export function jobCheckpoint(paths: JobPaths, jobId: string): Record<string, un
 export function deriveJobState(paths: JobPaths): JobStateFile {
   const state: JobStateFile = { version: 1, jobs: {} };
   for (const filePath of [
-    ...listFilesRecursive(paths.runsPath),
-    ...listFilesRecursive(jobNoopDirectory(paths.executionPath)),
-  ]
-    .filter((path) => path.endsWith(".json"))
-    .sort()) {
+    ...listJobRunStatePaths(paths.executionPath),
+    ...listFilesRecursive(jobNoopDirectory(paths.executionPath))
+      .filter((path) => path.endsWith(".json"))
+      .sort(),
+  ]) {
     try {
       const run = loadJobRunRecord(filePath);
       if (!run.checkpoint_after || (run.state !== "succeeded" && run.state !== "noop")) continue;
@@ -233,9 +234,13 @@ function runIdFor(
 ): string {
   const digest = createHash("sha256").update(idempotencyKey).digest("hex").slice(0, 12);
   const legacy = `JBR-${definition.id.slice(4)}-${digest}`;
-  const existing = [paths.runsPath, jobNoopDirectory(paths.executionPath)]
-    .flatMap((directory) => (existsSync(directory) ? readdirSync(directory) : []))
-    .map((name) => name.replace(/\.json$/, ""))
+  const noopDirectory = jobNoopDirectory(paths.executionPath);
+  const existing = [
+    ...listJobRunIds(paths.executionPath, definition.id),
+    ...(existsSync(noopDirectory) ? readdirSync(noopDirectory) : []).map((name) =>
+      name.replace(/\.json$/, ""),
+    ),
+  ]
     .filter(
       (runId) =>
         runId === legacy ||
@@ -587,7 +592,7 @@ export async function materializeJobRun(opts: {
     throw new Error(`Resolved idempotency key is empty: ${definition.id}`);
   const runId = runIdFor(paths, definition, idempotencyKey, scheduledAt);
   const context = { ...identityContext, job_run_id: runId };
-  const runPath = join(paths.runsPath, `${runId}.json`);
+  const runPath = resolveJobRunStatePath(paths.executionPath, runId);
   const targets = definition.task.targets
     ? qualifyTargets(paths.projectId, definition.task.targets)
     : undefined;
@@ -716,7 +721,7 @@ export async function materializeJobRun(opts: {
     attempts: [...record.attempts, attempt],
   };
   if (!opts.dryRun) {
-    mkdirSync(paths.runsPath, { recursive: true });
+    mkdirSync(dirname(runPath), { recursive: true });
     writeJson(runPath, record);
   }
   const planPath = opts.dryRun
@@ -922,6 +927,7 @@ export function printJobPaths(opts: { project?: string }): void {
     process.stdout.write(`project: ${paths.projectId}\n`);
     process.stdout.write(`jobs:    ${paths.jobsPath}\n`);
     process.stdout.write(`runs:    ${paths.runsPath}\n`);
+    process.stdout.write(`legacy runs: ${paths.legacyRunsPath}\n`);
     process.stdout.write(`state:   ${paths.statePath}\n`);
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);

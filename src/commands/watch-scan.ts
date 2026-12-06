@@ -155,7 +155,7 @@ async function scanAction(opts: ScanOpts): Promise<void> {
         `[watch-diagnosis] warning: ${error instanceof Error ? error.message : String(error)}\n`,
       );
     }
-    process.stdout.write(`[watch-scan] log: ${relative(root, outcome.logPath)}\n`);
+    process.stdout.write(`[watch-scan] events: ${relative(root, outcome.eventsPath)}\n`);
     process.stdout.write(`[watch-scan] morning report: ${relative(root, outcome.reportPath)}\n`);
   }
 }

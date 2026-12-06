@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { writeRecordJson } from "../shared/record-names.js";
 
 /**
  * Drain stop for `exec run --auto` / `exec cycle` and exec queues (PJR-32PN).
@@ -384,8 +385,42 @@ export function acknowledgeStopRequest(
   return updated;
 }
 
-function compactTimestamp(iso: string): string {
-  return iso.replace(/[-:]/g, "").replace(/\.\d+/, "");
+/**
+ * Where a stop is kept (PJR-NKM7): `exec/stops/<target key>/<UTC>-<rand>.json`. Before
+ * PJR-NKM7 it was `exec/stops/<UTC>-<target key>.json`; {@link listStopRecords} reads both.
+ */
+export function stopRecordTargetDirectory(executionPath: string, target: StopTarget): string {
+  return join(stopRecordsDirectory(executionPath), stopTargetKey(target));
+}
+
+/** Stop records in both layouts, oldest first by `stopped_at` then path. */
+export function listStopRecords(
+  executionPath: string,
+): Array<{ path: string; record: StopRecord }> {
+  const root = stopRecordsDirectory(executionPath);
+  if (!existsSync(root)) return [];
+  const paths: string[] = [];
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".json")) paths.push(join(root, entry.name));
+    if (!entry.isDirectory()) continue;
+    for (const name of readdirSync(join(root, entry.name))) {
+      if (name.endsWith(".json")) paths.push(join(root, entry.name, name));
+    }
+  }
+  const records: Array<{ path: string; record: StopRecord }> = [];
+  for (const path of paths) {
+    try {
+      records.push({ path, record: JSON.parse(readFileSync(path, "utf8")) as StopRecord });
+    } catch (error) {
+      throw new Error(`Invalid stop record ${path}: ${(error as Error).message}`, {
+        cause: error,
+      });
+    }
+  }
+  return records.sort(
+    (a, b) =>
+      a.record.stopped_at.localeCompare(b.record.stopped_at) || a.path.localeCompare(b.path),
+  );
 }
 
 /** Remove the request and keep the fact that it stopped a run under `exec/stops/`. */
@@ -404,11 +439,11 @@ export function finishStopRequest(
     ...details,
   };
   if (record.drained_tasks) record.drained_tasks = [...record.drained_tasks].sort();
-  const path = join(
-    stopRecordsDirectory(executionPath),
-    `${compactTimestamp(now)}-${stopTargetKey(request.target)}.json`,
+  const path = writeRecordJson(
+    stopRecordTargetDirectory(executionPath, request.target),
+    now,
+    record,
   );
-  writeJson(path, record);
   rmSync(stopRequestPath(executionPath, request.target), { force: true });
   return path;
 }

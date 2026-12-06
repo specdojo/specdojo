@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-NKM7",
   "run_id": "PJR-NKM7-20261206T115436Z-f07f6d17",
-  "updated_at": "2026-12-06T12:17:32.813Z",
+  "updated_at": "2026-12-06T12:38:16.744Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -29,11 +29,11 @@
       "artifact_ref": null
     },
     "integrate": {
-      "status": "failed",
-      "actor": "opus-executor",
-      "attempts": 1,
-      "started_at": "2026-12-06T12:16:30.331Z",
-      "completed_at": "2026-12-06T12:17:32.813Z",
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 2,
+      "started_at": "2026-12-06T12:37:57.381Z",
+      "completed_at": "2026-12-06T12:38:16.744Z",
       "artifact_ref": null
     }
   },
