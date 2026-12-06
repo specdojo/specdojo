@@ -42,6 +42,17 @@ specdojo:
   - 型の grade（2026-12-05 夜、opus-review-executor）が needs-work とした `bps-routine-job-run`（88 点、`docs/ja/projects/prj-0001/execution/grade/results/bps-routine-job-run.yaml`） の指摘を 1 件ずつ確かめ、直すか、直さない理由を個票の対応結果に表（指摘・判断・直した箇所）で書く。grade の結果のファイルは変えない。
   - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
   - 直した文書の型の grade は、統合の後にオーケストレーターが流す。
+- 3 回目の実行（2026-12-06、再 grade の指摘への対応。利用者の判断）: 再 grade で `bps-routine-job-run` が 92 点の needs-work になった。`bps-routine-job-run` だけを直す。
+  - 未決事項の `_ASSUMPTION_`（差戻し理由の正本）は、利用者の判断で結論を確定する（2026-12-06）。差し戻しは起案者へ返し、作業が要る場合だけ登録簿へ起票する。根拠は「Job 定義標準の判断と手順の切り分け（手順は script・CLI へ移す）と、作業は登録簿で追う運用」と書き直す（Job 定義標準そのものは登録簿への起票を定めていない）。`_ASSUMPTION_` の目印を外し、確定した事項として本文（出力・`E-01`・`E-02`）に反映し、未決事項の表から外すか、記録先の正本が無いことだけを未決として残す。
+  - 運用・検証の章を本文の 20% 未満に縮める。共通の正本（ドキュメントメタ情報標準など）の運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換える。
+  - S-03 の「Run」を「job run」に統一する。
+  - `T-03` で補った定義を実行サイクルへ返すことを、出力の表の受け手か後続の処理に加える。
+  - 既存の定義を変えたとき、手動で実行する参加者へ変更を伝える経路を書く。
+  - 主担当の行と同じ判断の言い直し（定義の確定は P-06-01 の主な担当に従う）をまとめて削る。
+  - 型の grade の再評価（run-id `g-bps-rework-20261206`、opus-review-executor）の結果の YAML（`docs/ja/projects/prj-0001/execution/grade/results/<文書の id>.yaml`）を読んで指摘を確かめ、直すか、直さない理由を個票の対応結果に表（指摘・判断・直した箇所）で書く。grade の結果のファイルは変えない。
+  - 2 回目までに直した点を崩さない。これを最後の手直しとし、残った指摘は個票の対応結果に書いて止める。
+  - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。直した文書の型の grade は、統合の後にオーケストレーターが流す。
 
 ## 4. 作業内容
 
