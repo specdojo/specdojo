@@ -54,3 +54,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_763462daa0224bd286f3c99b8a3dca8a
+- v: 1
+  id: reg_f21fb4bb71624399af71f5d39501574e
+  ts: "2026-12-06T12:15:50Z"
+  action: wait
+  actor: neon-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: 'executor reported incomplete: yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に "lib" を足す編集が権限で拒否され、配布物に lib が入らない。; rate limit fallback: neon-executor -> sonnet-…'
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: 'executor reported incomplete: yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に "lib" を足す編集が権限で拒否され、配布物に lib が入らない。; rate limit fallback: neon-executor -> sonnet-…'
+  previous_event_id: reg_f2bbe2fa29a74ba4aa24f9051343fc21

@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-06T12:08:55Z"
   due_on: "2026-12-17"
+  block_reason: 'executor reported incomplete: yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に "lib" を足す編集が権限で拒否され、配布物に lib が入らない。; rate limit fallback: neon-executor -> sonnet-…'
   derived_from:
     - PJR-S3PZ
 ---
