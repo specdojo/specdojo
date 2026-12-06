@@ -40,14 +40,46 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                        | 担当 | 状態 | メモ                                                                          |
+| --- | --------------------------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------------------- |
+| 1   | 拡張のテストの置き場を整理する                                              | DEV  | done | `src/` に test は無く、PJR-CVP6 の `tests/packages/vscode-specdojo/` に一本化 |
+| 2   | 拡張の `tsconfig.json`・`.vscodeignore` でテストを compile と vsix から外す | DEV  | done | `src/**/*.test.ts` を exclude、`out/**/*.test.js` を vsix から除外            |
+| 3   | 拡張の README に doc-index schema と CLI の版を書く                         | DEV  | done | schema `version` 1、CLI 0.14.0 以降                                           |
+| 4   | ドキュメント構成ガイドを別リポジトリ前提に直す                              | DEV  | done | 10.3.1 の拡張の段落を更新                                                     |
+| 5   | `npm`・`npx`・`vsce` の実行確認                                             | DEV  | open | executor の sandbox では流さない。統合前にオーケストレーターが確かめる        |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- テストの分け方: 拡張の `markdown-table.ts` の純粋関数のテストは、PJR-CVP6 が root に置いた `tests/packages/vscode-specdojo/markdown-table.test.ts` に一本化した。`packages/vscode-specdojo/src/` には `*.test.ts` が無く、1 回目の移動先との重なりは無い。拡張は vscode API に依存する `extension.ts` を含むため、拡張の `out/` に test を入れない方針とした。分離後は同テストを `specdojo-vscode` の `src/markdown-table.test.ts` へ移し、import を `import * as assert from "node:assert/strict"` の名前空間形にして TS1259 を避ける。
+- 他のテスト: docs-site の chat のテストは CLI 側の文書サイト実装を検証するため CLI に残す。`doc-index.json` の schema のテスト（`tests/src/docs/doc-index-schema.test.ts`）は schema と拡張が読むキーの契約を確かめるため CLI に残す。worktree の統合テストは拡張を対象にしないため変更なし。
+- `packages/vscode-specdojo/tsconfig.json` の `exclude` に `src/**/*.test.ts` を足し、`.vscodeignore` に `out/**/*.test.js` を足した。
+- 拡張の README に、依存する `doc-index.schema.yaml`（`version` 1）と対応する CLI（`specdojo` 0.14.0 以降）を書いた。
+- `docs-structure-guide.md` の 10.3.1 を、拡張を `specdojo/specdojo-vscode` で管理する前提に直した。
+
+保護された設定の変更案（書き換えていない）:
+
+- 拡張の `package.json`: `scripts.test` に `vitest run`、`devDependencies` に `vitest` を足し、テストは `src/markdown-table.test.ts` に置く。
+- root の `package.json`: `packages/vscode-specdojo` への参照（workspaces や script）を削除する。
+- root の `tsconfig.json`: 拡張への `references` を削除する。
+- `.github/dependabot.yml`: `/packages/vscode-specdojo` の npm エントリを削除し、`specdojo-vscode` 側に同じ設定を置く。
+- root の vitest 設定: `tests/packages/vscode-specdojo/` を対象から外す（分離後）。
+
+`specdojo-vscode` の体裁の案:
+
+- README: 概要、導入（`npm ci` → `npm run package` → `code --install-extension`）、依存する CLI と schema の版、対話記法。
+- LICENSE: specdojo 本体と同じライセンスを置く。
+- CI（GitHub Actions）: `npm ci`、`npm run compile`、`npm test`、`npx vsce package --no-dependencies` を Node 20 で実行し、vsix を artifact に保存する。
+
+CHANGELOG に書く事項:
+
+- VS Code の拡張を `specdojo/specdojo-vscode` へ分離する。
+- 拡張は `.specdojo/doc-index.json`（schema `version` 1）を読み、`specdojo` 0.14.0 以降に対応する。
+
+残課題: `npm`・`npx`・`vsce` の実行確認（作業 5）は、統合前にオーケストレーターが流す。`npm test` 相当は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-index]]
+- [[specdojo:docs-structure-guide]]
