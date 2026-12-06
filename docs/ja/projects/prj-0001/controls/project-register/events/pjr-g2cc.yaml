@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-HXZ9","PJR-S3PZ"]'
+- v: 1
+  id: reg_2a1c011cbb12464b964c7020bc2ba4ba
+  ts: "2026-12-06T11:54:38Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_c20ec1c61e954377a1806be2bbdf538d
