@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: medium
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T00:11:20Z"
   due_on: "2026-12-24"
-  block_reason: "parent validation failed: test-unit"
 ---
 
 # PJR-XDAY 版に付けて配る「移行のお知らせ」を作り、当てはまる project の登録簿に起票できるようにする
