@@ -4,12 +4,12 @@
   "run_id": "PJR-QY7M-20261206T121241Z-b6721a86",
   "stage": {
     "role": "executor",
-    "actor": "sonnet-executor",
+    "actor": "neon-executor",
     "status": "succeeded",
-    "started_at": "2026-12-06T12:13:53.338Z",
-    "completed_at": "2026-12-06T12:15:47.629Z",
+    "started_at": "2026-12-06T12:21:30.340Z",
+    "completed_at": "2026-12-06T12:23:53.442Z",
     "exit_code": 0,
-    "attempts": 2
+    "attempts": 1
   },
   "changes": [
     {
@@ -61,94 +61,232 @@
     {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-qy7m-docs-tree-code-and-schemas.md",
       "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/specdojo/lib/yaml-metadata.cjs",
-      "status": "D"
-    },
-    {
-      "path": "packages/docs-lint/src/deliverable-type.cjs",
-      "status": "M"
-    },
-    {
-      "path": "src/kata/command.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/shared/document-metadata.ts",
-      "status": "M"
-    },
-    {
-      "path": "src/shared/template-resolution.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/package-distribution.integration.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/grade/yaml.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "tests/src/kata/command.test.ts",
-      "status": "M"
-    },
-    {
-      "path": "lib/yaml-metadata.cjs",
-      "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 11,
-    "summary": ".../pjr-qy7m-docs-tree-code-and-schemas.md         | 19 ++++++++++++-----\n .../20261206T121241Z-b6721a86/pipeline-state.json  | 10 ++++-----\n docs/ja/specdojo/guides/docs-structure-guide.md    |  2 ++\n docs/specdojo/lib/yaml-metadata.cjs                |  7 -------\n packages/docs-lint/src/deliverable-type.cjs        |  4 ++--\n src/kata/command.ts                                |  4 ++--\n src/shared/document-metadata.ts                    |  2 +-\n src/shared/template-resolution.ts                  | 14 ++++++++++---\n tests/package-distribution.integration.test.ts     |  1 +\n tests/src/grade/yaml.test.ts                       |  2 +-\n tests/src/kata/command.test.ts                     | 24 ++++++++++++++++++++++\n 11 files changed, 63 insertions(+), 26 deletions(-)"
+    "summary": ".../pjr-qy7m-docs-tree-code-and-schemas.md         | 19 +++++++---\n .../20261206T121241Z-b6721a86/pipeline-state.json  | 42 +++++++++-------------\n .../PJR-QY7M/20261206T121241Z-b6721a86/plan.md     |  7 ++++\n docs/ja/specdojo/guides/docs-structure-guide.md    |  2 ++\n docs/specdojo/lib/yaml-metadata.cjs                |  7 ----\n packages/docs-lint/src/deliverable-type.cjs        |  4 +--\n src/kata/command.ts                                |  4 +--\n src/shared/document-metadata.ts                    |  2 +-\n src/shared/template-resolution.ts                  | 14 ++++++--\n tests/package-distribution.integration.test.ts     |  1 +\n tests/src/grade/yaml.test.ts                       |  2 +-\n tests/src/kata/command.test.ts                     | 24 +++++++++++++\n 12 files changed, 82 insertions(+), 46 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/package-distribution.integration.test.ts",
+      "status": "passed",
+      "summary": "1 test file, 3 tests passed (lib/yaml-metadata.cjs included in npm pack)"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/grade/yaml.test.ts tests/src/kata/command.test.ts",
+      "status": "passed",
+      "summary": "2 test files, 51 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/packages/docs-lint/deliverable-type.test.ts tests/packages/docs-lint/yaml-deliverable-type.test.ts",
+      "status": "passed",
+      "summary": "2 test files, 54 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/docs/template-resolution.test.ts",
+      "status": "passed",
+      "summary": "1 test file, 7 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-qy7m-docs-tree-code-and-schemas.md docs/ja/specdojo/guides/docs-structure-guide.md lib/yaml-metadata.cjs packages/docs-lint/src/deliverable-type.cjs src/kata/command.ts src/shared/document-metadata.ts src/shared/template-resolution.ts tests/package-distribution.integration.test.ts tests/src/grade/yaml.test.ts tests/src/kata/command.test.ts",
+      "status": "passed",
+      "summary": "Formatted changed files with Prettier"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts catalog validate",
+      "status": "passed",
+      "summary": "Catalog validation exited with code 0"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "All history links valid"
+    },
+    {
+      "source": "executor",
+      "command": "npm run check:src-imports",
+      "status": "passed",
+      "summary": "src runtime imports are declared in dependencies or peerDependencies"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 53 problems (0 errors, 53 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md\n> node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm\n> node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/**/*.{md,mdx}\" --quiet --frail\n\n\n\u001b[4m\u001b[33mdocs/ja/projects/prj-0001/controls/project-register/pjr-xfvy-stable-contracts-before-v020.md\u001b[39m\u001b[24m\n44:1-44:10 \u001b[33minfo\u001b[39m \u001b[1m未反映の \u001b[36m`_CONTEXT_:`\u001b[39m が残っています。draft で指示を本文へ反映し、元の指示を result に記録してください。\u001b[22m unresolved-context context-marker"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8955 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8955 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ t\n… output omitted …\n.76s (transform 44%, tests 41%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/lib/yaml-metadata.cjs): exit 0: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.\n… output omitted …\n\":\"yaml-pages-build\",\"duration_ms\":2018,\"event_loop_delay_max_ms\":2}\n{\"event\":\"worktree-operation-timing\",\"at\":\"2026-12-06T12:25:51.177Z\",\"operation\":\"fixture\",\"duration_ms\":2,\"event_loop_delay_max_ms\":0}\n{\"event\":\"worktree-operation-timing\",\"at\":\"2026-12-06T12:25:51.179Z\",\"operation\":\"fixture\",\"duration_ms\":14,\"event_loop_delay_max_ms\":0}\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJ…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/lib/yaml-metadata.cjs"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
       "command": "npm run typecheck",
       "status": "passed",
-      "summary": "型エラーなし"
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
     },
     {
-      "source": "executor",
-      "command": "npx vitest run --config vitest.unit.config.ts tests/src/kata tests/src/grade/yaml.test.ts tests/packages/docs-lint/deliverable-type.test.ts",
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
       "status": "passed",
-      "summary": "4 ファイル 127 件が通過"
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/lib/yaml-metadata.cjs): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-QY7M\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (75 tests) 358ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":358}\n[p\n… output omitted …\nts.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-repo-resolver-KDxsHg/other). Operations using this repository will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNREFUSED\nECONNREFUSED\nWARN: tml-index.yaml …",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/lib/yaml-metadata.cjs"
+      }
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-qy7m-docs-tree-code-and-schemas.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-qy7m-docs-tree-code-and-schemas.md",
+      "reason": ""
     },
     {
-      "source": "executor",
-      "command": "npx prettier --check docs/ja/specdojo/guides/docs-structure-guide.md src/kata/command.ts src/shared/template-resolution.ts tests/src/kata/command.test.ts",
-      "status": "passed",
-      "summary": "整形済み。個票は --write で整形した"
-    }
-  ],
-  "rate_limit_events": [
+      "target": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "reason": ""
+    },
     {
-      "action": "fallback",
-      "trigger": "rate_limit",
-      "from_actor": "neon-executor",
-      "to_actor": "sonnet-executor",
-      "resumed_at": "2026-12-06T12:14:04.311Z"
+      "target": "docs/specdojo/lib/yaml-metadata.cjs",
+      "status": "changed",
+      "path": "docs/specdojo/lib/yaml-metadata.cjs",
+      "reason": ""
+    },
+    {
+      "target": "packages/docs-lint/src/deliverable-type.cjs",
+      "status": "changed",
+      "path": "packages/docs-lint/src/deliverable-type.cjs",
+      "reason": ""
+    },
+    {
+      "target": "src/kata/command.ts",
+      "status": "changed",
+      "path": "src/kata/command.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/shared/document-metadata.ts",
+      "status": "changed",
+      "path": "src/shared/document-metadata.ts",
+      "reason": ""
+    },
+    {
+      "target": "src/shared/template-resolution.ts",
+      "status": "changed",
+      "path": "src/shared/template-resolution.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/package-distribution.integration.test.ts",
+      "status": "changed",
+      "path": "tests/package-distribution.integration.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/grade/yaml.test.ts",
+      "status": "changed",
+      "path": "tests/src/grade/yaml.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/src/kata/command.test.ts",
+      "status": "changed",
+      "path": "tests/src/kata/command.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "lib/yaml-metadata.cjs",
+      "status": "changed",
+      "path": "lib/yaml-metadata.cjs",
+      "reason": ""
     }
   ],
-  "final_message": "yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に \"lib\" を足す編集が権限で拒否され、配布物に lib が入らない。",
-  "completion_status": "incomplete",
+  "final_message": "package.json の files に \"lib\" が取り込まれていることを確認し、npm pack の中身検証（tests/package-distribution.integration.test.ts）と関連単体テスト、Prettier・catalog validate・validate:history-links・check:src-imports を通過した。個票の作業内容・対応結果も更新済み。全件検証は親 runner に委ねる。",
+  "completion_status": "complete",
   "handoff": [
-    "人間または権限のある担当が package.json の files に \"lib\" を追加する（templates の直前）。追加するまで tests/package-distribution.integration.test.ts の lib/yaml-metadata.cjs の確認が失敗し、npm pack の配布物に lib が入らず、導入先の CLI が document-metadata.ts の require で失敗する。",
-    "CHANGELOG の Unreleased に書く事項: yaml-metadata.cjs を docs/specdojo/lib/ からリポジトリ直下の lib/ へ移した。docs/<locale>/specdojo/schemas の schema を kata_locale の言語ごとの variant として扱う。",
-    "置き場の案と理由は個票の対応結果に記載済み。"
+    "CHANGELOG の Unreleased に書く事項: 共有コード `yaml-metadata.cjs` を `docs/specdojo/lib/` からリポジトリ直下の `lib/` へ移した。`docs/<locale>/specdojo/schemas` の schema を `kata_locale` の言語ごとの variant として扱う（`kata list --all` の locale 表示）。"
   ],
-  "block_reason": "executor reported incomplete: yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に \"lib\" を足す編集が権限で拒否され、配布物に lib が入らない。",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/executor.log",
-      "bytes": 3751,
+      "bytes": 5731,
       "truncated": false
     }
   ]

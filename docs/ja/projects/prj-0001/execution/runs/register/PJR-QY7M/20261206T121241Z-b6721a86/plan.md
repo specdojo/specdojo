@@ -64,4 +64,11 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-06T12:21:30.311Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- package.json の files に "lib" を足す変更は、利用者の承認のもと feature ブランチで develop に入った（8cc6c6c4c1）。再開で worktree に取り込まれるので、executor は package.json を編集しない。
+- 取り込まれたことを確かめ、npm pack の中身に lib/yaml-metadata.cjs が入るテスト（tests/package-distribution.integration.test.ts）と関係する単体テストを手元で流して通し、完了として報告する。全件は親の検証が流す。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
