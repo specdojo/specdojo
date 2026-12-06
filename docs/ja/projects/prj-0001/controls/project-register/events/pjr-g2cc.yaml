@@ -122,3 +122,16 @@
       from: "-"
       to: "integrate failed: git merge failed: CONFLICT (content): Merge conflict in docs/ja/specdojo/guides/plan-result-lifecycle-guide.md"
   previous_event_id: reg_b345a176820345aeaa48a1e87a4b54ab
+- v: 1
+  id: reg_d6a2db6f6e4a463f890b922eea9f068c
+  ts: "2026-12-06T13:52:39Z"
+  action: update
+  actor: SpecDojo
+  from_status: waiting
+  to_status: waiting
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_d62c5d629f934075810f6897bd211371

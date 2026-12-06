@@ -40,6 +40,7 @@ exec の event を実行記録と同じ規則（項目 ID のディレクトリ�
 - `npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。CHANGELOG に書く事項を個票の対応結果に書く。
 
 - 2 回目（2026-12-06）: exec-events の専用ブランチ（`sync` か `register_sync`）を有効にした project では、統合ブランチで event を移すと `register-branch-guard` が commit を止める。`exec move-events` は、専用ブランチを有効にした project では専用ブランチの worktree で移して stage する（または移す先を案内する）ようにし、案内の文言（「統合ブランチで commit して」）を直す。専用ブランチの worktree で移して commit・`register branch-push`・`register branch-merge` で取り込む流れが通ることを統合テストで確かめる。prj-0001 ではオーケストレーターがこの流れで移した（8eec8fbdfc）。
+- 2 回目の補足（2026-12-06）: PJR-0E58 の 2 回目で、1 つの入口（`migrate-records.js`）が専用ブランチを有効にした project では統合ブランチの `events` 段を移さず `deferred` に手順を示すようにした（`tests/src/migrations/migrate-records.integration.test.ts` の「with an exec-events sync branch」）。`exec move-events` の直しは、このテストと両立させる。ガイド（plan-result・記録のイベントの版と移行ガイド）の手順は、`exec move-events` の道と入口の道を 1 つの手順にまとめる。
 
 ## 4. 作業内容
 
