@@ -18,7 +18,8 @@
     "src",
     "mermaid-config.json",
     "puppeteer-config.json",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "repository": {
     "type": "git",
@@ -33,7 +34,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.17"
   },
   "scripts": {
     "docs:dev": "node bin/specdojo-docs-site.js dev ../.. --host 0.0.0.0 --port 5173",

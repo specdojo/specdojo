@@ -223,16 +223,6 @@
     "editor.formatOnSave": true
   },
   "json.schemaDownload.enable": false,
-  "chat.tools.terminal.autoApprove": {
-    "/^python - <<'PY'\nfrom pathlib import Path\np = Path\\('/tmp/test-gh-step\\.sh'\\)\np\\.write_text\\('echo \"name=\\$\\(node -p \\\\\\\\\\\\\"require\\(\\\\'\\./tools/specdojo/package\\.json\\\\'\\)\\.name\\\\\\\\\\\\\"\\)\" >> \"\\$GITHUB_OUTPUT\"\\\\n'\\)\nprint\\(p\\.read_text\\(\\)\\)\nPY\nexport GITHUB_OUTPUT=/tmp/ghout && bash -e /tmp/test-gh-step\\.sh$/": {
-      "approve": true,
-      "matchCommandLine": true
-    },
-    "/^set -e\ncd /workspaces/specdojo\nrg -n --hidden -g '!\\.git' -- 'docs/ja/specdojo/rulebooks\\|docs/ja/specdojo/rulebooks\\|\\\\\\.\\\\\\./rulebooks/' \\. \\| head -n 120 \\|\\| true$/": {
-      "approve": true,
-      "matchCommandLine": true
-    }
-  },
   "[toml]": {
     "editor.defaultFormatter": "tamasfe.even-better-toml",
     "editor.formatOnSave": true
@@ -245,13 +235,13 @@
     "**/node_modules/**": true,
     "**/.vitepress/cache/**": true,
     "**/.vitepress/dist/**": true,
-    "**/execution/exec/evidence/**": true,
+    "**/execution/runs/**": true,
     "**/logs/**": true
   },
   "search.exclude": {
     "**/.vitepress/cache/**": true,
     "**/.vitepress/dist/**": true,
-    "**/execution/exec/evidence/**": true,
+    "**/execution/runs/**": true,
     "**/logs/**": true
   }
 }

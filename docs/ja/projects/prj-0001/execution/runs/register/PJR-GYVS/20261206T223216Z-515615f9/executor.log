@@ -1,0 +1,15 @@
+PJR-GYVS（PJR-R2R4 の監査 SEC-01・NAM-02・POL-06・OTH-03）の対応を完了しました。
+
+### 実施内容
+
+1. **SEC-01**: [.vscode/settings.json](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/.vscode/settings.json) から個人用の `chat.tools.terminal.autoApprove` を削除し、`files.watcherExclude`・`search.exclude` の `**/execution/exec/evidence/**` を `**/execution/runs/**` へ更新しました。
+2. **NAM-02**: `docs/en/specdojo/.gitkeep` と `docs/ja/projects/prj-0001/execution/README.md` を `git rm` で削除し、過去の登録簿個票・実行記録以外に参照が残っていないことを確認しました。
+3. **POL-06**: [.gitignore](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/.gitignore) から Next.js・Vercel・Yarn PnP の残骸（`/.pnp`・`.pnp.js`・`.yarn/install-state.gz`・`/.next/`・`/out/`・`.vercel`・`next-env.d.ts`）を削除し、[.prettierignore](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/.prettierignore) の旧パス `tools/vscode-specdojo/` を `packages/vscode-specdojo/` へ更新、未記載だった `.vitepress/kata-staging`・`.vitepress/mermaid`・`.vitepress/d2` を追加しました。削除対象パスがいずれも存在しないことを確認し個票に記録しました。
+4. **OTH-03**: [LICENSE](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/LICENSE)・[packages/docs-lint/LICENSE](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/packages/docs-lint/LICENSE)・[packages/docs-site/LICENSE](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/packages/docs-site/LICENSE) の著作権年を `2025-2026` に統一し、[packages/docs-site/package.json](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/packages/docs-site/package.json) の `engines.node` を `">=22.17"` にそろえて `files` に `"LICENSE"` を追加しました（ルートの `package.json` は未変更）。
+5. **個票更新**: [pjr-gyvs-pre-split-cleanup.md](file:///workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/docs/ja/projects/prj-0001/controls/project-register/pjr-gyvs-pre-split-cleanup.md) の作業内容・対応結果・関連ドキュメントを更新しました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"SEC-01・NAM-02・POL-06・OTH-03 の事前掃除を完了し、個票の作業内容・対応結果・関連ドキュメントを更新した。","handoff":[],"validations":[{"command":"npx prettier --write .vscode/settings.json packages/docs-site/package.json docs/ja/projects/prj-0001/controls/project-register/pjr-gyvs-pre-split-cleanup.md","status":"passed","summary":"変更した JSON および Markdown ファイルを整形しエラーなしで完了"},{"command":"npm run validate:history-links","status":"passed","summary":"全履歴リンク検証を通過（終了コード 0）"},{"command":"node --import tsx src/specdojo.ts catalog validate","status":"passed","summary":"カタログ検証を通過（終了コード 0）"}]}
+</specdojo_executor_evidence>
+
+specdojo agent launch: dropped --sandbox because the agy terminal sandbox is unusable: /proc has overmounted paths (/proc/bus, /proc/fs, /proc/interrupts, ...), so the sandbox cannot mount proc. Session permission rules still apply.

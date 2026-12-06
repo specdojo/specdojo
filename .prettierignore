@@ -8,6 +8,9 @@ coverage
 .vitepress/dist
 .vitepress/cache
 .vitepress/.temp
+.vitepress/kata-staging
+.vitepress/mermaid
+.vitepress/d2
 public/mermaid
 
 # specdojo 生成物
@@ -20,8 +23,8 @@ docs/ja/projects/**/execution/runs/**/plan.md
 docs/ja/projects/**/execution/runs/**/result.md
 
 # vscode extension build
-tools/vscode-specdojo/node_modules
-tools/vscode-specdojo/out
+packages/vscode-specdojo/node_modules
+packages/vscode-specdojo/out
 
 # pnpm/yarn lock など（prettier に整形させない）
 package-lock.json
