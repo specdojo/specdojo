@@ -67,3 +67,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_765c986ae1dc4ff0a13e4dcdd478b8bd
+- v: 1
+  id: reg_812623b57425470f9cec0a6251a9b5ca
+  ts: "2026-12-06T09:55:42Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: "rate limit fallback: neon-executor -> sonnet-executor at 2026-12-06T09:47:48.028Z"
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_60907d0a4c734ab2be1e47ece271c3aa
