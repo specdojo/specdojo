@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b85aa60e7e7348f6b26657ce798731e2
+- v: 1
+  id: reg_f17be5ba47ea4de496c0c0e629fb69a8
+  ts: "2026-12-06T10:12:56Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（54195a010d）・テスト・個票の対応結果で確かめ、親の検証がすべて通り、統合後の dist で HEAD の exec validate --records-only が通ることを確かめたため。実文書を読むテストは project の文書が無いと skip するため、分けた後は project 側の CI の records-only 検査で同じ範囲を確かめる（PJR-S3PZ）
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: exec のイベントの形を exec-event.schema.yaml に定め（type ごとの遷移・meta・ファイル名の規則・v1 で読み替える 4 つの昔の形）、exec validate --records-only（--commit を含む）がイベントを schema とファイル名で検査するようにした。版を上げるときの移行の道を記録のイベントの版と移行ガイドに書いた。prj-0001 の全イベントが schema を通り、読み替えに頼るものが cancel 10 件と 4 桁のファイル名 700 件に閉じることをテストで確かめた
+  previous_event_id: reg_619cd0fc25e242ff8f1520517ac4ce9d

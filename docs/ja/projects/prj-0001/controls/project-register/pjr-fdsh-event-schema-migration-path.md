@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-fdsh-event-schema-migration-path
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T09:36:17Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T10:12:56Z"
+  conclusion: exec のイベントの形を exec-event.schema.yaml に定め（type ごとの遷移・meta・ファイル名の規則・v1 で読み替える 4 つの昔の形）、exec validate --records-only（--commit を含む）がイベントを schema とファイル名で検査するようにした。版を上げるときの移行の道を記録のイベントの版と移行ガイドに書いた。prj-0001 の全イベントが schema を通り、読み替えに頼るものが cancel 10 件と 4 桁のファイル名 700 件に閉じることをテストで確かめた
   derived_from:
     - PJR-XFVY
     - PJR-9KF7
