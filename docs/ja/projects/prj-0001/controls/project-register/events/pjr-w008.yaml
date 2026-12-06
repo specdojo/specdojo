@@ -89,3 +89,16 @@
       from: "executor reported incomplete: 文書サイトのプロジェクトの入口を external_projects の相手の概要へ向ける project-nav.ts を足し、specdojo-cli の形でのリンク解決と未 checkout の警告、配る文書のリンク境界、npm pack の中身、配布物だけでの空リポジトリの init・記帳・参照をテストにした。構成のガイドと設定リ…"
       to: "-"
   previous_event_id: reg_118dffbafb144cda906f861954475ea8
+- v: 1
+  id: reg_f72af0021508434ea59be1a69dbb52e2
+  ts: "2026-12-06T09:19:22Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ebe10e2ae23c46aebf0f95cc3a735153
