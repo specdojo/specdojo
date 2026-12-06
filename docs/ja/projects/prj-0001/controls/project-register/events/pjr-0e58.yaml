@@ -54,3 +54,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_57ecb42433db47af8be45f019ed9a78b
+- v: 1
+  id: reg_299b9030cbfb483a839c0656d05afb84
+  ts: "2026-12-06T13:15:22Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_02cd57c9e6b547af8b4c95193f7fd5cd
