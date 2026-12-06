@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-8fc9-catalog-repo-path-rewrite
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T22:16:54Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-06T23:06:10Z"
+  conclusion: specdojo catalog rewrite-repo-paths を作った。prj-0001 への --dry-run はカタログ 22 ファイル・270 件の書き換えと grade の結果 427 件の移動、skipped 0 件。2 回目は 0 件（テストで確認）。当てるのは PJR-S3PZ
   derived_from:
     - PJR-R2R4
 ---

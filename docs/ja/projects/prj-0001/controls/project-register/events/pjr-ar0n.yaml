@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_05e32d40b16d4557acfdd6ad7829d028
+- v: 1
+  id: reg_f33a6188824e4647954d11ffec3c09da
+  ts: "2026-12-06T23:06:21Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 1〜6 を実物で確認し、拡張の compile・テスト 16 件・lint・VSIX を手元で確かめた。3 つのリポジトリの試し（staging2）で specdojo-vscode の npm ci・compile・package が通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: 拡張が `<repo>`:`<path>`[:`<line>`] を repos[].path で解決して開くようにし、解決できないときは repo 名と設定ファイルを示す。拡張のディレクトリに .gitignore・CHANGELOG・LICENSE・整形と lint の設定を置き、package.json（license・test・lint・format・依存の版）はオーケストレーターが承認を得て反映した。.github の案は個票にある
+  previous_event_id: reg_03dd56c9d1f148eea10d2370970d55b9

@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-06T22:50:36Z"
   due_on: "2026-12-08"
-  block_reason: "executor reported incomplete: サブコマンドの実装を packages/docs-lint/src に置き bin に追加したが、packages/*/package.json の編集が権限で拒否され、依存・exports・tools の薄い入口化・テスト・README・設定案が未実施。既存の tools と docs-site は元のまま。"
+  block_reason: "parent validation failed: lint-mermaid, test-integration, test-unit"
   derived_from:
     - PJR-AV74
 ---

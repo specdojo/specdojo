@@ -96,3 +96,35 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_8c2c395a8fa84bfd8b7d0e1f7e3cde04
+- v: 1
+  id: reg_2de83f93738944e89989ef8509568762
+  ts: "2026-12-06T23:06:01Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: サブコマンドの実装を packages/docs-lint/src に置き bin に追加したが、packages/*/package.json の編集が権限で拒否され、依存・exports・tools の薄い入口化・テスト・README・設定案が未実施。既存の tools と docs-site は元のまま。"
+      to: "-"
+  previous_event_id: reg_32ce52d15960460ab1790ca47bbd19b9
+- v: 1
+  id: reg_dc317f0391b94785912c0c5df4b36d98
+  ts: "2026-12-06T23:11:46Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: lint-mermaid, test-integration, test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: lint-mermaid, test-integration, test-unit"
+  previous_event_id: reg_2de83f93738944e89989ef8509568762
