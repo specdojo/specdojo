@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-06T12:08:55Z"
   due_on: "2026-12-17"
-  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/integrate.log; files=lib/yaml-metadata.cjs"
   derived_from:
     - PJR-S3PZ
 ---

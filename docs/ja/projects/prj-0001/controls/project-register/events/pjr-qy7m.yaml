@@ -102,3 +102,19 @@
       from: "-"
       to: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/integrate.log; files=lib/yaml-metadata.cjs"
   previous_event_id: reg_e4457180fd5e47e5be1e66ade31825f0
+- v: 1
+  id: reg_eac2587aab9f4262a8e71ac65c4756d5
+  ts: "2026-12-06T12:39:32Z"
+  action: start
+  actor: sonnet-reporter
+  from_status: waiting
+  to_status: in-progress
+  reason: integration resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/integrate.log; files=lib/yaml-metadata.cjs"
+      to: "-"
+  previous_event_id: reg_e1dfab2f30e84b07ac7023c93f349900
