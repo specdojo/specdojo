@@ -81,4 +81,12 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 作業内容の表の No.7（記録の移行と commit）と No.10（npm test）は、担当を specdojo-orchestrator に書き替え、状態は open のままでよい。これらは executor の担当ではない。
 - executor の担当の作業はすべて済んでいるので、ファイルは変えずに completion_status を complete として報告する。オーケストレーターの担当が残っていることを理由に incomplete と報告しない。
 
+## 再開の指示（2026-12-06T09:35:27.290Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の test-integration が 2 件失敗した（tests/src/exec/register-resume.integration.test.ts の「resumes recorded preparation after an older run was integrated ...」と「resumes legacy preparation after an older run was integrated ...」）。どちらも出力が 'Resuming preparation of run PJR-CD3…' で、期待は 'Resuming preparation of run pjr-cd34-…'。
+- 昔の記録（小文字の run_id を持つ run）を再開するときは、ディレクトリから組み立てた ID ではなく、記録（pipeline-state・evidence・plan）にある run_id をそのまま使う。新しい run だけ PJR-XXXX- の大文字にする。昔の run の再開の出力と状態の run_id が記録と一致することを確かめる。新しい run のテストは新しい形を期待するように直してよいが、昔の run のテストの期待は変えない。
+- 直した後、tests/src/exec/register-resume.integration.test.ts と関係する再開・watch・dashboard のテストを手元で流して通すこと。全件は親の検証が流す。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
