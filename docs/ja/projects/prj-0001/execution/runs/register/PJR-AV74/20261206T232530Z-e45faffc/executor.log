@@ -1,0 +1,25 @@
+2 回目の完了条件 8・9 を直しました。執行側でできない完了条件 10（統合の後に試しを流し直すこと）は、オーケストレーターの作業として残しています。試しでは `specdojo-cli` の設定を `projects: {}` にし、project の文書を置いていません。この状態を一時の vitest 設定で再現して単体テスト全件を流し、前回落ちた 19 件がすべて通ることを確かめました。テストがリポジトリの中に何も残さないことも、同じ再現で確かめています。
+
+**完了条件 8（19 件の `Unknown project`）**
+- 原因はテストではなく本体側でした。`src/grade/targets.ts` の `resolveProject` が、テストから渡された一時ディレクトリではなく、作業ディレクトリの設定から project を引いていました。
+- `resolveProject` が root を受け取るようにし、grade の対象探索（`targets.ts` と `target-discovery.ts`）から root を渡すようにしました。
+- `triggers.test.ts` の一時の設定には、これまでリポジトリの設定から借りていた `members_path` と `viewpoints_path` を足しました。
+- `grade.test.ts` の `writeGradePlans` の 3 件は、使う型の文書だけを写した一時ディレクトリで動かします。plan の出力先がリポジトリの中に限られるためです。
+
+**完了条件 9（リポジトリの中に残る空のディレクトリ）**
+- 残していたのは次の 2 つです。
+  - docs-lint の remark テストが作る `docs/ja/projects/prj-0001/...`
+  - grade テストが作る `logs/`
+- remark テストは `.remarkignore` の照合のため、リポジトリの中に文書を置く必要があります。そこで、作る前に無かったいちばん上のディレクトリごと後片付けで消す helper（`tests/helpers/repository-directory.ts`）を足し、両方で使うようにしました。
+
+**確かめた結果**
+- 変更したテストの対象 15 ファイル（239 件）は、リポジトリの中で流してすべて通りました。
+- 試しの再現では、19 件がすべて通りました。テストファイル 328 個のどれも、新しいファイルやディレクトリを残しませんでした。直す前の同じ再現では、上の 2 つが残っていました。
+- 再現では、ほかのテストが 59 ファイル落ちました。`docs/ja/specdojo` をシンボリックリンクで置いたことなど、再現の作り方によるものと見ています。今回の 19 件を除くと、試しのログでは落ちていませんでした。
+- `tsc -p tsconfig.test.json`、変更ファイルの eslint（エラー 0、警告 1 件。`discoverGradeTargets` の行数の警告で、以前からあるもの）、prettier、markdownlint、`npm run validate:history-links` は通りました。`npm run typecheck`・`lint:ts`・`test:unit` は親の検証で流れます。
+
+個票の作業内容に 8〜10 の行を足し、対応結果と残課題を更新しました。再現に使った一時ファイルは `tmp/av74/` にあり、commit されません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の完了条件 8・9 を直した。`resolveProject` が root を受け取るようにして grade の対象探索から渡し、`triggers.test.ts` の一時の設定に `members_path`・`viewpoints_path` を足し、`writeGradePlans` の 3 件を一時ディレクトリで動かすようにした。docs-lint の remark テストと grade の `logs/` が残す空のディレクトリは helper で消すようにした。`projects: {}` の再現で 19 件が通り、テストがリポジトリの中に何も残さないことを確かめた。完了条件 10（統合の後の試しの流し直し）はオーケストレーターの作業として個票に残した。","handoff":["完了条件 10: 統合の後にオーケストレーターが `tmp/orchestrator/staging-trial-v2.sh` を流し直し、`specdojo-cli` の `test:unit`・`test:docs`・`docs:build` が通ること、単体テストの後に `docs/ja/projects/` と `logs/` が残らないことを確かめる。","executor の確かめは、`projects: {}` の設定を当てて `docs/ja/projects` を持たない一時の root へ `chdir` する一時の vitest 設定（`tmp/av74/`、commit されない）で行った。この再現ではほかのテストが 59 ファイル落ちた。`docs/ja/specdojo` をシンボリックリンクで置いたことなど再現の作り方によるものと見ている。今回の 19 件を除くと、試しのログでは落ちていなかった。","`src/grade/targets.ts` の `resolveProject(projectOption, rootDir = specdojoRootDir())` は、省略できる引数を足しただけで、既存の呼び出し側の動きは変わらない。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/grade/ tests/repo/project-docs-boundary.test.ts tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts","status":"passed","summary":"15 files, 239 tests passed"},{"command":"npx vitest run --config tmp/av74/vitest.sim.config.ts --root .","status":"passed","summary":"Trial reproduction (projects: {}, no docs/ja/projects): the 19 previously failing grade/triggers tests pass, and check-leaks.mjs found no leaked files or directories in any of the 328 simulated roots. The other failing files come from the reproduction setup (symlinked docs)."},{"command":"npx tsc -p tsconfig.test.json --noEmit","status":"passed","summary":"no type errors"},{"command":"npx eslint src/grade/targets.ts src/grade/target-discovery.ts tests/src/grade/grade.test.ts tests/src/grade/triggers.test.ts tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts tests/helpers/repository-directory.ts","status":"passed","summary":"0 errors, 1 warning (max-lines-per-function on discoverGradeTargets; the warning was already there)"},{"command":"npx prettier --check src/grade/targets.ts src/grade/target-discovery.ts tests/src/grade/grade.test.ts tests/src/grade/triggers.test.ts tests/packages/docs-lint/specdojo-docs-lint-remark.test.ts tests/helpers/repository-directory.ts","status":"passed","summary":"all files formatted"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-av74-split-test-and-check-targets.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0"}]}
+</specdojo_executor_evidence>

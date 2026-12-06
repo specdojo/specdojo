@@ -161,7 +161,7 @@ export function discoverGradeTargets(
 
   let scheduledDocuments: Set<string> | undefined;
   if (opts.unreviewed) {
-    const { project } = resolveProject(opts.project);
+    const { project } = resolveProject(opts.project, rootDir);
     const schedulePath = join(rootDir, getProjectExecutionPath(project), "../schedule");
     try {
       const index = buildScheduleIndex(schedulePath);

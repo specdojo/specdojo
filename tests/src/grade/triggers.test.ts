@@ -43,6 +43,8 @@ describe("grade triggers", () => {
             catalog_path: "010-deliverables-catalog",
             schedule_path: "schedule",
             execution_path: "execution",
+            members_path: "030-project-management/pm-members.yaml",
+            viewpoints_path: "030-project-management/pm-review-viewpoints.yaml",
           },
         },
       }),

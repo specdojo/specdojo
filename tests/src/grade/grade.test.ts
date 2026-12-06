@@ -9,8 +9,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
 import { dump, load } from "js-yaml";
 import { format, resolveConfig } from "prettier";
 import {
@@ -47,6 +48,9 @@ import {
 import type { ReviewViewpointsDoc } from "../../../src/review/types.js";
 import type { MemberRoster } from "../../../src/shared/specdojo-config.js";
 import type { GradeResult, StoredGradeFinding } from "../../../src/grade/result.js";
+import { createRepositoryDirectory } from "../../helpers/repository-directory.js";
+
+const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 
 const viewpoints: ReviewViewpointsDoc = {
   id: "specdojo:pm-review-viewpoints",
@@ -1408,6 +1412,10 @@ LEVEL: 4
   });
 
   it("writes a guide plan that uses the guide authoring standard as the measure", () => {
+    const root = enterGradePlanRoot([
+      "docs/ja/specdojo/guides/kata-guide.md",
+      "docs/ja/specdojo/standards/guide-authoring-standard.md",
+    ]);
     const outputDirectory = "logs/grade-plan-guide-test";
     try {
       const plans = writeGradePlans({
@@ -1424,7 +1432,7 @@ LEVEL: 4
       expect(content).toContain("- `docs/ja/specdojo/standards/guide-authoring-standard.md`");
       expect(content).toContain("判定する物差しとして使う");
     } finally {
-      rmSync(outputDirectory, { recursive: true, force: true });
+      root.leave();
     }
   });
 
@@ -1588,7 +1596,11 @@ LEVEL: 4
   });
 
   it("uses the given reference instead of selecting one", () => {
-    const directory = mkdtempSync(join(tmpdir(), "specdojo-grade-plan-"));
+    const root = enterGradePlanRoot([
+      "docs/ja/specdojo/rulebooks/pm-quality-management-plan-rulebook.md",
+      "docs/ja/specdojo/rulebooks/prj-overview-rulebook.md",
+      "docs/ja/specdojo/rulebooks/cdfd-rulebook.md",
+    ]);
     try {
       const override = "docs/ja/specdojo/rulebooks/prj-overview-rulebook.md";
       const plans = writeGradePlans({
@@ -1605,13 +1617,15 @@ LEVEL: 4
       expect(plans).toHaveLength(1);
       expect(plans[0].referenceExample).toBe(override);
     } finally {
-      rmSync(directory, { recursive: true, force: true });
-      rmSync("logs/grade-plan-test", { recursive: true, force: true });
+      root.leave();
     }
   });
 
   it("reports no reference when candidates are empty", () => {
     // 候補を渡さない場合はリファレンスなしになる。CLI はこの結果を見て警告する。
+    const root = enterGradePlanRoot([
+      "docs/ja/specdojo/rulebooks/pm-quality-management-plan-rulebook.md",
+    ]);
     try {
       const plans = writeGradePlans({
         target: "kata",
@@ -1626,7 +1640,7 @@ LEVEL: 4
       expect(plans[0].referenceExample).toBeUndefined();
       expect(plans[0].target).toMatch(/pm-quality-management-plan-rulebook\.md$/);
     } finally {
-      rmSync("logs/grade-plan-empty", { recursive: true, force: true });
+      root.leave();
     }
   });
 
@@ -1740,6 +1754,17 @@ LEVEL: 4
     expect(plan).toContain("message は日本語で1行に具体的に記す");
   });
 });
+
+// grade plan は作業ディレクトリをリポジトリとみなし、plan の出力先と前回の grade result をそこから引く。
+// リポジトリの project 設定に頼らず、リポジトリの中へ書かないよう、使う型の文書だけを写した一時ディレクトリで動かす。
+function enterGradePlanRoot(documents: string[]): { leave: () => void } {
+  const root = enterGradeProjectRoot();
+  for (const document of documents) {
+    mkdirSync(join(process.cwd(), dirname(document)), { recursive: true });
+    copyFileSync(join(repositoryRoot, document), join(process.cwd(), document));
+  }
+  return root;
+}
 
 // grade apply は作業ディレクトリの .specdojo 設定と成果物カタログを読む。リポジトリ自身の
 // project 設定と実文書に頼らないよう、カタログを持たない最小の project 設定を置いた一時ディレクトリで動かす。
@@ -2097,7 +2122,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
     const directory = "logs/grade-apply-criteria-test";
     const documentPath = `${directory}/example-doc.md`;
     const criteriaDirectory = `${directory}/criteria`;
-    mkdirSync(directory, { recursive: true });
+    const created = createRepositoryDirectory(directory);
     writeFileSync(documentPath, deliverableMarkdown, "utf8");
     try {
       const submission: GradeSubmission = {
@@ -2136,6 +2161,7 @@ DC-002: unsatisfied: 承認時点の記載がない。
       expect(existsSync(detailPath)).toBe(true);
     } finally {
       rmSync(directory, { recursive: true, force: true });
+      created.remove();
     }
   });
 
