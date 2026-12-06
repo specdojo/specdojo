@@ -2,35 +2,53 @@
   "schema_version": 1,
   "task_id": "PJR-3EYP",
   "run_id": "PJR-3EYP-20261206T132708Z-67e9c297",
-  "updated_at": "2026-12-06T13:29:57.891Z",
+  "updated_at": "2026-12-06T14:00:36.097Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "sonnet-executor",
-      "attempts": 1,
-      "started_at": "2026-12-06T13:28:38.396Z",
-      "completed_at": "2026-12-06T13:29:57.891Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/evidence.json"
-    },
-    "reporter": {
-      "status": "pending",
-      "actor": "sonnet-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
-    },
-    "prepare": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-06T13:27:52.996Z",
-      "completed_at": "2026-12-06T13:28:38.393Z",
-      "artifact_ref": null
+      "started_at": "2026-12-06T13:44:29.524Z",
+      "completed_at": "2026-12-06T13:45:03.327Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-06T13:59:49.977Z",
+      "completed_at": "2026-12-06T13:59:49.977Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/result.md"
+    },
+    "integrate": {
+      "status": "failed",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-06T14:00:35.397Z",
+      "completed_at": "2026-12-06T14:00:36.097Z",
+      "artifact_ref": null,
+      "repos": {
+        "project": {
+          "status": "failed",
+          "commit": null,
+          "merged_at": null,
+          "error": "uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/plan.md"
+        }
+      }
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-06T13:44:29.508Z",
+      "notes": [
+        "旧テスト tests/vscode-markdown-table.test.ts はオーケストレーターが git rm した。npm・npx・vsce の実行はオーケストレーターが統合の前に流して確かめるので、executor は流さなくてよい。",
+        "オーケストレーターが packages/vscode-specdojo で npm run compile を流すと、移したテスト src/markdown-table.test.ts が TS1259（node:assert/strict の default import に esModuleInterop が要る）で失敗し、テストが拡張の出力（out/）にも入る。テストの import を import * as assert from \"node:assert/strict\" などの形に直し、拡張の tsconfig.json でテスト（*.test.ts）を compile の対象から外し、.vscodeignore でもテストを vsix から外す。",
+        "拡張の package.json は保護された設定のため変えない。テストを流す script（例: \"test\": \"node --import tsx --test src/*.test.ts\" などの案）と必要な devDependencies の案を個票の対応結果に書き、利用者の承認の後に反映する。完了として報告する。"
+      ]
+    }
+  ]
 }

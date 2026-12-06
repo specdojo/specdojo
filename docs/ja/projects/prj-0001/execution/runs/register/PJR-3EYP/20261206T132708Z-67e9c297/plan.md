@@ -68,4 +68,12 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - 2026-12-06T13:00:21.503Z: `PJR-3EYP` は `PJR-R2R4` の統合を待った。重複: `project:package.json <> project:package.json`。
 
+## 再開の指示（2026-12-06T13:44:29.508Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 旧テスト tests/vscode-markdown-table.test.ts はオーケストレーターが git rm した。npm・npx・vsce の実行はオーケストレーターが統合の前に流して確かめるので、executor は流さなくてよい。
+- オーケストレーターが packages/vscode-specdojo で npm run compile を流すと、移したテスト src/markdown-table.test.ts が TS1259（node:assert/strict の default import に esModuleInterop が要る）で失敗し、テストが拡張の出力（out/）にも入る。テストの import を import * as assert from "node:assert/strict" などの形に直し、拡張の tsconfig.json でテスト（`*.test.ts`）を compile の対象から外し、.vscodeignore でもテストを vsix から外す。
+- 拡張の package.json は保護された設定のため変えない。テストを流す script（例: "test": "node --import tsx --test src/*.test.ts" などの案）と必要な devDependencies の案を個票の対応結果に書き、利用者の承認の後に反映する。完了として報告する。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

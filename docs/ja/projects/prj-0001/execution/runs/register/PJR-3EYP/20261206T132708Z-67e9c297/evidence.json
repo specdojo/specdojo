@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "sonnet-executor",
     "status": "succeeded",
-    "started_at": "2026-12-06T13:28:38.396Z",
-    "completed_at": "2026-12-06T13:29:57.690Z",
+    "started_at": "2026-12-06T13:44:29.524Z",
+    "completed_at": "2026-12-06T13:45:03.117Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -29,6 +29,14 @@
       "status": "M"
     },
     {
+      "path": "packages/vscode-specdojo/tsconfig.json",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/markdown-table.test.ts",
+      "status": "D"
+    },
+    {
       "path": "packages/vscode-specdojo/src/markdown-table.test.ts",
       "status": "??"
     }
@@ -36,10 +44,6 @@
   "attempt_changes": [
     {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3eyp-vscode-extension-split-prep.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
       "status": "M"
     },
     {
@@ -51,49 +55,173 @@
       "status": "M"
     },
     {
+      "path": "packages/vscode-specdojo/tsconfig.json",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/markdown-table.test.ts",
+      "status": "D"
+    },
+    {
       "path": "packages/vscode-specdojo/src/markdown-table.test.ts",
       "status": "??"
     }
   ],
   "diff_summary": {
-    "files_changed": 5,
-    "summary": ".../pjr-3eyp-vscode-extension-split-prep.md        | 41 ++++++++++++++++++++--\n .../20261206T132708Z-67e9c297/pipeline-state.json  | 10 +++---\n docs/ja/specdojo/guides/docs-structure-guide.md    |  4 +--\n packages/vscode-specdojo/.vscodeignore             |  1 +\n packages/vscode-specdojo/README.md                 | 23 ++++++++++--\n 5 files changed, 67 insertions(+), 12 deletions(-)"
+    "files_changed": 7,
+    "summary": ".../pjr-3eyp-vscode-extension-split-prep.md        | 42 ++++++++++++++--\n .../20261206T132708Z-67e9c297/pipeline-state.json  | 32 ++++++------\n .../PJR-3EYP/20261206T132708Z-67e9c297/plan.md     |  8 +++\n docs/ja/specdojo/guides/docs-structure-guide.md    |  4 +-\n packages/vscode-specdojo/.vscodeignore             |  2 +\n packages/vscode-specdojo/README.md                 | 23 ++++++++-\n packages/vscode-specdojo/tsconfig.json             |  2 +-\n .../vscode-specdojo/markdown-table.test.ts         | 57 ----------------------\n 8 files changed, 90 insertions(+), 80 deletions(-)"
   },
   "validations": [
     {
       "source": "executor",
-      "command": "npm --prefix packages/vscode-specdojo run compile",
+      "command": "npm run compile (packages/vscode-specdojo)",
       "status": "not_run",
-      "summary": "sandbox で npm の実行が承認待ちとなり、実行できなかった。"
+      "summary": "npm の実行はオーケストレーターが統合前に流す指示のため、executor では流していない。"
     },
     {
-      "source": "executor",
-      "command": "node --test packages/vscode-specdojo/out/",
-      "status": "not_run",
-      "summary": "compile が実行できなかったため、実行できなかった。"
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 53 problems (0 errors, 53 warnings)"
     },
     {
-      "source": "executor",
-      "command": "npm --prefix packages/vscode-specdojo run package",
-      "status": "not_run",
-      "summary": "sandbox で npm の実行が承認待ちとなり、実行できなかった。"
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md\n> node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm\n> node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/**/*.{md,mdx}\" --quiet --frail\n\n\n\u001b[4m\u001b[33mdocs/ja/projects/prj-0001/controls/project-register/pjr-xfvy-stable-contracts-before-v020.md\u001b[39m\u001b[24m\n44:1-44:10 \u001b[33minfo\u001b[39m \u001b[1m未反映の \u001b[36m`_CONTEXT_:`\u001b[39m が残っています。draft で指示を本文へ反映し、元の指示を result に記録してください。\u001b[22m unresolved-context context-marker"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8996 file(s), 135 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 109 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8996 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-site/kata-staging.test.ts\"}\n[parent-validatio\n… output omitted …\n20.02s (tests 87%, import 7%, transform 4%, setup 1%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (change set is unknown or truncated): exit 0: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/local-project-hooks.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.\n… output omitted …\n-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "change set is unknown or truncated"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (change set is unknown or truncated): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-3EYP\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/grade-per-document.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/plans.test.ts\"}\n ✓ tests/src/exec/plans.test.ts (97 tests) 3325ms\n   ✓ plan generation (edit done_criteria goals) (1)\n     ✓ 通常 edit plan は完了の狙いを done_criteria 箇条書きで展開し自\n… output omitted …\ne dashboard build.\n[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed\n[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed\nWARN: external_projects.customer.path \"external-project\" does not exist (project_id \"remote\", resolved to /tmp/specdojo-orchestrator-external-nn9ybu/external-project). Operations using this external project will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and depe…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "change set is unknown or truncated"
+      }
     }
   ],
-  "final_message": "拡張の表整形テストの移動、README・ドキュメント構成ガイドの更新、個票への案の記載は完了した。sandbox で npm と rm の実行が承認待ちとなり、拡張の build・test・vsce package は未実測。旧テストの削除と、保護された拡張の package.json への test script 追加もできていない。",
-  "completion_status": "incomplete",
-  "handoff": [
-    "旧テスト tests/packages/vscode-specdojo/markdown-table.test.ts が残っている。rm が拒否されたため削除できておらず、移動先と重複している。削除が必要。",
-    "拡張の packages/vscode-specdojo/package.json は保護対象で編集できなかった。scripts に \"test\": \"npm run compile && node --test out/\" を足す変更案を個票の対応結果に書いた。",
-    "拡張だけの npm ci・build・test・vsce package は未実測。利用者または親 runner の確認が必要。拡張の tsconfig は root の tsc -b に含まれるため、親の typecheck が新しい src/markdown-table.test.ts を型検査する。",
-    "chat の parity テストと doc-index の schema テストは CLI 側に残した。分離時に拡張側へ期待値 fixture とキー検査を移す必要がある。個票の残課題に記載した。",
-    "保護された設定の変更案（root の package.json と tsconfig.json、dependabot.yml）と、specdojo-vscode の README・LICENSE・CI の案、CHANGELOG の事項は個票の対応結果に書いた。"
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-3eyp-vscode-extension-split-prep.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3eyp-vscode-extension-split-prep.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/.vscodeignore",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/.vscodeignore",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/README.md",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/README.md",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/src/markdown-table.test.ts",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/src/markdown-table.test.ts",
+      "reason": ""
+    }
   ],
-  "block_reason": "executor reported incomplete: 拡張の表整形テストの移動、README・ドキュメント構成ガイドの更新、個票への案の記載は完了した。sandbox で npm と rm の実行が承認待ちとなり、拡張の build・test・vsce package は未実測。旧テストの削除と、保護された拡張の package.json への test script 追加もできていない。",
+  "final_message": "旧テストを削除し、移したテストの import を直し、compile と vsix からテストを外した。README と個票を更新した。拡張の package.json は保護のため未変更で、test script と tsx の案を個票と handoff に書いた。拡張だけの build・test・vsce package は実測していない。",
+  "completion_status": "complete",
+  "handoff": [
+    "拡張の package.json（保護設定）に scripts の \"test\": \"node --import tsx --test src/*.test.ts\" と devDependencies の tsx を足す案。利用者の承認の後に反映する。",
+    "拡張だけの npm ci・compile・test・vsce package は未実測。オーケストレーターが統合前に確かめる。",
+    "root の package.json・tsconfig.json・dependabot.yml の変更案、specdojo-vscode の README・LICENSE・CI の案、CHANGELOG の事項は個票の対応結果に記載済み。",
+    "chat の parity テストと doc-index の schema テストは CLI 側に残した。分離時に拡張側へ期待値 fixture とキー検査を移す（個票の残課題）。"
+  ],
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/executor.log",
-      "bytes": 4204,
+      "bytes": 3439,
+      "truncated": false
+    },
+    {
+      "kind": "parent-validation-output",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/parent-validation-attempt-1-lint-md-changed.log",
+      "bytes": 345,
       "truncated": false
     }
   ]
