@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3eyp-vscode-extension-split-prep
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T12:51:28Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T14:19:06Z"
+  conclusion: 拡張のテストを 1 本にまとめて tsconfig と .vscodeignore で出力と vsix から外し、拡張の README に依存する doc-index.schema.yaml と CLI の版を書き、構成のガイドを別リポジトリの前提に直した。拡張・root の package.json、root の tsconfig、dependabot、vitest の設定の変更と specdojo-vscode の README・LICENSE・CI は案として個票に書き、移すとき（PJR-S3PZ）に承認を得て反映する
   derived_from:
     - PJR-DK3Q
     - PJR-S3PZ

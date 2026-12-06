@@ -176,3 +176,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ffb7b4793b024876a5126bd8a95444e7
+- v: 1
+  id: reg_f6c7b7d2b8a644ff9d474e8beb966339
+  ts: "2026-12-06T14:19:07Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（b47b886700）・親の検証で確かめ、統合後の develop で拡張の npm run compile と vsce package が通り、出力にテストが入らないことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 拡張のテストを 1 本にまとめて tsconfig と .vscodeignore で出力と vsix から外し、拡張の README に依存する doc-index.schema.yaml と CLI の版を書き、構成のガイドを別リポジトリの前提に直した。拡張・root の package.json、root の tsconfig、dependabot、vitest の設定の変更と specdojo-vscode の README・LICENSE・CI は案として個票に書き、移すとき（PJR-S3PZ）に承認を得て反映する
+  previous_event_id: reg_aaa9feabadb24cbf959ad2a36ae97cd2
