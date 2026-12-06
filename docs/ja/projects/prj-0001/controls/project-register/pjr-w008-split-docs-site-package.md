@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-w008-split-docs-site-package
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T06:31:37Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T09:28:18Z"
+  conclusion: 文書サイトのプロジェクトの入口を手元に無い project では external_projects の相手の概要へ向け、specdojo-cli の形で個票・YAML・実行記録・入口が相手の URL に引けること、未 checkout の警告、配る文書のリンクの境界、npm pack の中身（型・schema が入り docs/ja/projects が入らない）、配布物だけの空リポジトリの init・記帳・参照をテストにした。2 つのリポジトリでの stable・next の組み立てと deploy.yml の反映は PJR-S3PZ の完了条件へ移した
   derived_from:
     - PJR-DK3Q
   depends_on:

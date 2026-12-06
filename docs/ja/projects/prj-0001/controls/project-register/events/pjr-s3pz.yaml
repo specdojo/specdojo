@@ -44,3 +44,16 @@
     - field: depends_on
       from: ""
       to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008"]'
+- v: 1
+  id: reg_d7755f3cd8854079bc909b1690f437bb
+  ts: "2026-12-06T09:28:08Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: section "完了条件" updated
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_bc7f98fd55c34641b5762014fbc77be3
