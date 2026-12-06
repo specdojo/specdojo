@@ -195,3 +195,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_09136baf8bf94681b835c1c8aaef01b0
+- v: 1
+  id: reg_d6688e5272814d7c8b15a10e93c47398
+  ts: "2026-12-06T10:05:14Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（2c82167d75）・テスト・個票の対応結果で確かめ、親の検証がすべて通り、統合後の実際の run（PJR-FDSH）が PJR-FDSH-<UTC>-<rand> の run ID で記録され、移した Job の記録に 160 文字を超えるパスが無く、HEAD で exec validate --records-only が通ることを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: run ID を `<項目の ID>-<UTC>-<識別子>` にそろえた（register は PJR-XXXX-、job は `<Job の定義の ID>-<予定の時刻>-<ハッシュ 12 桁>`）。Job の記録は runs/job/`<job-id>`/`<UTC>-<ハッシュ>`/ に置き、昔の小文字の pjr- と JBR- の記録は記録の run_id のまま読める。schema は新旧の ID を受け付け、ガイドに名前の規則を書いた。prj-0001 の Job の記録 124 件と 12/5 の夜の記録は統合後に元の作業ツリーで移した（1e1e649078）。移行のお知らせは、条件で移す前後を見分けられないため足さない
+  previous_event_id: reg_7a8e62405ff24543b65cee9f7398f4f0

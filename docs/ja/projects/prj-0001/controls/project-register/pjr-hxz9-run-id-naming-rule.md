@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-hxz9-run-id-naming-rule
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T08:50:05Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T10:05:14Z"
+  conclusion: run ID を `<項目の ID>-<UTC>-<識別子>` にそろえた（register は PJR-XXXX-、job は `<Job の定義の ID>-<予定の時刻>-<ハッシュ 12 桁>`）。Job の記録は runs/job/`<job-id>`/`<UTC>-<ハッシュ>`/ に置き、昔の小文字の pjr- と JBR- の記録は記録の run_id のまま読める。schema は新旧の ID を受け付け、ガイドに名前の規則を書いた。prj-0001 の Job の記録 124 件と 12/5 の夜の記録は統合後に元の作業ツリーで移した（1e1e649078）。移行のお知らせは、条件で移す前後を見分けられないため足さない
   derived_from:
     - PJR-ZXC8
 ---
