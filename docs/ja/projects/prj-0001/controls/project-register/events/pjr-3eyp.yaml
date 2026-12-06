@@ -147,3 +147,19 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_5a89ca3d63f04f018adc12b69c707771
+- v: 1
+  id: reg_ffb7b4793b024876a5126bd8a95444e7
+  ts: "2026-12-06T14:13:10Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/plan.md"
+      to: "-"
+  previous_event_id: reg_9177c6cc308e45909dfa07884ee4914b
