@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_39cba47a60d841a7b7f4522453adf306
+- v: 1
+  id: reg_6fe436b7f7dc414c8460f64d6bffa692
+  ts: "2026-12-06T07:43:13Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（52ec8019ce）・統合テスト・個票の対応結果で完了条件を確かめ、親の検証が通ったため。OpenFisca-Japan-specdojo の移行の申し送りへの対応
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: migrate-run-records の本実行が参照の書き換えも stage するようにし（git status に RM などが残らないことを統合テストで確認）、--help・お知らせ run-records-relocation の手順と確かめ（dashboard の build と 2 回目の --dry-run、exec status は使わない）・ガイド・リファレンスを直した
+  previous_event_id: reg_c694d39af15d4ccfab3100a414d6d671

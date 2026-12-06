@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_1c29803c9a02407f90e561ed842dc754
+- v: 1
+  id: reg_038fd92cdf1b42f49f31fea7d6b1e815
+  ts: "2026-12-06T07:43:03Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（4577b57008）・統合テスト・個票の対応結果で完了条件を 1 項目ずつ確かめ、親の検証（test-unit・test-integration ほか）が通り、統合後の dist で PJR-PS6B の exec run が通ったため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: repos で宣言したリポジトリの成果物（`<repo>`:`<path>`）について、exec plan・result の targets・evidence・commit が同じリポジトリを指し、grade がその文書を評価して project 側の grade/results/`<repo>`/ に記録するようにした。対象 0 件は schedule・grade・exec（local_id が見つからない場合）で失敗にした。統合テスト 2 本と単体テストを追加し、ガイド・リファレンスを直した
+  previous_event_id: reg_c01624b680b1493cb6355a66b3d4650f
