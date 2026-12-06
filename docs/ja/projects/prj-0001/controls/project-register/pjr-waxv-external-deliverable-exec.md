@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-waxv-external-deliverable-exec
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T06:30:47Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T07:43:03Z"
+  conclusion: repos で宣言したリポジトリの成果物（`<repo>`:`<path>`）について、exec plan・result の targets・evidence・commit が同じリポジトリを指し、grade がその文書を評価して project 側の grade/results/`<repo>`/ に記録するようにした。対象 0 件は schedule・grade・exec（local_id が見つからない場合）で失敗にした。統合テスト 2 本と単体テストを追加し、ガイド・リファレンスを直した
   derived_from:
     - PJR-DK3Q
 ---
