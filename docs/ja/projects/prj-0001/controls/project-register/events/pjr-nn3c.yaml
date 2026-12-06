@@ -67,3 +67,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_cb2af920c4364d99837295624dc5f7c5
+- v: 1
+  id: reg_65cceee9f1bb4b74a839920ab96c5da6
+  ts: "2026-12-06T09:47:52Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "parent validation failed: test-unit"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "parent validation failed: test-unit"
+  previous_event_id: reg_d5f46fea8fe149f3905d73fc0387ab3f
