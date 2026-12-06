@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-06T22:50:36Z"
   due_on: "2026-12-08"
-  block_reason: "parent validation failed: lint-mermaid, test-integration, test-unit"
+  block_reason: "agent exited with non-zero code: parent validation failed: test-integration"
   derived_from:
     - PJR-AV74
 ---
