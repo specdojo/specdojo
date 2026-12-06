@@ -43,6 +43,8 @@ Job の状態の JSON、reports の時刻、routines の failures、stops、watc
 - 記録の置き場と名前の一覧（置き場・名前の形・中身・新旧の読み方）をガイドに書き、PJR-XFVY の「実行記録の置き場」の範囲とする。
 - `npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。CHANGELOG に書く事項を個票の対応結果に書く。
 
+- 2 回目（2026-12-06）: 試行ごとに記録のディレクトリが分かれていた昔の Job の run（prj-0001 の 9/8 の job-grade-kata の 2 件、`runs/job/job-grade-kata/20260908T132015Z-af81b6da6930/`・`20260908T133429Z-3af1683afadd/`）は、移した後に状態の JSON（`job-run.json`）だけのディレクトリになり、`exec validate --records-only` が plan・result・evidence の欠けとして止める。状態の JSON だけを持つ Job の run のディレクトリを、試行の記録が別のディレクトリにある昔の形として配置の検査で通す（または移行の道具が状態の JSON を最初の試行のディレクトリへ置く）。どちらにしたかと理由を対応結果に書き、prj-0001 の HEAD で `exec validate --records-only --commit HEAD` が通ることを確かめる（実行中の run の記録を除く）。
+
 ## 4. 作業内容
 
 | No  | 作業   | 担当   | 状態 | メモ |

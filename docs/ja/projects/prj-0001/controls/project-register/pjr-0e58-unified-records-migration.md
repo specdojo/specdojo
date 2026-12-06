@@ -40,6 +40,8 @@ specdojo:
 - prj-0001 で 1 つの入口を流して移すものが無いことを確かめるのは、統合の後にオーケストレーターが行う。
 - `npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。CHANGELOG に書く事項を個票の対応結果に書く。
 
+- 2 回目（2026-12-06）: exec-events の専用ブランチを有効にした project では、1 つの入口の `events` の段が統合ブランチの index に event の移動を stage すると、`register-branch-guard` が commit を止める。専用ブランチを有効にした project では、`events` の段を専用ブランチの worktree で行う（または段を分けて手順を示す）ようにし、案内の文言を直す。PJR-G2CC の 2 回目の直しと同じ扱いにそろえ、専用ブランチを有効にした fixture でテストする。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                                                                   | 担当               | 状態 | メモ                                                                                                           |
