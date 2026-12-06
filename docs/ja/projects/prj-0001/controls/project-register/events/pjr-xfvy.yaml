@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_1255cd34fb0740019b48bfc090460f03
+  ts: "2026-12-06T06:36:24Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: v0.20.0 の前に約束ごと（設定・文書の形・CLI・索引・英語の文書の構造）を確定する
+    - field: description
+      from: ""
+      to: PJR-DK3Q でリポジトリを `specdojo-cli` と `specdojo-specdojo` に分けることを決め、v0.15.0 に組み込む（後続は PJR-WAXV・PJR-2H8W・PJR-4GAB・PJR-WW5X・PJR-W008・PJR-S3PZ）。置き場の構造はこれでおおむね固まるが、v0.20.0 で広く使ってもらう前に、利用する側のリポジトリが頼る約束ごとを確定しておく必要がある。後から変えると、利用者ごとの移行が要るためである。
+    - field: input
+      from: ""
+      to: '["英語版の文書も v0.20.0 で構造を確定するための範囲を作成したい（2026-12-06、利用者）","材料の洗い出しは DK3Q の後続と並べて進め、決定は PJR-S3PZ の後に行う（2026-12-06、利用者が起票を承認）"]'
+    - field: type
+      from: ""
+      to: decision
+    - field: priority
+      from: ""
+      to: high
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-DK3Q"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-S3PZ"]'
