@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: decision
-  item_status: open
+  item_status: decided
   priority: high
   difficulty: hard
   owner: ARC
   registered_at: "2026-12-06T00:00:57Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-06T04:44:28Z"
+  conclusion: "案 E: specdojo/specdojo を残して archive にし、specdojo-cli（プロダクト）と specdojo-specdojo（プロジェクト）を履歴なしで新しく作って v0.20.0 の前に移す。拡張は後の段階で分ける"
 ---
 
 # PJR-DK3Q npm で配る部分をプロダクトリポジトリ（specdojo-cli）に分け、今のリポジトリをプロジェクトリポジトリにするか
@@ -55,31 +57,41 @@ E で分ける範囲と進め方（2026-12-06、利用者の指示で整理）:
 
 ## 4. 決定内容
 
-_TODO_: 採択した内容を明確に記載する。
+案 E を採る。今の `specdojo/specdojo` は残し、プロダクトリポジトリ `specdojo-cli` とプロジェクトリポジトリ `specdojo-specdojo` を新しく作って移す。
+
+- `specdojo-cli` には CLI（`specdojo`）・`@specdojo/docs-lint`・`@specdojo/docs-site`・配る型・CLI の文書（`docs/ja/specdojo`）・CI・公開の workflow を置き、履歴なしで始める。最初の commit に移した元の SHA を書く。
+- `specdojo-specdojo` には prj-0001・prj-0002 の文書と記録を 1 つの develop に並べて置き、履歴なしで始める。prj-0001 の `repos` に `specdojo-cli` を宣言する。
+- 移した後、`specdojo/specdojo` は archive にし、README に移り先を書く。
+- VS Code の拡張（`vscode-specdojo`）は後の段階で別のリポジトリに分ける。その前に `.specdojo/doc-index.json` の形を schema にする。
+- 時期は v0.20.0 の前とする。それまでのしのぎは案 A（prj-0002 は main の取り込みで設定を prj-0002 側から採る）とする。
 
 ## 5. 採択理由
 
-- _TODO_: 判断根拠を記載する。
+- 原因（プロダクトとプロジェクトの文書が同じリポジトリに同居し、main に prj-0001 だけが入り、prj-0002 の develop に prj-0001 の古い写しと別の設定が残る）を根から無くせる。SpecDojo が既定とする別リポジトリ構成を自分で使える。
+- 古い名前を作り直さないため、公開済みの npm（〜0.14.0）の `repository`・`bugs` と既存の clone が壊れない（GitHub は古い名前で新しいリポジトリを作ると改名の転送を止める）。
+- `specdojo-cli` を実行の記録の混じらない状態で始められる。過去の履歴は archive の側で引ける。
+- docs-lint・docs-site は CLI の検査・文書の規約・同時の公開でつながるため CLI と一緒に置く。拡張は CLI とのコードの依存が無く、公開先と依存の制約も別のため後で分けられる。
+- PJR-PEZN（2026-12-01）の「プロジェクトの文書を v0.20.0 の前にプロジェクトリポジトリへ移す」決定と向きが合う。2026-12-06 時点で今のリポジトリは star・fork・開いている issue が 0 で、移す手間が小さい。
 
 ## 6. 承認
 
-| 項目     | 内容   |
-| -------- | ------ |
-| 決定者   | _TODO_ |
-| 決定日   | _TODO_ |
-| 承認方式 | _TODO_ |
-| 証跡     | _TODO_ |
+| 項目     | 内容                                                                         |
+| -------- | ---------------------------------------------------------------------------- |
+| 決定者   | indie                                                                        |
+| 決定日   | 2026-12-06                                                                   |
+| 承認方式 | commit                                                                       |
+| 証跡     | オーケストレーターとの対話での承認（2026-12-06）と、本項目の close の commit |
 
 - 承認方式は `commit` または `PR` を記載する。`PR` の場合は証跡に PR URL と merge SHA を本文テキストで記載する。
-- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。
+- 不可逆・高リスク・framework schema 破壊的変更に該当する決定は `PR` 方式で承認する。本決定は今のリポジトリを残して移すため戻せる。
 
 ## 7. 影響範囲とフォローアップ
 
-| 項目       | 内容   |
-| ---------- | ------ |
-| 影響範囲   | _TODO_ |
-| 必要な対応 | _TODO_ |
-| 追跡先     | _TODO_ |
+| 項目       | 内容                                                                                                                                                  |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 影響範囲   | リポジトリの構成、CI・hook・公開の workflow、文書サイト、npm の trusted publishing、`package.json` の `repository`・`bugs`、利用する project の参照先 |
+| 必要な対応 | PJR-PEZN の移行の前の todo の案 B〜G をこの構成に合わせて起票して進める（A は PJR-KGZY で済み）。利用する project への周知は PJR-XDAY の仕組みで行う  |
+| 追跡先     | PJR-PEZN の案 B〜G から起票する todo（起票後にここへ足す）、PJR-XDAY                                                                                  |
 
 ## 8. 関連ドキュメント
 
