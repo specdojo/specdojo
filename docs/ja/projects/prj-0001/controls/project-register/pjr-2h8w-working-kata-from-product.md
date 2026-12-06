@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-2h8w-working-kata-from-product
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T06:30:59Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T08:19:21Z"
+  conclusion: repos に本体を宣言すると、型と plan の資源を利用リポジトリ→本体の作業版→npm 同梱の順に解決し、plan・grade・型の保守・起票が作業版を使い、npm 同梱版を対象にする保守を止めるようにした。権限は宣言したリポジトリのタスクの worktree と targets に限られ、設定は変えない。構成のガイドの opencode の記述を実装に合わせた
   derived_from:
     - PJR-DK3Q
 ---

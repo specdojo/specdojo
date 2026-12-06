@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-9kf7-contracts-inventory
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T06:41:36Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T08:19:32Z"
+  conclusion: 約束ごと 11 種の一覧（schema・移行の道・区分の案）、互換の名前 11 件、英語の文書の構造の 3 案（推奨は日本語を正本とし docs/en を同じ id・同じ相対パスの翻訳にする案 A、v0.20.0 の範囲は入口・設定とコマンドのリファレンス・kata のガイド・standards の要点まで）を個票の対応結果にまとめた。PJR-XFVY の材料にする
   derived_from:
     - PJR-XFVY
 ---
