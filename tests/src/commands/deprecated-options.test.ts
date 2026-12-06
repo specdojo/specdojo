@@ -170,7 +170,7 @@ describe("grade run --stage-1-executor", () => {
 
 describe("init --devcontainer-preset", () => {
   it.each(["none", "-"])("warns that %s is replaced by minimal", async (preset) => {
-    const { collectInitAnswers } = await import("../../../src/commands/init.js");
+    const { collectInitAnswers } = await import("../../../src/init/init.js");
 
     await expect(
       collectInitAnswers({ yes: true, devcontainer: true, devcontainerPreset: preset }),
@@ -181,7 +181,7 @@ describe("init --devcontainer-preset", () => {
   });
 
   it("does not warn for minimal", async () => {
-    const { collectInitAnswers } = await import("../../../src/commands/init.js");
+    const { collectInitAnswers } = await import("../../../src/init/init.js");
 
     await collectInitAnswers({ yes: true, devcontainer: true, devcontainerPreset: "minimal" });
 

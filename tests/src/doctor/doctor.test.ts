@@ -4,7 +4,7 @@ import {
   runDoctorChecks,
   type CommandRunner,
   type DoctorContext,
-} from "../../../src/commands/doctor.js";
+} from "../../../src/doctor/doctor.js";
 
 function context(installed: Record<string, string>, overrides: Partial<DoctorContext> = {}) {
   const run: CommandRunner = (command, args) => {

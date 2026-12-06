@@ -3,10 +3,8 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { Command } from "commander";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  AGENT_RUN_RATE_LIMIT_EXIT_CODE,
-  registerAgentCommands,
-} from "../../../src/commands/agent.js";
+import { registerAgentCommands } from "../../../src/commands/agent.js";
+import { AGENT_RUN_RATE_LIMIT_EXIT_CODE } from "../../../src/exec/agent-plan.js";
 
 const originalCwd = process.cwd();
 const projectEnvKeys = [

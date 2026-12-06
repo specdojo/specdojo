@@ -8,7 +8,7 @@ import {
   integrationTestArgs,
   parseVitestJsonReport,
   renderNightlyIntegrationReport,
-} from "../../../src/commands/nightly-integration-tests.js";
+} from "../../../src/orchestrator/nightly-integration-tests.js";
 
 const report = JSON.stringify({
   testResults: [

@@ -11,7 +11,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { resolveIntegrationTestRoot } from "../../../src/commands/nightly-integration-tests.js";
+import { resolveIntegrationTestRoot } from "../../../src/orchestrator/nightly-integration-tests.js";
 import {
   completeJobRun,
   deriveJobState,

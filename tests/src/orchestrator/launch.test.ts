@@ -9,7 +9,7 @@ import {
   resolveOrchestratorLaunch,
   runOrchestratorLaunch,
   type OrchestratorLaunch,
-} from "../../../src/commands/orchestrator.js";
+} from "../../../src/orchestrator/launch.js";
 import { claudeRulePath } from "../../../src/exec/task-repos.js";
 import { antigravityPermissionPath, resolvedSlashPath } from "../../helpers/platform-path.js";
 

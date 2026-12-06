@@ -5,14 +5,14 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { remark } from "remark";
 import { describe, expect, it, vi } from "vitest";
+import { registerNightOrchestratorCommand } from "../../../src/commands/night-orchestrator.js";
 import {
   consecutiveFailureCount,
   parseRegisterRunSummary,
   renderNightReport,
-  registerNightOrchestratorCommand,
   requiresDerivedApproval,
   selectApprovedNightItems,
-} from "../../../src/commands/night-orchestrator.js";
+} from "../../../src/orchestrator/night.js";
 import type { PjrItem } from "../../../src/register/register.js";
 import { GIT_LOCAL_ENV_VARS } from "../../../src/shared/git-environment.js";
 import { EXEC_RUN_LOCK_TOKEN_ENV } from "../../../src/exec/run/lock.js";

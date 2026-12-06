@@ -15,21 +15,29 @@ const sharedRules = {
 };
 
 const srcFeatureDirectories = [
+  "agent",
+  "build",
   "catalog",
   "commands",
   "dashboard",
   "deliverable",
   "devcontainer",
   "docs",
+  "doctor",
   "exec",
+  "git",
   "grade",
+  "init",
   "job",
   "kata",
+  "orchestrator",
   "project",
   "register",
   "review",
   "routine",
   "schedule",
+  "update",
+  "watch",
 ];
 const srcFeatureImportRegex = `^(?:\\.\\./)+(?:${srcFeatureDirectories.join("|")})(?:/|$)|^(?:\\.\\./)+specdojo(?:\\.js)?$`;
 const cliImportRegex = "^(?:\\.\\./)+(?:commands(?:/|$)|specdojo(?:\\.js)?$)";
@@ -136,6 +144,26 @@ export default tseslint.config(
         "error",
         {
           patterns: [cliImportPattern],
+        },
+      ],
+    },
+  },
+
+  // src/commands only wires the CLI: option definitions and calls into feature functions.
+  // File, process, and network I/O belong to the feature directories (PJR-CVP6).
+  {
+    files: ["src/commands/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^node:",
+              message:
+                "src/commands only registers commands; move Node.js I/O into a feature directory.",
+            },
+          ],
         },
       ],
     },

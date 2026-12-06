@@ -1,0 +1,38 @@
+`src/commands/` の処理を機能ごとのディレクトリへ移し、`src/commands/` はコマンドの登録（オプションの定義と機能の関数の呼び出し）だけにしました。動きは変えていません。`npm run lint:ts`・`npm run typecheck`・`npm run test:unit`・`npm run test:integration` は親の runner がこのあと流すため、まだ通ったかは分かりません。
+
+**移した先**
+- `init.ts` → `src/init/init.ts`
+- `build.ts`・`build-freshness.ts` → `src/build/build.ts`・`src/build/freshness.ts`
+- `watch.ts` → `src/watch/watch.ts`
+- `git.ts`・`guarded-push.ts` → `src/git/`
+- `orchestrator.ts`・`night-orchestrator.ts`・`orchestrator-handoff.ts`・`nightly-integration-tests.ts`・`watch-scan.ts` → `src/orchestrator/`（`launch.ts`・`night.ts`・`handoff.ts` ほか）
+- `doctor.ts` → `src/doctor/doctor.ts`
+- `agent.ts` の処理 → `src/agent/agent.ts`（新設）。`src/orchestrator/` を使うため、`src/exec/` に置くと循環します。
+- `update.ts` の処理 → `src/update/command.ts`
+- `where.ts` と `cli-program.ts` はもともと登録だけなので残しました。
+- 新しくできた依存は `src/agent/` → `src/orchestrator/` と `src/doctor/` → `src/init/` の 2 つだけで、循環は増えていません。
+
+**ESLint の規則**
+- `src/commands/**` から `node:` のモジュールを import すると error にする規則を足しました。入出力が `src/commands/` に戻ってくると検出されます。試しのファイルを置いて error になることを確かめ、そのファイルは消しました。
+- `src/shared/` が import してはならない機能の一覧に、新しいディレクトリ 8 つを足しました。
+- `.github/instructions/typescript.instructions.md` にこの規則を 1 行で書きました。
+
+**頼まれていない変更が 1 つ**: `.prettierignore` の `build` を `/build` にしました。もとのままだと `src/build/` と `tests/src/build/` も整形の対象から外れていたためです。
+
+**テスト**
+- 処理を確かめるテストは `tests/src/build/`・`git/`・`init/`・`orchestrator/`・`doctor/` へ移しました。
+- コマンドの登録を CLI として確かめるテスト（`agent`・`build`・`deprecated-options`・`where`）は `tests/src/commands/` に残しました。
+- `tests/vscode-markdown-table.test.ts` は `tests/packages/vscode-specdojo/markdown-table.test.ts` へ移しました。
+
+**確かめたこと**
+- 移す前（HEAD から取り出したコード）と後で、19 のコマンド・サブコマンドの `--help` の出力が一致しました。
+- 関係する単体テスト 26 ファイル 425 件が通りました。
+- `tsc --noEmit`（src と tests）と、変えたディレクトリへの ESLint はエラー 0 件です。警告 2 件は `src/shared/` にもとからあるものです。
+- `check:src-imports`・`validate:history-links`・markdownlint・`prettier --check` も通りました。
+- 個票の作業内容と対応結果を埋めました。CHANGELOG は「無し」と書いています。
+
+**判断が要ること**: 成果物カタログの `evidence_refs`（`dct-data-flow.yaml` 5 か所、`dct-test-specs.yaml` 3 か所）と、product の文書 5 つ（`bps-init-*`・`bps-derived-*`・`bdd-worktree-branch.yaml`）は、まだ旧パス（`src/commands/init.ts` など）を指しています。旧パスのファイルは登録として残るので `catalog validate` は通りますが、処理の本体は移した先にあります。このタスクの範囲外として変えていないので、付け替えるか決めてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Moved the logic in src/commands (init, build, build-freshness, watch, git, guarded-push, orchestrator, night-orchestrator, orchestrator-handoff, nightly-integration-tests, watch-scan, doctor, and the agent and update actions) into feature directories (src/init, src/build, src/watch, src/git, src/orchestrator, src/doctor, src/agent, src/update). src/commands now only registers commands. Added an ESLint rule that forbids `node:` imports in src/commands, added the new feature directories to the src/shared restriction, moved the tests to match, and moved the vscode test to tests/packages/vscode-specdojo. `--help` output for 19 commands matches HEAD, and the 425 affected unit tests pass. lint:ts, typecheck, test:unit and test:integration are left to the parent runner. The ticket's work table and results are filled in; CHANGELOG: none.","handoff":["The catalog `evidence_refs` (dct-data-flow.yaml 5 places, dct-test-specs.yaml 3 places) and the product documents bps-init-required, bps-init-optional, bps-derived-standalone, bps-derived-project-scoped and bdd-worktree-branch.yaml still point to the old paths (src/commands/init.ts, build.ts, build-freshness.ts, orchestrator.ts, watch.ts, guarded-push.ts). Those files remain as registration-only modules, so catalog validate passes, but the logic now lives in src/init, src/build, src/orchestrator, src/watch and src/git. They were left unchanged as outside this task's scope; decide whether to repoint them.","Changed .prettierignore from `build` to `/build`, because the old pattern also excluded src/build and tests/src/build from formatting.","CHANGELOG: none (no user-visible command, option or output changed). This is recorded in the ticket's results as well.","Row 5 of the ticket's work table (npm test equivalents and lint:ts) stays open until the parent runner's validations confirm it."],"validations":[{"command":"npx tsc --noEmit -p tsconfig.test.json","status":"passed","summary":"No type errors in src and tests (iteration check; the parent typecheck is authoritative)"},{"command":"npx eslint src/agent src/build src/commands src/doctor src/git src/init src/orchestrator src/update src/watch src/shared tests/src/build tests/src/commands tests/src/doctor tests/src/git tests/src/init tests/src/orchestrator tests/packages/vscode-specdojo","status":"passed","summary":"0 errors; 2 warnings already present in src/shared. A probe file confirmed the new src/commands `node:` import rule reports an error; the probe was removed"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/build tests/src/commands tests/src/doctor tests/src/git tests/src/init tests/src/orchestrator tests/packages/vscode-specdojo tests/src/notice tests/src/shared/reference-directories.test.ts tests/src/shared/command-stability.test.ts tests/src/cli-verb-taxonomy.test.ts tests/src/register/dependency.test.ts tests/src/update","status":"passed","summary":"26 files, 425 tests passed"},{"command":"node tmp/cvp6/help.mjs (compare --help of HEAD src vs working tree)","status":"passed","summary":"--help output of 19 commands and subcommands is identical before and after the move"},{"command":"npm run check:src-imports","status":"passed","summary":"src runtime imports are declared in dependencies"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0 after updating the pjr-cvp6 ticket"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-cvp6-commands-logic-to-features.md .github/instructions/typescript.instructions.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --check (changed src, tests, eslint.config.js, ticket, instructions)","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npm run validate:catalog","status":"not_applicable","reason":"No deliverable under docs/ja/projects was changed except the register ticket; the catalog YAML files were not edited. A manual catalog validate run showed only existing warnings"}]}
+</specdojo_executor_evidence>

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { runGuardedPush } from "../../../src/commands/guarded-push.js";
+import { runGuardedPush } from "../../../src/git/guarded-push.js";
 import { executeAgent } from "../../../src/exec/run/agent.js";
 import { spawnAgent } from "../../../src/exec/trial-core.js";
 import { registerLifecyclePoolPath } from "../../../src/register/lifecycle-lock.js";

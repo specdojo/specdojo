@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { resolveOrchestratorLaunch } from "../../../src/commands/orchestrator.js";
+import { resolveOrchestratorLaunch } from "../../../src/orchestrator/launch.js";
 import { resolveProductRepos } from "../../../src/exec/task-repos.js";
 import {
   formatConfigShow,

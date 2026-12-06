@@ -4,12 +4,8 @@ import { basename, join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { load } from "js-yaml";
 import { Command } from "commander";
-import {
-  collectInitAnswers,
-  registerInitCommand,
-  runInit,
-  type InitPrompter,
-} from "../../../src/commands/init.js";
+import { registerInitCommand } from "../../../src/commands/init.js";
+import { collectInitAnswers, runInit, type InitPrompter } from "../../../src/init/init.js";
 import { loadExecDefaultsConfig, resolveMemberCommand } from "../../../src/exec/agent-config.js";
 import {
   loadMemberRoster,
