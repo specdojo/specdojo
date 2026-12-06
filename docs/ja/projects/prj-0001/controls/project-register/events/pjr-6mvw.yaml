@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_857577894b7e48a7a7798513bea5cf07
+  ts: "2026-12-06T22:27:00Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 移す前の再監査
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 移す前に Fable でもう一度監査する
+    - field: description
+      from: ""
+      to: specdojo-cli・specdojo-specdojo・specdojo-vscode へ移す直前に、PJR-R2R4 とは別のモデル（Fable）でもう一度監査する。R2R4 の後に入った記録の移行・`lib/` への移動・`src/commands` の整理・archive から trash への移動と、B1〜B4（PJR-AV74・PJR-8FC9・PJR-AR0N・PJR-GYVS）の後の最終の形を対象にする。
+    - field: input
+      from: ""
+      to: '["利用者が 2026-12-07 に、移す前に Fable でもう一度監査することを承認した（案 A: B1〜B4 の統合の後、担当 DEV・期限 12/8、実行は fable-executor）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-07"
+    - field: due
+      from: ""
+      to: "2026-12-08"
+    - field: derived_from
+      from: ""
+      to: '["PJR-R2R4"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS"]'

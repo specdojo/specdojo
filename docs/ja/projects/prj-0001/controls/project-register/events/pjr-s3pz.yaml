@@ -180,3 +180,16 @@
       from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP"]'
       to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS"]'
   previous_event_id: reg_c0ae66d541c74ba397e514649a6810db
+- v: 1
+  id: reg_12982ab381994092b3359ef8d1123e38
+  ts: "2026-12-06T22:27:16Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: Fable の再監査 6MVW を前提に足す
+  changes:
+    - field: depends_on
+      from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS"]'
+      to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW"]'
+  previous_event_id: reg_8afc855192af496fbb9e9e1c128c7fc5
