@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-R2R4",
+  "run_id": "PJR-R2R4-20261206T125314Z-f566b513",
+  "updated_at": "2026-12-06T13:26:42.352Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "carbon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-06T12:54:40.688Z",
+      "completed_at": "2026-12-06T13:25:44.836Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-R2R4/20261206T125314Z-f566b513/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-06T13:25:51.107Z",
+      "completed_at": "2026-12-06T13:25:51.107Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-R2R4/20261206T125314Z-f566b513/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "carbon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-06T12:53:51.557Z",
+      "completed_at": "2026-12-06T12:54:40.686Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "carbon-executor",
+      "attempts": 1,
+      "started_at": "2026-12-06T13:26:22.134Z",
+      "completed_at": "2026-12-06T13:26:42.352Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-R2R4/20261206T125314Z-f566b513/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-R2R4/20261206T125314Z-f566b513/result.md"
+  }
+}
