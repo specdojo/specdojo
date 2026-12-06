@@ -16,7 +16,8 @@ const addFormats = addFormatsModule.default;
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 const schemaDir = join(repoRoot, "docs", "specdojo", "schemas", "v1");
 const schemaPath = join(schemaDir, "sch-strategy.schema.yaml");
-const scheduleDir = join(repoRoot, "docs", "ja", "projects", "prj-0001", "schedule");
+// project の文書は specdojo-specdojo に移るため、tests/fixtures/ に写した strategy を読む（PJR-AV74）。
+const scheduleDir = join(repoRoot, "tests", "fixtures", "project-docs", "prj-0001", "schedule");
 
 type JsonObject = Record<string, unknown>;
 type StrategyFixture = JsonObject & {
@@ -49,7 +50,7 @@ function firstPhase(strategy: StrategyFixture): Record<string, unknown> {
 describe("sch-strategy.schema.yaml agent_pipeline", () => {
   const validate = compileStrategySchema();
 
-  it("keeps existing strategy files valid when agent_pipeline is omitted", () => {
+  it("keeps the fixture strategy files valid when agent_pipeline is omitted", () => {
     const strategyPaths = readdirSync(scheduleDir)
       .filter((entry) => /^sch-strategy-.*\.ya?ml$/.test(entry))
       .map((entry) => join(scheduleDir, entry));

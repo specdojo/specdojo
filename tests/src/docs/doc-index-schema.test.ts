@@ -97,11 +97,14 @@ describe("doc-index.schema.yaml", () => {
         "utf8",
       ),
     ) as { required: string[]; properties: Record<string, unknown> };
-    const extensionSource = readFileSync(
-      join(process.cwd(), "packages", "vscode-specdojo", "src", "extension.ts"),
-      "utf8",
-    );
-    const readKeys = [...extensionSource.matchAll(/\bdata\.(\w+)/g)].map((match) => match[1]);
+    // 拡張のソースは別リポジトリへ移るため、拡張が読むキーは fixture を正とする（PJR-AV74）。
+    // fixture と拡張のソースの一致は tests/packages/vscode-specdojo/doc-index-contract.test.ts が確かめる。
+    const { keys: readKeys } = JSON.parse(
+      readFileSync(
+        join(import.meta.dirname, "..", "..", "fixtures", "doc-index", "extension-read-keys.json"),
+        "utf8",
+      ),
+    ) as { keys: string[] };
 
     expect(readKeys).toContain("entries");
     for (const key of readKeys) expect(schema.properties).toHaveProperty(key);
