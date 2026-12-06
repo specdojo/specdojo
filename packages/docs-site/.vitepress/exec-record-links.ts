@@ -1,5 +1,6 @@
 import { posix as path } from "node:path";
 import { isExecPlanLink, isExecResultLink } from "./exec-record-paths.js";
+import { isTrashedSitePath } from "./trash-paths.js";
 
 export type GitHubSource = {
   repositoryUrl: string;
@@ -22,6 +23,11 @@ function isExecPlanOrResultPath(repositoryPath: string): boolean {
     repositoryPath.endsWith(".md") &&
     (isExecPlanLink(repositoryPath) || isExecResultLink(repositoryPath))
   );
+}
+
+// サイトに出さない文書（plan / result と trash/ の旧文書）は GitHub のファイル表示へ付け替える。
+function isSourceOnlyPath(repositoryPath: string): boolean {
+  return isExecPlanOrResultPath(repositoryPath) || isTrashedSitePath(repositoryPath);
 }
 
 function githubBlobUrl(repositoryPath: string, source: GitHubSource): string {
@@ -58,7 +64,7 @@ export function rewriteExecRecordMarkdownHref(
   if (!match || match[1] === "") return href;
 
   const repositoryPath = toRepositoryPath(currentRelPath, match[1]);
-  if (!repositoryPath || !isExecPlanOrResultPath(repositoryPath)) return href;
+  if (!repositoryPath || !isSourceOnlyPath(repositoryPath)) return href;
 
   return `${githubBlobUrl(repositoryPath, source)}${match[2] ?? ""}`;
 }
@@ -76,7 +82,7 @@ export function resolveExecRecordWikilink(
   const entry = docIndex[id];
   if (!entry) return undefined;
   const repositoryPath = stripEntryLineSuffix(entry).replace(/\\/g, "/").replace(/^\.\//, "");
-  if (!isExecPlanOrResultPath(repositoryPath)) return undefined;
+  if (!isSourceOnlyPath(repositoryPath)) return undefined;
 
   return {
     displayText,

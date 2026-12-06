@@ -3,7 +3,7 @@ import { AGENT_ROLE_ENV } from "../shared/agent-role.js";
 import { trackExecutor } from "./validation-metrics.js";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 import {
   agentProtectedConfigViolation,
   captureAgentProtectedConfigSnapshot,
@@ -112,6 +112,8 @@ export type AgentTrialRecord = {
 export type AgentComparisonRecord = {
   schema_version: 1;
   comparison_id: string;
+  /** Comparison id before the record was moved to `exec/trials/<item ID>/<UTC>-<rand>/`. */
+  legacy_comparison_id?: string;
   project_id: string;
   task_id: string;
   status: "active" | "adopted" | "discarded";
@@ -311,14 +313,6 @@ export function repoRelative(repoRoot: string, path: string): string {
     throw new Error(`Path is outside repository root: ${path}`);
   }
   return value.split(sep).join("/");
-}
-
-export function comparisonDir(executionPath: string, comparisonId: string): string {
-  return join(executionPath, "exec", "trials", safeSlug(comparisonId));
-}
-
-export function comparisonPath(executionPath: string, comparisonId: string): string {
-  return join(comparisonDir(executionPath, comparisonId), "comparison.json");
 }
 
 export function writeComparison(path: string, value: AgentComparisonRecord): void {

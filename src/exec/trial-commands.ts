@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { readPlanFile } from "../shared/plan-conventions.js";
 import { copyFileSync, existsSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -50,8 +49,6 @@ import {
   buildComparisonRecord,
   buildTrialBaseValidation,
   classifyReporterFailure,
-  comparisonDir,
-  comparisonPath,
   configuredWorktreeBase,
   hasValidExecutorEnvelope,
   parsePositiveInteger,
@@ -71,6 +68,13 @@ import {
   type TrialRecordOptions,
   type TrialRunOptions,
 } from "./trial-core.js";
+import {
+  comparisonPath,
+  isComparisonId,
+  newComparisonId,
+  resolveComparisonPath,
+  trialRecordDir,
+} from "./trial-layout.js";
 
 async function runOneTrial(params: {
   record: AgentComparisonRecord;
@@ -116,9 +120,7 @@ async function runOneTrial(params: {
       {
         label: `${params.record.task_id} (${trial.trial_id})`,
         metricsPath: join(
-          comparisonDir(params.executionPath, params.record.comparison_id),
-          "trials",
-          trial.trial_id,
+          trialRecordDir(dirname(params.recordPath), trial.trial_id),
           "parent-validation-metrics.jsonl",
         ),
       },
@@ -155,11 +157,7 @@ async function runOneTrial(params: {
     evidence: evidenceRecorded.evidence,
     failureOutputs: parentValidationFailureOutputs,
   });
-  const centralizedEvidenceDir = join(
-    comparisonDir(params.executionPath, params.record.comparison_id),
-    "trials",
-    trial.trial_id,
-  );
+  const centralizedEvidenceDir = trialRecordDir(dirname(params.recordPath), trial.trial_id);
   ensureDir(centralizedEvidenceDir);
   const centralizedEvidencePath = join(centralizedEvidenceDir, "evidence.json");
   evidenceRecorded.evidence.log_refs = evidenceRecorded.evidence.log_refs.map((ref) => {
@@ -338,11 +336,15 @@ async function runTrials(opts: TrialRunOptions): Promise<void> {
   }
   const { agents, pairs } = resolveTrialDefinitions(opts);
   const parallel = parsePositiveInteger(opts.parallel ?? "1", "--parallel");
-  const comparisonId = safeSlug(
-    opts.comparison?.trim() ||
-      `${identity.taskId}-${new Date().toISOString()}-${randomUUID().slice(0, 8)}`,
-  );
-  const recordPath = comparisonPath(paths.executionPath, comparisonId);
+  const createdAt = new Date().toISOString();
+  const requestedComparison = opts.comparison?.trim();
+  if (requestedComparison && !isComparisonId(requestedComparison)) {
+    throw new Error(
+      `--comparison must be <UTC>-<8 hex digits> (for example 20261206T120332Z-314db765): ${requestedComparison}`,
+    );
+  }
+  const comparisonId = requestedComparison || newComparisonId(createdAt);
+  const recordPath = comparisonPath(paths.executionPath, identity.taskId, comparisonId);
   if (existsSync(recordPath)) throw new Error(`Comparison already exists: ${comparisonId}`);
   const worktreeBase = resolveWorktreeBase(
     repoRoot,
@@ -404,7 +406,7 @@ async function runTrials(opts: TrialRunOptions): Promise<void> {
     comparisonId,
     projectId,
     taskId: identity.taskId,
-    createdAt: new Date().toISOString(),
+    createdAt,
     baseCommit,
     baseValidation,
     planPath: planRepoPath,
@@ -476,7 +478,11 @@ function resolveRecord(opts: TrialRecordOptions): {
 } {
   const paths = resolveProjectPaths({ project: opts.project });
   activateResolvedProjectPaths(paths);
-  const path = comparisonPath(paths.executionPath, opts.comparison);
+  const path = resolveComparisonPath(
+    paths.executionPath,
+    opts.comparison,
+    (candidate) => readComparison(candidate).legacy_comparison_id,
+  );
   return { record: readComparison(path), path, repoRoot: specdojoRootDir() };
 }
 
@@ -649,6 +655,9 @@ function commandError(error: unknown): void {
   process.exitCode = 1;
 }
 
+const COMPARISON_OPTION_HELP =
+  "Comparison id (<UTC>-<rand>, <item ID>/<UTC>-<rand>, or an id recorded before PJR-4N8Z)";
+
 export function registerExecTrialCommands(exec: Command): void {
   const trial = exec
     .command("trial", { hidden: true })
@@ -664,7 +673,10 @@ export function registerExecTrialCommands(exec: Command): void {
     )
     .option("--reporter-by <nickname>", "Shared reporter agent used to assess structured output")
     .option("--base <revision>", "Commit used as the trial worktree start point (default: HEAD)")
-    .option("--comparison <id>", "Stable comparison id (generated when omitted)")
+    .option(
+      "--comparison <id>",
+      "Comparison id in the <UTC>-<8 hex digits> form (generated when omitted)",
+    )
     .option("--parallel <n>", "Maximum concurrent trials", "1")
     .option("--worktree-base <path>", "Override worktree base directory")
     .option("--exec-defaults <path>", "Path to exec-defaults.yaml")
@@ -679,7 +691,7 @@ export function registerExecTrialCommands(exec: Command): void {
   trial
     .command("status")
     .requiredOption("--project <projectId>", "Project id")
-    .requiredOption("--comparison <id>", "Comparison id")
+    .requiredOption("--comparison <id>", COMPARISON_OPTION_HELP)
     .action((opts: TrialRecordOptions) => {
       try {
         statusTrials(opts);
@@ -690,7 +702,7 @@ export function registerExecTrialCommands(exec: Command): void {
   trial
     .command("rate")
     .requiredOption("--project <projectId>", "Project id")
-    .requiredOption("--comparison <id>", "Comparison id")
+    .requiredOption("--comparison <id>", COMPARISON_OPTION_HELP)
     .requiredOption("--trial <idOrAgent>", "Trial id or agent nickname")
     .option("--judgment-quality <1-5>", "Human judgment-quality rating")
     .option("--writing-quality <1-5>", "Human writing-quality rating")
@@ -706,7 +718,7 @@ export function registerExecTrialCommands(exec: Command): void {
   trial
     .command("adopt")
     .requiredOption("--project <projectId>", "Project id")
-    .requiredOption("--comparison <id>", "Comparison id")
+    .requiredOption("--comparison <id>", COMPARISON_OPTION_HELP)
     .requiredOption("--trial <idOrAgent>", "Succeeded trial to merge")
     .option("--dry-run", "Print adopt/discard actions", false)
     .action((opts: TrialAdoptOptions) => {
@@ -719,7 +731,7 @@ export function registerExecTrialCommands(exec: Command): void {
   trial
     .command("discard")
     .requiredOption("--project <projectId>", "Project id")
-    .requiredOption("--comparison <id>", "Comparison id")
+    .requiredOption("--comparison <id>", COMPARISON_OPTION_HELP)
     .action((opts: TrialRecordOptions) => {
       try {
         discardTrials(opts);
