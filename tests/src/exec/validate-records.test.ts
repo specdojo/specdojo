@@ -308,6 +308,60 @@ describe("run record layout audit", () => {
     );
   });
 
+  it("accepts an old Job run holding only job-run.json that points at a trial in another directory", () => {
+    const f = fixture();
+    const item = join(f.executionPath, "runs", "job", "job-grade-kata");
+    const trial = join(item, "20260908T132818016Z-0c80e6ee");
+    f.write(join(trial, "plan.md"));
+    f.write(join(trial, "result.md"));
+    f.write(join(trial, "evidence.json"));
+    const resultRef = "runs/job/job-grade-kata/20260908T132818016Z-0c80e6ee/result.md";
+    const writeState = (run: string, state: Record<string, unknown>) => {
+      const path = join(item, run, "job-run.json");
+      f.write(path, JSON.stringify(state));
+      return path;
+    };
+    writeState("20260908T132015Z-af81b6da6930", {
+      plan_ref: "runs/job/job-grade-kata/20260908T132818016Z-0c80e6ee/plan.md",
+      result_ref: resultRef,
+    });
+    writeState("20260908T133429Z-3af1683afadd", { attempts: [{ result_ref: resultRef }] });
+    // Without a reference to an existing trial elsewhere, the run still lacks its records.
+    const unreferenced = writeState("20260909T145142Z-f1b984254569", { state: "failed" });
+    const missingRef = writeState("20260910T070000Z-e70a4c501f50", {
+      result_ref: "runs/job/job-grade-kata/20260101T000000Z-00000000/result.md",
+    });
+    const selfRef = writeState("20260911T070000Z-7a191fc49921", {
+      result_ref: "runs/job/job-grade-kata/20260911T070000Z-7a191fc49921/result.md",
+    });
+
+    expect(f.check().map((issue) => [issue.path, issue.reason])).toEqual(
+      [unreferenced, missingRef, selfRef].flatMap((state) =>
+        ["evidence.json", "plan.md", "result.md"].map((name) => [
+          slashRelative(f.repoRoot, join(dirname(state), name)),
+          "missing",
+        ]),
+      ),
+    );
+  });
+
+  it("does not accept a state-only directory outside the job origin", () => {
+    const f = fixture();
+    const trial = runRecordPaths(f.executionPath, "register", "PJR-OLD", "run-1");
+    f.write(trial.plan);
+    f.write(trial.result);
+    f.write(trial.evidence);
+    const other = runRecordPaths(f.executionPath, "register", "PJR-OLD", "run-2");
+    f.write(
+      join(other.directory, "job-run.json"),
+      JSON.stringify({ result_ref: "runs/register/PJR-OLD/run-1/result.md" }),
+    );
+
+    expect(f.check().map((issue) => issue.path)).toEqual(
+      [other.evidence, other.plan, other.result].map((path) => slashRelative(f.repoRoot, path)),
+    );
+  });
+
   it("exec validate --records-only accepts a stopped run and rejects a succeeded run without evidence", async () => {
     const f = fixture();
     for (const key of envKeys) delete process.env[key];

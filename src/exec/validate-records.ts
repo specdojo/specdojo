@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
+import { JOB_RUN_STATE_FILE } from "../job/run-state.js";
 import { readSpecdojoNamespace } from "../shared/frontmatter-namespace.js";
 import { gitEnvironment } from "../shared/git-environment.js";
 import { runRecordLocation, runRecordsDirectory } from "../shared/run-records.js";
@@ -82,6 +83,16 @@ export function missingRunRecords(
     hasSiblingPair(executionPath, directory, isFile, itemHasPair)
   )
     return [];
+  // A Job run older than PJR-NKM7 kept each trial in its own run directory, so its migrated
+  // directory holds only the Job state that points at those trials.
+  if (
+    !exists(paths.plan) &&
+    !exists(paths.result) &&
+    !exists(paths.state) &&
+    !exists(paths.evidence) &&
+    referencesTrialElsewhere(executionPath, directory, isFile)
+  )
+    return [];
   // A run that stopped before integration has no evidence by design (PJR-FWBW).
   if (
     options.acceptStoppedRuns &&
@@ -99,6 +110,50 @@ export function missingRunRecords(
   return (human ? [paths.result] : [paths.plan, paths.result, paths.evidence]).filter(
     (path) => !isFile(path),
   );
+}
+
+/**
+ * Whether `directory` is a Job run whose `job-run.json` names a plan or result that exists in
+ * another run directory of the same Job (PJR-NKM7). Malformed state is not one.
+ */
+function referencesTrialElsewhere(
+  executionPath: string,
+  directory: string,
+  isFile: (path: string) => boolean,
+): boolean {
+  const runs = resolve(runRecordsDirectory(executionPath));
+  if (relative(runs, directory).split(/[\\/]/)[0] !== "job") return false;
+  const statePath = join(directory, JOB_RUN_STATE_FILE);
+  if (!isRegularFile(statePath)) return false;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(statePath, "utf8"));
+  } catch {
+    return false;
+  }
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return false;
+  const state = parsed as Record<string, unknown>;
+  const attempts = Array.isArray(state.attempts) ? (state.attempts as unknown[]) : [];
+  const refs = [
+    state.plan_ref,
+    state.result_ref,
+    ...attempts.map((attempt) =>
+      typeof attempt === "object" && attempt !== null && !Array.isArray(attempt)
+        ? (attempt as Record<string, unknown>).result_ref
+        : undefined,
+    ),
+  ].filter((ref): ref is string => typeof ref === "string" && ref.length > 0);
+  const item = resolve(dirname(directory));
+  return refs.some((ref) => {
+    const target = resolve(executionPath, ref);
+    const trial = dirname(target);
+    return (
+      dirname(trial) === item &&
+      trial !== resolve(directory) &&
+      runRecordLocation(executionPath, trial) !== undefined &&
+      isFile(target)
+    );
+  });
 }
 
 function hasSiblingPair(

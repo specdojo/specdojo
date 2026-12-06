@@ -75,6 +75,7 @@ specdojo exec validate --project <project-id> --records-only
 
 - evidence 導入前: `plan.md` と `result.md` がそろい、`pipeline-state.json` と `evidence.json` がない run。
 - 移行で plan・result を集約した先行試行: `pipeline-state.json` と `evidence.json` があり、plan・result が両方なく、同じ出どころ・項目の別 run に plan・result の対がある run。
+- 試行の記録が別のディレクトリにある昔の Job の run: `runs/job/` 配下で `job-run.json` だけがあり、その `plan_ref`・`result_ref`・`attempts[].result_ref` のいずれかが同じ Job の別 run にある既存のファイルを指す run。PJR-NKM7 より前は試行ごとに run のディレクトリが分かれていたため、状態の JSON を移すとこの形になります。状態の JSON は run ID から引くため、試行のディレクトリへは移しません。
 - 止まって統合されなかった run: `plan.md`・`result.md`・`pipeline-state.json` がそろい、`evidence.json` がなく、`pipeline-state.json` のいずれかの段が `blocked` か `failed` で、`running` の段がない run。state が読めない・形が違う場合は除外しません。
 - 旧配置: `execution/exec/plans/`・`results/`・`evidence/` 配下。evidence や対になる記録がなくても検査対象から外します。
 

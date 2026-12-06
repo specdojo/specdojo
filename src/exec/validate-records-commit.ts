@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
+import { JOB_RUN_STATE_FILE } from "../job/run-state.js";
 import { gitEnvironment } from "../shared/git-environment.js";
 import { checkExecEventRecord, EXEC_EVENTS_SUBDIRECTORY } from "./event-records.js";
 import { type RecordLayoutIssue, validateRunRecordLayout } from "./validate-records.js";
@@ -9,7 +10,8 @@ import { type RecordLayoutIssue, validateRunRecordLayout } from "./validate-reco
 // commit の tree を対象に配置を検査する（PJR-1ZQK）。作業ツリーの検査は、ローカルにしかない
 // 未 commit の run（中断中の plan 単独や空のディレクトリ）も拾うため、push の前の検査には使えない。
 // tree を一時ディレクトリへ書き出し、同じ検査を流す。中身を読むのは `execution: human` を判定する
-// result.md と、止まった run を判定する pipeline-state.json（PJR-FWBW）だけで、ほかのファイルは空で置く。
+// result.md と、止まった run を判定する pipeline-state.json（PJR-FWBW）と、試行の記録が別のディレクトリに
+// ある昔の Job の run を判定する job-run.json（PJR-NKM7）だけで、ほかのファイルは空で置く。
 
 const GIT_MAX_BUFFER = 256 * 1024 * 1024;
 
@@ -147,7 +149,7 @@ export function validateRunRecordLayoutAtCommit(options: {
     (entry) =>
       entry.type === "blob" &&
       entry.mode !== "120000" &&
-      (basename(entry.path) === "result.md" || basename(entry.path) === "pipeline-state.json"),
+      ["result.md", "pipeline-state.json", JOB_RUN_STATE_FILE].includes(basename(entry.path)),
   );
   const blobs = readBlobs(
     repoRoot,

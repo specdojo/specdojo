@@ -144,6 +144,41 @@ describe("validateRunRecordLayoutAtCommit", () => {
     ]);
   });
 
+  it("judges an old Job run holding only job-run.json from the committed state", () => {
+    const f = fixture();
+    const item = join(f.executionPath, "runs", "job", "job-grade-kata");
+    const trial = join(item, "20260908T132818016Z-0c80e6ee");
+    for (const name of ["plan.md", "result.md", "evidence.json"]) f.write(join(trial, name));
+    const state = join(item, "20260908T132015Z-af81b6da6930", "job-run.json");
+    f.write(
+      state,
+      JSON.stringify({
+        result_ref: "runs/job/job-grade-kata/20260908T132818016Z-0c80e6ee/result.md",
+      }),
+    );
+    f.git("add", "-A");
+    f.git("commit", "-q", "-m", "old Job run");
+    const old = f.git("rev-parse", "HEAD");
+    f.write(state, JSON.stringify({ state: "failed" }));
+    f.git("add", "-A");
+    f.git("commit", "-q", "-m", "state without trial reference");
+    // The working tree goes back to the referencing state; the commit check must not read it.
+    f.write(
+      state,
+      JSON.stringify({
+        result_ref: "runs/job/job-grade-kata/20260908T132818016Z-0c80e6ee/result.md",
+      }),
+    );
+
+    expect(f.check(old)).toEqual([]);
+    expect(f.check().map((issue) => [issue.path, issue.reason])).toEqual(
+      ["evidence.json", "plan.md", "result.md"].map((name) => [
+        `execution/runs/job/job-grade-kata/20260908T132015Z-af81b6da6930/${name}`,
+        "missing",
+      ]),
+    );
+  });
+
   it("reports a committed runtime lock", () => {
     const f = fixture();
     f.write(join(f.executionPath, "exec", ".locks", "scheduler.lock", "owner.json"));
