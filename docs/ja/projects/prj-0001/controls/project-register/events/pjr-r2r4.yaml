@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_5d6f3155a7f2401ebe0cca8809e2dc0a
+  ts: "2026-12-06T12:51:20Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 3 つのリポジトリへ分ける前に、構造・名前・体裁・入れてはいけないものの見落としを洗い出す
+    - field: description
+      from: ""
+      to: specdojo-cli・specdojo-specdojo・specdojo-vscode へきれいに移すため、ファイルの振り分け・構造・名前・リポジトリの名前に結びついたもの・体裁・入れてはいけないもの・分けた後に壊れるものを、ファイルを変えずに洗い出す
+    - field: input
+      from: ""
+      to: '["specdojo-cli・specdojo-specdojo には極力きれいな形で移したい。別の目で全体を確かめる（2026-12-06、利用者）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ"]'
