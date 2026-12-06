@@ -70,3 +70,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_8bbf99a748f54f759196cc56e9de4ca4
+- v: 1
+  id: reg_54d6170351e243938295ffd961c6795e
+  ts: "2026-12-06T09:02:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（e67761facf）・統合テスト・個票の対応結果で完了条件を確かめ、保護された設定に変更が無いこと、今の設定で guarded-push の範囲が変わらないことを統合後の dist で確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: guarded-push が project の integration_branch（develop または project/`<id>`/develop）と feature/`<id>`/* を送り、--repo で宣言したプロダクトリポジトリの統合ブランチ・feature/`<id>`/*・hotfix/* を送れるようにし、ブランチの標準を DK3Q の形に直した。2 つのリポジトリの形で片側統合後の再開・記帳だけの run・検査の実行先・外部起票を統合テストで確かめ、実文書に依存するテストを fixture に替えた。2 つのリポジトリの設定の案とオーケストレーターの指示の変更案を個票に書いた。保護された設定の反映は PJR-S3PZ（移行）で利用者の承認の後に行う
+  previous_event_id: reg_1793aa698fb34e04ba63476fb3e3c3e2
