@@ -584,10 +584,15 @@ fi
       "claim",
       "complete",
     ]);
-    expect(git(remote, "ls-tree", "-r", "--name-only", BRANCH, EVENTS).split("\n")).toHaveLength(2);
-    expect(git(remote, "show", `${BRANCH}:${EVENTS}/${complete.split("/").at(-1)}`)).toContain(
-      '"type": "complete"',
-    );
+    const published = git(remote, "ls-tree", "-r", "--name-only", BRANCH, EVENTS).split("\n");
+    expect(published).toHaveLength(2);
+    // PJR-G2CC: events live in the task directory without `by` and `type` in the name.
+    expect(
+      published.every((path) => /^[^\n]*\/T-001\/20261123T\d{6}Z-[0-9a-f]{8}\.json$/.test(path)),
+    ).toBe(true);
+    expect(
+      git(remote, "show", `${BRANCH}:${EVENTS}/T-001/${complete.split("/").at(-1)}`),
+    ).toContain('"type": "complete"');
     expect(git(repo, "rev-parse", "HEAD")).toBe(head);
     expect(existsSync(join(repo, EVENTS))).toBe(false);
   });

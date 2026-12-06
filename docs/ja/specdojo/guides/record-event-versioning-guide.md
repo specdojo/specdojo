@@ -30,23 +30,41 @@ exec のイベントと登録簿の event について、形の正本と検査�
 
 ## 1. 対象の記録と形の正本
 
-| 記録            | 置き場                                                           | 版     | 形の正本                                               | 検査                                                                                         |
-| --------------- | ---------------------------------------------------------------- | ------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| exec のイベント | `<execution_path>/exec/events/*.json`（1 event 1 ファイル）      | `v: 1` | `docs/specdojo/schemas/v1/exec-event.schema.yaml`      | `specdojo exec validate --records-only`（`--commit <rev>` は commit の tree）                |
-| 登録簿の event  | `<project_register_path>/events/pjr-XXXX.yaml`（項目ごとの配列） | `v: 1` | `docs/specdojo/schemas/v1/register-events.schema.yaml` | `register branch-check`・`build --only register`、ファイル先頭の modeline による schema 検査 |
+| 記録            | 置き場                                                                | 版     | 形の正本                                               | 検査                                                                                         |
+| --------------- | --------------------------------------------------------------------- | ------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| exec のイベント | `<execution_path>/exec/events/<task_id>/*.json`（1 event 1 ファイル） | `v: 1` | `docs/specdojo/schemas/v1/exec-event.schema.yaml`      | `specdojo exec validate --records-only`（`--commit <rev>` は commit の tree）                |
+| 登録簿の event  | `<project_register_path>/events/pjr-XXXX.yaml`（項目ごとの配列）      | `v: 1` | `docs/specdojo/schemas/v1/register-events.schema.yaml` | `register branch-check`・`build --only register`、ファイル先頭の modeline による schema 検査 |
 
 - `schemas/v1/` の `v1` は schema 群の版で、イベントの `v` とは別に数えます。イベントの版を上げても、同じ schema ファイルの中で版ごとの形を分けます（移行の道を参照）。
 - `exec validate --records-only` は、exec のイベントごとに schema の違反を `[invalid-event]`、ファイル名の違反を `[event-filename]` として終了コード 1 で報告します。CI の Check execution record layout と pre-push の検査（`--commit`）も同じ検査を通ります。
 
-### 1.1. exec のイベントのファイル名
+### 1.1. exec のイベントの置き場とファイル名
 
-ファイル名は `<ts>_<by>_<task_id>_<type>_<random>.json` です。この名前がイベントの識別子になり、照合にも使います。
+イベントは `exec/events/<task_id>/<ts>-<random>.json` に置きます（PJR-G2CC）。実行記録の `runs/<出どころ>/<項目 ID>/<UTC>-<乱数>/` と同じく、項目のディレクトリの下に時刻と乱数を並べます。`by` と `type` はファイルの中身だけに持ち、名前に入れません。`exec/events/` からのパスがイベントの識別子になり、照合にも使います。
 
+- `<task_id>` は空白を `-`、`A-Za-z0-9._-` 以外を `_` に置き換え、80 文字までに切ります。
 - `<ts>` は `ts` から `-` と `:` を除いた値（例: `20261201T165439Z`）です。
-- `<by>` と `<task_id>` は空白を `-`、`A-Za-z0-9._-` 以外を `_` に置き換え、80 文字までに切ります。
 - `<random>` は小文字の 16 進 8 桁です。同じ名前が既にあれば `-1`、`-2` と続けます。
 
-### 1.2. type ごとの状態遷移と meta
+1 つのタスクのイベントは、そのディレクトリを見れば揃います。名前が時刻から始まるため、`ls` の順がほぼ時刻の順です。同じ秒のイベントの順と状態は `exec status` で確かめます。
+
+```sh
+ls docs/ja/projects/prj-0001/execution/exec/events/PJR-G2CC/
+git log --oneline -- docs/ja/projects/prj-0001/execution/exec/events/PJR-G2CC/
+```
+
+PJR-G2CC より前の CLI は `exec/events/` の直下に `<ts>_<by>_<task_id>_<type>_<random>.json` で書いていました。この昔の置き場は v1 の間は読み続け（v1 で読み替えている昔の形を参照）、`specdojo exec move-events` で新しい置き場へ移せます。昔の置き場のイベントをタスクごとに探すときは、名前の `_<task_id>_` で絞ります（例: `ls docs/ja/projects/prj-0001/execution/exec/events/ | grep '_PJR-G2CC_'`）。
+
+### 1.2. 昔の置き場から移す
+
+`specdojo exec move-events --project <project-id>` は、`exec/events/` の直下にある昔の名前のイベントを `<task_id>/<ts>-<random>.json` へ移し、移した元と先を stage します。commit はしません。
+
+- `--dry-run` は移す元と先、移さないファイルとその理由（昔の名前の規則に合わない、移す先が既にある）を示し、何も書きません。何度流しても同じ結果になり、移した後は移す件数が 0 になります。
+- `<random>` と連番はそのまま引き継ぐため、4 桁の乱数の名前も移せます。中身は書き換えないため、Git では内容の同じ改名（`R100`）になります。
+- 読み手は、同じ秒のイベントを両方の置き場で同じ昔の名前の順に並べます。そのため、移す前後でタスクの状態と並び順は変わりません。
+- 専用ブランチ（`sync`）を有効にした project では、イベントは exec-events のブランチから読みます。統合ブランチで移した commit をリモートへ push した後、`specdojo register branch-refresh --sync exec-events` で専用ブランチへ取り込みます。取り込むまでは専用ブランチの昔の置き場を読み続けます。
+
+### 1.3. type ごとの状態遷移と meta
 
 `type` ごとの状態遷移と、CLI が `meta` に書くキーの型は schema の `ExecEventType` と `ClaimMeta`・`BlockMeta`・`UnblockMeta`・`ReleaseMeta` を正本とします。`--meta key=value` は任意のキーを文字列で足せるため、`meta` は schema にないキーも通します。
 
@@ -60,6 +78,7 @@ v1 の読み手は次の昔の形を今の意味へ読み替えます。件数�
 | 4 桁の `<random>`                | 乱数を 8 桁へ広げる前（2026-09 まで）のファイル名  | 8 桁と同じ識別子として扱う                                     | 700             |
 | 文字列の `"true"` の `take_over` | `--meta take_over=true` で書いた `unblock`         | boolean の `true` と同じに扱う                                 | 0               |
 | 同じ秒の複数イベント             | `ts` が秒の精度で並ぶイベント                      | ファイル名の順ではなく、正しい状態遷移になる順に並べる         | -               |
+| `exec/events/` の直下の置き場    | PJR-G2CC より前に書いたイベント                    | タスクのディレクトリのイベントと同じに読む（移した後は 0 件）  | 4,001           |
 
 登録簿の event は、event のない個票を Git 履歴から再構成する読み替えだけを持ちます（[[specdojo:register-operation-guide|登録簿運用ガイド]]）。
 
@@ -69,7 +88,8 @@ exec のイベントと登録簿の event は、同じ手順で版を上げま�
 
 ### 3.1. 版を上げる変更と上げない変更
 
-- 既存のキーの意味・型・必須を変える、キーを消す・改名する、ファイル名や置き場の規則を変える場合は `v` を上げます。
+- 既存のキーの意味・型・必須を変える、キーを消す・改名する場合は `v` を上げます。
+- 中身の形を変えずにファイル名や置き場の規則だけを変える場合は `v` を上げず、読み手が昔の置き場も読み、移す道具を用意します（前例は PJR-G2CC の `exec move-events`）。
 - 任意のキー、`type`・`action` の値を足すだけなら `v` は上げず、schema に足します。古い CLI は知らない `type` のイベントを読むと止まるため、足した版の CHANGELOG の「移行の注意」に、同じ project を扱う全員の CLI を揃えることを書きます。
 
 ### 3.2. 読み替えを残す範囲
@@ -96,13 +116,13 @@ exec のイベントと登録簿の event は、同じ手順で版を上げま�
 
 記録を別のリポジトリへ移す（PJR-S3PZ など）ときは、版を上げる移行と同じ commit にせず、内容を変えずに移します。移す前後で次の 2 つが一致すれば、件数と内容が揃っています。
 
-- exec のイベント: ファイル名（識別子）と blob の ID の組の集合。
+- exec のイベント: `exec/events/` からのパス（識別子）と blob の ID の組の集合。
 - 登録簿の event: `events/pjr-XXXX.yaml` のファイル名と blob の ID の組の集合。ファイルを分け直すなど内容が変わる場合は、各 event の `id`（`reg_` と 16 進 32 桁、全体で一意）の集合と項目ごとの件数で照合します。
 
 ```sh
 # 移す前と後のリポジトリでそれぞれ流し、出力を比べる（置き場のパスは移す前後の値にする）
 git ls-tree -r HEAD -- docs/ja/projects/prj-0001/execution/exec/events \
-  | awk '{ n = split($4, p, "/"); print $3, p[n] }' | sort > tmp/exec-events-before.txt
+  | awk '{ n = split($4, p, "/"); print $3, p[n-1] "/" p[n] }' | sort > tmp/exec-events-before.txt
 git ls-tree -r HEAD -- docs/ja/projects/prj-0001/controls/project-register/events \
   | awk '{ n = split($4, p, "/"); print $3, p[n] }' | sort > tmp/register-events-before.txt
 diff tmp/exec-events-before.txt tmp/exec-events-after.txt

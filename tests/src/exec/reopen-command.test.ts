@@ -1,9 +1,10 @@
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Command } from "commander";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { registerExecCommands } from "../../../src/exec/exec.js";
+import { readEventFilesFromDirectory } from "../../../src/exec/events.js";
 
 const originalCwd = process.cwd();
 const ENV_KEYS = ["SPECDOJO_PROJECT", "SPECDOJO_SCHEDULE_PATH", "SPECDOJO_EXECUTION_PATH"];
@@ -167,20 +168,17 @@ describe("exec reopen", () => {
         "completion criteria unmet",
       ]);
 
-      const reopenFile = readdirSync(join(repo, EVENTS_REL)).find((name) =>
-        name.includes("_reopen_"),
+      const reopen = readEventFilesFromDirectory(join(repo, EVENTS_REL)).find(
+        (item) => item.event.type === "reopen",
       );
-      expect(reopenFile).toBeDefined();
-      const event = JSON.parse(
-        readFileSync(join(repo, EVENTS_REL, reopenFile as string), "utf8"),
-      ) as Record<string, unknown>;
-      expect(event).toMatchObject({
+      expect(reopen).toBeDefined();
+      expect(reopen?.event).toMatchObject({
         type: "reopen",
         task_id: TASK_A,
         by: "indie",
         msg: "completion criteria unmet",
       });
-      expect(stdout.join("")).toContain("_reopen_");
+      expect(stdout.join("")).toMatch(/T-TEST-alpha-010[\\/]\d{8}T\d{6}Z-[0-9a-f]{8}\.json/);
       expect(process.exitCode).toBe(0);
     } finally {
       process.chdir(originalCwd);
@@ -207,9 +205,11 @@ describe("exec reopen", () => {
 
       expect(stdout.join("")).toContain("reopen requires a human actor");
       expect(process.exitCode).toBe(1);
-      expect(readdirSync(join(repo, EVENTS_REL)).some((name) => name.includes("_reopen_"))).toBe(
-        false,
-      );
+      expect(
+        readEventFilesFromDirectory(join(repo, EVENTS_REL)).some(
+          (item) => item.event.type === "reopen",
+        ),
+      ).toBe(false);
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });

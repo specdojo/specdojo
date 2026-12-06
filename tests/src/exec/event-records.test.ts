@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -7,6 +7,8 @@ import {
   listLegacyEventReadings,
   validateExecEventRecords,
 } from "../../../src/exec/event-records.js";
+import { eventOrderName } from "../../../src/exec/event-paths.js";
+import type { ExecEventV1 } from "../../../src/exec/types.js";
 
 const EVENTS = "execution/exec/events";
 const claim = {
@@ -25,6 +27,8 @@ const claim = {
 const claimName = "20261201T165439Z_opus-executor_T-A-doc-010_claim_d76dd742.json";
 const check = (name: string, event: unknown) =>
   checkExecEventRecord(`${EVENTS}/${name}`, JSON.stringify(event));
+const checkIn = (relativePath: string, event: unknown) =>
+  checkExecEventRecord(`${EVENTS}/${relativePath}`, JSON.stringify(event), relativePath);
 
 const roots: string[] = [];
 afterEach(() => {
@@ -65,9 +69,28 @@ describe("checkExecEventRecord", () => {
     expect(issues).toEqual([
       expect.objectContaining({
         reason: "event-filename",
-        message: expect.stringContaining("20261201T165439Z_opus-executor_T-A-doc-010_claim_"),
+        message: expect.stringContaining("exec/events/T-A-doc-010/20261201T165439Z-"),
       }),
     ]);
+  });
+
+  it("accepts an event in its task directory named by ts and an 8-hex random part", () => {
+    expect(checkIn("T-A-doc-010/20261201T165439Z-d76dd742.json", claim)).toEqual([]);
+    expect(checkIn("T-A-doc-010/20261201T165439Z-d76dd742-2.json", claim)).toEqual([]);
+  });
+
+  it("accepts a moved legacy event that keeps its 4-hex random part", () => {
+    expect(checkIn("T-A-doc-010/20261201T165439Z-d76d.json", claim)).toEqual([]);
+  });
+
+  it.each([
+    ["another task directory", "T-B-doc-010/20261201T165439Z-d76dd742.json"],
+    ["another second", "T-A-doc-010/20261201T165440Z-d76dd742.json"],
+    ["a legacy name in the task directory", `T-A-doc-010/${claimName}`],
+    ["a task-directory name directly below events", "20261201T165439Z-d76dd742.json"],
+    ["a nested directory", "T-A-doc-010/x/20261201T165439Z-d76dd742.json"],
+  ])("rejects %s", (_label, relativePath) => {
+    expect(checkIn(relativePath, claim).map((issue) => issue.reason)).toEqual(["event-filename"]);
   });
 
   it("rejects a random part that is neither 8 nor 4 hex digits", () => {
@@ -121,6 +144,18 @@ describe("validateExecEventRecords", () => {
     writeFileSync(join(events, claimName), JSON.stringify(claim), "utf8");
     writeFileSync(join(events, "broken.json"), "{}", "utf8");
     writeFileSync(join(events, "PJR-AB12.jsonl"), "{", "utf8");
+    mkdirSync(join(events, "T-A-doc-010"));
+    writeFileSync(
+      join(events, "T-A-doc-010", "20261201T165439Z-d76dd742.json"),
+      JSON.stringify(claim),
+      "utf8",
+    );
+    mkdirSync(join(events, "T-B"));
+    writeFileSync(
+      join(events, "T-B", "20261201T165439Z-d76dd742.json"),
+      JSON.stringify(claim),
+      "utf8",
+    );
 
     const issues = validateExecEventRecords({
       repoRoot: root,
@@ -128,6 +163,7 @@ describe("validateExecEventRecords", () => {
     });
 
     expect(issues.map((issue) => [issue.path, issue.reason])).toEqual([
+      [`${EVENTS}/T-B/20261201T165439Z-d76dd742.json`, "event-filename"],
       [`${EVENTS}/broken.json`, "invalid-event"],
     ]);
   });
@@ -153,7 +189,10 @@ describe.skipIf(!existsSync(prj0001Events))("prj-0001 exec events", () => {
     expect(
       readings
         .filter((item) => item.reading === "cancel-from-in-flight")
-        .map((item) => basename(item.path))
+        // The legacy name identifies the event before and after `exec move-events` (PJR-G2CC).
+        .map((item) =>
+          eventOrderName(item.path, JSON.parse(readFileSync(item.path, "utf8")) as ExecEventV1),
+        )
         .sort(),
     ).toEqual([
       "20260623T230607Z_indie_T-LAUNCH-pm-organization-010_cancel_da48.json",

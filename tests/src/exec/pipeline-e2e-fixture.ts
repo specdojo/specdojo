@@ -6,6 +6,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, expect, vi } from "vitest";
 import { registerExecCommands } from "../../../src/exec/exec.js";
+import { readEventFilesFromDirectory } from "../../../src/exec/events.js";
 import { recordPathForRead } from "../../../src/exec/run-records.js";
 import { TRAILING_RECORDS_COMMIT_SUBJECT } from "../../../src/exec/trailing-records.js";
 import { gitEnvironment } from "../../../src/exec/worktree.js";
@@ -637,10 +638,8 @@ export type TaskEvent = {
 
 export function readTaskEvents(fixture: PipelineFixture, taskId: string): TaskEvent[] {
   const dir = join(fixture.executionPath, "exec", "events");
-  return readdirSync(dir)
-    .filter((file) => file.endsWith(".json"))
-    .sort()
-    .map((file) => JSON.parse(readFileSync(join(dir, file), "utf8")) as TaskEvent)
+  return readEventFilesFromDirectory(dir)
+    .map((item) => item.event as TaskEvent)
     .filter((event) => event.task_id === taskId);
 }
 

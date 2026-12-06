@@ -132,7 +132,13 @@ plan と result のファイル名はそれぞれ `plan.md` と `result.md` で�
 
 state と evidence は元も残し、ログは退避先へ移します。退避した evidence の `log_refs` も退避先を指します。引き継ぐ evidence が参照するログは元の名前でも保持します。reporter からの再開では executor の試行を退避せず、evidence とログをそのまま使います。
 
-### 2.3. 既存記録の移行
+### 2.3. exec のイベント
+
+exec のイベントも run と同じく、項目のディレクトリの下に時刻と乱数を並べます（PJR-G2CC）。置き場は `exec/events/<タスク ID>/<UTC>-<乱数 8 桁>[-<連番>].json` で、`by` と `type` はファイルの中身だけに持ちます。1 つのタスクのイベントは `exec/events/<タスク ID>/` を見れば揃います。
+
+それより前の `exec/events/<UTC>_<by>_<タスク ID>_<type>_<乱数>.json` もそのまま読め、`exec move-events` で新しい置き場へ移せます。名前の規則・タスクごとの探し方・移す手順の正本は [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]] です。
+
+### 2.4. 既存記録の移行
 
 項目 ID を繰り返す run のディレクトリは、`exec shorten-run-dirs` で短い名前へ移せます。移さなくても CLI は読めますが、パスが長いままだと Windows で clone できないことがあります。まず `--dry-run` で、移す run の件数・飛ばす run・書き換える記録の件数と、runs 配下の最長のパスが何文字から何文字に縮むかを確かめます。
 
@@ -158,7 +164,7 @@ longest path: 263 -> 195 characters
 - Job の昔の run（`runs/job/JBR-<slug>-<ハッシュ>/` 配下の `JBR-...`・`JBR-...-review`・`attempt-<n>`）は、`jobs/runs/JBR-....json` の `job_id` と `scheduled_at` から新しい run ID を導き、`runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>[-review]/` へ移して状態の JSON も新しい run ID の名前へ改名します。記録の `id`・`task_id`・`run_id` などの ID の項目も新しい run ID に書き換え、実行したコマンドとログの本文は変えません。状態の JSON が読めない run は `skipped:` に理由を出して残します。移した後も、イベントなどに残る昔の置き場の参照は読むときに新しい置き場へ読み替えます。
 - 2 回目以降は移すものがなく、何も書き換えません。
 
-#### 2.3.1. 専用ブランチを有効にした project
+#### 2.4.1. 専用ブランチを有効にした project
 
 登録簿の専用ブランチ（`sync`・`register_sync`）を有効にした project では、専用ブランチの範囲のファイル（`execution/exec/events/` の exec のイベント）を書き換えません。イベントは追記だけの記録で、統合先で書き換えると `register-branch-guard` が commit を止めるためです。書き換えずに残したファイルの件数は `sync branch files left unchanged` に出ます。イベントに残る古い置き場の参照（`pipeline_state_ref`・`evidence_ref` など）は、読むときに新しい置き場へ読み替えます。そのため移し替えの後も、`exec run` の再開・`exec status`・`exec watch` は古い記録も新しい記録も読めます。
 
@@ -177,7 +183,7 @@ longest path: 263 -> 195 characters
 - `specdojo build --only dashboard` の実行記録一覧と plan・result 件数には、旧配置の記録が含まれません。`exec archive` や task ID からの plan・result の取得も `runs/` のみを探索します。
 - `specdojo build --only register` は個票とイベントから派生ビューを作り、旧記録の探索やリンクの移行はしません。個票にある既存リンクは元ファイルが残れば利用できますが、検査の成功によって補完・更新されることはありません。
 
-#### 2.3.2. `exec/plans`・`results`・`evidence` からの移行
+#### 2.4.2. `exec/plans`・`results`・`evidence` からの移行
 
 npm で導入した specdojo の `dist/migrations/migrate-run-records.js` を、対象リポジトリで実行します。CLI のサブコマンドではありません。`--project` を省くと、`SPECDOJO_PROJECT`、設定の `current_project`、設定の先頭の project の順で選びます。保存先は `.specdojo/specdojo.config.json` の対象 project から解決し、`.env` は読みません。
 
@@ -234,7 +240,7 @@ node node_modules/specdojo/dist/migrations/migrate-run-records.js --dry-run
 
 最初の `--dry-run` は 2 ファイルの移動を表示し、元のファイルと index を保ちます。本実行後は `execution/runs/register/PJR-AB12/20260901T120000Z-a1/` に plan/result があり、配置検査が通り、最後の `moves` が空になることを確認します。一時リポジトリは確認後に片付けます。
 
-### 2.4. deliverable指定の解決
+### 2.5. deliverable指定の解決
 
 `--deliverable <local_id>` は成果物カタログ全体から `local_id` を検索します。
 

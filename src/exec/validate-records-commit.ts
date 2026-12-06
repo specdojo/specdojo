@@ -117,7 +117,9 @@ export function validateExecEventRecordsAtCommit(options: {
     repoRoot,
     entries.map((entry) => entry.object),
   );
-  return entries.flatMap((entry, index) => checkExecEventRecord(entry.path, blobs[index] ?? ""));
+  return entries.flatMap((entry, index) =>
+    checkExecEventRecord(entry.path, blobs[index] ?? "", entry.path.slice(eventsPath.length + 1)),
+  );
 }
 
 export function validateRunRecordLayoutAtCommit(options: {

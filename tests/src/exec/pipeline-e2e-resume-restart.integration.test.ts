@@ -1,6 +1,7 @@
-import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { readEventFilesFromDirectory } from "../../../src/exec/events.js";
 import { recordPathForRead } from "../../../src/exec/run-records.js";
 import {
   git,
@@ -12,7 +13,6 @@ import {
   setBehavior,
   readInvocations,
   evidenceRunDir,
-  type TaskEvent,
   readTaskEvents,
   readResult,
   onlyWorktreePath,
@@ -60,10 +60,8 @@ describe("executor / reporter pipeline resume E2E (worktree)", PIPELINE_TEST_OPT
         // Simulate interruption before a block event was persisted: only the original claim
         // remains, so resume has to discover the run without pipeline metadata in the events.
         const eventsDir = join(current.executionPath, "exec", "events");
-        for (const name of readdirSync(eventsDir)) {
-          if (!name.endsWith(".json")) continue;
-          const event = JSON.parse(readFileSync(join(eventsDir, name), "utf8")) as TaskEvent;
-          if (event.task_id === taskId && event.type === "block") rmSync(join(eventsDir, name));
+        for (const { path, event } of readEventFilesFromDirectory(eventsDir)) {
+          if (event.task_id === taskId && event.type === "block") rmSync(path);
         }
       }
       const planRef = relative(
@@ -176,10 +174,8 @@ describe("executor / reporter pipeline resume E2E (worktree)", PIPELINE_TEST_OPT
       const stateRef = String(block.meta?.pipeline_state_ref);
       if (scenario === "doing") {
         const eventsDir = join(current.executionPath, "exec", "events");
-        for (const name of readdirSync(eventsDir)) {
-          if (!name.endsWith(".json")) continue;
-          const event = JSON.parse(readFileSync(join(eventsDir, name), "utf8")) as TaskEvent;
-          if (event.task_id === taskId && event.type === "block") rmSync(join(eventsDir, name));
+        for (const { path, event } of readEventFilesFromDirectory(eventsDir)) {
+          if (event.task_id === taskId && event.type === "block") rmSync(path);
         }
       }
       const artifactRef = join("docs", "test", "doc.md");

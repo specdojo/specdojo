@@ -184,6 +184,34 @@ describe("validateRunRecordLayoutAtCommit", () => {
     expect(check("HEAD")).toEqual([]);
   });
 
+  it("checks the place of committed events in task directories", () => {
+    const f = fixture();
+    const event = {
+      v: 1,
+      ts: "2026-12-01T00:00:00Z",
+      type: "claim",
+      task_id: "T-A-doc-010",
+      by: "indie",
+      msg: "start",
+    };
+    const events = join(f.executionPath, "exec", "events");
+    f.write(join(events, "T-A-doc-010", "20261201T000000Z-0011aabb.json"), JSON.stringify(event));
+    f.write(join(events, "T-A-doc-010", "20261201T000000Z-d76d-1.json"), JSON.stringify(event));
+    f.write(join(events, "T-B-doc-010", "20261201T000000Z-0011aabb.json"), JSON.stringify(event));
+    f.git("add", "-A");
+    f.git("commit", "-q", "-m", "events in task directories");
+
+    const issues = validateExecEventRecordsAtCommit({
+      repoRoot: f.root,
+      executionPath: f.executionPath,
+      commit: "HEAD",
+    });
+
+    expect(issues.map((issue) => [issue.path, issue.reason])).toEqual([
+      ["execution/exec/events/T-B-doc-010/20261201T000000Z-0011aabb.json", "event-filename"],
+    ]);
+  });
+
   it("rejects an unknown revision with its name", () => {
     const f = fixture();
 
