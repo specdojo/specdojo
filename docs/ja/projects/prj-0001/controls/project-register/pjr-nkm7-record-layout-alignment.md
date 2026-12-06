@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -63,6 +63,7 @@ Job の状態の JSON、reports の時刻、routines の failures、stops、watc
 | 10  | prj-0001 の記録を新しい置き場へ移す                                | specdojo-orchestrator | open | executor は worktree の中で移さない。統合の後にオーケストレーターが元の作業ツリーで移す（対応結果の据え置き・申し送り） |
 | 11  | `npm test` 相当（test-unit・test-integration・typecheck）を通す    | specdojo-orchestrator | open | 親の検証が流す。result の evidence で通ったことを確かめてから done にする                                               |
 | 12  | 2 回目: 状態の JSON だけの昔の Job の run を配置の検査で通す       | DEV                   | done | `src/exec/validate-records.ts`・`src/exec/validate-records-commit.ts`。テストを足し、prj-0001 の HEAD で確かめた        |
+| 13  | 3 回目: 朝報告を移すときに文書の id を変えない                     | DEV                   | done | `src/migrations/migrate-record-layout.ts`。ガイドの一覧の朝報告の行を直し、移した後も id で引けることをテストで確かめた |
 
 ## 5. 対応結果
 
@@ -88,6 +89,13 @@ Job の状態の JSON、reports の時刻、routines の failures、stops、watc
 - prj-0001 の HEAD で `exec validate --project prj-0001 --records-only --commit HEAD` を流し、9/8 の 2 件（`20260908T132015Z-af81b6da6930`・`20260908T133429Z-3af1683afadd`）は通った。残った欠けは実行中の本 run（`runs/register/PJR-NKM7/20261206T131808Z-d64c68ae/evidence.json`）だけで、完了条件の除外の範囲にあたる。
 - 1 回目の作業内容・対応結果・関連ドキュメントは、統合の後の `exec(register): publish response` の commit（`9c4edf53c9`）で雛形に戻っていたため、1 回目の commit（`f728b22c04`）の内容を戻したうえで 2 回目を足した。
 
+3 回目（2026-12-06）:
+
+- `migrate-record-layout` が朝報告を移すときに文書の id を書き換える処理を外し、名前だけを変えるようにした。ファイル名を変えても文書の id は変えない運用（ドキュメント構成ガイド）に合わせ、BPS などからの wikilink が切れないようにするため。新しく書く朝報告の id は今の決まり（`<project>:<種類>-report-<UTC を小文字>`）のまま。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]の「記録の置き場と名前の一覧」の朝報告の行を「移した記録の id は移す前の値を保つ」に、「記録の置き場と名前の移行」の朝報告の説明を同じ内容に直した。
+- テスト: `tests/src/migrations/migrate-record-layout.integration.test.ts` の移した後の id の期待値を移す前の値に直し、移した後に文書の索引（`collectDocIndexEntries`）が移す前の id を移した先のファイルへ引くこと（wikilink が解決すること）を確かめる例を足した。worktree で通った。
+- prj-0001 の 12 件はオーケストレーターが id を戻している（`89c3dbdad9`）ため、記録の書き換えはしていない。
+
 CHANGELOG に書く事項:
 
 - Changed: Job の状態の JSON を run のディレクトリの `job-run.json`（`runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>/job-run.json`）に書くようにした。`job paths` の `runs:` は `runs/job/` を示し、昔の置き場を `legacy runs:` に出す。
@@ -95,7 +103,7 @@ CHANGELOG に書く事項:
 - Changed: routine の失敗記録を `routines/failures/<routine-id>/<UTC>-<乱数>.json`、止めた記録を `exec/stops/<対象>/<UTC>-<乱数>.json` にした。
 - Changed: 見張りの event を `watch/events/<UTC>-<乱数>[-<連番>].json` に 1 件ずつ書くようにした（`watch-events.jsonl` へは足さない）。
 - Added: `exec queue add` が、`<YYYYMMDD>-<topic>` の形でない queue の ID に、日付を頭に付けた ID を案内する。
-- Added: 移行の道具 `dist/migrations/migrate-record-layout.js`（`--dry-run` と本番、stage まで、commit しない）。
+- Added: 移行の道具 `dist/migrations/migrate-record-layout.js`（`--dry-run` と本番、stage まで、commit しない）。朝報告は名前だけを変え、文書の id は移す前の値を保つ。
 - Fixed: `exec validate --records-only` が、試行の記録が別のディレクトリにある昔の Job の run（状態の JSON だけのディレクトリ）を欠けとして止めないようにした。
 - Compatibility: 昔の置き場の記録（`jobs/runs/`、ミリ秒付き・日付だけの朝報告、UUID の routine の失敗、`exec/stops/<UTC>-<対象>.json`、`watch-events.jsonl`、既存の queue の ID）は移さなくても読める。
 
@@ -111,7 +119,7 @@ CHANGELOG に書く事項:
 
 ## 6. 関連ドキュメント
 
-- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]: 「記録の置き場と名前の一覧」と「記録の置き場と名前の移行」を足し、Job の状態の置き場の記述を直した。2 回目で、検査で止めない記録に試行の記録が別のディレクトリにある昔の Job の run を足した。PJR-XFVY の「実行記録の置き場」の範囲とする。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]: 「記録の置き場と名前の一覧」と「記録の置き場と名前の移行」を足し、Job の状態の置き場の記述を直した。2 回目で、検査で止めない記録に試行の記録が別のディレクトリにある昔の Job の run を足した。3 回目で、朝報告を移しても id を保つことを一覧と移行の説明に書いた。PJR-XFVY の「実行記録の置き場」の範囲とする。
 - [[specdojo:register-operation-guide|登録簿運用ガイド]]: 見張りの event と watch-scan の朝報告の置き場を直した。
 - [[specdojo:command-reference|CLIコマンドリファレンス]]: 止めた記録・`exec watch` の読む置き場・queue の ID の付け方を直した。
 - [[specdojo:routine-operation-guide|routine運用ガイド]]: routine の失敗記録の名前を直した。
