@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-G2CC
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-G2CC/20261206T133254Z-a22cac2c/plan.md
   started_at: "2026-12-06T13:33:25.520Z"
-  completed_at: "2026-12-06T13:42:16.314Z"
+  completed_at: "2026-12-06T14:02:07.793Z"
   agent: opus-executor
-  block_reason: "integrate failed: git merge failed: CONFLICT (content): Merge conflict in docs/ja/specdojo/guides/plan-result-lifecycle-guide.md"
 ---
 
 # Edit Result

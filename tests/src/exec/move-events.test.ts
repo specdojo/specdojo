@@ -148,13 +148,18 @@ describe("planEventMoves", () => {
     const { root, events } = setup();
     writeLegacy(events, event({}), "0123abcd.json");
 
-    const output = formatEventMoves(planEventMoves(root, events), true, "sync/exec-events");
+    const output = formatEventMoves(planEventMoves(root, events), true, {
+      branch: "sync/exec-events",
+      worktree: "/sync/worktree",
+      pushCommand: "specdojo register branch-push --project sample --sync exec-events",
+      projectId: "sample",
+    });
 
     expect(output).toBe(
       [
         "[dry-run] exec events: 1 to move, 0 skipped, 0 already in task directories",
         `move: ${EVENTS}/20261103T134327Z_opus-executor_T-001_claim_0123abcd.json -> ${EVENTS}/T-001/20261103T134327Z-0123abcd.json`,
-        "note: events are read from sync/exec-events; commit and push the move on the integration branch, then take it in with `specdojo register branch-refresh --sync exec-events`",
+        "note: events are published through sync/exec-events; the moves run in its worktree /sync/worktree. Commit them in that worktree, publish them with `specdojo register branch-push --project sample --sync exec-events`, then take them in on the integration branch with `specdojo register branch-merge --project sample`",
         "",
       ].join("\n"),
     );

@@ -10,8 +10,14 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import type { Command } from "commander";
-import { gitOutput } from "../shared/git.js";
-import { resolveExecEventsBranchTarget } from "../shared/register-branch.js";
+import { gitOutput, gitResult } from "../shared/git.js";
+import {
+  branchPushCommand,
+  isRegisterRebaseInProgress,
+  registerBranchWorktree,
+  resolveExecEventsBranchTarget,
+  type RegisterBranchTarget,
+} from "../shared/register-branch.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { addProjectOptions, resolveProjectContext, resolveProjectId } from "./core.js";
 import { classifyEventPath, eventRelativePath } from "./event-paths.js";
@@ -23,6 +29,10 @@ import { readJson } from "./shared.js";
 // 乱数と連番はそのまま引き継ぐので、4 桁の乱数の名前も移せる。読む側は両方の置き場を同じ規則で
 // 並べるため、移す前後でタスクの状態と並び順は変わらない。中身は書き換えない。
 // 移動は作業ツリーの rename で、stage は stageEventMoves が行う。commit は呼び出し側が行う。
+// exec-events の専用ブランチ（`sync`・`register_sync`）を有効にした project では、統合ブランチで
+// event を移すと register-branch-guard が commit を止める。そのため専用ブランチを checkout した
+// worktree で移して stage し、そこで commit・branch-push して統合ブランチへ branch-merge で取り込む
+// （PJR-G2CC の 2 回目。記録の移行の入口の events 段と同じ扱い）。
 
 export type EventMove = { from: string; to: string };
 export type EventMovePlan = {
@@ -147,31 +157,66 @@ export function stageEventMoves(repoRoot: string, plan: EventMovePlan): void {
   }
 }
 
+/** Where the moves run when the exec events are published through a sync branch. */
+export type EventMoveSyncLocation = {
+  branch: string;
+  /** The worktree that has the sync branch checked out; the moves run and are staged there. */
+  worktree: string;
+  pushCommand: string;
+  projectId: string;
+};
+
 export function formatEventMoves(
   plan: EventMovePlan,
   dryRun: boolean,
-  syncBranch?: string,
+  sync?: EventMoveSyncLocation,
 ): string {
   const lines = [
     `${dryRun ? "[dry-run] " : ""}exec events: ${plan.moves.length} ${dryRun ? "to move" : "moved and staged"}, ${plan.skipped.length} skipped, ${plan.alreadyMoved} already in task directories`,
     ...(dryRun ? plan.moves.map((move) => `move: ${move.from} -> ${move.to}`) : []),
     ...plan.skipped.map((entry) => `skipped: ${entry.path} (${entry.reason})`),
   ];
-  if (syncBranch && plan.moves.length > 0) {
+  if (sync && plan.moves.length > 0) {
     lines.push(
-      `note: events are read from ${syncBranch}; commit and push the move on the integration branch, then take it in with \`specdojo register branch-refresh --sync exec-events\``,
+      `note: events are published through ${sync.branch}; ${dryRun ? "the moves run" : "the moves are staged"} in its worktree ${sync.worktree}. Commit them in that worktree, publish them with \`${sync.pushCommand}\`, then take them in on the integration branch with \`specdojo register branch-merge --project ${sync.projectId}\``,
     );
   }
   return `${lines.join("\n")}\n`;
 }
 
-function execEventsSyncBranch(projectId: string): string | undefined {
-  try {
-    return resolveExecEventsBranchTarget(projectId)?.branch;
-  } catch {
-    // The note is advisory; a sync setting that cannot resolve is reported by the sync commands.
-    return undefined;
+function currentBranch(repoRoot: string): string | undefined {
+  const result = gitResult(repoRoot, ["symbolic-ref", "--quiet", "--short", "HEAD"]);
+  return result.status === 0 ? String(result.stdout).trim() || undefined : undefined;
+}
+
+/**
+ * The worktree of the exec-events sync branch where the moves run: the current one when it has the
+ * branch checked out, otherwise the branch's worktree. Throws when that worktree is missing or
+ * has a stopped rebase, so nothing is moved on the integration branch.
+ */
+export function resolveSyncMoveLocation(
+  repoRoot: string,
+  target: RegisterBranchTarget,
+): EventMoveSyncLocation {
+  const pushCommand = branchPushCommand(target);
+  const base = { branch: target.branch, pushCommand, projectId: target.projectId };
+  if (currentBranch(repoRoot) === target.branch) {
+    if (isRegisterRebaseInProgress(repoRoot))
+      throw new Error(`The worktree of ${target.branch} (${repoRoot}) has an unfinished rebase`);
+    return { ...base, worktree: resolve(repoRoot) };
   }
+  const { worktree } = registerBranchWorktree(target);
+  if (!worktree) {
+    throw new Error(
+      `exec events are published through ${target.branch}, which has no worktree; nothing was moved. ` +
+        `Create it with \`${pushCommand}\` (\`git worktree list\` shows it), then run \`specdojo exec move-events --project ${target.projectId}\` again`,
+    );
+  }
+  if (isRegisterRebaseInProgress(worktree))
+    throw new Error(
+      `The worktree of ${target.branch} (${worktree}) has an unfinished rebase; finish it with \`${pushCommand}\` before moving the events`,
+    );
+  return { ...base, worktree };
 }
 
 export function registerMoveEventsCommand(exec: Command): void {
@@ -189,15 +234,20 @@ export function registerMoveEventsCommand(exec: Command): void {
   command.action((opts: { project?: string; dryRun?: boolean }) => {
     try {
       const { executionPath } = resolveProjectContext(opts);
-      const root = specdojoRootDir();
+      const projectRoot = specdojoRootDir();
       const projectId = resolveProjectId(opts);
-      const syncBranch = projectId ? execEventsSyncBranch(projectId) : undefined;
-      const plan = planEventMoves(root, join(executionPath, "exec", "events"));
+      const target = projectId ? resolveExecEventsBranchTarget(projectId) : undefined;
+      const sync = target ? resolveSyncMoveLocation(projectRoot, target) : undefined;
+      const root = sync?.worktree ?? projectRoot;
+      const eventsDirectory = target
+        ? join(root, target.eventsPath)
+        : join(executionPath, "exec", "events");
+      const plan = planEventMoves(root, eventsDirectory);
       if (!opts.dryRun) {
         applyEventMoves(root, plan);
         stageEventMoves(root, plan);
       }
-      process.stdout.write(formatEventMoves(plan, Boolean(opts.dryRun), syncBranch));
+      process.stdout.write(formatEventMoves(plan, Boolean(opts.dryRun), sync));
     } catch (error) {
       process.stderr.write(
         `blocked: ${error instanceof Error ? error.message : String(error)}; need=resolve the exec event move precondition; ref=${opts.project ?? "current project"}\n`,

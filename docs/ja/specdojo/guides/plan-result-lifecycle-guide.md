@@ -213,10 +213,11 @@ longest path: 263 -> 195 characters
 - 統合ブランチ（`project/<project-id>/develop` など）では `events` 以外の段を流します。`run-dirs` 段はイベントの中の参照を書き換えず、件数を `notes` の `sync branch files left unchanged` に出します。イベントに残る古い置き場の参照（`pipeline_state_ref`・`evidence_ref` など）は読むときに新しい置き場へ読み替えるため、`exec run` の再開・`exec status`・`exec watch` は移す前後とも読めます。
 - `events` 段は統合ブランチでは移さず、移すものがあれば `deferred` に event の専用ブランチの名前と手順（`steps`）を出します。`moves` は残っている移動を示すため、その段は空になりません。
 - event の専用ブランチの worktree で同じ入口を流すと、`events` 段だけを移して stage し、ほかの段は `deferred` で統合ブランチを示します。
+- 段だけの道具 `exec move-events` は、統合ブランチで流しても event の専用ブランチを checkout した worktree で移して stage します（専用ブランチの上で流したときはその場で移します）。worktree が無いときと rebase が止まっているときは何も移さず、終了コード 1 で止まります。worktree が無いときは、作るコマンド `specdojo register branch-push --project <project-id> --sync exec-events` を示します。
 
 1. `exec run`・`exec cycle`・予約の列が走っていないことを確かめ、残っている exec worktree を片付ける。専用ブランチの worktree へ event を書く run も止めたままにする。
 2. 統合ブランチで `--dry-run` を流し、段ごとの件数と `events` 段の `deferred` の手順を確かめる。本番を流して commit し、push する。
-3. event の専用ブランチの worktree（`git worktree list` で探す。無ければ `specdojo register branch-refresh --project <project-id> --sync exec-events` で用意する）で、統合ブランチの入口のパスを指して流す（例: `node <統合ブランチの作業ツリー>/node_modules/specdojo/dist/migrations/migrate-records.js --project <project-id>`）。`deferred` の手順にはそのパスが出る。
+3. event の専用ブランチの worktree（`git worktree list` で探す。無ければ `specdojo register branch-refresh --project <project-id> --sync exec-events` で用意する）で、統合ブランチの入口のパスを指して流す（例: `node <統合ブランチの作業ツリー>/node_modules/specdojo/dist/migrations/migrate-records.js --project <project-id>`）。`deferred` の手順にはそのパスが出る。`events` 段だけを流すときは、代わりに統合ブランチで `specdojo exec move-events --project <project-id>` を流してもよい（その worktree で移して stage する）。
 4. その worktree で commit し、`specdojo register branch-push --project <project-id> --sync exec-events` で送る。統合ブランチで `specdojo register branch-merge --project <project-id>` で取り込む。
 5. 統合ブランチで `specdojo exec validate --project <project-id> --records-only` と、もう一度 `--dry-run` を流し、移すものが 0 件で `deferred` の段が無いことを確かめる。
 
