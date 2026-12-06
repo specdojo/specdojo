@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-06T09:18:36.873Z",
-    "completed_at": "2026-12-06T09:23:26.906Z",
+    "started_at": "2026-12-06T09:25:59.337Z",
+    "completed_at": "2026-12-06T09:30:10.360Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -1666,21 +1666,103 @@
   "validations": [
     {
       "source": "executor",
-      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-hxz9-run-id-naming-rule.md",
-      "status": "passed",
-      "summary": "個票を整形した"
-    },
-    {
-      "source": "executor",
-      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-hxz9-run-id-naming-rule.md",
-      "status": "passed",
-      "summary": "0 issues"
-    },
-    {
-      "source": "executor",
       "command": "npm run validate:history-links",
       "status": "passed",
-      "summary": "違反 0 件"
+      "summary": "PJR-HXZ9 の個票を含め、違反は出なかった"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 53 problems (0 errors, 53 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8926 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8926 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/shipped-doc-links.test.ts (3 tests) 63ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tes\n… output omitted …\n.91s (tests 43%, transform 41%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "failed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/exec-plan-frontmatter.schema.yaml, docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml, docs/specdojo/schemas/v1/job-run.schema.yaml, docs/specdojo/schemas/v1/routine-run.schema.yaml): exit 1: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.\n… output omitted …\n/ The directory drops the item ID; the run ID keeps it (PJR-Z…\n    167|         expect(stdout.join(\"\")).toContain(`Resuming preparation of run…\n       |                                 ^\n    168|         expect(stdout.j…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/exec-plan-frontmatter.schema.yaml, docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml, docs/specdojo/schemas/v1/job-run.schema.yaml, docs/specdojo/schemas/v1/routine-run.schema.yaml"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/exec-plan-frontmatter.schema.yaml, docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml, docs/specdojo/schemas/v1/job-run.schema.yaml, docs/specdojo/schemas/v1/routine-run.schema.yaml): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-HXZ9\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/plans.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/exec/plans.test.ts (97 tests) 1709ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":1709}\n ✓ \n… output omitted …\nts.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-repo-resolver-UKhPb1/other). Operations using this repository will fail.\nWARN: tml-index.yaml is deprecated. Move track d…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/exec-plan-frontmatter.schema.yaml, docs/specdojo/schemas/v1/exec-result-frontmatter.schema.yaml, docs/specdojo/schemas/v1/job-run.schema.yaml, docs/specdojo/schemas/v1/routine-run.schema.yaml"
+      }
     }
   ],
   "target_coverage": [
@@ -3287,23 +3369,27 @@
       "reason": ""
     }
   ],
-  "final_message": "前回の実装（register・job の run ID、Job の記録の配置、昔の記録の互換、schema、shorten-run-dirs の移行、prj-0001 の移行、ガイド、テスト）は worktree のまま残した。今回は個票を直し、対応結果に「据え置き・申し送り」として JBR-nightly-integration-tests-21cc17f82b57 の移行手順を書き、作業内容 No.7 と No.10 のメモに理由を書いた。No.7 は統合後にオーケストレーターが行い確かめる。No.10 は親 runner の test:unit・test:integration・typecheck の結果で確かめる。",
-  "completion_status": "incomplete",
+  "final_message": "executor の担当の作業はすべて終わった。今回は個票の作業内容 No.7（`JBR-nightly-integration-tests-21cc17f82b57` の記録の移行と commit）と No.10（`npm test`）の担当を `specdojo-orchestrator` に書き替え、状態は open のままにした。前回の実装・移行・ガイド・テストは worktree にそのまま残っている。",
+  "completion_status": "complete",
   "handoff": [
-    "`JBR-nightly-integration-tests-21cc17f82b57` の記録は元の作業ツリーにだけある。統合の後、オーケストレーターが元の作業ツリーで `specdojo exec shorten-run-dirs --project prj-0001 --dry-run` を流し、移すものと移し先（`runs/job/job-nightly-integration-tests/<UTC>-21cc17f82b57/`）を確かめる。その後に本番を流し、160 文字の検査と `exec validate --project prj-0001 --records-only` を確かめてから、stage して commit する。個票の作業内容 No.7 はそれまで open にしておく。",
-    "個票の作業内容 No.10（`npm test`）は open のまま。親 runner の `test:unit`・`test:integration`・`typecheck` が通ったことを result の evidence で確かめてから done にする。",
-    "prj-0001 の移行で `execution/runs/job/` 配下と `execution/jobs/runs/*.json` が改名されている（JBR-… から job-… へ）。stage はしていない。runner の commit の許可範囲で弾かれないか確かめる。",
-    "Job の worktree とブランチの名前（`prj-0001-<run ID>`）は run ID が 18 文字長くなる（nightly で 68 文字）。Windows で Job の worktree を使う場合は、配置の浅さを確かめる。",
-    "お知らせ（`templates/notices/`）は足していない。作る場合は、先に `notice.schema.yaml` に glob の条件を足す。",
-    "CHANGELOG に書く事項は個票の対応結果に書いた。",
-    "作業に使った `tmp/edit.py` は、削除に承認が要ったので残している（`tmp/` は commit の対象外）。"
+    "作業内容 No.7: 統合の後、オーケストレーターが元の作業ツリーで `specdojo exec shorten-run-dirs --project prj-0001 --dry-run` を流し、移すのが `runs/job/JBR-nightly-integration-tests-21cc17f82b57/` の 1 件と対応する状態の JSON だけであることと、移し先（`runs/job/job-nightly-integration-tests/<UTC>-21cc17f82b57/`）を確かめる。次に本番を流し、160 文字の検査と `exec validate --project prj-0001 --records-only` を確かめてから、stage して commit する。確かめるまで No.7 は open のままにする。",
+    "作業内容 No.10: 親 runner の `test:unit`・`test:integration`・`typecheck` が通ったことを result の evidence で確かめてから done にする。",
+    "prj-0001 の移行で `execution/runs/job/` 配下と `execution/jobs/runs/*.json` が `JBR-…` から `job-…` へ改名されている。stage はしていない。runner の commit の許可範囲で弾かれないか確かめる。",
+    "Job の worktree とブランチの名前（`prj-0001-<run ID>`）は run ID が 18 文字長くなる（nightly で 68 文字）。Windows で Job の worktree を使う場合は配置の浅さを確かめる。",
+    "お知らせ（`templates/notices/`）は足していない。作る場合は先に `notice.schema.yaml` に glob の条件を足す。",
+    "作業用の `tmp/edit.py` が残っている（`tmp/` は commit の対象外）。"
   ],
-  "block_reason": "executor reported incomplete: 前回の実装（register・job の run ID、Job の記録の配置、昔の記録の互換、schema、shorten-run-dirs の移行、prj-0001 の移行、ガイド、テスト）は worktree のまま残した。今回は個票を直し、対応結果に「据え置き・申し送り」として JBR-nightly-integration-tests-21cc17f82b57 の移行手順を書き、作業内容 No.7 と No.10 のメモに理由を書いた。No.7 は統合後にオーケストレーターが行い確かめる。No.10 は親 runner の test:unit・test:integration・typecheck の結果で確かめる。",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HXZ9/20261206T085946Z-d7a3eab8/executor.log",
-      "bytes": 62120,
+      "bytes": 61145,
+      "truncated": false
+    },
+    {
+      "kind": "parent-validation-output",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HXZ9/20261206T085946Z-d7a3eab8/parent-validation-attempt-1-test-integration.log",
+      "bytes": 619342,
       "truncated": false
     }
   ]

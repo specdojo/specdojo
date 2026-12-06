@@ -74,4 +74,11 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 全件の test:unit・test:integration・typecheck は親 runner の検証で流すので、executor では流さなくてよい。
 - commit から外した JBR-nightly-integration-tests-21cc17f82b57 の記録は元の作業ツリーにだけあるため、統合の後にオーケストレーターが元の作業ツリーで移行の道具（--dry-run の後に本番）を流して新しい配置へ移し、commit する。その手順を個票の対応結果の「据え置き・申し送り」に書き、この完了条件はオーケストレーターが統合後に確かめるものとして扱う。
 
+## 再開の指示（2026-12-06T09:25:59.304Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 作業内容の表の No.7（記録の移行と commit）と No.10（npm test）は、担当を specdojo-orchestrator に書き替え、状態は open のままでよい。これらは executor の担当ではない。
+- executor の担当の作業はすべて済んでいるので、ファイルは変えずに completion_status を complete として報告する。オーケストレーターの担当が残っていることを理由に incomplete と報告しない。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
