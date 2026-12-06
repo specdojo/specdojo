@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-qy7m-docs-tree-code-and-schemas
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-06T12:08:55Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T13:29:34Z"
+  conclusion: yaml-metadata.cjs を lib/ へ移し（package.json の files に lib を承認のもと追加、8cc6c6c4c1）、ja の中身の schema 3 件を言語ごとの扱いにし、templates の 2 つの意味の違いをガイドに書いた
   derived_from:
     - PJR-S3PZ
 ---
