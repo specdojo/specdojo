@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_3539bb0d5a3846338dae14cb6b385db7
+  ts: "2026-12-06T22:17:18Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: R2R4 の監査の仕分け B4
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 移す前の掃除をする（個人用の自動承認の設定・古いファイル・ignore の残骸）
+    - field: description
+      from: ""
+      to: PJR-R2R4 の監査 SEC-01・NAM-02・POL-06・OTH-03 への対応。新しいリポジトリへ持ち込まないよう、移す前に個人用の設定と古いファイルを掃除する。
+    - field: input
+      from: ""
+      to: '["利用者が 2026-12-07 に、R2R4 の仕分けの B4 として起票を承認した（担当 DEV・期限 12/8）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-07"
+    - field: due
+      from: ""
+      to: "2026-12-08"
+    - field: derived_from
+      from: ""
+      to: '["PJR-R2R4"]'
