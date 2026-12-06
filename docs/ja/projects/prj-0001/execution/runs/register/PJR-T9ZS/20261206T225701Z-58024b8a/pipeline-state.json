@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "PJR-T9ZS",
   "run_id": "PJR-T9ZS-20261206T225701Z-58024b8a",
-  "updated_at": "2026-12-06T23:11:39.596Z",
+  "updated_at": "2026-12-06T23:18:49.043Z",
   "stages": {
     "executor": {
       "status": "succeeded",
@@ -15,9 +15,9 @@
     "reporter": {
       "status": "failed",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-06T23:11:26.497Z",
-      "completed_at": "2026-12-06T23:11:39.596Z",
+      "attempts": 2,
+      "started_at": "2026-12-06T23:18:33.310Z",
+      "completed_at": "2026-12-06T23:18:49.043Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-T9ZS/20261206T225701Z-58024b8a/result.md"
     }
   },

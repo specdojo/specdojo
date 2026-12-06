@@ -231,7 +231,7 @@
       "source": "runner",
       "command": "npm run lint:fm:changed",
       "status": "passed",
-      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-t9zs-docs-lint-subcommands\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: waiting\n  priority: high\n  difficulty: medium\n  owner: DEV\n  registered_at: \"2026-12-06T22:50:36Z\"\n  due_on: \"2026-12-08\"\n  block_reason: \"parent validation failed: lint-mermaid, test-integration, test-unit\"\n  derived_f\n… output omitted …\nint/src/mermaid-config.json`（`{}` の仮置き）は使わなくなったが、権限で削除できなかったため手で消す。\n\n### 5.1. 設定の案（PJR-AV74 の書き直し）\n\n- `pipeline.parent_validations` の検査は、`specdojo-specdojo` 側の scripts（`lint:md:changed`・`lint:fm:changed`・`lint:mermaid`・`lint:d2`）が `specdojo-docs-lint changed md`・`changed fm`・`mermaid`・`d2` を呼ぶ形に対応づける。\n- `specdojo-specdojo` 側に `tools/lint-*.mjs` は置かず、scripts から `specdojo-docs-lint` を直接呼ぶ。\n- root の `package.json` の scripts も同じく直接呼ぶ案とし、この task では変えない。\n\n## 6. 関連ドキュメント\n\n- 派生元は PJR-AV74（B1）。"
     },
     {
       "id": "lint-md",
@@ -251,8 +251,8 @@
       "id": "lint-mermaid",
       "source": "runner",
       "command": "npm run lint:mermaid",
-      "status": "failed",
-      "summary": "exit 1: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid not loaded (no diagrams)] 9020 file(s), 135 diagram(s)\n  architecture-beta: 0 passed, 0 error, 1 未検査\n  block: 0 passed, 0 error, 1 未検査\n  classDiagram: 0 passed, 0 error, 2 未検査\n  flowchart: 0 passed, 0 error, 109 未検査\n  graph: 0 passed, 0 error, 5 未検査\n  sequenceDiagram: 0 passed, 0 error, 2 未検査\n  stateDiagram-v2: 0 passed, 0 error, 15 未検査\n\ndocs/en/specdojo/rulebooks/prj-issues-and-approach-rulebook.md:34 [flow\n… output omitted …\nS/packages/docs-lint/src/lint-mermaid.mjs\ndocs/ja/specdojo/templates/ifd-template.md:30 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'\nRequire stack:\n- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs\ndocs/ja/specdojo/templates/stsd-template.md:59 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'\nRequire stack:\n- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 9020 file(s), 135 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 109 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
     },
     {
       "id": "lint-d2",
@@ -265,19 +265,18 @@
       "id": "test-docs",
       "source": "runner",
       "command": "npm run test:docs",
-      "status": "not_applicable",
-      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
-      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/shipped-doc-links.test.ts (3 tests) 64ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tes\n… output omitted …\n.77s (transform 43%, tests 42%, import 12%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
     },
     {
       "id": "test-integration",
       "source": "runner",
       "command": "npm run test:integration",
       "status": "failed",
-      "summary": "full run (non-code file changed under a source root: packages/docs-lint/README.md, packages/docs-lint/src/mermaid-config.json): exit 1: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.\n… output omitted …\n:33) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v24.15.0\n: expected 1 to be +0 // Object.is equality\n\n- Expected\n+ Received\n\n- 0\n+ 1\n\n ❯ tests/tools/hook-tool.integration.test.ts:115:42\n    113|     const actual = runTool(worktree, \"lint-mermaid\", \"plain.md\");\n    114|\n    115|     expect(actual.status, actual.stderr).toBe(0);\n       |                       …",
+      "summary": "full run (change set is unknown or truncated): exit 1: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/hook-tool.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/local-project-hooks.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[\n… output omitted …\n:33) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v24.15.0\n: expected 1 to be +0 // Object.is equality\n\n- Expected\n+ Received\n\n- 0\n+ 1\n\n ❯ tests/tools/hook-tool.integration.test.ts:115:42\n    113|     const actual = runTool(worktree, \"lint-mermaid\", \"plain.md\");\n    114|\n    115|     expect(actual.status, actual.stderr).toBe(0);\n       |                                          ^\n    116|     expect(actual.stdout).toContain(\"0 diagram(s)\")…",
       "test_selection": {
         "mode": "full",
-        "reason": "non-code file changed under a source root: packages/docs-lint/README.md, packages/docs-lint/src/mermaid-config.json"
+        "reason": "change set is unknown or truncated"
       }
     },
     {
@@ -298,11 +297,11 @@
       "id": "test-unit",
       "source": "runner",
       "command": "npm run test:unit",
-      "status": "failed",
-      "summary": "full run (non-code file changed under a source root: packages/docs-lint/README.md, packages/docs-lint/src/mermaid-config.json): exit 1: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (75 tests) 288ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":288}\n[p\n… output omitted …\nsolveMermaid packages/docs-lint/src/lint-mermaid.mjs:48:48\n     46| export function resolveMermaid() {\n     47|   // The package's own `mermaid` dependency (pinned to the version doc…\n     48|   const entry = createRequire(import.meta.url).resolve(\"mermaid\");\n       |                                                ^\n     49|   const mermaidRequire = createReq…",
+      "status": "passed",
+      "summary": "full run (change set is unknown or truncated): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/tools/grade-per-document.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/catalogless-target.test.ts\"}\n ✓ tests/src/register/catalogless-target.test.ts (27 tests) 3011ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/regist\n… output omitted …\ne dashboard build.\n[grade] attempt 1/3 failed; retrying: subject.md: exit 1: agent failed\n[grade] attempt 2/3 failed; retrying: subject.md: exit 1: agent failed\nWARN: external_projects.customer.path \"external-project\" does not exist (project_id \"remote\", resolved to /tmp/specdojo-orchestrator-external-VMmuvF/external-project). Operations using this external project will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and depe…",
       "test_selection": {
         "mode": "full",
-        "reason": "non-code file changed under a source root: packages/docs-lint/README.md, packages/docs-lint/src/mermaid-config.json"
+        "reason": "change set is unknown or truncated"
       }
     }
   ],
@@ -424,6 +423,12 @@
       "kind": "parent-validation-output",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-T9ZS/20261206T225701Z-58024b8a/parent-validation-attempt-1-test-unit.log",
       "bytes": 127718,
+      "truncated": false
+    },
+    {
+      "kind": "parent-validation-output",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-T9ZS/20261206T225701Z-58024b8a/parent-validation-attempt-2-test-integration.log",
+      "bytes": 626617,
       "truncated": false
     }
   ]
