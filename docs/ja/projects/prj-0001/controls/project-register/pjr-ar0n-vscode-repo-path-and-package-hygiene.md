@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ar0n-vscode-repo-path-and-package-hygiene
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T22:17:05Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-06T23:06:21Z"
+  conclusion: 拡張が `<repo>`:`<path>`[:`<line>`] を repos[].path で解決して開くようにし、解決できないときは repo 名と設定ファイルを示す。拡張のディレクトリに .gitignore・CHANGELOG・LICENSE・整形と lint の設定を置き、package.json（license・test・lint・format・依存の版）はオーケストレーターが承認を得て反映した。.github の案は個票にある
   derived_from:
     - PJR-R2R4
 ---
