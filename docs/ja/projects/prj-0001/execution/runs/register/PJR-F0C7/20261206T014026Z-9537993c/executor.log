@@ -1,0 +1,21 @@
+`bps-routine-job-run` の再 grade 指摘（92 点）は全件対応しました。F006・F007 の根拠は「Job 定義標準の判断と手順の切り分けと、作業は登録簿で追う運用」に書き直しました。prettier、markdownlint、`npm run validate:history-links` は通りました。`lint:mermaid` と `lint:md` 全体は親 runner が流します。
+
+直した内容は次のとおりです。
+
+| 指摘 | 対応 |
+| --- | --- |
+| F001 | 概要の主担当の行へ CDFD の `P-06-01` の参照を移し、本文の言い直しを削除。 |
+| F002 | 検証・受入観点を 8 行から 5 行に統合・短縮し、運用・検証の章を縮めた。20% 未満になったかは文字数を測っておらず、再 grade で確認が要る。 |
+| F003 | 前提条件に、PM が変更点を手動で実行する参加者へ直接伝えることを追加。 |
+| F004 | 出力「検証済みのジョブ定義」の受け手に要求元（`T-03` では実行サイクル）を追加。 |
+| F005 | `S-03` の「Run」を「job run」に統一。 |
+| F006・F007 | `_ASSUMPTION_` の目印を外した。出力の正本は「差戻し（起案者への返却）」にした。未決事項には「差戻し理由の記録先の正本が現行の SpecDojo にない」ことだけを `_UNDECIDED_` として残した。 |
+
+- **残った指摘:** 残した `_UNDECIDED_` は、完了条件が許す「記録先の正本が無いことだけの未決」にあたります。再 grade では、これを未解決マーカーとして F006・F007 の再指摘が出るおそれがあります。
+- **変更ファイル:** `bps-routine-job-run.md` と個票 `pjr-f0c7-bps-routine.md` です。個票の対応結果に 3 回目の対応表を足し、「CHANGELOG に書く事項」は 5.8 に繰り下げました（内容は「なし」）。
+- **変えていないもの:** grade の結果ファイル、pass した BPS、成果物カタログ、sf-index、bes-index、保護された設定、`CHANGELOG.md` です。`status` は `draft` のままです。
+- **未実施:** 作業内容の No 7（直した文書の型の grade）は `open` のままで、統合後にオーケストレーターが流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bps-routine-job-run の再 grade 指摘（F001〜F007）を 1 件ずつ対応した。差戻し理由の扱いは確定とし、記録先の正本が無いことだけを _UNDECIDED_ に残した。対応表は個票の 5.7 に記載した。","handoff":["差戻し理由の扱いは利用者の判断で確定し、_ASSUMPTION_ を外した。記録先の正本が無いことだけを _UNDECIDED_ として未決事項に残した。再 grade で未解決マーカーとして指摘される可能性がある。","検証・受入観点を 8 行から 5 行に縮めた。運用・検証の章が本文の 20% 未満になったかは、文字数を測っておらず、再 grade で確認が要る。","作業内容の No 7（直した文書の型の grade）は open のまま。統合の後にオーケストレーターが流す。","個票の対応結果で「CHANGELOG に書く事項」を 5.7 から 5.8 へ繰り下げた（内容は「なし」）。","3 回目の手直しは最後の手直しとして、残った指摘は個票 5.7 に記録して止めた。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md docs/ja/projects/prj-0001/controls/project-register/pjr-f0c7-bps-routine.md","status":"passed","summary":"2 ファイルを整形した。"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md docs/ja/projects/prj-0001/controls/project-register/pjr-f0c7-bps-routine.md","status":"passed","summary":"2 ファイルで指摘 0 件。"},{"command":"npm run -s validate:history-links","status":"passed","summary":"valid 以外の出力なし。"}]}
+</specdojo_executor_evidence>
