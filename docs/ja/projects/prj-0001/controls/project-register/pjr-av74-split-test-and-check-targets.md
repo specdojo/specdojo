@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -44,14 +44,56 @@ PJR-R2R4 の監査（BRK-01・BRK-02・BRK-03・BRK-04・BRK-07・NAM-09）と�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                     | 担当               | 状態 | メモ                                                                                                                         |
+| --- | ---------------------------------------------------------------------------------------- | ------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `sch-strategy-schema.test.ts` と `grade.test.ts` を実文書から切り離す（BRK-01）          | DEV                | done | strategy は `tests/fixtures/project-docs/prj-0001/schedule/` を読む。grade apply の 2 件は一時ディレクトリの最小設定で動かす |
+| 2   | `project-docs-boundary.test.ts` の検出を複数引数の `join` と任意の root 変数名に広げる   | DEV                | done | 検出・許可のテストケースを追加。意図的な読み取りは許可の目印で除外                                                           |
+| 3   | docs-site の `chat.test.ts`・`doc-index-schema.test.ts` から拡張のソースの import を外す | DEV                | done | 共有 helper と fixture へ寄せ、拡張側のテストは `tests/packages/vscode-specdojo/` に分けた                                   |
+| 4   | 横断テスト 4 件を `tests/repo/` へ移し、置き場を規則に書く（NAM-09）                     | DEV                | done | `.github/instructions/vitest.instructions.md` のファイル配置と命名に追記                                                     |
+| 5   | 移すときに要る設定の案をまとめる（BRK-02・03・04・07）                                   | DEV                | done | 対応結果の「設定の案」。保護された設定は変えていない                                                                         |
+| 6   | `typecheck`・`lint:ts`・`test:unit` の確認                                               | DEV                | done | 親の検証で流す。executor では変えたテストの対象分と `tsc -p tsconfig.test.json` を確認                                       |
+| 7   | 統合の後に 3 つのリポジトリの試しを流し直す                                              | オーケストレーター | open | 統合の後にオーケストレーターが行う（executor は試しを流せない）                                                              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 実施内容
+
+- BRK-01: `tests/docs/specdojo/schemas/sch-strategy-schema.test.ts` は、`sch-strategy-launch.yaml` を小さくした写し（`tests/fixtures/project-docs/prj-0001/schedule/`）を読む。`tests/src/grade/grade.test.ts` の試しで落ちた 2 件は、作業ディレクトリの `.specdojo` 設定と成果物カタログを読んでいたため、カタログを持たない最小の設定を置いた一時ディレクトリへ `chdir` して動かす（リポジトリの `logs/` へ書かなくなった）。
+- 境界の検査（`tests/repo/project-docs-boundary.test.ts`）: 値が `import.meta` か `process.cwd()` から来る変数と、それを `join`・`resolve`・`dirname` した変数を実リポジトリの root とみなし、そこから `"projects"`・`".specdojo"` へ届く複数引数・複数行の `join` を検出する。検出 3 件・許可 4 件のテストケースを足した。prj-0001 の実際の記録を意図して読み、無ければ飛ばす `tests/src/exec/event-records.test.ts` は、`project-docs-boundary: allow` の目印と理由で除外する。
+- 拡張との結合: chat の振る舞いのテストを `tests/helpers/chat-renderer-suite.ts` に置き、docs-site と拡張の一致は両者が `tests/fixtures/chat/renderer-parity.json` の期待出力と一致することで確かめる。`doc-index.schema.yaml` の確認は、拡張が読むキーを `tests/fixtures/doc-index/extension-read-keys.json` に置き、CLI 側は schema と、拡張側（`tests/packages/vscode-specdojo/doc-index-contract.test.ts`）は拡張のソースと突き合わせる。拡張のソースは変えていない。
+- NAM-09: 4 件を `tests/repo/` へ移して相対パスを直し、置き場の規則を vitest の記述ルールに書いた。`vitest.unit.config.ts` の Windows で外す一覧に、docs-site の依存を読む `tests/packages/vscode-specdojo/chat.test.ts` を足した。
+
+### 5.2. 設定の案
+
+試しの中でだけ当てる。実際の反映は [[prj-0001:pjr-s3pz-move-to-split-repos|PJR-S3PZ]] の移行の段で行う。
+
+- `specdojo-cli` の `.specdojo/index-config.yaml` は `locales: [ja, en]` だけにする（`nested_id_files` の `pm-review-viewpoints.yaml` は project 側の文書のため `specdojo-specdojo` に残す）。`specdojo.config.json` は `tests/fixtures/project-docs/specdojo-cli.config.json`（`projects: {}`、`external_projects` の `prj-0001`・`prj-0002` は `../specdojo-specdojo`）をそのまま使う。`projects` が空なら `specdojo build` は `yaml-pages build` と `index build` だけを流すため（`src/build/build.ts` の `isStepApplicable`）、試しの `docs:build` を止めた `exec refresh` の「Register remote origin is not configured」は起きない。
+- `specdojo-specdojo` の `.remarkrc.yaml` は、plugins の相対パスを公開 export に替える。`./packages/docs-lint/src/remark-no-unescaped-angle-placeholder.cjs` は `@specdojo/docs-lint/remark/no-unescaped-angle-placeholder`、`./packages/docs-lint/src/remark-frontmatter-ajv2020.cjs` は `@specdojo/docs-lint/remark/frontmatter-ajv2020` にする。`schemaRules` は `docs/ja/projects/**` を対象にする規則（run と旧 `exec/` の plan・result、個票、`docs/ja/projects/**/*.md`）だけを残す。`docs/specdojo/schemas/v1/*.yaml` は入れた `specdojo` パッケージから解決される（`resolveSpecdojoAssetPath`）ため、`specdojo` と `@specdojo/docs-lint` を devDependencies に入れる。kata 文書だけを対象にする `remark-md-content` は入れない。
+- `parent_validations`（BRK-03）: `specdojo-specdojo` の `exec-defaults.yaml` で、project には `lint-md-changed`・`lint-fm-changed`・`lint-md`・`lint-fm`・`validate-schema` を置く。`cli` には `{ id, repo: cli }` で `lint-ts`・`typecheck`・`test-unit`・`test-integration`・`test-docs` に加えて、`lint-md-changed`・`lint-fm-changed`・`lint-mermaid`・`lint-d2`・`validate-schema` も置く（`paths` は今の値を `cli` 側のパスとして使い、`docs/*/projects/*/0*/**/*.md` を外す）。PJR-WW5X の案の `repo: core` は `cli` に読み替える。
+- `specdojo-specdojo` 側の `tools/lint-*.mjs` の代わり: `lint-changed.mjs` は `packages/docs-lint/bin` を、`lint-mermaid.mjs`・`lint-d2.mjs` は `packages/docs-site` を相対パスで読むため動かない。`@specdojo/docs-lint` に `lint-changed`・`mermaid`・`d2` のサブコマンドを足す項目を起こすのを推す。入るまでは project の `lint:md:changed`・`lint:fm:changed` を `node_modules/.bin/specdojo-docs-lint` の `markdownlint`・`remark` へ変えたファイルを渡す script で代え、project 文書の `lint-mermaid`・`lint-d2` は割り当てない。
+- `post_integration`（BRK-04）: `specdojo-specdojo` の `exec-defaults.yaml` から外す（`repo` を指定できず、`cli:src/**` の統合で `dist` を作り直せない）。`dist` は `specdojo-cli` の `post-merge` hook（`tools/build-if-stale.mjs`）と `repos[].setup.build` で保つ。`trace touched` は、コードとカタログが別のリポジトリになり単独では検知できないため、日次の `rtn-trace-stale-report` を主にし、`trace-touched.yml` と hook の検査は両方のリポジトリから外す。
+- 切り替え表（BRK-07）:
+
+| 今のもの                                                                                 | `specdojo-cli`               | `specdojo-specdojo`                                                                                             |
+| ---------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `tools/catalog-validate-if-configured.mjs`（`../src/` を読む）                           | 残す                         | lefthook を `config scaffold --lefthook` の `tools/specdojo-pre-commit.mjs` に替える                            |
+| `tools/check-register-push.mjs`・`check-run-record-layout-push.mjs`・`push-projects.mjs` | 外す（project の記録が無い） | `tools/specdojo-pre-push.mjs` に替える                                                                          |
+| `tools/check-evidence-secrets.mjs` と `check-evidence-secrets.yml`                       | workflow を外す              | workflow の呼び先を `tools/specdojo-evidence-scan.mjs` に替える                                                 |
+| `orch:*` の scripts（`tsx src/specdojo.ts orchestrator launch`）                         | 外す                         | `npx specdojo orchestrator launch` に替える。`*:work` の `tools/worktree/` の置き場は R2R4 の「迷うもの」のまま |
+| `vscode:*` の scripts                                                                    | 外す                         | 置かない（`specdojo-vscode` の `compile`・`package` に替える）                                                  |
+| 運用メモの `npm start -- <cmd>`（6 か所）と `node dist/specdojo.js exec`（1 か所）       | -                            | `specdojo <cmd>`（npm link した cli）か `npx specdojo <cmd>` に替える                                           |
+| `.claude/settings.json` の `npm start --`・`node dist/specdojo.js` の許可                | 開発用に残す                 | `specdojo`・`npx specdojo` の許可に替える                                                                       |
+
+### 5.3. 残課題
+
+- 完了条件 7: 統合の後にオーケストレーターが試し（`tmp/orchestrator/staging-trial.sh`）を流し直す。`specdojo-cli` の振り分けから `packages/vscode-specdojo` に加えて `tests/packages/vscode-specdojo/`（拡張のテスト。PJR-3EYP で拡張へ移る）も外し、root の `tsconfig.json` から拡張の参照を外し、上の `index-config.yaml`・`specdojo.config.json` を当てる。
+- `tests/packages/vscode-specdojo/` の 3 件を拡張へ移すとき、`tests/helpers/chat-renderer-suite.ts` と `tests/fixtures/chat/`・`tests/fixtures/doc-index/` の写しも持っていく（[[prj-0001:pjr-3eyp-vscode-extension-split-prep|PJR-3EYP]]）。`tests/src/exec/worktree.integration.test.ts` の拡張との結合は本項目では扱っていない。
+- `@specdojo/docs-lint` に `lint-changed`・`mermaid`・`d2` を足す項目を起こすか、利用者の判断が要る。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-r2r4-pre-split-audit|PJR-R2R4]]: BRK-01〜04・BRK-07・NAM-09 の出どころ。
+- [[prj-0001:pjr-ww5x-split-config-sync-ci|PJR-WW5X]]: 設定の案と境界の検査の元。
+- [[prj-0001:pjr-s3pz-move-to-split-repos|PJR-S3PZ]]: 設定の案を反映する移行の項目。
+- [[prj-0001:pjr-3eyp-vscode-extension-split-prep|PJR-3EYP]]: 拡張のテストを移す先の項目。
+- [[prj-0001:pm-orchestrator-playbook|運用メモ]]: 切り替え表の対象。
