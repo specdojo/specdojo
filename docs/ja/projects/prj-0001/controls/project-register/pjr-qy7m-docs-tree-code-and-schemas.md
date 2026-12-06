@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-06T12:08:55Z"
   due_on: "2026-12-17"
-  block_reason: 'executor reported incomplete: yaml-metadata.cjs を lib/ へ移し、参照・schema の言語扱い・ガイド・個票・テストを更新した。ただし package.json の files に "lib" を足す編集が権限で拒否され、配布物に lib が入らない。; rate limit fallback: neon-executor -> sonnet-…'
+  block_reason: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-QY7M/20261206T121241Z-b6721a86/integrate.log; files=lib/yaml-metadata.cjs"
   derived_from:
     - PJR-S3PZ
 ---
