@@ -144,3 +144,19 @@
       from: "parent validation failed: lint-mermaid, test-integration, test-unit"
       to: "-"
   previous_event_id: reg_dc317f0391b94785912c0c5df4b36d98
+- v: 1
+  id: reg_ae428b93485149cdbeed32a0707af0a4
+  ts: "2026-12-06T23:18:55Z"
+  action: wait
+  actor: sonnet-reporter
+  from_status: in-progress
+  to_status: waiting
+  reason: "agent exited with non-zero code: parent validation failed: test-integration"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "agent exited with non-zero code: parent validation failed: test-integration"
+  previous_event_id: reg_71d484548d29498f8d855865c8f41ed4
