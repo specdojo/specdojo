@@ -39,14 +39,22 @@ PJR-XFVY の材料（PJR-9KF7）で見つかった v0.20.0 の前に足りない
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                   | 担当     | 状態 | メモ                                                                      |
+| --- | -------------------------------------- | -------- | ---- | ------------------------------------------------------------------------- |
+| 1   | doc-index.schema.yaml を定める         | DEV      | done | `docs/specdojo/schemas/v1/doc-index.schema.yaml`                          |
+| 2   | index build の検査とテスト             | DEV      | done | `src/docs/doc-index-schema.ts`、`tests/src/docs/doc-index-schema.test.ts` |
+| 3   | ガイド・コマンドリファレンス           | DEV      | done | docs-structure-guide 10.3.1、command-reference                            |
+| 4   | test-unit・test-integration・typecheck | 親の検証 | open | executor は届かないため親の検証で確かめる                                 |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- schema を `docs/specdojo/schemas/v1/doc-index.schema.yaml` に定めた。`version`・`entries`・`localized` と、場所の `<path>`・`<path>:<line>`・`<repo>:<path>` を含む。
+- 検査の方式: コマンドを足さず、`buildDocIndex` が書く前に Ajv で検査し、通らない形は書かずに失敗させる。理由は、`index build` の全呼び出し（`build`・`index replace --build`）が同じ入口を通り、不正な形が残らないため。
+- テスト: 1 つのリポジトリ、`workingKataRepo` による `<repo>:<path>`、`locales` の `localized` が schema を通ること、拡張が読むキーが schema に含まれること、不正な形の拒否を `tests/src/docs/doc-index-schema.test.ts` で確かめた。
+- ガイド: docs-structure-guide に「doc-index.json の約束ごと」を足し、拡張を分けるときの契約とした。コマンドリファレンスの `build --only index` に検査を追記した。
+- CHANGELOG に書く事項（`[Unreleased]` の追加）: `.specdojo/doc-index.json` の形を `doc-index.schema.yaml` に定めた。`specdojo build --only index` は書く前に検査し、通らない形は書かずに失敗する。
+- 残課題: `npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。executor は単体の該当テストと `tsc --noEmit` が通ることだけ確認した。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-index]]
