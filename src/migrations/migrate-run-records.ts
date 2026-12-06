@@ -430,13 +430,16 @@ export function applyRecordMigration(
     git(repoRoot, ["mv", "--", move.from, move.to]);
   }
   for (const update of plan.updates) writeFileSync(join(repoRoot, update.path), update.content);
+  // Stage rewritten references too, so no file stays modified only in the worktree (RM/AM/MM).
+  if (plan.updates.length)
+    git(repoRoot, ["add", "--", ...plan.updates.map(({ path }) => `:(literal)${path}`)]);
 }
 
 export function migrationMain(args = process.argv.slice(2)): void {
   new Command()
     .name("node node_modules/specdojo/dist/migrations/migrate-run-records.js")
     .description(
-      "Move legacy exec/plans, results and evidence into execution/runs using git mv (stages moves; does not commit)",
+      "Move legacy exec/plans, results and evidence into execution/runs using git mv (stages moves and rewritten references; does not commit)",
     )
     .option(
       "--project <id>",

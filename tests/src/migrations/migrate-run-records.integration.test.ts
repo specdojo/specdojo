@@ -192,6 +192,11 @@ describe("legacy record migration", () => {
     const applied = launch(migrationEntry, ["--project", "prj-0002"]);
     expect(applied.status, applied.stderr).toBe(0);
     expect(f.git("ls-files")).toContain(`${next}/plan.md`);
+    const unstaged = f
+      .git("status", "--porcelain")
+      .split("\n")
+      .filter((line) => line.length > 0 && line[1] !== " ");
+    expect(unstaged).toEqual([]);
     expect(readFileSync(join(f.root, next, "result.md"), "utf8")).toContain(
       `plan_ref: runs/register/PJR-AB12/20260901T120000Z-a1/plan.md`,
     );

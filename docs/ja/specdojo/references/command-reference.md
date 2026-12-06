@@ -1877,9 +1877,9 @@ npx specdojo notice apply --project prj-0001 --commit
 - 起票した個票の「入力」に `` `notice:<id>` `` の印を残します。この印が登録簿の個票（同期を使う project ではローカルの同期ブランチと、`git fetch` で取り込んだその追跡ブランチの登録簿も）にあるお知らせは、起票済みとして示さず、2 回は起票しません。判定に当てはまらなくなった（移行を終えた）お知らせも示しません。
 - 起票は `register add --batch` の 1 回の記帳で行い、概要・完了条件（`todo.done_criteria` と `verification`）・作業内容の表（`steps`）を埋めます。
 
-| お知らせの ID            | 版        | 当てはまる条件                                                         | すること                                                                                              |
-| ------------------------ | --------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `run-records-relocation` | 0.14.0 〜 | `execution/exec/plans`・`results`・`evidence` のどれかにファイルがある | `node node_modules/specdojo/dist/migrations/migrate-run-records.js --project <id> --dry-run` から移す |
+| お知らせの ID            | 版        | 当てはまる条件                                                         | すること                                                                                                                                                |
+| ------------------------ | --------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run-records-relocation` | 0.14.0 〜 | `execution/exec/plans`・`results`・`evidence` のどれかにファイルがある | `node node_modules/specdojo/dist/migrations/migrate-run-records.js --project <id> --dry-run` から移す。移動と参照の書き換えを stage し、commit はしない |
 
 ## 19. test-docs
 
