@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-r2r4-pre-split-audit
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T12:51:17Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T13:35:15Z"
+  conclusion: 3 つのリポジトリへの振り分け表（28,490 件）と、構造・名前・URL・体裁・入れてはいけないもの・分けた後に壊れるもの・そのほかの 46 件（高 17・中 20・低 9）を、重さ・移す前に要るか・直し方の案とともに個票にまとめた。既存項目で扱われているものも整理した
   derived_from:
     - PJR-S3PZ
 ---
