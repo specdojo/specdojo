@@ -45,14 +45,59 @@ Job の状態の JSON、reports の時刻、routines の failures、stops、watc
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                               | 担当                  | 状態 | メモ                                                                                                                    |
+| --- | ------------------------------------------------------------------ | --------------------- | ---- | ----------------------------------------------------------------------------------------------------------------------- |
+| 1   | Job の状態の JSON を run のディレクトリの `job-run.json` へ入れる  | DEV                   | done | `src/job/run-state.ts`。昔の `jobs/runs/` も読み、そこにある run は続きもそこへ書く                                     |
+| 2   | reports の時刻を `<UTC>` にそろえる                                | DEV                   | done | night-orchestrator・nightly-integration-tests・trace-stale・watch-scan。文書 id も同じ時刻                              |
+| 3   | routines の failures を `<UTC>-<乱数>.json` にする                 | DEV                   | done | `run_id` はファイル名と同じ                                                                                             |
+| 4   | stops を `exec/stops/<対象>/<UTC>-<乱数>.json` にする              | DEV                   | done | `listStopRecords` が新旧の置き場を読む                                                                                  |
+| 5   | watch の event を `watch/events/<UTC>-<乱数>[-<連番>].json` にする | DEV                   | done | `src/exec/watch-events.ts`。watch-scan・`exec watch`・停止と再開の記録が新旧を読む                                      |
+| 6   | queue の ID の付け方を決め、`exec queue add` で案内する            | DEV                   | done | `<YYYYMMDD>-<topic>`。形に合わない ID は作ったうえで標準エラーで案内する。既存の ID は変えない                          |
+| 7   | 昔の置き場の記録を移す道具を作る                                   | DEV                   | done | `src/migrations/migrate-record-layout.ts`（`--dry-run` と本番、stage まで、commit しない）                              |
+| 8   | テストを足す・直す                                                 | DEV                   | done | unit と integration（移行の道具・watch・stops・Job・reports・queue）                                                    |
+| 9   | ガイドに記録の置き場と名前の一覧と移し方を書く                     | DEV                   | done | plan-result ライフサイクルガイドの「記録の置き場と名前の一覧」「記録の置き場と名前の移行」ほか                          |
+| 10  | prj-0001 の記録を新しい置き場へ移す                                | specdojo-orchestrator | open | executor は worktree の中で移さない。統合の後にオーケストレーターが元の作業ツリーで移す（対応結果の据え置き・申し送り） |
+| 11  | `npm test` 相当（test-unit・test-integration・typecheck）を通す    | specdojo-orchestrator | open | 親の検証が流す。result の evidence で通ったことを確かめてから done にする                                               |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+実施内容:
+
+- 名前の部品を `src/shared/record-names.ts` にまとめた（`<UTC>-<乱数 8 桁>`、秒までの UTC、朝報告の時刻、時間帯の日の始まりの UTC、上書きしない書き込み）。
+- Job の状態の JSON を `runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>/job-run.json` に書く。`deriveJobState`・run ID の再利用・no-op の破棄・worktree の Job が新旧両方の置き場を読む。昔の `jobs/runs/<run ID>.json` にある run は、続きを流しても同じファイルへ書く。`JobPaths.runsPath` は `runs/job/` を指し、昔の置き場は `legacyRunsPath` に分けた。
+- reports の名前を `<種類>-<UTC>.md`（秒まで）にし、文書 id も同じ時刻の小文字にした。watch-scan の朝報告は 1 日 1 文書を書き直す形のまま、名前を登録簿の時間帯でのその日の始まりの UTC（例: `watch-scan-20261205T150000Z.md`）にした。
+- routines の failures を `<routine-id>/<UTC>-<乱数>.json` にし、`run_id` をファイル名と同じにした。
+- stops を `exec/stops/<対象>/<UTC>-<乱数>.json` にした。`listStopRecords` が新旧の置き場を読む。commit の範囲は `exec/stops/` の配下のままで通る。
+- watch の event を `watch/events/<UTC>-<乱数>[-<連番>].json` に 1 件ずつ書く。連番は同じ秒の中で書いた順で、読むときは時刻・連番・乱数の順に並べる（同じ秒の 2 回の見張りでも順が入れ替わらない）。watch-scan・`exec watch`・見張りの停止と再開は、昔の `watch-events.jsonl` の行を前の記録として読む。`exec watch` は待ち始めたときのファイルと昔の記録の終わりを覚え、その後の event だけを返す。`WatchScanOutcome.logPath` は `eventsPath`（`watch/events/`）にした。
+- queue の ID の付け方を `<YYYYMMDD>-<topic>` に決めた。`exec queue add` は形に合わない ID でも列を作り、日付を頭に付けた ID を標準エラーで案内する。既存の ID と `run`・`status`・`cancel` は変えない（拒否にしなかったのは、オーケストレーターの手順と既存の列の ID を壊さないため）。
+- 移行の道具 `dist/migrations/migrate-record-layout.js` を足した。`--dry-run` で `moves`・`splits`・`skipped` を示し、本番で追跡済みは `git mv`、追跡していないものは rename で移して stage する。`watch-events.jsonl` は 1 件ずつのファイルに分けて元を `git rm` する。乱数は移す元のパスのハッシュから決め、`--dry-run` と本番で同じ名前になる。2 回目は移すものが 0 件になる。ログ・evidence・個票の本文に残る昔のパスと文書 id は書き換えない（PJR-HXZ9 と同じ扱い。wikilink で引いている箇所は無い）。
+- prj-0001 で `--dry-run` だけを流した（記録は動かしていない）。移すのは Job の状態 124 件、朝報告 12 件、routine の失敗 1 件、止めた記録 2 件、`watch-events.jsonl` から 306 件、`skipped` は 0 件。移し先の最長のパスは 117 文字。
+- テスト: `tests/src/shared/record-names.test.ts`・`tests/src/migrations/migrate-record-layout.integration.test.ts` を足し、移す前後で Job の状態・止めた記録・見張りの event の読み取り結果が同じことを確かめる。watch・stops・Job・reports・queue・routine の既存のテストを新しい置き場に合わせ、昔の置き場も読めることを確かめるテストを足した。
+
+CHANGELOG に書く事項:
+
+- Changed: Job の状態の JSON を run のディレクトリの `job-run.json`（`runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>/job-run.json`）に書くようにした。`job paths` の `runs:` は `runs/job/` を示し、昔の置き場を `legacy runs:` に出す。
+- Changed: 朝報告（night-orchestrator・nightly-integration-tests・trace-stale・watch-scan）の名前と文書 id の時刻を `<UTC>`（秒まで）にそろえた。watch-scan の朝報告は `watch-scan-<その日の始まりの UTC>.md`。
+- Changed: routine の失敗記録を `routines/failures/<routine-id>/<UTC>-<乱数>.json`、止めた記録を `exec/stops/<対象>/<UTC>-<乱数>.json` にした。
+- Changed: 見張りの event を `watch/events/<UTC>-<乱数>[-<連番>].json` に 1 件ずつ書くようにした（`watch-events.jsonl` へは足さない）。
+- Added: `exec queue add` が、`<YYYYMMDD>-<topic>` の形でない queue の ID に、日付を頭に付けた ID を案内する。
+- Added: 移行の道具 `dist/migrations/migrate-record-layout.js`（`--dry-run` と本番、stage まで、commit しない）。
+- Compatibility: 昔の置き場の記録（`jobs/runs/`、ミリ秒付き・日付だけの朝報告、UUID の routine の失敗、`exec/stops/<UTC>-<対象>.json`、`watch-events.jsonl`、既存の queue の ID）は移さなくても読める。
+
+据え置き・申し送り:
+
+- prj-0001 の記録を移すこと（作業内容 No.10）は、本 task を統合した後にオーケストレーターが元の作業ツリーで行う。
+  1. 見張り・自動実行・予約の列が止まっていることを確かめる。
+  2. `npm run build` の後、`node dist/migrations/migrate-record-layout.js --project prj-0001 --dry-run` で件数（Job の状態 124、朝報告 12、routine の失敗 1、止めた記録 2、event 306 前後。統合までに増えた分を含む）と `skipped` が空であることを確かめる。
+  3. `--dry-run` を外して流し、`specdojo exec validate --project prj-0001 --records-only` が通ることと、もう一度の `--dry-run` で `moves` と `splits` が空であることを確かめて commit する。
+- 作業内容 No.11（`npm test` 相当）は、親の検証の `test:unit`・`test:integration`・`typecheck` の結果を result の evidence で確かめてから done にする。
+- PJR-G2CC（exec の event の置き場）が同じ時期に plan-result ライフサイクルガイドを直している。統合で同じ章がぶつかった場合は、両方の記述を残してまとめる。
+- ほかの project 向けの移行のお知らせ（`templates/notices/`）は足していない。昔の置き場は読めるため急がず、PJR-XFVY の「実行記録の置き場」の整理でまとめて決める。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]]: 「記録の置き場と名前の一覧」と「記録の置き場と名前の移行」を足し、Job の状態の置き場の記述を直した。PJR-XFVY の「実行記録の置き場」の範囲とする。
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]: 見張りの event と watch-scan の朝報告の置き場を直した。
+- [[specdojo:command-reference|CLIコマンドリファレンス]]: 止めた記録・`exec watch` の読む置き場・queue の ID の付け方を直した。
+- [[specdojo:routine-operation-guide|routine運用ガイド]]: routine の失敗記録の名前を直した。
+- [[specdojo:docs-structure-guide|ドキュメント構成ガイド]]: `jobs/runs/` を配置の図から外した。
