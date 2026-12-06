@@ -1,0 +1,33 @@
+作業を終えました。ただし、拡張の `package.json` と `package-lock.json` は権限設定で編集を拒否されたため変更していません。完了条件 4 はその部分が残っており、オーケストレーターの反映が必要です。
+
+**できたこと**
+- **repo 付きのパスの解決（完了条件 1・2）**: 解決処理を `src/repo-path.ts` に純粋な関数として切り出しました。設定ファイルと Git の配置は `src/repo-config.ts` が読みます。
+  - `.specdojo/specdojo.config.json` と `.specdojo/specdojo.local.config.json`（後者が優先）の `repos[].path` を集め、`<repo>:<path>[:<line>]` を実パスにして開きます。接頭辞の無い項目はこれまでどおり開きます。
+  - `repos[].path` は CLI と同じくメインの作業ツリーのルートから解決します。複数リポジトリの exec タスクでは、隣の `<repo>/` worktree を使います。
+  - 宣言の無い repo、`path` の無い repo、repo の外を指すパス、手元に無い repo では開こうとせず、repo 名と設定ファイルを示すメッセージを出します。
+  - `entryToUri`・`openById`・`extendMarkdownIt` をこの処理に切り替えました。設定ファイルが変わったときも読み直します。
+- **単体テスト（完了条件 3）**: `test/repo-path.test.ts` を拡張の中に置きました。Node 組み込みの test runner で動き、16 件すべて通りました。root の `tests/` からは新しく import していません。
+- **体裁のファイル（完了条件 4 の一部）**: `.gitignore`・`.gitattributes`・`.editorconfig`・`CHANGELOG.md`・`LICENSE`・`.prettierrc.yaml`・`.prettierignore`・`eslint.config.mjs`・`tsconfig.test.json` を置きました。`LICENSE` がないと `vsce` が確認を求めて止まるため、root の `LICENSE` を写しました。`.vscodeignore` と README も更新しました。
+- **新しいリポジトリの `.github/` 案（完了条件 5）**: 個票の対応結果と handoff に書きました。root の `.github/` は変えていません。
+- **個票**: 作業内容の表と対応結果を書きました。反映待ちの行 4 と統合後の試しの行 7 は、理由をメモに書いて `open` のまま残しています。
+
+**確認したこと**
+- 拡張の compile と VSIX の作成は、root の `npm run vscode:build`・`npm run vscode:package` で通りました。ただし VSIX の作成は `--allow-missing-repository` 付きで、素の `npx vsce package` はまだ流していません。`npm --prefix` を直接使うのは承認が要ったため、root のスクリプトを使いました。
+- root の TypeScript 6 での `tsc --noEmit` は通りました。
+- ESLint と Prettier の検査も通りました。依存が未反映なので root の依存で流しました。ESLint は、拡張の設定のパスを root から読めるように書き換えた写しを `tmp/` に置いて使いました。
+- 変更した Markdown は markdownlint と `validate:history-links` が通りました。
+- root の `typecheck`・`lint:ts`・`test:unit` と `npm test` の全件は親の検証に任せます。
+
+**残っていること**
+- `package.json` に `license: "MIT"` を入れ、`typescript` と `@types/node` の版を root にそろえ、`test`・`lint`・`format` の scripts と lint・整形の依存を足す必要があります。そのあと拡張のディレクトリで `npm install` し、`package-lock.json` も更新します。
+- `repository` が無いと素の `npx vsce package` は止まります。新しいリポジトリの URL が決まったら足してください。
+- テストのビルド結果 `out-test/` が手元に残っています（削除を拒否されました）。拡張の `.gitignore` で除外されるので commit には入りませんが、root の Prettier 検査はこれを拾う可能性があります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"拡張に `<repo>:<path>[:<line>]` を `repos[].path`（共有の設定と local の設定）から解決する純粋な関数（`src/repo-path.ts`）と、設定と Git の配置を読む `src/repo-config.ts` を足し、`entryToUri`・`openById`・`extendMarkdownIt` を切り替えた。解決できない repo では、repo 名と設定ファイルを示すメッセージを出す。単体テスト 16 件を拡張の中（`test/`）に置き、すべて通った。`.gitignore`・`.gitattributes`・`.editorconfig`・`CHANGELOG.md`・`LICENSE`・整形と lint の設定を置き、個票を更新した。拡張の `package.json` は権限設定で編集を拒否されたため、変更案を handoff と個票に書いた。","handoff":["拡張の `package.json` は executor の権限設定で編集を拒否された。オーケストレーターが次を反映し、拡張のディレクトリで `npm install` して `package-lock.json` を更新する。(1) `\"license\": \"MIT\"` を足す。(2) devDependencies の `typescript` を `^6.0.3`、`@types/node` を `^25.9.12` にし（root にそろえる）、`eslint` `^10.15.0`・`typescript-eslint` `^8.74.0`・`eslint-config-prettier` `^10.1.8`・`prettier` `^3.10.1` を足す。(3) scripts に `\"test\": \"tsc -p tsconfig.test.json && node --test \\\"out-test/test/**/*.test.js\\\"\"`・`\"lint\": \"eslint \\\"src/**/*.ts\\\" \\\"test/**/*.ts\\\"\"`・`\"format\": \"prettier --write .\"`・`\"format:check\": \"prettier --check .\"` を足す。(4) 新しいリポジトリの URL が決まったら `repository` を足し、`package` の `--allow-missing-repository` を外す（`repository` が無いと素の `npx vsce package` は確認を求めて止まる）。",
+"新しいリポジトリの `.github/` の案。`dependabot.yml`: `npm`（`/`）と `github-actions`（`/`）を週 1 回。今の root の設定から拡張の分の `ignore`（`typescript` と `@types/node` の major、`@types/vscode` の minor と major、`@vscode/vsce` の major）、devDependencies の group、`commit-message.prefix: build` を引き継ぐ。`CODEOWNERS`: `* @naoji3x`（今の root と同じ）。CI の workflow（`ci.yml`）: `push` と `pull_request` で、`actions/setup-node`（Node 22、`cache: npm`）の後に `npm ci`・`npm run compile`・`npm test`・`npm run lint`・`npm run format:check`・`npx vsce package` を流し、`*.vsix` を artifact に残す。`permissions: contents: read` に絞る。",
+"完了条件 7（統合の後に `tmp/orchestrator/staging-trial.sh` を流し直し、`specdojo-vscode` の npm ci・compile・package が通ることを確かめる）はオーケストレーターが行う。上の `package.json` と `package-lock.json` の反映が前提。",
+"`npx vsce package` は、`package.json` の `repository` が未設定のため素のままでは流していない。代わりに root の `npm run vscode:package`（`--allow-missing-repository` 付き）で VSIX の作成が通ることを確かめた。",
+"検証で作った `packages/vscode-specdojo/out-test/` と `packages/vscode-specdojo/vscode-specdojo-0.1.0.vsix` が worktree に残っている（`rm` は拒否された）。どちらも拡張の `.gitignore` で除外されるが、root の `.prettierignore` は `out-test` を除外しないため、root の `format:check` が拾う可能性がある。",
+"root の `tests/packages/vscode-specdojo/` にある既存のテスト（`chat`・`markdown-table`・`doc-index-contract`）を拡張へ移すのは `PJR-3EYP` の範囲として残した。新しいテストは拡張の中だけに置いた。"],"validations":[{"command":"npm run vscode:build","status":"passed","summary":"拡張の `tsc -p ./` が通った"},{"command":"npm run vscode:package","status":"passed","summary":"VSIX を作成できた（13 ファイル。`out/repo-path.js`・`out/repo-config.js`・`LICENSE`・`CHANGELOG.md` を含み、テストと設定ファイルは含まない）"},{"command":"npx tsc -p packages/vscode-specdojo/tsconfig.test.json","status":"passed","summary":"拡張の単体テストを `out-test/` へコンパイルできた"},{"command":"node --test \"packages/vscode-specdojo/out-test/test/**/*.test.js\"","status":"passed","summary":"拡張の単体テスト 16 件がすべて通った"},{"command":"npx tsc -p packages/vscode-specdojo --noEmit","status":"passed","summary":"root の TypeScript 6 で拡張の型検査が通った"},{"command":"npx eslint -c tmp/eslint-vscode-from-root.config.mjs \"packages/vscode-specdojo/src/**/*.ts\" \"packages/vscode-specdojo/test/**/*.ts\"","status":"passed","summary":"拡張の ESLint 設定（パスを root から読めるように写したもの）でエラーなし"},{"command":"npx prettier --config packages/vscode-specdojo/.prettierrc.yaml --ignore-path packages/vscode-specdojo/.prettierignore --check packages/vscode-specdojo","status":"passed","summary":"拡張のファイルはすべて整形済み"},{"command":"npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-ar0n-vscode-repo-path-and-package-hygiene.md packages/vscode-specdojo/README.md packages/vscode-specdojo/CHANGELOG.md","status":"passed","summary":"エラーなし"},{"command":"npm run -s validate:history-links","status":"passed","summary":"個票 `pjr-ar0n-vscode-repo-path-and-package-hygiene.md` を含めて valid"}]}
+</specdojo_executor_evidence>

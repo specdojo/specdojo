@@ -16,7 +16,9 @@ code --install-extension packages/vscode-specdojo/vscode-specdojo-0.1.0.vsix
 
 ## 2. 依存する CLI と schema
 
-拡張はワークスペースの `.specdojo/doc-index.json` を読みます。形は SpecDojo の `docs/specdojo/schemas/v1/doc-index.schema.yaml` が正本で、拡張が読むのは `version`（`1`）と `entries` だけです。場所は `<path>`、`<path>:<line>`、`<repo>:<path>` の 3 形を解釈します。
+拡張はワークスペースの `.specdojo/doc-index.json` を読みます。形は SpecDojo の `docs/specdojo/schemas/v1/doc-index.schema.yaml` が正本で、拡張が読むのは `version`（`1`）と `entries` だけです。場所は `<path>`、`<path>:<line>`、`<repo>:<path>[:<line>]` を解釈します。
+
+`<repo>:<path>` は、`.specdojo/specdojo.config.json` と `.specdojo/specdojo.local.config.json`（後者が優先）の `projects.<project-id>.repos[]` で `name` が一致する項目の `path` から開きます。`path` はメインの作業ツリーのルートから解決し、複数リポジトリの exec タスクの `project/` worktree では隣の `<repo>/` worktree を使います。宣言の無い repo、`path` の無い repo、手元に無い repo は、開かずに repo 名と設定ファイルを示すメッセージを出します。
 
 - 対応する schema: `doc-index.schema.yaml`（`version` が `1`）。
 - 対応する CLI: `specdojo` 0.14.0 以降。`specdojo build --only index` で `doc-index.json` を作ります。
@@ -52,3 +54,18 @@ AI: 完了しました。
 発言の間には 1 行空けます。空行なしでも描画できます。空白・タブだけの行を含む空行は、続き行の間でも読み飛ばし、空行の後の続き行は直前の発言に含めます。それ以外の改行・字下げは維持し、バッククォートで囲んだ箇所はインラインコードとして表示します。HTML は文字列として表示します。
 
 文書サイトと同じ対話記法を使えます。GitHub や拡張を導入していない環境では、元のコードブロックとして読めます。詳しくは [[specdojo:docs-editing-guide|ドキュメント編集ガイド]] を参照してください。
+
+## 5. 開発
+
+拡張のディレクトリで次を実行します。
+
+```sh
+npm ci
+npm run compile
+npm test
+npm run lint
+npm run format:check
+npx vsce package
+```
+
+`npm test` は `test/` の単体テストを `tsconfig.test.json` で `out-test/` へコンパイルし、Node の test runner で流します。変更は `CHANGELOG.md` に記録します。
