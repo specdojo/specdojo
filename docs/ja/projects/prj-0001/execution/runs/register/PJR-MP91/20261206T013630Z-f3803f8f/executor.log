@@ -1,0 +1,19 @@
+再 grade で残った `bps-init-optional` の 4 件（major 1・minor 3）はすべて直しました。委ねる範囲をそろえるため、`bps-init-required` も該当する箇所だけ直しています。`lint:md`・`lint:mermaid` は親の runner がこのあと流すため、まだ結果はありません。こちらで流した `npm run validate:history-links` と Prettier の整形は通りました。
+
+**直した内容**
+- **F002（major、両文書で範囲がずれていた件）**: `bps-init-required` の対象外の欄から「実行環境・Git hook」を外しました。条件付きプロセスへ委ねるのは、provider の組・agent 委譲・成果物カタログ・事前確認と既存構成の保護だけです。開発環境そのものは、上位の CDFD に従い両方の文書で扱わないと書きました。あわせて、条件付きプロセスのステップの参照を `S-03`〜`S-08` から `S-03`〜`S-06` に直しました。
+- **F003（minor、整合の正本が互いを指していた件）**: 正本を `bps-init-required` の `S-02`・`E-01` に定めました。`S-02` には規則を書き出しています。`init.ts` にある条件どうしの規則のうち両文書の範囲に入るのは、「agent に委譲するなら provider を 1 つ以上選ぶ」の 1 つだけです。`bps-init-optional` の 3 章は参照だけにしました。
+- **F004（minor、例外表が `E-02` から始まっていた件）**: `bps-init-optional` の例外を `E-01`〜`E-05` に振り直し、本文・出力・受入の参照もそろえました。7 章の冒頭には、必須プロセスの例外は「必須プロセスの `E-01`」のように文書名を添えて書く、という注記を足しました。振り直す前に、ほかの製品文書がこの ID を参照していないことを確かめています。
+- **F001（minor、登録簿の入力の件）**: 入力表の「登録簿を作らない選択」に、扱うのは必須プロセスの `S-03` で、本書の処理では扱わないことを書きました。
+
+個票には、作業内容の表の行 3 の更新と、新しい「5.11」節（指摘・判断・直した箇所の表、決めた点、申し送り）を書き足しました。grade の結果ファイル、成果物カタログ・sf-index・bes-index、保護された設定、`CHANGELOG.md`、個票の状態は変えていません。`status` は両方とも `draft` のままです。
+
+**直さずに残したもの**
+- `sf-index` が `bps-init-optional` の `U-04` を参照していますが、`U-04` は前回の手直しで消えたため参照先がありません。sf-index は変えない条件なので、PJR-AK5V の照合の材料として個票に書きました。
+- `bps-init-required` の `E-01` にある「ほかの不整合」は、両文書の範囲には当てはまる規則がなく、開発環境の側の規則（Dev Container の preset・main 保護）を指しています。grade の指摘にないため変えていません。
+
+これを最後の手直しとします。型の grade は統合の後にオーケストレーターが流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Fixed all 4 re-grade findings on bps-init-optional (F001-F004) and aligned the delegated scope and step references in bps-init-required. Updated the ticket's work table and added section 5.11 to the ticket results. validate:history-links and Prettier passed.","handoff":["The type grade for both BPS documents is run by the orchestrator after integration.","sf-index still says the BPS/CDFD boundary for dev environment setup is limited by `U-04` of bps-init-optional, but `U-04` was removed in the previous rework, so the reference has no target. sf-index must not change in this task, so it is recorded as input for the PJR-AK5V check.","The `E-01` treatment in bps-init-required mentions 'other inconsistencies'. No such rule falls within the scope of either BPS; it maps to dev environment rules (Dev Container preset, main protection). Not changed because no grade finding asked for it.","Decision: the canonical place for the condition consistency rules is `S-02`/`E-01` of bps-init-required, where the check actually happens. Exception IDs in bps-init-optional were renumbered to `E-01`..`E-05` rather than explaining a gap. Old IDs in past run records and ticket sections 5.8-5.10 were left as they were.","This is the final rework. CHANGELOG: no entry."],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"All history files valid, including the changed ticket pjr-mp91-bps-init.md"},{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md docs/ja/product/010-business-specs/030-business-model/bps-init-required.md docs/ja/projects/prj-0001/controls/project-register/pjr-mp91-bps-init.md","status":"passed","summary":"Formatted the 3 changed Markdown files"},{"command":"git diff --check","status":"passed","summary":"No whitespace errors"}]}
+</specdojo_executor_evidence>
