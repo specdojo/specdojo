@@ -21,6 +21,7 @@ specdojo:
     - PJR-4GAB
     - PJR-WW5X
     - PJR-W008
+    - PJR-FDSH
 ---
 
 # PJR-S3PZ prj-0001・prj-0002 を specdojo-specdojo へ、CLI を specdojo-cli へ実際に移す

@@ -57,3 +57,16 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_bc7f98fd55c34641b5762014fbc77be3
+- v: 1
+  id: reg_1b04592b61bc40aeb5095af0478dc3c5
+  ts: "2026-12-06T09:36:41Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: depends_on
+      from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008"]'
+      to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH"]'
+  previous_event_id: reg_d7755f3cd8854079bc909b1690f437bb
