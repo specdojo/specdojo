@@ -65,4 +65,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-06T23:06:19.971Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- packages/docs-lint/package.json に mermaid 12.3.0 と markdown-it を足し、package-lock.json も更新した（develop に取り込み済み。worktree は統合先と同期される）。docs-site を docs-lint に依存させない方針に完了条件 1 を直した。exports の ./d2-version と docs-site の依存は足さない。D2_VERSION は両方に置き、版の一致をテストで確かめる。worktree の packages/docs-lint で npm install を流してから、handoff の (1)〜(8) を進める。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
