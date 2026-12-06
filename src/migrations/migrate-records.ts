@@ -1,10 +1,11 @@
-// 版を上げたときの記録の移行の入口（PJR-0E58）。記録の移行の道具 5 つを決まった順番で流す。
+// 版を上げたときの記録の移行の入口（PJR-0E58）。記録の移行の段 6 つを決まった順番で流す。
 //
 // 1. run-records: 古い `exec/plans`・`results`・`evidence` を `runs/` へ（migrate-run-records）
 // 2. run-dirs: run のディレクトリ名と Job の run の配置（exec shorten-run-dirs）
-// 3. events: 直下の event をタスクのディレクトリへ（exec move-events）
-// 4. record-layout: Job の状態・reports・routines・stops・watch（migrate-record-layout）
-// 5. trial-records: trials（migrate-trial-records）
+// 3. item-named-runs: 項目 ID をそのまま名前にした run を `<UTC>-<識別子>` へ（migrate-item-named-runs）
+// 4. events: 直下の event をタスクのディレクトリへ（exec move-events）
+// 5. record-layout: Job の状態・reports・routines・stops・watch（migrate-record-layout）
+// 6. trial-records: trials（migrate-trial-records）
 //
 // 各段は何度流しても同じ結果になる。`--dry-run` は段ごとの移すもの・書き換えるもの・移せないもの
 // （missing・skipped）を示す。本番は各段を移して stage まで行い、commit はしない。ある段が
@@ -36,6 +37,10 @@ import {
   type SpecDojoProjectConfig,
 } from "../shared/specdojo-config.js";
 import {
+  applyItemNamedRunMigration,
+  planItemNamedRunMigration,
+} from "./migrate-item-named-runs.js";
+import {
   applyRecordLayoutMigration,
   planRecordLayoutMigration,
   preflightRecordLayoutMigration,
@@ -54,6 +59,7 @@ import {
 export const MIGRATION_STAGES = [
   "run-records",
   "run-dirs",
+  "item-named-runs",
   "events",
   "record-layout",
   "trial-records",
@@ -184,7 +190,7 @@ function eventsBranchSteps(
  */
 function stageRunDirectoryShortening(
   repoRoot: string,
-  plan: RunDirectoryShortening,
+  plan: Pick<RunDirectoryShortening, "moves" | "updates">,
   tracked: ReadonlySet<string>,
 ): void {
   if (plan.moves.length === 0 && plan.updates.length === 0) return;
@@ -275,6 +281,28 @@ function planStage(
         apply: () => {
           const tracked = trackedBelow(root, execution);
           applyRunDirectoryShortening(root, plan);
+          stageRunDirectoryShortening(root, plan, tracked);
+        },
+      };
+    }
+    case "item-named-runs": {
+      const eventsPrefix = syncedEventsPrefix(context, execution);
+      const plan = planItemNamedRunMigration(root, execution, projectId, {
+        keepReferences: (path) => eventsPrefix !== undefined && path.startsWith(eventsPrefix),
+      });
+      report.moves = plan.moves;
+      report.updates = plan.updates.map(({ path }) => path);
+      report.skipped = plan.skipped;
+      if (plan.keptReferences.length)
+        report.notes.push(
+          `sync branch files left unchanged (legacy references are read through): ${plan.keptReferences.length}`,
+        );
+      return {
+        report,
+        preflight: () => undefined,
+        apply: () => {
+          const tracked = trackedBelow(root, execution);
+          applyItemNamedRunMigration(root, plan);
           stageRunDirectoryShortening(root, plan, tracked);
         },
       };

@@ -12,6 +12,11 @@ import {
   type RecordsMigrationContext,
 } from "../../../src/migrations/migrate-records.js";
 import { loadNotices, noticeConditionsApply } from "../../../src/notice/notice.js";
+import {
+  itemNamedRunIdentifier,
+  resolveRunRecordRef,
+  taskRecordPaths,
+} from "../../../src/shared/run-records.js";
 import { pushSyncBranchesForProject } from "../../../src/register/branch-push.js";
 import { gitEnvironment } from "../../../src/shared/git-environment.js";
 import { checkRegisterGuard, mergeRegisterBranch } from "../../../src/shared/register-merge.js";
@@ -27,6 +32,8 @@ const sourceRoot = resolve(import.meta.dirname, "../../..");
 const DEVELOP = "project/sample/develop";
 const EVENTS_BRANCH = "project/sample/sync/exec-events";
 const LEGACY_EVENT = `${EXECUTION}/exec/events/20261103T134327Z_indie_PJR-CD34_claim_0123abcd.json`;
+const SCHEDULE_TASK = "T-LAUNCH-pm-plan-130";
+const SCHEDULE_ITEM = `${EXECUTION}/runs/schedule/${SCHEDULE_TASK}`;
 
 const roots: string[] = [];
 afterEach(() => {
@@ -81,6 +88,16 @@ function fixture(options: { sync?: boolean } = {}) {
   write(`${longRun}/plan.md`, "---\nspecdojo:\n  task_id: PJR-CD34\n---\n");
   write(`${longRun}/result.md`, "---\nspecdojo:\n  task_id: PJR-CD34\n---\n");
   write(`${longRun}/executor.log`, "ignored log\n");
+
+  // 0.14: an old schedule run whose run ID was the task ID (runs/schedule/<task>/<task>/).
+  write(
+    `${SCHEDULE_ITEM}/${SCHEDULE_TASK}/plan.md`,
+    `---\nspecdojo:\n  task_id: ${SCHEDULE_TASK}\n---\n`,
+  );
+  write(
+    `${SCHEDULE_ITEM}/${SCHEDULE_TASK}/result.md`,
+    `---\nspecdojo:\n  task_id: ${SCHEDULE_TASK}\n  plan_ref: runs/schedule/${SCHEDULE_TASK}/${SCHEDULE_TASK}/plan.md\n  started_at: "2026-07-01T15:23:15.122Z"\n---\n`,
+  );
 
   // 0.14: a JBR- Job run with its state in jobs/runs.
   const jobRun = `${EXECUTION}/runs/job/${JBR}/${JBR}`;
@@ -213,6 +230,15 @@ describe("migrateRecords", () => {
     ).toBe("ignored log\n");
     expect(existsSync(join(f.root, EXECUTION, "exec/events/PJR-CD34"))).toBe(true);
     expect(noticeApplies(f.context)).toBe(false);
+    // The schedule run named by its task ID took `<started_at>-<identifier of the old name>`.
+    const scheduleRun = `${SCHEDULE_ITEM}/20260701T152315Z-${itemNamedRunIdentifier(SCHEDULE_TASK)}`;
+    expect(existsSync(join(f.root, SCHEDULE_ITEM, SCHEDULE_TASK))).toBe(false);
+    expect(readFileSync(join(f.root, scheduleRun, "result.md"), "utf8")).toContain(
+      `plan_ref: ${scheduleRun.slice(EXECUTION.length + 1)}/plan.md`,
+    );
+    expect(f.git("diff", "--cached", "--name-only", "--", scheduleRun).split("\n")).toEqual(
+      expect.arrayContaining([`${scheduleRun}/plan.md`, `${scheduleRun}/result.md`]),
+    );
 
     const again = migrateRecords(f.context, { dryRun: true });
 
@@ -221,6 +247,56 @@ describe("migrateRecords", () => {
       MIGRATION_STAGES.map((stage) => [stage, true]),
     );
     expect(again.stages.flatMap((stage) => [...stage.missing, ...stage.skipped])).toEqual([]);
+  });
+
+  it("reads a schedule run named by its task ID through the old name after the move", () => {
+    const f = fixture();
+    const oldPlan = join(f.root, SCHEDULE_ITEM, SCHEDULE_TASK, "plan.md");
+
+    migrateRecords(f.context, { dryRun: false });
+
+    const moved = join(
+      f.root,
+      SCHEDULE_ITEM,
+      `20260701T152315Z-${itemNamedRunIdentifier(SCHEDULE_TASK)}`,
+      "plan.md",
+    );
+    expect(existsSync(oldPlan)).toBe(false);
+    expect(resolveRunRecordRef(oldPlan)).toBe(moved);
+    expect(taskRecordPaths(f.execution, SCHEDULE_TASK).plan).toBe(moved);
+    expect(noticeApplies(f.context)).toBe(false);
+    // The notice still finds a run named by its item ID that is left unmoved.
+    f.write(`${EXECUTION}/runs/schedule/T-OTHER-010/T-OTHER-010/result.md`, "---\n---\n");
+    expect(noticeApplies(f.context)).toBe(true);
+  });
+
+  it("leaves an evidence-only run in the legacy place as missing and passes records-only validation", () => {
+    const f = fixture();
+    const evidence = `${EXECUTION}/exec/evidence/PJR-BR5A/20261024T113909750Z-5a0bf557/integrate.log`;
+    f.write(evidence, "integrated\n");
+    f.git("add", "-f", evidence);
+    f.git("-c", "commit.gpgsign=false", "commit", "-q", "-m", "evidence only");
+
+    const report = migrateRecords(f.context, { dryRun: false });
+
+    expect(report.failed).toBeUndefined();
+    const runRecords = report.stages.find((stage) => stage.stage === "run-records");
+    expect(runRecords?.missing).toEqual([
+      { path: evidence, reason: expect.stringMatching(/Missing plan and result/u) },
+    ]);
+    expect(runRecords?.moves.some((move) => move.from === evidence)).toBe(false);
+    expect(existsSync(join(f.root, evidence))).toBe(true);
+    expect(existsSync(join(f.root, EXECUTION, "runs/register/PJR-BR5A"))).toBe(false);
+    expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: f.execution })).toEqual([]);
+
+    const again = migrateRecords(f.context, { dryRun: true });
+
+    expect(again.stages.map((stage) => [stage.stage, isStageEmpty(stage)])).toEqual(
+      MIGRATION_STAGES.map((stage) => [stage, true]),
+    );
+    expect(again.stages.find((stage) => stage.stage === "run-records")?.missing).toEqual(
+      runRecords?.missing,
+    );
   });
 
   it("stops at the failing stage and names it", () => {

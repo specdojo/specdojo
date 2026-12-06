@@ -7,6 +7,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { createHash } from "node:crypto";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { readSpecdojoNamespace } from "./frontmatter-namespace.js";
 
@@ -97,9 +98,40 @@ export function runDirectoryName(itemId: string, runId: string): string {
   return SHORT_RUN_DIRECTORY.test(rest) ? rest : run;
 }
 
+/**
+ * Identifier part of a run directory that once had the item ID as its whole name (old schedule
+ * runs whose run ID was the task ID, PJR-0E58). It is derived from the old name only, so the
+ * migration is repeatable and readers can find the moved directory from the old name.
+ */
+export function itemNamedRunIdentifier(runName: string): string {
+  return createHash("sha256").update(runName, "utf8").digest("hex").slice(0, 8);
+}
+
+/** `<UTC>-<identifier>` directory for a run that was named by its item ID (PJR-0E58). */
+export function itemNamedRunDirectory(runName: string, startedAt: string): string {
+  return `${compactUtc(startedAt)}-${itemNamedRunIdentifier(runName)}`;
+}
+
+/**
+ * The directory that `runs/<origin>/<item>/<item>/` moved to, when that old directory is gone
+ * and exactly one `<UTC>-<identifier>` directory derived from the old name exists.
+ */
+function movedItemNamedRun(itemDirectory: string, run: string): string | undefined {
+  if (run !== basename(itemDirectory) || !existsSync(itemDirectory)) return undefined;
+  if (existsSync(join(itemDirectory, run))) return undefined;
+  const pattern = new RegExp(`^\\d{8}T\\d{6}Z-${itemNamedRunIdentifier(run)}$`);
+  const moved = readdirSync(itemDirectory).filter((name) => pattern.test(name));
+  return moved.length === 1 ? join(itemDirectory, moved[0]!) : undefined;
+}
+
 /** Whether a run directory below `itemId` holds the run `runId` (short or legacy name). */
 export function isRunDirectoryOf(itemId: string, runId: string, directoryName: string): boolean {
   if (runId === directoryName) return true;
+  if (
+    runId === itemId &&
+    new RegExp(`^\\d{8}T\\d{6}Z-${itemNamedRunIdentifier(runId)}$`).test(directoryName)
+  )
+    return true;
   try {
     return runDirectoryName(itemId, runId) === directoryName;
   } catch {
@@ -123,6 +155,8 @@ export function resolveRunRecordRef(path: string): string {
   const [, itemDirectory = "", item = "", run = "", rest = ""] = match;
   const legacyJob = LEGACY_JOB_RUN_ID.exec(item);
   if (legacyJob) return resolveLegacyJobRef(path, itemDirectory, legacyJob, run, rest);
+  const itemNamed = movedItemNamedRun(itemDirectory.replace(/[\\/]$/, ""), run);
+  if (itemNamed) return existsSync(`${itemNamed}${rest}`) ? `${itemNamed}${rest}` : path;
   let short: string;
   try {
     short = runDirectoryName(item, run);
@@ -203,7 +237,8 @@ export function runRecordPaths(
   const short = join(itemDirectory, runDirectoryName(itemId, runId));
   const legacy = join(itemDirectory, pathSegment(runId));
   const directory = short !== legacy && !existsSync(short) && existsSync(legacy) ? legacy : short;
-  return recordPathsIn(directory);
+  // A run named by its item ID may have moved to `<UTC>-<identifier>` (PJR-0E58).
+  return recordPathsIn(movedItemNamedRun(itemDirectory, basename(directory)) ?? directory);
 }
 
 export function recordIdentity(taskId: string, origin?: RunOrigin) {

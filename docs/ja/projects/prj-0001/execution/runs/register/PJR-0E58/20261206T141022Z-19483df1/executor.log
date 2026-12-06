@@ -1,0 +1,43 @@
+3 回目の 2 つの完了条件を実装しました。関係するテストは通っています。全件の `npm test` 相当と、prj-0001 の記録を実際に移す作業は、まだ残っています。
+
+**evidence だけの組**
+- `migrate-run-records`（入口の `run-records` 段）は、plan・result のそろった組のどれにも結び付かない evidence の組を移さなくなりました。`missing` に `plan-and-result` と理由を出し、古い置き場に残します。
+- 同じ組の古い checkpoint の evidence は、これまでどおり別の run として移します。移した先の検査には、同じ項目にそろった組があれば通る例外があります。
+- テストでは `integrate.log` だけの組を使い、移さないこと、移した後の `exec validate --records-only` 相当が通ること、2 回目の `--dry-run` で `moves` に出ないことを確かめました。
+
+**項目 ID をそのまま名前にした run**
+- 入口に `item-named-runs` 段を足し、段は 6 つになりました。順番は `run-records → run-dirs → item-named-runs → events → record-layout → trial-records` です。
+- `runs/<register か schedule>/<項目 ID>/<項目 ID>/` を `<UTC>-<識別子>` へ移し、参照を書き換えて stage します。時刻は result の `started_at`（無ければ `completed_at`）、識別子は昔の名前の SHA-256 の先頭 8 桁です。乱数も時計も使わないので、何度流しても同じ名前になります。
+- `resolveRunRecordRef` と `runRecordPaths`（`taskRecordPaths` も含む）が昔の名前から移した先を返すので、昔のパスのままでも読めます。これと、2 回目の `--dry-run` で全段が空になることをテストで確かめました。
+- お知らせ `records-migration-0-15` に、この run を見つける条件を 2 つ足しました。移し終えると当てはまらず、移していない run が残ると当てはまることをテストしました。prj-0001 の今の作業ツリーでこの条件に当たるのは、移す対象の 256 件と、`run-dirs` 段が移す 1 件だけでした。
+
+**決めたこと（個票に `_ASSUMPTION_` として記録）**
+- 新しい段は `register` と `schedule` だけを対象にしました。Job の run は `run-dirs` 段が扱います。
+- `<項目 ID>-review` のように接尾辞の付いた名前は prj-0001 に無いため、対象にしていません。
+- この段だけを流す道具は作らず、入口だけで流します。
+
+**文書**
+- plan-result のガイド: 段の表、新しい節「項目 ID をそのまま名前にした run」、`missing` の説明を直しました。
+- お知らせ: 段の順番と、残す記録（`missing`）の説明を直しました。
+- CLI リファレンス: お知らせの表の当てはまる条件を直しました。
+- 個票: 作業内容の表に 9〜11 の行を足し、対応結果と CHANGELOG に書く事項を追記しました。
+
+**残っていること**
+- prj-0001 の 256 件を入口で移すのは、統合の後にオーケストレーターが行います（11 行目は `open`）。
+- `npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめます。
+
+**変更したファイル**
+- 新規: `src/migrations/migrate-item-named-runs.ts`
+- 変更: `src/migrations/migrate-records.ts`、`src/migrations/migrate-run-records.ts`、`src/shared/run-records.ts`、`src/exec/shorten-run-dirs.ts`（`retainedItems` を外から使えるようにした）
+- テスト: `tests/src/migrations/migrate-records.integration.test.ts`、`tests/src/migrations/migrate-run-records.integration.test.ts`
+- お知らせ・文書: `templates/notices/records-migration-0-15.yaml`、`docs/ja/specdojo/guides/plan-result-lifecycle-guide.md`、`docs/ja/specdojo/references/command-reference.md`、個票 `pjr-0e58-unified-records-migration.md`
+
+**検証**
+- 関係するテスト（`npx vitest run tests/src/migrations tests/src/notice tests/src/exec/run-records.test.ts tests/src/exec/shorten-run-dirs`）は 118 件すべて通りました。
+- 途中で流した `npx tsc -b` はエラーなしでした。その後にテストのファイルをもう一度直したので、最終の型検査は親の検証に任せます。
+- ESLint はエラー 0 件です。`planRecordMigration` の関数の行数の警告が 1 件出ますが、変更前から出ていたものです。
+- `npm run validate:history-links` は通りました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"PJR-0E58 の 3 回目を実装した。evidence だけの組は `missing`（`plan-and-result`）に出して古い置き場に残す。入口に `item-named-runs` 段を足し、項目 ID をそのまま名前にした run を `<UTC>-<識別子>` へ移して参照を書き換え、stage する。昔の名前のパスは読むときに移した先へ読み替える。お知らせの条件・ガイド・CLI リファレンス・個票を更新し、関係するテストは通った。","handoff":["prj-0001 の 256 件の項目 ID をそのまま名前にした run（`runs/schedule/<タスク ID>/<タスク ID>/`）を入口 `migrate-records.js` で移し、移すものが無いことを確かめるのは、統合の後にオーケストレーターが行う（個票の作業内容 6・11 行目は open）。","`npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。","_ASSUMPTION_: `item-named-runs` 段は `register` と `schedule` だけを対象にし、Job の run は `run-dirs` 段に任せた。`<項目 ID>-review` など接尾辞の付いた名前は prj-0001 に無いため対象外。段だけを流す道具は作らず、入口だけで流す。","CHANGELOG に書く事項（3 回目）は個票の対応結果に追記した: `migrate-run-records.js` が evidence だけの組を `missing`（`plan-and-result`）に出して残す変更と、入口の `item-named-runs` 段の追加。"],"validations":[{"command":"npx vitest run tests/src/migrations tests/src/notice tests/src/exec/run-records.test.ts tests/src/exec/shorten-run-dirs","status":"passed","summary":"9 files, 118 tests passed"},{"command":"npx eslint src/migrations src/shared/run-records.ts src/exec/shorten-run-dirs.ts tests/src/migrations","status":"passed","summary":"0 errors; 1 max-lines-per-function warning on planRecordMigration that already existed before the change"},{"command":"npm run validate:history-links","status":"passed","summary":"history links valid (ticket changed)"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/plan-result-lifecycle-guide.md docs/ja/projects/prj-0001/controls/project-register/pjr-0e58-unified-records-migration.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write (changed md/ts/yaml files)","status":"passed","summary":"formatted changed files"}]}
+</specdojo_executor_evidence>
