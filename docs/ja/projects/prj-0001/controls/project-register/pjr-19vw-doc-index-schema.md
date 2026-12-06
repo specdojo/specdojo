@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-19vw-doc-index-schema
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T09:35:34Z"
   due_on: "2026-12-24"
+  completed_at: "2026-12-06T10:06:17Z"
+  conclusion: doc-index.json の形を doc-index.schema.yaml に定め、index build が書く前に検査して通らない形を書かないようにした。拡張が読むキーを含め、ガイドに拡張を分けるときの約束ごととして書いた
   derived_from:
     - PJR-XFVY
     - PJR-9KF7
