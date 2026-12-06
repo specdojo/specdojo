@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_6e5effa76686428f8160d2ffd9c32ffa
+  ts: "2026-12-06T22:16:57Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: R2R4 の監査の仕分け B2
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: カタログのプロダクト文書のパスを repo 付きへ変える道具を作る
+    - field: description
+      from: ""
+      to: PJR-R2R4 の監査 STR-01 への対応。移す日に、prj-0001 の成果物カタログのプロダクト文書のパスと grade の結果の置き場を、分けた後の形へ一度で変えられる道具を作る。道具を作るだけで、prj-0001 の記録にはまだ当てない（当てるのは PJR-S3PZ）。
+    - field: input
+      from: ""
+      to: '["利用者が 2026-12-07 に、R2R4 の仕分けの B2 として起票を承認した（担当 DEV・期限 12/8）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-07"
+    - field: due
+      from: ""
+      to: "2026-12-08"
+    - field: derived_from
+      from: ""
+      to: '["PJR-R2R4"]'
