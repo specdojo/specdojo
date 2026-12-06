@@ -37,6 +37,7 @@ specdojo:
 - `specdojo-vscode` リポジトリの README・LICENSE・CI（build・test・`vsce package`）の案を個票の対応結果に書く。
 - ドキュメント構成ガイドの拡張の扱いを、別のリポジトリにする前提に直す。
 - `npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。CHANGELOG に書く事項を個票の対応結果に書く。
+- 2 回目（2026-12-06）: 1 回目で拡張のテストを `packages/vscode-specdojo/src/markdown-table.test.ts` へ移したところ、`npm run compile` が TS1259（`node:assert/strict` の default import）で失敗し、テストが拡張の出力（`out/`）にも入った。テストの import を名前空間の import などの形に直し、拡張の `tsconfig.json` でテスト（`*.test.ts`）を compile の対象から外し、`.vscodeignore` でも vsix から外す。PJR-CVP6 が `tests/packages/vscode-specdojo/` へ移した同じテストとの重なりを整理する。拡張の `package.json` は保護された設定のため変えず、テストを流す script と devDependencies の案を対応結果に書く。`npm`・`npx`・`vsce` の実行は、統合の前にオーケストレーターが流して確かめる。
 
 ## 4. 作業内容
 
