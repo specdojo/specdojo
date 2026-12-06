@@ -83,3 +83,19 @@
       from: "-"
       to: "parent validation failed: test-unit"
   previous_event_id: reg_d5f46fea8fe149f3905d73fc0387ab3f
+- v: 1
+  id: reg_a4e0f4308a4240f98fda083784736895
+  ts: "2026-12-06T09:56:48Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "parent validation failed: test-unit"
+      to: "-"
+  previous_event_id: reg_65cceee9f1bb4b74a839920ab96c5da6
