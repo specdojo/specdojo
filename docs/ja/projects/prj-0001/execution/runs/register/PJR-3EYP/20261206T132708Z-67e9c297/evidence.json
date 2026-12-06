@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-3EYP",
+  "run_id": "PJR-3EYP-20261206T132708Z-67e9c297",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T13:28:38.396Z",
+    "completed_at": "2026-12-06T13:29:57.690Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3eyp-vscode-extension-split-prep.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/.vscodeignore",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/README.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/src/markdown-table.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3eyp-vscode-extension-split-prep.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/.vscodeignore",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/README.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/src/markdown-table.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 5,
+    "summary": ".../pjr-3eyp-vscode-extension-split-prep.md        | 41 ++++++++++++++++++++--\n .../20261206T132708Z-67e9c297/pipeline-state.json  | 10 +++---\n docs/ja/specdojo/guides/docs-structure-guide.md    |  4 +--\n packages/vscode-specdojo/.vscodeignore             |  1 +\n packages/vscode-specdojo/README.md                 | 23 ++++++++++--\n 5 files changed, 67 insertions(+), 12 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm --prefix packages/vscode-specdojo run compile",
+      "status": "not_run",
+      "summary": "sandbox で npm の実行が承認待ちとなり、実行できなかった。"
+    },
+    {
+      "source": "executor",
+      "command": "node --test packages/vscode-specdojo/out/",
+      "status": "not_run",
+      "summary": "compile が実行できなかったため、実行できなかった。"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix packages/vscode-specdojo run package",
+      "status": "not_run",
+      "summary": "sandbox で npm の実行が承認待ちとなり、実行できなかった。"
+    }
+  ],
+  "final_message": "拡張の表整形テストの移動、README・ドキュメント構成ガイドの更新、個票への案の記載は完了した。sandbox で npm と rm の実行が承認待ちとなり、拡張の build・test・vsce package は未実測。旧テストの削除と、保護された拡張の package.json への test script 追加もできていない。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "旧テスト tests/packages/vscode-specdojo/markdown-table.test.ts が残っている。rm が拒否されたため削除できておらず、移動先と重複している。削除が必要。",
+    "拡張の packages/vscode-specdojo/package.json は保護対象で編集できなかった。scripts に \"test\": \"npm run compile && node --test out/\" を足す変更案を個票の対応結果に書いた。",
+    "拡張だけの npm ci・build・test・vsce package は未実測。利用者または親 runner の確認が必要。拡張の tsconfig は root の tsc -b に含まれるため、親の typecheck が新しい src/markdown-table.test.ts を型検査する。",
+    "chat の parity テストと doc-index の schema テストは CLI 側に残した。分離時に拡張側へ期待値 fixture とキー検査を移す必要がある。個票の残課題に記載した。",
+    "保護された設定の変更案（root の package.json と tsconfig.json、dependabot.yml）と、specdojo-vscode の README・LICENSE・CI の案、CHANGELOG の事項は個票の対応結果に書いた。"
+  ],
+  "block_reason": "executor reported incomplete: 拡張の表整形テストの移動、README・ドキュメント構成ガイドの更新、個票への案の記載は完了した。sandbox で npm と rm の実行が承認待ちとなり、拡張の build・test・vsce package は未実測。旧テストの削除と、保護された拡張の package.json への test script 追加もできていない。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/executor.log",
+      "bytes": 4204,
+      "truncated": false
+    }
+  ]
+}
