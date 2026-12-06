@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-6MVW",
+  "run_id": "PJR-6MVW-20261206T234951Z-87ba5ebb",
+  "stage": {
+    "role": "executor",
+    "actor": "fable-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T23:51:07.123Z",
+    "completed_at": "2026-12-06T23:59:21.836Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-6mvw-pre-split-reaudit-fable.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-6mvw-pre-split-reaudit-fable.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 1,
+    "summary": ".../pjr-6mvw-pre-split-reaudit-fable.md            | 142 ++++++++++++++++++++-\n .../20261206T234951Z-87ba5ebb/pipeline-state.json  |  10 +-\n 2 files changed, 142 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-6mvw-pre-split-reaudit-fable.md",
+      "status": "passed",
+      "summary": "個票を整形した"
+    },
+    {
+      "source": "executor",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-6mvw-pre-split-reaudit-fable.md",
+      "status": "passed",
+      "summary": "終了コード 0、指摘なし"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "終了コード 0、valid でない行は無い"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:catalog",
+      "status": "passed",
+      "summary": "終了コード 0、ERROR 0 件（既存の WARN のみ）"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-6mvw-pre-split-reaudit-fable\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: high\n  difficulty: hard\n  owner: DEV\n  registered_at: \"2026-12-06T22:26:56Z\"\n  due_on: \"2026-12-08\"\n  derived_from:\n    - PJR-R2R4\n  depends_on:\n    - PJR-AV74\n    - PJR-8FC9\n    - PJR-AR0N\n    - PJR-\n… output omitted …\nck-targets|PJR-AV74]]・\\[\\[prj-0001:pjr-8fc9-catalog-repo-path-rewrite|PJR-8FC9]]・\\[\\[prj-0001:pjr-ar0n-vscode-repo-path-and-package-hygiene|PJR-AR0N]]・\\[\\[prj-0001:pjr-gyvs-pre-split-cleanup|PJR-GYVS]]: B1〜B4。設定の案と道具の正本。\n- \\[\\[prj-0001:pjr-xfvy-stable-contracts-before-v020|PJR-XFVY]]: 英語版の構造を扱う項目。\n- \\[\\[specdojo:plan-result-lifecycle-guide|plan・result ライフサイクルガイド]]・\\[\\[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]]・\\[\\[specdojo:docs-structure-guide|ドキュメント構成ガイド]]: 記録と文書の置き場の規則。"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-mermaid.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/*/specdojo/**/*.md, docs/*/product/**/*.md, docs/*/sample-gcs-product/**/*.md, docs/*/projects/*/0*/**/*.md, tools/lint-d2.mjs, tools/glob-markdown-files.mjs, packages/docs-site/**)"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-6MVW/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-6MVW/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,scripts,tools}/**, packages/docs-lint/**, packages/docs-site/**, tsconfig*.json)"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,scripts,packages}/**, vitest.*, tsconfig*.json)"
+    }
+  ],
+  "final_message": "R2R4 の 46 件を今の develop の実物で判定し（直った 15・手順に入った 8・未対応 23）、記録の置き場と名前、ソース・テスト・文書・設定の置き場、試しの結果から見た残り、新しい指摘 14 件（高 1・中 5・低 8）を個票の対応結果に書いた。監査だけで、個票のほかは変えていない。移す前に止めるべき不具合は見つからなかった。",
+  "completion_status": "complete",
+  "handoff": [
+    "PJR-S3PZ の作業表に行が無い 16 件（STR-04・STR-06・URL-01・URL-02・URL-04・POL-01・POL-03・POL-04・POL-07・SEC-02・SEC-03・BRK-05・BRK-06・OTH-02・NEW-02・NEW-12）を作業表へ足すかを、利用者とオーケストレーターが決める。本項目は監査だけのため PJR-S3PZ の個票は変えていない。",
+    "未対応で重さが高いのは 9 件（STR-04 `tools/release/publish.mjs` の統合ブランチ固定、URL-01 `GITHUB_SOURCE`、URL-02 3 つの `package.json` の `repository`、URL-03 文書サイトの URL、POL-01 全件を流す CI、POL-07 ブランチの保護、SEC-03 下書きの取り出し方、BRK-05 Job の定義 4 件、BRK-06 `.devcontainer/` の固定パス）。どれも時期は移すとき。",
+    "NEW-01（高・移すとき）: `specdojo-specdojo` の試しは `docs/ja/projects`・`.specdojo`・`CLAUDE.md`・`AGENTS.md` だけで、`package.json`・`.gitignore`・`lefthook.yml`・workflow・agent の設定・lint の設定を持たない。PJR-S3PZ の作業 3 の下書きにこれらを置き、hook・`lint:md`・`exec run`・`grade run` を 1 回ずつ流してから作業 4 へ進むことを推す。",
+    "NEW-03（中・移すとき）: root に拡張を指す箇所が残る（`tsconfig.json` の references、`package.json` の `vscode:*`、`.github/dependabot.yml`、`.prettierignore`、`.gitignore`、`.devcontainer/`）。`tsconfig.json` を外さないと `specdojo-cli` の `npm run typecheck` が止まる。",
+    "NEW-14・NAM-07（中・移す前）: PJR-S3PZ の作業 1 は `done` だが、`runs/schedule/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060/` の下に項目 ID を繰り返す run が 1 件残る（195 文字）。PJR-S3PZ の入力の「長いパス 230 件」は今は 183 件。",
+    "利用者の決定が要るもの: URL-03（文書サイトの URL の方式）と NEW-10（個票 1 件にある個人のメールアドレスの形の文字列と、3 ファイル 7 か所の手元のホームのパスを、新しいリポジトリへそのまま持ち込むか）。",
+    "移した後でよい低の指摘（NAM-08・NAM-10・URL-05・POL-05・OTH-04・NEW-05〜NEW-09・NEW-11）を、まとめて 1 つの項目に起こすかを決める。",
+    "確かめていないもの: `@specdojo/docs-lint`・`@specdojo/docs-site` の tarball の中身、`dist` を含めた root の tarball、文書サイトの外部リンクの生死、GitHub 側の設定。",
+    "作業用の `tmp/audit/a1.sh`（worktree の `tmp/`、commit の対象外）と `/tmp/pjr6mvw-runs.txt` は、削除コマンドが承認待ちになり消せていない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-6MVW/20261206T234951Z-87ba5ebb/executor.log",
+      "bytes": 6421,
+      "truncated": false
+    }
+  ]
+}
