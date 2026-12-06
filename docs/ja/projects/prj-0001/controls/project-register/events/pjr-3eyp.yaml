@@ -163,3 +163,16 @@
       from: "integrate failed: uncommitted=1; log=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/integrate.log; files=docs/ja/projects/prj-0001/execution/runs/register/PJR-3EYP/20261206T132708Z-67e9c297/plan.md"
       to: "-"
   previous_event_id: reg_9177c6cc308e45909dfa07884ee4914b
+- v: 1
+  id: reg_aaa9feabadb24cbf959ad2a36ae97cd2
+  ts: "2026-12-06T14:17:47Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_ffb7b4793b024876a5126bd8a95444e7
