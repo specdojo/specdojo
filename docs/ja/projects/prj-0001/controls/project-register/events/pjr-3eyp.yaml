@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4271af39857f4642bab2845ab425a434
+  ts: "2026-12-06T12:51:31Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: VS Code の拡張を specdojo-vscode へ分ける準備をする
+    - field: description
+      from: ""
+      to: 移行と一緒に拡張を別のリポジトリへ分けるため、拡張に結びついたテストと root の設定を切り離し、拡張だけで build・test・vsce package が通るようにし、リポジトリの体裁の案を作る
+    - field: input
+      from: ""
+      to: '["拡張は移行と一緒に分ける（2026-12-06、利用者）。doc-index.json の schema は PJR-19VW でできた。リポジトリ specdojo/specdojo-vscode は利用者が作り、repos の名前は vscode"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-DK3Q","PJR-S3PZ"]'
