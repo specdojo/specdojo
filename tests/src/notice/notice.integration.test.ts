@@ -22,9 +22,9 @@ import {
 import { gitEnvironment } from "../../../src/shared/git.js";
 
 const sourceRoot = resolve(import.meta.dirname, "../../..");
-const source: NoticeSource = { packageRoot: sourceRoot, version: "0.14.0" };
+const source: NoticeSource = { packageRoot: sourceRoot, version: "0.15.0" };
 const LEGACY_REGISTER = "docs/legacy/controls/project-register";
-const NOTICE_ID = "run-records-relocation";
+const NOTICE_ID = "records-migration-0-15";
 
 function git(cwd: string, ...args: string[]): string {
   const result = spawnSync("git", args, { cwd, encoding: "utf8", env: gitEnvironment() });
@@ -120,7 +120,7 @@ describe("notice apply with legacy run records", () => {
     const evaluations = evaluateRepositoryNotices(repo, source);
 
     expect(formatNoticeList(evaluations, false)).toBe(
-      `legacy  ${NOTICE_ID}  古い置き場の実行記録を execution/runs へ移す  (applies; not filed yet)\n`,
+      `legacy  ${NOTICE_ID}  実行記録を 0.15.0 の置き場と名前へ移す  (applies; not filed yet)\n`,
     );
     expect(noticeDoctorChecks(evaluations).map((check) => check.name)).toEqual(["notice legacy"]);
   });
@@ -134,9 +134,9 @@ describe("notice apply with legacy run records", () => {
     expect(tickets()).toEqual([]);
     const text = output.join("");
     expect(text).toContain(`Would file 1 migration notice(s) for legacy:`);
-    expect(text).toContain("`notice:run-records-relocation`");
+    expect(text).toContain(`\`notice:${NOTICE_ID}\``);
     expect(text).toContain(
-      "node node_modules/specdojo/dist/migrations/migrate-run-records.js --project legacy --dry-run",
+      "node node_modules/specdojo/dist/migrations/migrate-records.js --project legacy --dry-run",
     );
     expect(process.exitCode).toBeUndefined();
   });
@@ -147,9 +147,9 @@ describe("notice apply with legacy run records", () => {
     await applyNotices(repo, source, { project: "legacy" });
 
     const [ticket] = tickets();
-    expect(ticket).toMatch(/^pjr-[a-z0-9]{4}-notice-run-records-relocation\.md$/u);
+    expect(ticket).toMatch(/^pjr-[a-z0-9]{4}-notice-records-migration-0-15\.md$/u);
     const content = readFileSync(join(repo, LEGACY_REGISTER, ticket as string), "utf8");
-    expect(content).toContain("`notice:run-records-relocation`");
+    expect(content).toContain(`\`notice:${NOTICE_ID}\``);
     expect(content).toContain(
       "`npx specdojo exec validate --project legacy --records-only` が通る。",
     );
@@ -178,8 +178,8 @@ describe("notice apply with legacy run records", () => {
     setup(true);
     git(repo, "checkout", "-b", "project/legacy/sync/register");
     write(
-      join(repo, LEGACY_REGISTER, "pjr-cd34-notice-run-records-relocation.md"),
-      "- specdojo 0.14.0 の移行のお知らせ `notice:run-records-relocation` から起票した\n",
+      join(repo, LEGACY_REGISTER, "pjr-cd34-notice-records-migration-0-15.md"),
+      "- specdojo 0.15.0 の移行のお知らせ `notice:records-migration-0-15` から起票した\n",
     );
     git(repo, "add", ".");
     git(repo, "commit", "-m", "test: file the notice on the sync branch");
@@ -194,8 +194,8 @@ describe("notice apply with legacy run records", () => {
     setup(true);
     git(repo, "checkout", "-b", "work");
     write(
-      join(repo, LEGACY_REGISTER, "pjr-ef56-notice-run-records-relocation.md"),
-      "- specdojo 0.14.0 の移行のお知らせ `notice:run-records-relocation` から起票した\n",
+      join(repo, LEGACY_REGISTER, "pjr-ef56-notice-records-migration-0-15.md"),
+      "- specdojo 0.15.0 の移行のお知らせ `notice:records-migration-0-15` から起票した\n",
     );
     git(repo, "add", ".");
     git(repo, "commit", "-m", "test: file the notice on another clone");

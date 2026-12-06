@@ -61,15 +61,19 @@ describe("loadNotices", () => {
   it("loads the bundled notices and validates them against the notice schema", () => {
     const notices = loadNotices(repositoryRoot);
 
-    expect(notices.map((item) => item.id)).toContain("run-records-relocation");
-    const relocation = notices.find((item) => item.id === "run-records-relocation");
-    expect(relocation?.applies_when.any).toEqual([
-      { dir_has_files: "{execution_path}/exec/plans" },
-      { dir_has_files: "{execution_path}/exec/results" },
-      { dir_has_files: "{execution_path}/exec/evidence" },
-    ]);
-    expect(relocation?.steps.join("\n")).toContain(
-      "node node_modules/specdojo/dist/migrations/migrate-run-records.js --project {project_id} --dry-run",
+    expect(notices.map((item) => item.id)).toContain("records-migration-0-15");
+    expect(notices.map((item) => item.id)).not.toContain("run-records-relocation");
+    const migration = notices.find((item) => item.id === "records-migration-0-15");
+    expect(migration?.versions).toEqual({ min: "0.15.0" });
+    expect(migration?.applies_when.any).toEqual(
+      expect.arrayContaining([
+        { dir_has_files: "{execution_path}/exec/plans" },
+        { dir_has_direct_files: "{execution_path}/exec/events" },
+        { files_match: "{execution_path}/runs/job/JBR-*/**/*" },
+      ]),
+    );
+    expect(migration?.steps.join("\n")).toContain(
+      "node node_modules/specdojo/dist/migrations/migrate-records.js --project {project_id} --dry-run",
     );
   });
 
@@ -170,6 +174,54 @@ describe("evaluateNoticeCondition", () => {
     expect(
       evaluateNoticeCondition({ dir_has_files: "{execution_path}/exec/plans" }, project()),
     ).toBe(false);
+  });
+
+  it("matches dir_has_direct_files only for a file directly in the directory", () => {
+    write("docs/prj-0001/execution/exec/events/PJR-AB12/20261103T134327Z-0123abcd.json", "{}\n");
+    const condition = { dir_has_direct_files: "{execution_path}/exec/events" };
+
+    expect(evaluateNoticeCondition(condition, project())).toBe(false);
+
+    write(
+      "docs/prj-0001/execution/exec/events/20261103T134327Z_indie_PJR-AB12_claim_0123.json",
+      "{}\n",
+    );
+    expect(evaluateNoticeCondition(condition, project())).toBe(true);
+  });
+
+  it("matches files_match by segment wildcards, character classes and **", () => {
+    write("docs/prj-0001/execution/reports/watch-scan/watch-scan-20261205T150000Z.md", "r\n");
+    write("docs/prj-0001/execution/runs/job/JBR-x-0123456789ab/attempt-1/plan.md", "p\n");
+    const dated = {
+      files_match: "{execution_path}/reports/*/*-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].md",
+    };
+
+    expect(evaluateNoticeCondition(dated, project())).toBe(false);
+    expect(
+      evaluateNoticeCondition(
+        { files_match: "{execution_path}/reports/*/*T??????Z.md" },
+        project(),
+      ),
+    ).toBe(true);
+    expect(
+      evaluateNoticeCondition({ files_match: "{execution_path}/runs/job/JBR-*/**/*" }, project()),
+    ).toBe(true);
+    expect(
+      evaluateNoticeCondition({ files_match: "{execution_path}/runs/job/JBR-*" }, project()),
+    ).toBe(false);
+
+    write("docs/prj-0001/execution/reports/watch-scan/watch-scan-20261206.md", "r\n");
+    expect(evaluateNoticeCondition(dated, project())).toBe(true);
+  });
+
+  it("does not follow a symbolic link in files_match", () => {
+    write("outside/a.json", "{}\n");
+    mkdirSync(path.join(dir, "docs/prj-0001/execution"), { recursive: true });
+    symlinkSync(path.join(dir, "outside"), path.join(dir, "docs/prj-0001/execution/linked"), "dir");
+
+    expect(evaluateNoticeCondition({ files_match: "{execution_path}/*/a.json" }, project())).toBe(
+      false,
+    );
   });
 
   it("checks path existence and config keys", () => {

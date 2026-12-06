@@ -98,6 +98,15 @@ function planJobStates(repoRoot: string, executionPath: string, plan: RecordLayo
       });
       continue;
     }
+    // A Job run before PJR-HXZ9 (`JBR-…`) takes a new run ID in `exec shorten-run-dirs`; moving
+    // its state first would put it in a run directory that does not exist after the rename.
+    if (/^JBR-/u.test(runId)) {
+      plan.skipped.push({
+        path: posix(relative(repoRoot, source)),
+        reason: "legacy Job run (JBR-); exec shorten-run-dirs renames it first",
+      });
+      continue;
+    }
     plan.moves.push({
       kind: "job-state",
       from: posix(relative(repoRoot, source)),

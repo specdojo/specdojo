@@ -53,13 +53,13 @@ ls docs/ja/projects/prj-0001/execution/exec/events/PJR-G2CC/
 git log --oneline -- docs/ja/projects/prj-0001/execution/exec/events/PJR-G2CC/
 ```
 
-PJR-G2CC より前の CLI は `exec/events/` の直下に `<ts>_<by>_<task_id>_<type>_<random>.json` で書いていました。この昔の置き場は v1 の間は読み続け（v1 で読み替えている昔の形を参照）、`specdojo exec move-events` で新しい置き場へ移せます。昔の置き場のイベントをタスクごとに探すときは、名前の `_<task_id>_` で絞ります（例: `ls docs/ja/projects/prj-0001/execution/exec/events/ | grep '_PJR-G2CC_'`）。
+PJR-G2CC より前の CLI は `exec/events/` の直下に `<ts>_<by>_<task_id>_<type>_<random>.json` で書いていました。この昔の置き場は v1 の間は読み続け（v1 で読み替えている昔の形を参照）、「昔の置き場から移す」の手順で新しい置き場へ移せます。昔の置き場のイベントをタスクごとに探すときは、名前の `_<task_id>_` で絞ります（例: `ls docs/ja/projects/prj-0001/execution/exec/events/ | grep '_PJR-G2CC_'`）。
 
 ### 1.2. 昔の置き場から移す
 
-`specdojo exec move-events --project <project-id>` は、`exec/events/` の直下にある昔の名前のイベントを `<task_id>/<ts>-<random>.json` へ移し、移した元と先を stage します。commit はしません。
+版を上げたときは、記録の移行の 1 つの入口 `node node_modules/specdojo/dist/migrations/migrate-records.js --project <project-id>` の `events` 段で移します（手順は [[specdojo:plan-result-lifecycle-guide|plan・result ライフサイクルガイド]] の「既存記録の移行」）。段は `specdojo exec move-events --project <project-id>` と同じで、`exec/events/` の直下にある昔の名前のイベントを `<task_id>/<ts>-<random>.json` へ移し、移した元と先を stage します。commit はしません。
 
-- `--dry-run` は移す元と先、移さないファイルとその理由（昔の名前の規則に合わない、移す先が既にある）を示し、何も書きません。何度流しても同じ結果になり、移した後は移す件数が 0 になります。
+- `--dry-run` は移す元と先、移さないファイルとその理由（昔の名前の規則に合わない、移す先が既にある）を `events` 段の `moves`・`skipped` に示し、何も書きません。何度流しても同じ結果になり、移した後は移す件数が 0 になります。
 - `<random>` と連番はそのまま引き継ぐため、4 桁の乱数の名前も移せます。中身は書き換えないため、Git では内容の同じ改名（`R100`）になります。
 - 読み手は、同じ秒のイベントを両方の置き場で同じ昔の名前の順に並べます。そのため、移す前後でタスクの状態と並び順は変わりません。
 - 専用ブランチ（`sync`）を有効にした project では、イベントは exec-events のブランチから読みます。統合ブランチで移した commit をリモートへ push した後、`specdojo register branch-refresh --sync exec-events` で専用ブランチへ取り込みます。取り込むまでは専用ブランチの昔の置き場を読み続けます。
@@ -89,7 +89,7 @@ exec のイベントと登録簿の event は、同じ手順で版を上げま�
 ### 3.1. 版を上げる変更と上げない変更
 
 - 既存のキーの意味・型・必須を変える、キーを消す・改名する場合は `v` を上げます。
-- 中身の形を変えずにファイル名や置き場の規則だけを変える場合は `v` を上げず、読み手が昔の置き場も読み、移す道具を用意します（前例は PJR-G2CC の `exec move-events`）。
+- 中身の形を変えずにファイル名や置き場の規則だけを変える場合は `v` を上げず、読み手が昔の置き場も読み、移す段を記録の移行の入口に足します（前例は PJR-G2CC の `exec move-events` を入口の `events` 段にしたもの）。
 - 任意のキー、`type`・`action` の値を足すだけなら `v` は上げず、schema に足します。古い CLI は知らない `type` のイベントを読むと止まるため、足した版の CHANGELOG の「移行の注意」に、同じ project を扱う全員の CLI を揃えることを書きます。
 
 ### 3.2. 読み替えを残す範囲
@@ -101,16 +101,17 @@ exec のイベントと登録簿の event は、同じ手順で版を上げま�
 
 ### 3.3. 移行の道具
 
-- 道具は npm の配布物の `dist/migrations/migrate-<record>-v<n>.js`（例: `migrate-exec-events-v2.js`）とし、前例の `migrate-run-records.js` と同じく `--project <project-id>` と `--dry-run` を持ちます。
-- `--dry-run` は書き換える件数・変えない件数・変換できない件数とその理由を示します。何度流しても同じ結果になり、2 回目は書き換える件数が 0 になります。
+- 利用者が流すのは、npm の配布物の記録の移行の入口 `dist/migrations/migrate-records.js` だけです（PJR-0E58）。入口は段を決まった順番で流し、段ごとの `moves`・`updates`・`missing`・`skipped` を示し、失敗した段で止まります。
+- 新しい移行は、`--project <project-id>` と `--dry-run` を持つ段の道具（例: `dist/migrations/migrate-exec-events-v2.js`）として作り、入口の `MIGRATION_STAGES`（`src/migrations/migrate-records.ts`）の、前の段の結果を前提にできる位置へ足します。
+- 段の `--dry-run` は書き換える件数・変えない件数・変換できない件数とその理由を示します。何度流しても同じ結果になり、2 回目は書き換える件数が 0 になります。
 - 移行は、追記だけのイベントで既存のファイルを書き換える唯一の場面です。ファイル名、exec のイベントの `ts`、登録簿の event の `id` を変えず、内容だけを新しい形にします。
 - 道具は書き換える前と後で、fold した状態（exec はタスクごとの状態、登録簿は個票ごとの最新状態）が一致することを確かめ、一致しなければ何も書きません。commit はせず、利用者が 1 回の commit にまとめます。
 
 ### 3.4. 移行のお知らせ
 
-- `templates/notices/<record>-v<n>.yaml`（例: `exec-events-v2.yaml`）を足し、`versions.min` に書き始めた版、`versions.below` に読み替えを外す版を置きます。
-- `applies_when` は宣言的な条件しか書けず、ファイルの中の `v` は判定できません。exec は `dir_has_files: "{execution_path}/exec/events"`、登録簿は `dir_has_files: "{project_register_path}/events"` で当てはまりを決めます。
-- `steps` に道具の `--dry-run` と本実行、`verification` に「もう一度 `--dry-run` を流すと書き換える件数が 0」と「`npx specdojo exec validate --project {project_id} --records-only` が通る」を書きます。
+- お知らせは版ごとに 1 件とし、その版で移す記録の条件をまとめます（前例は 0.15.0 の `templates/notices/records-migration-0-15.yaml`）。`versions.min` に書き始めた版、`versions.below` に読み替えを外す版を置きます。
+- `applies_when` は宣言的な条件しか書けず、ファイルの中の `v` は判定できません。条件は、ディレクトリの下のどこかにファイルがある（`dir_has_files`）、ディレクトリの直下にファイルがある（`dir_has_direct_files`）、名前の形に合うファイルがある（`files_match`、`*`・`?`・`[...]` と `**` の glob）、パスの有無、設定のキーの有無から選び、移し終えた project には当てはまらない形にします。
+- `steps` に入口の `--dry-run` と本実行と、同じ project を扱う全員の CLI の版をそろえる注意を、`verification` に「もう一度 `--dry-run` を流すと、どの段も書き換える件数が 0」と「`npx specdojo exec validate --project {project_id} --records-only` が通る」を書きます。
 
 ## 4. 別のリポジトリへ移す前後の照合
 
