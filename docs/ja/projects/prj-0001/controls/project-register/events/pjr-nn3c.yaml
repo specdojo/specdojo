@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-XFVY","PJR-9KF7"]'
+- v: 1
+  id: reg_cb2af920c4364d99837295624dc5f7c5
+  ts: "2026-12-06T09:40:54Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: due
+      from: _TODO_
+      to: "2026-12-24"
+  previous_event_id: reg_37ded943d2264188b9c4a8f4fe051756
