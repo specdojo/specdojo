@@ -1419,14 +1419,14 @@ specdojo exec worktree prune --project prj-0001
 
 `.specdojo/index-config.yaml` の `nested_id_files[].file` は、リポジトリルートからの相対パスまたは glob を受け付けます。例: `docs/ja/projects/*/030-project-management/pm-review-viewpoints.yaml`。一致する各ファイルへ同じ `collect_from` を適用し、一致するファイルが無ければ収集しません。
 
-| コマンド                    | 用途                                              | 例                                                      |
-| --------------------------- | ------------------------------------------------- | ------------------------------------------------------- |
-| `build --only index`        | `.specdojo/doc-index.json` を生成する             | `specdojo build --only index`                           |
-| `index kata-column --check` | 成果物リファレンスの「型」の列の鮮度を検査する    | `specdojo index kata-column --check`                    |
-| `index lookup`              | ID からパスを返す                                 | `specdojo index lookup specdojo:prj-overview-rulebook`  |
-| `index replace`             | `[[id]]` を Markdown リンクまたは path に展開する | `specdojo index replace --format path <plan-path>`      |
-| `index stale-translations`  | 正本より古くなった翻訳を一覧にする                | `specdojo index stale-translations`                     |
-| `index history`             | doc id から文書の変更の履歴を出す                 | `specdojo index history specdojo:prj-overview-rulebook` |
+| コマンド                    | 用途                                                                                                             | 例                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `build --only index`        | `.specdojo/doc-index.json` を生成する（書く前に `doc-index.schema.yaml` で検査し、通らない形は書かずに失敗する） | `specdojo build --only index`                           |
+| `index kata-column --check` | 成果物リファレンスの「型」の列の鮮度を検査する                                                                   | `specdojo index kata-column --check`                    |
+| `index lookup`              | ID からパスを返す                                                                                                | `specdojo index lookup specdojo:prj-overview-rulebook`  |
+| `index replace`             | `[[id]]` を Markdown リンクまたは path に展開する                                                                | `specdojo index replace --format path <plan-path>`      |
+| `index stale-translations`  | 正本より古くなった翻訳を一覧にする                                                                               | `specdojo index stale-translations`                     |
+| `index history`             | doc id から文書の変更の履歴を出す                                                                                | `specdojo index history specdojo:prj-overview-rulebook` |
 
 `build --only index` は索引と合わせて、成果物リファレンス（`docs/ja/specdojo/references/deliverables-reference.md`）の「型」の列を rulebook の frontmatter から更新します。`index kata-column --check` は列を書き換えず、古ければ終了コード 1 で `build --only index` の実行を案内します（`npm run check:kata-column`）。`--check` なしの `index kata-column` は従来どおり列を書き込みますが非推奨で、標準エラーへ警告を出します。
 

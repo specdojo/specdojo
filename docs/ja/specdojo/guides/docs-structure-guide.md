@@ -423,6 +423,16 @@ VS Code でプロジェクトリポジトリとプロダクトリポジトリを
 
 プロダクト文書を成果物として管理する場合は、catalog の `base_path` を `app1:docs/ja/product` のように宣言したリポジトリへ解決します。schedule・exec・grade はその成果物を `app1` の文書として扱います。exec plan の `targets` は `app1:<path>` になり、変更は `app1` の task worktree で commit します。grade は成果物へ書き込まず、結果を `app1-specdojo/` の文書別のサイドカー（`execution/grade/results/app1/`）へ保存します。プロダクト文書の doc id は `.specdojo/doc-index.json` に入りません。
 
+### 10.3.1. doc-index.json の約束ごと
+
+`.specdojo/doc-index.json` の形は `docs/specdojo/schemas/v1/doc-index.schema.yaml` を正本とします。`specdojo build --only index` は書く前にこの schema で検査し、通らない形は書かずに失敗します。
+
+- `version`（`1`）と `entries`（doc id → 場所）が必須です。`localized`（doc id → ロケール → 場所）は `locales` を設定し言語別の文書があるときだけ付きます。
+- 場所は `<path>`、`<path>:<line>`（YAML 内の項目）、`<repo>:<path>`（`repos` に宣言した作業版の型のリポジトリ）のいずれかです。パスはリポジトリルートからの相対で、`/` 区切りです。
+- VS Code の拡張（`packages/vscode-specdojo`）が読むのは `version` と `entries` だけで、場所は上の 3 形を解釈します。
+
+拡張を別のリポジトリに分けるときは、この schema を契約として共有します。拡張の読むキーを増やすときは schema に同じキーがあることをテスト（`tests/src/docs/doc-index-schema.test.ts`）で確かめ、必須キーの追加や意味の変更は `version` を上げて行います。
+
 ### 10.4. 現行実装の境界
 
 `repos` を宣言した project では、exec がプロジェクトリポジトリと宣言したプロダクトリポジトリを1つのタスクとして扱います。現行実装が扱う範囲と、扱わない範囲は次のとおりです。
