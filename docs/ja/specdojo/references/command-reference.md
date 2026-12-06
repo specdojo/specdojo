@@ -394,12 +394,20 @@ project の `repos` に SpecDojo 本体のリポジトリ（型のディレク�
 
 `catalog` は成果物カタログ（`dct-*.yaml`）を扱います。
 
-| コマンド               | 用途                                     | 例                                                 |
-| ---------------------- | ---------------------------------------- | -------------------------------------------------- |
-| `catalog scaffold`     | テンプレートから `dct-*.yaml` を生成する | `specdojo catalog scaffold --project prj-0001`     |
-| `where catalog`        | catalog 関連パスを表示する               | `specdojo where catalog --project prj-0001`        |
-| `catalog validate`     | `dct-*.yaml` を検証する                  | `specdojo catalog validate --project prj-0001`     |
-| `build --only catalog` | `generated/dct-*.md` を生成する          | `specdojo build --only catalog --project prj-0001` |
+| コマンド                     | 用途                                                                                       | 例                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `catalog scaffold`           | テンプレートから `dct-*.yaml` を生成する                                                   | `specdojo catalog scaffold --project prj-0001`                                                   |
+| `where catalog`              | catalog 関連パスを表示する                                                                 | `specdojo where catalog --project prj-0001`                                                      |
+| `catalog validate`           | `dct-*.yaml` を検証する                                                                    | `specdojo catalog validate --project prj-0001`                                                   |
+| `catalog rewrite-repo-paths` | カタログのパスを `<repo>:<path>` へ書き換え、grade の結果を `grade/results/<repo>/` へ移す | `specdojo catalog rewrite-repo-paths --project prj-0001 --map '/docs/ja/product/=cli' --dry-run` |
+| `build --only catalog`       | `generated/dct-*.md` を生成する                                                            | `specdojo build --only catalog --project prj-0001`                                               |
+
+`catalog rewrite-repo-paths` は、リポジトリを分ける日に一度だけ流す移行の道具です（PJR-8FC9）。`--map <prefix>=<repo>[:<replacement>]`（繰り返し可）で対応表を渡します。`<repo>` は `repos` の名前で、`cli`・`vscode` は決め打ちしません。`<replacement>` を省くと接頭辞を含むパスをそのまま `<repo>:` の後ろに残し、空（`vscode:`）にすると接頭辞を取り除きます。長い接頭辞を優先します。
+
+- カタログの `base_path`・`path`・`trash`・`trash_path`（`evidence_refs[].path` を含む）のうち、接頭辞に当たる値を `<repo>:<path>` へ書き換えます。コメントと書式は保ちます。対応表に当たらない値と、すでに対応表の repo で修飾された値は変えません。対応表にない `<name>:` の接頭辞は変えず、`skipped` に出します。
+- `execution/grade/results/` 直下の結果のうち、`path` が対応表に当たるものを `grade/results/<repo>/` へ移し、1 行目の `$schema=` の相対パスを 1 階層深く直します。
+- `--dry-run` は、書き換え・移動の件数と対象を JSON で出し、ファイルは変えません。2 回目は 0 件です。移す先に同名のファイルがあるときは、何も変えずに終了コード 1 で止まります。stage と commit はしません。
+- 入口は、リポジトリ分割の一度きりの作業が `catalog` のパスを直す作業であるため、カタログを扱う `catalog` の下に置きました。記録の置き場を移す `migrate-records.js` の段は版を上げるたびに流す段であり、対応表を引数で受ける道具とは性質が違うため、段へは加えません。
 
 `deliverable` はカタログが指す、人が編集する成果物ファイル本体を扱います。
 
