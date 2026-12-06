@@ -158,3 +158,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_c9cd907a769e484d9b6a537f85c8bcad
+- v: 1
+  id: reg_1312a261049040dbb7013aab81db80d0
+  ts: "2026-12-06T01:30:47Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 再 grade（g-bps-rework-20261206）の needs-work に対応する 3 回目の完了条件を足す（利用者の判断）
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_eb80b9f05acc478ba21b31a39069b00e

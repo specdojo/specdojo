@@ -48,6 +48,19 @@ specdojo:
   - PJR-AV2X の parallel の 4 本が参照する段（S-06 など）の番号と意味は、変えるなら AV2X の文書とそろうよう、変えた点を対応結果に表で書く。
   - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
   - 直した文書の型の grade は、統合の後にオーケストレーターが流す。
+- 3 回目の実行（2026-12-06、再 grade の指摘への対応。利用者の判断）: 再 grade で `bps-task-selection-preparation` が 88 点の needs-work になった。`bps-task-selection-preparation` だけを直す。
+  - 未決事項の `_ASSUMPTION_`（範囲指示による選択 `T-02` を schedule 系だけに当てはめた）は、利用者の判断で次のように直す（2026-12-06）。前提の「register 系は複数の項目を明示して指示する」は事実と違う（`exec run --register-filter` が type・優先度・状態・件数で登録簿の項目を範囲で選び、夜間の実行もこれを使う）。`T-02` の発生元と受領情報に register の filter による選択を加える。業務イベント `bes-task-ready-selected` の適用は schedule 系に限る（1.1、2026-12-05 に indie が決定）ことは変えず、register 系の範囲選択をどの業務イベントで扱うかを `_UNDECIDED_` として未決事項に残す。`_ASSUMPTION_` の目印は外す。根拠は `exec run --help` の `--register-filter` と、Job 定義標準の登録簿 filter（`types`・`priorities`・`statuses`・`limit`）で確かめる。
+  - 文書を短くする: 本文を宣言された sample の 1.5 倍以下、運用・検証の章を本文の 20% 未満にする。同じ判断の言い直し（25 行目の「候補がない場合は…例外ではない」、13 行目の終了点）を出力の表への参照にまとめ、共通の正本の再掲を参照に置き換える。
+  - stsd-task-execution の T-05 に合わせ、S-03 と E-01 のロールの照合を「タスクと実行者の双方がロールを指定した場合だけ照合する」にそろえる。
+  - job 系の正常な非起動（処理の対象なし、同じ実行機会の記録済みの結果を返す）を、出力の表と検証・受入観点の行に加える。job run の照合・再利用の検証の行も加える。
+  - 実行指示の利用目的と `T-01` の受領情報に、競合時（busy 時）の扱いを加える。
+  - S-01〜S-05 の担当の表記を、主担当の行の表記にそろえる。
+  - job 系の Job 計画の記録を、cdfd-exec-cycle（P-07-01）と食い違わないように S-02 か対象外のどちらかに書く。未決事項の register 系の行の影響する章に「概要」を加える。
+  - PJR-AV2X の parallel の 4 本が参照する段（S-06 など）の番号と意味は変えない。変える場合は変えた点を対応結果に表で書く。
+  - 型の grade の再評価（run-id `g-bps-rework-20261206`、opus-review-executor）の結果の YAML（`docs/ja/projects/prj-0001/execution/grade/results/<文書の id>.yaml`）を読んで指摘を確かめ、直すか、直さない理由を個票の対応結果に表（指摘・判断・直した箇所）で書く。grade の結果のファイルは変えない。
+  - 2 回目までに直した点を崩さない。これを最後の手直しとし、残った指摘は個票の対応結果に書いて止める。
+  - pass した BPS の文書と、成果物カタログ・sf-index・bes-index は変えない。frontmatter の `status` は `draft` のままにする。
+  - 直した後も `npm run -s lint:md`・`npm run lint:mermaid`・`npm run validate:history-links` を通し、親の検証を通す。直した文書の型の grade は、統合の後にオーケストレーターが流す。
 
 ## 4. 作業内容
 
