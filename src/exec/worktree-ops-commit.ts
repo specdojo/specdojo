@@ -12,7 +12,7 @@ import {
   DEFAULT_MARKDOWNLINT_CONFIG,
   hasMarkdownlintConfig,
 } from "../shared/markdownlint-config.js";
-import { specdojoPackageRootDir } from "../shared/package-paths.js";
+import { isBundledPackagePath, specdojoPackageRootDir } from "../shared/package-paths.js";
 import { binShimName, platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
 import { load } from "../shared/yaml.js";
 import {
@@ -406,6 +406,14 @@ export function resolveCommitScope(
     if (isProductRepoTarget(worktree, target)) continue;
     const fromIndex = lookup(target);
     if (fromIndex) {
+      if (isProductRepoTarget(worktree, fromIndex)) continue;
+      if (
+        fromIndex.replaceAll("\\", "/").startsWith("node_modules/") ||
+        isBundledPackagePath(worktree.path, fromIndex)
+      ) {
+        unresolvedTargets.push(target);
+        continue;
+      }
       allowedFiles.add(fromIndex);
       continue;
     }
@@ -458,9 +466,20 @@ export function taskTargetsAtHead(
   const { planRel, resultRel } = taskPaths(context, taskId, worktree.path);
   const resultContent = readWorktreeHeadFile(worktree.path, resultRel);
   const resultIdentity = resultContent ? parseResultTaskIdentity(resultContent) : null;
-  if (resultIdentity?.execution === "human") return resultIdentity.targets ?? [];
-  const planContent = readWorktreeHeadFile(worktree.path, planRel);
-  return (planContent ? parsePlanTaskIdentity(planContent) : null)?.targets ?? [];
+  const rawTargets =
+    resultIdentity?.execution === "human"
+      ? (resultIdentity.targets ?? [])
+      : (() => {
+          const planContent = readWorktreeHeadFile(worktree.path, planRel);
+          return (planContent ? parsePlanTaskIdentity(planContent) : null)?.targets ?? [];
+        })();
+  if ((worktree.repos ?? []).length === 0) return rawTargets;
+  const lookup = headDocIndexLookup(worktree.path);
+  return rawTargets.map((target) => {
+    if (isProductRepoTarget(worktree, target)) return target;
+    const indexed = lookup(target);
+    return indexed && isProductRepoTarget(worktree, indexed) ? indexed : target;
+  });
 }
 
 // `<repo>:<path>` 形式で、接頭辞がタスクのプロダクト worktree のリポジトリ名である値。
@@ -511,7 +530,14 @@ function registerNewFileIsAllowed(
   const allowedFiles = new Set<string>([resultRel]);
   for (const target of targets) {
     const resolved = lookup(target);
-    if (resolved) allowedFiles.add(resolved);
+    if (
+      resolved &&
+      !isProductRepoTarget(worktree, resolved) &&
+      !resolved.replaceAll("\\", "/").startsWith("node_modules/") &&
+      !isBundledPackagePath(worktree.path, resolved)
+    ) {
+      allowedFiles.add(resolved);
+    }
   }
   return (path: string) =>
     !path.includes("/") ||

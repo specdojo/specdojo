@@ -1,10 +1,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { isAbsolute, relative } from "node:path";
 import type { Approach, TaskMode } from "./agent-types.js";
+import { isRepoQualifiedPath } from "./catalog-paths.js";
 import { storePlanConventions } from "./plan-conventions.js";
 import { specdojoPackageRootDir } from "./package-paths.js";
-import { specdojoRootDir } from "./specdojo-config.js";
-import { resolveSpecdojoPath, resolveSpecdojoPathIfExists } from "./template-resolution.js";
+import {
+  resolveSpecdojoPath,
+  resolveSpecdojoPathIfExists,
+  specdojoReferencePath,
+} from "./template-resolution.js";
 
 export const MISSING = "_MISSING_";
 
@@ -85,13 +89,13 @@ function conventionsReferenceSentence(referencePaths: string[]): string {
 }
 
 // Snapshots must not depend on the checkout supplying bundled resources. Keep local
-// paths repository-relative and external bundled paths relative to the package root.
+// paths repository-relative, working kata paths `<repo>:<path>`, and external bundled
+// paths relative to the package root.
 function conventionsResourceReference(path: string): string {
-  if (!isAbsolute(path)) return path.replaceAll("\\", "/");
-  const local = relative(specdojoRootDir(), path).replaceAll("\\", "/");
-  return local.startsWith("../") || local === ".."
-    ? relative(specdojoPackageRootDir(), path).replaceAll("\\", "/")
-    : local;
+  if (isRepoQualifiedPath(path) || !isAbsolute(path)) return path.replaceAll("\\", "/");
+  const ref = specdojoReferencePath(path);
+  if (isRepoQualifiedPath(ref) || !isAbsolute(ref)) return ref;
+  return relative(specdojoPackageRootDir(), path).replaceAll("\\", "/");
 }
 
 function planConventionsText(fragmentPaths: string[], cache: Map<string, string>): string {

@@ -1,13 +1,29 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import { specdojoPackageRootDir } from "./package-paths.js";
-import { specdojoRootDir } from "./specdojo-config.js";
+import {
+  defaultConfigPath,
+  getProjectRepos,
+  isSpecdojoSourceRepository,
+  loadConfig,
+  resolveRepoRoot,
+  specdojoRootDir,
+} from "./specdojo-config.js";
 import { DEFAULT_KATA_LOCALE, readKataLocale, type KataLocale } from "./kata-locale.js";
 
 const SPECDOJO_TEMPLATES_RELATIVE_DIR = "docs/ja/specdojo/templates";
 
+export type SpecdojoWorkingKataRepo = {
+  name: string;
+  root: string;
+};
+
 export type SpecdojoResolutionRoots = {
   repositoryRoot?: string;
+  /** Project id used to inspect `projects.<id>.repos` for a SpecDojo working kata repository. */
+  projectId?: string;
+  /** Explicit working kata repository override (`null` disables config discovery). */
+  workingKataRepo?: SpecdojoWorkingKataRepo | null;
   packageRoot?: string;
   /** Overrides `kata_locale` read from the repository config. */
   kataLocale?: KataLocale;
@@ -16,7 +32,84 @@ export type SpecdojoResolutionRoots = {
 // 言語の variant を持つ kata の置き場所。exec-template・defaults・schema は CLI の版と
 // 対応する参照固定の資源のため、kata_locale では切り替えない。
 const LOCALIZED_KATA_DIRS = ["rulebooks", "standards", "recipes", "samples", "templates"];
+const WORKING_KATA_LOCALES = ["ja", "en"] as const;
+const WORKING_RESOURCE_DIRS = [
+  "docs/ja/specdojo/exec-templates",
+  "docs/ja/specdojo/defaults",
+  "docs/specdojo/schemas",
+] as const;
 const DEFAULT_LOCALE_PREFIX = `docs/${DEFAULT_KATA_LOCALE}/specdojo/`;
+
+function isDirectory(path: string): boolean {
+  try {
+    return existsSync(path) && statSync(path).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+// 宣言したプロダクトリポジトリが SpecDojo 本体の作業中の型を持つかを判定する。
+// 一般のプロダクトリポジトリは `docs/ja/product/` だけを持ち、仮に独自 kata_authority の型を
+// 置いても `<kind>s/<authority>/` 配下になるため、本体の型ディレクトリの直下のファイルと
+// SpecDojo 固有の資源ディレクトリだけで判定できる。
+export function hasSpecdojoWorkingKata(repoRoot: string): boolean {
+  if (!isDirectory(repoRoot)) return false;
+  if (isSpecdojoSourceRepository(repoRoot)) return true;
+  if (WORKING_RESOURCE_DIRS.some((dir) => isDirectory(join(repoRoot, dir)))) return true;
+  for (const locale of WORKING_KATA_LOCALES) {
+    for (const dir of LOCALIZED_KATA_DIRS) {
+      const candidate = join(repoRoot, "docs", locale, "specdojo", dir);
+      if (!isDirectory(candidate)) continue;
+      if (readdirSync(candidate, { withFileTypes: true }).some((entry) => entry.isFile())) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Locate the declared product repository (`projects.<id>.repos`) that holds working SpecDojo
+ * kata, if any. Inside a multi-repository exec task worktree `resolveRepoRoot` points at the
+ * sibling task worktree rather than the main checkout.
+ */
+export function resolveWorkingKataRepository(
+  roots: Pick<SpecdojoResolutionRoots, "repositoryRoot" | "projectId" | "workingKataRepo"> = {},
+): SpecdojoWorkingKataRepo | undefined {
+  if (roots.workingKataRepo !== undefined) return roots.workingKataRepo ?? undefined;
+  const repositoryRoot = resolve(roots.repositoryRoot ?? specdojoRootDir());
+  if (!existsSync(defaultConfigPath(repositoryRoot))) return undefined;
+  // kata の解決は project を持たない設定（kata_authority だけの設定など）でも動く必要がある。
+  // 設定が project の形を満たさない場合は宣言されたリポジトリが無いものとして扱い、
+  // 設定の誤りは project を読む各コマンドが報告する。
+  let config: ReturnType<typeof loadConfig>["config"];
+  try {
+    config = loadConfig(repositoryRoot).config;
+  } catch {
+    return undefined;
+  }
+  if (!config) return undefined;
+  const projectId =
+    roots.projectId?.trim() ||
+    process.env.SPECDOJO_PROJECT?.trim() ||
+    config.current_project?.trim() ||
+    Object.keys(config.projects)[0];
+  const project = projectId ? config.projects[projectId] : undefined;
+  if (!project) return undefined;
+  const matches: SpecdojoWorkingKataRepo[] = [];
+  for (const repo of getProjectRepos(project)) {
+    const root = resolveRepoRoot(repositoryRoot, repo);
+    if (resolve(root) === repositoryRoot) continue;
+    if (hasSpecdojoWorkingKata(root)) matches.push({ name: repo.name, root });
+  }
+  if (matches.length > 1) {
+    throw new Error(
+      `Multiple declared repos contain SpecDojo kata resources (${matches.map((match) => match.name).join(", ")}); ` +
+        `keep SpecDojo kata in a single declared repository`,
+    );
+  }
+  return matches[0];
+}
 
 export function resolveKataLocale(roots: SpecdojoResolutionRoots = {}): KataLocale {
   return roots.kataLocale ?? readKataLocale(roots.repositoryRoot ?? specdojoRootDir());
@@ -72,28 +165,44 @@ function normalizedResourcePath(relativePath: string): string {
 export function specdojoResourceCandidates(
   relativePath: string,
   roots: SpecdojoResolutionRoots = {},
-): { repositoryPath: string; bundledPath: string } {
+): {
+  repositoryPath: string;
+  bundledPath: string;
+  workingPath?: string;
+  workingRepoName?: string;
+} {
   const normalized = normalizedResourcePath(relativePath);
+  const working = resolveWorkingKataRepository(roots);
   return {
     repositoryPath: resolve(roots.repositoryRoot ?? specdojoRootDir(), normalized),
+    ...(working
+      ? { workingPath: resolve(working.root, normalized), workingRepoName: working.name }
+      : {}),
     bundledPath: resolve(roots.packageRoot ?? specdojoPackageRootDir(), normalized),
   };
 }
 
-// 解決順は「利用リポジトリ（指定の言語 → ja）→ package 同梱（指定の言語 → ja）」とする。
-// eject した利用リポジトリの kata が同梱より優先される順を保ったまま、各置き場所の中で
-// 指定の言語の variant を先に探す。
+// 解決順は「利用リポジトリ（指定の言語 → ja）→ 宣言された本体のリポジトリ（指定の言語 → ja）
+// → package 同梱（指定の言語 → ja）」とする。eject した利用リポジトリの kata を最優先に保ちつつ、
+// 本体を `repos` に宣言したプロジェクトでは公開前の作業版を npm 同梱版より優先する。
 export function resolveSpecdojoResourceIfExists(
   relativePath: string,
   roots: SpecdojoResolutionRoots = {},
 ): ResolvedSpecdojoResource | undefined {
-  const { repositoryPath, bundledPath } = specdojoResourceCandidates(relativePath, roots);
+  const { repositoryPath, workingPath, bundledPath } = specdojoResourceCandidates(
+    relativePath,
+    roots,
+  );
   const locale = resolveKataLocale(roots);
   const variantPath = kataLocaleVariantPath(normalizedResourcePath(relativePath), locale);
   const variant = variantPath ? variantCandidates(variantPath, roots) : undefined;
   const candidates: ResolvedSpecdojoResource[] = [
     ...(variant ? [{ path: variant.repositoryPath, locale, fallback: false }] : []),
     { path: repositoryPath, locale: DEFAULT_KATA_LOCALE, fallback: variant !== undefined },
+    ...(variant?.workingPath ? [{ path: variant.workingPath, locale, fallback: false }] : []),
+    ...(workingPath
+      ? [{ path: workingPath, locale: DEFAULT_KATA_LOCALE, fallback: variant !== undefined }]
+      : []),
     ...(variant ? [{ path: variant.bundledPath, locale, fallback: false }] : []),
     { path: bundledPath, locale: DEFAULT_KATA_LOCALE, fallback: variant !== undefined },
   ];
@@ -103,9 +212,11 @@ export function resolveSpecdojoResourceIfExists(
 function variantCandidates(
   variantPath: string,
   roots: SpecdojoResolutionRoots,
-): { repositoryPath: string; bundledPath: string } {
+): { repositoryPath: string; workingPath?: string; bundledPath: string } {
+  const working = resolveWorkingKataRepository(roots);
   return {
     repositoryPath: resolve(roots.repositoryRoot ?? specdojoRootDir(), variantPath),
+    ...(working ? { workingPath: resolve(working.root, variantPath) } : {}),
     bundledPath: resolve(roots.packageRoot ?? specdojoPackageRootDir(), variantPath),
   };
 }
@@ -117,14 +228,19 @@ export function resolveSpecdojoPathIfExists(
   return resolveSpecdojoResourceIfExists(relativePath, roots)?.path;
 }
 
-// ディレクトリを列挙する処理向け。両方が存在する場合も repository を先に返し、
-// 呼び出し側が同じ相対ファイル名を先勝ちで重複除去できるようにする。
+// ディレクトリを列挙する処理向け。複数が存在する場合も利用リポジトリ → 本体の作業版 → 同梱の
+// 順で返し、呼び出し側が同じ相対ファイル名を先勝ちで重複除去できるようにする。
 export function specdojoDirectoryPaths(
   relativePath: string,
   roots: SpecdojoResolutionRoots = {},
 ): string[] {
-  const { repositoryPath, bundledPath } = specdojoResourceCandidates(relativePath, roots);
-  return [...new Set([repositoryPath, bundledPath])].filter((path) => existsSync(path));
+  const { repositoryPath, workingPath, bundledPath } = specdojoResourceCandidates(
+    relativePath,
+    roots,
+  );
+  return [...new Set([repositoryPath, ...(workingPath ? [workingPath] : []), bundledPath])].filter(
+    (path) => existsSync(path),
+  );
 }
 
 export function resolveSpecdojoPath(
@@ -134,28 +250,63 @@ export function resolveSpecdojoPath(
   const resolved = resolveSpecdojoPathIfExists(relativePath, roots);
   if (resolved) return resolved;
 
-  const { repositoryPath, bundledPath } = specdojoResourceCandidates(relativePath, roots);
+  const { repositoryPath, workingPath, workingRepoName, bundledPath } = specdojoResourceCandidates(
+    relativePath,
+    roots,
+  );
   throw new Error(
     `SpecDojo resource not found: ${relativePath}\n` +
       `Searched repository resource: ${repositoryPath}\n` +
+      (workingPath
+        ? `Searched declared repository (${workingRepoName}) resource: ${workingPath}\n`
+        : "") +
       `Searched bundled package resource: ${bundledPath}`,
   );
 }
 
+function relativeInsideRoot(root: string, target: string): string | undefined {
+  const direct = relative(root, target).replaceAll("\\", "/");
+  if (direct !== "" && direct !== ".." && !direct.startsWith("../") && !isAbsolute(direct)) {
+    return direct;
+  }
+  if (!existsSync(root) || !existsSync(target)) return undefined;
+  const physical = relative(realpathSync(root), realpathSync(target)).replaceAll("\\", "/");
+  if (
+    physical !== "" &&
+    physical !== ".." &&
+    !physical.startsWith("../") &&
+    !isAbsolute(physical)
+  ) {
+    return physical;
+  }
+  return undefined;
+}
+
 // plan に記載する参照は、実際に選ばれたファイルを利用者リポジトリからの相対パスで表す。
 // npm 導入時は node_modules/specdojo/...、SpecDojo 自身の src/dist 実行時は docs/... になる。
-// 利用者リポジトリの外へ解決された場合（別 checkout から CLI を実行した場合など）は、
-// `../` で遡る相対パスが agent の作業ディレクトリ基準で不安定になるため絶対パスを返す。
+// 宣言された本体のリポジトリから解決された場合は `<repo>:<path>` で表し、main checkout と
+// task worktree のどちらから実行しても同じリポジトリ相対の位置を指せるようにする。
+// それ以外の外部パス（別 checkout から CLI を実行した場合など）は絶対パスを返す。
 export function specdojoReferencePath(
   absolutePath: string,
-  roots: Pick<SpecdojoResolutionRoots, "repositoryRoot"> = {},
+  roots: Pick<SpecdojoResolutionRoots, "repositoryRoot" | "projectId" | "workingKataRepo"> = {},
 ): string {
   const repositoryRoot = roots.repositoryRoot ?? specdojoRootDir();
   const relativePath = relative(repositoryRoot, absolutePath).replaceAll("\\", "/");
-  if (relativePath === "" || relativePath === ".." || relativePath.startsWith("../")) {
-    return absolutePath.replaceAll("\\", "/");
+  if (
+    relativePath !== "" &&
+    relativePath !== ".." &&
+    !relativePath.startsWith("../") &&
+    !isAbsolute(relativePath)
+  ) {
+    return relativePath;
   }
-  return relativePath;
+  const working = resolveWorkingKataRepository(roots);
+  if (working) {
+    const inWorking = relativeInsideRoot(working.root, absolutePath);
+    if (inWorking) return `${working.name}:${inWorking}`;
+  }
+  return absolutePath.replaceAll("\\", "/");
 }
 
 export function resolveSpecdojoReferencePathIfExists(
@@ -170,7 +321,7 @@ export function resolveSpecdojoTemplatesDir(roots: SpecdojoResolutionRoots = {})
   const resolved = resolveSpecdojoPathIfExists(SPECDOJO_TEMPLATES_RELATIVE_DIR, roots);
   if (resolved) return resolved;
 
-  const { repositoryPath, bundledPath } = specdojoResourceCandidates(
+  const { repositoryPath, workingPath, workingRepoName, bundledPath } = specdojoResourceCandidates(
     SPECDOJO_TEMPLATES_RELATIVE_DIR,
     roots,
   );
@@ -178,12 +329,15 @@ export function resolveSpecdojoTemplatesDir(roots: SpecdojoResolutionRoots = {})
   throw new Error(
     `Templates directory not found.\n` +
       `Searched repository templates: ${repositoryPath}\n` +
+      (workingPath
+        ? `Searched declared repository (${workingRepoName}) templates: ${workingPath}\n`
+        : "") +
       `Searched bundled package templates: ${bundledPath}`,
   );
 }
 
-// 利用者リポジトリの template を上書きとして優先し、無い場合だけ npm package に
-// 同梱した原本へフォールバックする。両方に無い場合は調査できるよう探索元をすべて示す。
+// 利用者リポジトリの template を上書きとして優先し、次に宣言された本体のリポジトリの作業版、
+// 無い場合だけ npm package に同梱した原本へフォールバックする。
 export function resolveSpecdojoTemplatePath(
   templateFileName: string,
   roots: SpecdojoResolutionRoots = {},
@@ -192,11 +346,17 @@ export function resolveSpecdojoTemplatePath(
   const resolved = resolveSpecdojoPathIfExists(relativePath, roots);
   if (resolved) return resolved;
 
-  const { repositoryPath, bundledPath } = specdojoResourceCandidates(relativePath, roots);
+  const { repositoryPath, workingPath, workingRepoName, bundledPath } = specdojoResourceCandidates(
+    relativePath,
+    roots,
+  );
 
   throw new Error(
     `Template not found: ${templateFileName}\n` +
       `Searched repository template: ${repositoryPath}\n` +
+      (workingPath
+        ? `Searched declared repository (${workingRepoName}) template: ${workingPath}\n`
+        : "") +
       `Searched bundled package template: ${bundledPath}`,
   );
 }

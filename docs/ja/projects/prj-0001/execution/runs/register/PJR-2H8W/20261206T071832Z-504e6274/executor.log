@@ -1,0 +1,47 @@
+PJR-2H8W の対応は終わりました。project の `repos` に SpecDojo 本体のリポジトリを宣言すると、plan と grade は公開前の型を npm 同梱版より優先して使います。`node_modules/specdojo` は編集の対象になりません。`npm test` の全件は、親 runner の結果で確かめます。
+
+作業ツリーには最初からコミットされていない変更があり、型の解決・kata のコマンド・exec plan・register・schedule の分ができていました。この run の続きとして中身を確かめ、足りない部分を足しました。
+
+**解決の順と plan**
+- 型と plan の資源は「利用リポジトリ（eject 済み）→ 本体の作業版 → npm 同梱」の順に解決します。
+- exec plan は型を `core:docs/ja/specdojo/...` の形で参照し、型の保守の plan は同じ値を `targets` にします。
+- `kata list`・`show`・`status`・`eject`・`install` に `--project <id>` を足しました。
+
+**grade（今回足した分）**
+- 型の自動探索、参考資料（rulebook と書き方の標準）、`--rulebook-changed` が作業版も見ます。npm 同梱の型は、これまでどおり対象にも参考資料にもしません。
+- 文書の埋め込みが宣言したリポジトリの文書を読めずに止まっていた問題を直しました。CHANGELOG の Fixed に載せましたが、これを確かめるテストは書いていません。
+
+**npm 同梱版を書き換えない**
+- 同梱の型を対象にする保守の plan、register の起票、commit を止めます。
+- `kata eject` の写し先は利用リポジトリだけです。
+
+**直した不具合**
+- `kata_authority` だけで project を持たない設定のとき、型の解決が設定の誤りで止まり、既存の単体テストが 28 件落ちていました。宣言なしとして扱うように直しました。
+
+**テスト**
+- 統合テスト `tests/src/kata/working-kata.integration.test.ts` を足し、8 件通りました。解決の順、作業版にだけある recipe が plan に出ること、同梱版の保守の plan が止まること、grade が作業版を参照すること、同梱版と本体が変わらないことを確かめています。
+- 関係する範囲の単体テスト 4,070 件と統合テスト 78 件も通りました。
+
+**権限の確認（設定は変えていません）**
+- claude と agy は、タスクのプロダクト worktree にしか書き込めません。agy は宣言していない `--add-dir` を受け付けません。claude の edit 設定は `node_modules/**` を拒否します。
+- worktree の中では全体に書き込めますが、`targets` の外の変更は commit されず、保護設定の変更は検出されて止まります。
+- 構成ガイドの「opencode はプロダクト worktree に書き込めない」という記述は実装と合っていなかったので直しました。
+
+**変更したファイル**
+- 新しいテスト 1 本と、`src` の 20 ファイル
+- `docs/ja/specdojo/guides/docs-structure-guide.md`（現行実装の境界の表）
+- `docs/ja/specdojo/references/command-reference.md`（`kata` の節）
+- 個票（作業内容の表・対応結果・CHANGELOG に書く事項・関連ドキュメント）
+
+**確認したこと**
+- 開発中の手元確認として、`tsc` と ESLint は誤りなし、markdownlint は 0 件でした。
+- `npm run validate:history-links` は通りました。
+
+**残り**
+- 個票の作業内容 8（`npm test` の全件）は、親 runner の結果で確かめるため `open` のままです。
+- 定期の job（`job-grade-kata.yaml` など）の対象の絞り込みと cwd は PEZN の案 D で扱います。
+- grade の `--kata` で rulebook が sample を宣言していない場合の最後の候補は、利用リポジトリだけを探します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"project の repos に SpecDojo 本体を宣言すると、型と plan の資源を「利用リポジトリ → 本体の作業版 → npm 同梱」の順に解決するようにした。exec plan・register・schedule・review は作業版を `<repo>:<path>` で扱い、grade は作業版を評価対象・参考資料にする。npm 同梱の型を対象にする保守の plan・起票・commit は止める。kata のコマンドに `--project` を足した。統合テストを足し、claude と agy の権限を確かめて個票に書いた（設定は変えない）。構成ガイドとコマンドリファレンスを直した。CHANGELOG に書く事項は個票に書いた。","handoff":["個票の作業内容 8（`npm test` の全件）は、親 runner の `test:unit`・`test:integration` の結果で確かめる。executor は関係する範囲の単体テスト 4,070 件と統合テスト 78 件、新しいテスト 8 件だけを流した。","権限の確認: claude と agy はタスクのプロダクト worktree にしか書き込めない。commit は `targets` に限られ、保護設定の変更は検出されて止まる。保護設定の変更は提案しない。","CHANGELOG に書く事項は個票の「CHANGELOG に書く事項」の節にある（Added: 本体の作業版の解決と `kata` の `--project`。Changed: npm 同梱の型の保守を止める。Fixed: grade の plan で宣言したリポジトリの文書を埋め込めなかった問題）。Fixed の項目を確かめるテストは無い。","型の名前だけから sample を探す grade の `--kata` の最後の候補（rulebook が sample を宣言しない場合）は、利用リポジトリだけを探す。","定期の job（`job-grade-kata.yaml` など）の対象の絞り込みと cwd は PEZN の案 D で扱う。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/kata/working-kata.integration.test.ts","status":"passed","summary":"8 件が通った"},{"command":"npx prettier --write (changed md/ts files)","status":"passed","summary":"変更したファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-2h8w-working-kata-from-product.md docs/ja/specdojo/guides/docs-structure-guide.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"3 ファイルで 0 件"},{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含めて、違反は無い"}]}
+</specdojo_executor_evidence>

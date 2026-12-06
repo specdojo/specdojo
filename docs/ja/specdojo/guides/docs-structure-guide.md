@@ -436,12 +436,15 @@ VS Code でプロジェクトリポジトリとプロダクトリポジトリを
 | commit のスコープ | 変更ファイルと commit 対象をリポジトリごとに計算し、evidence にはプロダクト側を `<repo>:<path>` で記録する                                                                                                                                 |
 | 親検証の実行場所  | `pipeline.parent_validations` の `{ id, repo }` で検証ごとにリポジトリを割り当てる                                                                                                                                                         |
 | 保護設定の検査    | 保護設定と Git 状態の検査を全リポジトリの worktree に適用する                                                                                                                                                                              |
+| 型の解決          | 宣言したリポジトリが SpecDojo 本体（型のディレクトリを持つ）なら、型と plan の資源を「利用リポジトリ → 本体の作業版 → npm 同梱」の順に解決する。plan の参照・`targets` は `<repo>:<path>`、grade の参考資料と対象は本体の作業版を使う      |
+| agent の書き込み  | claude・codex・agy・copilot は起動引数でタスクのプロダクト worktree だけを追加し、opencode は `OPENCODE_CONFIG_CONTENT` で同じ範囲を許す。review の段の claude は読み取りだけにする                                                        |
 
 次の範囲は扱いません。
 
 - プロダクト文書の doc id による参照。プロダクト側の `targets` はパスで指定します。
 - `exec worktree commit` / `merge` によるプロダクト側の統合。分割コマンドはプロジェクト側だけを統合し、プロダクト worktree に変更が残るタスクは commit の前に停止します。プロダクト側を含めた統合は `exec run --worktree` で行います。
-- exec が起動する opencode agent からプロダクト worktree への書き込み。opencode は agent 定義の `permission.external_directory` で作業ディレクトリ外を拒否するため、runner が起動引数で許可を加えられません。対話型オーケストレーターは `specdojo orchestrator launch` が起動時の inline config へ宣言済みルートだけを注入するため、この制約の対象外です。
+- npm 同梱の型（`node_modules/specdojo`）の編集。保守の plan は同梱の型を対象にできず、`kata eject` で利用リポジトリへ写すか、本体を `repos` に宣言して作業版を対象にします。
+- プロダクト worktree の中での編集範囲の絞り込み。agent はプロダクト worktree 全体に書き込めますが、runner は `targets` の外の変更を commit せず、保護設定の変更を検出すると停止します。
 - 宣言していないリポジトリの変更。`app1/` を agent のサンドボックス外から直接更新したり、手動の Git 操作で exec の管理外の worktree を作ったりしません。
 
 `repos` を宣言しない project（同一リポジトリ構成を含む）の worktree の配置、commit、統合は従来と変わりません。

@@ -10,7 +10,11 @@ import {
 import type { Approach } from "../shared/agent-types.js";
 import { parsePracticeId, practiceLocalId } from "../shared/practice-id.js";
 import { load } from "../shared/yaml.js";
-import { resolveSpecdojoReferencePathIfExists } from "../docs/template-resolution.js";
+import {
+  resolveSpecdojoReferencePathIfExists,
+  resolveWorkingKataRepository,
+  type SpecdojoResolutionRoots,
+} from "../docs/template-resolution.js";
 
 export const KATA_AUTHORING_BASE = "docs/ja/specdojo";
 export const LEGACY_KATA_AUTHORING_BASE = "docs/ja/kata";
@@ -97,14 +101,27 @@ export function resolveAuthoredKataPathIfExists(
   kind: AuthoringKind,
   extension: "md" | "yaml" | "yml" | "json",
   rootDir: string = specdojoRootDir(),
+  projectId?: string,
 ): { relativePath: string; absolutePath: string; legacy: boolean } | undefined {
   const authority = parsePracticeId(id).authority;
   const canonicalPath = authoredKataPath(id, kind, extension);
   const canonicalAbsolutePath = resolve(rootDir, canonicalPath);
   if (!authority || authority === "specdojo") {
-    return existsSync(canonicalAbsolutePath)
-      ? { relativePath: canonicalPath, absolutePath: canonicalAbsolutePath, legacy: false }
-      : undefined;
+    if (existsSync(canonicalAbsolutePath)) {
+      return { relativePath: canonicalPath, absolutePath: canonicalAbsolutePath, legacy: false };
+    }
+    const working = resolveWorkingKataRepository({ repositoryRoot: rootDir, projectId });
+    if (working) {
+      const workingAbsolutePath = resolve(working.root, canonicalPath);
+      if (existsSync(workingAbsolutePath)) {
+        return {
+          relativePath: `${working.name}:${canonicalPath}`,
+          absolutePath: workingAbsolutePath,
+          legacy: false,
+        };
+      }
+    }
+    return undefined;
   }
   if (authority !== configuredKataAuthority(rootDir)) return undefined;
 
@@ -133,6 +150,7 @@ export function assertAuthorableKataId(
   id: string,
   kind: AuthoringKind,
   rootDir: string = specdojoRootDir(),
+  projectId?: string,
 ): void {
   const parsed = parsePracticeId(id);
   const expectedSuffix = `-${kind}`;
@@ -143,7 +161,10 @@ export function assertAuthorableKataId(
     throw new Error(`Kata id ${id} must include a repository authority`);
   }
   if (parsed.authority === "specdojo") {
-    if (!isSpecdojoSourceRepository(rootDir)) {
+    if (
+      !isSpecdojoSourceRepository(rootDir) &&
+      !resolveWorkingKataRepository({ repositoryRoot: rootDir, projectId })
+    ) {
       throw new Error(
         `Kata authority "specdojo" is reserved for the SpecDojo repository; use ${configuredKataAuthority(rootDir)}:${parsed.localId}`,
       );
@@ -173,7 +194,11 @@ function dataFileId(path: string): string | undefined {
   }
 }
 
-export function authoredKataExists(id: string, rootDir: string = specdojoRootDir()): boolean {
+export function authoredKataExists(
+  id: string,
+  rootDir: string = specdojoRootDir(),
+  projectId?: string,
+): boolean {
   for (const kind of AUTHORING_KINDS) {
     const extensions =
       kind === "rulebook" || kind === "recipe" ? ["md"] : ["md", "yaml", "yml", "json"];
@@ -183,6 +208,7 @@ export function authoredKataExists(id: string, rootDir: string = specdojoRootDir
         kind,
         extension as "md" | "yaml" | "yml" | "json",
         rootDir,
+        projectId,
       );
       if (resolved && dataFileId(resolved.absolutePath) === id) return true;
     }
@@ -194,7 +220,10 @@ export function authoringStandardId(kind: AuthoringKind): string {
   return `specdojo:${kind}-authoring-standard`;
 }
 
-export function authoringStandardPath(kind: AuthoringKind): string {
+export function authoringStandardPath(
+  kind: AuthoringKind,
+  roots: SpecdojoResolutionRoots = {},
+): string {
   const path = `docs/ja/specdojo/standards/${kind}-authoring-standard.md`;
-  return resolveSpecdojoReferencePathIfExists(path) ?? path;
+  return resolveSpecdojoReferencePathIfExists(path, roots) ?? path;
 }

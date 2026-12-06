@@ -14,10 +14,20 @@ import {
   resolveGradeResultsDirectory,
 } from "../shared/grade-result.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { MISSING } from "../shared/plan-templates.js";
 import { inlineCode, planGradeFindingText } from "./plans-grade-findings.js";
 import { condenseKataFindingsText } from "./plans-condense-findings.js";
+
+function resolveKataTargetFsPath(root: string, projectId: string, kataPath: string): string {
+  if (!isRepoQualifiedPath(kataPath)) return resolve(root, kataPath);
+  return resolveCatalogFilePath(
+    repoResolverContextForProject(root, projectId || undefined),
+    kataPath,
+  );
+}
 
 /** Pull current deliverable findings into maintenance of the declared Kata. */
 export function kataCauseFindingsText(
@@ -52,8 +62,13 @@ export function kataCauseFindingsText(
       const metadata = readSpecdojoNamespace(content);
       if (metadata.id !== result.document) continue;
       const rulebook = typeof metadata?.rulebook === "string" ? metadata.rulebook : undefined;
-      const refs = resolveKataRefs(rulebook);
-      if (refs[kind] === MISSING || resolve(root, refs[kind]) !== resolve(root, kataPath)) continue;
+      const refs = resolveKataRefs(rulebook, undefined, { repositoryRoot: root, projectId });
+      if (
+        refs[kind] === MISSING ||
+        resolveKataTargetFsPath(root, projectId, refs[kind]) !==
+          resolveKataTargetFsPath(root, projectId, kataPath)
+      )
+        continue;
       for (const finding of result.findings) {
         if (finding.cause?.type !== "kata" || finding.cause.kind !== kind) continue;
         lines.push(

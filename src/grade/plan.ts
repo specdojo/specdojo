@@ -24,6 +24,7 @@ import {
   repoRelativePath,
   resolveGradeReferencePathsFromCatalog,
   resolveSafeMarkdownPath,
+  resolveSafeReferencePath,
   resolveSafeRepositoryPath,
   selectGradeReferenceExampleFromCatalog,
 } from "./targets.js";
@@ -216,8 +217,22 @@ function splitDocumentForEmbedding(content: string): { frontmatter?: string; bod
   };
 }
 
-function renderEmbeddedGradeDocument(path: string, roles: readonly string[]): string[] {
-  const content = readFileSync(resolveSafeRepositoryPath(path, "embedded document"), "utf8");
+// 埋め込む文書は評価対象・参考資料・良い実例として検証済みのパスに限る。宣言したリポジトリの
+// 文書（`../<repo>/...`）と本体の作業中の型も、それぞれの検証と同じ範囲で読む。
+function embeddedDocumentPath(path: string, projectId: string | undefined): string {
+  try {
+    return resolveSafeReferencePath(path, projectId);
+  } catch {
+    return resolveSafeMarkdownPath(path, specdojoRootDir(), projectId);
+  }
+}
+
+function renderEmbeddedGradeDocument(
+  path: string,
+  roles: readonly string[],
+  projectId: string | undefined,
+): string[] {
+  const content = readFileSync(embeddedDocumentPath(path, projectId), "utf8");
   const yaml = isYamlDocument(path);
   const { frontmatter, body } = yaml
     ? { body: content.replace(/\r\n?/g, "\n").replace(/\n$/, "") }
@@ -256,6 +271,7 @@ function gradePlanEmbedding(opts: {
   references: readonly string[];
   referenceExample?: string;
   limit: number;
+  projectId?: string;
 }): GradePlanEmbedding {
   if (!Number.isSafeInteger(opts.limit) || opts.limit < 1) {
     throw new Error("maxEmbeddedDocumentCharacters must be a positive integer");
@@ -278,7 +294,7 @@ function gradePlanEmbedding(opts: {
   if (opts.referenceExample) add(opts.referenceExample, "良い実例");
 
   const lines = [...rolesByPath].flatMap(([path, roles]) =>
-    renderEmbeddedGradeDocument(path, roles),
+    renderEmbeddedGradeDocument(path, roles, opts.projectId),
   );
   const characterCount = lines.join("\n").length;
   return {
@@ -326,7 +342,7 @@ function renderGradePlanWithEmbedding(opts: RenderGradePlanOptions): {
   const taskHash = createHash("sha256").update(rel).digest("hex").slice(0, 12).toUpperCase();
   const taskId = `GRADE-${opts.target.toUpperCase()}-${taskHash}`;
   const references = (opts.references ?? []).map((reference) =>
-    repoRelativePath(resolveSafeRepositoryPath(reference, "reference")),
+    repoRelativePath(resolveSafeReferencePath(reference, opts.projectId)),
   );
   const referenceExample = opts.referenceExample
     ? repoRelativePath(
@@ -339,6 +355,7 @@ function renderGradePlanWithEmbedding(opts: RenderGradePlanOptions): {
     references,
     referenceExample,
     limit: opts.maxEmbeddedDocumentCharacters ?? GRADE_PLAN_EMBEDDED_DOCUMENT_CHARACTER_LIMIT,
+    projectId: opts.projectId,
   });
   const doneCriteria =
     opts.target === "deliverable"
@@ -708,7 +725,7 @@ export function writeGradePlans(opts: {
   const outputDirectory = resolveSafeRepositoryPath(opts.outputDirectory, "--out");
   if (opts.paths.length === 0) return [];
   mkdirSync(outputDirectory, { recursive: true });
-  const kataReferences = loadKataReferences();
+  const kataReferences = loadKataReferences(specdojoRootDir(), opts.projectId);
   const referenceExamples = opts.referenceExampleCandidates.flatMap((candidate) => {
     const parsed = parseGradeReferenceExample(candidate, opts.target, opts.projectId);
     return parsed ? [parsed] : [];

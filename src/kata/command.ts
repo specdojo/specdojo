@@ -34,7 +34,7 @@ export const KATA_REFERENCED_KINDS = ["exec-template", "schema"] as const;
 export type KataResourceKind = (typeof KATA_RESOURCE_KINDS)[number];
 export type KataReferencedKind = (typeof KATA_REFERENCED_KINDS)[number];
 export type KataListKind = KataResourceKind | KataReferencedKind;
-export type KataResourceSource = "repository" | "node_modules";
+export type KataResourceSource = "repository" | "node_modules" | `repo:${string}`;
 export type KataResourceState = "ejected" | "referenced";
 export type KataResourceDifference = "same" | "modified" | "package-missing" | "-";
 
@@ -44,6 +44,7 @@ export type KataResource = {
   ejectable: boolean;
   relativePath: string;
   repositoryPath?: string;
+  workingPath?: string;
   bundledPath?: string;
   resolvedPath: string;
   source: KataResourceSource;
@@ -154,6 +155,8 @@ type KataLayer = {
   locale: KataLocale | "-";
   isVariant: boolean;
   repositoryDir: string;
+  workingDir?: string;
+  workingRepoName?: string;
   bundledDir: string;
 };
 
@@ -168,19 +171,26 @@ function layersForConfig(config: ResourceKindConfig, roots: SpecdojoResolutionRo
     locale: neutralOrDefaultLocale(config.relativeDir),
     isVariant: false,
     repositoryDir: defaultPaths.repositoryPath,
+    workingDir: defaultPaths.workingPath,
+    workingRepoName: defaultPaths.workingRepoName,
     bundledDir: defaultPaths.bundledPath,
   };
   if (!config.localized) return [defaultLayer];
   const locale = resolveKataLocale(roots);
   const variantDir = kataLocaleVariantPath(config.relativeDir, locale);
   if (!variantDir) return [defaultLayer];
+  const relVariant = relative(config.relativeDir, variantDir);
   return [
     {
       relativeDir: variantDir,
       locale,
       isVariant: true,
-      repositoryDir: resolve(defaultPaths.repositoryPath, relative(config.relativeDir, variantDir)),
-      bundledDir: resolve(defaultPaths.bundledPath, relative(config.relativeDir, variantDir)),
+      repositoryDir: resolve(defaultPaths.repositoryPath, relVariant),
+      workingDir: defaultPaths.workingPath
+        ? resolve(defaultPaths.workingPath, relVariant)
+        : undefined,
+      workingRepoName: defaultPaths.workingRepoName,
+      bundledDir: resolve(defaultPaths.bundledPath, relVariant),
     },
     defaultLayer,
   ];
@@ -234,33 +244,59 @@ function enumerateConfig(
   const layers = layersForConfig(config, roots).map((layer) => ({
     ...layer,
     repositoryFiles: relativeFiles(layer.repositoryDir),
+    workingFiles: layer.workingDir ? relativeFiles(layer.workingDir) : [],
     bundledFiles: relativeFiles(layer.bundledDir),
   }));
   const hasVariant = layers.some((layer) => layer.isVariant);
   const relativePaths = [
-    ...new Set(layers.flatMap((layer) => [...layer.repositoryFiles, ...layer.bundledFiles])),
+    ...new Set(
+      layers.flatMap((layer) => [
+        ...layer.repositoryFiles,
+        ...layer.workingFiles,
+        ...layer.bundledFiles,
+      ]),
+    ),
   ].filter(isKataIdFile);
   return relativePaths.sort().map((filePath) => {
-    // eject した利用リポジトリの kata を同梱より優先し、それぞれの中で variant を先に探す。
+    // 利用リポジトリ → 宣言済み本体リポジトリ → 同梱の順に優先し、それぞれの中で variant を先に探す。
     const repositoryLayer = layers.find((layer) =>
       existsSync(resolve(layer.repositoryDir, filePath)),
     );
+    const workingLayer = layers.find(
+      (layer) => layer.workingDir !== undefined && existsSync(resolve(layer.workingDir, filePath)),
+    );
     const layer =
       repositoryLayer ??
+      workingLayer ??
       layers.find((candidate) => existsSync(resolve(candidate.bundledDir, filePath))) ??
       layers[layers.length - 1];
     const repositoryPath = resolve(layer.repositoryDir, filePath);
+    const workingPath = layer.workingDir ? resolve(layer.workingDir, filePath) : undefined;
     const bundledPath = resolve(layer.bundledDir, filePath);
     const hasRepositoryFile = repositoryLayer !== undefined;
+    const hasWorkingFile =
+      !hasRepositoryFile &&
+      workingLayer !== undefined &&
+      workingPath !== undefined &&
+      existsSync(workingPath);
     const hasBundledFile = existsSync(bundledPath);
-    const resolvedPath = hasRepositoryFile ? repositoryPath : bundledPath;
-    const source: KataResourceSource = hasRepositoryFile ? "repository" : "node_modules";
+    const resolvedPath = hasRepositoryFile
+      ? repositoryPath
+      : hasWorkingFile
+        ? workingPath!
+        : bundledPath;
+    const source: KataResourceSource = hasRepositoryFile
+      ? "repository"
+      : hasWorkingFile && layer.workingRepoName
+        ? `repo:${layer.workingRepoName}`
+        : "node_modules";
     return {
       id: resourceId(resolvedPath),
       kind: config.kind,
       ejectable: config.ejectable,
       relativePath: normalizeRelativePath(join(layer.relativeDir, filePath)),
       repositoryPath: hasRepositoryFile ? repositoryPath : undefined,
+      workingPath: workingPath && existsSync(workingPath) ? workingPath : undefined,
       bundledPath: hasBundledFile ? bundledPath : undefined,
       resolvedPath,
       source,
@@ -425,18 +461,21 @@ function bundledResources(
 ): BundledResource[] {
   return configs.flatMap((config) => {
     // 同じファイル名は kata_locale の variant を先に採り、同じ ID を二重に数えない。
-    // 写し先は採った言語の置き場所とし、解決順で eject した版が優先されるようにする。
+    // 宣言された本体のリポジトリがある場合は公開前の型も複製元に含め、写し先は常に利用リポジトリとする。
     const selected = new Map<string, BundledResource>();
     for (const layer of layersForConfig(config, roots)) {
-      for (const filePath of relativeFiles(layer.bundledDir).filter(isKataIdFile)) {
-        if (selected.has(filePath)) continue;
-        selected.set(filePath, {
-          id: resourceId(resolve(layer.bundledDir, filePath)),
-          config,
-          relativePath: normalizeRelativePath(join(layer.relativeDir, filePath)),
-          sourcePath: resolve(layer.bundledDir, filePath),
-          destinationPath: resolve(layer.repositoryDir, filePath),
-        });
+      const sourceDirs = [...(layer.workingDir ? [layer.workingDir] : []), layer.bundledDir];
+      for (const sourceDir of sourceDirs) {
+        for (const filePath of relativeFiles(sourceDir).filter(isKataIdFile)) {
+          if (selected.has(filePath)) continue;
+          selected.set(filePath, {
+            id: resourceId(resolve(sourceDir, filePath)),
+            config,
+            relativePath: normalizeRelativePath(join(layer.relativeDir, filePath)),
+            sourcePath: resolve(sourceDir, filePath),
+            destinationPath: resolve(layer.repositoryDir, filePath),
+          });
+        }
       }
     }
     return [...selected.entries()]
@@ -554,12 +593,17 @@ export function registerKataCommands(program: Command): void {
     .description("List resolved kata resources and their source")
     .option("--kind <kind>", `Filter by kind (${ALL_LIST_KINDS.join(" | ")})`)
     .option("--all", "Include exec-template and schema, which cannot be ejected", false)
+    .option("--project <id>", "Project whose declared repositories are searched")
     .addOption(new Option("--dry-run", "Read-only compatibility option").default(false).hideHelp())
     .action((opts) => {
       if (opts.dryRun) warnReadOnlyDryRun("list");
       try {
         process.stdout.write("KIND\tSOURCE\tEJECTABLE\tID\tPATH\tLOCALE\n");
-        for (const resource of listKataResources({ kind: opts.kind, all: opts.all })) {
+        for (const resource of listKataResources({
+          kind: opts.kind,
+          all: opts.all,
+          roots: { projectId: opts.project },
+        })) {
           process.stdout.write(
             `${resource.kind}\t${resource.source}\t${resource.ejectable ? "yes" : "no"}\t${resource.id}\t${resource.relativePath}\t${formatKataLocale(resource)}\n`,
           );
@@ -574,11 +618,15 @@ export function registerKataCommands(program: Command): void {
     .description("Show a kata resource using repository-first resolution")
     .argument("<id>", "Kata document ID")
     .option("--kind <kind>", `Limit lookup to one kind (${KATA_RESOURCE_KINDS.join(" | ")})`)
+    .option("--project <id>", "Project whose declared repositories are searched")
     .addOption(new Option("--dry-run", "Read-only compatibility option").default(false).hideHelp())
     .action((id, opts) => {
       if (opts.dryRun) warnReadOnlyDryRun("show");
       try {
-        const resource = findKataResource(id, { kind: opts.kind });
+        const resource = findKataResource(id, {
+          kind: opts.kind,
+          roots: { projectId: opts.project },
+        });
         const content = readFileSync(resource.resolvedPath, "utf8");
         process.stdout.write(content.endsWith("\n") ? content : `${content}\n`);
       } catch (error) {
@@ -590,12 +638,16 @@ export function registerKataCommands(program: Command): void {
     .command("status")
     .description("Show referenced/ejected state and package differences")
     .option("--kind <kind>", `Filter by kind (${KATA_RESOURCE_KINDS.join(" | ")})`)
+    .option("--project <id>", "Project whose declared repositories are searched")
     .addOption(new Option("--dry-run", "Read-only compatibility option").default(false).hideHelp())
     .action((opts) => {
       if (opts.dryRun) warnReadOnlyDryRun("status");
       try {
         process.stdout.write("KIND\tSTATUS\tDIFF\tID\tPATH\n");
-        for (const resource of listKataResources({ kind: opts.kind })) {
+        for (const resource of listKataResources({
+          kind: opts.kind,
+          roots: { projectId: opts.project },
+        })) {
           process.stdout.write(
             `${resource.kind}\t${resource.state}\t${resource.difference}\t${resource.id}\t${resource.relativePath}\n`,
           );
@@ -609,11 +661,16 @@ export function registerKataCommands(program: Command): void {
     .command("eject")
     .description("Copy one bundled kata resource to its canonical repository path")
     .requiredOption("--id <id>", "Bundled kata document ID")
+    .option("--project <id>", "Project whose declared repositories are searched")
     .option("--dry-run", "Print the copy action without writing", false)
     .option("--force", "Overwrite an existing repository file", false)
     .action((opts) => {
       try {
-        const result = ejectKata(opts.id, { dryRun: opts.dryRun, force: opts.force });
+        const result = ejectKata(opts.id, {
+          dryRun: opts.dryRun,
+          force: opts.force,
+          roots: { projectId: opts.project },
+        });
         for (const file of [result, ...result.companions]) {
           printCopyResult(file, opts.dryRun);
         }
@@ -626,11 +683,16 @@ export function registerKataCommands(program: Command): void {
     .command("install")
     .description("Copy all ejectable bundled kata resources to the repository")
     .requiredOption("--all", "Copy all rulebooks, standards, recipes, samples, and templates")
+    .option("--project <id>", "Project whose declared repositories are searched")
     .option("--dry-run", "Print copy actions without writing", false)
     .option("--force", "Overwrite existing repository files", false)
     .action((opts) => {
       try {
-        for (const result of installAllKata({ dryRun: opts.dryRun, force: opts.force })) {
+        for (const result of installAllKata({
+          dryRun: opts.dryRun,
+          force: opts.force,
+          roots: { projectId: opts.project },
+        })) {
           printCopyResult(result, opts.dryRun);
         }
       } catch (error) {

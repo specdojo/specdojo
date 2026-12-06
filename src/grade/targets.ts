@@ -12,6 +12,7 @@ import type { EvidenceRef } from "../shared/catalog-render.js";
 import { gradeContentHash } from "./result.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import { resolveAuthoredKataPathIfExists, type AuthoringKind } from "../kata/authoring.js";
+import { resolveWorkingKataRepository } from "../docs/template-resolution.js";
 import {
   GRADE_TARGETS,
   KATA_DIRS,
@@ -185,15 +186,28 @@ function parseKataReference(path: string, kind: KataReference["kind"]): KataRefe
   }
 }
 
-// grade の評価対象は利用リポジトリが所有する kata に限る。package 側の kata は SpecDojo が
-// 管理する成果物であり、利用プロジェクトが評価・改善する対象ではない。フォールバックは
-// 個別ファイルの解決にのみ用い、対象の列挙には用いない（解決と列挙を区別する）。
+// `repos` で宣言した SpecDojo 本体のリポジトリ（公開前の作業中の型を持つもの）の root。
+// 宣言が無い project と SpecDojo 自身のリポジトリでは undefined になる（PJR-2H8W）。
+export function gradeWorkingKataRoot(rootDir: string, projectId?: string): string | undefined {
+  return resolveWorkingKataRepository({ repositoryRoot: rootDir, projectId })?.root;
+}
+
+// grade の評価対象は利用リポジトリが所有する kata と、宣言した本体のリポジトリの作業中の kata に
+// 限る。package 側の kata は SpecDojo が管理する成果物であり、利用プロジェクトが評価・改善する
+// 対象ではない。フォールバックは個別ファイルの解決にのみ用い、対象の列挙には用いない。
+// 同じ id は利用リポジトリ（eject した版）を優先する。
 // generated/ 配下の YAML 表示ページは正本と同じ id を持ち、古いまま残ると正本より先に選ばれて
 // grade が古い内容を読む（PJR-1RJP）ため、参照の候補から除く。
-export function loadKataReferences(root: string = specdojoRootDir()): KataReference[] {
+export function loadKataReferences(
+  root: string = specdojoRootDir(),
+  projectId?: string,
+): KataReference[] {
   const references = new Map<string, KataReference>();
-  for (const kind of KATA_DIRS) {
-    const kindDir = join(root, "docs/ja/specdojo", kind);
+  const workingRoot = gradeWorkingKataRoot(root, projectId);
+  const scans = [root, ...(workingRoot ? [workingRoot] : [])].flatMap((base) =>
+    KATA_DIRS.map((kind) => ({ kind, kindDir: join(base, "docs/ja/specdojo", kind) })),
+  );
+  for (const { kind, kindDir } of scans) {
     const paths = listFilesRecursive(kindDir)
       .filter((path) => !relativePathFromRoot(path, kindDir).split("/").includes("generated"))
       .filter((path) => KATA_REFERENCE_EXTENSIONS.has(extname(path).toLowerCase()))
@@ -237,7 +251,7 @@ export function resolveGradeReferencePathsFromCatalog(
     }
   }
   const paths = [...selected.values()].map((item) => item.path);
-  const standard = authoringStandardReferencePath(targetMetadata, target);
+  const standard = authoringStandardReferencePath(targetMetadata, target, project);
   if (standard && !paths.includes(standard)) paths.push(standard);
   return paths.sort();
 }
@@ -245,24 +259,31 @@ export function resolveGradeReferencePathsFromCatalog(
 // Kata 以外の文書の種類は、rulebook ではなく種類ごとの書き方の標準を物差しにする（PJR-100S）。
 const AUTHORING_STANDARD_DOCUMENT_TYPES = new Set(["guide", "philosophy", "standard", "reference"]);
 
-// plan の参考資料はリポジトリ内に限られるため、利用リポジトリに標準が無い場合は付けない。
+// plan の参考資料は利用リポジトリと宣言した本体のリポジトリの中に限られるため、
+// どちらにも標準が無い場合（npm 同梱だけの場合）は付けない。
 function authoringStandardReferencePath(
   metadata: Record<string, unknown>,
   target: string,
+  project?: string,
 ): string | undefined {
   const type = typeof metadata.type === "string" ? metadata.type.trim() : "";
   if (!AUTHORING_STANDARD_DOCUMENT_TYPES.has(type)) return undefined;
-  const path = join(
-    specdojoRootDir(),
-    "docs/ja/specdojo/standards",
-    `${type}-authoring-standard.md`,
-  );
-  if (path === target || !existsSync(path)) return undefined;
+  const rootDir = specdojoRootDir();
+  const workingRoot = gradeWorkingKataRoot(rootDir, project);
+  const relativePath = `docs/ja/specdojo/standards/${type}-authoring-standard.md`;
+  const path = [rootDir, ...(workingRoot ? [workingRoot] : [])]
+    .map((base) => join(base, relativePath))
+    .find((candidate) => existsSync(candidate));
+  if (!path || path === target) return undefined;
   return path;
 }
 
-export function resolveGradeReferencePaths(path: string): string[] {
-  return resolveGradeReferencePathsFromCatalog(path, loadKataReferences());
+export function resolveGradeReferencePaths(path: string, project?: string): string[] {
+  return resolveGradeReferencePathsFromCatalog(
+    path,
+    loadKataReferences(specdojoRootDir(), project),
+    project,
+  );
 }
 
 function gradeReferenceExampleFamily(
@@ -413,6 +434,22 @@ export function resolveSafeRepositoryPath(input: string, option: string): string
   if (realRelative === ".." || realRelative.startsWith("../") || isAbsolute(realRelative))
     throw new Error(`${option} must be inside the repository`);
   return absolute;
+}
+
+// grade plan の参考資料のパス。利用リポジトリの中に加え、宣言した本体のリポジトリの作業中の型を
+// 許す。評価対象と同じく、本体の文書はプロジェクトリポジトリからの相対パス（`../<repo>/...`）で表す。
+export function resolveSafeReferencePath(input: string, project?: string): string {
+  const root = specdojoRootDir();
+  const workingRoot = gradeWorkingKataRoot(root, project);
+  if (workingRoot) {
+    const absolute = resolve(root, input);
+    const rel = relativePathFromRoot(absolute, workingRoot);
+    if (rel !== ".." && !rel.startsWith("../") && !isAbsolute(rel) && existsSync(absolute)) {
+      const realRel = relativePathFromRoot(realpathSync(absolute), realpathSync(workingRoot));
+      if (realRel !== ".." && !realRel.startsWith("../") && !isAbsolute(realRel)) return absolute;
+    }
+  }
+  return resolveSafeRepositoryPath(input, "reference");
 }
 
 export function isGeneratedGradeTarget(path: string, rootDir = specdojoRootDir()): boolean {

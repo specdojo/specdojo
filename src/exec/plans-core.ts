@@ -187,9 +187,12 @@ export function findUniqueDeliverableForKataTarget(
   catalogPath: string,
   targetId: string,
   kind: keyof KataRefs,
+  projectId?: string,
 ): DeliverableInfo | null {
   const matches = resolvedDeliverablesInCatalog(catalogPath).filter((target) => {
-    const refs = resolveKataRefs(target.info.deliverable.rulebook, target.info.deliverable.kind);
+    const refs = resolveKataRefs(target.info.deliverable.rulebook, target.info.deliverable.kind, {
+      projectId,
+    });
     const refPath = refs[kind];
     return refPath !== MISSING && refDocIdFromPath(refPath) === targetId;
   });
@@ -288,7 +291,7 @@ export function gradeFindingsText(
   targetPath: string,
   includeCause = false,
 ): string {
-  const documentPath = existingSubjectFilePath(targetPath);
+  const documentPath = existingSubjectFilePath(targetPath, projectId);
   if (!documentPath) return "- なし";
   try {
     const result = readGradeResultForDocument({ documentPath, project: projectId });
@@ -325,10 +328,12 @@ export function kataRefTargetKind(
 export function deliverableKataRefs(
   deliverable: DeliverableInfo | null | undefined,
   approach: Approach | undefined,
+  projectId?: string,
 ): KataRefs {
   return resolveKataRefs(
     deliverable?.deliverable.rulebook,
     kataRefTargetKind(deliverable?.deliverable.kind, approach),
+    { projectId },
   );
 }
 
@@ -358,9 +363,10 @@ export function gradeTargetKind(approach: Approach | undefined): "kata" | "deliv
 const KATA_DOCUMENT_DIRS = kataDirsForKinds(["rulebook", "recipe", "sample", "template"]);
 const KATA_CATALOG_DOMAIN = "kata";
 
-/** True when the repo-relative path is a kata document (rulebook・recipe・sample・template). */
+/** True when the repo-relative path (or `<repo>:<path>`) is a kata document (rulebook・recipe・sample・template). */
 export function isKataDocumentPath(path: string): boolean {
-  const normalized = path.replaceAll("\\", "/").replace(/^\.?\/+/u, "");
+  const plain = isRepoQualifiedPath(path) ? path.slice(path.indexOf(":") + 1) : path;
+  const normalized = plain.replaceAll("\\", "/").replace(/^\.?\/+/u, "");
   return KATA_DOCUMENT_DIRS.some(
     (dir) => normalized.startsWith(`${dir}/`) || normalized.includes(`/${dir}/`),
   );
@@ -399,10 +405,11 @@ export function reviewGradeTargetKind(params: {
 export function reviewGradeSubject(
   catalogPath: string,
   task: Pick<ReadyTaskView, "local_id" | "approach">,
+  projectId?: string,
 ): { path: string; target: ReviewGradeTarget } | undefined {
   const deliverable =
     task.local_id && catalogPath ? findDeliverableInfo(catalogPath, task.local_id) : null;
-  const refs = deliverableKataRefs(deliverable, task.approach);
+  const refs = deliverableKataRefs(deliverable, task.approach, projectId);
   const path = gradeFindingTargetPath(task.approach, deliverable, refs);
   if (!path || path === MISSING) return undefined;
   const catalogDomain = task.local_id
@@ -432,10 +439,10 @@ export function reviewGradeSummaryText(
 
 // 評価対象（`<repo>:<path>` を含む）の実在するファイルの絶対パス。未作成・未解決・手元に無い
 // リポジトリの文書は undefined にする。評価結果はプロジェクト側の保存先から引く（PJR-WAXV）。
-function existingSubjectFilePath(subjectPath: string): string | undefined {
+function existingSubjectFilePath(subjectPath: string, projectId?: string): string | undefined {
   if (!subjectPath || subjectPath === MISSING) return undefined;
   try {
-    const path = deliverableFilePath(subjectPath);
+    const path = deliverableFilePath(subjectPath, projectId);
     return existsSync(path) ? path : undefined;
   } catch {
     return undefined;
@@ -445,7 +452,7 @@ function existingSubjectFilePath(subjectPath: string): string | undefined {
 // 評価対象に対応する評価結果サイドカーのリポジトリ相対パス。評価対象が未作成、または
 // frontmatter の id を解決できない場合は MISSING を返す（サイドカーの有無は問わない）。
 export function gradeResultRef(projectId: string, subjectPath: string): string {
-  const documentPath = existingSubjectFilePath(subjectPath);
+  const documentPath = existingSubjectFilePath(subjectPath, projectId);
   if (!documentPath) return MISSING;
   try {
     return repoRelativePath(gradeResultPathForDocument({ documentPath, project: projectId }));
@@ -457,17 +464,27 @@ export function gradeResultRef(projectId: string, subjectPath: string): string {
 // plan に表示する型の状態。宣言からパスを解決できたがファイルが無い場合と、
 // 宣言不足・対象外などでパス自体を解決できない場合を分ける。これにより executor は
 // 既存文書の編集、宣言済みパスへの新規作成、前提確認が必要な状態を推測せず判別できる。
-export function kataRefState(refPath: string): "existing" | "missing" | "unresolved" {
+export function kataRefState(
+  refPath: string,
+  projectId?: string,
+): "existing" | "missing" | "unresolved" {
   if (refPath === MISSING) return "unresolved";
-  return existsSync(resolve(specdojoRootDir(), refPath)) ? "existing" : "missing";
+  try {
+    return existsSync(deliverableFilePath(refPath, projectId)) ? "existing" : "missing";
+  } catch {
+    return "missing";
+  }
 }
 
 // 成果物の解決済みパス（`<repo>:<path>` を含む）を、読む・有無を確かめるための絶対パスへ解決する。
 // 宣言したリポジトリの文書はそのリポジトリの中で探し、手元に無いリポジトリは誤りにする。
-function deliverableFilePath(resolvedPath: string): string {
+function deliverableFilePath(resolvedPath: string, projectId?: string): string {
   const rootDir = specdojoRootDir();
   if (!isRepoQualifiedPath(resolvedPath)) return resolve(rootDir, resolvedPath);
-  return resolveCatalogFilePath(repoResolverContextForProject(rootDir, undefined), resolvedPath);
+  return resolveCatalogFilePath(
+    repoResolverContextForProject(rootDir, projectId || undefined),
+    resolvedPath,
+  );
 }
 
 // 対象成果物の depends_on を、依存先 doc の [[id]] 参照の入れ子リストで提示する。
@@ -648,9 +665,10 @@ export function doneCriteriaItems(criteria: CriteriaItem[]): string {
 export function rulebookIncludesText(
   rulebookId: string | undefined,
   targetKind: DctDeliverableItem["kind"] | undefined,
+  projectId?: string,
 ): string {
   if (targetKind === "generated") return MISSING;
-  const paths = resolveIncludedRulebooks(rulebookId);
+  const paths = resolveIncludedRulebooks(rulebookId, { projectId });
   if (paths.length === 0) return MISSING;
   return paths.map((p) => `\`${p}\``).join(", ");
 }
@@ -658,8 +676,9 @@ export function rulebookIncludesText(
 // 型の doc id を正準パス（docs/ja/specdojo/<kind>s/<id>.<ext>）の basename から導出する。
 // 型の frontmatter id はファイル名と一致する規約（specdojo:docs-structure-guide）を前提にする。
 function refDocIdFromPath(refPath: string): string {
-  const localId = basename(refPath).replace(/\.(md|yaml|json)$/, "");
-  const parts = refPath.split("/");
+  const plain = isRepoQualifiedPath(refPath) ? refPath.slice(refPath.indexOf(":") + 1) : refPath;
+  const localId = basename(plain).replace(/\.(md|yaml|json)$/, "");
+  const parts = plain.split("/");
   const authority =
     parts[0] === "docs" && /^[a-z]{2}$/.test(parts[1] ?? "")
       ? parts[2]
@@ -727,10 +746,12 @@ export function targetDocIds(
   ];
   const kinds = approach ? (TARGET_REF_KINDS[approach] ?? []) : [];
   if (kinds.length === 0) return ids;
-  const refs = deliverableKataRefs(deliverable, approach);
+  const refs = deliverableKataRefs(deliverable, approach, projectId);
   for (const kind of kinds) {
     const refPath = refs[kind];
-    if (refPath !== MISSING) ids.push(refDocIdFromPath(refPath));
+    if (refPath !== MISSING) {
+      ids.push(isRepoQualifiedPath(refPath) ? refPath : refDocIdFromPath(refPath));
+    }
   }
   return ids;
 }
@@ -887,10 +908,16 @@ function doneCriteriaResultChecklist(criteria: CriteriaItem[]): string {
 
 // 確定対象（status を ready へ昇格する対象）のチェックリスト。成果物を先頭に、
 // bootstrap-finalize では解決できた型（_MISSING_ 以外）を続ける。
-function finalizeTargetsChecklist(deliverable: DeliverableInfo, approach: Approach): string {
+function finalizeTargetsChecklist(
+  deliverable: DeliverableInfo,
+  approach: Approach,
+  projectId?: string,
+): string {
   const lines = [`- [ ] 成果物: \`${deliverablePath(deliverable)}\``];
   if (approach === "bootstrap-finalize") {
-    const refs = resolveKataRefs(deliverable.deliverable.rulebook, deliverable.deliverable.kind);
+    const refs = resolveKataRefs(deliverable.deliverable.rulebook, deliverable.deliverable.kind, {
+      projectId,
+    });
     const entries: [string, string][] = [
       ["rulebook", refs.rulebook],
       ["recipe", refs.recipe],
