@@ -41,6 +41,11 @@ specdojo:
 
 E で決める点: 配る型と文書（`docs/ja/specdojo` など）を成果物として別のリポジトリから grade・review できるか（`<repo>:<path>`）、`src` を直す run をプロダクトリポジトリを対象に流す形と親の検証の置き場、hook と workflow の振り分け、文書サイトの組み立て、履歴の残し方（`git filter-repo` で切り出すか、新しく始めるか）、移す時期と移すまでのしのぎ方（A か D）。
 
+E で分ける範囲（2026-12-06、利用者の指示で整理）:
+
+- specdojo-cli には、CLI（`specdojo`）・`@specdojo/docs-lint`・`@specdojo/docs-site`・配る型・CLI の文書（`docs/ja/specdojo`）を一緒に置く。CLI の検査（`lint:md`・`lint:fm`）が docs-lint に依存し、文書の規約（frontmatter・wikilink・doc id）を CLI と docs-site の両方が前提にし、`tools/release/publish.mjs` が 3 つを同時に公開しているため。
+- VS Code の拡張（`vscode-specdojo`）は別のリポジトリに分けるが、CLI を分ける時期とは揃えず後の段階にする。拡張は CLI の生成する `.specdojo/doc-index.json` を読むだけでコードの依存が無く、公開先（VS Code Marketplace）と依存の制約（`@types/vscode`・`@vscode/vsce`）も別のため。分ける前に `doc-index.json` の形を schema にして版を管理する。
+
 ## 4. 決定内容
 
 _TODO_: 採択した内容を明確に記載する。
