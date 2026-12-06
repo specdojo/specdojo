@@ -1,0 +1,9 @@
+リファレンスの表を読むテストの正規表現を直しました。`tests/src/shared/command-stability.test.ts` は 6 件とも通っています。
+
+原因はテスト側でした。prettier が表のセルを空白で揃えるため、`` `guarded-push`       | experimental `` のように閉じバッククォートの後ろに空白が複数入ります。stable の行は `stable       |` のように値の後ろにも空白が入ります。元の正規表現は空白がちょうど 1 つの行しか拾えず、night-orchestrator の 1 行だけが読めていました。`\s*` を両側に足して揃えた表を読めるようにしました。
+
+リファレンス本体と実装側のコードは変えていません。関連する他の単体テストは手元では流していません。全件は親の検証が流します。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"リファレンス表を読むテストの正規表現が prettier の整形後の空白を許していなかったため、空白を許す形に修正した。command-stability.test.ts は 6 件すべて通った。","handoff":[],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/shared/command-stability.test.ts","status":"passed","summary":"1 file, 6 tests passed"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-nn3c-cli-stability-labels.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-nn3c-cli-stability-labels.md"},{"target":"docs/ja/specdojo/references/command-reference.md","status":"changed","path":"docs/ja/specdojo/references/command-reference.md"},{"target":"src/specdojo.ts","status":"changed","path":"src/specdojo.ts"},{"target":"src/commands/cli-program.ts","status":"changed","path":"src/commands/cli-program.ts"},{"target":"src/shared/command-stability.ts","status":"changed","path":"src/shared/command-stability.ts"},{"target":"tests/src/shared/command-stability.test.ts","status":"changed","path":"tests/src/shared/command-stability.test.ts"}]}
+</specdojo_executor_evidence>

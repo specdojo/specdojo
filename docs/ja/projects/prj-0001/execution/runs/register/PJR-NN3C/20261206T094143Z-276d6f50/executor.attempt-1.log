@@ -1,0 +1,19 @@
+CLI のコマンドに stable / experimental の区分を付け、`--help` に出すようにしました。区分の正本は `src/shared/command-stability.ts` の 1 か所です。
+
+オプション単位の区分も同じ表で持てますが、初期値は 0 件にしました。PJR-9KF7 の案にオプションの区分がなく、私が決めると捏造になるためです。
+
+`vitest` の対象 2 ファイル（28 件）、`typecheck`、`eslint`、`lint:md:changed` は通りました。`test-integration` を含む全件の実行は親の検証に任せます。
+
+- **表示:** コマンドの説明の末尾に `[stable]` / `[experimental]` が付きます。コマンド一覧と各コマンドの `--help` の両方に出ます。サブコマンドは、表にあればその区分、なければ親を引き継ぎます。
+- **構成:** コマンドの登録を `src/specdojo.ts` から新しい `src/commands/cli-program.ts` の `createProgram()` に移し、そこで印を付けています。`createProgram()` を切り出したので、テストから全コマンドを組み立てられます。
+- **リファレンス:** `docs/ja/specdojo/references/command-reference.md` に「1.3. 安定度の区分」の表を足しました。
+- **テスト:** `tests/src/shared/command-stability.test.ts` を追加しました。hidden を含む全最上位コマンドが分類済みであること、リファレンスの表と正本が一致すること、help に印が出ることを確かめます。
+- **個票:** `pjr-nn3c-cli-stability-labels.md` の作業内容と対応結果を埋めました。案のまま入れた区分の一覧、警告を出さない理由、CHANGELOG の事項を書いています。作業内容 No 5 の `npm test` 相当は `open` のままです。
+
+experimental のコマンドを使っても警告は出しません。agent・hook・CI が出力を解析しているので、出力を増やすと壊れるおそれがあります。experimental を日常で使う運用も多く、毎回の警告は雑音になります。この理由は個票に書きました。
+
+CHANGELOG 自体は編集していません。書く事項は個票の対応結果 5.4 にあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"CLI のコマンドの stable / experimental 区分の正本（src/shared/command-stability.ts）を作り、createProgram() で --help に [stable] / [experimental] を表示するようにした。コマンドリファレンスに区分の表を足し、正本との一致をテストで確かめる。個票の作業内容と対応結果（区分の一覧、警告を出さない理由、CHANGELOG 事項）を記入した。","handoff":["区分は PJR-9KF7 の案のまま。案に名前のなかった where・doctor・config などは「ほかは experimental」に従って入れており、日常で使うため PJR-XFVY で stable に上げる余地がある（_ASSUMPTION_）。","オプション単位の区分の例外（optionStability）は 0 件で始めた。確定は PJR-XFVY。","experimental のコマンドを使ったときの警告は出さない。標準出力・標準エラーの追加が agent・hook・CI の出力解析を壊しうるため。警告が要る場合は PJR-XFVY で決める。","CHANGELOG の追加事項は個票の対応結果 5.4 に記載した。CHANGELOG 自体は編集していない。","npm test 相当（test-unit・test-integration・typecheck）は親の検証で確かめる。"],"validations":[{"command":"npx vitest run tests/src/shared/command-stability.test.ts tests/src/cli-verb-taxonomy.test.ts","status":"passed","summary":"2 ファイル 28 件が通過"},{"command":"npx eslint src/shared/command-stability.ts src/commands/cli-program.ts src/specdojo.ts tests/src/shared/command-stability.test.ts","status":"passed","summary":"エラーなし"},{"command":"npx prettier --write src/shared/command-stability.ts src/commands/cli-program.ts src/specdojo.ts tests/src/shared/command-stability.test.ts docs/ja/specdojo/references/command-reference.md docs/ja/projects/prj-0001/controls/project-register/pjr-nn3c-cli-stability-labels.md","status":"passed","summary":"対象ファイルを整形した"}]}
+</specdojo_executor_evidence>

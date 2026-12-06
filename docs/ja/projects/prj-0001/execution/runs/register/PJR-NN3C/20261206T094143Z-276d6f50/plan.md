@@ -64,4 +64,11 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-06T09:57:09.463Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の test-unit が 1 件失敗した: tests/src/shared/command-stability.test.ts の「keeps the command reference table identical to the source table」。リファレンスの表から読めたのは night-orchestrator の 1 行だけで、ほかの 31 行が読めていない。リファレンスの表の書き方（prettier の整形後の形を含む）と、表を読む処理のどちらがずれているかを確かめて直す。
+- 直した後、npx vitest run tests/src/shared/command-stability.test.ts と関係する単体テストを手元で流して通すこと。全件は親の検証が流す。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

@@ -1,0 +1,111 @@
+parent validation: test-unit
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.14.0 test:unit
+> vitest run --config vitest.unit.config.ts tests/src/exec/post-integration.test.ts tests/src/exec/related-tests.test.ts tests/src/exec/reporter.test.ts tests/src/register/external-project.test.ts tests/src/shared/command-stability.test.ts tests/src/shared/dist-freshness.test.ts tests/src/shared/platform-spawn.test.ts tests/src/shared/spawn-self.test.ts
+
+
+ RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-NN3C
+
+[parent-validation:test-file] {"event":"start","file":"tests/src/register/external-project.test.ts"}
+0.12.00.10.0
+0.4.5
+0.4.5
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/reporter.test.ts"}
+ ✓ tests/src/register/external-project.test.ts (27 tests) 81ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/register/external-project.test.ts","duration_ms":81}
+ ✓ tests/src/exec/reporter.test.ts (136 tests) 75ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/reporter.test.ts","duration_ms":75}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/related-tests.test.ts"}
+ ✓ tests/src/exec/related-tests.test.ts (24 tests) 29ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/related-tests.test.ts","duration_ms":29}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/dist-freshness.test.ts"}
+ ✓ tests/src/shared/dist-freshness.test.ts (22 tests) 38ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/dist-freshness.test.ts","duration_ms":38}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/platform-spawn.test.ts"}
+ ✓ tests/src/shared/platform-spawn.test.ts (15 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/platform-spawn.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/exec/post-integration.test.ts"}
+ ✓ tests/src/exec/post-integration.test.ts (34 tests) 32ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/exec/post-integration.test.ts","duration_ms":32}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/spawn-self.test.ts"}
+ ✓ tests/src/shared/spawn-self.test.ts (5 tests) 4ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/spawn-self.test.ts","duration_ms":4}
+[parent-validation:test-file] {"event":"start","file":"tests/src/shared/command-stability.test.ts"}
+ ❯ tests/src/shared/command-stability.test.ts (6 tests | 1 failed) 18ms
+   ❯ command stability (6)
+     ✓ classifies every top-level command, including hidden ones 9ms
+     × keeps the command reference table identical to the source table 5ms
+     ✓ shows the label in the top-level help and in the command's own help 3ms
+     ✓ does not label a command twice 0ms
+     ✓ inherits the nearest parent's stability for subcommands 0ms
+     ✓ marks only options that differ from their command 0ms
+[parent-validation:test-file] {"event":"end","file":"tests/src/shared/command-stability.test.ts","duration_ms":18}
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 268 passed (269)
+   Start at  18:47:23
+   Duration  2.14s (transform 67%, import 19%, tests 10%, setup 3%, worker 1%)
+
+
+
+--- stderr ---
+WARN: external_projects.customer.path "../target" does not exist (project_id "target", resolved to /tmp/specdojo-external-register-unit-UyYIv5/target). Operations using this external project will fail.
+WARN: external_projects.customer.path "../target" does not exist (project_id "target", resolved to /tmp/specdojo-external-register-unit-PTYYmZ/target). Operations using this external project will fail.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/src/shared/command-stability.test.ts > command stability > keeps the command reference table identical to the source table
+AssertionError: expected { Object (night-orchestrator) } to deeply equal { init: 'stable', …(31) }
+
+- Expected
++ Received
+
+  {
+-   "agent": "experimental",
+-   "build": "stable",
+-   "catalog": "experimental",
+-   "catalog validate": "stable",
+-   "config": "experimental",
+-   "dashboard": "experimental",
+-   "deliverable": "experimental",
+-   "devcontainer": "experimental",
+-   "doctor": "experimental",
+-   "exec": "experimental",
+-   "exec run": "stable",
+-   "git": "experimental",
+-   "grade": "experimental",
+-   "guarded-push": "experimental",
+-   "index": "experimental",
+-   "init": "stable",
+-   "job": "experimental",
+-   "kata": "stable",
+    "night-orchestrator": "experimental",
+-   "notice": "experimental",
+-   "orchestrator": "experimental",
+-   "playbook": "experimental",
+-   "project": "experimental",
+-   "register": "stable",
+-   "routine": "experimental",
+-   "schedule": "experimental",
+-   "test-docs": "experimental",
+-   "trace": "experimental",
+-   "update": "stable",
+-   "watch": "experimental",
+-   "where": "experimental",
+-   "yaml-pages": "experimental",
+  }
+
+ ❯ tests/src/shared/command-stability.test.ts:45:20
+     43|     const actual = readReferenceTable();
+     44|
+     45|     expect(actual).toEqual(commandStability);
+       |                    ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

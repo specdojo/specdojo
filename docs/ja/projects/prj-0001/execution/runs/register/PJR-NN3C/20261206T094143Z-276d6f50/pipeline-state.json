@@ -2,35 +2,44 @@
   "schema_version": 1,
   "task_id": "PJR-NN3C",
   "run_id": "pjr-nn3c-20261206T094143Z-276d6f50",
-  "updated_at": "2026-12-06T09:47:39.456Z",
+  "updated_at": "2026-12-06T10:00:35.813Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-06T09:43:35.639Z",
-      "completed_at": "2026-12-06T09:45:32.508Z",
+      "started_at": "2026-12-06T09:57:09.492Z",
+      "completed_at": "2026-12-06T09:57:23.278Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NN3C/20261206T094143Z-276d6f50/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-06T09:47:25.952Z",
-      "completed_at": "2026-12-06T09:47:39.456Z",
+      "attempts": 0,
+      "started_at": "2026-12-06T09:59:13.270Z",
+      "completed_at": "2026-12-06T09:59:13.270Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NN3C/20261206T094143Z-276d6f50/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-06T09:42:24.374Z",
-      "completed_at": "2026-12-06T09:43:35.637Z",
+      "started_at": "2026-12-06T09:59:59.113Z",
+      "completed_at": "2026-12-06T10:00:35.813Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NN3C/20261206T094143Z-276d6f50/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-NN3C/20261206T094143Z-276d6f50/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-06T09:57:09.463Z",
+      "notes": [
+        "親の検証の test-unit が 1 件失敗した: tests/src/shared/command-stability.test.ts の「keeps the command reference table identical to the source table」。リファレンスの表から読めたのは night-orchestrator の 1 行だけで、ほかの 31 行が読めていない。リファレンスの表の書き方（prettier の整形後の形を含む）と、表を読む処理のどちらがずれているかを確かめて直す。",
+        "直した後、npx vitest run tests/src/shared/command-stability.test.ts と関係する単体テストを手元で流して通すこと。全件は親の検証が流す。"
+      ]
+    }
+  ]
 }
