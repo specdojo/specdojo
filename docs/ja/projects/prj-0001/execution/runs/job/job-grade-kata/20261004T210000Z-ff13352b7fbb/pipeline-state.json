@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "task_id": "job-grade-kata-20261004T210000Z-ff13352b7fbb",
+  "run_id": "attempt-1",
+  "updated_at": "2026-10-04T21:23:09.010Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "specdojo-runner",
+      "attempts": 1,
+      "started_at": "2026-10-04T21:00:10.114Z",
+      "completed_at": "2026-10-04T21:19:26.260Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/job/job-grade-kata/20261004T210000Z-ff13352b7fbb/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "gemma-reporter",
+      "attempts": 1,
+      "started_at": "2026-10-04T21:19:26.644Z",
+      "completed_at": "2026-10-04T21:23:09.010Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/job/job-grade-kata/20261004T210000Z-ff13352b7fbb/result.md"
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/job/job-grade-kata/20261004T210000Z-ff13352b7fbb/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/job/job-grade-kata/20261004T210000Z-ff13352b7fbb/result.md"
+  }
+}

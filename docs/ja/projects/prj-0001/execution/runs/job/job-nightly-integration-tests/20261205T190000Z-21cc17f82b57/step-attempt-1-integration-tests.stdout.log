@@ -1,0 +1,664 @@
+
+> specdojo@0.14.0 test:integration
+> vitest run --config vitest.integration.config.ts --reporter=default --reporter=json --outputFile.json=/tmp/specdojo-integration-nd3Vc4/vitest.json
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/workspaces/specdojo-workspace/specdojo[39m
+
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-i5Okw1/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-YQcf19/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-x6DEEq/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-DjF5Ud/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-kMBP8c/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-yN2aNs/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-kMBP8c/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-kMBP8c/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-4c07iK/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-base-kQcZvB/prj-0001-T-LAUNCH-pm-plan-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-base-kQcZvB/prj-0001-T-LAUNCH-pm-plan-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-base-6KsCmi/prj-0001-trial-cmp-001-agent-a
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-DMeSAU/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-i8E9wc/GRADE
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-DMeSAU/worktrees/prj-0001-T-T-doc-010/app1
+commit-targets:
+  execution/grade/criteria/doc.yaml
+  execution/grade/results/doc.yaml
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-DMeSAU/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-XkswLa/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-XkswLa/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-XkswLa/worktrees/prj-0001-T-T-doc-010/app2
+Generating worktree artifacts: specdojo build
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-UFVdhR/GRADE-NEWER
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-U7sE9q/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-U7sE9q/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-a7dRHF/GRADE-REFRESH
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-U7sE9q/worktrees/prj-0001-T-T-doc-010/app2
+ [32m✓[39m tests/src/commands/watch-diagnosis.integration.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 1406[2mms[22m[39m
+   [32m✓[39m headless watch diagnosis [2m(19)[22m
+     [33m[2m✓[22m[39m records timeout without interrupting the morning report or retrying[33m 1018[2mms[22m[39m
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-U7sE9q/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-U7sE9q/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-SlV4d5/GRADE-SAME
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=actual-grader verdict=pass score=100 findings=0
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-o6GRRA/REVIEW-PASS
+Skipping worktree artifact generation: no SpecDojo CLI in /tmp/specdojo-worktree-ops-base-o6GRRA/REVIEW-PASS
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-o6GRRA/REVIEW-FAIL
+Skipping worktree artifact generation: no SpecDojo CLI in /tmp/specdojo-worktree-ops-base-o6GRRA/REVIEW-FAIL
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-qVDfnm/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-qVDfnm/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-qVDfnm/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-Tgb0NH/GRADE-UNRELATED
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-LXW50P/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-mW4tzX/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-LXW50P/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-LXW50P/worktrees/prj-0001-T-T-doc-010/app2
+commit-targets:
+  execution/runs/schedule/T-T-doc-010/T-T-doc-010/result.md
+  docs/a.md
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-5CVVGZ/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-5CVVGZ/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-5CVVGZ/worktrees/prj-0001-T-T-doc-010/app2
+Updated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → open)
+Updated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Updated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → in-progress)
+Updated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Committed: c98ac65 (PJR-AB12)
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-Sy36kV/T-T-doc-010
+Installing worktree dependencies: .
+Installing worktree dependencies: packages/vscode-specdojo
+Installing worktree dependencies: .
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-waKGNX/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-base-gKMjkl/prj-0001-T-LAUNCH-pm-plan-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-waKGNX/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-waKGNX/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-base-QilsNO/prj-0001-T-LAUNCH-pm-plan-010
+Updated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+commit-targets:
+  docs/a.md
+result-markdownlint: result execution/runs/schedule/T-T-doc-010/T-T-doc-010/result.md not found; skipped pre-commit lint
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/generated/pm-decision-log.md
+ [32m✓[39m tests/src/exec/worktree.integration.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 2940[2mms[22m[39m
+   [32m✓[39m exec worktree [2m(19)[22m
+     [33m[2m✓[22m[39m removes a same-commit branch-only partial state before retrying worktree add[33m 2057[2mms[22m[39m
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-f8OiFj/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-f8OiFj/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-f8OiFj/worktrees/prj-0001-T-T-doc-010/app2
+commit-targets:
+  docs/a.md
+result-markdownlint: result execution/runs/schedule/T-T-doc-010/T-T-doc-010/result.md not found; skipped pre-commit lint
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-il6Qah/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-eVqPx0/worktrees/prj-0001-T-T-doc-010/project
+Updated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-WR7LXB/docs/ja/projects/test/controls/generated/pm-decision-log.md
+[dry-run] git merge --no-ff --no-edit exec/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-eVqPx0/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-eVqPx0/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-xpUYFa/T-T-doc-010
+Updated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → waiting)
+Updated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-ozJCrc/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Register item: PJR-AB12 — pipeline test item  [todo]
+  Agent: exec-1
+Updated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → waiting)
+Updated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-TNghp6/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-K91bqq/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-qWVXFU/worktrees/prj-0001-T-T-doc-010/project
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+
+Generated: /tmp/specdojo-pipeline-e2e-BDsLA4/execution/generated
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-qWVXFU/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-qWVXFU/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-kwjwtF/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-slmSpN/worktrees/prj-0001-T-T-doc-010/project
+[dry-run] git merge --no-ff --no-edit exec/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-slmSpN/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-slmSpN/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-SgQqwg/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-UMDcgR/T-T-doc-010
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-NyZYEY/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-UMDcgR/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-NyZYEY/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-NyZYEY/worktrees/prj-0001-T-T-doc-010/app2
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-FMV4PF/T-T-doc-010
+commit-targets:
+  docs/shared.md
+  [integrate] app1: merged exec/prj-0001-T-T-doc-010 into main (3886d74ac212)
+  [integrate] app2: merged exec/prj-0001-T-T-doc-010 into release (62419a3e38ad)
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-FMV4PF/T-T-doc-020
+Updated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-rckBg6/docs/ja/projects/test/controls/generated/pm-decision-log.md
+ [32m✓[39m tests/src/migrations/migrate-run-records.integration.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 7365[2mms[22m[39m
+   [32m✓[39m legacy record migration [2m(21)[22m
+     [33m[2m✓[22m[39m finishes dry-run with over 1 MiB of tracked paths in other-project[33m 916[2mms[22m[39m
+     [33m[2m✓[22m[39m finishes dry-run with over 1 MiB of tracked paths in target-project[33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m runs independently with project paths, dry-run, git mv, ordinary readers and layout validation[33m 3006[2mms[22m[39m
+     [33m[2m✓[22m[39m leaves missing pairs in legacy paths with identical dry-run/apply output and passes records-only validation[33m 2477[2mms[22m[39m
+Updated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → in-progress)
+Updated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-25HplI/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-mFSTnk/worktrees/prj-0001-T-T-doc-010/project
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12
+Skipping worktree artifact generation: no SpecDojo CLI in /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12
+commit-targets:
+  docs/a.md
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-mFSTnk/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-mFSTnk/worktrees/prj-0001-T-T-doc-010/app2
+Updated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+  [run] setup: worktree /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12 (exec/test-PJR-AB12)
+Running PJR-AB12 in worktree (executor/reporter pipeline)
+  CWD: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/generated/pm-decision-log.md
+<specdojo_executor_evidence>{"final_message":"pipeline-artifact.md を更新した。","validations":[{"command":"npm test","status":"passed","summary":"全テスト成功。"}]}</specdojo_executor_evidence>
+  Executor evidence: docs/ja/projects/test/execution/runs/register/PJR-AB12/20261205T190039Z-67c71b66/evidence.json
+  Running parent validations (PJR-AB12): test-integration
+Updated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → waiting)
+Updated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-T4TS2k/docs/ja/projects/test/controls/generated/pm-decision-log.md
+ [32m✓[39m tests/src/register/commit.integration.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 7130[2mms[22m[39m
+   [32m✓[39m register --commit [2m(18)[22m
+     [33m[2m✓[22m[39m 記帳中に別タスクの block event が増えても stage・commit しない（hook 拒否: false）[33m 311[2mms[22m[39m
+     [33m[2m✓[22m[39m SIGINT で中断しても自分の新規ファイルの stage を戻し、既存の index と本文を残す[33m 616[2mms[22m[39m
+     [33m[2m✓[22m[39m SIGTERM で中断しても自分の新規ファイルの stage を戻し、既存の index と本文を残す[33m 743[2mms[22m[39m
+     [33m[2m✓[22m[39m SIGHUP で中断しても自分の新規ファイルの stage を戻し、既存の index と本文を残す[33m 772[2mms[22m[39m
+     [33m[2m✓[22m[39m topic の移動元・移動先・参照文書も対象パスとして commit する[33m 318[2mms[22m[39m
+     [33m[2m✓[22m[39m renumber の移動元・移動先・参照文書も対象パスとして commit する[33m 360[2mms[22m[39m
+     [33m[2m✓[22m[39m コマンドが変更した個票と event だけを commit し、開始前の staged 変更を残す[33m 305[2mms[22m[39m
+     [33m[2m✓[22m[39m コマンドが変更した個票と event だけを commit し、開始前の partially-staged 変更を残す[33m 347[2mms[22m[39m
+     [33m[2m✓[22m[39m commit-msg が失敗してもコマンドの stage だけを戻し、本文と既存の index を残す[33m 418[2mms[22m[39m
+     [33m[2m✓[22m[39m commit-msg が stdout に理由を出しても失敗原因をエラーへ含める（PJR-QTZ7）[33m 357[2mms[22m[39m
+     [33m[2m✓[22m[39m hook 整形後の amend で無関係な stage を保持する（amend 拒否: true）[33m 306[2mms[22m[39m
+     [33m[2m✓[22m[39m -m を 2 つ付けると件名と複数行の本文を段落にして、個票と event だけを commit する[33m 328[2mms[22m[39m
+     [33m[2m✓[22m[39m pre-commit が整形して stage したファイルを、commit の後の index に残さない[33m 393[2mms[22m[39m
+     [33m[2m✓[22m[39m exec と同じ register lifecycle 枠が空くまで待ってから記帳・build・commit する[33m 522[2mms[22m[39m
+commit-targets:
+  execution/runs/schedule/T-T-doc-010/T-T-doc-010/result.md
+  Parent validation test-integration: passed
+  Running reporter: node /tmp/specdojo-register-pipeline-e2e-rckBg6/fake-agent.mjs --nickname report-1 --settings .specdojo/claude/settings.report.json
+/tmp/specdojo-pipeline-e2e-BDsLA4/execution/exec/events/20261205T190041Z_local-gemma-executor_T-TEST-doc-010_claim_dc1874a4.json
+{"schema_version":1,"mode":"edit","summary":["register 項目を pipeline 経由で処理した。"],"changed_files":[],"handoff":[],"approach":"plan と executor evidence だけを根拠に結果を構成した。"}Branch: project/p/develop
+Remote: origin
+Range: (new branch) 665af0c79c483a301bfade76c7c2ae66ce536116; origin has no branches, so the full history is counted
+Commits: 1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-O6SFsd/worktrees/prj-0001-T-T-doc-010/project
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Written: .specdojo/host/devcontainer-tmux.sh
+Branch: project/p/develop
+Remote: origin
+Range: 665af0c79c483a301bfade76c7c2ae66ce536116..4ee12ee1e0249bdbedc664d640c6bdde780656bf
+Commits: 1
+  Reporter complete: report-1 (format attempts: 1)
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Updated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → in-progress)
+Updated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Written: .specdojo/host/devcontainer-tmux.sh
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-nFF313/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Written: .specdojo/host/devcontainer-tmux.sh
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-O6SFsd/worktrees/prj-0001-T-T-doc-010/app1
+  [integrate] folded exec branch exec/T-T-doc-010 into 7d6d6fffaad3
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Written: .specdojo/host/devcontainer-tmux.sh
+Branch: project/p/develop
+Remote: origin
+Range: (new branch) 665af0c79c483a301bfade76c7c2ae66ce536116; origin has no branches, so the full history is counted
+Commits: 1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-O6SFsd/worktrees/prj-0001-T-T-doc-010/app2
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Written: .specdojo/host/devcontainer-tmux.sh
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Written: .specdojo/host/devcontainer-tmux.sh
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Written: .specdojo/host/devcontainer-tmux.sh
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-wcAxih/T-T-doc-010
+commit-targets:
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261205T190039Z-67c71b66/pipeline-state.json
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261205T190039Z-67c71b66/result.md
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261205T190039Z-67c71b66/evidence.json
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261205T190039Z-67c71b66/executor.log
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261205T190039Z-67c71b66/parent-validation-metrics.jsonl
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/emacs/init.el
+Written: .devcontainer/vim/vimrc
+Written: .vscode/extensions.json
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Written: .specdojo/host/devcontainer-tmux.sh
+Written: .devcontainer/devcontainer.json
+Written: .devcontainer/post-create.sh
+Written: .devcontainer/tmux.conf
+Written: .devcontainer/emacs/init.el
+Written: .devcontainer/vim/vimrc
+Written: .vscode/extensions.json
+Written: .devcontainer/remote-host/specdojo-tmux.sh.sample
+Written: .devcontainer/remote-host/ssh-config.sample
+Next steps:
+  1. Commit the scaffolded files.
+  2. Open this directory in a Dev Container (VS Code or compatible editor).
+  3. Remote host: copy .devcontainer/remote-host/specdojo-tmux.sh.sample to the host (e.g. ~/bin/) and merge ssh-config.sample into ~/.ssh/config on your client.
+Written: .specdojo/host/devcontainer-tmux.sh
+commit-targets:
+  docs/conflict.md
+  [integrate] app1: merged exec/prj-0001-T-T-doc-010 into main (3205e9b0eb64)
+  [integrate] app2: merged exec/prj-0001-T-T-doc-010 into release (55c7fc62015c)
+ [32m✓[39m tests/src/devcontainer/scaffold.integration.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 423[2mms[22m[39m
+Branch: project/p/develop
+Remote: origin
+Range: (new branch) dc9b98adc142d90aa1968b4a69843e27769ad7de; origin has no branches, so the full history is counted
+Commits: 1
+Branch: feature/p/topic
+Remote: origin
+Range: (new branch) 84ccb0c32b8efabdefb053ca7a8ac1be4c757d2c, excluding commits on 1 origin branch (project/p/develop)
+Commits: 1
+Branch: feature/p/topic
+Remote: origin
+Range: 84ccb0c32b8efabdefb053ca7a8ac1be4c757d2c..7d6a246039a3684cda354245e469e0488ce50999
+Commits: 1
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-8FR1Ac/worktrees/prj-0001-T-T-doc-010/project
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-CYLwMH/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-decision-log.md
+  [integrate] folded exec branch exec/T-T-doc-010 into 4eeb50510e0f
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-8FR1Ac/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-Y5rXK6/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-8FR1Ac/worktrees/prj-0001-T-T-doc-010/app2
+commit-targets:
+  docs/conflict.md
+Branch: project/p/develop
+Remote: origin
+Range: (new branch) dc9b98adc142d90aa1968b4a69843e27769ad7de; origin has no branches, so the full history is counted
+Commits: 1
+Tip: dc9b98adc142d90aa1968b4a69843e27769ad7de
+Dry run: nothing pushed
+  [integrate] app1: merged exec/prj-0001-T-T-doc-010 into main (6a3c524020b3)
+Branch: project/p/develop
+Remote: origin
+Range: (new branch) dc9b98adc142d90aa1968b4a69843e27769ad7de; origin has no branches, so the full history is counted
+Commits: 1
+grade commit: 4f8caa9
+  [integrate] app2: merged exec/prj-0001-T-T-doc-010 into release (7e7c5db2c757)
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=grader verdict=pass score=100 findings=0
+Branch: project/p/develop
+Remote: origin
+Range: dc9b98adc142d90aa1968b4a69843e27769ad7de..bced3b9f776a97c1e68ec001f851dad87cc66950
+Commits: 1
+Tip: bced3b9f776a97c1e68ec001f851dad87cc66950
+Dry run: nothing pushed
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+grade commit: 885fc0c
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=grader verdict=pass score=100 findings=0
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-fMjAyC/T-T-doc-010
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-SnSFD7/worktrees/prj-0001-T-T-doc-010/project
+
+Generated: /tmp/specdojo-pipeline-e2e-daUYwT/execution/generated
+grade commit: 5bd0227
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=grader verdict=pass score=100 findings=0
+commit-targets:
+  docs/a.md
+Updated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → waiting)
+Updated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-wt-7VWtvq/job/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-SnSFD7/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-SnSFD7/worktrees/prj-0001-T-T-doc-010/app2
+Branch: project/p/develop
+Remote: origin
+Range: (new branch) 6c90a277ecf67c85b8db6dff7d051b24442c2bc3; origin has no branches, so the full history is counted
+Commits: 1
+Branch: project/p/develop
+Remote: origin
+Range: 6c90a277ecf67c85b8db6dff7d051b24442c2bc3..cfa6400293223061264f34ca08f1a5eb6739cbd6
+Commits: 1
+grade commit: f04159b
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=grader verdict=pass score=100 findings=0
+Updated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-uFj6sv/docs/ja/projects/test/controls/generated/pm-decision-log.md
+  [integrate] app1: merged exec/prj-0001-T-T-doc-010 into main (4b931b69520a)
+  [integrate] app2: merged exec/prj-0001-T-T-doc-010 into release (e5eaf6b39840)
+Branch: project/p/develop
+Remote: origin
+Range: (new branch) 6c90a277ecf67c85b8db6dff7d051b24442c2bc3; origin has no branches, so the full history is counted
+Commits: 1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-n7VB26/T-T-doc-010
+/tmp/specdojo-pipeline-e2e-BDsLA4/execution/exec/events/20261205T190043Z_local-gemma-executor_T-TEST-doc-010_block_d42126f5.json
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-4BT927/worktrees/prj-0001-T-T-doc-010/project
+commit-targets:
+  execution/runs/schedule/T-T-doc-010/T-T-doc-010/result.md
+  docs/a.md
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-El4qMC/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-4BT927/worktrees/prj-0001-T-T-doc-010/app1
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-4BT927/worktrees/prj-0001-T-T-doc-010/app2
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-Mq4mdf/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-decision-log.md
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=grader verdict=pass score=100 findings=0
+  [integrate] resolved bookkeeping conflicts with exec/T-T-doc-010: execution/exec/events/20260613T000000Z_agent_T-T-doc-010_claim.json, execution/runs/schedule/T-T-doc-010/T-T-doc-010/result.md
+grade commit: fa4c4ba
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+  [integrate] app1: merged exec/prj-0001-T-T-doc-010 into main (d0acfaca6da2)
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+  [integrate] folded exec branch exec/test-PJR-AB12 into 40e4869eb276
+  [integrate] app1: already merged; skipped
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-1SDgdX/T-T-doc-010
+grade commit: 18aab70
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+commit-targets:
+  docs/a.md
+  [integrate] app2: merged exec/prj-0001-T-T-doc-010 into release (1066e1fec8e7)
+grade commit: ad8e3f0
+graded: docs/ja/specdojo/rulebooks/example-rulebook.md actor=grader verdict=pass score=100 findings=0
+grade commit: 476d351
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+Updated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → review)
+Updated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-wt-LEyZJa/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-decision-log.md
+grade commit: 4aa6558
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-26mIgH/worktrees/prj-0001-T-T-doc-010/project
+  [integrate] merged register events as a union: docs/prj/controls/project-register/events/pjr-0abc.yaml (kept 1 event(s) only on the merge target)
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-26mIgH/worktrees/prj-0001-T-T-doc-010/app1
+  [integrate] resolved bookkeeping conflicts with exec/T-T-doc-010: docs/prj/controls/project-register/events/pjr-0abc.yaml
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-task-repos-26mIgH/worktrees/prj-0001-T-T-doc-010/app2
+grade commit: d814fdc
+resumed complete: docs/ja/specdojo/rulebooks/example-rulebook.md
+ [32m✓[39m tests/src/grade/commit.integration.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1813[2mms[22m[39m
+   [32m✓[39m grade run --commit [2m(11)[22m
+     [33m[2m✓[22m[39m waits for integration and rechecks the subject (changed: false)[33m 338[2mms[22m[39m
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-worktree-ops-base-PZlR6h/T-T-doc-010
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-kJwNvc/docs/ja/projects/test/controls/generated/pm-decision-log.md
+commit-targets:
+  execution/runs/schedule/T-T-doc-010/T-T-doc-010/result.md
+  docs/conflict.md
+  [integrate] app1: merged exec/prj-0001-T-T-doc-010 into main (3c93518ac632)
+  [integrate] app2: merged exec/prj-0001-T-T-doc-010 into release (c98bc19654a4)
+  [integrate] app1: already merged; skipped
+  [integrate] app2: already merged; skipped
+Updated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/pjr-ed0k-pipeline-test.md (PJR-ED0K → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/events/pjr-ed0k.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-gUJuzy/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp
