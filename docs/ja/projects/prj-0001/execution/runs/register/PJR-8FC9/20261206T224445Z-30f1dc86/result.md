@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-8FC9
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-8FC9/20261206T224445Z-30f1dc86/plan.md
   started_at: "2026-12-06T22:45:10.707Z"
-  completed_at: "2026-12-06T22:46:46.644Z"
+  completed_at: "2026-12-06T22:48:23.551Z"
   agent: terra-executor
-  block_reason: "executor reported incomplete: 移行ツールの実装と検証は未完了。個票・共通規約・運用メモを確認したが、成果物は変更していない。"
 ---
 
 # Edit Result

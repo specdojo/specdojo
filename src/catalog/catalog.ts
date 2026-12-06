@@ -23,6 +23,12 @@ import {
   validateRulebookKata,
 } from "./build.js";
 import { collectDocIndexEntries } from "../docs/doc-index.js";
+import { resolveGradeResultsDirectory } from "../shared/grade-result.js";
+import {
+  applyRepoPathRewrite,
+  parseRepoPathMapping,
+  planRepoPathRewrite,
+} from "./rewrite-repo-paths.js";
 import { deriveProjectId, runScaffold, type ProjectSize } from "./scaffold.js";
 import { isDctCatalogFileName, type DctDoc } from "./types.js";
 import {
@@ -337,6 +343,62 @@ export function printCatalogPaths(opts: { project?: string }): void {
 
 export function registerCatalogCommands(program: Command): void {
   const cat = program.command("catalog").description("Deliverables catalog (dct-*.yaml) commands");
+
+  const rewrite = cat
+    .command("rewrite-repo-paths")
+    .description(
+      "Rewrite catalog paths to <repo>:<path> and move grade results into grade/results/<repo>/",
+    )
+    .requiredOption(
+      "--map <spec>",
+      "<prefix>=<repo>[:<replacement>] (repeatable); the replacement defaults to the prefix, empty strips it",
+      collectRepeatable,
+      [] as string[],
+    )
+    .option("--dry-run", "List the rewrites and moves without changing files", false);
+  addProjectOption(rewrite);
+  rewrite.action((opts: { project?: string; map: string[]; dryRun: boolean }) => {
+    try {
+      const mappings = opts.map.map(parseRepoPathMapping);
+      const root = specdojoRootDir();
+      const plan = planRepoPathRewrite(
+        resolveCatalogPath(opts),
+        resolveGradeResultsDirectory(opts.project, root),
+        mappings,
+      );
+      const rel = (path: string): string => relative(root, path).split("\\").join("/");
+      process.stdout.write(
+        `${JSON.stringify(
+          {
+            dryRun: opts.dryRun,
+            catalogFiles: plan.catalogFiles.map(rel),
+            catalogRewrites: plan.catalog.length,
+            catalog: plan.catalog.map(({ file, line, key, from, to }) => ({
+              file: rel(file),
+              line,
+              key,
+              from,
+              to,
+            })),
+            gradeResultMoves: plan.gradeResults.length,
+            gradeResults: plan.gradeResults.map(({ from, to }) => ({
+              from: rel(from),
+              to: rel(to),
+            })),
+            skipped: plan.skipped.map(({ path, reason }) => ({
+              path: path.startsWith(root) ? path.slice(root.length).replace(/^[\\/]/, "") : path,
+              reason,
+            })),
+          },
+          null,
+          2,
+        )}\n`,
+      );
+      if (!opts.dryRun) applyRepoPathRewrite(plan, mappings);
+    } catch (error) {
+      printCommandError(error);
+    }
+  });
 
   const vcmd = cat.command("validate").description("Validate dct-*.yaml files");
   addProjectOption(vcmd);

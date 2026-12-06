@@ -312,6 +312,19 @@ node node_modules/specdojo/dist/migrations/migrate-records.js --dry-run
 
 先頭一致や domain の暗黙選択は行いません。`local_id` はプロジェクト全体で一意にします。
 
+#### 2.4.6. リポジトリを分けるときのカタログと grade の結果
+
+リポジトリを分ける日は、版を上げる移行とは別に、カタログのプロダクト文書のパスと grade の結果の置き場を `catalog rewrite-repo-paths` で一度に直します（PJR-8FC9）。使い方の正本は [[specdojo:command-reference|CLIコマンドリファレンス]] です。
+
+```bash
+specdojo catalog rewrite-repo-paths --project <project-id> --map '/docs/ja/product/=<repo>' --dry-run
+specdojo catalog rewrite-repo-paths --project <project-id> --map '/docs/ja/product/=<repo>'
+```
+
+1. `repos` に分けた後のリポジトリを宣言し、`--map` を接頭辞ごとに足して `--dry-run` を流します。`catalogRewrites`・`gradeResultMoves`・`skipped` を確かめます。
+2. `--dry-run` を外して流します。stage と commit はしません。
+3. もう一度 `--dry-run` を流して 0 件であることと、`specdojo catalog validate --project <project-id>` が通ることを確かめてから commit します。
+
 ## 3. 生成とテンプレート
 
 どの操作が plan / result を生成するか、`mode` / `approach` に応じたテンプレートの選び方を示します。
