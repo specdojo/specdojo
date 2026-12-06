@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c20ec1c61e954377a1806be2bbdf538d
+  ts: "2026-12-06T11:53:17Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: exec の event を events/`<タスク ID>`/`<UTC>-<乱数>.json` に置き、昔の event を移す道具を作る
+    - field: description
+      from: ""
+      to: exec の event を実行記録と同じ規則（項目 ID のディレクトリの下に時刻と乱数）で置き、by と type を名前から外して長さの問題をなくし、昔の 4,001 件を移す道具を作る
+    - field: input
+      from: ""
+      to: '["specdojo-specdojo を履歴なしで作るため、名前を変える commit を新しいリポジトリに残さないよう、移す前に記録の置き場と名前をそろえる（2026-12-06、利用者）","event の名前から by と type を外し、タスク ID はディレクトリにする（2026-12-06、利用者）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-HXZ9","PJR-S3PZ"]'
