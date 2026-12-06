@@ -66,4 +66,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-06T05:00:05.462Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の test-unit で tests/src/shared/git-environment-isolation.test.ts の「TypeScript から git を起動する箇所はすべて gitEnvironment() を使う」が落ちた（src/notice/notice.ts:266・267）。静的検査は spawnSync の呼び出しの引数に env: gitEnvironment() が直接書かれていることを見るため、options の変数にまとめず、各 spawnSync の呼び出しに env: gitEnvironment() を直接書いて直し、npm run test:unit を通す。ほかの実装は変えない
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

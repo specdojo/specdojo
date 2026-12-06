@@ -2,35 +2,43 @@
   "schema_version": 1,
   "task_id": "PJR-XDAY",
   "run_id": "pjr-xday-20261206T044358Z-6cccf2bd",
-  "updated_at": "2026-12-06T04:58:30.120Z",
+  "updated_at": "2026-12-06T05:03:30.063Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-06T04:45:16.959Z",
-      "completed_at": "2026-12-06T04:55:41.217Z",
+      "started_at": "2026-12-06T05:00:05.488Z",
+      "completed_at": "2026-12-06T05:00:29.485Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XDAY/20261206T044358Z-6cccf2bd/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-06T04:58:18.525Z",
-      "completed_at": "2026-12-06T04:58:30.120Z",
+      "attempts": 0,
+      "started_at": "2026-12-06T05:03:06.813Z",
+      "completed_at": "2026-12-06T05:03:06.813Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XDAY/20261206T044358Z-6cccf2bd/result.md"
     },
-    "prepare": {
+    "integrate": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-06T04:44:30.213Z",
-      "completed_at": "2026-12-06T04:45:16.957Z",
+      "started_at": "2026-12-06T05:03:10.015Z",
+      "completed_at": "2026-12-06T05:03:30.063Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XDAY/20261206T044358Z-6cccf2bd/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XDAY/20261206T044358Z-6cccf2bd/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-06T05:00:05.462Z",
+      "notes": [
+        "親の検証の test-unit で tests/src/shared/git-environment-isolation.test.ts の「TypeScript から git を起動する箇所はすべて gitEnvironment() を使う」が落ちた（src/notice/notice.ts:266・267）。静的検査は spawnSync の呼び出しの引数に env: gitEnvironment() が直接書かれていることを見るため、options の変数にまとめず、各 spawnSync の呼び出しに env: gitEnvironment() を直接書いて直し、npm run test:unit を通す。ほかの実装は変えない"
+      ]
+    }
+  ]
 }

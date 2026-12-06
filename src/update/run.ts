@@ -63,6 +63,11 @@ export interface UpdateDeps {
   ask(question: string): Promise<string>;
   /** stdin が TTY かどうか。 */
   isInteractiveTerminal: boolean;
+  /**
+   * 上げた先の版（packageRoot・version）の移行のお知らせのうち、利用リポジトリの project に
+   * 当てはまるものの一覧を返す。無ければ空文字。省くと示さない（PJR-XDAY）。
+   */
+  reportNotices?(packageRoot: string, version: string): string;
 }
 
 export interface UpdateOutcome {
@@ -236,6 +241,17 @@ function writeSkipped(deps: UpdateDeps, skipped: readonly SkippedGenerated[]): v
   deps.write("Distributed files that were not compared (review them by hand):\n");
   for (const item of skipped) {
     deps.write(`  - ${item.path} (${item.group}): ${item.reason}\n`);
+  }
+}
+
+function writeNotices(deps: UpdateDeps, packageRoot: string, version: string): void {
+  if (!deps.reportNotices) return;
+  try {
+    const report = deps.reportNotices(packageRoot, version);
+    if (report) deps.write(`\n${report}`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    deps.write(`WARN: cannot evaluate migration notices: ${message}\n`);
   }
 }
 
@@ -435,6 +451,7 @@ export async function runUpdate(options: UpdateOptions, deps: UpdateDeps): Promi
     }
 
     writeSkipped(deps, skipped);
+    writeNotices(deps, nextRoot, updated ? target.version : currentVersion);
 
     // lockfile の無いリポジトリでも、更新で lockfile ができることがあるため改めて調べる。
     const lockfileAfter = detectPackageManager(options.repoRoot).lockfile;

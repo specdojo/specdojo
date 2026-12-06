@@ -15,7 +15,7 @@ CLI Command Reference
 
 **対象範囲**
 
-- `specdojo` CLI の主要コマンド（init / config / kata / catalog / deliverable / schedule / register / exec / agent / orchestrator / grade / index / watch / build / where / routine / git / update / test-docs / trace）
+- `specdojo` CLI の主要コマンド（init / config / kata / catalog / deliverable / schedule / register / exec / agent / orchestrator / grade / index / watch / build / where / routine / git / update / notice / test-docs / trace）
 
 **ここで引けるもの**
 
@@ -106,7 +106,7 @@ Antigravity（`agy`）provider を復元しました。`init`・`config scaffold
 
 `--tmux` は、Dev Container を作る場合は Dev Container の tmux と常時稼働ホストで使う本体スクリプト（`.specdojo/host/devcontainer-tmux.sh`）を作り、Dev Container を作らない場合は手元で tmux のセッションを作るか入るスクリプト（`.specdojo/host/local-tmux.sh`）を作ります。最後の案内には、選んだパターンの次の手順だけを出します。
 
-`doctor` は、Node.js（`engines` の版）、Git とその `user.name`・`user.email`、agent の CLI（claude・codex・opencode・copilot のどれか）を確かめます。`--devcontainer` では Docker と Dev Container CLI（Dev Container の中では省く）、`--tmux` では tmux も確かめます。WSL で作業ツリーが `/mnt/` の下にある場合は警告します。必須のものが足りないと、入れ方を表示して終了コード 1 で終わります。
+`doctor` は、Node.js（`engines` の版）、Git とその `user.name`・`user.email`、agent の CLI（claude・codex・opencode・copilot のどれか）を確かめます。`--devcontainer` では Docker と Dev Container CLI（Dev Container の中では省く）、`--tmux` では tmux も確かめます。WSL で作業ツリーが `/mnt/` の下にある場合は警告します。必須のものが足りないと、入れ方を表示して終了コード 1 で終わります。あわせて、設定の各 project に当てはまる移行のお知らせ（本書の「移行のお知らせ（notice）」）を `[!!] notice <project-id>` の警告として示します。お知らせは終了コードを変えません。
 
 `init` が作る `.specdojo/agent-members.yaml` と `.specdojo/exec-defaults.yaml` は、選択した
 provider だけを含みます。親 runner の検証は、対応する `package.json` の npm script が存在する
@@ -1830,6 +1830,39 @@ npx specdojo@<版> update
 - `.vscode/extensions.json` は利用者の内容と混ぜて書くため、比べません。
 - tarball から入れると、`package.json` には版の範囲ではなく tarball のパスが記録されます。
 - `git commit` と `git push` はしません。終わりに変わったファイルの一覧を示すので、確かめてから commit してください。
+- 配ったファイルの確かめの後に、上げる先の版の移行のお知らせのうち、設定の project に当てはまるものを示します（次の節）。
+
+### 18.1. 移行のお知らせ（notice）
+
+利用リポジトリの project に、版を上げた後の移行の作業（古い置き場の記録を移すなど）を伝える仕組みです。お知らせは npm の package の `templates/notices/<id>.yaml` に入り、`docs/specdojo/schemas/v1/notice.schema.yaml` で形を決めています。`specdojo update` の後と `specdojo doctor` が、設定の各 project について当てはまるお知らせを示し、`notice apply` が自分の登録簿へ todo として起票します。
+
+| コマンド       | 用途                                                                       | 例                                                   |
+| -------------- | -------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `notice list`  | 当てはまり、まだ起票していないお知らせを project ごとに示す                | `specdojo notice list`                               |
+| `notice apply` | 当てはまるお知らせを、その project の登録簿へ todo として 1 回だけ起票する | `specdojo notice apply --project prj-0001 --dry-run` |
+
+```bash
+npx specdojo notice list --all
+npx specdojo notice apply --project prj-0001 --dry-run
+npx specdojo notice apply --project prj-0001 --commit
+```
+
+| オプション              | 対象    | 用途                                                                                  |
+| ----------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `--project <projectId>` | 両方    | 対象の project。`list` は省くと設定の全 project、`apply` は省くと `current_project`   |
+| `--all`                 | `list`  | 起票済み・当てはまらない・版の範囲外のお知らせも状態とともに示す                      |
+| `--id <noticeId>`       | `apply` | このお知らせだけを起票する（繰り返し可）                                              |
+| `--dry-run`             | `apply` | 起票する個票と register のイベントを示し、何も書かない                                |
+| `--commit` / `--by`     | `apply` | `register add` へ渡す（commit する、同期を使う project では専用ブランチへ push する） |
+
+- お知らせの定義は、ID・題・対象の版の範囲（`versions.min` 以上、`versions.below` 未満）・当てはまるかの判定（`applies_when`）・すること（`steps`）・完了の確かめ方（`verification`）・起票する todo の題と完了条件の雛形（`todo`）からなります。
+- 判定は宣言的な条件だけで書きます。`path_exists`・`path_missing`・`dir_has_files`（ファイルが 1 つ以上ある）・`config_key_present`・`config_key_missing`（設定の project の項目）を `all` か `any` で組みます。パスでは `{base_path}`・`{execution_path}`・`{project_register_path}`・`{project_id}` を project の値へ置き換えます。リポジトリの外を指すパスと symlink は辿りません。任意のコマンドを流す判定はありません。
+- 起票した個票の「入力」に `` `notice:<id>` `` の印を残します。この印が登録簿の個票（同期を使う project ではローカルの同期ブランチと、`git fetch` で取り込んだその追跡ブランチの登録簿も）にあるお知らせは、起票済みとして示さず、2 回は起票しません。判定に当てはまらなくなった（移行を終えた）お知らせも示しません。
+- 起票は `register add --batch` の 1 回の記帳で行い、概要・完了条件（`todo.done_criteria` と `verification`）・作業内容の表（`steps`）を埋めます。
+
+| お知らせの ID            | 版        | 当てはまる条件                                                         | すること                                                                                              |
+| ------------------------ | --------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `run-records-relocation` | 0.14.0 〜 | `execution/exec/plans`・`results`・`evidence` のどれかにファイルがある | `node node_modules/specdojo/dist/migrations/migrate-run-records.js --project <id> --dry-run` から移す |
 
 ## 19. test-docs
 
