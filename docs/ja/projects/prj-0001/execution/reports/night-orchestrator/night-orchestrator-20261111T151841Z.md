@@ -1,6 +1,6 @@
 ---
 specdojo:
-  id: prj-0001:night-orchestrator-report-20261111t151841z
+  id: prj-0001:night-orchestrator-report-20261111t151841094z
   type: project
   status: draft
   rulebook: none
