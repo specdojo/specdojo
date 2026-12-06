@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-S3PZ"]'
+- v: 1
+  id: reg_f2bbe2fa29a74ba4aa24f9051343fc21
+  ts: "2026-12-06T12:12:54Z"
+  action: start
+  actor: neon-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_763462daa0224bd286f3c99b8a3dca8a
