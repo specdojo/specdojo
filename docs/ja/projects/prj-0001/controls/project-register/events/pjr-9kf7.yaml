@@ -41,3 +41,29 @@
     - field: derived_from
       from: ""
       to: '["PJR-XFVY"]'
+- v: 1
+  id: reg_47b29e52871e48f7aa0f4c2cca3e8560
+  ts: "2026-12-06T08:15:01Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_220d0419c3cd426b85d9f3007f344681
+- v: 1
+  id: reg_11e8641654734029a371f2292dc54c54
+  ts: "2026-12-06T08:17:49Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_47b29e52871e48f7aa0f4c2cca3e8560
