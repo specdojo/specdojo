@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -44,15 +44,16 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                                                   | 担当               | 状態 | メモ                                                                                                           |
-| --- | ---------------------------------------------------------------------------------------------------------------------- | ------------------ | ---- | -------------------------------------------------------------------------------------------------------------- |
-| 1   | 記録の移行の 1 つの入口 `src/migrations/migrate-records.ts`（`dist/migrations/migrate-records.js`）を作る              | DEV                | done | 5 段を決まった順番で流す。`--dry-run`・stage まで・失敗した段で止まる                                          |
-| 2   | `migrate-record-layout` が `JBR-` の Job の状態を先に移さないようにする                                                | DEV                | done | `skipped` に理由を出して残す。`run-dirs` 段が改名してから移す                                                  |
-| 3   | 0.10 と 0.14 の形の記録を持つ fixture で、1 回で移り 2 回目の `--dry-run` が空になることをテストする                   | DEV                | done | `tests/src/migrations/migrate-records.integration.test.ts`                                                     |
-| 4   | お知らせの条件に `dir_has_direct_files`・`files_match` を足し、0.15.0 のお知らせを作る                                 | DEV                | done | `records-migration-0-15`。`run-records-relocation` はまとめて消した                                            |
-| 5   | 個々の道具を残すかを決め、plan-result のガイド・記録のイベントの版と移行ガイド・CLI リファレンスなどを入口の手順にする | DEV                | done | 残す。理由は対応結果                                                                                           |
-| 6   | prj-0001 で入口を流し、移すものが無いことを確かめる                                                                    | オーケストレーター | open | 統合の後にオーケストレーターが行う（完了条件）。この worktree の prj-0001 にはまだ 0.14 の形の記録が残っている |
-| 7   | `npm test` 相当（test-unit・test-integration・typecheck）を確かめる                                                    | DEV                | open | 親の検証で確かめる（完了条件）。executor は関係するテストだけを流して通った                                    |
+| No  | 作業                                                                                                                   | 担当               | 状態 | メモ                                                                                                                          |
+| --- | ---------------------------------------------------------------------------------------------------------------------- | ------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 記録の移行の 1 つの入口 `src/migrations/migrate-records.ts`（`dist/migrations/migrate-records.js`）を作る              | DEV                | done | 5 段を決まった順番で流す。`--dry-run`・stage まで・失敗した段で止まる                                                         |
+| 2   | `migrate-record-layout` が `JBR-` の Job の状態を先に移さないようにする                                                | DEV                | done | `skipped` に理由を出して残す。`run-dirs` 段が改名してから移す                                                                 |
+| 3   | 0.10 と 0.14 の形の記録を持つ fixture で、1 回で移り 2 回目の `--dry-run` が空になることをテストする                   | DEV                | done | `tests/src/migrations/migrate-records.integration.test.ts`                                                                    |
+| 4   | お知らせの条件に `dir_has_direct_files`・`files_match` を足し、0.15.0 のお知らせを作る                                 | DEV                | done | `records-migration-0-15`。`run-records-relocation` はまとめて消した                                                           |
+| 5   | 個々の道具を残すかを決め、plan-result のガイド・記録のイベントの版と移行ガイド・CLI リファレンスなどを入口の手順にする | DEV                | done | 残す。理由は対応結果                                                                                                          |
+| 6   | prj-0001 で入口を流し、移すものが無いことを確かめる                                                                    | オーケストレーター | open | 統合の後にオーケストレーターが行う（完了条件）。この worktree の prj-0001 にはまだ 0.14 の形の記録が残っている                |
+| 7   | `npm test` 相当（test-unit・test-integration・typecheck）を確かめる                                                    | DEV                | open | 親の検証で確かめる（完了条件）。executor は関係するテストだけを流して通った                                                   |
+| 8   | 2 回目: exec-events の専用ブランチを有効にした project で `events` の段を専用ブランチの worktree で流すようにする      | DEV                | done | 統合ブランチでは `deferred` に手順を出す。専用ブランチを有効にした fixture で guard・`branch-push`・`branch-merge` まで通した |
 
 ## 5. 対応結果
 
@@ -69,7 +70,12 @@ specdojo:
   - 追加: 移行のお知らせの条件に `dir_has_direct_files` と `files_match`（glob）を追加した（PJR-0E58）。
   - 追加: 0.15.0 の移行のお知らせ `records-migration-0-15` を追加し、`run-records-relocation` をまとめた（PJR-0E58）。
   - 変更: `migrate-record-layout.js` は `JBR-` の Job の状態を移さず `skipped` に出す（`exec shorten-run-dirs` が先に改名する）（PJR-0E58）。
+  - 変更: exec-events の専用ブランチを有効にした project では、`migrate-records.js` は統合ブランチで `events` の段を移さず `deferred` に手順を示し、専用ブランチの worktree で流したときだけ `events` の段を移す（`register-branch-guard` に止められないため）（PJR-0E58）。
   - 移行の注意: 0.15.0 へ上げたら、同じ project を扱う全員の CLI を 0.15.0 以上にそろえてから `migrate-records.js` を流す。`notice:run-records-relocation` で起票済みの project にも新しいお知らせが出る。
+- 2 回目（2026-12-06）: exec-events の専用ブランチ（`sync` か `register_sync`）を有効にした project では、入口が今のブランチで段を分けるようにした。統合ブランチでは `events` の段を移さず、移すものがあれば `deferred`（専用ブランチの名前と `steps`）に手順を出す。`moves` は残っている移動を示すため、その段は空にならない。専用ブランチの worktree で流すと `events` の段だけを移して stage し、ほかの段は `deferred` で統合ブランチを示す。手順は「統合ブランチで他の段を commit → 専用ブランチの worktree（無ければ `register branch-refresh --sync exec-events` で用意）で入口を流す → その worktree で commit して `register branch-push --sync exec-events` → 統合ブランチで `register branch-merge`」で、PJR-G2CC の 2 回目でオーケストレーターが prj-0001 で行った流れ（8eec8fbdfc）にそろえた。`deferred` の手順に出す入口のパスは流した入口の絶対パスにし、専用ブランチの worktree に `node_modules` が無くても統合ブランチの作業ツリーの入口で流せるようにした。
+- 2 回目のテスト: `tests/src/migrations/migrate-records.integration.test.ts` に専用ブランチを有効にした fixture（bare の remote、`sync/register`・`sync/exec-events`）を足した。統合ブランチの `--dry-run` で `events` の段だけが `deferred` になること、本番の後に event が stage されず `checkRegisterGuard`（staged）が違反なしで commit できること、専用ブランチの worktree で `events` の段だけが動き stage が `exec/events/` の中だけであること、commit・`pushSyncBranchesForProject`（`branch-push`）・`mergeRegisterBranch`（`branch-merge`）の後に `exec validate --records-only` 相当が通り、お知らせが当てはまらず、2 回目の `--dry-run` が空で `deferred` も無いことを確かめた。
+- 2 回目の案内の文言: 入口の `events` の段の note（「統合ブランチで commit・push して `branch-refresh` で取り込む」）を消し、`deferred` の手順に置き換えた。お知らせ `records-migration-0-15` の手順・確かめ方、plan-result のガイドの「専用ブランチを有効にした project」、記録のイベントの版と移行ガイドの「昔の置き場から移す」、CLI リファレンスのお知らせの表を同じ流れに直した。
+- _ASSUMPTION_: `exec move-events` を単独で流したときの案内（`src/exec/move-events.ts` の note）は PJR-G2CC の 2 回目の範囲として、この項目では変えていない。G2CC の 2 回目の直しが入ったら、入口の `deferred` の手順と文言が食い違わないかを確かめる。
 - 残課題: prj-0001 で入口を流して移すものが無いことを確かめる（統合の後にオーケストレーター）。この worktree の prj-0001 には 0.14 の形の記録（直下の event・`jobs/runs`・`exec/stops` の直下・昔の名前の reports と routines の failures・`watch-events.jsonl`・古い trials）が残っており、お知らせが当てはまる。移す必要がある。`npm test` 相当は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
