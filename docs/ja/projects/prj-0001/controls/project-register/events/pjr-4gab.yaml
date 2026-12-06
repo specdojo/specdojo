@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_8d8e5fe436284221be2db8a4fbd45342
+  ts: "2026-12-06T06:31:15Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 分けた後の Job・routine と revision を正しいリポジトリへ向ける
+    - field: description
+      from: ""
+      to: "PJR-DK3Q（案 E、v0.15.0 に組み込む）の後続 D: 分けた後の Job・routine と revision を正しいリポジトリへ向ける"
+    - field: input
+      from: ""
+      to: '["PJR-PEZN の移行の前の todo の案 D を、PJR-DK3Q の決定（履歴なしで specdojo-cli と specdojo-specdojo を作る）に合わせて起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-DK3Q"]'
+    - field: depends_on
+      from: ""
+      to: '["PJR-WAXV","PJR-2H8W"]'
