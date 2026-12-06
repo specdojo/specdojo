@@ -28,7 +28,15 @@ grade run（worktree）が exec stop などの中断の合図を見ず、強制�
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `grade run`（worktree・in-place の両方）が、文書と文書の間で `exec stop` の停止の要求（exec run と同じ stop-request の仕組み）を確かめる。要求があれば新しい文書の評価を始めず、済んだ文書の分を取り込んでから、exec run と同じ終了コード 76 で終わる。
+- `exec queue` の段として流れている grade run は `exec stop --queue` で止まる。単独で流している grade run を止める指定（例: `exec stop --grade <run-id>`）を足すかどうかを決め、理由を個票の対応結果に書く。
+- SIGINT・SIGTERM を受けたときも、走っている agent を止め、済んだ文書を取り込んでから終わる。取り込みの途中では止めない。2 回目の合図ではすぐに終わり、残りは同じ `--run-id` で再開する。
+- 評価の途中だった文書は結果を残さず、再開のときに最初から評価する。
+- 止まった理由と済んだ文書の数を、取り込みの commit のメッセージか停止の記録に残す。
+- 統合テスト（実際の Git）で、2 本目の評価中に停止の要求を出すと 1 本目だけが取り込まれ、終了コードが 76 になり、本体の作業ツリーが clean のままであること、同じ run id で再開すると 2 本目が取り込まれること、SIGTERM でも同じに動くことを確かめる。agent は既存のテストの差し替えの形を使う。
+- コマンドリファレンスの `grade run`・`exec stop` と、運用のガイドに書く。
+- 作業を終える前に `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run -s lint:md` を通し、親の検証を通す。
+- `CHANGELOG.md` は変えず、個票の対応結果に「CHANGELOG に書く事項」の小節を作り、区分と行の文案を書く。
 
 ## 4. 作業内容
 

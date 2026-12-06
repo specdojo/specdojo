@@ -38,3 +38,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-SG6X"]'
+- v: 1
+  id: reg_f55b7d7734184a748d30660ffd58a9cf
+  ts: "2026-12-06T04:47:11Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 利用者が承認した完了条件の案を書く
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_7a0bbee2d39045af953200cd3fa52923
