@@ -41,14 +41,28 @@ PJR-XFVY の材料（PJR-9KF7）で見つかった v0.20.0 の前に足りない
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                  | 担当 | 状態 | メモ                                                              |
+| --- | ----------------------------------------------------------------------------------------------------- | ---- | ---- | ----------------------------------------------------------------- |
+| 1   | exec のイベントの schema（`exec-event.schema.yaml`）を書き、type ごとの meta と v1 の読み替えを記す   | DEV  | done | 既存 4,001 件の集計から作った                                     |
+| 2   | `exec validate --records-only`（作業ツリーと `--commit`）にイベントの schema とファイル名の検査を足す | DEV  | done | `src/exec/event-records.ts`                                       |
+| 3   | 既存のイベントが schema を通り、読み替えの対象が列挙のとおりであることをテストで確かめる              | DEV  | done | `tests/src/exec/event-records.test.ts`                            |
+| 4   | 版を上げるときの移行の道と、移す前後の照合をガイドに書き、リファレンスを直す                          | DEV  | done | 記録のイベントの版と移行ガイドを新設                              |
+| 5   | test-unit・test-integration・typecheck を確かめる                                                     | DEV  | open | 親の検証で確かめる。executor は関係するテストファイルだけを流した |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- exec のイベントの形を `docs/specdojo/schemas/v1/exec-event.schema.yaml` に定めた。`type` ごとの状態遷移、CLI が `meta` に書くキーの型（`ClaimMeta`・`BlockMeta`・`UnblockMeta`・`ReleaseMeta`）、ファイル名の規則、v1 で読み替える昔の形を書いた。`--meta` が任意のキーを足すため、`meta` は schema にないキーも通す。
+- v1 の読み替えは 4 つ。doing・blocked からの `cancel`（prj-0001 で 10 件、すべて `release` が入る 2026-06-29 より前）、4 桁の乱数のファイル名（700 件、2026-09 まで）、文字列の `take_over`、同じ秒のイベントの並べ方。
+- `exec validate --records-only` が、作業ツリーと `--commit <rev>` の tree のイベントを schema とファイル名の規則で検査し、`[invalid-event]`・`[event-filename]` で終了コード 1 にする。CI の Check execution record layout（`node --import tsx src/specdojo.ts exec validate --all-projects --records-only`）と同じコマンドを流し、prj-0001 の 4,001 件でイベントの違反が 0 件だった。出た違反は、実行中の本 run の evidence がまだ無いことだけだった。
+- テスト `tests/src/exec/event-records.test.ts` は、prj-0001 の全イベントが schema とファイル名の規則を通ること、読み替えに頼るものが列挙した 10 件の `cancel` と 700 件の 4 桁のファイル名に閉じることを確かめる。記録を移した後（PJR-S3PZ）は置き場が無く、このテストを飛ばす。
+- 移行の道を [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]] に書いた。v を上げる変更と上げない変更、旧版の読み取りをお知らせの `versions.below` の版まで残すこと、道具 `dist/migrations/migrate-<record>-v<n>.js`（`--dry-run`・fold の一致を確かめる）、お知らせ `templates/notices/<record>-v<n>.yaml` の書き方、移す前後で（ファイル名・blob の ID）の組の集合と登録簿の event の `id` で照合する手順を含む。
+- CHANGELOG に書く事項（追加）: `exec validate --records-only`（`--commit` を含む）が exec のイベントを `exec-event.schema.yaml` とファイル名の規則で検査し、違反を `[invalid-event]`・`[event-filename]` で報告するようにした。イベントの形・昔の形の読み替え・版を上げるときの移行の道・移す前後の照合を「記録のイベントの版と移行ガイド」に書いた（PJR-FDSH）。
+- CHANGELOG に書く事項（移行の注意）: 手で書いた・手で直したイベントでファイル名が `ts`・`by`・`task_id`・`type` と合わないものは、`--records-only` と pre-push の検査で止まるようになる。名前を規則に合わせて直す。
+- 残課題: test-unit・test-integration・typecheck は親の検証で確かめる（作業内容の 5）。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]]
+- [[specdojo:exec-operation-guide|exec運用ガイド]]
+- [[specdojo:command-reference|CLIコマンドリファレンス]]
+- [[specdojo:register-operation-guide|登録簿運用ガイド]]
