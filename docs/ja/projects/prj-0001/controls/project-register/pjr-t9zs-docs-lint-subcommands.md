@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-t9zs-docs-lint-subcommands
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T22:50:36Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-06T23:25:38Z"
+  conclusion: specdojo-docs-lint に changed・mermaid・d2 のサブコマンドを足し、tools/lint-*.mjs は自分の置き場から docs-lint を呼ぶ薄い入口にした。mermaid は mermaid 12.3.0 の parse だけで検査し、ブラウザ・docs-site に依存しない。D2_VERSION と mermaid の版の一致はテストで確かめる。specdojo-specdojo 側は scripts から specdojo-docs-lint を直接呼ぶ案を個票に書いた
   derived_from:
     - PJR-AV74
 ---
