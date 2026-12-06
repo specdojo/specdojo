@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_63581ffa2c9b47c3a2de7596269b1f93
+- v: 1
+  id: reg_4e94e54bc9a04b0cb24560e93558061a
+  ts: "2026-12-06T13:29:20Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・テスト・対応結果で確かめ、統合後に道具で 7 件を移し、archive の移動の後に index build・validate:catalog・docs:build が通り、trash のページが作られないことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 比較実験の記録を exec/trials/`<項目 ID>`/`<UTC>-<乱数>`/ に置き、移す道具 migrate-trial-records を作った。prj-0001 の 7 件を移し（875ff91720）、archive/ の旧文書を trash/ の決まりへ移してカタログ・本文・ガイドを直し、文書サイトが trash を出さないようにした（960fbe1743）
+  previous_event_id: reg_6e124b201fce4cbca61691a08e2da950

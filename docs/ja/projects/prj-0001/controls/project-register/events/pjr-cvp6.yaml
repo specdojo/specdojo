@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_8e60e9ce7377454aa9d7f642f76895b9
+- v: 1
+  id: reg_7b456f728f7c4b02896f9c320ac635f8
+  ts: "2026-12-06T13:29:48Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（64 ファイル）・親の検証（lint-ts・typecheck・test-unit・test-integration）で確かめ、統合後の dist で CLI の --help と init --help が動くことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: src/commands の中身の処理を init・build・watch・orchestrator・git・doctor などの機能のディレクトリへ移し、src/commands を CLI の組み立てだけにした（5,164 行から 509 行）。テストも置き場を合わせて移した
+  previous_event_id: reg_081ae4b8d1864881988f1e43841d8a60

@@ -41,3 +41,32 @@
     - field: derived_from
       from: ""
       to: '["PJR-DK3Q","PJR-S3PZ"]'
+- v: 1
+  id: reg_7877ebd160f94819a0db131620840e8a
+  ts: "2026-12-06T13:27:31Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_4271af39857f4642bab2845ab425a434
+- v: 1
+  id: reg_9ce8864368a546a7991a71746edb5fa1
+  ts: "2026-12-06T13:30:04Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 拡張の表整形テストの移動、README・ドキュメント構成ガイドの更新、個票への案の記載は完了した。sandbox で npm と rm の実行が承認待ちとなり、拡張の build・test・vsce package は未実測。旧テストの削除と、保護された拡張の package.json への test script 追加もできていない。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 拡張の表整形テストの移動、README・ドキュメント構成ガイドの更新、個票への案の記載は完了した。sandbox で npm と rm の実行が承認待ちとなり、拡張の build・test・vsce package は未実測。旧テストの削除と、保護された拡張の package.json への test script 追加もできていない。"
+  previous_event_id: reg_7877ebd160f94819a0db131620840e8a

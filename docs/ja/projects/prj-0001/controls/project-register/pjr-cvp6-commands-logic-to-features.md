@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-cvp6-commands-logic-to-features
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T12:20:24Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T13:29:48Z"
+  conclusion: src/commands の中身の処理を init・build・watch・orchestrator・git・doctor などの機能のディレクトリへ移し、src/commands を CLI の組み立てだけにした（5,164 行から 509 行）。テストも置き場を合わせて移した
   derived_from:
     - PJR-S3PZ
 ---

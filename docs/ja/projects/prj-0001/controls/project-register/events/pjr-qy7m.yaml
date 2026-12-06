@@ -131,3 +131,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_eac2587aab9f4262a8e71ac65c4756d5
+- v: 1
+  id: reg_7da2ca02ece14697944e14485a22cfbd
+  ts: "2026-12-06T13:29:34Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 親の検証がすべて通り、統合後の develop で lib/yaml-metadata.cjs が npm pack の中身に入り、docs/specdojo/lib が無いことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: yaml-metadata.cjs を lib/ へ移し（package.json の files に lib を承認のもと追加、8cc6c6c4c1）、ja の中身の schema 3 件を言語ごとの扱いにし、templates の 2 つの意味の違いをガイドに書いた
+  previous_event_id: reg_a1102d702e37403884cc142f203c8b7f

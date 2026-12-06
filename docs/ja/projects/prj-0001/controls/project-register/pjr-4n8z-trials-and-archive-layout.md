@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4n8z-trials-and-archive-layout
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T12:02:38Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T13:29:20Z"
+  conclusion: 比較実験の記録を exec/trials/`<項目 ID>`/`<UTC>-<乱数>`/ に置き、移す道具 migrate-trial-records を作った。prj-0001 の 7 件を移し（875ff91720）、archive/ の旧文書を trash/ の決まりへ移してカタログ・本文・ガイドを直し、文書サイトが trash を出さないようにした（960fbe1743）
   derived_from:
     - PJR-NKM7
     - PJR-S3PZ
