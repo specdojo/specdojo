@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_0f46ace7af7b4febaf8e7b6c4b24dac3
+  ts: "2026-12-06T12:20:27Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: src/commands の中身の処理を機能ごとのディレクトリへ移し、テストの置き場をそろえる
+    - field: description
+      from: ""
+      to: src/commands を CLI の組み立てだけにし、init・build・watch・guarded-push・night-orchestrator・orchestrator-handoff などの処理を機能ごとのディレクトリへ移し、vscode のテストを tests/packages へ移す
+    - field: input
+      from: ""
+      to: '["2026-12-06 のコードの置き場の確認で、src/commands が TypeScript の実装ルール（CLI の組み立てに専念）と違い、中身の処理を抱えていると分かった","specdojo-cli も履歴なしで始めるため、移す前に置き場をそろえる（2026-12-06、利用者）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ"]'
