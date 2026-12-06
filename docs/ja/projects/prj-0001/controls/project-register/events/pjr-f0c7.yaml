@@ -158,3 +158,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_23c5e1e2e2494b3aabc4a032ba7839b1
+- v: 1
+  id: reg_5bc18cc0b3c3440f8baf0547135e6566
+  ts: "2026-12-06T04:21:33Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run --register（worktree、claude）で作成・手直しし、grade（g-bps-rework3-20261206 ほか）の pass、変えたファイルの範囲、status draft、個票の対応結果を実物で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: P-05・P-06・P-14 の BPS（bps-routine-required・bps-routine-job-run・bps-routine-register-schedule-cycle） を作り、型の grade で全本が pass した。残る minor は最後の手直しとした方針に従い個票の対応結果に記録して止める
+  previous_event_id: reg_c224fecb01aa4bfd8e8a31a5feaa53e9
