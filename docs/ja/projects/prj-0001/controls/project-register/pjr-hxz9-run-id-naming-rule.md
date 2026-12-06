@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T08:50:05Z"
   due_on: "2026-12-17"
-  block_reason: "executor reported incomplete: run ID を `<項目の ID>-<UTC>-<識別子>` にそろえ（register は PJR-XXXX-、job は `<Job の定義の ID>-<予定の時刻>-<ハッシュ 12 桁>`）、Job の記録を runs/job/`<job-id>`/`<UTC>-<ハッシュ>`/ に置くようにした。昔の記録（小文字の `pjr-xxxx-`、J…"
   derived_from:
     - PJR-ZXC8
 ---
