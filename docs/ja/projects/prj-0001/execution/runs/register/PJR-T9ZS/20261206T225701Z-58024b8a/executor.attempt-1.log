@@ -1,0 +1,20 @@
+PJR-T9ZS は途中で止めました（`incomplete`）。完了条件 1〜7 のうち、サブコマンドの実装を置くところまでしか進んでいません。
+
+止まった理由は、`packages/docs-lint/package.json` と `packages/docs-site/package.json` の編集が権限で拒否されたことです。依存と `exports` を直せないので、新しいサブコマンドは動きません。
+
+`tools/lint-*.mjs`、`packages/docs-site/src/d2.mjs`、既存のテストは元のままです。いま動いている検査は変わっていません。個票の作業内容と対応結果は、この途中の状態に合わせて更新しました。
+
+**実施済み**
+- `packages/docs-lint/bin/specdojo-docs-lint.js` に `changed <md|fm>`・`mermaid`・`d2` を追加しました。
+- 実装を `packages/docs-lint/src` に置きました。
+  - `lint-changed.mjs`、`lint-mermaid.mjs`、`lint-d2.mjs`
+  - `glob-markdown-files.mjs`、`mermaid-parse-loader.mjs`、`mermaid-parse-worker.mjs`
+  - `d2-version.mjs`、`mermaid-config.json`、各 `.d.mts`
+- `mermaid-config.json` の中身は `{}` の仮置きです。作り直すときに削れませんでした。
+- 新しいコードは相対パスで `docs-site` や `packages/...` を読みません。
+
+**検証:** 実行していません。依存を足せず、新しいサブコマンドを動かせないためです。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"サブコマンドの実装を packages/docs-lint/src に置き bin に追加したが、packages/*/package.json の編集が権限で拒否され、依存・exports・tools の薄い入口化・テスト・README・設定案が未実施。既存の tools と docs-site は元のまま。","handoff":["権限の拒否で packages/docs-lint/package.json と packages/docs-site/package.json を編集できなかった。docs-lint には依存 `mermaid`（`12.3.0` に固定。docs-site の `@mermaid-js/mermaid-cli` が使う版）と `markdown-it`（^15.0.3）を足し、`exports` に `./d2-version`（types は `./src/d2-version.d.mts`、default は `./src/d2-version.mjs`）を足す必要がある。docs-site には依存 `@specdojo/docs-lint` を足す必要がある。","docs-site/src/d2.mjs の D2_VERSION を `import { D2_VERSION } from \"@specdojo/docs-lint/d2-version\"` に切り替えると、D2_VERSION の定義が docs-lint の 1 か所になる。docs-lint は docs-site に依存してはならないので、依存の向きは docs-site から docs-lint にする。ローカルでは packages/docs-site/node_modules/@specdojo/docs-lint から packages/docs-lint へのリンクと、packages/docs-lint で mermaid の install が要る。package-lock.json の更新も要る。","docs-lint の mermaid-config.json は中身が {} の仮置き。作り直すときに削る。","package.json を直した後の作業: (1) tools/lint-changed.mjs・lint-mermaid.mjs・lint-d2.mjs を `node packages/docs-lint/bin/specdojo-docs-lint.js <changed|mermaid|d2> ...` を呼ぶ薄い入口に変える。 (2) tests/tools/lint-changed.test.ts・lint-mermaid.test.ts・tests/packages/docs-site/d2.test.ts・tests/tools/d2-cli.integration.test.ts・tests/tools/hook-tool.integration.test.ts の参照先を新しい場所に合わせる。 (3) 引数の扱い・対象の選び方・失敗時の終了コードの単体テストを tests/packages/docs-lint/ に置く。 (4) docs-lint の mermaid の版が docs-site の mermaid-cli の解決版とそろっているかを確かめるテストを置く。 (5) `npm pack --dry-run` で files/exports を確かめる。 (6) docs-lint の README にサブコマンドの使い方を書く。 (7) PJR-AV74 の「設定の案」のうち parent_validations と specdojo-specdojo 側の tools/lint-*.mjs の代わりの案を、サブコマンドを使う形に書き直して個票の対応結果に書く。 (8) root の package.json の scripts は、`specdojo-docs-lint changed md|fm`・`mermaid`・`d2` を直接呼ぶ案を handoff に書く。直接は変えない。","個票の作業内容の行 2・3 は open のまま。理由は個票に書いた。"],"validations":[{"command":"npm run typecheck","status":"not_run","summary":"packages の依存を足せず新しいサブコマンドを検証できないため、実行していない。typecheck は親 runner の検証にも含まれる。"},{"command":"npm run lint:md","status":"not_run","summary":"依存を足せず作業が途中のため実行していない。親 runner の検証にも含まれる。"}]}
+</specdojo_executor_evidence>

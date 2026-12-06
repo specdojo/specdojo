@@ -77,7 +77,9 @@ function fixture(content: string, name = "diagram with spaces.md") {
 }
 
 beforeAll(async () => {
-  tool = (await import(pathToFileURL(path.resolve("tools/lint-mermaid.mjs")).href)) as Tool;
+  tool = (await import(
+    pathToFileURL(path.resolve("packages/docs-lint/src/lint-mermaid.mjs")).href
+  )) as Tool;
   parser = tool.resolveMermaid();
   const codes = examples.flatMap(({ valid, invalid }) => [valid, invalid]);
   codes.push("unknownDiagram\nA", "", 'block-beta\na["A"]');
@@ -238,12 +240,15 @@ describe("Markdown の抽出と診断", () => {
 
   it("CLI の終了コードは正しい図で 0、誤った図で 1 になる", () => {
     const { cwd, name } = fixture("```mermaid\ngraph LR\nA --> B\n```\n");
-    const entry = path.resolve("tools/lint-mermaid.mjs");
-    const valid = spawnSync(process.execPath, [entry, name], { cwd, encoding: "utf8" });
+    const entry = path.resolve("packages/docs-lint/bin/specdojo-docs-lint.js");
+    const valid = spawnSync(process.execPath, [entry, "mermaid", name], { cwd, encoding: "utf8" });
     expect(valid.status, valid.stderr).toBe(0);
     expect(valid.stdout).toContain("1 passed, 0 error, 0 未検査");
     writeFileSync(path.join(cwd, name), "```mermaid\nflowchart TD\nA --> [\n```\n");
-    const invalid = spawnSync(process.execPath, [entry, name], { cwd, encoding: "utf8" });
+    const invalid = spawnSync(process.execPath, [entry, "mermaid", name], {
+      cwd,
+      encoding: "utf8",
+    });
     expect(invalid.status).toBe(1);
     expect(invalid.stderr).toContain(`${name}:1 [flowchart] 構文エラー`);
     expect(invalid.stderr).toContain("Parse error");

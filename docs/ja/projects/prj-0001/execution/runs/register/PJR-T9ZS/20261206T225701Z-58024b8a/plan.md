@@ -71,4 +71,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - packages/docs-lint/package.json に mermaid 12.3.0 と markdown-it を足し、package-lock.json も更新した（develop に取り込み済み。worktree は統合先と同期される）。docs-site を docs-lint に依存させない方針に完了条件 1 を直した。exports の ./d2-version と docs-site の依存は足さない。D2_VERSION は両方に置き、版の一致をテストで確かめる。worktree の packages/docs-lint で npm install を流してから、handoff の (1)〜(8) を進める。
 
+## 再開の指示（2026-12-06T23:20:43.442Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 親の検証の test-integration で tests/tools/hook-tool.integration.test.ts の 2 件（checks Mermaid diagrams with the main checkout's dependencies と checks Markdown without Mermaid diagrams）が落ちた。エラーは Cannot find package 'unified' imported from（同期用 worktree）/packages/docs-lint/src/lint-mermaid.mjs。このテストは、node_modules の無い同期用の worktree で hook を流しても、主の作業ツリーの依存で検査が動くことを確かめている。薄い入口の tools/lint-mermaid.mjs・lint-d2.mjs・lint-changed.mjs は、作業ディレクトリ（cwd）ではなく入口のファイル自身の置き場（import.meta.url）から packages/docs-lint を解決して呼ぶようにし、検査の対象のファイルは今までどおり cwd から選ぶ。直したら npx vitest run --config vitest.integration.config.ts tests/tools/hook-tool.integration.test.ts が通ることを確かめる（流せなければ親の検証で確かめると書く）。worktree の packages/docs-lint の npm install はオーケストレーターが済ませ、src/mermaid-config.json も消した。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

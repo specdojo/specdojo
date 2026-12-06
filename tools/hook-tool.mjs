@@ -80,22 +80,25 @@ function run(args, env = process.env) {
 // 自作の検査は、ESM の解決を主の作業ツリーへ（register）、CJS の require を NODE_PATH で補う。
 function runLocalTool(script, args, mainRoot) {
   const env = { ...process.env };
-  const nodeArgs = [];
   if (mainRoot && mainRoot !== repoRoot) {
     env.SPECDOJO_FALLBACK_ROOT = mainRoot;
     env.NODE_PATH = [
       path.join(mainRoot, "node_modules"),
       path.join(mainRoot, "packages", "docs-site", "node_modules"),
+      path.join(mainRoot, "packages", "docs-lint", "node_modules"),
       process.env.NODE_PATH,
     ]
       .filter(Boolean)
       .join(path.delimiter);
-    nodeArgs.push(
-      "--import",
-      pathToFileURL(path.join(repoRoot, "tools", "hook-tool-fallback-register.mjs")).href,
-    );
+    // 入口から bin、src へと子プロセスをたどるため、--import は NODE_OPTIONS で子孫へ渡す。
+    const registerUrl = pathToFileURL(
+      path.join(repoRoot, "tools", "hook-tool-fallback-register.mjs"),
+    ).href;
+    env.NODE_OPTIONS = [process.env.NODE_OPTIONS, `--import ${registerUrl}`]
+      .filter(Boolean)
+      .join(" ");
   }
-  return run([...nodeArgs, path.join(repoRoot, "tools", script), ...args], env);
+  return run([path.join(repoRoot, "tools", script), ...args], env);
 }
 
 export function main(argv) {
