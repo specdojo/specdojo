@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T22:16:54Z"
   due_on: "2026-12-08"
+  block_reason: "executor reported incomplete: 移行ツールの実装と検証は未完了。個票・共通規約・運用メモを確認したが、成果物は変更していない。"
   derived_from:
     - PJR-R2R4
 ---
