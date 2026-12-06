@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_c0eef53d1d6642f99ca17dffa7708303
+  ts: "2026-12-06T00:11:22Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 版に付けて配る「移行のお知らせ」を作り、当てはまる project の登録簿に起票できるようにする
+    - field: description
+      from: ""
+      to: npm の package に機械で読める移行のお知らせ（ID・対象の版・当てはまるかの判定・すること・完了の確かめ方）を入れ、update の後と doctor で当てはまるものを示し、自分の登録簿に todo として起票できるようにする。最初のお知らせは古い置き場の実行記録の移行（dist/migrations/migrate-run-records.js）にする
+    - field: input
+      from: ""
+      to: '["利用者の判断（2026-12-06）: 利用側の project に移行を伝える仕組みを、global handoff ではなく版に付けて配るお知らせとして作る。担当は DEV、期限は 12/24","きっかけ: prj-0002 は PJR-VJK8 で古い置き場の実行記録を移した。ほかの project（0.10.0・0.13.0 で、`external_projects` に無い）にも移行を伝えたいが、相手の登録簿に書き込めず、移行が要るかも project ごとに違う","オーケストレーターの案（利用者が了承）: お知らせの定義を package に入れる（例: templates/notices/`<id>.yaml`）。specdojo update の後と specdojo doctor で、当てはまるお知らせを project ごとに示す。specdojo notices apply --project `<id>`（名前は仮）で当てはまるお知らせを todo として起票し、お知らせの ID を個票に残して 2 回は起票しない。オーケストレーターの定義と skill specdojo-onboarding のセッションの始めの手順に、doctor を流してお知らせがあれば起票を提案することを足す"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-24"
