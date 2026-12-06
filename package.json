@@ -14,6 +14,7 @@
     "lib",
     "docs/ja/specdojo",
     "!docs/ja/specdojo/**/generated/**",
+    "!docs/ja/specdojo/trash/**",
     "docs/en/specdojo",
     "!docs/en/specdojo/**/generated/**",
     "docs/specdojo",
