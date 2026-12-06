@@ -70,3 +70,16 @@
       from: ""
       to: 検討した選択肢
   previous_event_id: reg_d07383bc76c14758a80d118c5a7907e6
+- v: 1
+  id: reg_48d6227bc957479698b1ea84f0bfe5e7
+  ts: "2026-12-06T12:52:44Z"
+  action: update
+  actor: SpecDojo
+  from_status: open
+  to_status: open
+  reason: section "検討した選択肢" updated
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+  previous_event_id: reg_339a0876c66e491abda9a036d172f653
