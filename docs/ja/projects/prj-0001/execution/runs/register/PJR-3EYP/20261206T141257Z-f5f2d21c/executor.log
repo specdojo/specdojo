@@ -1,0 +1,18 @@
+拡張の compile と vsix からテストを外す設定、README、ガイド、個票を更新しました。`npm`・`npx`・`vsce` はまだ流していないので、build・test・`vsce package` が通るかは未確認です。個票の作業 5 は `open` のままで、統合前にオーケストレーターが流して確かめてください。
+
+- **テストの重なり:** `packages/vscode-specdojo/src/` に `*.test.ts` は無く、テストは PJR-CVP6 が置いた `tests/packages/vscode-specdojo/markdown-table.test.ts` だけです。1 回目の移動先との重なりは無いため、この一本化で整理済みとしました。
+- **拡張の設定:**
+  - `tsconfig.json` の `exclude` に `src/**/*.test.ts` を足しました。
+  - `.vscodeignore` に `out/**/*.test.js` を足しました。
+  - TS1259 の import 修正は、`src` にテストが無く対象が無いので行っていません。分離後に `src/markdown-table.test.ts` へ移すとき、`import * as assert from "node:assert/strict"` の形にする方針を個票に書きました。
+- **README:** 依存する `doc-index.schema.yaml`（`version` 1）と対応する CLI（`specdojo` 0.14.0 以降）を書きました。章番号も直しました。0.14.0 は root の `package.json` の version です。
+- **ドキュメント構成ガイド:** 10.3.1 を、拡張を `specdojo/specdojo-vscode` で管理する前提に直しました。
+- **個票:**
+  - 作業内容の表を実績に合わせました。
+  - 対応結果に、テストの分け方と理由、保護された設定の変更案を書きました。変更案は拡張の `package.json` の test script と `vitest`、root の `package.json`・`tsconfig.json`・dependabot の拡張への参照の削除です。
+  - README・LICENSE・CI の案と CHANGELOG の事項も書きました。
+  - 関連ドキュメントは wikilink にしました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"拡張の tsconfig と .vscodeignore でテストを compile と vsix から除外し、README に schema と CLI の版を追記し、構成ガイドを別リポジトリ前提に直した。個票の対応結果に、テストの分け方と理由、保護設定の変更案、specdojo-vscode の README・LICENSE・CI の案、CHANGELOG の事項を書いた。npm・npx・vsce は実行していない。","handoff":["統合の前に、オーケストレーターが packages/vscode-specdojo で npm ci、npm run compile、npx vsce package --no-dependencies を流して確かめる。","保護された設定（root の package.json・tsconfig.json・.github/dependabot.yml、拡張の package.json）は書き換えていない。変更案は個票の対応結果にある。","src に拡張のテストは無く、テストは tests/packages/vscode-specdojo/markdown-table.test.ts のみ。分離後に src/markdown-table.test.ts へ移すときは node:assert/strict を名前空間 import にする。"],"validations":[{"command":"npm run validate:history-links","status":"not_run","summary":"個票は wikilink のみで Markdown リンクは無いが、実行していない。"}]}
+</specdojo_executor_evidence>

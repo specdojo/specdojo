@@ -14,13 +14,21 @@ code --install-extension packages/vscode-specdojo/vscode-specdojo-0.1.0.vsix
 
 更新時も VSIX を作り直してインストールし、VS Code のウィンドウを再読み込みしてください。
 
-## 2. 文書の編集
+## 2. 依存する CLI と schema
+
+拡張はワークスペースの `.specdojo/doc-index.json` を読みます。形は SpecDojo の `docs/specdojo/schemas/v1/doc-index.schema.yaml` が正本で、拡張が読むのは `version`（`1`）と `entries` だけです。場所は `<path>`、`<path>:<line>`、`<repo>:<path>` の 3 形を解釈します。
+
+- 対応する schema: `doc-index.schema.yaml`（`version` が `1`）。
+- 対応する CLI: `specdojo` 0.14.0 以降。`specdojo build --only index` で `doc-index.json` を作ります。
+- schema の必須キーの追加や意味の変更は `version` を上げて行い、そのときは拡張も合わせて更新します。
+
+## 3. 文書の編集
 
 - `[[id]]` / `[[id|表示名]]` のリンクを編集画面やプレビューから開けます。文書 ID の解決にはワークスペースの `.specdojo/doc-index.json` を使います。
 - `SpecDojo: Open Document by ID` で文書を開きます。
 - 表内で `SpecDojo: Format Markdown Table` を実行すると、その表を整形します。
 
-## 3. 対話のプレビュー
+## 4. 対話のプレビュー
 
 Markdown のプレビュー（Windows / Linux: `Ctrl + Shift + V`、macOS: `Cmd + Shift + V`）で `chat` を吹き出しとして表示します。利用者は右、相手側は左です。
 

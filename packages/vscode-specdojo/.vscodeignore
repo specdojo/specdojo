@@ -1,6 +1,7 @@
 src/**
 node_modules/**
 out/**/*.map
+out/**/*.test.js
 *.vsix
 .gitignore
 package-lock.json
