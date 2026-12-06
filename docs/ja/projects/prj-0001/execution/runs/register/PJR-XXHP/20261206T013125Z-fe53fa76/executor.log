@@ -1,0 +1,37 @@
+3 回目の手直しとして、`bps-task-selection-preparation` だけを直しました。再 grade の指摘 F001〜F012（major 2 件・minor 10 件）はすべて文書に反映しています。型の grade はまだ流していないため、点数が上がったかは未確認です。
+
+**文書の変更**（`docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md`）
+- **範囲指示の仮定（major）**: `_ASSUMPTION_` を外しました。`T-02` の発生元に定期実行を、受領情報に登録簿の filter（種類・優先度・状態）による選択を加えました。根拠は `exec run --help`、Job 定義標準、登録簿運用ガイドの sweep の記述で確かめました。register 系の範囲選択をどの業務イベントで扱うかは `_UNDECIDED_` として未決事項に残しました。
+- **ロールの照合**: `S-03` と `E-01` を、`stsd-task-execution` の `T-05` に合わせて「タスクと実行者の双方がロールを指定した場合だけ照合する」にしました。
+- **job 系**: `S-02` に Job 計画の記録を加えました。正常な非起動（処理の対象なし、記録済みの結果を返す）を出力の「非起動の記録」に含め、受入観点に「非起動」と「job run の再利用」の行を加えました。
+- **その他**:
+  - busy 時の扱いを `T-01` と入力の実行指示に加えました。
+  - `S-01`〜`S-05` の担当を「PM（自動実行は runner）」にそろえました。
+  - 未決事項の影響する章に「概要」を加えました。
+  - 終了点と候補なしの言い直しを、出力の表への参照にまとめました。
+- **大きさ**: grade と同じ数え方で測りました。
+
+| 指標 | 直す前 | 直した後 |
+| --- | --- | --- |
+| sample 比 | 1.62 倍（6,191 字） | 1.48 倍（5,648 字） |
+| 運用・検証の章 | 20% | 16% |
+
+- **変えていないもの**: `S-01`〜`S-06` と `E-01`〜`E-04` の番号・意味（PJR-AV2X への影響なし）、2 回目までに直した点、`status: draft`。
+
+**個票の更新**（`pjr-xxhp-bps-task.md`）
+- 作業内容に 12 行目（done）と 13 行目（型の grade、open）を加えました。
+- 対応結果に「3 回目の実行」の節（指摘・判断・直した箇所の表と、段・例外の変更表）を加えました。
+- 食い違い 8 に今回の変更を書き足し、残課題と CHANGELOG の節の番号を繰り下げました。
+
+**検証**: 変えた 2 ファイルの prettier、markdownlint（0 件）、`npm run validate:history-links` は通りました。`lint:md`・`lint:mermaid` の全体は親の runner が流します。
+
+**判断に注意してほしい点**: sample 比を 1.5 倍未満に収めるため、検証・受入観点の例外 4 行を 1 行（「例外の表の処置と再開条件のとおりになる」）にまとめました。単発と人の担当の 2 行も 1 行にしました。例外ごとの入力条件を表に書かなくなったので、次の grade で検証可能性の指摘が出るかもしれません。
+
+**残っていること**
+- 直した文書の型の grade は agent を起動するため、統合の後にオーケストレーターが流します。
+- register 系の範囲選択を扱う業務イベントは、人が決める必要があります。
+- 個票の指示どおりこれを最後の手直しとし、次の grade で残る指摘は個票に書いて止めます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"bps-task-selection-preparation を再 grade の指摘（F001〜F012）と利用者の判断に沿って直し、sample 比 1.62→1.48 倍、運用・検証の章 20%→16% にした。T-02 の _ASSUMPTION_ を外して register の filter を加え、業務イベントの対応は _UNDECIDED_ にした。個票の作業内容と対応結果（3 回目の実行）を更新した。","handoff":["型の grade（個票の作業内容の 13 行目）は agent を起動するため executor では流していない。統合の後にオーケストレーターが bps-task-selection-preparation の型の grade を流す。","sample 比の上限（1.5 倍）に収めるため、検証・受入観点の例外 4 行（E-01〜E-04）を『例外の表の処置と再開条件のとおりになる』の 1 行に、単発と人の担当を 1 行にまとめた。次の grade で検証可能性の指摘が出る余地がある。個票の指示どおりこれを最後の手直しとし、残る指摘は個票に書いて止める。","_UNDECIDED_: register 系の範囲選択（exec run --register-filter）をどの業務イベントで扱うか。bes-task-ready-selected の適用は schedule 系に限る（1.1、2026-12-05 indie 決定）ため、適用範囲の変更要求として人が決める。","PJR-AV2X の parallel の 4 本が参照する S-01〜S-06・E-01〜E-04 の番号と意味は変えていない（記述の補足のみ）。","CHANGELOG に書く事項: なし（製品の文書の手直しのため）。"],"validations":[{"command":"npx prettier --write docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md","status":"passed","summary":"2 ファイルを整形した"},{"command":"npx markdownlint-cli2 docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md docs/ja/projects/prj-0001/controls/project-register/pjr-xxhp-bps-task.md","status":"passed","summary":"0 issues in 0 files"},{"command":"npm run -s validate:history-links","status":"passed","summary":"個票を含む履歴ファイルがすべて valid"},{"command":"npx tsx tmp/measure.ts docs/ja/product/010-business-specs/030-business-model/bps-task-selection-preparation.md","status":"passed","summary":"src/grade/size-metrics.ts の数え方で本文 5,648 字（sample 比 1.48）、運用・検証の章 919 字（16%）"}]}
+</specdojo_executor_evidence>
