@@ -573,6 +573,7 @@ export async function executeAgent(
   quiet = false,
   stageRole: "executor" | "reporter" = "executor",
   timeout?: AgentTimeout,
+  signal?: AbortSignal,
 ): Promise<AgentExecution> {
   if (!agentCommand.trim()) {
     return { result: "failure", exitCode: null, stdout: "", stderr: "Empty agent command" };
@@ -587,7 +588,7 @@ export async function executeAgent(
     shell: true,
     stdio: ["pipe", "pipe", "pipe"],
     // PJR-K8F1: 時間の上限があるときは、孫まで止められるよう agent を自分の process group で起動する。
-    detached: usesAgentProcessGroup(timeout),
+    detached: usesAgentProcessGroup(timeout, signal),
   });
   const stopTracking = stageRole === "executor" ? trackExecutor(child.pid, cwd) : () => undefined;
   // stdin を読まずに即終了するコマンドへの書き込みは EPIPE になる。未処理だと
@@ -608,10 +609,13 @@ export async function executeAgent(
   });
   child.stdin.end(prompt);
 
-  const exit = await waitForAgentExit(child, timeout);
+  const exit = await waitForAgentExit(child, timeout, { signal });
   stopTracking();
   const { exitCode } = exit;
   if (exit.spawnError) stderr += `${exit.spawnError}\n`;
+
+  // 呼び出し側が止めた実行は、途中の出力を rate limit などの検出に掛けずに失敗として返す。
+  if (exit.aborted) return { result: "failure", exitCode, stdout, stderr, aborted: true };
 
   // 時間切れは rate limit や接続の失敗の検出より先に判定する。止めた後の出力を検出に掛けない。
   if (exit.timedOut && timeout) {

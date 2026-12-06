@@ -23,21 +23,29 @@ export function agentTimeoutReason(timeout: AgentTimeout): string {
 }
 
 /**
- * Only a time-limited agent gets its own process group: a detached group no longer receives the
- * terminal's Ctrl-C, so an agent without a limit keeps the historical spawn unchanged.
+ * Only a time-limited or abortable agent gets its own process group: a detached group no longer
+ * receives the terminal's Ctrl-C (the runner forwards it while the group runs), so an agent
+ * without either keeps the historical spawn unchanged.
  */
-export function usesAgentProcessGroup(timeout: AgentTimeout | undefined): boolean {
-  return timeout !== undefined && VALIDATION_USES_PROCESS_GROUP;
+export function usesAgentProcessGroup(
+  timeout: AgentTimeout | undefined,
+  signal?: AbortSignal,
+): boolean {
+  return (timeout !== undefined || signal !== undefined) && VALIDATION_USES_PROCESS_GROUP;
 }
 
 export type AgentStopOptions = {
   killGraceMs?: number;
   closeGraceMs?: number;
+  /** Stop the agent the same way as at its time limit when aborted (PJR-GWQJ). */
+  signal?: AbortSignal;
 };
 
 export type AgentExit = {
   exitCode: number | null;
   timedOut: boolean;
+  /** The caller aborted the agent through `signal`. */
+  aborted?: true;
   spawnError?: string;
 };
 
@@ -56,11 +64,20 @@ export async function waitForAgentExit(
   return await new Promise((resolveExit) => {
     let settled = false;
     let timedOut = false;
+    let aborted = false;
+    let stopping = false;
     let killTimer: NodeJS.Timeout | undefined;
     let closeTimer: NodeJS.Timeout | undefined;
-    const untrack = timeout ? trackValidationProcessGroup(child) : () => undefined;
+    const signal = options.signal;
+    const untrack = timeout || signal ? trackValidationProcessGroup(child) : () => undefined;
+    const result = (exitCode: number | null): AgentExit => ({
+      exitCode,
+      timedOut,
+      ...(aborted ? { aborted: true as const } : {}),
+    });
     const stop = (): void => {
-      timedOut = true;
+      if (stopping) return;
+      stopping = true;
       signalValidationProcessTree(child, "SIGTERM");
       killTimer = setTimeout(() => {
         signalValidationProcessTree(child, "SIGKILL");
@@ -68,25 +85,39 @@ export async function waitForAgentExit(
           // group の外へ出た子孫が pipe を持ち続けても、close を待たずに時間切れとして返す。
           child.stdout?.destroy();
           child.stderr?.destroy();
-          finish({ exitCode: child.exitCode, timedOut: true });
+          finish(result(child.exitCode));
         }, closeGraceMs);
       }, killGraceMs);
     };
-    const timer = timeout ? setTimeout(stop, timeout.seconds * 1000) : undefined;
+    const timer = timeout
+      ? setTimeout(() => {
+          if (aborted) return;
+          timedOut = true;
+          stop();
+        }, timeout.seconds * 1000)
+      : undefined;
+    const onAbort = (): void => {
+      if (timedOut) return;
+      aborted = true;
+      stop();
+    };
     const finish = (exit: AgentExit): void => {
       if (settled) return;
       settled = true;
+      signal?.removeEventListener("abort", onAbort);
       clearTimeout(timer);
       clearTimeout(killTimer);
       clearTimeout(closeTimer);
       // SIGTERM で親のシェルだけが終わっても、group に残った孫は止めておく。
-      if (timedOut && hasValidationProcessTreeSurvivors(child)) {
+      if (stopping && hasValidationProcessTreeSurvivors(child)) {
         signalValidationProcessTree(child, "SIGKILL");
       }
       untrack();
       resolveExit(exit);
     };
-    child.once("error", (error) => finish({ exitCode: null, timedOut, spawnError: error.message }));
-    child.once("close", (code) => finish({ exitCode: code, timedOut }));
+    child.once("error", (error) => finish({ ...result(null), spawnError: error.message }));
+    child.once("close", (code) => finish(result(code)));
+    if (signal?.aborted) onAbort();
+    else signal?.addEventListener("abort", onAbort, { once: true });
   });
 }

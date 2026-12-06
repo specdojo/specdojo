@@ -692,6 +692,8 @@ specdojo exec queue run nightly --project prj-0001
 
 run は新しいタスクを claim せず、走っているタスクを統合と記帳まで終えてから抜けます。抜ける前なら `exec stop --cancel` で取り消せ、run はそのまま続きます。指示の対象・表示・終了コードの詳細は [[specdojo:command-reference|コマンドリファレンス]] の「走っている run を区切りで止める（exec stop）」を参照してください。
 
+単独で流している `grade run` は、project 全体の指示では止まりません。`exec stop --grade <run-id>` で止めます（予約の列の段なら `--queue` で止まります）。評価中の文書を終えてから、済んだ文書の分を取り込んで終了コード 76 で抜け、同じ `--run-id` の再実行で残りから続きます。待てないときは Ctrl-C（SIGINT）か SIGTERM で、評価中の文書を捨てて同じく取り込んでから止められます。2 回目の合図は取り込みを待たずに抜けますが（取り込みの途中を除く）、その場合も同じ `--run-id` の再実行で取り込みと再開ができます。詳細は [[specdojo:command-reference|コマンドリファレンス]] の「grade」を参照してください。
+
 ## 3. humanタスクの実行
 
 `execution: human` のタスク（finalize など）はエージェントを起動しません。`exec run` / `exec worktree agent` で agent による実行を強制する場合は、登録済み agent の nickname を `--by` で明示します。人が result を作業の入口として、最終確認・修正と確定を行います。

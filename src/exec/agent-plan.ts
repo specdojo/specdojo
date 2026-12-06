@@ -128,6 +128,8 @@ export async function runAgentPlan(opts: {
   execDefaultsPath?: string;
   dryRun?: boolean;
   quiet?: boolean;
+  /** Stop the agent's process group when aborted; the execution is then marked `aborted`. */
+  signal?: AbortSignal;
 }): Promise<{ execution?: AgentExecution; command: string; actor: string }> {
   const prompt = readAgentPlan(opts.planPath);
   const paths = resolveProjectPaths({ project: opts.project });
@@ -165,6 +167,7 @@ export async function runAgentPlan(opts: {
     opts.quiet,
     "executor",
     resolveAgentTimeout(execDefaults, member.provider),
+    opts.signal,
   );
 
   return { execution, command, actor: member.nickname };

@@ -52,8 +52,77 @@ describe("parseStopTarget", () => {
   });
 
   it("rejects both targets at once and an invalid track name", () => {
-    expect(() => parseStopTarget({ track: "pm", queue: "nightly" })).toThrow(/either --track/);
+    expect(() => parseStopTarget({ track: "pm", queue: "nightly" })).toThrow(
+      "Use only one of --track, --queue and --grade",
+    );
     expect(() => parseStopTarget({ track: "../x" })).toThrow(/Invalid track name: \.\.\/x/);
+  });
+
+  it("selects a grade run by its run id and rejects an invalid one", () => {
+    expect(parseStopTarget({ grade: "night-1" })).toEqual({ kind: "grade", runId: "night-1" });
+    expect(() => parseStopTarget({ grade: "../x" })).toThrow("Invalid grade run id: ../x");
+    expect(() => parseStopTarget({ grade: "night", queue: "q" })).toThrow(/only one of/);
+  });
+});
+
+describe("grade run markers", () => {
+  const gradeRun = (overrides: Partial<AutoRunMarker> = {}) =>
+    marker({ command: "grade", loop: false, grade_run_id: "night", ...overrides });
+
+  it("accepts a grade request only while that grade run is alive", () => {
+    const executionPath = executionDir();
+    registerAutoRun(executionPath, gradeRun());
+
+    const { runs } = requestStop({
+      executionPath,
+      target: { kind: "grade", runId: "night" },
+      message: "pause",
+      isAlive: alive,
+      now: "2026-11-25T11:00:00.000Z",
+    });
+
+    expect(runs.map((run) => run.grade_run_id)).toEqual(["night"]);
+    expect(findApplicableStopRequest(executionPath, gradeRun())?.message).toBe("pause");
+    expect(() =>
+      requestStop({
+        executionPath,
+        target: { kind: "grade", runId: "other" },
+        message: "x",
+        isAlive: alive,
+      }),
+    ).toThrow("Nothing to stop: grade run other is not running");
+  });
+
+  it("leaves project and track requests to exec run --auto", () => {
+    const executionPath = executionDir();
+    registerAutoRun(executionPath, gradeRun({ track: "pm" }));
+
+    expect(() =>
+      requestStop({ executionPath, target: { kind: "project" }, message: "x", isAlive: alive }),
+    ).toThrow(/Nothing to stop: no exec run --auto/);
+    expect(() =>
+      requestStop({
+        executionPath,
+        target: { kind: "track", track: "pm" },
+        message: "x",
+        isAlive: alive,
+      }),
+    ).toThrow(/Nothing to stop/);
+  });
+
+  it("applies the queue request of the queue it runs in", () => {
+    const executionPath = executionDir();
+    const run = gradeRun({ queue_id: "nightly" });
+    registerAutoRun(executionPath, run);
+    requestStop({
+      executionPath,
+      target: { kind: "queue", queueId: "nightly" },
+      message: "queue",
+      isAlive: alive,
+      now: "2026-11-25T11:00:00.000Z",
+    });
+
+    expect(findApplicableStopRequest(executionPath, run)?.message).toBe("queue");
   });
 });
 

@@ -19,7 +19,10 @@ export const EXEC_STOP_EXIT_CODE = 76;
 export const EXEC_QUEUE_ID_ENV = "SPECDOJO_EXEC_QUEUE_ID";
 
 export type StopTarget =
-  { kind: "project" } | { kind: "track"; track: string } | { kind: "queue"; queueId: string };
+  | { kind: "project" }
+  | { kind: "track"; track: string }
+  | { kind: "queue"; queueId: string }
+  | { kind: "grade"; runId: string };
 
 export type StopRequest = {
   version: 1;
@@ -36,11 +39,13 @@ export type StopRequest = {
 export type AutoRunMarker = {
   version: 1;
   pid: number;
-  command: "run" | "cycle";
+  /** `grade` marks a `grade run` (PJR-GWQJ); only grade and queue requests reach it. */
+  command: "run" | "cycle" | "grade";
   started_at: string;
   loop: boolean;
   track?: string;
   queue_id?: string;
+  grade_run_id?: string;
 };
 
 export type StopRecord = {
@@ -49,13 +54,18 @@ export type StopRecord = {
   message: string;
   requested_at: string;
   stopped_at: string;
-  stopped_by: "auto-run" | "queue";
+  stopped_by: "auto-run" | "queue" | "grade-run";
   /** Tasks that were running when the request was seen and finished before the exit. */
   drained_tasks?: string[];
   queue_step?: number;
+  /** grade run: documents graded in this run, and the ones left for the same run id. */
+  graded_documents?: number;
+  remaining_documents?: string[];
 };
 
 const TRACK_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
+// Same as grade run --run-id.
+const GRADE_RUN_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
 function locksDirectory(executionPath: string): string {
   return join(executionPath, "exec", ".locks");
@@ -76,12 +86,14 @@ export function stopRecordsDirectory(executionPath: string): string {
 export function stopTargetKey(target: StopTarget): string {
   if (target.kind === "project") return "project";
   if (target.kind === "track") return `track-${target.track}`;
+  if (target.kind === "grade") return `grade-${target.runId}`;
   return `queue-${target.queueId}`;
 }
 
 export function describeStopTarget(target: StopTarget): string {
   if (target.kind === "project") return "every auto run of the project";
   if (target.kind === "track") return `track ${target.track}`;
+  if (target.kind === "grade") return `grade run ${target.runId}`;
   return `queue ${target.queueId}`;
 }
 
@@ -89,9 +101,19 @@ export function stopRequestPath(executionPath: string, target: StopTarget): stri
   return join(stopRequestsDirectory(executionPath), `${stopTargetKey(target)}.json`);
 }
 
-export function parseStopTarget(opts: { track?: string; queue?: string }): StopTarget {
-  if (opts.track !== undefined && opts.queue !== undefined) {
-    throw new Error("Use either --track or --queue, not both");
+export function parseStopTarget(opts: {
+  track?: string;
+  queue?: string;
+  grade?: string;
+}): StopTarget {
+  const given = [opts.track, opts.queue, opts.grade].filter((value) => value !== undefined);
+  if (given.length > 1) {
+    throw new Error("Use only one of --track, --queue and --grade");
+  }
+  if (opts.grade !== undefined) {
+    if (!GRADE_RUN_ID_PATTERN.test(opts.grade))
+      throw new Error(`Invalid grade run id: ${opts.grade}`);
+    return { kind: "grade", runId: opts.grade };
   }
   if (opts.track !== undefined) {
     if (!TRACK_PATTERN.test(opts.track)) throw new Error(`Invalid track name: ${opts.track}`);
@@ -109,6 +131,7 @@ function isStopTarget(value: unknown): value is StopTarget {
   if (!isRecord(value)) return false;
   if (value.kind === "project") return true;
   if (value.kind === "track") return typeof value.track === "string";
+  if (value.kind === "grade") return typeof value.runId === "string";
   return value.kind === "queue" && typeof value.queueId === "string";
 }
 
@@ -174,7 +197,7 @@ function parseAutoRunMarker(value: unknown): AutoRunMarker | undefined {
     !isRecord(value) ||
     value.version !== 1 ||
     typeof value.pid !== "number" ||
-    (value.command !== "run" && value.command !== "cycle") ||
+    (value.command !== "run" && value.command !== "cycle" && value.command !== "grade") ||
     typeof value.started_at !== "string" ||
     typeof value.loop !== "boolean"
   ) {
@@ -215,9 +238,12 @@ export function listLiveAutoRuns(
 }
 
 export function autoRunMatches(run: AutoRunMarker, target: StopTarget): boolean {
+  if (target.kind === "queue") return run.queue_id === target.queueId;
+  if (target.kind === "grade") return run.grade_run_id === target.runId;
+  // A project or track request is for exec run --auto / exec cycle; it does not stop a grade run.
+  if (run.command === "grade") return false;
   if (target.kind === "project") return true;
-  if (target.kind === "track") return run.track === target.track;
-  return run.queue_id === target.queueId;
+  return run.track === target.track;
 }
 
 /**
@@ -253,7 +279,9 @@ export function requestStop(params: {
     const what =
       target.kind === "queue"
         ? `queue ${target.queueId} is not running`
-        : `no exec run --auto / exec cycle is running for ${describeStopTarget(target)}`;
+        : target.kind === "grade"
+          ? `${describeStopTarget(target)} is not running`
+          : `no exec run --auto / exec cycle is running for ${describeStopTarget(target)}`;
     throw new Error(`Nothing to stop: ${what} (see exec status)`);
   }
   const request: StopRequest = {
@@ -269,6 +297,7 @@ export function requestStop(params: {
 export function stopTargetOptions(target: StopTarget): string {
   if (target.kind === "track") return ` --track ${target.track}`;
   if (target.kind === "queue") return ` --queue ${target.queueId}`;
+  if (target.kind === "grade") return ` --grade ${target.runId}`;
   return "";
 }
 
@@ -281,7 +310,10 @@ export function cancelStopRequest(executionPath: string, target: StopTarget): St
 }
 
 function candidateTargets(run: AutoRunMarker): StopTarget[] {
-  const targets: StopTarget[] = [{ kind: "project" }];
+  const targets: StopTarget[] = [];
+  if (run.command === "grade") {
+    if (run.grade_run_id !== undefined) targets.push({ kind: "grade", runId: run.grade_run_id });
+  } else targets.push({ kind: "project" });
   if (run.track !== undefined) targets.push({ kind: "track", track: run.track });
   if (run.queue_id !== undefined) targets.push({ kind: "queue", queueId: run.queue_id });
   return targets;
@@ -309,9 +341,9 @@ export function findApplicableStopRequest(
 }
 
 /**
- * Remove project / track requests that predate this run. Only one auto run holds the project exec
- * lock at a time, so such a request was meant for a run that is gone. Queue requests belong to the
- * queue runner and are kept.
+ * Remove project / track (or this grade run's) requests that predate this run. Only one auto run
+ * holds the project exec lock at a time, and one grade run the project grade lock, so such a
+ * request was meant for a run that is gone. Queue requests belong to the queue runner and are kept.
  */
 export function discardStaleStopRequests(executionPath: string, run: AutoRunMarker): StopRequest[] {
   const discarded: StopRequest[] = [];

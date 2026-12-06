@@ -1,0 +1,43 @@
+`grade run` は、中断の合図を受けると済んだ文書の分を取り込んでから止まるようになりました。worktree・in-place のどちらでも、新しい文書の評価を始めず、exec run と同じ終了コード 76 で終わり、同じ `--run-id` で残りから再開できます。
+
+一点、完了条件のテストの文面とずれています。条件は「2 本目の評価中に停止の要求を出すと 1 本目だけが取り込まれる」ですが、停止の要求では評価中の文書を最後まで終えて取り込む形にしました。同じ完了条件に「文書と文書の間で要求を確かめる」とあり、exec run の `exec stop` も走っているタスクを終えてから止まるためです。テストは 3 文書で組み、2 本目の評価中に要求を出すと 1・2 本目が取り込まれ、3 本目は評価されないことを確かめました。「1 本目だけが取り込まれる」動きは SIGTERM のテストで確かめています。要求でも評価中の文書を捨てる形にするかは、review で判断してください。
+
+**止め方ごとの動き**
+
+| 合図 | 評価中の文書 | 終わり方 |
+| --- | --- | --- |
+| `exec stop --grade <run-id>` | 最後まで評価して取り込む | 76 |
+| `exec stop --queue <queue-id>`（列の段のとき） | 最後まで評価して取り込む | 76。段は `pending` に戻り、同じ `exec queue run` で再開 |
+| SIGINT・SIGTERM（1 回目） | agent を止め、結果を残さない。再開のときに最初から評価する | 76 |
+| SIGINT・SIGTERM（2 回目） | — | 直ちに 130・143。取り込みの途中なら取り込みを終えてから |
+
+- **単独の grade run を止める指定:** `exec stop --grade <run-id>` を足しました。project 全体と `--track` の指示は `exec run --auto` 向けのままで、grade run は止めません。1 つの要求ファイルを両方が使うと、先に止まった側が要求を消し、残った側が「取り消された」と読んで続けてしまうためです。
+- **止まった理由と件数の記録:** worktree では取り込みの commit の本文（`Stopped by <理由>`、`Graded <n>, remaining <m>`）に残します。in-place では `exec/stops/<日時>-grade-<run-id>.json` に残します。
+- **agent の止め方:** agent の起動に中断の合図（AbortSignal）を渡せるようにしました。渡したときは agent の配下のプロセスまで止めます。渡さない exec run の agent の動きは変わりません。
+- **ドキュメント:** コマンドリファレンスの `grade`・`exec stop` の節と、exec 運用ガイドの「走っている自動実行を区切りで止める」に書きました。
+- **個票:** 作業内容の表（全行 `done`）、対応結果（判断の理由、テストの読み替え、検証、「CHANGELOG に書く事項」の小節）、関連ドキュメントを埋めました。`CHANGELOG.md` は変えていません。
+
+**検証:** 次のチェックは通りました。
+- `npx tsc -b`
+- 変更したファイルへの ESLint。エラーは 0 で、既存の関数の長さの警告が 2 件残っています。
+- 関連する Vitest。単体 43 件と、統合の `tests/src/grade` などの 26 件です。
+- 変更した Markdown 3 件への markdownlint。0 件でした。
+- `npm run validate:history-links`
+- prettier
+
+統合テストでは、取り込みの後も本体の作業ツリーが clean であることを確かめました。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm run test:integration`・`npm run lint:md` などは親の検証に任せています。
+
+途中で `cat` を誤って起動したコマンドが、後ろで止まったまま残りました。止める操作は承認が要ったため、10 分の上限で切れるのを待っています。続く Python が後から動いても、置き換え前の文字列が見つからず何も書かずに終わるので、ファイルには影響しません。
+
+**変更したファイル:**
+- 新規: `src/grade/interruption.ts`、`src/exec/grade-stop.ts`、`tests/src/grade/interruption.test.ts`、`tests/src/grade/run-stop.integration.test.ts`
+- 実装: `src/grade/run.ts`、`src/exec/stop-request.ts`、`src/exec/stop-command.ts`、`src/exec/run/agent-timeout.ts`、`src/exec/run/agent.ts`、`src/exec/run/shared.ts`、`src/exec/agent-plan.ts`、`src/shared/agent-plan.ts`、`src/specdojo.ts`
+- テスト: `tests/src/exec/run/agent-timeout.test.ts`、`tests/src/exec/stop-request.test.ts`、`tests/src/grade/integration-message.test.ts`
+- 文書: `docs/ja/specdojo/references/command-reference.md`、`docs/ja/specdojo/guides/exec-operation-guide.md`、個票 `pjr-gwqj-grade-run-stop-signal.md`
+- 作業用: `tmp/gwqj/patch-run.py`（`tmp/` のため commit されません）
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"grade run が exec stop（--grade の新しい対象と --queue）と SIGINT・SIGTERM を受けると、新しい文書の評価を始めず、済んだ文書の分を取り込んでから終了コード 76 で止まり、同じ --run-id で再開できるようにした。2 回目の合図は直ちに終わる（取り込みの途中を除く）。テスト・コマンドリファレンス・exec 運用ガイド・個票の対応結果を更新した。","handoff":["完了条件の統合テストの文面（2 本目の評価中に停止の要求を出すと 1 本目だけが取り込まれる）と、文書と文書の間で要求を確かめる完了条件が食い違う。`exec stop` の要求では評価中の文書を終えて取り込む動き（exec run と同じ）にし、テストは 3 文書で 1・2 本目が取り込まれ 3 本目が評価されないことを確かめた。1 本目だけが取り込まれる動きは SIGTERM のテストで確かめた。要求でも評価中の文書を捨てる動きにするかは review で判断してほしい（個票の対応結果の「完了条件のテストの読み替え（判断）」）。","単独の grade run を止める指定として `exec stop --grade <run-id>` を足した。project 全体と `--track` の指示は `exec run --auto`・`exec cycle` 向けのままで grade run を止めない（要求ファイルの共有と古い要求の削除による取り違えを避けるため。理由は個票の対応結果に記載）。","CHANGELOG に書く事項（区分「追加」）: `grade run` が `exec stop --grade <run-id>`（予約の列の段では `exec stop --queue <queue-id>`）と SIGINT・SIGTERM を受けて区切りで止まるようにした。新しい文書の評価を始めず、済んだ文書の分を取り込んでから終了コード 76 で終わり、同じ `--run-id` で残りから再開できる。止まった理由と済んだ文書の数は、worktree では取り込みの commit に、in-place では `exec/stops/` に残る。2 回目の合図では直ちに終わる（PJR-GWQJ）。区分「変更」: `exec stop` の対象を 2 つ以上同時に指定したときのエラーを「Use only one of --track, --queue and --grade」に改めた（PJR-GWQJ）。"],"validations":[{"command":"npx tsc -b","status":"passed","summary":"型エラーなし（src・tests・tools）"},{"command":"npx eslint src/grade/run.ts src/grade/interruption.ts src/exec/grade-stop.ts src/exec/stop-request.ts src/exec/stop-command.ts src/exec/run/agent-timeout.ts src/exec/run/agent.ts src/shared/agent-plan.ts src/specdojo.ts tests/src/grade tests/src/exec/stop-request.test.ts tests/src/exec/run/agent-timeout.test.ts","status":"passed","summary":"0 errors。既存の max-lines-per-function の warning 2 件（runWithRetry・runGradeUnlocked）のみ"},{"command":"npx vitest run -c vitest.unit.config.ts tests/src/grade/interruption.test.ts tests/src/grade/integration-message.test.ts tests/src/exec/stop-request.test.ts tests/src/exec/run/agent-timeout.test.ts","status":"passed","summary":"4 files, 43 tests passed"},{"command":"npx vitest run -c vitest.integration.config.ts tests/src/grade tests/src/exec/run/agent-timeout.integration.test.ts","status":"passed","summary":"5 files, 26 tests passed（run-stop・run-worktree を含む）"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-gwqj-grade-run-stop-signal.md docs/ja/specdojo/guides/exec-operation-guide.md docs/ja/specdojo/references/command-reference.md","status":"passed","summary":"0 issues in 3 files"},{"command":"npx prettier --check src tests/src/grade tests/src/exec/stop-request.test.ts tests/src/exec/run/agent-timeout.test.ts","status":"passed","summary":"All matched files use Prettier code style（変更した Markdown も prettier --write 済み）"},{"command":"npm run validate:history-links","status":"passed","summary":"変更した個票を含め、違反なし"}]}
+</specdojo_executor_evidence>
+
+途中で止まったまま残っていたコマンドは、10 分の上限で打ち切られて終わりました。このコマンドの書き換え用の Python が後から動いて `src/exec/stop-request.ts` を変えていないか確かめました。grade 対応の変更はそのまま残っており、型チェック（`npx tsc -b`）もエラーなしで通ったので、影響はありません。このコマンドは打ち切られたまま、もう一度は流しません。前回の報告（評価の結果）はそのまま有効です。

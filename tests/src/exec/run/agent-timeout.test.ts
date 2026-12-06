@@ -64,6 +64,13 @@ describe("usesAgentProcessGroup", () => {
   it("keeps an agent without a limit in the runner's process group", () => {
     expect(usesAgentProcessGroup(undefined)).toBe(false);
   });
+
+  it.skipIf(process.platform === "win32")(
+    "gives an abortable agent its own process group so the abort reaches its descendants",
+    () => {
+      expect(usesAgentProcessGroup(undefined, new AbortController().signal)).toBe(true);
+    },
+  );
 });
 
 describe("waitForAgentExit", () => {
@@ -112,6 +119,30 @@ describe("waitForAgentExit", () => {
     await vi.advanceTimersByTimeAsync(100);
 
     expect(await pending).toEqual({ exitCode: null, timedOut: true });
+  });
+
+  it("sends SIGTERM when the caller aborts and settles as aborted, not timed out", async () => {
+    const child = fakeChild();
+    const controller = new AbortController();
+    const pending = waitForAgentExit(child, undefined, { signal: controller.signal });
+
+    controller.abort();
+    expect(child.signals).toEqual(["SIGTERM"]);
+    child.emit("close", null);
+
+    expect(await pending).toEqual({ exitCode: null, timedOut: false, aborted: true });
+  });
+
+  it("stops an agent at once when the signal was aborted before the wait", async () => {
+    const child = fakeChild();
+    const controller = new AbortController();
+    controller.abort();
+
+    const pending = waitForAgentExit(child, undefined, { signal: controller.signal });
+    child.emit("close", null);
+
+    expect(child.signals).toEqual(["SIGTERM"]);
+    expect(await pending).toEqual({ exitCode: null, timedOut: false, aborted: true });
   });
 
   it("reports a spawn error without treating it as a timeout", async () => {
