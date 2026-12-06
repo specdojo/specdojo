@@ -40,14 +40,26 @@ PJR-AV74（B1）で見つかった BRK-03 の残り。`tools/lint-changed.mjs`�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                          | 担当 | 状態 | メモ                                                                                                                            |
+| --- | ------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | サブコマンドの実装を `packages/docs-lint/src` へ置く          | DEV  | done | `changed`・`mermaid`・`d2` を bin に追加                                                                                        |
+| 2   | `packages/*/package.json` の依存・`exports` の更新            | DEV  | done | オーケストレーターが `mermaid` 12.3.0・`markdown-it` を反映済み。docs-site は docs-lint に依存させず、`D2_VERSION` は両方に置く |
+| 3   | `tools/lint-*.mjs` を薄い入口へ、テスト・README・設定案の記述 | DEV  | done | 入口・テスト・README・設定案を実施。sandbox では `npm install` が拒否され、mermaid を実行するテストは親の検証で確かめる         |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `tools/lint-changed.mjs`・`lint-mermaid.mjs`・`lint-d2.mjs` を、`specdojo-docs-lint` の `changed`・`mermaid`・`d2` を呼ぶ薄い入口に変えた。`tools/glob-markdown-files.mjs`・`mermaid-parse-worker.mjs`・`mermaid-parse-loader.mjs` は docs-lint 側へ移ったので削除した。
+- テストの参照先を新しい場所へ直し、単体テスト `tests/packages/docs-lint/docs-lint-subcommands.test.ts` を置いた（引数・対象の選び方・終了コード、`D2_VERSION` の一致、mermaid の版が docs-site の解決版と一致）。
+- `npm pack ./packages/docs-lint --dry-run` で、サブコマンドの実装と型宣言が `src` として入ることを確かめた。サブコマンドは bin から使うため `exports` は足さない。
+- README にサブコマンドの使い方を書いた。
+- mermaid の parse には描画用の設定を渡さない。`packages/docs-lint/src/mermaid-config.json`（`{}` の仮置き）は使わなくなったが、権限で削除できなかったため手で消す。
+
+### 5.1. 設定の案（PJR-AV74 の書き直し）
+
+- `pipeline.parent_validations` の検査は、`specdojo-specdojo` 側の scripts（`lint:md:changed`・`lint:fm:changed`・`lint:mermaid`・`lint:d2`）が `specdojo-docs-lint changed md`・`changed fm`・`mermaid`・`d2` を呼ぶ形に対応づける。
+- `specdojo-specdojo` 側に `tools/lint-*.mjs` は置かず、scripts から `specdojo-docs-lint` を直接呼ぶ。
+- root の `package.json` の scripts も同じく直接呼ぶ案とし、この task では変えない。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 派生元は PJR-AV74（B1）。
