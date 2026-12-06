@@ -105,3 +105,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_8d1566a774574d2a9637dbaf5f1393ee
+- v: 1
+  id: reg_84171886cab44231b0e200b0977e1316
+  ts: "2026-12-06T04:39:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run --register（worktree）で実装。ヘルプ・統合テスト・文書・他の入口の表を確かめ、BPS の再 grade 2 回で 1 回の取り込みと本体が clean のままであることを実運用で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: grade run に --worktree・--in-place と run.grade_execution を足し、worktree では結果を 1 回で取り込むようにした。prj-0001 は worktree を既定にした。中断の合図での取り込みは PJR-GWQJ で追う
+  previous_event_id: reg_977ffeed172a45df9152354d4f35b874
