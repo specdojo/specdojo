@@ -1,0 +1,26 @@
+2 回目の作業を今の develop の上でやり直しました。前回の 2 回目の run（20261206T133254Z-a22cac2c）が出した変更は、統合で `plan-result-lifecycle-guide.md` が PJR-0E58 の変更と衝突し、develop に入っていませんでした。親の全件検証（test-unit・test-integration・typecheck・lint）はまだ結果が出ていません。
+
+**直したこと**
+- **`exec move-events`（`src/exec/move-events.ts`）**: exec-events の専用ブランチ（`sync`・`register_sync`）を有効にした project では、統合ブランチから流しても、専用ブランチを checkout した worktree で移して stage します。専用ブランチの上で流したときは、その場で移します。
+- **止まる場合**: 専用ブランチの worktree が無いときは何も移さず、worktree を作るコマンド（`register branch-push --sync exec-events`）を示して終了コード 1 で止まります。rebase が止まっているときも同じく止まります。
+- **案内の文言**: 「その worktree で commit し、`branch-push` で送り、統合ブランチで `register branch-merge` で取り込む」に直しました。
+- **入口（`migrate-records.js`）**: PJR-0E58 で入った形のまま変えていません。PJR-0E58 のテストは変更なしで通りました。
+- **ふるまいの変更**: 専用ブランチの設定が解決できないとき（remote が無いなど）は、統合ブランチで移さずに止まるようにしました。以前は案内を出さずに統合ブランチで移していました。
+
+**テスト**
+- 新しく `tests/src/exec/move-events-sync.integration.test.ts` を作りました。worktree が無いと止まって何も変えないこと、統合ブランチから流すと専用ブランチの worktree にだけ改名が stage されること、`register branch-guard --staged` が通ることを確かめます。commit・`branch-push`・`branch-merge` で統合ブランチに新しい置き場が入って検査が通ること、もう一度流すと 0 件になること、専用ブランチの上ではその場で移すことも確かめます。
+- `tests/src/exec/move-events.test.ts` の案内の文言の期待値を直しました。
+
+**文書**
+- `plan-result-lifecycle-guide.md` の「専用ブランチを有効にした project」では、入口の手順の中に `exec move-events` の道を足し、1 つの手順にしました。
+- `record-event-versioning-guide.md` と `command-reference.md` にも同じ内容を書きました。
+- 個票の作業内容と対応結果を、今回の実施内容に合わせて直しました。
+
+**検証**
+- 対象の 4 ファイル（move-events の単体テスト、統合テスト 2 本、migrate-records の統合テスト）は vitest で 19 件すべて通りました。
+- 変えた Markdown 4 ファイルは markdownlint で 0 件、`validate:history-links` も通りました。
+- cspell はコマンドに承認が必要だったため流していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の作業（前回の run は統合で plan-result-lifecycle-guide.md が PJR-0E58 の変更と衝突し、develop に入らなかった）を今の develop の上でやり直した。exec move-events は、専用ブランチを有効にした project では専用ブランチの worktree で移して stage する。worktree が無いときや rebase が止まっているときは何も移さずに止まる。案内の文言を直し、sync の統合テストを足した。ガイド 2 本・コマンドリファレンス・個票を更新した。親の全件検証の結果はまだ出ていない。","handoff":["2 回目の最初の run（20261206T133254Z-a22cac2c）は、統合で plan-result-lifecycle-guide.md が PJR-0E58 と衝突して取り込まれなかった。今回は今の develop の上でやり直した。記録の移行の入口（`migrate-records.ts`）は PJR-0E58 の形のまま変えておらず、そのテストも変更なしで通る。","`exec move-events` は、専用ブランチの設定が解決できないとき（remote が無いなど）に統合ブランチで移さずに止まるようにした（以前は案内なしで統合ブランチで移していた）。レビューでこのふるまいの変更を確かめてほしい。","cspell はコマンドに承認が必要だったため、この sandbox では流していない。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/exec/move-events-sync.integration.test.ts tests/src/exec/move-events.integration.test.ts","status":"passed","summary":"2 files, 6 tests passed"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/exec/move-events.test.ts","status":"passed","summary":"8 tests passed"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/migrations/migrate-records.integration.test.ts","status":"passed","summary":"5 tests passed (PJR-0E58 のテストと両立)"},{"command":"npx markdownlint-cli2 <changed md files>","status":"passed","summary":"4 files, 0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0"},{"command":"npx cspell --no-progress src/exec/move-events.ts tests/src/exec/move-events-sync.integration.test.ts tests/src/exec/move-events.test.ts","status":"not_run","summary":"sandbox でコマンドに承認が必要で実行できなかった"}]}
+</specdojo_executor_evidence>
