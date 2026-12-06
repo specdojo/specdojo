@@ -1,0 +1,27 @@
+schema を v2 に上げるときの規則を、新しい標準 `specdojo:schema-versioning-standard` に書き、個票の作業内容と対応結果を埋めました。`prettier` と `markdownlint-cli2` は、この 2 ファイルでエラーなしでした。test-unit・test-integration・typecheck は流していません。親の検証で確かめてください。個票の作業内容の表では、この 1 行(行 4)だけ `open` に残しています。
+
+変更したファイルは次の 2 つです。
+
+- `docs/ja/specdojo/standards/schema-versioning-standard.md`(新規、`draft`)に、完了条件の項目を書きました。
+  - 上げる条件(互換を壊す変更の例)
+  - `v1` を残す期間(`v2` を出す minor から 2 つ後の minor まで)と読み方
+  - 文書と YAML の `$schema` の書き替え
+  - 移行のお知らせ(`templates/notices/`)と `specdojo update` の扱い
+  - 互換を壊さない変更(任意キーの追加など)を `v1` のまま行う規則と、判断の表
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-ayqn-schema-version-policy.md`(個票)に、確認結果と CHANGELOG の記載事項を書きました。
+
+検査が `$schema` の版で schema を選ぶかを今の実装で確かめた結果は、次のとおりです。
+
+- **YAML データファイル:** 先頭の modeline のパスをそのまま使います。`v2` のパスを書けばそのまま検査され、足りない処理はありません。
+- **Markdown の frontmatter:** 文書内に `$schema` はなく、`.remarkrc.yaml` の `schemaRules`(glob と `v1` のパスの固定の対応)で選びます。文書側の宣言で版を選ぶ処理はありません。
+- **コード内の固定参照:** `src/schedule`、`src/grade`、`src/catalog/plan.ts`、`src/register/events.ts`、`src/devcontainer/scaffold.ts`、`package.json` が `schemas/v1/` を直書きしています。
+
+`v2` を足すときに足りない処理として、todo の案を 3 つ個票に書きました。
+
+- 置き場の版を 1 か所にまとめる。
+- 文書の版の宣言と、検査側の選択処理を作る。
+- `doctor` に `v1` の参照の残りを報告させる。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"schema 版管理標準 specdojo:schema-versioning-standard を新設し、個票の作業内容・対応結果(検査の版選択の確認、todo 案、CHANGELOG 事項)を記入した。","handoff":["検査の版選択: YAML は modeline のパスをそのまま使う。Markdown frontmatter は .remarkrc.yaml の schemaRules の固定対応で選ぶ。v2 を足すときは、版の置き場の一元化・frontmatter の版宣言と選択処理・doctor による v1 参照の残りの検出が必要(todo 案は個票の対応結果に記載)。","CHANGELOG の追加候補: schema の版を上げる条件と移行の規則を定める標準 specdojo:schema-versioning-standard を追加した(PJR-AYQN)。CHANGELOG 本体は編集していない。","個票の作業内容の行 4(test-unit・test-integration・typecheck)は親の検証で確かめるため open のまま残した。","標準は draft のまま。ready への昇格は人間が行う。"],"validations":[{"command":"npx prettier --write docs/ja/specdojo/standards/schema-versioning-standard.md docs/ja/projects/prj-0001/controls/project-register/pjr-ayqn-schema-version-policy.md","status":"passed","summary":"整形済み"},{"command":"npx markdownlint-cli2 docs/ja/specdojo/standards/schema-versioning-standard.md docs/ja/projects/prj-0001/controls/project-register/pjr-ayqn-schema-version-policy.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"not_run","summary":"個票は wikilink のみで Markdown リンクを使っていない。実行はしていない。"}]}
+</specdojo_executor_evidence>
