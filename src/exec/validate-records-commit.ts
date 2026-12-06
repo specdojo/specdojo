@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { gitEnvironment } from "../shared/git-environment.js";
+import { checkExecEventRecord, EXEC_EVENTS_SUBDIRECTORY } from "./event-records.js";
 import { type RecordLayoutIssue, validateRunRecordLayout } from "./validate-records.js";
 
 // commit の tree を対象に配置を検査する（PJR-1ZQK）。作業ツリーの検査は、ローカルにしかない
@@ -85,6 +86,38 @@ function materialize(root: string, entries: readonly TreeEntry[], contents: Map<
     if (entry.mode === "120000") symlinkSync("missing-symlink-target", target);
     else writeFileSync(target, contents.get(entry.path) ?? "", "utf8");
   }
+}
+
+/** Checks the exec events in the tree of `commit` with the same rules as the working tree. */
+export function validateExecEventRecordsAtCommit(options: {
+  repoRoot: string;
+  executionPath: string;
+  commit: string;
+}): RecordLayoutIssue[] {
+  const repoRoot = resolve(options.repoRoot);
+  const eventsPath = relative(
+    repoRoot,
+    resolve(options.executionPath, EXEC_EVENTS_SUBDIRECTORY),
+  ).replaceAll("\\", "/");
+  const commit = git(repoRoot, [
+    "rev-parse",
+    "--verify",
+    "--end-of-options",
+    `${options.commit}^{commit}`,
+  ]).trim();
+  const entries = listTree(repoRoot, commit, [eventsPath])
+    .filter(
+      (entry) =>
+        entry.type === "blob" &&
+        entry.mode !== "120000" &&
+        entry.path.toLowerCase().endsWith(".json"),
+    )
+    .sort((a, b) => a.path.localeCompare(b.path));
+  const blobs = readBlobs(
+    repoRoot,
+    entries.map((entry) => entry.object),
+  );
+  return entries.flatMap((entry, index) => checkExecEventRecord(entry.path, blobs[index] ?? ""));
 }
 
 export function validateRunRecordLayoutAtCommit(options: {

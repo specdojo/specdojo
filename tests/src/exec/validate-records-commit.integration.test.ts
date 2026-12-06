@@ -3,7 +3,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { validateRunRecordLayoutAtCommit } from "../../../src/exec/validate-records-commit.js";
+import {
+  validateExecEventRecordsAtCommit,
+  validateRunRecordLayoutAtCommit,
+} from "../../../src/exec/validate-records-commit.js";
 import { gitEnvironment } from "../../../src/shared/git-environment.js";
 import { runRecordPaths } from "../../../src/shared/run-records.js";
 
@@ -148,6 +151,37 @@ describe("validateRunRecordLayoutAtCommit", () => {
     f.git("commit", "-q", "-m", "lock");
 
     expect(f.check().map((issue) => issue.reason)).toContain("lock-not-ignored");
+  });
+
+  it("checks the committed event contents, not the working tree", () => {
+    const f = fixture();
+    const name = "20261201T000000Z_indie_T-A-doc-010_claim_0011aabb.json";
+    const event = { v: 1, ts: "2026-12-01T00:00:00Z", type: "claim", task_id: "T-A-doc-010" };
+    const eventPath = join(f.executionPath, "exec", "events", name);
+    f.write(eventPath, JSON.stringify(event));
+    f.git("add", "-A");
+    f.git("commit", "-q", "-m", "event without by and msg");
+    const broken = f.git("rev-parse", "HEAD");
+    f.write(eventPath, JSON.stringify({ ...event, by: "indie", msg: "start" }));
+    f.git("add", "-A");
+    f.git("commit", "-q", "-m", "fixed event");
+    f.write(eventPath, "{");
+
+    const check = (commit: string) =>
+      validateExecEventRecordsAtCommit({
+        repoRoot: f.root,
+        executionPath: f.executionPath,
+        commit,
+      });
+
+    expect(check(broken)).toEqual([
+      expect.objectContaining({
+        path: `execution/exec/events/${name}`,
+        reason: "invalid-event",
+        message: expect.stringContaining("must have required property 'by'"),
+      }),
+    ]);
+    expect(check("HEAD")).toEqual([]);
   });
 
   it("rejects an unknown revision with its name", () => {

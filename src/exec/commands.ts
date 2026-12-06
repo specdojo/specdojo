@@ -106,8 +106,12 @@ import type { ExecEventType, ExecEventV1, StateSnapshot } from "./types.js";
 import { buildInitialStateFromStrategy } from "./schedule/initial.js";
 import { registerExecWatchCommand } from "./watch-command.js";
 import { registerExecWorktreeCommands } from "./worktree-command.js";
+import { validateExecEventRecords } from "./event-records.js";
 import { validateRunRecordLayout } from "./validate-records.js";
-import { validateRunRecordLayoutAtCommit } from "./validate-records-commit.js";
+import {
+  validateExecEventRecordsAtCommit,
+  validateRunRecordLayoutAtCommit,
+} from "./validate-records-commit.js";
 import { checkReleaseWithRunSafety } from "./release-safety.js";
 
 export function printExecPaths(opts: { project?: string }): void {
@@ -258,7 +262,11 @@ export function registerExecCommands(program: Command): void {
       "project",
     ),
   );
-  vcmd.option("--records-only", "Check only run record layout and runtime lock exclusion", false);
+  vcmd.option(
+    "--records-only",
+    "Check only run record layout, exec event schema and file names, and runtime lock exclusion",
+    false,
+  );
   vcmd.addOption(
     new Option("--schedule-only", "Check only schedule and events (used before running tasks)")
       .default(false)
@@ -296,8 +304,14 @@ export function registerExecCommands(program: Command): void {
           };
           const issues =
             typeof opts.commit === "string"
-              ? validateRunRecordLayoutAtCommit({ ...layoutOptions, commit: opts.commit })
-              : validateRunRecordLayout(layoutOptions);
+              ? [
+                  ...validateRunRecordLayoutAtCommit({ ...layoutOptions, commit: opts.commit }),
+                  ...validateExecEventRecordsAtCommit({ ...layoutOptions, commit: opts.commit }),
+                ]
+              : [
+                  ...validateRunRecordLayout(layoutOptions),
+                  ...validateExecEventRecords(layoutOptions),
+                ];
           for (const issue of issues)
             process.stdout.write(`ERROR: ${issue.path}: [${issue.reason}] ${issue.message}\n`);
           if (!issues.length)

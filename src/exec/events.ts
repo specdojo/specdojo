@@ -310,7 +310,8 @@ export function checkpointEventPaths(
   return eventPaths.filter((path): path is string => !!path);
 }
 
-function readEventFilesFromDirectory(dir: string): { path: string; event: ExecEventV1 }[] {
+/** Reads and orders the events of one directory the same way task state is folded. */
+export function readEventFilesFromDirectory(dir: string): { path: string; event: ExecEventV1 }[] {
   const files = listFilesRecursive(dir).filter((p) => extname(p).toLowerCase() === ".json");
 
   const items: { path: string; event: ExecEventV1 }[] = [];

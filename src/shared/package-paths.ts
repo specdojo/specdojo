@@ -13,6 +13,12 @@ function moduleRelativePackageRoot(): string {
   return path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 }
 
+// 実行中の CLI 自身の package root。CLI が書く記録の schema など、kata ではなく CLI の版に
+// 結び付く配布物はここから読む（SPECDOJO_PACKAGE_ROOT の差し替えを受けない）。
+export function specdojoCliPackageRootDir(): string {
+  return moduleRelativePackageRoot();
+}
+
 export function specdojoPackageRootDir(): string {
   const override = process.env.SPECDOJO_PACKAGE_ROOT;
   if (override && override.trim() !== "") return path.resolve(override);
