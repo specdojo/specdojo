@@ -1,0 +1,14 @@
+PJR-9KF7 の個票 `pjr-9kf7-contracts-inventory.md` の作業内容と対応結果を書き込みました。文書・設定・`src` は変更していません。
+
+- **約束ごとの一覧:** 設定、文書の frontmatter、登録簿の個票と event、実行記録の置き場、CLI、`.specdojo/doc-index.json`、型（kata）の ID と eject の形を表にしました。各行に、schema や検査コマンドの有無、移行の道、安定か試しかの案と理由を付けています。
+- **形を確かめる手段・移行の道の不足:** `doc-index.json` には schema がありません。個票の節見出しと event も形を確かめる手段か移行の道が弱いと書きました。
+- **互換の名前:** `register_sync` を含む 10 項目を洗い出しました。外す案・残す案と、外したときの移行の道を付けています。方針の案は、設定の互換は外して案内付きエラーにし、読み込みの互換は読むだけで残す、です。
+- **英語の文書の構造:** 案 A〜C に利点と欠点を付けました。現状の数は、`docs/en` が 36 件（md 35 件、`.gitkeep` 1 件）、`docs/ja/specdojo` が md 443 件です。推奨は案 A で、日本語を正本にし、`kata_locale` で解決する今の仕組みを続けます。v0.20.0 の範囲は、入口の文書に `references` と `guides` の主要なものを足した範囲です。
+
+件数の内訳（rulebooks 115 など）は `ls` の行数から数えた概数です。個票の「関連ドキュメント」の参照は `[[id]]` ではなくバッククォートで書いています。
+
+`npx prettier --write` と `npx markdownlint-cli2` はこの個票に対して実行し、markdownlint は指摘 0 件でした。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"個票 pjr-9kf7-contracts-inventory.md の作業内容と対応結果を記入した。約束ごとの一覧、互換の名前の洗い出し、英語の文書の構造の案（3 案、推奨は案 A）を含む。文書・設定・src は変更していない。","handoff":["結果は個票の対応結果に記載済み。PJR-XFVY で、(1) doc-index・個票の節見出し・event の schema を足すか experimental で公表するか、(2) register_sync と旧設定の経路を v0.20.0 で外すか、(3) 英語の範囲を最小・標準・拡張のどれにするか、を決める。","文書数は ls の行数から数えた概数（rulebooks 115、samples 115、templates 85 など）。確定値が要る場合は再集計する。","個票の関連ドキュメントは wikilink ではなくバッククォートの仮置きで書いた。"],"validations":[{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-9kf7-contracts-inventory.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-9kf7-contracts-inventory.md","status":"passed","summary":"個票を整形した"}]}
+</specdojo_executor_evidence>
