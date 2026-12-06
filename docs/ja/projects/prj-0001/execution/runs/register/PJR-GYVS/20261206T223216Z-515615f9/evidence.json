@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-GYVS",
+  "run_id": "PJR-GYVS-20261206T223216Z-515615f9",
+  "stage": {
+    "role": "executor",
+    "actor": "neon-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T22:33:33.449Z",
+    "completed_at": "2026-12-06T22:36:30.359Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": ".gitignore",
+      "status": "M"
+    },
+    {
+      "path": ".prettierignore",
+      "status": "M"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "status": "M"
+    },
+    {
+      "path": "LICENSE",
+      "status": "M"
+    },
+    {
+      "path": "docs/en/specdojo/.gitkeep",
+      "status": "D"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-gyvs-pre-split-cleanup.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/README.md",
+      "status": "D"
+    },
+    {
+      "path": "packages/docs-lint/LICENSE",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/LICENSE",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/package.json",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": ".gitignore",
+      "status": "M"
+    },
+    {
+      "path": ".prettierignore",
+      "status": "M"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "status": "M"
+    },
+    {
+      "path": "LICENSE",
+      "status": "M"
+    },
+    {
+      "path": "docs/en/specdojo/.gitkeep",
+      "status": "D"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-gyvs-pre-split-cleanup.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/README.md",
+      "status": "D"
+    },
+    {
+      "path": "packages/docs-lint/LICENSE",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/LICENSE",
+      "status": "M"
+    },
+    {
+      "path": "packages/docs-site/package.json",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 10,
+    "summary": ".gitignore                                         | 11 ----\n .prettierignore                                    |  7 +-\n .vscode/settings.json                              | 14 +---\n LICENSE                                            |  2 +-\n docs/en/specdojo/.gitkeep                          |  1 -\n .../project-register/pjr-gyvs-pre-split-cleanup.md | 45 +++++++++++--\n docs/ja/projects/prj-0001/execution/README.md      | 75 ----------------------\n .../20261206T223216Z-515615f9/pipeline-state.json  | 10 +--\n packages/docs-lint/LICENSE                         |  2 +-\n packages/docs-site/LICENSE                         |  2 +-\n packages/docs-site/package.json                    |  5 +-\n 11 files changed, 58 insertions(+), 116 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write .vscode/settings.json packages/docs-site/package.json docs/ja/projects/prj-0001/controls/project-register/pjr-gyvs-pre-split-cleanup.md",
+      "status": "passed",
+      "summary": "変更した JSON および Markdown ファイルを整形しエラーなしで完了"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "全履歴リンク検証を通過（終了コード 0）"
+    },
+    {
+      "source": "executor",
+      "command": "node --import tsx src/specdojo.ts catalog validate",
+      "status": "passed",
+      "summary": "カタログ検証を通過（終了コード 0）"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)",
+      "reason": "skipped by change type: no changed file matches paths ({src,tests,tools,packages}/**/*.{ts,js,mjs,cjs}, eslint.config.js)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm\n\n---\nspecdojo:\n  id: prj-0001:pjr-gyvs-pre-split-cleanup\n  type: project\n  status: draft\n  rulebook: specdojo:pjr-rulebook\n  part_of:\n    - prj-0001:pjr-index\n  item_type: todo\n  item_status: open\n  priority: medium\n  difficulty: easy\n  owner: DEV\n  registered_at: \"2026-12-06T22:17:15Z\"\n  due_on: \"2026-12-08\"\n  derived_from:\n    - PJR-R2R4\n---\n\n# PJR-GYVS 移す前の掃除をする（個人用の自動承認の設定・古いファイル・ignore の残骸）\n\n## 1. 概要\n\nPJR-R\n… output omitted …\npm run test:unit`・`npm test` 相当は親検証（`parent_validations`）にて確認する。\n\n### 成果物\n\n- `.vscode/settings.json`\n- `.gitignore`\n- `.prettierignore`\n- `LICENSE`\n- `packages/docs-lint/LICENSE`\n- `packages/docs-site/LICENSE`\n- `packages/docs-site/package.json`\n- 削除: `docs/en/specdojo/.gitkeep`、`docs/ja/projects/prj-0001/execution/README.md`\n\n### 残課題\n\n- なし\n\n## 6. 関連ドキュメント\n\n- \\[\\[prj-0001:pjr-r2r4-pre-split-audit|PJR-R2R4 3 つのリポジトリへ分ける前に、構造・名前・体裁・入れてはいけないものの見落としを洗い出す]]: 監査元（SEC-01・NAM-02・POL-06・OTH-03）"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md\n> node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint '**/*.md'"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm\n> node packages/docs-lint/bin/specdojo-docs-lint.js remark \"docs/**/*.{md,mdx}\" --quiet --frail\n\n\n\u001b[4m\u001b[33mdocs/ja/projects/prj-0001/controls/project-register/pjr-xfvy-stable-contracts-before-v020.md\u001b[39m\u001b[24m\n44:1-44:10 \u001b[33minfo\u001b[39m \u001b[1m未反映の \u001b[36m`_CONTEXT_:`\u001b[39m が残っています。draft で指示を本文へ反映し、元の指示を result に記録してください。\u001b[22m unresolved-context context-marker"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 9010 file(s), 135 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 109 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 9010 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)",
+      "reason": "skipped by change type: no changed file matches paths (docs/ja/specdojo/**, docs/specdojo/**)"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: packages/docs-lint/LICENSE, packages/docs-site/LICENSE, packages/docs-site/package.json): exit 0: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.\n… output omitted …\n\":\"yaml-pages-build\",\"duration_ms\":2016,\"event_loop_delay_max_ms\":3}\n{\"event\":\"worktree-operation-timing\",\"at\":\"2026-12-06T22:38:07.956Z\",\"operation\":\"fixture\",\"duration_ms\":2,\"event_loop_delay_max_ms\":0}\n{\"event\":\"worktree-operation-timing\",\"at\":\"2026-12-06T22:38:07.959Z\",\"operation\":\"fixture\",\"duration_ms\":15,\"event_loop_delay_max_ms\":0}\nInva…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "non-code file changed under a source root: packages/docs-lint/LICENSE, packages/docs-site/LICENSE, packages/docs-site/package.json"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (non-code file changed under a source root: packages/docs-lint/LICENSE, packages/docs-site/LICENSE, packages/docs-site/package.json): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-GYVS\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (75 tests) 314ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":314}\n[p\n… output omitted …\nts.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-repo-resolver-Wmn5L9/other). Operations using this repository will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect t…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "non-code file changed under a source root: packages/docs-lint/LICENSE, packages/docs-site/LICENSE, packages/docs-site/package.json"
+      }
+    }
+  ],
+  "final_message": "SEC-01・NAM-02・POL-06・OTH-03 の事前掃除を完了し、個票の作業内容・対応結果・関連ドキュメントを更新した。",
+  "completion_status": "complete",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-GYVS/20261206T223216Z-515615f9/executor.log",
+      "bytes": 3376,
+      "truncated": false
+    }
+  ]
+}
