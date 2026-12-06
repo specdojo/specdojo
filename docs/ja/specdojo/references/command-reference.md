@@ -481,7 +481,7 @@ npm run validate:schema:file -- \
 | `--force`         | 既存の `sch-track-<track>.yaml` を上書きする |
 | `--dry-run`       | 生成予定を確認する                           |
 
-`--track` で指定した `sch-track-<track>.yaml` だけを生成・上書きします。プロジェクト共通の `sch-milestones.yaml` は、同じ `schedule_path` にある全 `sch-strategy-*.yaml` から再構築するため、指定外 track のマイルストーンも保持されます。既存 ID の表示順は維持し、新規 ID は末尾へ追加します。全 strategy のいずれかが不正、project ID が不一致、またはマイルストーン ID が重複している場合は、生成物を書き込まずに停止します。
+`--track` で指定した `sch-track-<track>.yaml` だけを生成・上書きします。プロジェクト共通の `sch-milestones.yaml` は、同じ `schedule_path` にある全 `sch-strategy-*.yaml` から再構築するため、指定外 track のマイルストーンも保持されます。既存 ID の表示順は維持し、新規 ID は末尾へ追加します。全 strategy のいずれかが不正、project ID が不一致、またはマイルストーン ID が重複している場合は、生成物を書き込まずに停止します。strategy の `scope.catalogs` と `include_kinds` から成果物が 1 件も出ない場合も、空の track を書かずに終了コード 1 で停止します。
 
 Schedule設計の詳細は [Schedule設計ガイド](../guides/schedule-design-guide.md) を参照します。
 
@@ -778,6 +778,8 @@ kata authoring は register 専用です。Schedule の task は対象成果物�
 | `exec plan`             | plan だけを生成する                                                                                                                                                                                        | `specdojo exec plan --project prj-0001 --task <task-id>`                                                |
 | `exec archive`          | `--delete` で plan を削除する。保存操作（`--delete` なし）は非推奨・無作用                                                                                                                                 | `specdojo exec archive --project prj-0001 --task <task-id> --delete`                                    |
 | `exec shorten-run-dirs` | 項目 ID を繰り返す run のディレクトリを `<UTC>-<rand>` へ移し、記録の中のパスを書き換える。専用ブランチの範囲（exec のイベント）は書き換えず、読むときに読み替える（`--dry-run` で件数と最長のパスを示す） | `specdojo exec shorten-run-dirs --project prj-0001 --dry-run`                                           |
+
+カタログの成果物を対象にする plan（`exec plan --task`・`exec run` の schedule のタスク）は、`local_id` がカタログで見つからない場合、plan を書かずに終了コード 1 で停止します。`repos` で宣言したリポジトリの成果物（カタログのパスが `<repo>:<path>`）は、plan と result の `targets` を `<repo>:<path>` にし、evidence と commit も同じリポジトリで扱います（[[specdojo:specdojo-config-reference|SpecDojo設定リファレンス]] の `repos` を参照）。
 
 `exec archive`（`--delete` なし）と `exec run --archive-on-success` は、無作用であることと、指定しなくても実行記録が通常の run ディレクトリに残ることを標準エラー出力で警告します。引数の受け付けと既存の処理結果は維持します。`exec archive --delete` は警告なしで plan だけを削除し、result は残ります。記録の保管期間は変わりません。
 
@@ -1130,7 +1132,7 @@ specdojo exec watch --project prj-0001 --event stalled,cleared --state waiting,d
 
 `grade` は kata（rulebook / recipe / sample / template）または成果物を、review と同じ共通 viewpoint・category rubric で継続評価します。agent に直接ファイル探索やスコア計算をさせず、plan 生成と反映を分離します。guide・philosophy・standard・reference は `--target deliverable --path <document.md>` で評価します。これらはカタログにも Kata の置き場にもないため、自動探索では選ばれず、`--path` で明示します。
 
-評価結果の正本は YAML サイドカーに保存します。本リポジトリの文書は `<execution_path>/grade/results/<文書 ID>.yaml`、`project.repos` に宣言したリポジトリの文書は `<execution_path>/grade/results/<repo 名>/<文書 ID>.yaml` です。ファイル名では ID の `:` を `.` に置き換え、`<repo 名>` には `repos[].name`（`--source <repo>:<path>` と同じ名前）を使います。同じ ID の文書が別のリポジトリにあっても、保存先と前回結果の読み込みを分離します。`grade plan`、`apply`、`run` の再開、結果表示・検証・翻訳、dashboard はこの配置を使います。本リポジトリの既存結果は従来の場所で読み取れます。旧配置の直下に保存されたプロダクトリポジトリの結果は自動では流用せず、再評価してリポジトリ別の結果を作成します。
+評価結果の正本は YAML サイドカーに保存します。本リポジトリの文書は `<execution_path>/grade/results/<文書 ID>.yaml`、`project.repos` に宣言したリポジトリの文書は `<execution_path>/grade/results/<repo 名>/<文書 ID>.yaml` です。ファイル名では ID の `:` を `.` に置き換え、`<repo 名>` には `repos[].name`（`--source <repo>:<path>` と同じ名前）を使います。同じ ID の文書が別のリポジトリにあっても、保存先と前回結果の読み込みを分離します。`grade plan`、`apply`、`run` の再開、結果表示・検証・翻訳、dashboard はこの配置を使います。カタログの成果物が `<repo>:<path>` の場合も、探索した文書をそのリポジトリで読み、結果は同じリポジトリ別の保存先に記録します。`--path` も `<repo>:<path>` を受け付けます。本リポジトリの既存結果は従来の場所で読み取れます。旧配置の直下に保存されたプロダクトリポジトリの結果は自動では流用せず、再評価してリポジトリ別の結果を作成します。
 
 `grade run` は npm package から利用でき、`list` と同じ対象選択、文書ごとの plan 生成、agent 実行、marker の機械変換と `apply` を単段で実行します。成果物を `--target deliverable` で評価するには、対象 project に `catalog_path` を設定する必要があります。`viewpoints_path` 未設定時は同梱の `specdojo:pm-review-viewpoints` を使います。
 
@@ -1138,6 +1140,8 @@ specdojo exec watch --project prj-0001 --event stalled,cleared --state waiting,d
 | ------------ | ----------------------------------------------------- |
 | `grade list` | 選択した文書のパスを1行1件で出力し、plan は保存しない |
 | `grade run`  | 文書ごとに評価と反映を実行し、同じ run を再開する     |
+
+`grade list`・`grade run` などの対象選択は、`--path`・`--kata` を指定せずにカタログ（`--target deliverable`）または `docs/ja/specdojo/` の型（`--target kata`）から探した対象が 0 件の場合、終了コード 1 で停止します。カタログのパスが解決しない、宣言したリポジトリが手元に無いなどの設定の誤りを、評価する文書が無い成功と区別するためです。`--changed-only` などの絞り込みで 0 件になる場合は従来どおり成功です。
 
 `grade run` は、完了した文書と失敗した文書が混在すると終了コード 2、完了した文書がなく失敗した場合は 1 で終わります。agent が rate limit を返した場合は、その文書を未完了のまま残して直ちに終了コード 75 で止まり、同じ `--run-id` の再実行で再開します。`--fallback-by <nickname>` を指定すると、`--by`（未指定時は自動選択）の評価者が rate limit になった時点で、同じ run ID のまま、その文書と残りの文書を代わりの評価者で続けます。代わりの評価者は有効な executor の member で、元の評価者と異なる必要があり、違反や不明な nickname はエラーです。代わりの評価者も rate limit になった場合は、従来どおり残りを未実行のまま終了コード 75 で止めます。どの評価者が評価したかは、grade の結果の `graded_by` と run 記録（`run.json`）の文書ごとの `actor` に残ります。`exec-defaults.yaml` からの既定は引かず、明示指定のみです。`--target kata --reference-per-kind` は、各文書を同じ種別の `prj-overview-<種別>` 文書と比較します（`--reference` とは併用できません）。定期の job（`job-grade-kata`・`job-grade-deliverable`）はこの経路で評価します。
 

@@ -1,0 +1,36 @@
+宣言したリポジトリにあるカタログの成果物を、schedule・exec・grade が正しく扱えるようにしました。完了条件のうち、統合テスト・0 件のテスト・文書の修正・CHANGELOG の事項は済んでいます。`npm test` は sandbox では流していないので、親 runner の `test:unit`・`test:integration` の結果を待ちます。手元では関係するディレクトリの単体テスト 3,443 件と、関係する統合テスト 34 件が通りました。
+
+**直した不具合（2 つ）**
+- **exec の `targets`**: カタログのパスが `<repo>:<path>` の成果物に、project 側で解決しない `<project>:<local_id>` を書いていました。今は `<repo>:<path>` を書くので、evidence とプロダクト側の commit も同じリポジトリを指します。宣言していないリポジトリと、リポジトリの外へ出るパスは誤りにします。plan に載せる grade の指摘と、review の前の grade の鮮度判定も、同じ書き方の文書を読めるようにしました。
+- **grade のカタログ探索**: `<repo>:<path>` の成果物を、今のリポジトリのパスとして探して見つからず、何も言わずに対象から落としていました。今はそのリポジトリの文書を評価し、結果は project 側の `execution/grade/results/<repo>/` に保存します。手元に無いリポジトリは誤りにします。`grade` の `--path` も `<repo>:<path>` を受け付けます。
+
+**0 件のときの扱い**
+- **schedule build**: strategy の範囲から成果物が 1 件も出ないときは、空の track を書かずに終了コード 1 で止まります。
+- **exec plan**: 対象の `local_id` がカタログに無いときは、plan を書かずに止まります。
+- **grade**: 絞り込みなしでカタログや型のディレクトリから探した対象が 0 件のときは、終了コード 1 で止まります。
+
+成功のまま残したものもあります。Ready が 0 件の `exec run` と、`--changed-only` などの絞り込みで 0 件になる grade です。定期の job がこれを「評価する文書が無い」正常な状態として扱っているためです。
+
+**影響が出る点**
+- 既存テスト 1 件の期待を変えました。生成物しか無いときに `grade --target kata` が 0 件で成功する前提だったものを、誤りになる前提にしています。
+- 型を eject していない project で、絞り込みなしの `grade list --target kata` は誤りになります。prj-0001 は型があるので影響しません。
+
+**残したこと**（個票の「据え置き・申し送り」に書きました）
+- 外部の文書の wikilink: 複数の成果物を対象にする plan では、外部の文書を `[[doc-id]]` で書いたままです。プロダクト文書の doc id は索引に入らないので、パスには展開されません。パスは同じ節に `<repo>:<path>` で出ます。
+- grade の結果の `path`: これまでと同じ相対パス（`../core/...`）で記録します。`<repo>:<path>` へそろえるかは PEZN の R06 で扱います。
+- 型の作業版の解決: PEZN の案 C で扱います。
+
+**変更したファイル**
+- 実装: `src/catalog/document-target.ts`、`src/exec/plans-core.ts`、`src/exec/plans-generation.ts`、`src/grade/target-discovery.ts`、`src/grade/targets.ts`、`src/review/grade.ts`、`src/schedule/build.ts`
+- テスト（新規）: `tests/src/exec/external-deliverable.integration.test.ts`、`tests/src/grade/external-deliverable.integration.test.ts`
+- テスト（変更）: `tests/src/grade/grade.test.ts`、`tests/src/schedule/build.test.ts`
+- 文書: `docs/ja/specdojo/references/command-reference.md`、`docs/ja/specdojo/references/specdojo-config-reference.md`、`docs/ja/specdojo/guides/docs-structure-guide.md`
+- 個票: `pjr-waxv-external-deliverable-exec.md`（作業内容・対応結果・CHANGELOG に書く事項・関連ドキュメント）
+
+**手元で走らせた検証**
+- `tsc -b --noEmit` と変更ファイルの eslint はエラーなしです。warn は `max-lines-per-function` だけで、対象の 2 関数は変更前から上限を超えていました。
+- prettier の確認、変更した Markdown の markdownlint、`npm run validate:history-links` はすべて通りました。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"宣言したリポジトリ（`<repo>:<path>`）にあるカタログの成果物について、exec plan と result の `targets`・evidence・commit が同じリポジトリを指すようにし、grade はそのリポジトリの文書を評価して project 側の保存先に記録するようにした。探索した対象が 0 件のときは schedule・exec・grade が失敗する。統合テスト・単体テスト・コマンドリファレンス・設定リファレンス・構成のガイド・個票（CHANGELOG に書く事項を含む）を更新した。`npm test` は親 runner の検証で確かめる。","handoff":["`npm test`（個票の作業内容の 7）は、親 runner の `npm run test:unit`・`npm run test:integration` の結果で確かめる。手元では関係するディレクトリの単体テスト 3,443 件と統合テスト 34 件が通った。","挙動の変更: 型を eject していない project で、絞り込みなしの `grade list --target kata` は 0 件の成功ではなく終了コード 1 になる。prj-0001 は型があるので影響しない。","据え置き: 複数の成果物を対象にする plan の `document: [[<doc-id>]]` は、宣言したリポジトリの文書では索引に無いためパスに展開されない（同じ節の `path` に `<repo>:<path>` が出る）。grade の結果の `path` は相対パス（`../core/...`）のまま。`<repo>:<path>` へそろえるかは PEZN の R06 で扱う。","CHANGELOG に書く事項は、個票の「CHANGELOG に書く事項」の節に区分ごと（Added・Changed・Fixed）の文案として書いた。"],"validations":[{"command":"npx tsc -b --noEmit","status":"passed","summary":"型エラーなし"},{"command":"npx eslint <changed src/tests files>","status":"passed","summary":"エラー 0。warn は max-lines-per-function だけで、対象の 2 関数は変更前から上限を超えていた"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/grade tests/src/schedule tests/src/review tests/src/catalog tests/src/exec tests/src/docs tests/src/shared","status":"passed","summary":"188 ファイル、3,443 件が通った"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/grade tests/src/shared/repo-resolver.integration.test.ts tests/src/exec/external-deliverable.integration.test.ts tests/src/exec/kata-authoring.integration.test.ts","status":"passed","summary":"8 ファイル、34 件が通った（新しい exec と grade の統合テストを含む）"},{"command":"npx prettier --check <changed files>","status":"passed","summary":"すべて整形済み"},{"command":"npx markdownlint-cli2 <changed md files>","status":"passed","summary":"変更した 4 つの Markdown で 0 件"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0（個票を含む）"}]}
+</specdojo_executor_evidence>

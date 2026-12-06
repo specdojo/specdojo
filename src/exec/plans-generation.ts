@@ -87,6 +87,22 @@ function buildEditPlanMarkdown(
   const targets = planOverrides?.targets
     ? [...planOverrides.targets]
     : targetDocIdsForTask(projectId, task, deliverable, crossDeliverables);
+  // A catalog task whose deliverable the catalog no longer resolves would fall back to a doc id
+  // that names nothing, and the agent would run against zero targets. Stop before writing the
+  // plan instead (PJR-WAXV). Tasks without local_id (free-form plans) keep their behavior.
+  if (
+    task.local_id &&
+    !deliverable &&
+    !planOverrides?.targets &&
+    !task.target_local_ids?.length &&
+    catalogPath &&
+    planOverrides?.origin !== "register"
+  ) {
+    throw new Error(
+      `${task.id}: deliverable ${task.local_id} was not found in the catalog (${catalogPath}); ` +
+        `check the catalog paths and the declared repos`,
+    );
+  }
 
   const meta: ExecPlanMeta = {
     id: execDocId(projectId, "xep", stem),

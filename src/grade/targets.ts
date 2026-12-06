@@ -5,6 +5,8 @@ import { dirname, extname, isAbsolute, join, relative, resolve } from "node:path
 import { load } from "../shared/yaml.js";
 import { collectResolvedDeliverables, loadCatalogDocs } from "../catalog/build.js";
 import { isTrashedPath, resolveBasePath } from "../catalog/paths.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 import { listFilesRecursive } from "../shared/fs.js";
 import type { EvidenceRef } from "../shared/catalog-render.js";
 import { gradeContentHash } from "./result.js";
@@ -33,6 +35,7 @@ import {
   getProjectViewpointsPath,
   loadConfig,
   resolveAgentMember,
+  resolveRepoQualifiedPath,
   resolveRepoRoot,
   specdojoRootDir,
   type MemberRoster,
@@ -352,12 +355,27 @@ export function selectGradeReferenceExample(opts: {
   });
 }
 
+// Project whose declared repositories bound grade paths (explicit option, then current_project).
+function gradePathProject(
+  root: string,
+  projectOption: string | undefined,
+): SpecDojoProjectConfig | undefined {
+  const { config } = loadConfig(root);
+  const projectId =
+    projectOption ?? config?.current_project ?? Object.keys(config?.projects ?? {})[0];
+  return projectId ? config?.projects[projectId] : undefined;
+}
+
 export function resolveSafeMarkdownPath(
   input: string,
   root = specdojoRootDir(),
   projectOption?: string,
 ): string {
-  const absolute = resolve(root, input);
+  // `<repo>:<path>` names a document of a declared repository, as in catalog paths and exec
+  // targets (PJR-WAXV). An undeclared prefix stays a project-relative path.
+  const project = isRepoQualifiedPath(input) ? gradePathProject(root, projectOption) : undefined;
+  const qualified = project ? resolveRepoQualifiedPath(root, project, input) : null;
+  const absolute = qualified ? qualified.absolutePath : resolve(root, input);
   const inside = (base: string, path: string): boolean => {
     const rel = relative(base, path);
     return (
@@ -368,11 +386,8 @@ export function resolveSafeMarkdownPath(
   };
   const roots = [root];
   if (!inside(root, absolute)) {
-    const { config } = loadConfig(root);
-    const projectId =
-      projectOption ?? config?.current_project ?? Object.keys(config?.projects ?? {})[0];
-    const project = projectId ? config?.projects[projectId] : undefined;
-    for (const repo of project?.repos ?? []) roots.push(resolveRepoRoot(root, repo));
+    for (const repo of gradePathProject(root, projectOption)?.repos ?? [])
+      roots.push(resolveRepoRoot(root, repo));
   }
   if (!roots.some((base) => inside(base, absolute)))
     throw new Error(`Path is outside repository or declared project.repos: ${input}`);
@@ -429,10 +444,11 @@ export function loadDeliverableCatalog(
   projectOption?: string,
   root = specdojoRootDir(),
 ): Map<string, DeliverableCatalogEntry> {
-  const { project } = resolveProject(projectOption);
+  const { id: projectId, project } = resolveProject(projectOption);
   const catalog = getProjectCatalogPath(project);
   if (!catalog) throw new Error("catalog_path is required for deliverable grading");
   const entries = new Map<string, DeliverableCatalogEntry>();
+  const repoContext = repoResolverContextForProject(root, projectId);
   for (const loaded of loadCatalogDocs(resolve(root, catalog))) {
     const resolved: Parameters<typeof collectResolvedDeliverables>[2] = [];
     collectResolvedDeliverables(
@@ -444,7 +460,9 @@ export function loadDeliverableCatalog(
       if (item.item.kind === "generated" || !item.item.path) continue;
       if (!isGradeDocument(item.resolvedPath)) continue;
       if (isTrashedPath(item.resolvedPath)) continue;
-      const path = resolve(root, item.resolvedPath);
+      // A `<repo>:<path>` deliverable resolves inside its declared repository; an undeclared or
+      // unavailable repository is an error instead of silently dropping the target (PJR-WAXV).
+      const path = resolveCatalogFilePath(repoContext, item.resolvedPath);
       if (!existsSync(path) || entries.has(path)) continue;
       resolveSafeMarkdownPath(path, root, projectOption);
       entries.set(path, {
