@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-XDAY",
+  "run_id": "pjr-xday-20261206T044358Z-6cccf2bd",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T04:45:16.959Z",
+    "completed_at": "2026-12-06T04:55:41.056Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xday-migration-notices.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/quick-start-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/commands/doctor.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/commands/update.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/specdojo.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/update/run.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/update/run.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "docs/specdojo/schemas/v1/notice.schema.yaml",
+      "status": "??"
+    },
+    {
+      "path": "src/notice/command.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/notice/notice.ts",
+      "status": "??"
+    },
+    {
+      "path": "templates/notices/run-records-relocation.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/notice/notice.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/notice/notice.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-xday-migration-notices.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/quick-start-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "src/commands/doctor.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/commands/update.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/specdojo.ts",
+      "status": "M"
+    },
+    {
+      "path": "src/update/run.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/update/run.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "docs/specdojo/schemas/v1/notice.schema.yaml",
+      "status": "??"
+    },
+    {
+      "path": "src/notice/command.ts",
+      "status": "??"
+    },
+    {
+      "path": "src/notice/notice.ts",
+      "status": "??"
+    },
+    {
+      "path": "templates/notices/run-records-relocation.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/notice/notice.integration.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/notice/notice.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 14,
+    "summary": ".../project-register/pjr-xday-migration-notices.md | 77 ++++++++++++++++++++--\n .../20261206T044358Z-6cccf2bd/pipeline-state.json  | 10 +--\n docs/ja/specdojo/guides/quick-start-guide.md       |  2 +-\n docs/ja/specdojo/references/command-reference.md   | 37 ++++++++++-\n src/commands/doctor.ts                             | 35 +++++++++-\n src/commands/update.ts                             |  7 +-\n src/specdojo.ts                                    |  2 +\n src/update/run.ts                                  | 17 +++++\n tests/src/update/run.test.ts                       | 36 +++++++++-\n 9 files changed, 207 insertions(+), 16 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/src/notice tests/src/update tests/src/commands/doctor.test.ts",
+      "status": "passed",
+      "summary": "69 tests passed (new notice unit tests, update notices hook, doctor)"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.integration.config.ts tests/src/notice",
+      "status": "passed",
+      "summary": "6 tests passed: show, dry-run, file once, no second filing, not-applicable project, sync and remote-tracking branch markers"
+    },
+    {
+      "source": "executor",
+      "command": "npx eslint src/notice src/commands/doctor.ts src/commands/update.ts src/update/run.ts src/specdojo.ts tests/src/notice tests/src/update/run.test.ts",
+      "status": "passed",
+      "summary": "no lint errors on changed TypeScript files"
+    },
+    {
+      "source": "executor",
+      "command": "npx tsc -p tsconfig.test.json --noEmit",
+      "status": "passed",
+      "summary": "no type errors in tests project"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/notice.schema.yaml --data templates/notices/run-records-relocation.yaml",
+      "status": "passed",
+      "summary": "templates/notices/run-records-relocation.yaml: valid"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "all history files valid including the PJR-XDAY ticket"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check (changed files)",
+      "status": "passed",
+      "summary": "all changed ts/md/yaml files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xday-migration-notices.md docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/quick-start-guide.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 52 problems (0 errors, 52 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8894 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8894 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/packages/docs-lint/yaml-deliverable-type.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (56 tests) 7ms\n[parent-validation:test-file] \n… output omitted …\n\"file\":\"tests/src/exec/register-plan-escape.test.ts\",\"duration_ms\":1542}\n\n Test Files  19 passed (19)\n      Tests  538 passed (538)\n   Start at  13:56:05\n   Duration  2.52s (transform 44%, tests 40%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta"
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/notice.schema.yaml): exit 0: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/multi-developer.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integrat\n… output omitted …\neration\":\"fixture\",\"duration_ms\":17,\"event_loop_delay_max_ms\":0}\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nTo /tmp/specdojo-register-pipeline-e2e-wt-zmPd3c/remote.git\n * [new branch]      project/test/register -> project/test/register\nInvalid register item files:\npjr-ab12-pipeline-tes…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/notice.schema.yaml"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "failed",
+      "summary": "full run (test infrastructure or settings changed: docs/specdojo/schemas/v1/notice.schema.yaml): exit 1: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-XDAY\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/plans.test.ts\"}\n ✓ tests/src/exec/plans.test.ts (97 tests) 1623ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/exec/plans.test.ts\",\"duration_ms\":1623}\n ✓ \n… output omitted …\n 'src/notice/notice.ts:266', …(1) ] to deeply equal []\n\n- Expected\n+ Received\n\n- []\n+ [\n+   \"src/notice/notice.ts:266\",\n+   \"src/notice/notice.ts:267\",\n+ ]\n\n ❯ tests/src/shared/git-environment-isolation.test.ts:194:83\n    192|       }\n    193|     }\n    194|     expect(offenders, `gitEnvironment() を使っていない git 起動: ${offenders.jo…\n       |                                                     …",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: docs/specdojo/schemas/v1/notice.schema.yaml"
+      }
+    }
+  ],
+  "final_message": "移行のお知らせの仕組みを実装した: notice.schema.yaml と templates/notices/run-records-relocation.yaml、specdojo notice list / apply（register add --batch で 1 回だけ起票、`--dry-run` 対応、`notice:<id>` の印で 2 回は起票しない）、doctor の警告と update の後の表示、単体・統合テスト、コマンドリファレンスと quick-start ガイド。個票の作業内容・対応結果（保護された設定の変更案と CHANGELOG に書く事項を含む）を更新した。",
+  "completion_status": "complete",
+  "handoff": [
+    "保護された設定の変更案（承認の後に反映）: `.agents/specdojo-orchestrator.agent.md` の「セッションの始めと終わり」に、次の箇条を「始めるとき」の後へ足す（本文をバイト一致で保つ薄いラッパーと配る原本にも同じ変更が要る）。\n- 始めるとき（移行のお知らせ）: `npx specdojo doctor` を流す。担当する project の `[!!] notice <project-id>` の行があれば、`npx specdojo notice apply --project <project-id> --dry-run` で起票する todo の題・完了条件・作業内容を確かめ、「承認の聞き方」の順で起票を提案する。承認を得たら `--dry-run` を外し、`--by specdojo-orchestrator --commit` で起票する。起票済みのお知らせは `doctor` に出ないため、同じ提案を繰り返さない。ほかの project のお知らせは起票せず、出ていることだけを伝える。\n節全体の全文案は個票の対応結果「オーケストレーターの定義の変更案」にある。",
+    "保護された設定の変更案（承認の後に反映）: skill `specdojo-onboarding`（配る原本 `templates/agent-skills/specdojo-onboarding/SKILL.md` と `.agents/skills/specdojo-onboarding/SKILL.md`）の「1. 状況を読む（聞かない）」の箇条の最後に次を足す。\n- `npx specdojo doctor` の出力。`[!!] notice <project-id>` の行（版を上げた後の移行のお知らせ）があれば、手順 2 の前に、`npx specdojo notice apply --project <project-id> --dry-run` で示す起票の中身を添えて、todo として起票するかを聞く。承認を得てから `--dry-run` を外して `--commit` で起票する。\n節の全文案は個票の対応結果「skill `specdojo-onboarding` の変更案」にある。",
+    "CHANGELOG に書く事項（`CHANGELOG.md` は未変更）。区分: 追加。文案: `specdojo notice list` / `notice apply` を追加しました。版に付けて配る移行のお知らせ（`templates/notices/<id>.yaml`、形は `notice.schema.yaml`）のうち、設定の各 project に当てはまるものを、`specdojo update` の後と `specdojo doctor` が示します。`notice apply --project <id> --dry-run` で起票の中身を確かめ、自分の登録簿へ todo として起票できます。起票した個票に残す `notice:<id>` の印で、同じお知らせは 2 回は起票しません。判定はファイルやディレクトリの有無、設定のキーの有無といった宣言的な条件だけで、お知らせからコマンドを流すことはありません。最初のお知らせは、古い置き場（`execution/exec/plans`・`results`・`evidence`）の実行記録を `dist/migrations/migrate-run-records.js` で移す手順です（PJR-XDAY）。",
+    "決めたこと: コマンド名は `notice list` / `notice apply`（既存の単数名詞＋動詞の群に合わせた）。起票済みは個票の `notice:<id>` の印（作業ツリーの登録簿、同期を使う project ではローカルの同期ブランチと追跡ブランチも `git grep`）で、完了は判定に当てはまらなくなることで見分ける。`package.json` の `files` は既に `templates` と `docs/specdojo` を含むため変更不要。",
+    "既知の制約: 同期を使う project で、ほかの clone が起票した個票をまだ `git fetch` していないと、起票済みのお知らせがもう一度示されることがある（`git fetch` してから `notice apply` する）。登録簿の template は日本語固定のため、起票する個票の章名（完了条件・作業内容）も日本語で書いている。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XDAY/20261206T044358Z-6cccf2bd/executor.log",
+      "bytes": 9836,
+      "truncated": false
+    },
+    {
+      "kind": "parent-validation-output",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-XDAY/20261206T044358Z-6cccf2bd/parent-validation-attempt-1-test-unit.log",
+      "bytes": 121855,
+      "truncated": false
+    }
+  ]
+}
