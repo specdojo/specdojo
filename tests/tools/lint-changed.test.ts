@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-// @ts-expect-error tools/lint-changed.mjs は型宣言を持たない plain JS の入口である。
-import { selectFiles, withYamlPages } from "../../tools/lint-changed.mjs";
+import { selectFiles, withYamlPages } from "../../packages/docs-lint/src/lint-changed.mjs";
 
 describe("lint-changed withYamlPages", () => {
   it("adds the existing display page of each changed YAML under docs/ja or docs/en", () => {

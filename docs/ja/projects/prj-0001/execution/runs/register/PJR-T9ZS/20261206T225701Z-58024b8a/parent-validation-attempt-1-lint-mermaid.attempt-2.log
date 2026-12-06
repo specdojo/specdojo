@@ -1,0 +1,425 @@
+parent validation: lint-mermaid
+exit code: 1
+timed out: no
+
+--- stdout ---
+
+> specdojo@0.14.0 lint:mermaid
+> node tools/lint-mermaid.mjs
+
+[mermaid not loaded (no diagrams)] 9020 file(s), 135 diagram(s)
+  architecture-beta: 0 passed, 0 error, 1 未検査
+  block: 0 passed, 0 error, 1 未検査
+  classDiagram: 0 passed, 0 error, 2 未検査
+  flowchart: 0 passed, 0 error, 109 未検査
+  graph: 0 passed, 0 error, 5 未検査
+  sequenceDiagram: 0 passed, 0 error, 2 未検査
+  stateDiagram-v2: 0 passed, 0 error, 15 未検査
+
+
+--- stderr ---
+docs/en/specdojo/rulebooks/prj-issues-and-approach-rulebook.md:34 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/ccd-project-planning.md:25 [classDiagram] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-deliverable.md:47 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-job-run.md:59 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-job-run.md:83 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-register-entry.md:82 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-register-entry.md:111 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-register-entry.md:162 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md:79 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-routine-run.md:106 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md:71 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/010-business-specs/020-data-model/stsd-task-execution.md:96 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/030-architecture/010-c4/cnd-specdojo.md:26 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/030-architecture/010-c4/cpd-specdojo-cli.md:28 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/030-architecture/010-c4/cxd-specdojo.md:28 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/030-architecture/020-infrastructure/ifd-specdojo.md:26 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/040-system-design/sysd-critical-flows.md:45 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/040-system-design/sysd-critical-flows.md:76 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/040-system-design/sysd-critical-flows.md:110 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/040-system-design/sysd-critical-flows.md:146 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/040-system-design/sysd-critical-flows.md:183 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/040-system-design/sysd-job-execution.md:56 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-action.md:102 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-action.md:140 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-action.md:180 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-agent-config-operation.md:49 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-agent-config-operation.md:90 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-agent-config-operation.md:144 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-catalog-planning.md:55 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-catalog-planning.md:105 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-check.md:162 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-check.md:205 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-check.md:245 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-deprecation.md:59 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-deprecation.md:105 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-derived-content.md:59 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-derived-content.md:124 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-derived-content.md:165 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-do.md:75 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-init.md:47 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-init.md:105 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-multi-project.md:57 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-multi-project.md:111 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-multi-project.md:175 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-multi-project.md:228 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-onboarding.md:60 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-plan.md:121 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-plan.md:143 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-plan.md:171 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-plan.md:212 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-plan.md:236 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-register-lifecycle.md:67 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-register-lifecycle.md:125 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-register-lifecycle.md:181 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-reporting.md:81 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-reporting.md:131 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-reporting.md:182 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-routine.md:58 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-routine.md:107 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-routine.md:164 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-task-execution.md:55 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-task-execution.md:107 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-task-execution.md:151 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-task-execution.md:212 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/product/trash/cdfd-uc-deliverable.md:118 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/docs-editing-guide.md:381 [architecture-beta] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/docs-editing-guide.md:399 [block] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/docs-structure-guide.md:113 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/docs-structure-guide.md:129 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/docs-structure-guide.md:262 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/exec-config-guide.md:174 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/practice-system-composition-guide.md:83 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/project-move-guide.md:47 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/register-operation-guide.md:43 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/ryu-guide.md:56 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/ryu-guide.md:92 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/ryu-guide.md:203 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/ryu-guide.md:245 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/ryu-guide.md:272 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/schedule-design-guide.md:63 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/specdojo-overview-guide.md:132 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/specdojo-overview-guide.md:187 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/guides/use-case-guide.md:49 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/philosophy/specdojo-philosophy.md:153 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/references/deliverables-reference.md:173 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/atc-index-rulebook.md:28 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/atc-rulebook.md:29 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/bds-rulebook.md:37 [graph] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md:96 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md:116 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md:136 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cdfd-mermaid-rulebook.md:159 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cdfd-mermaid-sequence-rulebook.md:76 [sequenceDiagram] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cdfd-mermaid-sequence-rulebook.md:89 [sequenceDiagram] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/clis-rulebook.md:35 [graph] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cnd-mermaid-rulebook.md:55 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cpd-mermaid-rulebook.md:54 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cxd-mermaid-rulebook.md:41 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/cxd-rulebook.md:46 [graph] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/dct-rulebook.md:27 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/etc-index-rulebook.md:33 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/etc-rulebook.md:30 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/ifx-file-rulebook.md:39 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/itc-index-rulebook.md:27 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/itc-rulebook.md:29 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/prj-assumptions-constraints-dependencies-rulebook.md:32 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/prj-charter-rulebook.md:31 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/prj-comparison-of-alternatives-rulebook.md:31 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/prj-issues-and-approach-rulebook.md:33 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/prj-scope-rulebook.md:32 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/prj-success-criteria-and-acceptance-criteria-rulebook.md:31 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/sld-rulebook.md:33 [graph] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/stc-index-rulebook.md:29 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/stc-rulebook.md:29 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/stsd-mermaid-rulebook.md:65 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/stsd-mermaid-rulebook.md:88 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/tsp-index-rulebook.md:31 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/utc-index-rulebook.md:28 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/rulebooks/utc-rulebook.md:29 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/ccd-sample.md:23 [classDiagram] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/cnd-sample.md:26 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/cpd-sample.md:34 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/cxd-sample.md:31 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/ifd-sample.md:26 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/stsd-sample.md:52 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/stsd-sample.md:75 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/sysd-critical-flows-sample.md:39 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/sysd-critical-flows-sample.md:82 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/samples/tsd-sample.md:76 [graph] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/standards/people-and-organization-definition-standard.md:39 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/templates/cnd-template.md:32 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/templates/cpd-template.md:33 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/templates/cxd-template.md:33 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/templates/ifd-template.md:30 [flowchart] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs
+docs/ja/specdojo/templates/stsd-template.md:59 [stateDiagram-v2] 未検査 (fence line): Cannot find module 'mermaid'
+Require stack:
+- /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-T9ZS/packages/docs-lint/src/lint-mermaid.mjs

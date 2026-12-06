@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-T9ZS",
+  "run_id": "PJR-T9ZS-20261206T225701Z-58024b8a",
+  "updated_at": "2026-12-06T23:18:49.043Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-06T23:06:19.985Z",
+      "completed_at": "2026-12-06T23:08:29.664Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-T9ZS/20261206T225701Z-58024b8a/evidence.json"
+    },
+    "reporter": {
+      "status": "failed",
+      "actor": "sonnet-reporter",
+      "attempts": 2,
+      "started_at": "2026-12-06T23:18:33.310Z",
+      "completed_at": "2026-12-06T23:18:49.043Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-T9ZS/20261206T225701Z-58024b8a/result.md"
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-T9ZS/20261206T225701Z-58024b8a/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-T9ZS/20261206T225701Z-58024b8a/result.md"
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-06T23:06:19.971Z",
+      "notes": [
+        "packages/docs-lint/package.json に mermaid 12.3.0 と markdown-it を足し、package-lock.json も更新した（develop に取り込み済み。worktree は統合先と同期される）。docs-site を docs-lint に依存させない方針に完了条件 1 を直した。exports の ./d2-version と docs-site の依存は足さない。D2_VERSION は両方に置き、版の一致をテストで確かめる。worktree の packages/docs-lint で npm install を流してから、handoff の (1)〜(8) を進める。"
+      ]
+    }
+  ]
+}

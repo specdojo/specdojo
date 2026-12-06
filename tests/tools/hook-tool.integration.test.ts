@@ -31,11 +31,15 @@ const toolFiles = [
   "tools/hook-tool-fallback-hooks.mjs",
   "tools/lint-mermaid.mjs",
   "tools/lint-d2.mjs",
-  "tools/glob-markdown-files.mjs",
-  "tools/mermaid-parse-worker.mjs",
-  "tools/mermaid-parse-loader.mjs",
+  "packages/docs-lint/package.json",
+  "packages/docs-lint/bin/specdojo-docs-lint.js",
+  "packages/docs-lint/src/lint-mermaid.mjs",
+  "packages/docs-lint/src/lint-d2.mjs",
+  "packages/docs-lint/src/d2-version.mjs",
+  "packages/docs-lint/src/glob-markdown-files.mjs",
+  "packages/docs-lint/src/mermaid-parse-worker.mjs",
+  "packages/docs-lint/src/mermaid-parse-loader.mjs",
   "packages/docs-site/package.json",
-  "packages/docs-site/mermaid-config.json",
   "packages/docs-site/src/d2.mjs",
   ".prettierrc.yaml",
   "package.json",
@@ -57,6 +61,11 @@ function createLayout(): { main: string; worktree: string } {
   symlinkSync(
     resolve("packages/docs-site/node_modules"),
     join(main, "packages/docs-site/node_modules"),
+    "junction",
+  );
+  symlinkSync(
+    resolve("packages/docs-lint/node_modules"),
+    join(main, "packages/docs-lint/node_modules"),
     "junction",
   );
   const worktree = join(root, ".sync/hash/worktree");

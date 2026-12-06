@@ -174,7 +174,9 @@ describe("D2 SVG generation", () => {
 
 describe("D2 lint command", () => {
   async function lint() {
-    return (await import(pathToFileURL(path.resolve("tools/lint-d2.mjs")).href)) as {
+    return (await import(
+      pathToFileURL(path.resolve("packages/docs-lint/src/lint-d2.mjs")).href
+    )) as {
       lintD2: (
         patterns: string[],
         options: { cwd: string; stdout: (text: string) => void; stderr: (text: string) => void },

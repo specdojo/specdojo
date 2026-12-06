@@ -15,7 +15,9 @@ describe.skipIf(!available)("real D2 CLI", () => {
     const file = path.join(rootDir, "diagram.md");
     mkdirSync(rootDir);
     const lint = () =>
-      execFileSync(process.execPath, ["tools/lint-d2.mjs", file], { stdio: "pipe" });
+      execFileSync(process.execPath, ["packages/docs-lint/bin/specdojo-docs-lint.js", "d2", file], {
+        stdio: "pipe",
+      });
     try {
       writeFileSync(file, "```d2\na -> b\n```\n");
       generateD2Svgs({ rootDir, outDir });

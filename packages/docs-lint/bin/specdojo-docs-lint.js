@@ -16,6 +16,12 @@ const commands = new Map([
   ["glossary-references", "validate-glossary-references.ts"],
 ]);
 
+const plainCommands = new Map([
+  ["changed", "lint-changed.mjs"],
+  ["mermaid", "lint-mermaid.mjs"],
+  ["d2", "lint-d2.mjs"],
+]);
+
 function usage() {
   console.log(`Usage: specdojo-docs-lint <command> [options]
 
@@ -25,7 +31,10 @@ Commands:
   history-links           Reject rename-fragile Markdown links in history files
   md-content              Validate Markdown content against a content schema
   glossary-references     Validate term ID references and uniqueness in glossary files
-  markdownlint            Run markdownlint-cli from this package
+  changed <md|fm>         Run markdownlint or frontmatter lint on changed Markdown files only
+  mermaid [paths...]      Check Mermaid syntax in Markdown (no browser needed)
+  d2 [paths...]           Check D2 syntax in Markdown with the d2 CLI
+  markdownlint           Run markdownlint-cli from this package
   remark                  Run remark-cli from this package`);
 }
 
@@ -108,6 +117,12 @@ function mainWorktreeRoot() {
 const [command, ...args] = process.argv.slice(2);
 if (command === "--help" || command === "-h") {
   usage();
+} else if (plainCommands.has(command)) {
+  // Plain JS subcommands run without tsx.
+  process.exitCode = run(process.execPath, [
+    path.join(packageRoot, "src", plainCommands.get(command)),
+    ...args,
+  ]);
 } else if (commands.has(command)) {
   process.exitCode = run(process.execPath, [
     "--import",
