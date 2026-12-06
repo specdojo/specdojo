@@ -38,3 +38,16 @@
     - field: due
       from: ""
       to: "2026-12-24"
+- v: 1
+  id: reg_85b32c1eaf1442178d5d6e66610a7ceb
+  ts: "2026-12-06T01:29:35Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: E で分ける範囲（docs-lint・docs-site は CLI と一緒、拡張は後の段階で分ける）を利用者の指示で追記
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+  previous_event_id: reg_578a5bd621b940e58a76d2c43fca6d1d
