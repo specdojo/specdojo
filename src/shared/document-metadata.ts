@@ -3,7 +3,7 @@ import { extname } from "node:path";
 import { load } from "./yaml.js";
 
 const require = createRequire(import.meta.url);
-const yamlMetadata = require("../../docs/specdojo/lib/yaml-metadata.cjs") as (
+const yamlMetadata = require("../../lib/yaml-metadata.cjs") as (
   value: unknown,
 ) => Record<string, unknown> | undefined;
 

@@ -98,6 +98,7 @@ describe("npm package contents", () => {
         "docs/ja/specdojo/templates/pjr-index-template.md",
         "docs/en/specdojo/templates/pjr-index-template.md",
         "templates/init-agent-members.yaml",
+        "lib/yaml-metadata.cjs",
         ...schemas,
       ]),
     );

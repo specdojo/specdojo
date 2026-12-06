@@ -29,9 +29,17 @@ export type SpecdojoResolutionRoots = {
   kataLocale?: KataLocale;
 };
 
-// 言語の variant を持つ kata の置き場所。exec-template・defaults・schema は CLI の版と
-// 対応する参照固定の資源のため、kata_locale では切り替えない。
-const LOCALIZED_KATA_DIRS = ["rulebooks", "standards", "recipes", "samples", "templates"];
+// 言語の variant を持つ kata の置き場所。`docs/<locale>/specdojo/schemas` は言語ごとの
+// 内容の schema だけを置く。exec-template・defaults と言語共通の `docs/specdojo/schemas` は
+// CLI の版と対応する参照固定の資源のため、kata_locale では切り替えない。
+const LOCALIZED_KATA_DIRS = [
+  "rulebooks",
+  "standards",
+  "recipes",
+  "samples",
+  "templates",
+  "schemas",
+];
 const WORKING_KATA_LOCALES = ["ja", "en"] as const;
 const WORKING_RESOURCE_DIRS = [
   "docs/ja/specdojo/exec-templates",

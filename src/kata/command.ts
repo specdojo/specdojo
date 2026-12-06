@@ -72,7 +72,7 @@ type ResourceKindConfig =
       kind: "exec-template" | "schema";
       relativeDir: string;
       ejectable: false;
-      localized: false;
+      localized: boolean;
     };
 
 type EjectableResourceKindConfig = Extract<ResourceKindConfig, { ejectable: true }>;
@@ -89,7 +89,7 @@ const RESOURCE_KINDS: readonly ResourceKindConfig[] = [
     ejectable: false,
     localized: false,
   },
-  { kind: "schema", relativeDir: "docs/ja/specdojo/schemas", ejectable: false, localized: false },
+  { kind: "schema", relativeDir: "docs/ja/specdojo/schemas", ejectable: false, localized: true },
   { kind: "schema", relativeDir: "docs/specdojo/schemas", ejectable: false, localized: false },
 ];
 
