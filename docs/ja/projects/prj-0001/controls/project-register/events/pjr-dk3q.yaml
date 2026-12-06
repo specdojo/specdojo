@@ -64,3 +64,16 @@
       from: ""
       to: 検討した選択肢
   previous_event_id: reg_85b32c1eaf1442178d5d6e66610a7ceb
+- v: 1
+  id: reg_42c8ab10cca94bd49fd6397d72a50f77
+  ts: "2026-12-06T04:36:05Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: リポジトリ名の根拠を追記（利用者の判断）
+  changes:
+    - field: section
+      from: ""
+      to: 検討した選択肢
+  previous_event_id: reg_a975db88c1ff437cbed4982b4d003ac5
