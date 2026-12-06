@@ -54,3 +54,16 @@
       from: open
       to: in-progress
   previous_event_id: reg_5d6f3155a7f2401ebe0cca8809e2dc0a
+- v: 1
+  id: reg_d03f33ee2be7464fa29e59208d6daedb
+  ts: "2026-12-06T13:26:35Z"
+  action: review
+  actor: carbon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_18e88594974e4b409922f3f88824fed3
