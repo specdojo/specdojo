@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_763462daa0224bd286f3c99b8a3dca8a
+  ts: "2026-12-06T12:08:58Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 文書のツリーにあるコードを移し、言語ごとの schema の扱いをそろえる
+    - field: description
+      from: ""
+      to: docs/specdojo/lib/yaml-metadata.cjs を文書のツリーの外へ移し、docs/ja/specdojo/schemas の中身の schema を言語ごとの扱いにそろえ、templates の 2 つの意味の違いをガイドに書く
+    - field: input
+      from: ""
+      to: '["2026-12-06 の置き場の 3 回目の確認で見つかった。specdojo-cli も履歴なしで始めるため、移す前に置き場をそろえる（利用者）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ"]'
