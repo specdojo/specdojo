@@ -8,7 +8,14 @@ import { auditRecordPathBudget, RUN_RECORD_PATH_BUDGET } from "./record-path-bud
 
 export type RecordLayoutIssue = {
   path: string;
-  reason: "misplaced" | "missing" | "lock-not-ignored" | "git-check-failed" | "path-too-long";
+  reason:
+    | "misplaced"
+    | "missing"
+    | "lock-not-ignored"
+    | "git-check-failed"
+    | "path-too-long"
+    | "invalid-event"
+    | "event-filename";
   message: string;
 };
 

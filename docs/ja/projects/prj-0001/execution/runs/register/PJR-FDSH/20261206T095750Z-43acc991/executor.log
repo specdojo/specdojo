@@ -1,0 +1,35 @@
+PJR-FDSH の作業を終えました。prj-0001 の既存の exec のイベント 4,001 件は、新しく定めた schema とファイル名の規則をすべて通りました。test-unit・test-integration・typecheck の全体は、まだ流していません。担い手は親の検証です。
+
+**作ったもの・直したもの**
+- **schema**（`docs/specdojo/schemas/v1/exec-event.schema.yaml`）: exec のイベントの形を定めました。`type` ごとの状態遷移、CLI が `meta` に書くキーの型、ファイル名の規則を書いています。`--meta` で任意のキーが入るので、`meta` は schema にないキーも通します。
+- **v1 で読み替えている昔の形**: 4 つを schema とガイドに書きました。
+
+  | 読み替え | prj-0001 の件数 |
+  | --- | --- |
+  | doing・blocked からの `cancel`（`release` が入る 2026-06-29 より前） | 10 |
+  | 乱数 4 桁のファイル名（2026-09 まで） | 700 |
+  | 文字列の `"true"` で書いた `take_over` | 0 |
+  | 同じ秒のイベントの並べ方 | - |
+
+- **検査**: `exec validate --records-only` が、作業ツリーと `--commit <rev>` の tree の両方でイベントを検査するようにしました。schema の違反は `[invalid-event]`、ファイル名の違反は `[event-filename]` として終了コード 1 になります。CI の Check execution record layout は src から CLI を起動するので、この検査がそのまま CI にも入ります。
+- **テスト**: `tests/src/exec/event-records.test.ts` を足し、既存の 2 ファイルにも 1 件ずつ足しました。前者は、prj-0001 の全イベントが規則を通ることと、読み替えに頼るイベントが上の 10 件と 700 件に限られることを確かめます。記録を別リポジトリへ移した後（PJR-S3PZ）は、置き場がなくなるのでこのテストは飛ばされます。
+- **ガイド**: `record-event-versioning-guide.md` を新しく書きました。中身は次の 4 つです。
+  - 版（`v`）を上げる変更と上げない変更
+  - 旧版をいつまで読むか（移行のお知らせの `versions.below` の版まで）
+  - 移行の道具 `dist/migrations/migrate-<record>-v<n>.js` と、お知らせ `templates/notices/<record>-v<n>.yaml` の書き方
+  - 移す前後の照合の手順（ファイル名と blob の ID の組、登録簿の event の `id`）
+- **既存の文書**: コマンドリファレンス、exec 運用ガイド、全体概要ガイドの一覧から、新しいガイドへ参照を足しました。
+- **個票**: 作業内容・対応結果・関連ドキュメントを書きました。CHANGELOG に書く事項（追加と移行の注意）も対応結果に入れています。
+
+**確かめたこと**
+- CI と同じ `node --import tsx src/specdojo.ts exec validate --all-projects --records-only` と、`--commit HEAD` を流しました。イベントの違反は 0 件でした。出たエラーは、実行中の今の run の `evidence.json` がまだ無いことだけです。runner が後で書けば消えます。
+- 関係するテストファイルは vitest で直接流し、すべて通りました。
+- 変えた TS ファイルに ESLint のエラーはありません（warning は元からある `registerExecCommands` の行数だけ）。
+- 変えた Markdown は markdownlint の指摘 0 件で、`validate:history-links` も通りました。
+
+**決めておいてほしいこと**
+- 手で書いた・手で直したイベントで、ファイル名が `ts`・`by`・`task_id`・`type` と合わないものは、今後 pre-push と CI で止まります。CHANGELOG の「移行の注意」に入れるかを決めてください。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"exec のイベントの schema（exec-event.schema.yaml）と v1 の読み替え（cancel 10 件・4 桁の乱数 700 件など）を定め、exec validate --records-only（作業ツリー・--commit）が schema とファイル名の規則で検査するようにした。prj-0001 の 4,001 件の全件通過と読み替えの対象の列挙をテストで固定し、版を上げるときの移行の道と移す前後の照合を新しいガイドに書いた。コマンドリファレンス・exec 運用ガイド・全体概要ガイドを直し、個票の対応結果に CHANGELOG の事項を書いた。","handoff":["test-unit・test-integration・typecheck は親の検証で確かめる。executor は tests/src/exec/event-records.test.ts・validate-records.test.ts・validate-records-commit.integration.test.ts・trailing-records.integration.test.ts・events.test.ts だけを vitest で直接流し、すべて通った。","CHANGELOG に書く事項（個票の対応結果にも記載）。追加: `exec validate --records-only`（`--commit` を含む）が exec のイベントを `exec-event.schema.yaml` とファイル名の規則で検査し、違反を `[invalid-event]`・`[event-filename]` で報告する。形・昔の形の読み替え・版を上げるときの移行の道・移す前後の照合を「記録のイベントの版と移行ガイド」に書いた（PJR-FDSH）。移行の注意: 手で書いた・手で直したイベントでファイル名が `ts`・`by`・`task_id`・`type` と合わないものは、`--records-only` と pre-push の検査で止まるようになる。","CI の Check execution record layout と同じコマンド（node --import tsx src/specdojo.ts exec validate --all-projects --records-only）を作業ツリーで流し、イベントの違反は 0 件だった。出た違反は実行中の本 run の evidence.json が無いことだけで、runner が evidence を書いた後の commit で解消する見込み。push 後の CI で通ることを確かめてほしい。","prj-0001 の実記録を読むテスト（prj-0001 exec events）は、PJR-S3PZ で記録を移すと置き場が無くなり skip される。移した先のリポジトリで同じ確かめを続けるかは PJR-S3PZ で決める。"],"validations":[{"command":"npx vitest run tests/src/exec/event-records.test.ts tests/src/exec/validate-records.test.ts tests/src/exec/validate-records-commit.integration.test.ts tests/src/exec/trailing-records.integration.test.ts tests/src/exec/events.test.ts","status":"passed","summary":"関係するテストファイルがすべて通った（新しいテストを含む）"},{"command":"node --import tsx src/specdojo.ts exec validate --all-projects --records-only","status":"passed","summary":"prj-0001 の 4,001 件でイベントの違反は 0 件。出た ERROR は実行中の本 run の evidence.json が無いことだけ（runner が後で書く）"},{"command":"npx tsx src/specdojo.ts exec validate --project prj-0001 --records-only --commit HEAD","status":"passed","summary":"HEAD の tree でイベントの違反（invalid-event・event-filename）は 0 件"},{"command":"npx eslint src/exec/event-records.ts src/exec/validate-records-commit.ts src/exec/commands.ts src/shared/package-paths.ts tests/src/exec/event-records.test.ts tests/src/exec/validate-records.test.ts tests/src/exec/validate-records-commit.integration.test.ts","status":"passed","summary":"エラー 0 件。warning は元からある registerExecCommands の max-lines-per-function だけ"},{"command":"npx prettier --write (changed files)","status":"passed","summary":"変えた TS・YAML・Markdown を整形した"},{"command":"npx markdownlint-cli2 (changed Markdown files)","status":"passed","summary":"ガイド・リファレンス・個票の 5 ファイルで指摘 0 件"},{"command":"npm run validate:history-links","status":"passed","summary":"終了コード 0。変えた個票は valid"}]}
+</specdojo_executor_evidence>

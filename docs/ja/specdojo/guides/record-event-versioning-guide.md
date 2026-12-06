@@ -1,0 +1,112 @@
+---
+specdojo:
+  id: specdojo:record-event-versioning-guide
+  type: guide
+  status: draft
+  based_on:
+    - specdojo:exec-operation-guide
+    - specdojo:register-operation-guide
+    - specdojo:command-reference
+---
+
+# 記録のイベントの版と移行ガイド
+
+Record Event Versioning Guide
+
+exec のイベントと登録簿の event について、形の正本と検査、v1 のうちに残す昔の形の読み替え、版（`v`）を上げるときの移行の道、記録を別のリポジトリへ移す前後の照合の仕方を説明します。
+
+**対象読者**
+
+- SpecDojo の CLI でイベントの形を変える開発者、記録を別のリポジトリへ移す運用者
+
+**この文書で分かること**
+
+- イベントの形の正本と検査のコマンド、v1 で読み替えている昔の形、版を上げるときに残す読み替えの範囲・移行の道具・移行のお知らせ、移す前後でイベントの件数と内容を照合する手順
+
+**次に読む文書**
+
+- イベントの保存粒度と状態遷移は [[specdojo:exec-operation-guide|exec運用ガイド]]、登録簿の event は [[specdojo:register-operation-guide|登録簿運用ガイド]] を参照してください。
+- 移行のお知らせの定義とコマンドは [[specdojo:command-reference|CLIコマンドリファレンス]] の `移行のお知らせ（notice）` を参照してください。
+
+## 1. 対象の記録と形の正本
+
+| 記録            | 置き場                                                           | 版     | 形の正本                                               | 検査                                                                                         |
+| --------------- | ---------------------------------------------------------------- | ------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| exec のイベント | `<execution_path>/exec/events/*.json`（1 event 1 ファイル）      | `v: 1` | `docs/specdojo/schemas/v1/exec-event.schema.yaml`      | `specdojo exec validate --records-only`（`--commit <rev>` は commit の tree）                |
+| 登録簿の event  | `<project_register_path>/events/pjr-XXXX.yaml`（項目ごとの配列） | `v: 1` | `docs/specdojo/schemas/v1/register-events.schema.yaml` | `register branch-check`・`build --only register`、ファイル先頭の modeline による schema 検査 |
+
+- `schemas/v1/` の `v1` は schema 群の版で、イベントの `v` とは別に数えます。イベントの版を上げても、同じ schema ファイルの中で版ごとの形を分けます（移行の道を参照）。
+- `exec validate --records-only` は、exec のイベントごとに schema の違反を `[invalid-event]`、ファイル名の違反を `[event-filename]` として終了コード 1 で報告します。CI の Check execution record layout と pre-push の検査（`--commit`）も同じ検査を通ります。
+
+### 1.1. exec のイベントのファイル名
+
+ファイル名は `<ts>_<by>_<task_id>_<type>_<random>.json` です。この名前がイベントの識別子になり、照合にも使います。
+
+- `<ts>` は `ts` から `-` と `:` を除いた値（例: `20261201T165439Z`）です。
+- `<by>` と `<task_id>` は空白を `-`、`A-Za-z0-9._-` 以外を `_` に置き換え、80 文字までに切ります。
+- `<random>` は小文字の 16 進 8 桁です。同じ名前が既にあれば `-1`、`-2` と続けます。
+
+### 1.2. type ごとの状態遷移と meta
+
+`type` ごとの状態遷移と、CLI が `meta` に書くキーの型は schema の `ExecEventType` と `ClaimMeta`・`BlockMeta`・`UnblockMeta`・`ReleaseMeta` を正本とします。`--meta key=value` は任意のキーを文字列で足せるため、`meta` は schema にないキーも通します。
+
+## 2. v1 で読み替えている昔の形
+
+v1 の読み手は次の昔の形を今の意味へ読み替えます。件数は prj-0001 の 4,001 件（2026-12-06）での値で、テスト（`tests/src/exec/event-records.test.ts`）が読み替えの対象を列挙して固定しています。今の CLI はこれらを新たに書かないため、件数は増えません。
+
+| 読み替え                         | 対象                                               | 読み方                                                         | prj-0001 の件数 |
+| -------------------------------- | -------------------------------------------------- | -------------------------------------------------------------- | --------------- |
+| doing・blocked からの `cancel`   | `release` が入る前（2026-06-29 より前）の `cancel` | `release` と同じく todo へ戻す（`src/exec/events.ts` の fold） | 10              |
+| 4 桁の `<random>`                | 乱数を 8 桁へ広げる前（2026-09 まで）のファイル名  | 8 桁と同じ識別子として扱う                                     | 700             |
+| 文字列の `"true"` の `take_over` | `--meta take_over=true` で書いた `unblock`         | boolean の `true` と同じに扱う                                 | 0               |
+| 同じ秒の複数イベント             | `ts` が秒の精度で並ぶイベント                      | ファイル名の順ではなく、正しい状態遷移になる順に並べる         | -               |
+
+登録簿の event は、event のない個票を Git 履歴から再構成する読み替えだけを持ちます（[[specdojo:register-operation-guide|登録簿運用ガイド]]）。
+
+## 3. 版を上げるときの移行の道
+
+exec のイベントと登録簿の event は、同じ手順で版を上げます。
+
+### 3.1. 版を上げる変更と上げない変更
+
+- 既存のキーの意味・型・必須を変える、キーを消す・改名する、ファイル名や置き場の規則を変える場合は `v` を上げます。
+- 任意のキー、`type`・`action` の値を足すだけなら `v` は上げず、schema に足します。古い CLI は知らない `type` のイベントを読むと止まるため、足した版の CHANGELOG の「移行の注意」に、同じ project を扱う全員の CLI を揃えることを書きます。
+
+### 3.2. 読み替えを残す範囲
+
+1. 新しい版（`v: n+1`）を書き始める版で、読み手は `v: n` と `v: n+1` の両方を読みます。schema は `v` を `enum` にし、版ごとの形を `if`/`then` で分けます。
+2. `v: n` の読み取りは、移行のお知らせの `versions.below` に置く版まで残します。`versions.below` は、書き始めた版の次の minor 版以降とします。
+3. `versions.below` の版で `v: n` の読み取りと schema の分岐を外し、その版の CHANGELOG の「移行の注意」に書きます。外した後の CLI は `v: n` を `[invalid-event]` として止めます。
+4. 本書の「v1 で読み替えている昔の形」は、`v: 2` へ移すときに変換するか読み続けるかを決め、どちらにしたかを同じ節に書きます。
+
+### 3.3. 移行の道具
+
+- 道具は npm の配布物の `dist/migrations/migrate-<record>-v<n>.js`（例: `migrate-exec-events-v2.js`）とし、前例の `migrate-run-records.js` と同じく `--project <project-id>` と `--dry-run` を持ちます。
+- `--dry-run` は書き換える件数・変えない件数・変換できない件数とその理由を示します。何度流しても同じ結果になり、2 回目は書き換える件数が 0 になります。
+- 移行は、追記だけのイベントで既存のファイルを書き換える唯一の場面です。ファイル名、exec のイベントの `ts`、登録簿の event の `id` を変えず、内容だけを新しい形にします。
+- 道具は書き換える前と後で、fold した状態（exec はタスクごとの状態、登録簿は個票ごとの最新状態）が一致することを確かめ、一致しなければ何も書きません。commit はせず、利用者が 1 回の commit にまとめます。
+
+### 3.4. 移行のお知らせ
+
+- `templates/notices/<record>-v<n>.yaml`（例: `exec-events-v2.yaml`）を足し、`versions.min` に書き始めた版、`versions.below` に読み替えを外す版を置きます。
+- `applies_when` は宣言的な条件しか書けず、ファイルの中の `v` は判定できません。exec は `dir_has_files: "{execution_path}/exec/events"`、登録簿は `dir_has_files: "{project_register_path}/events"` で当てはまりを決めます。
+- `steps` に道具の `--dry-run` と本実行、`verification` に「もう一度 `--dry-run` を流すと書き換える件数が 0」と「`npx specdojo exec validate --project {project_id} --records-only` が通る」を書きます。
+
+## 4. 別のリポジトリへ移す前後の照合
+
+記録を別のリポジトリへ移す（PJR-S3PZ など）ときは、版を上げる移行と同じ commit にせず、内容を変えずに移します。移す前後で次の 2 つが一致すれば、件数と内容が揃っています。
+
+- exec のイベント: ファイル名（識別子）と blob の ID の組の集合。
+- 登録簿の event: `events/pjr-XXXX.yaml` のファイル名と blob の ID の組の集合。ファイルを分け直すなど内容が変わる場合は、各 event の `id`（`reg_` と 16 進 32 桁、全体で一意）の集合と項目ごとの件数で照合します。
+
+```sh
+# 移す前と後のリポジトリでそれぞれ流し、出力を比べる（置き場のパスは移す前後の値にする）
+git ls-tree -r HEAD -- docs/ja/projects/prj-0001/execution/exec/events \
+  | awk '{ n = split($4, p, "/"); print $3, p[n] }' | sort > tmp/exec-events-before.txt
+git ls-tree -r HEAD -- docs/ja/projects/prj-0001/controls/project-register/events \
+  | awk '{ n = split($4, p, "/"); print $3, p[n] }' | sort > tmp/register-events-before.txt
+diff tmp/exec-events-before.txt tmp/exec-events-after.txt
+diff tmp/register-events-before.txt tmp/register-events-after.txt
+```
+
+移した後のリポジトリで `npx specdojo exec validate --project <project-id> --records-only` が通ることも確かめます。

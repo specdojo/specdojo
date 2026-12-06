@@ -609,6 +609,64 @@ describe("run record layout audit", () => {
     expect(output).toContain("execution/runs/register/PJR-TEST/run-1/result.md: [missing]");
   });
 
+  it("exec validate --records-only rejects events that break the schema or the file name rule", async () => {
+    const f = fixture();
+    for (const key of envKeys) delete process.env[key];
+    f.write(
+      join(f.repoRoot, ".specdojo/specdojo.config.json"),
+      JSON.stringify({
+        version: 1,
+        current_project: "test",
+        projects: { test: { execution_path: "execution" } },
+      }),
+    );
+    const events = join(f.executionPath, "exec", "events");
+    const event = {
+      v: 1,
+      ts: "2026-12-01T00:00:00Z",
+      type: "claim",
+      task_id: "T-A-doc-010",
+      by: "indie",
+      msg: "start",
+    };
+    f.write(
+      join(events, "20261201T000000Z_indie_T-A-doc-010_claim_0011aabb.json"),
+      JSON.stringify(event),
+    );
+    process.chdir(f.repoRoot);
+    let output = "";
+    vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+      output += String(chunk);
+      return true;
+    });
+    const run = async () => {
+      const program = new Command();
+      registerExecCommands(program);
+      await program.parseAsync(["node", "specdojo", "exec", "validate", "--records-only"]);
+    };
+
+    await run();
+    expect(process.exitCode).toBe(0);
+
+    f.write(
+      join(events, "20261201T000000Z_indie_T-A-doc-010_block_0011aabb.json"),
+      JSON.stringify(event),
+    );
+    f.write(
+      join(events, "20261201T000001Z_indie_T-A-doc-010_complete_0011aabb.json"),
+      JSON.stringify({ ...event, v: 2, ts: "2026-12-01T00:00:01Z", type: "complete" }),
+    );
+    output = "";
+    await run();
+    expect(process.exitCode).toBe(1);
+    expect(output).toContain(
+      "ERROR: execution/exec/events/20261201T000000Z_indie_T-A-doc-010_block_0011aabb.json: [event-filename]",
+    );
+    expect(output).toContain(
+      "ERROR: execution/exec/events/20261201T000001Z_indie_T-A-doc-010_complete_0011aabb.json: [invalid-event]",
+    );
+  });
+
   it("rejects conflicting validation scopes", async () => {
     const program = new Command();
     program.exitOverride().configureOutput({ writeErr: () => {} });
