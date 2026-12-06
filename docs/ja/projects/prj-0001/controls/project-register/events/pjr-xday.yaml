@@ -83,3 +83,16 @@
       from: "parent validation failed: test-unit"
       to: "-"
   previous_event_id: reg_9d2a042540e44f54b78e34ea89f4a2f9
+- v: 1
+  id: reg_69ad26f85109448da48c83303f2e90c2
+  ts: "2026-12-06T05:03:23Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_a9d9f70f00ca4c6eaeee1a6734b4ed3f
