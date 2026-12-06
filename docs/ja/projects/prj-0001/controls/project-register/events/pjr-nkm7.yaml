@@ -190,3 +190,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ecb779a4c04e451eb4f4e8897021d0e1
+- v: 1
+  id: reg_a6696d47a1584bd699161e2230dca781
+  ts: "2026-12-06T13:53:46Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・テスト・対応結果で 3 回分の完了条件を確かめ、親の検証が通り、HEAD で exec validate --records-only が通り、朝報告の wikilink が切れないことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: Job の状態・reports・routines・stops・watch・queue の記録を実行記録と同じ規則にそろえ、移す道具 migrate-record-layout を作った。prj-0001 の記録を移し（875ff91720）、2 回目で試行ごとに記録が分かれた昔の Job の run を検査で通し、3 回目で朝報告を移すときに文書の id を変えないようにした（12 件の id は 89c3dbdad9 で戻した）。記録の置き場と名前の一覧をガイドに書いた
+  previous_event_id: reg_bedacad719b04a68b51d68a0a60ae33d
