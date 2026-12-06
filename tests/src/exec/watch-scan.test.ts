@@ -12,6 +12,7 @@ import {
   parseWatchLog,
   planWatchRemedies,
   readRunLogs,
+  readWatchEvents,
   renderWatchReport,
   reportDate,
   runWatchScan,
@@ -283,7 +284,7 @@ describe("renderWatchReport", () => {
       warnings: [],
     });
 
-    expect(actual).toContain("id: prj-0001:watch-scan-report-20261114");
+    expect(actual).toContain("id: prj-0001:watch-scan-report-20261114t000000z");
     expect(actual).toContain("- 使用量の上限（`usage_limit`）: 1");
     expect(actual).toContain("### 2.1. 使用量の上限");
     expect(actual).toContain("  - 根拠: `events/block.json` の `limit_kind=quota_exhausted`");
@@ -476,11 +477,11 @@ describe("watch-scan file readers", () => {
     );
     const second = runWatchScan({ ...input, now: new Date("2026-11-14T00:30:00Z") });
 
-    const log = await readFile(first.logPath, "utf8");
-    expect(log.trim().split("\n")).toHaveLength(1);
+    expect(readWatchEvents(path.join(dir, "execution")).lines).toHaveLength(1);
+    expect(path.relative(dir, first.eventsPath)).toBe(path.join("execution", "watch", "events"));
     expect(second.appended).toEqual([]);
     expect(path.relative(dir, second.reportPath)).toBe(
-      path.join("execution", "reports", "watch-scan", "watch-scan-20261114.md"),
+      path.join("execution", "reports", "watch-scan", "watch-scan-20261113T150000Z.md"),
     );
     const report = await readFile(second.reportPath, "utf8");
     // 診断の後処理へ進む前に落ちても、見張り本体が既存の節を保持する。
@@ -560,8 +561,7 @@ describe("watch-scan file readers", () => {
     expect(logged).toEqual([
       path.join("execution", "watch", "remedies", "20261114T000000Z-PJR-AAAA.log"),
     ]);
-    const log = (await readFile(outcome.logPath, "utf8")).trim().split("\n");
-    expect(log.map((line) => (JSON.parse(line) as { event: string }).event)).toEqual([
+    expect(readWatchEvents(path.join(dir, "execution")).lines.map((line) => line.event)).toEqual([
       "stalled",
       "remedy",
     ]);
@@ -620,8 +620,7 @@ describe("watch-scan file readers", () => {
     });
 
     expect(actual.skipped).toEqual({ reason: "paused", detail: `paused by indie at ${NOW}` });
-    const log = await readFile(actual.logPath, "utf8");
-    expect(log.trim().split("\n")).toHaveLength(1);
+    expect(readWatchEvents(executionPath).lines).toHaveLength(1);
     await expect(readFile(actual.reportPath, "utf8")).rejects.toThrow(/ENOENT/);
   });
 

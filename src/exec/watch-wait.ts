@@ -1,8 +1,9 @@
-// `exec watch`: 見張りの記録（`execution/watch/watch-events.jsonl`）を読み、指定した種類の
+// `exec watch`: 見張りの記録（`execution/watch/events/`、昔の `watch-events.jsonl` も）を読み、指定した種類の
 // イベントが新しく足されるまで待つ。記録を読むだけで、記録・状態・worktree を変えない。
-import { closeSync, existsSync, openSync, readSync, statSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
+import { readLegacyWatchLogFrom, watchEventCursor, type WatchEventCursor } from "./watch-events.js";
 import type { WatchLogLine } from "./watch-scan.js";
-import { parseWatchLog } from "./watch-scan.js";
+import { parseWatchLog, readWatchEvents } from "./watch-scan.js";
 
 /** 上限の時間まで待って何も起きなかったときの終了コード（GNU `timeout` と同じ）。 */
 export const EXEC_WATCH_TIMEOUT_EXIT_CODE = 124;
@@ -42,42 +43,31 @@ export function matchesWatchEvent(line: WatchLogLine, filter: WatchEventFilter):
   return true;
 }
 
-/** 記録の今の大きさ。待ち始めた位置として使う。ファイルがなければ 0。 */
+/** 昔の追記の記録の今の大きさ。ファイルがなければ 0。 */
 export function watchLogSize(path: string): number {
   return existsSync(path) ? statSync(path).size : 0;
 }
 
 /**
- * `offset` から後ろの記録を読む。最後の行が書きかけなら読まずに位置を残す。
- * 記録が短くなっていれば（作り直された）、先頭から読み直す。
+ * 昔の追記の記録（`watch-events.jsonl`）を `offset` から読む。最後の行が書きかけなら読まずに
+ * 位置を残す。記録が短くなっていれば（作り直された）、先頭から読み直す。
  */
 export function readWatchLogFrom(
   path: string,
   offset: number,
 ): { lines: WatchLogLine[]; offset: number; warnings: string[] } {
-  if (!existsSync(path)) return { lines: [], offset: 0, warnings: [] };
-  const size = statSync(path).size;
-  const start = size < offset ? 0 : offset;
-  if (size === start) return { lines: [], offset: start, warnings: [] };
-  const buffer = Buffer.alloc(size - start);
-  const fd = openSync(path, "r");
-  try {
-    readSync(fd, buffer, 0, buffer.length, start);
-  } finally {
-    closeSync(fd);
-  }
-  const lastNewline = buffer.lastIndexOf(0x0a);
-  if (lastNewline < 0) return { lines: [], offset: start, warnings: [] };
-  const complete = buffer.subarray(0, lastNewline + 1).toString("utf8");
-  const parsed = parseWatchLog(complete, path);
-  return { lines: parsed.lines, offset: start + lastNewline + 1, warnings: parsed.warnings };
+  const read = readLegacyWatchLogFrom(path, offset);
+  if (!read.text) return { lines: [], offset: read.offset, warnings: [] };
+  const parsed = parseWatchLog(read.text, path);
+  return { lines: parsed.lines, offset: read.offset, warnings: parsed.warnings };
 }
 
 export type WaitForWatchEventsInput = {
-  logPath: string;
+  /** event を読む project の execution のパス（`watch/events/` と昔の `watch-events.jsonl`）。 */
+  executionPath: string;
   filter: WatchEventFilter;
   /** 読み始める位置。既定は待ち始めたときの記録の終わり。 */
-  offset?: number;
+  cursor?: WatchEventCursor;
   /** この時刻以降の行も対象にする（`--since`）。指定すると記録の先頭から読む。 */
   since?: string;
   timeoutMs?: number;
@@ -102,11 +92,12 @@ export async function waitForWatchEvents(
   const sleep = input.sleep ?? defaultSleep;
   const deadline = input.timeoutMs === undefined ? undefined : now() + input.timeoutMs;
   const sinceMs = input.since === undefined ? undefined : Date.parse(input.since);
-  let offset = sinceMs !== undefined ? 0 : (input.offset ?? watchLogSize(input.logPath));
+  let cursor: WatchEventCursor | undefined =
+    sinceMs !== undefined ? undefined : (input.cursor ?? watchEventCursor(input.executionPath));
   const warnings: string[] = [];
   for (;;) {
-    const read = readWatchLogFrom(input.logPath, offset);
-    offset = read.offset;
+    const read = readWatchEvents(input.executionPath, cursor ? { cursor } : {});
+    cursor = read.cursor;
     warnings.push(...read.warnings);
     const lines = read.lines.filter(
       (line) =>

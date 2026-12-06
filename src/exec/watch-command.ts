@@ -3,7 +3,7 @@ import { relative } from "node:path";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import { addProjectOptions } from "./core.js";
 import { resolveProjectPaths } from "./project.js";
-import { watchEventsLogPath } from "./watch-control.js";
+import { watchEventsDirectory } from "./watch-events.js";
 import {
   EXEC_WATCH_TIMEOUT_EXIT_CODE,
   formatWatchEvent,
@@ -79,12 +79,11 @@ async function watchAction(opts: WatchOpts): Promise<void> {
   if (opts.since !== undefined && !Number.isFinite(Date.parse(opts.since)))
     throw new Error(`--since must be an ISO 8601 time (e.g. 2026-11-25T00:00:00Z): ${opts.since}`);
   const { executionPath } = resolveProjectPaths({ project: opts.project });
-  const logPath = watchEventsLogPath(executionPath);
   process.stderr.write(
-    `[exec watch] waiting for ${[...filter.events].join(", ")} in ${relative(specdojoRootDir(), logPath)}${timeoutMs === undefined ? "" : ` (timeout ${opts.timeout})`}\n`,
+    `[exec watch] waiting for ${[...filter.events].join(", ")} in ${relative(specdojoRootDir(), watchEventsDirectory(executionPath))}${timeoutMs === undefined ? "" : ` (timeout ${opts.timeout})`}\n`,
   );
   const outcome = await waitForWatchEvents({
-    logPath,
+    executionPath,
     filter,
     ...(opts.since !== undefined ? { since: opts.since } : {}),
     ...(timeoutMs !== undefined ? { timeoutMs } : {}),

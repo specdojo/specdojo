@@ -2,7 +2,6 @@
 // 見張りの停止と再開（全体・対象ごと）の印と、手で始めた run や直しの途中の対象を見分ける規則を持つ。
 // 手当て（PJR-3M4M）も、ここの `decideWatchHold` と `watchActionGate` を通してから手を打つ。
 import {
-  appendFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -15,6 +14,9 @@ import { dirname, join, sep } from "node:path";
 import { isLiveLock, livePoolHolders } from "../shared/cross-process-lock.js";
 import { execRunJoinPoolPath, execRunLockPath } from "./run/lock.js";
 import type { StallObservation } from "./watch-scan-classify.js";
+import { watchEventsLogPath, writeWatchEvents } from "./watch-events.js";
+
+export { watchEventsLogPath };
 
 /** プロジェクトの実行ロック（主と `--join` の枠）を、生きている run が持っている。 */
 export function isProjectRunLive(executionPath: string): boolean {
@@ -28,10 +30,6 @@ export const WATCH_ALL_TARGETS = "*";
 
 export function watchDirectory(executionPath: string): string {
   return join(executionPath, "watch");
-}
-
-export function watchEventsLogPath(executionPath: string): string {
-  return join(watchDirectory(executionPath), "watch-events.jsonl");
 }
 
 export function watchControlPath(executionPath: string): string {
@@ -131,10 +129,7 @@ function controlLine(
 }
 
 function appendControlLines(executionPath: string, lines: readonly WatchControlLine[]): void {
-  if (lines.length === 0) return;
-  const path = watchEventsLogPath(executionPath);
-  mkdirSync(dirname(path), { recursive: true });
-  appendFileSync(path, lines.map((line) => `${JSON.stringify(line)}\n`).join(""), "utf8");
+  writeWatchEvents(executionPath, lines);
 }
 
 function normalizeTargets(targets: readonly string[]): string[] {

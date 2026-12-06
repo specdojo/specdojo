@@ -10,10 +10,11 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { gitEnvironment } from "../../../src/exec/worktree.js";
+import { jobRunStatePath } from "../../../src/job/run-state.js";
 
 const REAL_REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const TSX = join(REAL_REPO_ROOT, "node_modules", ".bin", "tsx");
@@ -332,9 +333,9 @@ describe("job run worktree integration", () => {
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     expect(String(result.stdout)).toContain("[routine-job] merged");
     expect(String(result.stdout)).toContain("state=partial");
-    const runFile = git(fixture.repo, "ls-files", "execution/jobs/runs")
+    const runFile = git(fixture.repo, "ls-files", "execution/runs/job")
       .split("\n")
-      .find((path) => path.endsWith(".json"));
+      .find((path) => path.endsWith("/job-run.json"));
     expect(runFile).toBeDefined();
     expect(JSON.parse(readFileSync(join(fixture.repo, runFile!), "utf8"))).toMatchObject({
       state: "partial",
@@ -415,9 +416,13 @@ describe("job run worktree integration", () => {
     expect(parentRunId).toMatch(new RegExp(`^${JOB_RUN_ID.source}$`));
     expect(completedRunId).toBe(parentRunId);
     expect(mergedRunId).toBe(parentRunId);
-    expect(git(fixture.repo, "ls-files", `execution/jobs/runs/${parentRunId}.json`)).toBe(
-      `execution/jobs/runs/${parentRunId}.json`,
-    );
+    const parentState = relative(
+      fixture.repo,
+      jobRunStatePath(join(fixture.repo, "execution"), parentRunId!),
+    )
+      .split(sep)
+      .join("/");
+    expect(git(fixture.repo, "ls-files", parentState)).toBe(parentState);
   }, 120_000);
 
   it("reviews a Job that declares task.review without --worktree using the nominated review executor", () => {

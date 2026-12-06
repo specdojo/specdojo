@@ -1,0 +1,47 @@
+PJR-NKM7 の作業は終わりました。6 つの記録とも新しい置き場で書き、昔の置き場の記録も読めます。移行の道具も作りました。prj-0001 の記録はまだ移していません（統合の後にオーケストレーターが行う手順です）。正式な `test:unit`・`test:integration`・`typecheck` はこの後の親の検証で流れます。
+
+**変えた置き場と名前**
+
+| 記録 | 新しい置き場と名前 | 昔の置き場 |
+| --- | --- | --- |
+| Job の状態の JSON | `runs/job/<job-id>/<UTC>-<ハッシュ>/job-run.json` | `jobs/runs/<run ID>.json`（そこにある run は続きもそこへ書く） |
+| reports | `<種類>-<UTC>.md`（秒まで）。文書の id も同じ時刻の小文字 | ミリ秒付き・日付だけの名前 |
+| watch-scan の朝報告 | 1 日 1 文書のまま `watch-scan-<その日の始まりの UTC>.md`（例: `watch-scan-20261205T150000Z.md`） | `watch-scan-<YYYYMMDD>.md` |
+| routines の failures | `<routine-id>/<UTC>-<乱数>.json`。`run_id` はファイル名と同じ | `<routine-id>/<UUID>.json` |
+| stops | `exec/stops/<対象>/<UTC>-<乱数>.json` | `exec/stops/<UTC>-<対象>.json` |
+| watch の event | `watch/events/<UTC>-<乱数>[-<連番>].json` に 1 件ずつ | `watch/watch-events.jsonl` |
+| queue の ID | 新しい ID は `<YYYYMMDD>-<topic>` | 既存の ID はそのまま使える |
+
+- **watch の event の順:** 連番は同じ秒の中で書いた順です。読むときは時刻・連番・乱数の順に並べます。手元の統合テストで、同じ秒に 2 回見張りが書くと乱数の大小で順が入れ替わったため、この並べ方にしました。
+- **queue の ID:** `exec queue add` は形に合わない ID を拒否せず、列を作ったうえで日付を頭に付けた ID を標準エラーで案内します。オーケストレーターの手順と既存の列を壊さないためです。
+
+**移行の道具**
+
+`dist/migrations/migrate-record-layout.js` を足しました。`--dry-run` で移す元と先を示し、本番では移して stage します。commit はしません。
+
+- 乱数は移す元のパスから決めるので、`--dry-run` と本番で同じ名前になり、2 回目は移すものが 0 件になります。
+- ログ・evidence・個票の本文に残る昔のパスと文書の id は書き換えません。wikilink で引いている箇所はありませんでした。
+- prj-0001 で `--dry-run` だけ流しました。移すのは Job の状態 124 件、朝報告 12 件、routines の failures 1 件、stops 2 件、`watch-events.jsonl` からの event 306 件です。読めずに飛ばす記録は 0 件、移し先の最長のパスは 117 文字です。記録は動かしていません。
+
+**ガイドと個票**
+
+- plan-result ライフサイクルガイドに「記録の置き場と名前の一覧」と「記録の置き場と名前の移行」を足しました。PJR-XFVY の「実行記録の置き場」の範囲です。
+- 登録簿運用ガイド・CLIコマンドリファレンス・routine運用ガイド・ドキュメント構成ガイドの記述も新しい置き場に合わせました。
+- 個票の作業内容・対応結果（CHANGELOG に書く事項を含む）・関連ドキュメントを書きました。
+
+**確かめたこと**
+
+- 手元で、触った範囲の単体テスト 219 ファイル・4,040 件が通りました。統合テストでは、移行の道具・Job・watch・stops に関わる 9 ファイルが通りました。
+- 手元の型の検査と、変えたファイルの ESLint はエラーなしです。警告は以前からの長さの警告だけです。
+- `validate:history-links`・Prettier の検査・`check:src-imports` も通りました。
+- cspell は承認が要って流せていません。
+
+**残っていること**
+
+- prj-0001 の記録を移すのは、統合の後にオーケストレーターが元の作業ツリーで行います（作業内容 No.10）。
+- PJR-G2CC が同じ時期に plan-result ライフサイクルガイドを直しているので、統合でぶつかる場合があります。
+- ほかの project 向けの移行のお知らせは足していません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"Job の状態の JSON・reports・routines の failures・stops・watch の event を `<UTC>-<乱数>` の規則の置き場へそろえ、昔の置き場の記録も読めるようにした。queue の ID の付け方 `<YYYYMMDD>-<topic>` を `exec queue add` で案内する。移行の道具 `dist/migrations/migrate-record-layout.js`（`--dry-run` と本番、stage まで、commit しない）とテストを足し、ガイドと個票を更新した。prj-0001 では `--dry-run` だけを流した（Job の状態 124、朝報告 12、routines の failures 1、stops 2、event 306、`skipped` 0）。","handoff":["prj-0001 の記録を移すこと（個票の作業内容 No.10）は、統合の後にオーケストレーターが元の作業ツリーで行う。見張り・自動実行・予約の列を止め、`npm run build` の後に `node dist/migrations/migrate-record-layout.js --project prj-0001 --dry-run` で件数（Job の状態 124、朝報告 12、routines の failures 1、stops 2、event 306 前後）と `skipped` が空であることを確かめる。本番を流してから `specdojo exec validate --project prj-0001 --records-only` を流し、もう一度の `--dry-run` で `moves` と `splits` が空であることを確かめて commit する。","個票の作業内容 No.11（`npm test` 相当）は、親の検証の `test:unit`・`test:integration`・`typecheck` の結果を result の evidence で確かめてから done にする。","PJR-G2CC が同じ時期に plan-result ライフサイクルガイドを直している。統合で同じ章がぶつかった場合は、両方の記述を残してまとめる。","queue の ID は拒否ではなく案内にした（オーケストレーターの手順と既存の列の ID を壊さないため）。拒否にするかは利用者が決める。","ほかの project 向けの移行のお知らせ（`templates/notices/`）は足していない。昔の置き場は読めるため、PJR-XFVY の「実行記録の置き場」の整理でまとめて決める。","CHANGELOG に書く事項は個票の対応結果にまとめてある（Changed: Job の状態の置き場・朝報告の時刻・routines の failures と stops の名前・watch の event の置き場、Added: queue の ID の案内・移行の道具、Compatibility: 昔の置き場の記録は移さなくても読める）。"],"validations":[{"command":"npm run validate:history-links","status":"passed","summary":"個票を含む履歴ファイルのリンクの検査が終了コード 0 で通った"},{"command":"npx prettier --check (changed .md/.ts files)","status":"passed","summary":"変更した Markdown と TypeScript 42 ファイルがすべて Prettier の形式に合っている"},{"command":"npm run check:src-imports","status":"passed","summary":"src の実行時の import が dependencies に宣言されている"},{"command":"npx eslint (changed .ts files)","status":"passed","summary":"変更した TypeScript にエラーなし。警告は既存の max-lines・max-lines-per-function だけ"},{"command":"npx vitest run --config vitest.integration.config.ts (migrate-record-layout, watch-scan, watch-diagnosis, job-worktree, job-sequence, auto-run-stop, grade run-stop, job-repository, where)","status":"passed","summary":"変更が届く統合テスト 9 ファイルを手元で確かめた。正式な結果は親の test-integration"},{"command":"npx tsx src/migrations/migrate-record-layout.ts --project prj-0001 --dry-run","status":"passed","summary":"終了コード 0。Job の状態 124・朝報告 12・routines の failures 1・stops 2・event 306、skipped 0、移し先の最長 117 文字。ファイルは変えていない"}]}
+</specdojo_executor_evidence>

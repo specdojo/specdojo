@@ -252,11 +252,10 @@ execution/
   conventions/
   exec/events/<task-id>/
   grade/results/
-  jobs/runs/
   generated/
 ```
 
-job の定義はプロジェクト直下の `jobs/` に置きます。`exec/trials/` は比較実験の記録であり、通常の run とは別に管理します。配置の検査は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] の「配置の検査」を参照してください。
+job の定義はプロジェクト直下の `jobs/` に置き、Job の状態の JSON は run のディレクトリの `job-run.json` に置きます。run の外の記録（朝報告・止めた記録・見張りの event など）の置き場は、同じガイドの「記録の置き場と名前の一覧」を参照してください。`exec/trials/` は比較実験の記録であり、通常の run とは別に管理します。配置の検査は [[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] の「配置の検査」を参照してください。
 
 ### 6.2. 展開の流れ
 

@@ -14,6 +14,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { registerWatchScanCommand } from "../../../src/commands/watch-scan.js";
 import { readEventFilesFromDirectory } from "../../../src/exec/events.js";
 import { findTargetProcess, listProcesses } from "../../../src/exec/watch-control.js";
+import { readWatchEvents } from "../../../src/exec/watch-scan.js";
 
 // PJR-3M4M: 2026-11-13〜14 の夜に止まった実例のうち、codex の使用量の上限（解除の時刻つきの
 // 延期）と、負荷で test-unit が時間切れになった親の検証の失敗を、`orchestrator watch-scan` の
@@ -225,10 +226,7 @@ async function waitForRemedyExit(id: string): Promise<void> {
 type LogLine = { event: string; target: { id: string }; log?: string; action?: string };
 
 function watchLog(repo: string): LogLine[] {
-  return readFileSync(join(repo, "execution", "watch", "watch-events.jsonl"), "utf8")
-    .trim()
-    .split("\n")
-    .map((line) => JSON.parse(line) as LogLine);
+  return readWatchEvents(join(repo, "execution")).lines as LogLine[];
 }
 
 describe("orchestrator watch-scan remedies with the 2026-11-13 to 14 night", () => {

@@ -1,7 +1,7 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   GRADE_RUN_STOP_EXIT_CODE,
@@ -20,6 +20,7 @@ import {
   EXEC_QUEUE_ID_ENV,
   readStopRequest,
   requestStop,
+  listStopRecords,
   stopRecordsDirectory,
   type StopTarget,
 } from "../../../src/exec/stop-request.js";
@@ -185,9 +186,11 @@ describe("grade run stopped by exec stop", () => {
     const stopped = runGrade(request({ execution: "in-place", commit: true }), runtime);
 
     await expect(stopped).rejects.toMatchObject({ exitCode: GRADE_RUN_STOP_EXIT_CODE });
-    const directory = stopRecordsDirectory(executionPath());
-    const [name] = readdirSync(directory);
-    expect(JSON.parse(readFileSync(join(directory, name!), "utf8"))).toMatchObject({
+    const [stop] = listStopRecords(executionPath());
+    expect(relative(stopRecordsDirectory(executionPath()), stop!.path)).toMatch(
+      /^grade-nightly[\\/]\d{8}T\d{6}Z-[0-9a-f]{8}\.json$/,
+    );
+    expect(stop!.record).toMatchObject({
       target: { kind: "grade", runId: "nightly" },
       message: "pause for the night",
       stopped_by: "grade-run",

@@ -88,7 +88,7 @@ function setup(
     held: [],
     appended: [],
     warnings: [],
-    logPath: join(root, "execution/watch/watch-events.jsonl"),
+    eventsPath: join(root, "execution/watch/events"),
     reportPath,
     remedy: { stopped: [], waiting: [], deferredByLock: false },
   };

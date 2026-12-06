@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import {
@@ -15,6 +16,7 @@ import {
   type WatchControl,
   type WatchHoldContext,
 } from "../../../src/exec/watch-control.js";
+import { readWatchEvents } from "../../../src/exec/watch-scan.js";
 
 const NOW = "2026-11-14T00:00:00Z";
 
@@ -53,13 +55,8 @@ describe("pauseWatch / resumeWatch", () => {
       at: NOW,
       reason: "release work",
     });
-    const log = await readFile(watchEventsLogPath(executionPath), "utf8");
-    expect(
-      log
-        .trim()
-        .split("\n")
-        .map((line) => JSON.parse(line).event),
-    ).toEqual(["paused"]);
+    expect(readWatchEvents(executionPath).lines.map((line) => line.event)).toEqual(["paused"]);
+    expect(existsSync(watchEventsLogPath(executionPath))).toBe(false);
   });
 
   it("marks targets once and resumes only the marked ones", () => {

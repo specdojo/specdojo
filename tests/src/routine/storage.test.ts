@@ -109,7 +109,10 @@ describe("routine failure retention", () => {
     expect(file).toBeDefined();
     const record = JSON.parse(readFileSync(file!, "utf8"));
     expect(record).toMatchObject({ ...history, reason: "Bearer [REDACTED]" });
-    expect(record.run_id).toBeTruthy();
+    expect(relative(join(repo, "execution/routines/failures"), file!)).toBe(
+      join(history.routine_id, `${record.run_id}.json`),
+    );
+    expect(record.run_id).toMatch(/^20261107T000002Z-[0-9a-f]{8}$/);
     expect(gitOutput).toHaveBeenLastCalledWith(repo, [
       "commit",
       "--only",

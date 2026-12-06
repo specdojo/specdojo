@@ -1,6 +1,14 @@
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   acknowledgeStopRequest,
@@ -15,6 +23,7 @@ import {
   readStopRequest,
   registerAutoRun,
   requestStop,
+  listStopRecords,
   stopRecordsDirectory,
   type AutoRunMarker,
 } from "../../../src/exec/stop-request.js";
@@ -308,7 +317,9 @@ describe("acknowledgeStopRequest, finishStopRequest and formatStopRequest", () =
       "2026-11-25T11:30:00.123Z",
     );
 
-    expect(path).toBe(join(stopRecordsDirectory(executionPath), "20261125T113000Z-project.json"));
+    expect(relative(stopRecordsDirectory(executionPath), path)).toMatch(
+      /^project[\\/]20261125T113000Z-[0-9a-f]{8}\.json$/,
+    );
     expect(JSON.parse(readFileSync(path, "utf8"))).toEqual({
       version: 1,
       target: { kind: "project" },
@@ -337,5 +348,42 @@ describe("acknowledgeStopRequest, finishStopRequest and formatStopRequest", () =
     expect(existsSync(join(executionPath, "exec", ".locks", "stop-requests", "project.json"))).toBe(
       false,
     );
+  });
+});
+
+describe("listStopRecords", () => {
+  it("reads stops in the per-target layout and the legacy flat layout, oldest first", () => {
+    const executionPath = executionDir();
+    const stops = stopRecordsDirectory(executionPath);
+    mkdirSync(stops, { recursive: true });
+    const legacy = {
+      version: 1,
+      target: { kind: "track", track: "night" },
+      message: "legacy",
+      requested_at: "2026-11-24T10:00:00.000Z",
+      stopped_at: "2026-11-24T10:05:00.000Z",
+      stopped_by: "auto-run",
+    };
+    writeFileSync(join(stops, "20261124T100500Z-track-night.json"), JSON.stringify(legacy));
+    const request = {
+      version: 1 as const,
+      target: { kind: "project" as const },
+      message: "current",
+      requested_at: "2026-11-25T11:00:00.000Z",
+    };
+    const current = finishStopRequest(
+      executionPath,
+      request,
+      { stopped_by: "auto-run" },
+      "2026-11-25T11:30:00.000Z",
+    );
+
+    const records = listStopRecords(executionPath);
+
+    expect(records.map(({ path }) => relative(stops, path))).toEqual([
+      "20261124T100500Z-track-night.json",
+      relative(stops, current),
+    ]);
+    expect(records.map(({ record }) => record.message)).toEqual(["legacy", "current"]);
   });
 });

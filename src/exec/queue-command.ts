@@ -17,6 +17,7 @@ import {
   isQueueFinished,
   listQueueRecords,
   loadQueueRecord,
+  queueIdNamingAdvice,
   queueLockPath,
   queueRecordPath,
   queueStepDisplay,
@@ -156,6 +157,8 @@ export function registerExecQueueCommands(exec: Command): void {
       const { executionPath } = resolveProjectPaths({ project: opts.project });
       const path = queueRecordPath(executionPath, validateQueueId(queueId));
       if (existsSync(path)) throw new Error(`Queue already exists: ${path}`);
+      const advice = queueIdNamingAdvice(queueId);
+      if (advice) process.stderr.write(`[queue] ${advice}\n`);
       const record = createQueueRecord({
         queueId,
         projectId: resolveProjectId(opts),

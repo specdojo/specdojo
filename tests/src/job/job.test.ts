@@ -903,7 +903,12 @@ describe("job run lifecycle", () => {
       expect(first.record.run_id).toBe(`job-translate-20261205T190000Z-${hash}`);
       expect(first.record.plan_ref).toBe(`runs/job/job-translate/20261205T190000Z-${hash}/plan.md`);
       expect(first.runPath).toBe(
-        join(resolveJobPaths("test").runsPath, `job-translate-20261205T190000Z-${hash}.json`),
+        join(
+          resolveJobPaths("test").runsPath,
+          "job-translate",
+          `20261205T190000Z-${hash}`,
+          "job-run.json",
+        ),
       );
       const validateRun = buildValidator(schemaPath("job-run.schema.yaml"));
       const validatePlan = buildValidator(schemaPath("exec-plan-frontmatter.schema.yaml"));
@@ -966,7 +971,7 @@ describe("job run lifecycle", () => {
         scheduledAt: "2026-08-07T08:00:00Z",
         dryRun: true,
       });
-      const runsPath = resolveJobPaths("test").runsPath;
+      const runsPath = resolveJobPaths("test").legacyRunsPath;
       mkdirSync(runsPath, { recursive: true });
       writeFileSync(
         join(runsPath, `${legacyId}.json`),
@@ -990,6 +995,8 @@ describe("job run lifecycle", () => {
       expect(retry.record.run_id).toBe(legacyId);
       expect(retry.record.plan_ref).toBe(`runs/job/${legacyId}/${legacyId}/plan.md`);
       expect(retry.record.attempts).toHaveLength(2);
+      // A run recorded in the legacy place keeps its state there.
+      expect(retry.runPath).toBe(join(runsPath, `${legacyId}.json`));
     } finally {
       process.chdir(originalCwd);
       rmSync(repo, { recursive: true, force: true });
@@ -1145,8 +1152,9 @@ describe("job run file validation", () => {
         inputs: ["to_revision=abc123"],
       });
       completeJobRun({ projectId: "test", runPath: run.runPath, status: "succeeded" });
+      mkdirSync(paths.legacyRunsPath, { recursive: true });
       writeFileSync(
-        join(paths.runsPath, "JBR-translate-broken.json"),
+        join(paths.legacyRunsPath, "JBR-translate-broken.json"),
         JSON.stringify({ version: 1, run_id: "JBR-translate-broken", state: "succeeded" }),
       );
 
@@ -1164,8 +1172,8 @@ describe("job run file validation", () => {
     const repo = setupRepo();
     try {
       const paths = resolveJobPaths("test");
-      mkdirSync(paths.runsPath, { recursive: true });
-      const runPath = join(paths.runsPath, "JBR-translate-invalid.json");
+      mkdirSync(paths.legacyRunsPath, { recursive: true });
+      const runPath = join(paths.legacyRunsPath, "JBR-translate-invalid.json");
       writeFileSync(runPath, JSON.stringify({ version: 1, run_id: "JBR-translate-invalid" }));
 
       expect(() => completeJobRun({ projectId: "test", runPath, status: "succeeded" })).toThrow(

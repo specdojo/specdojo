@@ -3,7 +3,6 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
-  readdirSync,
   readFileSync,
   rmSync,
   symlinkSync,
@@ -16,6 +15,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { dump } from "../../../src/shared/yaml.js";
 import { type JobRunRecord, type JobCommandStepDefinition } from "../../../src/job/job.js";
 import { validateRunRecordLayout } from "../../../src/exec/validate-records.js";
+import { listJobRunStatePaths } from "../../../src/job/run-state.js";
 import {
   acquireExecRunLock,
   EXEC_RUN_LOCK_TOKEN_ENV,
@@ -94,15 +94,8 @@ function run(repo: string, args: string[] = []) {
 }
 
 function record(repo: string): JobRunRecord {
-  const path = join(repo, "execution/jobs/runs");
   return JSON.parse(
-    readFileSync(
-      join(
-        path,
-        readdirSync(path).find((name) => name.endsWith(".json"))!,
-      ),
-      "utf8",
-    ),
+    readFileSync(listJobRunStatePaths(join(repo, "execution"))[0]!, "utf8"),
   ) as JobRunRecord;
 }
 
@@ -276,7 +269,7 @@ describe("command Job sequence", () => {
     expect(result.code).toBe(0);
     expect(result.output).toContain("echo test > after");
     expect(existsSync(join(repo, "after"))).toBe(false);
-    expect(existsSync(join(repo, "execution/jobs/runs"))).toBe(false);
+    expect(listJobRunStatePaths(join(repo, "execution"))).toEqual([]);
   });
 
   it("terminates a timed-out command before continuing and records deferral", async () => {

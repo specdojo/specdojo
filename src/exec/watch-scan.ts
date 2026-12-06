@@ -4,7 +4,6 @@
 // 手で始めた run・人やオーケストレーターの claim・見張りの対象外の印が付いた対象は、記録にも
 // 手当てにも回さない（PJR-T4E0）。
 import {
-  appendFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -20,7 +19,14 @@ import { readRegisterEventsFromContent, registerEventFilePath } from "../registe
 import type { PjrItem } from "../register/item.js";
 import { buildEvent, foldEventsToState, readAllEventFiles, writeEventFile } from "./events.js";
 import { listQueueRecords, queueLockPath, type QueueRecord } from "./queue.js";
+import { dayStartStamp } from "../shared/record-names.js";
 import { resolveRunRecordRef } from "../shared/run-records.js";
+import {
+  readWatchEventChunks,
+  watchEventsDirectory,
+  writeWatchEvents,
+  type WatchEventCursor,
+} from "./watch-events.js";
 import { buildInitialStateFromStrategy } from "./schedule/initial.js";
 import type { ExecEventV1 } from "./types.js";
 import {
@@ -98,7 +104,7 @@ const WATCH_LOG_EVENTS = new Set([
   "resumed",
 ]);
 
-export { isProjectRunLive, watchEventsLogPath };
+export { isProjectRunLive, watchEventsDirectory, watchEventsLogPath };
 
 /** 見張りが触らなかった対象。記録に開いている止まりがあれば、その行を添える。 */
 export type WatchHeldEntry = {
@@ -164,6 +170,28 @@ export function parseWatchLog(
     }
   });
   return { lines, warnings };
+}
+
+/**
+ * 見張りの event を読む（PJR-NKM7）。昔の追記の記録（`watch-events.jsonl`）と新しい置き場
+ * （`watch/events/<UTC>-<乱数>.json`）を、書いた順に返す。`cursor` から後ろだけも読める。
+ */
+export function readWatchEvents(
+  executionPath: string,
+  options: { cursor?: WatchEventCursor; source?: (path: string) => string } = {},
+): { lines: WatchLogLine[]; warnings: string[]; cursor: WatchEventCursor } {
+  const read = readWatchEventChunks(executionPath, options.cursor);
+  const lines: WatchLogLine[] = [];
+  const warnings: string[] = [];
+  for (const chunk of read.chunks) {
+    const parsed = parseWatchLog(
+      chunk.text,
+      options.source ? options.source(chunk.source) : chunk.source,
+    );
+    lines.push(...parsed.lines);
+    warnings.push(...parsed.warnings);
+  }
+  return { lines, warnings, cursor: read.cursor };
 }
 
 /** 記録の上でまだ解けていない止まり（stalled の後に cleared がない鍵）。 */
@@ -536,6 +564,8 @@ export function reportDate(now: Date, timeZone: string): string {
 export function renderWatchReport(options: {
   projectId: string;
   date: string;
+  /** 報告の日付の時間帯。文書 id の時刻（その日の始まりの UTC）に使う。既定は UTC。 */
+  timeZone?: string;
   scannedAt: string;
   current: readonly WatchStalledLine[];
   held?: readonly WatchHeldEntry[];
@@ -609,7 +639,7 @@ export function renderWatchReport(options: {
     : "- なし";
   return `---
 specdojo:
-  id: ${options.projectId}:watch-scan-report-${options.date.replaceAll("-", "")}
+  id: ${options.projectId}:watch-scan-report-${dayStartStamp(options.date, options.timeZone ?? "UTC").toLowerCase()}
   type: project
   status: draft
   rulebook: none
@@ -694,7 +724,8 @@ export type WatchScanOutcome = {
   held: WatchHeldEntry[];
   appended: WatchLogLine[];
   warnings: string[];
-  logPath: string;
+  /** event の置き場（`watch/events/`）。 */
+  eventsPath: string;
   reportPath: string;
   remedy: WatchRemedyOutcome;
   /** 見張りを止めているか、`ifBusy: skip` で別の run がロックを持っていて、何もしなかった。 */
@@ -826,11 +857,15 @@ function recordScheduleNote(schedulePath: string, line: WatchRemedyLine): void {
   );
 }
 
+/**
+ * 日ごとの朝報告（PJR-NKM7）: `watch-scan-<その日の始まりの UTC>.md`。日付は register と同じ
+ * 時間帯で区切り、1 日に 1 つのファイルを書き直す。
+ */
 function reportPathFor(input: WatchScanInput): string {
   const date = reportDate(input.now, input.timeZone);
   return join(
     watchReportsDirectory(input.executionPath),
-    `watch-scan-${date.replaceAll("-", "")}.md`,
+    `watch-scan-${dayStartStamp(date, input.timeZone)}.md`,
   );
 }
 
@@ -902,7 +937,7 @@ function collectHolds(
 
 export function runWatchScan(input: WatchScanInput): WatchScanOutcome {
   const warnings: string[] = [];
-  const logPath = watchEventsLogPath(input.executionPath);
+  const eventsPath = watchEventsDirectory(input.executionPath);
   const reportPath = reportPathFor(input);
   const runLive = input.isRunLive ? input.isRunLive() : isProjectRunLive(input.executionPath);
   const skipped = scanGate(input, runLive);
@@ -912,7 +947,7 @@ export function runWatchScan(input: WatchScanInput): WatchScanOutcome {
       held: [],
       appended: [],
       warnings,
-      logPath,
+      eventsPath,
       reportPath,
       remedy: noRemedy(),
       skipped,
@@ -927,9 +962,9 @@ export function runWatchScan(input: WatchScanInput): WatchScanOutcome {
   const states = new Map<string, string>();
   const observations = collectObservations(input, context, warnings, states);
   const held = collectHolds(input, observations);
-  const previous = existsSync(logPath)
-    ? parseWatchLog(readFileSync(logPath, "utf8"), repoPath(input.root, logPath))
-    : { lines: [], warnings: [] };
+  const previous = readWatchEvents(input.executionPath, {
+    source: (path) => repoPath(input.root, path),
+  });
   warnings.push(...previous.warnings);
   const now = input.now.toISOString().replace(/\.\d{3}Z$/u, "Z");
   // 触らない対象は `diff.current` に入らないため、手当ての候補にもならない。
@@ -968,10 +1003,7 @@ export function runWatchScan(input: WatchScanInput): WatchScanOutcome {
   );
   if (!input.dryRun) {
     // 記録を先に書いてから起動する。起動に失敗しても、打とうとした手当ては記録に残る。
-    if (appended.length > 0) {
-      mkdirSync(dirname(logPath), { recursive: true });
-      appendFileSync(logPath, appended.map((line) => `${JSON.stringify(line)}\n`).join(""), "utf8");
-    }
+    writeWatchEvents(input.executionPath, appended);
     if (remedy.launched) {
       const launched = remedy.launched;
       if (launched.target.kind === "schedule-task" && input.schedulePath) {
@@ -1006,6 +1038,7 @@ export function runWatchScan(input: WatchScanInput): WatchScanOutcome {
       renderWatchReport({
         projectId: input.projectId,
         date,
+        timeZone: input.timeZone,
         scannedAt: now,
         current: diff.current,
         held: diff.held,
@@ -1024,7 +1057,7 @@ export function runWatchScan(input: WatchScanInput): WatchScanOutcome {
     held: diff.held,
     appended,
     warnings,
-    logPath,
+    eventsPath,
     reportPath,
     remedy,
   };

@@ -706,6 +706,7 @@ async function runJobWorktreeMode(opts: RunOpts): Promise<void> {
       jobsPath: resolve(worktree.path, relative(repoRoot, worktreeJobPaths.jobsPath)),
       executionPath: worktreeExecutionPath,
       runsPath: resolve(worktree.path, relative(repoRoot, worktreeJobPaths.runsPath)),
+      legacyRunsPath: resolve(worktree.path, relative(repoRoot, worktreeJobPaths.legacyRunsPath)),
       statePath: resolve(worktree.path, relative(repoRoot, worktreeJobPaths.statePath)),
     },
     preview.definition,

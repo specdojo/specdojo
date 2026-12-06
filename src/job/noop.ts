@@ -23,6 +23,7 @@ import {
 import { planConventionsFiles } from "../shared/plan-conventions.js";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
 import type { JobRunRecord } from "./definition.js";
+import { jobRunStatePath, legacyJobRunStatePath } from "./run-state.js";
 
 export function jobNoopDirectory(executionPath: string, repoRoot = specdojoRootDir()): string {
   const key = createHash("sha256").update(relative(repoRoot, executionPath)).digest("hex");
@@ -59,7 +60,8 @@ export function jobBookkeepingPaths(executionPath: string, record: JobRunRecord)
     : taskRecordPaths(executionPath, record.run_id, record.run_id, "job").directory;
   const paths = [
     ...new Set([
-      join(executionPath, "jobs", "runs", `${record.run_id}.json`),
+      legacyJobRunStatePath(executionPath, record.run_id),
+      jobRunStatePath(executionPath, record.run_id),
       directory,
       join(executionPath, record.plan_ref),
       join(executionPath, record.result_ref),
