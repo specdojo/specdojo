@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-0e58-unified-records-migration
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T12:42:53Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T14:35:28Z"
+  conclusion: 記録の移行を 1 つの入口 migrate-records.js（run-records → run-dirs → item-named-runs → events → record-layout → trial-records の 6 段）にまとめ、0.15.0 の移行のお知らせ records-migration-0-15 を作った。2 回目で専用ブランチを使う project の events 段を deferred にし、3 回目で evidence だけの組を missing に出すようにし、項目 ID をそのまま名前にした run を `<UTC>-<識別子>` へ移す段を足した。prj-0001 の 256 件を移した（b45b6ff7cc）
   derived_from:
     - PJR-G2CC
     - PJR-NKM7
