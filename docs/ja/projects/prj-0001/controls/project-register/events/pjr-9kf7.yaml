@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_47b29e52871e48f7aa0f4c2cca3e8560
+- v: 1
+  id: reg_aeea25e3229d4ff38c25e855fc0946f5
+  ts: "2026-12-06T08:19:32Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 個票の対応結果で完了条件を 1 項目ずつ確かめ、文書・設定・src に変更が無いことを差分（1561dd450a）で確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 約束ごと 11 種の一覧（schema・移行の道・区分の案）、互換の名前 11 件、英語の文書の構造の 3 案（推奨は日本語を正本とし docs/en を同じ id・同じ相対パスの翻訳にする案 A、v0.20.0 の範囲は入口・設定とコマンドのリファレンス・kata のガイド・standards の要点まで）を個票の対応結果にまとめた。PJR-XFVY の材料にする
+  previous_event_id: reg_11e8641654734029a371f2292dc54c54
