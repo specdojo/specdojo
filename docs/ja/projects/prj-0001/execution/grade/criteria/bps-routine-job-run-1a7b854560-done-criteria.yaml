@@ -2,9 +2,9 @@
 id: bps-routine-job-run-grade-criteria
 document: bps-routine-job-run
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md
-graded_at: "2026-12-05T23:56:24.034Z"
+graded_at: "2026-12-06T01:49:41.971Z"
 graded_by: opus-review-executor
-content_hash: e33082932824db07608bb685bdaf19ed41f03ecee865138da6f0523716194788
+content_hash: ef8742eda8691bb65f82bd713f8d1d6e8d80b66a30a6b721efb5fb1328e10f9d
 summary:
   satisfied: 5
   unsatisfied: 0

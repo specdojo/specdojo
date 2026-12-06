@@ -4,11 +4,11 @@ document: bps-init-optional
 path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 92
-graded_at: "2026-12-05T23:48:15.454Z"
+verdict: pass
+score: 95
+graded_at: "2026-12-06T01:47:03.137Z"
 graded_by: opus-review-executor
-content_hash: 57e229580eaa460345d580a298f95960e228e01b11cee791bd8cbaaa9f89f665
+content_hash: 806761dbb1bad8c4a5f3d681b98e0345ba02f9a98bdaf97e2033a6b8db7ac788
 source_hashes:
   catalog-entry: c7f336c700867842e8e25a8e5dbaa8b256b4b1e36c29faf442a96c1618bea90c
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -25,13 +25,13 @@ categories:
   planning:
     score: 100
   business:
-    score: 92
+    score: 100
   consistency:
-    score: 63
+    score: 88
   architecture:
     score: 100
   usability:
-    score: 94
+    score: 81
   implementation:
     score: 100
   quality:
@@ -59,20 +59,20 @@ viewpoints:
     level: 4
     score: 100
   vp-ba-requirements-completeness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ba-stakeholder-clarity:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -95,8 +95,8 @@ viewpoints:
     level: 3
     score: 75
   vp-ux-readability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-ux-user-flow:
     level: 4
     score: 100
@@ -120,67 +120,100 @@ viewpoints:
     score: 100
 finding_counts:
   blocker: 0
-  major: 1
-  minor: 3
+  major: 0
+  minor: 6
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-ba-requirements-completeness
-    line: 39
+    rule: vp-arc-conciseness
+    line: 29
     anchor: >-
-      | 登録簿を作らない選択 | 実施者                 | 登録簿と初期ビューを作らない                         |
-      条件付き                                      | 稼働構成                 |
+      - 必須プロセスの前提条件と `S-02` の確認（値の形式と条件どうしの整合）を通っている。整合の規則と不整合の扱いは必須プロセスの `S-02`・`E-01`
+      を正本とし、本書では確かめ直さない。途中停止後は、同一プロジェクト・元の条件と残った構成の一致・非破損を ARC が確認したときに限り、稼働構成が残っていても必須 `S-02` から再実施する。条件変更や既存ファイルの修復は
+      `P-12` に渡す。
     message: >-
-      入力表の「登録簿を作らない選択」は、本書のどの処理ステップの入力にも現れない（S-01 は S-03〜S-05 の配置だけを決め、扱いは54行の補足文にしかない）。必須プロセスの S-03
-      で処理する入力として参照先を入力表に示すか、S-01 の判断対象に含めて、入力と処理の対応を明示する必要がある。
+      3章の途中停止後の再実施条件（同一プロジェクト・元の条件と残った構成の一致・非破損を ARC が確認、条件変更と修復は P-12）は bps-init-required
+      の3章とほぼ同文で、本書の56行・74行・76行でも再掲している。正本の必須プロセス3章への参照1文に置き換え、本書固有の点（56行の未配置分の補完と修復の区別）だけを残す必要がある。
     message_ja: >-
-      入力表の「登録簿を作らない選択」は、本書のどの処理ステップの入力にも現れない（S-01 は S-03〜S-05 の配置だけを決め、扱いは54行の補足文にしかない）。必須プロセスの S-03
-      で処理する入力として参照先を入力表に示すか、S-01 の判断対象に含めて、入力と処理の対応を明示する必要がある。
+      3章の途中停止後の再実施条件（同一プロジェクト・元の条件と残った構成の一致・非破損を ARC が確認、条件変更と修復は P-12）は bps-init-required
+      の3章とほぼ同文で、本書の56行・74行・76行でも再掲している。正本の必須プロセス3章への参照1文に置き換え、本書固有の点（56行の未配置分の補完と修復の区別）だけを残す必要がある。
     cause:
       type: document
   - id: F002
-    severity: major
-    rule: vp-arc-cross-document-consistency
-    line: 13
+    severity: minor
+    rule: vp-arc-conciseness
+    line: 54
     anchor: >-
-      - 対象外: 全経路に共通するプロジェクト登録・人間名簿の作成と Kata の参照は必須プロセス、成果物カタログの中身の整備は `P-03`、初期化後の構成の変更と Kata の eject・版の更新は `P-12`
-      に委ねる。開発環境そのもの（Dev Container・tmux・Git hook・main 保護・CI・Slidev の構成）の配置と後からの追加は、同 CDFD の適用範囲に従い本書では扱わない。
+      `S-03`〜`S-05` は選んだ条件の分だけ行い、選ばれていない行は飛ばす。provider 配置は必須プロセスの `S-04` と二重に行わない。登録簿を作らない選択でも、必須プロセスの `S-03`
+      の共通構成と人間名簿は作り、登録簿の場所の登録と初期ビューの新設だけを省く。
     message: >-
-      bps-init-required の23行は「実行環境・Git hook などの条件付きの構成」を本書へ委ね、65行は本書の「S-03〜S-08」を行うとしているが、本書は13行で開発環境の配置を扱わないと定め、処理は
-      S-06（52行）で終わる。両文書の委譲範囲とステップ ID の参照を揃える必要がある。
+      「登録簿を作らない選択でも共通構成と人間名簿は作り、登録簿の場所の登録と初期ビューの新設だけを省く」は必須プロセスの S-03
+      が正本の判断で、本書の39行（入力表）と91行（受入行の後半、必須プロセスの受入行「条件付き経路」と重複）でも言い直している。本書では39行の参照だけを残し、54行の3文目と91行の登録簿なしの比較を削る必要がある。
     message_ja: >-
-      bps-init-required の23行は「実行環境・Git hook などの条件付きの構成」を本書へ委ね、65行は本書の「S-03〜S-08」を行うとしているが、本書は13行で開発環境の配置を扱わないと定め、処理は
-      S-06（52行）で終わる。両文書の委譲範囲とステップ ID の参照を揃える必要がある。
+      「登録簿を作らない選択でも共通構成と人間名簿は作り、登録簿の場所の登録と初期ビューの新設だけを省く」は必須プロセスの S-03
+      が正本の判断で、本書の39行（入力表）と91行（受入行の後半、必須プロセスの受入行「条件付き経路」と重複）でも言い直している。本書では39行の参照だけを残し、54行の3文目と91行の登録簿なしの比較を削る必要がある。
     cause:
       type: document
   - id: F003
     severity: minor
-    rule: vp-qe-omissions-consistency
-    line: 29
-    anchor: >-
-      - 必須プロセスの前提条件と `S-02` の確認（形式と、委譲には provider が要るなどの整合）を通っている。確かめと不整合の扱いは同文書の `S-02`・`E-01`
-      を正本とし、本書では確かめ直さない。途中停止後は、同一プロジェクト・元の条件と残った構成の一致・非破損を ARC が確認したときに限り、稼働構成が残っていても必須 `S-02` から再実施する。条件変更や既存ファイルの修復は
-      `P-12` に渡す。
+    rule: vp-arc-conciseness
+    line: 1
+    anchor: "# 初期セットアップ・条件付きプロセス"
     message: >-
-      3章は条件付きの導入条件の整合の正本を必須プロセスの S-02・E-01 としているが、bps-init-required の S-02（60行）はその内容を本書の3章へ委ねており、互いに参照し合っている。「委譲には
-      provider が要る」以外の整合規則がどちらにも列挙されないため、正本をどちらか一方に定めて規則を列挙する必要がある。
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.5 倍（5,714 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      3章は条件付きの導入条件の整合の正本を必須プロセスの S-02・E-01 としているが、bps-init-required の S-02（60行）はその内容を本書の3章へ委ねており、互いに参照し合っている。「委譲には
-      provider が要る」以外の整合規則がどちらにも列挙されないため、正本をどちらか一方に定めて規則を列挙する必要がある。
-    cause:
-      type: document
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.5 倍（5,714 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
   - id: F004
     severity: minor
-    rule: vp-ux-language-consistency
-    line: 72
+    rule: vp-qe-omissions-consistency
+    line: 8
     anchor: >-
-      | `E-02`  | `S-04`         | 選んだ provider の配布原本に通常の executor か reporter
-      の定義がない                                                        | 委譲の構成以降と `S-06` への合流     | ARC  |
-      理由を示して停止する。共通構成と配置済みの provider 雛形は残る                                        | 原本の不足を除き、3章の条件を満たして必須 `S-02`
-      から再実施する。provider 変更は `P-12` に渡す  |
-    message: 例外表が E-02 から始まり、本書に E-01 がない。85行では「必須プロセスの E-01」を参照しており、本書の欠番か他文書の ID かを読み手が判別しにくい。E-01 から振り直すか、欠番の理由を示す必要がある。
-    message_ja: 例外表が E-02 から始まり、本書に E-01 がない。85行では「必須プロセスの E-01」を参照しており、本書の欠番か他文書の ID かを読み手が判別しにくい。E-01 から振り直すか、欠番の理由を示す必要がある。
+      - プロセス領域: Plan のプロジェクト初期セットアップ（`P-01`）のうち、条件付きの agent
+      構成配置（`P-01-03`）とカタログ雛形配置（`P-01-04`）と、それに伴う導入条件確定（`P-01-01`）・初期構成確認（`P-01-05`）の条件付きの部分。領域の境界は
+      [[cdfd-overview|概念データフロー図（全体概要）]]、個別プロセスは [[cdfd-project-config|概念データフロー図（プロセスグループ別）: プロジェクト構成の構築・管理]]
+      の「プロジェクト初期セットアップ（P-01）」を正本とする。
+    message: >-
+      概要のプロセス領域は P-01-01・P-01-03・P-01-04・P-01-05 だけを列挙しているが、処理表の S-02（48行）は P-01-02（CDFD
+      では事前確認だけを選んだ場合に書き込まずに終える条件付きの部分）に対応している。概要に P-01-02 の事前確認の部分を加え、範囲の記述と処理表を揃える必要がある。
+    message_ja: >-
+      概要のプロセス領域は P-01-01・P-01-03・P-01-04・P-01-05 だけを列挙しているが、処理表の S-02（48行）は P-01-02（CDFD
+      では事前確認だけを選んだ場合に書き込まずに終える条件付きの部分）に対応している。概要に P-01-02 の事前確認の部分を加え、範囲の記述と処理表を揃える必要がある。
+    cause:
+      type: document
+  - id: F005
+    severity: minor
+    rule: vp-ux-readability
+    line: 50
+    anchor: >-
+      | `S-04`      | `P-01-03`     | ARC  | 委譲の要否、provider の組        | 委譲する場合、選んだ provider の分だけ agent
+      名簿と実行既定値を作る。難易度ごとの割当てと切替先を provider 順に決め、親の検査は実在分だけ入れる | 難易度ごとに executor と reporter
+      が割り当たり、最初の割当てで実行する案内を受けた                                                            | `E-01`、`E-02`         |
+    message: >-
+      S-04 の「切替先」「親の検査は実在分だけ入れる」は本書・必須プロセスのどちらにも定義がなく、63行の出力の確定条件と86行の受入でも何の存在で判定するかが読み取れない。業務上の意味（例: 割当てが使えないときの代わりの
+      agent、親の実行者が追加で行う検査のうち実在するものだけ）を一言補うか、正本への参照を示す必要がある。
+    message_ja: >-
+      S-04 の「切替先」「親の検査は実在分だけ入れる」は本書・必須プロセスのどちらにも定義がなく、63行の出力の確定条件と86行の受入でも何の存在で判定するかが読み取れない。業務上の意味（例: 割当てが使えないときの代わりの
+      agent、親の実行者が追加で行う検査のうち実在するものだけ）を一言補うか、正本への参照を示す必要がある。
+    cause:
+      type: document
+  - id: F006
+    severity: minor
+    rule: vp-ux-language-consistency
+    line: 48
+    anchor: >-
+      | `S-02`      | `P-01-02`     | ARC  | 条件の組、既存の構成             |
+      事前確認を選んだ場合だけ、書き込まずに作成予定とスキップ予定を示す                                                                              |
+      事前確認だけなら終了し、書き込むときは必須 `S-02` から再実施する。事前確認なしなら必須 `S-03`・`S-04` の Kata 参照を経て本書 `S-03` へ進む    |
+      -                      |
+    message: >-
+      他文書のステップ参照が「必須 S-02」「必須プロセスの S-03」「本書 S-03」と混在し、70行で定めた「必須プロセスの E-01」のように文書名を添える規則とも揃っていない。参照表記を「必須プロセスの
+      S-xx」に統一する必要がある。
+    message_ja: >-
+      他文書のステップ参照が「必須 S-02」「必須プロセスの S-03」「本書 S-03」と混在し、70行で定めた「必須プロセスの E-01」のように文書名を添える規則とも揃っていない。参照表記を「必須プロセスの
+      S-xx」に統一する必要がある。
     cause:
       type: document
 done_criteria:
@@ -188,11 +221,11 @@ done_criteria:
   total: 5
   detail_ref: bps-init-optional-grade-criteria
 size_metrics:
-  characters: 5638
+  characters: 5714
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.48
-  previous_characters: 7407
-  growth_ratio: 0.76
+  sample_ratio: 1.5
+  previous_characters: 5638
+  growth_ratio: 1.01
   operations_characters: 983
   operations_ratio: 0.17

@@ -4,11 +4,11 @@ document: bps-routine-job-run
 path: docs/ja/product/010-business-specs/030-business-model/bps-routine-job-run.md
 target: deliverable
 rubric: grade-rubric-v3
-verdict: needs-work
-score: 92
-graded_at: "2026-12-05T23:56:24.034Z"
+verdict: pass
+score: 94
+graded_at: "2026-12-06T01:49:41.971Z"
 graded_by: opus-review-executor
-content_hash: e33082932824db07608bb685bdaf19ed41f03ecee865138da6f0523716194788
+content_hash: ef8742eda8691bb65f82bd713f8d1d6e8d80b66a30a6b721efb5fb1328e10f9d
 source_hashes:
   catalog-entry: e49c5799232348937191a1c3ace7687dbad496670475c3347806e4efcc943623
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -19,30 +19,30 @@ source_hashes:
   schedule: 37383f0da2a7a453dcd424fe948c08982560d74105e0a2cea7775157d9a5e176
 categories:
   purpose:
-    score: 100
-  operations:
     score: 88
+  operations:
+    score: 100
   planning:
     score: 100
   business:
     score: 100
   consistency:
-    score: 88
+    score: 75
   architecture:
     score: 100
   usability:
-    score: 88
+    score: 100
   implementation:
-    score: 88
+    score: 100
   quality:
-    score: 88
+    score: 94
 viewpoints:
   vp-po-purpose-alignment:
     level: 4
     score: 100
   vp-po-decision-readiness:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-po-publication-accountability:
     level: 4
     score: 100
@@ -65,14 +65,14 @@ viewpoints:
     level: 4
     score: 100
   vp-arc-cross-document-consistency:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-arc-technical-constraints:
     level: 4
     score: 100
   vp-arc-conciseness:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-arc-single-responsibility:
     level: 4
     score: 100
@@ -80,8 +80,8 @@ viewpoints:
     level: 4
     score: 100
   vp-dev-change-impact:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-dev-testability:
     level: 4
     score: 100
@@ -89,8 +89,8 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-verifiability:
-    level: 4
-    score: 100
+    level: 3
+    score: 75
   vp-qe-omissions-consistency:
     level: 3
     score: 75
@@ -101,11 +101,11 @@ viewpoints:
     level: 4
     score: 100
   vp-ux-language-consistency:
-    level: 3
-    score: 75
+    level: 4
+    score: 100
   vp-ops-release-readiness:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
   vp-ops-operability:
     level: 4
     score: 100
@@ -116,117 +116,87 @@ viewpoints:
     level: 4
     score: 100
   vp-qe-config-validity:
-    level: 2
-    score: 50
+    level: 4
+    score: 100
 finding_counts:
   blocker: 0
-  major: 2
-  minor: 5
+  major: 0
+  minor: 4
   note: 0
 findings:
   - id: F001
     severity: minor
-    rule: vp-arc-conciseness
-    line: 15
+    rule: vp-po-decision-readiness
+    line: 82
     anchor: >-
-      本書は [[cdfd-overview|概念データフロー図（全体概要）]] と [[cdfd-uc-routine|概念データフロー図（定期処理・自動運転）]] の `P-06`
-      を、[[cdfd-routine|概念データフロー図（プロセスグループ別）: routine 系]] のジョブの定義（`P-06-01`）に沿って具体化する。定義の確定は同書の `P-06-01`
-      の主な担当（PM。定義の起案は全参加者）に従う。内容は現行の SpecDojo の動きから復元した。根拠は [[specdojo:job-definition-standard|Job
-      定義標準]]、[[specdojo:routine-operation-guide|routine運用ガイド]]、`docs/specdojo/schemas/v1/job.schema.yaml`、`docs/ja/projects/prj-0001/jobs/job-*.yaml`
-      である。
+      | _UNDECIDED_: 差戻し理由を記録する正本が現行の SpecDojo にない。差戻しは起案者へ返し、作業が要る場合だけ登録簿へ起票すると確定した | 出力、`E-01`、`E-02` | Job
+      定義標準の判断と手順の切り分けと、作業は登録簿で追う運用に従う。記録先が定まったら出力の正本を直す |
     message: >-
-      「定義の確定は同書の P-06-01 の主な担当（PM。定義の起案は全参加者）に従う」は本文10行目の主担当「PM（定義の起案は全参加者）」と同じ判断の言い直しであり、主担当の行へ CDFD
-      参照を添える形にまとめて削るべきである。
+      未決事項の論点が `_UNDECIDED_`
+      を付けながら「…と確定した」で終わっており、確定済みの扱い（起案者への返却・登録簿への起票）と未決の論点（差戻し理由を記録する正本をどこにするか）が混ざっている。論点を「差戻し理由の記録先」だけにし、確定済みの扱いは当面の扱いへ移すべきである。
     message_ja: >-
-      「定義の確定は同書の P-06-01 の主な担当（PM。定義の起案は全参加者）に従う」は本文10行目の主担当「PM（定義の起案は全参加者）」と同じ判断の言い直しであり、主担当の行へ CDFD
-      参照を添える形にまとめて削るべきである。
+      未決事項の論点が `_UNDECIDED_`
+      を付けながら「…と確定した」で終わっており、確定済みの扱い（起案者への返却・登録簿への起票）と未決の論点（差戻し理由を記録する正本をどこにするか）が混ざっている。論点を「差戻し理由の記録先」だけにし、確定済みの扱いは当面の扱いへ移すべきである。
     cause:
       type: document
   - id: F002
     severity: minor
-    rule: vp-arc-conciseness
-    line: 1
-    anchor: "# ジョブ定義"
+    rule: vp-arc-cross-document-consistency
+    line: 13
+    anchor: >-
+      - 対象外: ジョブの起動時刻と周期（[[bps-routine-required|定期実行定義]]）、ジョブ定義に従う実行と結果の記録（`P-07` の
+      `bps-task-edit`）、定期起点の起動と調整（[[bps-routine-register-schedule-cycle|定期起点の PDCA 運転]]）、agent 名簿・権限の変更（`P-12`）、手順を実装する
+      script・CLI の作成
     message: >-
-      大きさの指標: 文書の運用・検証の章が本文の 20%（955 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      対象外の「ジョブ定義に従う実行と結果の記録（`P-07` の `bps-task-edit`）」は、`bps-task-edit`（`P-07-02` の作業実施）だけを委譲先にしている。本書の `T-03` と
+      cdfd-routine の対象外は、実行・評価・完了を実行サイクル（`P-07`〜`P-08`・`P-11`、cdfd-exec-cycle）としている。委譲先を実行サイクル全体へそろえるべきである。
     message_ja: >-
-      大きさの指標: 文書の運用・検証の章が本文の 20%（955 字）を占め、上限（minor 20%・major
-      30%）を超えています。共通の正本（ドキュメントメタ情報標準など）にある運用の記述の再掲と、文書の品質の検査を業務の検証に入れた記述を、正本への参照に置き換えてください。
+      対象外の「ジョブ定義に従う実行と結果の記録（`P-07` の `bps-task-edit`）」は、`bps-task-edit`（`P-07-02` の作業実施）だけを委譲先にしている。本書の `T-03` と
+      cdfd-routine の対象外は、実行・評価・完了を実行サイクル（`P-07`〜`P-08`・`P-11`、cdfd-exec-cycle）としている。委譲先を実行サイクル全体へそろえるべきである。
+    cause:
+      type: document
   - id: F003
     severity: minor
-    rule: vp-dev-change-impact
-    line: 30
+    rule: vp-qe-verifiability
+    line: 76
     anchor: >-
-      -
-      同じ処理を担う既存のジョブ定義があるかを確認できる。ある場合は新しい定義を作らず、条件の差を入力の追加として既存の定義の変更で扱い、その定義を参照する定期実行定義と手動実行の呼出条件を確認して、必須入力・値域・識別規則の変更が及ぶ参照の更新を
-      [[bps-routine-required|定期実行定義]] の担当へ引き渡す。
-    message: 既存定義の変更時に定期実行定義と手動実行の呼出条件を確認するとしながら、参照更新の引き渡し先が定期実行定義の担当だけで、手動で実行する参加者へ必須入力・値域・識別規則の変更を伝える経路がない。手動実行側への伝達先を明記すべきである。
-    message_ja: 既存定義の変更時に定期実行定義と手動実行の呼出条件を確認するとしながら、参照更新の引き渡し先が定期実行定義の担当だけで、手動で実行する参加者へ必須入力・値域・識別規則の変更を伝える経路がない。手動実行側への伝達先を明記すべきである。
+      | 差戻し                     | 手順の未整備、型への不適合、名簿にない agent | 定義を確定せず差戻し理由を返し、例外ごとの再開先から確定する。名簿は変えない          |
+      差戻し理由、稼働構成の変更要求 |
+    message: >-
+      受入観点の「差戻し」行が `E-01`〜`E-03` を一つにまとめている。`E-01`
+      の登録簿への起票と、例外ごとの再開先（`S-01`・`S-04`・`S-03`）からの確定を判定する記録がない。例外ごとに行を分け、それぞれの確認可能な記録を示すべきである。
+    message_ja: >-
+      受入観点の「差戻し」行が `E-01`〜`E-03` を一つにまとめている。`E-01`
+      の登録簿への起票と、例外ごとの再開先（`S-01`・`S-04`・`S-03`）からの確定を判定する記録がない。例外ごとに行を分け、それぞれの確認可能な記録を示すべきである。
     cause:
       type: document
   - id: F004
     severity: minor
     rule: vp-qe-omissions-consistency
-    line: 56
+    line: 47
     anchor: >-
-      | 検証済みのジョブ定義 | 定期実行定義の担当、手動で実行する参加者 | 入力・実行主体・成功条件・識別規則・統合前 review の要否を持ち、`S-04` の検証に合格している | ジョブ定義 / job |
-      [[bps-routine-required\|定期実行定義]]、`P-07` での実行                            |
+      | `S-01`      | `P-06-01`     | 起案者、PM | 手順の要旨と成功条件、既存のジョブ定義 |
+      条件と順序が実行前に確定し入力から結果が一意に決まる部分を手順、観測結果の解釈や次の行動の決定を判断として分け、手順は runner の直接実行、判断は agent への委譲に割り当てる。register 系・schedule
+      系への要求を含む処理は、要求先と対象の指定を入力に、要求の結果を成功条件に含める | 手順と判断の区分、runner の直接実行か agent への委譲かの別、既存の定義の変更か新規作成かが決まっている |
+      `E-01`         |
     message: >-
-      T-03
-      で補った定義は実行サイクルへ返すと本文25行目と受入観点（本文76行目）で定めているが、出力「検証済みのジョブ定義」の受け手は定期実行定義の担当と手動で実行する参加者だけで、実行サイクルへの返却が出力表に現れない。受け手または後続処理に要求元（実行サイクル）への返却を加えるべきである。
+      `S-01`（と本文49行目の `S-03`）の担当が「起案者、PM」の二者で、どちらが完了を判断するのかが定まらない。rulebook の記述ガイドの処理（1つのステップには1つの責任主体）に合わせ、起案と PM
+      の確定をステップに分けるか、完了を判断する主体を1つにすべきである。
     message_ja: >-
-      T-03
-      で補った定義は実行サイクルへ返すと本文25行目と受入観点（本文76行目）で定めているが、出力「検証済みのジョブ定義」の受け手は定期実行定義の担当と手動で実行する参加者だけで、実行サイクルへの返却が出力表に現れない。受け手または後続処理に要求元（実行サイクル）への返却を加えるべきである。
+      `S-01`（と本文49行目の `S-03`）の担当が「起案者、PM」の二者で、どちらが完了を判断するのかが定まらない。rulebook の記述ガイドの処理（1つのステップには1つの責任主体）に合わせ、起案と PM
+      の確定をステップに分けるか、完了を判断する主体を1つにすべきである。
     cause:
       type: document
-  - id: F005
-    severity: minor
-    rule: vp-ux-language-consistency
-    line: 49
-    anchor: >-
-      | `S-03`      | `P-06-01`     | 起案者、PM | `S-01` の区分、agent 名簿・権限        | 判断を委ねる
-      agent、成果の判定方法（終了コードで足りない場合は完了状態の確認先）、統合前 review の要否と担い手を決める。対象選択を伴う場合は、対象 0 件で Run
-      を作らない事前判定を置くかを決める                                                                                    |
-      実行主体、成功・部分成功・失敗の判定方法、統合前 review の要否、事前判定の有無が定まっている           | `E-03`         |
-    message: >-
-      S-03 の「対象 0 件で Run を作らない事前判定」が「Run」のままで、S-02・受入観点および cdfd-uc-routine・cdfd-routine の「job run」と表記がそろっていない。「job
-      run」に統一すべきである。
-    message_ja: >-
-      S-03 の「対象 0 件で Run を作らない事前判定」が「Run」のままで、S-02・受入観点および cdfd-uc-routine・cdfd-routine の「job run」と表記がそろっていない。「job
-      run」に統一すべきである。
-    cause:
-      type: document
-  - id: F006
-    severity: major
-    rule: vp-ops-release-readiness
-    line: 84
-    anchor: >-
-      | _ASSUMPTION_: 差戻し理由の正本を「起案者への差戻し」とした。現行の SpecDojo に差戻しを記録する専用の正本はなく、手順の未整備だけは登録簿に起票する運用が Job 定義標準から読み取れる |
-      出力、`E-01`、`E-02` | 差戻しは起案者への返却とし、作業が要る場合だけ登録簿へ起票する。記録先が定まったら出力の正本を直す |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    cause:
-      type: document
-  - id: F007
-    severity: major
-    rule: vp-qe-config-validity
-    line: 84
-    anchor: >-
-      | _ASSUMPTION_: 差戻し理由の正本を「起案者への差戻し」とした。現行の SpecDojo に差戻しを記録する専用の正本はなく、手順の未整備だけは登録簿に起票する運用が Job 定義標準から読み取れる |
-      出力、`E-01`、`E-02` | 差戻しは起案者への返却とし、作業が要る場合だけ登録簿へ起票する。記録先が定まったら出力の正本を直す |
-    message: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
-    message_ja: 未解決の _TODO_ / _ASSUMPTION_ が残っています。
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: bps-routine-job-run-grade-criteria
 size_metrics:
-  characters: 4710
+  characters: 4520
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.23
-  previous_characters: 4102
-  growth_ratio: 1.15
-  operations_characters: 955
-  operations_ratio: 0.2
+  sample_ratio: 1.18
+  previous_characters: 4710
+  growth_ratio: 0.96
+  operations_characters: 690
+  operations_ratio: 0.15

@@ -6,9 +6,9 @@ target: deliverable
 rubric: grade-rubric-v3
 verdict: pass
 score: 97
-graded_at: "2026-12-05T15:04:09.058Z"
+graded_at: "2026-12-06T01:48:09.988Z"
 graded_by: opus-review-executor
-content_hash: 9ca675a5e281fc0eda7e4a0ccf90cda254664440117fcf6feda6a79b2e9256f1
+content_hash: 222036d0f3bd447863ea4a5d7e7533e29f0d57bc92982e2702a231f9a032fa77
 source_hashes:
   catalog-entry: 0a5f3ccd1a121ebf53ae21aa4cb922c02cafbfc681383fd0bf3f2e11bbadef7f
   deliverable:pm-organization: 4ceed43757793b87d06884c9a04241b3bb5fbbfe6c7aa08e503a53e95b09055b
@@ -121,7 +121,7 @@ viewpoints:
 finding_counts:
   blocker: 0
   major: 0
-  minor: 4
+  minor: 5
   note: 0
 findings:
   - id: F001
@@ -156,6 +156,23 @@ findings:
       type: document
   - id: F003
     severity: minor
+    rule: vp-arc-cross-document-consistency
+    line: 74
+    anchor: >-
+      | `E-03`  | `S-03`〜`S-05` | 配置先に同じファイルが既にある                                                               |
+      そのファイルの配置だけ                       | ARC  |
+      上書きせずスキップしたことを示す。除外規則は不足分だけ足す。扱いは条件付きプロセスの既存構成の保護に従う                                         | 既存の内容が導入条件と合うかを
+      `S-05` で確認する。合わなければ `P-12` の変更要求とする                                        |
+    message: >-
+      `E-03` の対象ステップは `S-03`〜`S-05` で、記録の段 `S-05`（`P-01-05`）まで含む。一方、cdfd-project-config の `E-01-03` は既存ファイル検出の対象を配置の段
+      `P-01-02`〜`P-01-04` としている。`S-05` は既存内容を確認する段であり検出の段ではないため、対象ステップを `S-03`、`S-04` に合わせる必要がある。
+    message_ja: >-
+      `E-03` の対象ステップは `S-03`〜`S-05` で、記録の段 `S-05`（`P-01-05`）まで含む。一方、cdfd-project-config の `E-01-03` は既存ファイル検出の対象を配置の段
+      `P-01-02`〜`P-01-04` としている。`S-05` は既存内容を確認する段であり検出の段ではないため、対象ステップを `S-03`、`S-04` に合わせる必要がある。
+    cause:
+      type: document
+  - id: F004
+    severity: minor
     rule: vp-arc-conciseness
     line: 75
     anchor: >-
@@ -171,27 +188,27 @@ findings:
       の再開条件は3章への参照に縮める必要がある。
     cause:
       type: document
-  - id: F004
+  - id: F005
     severity: minor
     rule: vp-arc-conciseness
     line: 1
     anchor: "# 初期セットアップ・必須プロセス"
     message: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（5,795 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.54 倍（5,881 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
     message_ja: >-
-      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.52 倍（5,795 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
+      大きさの指標: 本文が宣言された sample（specdojo:bps-sample）の 1.54 倍（5,881 字、sample は 3,819 字）で、上限（minor 1.5 倍・major 2.5
       倍）を超えています。正本の再掲や同じ判断の言い直しを削る・まとめる・参照に置き換えてください。
 done_criteria:
   satisfied: 5
   total: 5
   detail_ref: bps-init-required-grade-criteria
 size_metrics:
-  characters: 5795
+  characters: 5881
   sample: specdojo:bps-sample
   sample_characters: 3819
-  sample_ratio: 1.52
+  sample_ratio: 1.54
   previous_characters: 5795
-  growth_ratio: 1
+  growth_ratio: 1.01
   operations_characters: 1074
-  operations_ratio: 0.19
+  operations_ratio: 0.18

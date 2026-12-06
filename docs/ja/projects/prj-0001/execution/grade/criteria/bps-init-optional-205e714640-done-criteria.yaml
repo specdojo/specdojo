@@ -2,9 +2,9 @@
 id: bps-init-optional-grade-criteria
 document: bps-init-optional
 path: docs/ja/product/010-business-specs/030-business-model/bps-init-optional.md
-graded_at: "2026-12-05T23:48:15.454Z"
+graded_at: "2026-12-06T01:47:03.137Z"
 graded_by: opus-review-executor
-content_hash: 57e229580eaa460345d580a298f95960e228e01b11cee791bd8cbaaa9f89f665
+content_hash: 806761dbb1bad8c4a5f3d681b98e0345ba02f9a98bdaf97e2033a6b8db7ac788
 summary:
   satisfied: 5
   unsatisfied: 0
