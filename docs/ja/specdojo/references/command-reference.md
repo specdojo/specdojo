@@ -1805,11 +1805,15 @@ specdojo git -- status --short
 specdojo guarded-push --project prj-0001 --dry-run
 # Tip: の SHA を approved_tip に控え、表示した範囲の承認後に実行
 specdojo guarded-push --project prj-0001 --expect "$approved_tip"
+# 宣言したプロダクトリポジトリ core の develop を送る
+specdojo guarded-push --project prj-0001 --repo core --branch develop --dry-run
 ```
 
-`--project <id>` は必須です。`--branch` の既定は現在のブランチ、`--remote` の既定は `origin` です。ローカルと送信先のブランチ名は同じで、`project/<id>/develop` または `feature/<id>/*` のみを通します。main、他 project、同期専用ブランチ、タグ、任意の refspec は拒否します。`--force`・`--force-with-lease`・`--all`・`--mirror`・`--delete` を含む任意の Git 引数は受け付けません。detached HEAD では `--branch` が必要です。
+`--project <id>` は必須です。`--branch` の既定は現在のブランチ、`--remote` の既定は `origin` です。ローカルと送信先のブランチ名は同じで、project の統合ブランチ（`projects.<id>.integration_branch`、省略時は `project/<id>/develop`）または `feature/<id>/*` のみを通します。統合ブランチの名前は `develop` か `project/<id>/develop` に限り、設定がほかの名前なら送りません。main、`release/*`、`exec/*`、他 project、同期専用ブランチ、タグ、任意の refspec は拒否します。
 
-送信前にブランチ・remote 名・commit の範囲・件数を表示します。送信先は指定 remote の push URL で、複数の push URL は拒否します。送信先の実際の先端を取得して fast-forward を検査し、追跡ブランチや upstream の設定には依存しません。送信先が新規なら、そのブランチからたどれる全 commit を件数として表示します。既存ブランチなら先端からの差分です。表示は実際の pack の転送件数ではありません。
+`--repo <name>` は、`projects.<id>.repos` に宣言したプロダクトリポジトリのブランチを送ります。そのリポジトリの `repos[].integration_branch`（省略時は `develop`）、`feature/<id>/*`、`hotfix/*` を通し、`--branch` の既定はそのリポジトリの現在のブランチです。宣言していない名前は拒否します。ロックは `--project` の project のものを使います。ブランチの範囲の規範は [[specdojo:git-branching-standard|Git ブランチ運用標準]] の「対話型オーケストレーターの push の範囲」を参照してください。`--force`・`--force-with-lease`・`--all`・`--mirror`・`--delete` を含む任意の Git 引数は受け付けません。detached HEAD では `--branch` が必要です。
+
+送信前にブランチ・remote 名・commit の範囲・件数を表示します（`--repo` ではリポジトリ名も表示します）。送信先は指定 remote の push URL で、複数の push URL は拒否します。送信先の実際の先端を取得して fast-forward を検査し、追跡ブランチや upstream の設定には依存しません。送信先が新規なら、そのブランチからたどれる全 commit を件数として表示します。既存ブランチなら先端からの差分です。表示は実際の pack の転送件数ではありません。
 
 `--dry-run` は同じ検査と表示だけを行い、push は起動しません。検査には remote への読み取りと先端の object の fetch を伴いますが、ローカルのブランチ・追跡 ref・`FETCH_HEAD` は更新しません。通常実行では、検査した commit ID を同名の ref 一つへ送ります。remote の mirror・push refspec 設定に依存せず、タグの追随送信と submodule の push を無効にします。検査後に remote が競合する更新を受けた場合も、通常の Git の fast-forward 検査で止まります。
 

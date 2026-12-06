@@ -52,7 +52,7 @@ main
 
 以降の例では project ID に `prj-0001` を使用します。
 
-以降の `git push` は、人が手で push する手順です。対話型オーケストレーターは `git push` を使わず、`specdojo guarded-push --project <project-id>` で `project/<project-id>/develop` と `feature/<project-id>/*` だけに送ります。先に `--dry-run` で送るブランチ・remote・commit の範囲と件数を示し、送るたびに利用者の承認を得ます。詳細は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] と [[specdojo:command-reference|CLI コマンドリファレンス]] の guarded-push 節を参照してください。登録簿の同期専用ブランチは `register branch-push` で送ります。
+以降の `git push` は、人が手で push する手順です。対話型オーケストレーターは `git push` を使わず、`specdojo guarded-push --project <project-id>` で project の統合ブランチと `feature/<project-id>/*` だけに送ります（プロダクトリポジトリは `--repo <name>` で指し、`hotfix/*` も送れます）。先に `--dry-run` で送るブランチ・remote・commit の範囲と件数を示し、送るたびに利用者の承認を得ます。詳細は [[specdojo:orchestrator-operation-guide|オーケストレーター運用ガイド]] と [[specdojo:command-reference|CLI コマンドリファレンス]] の guarded-push 節を参照してください。登録簿の同期専用ブランチは `register branch-push` で送ります。
 
 ## 2. project developを準備する
 
@@ -367,6 +367,33 @@ GitHub flow で register の worktree 実行ごとにトピックを変える場
 ### 10.2. merge の方式と `Refs:` による追跡
 
 プロダクト側の exec branch 上の commit と merge commit には trace key `Refs: <project-id>:<item-id>` が付き、追跡は SHA ではなくこの trace key で行います。merge の方式ごとの `Refs:` と記録した SHA の残り方、squash merge で `Refs:` を残す設定、`git log --grep` による確認は [[specdojo:docs-structure-guide|ドキュメント構成ガイド]] の「result によるトレーサビリティ」を正本とします。
+
+### 10.3. 両方のリポジトリを develop 1 本で運用する
+
+[[specdojo:git-branching-standard|Git ブランチ運用標準]] の「別リポジトリ構成のブランチ」に沿って、プロジェクトリポジトリの全 project とプロダクトリポジトリの統合先を `develop` にします。
+
+```json
+{
+  "projects": {
+    "prj-0001": {
+      "integration_branch": "develop",
+      "repos": [{ "name": "core", "path": "../app1", "integration_branch": "develop" }],
+      "sync": { "enabled": true }
+    },
+    "prj-0002": { "integration_branch": "develop", "sync": { "enabled": true } }
+  }
+}
+```
+
+feature・exec・sync の名前は project ID を含む従来の形のままです。exec の worktree はプロジェクトリポジトリの `develop` を checkout した作業ツリーから作ります。プロダクトリポジトリの変更を含まない run は、プロダクトリポジトリに commit も branch も残しません。
+
+公開した版への急ぎの修正は、プロダクトリポジトリの `main` から `hotfix/<topic>` を切り、`main` への Pull Request で取り込んで版を付けた後、`develop` へも merge します。
+
+```bash
+git -C ../app1 switch -c hotfix/fix-crash main
+# 修正を commit した後、オーケストレーターは承認を得て送る
+specdojo guarded-push --project prj-0001 --repo core --branch hotfix/fix-crash --dry-run
+```
 
 ## 11. 作業前後のチェックリスト
 

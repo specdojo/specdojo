@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-WW5X",
+  "run_id": "pjr-ww5x-20261206T084110Z-724104d3",
+  "stage": {
+    "role": "executor",
+    "actor": "opus-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T08:42:18.099Z",
+    "completed_at": "2026-12-06T08:55:35.931Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ww5x-split-config-sync-ci.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/branch-workflow-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/orchestrator-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/standards/git-branching-standard.md",
+      "status": "M"
+    },
+    {
+      "path": "src/commands/guarded-push.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/docs/specdojo/schemas/job-schema.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/docs/specdojo/schemas/specdojo-config-schema.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/commands/guarded-push.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/commands/guarded-push.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/docs/yaml-tables.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/job/job-repository.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/register/external-project.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/schedule/strategy-generate.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/fixtures/project-docs/prj-0001/jobs/job-grade-deliverable.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/prj-0001/jobs/job-grade-kata.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-kata-wave-1.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/specdojo-cli.config.json",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/specdojo-specdojo.config.json",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-pm-roles-57aedddaed-done-criteria.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-rtn-dashboard-refresh.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-sch-defaults.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-sch-strategy-launch.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-sch-track-launch.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/project-docs-boundary.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/exec/register-pipeline-e2e-two-repos.integration.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-ww5x-split-config-sync-ci.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/branch-workflow-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/guides/orchestrator-operation-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/references/command-reference.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/specdojo/standards/git-branching-standard.md",
+      "status": "M"
+    },
+    {
+      "path": "src/commands/guarded-push.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/docs/specdojo/schemas/job-schema.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/docs/specdojo/schemas/specdojo-config-schema.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/commands/guarded-push.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/commands/guarded-push.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/docs/yaml-tables.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/job/job-repository.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/register/external-project.integration.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/src/schedule/strategy-generate.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/fixtures/project-docs/prj-0001/jobs/job-grade-deliverable.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/prj-0001/jobs/job-grade-kata.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-kata-wave-1.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/specdojo-cli.config.json",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/project-docs/specdojo-specdojo.config.json",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-pm-roles-57aedddaed-done-criteria.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-rtn-dashboard-refresh.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-sch-defaults.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-sch-strategy-launch.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/fixtures/yaml-pages/excluded-sch-track-launch.yaml",
+      "status": "??"
+    },
+    {
+      "path": "tests/project-docs-boundary.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/src/exec/register-pipeline-e2e-two-repos.integration.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 27,
+    "summary": ".../pjr-ww5x-split-config-sync-ci.md               |  68 +++++++++++-\n .../20261206T084110Z-724104d3/pipeline-state.json  |  10 +-\n docs/ja/specdojo/guides/branch-workflow-guide.md   |  29 ++++-\n docs/ja/specdojo/guides/docs-structure-guide.md    |  16 +++\n .../guides/orchestrator-operation-guide.md         |   4 +-\n docs/ja/specdojo/references/command-reference.md   |   8 +-\n .../specdojo/standards/git-branching-standard.md   |  42 +++++--\n src/commands/guarded-push.ts                       | 100 +++++++++++++++--\n tests/docs/specdojo/schemas/job-schema.test.ts     |   5 +-\n .../schemas/specdojo-config-schema.test.ts         |  19 ++--\n .../src/commands/guarded-push.integration.test.ts  | 123 +++++++++++++++++++++\n tests/src/commands/guarded-push.test.ts            |  29 +++++\n tests/src/docs/yaml-tables.test.ts                 |   3 +-\n tests/src/job/job-repository.integration.test.ts   |   3 +-\n .../register/external-project.integration.test.ts  |  92 +++++++++++++++\n tests/src/schedule/strategy-generate.test.ts       |   6 +-\n 16 files changed, 514 insertions(+), 43 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx vitest run tests/src/commands/guarded-push.test.ts tests/src/commands/guarded-push.integration.test.ts tests/project-docs-boundary.test.ts tests/src/docs/yaml-tables.test.ts tests/src/schedule/strategy-generate.test.ts tests/src/register/external-project.integration.test.ts tests/src/job/job-repository.integration.test.ts tests/src/exec/register-pipeline-e2e-two-repos.integration.test.ts",
+      "status": "passed",
+      "summary": "8 files, 149 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.docs.config.ts tests/docs/specdojo/schemas/specdojo-config-schema.test.ts tests/docs/specdojo/schemas/job-schema.test.ts",
+      "status": "passed",
+      "summary": "2 files, 63 tests passed"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write (changed ts/yaml/json/md files)",
+      "status": "passed",
+      "summary": "formatted; no remaining diffs"
+    },
+    {
+      "source": "executor",
+      "command": "node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint (changed md files and the ticket)",
+      "status": "passed",
+      "summary": "no errors"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "passed",
+      "summary": "every history file reported valid, including the changed ticket"
+    },
+    {
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 53 problems (0 errors, 53 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8921 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8921 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\"}\n ✓ tests/docs/specdojo/schemas/specdojo-config-schema.test.ts (57 tests) 8ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/schemas/specdojo-config-schema.test.ts\",\"duration_ms\":8}\n[parent-vali\n… output omitted …\n.67s (tests 43%, transform 41%, import 14%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: tests/fixtures/project-docs/prj-0001/jobs/job-grade-deliverable.yaml, tests/fixtures/project-docs/prj-0001/jobs/job-grade-kata.yaml, tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-kata-wave-1.yaml, tests/fixtures/project-docs/specdojo-cli.config.json, tests/fixtures/project-docs/specdojo-specdojo.config.json, tests/fixtures/yaml-pages/excluded-pm-roles-57aedddaed-done-criteria.yaml, tests/fixtures/yaml-pages/excluded-rtn-dashboard-refresh.yaml, tests/fixtures/yaml-pages/excluded-sch-defaults.yaml, tests/fixtures/yaml-pages/excluded-sch-strategy-launch.yaml, tests/fixtures/yaml-pages/excluded-sch-track-launch.yaml): exit 0: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: tests/fixtures/project-docs/prj-0001/jobs/job-grade-deliverable.yaml, tests/fixtures/project-docs/prj-0001/jobs/job-grade-kata.yaml, tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-kata-wave-1.yaml, tests/fixtures/project-docs/specdojo-cli.config.json, tests/fixtures/project-docs/specdojo-specdojo.config.json, tests/fixtures/yaml-pages/excluded-pm-roles-57aedddaed-done-criteria.yaml, tests/fixtures/yaml-pages/excluded-rtn-dashboard-refresh.yaml, tests/fixtures/yaml-pages/excluded-sch-defaults.yaml, tests/fixtures/yaml-pages/excluded-sch-strategy-launch.yaml, tests/fixtures/yaml-pages/excluded-sch-track-launch.yaml"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: tests/fixtures/project-docs/prj-0001/jobs/job-grade-deliverable.yaml, tests/fixtures/project-docs/prj-0001/jobs/job-grade-kata.yaml, tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-kata-wave-1.yaml, tests/fixtures/project-docs/specdojo-cli.config.json, tests/fixtures/project-docs/specdojo-specdojo.config.json, tests/fixtures/yaml-pages/excluded-pm-roles-57aedddaed-done-criteria.yaml, tests/fixtures/yaml-pages/excluded-rtn-dashboard-refresh.yaml, tests/fixtures/yaml-pages/excluded-sch-defaults.yaml, tests/fixtures/yaml-pages/excluded-sch-strategy-launch.yaml, tests/fixtures/yaml-pages/excluded-sch-track-launch.yaml): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-WW5X\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/regist…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: tests/fixtures/project-docs/prj-0001/jobs/job-grade-deliverable.yaml, tests/fixtures/project-docs/prj-0001/jobs/job-grade-kata.yaml, tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-kata-wave-1.yaml, tests/fixtures/project-docs/specdojo-cli.config.json, tests/fixtures/project-docs/specdojo-specdojo.config.json, tests/fixtures/yaml-pages/excluded-pm-roles-57aedddaed-done-criteria.yaml, tests/fixtures/yaml-pages/excluded-rtn-dashboard-refresh.yaml, tests/fixtures/yaml-pages/excluded-sch-defaults.yaml, tests/fixtures/yaml-pages/excluded-sch-strategy-launch.yaml, tests/fixtures/yaml-pages/excluded-sch-track-launch.yaml"
+      }
+    }
+  ],
+  "final_message": "guarded-push の統合ブランチを projects.<id>.integration_branch（develop か project/<id>/develop に限る）に合わせ、--repo で宣言したプロダクトリポジトリの統合ブランチ・feature/<id>/*・hotfix/* を送れるようにした。2 つのリポジトリの形（develop 1 本、sync 有効、プロダクト core）で、片側だけ統合した後の再開、記帳だけの run、親の検証の実行先、外部と同じ develop の別の project からの起票を統合テストで確かめた。実文書を読むテスト 5 つを tests/fixtures の写しに替え、検出のテストを足した。Git ブランチ運用標準・コマンドリファレンス・構成のガイド・ブランチ運用ガイド・オーケストレーター運用ガイドを直し、個票に設定の案と CHANGELOG に書く事項を書いた。",
+  "completion_status": "complete",
+  "handoff": [
+    "`npm test`（作業内容の 8）は親 runner の `test:unit`・`test:integration`・`test:docs` の結果で確かめる。手元では変えたテストのファイル 8 本（149 件）と schema のテスト 2 本（63 件）を通した。",
+    "保護された設定の変更案: `CLAUDE.md`・`AGENTS.md`・`.github/copilot-instructions.md`・`.opencode/AGENTS.md`・`.agents/specdojo-orchestrator.agent.md` とそのラッパー・`templates/*/agents/specdojo-orchestrator.*` の「`project/<project-id>/develop` と `feature/<project-id>/*`」を「project の統合ブランチ（`develop` または `project/<project-id>/develop`）と `feature/<project-id>/*`。`--repo` で宣言したプロダクトリポジトリの統合ブランチ・`feature/<project-id>/*`・`hotfix/*`」に直す。利用者の承認の後に feature ブランチで反映する。",
+    "2 つのリポジトリの設定（`specdojo.config.json`・agent の名簿・`exec-defaults.yaml`・lefthook・workflow）の案は個票の「設定の案」に書いた。プロジェクトリポジトリの設定の案は `tests/fixtures/project-docs/specdojo-specdojo.config.json` にあり、schema を通る。反映は承認の後に行う。",
+    "_ASSUMPTION_: `repos` の名前を PEZN R09 の `core` とした。`specdojo-cli` にするかは反映の承認のときに決める。",
+    "今のリポジトリにはテストを全件流す workflow が無い。`specdojo-cli` に足すかを E の反映のときに決める。",
+    "CHANGELOG に書く事項は個票の「CHANGELOG に書く事項」を参照（Added: `guarded-push --repo`。Changed: `guarded-push` の統合ブランチを設定から決める、ブランチの標準に develop 1 本・`hotfix/<topic>`・`release/*` を使わないことを足した）。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-WW5X/20261206T084110Z-724104d3/executor.log",
+      "bytes": 8031,
+      "truncated": false
+    }
+  ]
+}

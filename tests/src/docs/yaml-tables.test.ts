@@ -166,7 +166,8 @@ describe("typed YAML display pages", () => {
     "docs/ja/specdojo/schemas/v1/guide-content.schema.yaml",
   ];
   it.each(excluded)("preserves the plain YAML display of %s", (source) => {
-    const fixture = source.startsWith("docs/ja/specdojo/samples/")
+    // PJR-WW5X: project documents move to the project repository, so read small copies of them.
+    const fixture = /^docs\/ja\/(?:specdojo\/samples|projects)\//u.test(source)
       ? `${fixtureDir}/excluded-${source.split("/").pop()}`
       : source;
     const content = readFileSync(fixture, "utf8");

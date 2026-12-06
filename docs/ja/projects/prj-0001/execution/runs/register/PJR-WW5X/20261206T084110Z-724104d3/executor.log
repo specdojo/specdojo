@@ -1,0 +1,35 @@
+PJR-WW5X の作業はすべて終えました。ただし `npm test` が通ることは、親 runner の `test:unit`・`test:integration`・`test:docs` の結果で確かめる取り決めのため、まだ確認できていません。手元では、変えたテストのファイル 8 本（149 件）と、`docs` の設定で流す schema のテスト 2 本が通りました。
+
+**`guarded-push` の範囲（`src/commands/guarded-push.ts`）**
+- 送る統合ブランチを、固定の `project/<id>/develop` から設定の `projects.<id>.integration_branch` に替えました。省略時は今までどおり `project/<id>/develop` です。
+- 統合ブランチの名前は `develop` か `project/<id>/develop` に限りました。設定がほかの名前のときは送りません。
+- `main`・`release/*`・`exec/*`・他 project のブランチは、Git を起動する前に拒否します。
+- `--repo <name>` を足し、宣言したプロダクトリポジトリの統合ブランチ（省略時は `develop`）・`feature/<id>/*`・`hotfix/*` を送れるようにしました。
+- 今の prj-0001 は `integration_branch` を書いていないため、今のリポジトリでの動きは変わりません。
+
+**2 つのリポジトリの形での統合テスト**
+プロジェクトリポジトリは `develop` 1 本で `sync` を有効にし、プロダクトリポジトリ `core` も `develop` にした形で確かめました。
+- **片側だけ統合した後の再開:** `core` だけが統合されて止まった run を `--resume` すると、`core` を merge し直さずにプロジェクト側だけを統合し、個票は専用ブランチに `review` で入ります。
+- **記帳だけの run:** `core` の ref を 1 つも変えず、プロジェクト側に入るのは実行の記録と登録簿の取り込みだけです。
+- **検査の実行先:** 親の検証は、プロジェクトの検査がプロジェクト側で、`core` に割り当てた検査が `core` の worktree で流れます。
+- **外部への起票:** 外部のリポジトリからの起票も、同じ `develop` を使う別の project からの起票も、対象の project の専用ブランチにだけ入り、`develop` は動きません。
+
+**実文書に依存するテスト**
+- `job-schema`・`job-repository`・`strategy-generate`・`yaml-tables`・`specdojo-config-schema` の 5 つが、今のリポジトリのプロジェクトの文書や設定を読んでいました。
+- これらを `tests/fixtures/` の写しに替え、同じ書き方を検出して失敗するテスト（`tests/project-docs-boundary.test.ts`）を足しました。
+- この検出は代表的な書き方を見るだけで、見落としはありえます。
+
+**文書と個票**
+- Git ブランチ運用標準に、`develop` 1 本の形、`hotfix/<topic>`、`release/*` を使わないこと、push の範囲を足しました。
+- コマンドリファレンス、構成のガイド（設定・hook・CI の分担）、ブランチ運用ガイド、オーケストレーター運用ガイドを直しました。
+- 個票の対応結果に、2 つのリポジトリの設定の案と CHANGELOG に書く事項を書きました。プロジェクトリポジトリの設定の案は fixture にして、schema を通ることを確かめています。
+- 作業内容の 8（`npm test`）は、上の理由で `open` のままです。
+
+**判断が要ること**
+- **指示文書の範囲の記述:** `CLAUDE.md`・`AGENTS.md`・`.agents/` などのオーケストレーターの指示は保護された設定のため変えていません。そこに残る古い push の範囲を直す文案を個票に書きました。反映は承認の後になります。
+- **`repos` の名前:** PJR-PEZN の R09 に合わせて `core` と仮に置きました。決めるのは反映の承認のときとしています。
+- **テストを流す workflow:** 今のリポジトリには、テストを全件流す workflow がありません。`specdojo-cli` に足すかを決める必要があります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"guarded-push の統合ブランチを projects.<id>.integration_branch（develop か project/<id>/develop に限る）に合わせ、--repo で宣言したプロダクトリポジトリの統合ブランチ・feature/<id>/*・hotfix/* を送れるようにした。2 つのリポジトリの形（develop 1 本、sync 有効、プロダクト core）で、片側だけ統合した後の再開、記帳だけの run、親の検証の実行先、外部と同じ develop の別の project からの起票を統合テストで確かめた。実文書を読むテスト 5 つを tests/fixtures の写しに替え、検出のテストを足した。Git ブランチ運用標準・コマンドリファレンス・構成のガイド・ブランチ運用ガイド・オーケストレーター運用ガイドを直し、個票に設定の案と CHANGELOG に書く事項を書いた。","handoff":["`npm test`（作業内容の 8）は親 runner の `test:unit`・`test:integration`・`test:docs` の結果で確かめる。手元では変えたテストのファイル 8 本（149 件）と schema のテスト 2 本（63 件）を通した。","保護された設定の変更案: `CLAUDE.md`・`AGENTS.md`・`.github/copilot-instructions.md`・`.opencode/AGENTS.md`・`.agents/specdojo-orchestrator.agent.md` とそのラッパー・`templates/*/agents/specdojo-orchestrator.*` の「`project/<project-id>/develop` と `feature/<project-id>/*`」を「project の統合ブランチ（`develop` または `project/<project-id>/develop`）と `feature/<project-id>/*`。`--repo` で宣言したプロダクトリポジトリの統合ブランチ・`feature/<project-id>/*`・`hotfix/*`」に直す。利用者の承認の後に feature ブランチで反映する。","2 つのリポジトリの設定（`specdojo.config.json`・agent の名簿・`exec-defaults.yaml`・lefthook・workflow）の案は個票の「設定の案」に書いた。プロジェクトリポジトリの設定の案は `tests/fixtures/project-docs/specdojo-specdojo.config.json` にあり、schema を通る。反映は承認の後に行う。","_ASSUMPTION_: `repos` の名前を PEZN R09 の `core` とした。`specdojo-cli` にするかは反映の承認のときに決める。","今のリポジトリにはテストを全件流す workflow が無い。`specdojo-cli` に足すかを E の反映のときに決める。","CHANGELOG に書く事項は個票の「CHANGELOG に書く事項」を参照（Added: `guarded-push --repo`。Changed: `guarded-push` の統合ブランチを設定から決める、ブランチの標準に develop 1 本・`hotfix/<topic>`・`release/*` を使わないことを足した）。"],"validations":[{"command":"npx vitest run tests/src/commands/guarded-push.test.ts tests/src/commands/guarded-push.integration.test.ts tests/project-docs-boundary.test.ts tests/src/docs/yaml-tables.test.ts tests/src/schedule/strategy-generate.test.ts tests/src/register/external-project.integration.test.ts tests/src/job/job-repository.integration.test.ts tests/src/exec/register-pipeline-e2e-two-repos.integration.test.ts","status":"passed","summary":"8 files, 149 tests passed"},{"command":"npx vitest run --config vitest.docs.config.ts tests/docs/specdojo/schemas/specdojo-config-schema.test.ts tests/docs/specdojo/schemas/job-schema.test.ts","status":"passed","summary":"2 files, 63 tests passed"},{"command":"npx prettier --write (changed ts/yaml/json/md files)","status":"passed","summary":"formatted; no remaining diffs"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint (changed md files and the ticket)","status":"passed","summary":"no errors"},{"command":"npm run validate:history-links","status":"passed","summary":"every history file reported valid, including the changed ticket"}]}
+</specdojo_executor_evidence>

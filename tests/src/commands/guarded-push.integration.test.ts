@@ -332,6 +332,129 @@ describe("guarded-push with a local bare remote", () => {
   );
 });
 
+type TwoRepoFixture = {
+  project: string;
+  projectRemote: string;
+  product: string;
+  productRemote: string;
+};
+
+/**
+ * Project repository whose single `develop` is the integration branch, and a declared product
+ * repository `core` beside it (the specdojo-specdojo / specdojo-cli layout of PJR-DK3Q).
+ */
+async function twoRepoFixture(
+  productIntegrationBranch: string | undefined,
+  test: (fixture: TwoRepoFixture) => Promise<void>,
+): Promise<void> {
+  const temp = mkdtempSync(join(tmpdir(), "specdojo-guarded-push-repos-"));
+  const project = join(temp, "project");
+  const product = join(temp, "core");
+  const projectRemote = join(temp, "project.git");
+  const productRemote = join(temp, "core.git");
+  try {
+    for (const [root, remote] of [
+      [project, projectRemote],
+      [product, productRemote],
+    ] as const) {
+      mkdirSync(root);
+      git(root, "init", "--initial-branch=develop");
+      git(root, "init", "--bare", remote);
+      git(root, "remote", "add", "origin", remote);
+    }
+    mkdirSync(join(project, ".specdojo"));
+    writeFileSync(
+      join(project, ".specdojo/specdojo.config.json"),
+      JSON.stringify({
+        version: 1,
+        projects: {
+          p: {
+            execution_path: "execution",
+            integration_branch: "develop",
+            repos: [
+              {
+                name: "core",
+                path: "../core",
+                ...(productIntegrationBranch
+                  ? { integration_branch: productIntegrationBranch }
+                  : {}),
+              },
+            ],
+          },
+        },
+      }),
+    );
+    commit(project, "project initial");
+    commit(product, "product initial");
+    await test({ project, projectRemote, product, productRemote });
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+}
+
+describe("guarded-push branch scope from the project config", () => {
+  it("pushes the configured develop and refuses project/<id>/develop when develop is declared", async () => {
+    await twoRepoFixture(undefined, async ({ project, projectRemote }) => {
+      expect(await runGuardedPush({ project: "p", cwd: project })).toBe(0);
+      expect(git(projectRemote, "rev-parse", "refs/heads/develop")).toBe(
+        git(project, "rev-parse", "HEAD"),
+      );
+      git(project, "branch", "project/p/develop");
+      await expect(
+        runGuardedPush({ project: "p", cwd: project, branch: "project/p/develop" }),
+      ).rejects.toThrow("integrates into develop");
+      git(project, "branch", "hotfix/urgent");
+      await expect(
+        runGuardedPush({ project: "p", cwd: project, branch: "hotfix/urgent" }),
+      ).rejects.toThrow("outside guarded-push scope");
+      expect(git(projectRemote, "for-each-ref", "--format=%(refname)")).toBe("refs/heads/develop");
+    });
+  });
+
+  it("pushes develop, feature and hotfix branches of a declared product repository only", async () => {
+    await twoRepoFixture(undefined, async ({ project, projectRemote, product, productRemote }) => {
+      const output = vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      try {
+        const develop = git(product, "rev-parse", "HEAD");
+        expect(await runGuardedPush({ project: "p", repo: "core", cwd: project })).toBe(0);
+        expect(output.mock.calls.map(([line]) => String(line)).join("")).toContain(
+          "Repository: core\nBranch: develop\n",
+        );
+        git(product, "switch", "-c", "feature/p/topic");
+        const feature = commit(product, "feature");
+        expect(await runGuardedPush({ project: "p", repo: "core", cwd: project })).toBe(0);
+        git(product, "switch", "-c", "hotfix/urgent", develop);
+        const hotfix = commit(product, "hotfix");
+        expect(await runGuardedPush({ project: "p", repo: "core", cwd: project })).toBe(0);
+        expect(git(productRemote, "for-each-ref", "--format=%(refname) %(objectname)")).toBe(
+          [
+            `refs/heads/develop ${develop}`,
+            `refs/heads/feature/p/topic ${feature}`,
+            `refs/heads/hotfix/urgent ${hotfix}`,
+          ].join("\n"),
+        );
+        // The project repository and its remote are untouched by a product push.
+        expect(git(projectRemote, "for-each-ref")).toBe("");
+        await expect(runGuardedPush({ project: "p", repo: "other", cwd: project })).rejects.toThrow(
+          "declared in projects.p.repos: other",
+        );
+      } finally {
+        output.mockRestore();
+      }
+    });
+  });
+
+  it("refuses a declared product integration branch outside the standard names", async () => {
+    await twoRepoFixture("main", async ({ project, product, productRemote }) => {
+      git(product, "branch", "main");
+      await expect(
+        runGuardedPush({ project: "p", repo: "core", cwd: project, branch: "develop" }),
+      ).rejects.toThrow("the repository core declares main");
+      expect(git(productRemote, "for-each-ref")).toBe("");
+    });
+  });
+});
+
 describe("agent process role propagation", () => {
   it.each(["executor", "reporter"] as const)(
     "stamps %s in normal and trial child environments",

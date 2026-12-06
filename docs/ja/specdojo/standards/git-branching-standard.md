@@ -26,15 +26,18 @@ SpecDojo Unit を管理するリポジトリで、プロジェクト単位の変
 
 ## 3. ブランチの種類と命名
 
-| 種類             | 命名パターン                       | 必須          | 分岐元                     | 統合先                     | 管理主体         |
-| ---------------- | ---------------------------------- | ------------- | -------------------------- | -------------------------- | ---------------- |
-| 安定統合         | `main`                             | ○             | -                          | -                          | リポジトリ管理者 |
-| プロジェクト統合 | `project/<project-id>/develop`     | ○             | `main`                     | `main`                     | プロジェクト     |
-| feature          | `feature/<project-id>/<topic>`     | ○             | 対象 project の `develop`  | 対象 project の `develop`  | 人               |
-| exec             | `exec/<project-id>-<task-id>`      | ○             | 実行時の project `develop` | 実行時の project `develop` | SpecDojo CLI     |
-| sync             | `project/<project-id>/sync/<kind>` | 複数人運用で○ | `develop`                  | `develop`（一方向）        | SpecDojo CLI     |
+| 種類             | 命名パターン                                    | 必須          | 分岐元                     | 統合先                     | 管理主体         |
+| ---------------- | ----------------------------------------------- | ------------- | -------------------------- | -------------------------- | ---------------- |
+| 安定統合         | `main`                                          | ○             | -                          | -                          | リポジトリ管理者 |
+| プロジェクト統合 | `develop` または `project/<project-id>/develop` | ○             | `main`                     | `main`                     | プロジェクト     |
+| feature          | `feature/<project-id>/<topic>`                  | ○             | 対象 project の `develop`  | 対象 project の `develop`  | 人               |
+| exec             | `exec/<project-id>-<task-id>`                   | ○             | 実行時の project `develop` | 実行時の project `develop` | SpecDojo CLI     |
+| sync             | `project/<project-id>/sync/<kind>`              | 複数人運用で○ | `develop`                  | `develop`（一方向）        | SpecDojo CLI     |
+| hotfix           | `hotfix/<topic>`                                | 任意          | `main`                     | `main` と `develop`        | プロダクト管理者 |
 
 - `<project-id>` は対象プロジェクトの ID と一致させます。
+- プロジェクト統合ブランチの名前は `projects.<project-id>.integration_branch` で決めます（省略時は `project/<project-id>/develop`）。名前の選び方は `別リポジトリ構成のブランチ` に従います。
+- `release/*` は使いません。`develop` を `main` へ取り込み、`main` の上で版を付けます。
 - `<topic>` は英小文字、数字、ハイフンを使い、変更の目的を識別できる名前にします。
 - `<task-id>` は対象 schedule task の ID から機械的に導出します。
 - sync ブランチは、複数人運用で記帳を共有するための専用ブランチです。`<kind>` は `register`（登録簿の記帳）と `exec-events`（schedule の実行のイベント）で、将来ほかのものを共有するときは `sync/` の下に足します（PJR-EVWA）。v0.10.0 の互換の設定 `register_sync` では、両方を 1 本の `project/<project-id>/register` に置きます。置くもの、書き手、統合方向は `4.1. developへ入る3層の変更経路` と `4.2. 運用規模ごとの必須条件` に従います。
@@ -56,6 +59,19 @@ SpecDojo Unit を管理するリポジトリで、プロジェクト単位の変
 - **命名**: 隣に置く別のリポジトリ（例: `<repo>-lp` など）と区別するため、ディレクトリ名の末尾は必ず `<project-id>` とします。
 - **対話型 agent の常設 worktree との違い**: 「対話型 agent の常設 worktree」はエージェント隔離用の `worktree/<name>` ブランチを `../worktrees/<name>` に置くものであり、project の統合先 `project/<project-id>/develop` を常設する本節の作業ツリーとは目的・ブランチ・配置が異なります。
 - **`../worktrees/` に置かない理由**: `../worktrees/` は feature・exec など作っては消す worktree 専用とします。SpecDojo が作る Dev Container の構成（`init --devcontainer`・`devcontainer scaffold` が書く `devcontainer.json` の mount）では、リポジトリの親ディレクトリ（`..`）を bind mount する一方、`worktree_base`（既定 `../worktrees`）は名前付きの volume に mount されるため、ホストから見えず volume を削除すると中身も消えます。常設する project の作業ツリーは bind mount 範囲の `../<repo>-<project-id>` に置きます。
+
+### 3.3. 別リポジトリ構成のブランチ
+
+プロジェクトリポジトリとプロダクトリポジトリを分けた構成（[[specdojo:docs-structure-guide|ドキュメント構成ガイド]] の「別リポジトリ構成」）では、どちらのリポジトリも統合ブランチを `develop` 1 本にします。
+
+| リポジトリ             | 統合ブランチ                                                                                          | 作業ブランチ                                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| プロジェクトリポジトリ | `develop`。置いたすべての project が `projects.<project-id>.integration_branch: "develop"` で共有する | `feature/<project-id>/<topic>`・`exec/<project-id>-<task-id>`・`project/<project-id>/sync/<kind>`    |
+| プロダクトリポジトリ   | `develop`。`repos[].integration_branch: "develop"` で宣言する                                         | `feature/<project-id>/<topic>`・`exec/<project-id>-<task-id>`・公開後の急ぎの修正の `hotfix/<topic>` |
+
+- 作業ブランチと sync ブランチの名前には project ID を残します。統合ブランチを共有しても、変更の所属と記帳の書き先が project ごとに分かれるためです。
+- `hotfix/<topic>` は公開した版の `main` から切り、`main` へ Pull Request で取り込んで版を付けた後、`develop` へも merge します。プロジェクトリポジトリでは切りません。
+- 同じリポジトリにプロダクトと project を置く構成（同一リポジトリ構成）では、project ごとの `project/<project-id>/develop` を使えます。
 
 ## 4. 分岐・統合の規範
 
@@ -178,6 +194,17 @@ printf '%s\n' 'refs/heads/local LOCAL refs/heads/project/prj-0001/develop REMOTE
   | node tools/protect-main-push.mjs
 ```
 
+### 5.2. 対話型オーケストレーターの push の範囲
+
+対話型オーケストレーターは `git push` を使わず、`specdojo guarded-push` で次のブランチだけを送ります。`main`・`release/*`・`exec/*`・sync ブランチ・タグ・他 project の作業ブランチは送りません。sync ブランチは `register branch-push` などの SpecDojo のコマンドが送ります。
+
+| 送り先                                          | 送れるブランチ                                                                                          |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| プロジェクトリポジトリ                          | 設定した統合ブランチ（`develop` または `project/<project-id>/develop`）、`feature/<project-id>/<topic>` |
+| 宣言したプロダクトリポジトリ（`--repo <name>`） | `repos[].integration_branch`（省略時は `develop`）、`feature/<project-id>/<topic>`、`hotfix/<topic>`    |
+
+統合ブランチの名前が `develop` と `project/<project-id>/develop` のどちらでもない設定では送りません。
+
 ## 6. ブランチの完了・削除
 
 | ブランチ          | 削除できる条件                                                        | 保持する条件                                   |
@@ -241,6 +268,7 @@ Refs: PJR-T1JW
 | 統合先を確認せず `exec worktree merge` を実行する        | 現在ブランチがそのまま統合先になるため             |
 | 未commit変更を確認せず worktree または branch を削除する | 成果物と result を失う可能性があるため             |
 | `feature/<project-id>` という終端ブランチを作る          | 同名を親に持つ feature 階層を作成できなくなるため  |
+| `release/*` を切る                                       | `develop` と `main` の間に統合点が増えるため       |
 | 自動 `exec → develop` 統合に PR 承認ゲートを課す         | 自動実行を止め、承認境界を過剰に内側へ広げるため   |
 | PR 強制 3 ケースの承認を作成者が自己承認する             | 職務分離が崩れ、承認の実効性が失われるため         |
 
