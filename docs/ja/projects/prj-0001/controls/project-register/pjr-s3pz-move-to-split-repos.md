@@ -41,6 +41,9 @@ PJR-DK3Q（案 E、v0.15.0 に組み込む）の後続 G: prj-0001・prj-0002 �
 - 移した後、登録簿の記帳の commit が `specdojo-cli` に入らないことを確かめる。
 - `specdojo/specdojo` を archive にし、README に移り先を書く。戻し方を個票の対応結果に残す。
 - リポジトリの作成・push・npm の公開は利用者が行う。prj-0002 の作業はせず、prj-0002 側と移す日を合わせるところまでとする。
+- PJR-W008 から引き継ぐ確かめ: 2 つのリポジトリの形で、`specdojo-cli` の文書サイトの stable と next を組み立て、ログに `[project-nav]` と新しい `[external-links]` の警告が無いこと、project の入口・個票・YAML・実行記録が `specdojo-specdojo` の URL に引けることを確かめる。`specdojo-cli` で `projects: {}` と `external_projects` だけの設定のまま `specdojo index build` が通ることも確かめる。
+- PJR-WW5X・PJR-W008 の保護された設定の案（2 つのリポジトリの設定・agent の名簿・exec-defaults・lefthook・workflow・`deploy.yml`・オーケストレーターの指示の push の範囲）を、利用者の承認の後に反映する。`repos` の名前（案は `core`）、`docs/ja/product` を置くリポジトリ（案は `specdojo-cli`）、`specdojo-lp` の文書をサイトに出し続けるかは、反映の承認のときに利用者が決める。
+- `npm test` 相当（test-unit・test-integration・typecheck）は、各リポジトリの親の検証または CI で確かめる。
 
 ## 4. 作業内容
 
