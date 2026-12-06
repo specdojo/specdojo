@@ -42,6 +42,10 @@ PJR-R2R4 の監査（BRK-01・BRK-02・BRK-03・BRK-04・BRK-07・NAM-09）と�
 6. `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` が通る。`npm test` の全件は親の検証で確かめる。
 7. 統合の後、オーケストレーターが 3 つのリポジトリの試し（`tmp/orchestrator/staging-trial.sh`、root の `tsconfig.json` から拡張の参照を外した状態）を流し直し、`specdojo-cli` の `test:unit`・`test:docs` が通ることを確かめる。案 5 の設定は試しの中でだけ当てる。
 
+8. 2 回目: 2026-12-07 の試し（`tmp/orchestrator/staging-trial-v2.sh`、`specdojo-cli` に `tests/fixtures/project-docs/specdojo-cli.config.json` を `projects: {}` の設定として当てた状態）で、`tests/src/grade/grade.test.ts` の 5 件と `tests/src/grade/triggers.test.ts` の 14 件が `Unknown project: prj-0001`（または空の project ID）で落ちた。どちらのテストも、作業ディレクトリ（リポジトリ）の `.specdojo/specdojo.config.json` に project が定義されていることに頼らず、一時ディレクトリの設定だけで通るようにする。ログは `tmp/orchestrator/logs/staging2/cli-test-unit.log` にある。
+9. 2 回目: 同じ試しで、単体テストの後に `specdojo-cli` の `docs/ja/projects/prj-0001/`（`controls/project-register`・`execution/grade/generated` など）に空のディレクトリが残り、`docs:build` の `index build` が「Generated project register index is missing」で止まった。テストがリポジトリの中にファイルやディレクトリを作らないように直す（vitest の記述ルール「実リポジトリのファイルをテスト中に上書きする」の禁止）。直したことを、テストの後にリポジトリの中に新しいディレクトリが無いことで確かめる。
+10. 2 回目: `npm run test:unit` が通る。統合の後、オーケストレーターが試しを流し直し、`specdojo-cli` の `test:unit`・`test:docs`・`docs:build` が通ることを確かめる。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                                     | 担当               | 状態 | メモ                                                                                                                         |

@@ -67,3 +67,16 @@
       from: in-progress
       to: review
   previous_event_id: reg_ca318243b39c4f89a6cbd064df926893
+- v: 1
+  id: reg_7c8365ac61ed46f392a6f354d515531d
+  ts: "2026-12-06T23:02:39Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: 試しで grade のテストの project 依存と、テストがリポジトリに作るディレクトリが見つかったため 2 回目の条件を足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_fc3389aa2a9b4e938eec289411ca86cc
