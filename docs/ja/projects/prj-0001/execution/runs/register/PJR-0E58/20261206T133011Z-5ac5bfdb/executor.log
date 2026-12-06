@@ -1,0 +1,37 @@
+2 回目の直しを終えました。exec-events の専用ブランチを有効にした project でも、1 つの入口で移した結果を `register-branch-guard` に止められずに commit できます。関係する単体テスト・統合テストはすべて通りました。typecheck と全件のテストは親の検証に任せています。
+
+**直した動き（`src/migrations/migrate-records.ts`）**
+- 入口は、今いるブランチを見て段を分けます。
+  - **統合ブランチで流したとき:** `events` の段だけは移しません。移すものがあれば、その段に `deferred`（専用ブランチの名前と手順の `steps`）を出します。まだ移していない event が残るので、その段は空になりません。
+  - **専用ブランチの worktree で流したとき:** `events` の段だけを移して stage します。ほかの段は `deferred` を付けて、統合ブランチで流すよう示します。
+- 手順は PJR-G2CC の 2 回目でオーケストレーターが prj-0001 で行った流れ（8eec8fbdfc）にそろえました。
+  1. 統合ブランチで、ほかの段を commit する。
+  2. 専用ブランチの worktree で入口を流す（worktree が無ければ `register branch-refresh --sync exec-events` で用意する）。
+  3. その worktree で commit し、`register branch-push --sync exec-events` で送る。
+  4. 統合ブランチで `register branch-merge` で取り込む。
+- 手順に出す入口のパスは、流した入口の絶対パスにしました。専用ブランチの worktree に `node_modules` が無くても流せます。
+- 古い案内（「統合ブランチで commit して `branch-refresh` で取り込む」）は消しました。
+
+**テスト（`tests/src/migrations/migrate-records.integration.test.ts`）**
+専用ブランチを有効にした fixture（bare の remote と、`sync/register`・`sync/exec-events`）を足して確かめました。
+- 統合ブランチの `--dry-run` では、`events` の段だけが `deferred` になる。
+- 統合ブランチで流した後は event が stage されず、`checkRegisterGuard` に違反なしで commit できる。
+- 専用ブランチの worktree では `events` の段だけが動き、stage されるのは `exec/events/` の中だけ。
+- commit・`branch-push`・`branch-merge` の後は次のとおり。
+  - 記録の検査が通る。
+  - お知らせが当てはまらない。
+  - 2 回目の `--dry-run` が空で、`deferred` も無い。
+
+**文書と個票**
+- お知らせ `records-migration-0-15`、plan-result のガイド、記録のイベントの版と移行ガイド、CLI リファレンスを、上の流れに直しました。
+- 個票に作業内容の 8 行目（`done`）と、2 回目の対応結果・CHANGELOG に書く事項を足しました。
+
+**決めておいてほしいこと**
+- `exec move-events` を単独で流したときの案内（`src/exec/move-events.ts`）は PJR-G2CC の 2 回目の範囲として、この項目では変えていません。G2CC の直しが入ったら、入口の手順と文言が食い違わないか見る必要があります。
+
+**残っていること**
+- prj-0001 で入口を流して移すものが無いことを確かめるのは、統合の後のオーケストレーターの作業です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"2 回目の直しを終えた。exec-events の専用ブランチを有効にした project では、入口が統合ブランチで `events` の段を移さず `deferred` に手順を示し、専用ブランチの worktree で流したときだけ `events` の段を移して stage する。専用ブランチを有効にした fixture で guard・`branch-push`・`branch-merge` まで通る統合テストを足し、お知らせ・ガイド・CLI リファレンス・個票を更新した。","handoff":["`exec move-events` を単独で流したときの案内（`src/exec/move-events.ts` の note）は PJR-G2CC の 2 回目の範囲として変えていない。G2CC の直しが入ったら、入口の `deferred` の手順と文言が食い違わないかを確かめる。","prj-0001 で入口を流して移すものが無いことを確かめるのは、統合の後にオーケストレーターが行う（個票の作業内容 6）。","`npm test` 相当（test-unit・test-integration・typecheck）は親の検証で確かめる（個票の作業内容 7）。","CHANGELOG（0.15.0）に、専用ブランチを有効にした project では `events` の段を専用ブランチの worktree で流す（`deferred`）変更を足す。文言は個票の対応結果にある。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/notice tests/src/migrations tests/src/exec/move-events.integration.test.ts","status":"passed","summary":"6 files, 40 tests passed (including the new sync-branch tests)"},{"command":"npx vitest run --config vitest.unit.config.ts tests/src/notice tests/src/migrations","status":"passed","summary":"3 files, 30 tests passed"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/notice.schema.yaml --data templates/notices/records-migration-0-15.yaml","status":"passed","summary":"valid"},{"command":"npx markdownlint-cli2 <changed md files>","status":"passed","summary":"0 issues in the ticket and the 3 changed guides/references"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0"}]}
+</specdojo_executor_evidence>

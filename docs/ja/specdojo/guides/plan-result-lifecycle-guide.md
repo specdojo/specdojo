@@ -208,14 +208,17 @@ longest path: 263 -> 195 characters
 
 #### 2.4.2. 専用ブランチを有効にした project
 
-登録簿の専用ブランチ（`sync`・`register_sync`）を有効にした project では、専用ブランチの範囲のファイル（`execution/exec/events/` の exec のイベント）を書き換えません。イベントは追記だけの記録で、統合先で書き換えると `register-branch-guard` が commit を止めるためです。書き換えずに残したファイルの件数は `sync branch files left unchanged` に出ます。イベントに残る古い置き場の参照（`pipeline_state_ref`・`evidence_ref` など）は、読むときに新しい置き場へ読み替えます。そのため移し替えの後も、`exec run` の再開・`exec status`・`exec watch` は古い記録も新しい記録も読めます。
+登録簿の専用ブランチ（`sync`・`register_sync`）を有効にした project では、専用ブランチの範囲のファイル（`execution/exec/events/` の exec のイベント）を統合ブランチで変えると `register-branch-guard` が commit を止めます。そのため入口は、今のブランチで段を分けます（PJR-0E58。`exec move-events` の PJR-G2CC と同じ扱い）。
 
-手順は専用ブランチを使わない project と同じで、統合先（`project/<project-id>/develop` など）で入口を流して commit します。
+- 統合ブランチ（`project/<project-id>/develop` など）では `events` 以外の段を流します。`run-dirs` 段はイベントの中の参照を書き換えず、件数を `notes` の `sync branch files left unchanged` に出します。イベントに残る古い置き場の参照（`pipeline_state_ref`・`evidence_ref` など）は読むときに新しい置き場へ読み替えるため、`exec run` の再開・`exec status`・`exec watch` は移す前後とも読めます。
+- `events` 段は統合ブランチでは移さず、移すものがあれば `deferred` に event の専用ブランチの名前と手順（`steps`）を出します。`moves` は残っている移動を示すため、その段は空になりません。
+- event の専用ブランチの worktree で同じ入口を流すと、`events` 段だけを移して stage し、ほかの段は `deferred` で統合ブランチを示します。
 
-1. `exec run`・`exec cycle`・予約の列が走っていないことを確かめ、残っている exec worktree を片付ける。
-2. `--dry-run` で、移す件数・飛ばす run・書き換えずに残す専用ブランチのファイルの件数（`run-dirs` 段の `notes`）を確かめる。
-3. 本番を流して commit し、統合ブランチへ push する。`run-dirs` 段はイベントを書き換えないため、`register-branch-guard` を通って commit できる。`events` 段で event を移したときは、`specdojo register branch-refresh --sync exec-events` で event の専用ブランチへ取り込む。
-4. `specdojo exec validate --project <project-id> --records-only` と、もう一度 `--dry-run` を流し、移すものが 0 件であることを確かめる。
+1. `exec run`・`exec cycle`・予約の列が走っていないことを確かめ、残っている exec worktree を片付ける。専用ブランチの worktree へ event を書く run も止めたままにする。
+2. 統合ブランチで `--dry-run` を流し、段ごとの件数と `events` 段の `deferred` の手順を確かめる。本番を流して commit し、push する。
+3. event の専用ブランチの worktree（`git worktree list` で探す。無ければ `specdojo register branch-refresh --project <project-id> --sync exec-events` で用意する）で、統合ブランチの入口のパスを指して流す（例: `node <統合ブランチの作業ツリー>/node_modules/specdojo/dist/migrations/migrate-records.js --project <project-id>`）。`deferred` の手順にはそのパスが出る。
+4. その worktree で commit し、`specdojo register branch-push --project <project-id> --sync exec-events` で送る。統合ブランチで `specdojo register branch-merge --project <project-id>` で取り込む。
+5. 統合ブランチで `specdojo exec validate --project <project-id> --records-only` と、もう一度 `--dry-run` を流し、移すものが 0 件で `deferred` の段が無いことを確かめる。
 
 項目 ID を繰り返す配置より前の旧配置の扱いは次のとおりです。
 

@@ -12,7 +12,9 @@ import {
   type RecordsMigrationContext,
 } from "../../../src/migrations/migrate-records.js";
 import { loadNotices, noticeConditionsApply } from "../../../src/notice/notice.js";
+import { pushSyncBranchesForProject } from "../../../src/register/branch-push.js";
 import { gitEnvironment } from "../../../src/shared/git-environment.js";
+import { checkRegisterGuard, mergeRegisterBranch } from "../../../src/shared/register-merge.js";
 
 const PROJECT = "sample";
 const EXECUTION = "docs/sample/execution";
@@ -22,6 +24,9 @@ const JOB_DIR = `${EXECUTION}/runs/job/job-nightly-integration-tests/20261205T19
 const LEGACY_TRIAL = "PJR-0FCT-2026-08-27T13_24_27.677Z-07ab8891";
 const NOTICE_ID = "records-migration-0-15";
 const sourceRoot = resolve(import.meta.dirname, "../../..");
+const DEVELOP = "project/sample/develop";
+const EVENTS_BRANCH = "project/sample/sync/exec-events";
+const LEGACY_EVENT = `${EXECUTION}/exec/events/20261103T134327Z_indie_PJR-CD34_claim_0123abcd.json`;
 
 const roots: string[] = [];
 afterEach(() => {
@@ -33,7 +38,7 @@ function json(value: unknown): string {
 }
 
 /** A repository with the records of 0.10 (exec/plans …) and of 0.14 (JBR- runs, direct events …). */
-function fixture() {
+function fixture(options: { sync?: boolean } = {}) {
   const root = mkdtempSync(join(tmpdir(), "specdojo-migrate-records-"));
   roots.push(root);
   const write = (path: string, content: string) => {
@@ -45,11 +50,13 @@ function fixture() {
     if (result.status !== 0) throw new Error(`${args.join(" ")}: ${result.stderr}`);
     return result.stdout;
   };
-  git("init", "-q");
+  git("init", "-q", "-b", DEVELOP);
   const project = {
     base_path: "docs/sample",
     project_register_path: "controls/project-register",
+    schedule_path: "schedule",
     execution_path: "execution",
+    ...(options.sync ? { sync: { enabled: true } } : {}),
   };
   write(
     ".specdojo/specdojo.config.json",
@@ -94,7 +101,7 @@ function fixture() {
 
   // 0.14: an event directly below exec/events.
   write(
-    `${EXECUTION}/exec/events/20261103T134327Z_indie_PJR-CD34_claim_0123abcd.json`,
+    LEGACY_EVENT,
     json({
       v: 1,
       ts: "2026-11-03T13:43:27Z",
@@ -236,5 +243,107 @@ describe("migrateRecords", () => {
     });
     expect(report.stages.map((stage) => stage.stage)).toEqual([...MIGRATION_STAGES]);
     expect(f.git("ls-files", "--", `${EXECUTION}/exec/plans`)).toBe("");
+  });
+});
+
+describe("migrateRecords with an exec-events sync branch", () => {
+  const originalCwd = process.cwd();
+  afterEach(() => {
+    process.chdir(originalCwd);
+  });
+
+  /** The fixture with sync enabled, its develop and sync branches published to a bare remote. */
+  function syncFixture() {
+    const f = fixture({ sync: true });
+    const remote = mkdtempSync(join(tmpdir(), "specdojo-migrate-records-remote-"));
+    roots.push(remote);
+    f.git("init", "-q", "--bare", remote);
+    f.git("remote", "add", "origin", remote);
+    f.git("push", "-q", "origin", DEVELOP);
+    for (const kind of ["register", "exec-events"])
+      f.git("push", "-q", "origin", `${DEVELOP}:refs/heads/project/sample/sync/${kind}`);
+    // The sync and merge functions resolve the repository from the working directory.
+    process.chdir(f.root);
+    return f;
+  }
+
+  it("defers the events stage on the integration branch and shows the steps", () => {
+    const f = syncFixture();
+
+    const report = migrateRecords(f.context, { dryRun: true, entryCommand: "node migrate.js" });
+
+    expect(report.failed).toBeUndefined();
+    const events = report.stages.find((stage) => stage.stage === "events");
+    expect(events?.moves).toEqual([
+      {
+        from: LEGACY_EVENT,
+        to: `${EXECUTION}/exec/events/PJR-CD34/20261103T134327Z-0123abcd.json`,
+      },
+    ]);
+    expect(events?.deferred?.branch).toBe(EVENTS_BRANCH);
+    expect(events?.deferred?.steps.join("\n")).toMatch(
+      /register branch-push --project sample --sync exec-events[\s\S]*register branch-merge --project sample/u,
+    );
+    expect(report.stages.filter((stage) => stage.deferred).map((stage) => stage.stage)).toEqual([
+      "events",
+    ]);
+  });
+
+  it("commits the other stages through the guard, moves the events on the sync branch and takes them in", async () => {
+    const f = syncFixture();
+
+    // 1. The integration branch: every stage but events; the guard lets the commit through.
+    const develop = migrateRecords(f.context, { dryRun: false });
+    expect(develop.failed).toBeUndefined();
+    expect(existsSync(join(f.root, LEGACY_EVENT))).toBe(true);
+    expect(f.git("diff", "--cached", "--name-only", "--", `${EXECUTION}/exec/events`)).toBe("");
+    expect(checkRegisterGuard(PROJECT, { kind: "staged" })).toEqual({
+      status: "checked",
+      violations: [],
+    });
+    f.git("-c", "commit.gpgsign=false", "commit", "-q", "-m", "chore: migrate records");
+    f.git("push", "-q", "origin", DEVELOP);
+
+    // 2. The worktree of the sync branch: only the events stage runs.
+    const worktree = join(mkdtempSync(join(tmpdir(), "specdojo-migrate-records-sync-")), "wt");
+    roots.push(dirname(worktree));
+    f.git("fetch", "-q", "origin");
+    f.git("worktree", "add", "-q", "-b", EVENTS_BRANCH, worktree, `origin/${EVENTS_BRANCH}`);
+    const sync = migrateRecords({ ...f.context, repoRoot: worktree }, { dryRun: false });
+    expect(sync.failed).toBeUndefined();
+    expect(sync.stages.filter((stage) => !stage.deferred).map((stage) => stage.stage)).toEqual([
+      "events",
+    ]);
+    const syncGit = (...args: string[]) =>
+      spawnSync("git", args, { cwd: worktree, encoding: "utf8", env: gitEnvironment() });
+    expect(
+      syncGit("diff", "--cached", "--name-only")
+        .stdout.split("\n")
+        .filter(Boolean)
+        .every((path) => path.startsWith(`${EXECUTION}/exec/events/`)),
+    ).toBe(true);
+    expect(
+      syncGit("-c", "commit.gpgsign=false", "commit", "-q", "-m", "chore: move events").status,
+    ).toBe(0);
+
+    // 3. Publish the sync branch and take it in on the integration branch.
+    const pushed = await pushSyncBranchesForProject(PROJECT, "Asia/Tokyo", {
+      sync: "exec-events",
+    });
+    expect(pushed.some((outcome) => outcome.wouldStop)).toBe(false);
+    expect(mergeRegisterBranch(PROJECT)).toMatchObject({
+      status: "checked",
+      branches: expect.arrayContaining([
+        expect.objectContaining({ source: EVENTS_BRANCH, status: "merged" }),
+      ]),
+    });
+
+    expect(validateRunRecordLayout({ repoRoot: f.root, executionPath: f.execution })).toEqual([]);
+    expect(validateExecEventRecords({ repoRoot: f.root, executionPath: f.execution })).toEqual([]);
+    expect(noticeApplies(f.context)).toBe(false);
+    const again = migrateRecords(f.context, { dryRun: true });
+    expect(again.stages.map((stage) => [stage.stage, isStageEmpty(stage), stage.deferred])).toEqual(
+      MIGRATION_STAGES.map((stage) => [stage, true, undefined]),
+    );
   });
 });
