@@ -144,3 +144,19 @@
       from: ""
       to: 決定内容
   previous_event_id: reg_10931215c6194ba2baabe560e2318def
+- v: 1
+  id: reg_f6577fe0c5954756b6895ccd111b8d1c
+  ts: "2026-12-06T06:30:12Z"
+  action: update
+  actor: SpecDojo
+  from_status: decided
+  to_status: decided
+  reason: section "決定内容" updated
+  changes:
+    - field: section
+      from: ""
+      to: 決定内容
+    - field: conclusion
+      from: "案 E: specdojo/specdojo を残して archive にし、specdojo-cli（プロダクト）と specdojo-specdojo（プロジェクト）を履歴なしで新しく作って v0.20.0 の前に移す。拡張は後の段階で分ける"
+      to: "案 E: specdojo/specdojo を残して archive にし、specdojo-cli（プロダクト）と specdojo-specdojo（プロジェクト）を履歴なしで新しく作って v0.15.0 に組み込む。拡張は後の段階で分ける"
+  previous_event_id: reg_5cc95294bd74450eabd67ca0cfd34b47

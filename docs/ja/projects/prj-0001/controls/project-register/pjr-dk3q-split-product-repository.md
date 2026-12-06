@@ -14,7 +14,7 @@ specdojo:
   registered_at: "2026-12-06T00:00:57Z"
   due_on: "2026-12-24"
   completed_at: "2026-12-06T04:44:28Z"
-  conclusion: "案 E: specdojo/specdojo を残して archive にし、specdojo-cli（プロダクト）と specdojo-specdojo（プロジェクト）を履歴なしで新しく作って v0.20.0 の前に移す。拡張は後の段階で分ける"
+  conclusion: "案 E: specdojo/specdojo を残して archive にし、specdojo-cli（プロダクト）と specdojo-specdojo（プロジェクト）を履歴なしで新しく作って v0.15.0 に組み込む。拡張は後の段階で分ける"
 ---
 
 # PJR-DK3Q npm で配る部分をプロダクトリポジトリ（specdojo-cli）に分け、今のリポジトリをプロジェクトリポジトリにするか
@@ -63,7 +63,7 @@ E で分ける範囲と進め方（2026-12-06、利用者の指示で整理）:
 - `specdojo-specdojo` には prj-0001・prj-0002 の文書と記録を 1 つの develop に並べて置き、履歴なしで始める。prj-0001 の `repos` に `specdojo-cli` を宣言する。
 - 移した後、`specdojo/specdojo` は archive にし、README に移り先を書く。
 - VS Code の拡張（`vscode-specdojo`）は後の段階で別のリポジトリに分ける。その前に `.specdojo/doc-index.json` の形を schema にする。
-- 時期は v0.20.0 の前とする。それまでのしのぎは案 A（prj-0002 は main の取り込みで設定を prj-0002 側から採る）とする。
+- 時期は v0.15.0 に組み込む（2026-12-06、利用者の決定。当初は v0.20.0 の前としていた）。B〜G の todo の期限は 12/17 とする。それまでのしのぎは案 A（prj-0002 は main の取り込みで設定を prj-0002 側から採る）とする。
 
 - npm のパッケージ名は `specdojo` のまま変えない。導入前の `npx specdojo init`・`npx specdojo@<版> update` が名前で取りに行くこと、利用する側の依存と `specdojo update` の移行の手間、付属品を `@specdojo/*` に置く今の形が広く使われる形であることによる（2026-12-06、利用者の決定）。リポジトリ名 `specdojo-cli` とは別に決め、`package.json` の `repository` を `specdojo-cli` へ向ける。
 
