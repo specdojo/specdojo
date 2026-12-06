@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-ww5x-split-config-sync-ci
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T06:31:24Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T09:02:38Z"
+  conclusion: guarded-push が project の integration_branch（develop または project/`<id>`/develop）と feature/`<id>`/* を送り、--repo で宣言したプロダクトリポジトリの統合ブランチ・feature/`<id>`/*・hotfix/* を送れるようにし、ブランチの標準を DK3Q の形に直した。2 つのリポジトリの形で片側統合後の再開・記帳だけの run・検査の実行先・外部起票を統合テストで確かめ、実文書に依存するテストを fixture に替えた。2 つのリポジトリの設定の案とオーケストレーターの指示の変更案を個票に書いた。保護された設定の反映は PJR-S3PZ（移行）で利用者の承認の後に行う
   derived_from:
     - PJR-DK3Q
   depends_on:
