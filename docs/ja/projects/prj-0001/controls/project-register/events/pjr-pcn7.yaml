@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ef58b2e6501446b082ab7e1b3ebbbeac
+  ts: "2026-12-06T04:48:32Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 取り下げた CDFD の計画の名残をカタログと文書から片付ける
+    - field: description
+      from: ""
+      to: 6PD7 の PDCA の 6 グループの計画の名残（dct-data-flow のファイルの無いエントリ、cdfd-uc-register の depends\_on、sysd-index の未作成の行、data-flow-pdca の track）を今の CDFD に合わせて直す
+    - field: input
+      from: ""
+      to: '["6PD7 は別の分け方の CDFD（T-CDFD-PROCESS-GROUPS・GHVT・RB0E・67PJ）で目的を達成したため取り下げた（2026-12-06、利用者の決定）","dct-data-flow にファイルの無いエントリが残る: cdfd-init・cdfd-register-operation・cdfd-register-lifecycle・cdfd-catalog-planning・cdfd-task-execution・cdfd-multi-project・cdfd-agent-config-operation・cdfd-derived-content・cdfd-reporting・cdfd-onboarding・cdfd-plan・cdfd-do・cdfd-check・cdfd-action・cdfd-uc-deliverable","cdfd-uc-register の `depends_on` が cdfd-plan・cdfd-do・cdfd-check・cdfd-action を指す。sysd-index に cdfd-plan / cdfd-do を未作成とする行がある。tml-index に data-flow-pdca の track が残る"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: PM
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-24"
+    - field: derived_from
+      from: ""
+      to: '["PJR-6PD7"]'
