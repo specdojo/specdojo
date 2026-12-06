@@ -51,6 +51,8 @@ E で分ける範囲と進め方（2026-12-06、利用者の指示で整理）:
 - 手で設定し直すもの: npm の trusted publishing の信頼する先（3 パッケージ）、GitHub Pages の公開元と `specdojo.org` の独自ドメイン、branch の保護・secrets・Dependabot・code scanning・必須のチェック、`package.json` の `repository`・`bugs`（0.15 以降の版で反映）、利用する project の設定にある今のリポジトリへの参照（PJR-XDAY の移行のお知らせで伝える）。
 - 2026-12-06 時点で今のリポジトリは star・fork・開いている issue が 0 のため、移す手間はほぼ無い。
 
+- 名前は、ドキュメント構成ガイドの別リポジトリ構成の例（プロダクト `app1` に対してプロジェクトリポジトリ `app1-specdojo`）に合わせ、プロダクト名 `specdojo`（npm のパッケージ名）に `-specdojo` を付けて `specdojo-specdojo` とする。プロダクトのリポジトリは `specdojo` の名前を archive に残すため `specdojo-cli` とする（2026-12-06、利用者の判断）。
+
 ## 4. 決定内容
 
 _TODO_: 採択した内容を明確に記載する。
