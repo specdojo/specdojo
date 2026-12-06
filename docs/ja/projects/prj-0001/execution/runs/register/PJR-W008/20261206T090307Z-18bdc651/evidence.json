@@ -6,8 +6,8 @@
     "role": "executor",
     "actor": "opus-executor",
     "status": "succeeded",
-    "started_at": "2026-12-06T09:04:12.598Z",
-    "completed_at": "2026-12-06T09:13:16.819Z",
+    "started_at": "2026-12-06T09:15:15.162Z",
+    "completed_at": "2026-12-06T09:16:09.071Z",
     "exit_code": 0,
     "attempts": 1
   },
@@ -57,79 +57,13 @@
     {
       "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-w008-split-docs-site-package.md",
       "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
-      "status": "M"
-    },
-    {
-      "path": "docs/ja/specdojo/references/specdojo-config-reference.md",
-      "status": "M"
-    },
-    {
-      "path": "packages/docs-site/.vitepress/config.mts",
-      "status": "M"
-    },
-    {
-      "path": "tests/fixtures/project-docs/specdojo-cli.config.json",
-      "status": "M"
-    },
-    {
-      "path": "vitest.docs.config.ts",
-      "status": "M"
-    },
-    {
-      "path": "packages/docs-site/.vitepress/project-nav.ts",
-      "status": "??"
-    },
-    {
-      "path": "tests/docs/specdojo/shipped-doc-links.test.ts",
-      "status": "??"
-    },
-    {
-      "path": "tests/package-distribution.integration.test.ts",
-      "status": "??"
-    },
-    {
-      "path": "tests/packages/docs-site/project-nav.test.ts",
-      "status": "??"
     }
   ],
   "diff_summary": {
     "files_changed": 10,
-    "summary": ".../pjr-w008-split-docs-site-package.md            | 55 ++++++++++++++++++++--\n .../20261206T090307Z-18bdc651/pipeline-state.json  | 10 ++--\n docs/ja/specdojo/guides/docs-structure-guide.md    | 22 ++++++---\n .../references/specdojo-config-reference.md        |  2 +\n packages/docs-site/.vitepress/config.mts           | 35 +++++++-------\n .../fixtures/project-docs/specdojo-cli.config.json | 14 +++++-\n vitest.docs.config.ts                              |  1 +\n 7 files changed, 103 insertions(+), 36 deletions(-)"
+    "summary": ".../pjr-w008-split-docs-site-package.md            | 57 ++++++++++++++++++++--\n .../20261206T090307Z-18bdc651/pipeline-state.json  | 33 +++++++------\n .../PJR-W008/20261206T090307Z-18bdc651/plan.md     |  9 ++++\n docs/ja/specdojo/guides/docs-structure-guide.md    | 22 ++++++---\n .../references/specdojo-config-reference.md        |  2 +\n packages/docs-site/.vitepress/config.mts           | 35 ++++++-------\n .../fixtures/project-docs/specdojo-cli.config.json | 14 +++++-\n vitest.docs.config.ts                              |  1 +\n 8 files changed, 127 insertions(+), 46 deletions(-)"
   },
   "validations": [
-    {
-      "source": "executor",
-      "command": "npx vitest run --config vitest.unit.config.ts tests/packages/docs-site tests/docs/specdojo/shipped-doc-links.test.ts tests/docs/specdojo/schemas/specdojo-config-schema.test.ts",
-      "status": "passed",
-      "summary": "18 files, 251 tests passed（足した・変えたテストを含む）"
-    },
-    {
-      "source": "executor",
-      "command": "npx vitest run --config vitest.integration.config.ts tests/package-distribution.integration.test.ts",
-      "status": "passed",
-      "summary": "3 tests passed（npm pack の中身、空リポジトリでの init・register add・register history・kata show・kata status）"
-    },
-    {
-      "source": "executor",
-      "command": "npx vitest run --config vitest.unit.config.ts tests/project-docs-boundary.test.ts tests/vitest-config.test.ts",
-      "status": "passed",
-      "summary": "2 files, 15 tests passed"
-    },
-    {
-      "source": "executor",
-      "command": "node node_modules/typescript/bin/tsc -p packages/docs-site/.vitepress/tsconfig.json --noEmit",
-      "status": "passed",
-      "summary": "docs-site の型検査でエラーなし"
-    },
-    {
-      "source": "executor",
-      "command": "npx eslint tests/docs/specdojo/shipped-doc-links.test.ts tests/package-distribution.integration.test.ts tests/packages/docs-site/project-nav.test.ts",
-      "status": "passed",
-      "summary": "エラーなし"
-    },
     {
       "source": "executor",
       "command": "npx prettier --check (changed md/ts/json files)",
@@ -138,41 +72,181 @@
     },
     {
       "source": "executor",
-      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-w008-split-docs-site-package.md docs/ja/specdojo/guides/docs-structure-guide.md docs/ja/specdojo/references/specdojo-config-reference.md",
-      "status": "passed",
-      "summary": "エラーなし"
-    },
-    {
-      "source": "executor",
       "command": "npm run validate:history-links",
       "status": "passed",
-      "summary": "exit 0、違反なし（個票を変更したため実行）"
+      "summary": "個票を含む履歴ファイルがすべて valid"
     },
     {
-      "source": "executor",
-      "command": "npm test",
+      "id": "lint-ts",
+      "source": "runner",
+      "command": "npm run lint:ts",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:ts\n> eslint 'src/**/*.ts' 'tests/**/*.ts' 'packages/docs-lint/src/**/*.ts' 'tools/e2e/**/*.ts'\n\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008/src/catalog/catalog.ts\n  563:1  warning  Function 'registerCatalogPlanCommands' has too many lines (217). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008/src/dashboard/dashboard.ts\n  1146:1  warning  File has too many lines (1132). Maximum allo\n… output omitted …\ntoo many lines (289). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008/src/shared/local-config.ts\n  266:8  warning  Function 'applyLocalConfigs' has too many lines (227). Maximum allowed is 200  max-lines-per-function\n\n/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008/src/shared/specdojo-config.ts\n  1266:1  warning  File has too many lines (1278). Maximum allowed is 1000  max-lines\n\n✖ 53 problems (0 errors, 53 warnings)"
+    },
+    {
+      "id": "lint-md-changed",
+      "source": "runner",
+      "command": "npm run lint:md:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:md:changed\n> node tools/lint-changed.mjs md"
+    },
+    {
+      "id": "lint-fm-changed",
+      "source": "runner",
+      "command": "npm run lint:fm:changed",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:fm:changed\n> node tools/lint-changed.mjs fm"
+    },
+    {
+      "id": "lint-md",
+      "source": "runner",
+      "command": "npm run lint:md",
       "status": "not_applicable",
-      "summary": "親 runner の結果で確かめる",
-      "reason": "pipeline の取り決めで executor の sandbox では実行しない。親 runner の test:unit・test:integration・test:docs の結果を正とする"
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .markdownlint*, package.json)"
+    },
+    {
+      "id": "lint-fm",
+      "source": "runner",
+      "command": "npm run lint:fm",
+      "status": "not_applicable",
+      "summary": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)",
+      "reason": "skipped by change type: no changed file matches paths (packages/docs-lint/**, .remarkrc*, package.json)"
+    },
+    {
+      "id": "lint-mermaid",
+      "source": "runner",
+      "command": "npm run lint:mermaid",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:mermaid\n> node tools/lint-mermaid.mjs\n\n[mermaid 12.3.0] 8924 file(s), 92 diagram(s)\n  architecture-beta: 1 passed, 0 error, 0 未検査\n  block: 1 passed, 0 error, 0 未検査\n  classDiagram: 2 passed, 0 error, 0 未検査\n  flowchart: 66 passed, 0 error, 0 未検査\n  graph: 5 passed, 0 error, 0 未検査\n  sequenceDiagram: 2 passed, 0 error, 0 未検査\n  stateDiagram-v2: 15 passed, 0 error, 0 未検査"
+    },
+    {
+      "id": "lint-d2",
+      "source": "runner",
+      "command": "npm run lint:d2",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 lint:d2\n> node tools/lint-d2.mjs\n\n[d2 0.9.0] 8924 file(s), 49 diagram(s), 49 passed, 0 error"
+    },
+    {
+      "id": "test-docs",
+      "source": "runner",
+      "command": "npm run test:docs",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 test:docs\n> vitest run --config vitest.docs.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\"}\n ✓ tests/docs/specdojo/shipped-doc-links.test.ts (3 tests) 63ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/docs/specdojo/shipped-doc-links.test.ts\",\"duration_ms\":63}\n[parent-validation:test-file] {\"event\":\"start\",\"fi\n… output omitted …\n.00s (tests 43%, transform 42%, import 13%, setup 2%)\n\n\nstderr | tests/src/grade/grade.test.ts > grade target filters > discovers artifact templates but excludes internal exec templates from kata\ngrade: skipped docs/ja/specdojo/samples/job-sequence.yaml: YAML grade target requires metadata type at the root or x-spec-meta\n\nWARN: projects.prj-0001.repos[0].path \"../missing-core\" does not exist (repository \"core\", resolved to /tmp/missing-core). Operations using this repository will fail."
+    },
+    {
+      "id": "test-integration",
+      "source": "runner",
+      "command": "npm run test:integration",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: tests/fixtures/project-docs/specdojo-cli.config.json, vitest.docs.config.ts): exit 0: > specdojo@0.14.0 test:integration\n> vitest run --config vitest.integration.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/exec/job-worktree.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/migrations/migrate-run-records.integration.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commit.integration.test.\n… output omitted …\nuration_ms\":17,\"event_loop_delay_max_ms\":0}\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register item files:\npjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id \"test:pjr-ab12-topic\" (expected *:pjr-ab12-pipeline-test)\nInvalid register i…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: tests/fixtures/project-docs/specdojo-cli.config.json, vitest.docs.config.ts"
+      }
+    },
+    {
+      "id": "validate-schema",
+      "source": "runner",
+      "command": "npm run validate:schema",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 validate:schema\n> npm run validate:schema:yaml && npm run validate:schema:job-run && npm run validate:schema:grade-pipeline && npm run validate:schema:pipeline-state && npm run validate:schema:rulebook-enums && npm run validate:schema:glossary\n\n\n> specdojo@0.14.0 validate:schema:yaml\n> node packages/docs-lint/bin/specdojo-docs-lint.js yaml-schema --modeline\n\ndocs/ja/product/020-external-interface-specs/ifx-file-agent-evidence.yaml: schema none (no-ifx-file-sch\n… output omitted …\nindex.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-members-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008/docs/specdojo/schemas/v1/pm-members.schema.yaml)\ndocs/ja/specdojo/rulebooks/pm-roles-rulebook.md: enum coverage valid (/workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008/docs/specdojo/schemas/v1/pm-roles.schema.yaml)\n\n> specdojo@0.14.0 validate:schema:glossary\n> node packages/docs-lint/bin/specdojo-docs-lint.js glossary-references"
+    },
+    {
+      "id": "typecheck",
+      "source": "runner",
+      "command": "npm run typecheck",
+      "status": "passed",
+      "summary": "exit 0: > specdojo@0.14.0 typecheck\n> tsc -b --noEmit"
+    },
+    {
+      "id": "test-unit",
+      "source": "runner",
+      "command": "npm run test:unit",
+      "status": "passed",
+      "summary": "full run (test infrastructure or settings changed: tests/fixtures/project-docs/specdojo-cli.config.json, vitest.docs.config.ts): exit 0: > specdojo@0.14.0 test:unit\n> vitest run --config vitest.unit.config.ts\n\n\n RUN  v5.1.2 /workspaces/specdojo-workspace/worktrees/prj-0001-PJR-W008\n\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/grade/grade.test.ts\"}\n[parent-validation:test-file] {\"event\":\"start\",\"file\":\"tests/src/register/commands.test.ts\"}\n ✓ tests/src/grade/grade.test.ts (75 tests) 497ms\n[parent-validation:test-file] {\"event\":\"end\",\"file\":\"tests/src/grade/grade.test.ts\",\"duration_ms\":497}\n[p\n… output omitted …\nts.prj-0002.repos[0].path \"../other\" does not exist (repository \"app1\", resolved to /tmp/specdojo-repo-resolver-IgVGqg/other). Operations using this repository will fail.\nWARN: tml-index.yaml is deprecated. Move track domains and dependencies to register epics; use dashboard build.\nrate limit; retry-after: 60 seconds\nrate limit\nCannot connect to API: ECONNRE…",
+      "test_selection": {
+        "mode": "full",
+        "reason": "test infrastructure or settings changed: tests/fixtures/project-docs/specdojo-cli.config.json, vitest.docs.config.ts"
+      }
     }
   ],
-  "final_message": "文書サイトのプロジェクトの入口を external_projects の相手の概要へ向ける project-nav.ts を足し、specdojo-cli の形でのリンク解決と未 checkout の警告、配る文書のリンク境界、npm pack の中身、配布物だけでの空リポジトリの init・記帳・参照をテストにした。構成のガイドと設定リファレンスを直し、個票に対応結果・workflow の案・CHANGELOG 事項を書いた。npm test は親 runner、stable・next の実ビルドは移行（PJR-S3PZ）で確かめるため未完了とする。",
-  "completion_status": "incomplete",
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-w008-split-docs-site-package.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-w008-split-docs-site-package.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/guides/docs-structure-guide.md",
+      "reason": ""
+    },
+    {
+      "target": "docs/ja/specdojo/references/specdojo-config-reference.md",
+      "status": "changed",
+      "path": "docs/ja/specdojo/references/specdojo-config-reference.md",
+      "reason": ""
+    },
+    {
+      "target": "packages/docs-site/.vitepress/config.mts",
+      "status": "changed",
+      "path": "packages/docs-site/.vitepress/config.mts",
+      "reason": ""
+    },
+    {
+      "target": "tests/fixtures/project-docs/specdojo-cli.config.json",
+      "status": "changed",
+      "path": "tests/fixtures/project-docs/specdojo-cli.config.json",
+      "reason": ""
+    },
+    {
+      "target": "vitest.docs.config.ts",
+      "status": "changed",
+      "path": "vitest.docs.config.ts",
+      "reason": ""
+    },
+    {
+      "target": "packages/docs-site/.vitepress/project-nav.ts",
+      "status": "changed",
+      "path": "packages/docs-site/.vitepress/project-nav.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/docs/specdojo/shipped-doc-links.test.ts",
+      "status": "changed",
+      "path": "tests/docs/specdojo/shipped-doc-links.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/package-distribution.integration.test.ts",
+      "status": "changed",
+      "path": "tests/package-distribution.integration.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/packages/docs-site/project-nav.test.ts",
+      "status": "changed",
+      "path": "tests/packages/docs-site/project-nav.test.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "前回の変更（project-nav.ts による文書サイトの入口・リンク境界と配布物のテスト・ガイドと設定リファレンス）を作り直さず完了とした。今回は個票の「据え置き・申し送り」に 2 点を足した。1 つは確かめる場所で、stable・next の実際の組み立ては PJR-S3PZ、今のリポジトリでの `npm run docs:build` は統合の後にオーケストレーター、`npm test` は親 runner で確かめる。もう 1 つは利用者が PJR-S3PZ で決める事項（`docs/ja/product` の置き場と `deploy.yml` の変更案）。作業内容の 8・9 は理由を書いて `open` のまま残した。",
+  "completion_status": "complete",
   "handoff": [
     "個票の作業内容の 8（`npm test`）は、親 runner の `test:unit`・`test:integration`・`test:docs` の結果で確かめる。",
-    "個票の作業内容の 9（`specdojo-cli` から stable・next を実際に組み立て、`[external-links]`・`[project-nav]` の警告が無いことを確かめる）は、2 つのリポジトリが無いため移行（PJR-S3PZ）で workflow を反映した後に行う。",
-    "`deploy.yml` は保護された設定のため変えていない。`specdojo-cli` へ移すときの変更案（`specdojo-specdojo` の checkout と `index build`、prj-0002 を重ねる段の削除、`SPECDOJO_DOCS_BASE`・`SPECDOJO_DOCS_STABLE_URL` の設定、警告の検査の段）を個票の「公開の workflow の案」に書いた。反映は利用者の承認の後に行う。",
-    "_ASSUMPTION_: `docs/ja/product` は構成のガイドに合わせて `specdojo-cli` に置く前提にした。プロジェクトリポジトリ側に置く場合は、配る文書から product の 5 つの id（10 か所）への wikilink が切れるため、移行で決め直す。",
-    "`config.mts` の `GITHUB_SOURCE`（`specdojo/specdojo` の `main`）は変えていない。`archive/` を `specdojo-cli` へ移す場合は合わせる。",
-    "`projects: {}` と `external_projects` だけの設定で `specdojo index build` が通るかは、実リポジトリで移行時に確かめる。",
-    "CHANGELOG に書く事項は個票の対応結果の「CHANGELOG に書く事項」にある。"
+    "個票の作業内容の 9（stable・next の実際の組み立てと `[external-links]`・`[project-nav]` の警告が無いことの確認）は、2 つのリポジトリができる PJR-S3PZ（移行）で確かめる。今のリポジトリでの `npm run docs:build` は、統合の後にオーケストレーターが流して確かめる。",
+    "利用者が PJR-S3PZ で決める事項: `docs/ja/product` を `specdojo-cli` に置く前提（_ASSUMPTION_）と、`deploy.yml` の変更案（個票の「公開の workflow の案」）。`deploy.yml` は保護された設定のため変えていない。",
+    "`config.mts` の `GITHUB_SOURCE` は変えていない。`archive/` を `specdojo-cli` へ移す場合は合わせる。`projects: {}` と `external_projects` だけの設定で `specdojo index build` が通るかは、移行のときに実リポジトリで確かめる。",
+    "CHANGELOG に書く事項は、個票の対応結果の「CHANGELOG に書く事項」にある。"
   ],
-  "block_reason": "executor reported incomplete: 文書サイトのプロジェクトの入口を external_projects の相手の概要へ向ける project-nav.ts を足し、specdojo-cli の形でのリンク解決と未 checkout の警告、配る文書のリンク境界、npm pack の中身、配布物だけでの空リポジトリの init・記帳・参照をテストにした。構成のガイドと設定リファレンスを直し、個票に対応結果・workflow の案・CHANGELOG 事項を書いた。npm test は親 runner、stable・next の実ビルドは移行（PJR-S3PZ）で確かめるため未完了とする。",
   "log_refs": [
     {
       "kind": "agent-output-excerpt",
       "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W008/20261206T090307Z-18bdc651/executor.log",
-      "bytes": 7502,
+      "bytes": 5006,
       "truncated": false
     }
   ]

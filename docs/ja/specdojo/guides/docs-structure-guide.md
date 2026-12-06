@@ -613,14 +613,24 @@ PR レビューを必須にするプロダクトは、[[specdojo:specdojo-config
 
 別リポジトリ構成では、SpecDojo の設定と記帳の検査をプロジェクトリポジトリに置き、プロダクトリポジトリには SpecDojo の設定・名簿・hook を求めません。exec・grade・登録簿の操作はプロジェクトリポジトリから行います。
 
-| 置くもの                           | プロジェクトリポジトリ                                                                                                                | プロダクトリポジトリ                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `.specdojo/specdojo.config.json`   | project ごとの `integration_branch`・`repos`・`sync`                                                                                  | 不要                                                    |
-| agent の名簿・`exec-defaults.yaml` | 置く。`pipeline.parent_validations` は文書の検査をプロジェクトに、実装・型・テストの検査を `{ id, repo }` でプロダクトに割り当てる    | 不要（親検証はそのリポジトリの npm scripts を流すだけ） |
-| hook（lefthook など）              | 登録簿の直接変更の検出（`register branch-guard`）、実行記録の配置と登録簿の push の検査、文書の検査。CLI は導入した `specdojo` を使う | プロダクト側のルール（main の保護・整形・型・テスト）   |
-| CI                                 | 実行記録の配置と文書の検査                                                                                                            | プロダクト側のルール（テスト・公開）                    |
+| 置くもの                           | プロジェクトリポジトリ                                                                                                                | プロダクトリポジトリ                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `.specdojo/specdojo.config.json`   | project ごとの `integration_branch`・`repos`・`sync`                                                                                  | 不要（文書サイトで project の文書を引く場合だけ `external_projects`） |
+| agent の名簿・`exec-defaults.yaml` | 置く。`pipeline.parent_validations` は文書の検査をプロジェクトに、実装・型・テストの検査を `{ id, repo }` でプロダクトに割り当てる    | 不要（親検証はそのリポジトリの npm scripts を流すだけ）               |
+| hook（lefthook など）              | 登録簿の直接変更の検出（`register branch-guard`）、実行記録の配置と登録簿の push の検査、文書の検査。CLI は導入した `specdojo` を使う | プロダクト側のルール（main の保護・整形・型・テスト）                 |
+| CI                                 | 実行記録の配置と文書の検査                                                                                                            | プロダクト側のルール（テスト・公開）                                  |
 
 - 親検証の割り当て先のリポジトリには、割り当てた検証の npm scripts を用意します。
 - 登録簿の記帳の同期（`sync`）はプロジェクトリポジトリの専用ブランチだけを使います。外部のリポジトリからの起票（`external_projects`）も、同じ `develop` を共有する別の project からの起票も、その project の `project/<project-id>/sync/register` に入り、`develop` へは `register branch-merge` で取り込みます。
 - 片側だけ統合して止まった run の再開は「複数リポジトリの統合の失敗と再開」に従います。プロダクトリポジトリを変えない run（記帳だけの run を含む）は、プロダクトリポジトリに commit も exec branch も残しません。
 - プロダクトリポジトリのテストは、プロジェクトリポジトリの文書や設定を読まず、`tests/fixtures/` などの写しを使います。
+
+### 10.9. 文書サイトと配布物の分担
+
+プロダクトリポジトリで文書サイトを組み立てる場合、project の文書は手元にありません。project の文書への wikilink は project 修飾の doc id（`[[prj-0001:pjr-xxxx-topic]]`）で書き、プロダクトリポジトリの設定の `external_projects` に、プロジェクトリポジトリの `path`・`project_id`・`source_url` を project ごとに宣言します。
+
+- 文書サイトは、修飾付きの wikilink と frontmatter の id を、相手のリポジトリの索引から `source_url` の URL へ置き換えます。登録簿の個票、YAML の文書（行番号付き）、実行記録の plan・result も同じ規則で相手の URL になります。規則は [[specdojo:specdojo-config-reference|specdojo.config.json リファレンス]] の「リポジトリをまたぐ wikilink」を参照してください。
+- 上のメニューのプロジェクトの入口は、手元に `docs/ja/projects/<project-id>/` がある project はその概要へ、手元に無く `external_projects` に宣言した project は相手のリポジトリの概要（`<project-id>:prj-overview`）の URL へ向けます。どちらも無ければ入口を出しません。
+- CI でサイトを組み立てる前に、相手のリポジトリを `path` の位置に checkout し、相手で `specdojo index build` を流します。checkout していない場合、ビルドは止まらず、相手の project ごとの警告（`[external-links] skip external project ...`・`[project-nav] skip external project ...`）と、未解決の wikilink の警告を出します。リンク切れを見逃さないよう、ビルドの成功だけでなく警告も確かめます。
+- 配る文書（`docs/<locale>/specdojo/`）から `docs/<locale>/projects/` へパスでリンクしません。
+- npm で配る package には、CLI の実装（`dist`）・型（`docs/<locale>/specdojo/`）・schema（`docs/specdojo/`）・`templates/` を入れ、project とプロダクトの文書と設定（`docs/ja/projects/`・`docs/ja/product/`・`.specdojo/`）を入れません。利用者は配布物の型だけで `init`・登録簿の記帳・型の参照を行えます。

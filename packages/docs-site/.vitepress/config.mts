@@ -44,6 +44,7 @@ import {
   loadExternalProjectLinkSources,
   selectExternalDocLinks,
 } from "./external-links";
+import { buildProjectNavItem } from "./project-nav";
 import * as path from "path";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
@@ -111,8 +112,9 @@ const archiveLinks = loadArchiveLinks(WORKSPACE_ROOT);
 // 別リポジトリの project の doc id は、external_projects の source_url から URL へ引く（PJR-66ER）。
 // 手元の doc index にある id は手元の文書を優先する。
 const localDocIds: ReadonlySet<string> = new Set(Object.keys(docIndex));
+const externalLinkSources = loadExternalProjectLinkSources(WORKSPACE_ROOT);
 const externalDocLinks = selectExternalDocLinks(
-  collectExternalDocLinks(loadExternalProjectLinkSources(WORKSPACE_ROOT)),
+  collectExternalDocLinks(externalLinkSources),
   localDocIds,
 );
 // 手元にも external_projects にも無い修飾付きの wikilink は、ビルドを止めずに警告する。
@@ -917,29 +919,24 @@ const makeSidebarMulti = (
 const sidebarJa = makeSidebarMulti("ja", sidebarJaAuto, specdojoItems.ja, productRepoSidebarJa);
 const sidebarEn = makeSidebarMulti("en", sidebarEnAuto);
 
-// 上のメニューの project の入口。文書のある project が 1 つなら従来の入口（prj-0001 の概要）、
-// 2 つ以上なら project ごとのドロップダウンにする。prj-0001 以外の project は、その project の
-// トップ（/ja/projects/<id>/）へ向ける。開発中の版では、公開の workflow が prj-0002 の文書を重ねる。
-const PRJ_0001_ENTRY_LINK = "/ja/projects/prj-0001/020-project-definition/prj-overview";
-function projectNavItem():
-  { text: string; link: string } | { text: string; items: { text: string; link: string }[] } {
+// 上のメニューの project の入口（project-nav.ts）。手元の project はその概要へ、手元に無く
+// external_projects に宣言した project は相手のリポジトリの概要の URL へ向ける。開発中の版では、
+// 公開の workflow が prj-0002 の文書を重ねる。
+function projectNavItem(): ReturnType<typeof buildProjectNavItem> {
   const projectsRoot = path.join(WORKSPACE_ROOT, "docs", "ja", "projects");
-  const ids = existsSync(projectsRoot)
+  const localProjectIds = existsSync(projectsRoot)
     ? readdirSync(projectsRoot, { withFileTypes: true })
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name)
-        .sort()
     : [];
-  const others = ids.filter((id) => id !== "prj-0001");
-  if (others.length === 0) return { text: "プロジェクト", link: PRJ_0001_ENTRY_LINK };
-  return {
-    text: "プロジェクト",
-    items: ids.map((id) => ({
-      text: id,
-      link: id === "prj-0001" ? PRJ_0001_ENTRY_LINK : `/ja/projects/${id}/`,
-    })),
-  };
+  return buildProjectNavItem({
+    localProjectIds,
+    localDocIndex: projectDocIndex,
+    externalProjectIds: externalLinkSources.map((source) => source.projectId),
+    externalDocLinks,
+  });
 }
+const projectNav = projectNavItem();
 
 /** SpecDojo が themeConfig に足す項目（開発中の版の帯とリリースの版へのリンク、theme/NextChannelBanner.vue）。 */
 interface SpecDojoThemeConfig extends DefaultTheme.Config {
@@ -1060,7 +1057,7 @@ export default defineConfigWithTheme<SpecDojoThemeConfig>({
         nav: [
           { text: "ホーム", link: jaHomeLink },
           { text: "SpecDojo", link: "/ja/specdojo/guides/specdojo-overview-guide" },
-          projectNavItem(),
+          ...(projectNav ? [projectNav] : []),
           ...(siteChannel.channel === "next"
             ? [{ text: "リリースの版", link: siteChannel.stableUrl }]
             : []),

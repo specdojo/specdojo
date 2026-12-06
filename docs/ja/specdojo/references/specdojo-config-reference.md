@@ -112,6 +112,8 @@ linked worktree（`exec run --worktree` の作業場所など）では、`path` 
 
 文書サイトは、手元の doc index に無い id のうち、接頭辞が `external_projects` の `project_id` に一致するものを、相手のリポジトリの `.specdojo/doc-index.json`（無ければ相手の `projects.<project_id>.base_path` 配下の Markdown の frontmatter）で引き、`source_url` の後ろにファイルのパスを足した URL へ置き換えて新しいタブで開きます。YAML の行番号付きのエントリは `#L<行番号>` を付けます。手元の doc index にある id は手元の文書を優先します。`source_url` が無い別名、`path` に相手のリポジトリが無い場合（CI で checkout していないなど）、相手の索引に無い id は、`[[...]]` のまま表示し、文書サイトのビルドは止めません。このとき修飾付きの id（`<namespace>:<id>` の形）は、文書と id の組ごとに 1 回、id と文書のパスを含む警告（`[external-links] unresolved wikilink ...`）を出します。`path` はローカル設定の差し替えと linked worktree の規則に従います。
 
+文書サイトの上のメニューのプロジェクトの入口は、手元に `docs/ja/projects/<project-id>/` が無い project について、`external_projects` の相手の索引にある `<project-id>:prj-overview` の URL へ向けます。概要を引けない project は入口に出さず、`[project-nav] skip external project ...` の警告を出します。project の文書を持たないプロダクトリポジトリのサイトでは、これで project の入口を相手のリポジトリへ向けます。
+
 ### 2.2. `references`のキー
 
 v0.10.0 から、コード・文書などを読むだけのディレクトリをトップレベルの `references` に宣言できます。全 project の対話型オーケストレーターで共有します。Git リポジトリや SpecDojo の導入は不要です。

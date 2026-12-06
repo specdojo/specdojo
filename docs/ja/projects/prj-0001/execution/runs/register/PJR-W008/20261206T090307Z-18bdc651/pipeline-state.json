@@ -2,35 +2,46 @@
   "schema_version": 1,
   "task_id": "PJR-W008",
   "run_id": "pjr-w008-20261206T090307Z-18bdc651",
-  "updated_at": "2026-12-06T09:13:17.235Z",
+  "updated_at": "2026-12-06T09:19:29.301Z",
   "stages": {
     "executor": {
-      "status": "blocked",
-      "actor": "opus-executor",
-      "attempts": 1,
-      "started_at": "2026-12-06T09:04:12.598Z",
-      "completed_at": "2026-12-06T09:13:17.235Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W008/20261206T090307Z-18bdc651/evidence.json"
-    },
-    "reporter": {
-      "status": "pending",
-      "actor": "sonnet-reporter",
-      "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
-      "artifact_ref": null
-    },
-    "prepare": {
       "status": "succeeded",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-06T09:03:29.847Z",
-      "completed_at": "2026-12-06T09:04:12.596Z",
+      "started_at": "2026-12-06T09:15:15.162Z",
+      "completed_at": "2026-12-06T09:16:09.279Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W008/20261206T090307Z-18bdc651/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-06T09:19:04.797Z",
+      "completed_at": "2026-12-06T09:19:04.797Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W008/20261206T090307Z-18bdc651/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "opus-executor",
+      "attempts": 1,
+      "started_at": "2026-12-06T09:19:09.303Z",
+      "completed_at": "2026-12-06T09:19:29.301Z",
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W008/20261206T090307Z-18bdc651/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-W008/20261206T090307Z-18bdc651/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-06T09:15:15.146Z",
+      "notes": [
+        "前回の変更は worktree に残っている。作り直さず、次の扱いで完了として報告する。",
+        "npm test は親 runner の検証（test-unit・test-integration・test-docs など）で確かめるので、executor では流さなくてよい。",
+        "stable と next の実際の組み立ては、2 つのリポジトリができる PJR-S3PZ（移行）で確かめる。今のリポジトリでの文書サイトの組み立て（npm run docs:build）は、統合の後にオーケストレーターが流して確かめる。この 2 点を個票の対応結果の「据え置き・申し送り」に書く。",
+        "docs/ja/product を specdojo-cli に置く前提と、deploy.yml の変更案は、PJR-S3PZ で利用者が決める事項として対応結果に残す。作業用の tmp/w008-* は commit に入らないので残してよい。"
+      ]
+    }
+  ]
 }

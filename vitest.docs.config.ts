@@ -13,6 +13,7 @@ export default defineConfig({
     setupFiles: [TEST_GIT_SETUP_FILE],
     include: [
       "tests/docs/specdojo/schemas/*.test.ts",
+      "tests/docs/specdojo/shipped-doc-links.test.ts",
       "tests/packages/docs-lint/deliverable-type.test.ts",
       "tests/packages/docs-lint/rulebook-schema-enums.test.ts",
       "tests/packages/docs-lint/yaml-deliverable-type.test.ts",

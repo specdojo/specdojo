@@ -64,4 +64,13 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-06T09:15:15.146Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- 前回の変更は worktree に残っている。作り直さず、次の扱いで完了として報告する。
+- npm test は親 runner の検証（test-unit・test-integration・test-docs など）で確かめるので、executor では流さなくてよい。
+- stable と next の実際の組み立ては、2 つのリポジトリができる PJR-S3PZ（移行）で確かめる。今のリポジトリでの文書サイトの組み立て（npm run docs:build）は、統合の後にオーケストレーターが流して確かめる。この 2 点を個票の対応結果の「据え置き・申し送り」に書く。
+- docs/ja/product を specdojo-cli に置く前提と、deploy.yml の変更案は、PJR-S3PZ で利用者が決める事項として対応結果に残す。作業用の tmp/w008-* は commit に入らないので残してよい。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
