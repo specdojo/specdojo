@@ -29,6 +29,10 @@ specdojo:
     - PJR-CVP6
     - PJR-R2R4
     - PJR-3EYP
+    - PJR-AV74
+    - PJR-8FC9
+    - PJR-AR0N
+    - PJR-GYVS
 ---
 
 # PJR-S3PZ prj-0001・prj-0002 を specdojo-specdojo へ、CLI を specdojo-cli へ実際に移す
