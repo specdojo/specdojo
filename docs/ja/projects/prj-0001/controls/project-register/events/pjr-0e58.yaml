@@ -145,3 +145,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_da2d00b800fb4c13bd71dd8235771bc7
+- v: 1
+  id: reg_886ff273d8394b5291727cead9d6a522
+  ts: "2026-12-06T14:35:28Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分・テスト・対応結果で 3 回分の完了条件を確かめ、親の検証が通り、prj-0001 で入口の本番を流した後に records-only の検査が通り、2 回目の --dry-run がすべての段で 0 件であることを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 記録の移行を 1 つの入口 migrate-records.js（run-records → run-dirs → item-named-runs → events → record-layout → trial-records の 6 段）にまとめ、0.15.0 の移行のお知らせ records-migration-0-15 を作った。2 回目で専用ブランチを使う project の events 段を deferred にし、3 回目で evidence だけの組を missing に出すようにし、項目 ID をそのまま名前にした run を `<UTC>-<識別子>` へ移す段を足した。prj-0001 の 256 件を移した（b45b6ff7cc）
+  previous_event_id: reg_c0de8822d981405babf6d1f87ca09484
