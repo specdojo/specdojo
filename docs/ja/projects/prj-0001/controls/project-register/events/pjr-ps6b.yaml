@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-XDAY"]'
+- v: 1
+  id: reg_39cba47a60d841a7b7f4522453adf306
+  ts: "2026-12-06T07:20:05Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_60e0318d7cc345258f977c5c7e6baf40
