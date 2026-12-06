@@ -197,3 +197,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_c318fa0311834c3d975112ee7a1b06b7
+- v: 1
+  id: reg_23ee305d356c4d4eb415c6f157b1e20a
+  ts: "2026-12-06T04:21:51Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run --register（worktree、claude）で作成・手直しし、grade（g-bps-rework-20261206）の pass、変えたファイルの範囲、status draft、個票の対応結果を実物で確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: P-07 の並行の BPS（bps-parallel-required・isolation-work・sync-integration・main-promotion） を作り、型の grade で全本が pass した。残る minor は最後の手直しとした方針に従い個票の対応結果に記録して止める
+  previous_event_id: reg_67274d2cb6424a979e63896e88ea6dc8

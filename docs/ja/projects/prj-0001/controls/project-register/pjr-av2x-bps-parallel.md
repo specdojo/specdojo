@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-av2x-bps-parallel
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: hard
   owner: BA
   registered_at: "2026-11-30T14:33:36Z"
   due_on: "2026-12-31"
+  completed_at: "2026-12-06T04:21:51Z"
+  conclusion: P-07 の並行の BPS（bps-parallel-required・isolation-work・sync-integration・main-promotion） を作り、型の grade で全本が pass した。残る minor は最後の手直しとした方針に従い個票の対応結果に記録して止める
   derived_from:
     - PJR-AK5V
 ---
