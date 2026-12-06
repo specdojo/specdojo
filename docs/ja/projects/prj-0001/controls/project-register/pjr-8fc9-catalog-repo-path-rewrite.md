@@ -39,14 +39,24 @@ PJR-R2R4 の監査 STR-01 への対応。移す日に、prj-0001 の成果物カ
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                  | 担当 | 状態 | メモ                                                                      |
+| --- | --------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------- |
+| 1   | 書き換え・移動の処理を `src/catalog/rewrite-repo-paths.ts` に実装する | DEV  | done | 対応表は `--map <prefix>=<repo>[:<replacement>]`。repo 名は決め打ちしない |
+| 2   | `catalog rewrite-repo-paths` を登録し、`--dry-run` と冪等を持たせる   | DEV  | done | 2 回目は 0 件になることをテストで確認                                     |
+| 3   | 単体テストを `tests/src/catalog/rewrite-repo-paths.test.ts` に書く    | DEV  | done | 10 件通過                                                                 |
+| 4   | prj-0001 に `--dry-run` を流して件数を確かめる                        | DEV  | done | 記録は変更していない                                                      |
+| 5   | コマンドリファレンスと記録の移行のガイドに使い方を書く                | DEV  | done | 後述                                                                      |
+| 6   | `npm test` の全件                                                     | 親   | open | 親の検証で確かめる。executor は流さない                                   |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 入口は `specdojo catalog rewrite-repo-paths`。リポジトリ分割は成果物カタログのパスを直す作業であり、対応表を引数で受ける一度きりの道具のため、カタログを扱う `catalog` の下に置いた。版を上げるたびに流す `migrate-records.js` の段には加えていない。
+- カタログの `base_path`・`path`・`trash`・`trash_path`（`evidence_refs[].path` を含む）の接頭辞に当たる値を `<repo>:<path>` へ書き換える。`execution/grade/results/` 直下の結果は、`path` が対応表に当たるものを `grade/results/<repo>/` へ移し、1 行目の `$schema=` を 1 階層深くする。対応表外のパスと、すでに修飾された値は変えない。対応表にない `<name>:` の接頭辞は変えず、`skipped` に出す。移す先が既にあれば何も変えず終了コード 1 で止まる。stage と commit はしない。
+- prj-0001 への `--dry-run`（`--map /docs/ja/product/=cli --map /docs/ja/specdojo/=cli --map docs/specdojo/=cli --map src/=cli --map packages/vscode-specdojo/=vscode:`）は、カタログ 22 ファイル・270 件の書き換え、grade の結果 427 件の移動、`skipped` 0 件だった。prj-0001 の記録は変えていない。
+- 使い方は [[specdojo:command-reference|CLIコマンドリファレンス]] の `catalog` と、[[specdojo:plan-result-lifecycle-guide|plan・result ライフサイクルガイド]] の「既存記録の移行」の末尾に書いた。
+- 検証は `npm run typecheck`・`npm run lint:ts`（エラー 0）・関連の単体テスト（879 件）が通った。
+- 残課題: 結果ファイル内の `path:` の値は書き換えていない（完了条件の範囲外）。S3PZ で当てるときに、移した後の `path:` を repo 付きにするかを決める。`--map` の値は S3PZ で確定させる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `PJR-R2R4`（監査 STR-01）。移行の適用は `PJR-S3PZ`。
