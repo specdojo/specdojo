@@ -45,3 +45,22 @@
       from: open
       to: in-progress
   previous_event_id: reg_7f4f5f1a20ca45d9aeb045480206609a
+- v: 1
+  id: reg_238126487ac944d8a5c6e063276bb39a
+  ts: "2026-12-06T04:48:21Z"
+  action: reject
+  actor: indie
+  from_status: in-progress
+  to_status: rejected
+  reason: 利用者が取り下げを決定（2026-12-06）
+  changes:
+    - field: status
+      from: in-progress
+      to: rejected
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 別の分け方の詳細 CDFD（track T-CDFD-PROCESS-GROUPS の 7 本と UC 3 本、PJR-GHVT・PJR-RB0E・PJR-67PJ）で作り直しの目的を達成したため、PDCA の 6 グループで作る計画は取り下げる。名残の片付けは別の todo で行う
+  previous_event_id: reg_b6c5b5aa65524d3895c9e97b62519f80

@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-6pd7-cdfd-overview
   type: project
-  status: draft
+  status: deprecated
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: rejected
   priority: medium
   owner: BA
   registered_at: "2026-09-13T01:30:32Z"
   due_on: "2026-09-30"
+  completed_at: "2026-12-06T04:48:21Z"
+  conclusion: 別の分け方の詳細 CDFD（track T-CDFD-PROCESS-GROUPS の 7 本と UC 3 本、PJR-GHVT・PJR-RB0E・PJR-67PJ）で作り直しの目的を達成したため、PDCA の 6 グループで作る計画は取り下げる。名残の片付けは別の todo で行う
 ---
 
 # PJR-6PD7 詳細 CDFD をプロセスグループ別・ユースケース別へ再作成する
