@@ -42,14 +42,17 @@ exec の event を実行記録と同じ規則（項目 ID のディレクトリ�
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                              | 担当               | 状態 | メモ                                                                                            |
-| --- | ------------------------------------------------------------------------------------------------- | ------------------ | ---- | ----------------------------------------------------------------------------------------------- |
-| 1   | 新しい event を `exec/events/<タスク ID>/<UTC>-<乱数 8 桁>[-<連番>].json` に書く                  | DEV                | done | `src/exec/event-paths.ts`・`src/exec/events.ts`                                                 |
-| 2   | 読む処理・並び順・`exec validate --records-only`・パス長・`exec watch` を両方の置き場に対応させる | DEV                | done | 同じ秒の並びは昔の名前に読み替えて比べる                                                        |
-| 3   | 昔の event を移す `exec move-events` を作る                                                       | DEV                | done | `src/exec/move-events.ts`。`--dry-run` で元と先を示し、本番で移して stage する                  |
-| 4   | テストを足し、昔の置き場に依存したテストを直す                                                    | DEV                | done | 移す前後の比べは prj-0001 の 4,001 件の写しでも確かめた                                         |
-| 5   | 記録のイベントの版と移行ガイド・plan/result ライフサイクルガイドほかに書く                        | DEV                | done | 新しい置き場、タスクごとの探し方、移す手順                                                      |
-| 6   | prj-0001 の記録を実際に移す                                                                       | オーケストレーター | open | 統合の後に元の作業ツリーで行う（executor は worktree の中で移さない）。手順は対応結果の申し送り |
+| No  | 作業                                                                                              | 担当               | 状態 | メモ                                                                                        |
+| --- | ------------------------------------------------------------------------------------------------- | ------------------ | ---- | ------------------------------------------------------------------------------------------- |
+| 1   | 新しい event を `exec/events/<タスク ID>/<UTC>-<乱数 8 桁>[-<連番>].json` に書く                  | DEV                | done | `src/exec/event-paths.ts`・`src/exec/events.ts`                                             |
+| 2   | 読む処理・並び順・`exec validate --records-only`・パス長・`exec watch` を両方の置き場に対応させる | DEV                | done | 同じ秒の並びは昔の名前に読み替えて比べる                                                    |
+| 3   | 昔の event を移す `exec move-events` を作る                                                       | DEV                | done | `src/exec/move-events.ts`。`--dry-run` で元と先を示し、本番で移して stage する              |
+| 4   | テストを足し、昔の置き場に依存したテストを直す                                                    | DEV                | done | 移す前後の比べは prj-0001 の 4,001 件の写しでも確かめた                                     |
+| 5   | 記録のイベントの版と移行ガイド・plan/result ライフサイクルガイドほかに書く                        | DEV                | done | 新しい置き場、タスクごとの探し方、移す手順                                                  |
+| 6   | prj-0001 の記録を実際に移す                                                                       | オーケストレーター | done | オーケストレーターが専用ブランチの worktree で移した（8eec8fbdfc）。executor は移していない |
+| 7   | 2 回目: 専用ブランチを有効にした project では `exec move-events` が専用ブランチの worktree で移す | DEV                | done | `src/exec/move-events.ts`。worktree が無いときは作るコマンドを示して止まる                  |
+| 8   | 2 回目: 記録の移行の入口の `events` 段は専用ブランチを有効にした project では移さず案内する       | DEV                | done | `src/migrations/migrate-records.ts`                                                         |
+| 9   | 2 回目: worktree で移して commit・`branch-push`・`branch-merge` で取り込む流れの統合テストと文書  | DEV                | done | `tests/src/exec/move-events-sync.integration.test.ts`、ガイド 2 本とコマンドリファレンス    |
 
 ## 5. 対応結果
 
@@ -72,10 +75,19 @@ CHANGELOG に書く事項:
 
 - 変更: exec の event を `exec/events/<タスク ID>/<UTC>-<乱数>.json` に書くようにした。`by` と `type` はファイル名から外し、中身だけに持つ。昔の置き場の event もそのまま読む（PJR-G2CC）。
 - 追加: `specdojo exec move-events` で昔の置き場の event をタスクのディレクトリへ移せる（`--dry-run` で元と先を示す。stage まで行い commit はしない）。
-- 移行の注意: この版より前の CLI はタスクのディレクトリの event を読めるが（下のディレクトリまで読む）、`exec validate --records-only` の名前の検査で `[event-filename]` になる。同じ project を扱う全員の CLI を揃えてから使う。専用ブランチ（`sync`）が有効な project で移すときは、統合ブランチで commit・push した後に `register branch-refresh --sync exec-events` で専用ブランチへ取り込む。
+- 移行の注意: この版より前の CLI はタスクのディレクトリの event を読めるが（下のディレクトリまで読む）、`exec validate --records-only` の名前の検査で `[event-filename]` になる。同じ project を扱う全員の CLI を揃えてから使う。exec-events の専用ブランチ（`sync`・`register_sync`）が有効な project では、`exec move-events` が専用ブランチの worktree で移して stage する。その worktree で commit し、`register branch-push --sync exec-events` で送り、統合ブランチで `register branch-merge` を流して取り込む。記録の移行の入口の `events` 段は、この場合は移さずに `exec move-events` を案内する。
+
+2 回目（2026-12-06）:
+
+- `exec move-events` は、exec-events の専用ブランチ（`sync`・`register_sync`）を有効にした project では、統合ブランチから流しても専用ブランチを checkout した worktree（`registerBranchWorktree`）で移して stage する。専用ブランチ自身の上で流したときはその場で移す。worktree が無いときは何も移さず、作る `specdojo register branch-push --project <id> --sync exec-events` を示して終了コード 1 で止まる。rebase が止まった worktree でも止まる。
+- 案内の文言を「その worktree で commit し、`register branch-push --sync exec-events` で送り、統合ブランチで `register branch-merge` で取り込む」に直した（昔の「統合ブランチで commit・push して `branch-refresh`」をやめた）。
+- 記録の移行の入口（`migrate-records.js`）の `events` 段は、専用ブランチを有効にした project では統合ブランチで移さず、残した件数と `exec move-events` を `notes` に出す（統合ブランチで stage すると入口の commit 全体が `register-branch-guard` で止まるため）。
+- テスト: `tests/src/exec/move-events-sync.integration.test.ts`（worktree が無いときは止まって何も変えない、統合ブランチから流すと専用ブランチの worktree に改名が stage され統合ブランチは変わらない、`register branch-guard --staged` が通る、commit・`branch-push`・`branch-merge` で統合ブランチに新しい置き場が入り event が読める、`branch-guard --range` が通る、もう一度 `--dry-run` で 0 件）、`tests/src/migrations/migrate-records.integration.test.ts`（`sync` 有効時の `events` 段）、`tests/src/exec/move-events.test.ts`（案内の文言）。対象の 3 ファイルは手元で通した。全件は親の検証で確かめる。
+- 文書: [[specdojo:record-event-versioning-guide|記録のイベントの版と移行ガイド]] の「昔の置き場から移す」、[[specdojo:plan-result-lifecycle-guide|plan/resultライフサイクルガイド]] の「専用ブランチを有効にした project」、[[specdojo:command-reference|CLIコマンドリファレンス]] の `exec move-events`。
 
 申し送り:
 
+- prj-0001 の記録は、オーケストレーターが専用ブランチの worktree で移した（8eec8fbdfc）。下の手順は 1 回目に書いたもので、統合ブランチで移す部分は 2 回目の流れ（専用ブランチの worktree で移して `branch-push`・`branch-merge`）に置き換わった。
 - prj-0001 の記録を移す手順（オーケストレーター、統合の後に元の作業ツリーで）: `npx specdojo exec move-events --project prj-0001 --dry-run` で 4,001 件の元と先と skipped 0 を確かめ、本番で移して stage し、記録の commit にする。`npx specdojo exec validate --project prj-0001 --records-only` が通ること、もう一度 `--dry-run` で移す件数が 0 になることを確かめる。prj-0001 は `sync` が有効なため、develop を push した後に `register branch-refresh --sync exec-events` で専用ブランチへ取り込む。取り込むまでは専用ブランチ側の昔の置き場が読まれる（読めるので状態は変わらない）。
 - _ASSUMPTION_: 記録のイベントの版と移行ガイドは「ファイル名や置き場の規則を変える場合は `v` を上げる」としていた。今回は中身の形を変えず、読み手が両方の置き場を読み、移す道具を用意するため、`v: 1` のまま置き場だけを変え、同ガイドの版を上げる変更の規則をそのように書き換えた。レビューで規則の変更を確かめる。
 - 古い CLI は新しい置き場の event を読めるが、`exec validate --records-only` では `[event-filename]` になる。CI（Check execution record layout）と pre-push の検査は同じリポジトリの CLI で動くため影響しない。
