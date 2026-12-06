@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_57ecb42433db47af8be45f019ed9a78b
+  ts: "2026-12-06T12:42:56Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 版を上げたときの記録の移行を 1 つの入口にまとめ、0.15.0 の移行のお知らせを作る
+    - field: description
+      from: ""
+      to: 記録の移行の道具 5 つを決まった順番で流す 1 つの入口を作り、お知らせの条件を足して 0.15.0 の移行のお知らせを作る
+    - field: input
+      from: ""
+      to: '["2026-12-06 の置き場の変更で移行の道具が 5 つになり、順番・入口の形・お知らせ・お知らせの条件が足りないと分かった（利用者の指摘）","G の前に終える必要はない。v0.15.0 を出す前に終える（2026-12-06、利用者が承認）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-XDAY"]'
