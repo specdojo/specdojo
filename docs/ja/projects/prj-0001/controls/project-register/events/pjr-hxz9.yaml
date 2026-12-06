@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_3b032188b8564f6dbeff696fccc9e4c8
+  ts: "2026-12-06T08:50:08Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 実行記録の run ID の規則を register・schedule・job でそろえる
+    - field: description
+      from: ""
+      to: run ID を `<項目の ID>-<UTC>-<識別子>` にそろえ（register は PJR-XXXX-、job は `<Job の定義の ID>-<予定の時刻>-<ハッシュ>`）、Job の記録を runs/job/`<job-id>`/`<UTC>-<ハッシュ>`/ に移してパスの長さの上限に収め、名前の規則をガイドに書く
+    - field: input
+      from: ""
+      to: '["2026-12-06 の push で、夜の Job の run（runs/job/JBR-…/JBR-…/）の step のログのパスが 174〜177 文字になり、160 文字の上限で止まった。記録は commit から外して作業ツリーに残した（cb2b589ca5）","利用者と決めたこと（2026-12-06）: run ID は項目の ID を書いたとおりの表記で頭に付ける。Job は JBR- ではなく定義の ID（job-…）にする。予定の時刻と冪等キーのハッシュ 12 桁を使い、新しい乱数は足さない。register も PJR-XXXX- の大文字にそろえる","利用者と決めたこと（2026-12-06）: 文書の id とファイル名は小文字の kebab-case のまま。実行記録の名前は識別子の表記に合わせ、小文字へは変えない（大文字と小文字だけの改名は macOS・Windows で壊れやすく、約 22,000 ファイルに及ぶため）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-06"
+    - field: due
+      from: ""
+      to: "2026-12-17"
+    - field: derived_from
+      from: ""
+      to: '["PJR-ZXC8"]'
