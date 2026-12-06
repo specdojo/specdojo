@@ -2,7 +2,7 @@
 // sch-strategy-<track>.yaml; deliverable/Kata facts and stored grades are read on every run.
 
 import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { resolve } from "node:path";
 import { load } from "../shared/yaml.js";
 import { collectResolvedDeliverables, type ResolvedDeliverable } from "../catalog/build.js";
 import { resolveBasePath } from "../catalog/paths.js";
@@ -13,7 +13,9 @@ import { validateGradedMarkdown } from "../grade/grade.js";
 import { readGradeResultForDocument, validateGradeResult } from "../grade/result.js";
 import { KATA_MISSING, loadRulebookRefs, resolveKataRefs, type KataRefs } from "../kata/kata.js";
 import type { Approach } from "../shared/agent-types.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
 import { isBundledPackagePath } from "../shared/package-paths.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 
 export type KataKindKey = keyof KataRefs;
 export const KATA_KINDS: readonly KataKindKey[] = ["rulebook", "recipe", "sample", "template"];
@@ -73,13 +75,29 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function resolveFactFilePath(
+  repoRoot: string,
+  projectId: string,
+  targetPath: string,
+): string | undefined {
+  if (!isRepoQualifiedPath(targetPath)) return resolve(repoRoot, targetPath);
+  try {
+    return resolveCatalogFilePath(
+      repoResolverContextForProject(repoRoot, projectId || undefined),
+      targetPath,
+    );
+  } catch {
+    return undefined;
+  }
+}
+
 function readGrade(repoRoot: string, relPath: string, projectId: string): GradeFact | undefined {
-  const filePath = resolve(repoRoot, relPath);
-  if (!existsSync(filePath)) return undefined;
+  const filePath = resolveFactFilePath(repoRoot, projectId, relPath);
+  if (!filePath || !existsSync(filePath)) return undefined;
   try {
     const content = readFileSync(filePath, "utf8");
     const stored = readGradeResultForDocument({
-      documentPath: relPath,
+      documentPath: filePath,
       project: projectId,
       rootDir: repoRoot,
     });
@@ -127,13 +145,14 @@ function kataFact(
   else if (declared) declaration = "declared";
   else if (path) declaration = "conventional";
   else declaration = "unresolved";
-  const exists = path ? existsSync(resolve(repoRoot, path)) : false;
+  const resolvedPath = path ? resolveFactFilePath(repoRoot, projectId, path) : undefined;
+  const exists = resolvedPath ? existsSync(resolvedPath) : false;
   const grade = path && exists ? readGrade(repoRoot, path, projectId) : undefined;
   return {
     declaration,
     exists,
     broken_reference: declaration === "declared" && !exists,
-    bundled: !!path && exists && isBundledPackagePath(repoRoot, path),
+    bundled: !!path && exists && !isRepoQualifiedPath(path) && isBundledPackagePath(repoRoot, path),
     ...(grade ? { grade } : {}),
   };
 }
@@ -169,10 +188,11 @@ export function collectApproachFacts(opts: { repoRoot: string; scope: StrategySc
         continue;
       }
       seen.add(item.local_id);
-      const refs = resolveKataRefs(item.rulebook, item.kind);
+      const kataRoots = { repositoryRoot: opts.repoRoot, projectId: opts.scope.projectId };
+      const refs = resolveKataRefs(item.rulebook, item.kind, kataRoots);
       const declared =
         item.rulebook && !["none", "undecided", "not-needed"].includes(item.rulebook)
-          ? loadRulebookRefs(item.rulebook)
+          ? loadRulebookRefs(item.rulebook, kataRoots)
           : {};
       const derived =
         item.kind === "generated"
@@ -214,14 +234,19 @@ export function collectApproachFacts(opts: { repoRoot: string; scope: StrategySc
           derived ?? declared.template,
         ),
       };
+      const deliverableFsPath = item.path
+        ? resolveFactFilePath(opts.repoRoot, opts.scope.projectId, resolvedPath)
+        : undefined;
       deliverables.push({
         local_id: item.local_id,
         catalog_id: catalogRef.id,
         facts: {
-          deliverableExists: !!item.path && existsSync(join(opts.repoRoot, resolvedPath)),
-          resolvedEvidenceCount: (item.evidence_refs ?? []).filter((evidence) =>
-            existsSync(join(opts.repoRoot, evidence.path.replace(/^\//, ""))),
-          ).length,
+          deliverableExists: !!deliverableFsPath && existsSync(deliverableFsPath),
+          resolvedEvidenceCount: (item.evidence_refs ?? []).filter((evidence) => {
+            const cleaned = evidence.path.replace(/^\//, "");
+            const fsPath = resolveFactFilePath(opts.repoRoot, opts.scope.projectId, cleaned);
+            return !!fsPath && existsSync(fsPath);
+          }).length,
           kata,
         },
       });

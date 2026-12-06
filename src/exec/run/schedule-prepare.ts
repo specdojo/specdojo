@@ -177,7 +177,7 @@ export async function gradeBeforeReviewPlan(params: {
 }): Promise<ReviewGradeOutcome | undefined> {
   const { task, projectId } = params;
   if ((task.mode ?? "edit") !== "review" || !projectId) return undefined;
-  const subject = reviewGradeSubject(params.catalogPath ?? "", task);
+  const subject = reviewGradeSubject(params.catalogPath ?? "", task, projectId);
   if (!subject) {
     process.stdout.write("  [grade] skipped: grade subject is not resolvable\n");
   }
@@ -241,7 +241,7 @@ export function reviewGradeSidecarPaths(params: {
       ? findDeliverableInfo(params.catalogPath, task.local_id)
       : null;
   const subjectPaths = [
-    reviewGradeSubject(params.catalogPath ?? "", task)?.path,
+    reviewGradeSubject(params.catalogPath ?? "", task, projectId)?.path,
     ...scheduleKataReviewSubjects(task, deliverable, projectId).map((kata) => kata.path),
   ].filter((path): path is string => !!path && path !== "_MISSING_");
   const sidecars = subjectPaths.flatMap((subjectPath) => {
@@ -298,7 +298,7 @@ export function resumedReviewGradeNote(
   catalogPath: string | undefined,
   outcome: ReviewGradeOutcome | undefined,
 ): string {
-  const subject = reviewGradeSubject(catalogPath ?? "", task);
+  const subject = reviewGradeSubject(catalogPath ?? "", task, projectId);
   const deliverable =
     task.local_id && catalogPath ? findDeliverableInfo(catalogPath, task.local_id) : null;
   const summary = [

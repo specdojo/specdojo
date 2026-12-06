@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { specdojoRootDir } from "../shared/specdojo-config.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { repoResolverContextForProject, resolveRepoPathValue } from "../shared/repo-resolver.js";
+import { isSpecdojoSourceRepository, specdojoRootDir } from "../shared/specdojo-config.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import { parsePracticeId, practiceLocalId } from "../shared/practice-id.js";
 import {
@@ -12,6 +14,7 @@ import {
 import {
   resolveSpecdojoPathIfExists,
   resolveSpecdojoReferencePathIfExists,
+  resolveWorkingKataRepository,
   specdojoResourceCandidates,
   type SpecdojoResolutionRoots,
 } from "../docs/template-resolution.js";
@@ -50,19 +53,21 @@ const KIND_DIR: Record<KataKind, string> = {
   template: "templates",
 };
 
-function rulebookFsPath(rulebookId: string): string {
+function rulebookFsPath(rulebookId: string, roots: SpecdojoResolutionRoots = {}): string {
+  const rootDir = roots.repositoryRoot ?? specdojoRootDir();
   const authority = parsePracticeId(rulebookId).authority;
   if (authority && authority !== "specdojo") {
-    const rootDir = specdojoRootDir();
     return (
-      resolveAuthoredKataPathIfExists(rulebookId, "rulebook", "md", rootDir)?.absolutePath ??
-      resolve(rootDir, practiceRepoPath("rulebook", rulebookId, "md", rootDir))
+      resolveAuthoredKataPathIfExists(rulebookId, "rulebook", "md", rootDir, roots.projectId)
+        ?.absolutePath ?? resolve(rootDir, practiceRepoPath("rulebook", rulebookId, "md", rootDir))
     );
   }
-  const relativePath = practiceRepoPath("rulebook", rulebookId, "md");
+  const relativePath = practiceRepoPath("rulebook", rulebookId, "md", rootDir);
+  const candidates = specdojoResourceCandidates(relativePath, roots);
   return (
-    resolveSpecdojoPathIfExists(relativePath) ??
-    specdojoResourceCandidates(relativePath).repositoryPath
+    resolveSpecdojoPathIfExists(relativePath, roots) ??
+    (!isSpecdojoSourceRepository(rootDir) ? candidates.workingPath : undefined) ??
+    candidates.repositoryPath
   );
 }
 
@@ -76,8 +81,11 @@ export function kataDirsForKinds(kinds: readonly (keyof KataRefs)[]): string[] {
 
 // rulebook frontmatter の recipe / sample / template / target_format を読む。
 // ファイル不在・frontmatter なしの場合は空オブジェクトを返す。
-export function loadRulebookRefs(rulebookId: string): RulebookRefs {
-  const fsPath = rulebookFsPath(rulebookId);
+export function loadRulebookRefs(
+  rulebookId: string,
+  roots: SpecdojoResolutionRoots = {},
+): RulebookRefs {
+  const fsPath = rulebookFsPath(rulebookId, roots);
   if (!existsSync(fsPath)) return {};
   // rulebook frontmatter は `specdojo:` 名前空間配下にある。
   const fm = readSpecdojoNamespace(readFileSync(fsPath, "utf8"));
@@ -105,8 +113,13 @@ function formatExt(targetFormat: string | undefined): string {
 
 // Canonical repo-root-relative path (no leading slash): the agent opens these files
 // from the run CWD (repo root or worktree root).
-function repoPath(kind: KataKind, id: string, ext: string): string {
-  return practiceRepoPath(kind, id, ext);
+function repoPath(
+  kind: KataKind,
+  id: string,
+  ext: string,
+  rootDir: string = specdojoRootDir(),
+): string {
+  return practiceRepoPath(kind, id, ext, rootDir);
 }
 
 function isSpecdojoResourceId(id: string): boolean {
@@ -114,14 +127,30 @@ function isSpecdojoResourceId(id: string): boolean {
   return !authority || authority === "specdojo";
 }
 
-function kataReferencePath(relativePath: string, id: string): string {
+function kataReferencePath(
+  relativePath: string,
+  id: string,
+  roots: SpecdojoResolutionRoots = {},
+): string {
   if (!isSpecdojoResourceId(id)) return relativePath;
-  return resolveSpecdojoReferencePathIfExists(relativePath) ?? relativePath;
+  const resolved = resolveSpecdojoReferencePathIfExists(relativePath, roots);
+  if (resolved) return resolved;
+  const rootDir = roots.repositoryRoot ?? specdojoRootDir();
+  if (!isSpecdojoSourceRepository(rootDir)) {
+    const working = resolveWorkingKataRepository(roots);
+    if (working) return `${working.name}:${relativePath}`;
+  }
+  return relativePath;
 }
 
-function kataFsPath(kind: KataKind, relativePath: string, id: string): string {
+function kataFsPath(
+  kind: KataKind,
+  relativePath: string,
+  id: string,
+  roots: SpecdojoResolutionRoots = {},
+): string {
+  const rootDir = roots.repositoryRoot ?? specdojoRootDir();
   if (!isSpecdojoResourceId(id)) {
-    const rootDir = specdojoRootDir();
     const extension = relativePath.split(".").pop();
     if (extension && ["md", "yaml", "yml", "json"].includes(extension)) {
       return (
@@ -130,14 +159,17 @@ function kataFsPath(kind: KataKind, relativePath: string, id: string): string {
           kind,
           extension as "md" | "yaml" | "yml" | "json",
           rootDir,
+          roots.projectId,
         )?.absolutePath ?? resolve(rootDir, relativePath)
       );
     }
     return resolve(rootDir, relativePath);
   }
+  const candidates = specdojoResourceCandidates(relativePath, roots);
   return (
-    resolveSpecdojoPathIfExists(relativePath) ??
-    specdojoResourceCandidates(relativePath).repositoryPath
+    resolveSpecdojoPathIfExists(relativePath, roots) ??
+    (!isSpecdojoSourceRepository(rootDir) ? candidates.workingPath : undefined) ??
+    candidates.repositoryPath
   );
 }
 
@@ -183,10 +215,15 @@ export function resolveKataDocumentPathIfExists(
 
 // 宣言 ID は拡張子を持たないため、対象形式を優先しつつ実在する例外形式も解決する。
 // dct-index の YAML 正本に対する Markdown 生成ビュー template などが該当する。
-function declaredRefExt(kind: KataKind, id: string, preferredExt: string): string {
+function declaredRefExt(
+  kind: KataKind,
+  id: string,
+  preferredExt: string,
+  roots: SpecdojoResolutionRoots = {},
+): string {
   const candidates = kind === "recipe" ? ["md"] : [preferredExt, "md", "yaml", "json"];
   for (const ext of [...new Set(candidates)]) {
-    if (resolveKataDocumentPathIfExists(kind, id, ext)) return ext;
+    if (resolveKataDocumentPathIfExists(kind, id, ext, roots)) return ext;
   }
   return preferredExt;
 }
@@ -197,22 +234,26 @@ function resolveRef(
   kind: KataKind,
   declaredId: string | string[] | undefined,
   ext: string,
+  roots: SpecdojoResolutionRoots = {},
 ): string {
+  const rootDir = roots.repositoryRoot ?? specdojoRootDir();
   // 複数 sample は宣言順の先頭を既定例として使う。
   const primaryId = Array.isArray(declaredId) ? declaredId[0] : declaredId;
   if (primaryId === "none" || primaryId === "undecided" || primaryId === "not-needed") {
     return MISSING;
   }
   if (primaryId) {
-    const resolvedExt = declaredRefExt(kind, primaryId, ext);
+    const resolvedExt = declaredRefExt(kind, primaryId, ext, roots);
     const relativePath = !isSpecdojoResourceId(primaryId)
       ? (resolveAuthoredKataPathIfExists(
           primaryId,
           kind,
           resolvedExt as "md" | "yaml" | "yml" | "json",
-        )?.relativePath ?? repoPath(kind, primaryId, resolvedExt))
-      : repoPath(kind, primaryId, resolvedExt);
-    return kataReferencePath(relativePath, primaryId);
+          rootDir,
+          roots.projectId,
+        )?.relativePath ?? repoPath(kind, primaryId, resolvedExt, rootDir))
+      : repoPath(kind, primaryId, resolvedExt, rootDir);
+    return kataReferencePath(relativePath, primaryId, roots);
   }
   return MISSING;
 }
@@ -224,6 +265,7 @@ function resolveRef(
 export function resolveKataRefs(
   rulebookId: string | undefined,
   targetKind?: KataTargetKind,
+  roots: SpecdojoResolutionRoots = {},
 ): KataRefs {
   if (targetKind === "generated") {
     return { rulebook: MISSING, recipe: MISSING, sample: MISSING, template: MISSING };
@@ -232,33 +274,34 @@ export function resolveKataRefs(
     rulebookId && rulebookId !== "none" && rulebookId !== "undecided" && rulebookId !== "not-needed"
       ? rulebookId
       : undefined;
-  const fm = usableRulebookId ? loadRulebookRefs(usableRulebookId) : {};
+  const fm = usableRulebookId ? loadRulebookRefs(usableRulebookId, roots) : {};
   return {
     rulebook: usableRulebookId
-      ? kataReferencePath(rulebookRepoPath(usableRulebookId), usableRulebookId)
+      ? kataReferencePath(rulebookRepoPath(usableRulebookId, roots), usableRulebookId, roots)
       : MISSING,
-    recipe: usableRulebookId ? resolveRef("recipe", fm.recipe, "md") : MISSING,
+    recipe: usableRulebookId ? resolveRef("recipe", fm.recipe, "md", roots) : MISSING,
     sample: usableRulebookId
-      ? resolveRef("sample", fm.sample, formatExt(fm.target_format))
+      ? resolveRef("sample", fm.sample, formatExt(fm.target_format), roots)
       : MISSING,
     template: usableRulebookId
-      ? resolveRef("template", fm.template, formatExt(fm.target_format))
+      ? resolveRef("template", fm.template, formatExt(fm.target_format), roots)
       : MISSING,
   };
 }
 
 // rulebook の repo 相対パス（先頭スラッシュ無し）。
-function rulebookRepoPath(rulebookId: string): string {
+function rulebookRepoPath(rulebookId: string, roots: SpecdojoResolutionRoots = {}): string {
+  const rootDir = roots.repositoryRoot ?? specdojoRootDir();
   return !isSpecdojoResourceId(rulebookId)
-    ? (resolveAuthoredKataPathIfExists(rulebookId, "rulebook", "md")?.relativePath ??
-        practiceRepoPath("rulebook", rulebookId, "md"))
-    : practiceRepoPath("rulebook", rulebookId, "md");
+    ? (resolveAuthoredKataPathIfExists(rulebookId, "rulebook", "md", rootDir, roots.projectId)
+        ?.relativePath ?? practiceRepoPath("rulebook", rulebookId, "md", rootDir))
+    : practiceRepoPath("rulebook", rulebookId, "md", rootDir);
 }
 
 // 主 rulebook の frontmatter `includes` から、併せて適用する rulebook の宣言順・重複除去済み
 // ID 一覧を返す。自己参照は除外する。単一段のみ（include 先の include はたどらない）。
-function declaredIncludeIds(rulebookId: string): string[] {
-  const fm = loadRulebookRefs(rulebookId);
+function declaredIncludeIds(rulebookId: string, roots: SpecdojoResolutionRoots = {}): string[] {
+  const fm = loadRulebookRefs(rulebookId, roots);
   const ids = fm.includes ?? [];
   const seen = new Set<string>();
   const out: string[] = [];
@@ -272,7 +315,10 @@ function declaredIncludeIds(rulebookId: string): string[] {
 
 // plan 注入用: 主 rulebook が include する rulebook の repo 相対パス一覧。
 // 実在するファイルのみを返す（不在の宣言は validate で警告する）。
-export function resolveIncludedRulebooks(rulebookId: string | undefined): string[] {
+export function resolveIncludedRulebooks(
+  rulebookId: string | undefined,
+  roots: SpecdojoResolutionRoots = {},
+): string[] {
   if (
     !rulebookId ||
     rulebookId === "none" ||
@@ -281,9 +327,9 @@ export function resolveIncludedRulebooks(rulebookId: string | undefined): string
   ) {
     return [];
   }
-  return declaredIncludeIds(rulebookId)
-    .filter((id) => existsSync(rulebookFsPath(id)))
-    .map((id) => kataReferencePath(rulebookRepoPath(id), id));
+  return declaredIncludeIds(rulebookId, roots)
+    .filter((id) => existsSync(rulebookFsPath(id, roots)))
+    .map((id) => kataReferencePath(rulebookRepoPath(id, roots), id, roots));
 }
 
 export type DeclaredInclude = {
@@ -294,15 +340,18 @@ export type DeclaredInclude = {
 
 // validate 用: 主 rulebook が宣言する include の一覧（実在に関わらず）。
 // 自己参照フラグ付きで返し、呼び出し側で存在・種別を検査する。
-export function declaredIncludes(rulebookId: string): DeclaredInclude[] {
-  const fm = loadRulebookRefs(rulebookId);
+export function declaredIncludes(
+  rulebookId: string,
+  roots: SpecdojoResolutionRoots = {},
+): DeclaredInclude[] {
+  const fm = loadRulebookRefs(rulebookId, roots);
   const ids = fm.includes ?? [];
   const seen = new Set<string>();
   const out: DeclaredInclude[] = [];
   for (const id of ids) {
     if (seen.has(id)) continue;
     seen.add(id);
-    out.push({ id, fsPath: rulebookFsPath(id), selfReference: id === rulebookId });
+    out.push({ id, fsPath: rulebookFsPath(id, roots), selfReference: id === rulebookId });
   }
   return out;
 }
@@ -310,10 +359,29 @@ export function declaredIncludes(rulebookId: string): DeclaredInclude[] {
 // 成果物を検証する schema の repo 相対パスを、対象 YAML の yaml-language-server
 // modeline から解決する。schema の正本は rulebook frontmatter や命名規約ではなく
 // YAML ファイル自身の先頭宣言である。
-export function resolveDeliverableSchemaRef(deliverablePath: string | undefined): string {
-  const relativePath = readYamlSchemaModelineRef(specdojoRootDir(), deliverablePath);
+export function resolveDeliverableSchemaRef(
+  deliverablePath: string | undefined,
+  roots: SpecdojoResolutionRoots = {},
+): string {
+  const rootDir = roots.repositoryRoot ?? specdojoRootDir();
+  if (deliverablePath && isRepoQualifiedPath(deliverablePath)) {
+    const location = resolveRepoPathValue(
+      repoResolverContextForProject(rootDir, roots.projectId),
+      deliverablePath,
+    );
+    if (!location.available) return MISSING;
+    const relativePath = readYamlSchemaModelineRef(location.root, location.path);
+    if (!relativePath) return MISSING;
+    return (
+      resolveSpecdojoReferencePathIfExists(relativePath, roots) ??
+      (location.identity.kind === "repo"
+        ? `${location.identity.name}:${relativePath}`
+        : relativePath)
+    );
+  }
+  const relativePath = readYamlSchemaModelineRef(rootDir, deliverablePath);
   if (!relativePath) return MISSING;
-  return resolveSpecdojoReferencePathIfExists(relativePath) ?? relativePath;
+  return resolveSpecdojoReferencePathIfExists(relativePath, roots) ?? relativePath;
 }
 
 export type DeclaredKata = {
@@ -324,18 +392,22 @@ export type DeclaredKata = {
 
 // rulebook frontmatter で宣言された recipe / sample / template の絶対パス一覧。
 // not-needed・undecided・旧 none・未宣言は含めない（validate で存在確認するため）。
-export function declaredKata(rulebookId: string): DeclaredKata[] {
-  const fm = loadRulebookRefs(rulebookId);
+export function declaredKata(
+  rulebookId: string,
+  roots: SpecdojoResolutionRoots = {},
+): DeclaredKata[] {
+  const rootDir = roots.repositoryRoot ?? specdojoRootDir();
+  const fm = loadRulebookRefs(rulebookId, roots);
   const out: DeclaredKata[] = [];
   const add = (kind: KataKind, value: string | string[] | undefined, ext: string): void => {
     const ids = Array.isArray(value) ? value : value ? [value] : [];
     for (const id of ids) {
       if (id === "none" || id === "not-needed" || id === "undecided") continue;
-      const relativePath = repoPath(kind, id, declaredRefExt(kind, id, ext));
+      const relativePath = repoPath(kind, id, declaredRefExt(kind, id, ext, roots), rootDir);
       out.push({
         kind,
         id,
-        fsPath: kataFsPath(kind, relativePath, id),
+        fsPath: kataFsPath(kind, relativePath, id, roots),
       });
     }
   };

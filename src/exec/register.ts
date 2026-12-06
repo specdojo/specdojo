@@ -2,6 +2,7 @@ import { TICKET_HEADING, ticketHeadingRegex } from "../register/ticket-headings.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { collectDocIndexEntries } from "../docs/doc-index.js";
+import { resolveWorkingKataRepository } from "../docs/template-resolution.js";
 import { buildSpecdojoFrontmatter } from "../docs/frontmatter-namespace.js";
 import {
   authoredKataPath,
@@ -10,6 +11,8 @@ import {
   authoringStandardPath,
 } from "../kata/authoring.js";
 import { loadRulebookRefs, resolveKataRefs, type KataRefs } from "../kata/kata.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { parsePracticeId } from "../shared/practice-id.js";
 import { validateRegisterApproachTargets } from "../register/approach.js";
 import {
   resolveAuthoringSources,
@@ -33,7 +36,11 @@ import {
   type PjrItem,
   type RegisterPaths,
 } from "../register/register.js";
-import { loadConfig, specdojoRootDir } from "../shared/specdojo-config.js";
+import {
+  isSpecdojoSourceRepository,
+  loadConfig,
+  specdojoRootDir,
+} from "../shared/specdojo-config.js";
 import { formatMarkdownFile } from "./format.js";
 import {
   findDeliverableByPath,
@@ -462,13 +469,16 @@ function registerAutopilotConstraints(item: PjrItem): string {
   ].join("\n");
 }
 
-function indexedDocumentPath(targetId: string): string {
+function indexedDocumentPath(targetId: string, projectId?: string): string {
   const repoRoot = specdojoRootDir();
-  const indexed = collectDocIndexEntries(join(repoRoot, "docs"), repoRoot)[targetId];
+  const indexed = collectDocIndexEntries(join(repoRoot, "docs"), repoRoot, undefined, {
+    resourceRoots: { repositoryRoot: repoRoot, projectId },
+  })[targetId];
   if (!indexed) {
     throw new Error(`Target document id is not resolvable via the document index: ${targetId}`);
   }
   const withoutLine = indexed.replace(/:\d+$/, "");
+  if (isRepoQualifiedPath(withoutLine)) return withoutLine;
   return relative(repoRoot, resolve(repoRoot, withoutLine)).replace(/\\/g, "/");
 }
 
@@ -627,7 +637,9 @@ export async function generateRegisterPlan(opts: {
         ) {
           currentReference = `rulebook が ${rulebookId ?? "未記入"} のため参照を更新できない`;
         } else {
-          const declaredReference = loadRulebookRefs(rulebookId)[newKataKind];
+          const declaredReference = loadRulebookRefs(rulebookId, {
+            projectId: opts.projectId,
+          })[newKataKind];
           currentReference = Array.isArray(declaredReference)
             ? declaredReference.join(", ")
             : (declaredReference ?? "未記入");
@@ -647,7 +659,15 @@ export async function generateRegisterPlan(opts: {
         (exemplarExtension === "yaml" || exemplarExtension === "json")
           ? exemplarExtension
           : "md";
-      const kataPath = authoredKataPath(targetId, newKataKind, authoredExtension);
+      const relativeKataPath = authoredKataPath(targetId, newKataKind, authoredExtension);
+      const parsedTarget = parsePracticeId(targetId);
+      const workingKata =
+        (!parsedTarget.authority || parsedTarget.authority === "specdojo") &&
+        !isSpecdojoSourceRepository(specdojoRootDir())
+          ? resolveWorkingKataRepository({ projectId: opts.projectId })
+          : undefined;
+      const kataPath = workingKata ? `${workingKata.name}:${relativeKataPath}` : relativeKataPath;
+      if (workingKata) planTargets = [kataPath];
       refs = { rulebook: MISSING, recipe: MISSING, sample: MISSING, template: MISSING };
       refs[newKataKind] = kataPath;
       authoring = {
@@ -655,17 +675,26 @@ export async function generateRegisterPlan(opts: {
         kind: newKataKind,
         path: kataPath,
         standardId: authoringStandardId(newKataKind),
-        standardPath: authoringStandardPath(newKataKind),
+        standardPath: authoringStandardPath(newKataKind, { projectId: opts.projectId }),
         exemplars: examples,
       };
     } else if (maintenanceKind) {
       deliverable = opts.catalogPath
-        ? findUniqueDeliverableForKataTarget(opts.catalogPath, targetId, maintenanceKind)
+        ? findUniqueDeliverableForKataTarget(
+            opts.catalogPath,
+            targetId,
+            maintenanceKind,
+            opts.projectId,
+          )
         : null;
       refs = deliverable
-        ? resolveKataRefs(deliverable.deliverable.rulebook, deliverable.deliverable.kind)
+        ? resolveKataRefs(deliverable.deliverable.rulebook, deliverable.deliverable.kind, {
+            projectId: opts.projectId,
+          })
         : { rulebook: MISSING, recipe: MISSING, sample: MISSING, template: MISSING };
-      refs = { ...refs, [maintenanceKind]: indexedDocumentPath(targetId) };
+      const maintainedPath = indexedDocumentPath(targetId, opts.projectId);
+      refs = { ...refs, [maintenanceKind]: maintainedPath };
+      if (isRepoQualifiedPath(maintainedPath)) planTargets = [maintainedPath];
     } else {
       const resolved = resolveRegisterDeliverableTarget({
         repoRoot: specdojoRootDir(),

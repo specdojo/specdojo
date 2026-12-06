@@ -314,6 +314,8 @@ specdojo project move prj-0002 --check --json
 
 rulebook / standard / recipe / sample / template は、設定の `kata_locale` で選んだ言語の variant（`docs/<locale>/specdojo/<種類>s/`）を先に探し、無ければ `ja` に戻ります。解決順は「利用リポジトリの選んだ言語 → 利用リポジトリの `ja` → package の選んだ言語 → package の `ja`」で、eject した利用リポジトリの kata が package より優先される順は変わりません。exec plan などが示す rulebook・recipe・sample・template のパスも同じ順で解決します。`kata eject` と `kata install` は解決した言語の置き場所へコピーします。`kata list` の最後の `LOCALE` 列は解決した文書の言語を示し、英語を選んで日本語へ戻った文書は `ja (fallback)` と表示します。登録簿の個票・一覧・派生ビューの template は、個票の節を日本語の見出しで読み書きするため、`kata_locale` に関わらず `ja` を使います。
 
+project の `repos` に SpecDojo 本体のリポジトリ（型のディレクトリを持つリポジトリ）を宣言すると、利用リポジトリと package のあいだに本体の作業版を挟み、公開前の型を npm 同梱版より優先します。`kata list` の `SOURCE` 列は `repo:<name>` になり、`kata eject` と `kata install` は作業版を利用リポジトリへコピーします。exec plan は作業版を `<repo>:<path>` で参照し、型の保守の plan はその値を `targets` にします。grade は利用リポジトリと作業版の型を評価対象・参考資料にし、npm 同梱の型は使いません。npm 同梱の型（`node_modules/specdojo`）を対象にする保守の plan は作成を止めます。宣言できる本体のリポジトリは 1 つです。
+
 | コマンド         | 用途                                             | 例                                               |
 | ---------------- | ------------------------------------------------ | ------------------------------------------------ |
 | `kata list`      | kata を解決元と eject 可否つきで一覧表示         | `specdojo kata list --all`                       |
@@ -324,12 +326,13 @@ rulebook / standard / recipe / sample / template は、設定の `kata_locale` �
 
 主要オプション:
 
-| オプション      | 用途                                                                                                                                                     |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--kind <kind>` | `list` / `show` / `status` を対象種別で絞る                                                                                                              |
-| `--dry-run`     | `eject` / `install` でコピー予定だけを表示する                                                                                                           |
-| `--force`       | `eject` / `install --all` で既存ファイルを上書きする                                                                                                     |
-| `--all`         | `list` で eject できない `exec-template` / `schema` も表示する。`install` では rulebook / standard / recipe / sample / template の全ファイルを対象にする |
+| オプション       | 用途                                                                                                                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--kind <kind>`  | `list` / `show` / `status` を対象種別で絞る                                                                                                              |
+| `--project <id>` | `repos` から本体の作業版を探す project を指定する。省略時は `SPECDOJO_PROJECT`、`current_project` の順に使う                                             |
+| `--dry-run`      | `eject` / `install` でコピー予定だけを表示する                                                                                                           |
+| `--force`        | `eject` / `install --all` で既存ファイルを上書きする                                                                                                     |
+| `--all`          | `list` で eject できない `exec-template` / `schema` も表示する。`install` では rulebook / standard / recipe / sample / template の全ファイルを対象にする |
 
 `list` / `show` / `status` の `--dry-run` は働きがないため、指定すると非推奨の警告を出します。次の互換性を変えられる版で外す予定です。呼び出しからこの指定を外してください。
 

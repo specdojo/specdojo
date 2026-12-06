@@ -9,7 +9,9 @@ import {
   resolveSafeRepositoryPath,
 } from "../grade/targets.js";
 import { resolveKataRefs, type KataRefs } from "../kata/kata.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
 import { isCondenseRecords } from "../shared/condense-records.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 import { getProjectExecutionPath, loadConfig, specdojoRootDir } from "../shared/specdojo-config.js";
 import { load } from "../shared/yaml.js";
 import { inlineCode } from "./plans-grade-findings.js";
@@ -53,7 +55,13 @@ export function condenseKataFindingsText(
     }
   }
   if (latest.size === 0) return [];
-  const entries = collectDocIndexEntries(resolve(root, "docs"), root);
+  const entries = collectDocIndexEntries(resolve(root, "docs"), root, undefined, {
+    resourceRoots: { repositoryRoot: root, projectId },
+  });
+  const resolveTargetFsPath = (refPath: string): string =>
+    isRepoQualifiedPath(refPath)
+      ? resolveCatalogFilePath(repoResolverContextForProject(root, projectId || undefined), refPath)
+      : resolve(root, refPath);
   const lines: string[] = [];
   for (const [document, { meta, path: resultPath }] of latest) {
     try {
@@ -76,8 +84,11 @@ export function condenseKataFindingsText(
           ? (metadata.specdojo as Record<string, unknown>)
           : metadata;
       if (documentMeta.id !== document || typeof documentMeta.rulebook !== "string") continue;
-      const refs = resolveKataRefs(documentMeta.rulebook);
-      if (resolve(root, refs[kind]) !== resolve(root, kataPath)) continue;
+      const refs = resolveKataRefs(documentMeta.rulebook, undefined, {
+        repositoryRoot: root,
+        projectId,
+      });
+      if (resolveTargetFsPath(refs[kind]) !== resolveTargetFsPath(kataPath)) continue;
       for (const record of meta.condense_records) {
         if (record.cause.type !== "kata" || record.cause.kind !== kind) continue;
         lines.push(

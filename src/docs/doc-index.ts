@@ -11,6 +11,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { load } from "../shared/yaml.js";
 import { readSpecdojoNamespace } from "./frontmatter-namespace.js";
 import {
+  resolveWorkingKataRepository,
   specdojoDirectoryPaths,
   specdojoReferencePath,
   type SpecdojoResolutionRoots,
@@ -278,15 +279,15 @@ function collectFromFields(
 function scanFile(
   fullPath: string,
   rootDir: string,
-  repoRoot: string,
+  referenceRoots: Pick<SpecdojoResolutionRoots, "repositoryRoot" | "projectId" | "workingKataRepo">,
   collector: IdCollector,
   nestedMap: Map<string, CollectFromSpec[]>,
   locales: Set<string>,
   localeOverride?: string,
 ): void {
-  // nestedMap keys are rootDir-relative; entry values are repoRoot-relative
+  // nestedMap keys are rootDir-relative; entry values are repoRoot-relative (or <repo>:<path>)
   const scanRelPath = relative(rootDir, fullPath).replace(/\\/g, "/");
-  const entryPath = specdojoReferencePath(fullPath, { repositoryRoot: repoRoot });
+  const entryPath = specdojoReferencePath(fullPath, referenceRoots);
   const locale = localeOverride ?? localeOfScanPath(scanRelPath, locales);
   const isYaml = !fullPath.endsWith(".md");
   try {
@@ -312,7 +313,7 @@ function scanFile(
 function walkDir(
   dir: string,
   rootDir: string,
-  repoRoot: string,
+  referenceRoots: Pick<SpecdojoResolutionRoots, "repositoryRoot" | "projectId" | "workingKataRepo">,
   collector: IdCollector,
   nestedMap: Map<string, CollectFromSpec[]>,
   locales: Set<string>,
@@ -336,9 +337,9 @@ function walkDir(
       continue;
     }
     if (st.isDirectory()) {
-      walkDir(full, rootDir, repoRoot, collector, nestedMap, locales, localeOverride);
+      walkDir(full, rootDir, referenceRoots, collector, nestedMap, locales, localeOverride);
     } else if (FILE_RE.test(item)) {
-      scanFile(full, rootDir, repoRoot, collector, nestedMap, locales, localeOverride);
+      scanFile(full, rootDir, referenceRoots, collector, nestedMap, locales, localeOverride);
     }
   }
 }
@@ -449,46 +450,81 @@ export function collectDocIndex(
   const locales = new Set(localeOrder);
 
   const repositoryCollector: IdCollector = new Map();
-  walkDir(rootDir, rootDir, repoRoot, repositoryCollector, nestedMap, locales);
+  walkDir(
+    rootDir,
+    rootDir,
+    { repositoryRoot: repoRoot, workingKataRepo: null },
+    repositoryCollector,
+    nestedMap,
+    locales,
+  );
   assertNoDuplicateIds(repositoryCollector);
 
-  // resolver が返す package 側の ejectable kata ディレクトリだけを走査する。
+  // resolver が返す package 側と宣言済み本体リポジトリ側の ejectable kata ディレクトリだけを走査する。
   // 利用リポジトリ側は rootDir の走査に含まれるため除外し、node_modules 全体は辿らない。
   const resourceRoots = options.resourceRoots ?? {};
   const roots = { ...resourceRoots, repositoryRoot: resourceRoots.repositoryRoot ?? repoRoot };
-  const packageCollector: IdCollector = new Map();
+  const bundledCollector: IdCollector = new Map();
+  const workingCollector: IdCollector = new Map();
+  const workingKataRepo = resolveWorkingKataRepository(roots);
+  const keepSpecdojoKataOnly = (collector: IdCollector): void => {
+    for (const id of collector.keys()) {
+      try {
+        const authority = parsePracticeId(id).authority;
+        if (authority && authority !== "specdojo") collector.delete(id);
+      } catch {
+        collector.delete(id);
+      }
+    }
+  };
   if (options.includeBundledKata !== false) {
+    const defaultKataLocale = locales.has("ja") ? "ja" : undefined;
     for (const relativeDir of KATA_RELATIVE_DIRS) {
       const repositoryDir = resolve(roots.repositoryRoot, relativeDir);
-      const packageDirs = specdojoDirectoryPaths(relativeDir, roots).filter(
-        (directory) => resolve(directory) !== repositoryDir,
-      );
-      for (const packageDir of packageDirs) {
+      const bundledDirs = specdojoDirectoryPaths(relativeDir, {
+        ...roots,
+        workingKataRepo: null,
+      }).filter((directory) => resolve(directory) !== repositoryDir);
+      for (const bundledDir of bundledDirs) {
         walkDir(
-          packageDir,
-          packageDir,
-          repoRoot,
-          packageCollector,
+          bundledDir,
+          bundledDir,
+          { repositoryRoot: repoRoot, workingKataRepo: null },
+          bundledCollector,
           new Map(),
           locales,
-          locales.has("ja") ? "ja" : undefined,
+          defaultKataLocale,
         );
+      }
+      if (workingKataRepo) {
+        const workingDir = resolve(workingKataRepo.root, relativeDir);
+        if (
+          existsSync(workingDir) &&
+          resolve(workingDir) !== repositoryDir &&
+          !bundledDirs.some((directory) => resolve(directory) === resolve(workingDir))
+        ) {
+          walkDir(
+            workingDir,
+            workingDir,
+            { repositoryRoot: repoRoot, workingKataRepo },
+            workingCollector,
+            new Map(),
+            locales,
+            defaultKataLocale,
+          );
+        }
       }
     }
   }
-  for (const id of packageCollector.keys()) {
-    try {
-      const authority = parsePracticeId(id).authority;
-      if (authority && authority !== "specdojo") packageCollector.delete(id);
-    } catch {
-      packageCollector.delete(id);
-    }
-  }
-  assertNoDuplicateIds(packageCollector);
+  keepSpecdojoKataOnly(bundledCollector);
+  keepSpecdojoKataOnly(workingCollector);
+  assertNoDuplicateIds(bundledCollector);
+  assertNoDuplicateIds(workingCollector);
 
-  // 同一 ID が両スコープにある場合は eject 済みの利用リポジトリ側を採用する。
+  // 同一 ID が複数スコープにある場合は「利用リポジトリ → 宣言済み本体リポジトリ → 同梱」を採用する。
   // 走査順ではなくスコープで優先順位を決めるため、結果は決定的になる。
-  const mergedCollector: IdCollector = new Map(packageCollector);
+  const mergedCollector: IdCollector = new Map(bundledCollector);
+  for (const [id, record] of workingCollector) mergedCollector.set(id, record);
   for (const [id, record] of repositoryCollector) mergedCollector.set(id, record);
   return buildIndexMaps(mergedCollector, localeOrder);
 }

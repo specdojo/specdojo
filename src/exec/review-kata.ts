@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative } from "node:path";
 import type { DeliverableInfo } from "../catalog/document-target.js";
+import { specdojoReferencePath } from "../docs/template-resolution.js";
 import { declaredKata, loadRulebookRefs, resolveKataRefs } from "../kata/kata.js";
 import { reviewGradeFreshness, renderReviewGradeSummary } from "../review/grade.js";
 import type { ReviewVerdict } from "../review/types.js";
@@ -52,16 +53,17 @@ export function scheduleKataReviewSubjects(
   // improve-kata・bootstrap-kata-set の段は型そのものを評価するため、kind: generated の
   // 成果物でも宣言された rulebook を解決する（PJR-DM9B）。generated の扱いだけを外す。
   const kind = deliverable?.deliverable.kind;
-  const refs = resolveKataRefs(rulebook, kind === "generated" ? undefined : kind);
+  const roots = { projectId };
+  const refs = resolveKataRefs(rulebook, kind === "generated" ? undefined : kind, roots);
   const subjects: KataReviewSubject[] = [{ path: refs.rulebook, label: "rulebook" }];
-  const declarations = rulebook ? loadRulebookRefs(rulebook) : {};
-  const declared = rulebook ? declaredKata(rulebook) : [];
+  const declarations = rulebook ? loadRulebookRefs(rulebook, roots) : {};
+  const declared = rulebook ? declaredKata(rulebook, roots) : [];
   for (const kind of ["recipe", "sample", "template"] as const) {
     const matches = declared.filter((item) => item.kind === kind);
     if (matches.length) {
       subjects.push(
         ...matches.map((item) => ({
-          path: relative(specdojoRootDir(), item.fsPath).replaceAll("\\", "/"),
+          path: specdojoReferencePath(item.fsPath, roots),
           label: `${kind}: ${item.id}`,
         })),
       );

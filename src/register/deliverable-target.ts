@@ -6,6 +6,8 @@ import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
 import { resolveDeliverableByDocId, type DeliverableInfo } from "../catalog/document-target.js";
 import { KATA_MISSING, resolveKataDocumentPathIfExists, type KataRefs } from "../kata/kata.js";
 import { AUTHORING_KINDS } from "../kata/authoring.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 import { loadConfig } from "../shared/specdojo-config.js";
 import { parsePracticeId } from "../shared/practice-id.js";
 import type { Approach } from "../shared/agent-types.js";
@@ -122,10 +124,13 @@ export function resolveRegisterDeliverableTarget(
         opts.targetId,
         opts.repoRoot,
       );
-      if (
-        opts.approach === "condense" &&
-        !existsSync(resolve(opts.repoRoot, resolved.info.resolvedPath))
-      ) {
+      const existingPath = isRepoQualifiedPath(resolved.info.resolvedPath)
+        ? resolveCatalogFilePath(
+            repoResolverContextForProject(opts.repoRoot, opts.projectId || undefined),
+            resolved.info.resolvedPath,
+          )
+        : resolve(opts.repoRoot, resolved.info.resolvedPath);
+      if (opts.approach === "condense" && !existsSync(existingPath)) {
         throw new Error(`Approach "condense" requires an existing deliverable: ${opts.targetId}`);
       }
       return { info: resolved.info, catalogless: false };
@@ -143,7 +148,10 @@ export function resolveRegisterDeliverableTarget(
       `Approach "${opts.approach}" requires a deliverable target from the project catalog (catalog_path)`,
     );
   }
-  const entries = collectDocIndexEntries(resolve(opts.repoRoot, "docs"), opts.repoRoot);
+  const roots = { repositoryRoot: opts.repoRoot, projectId: opts.projectId };
+  const entries = collectDocIndexEntries(resolve(opts.repoRoot, "docs"), opts.repoRoot, undefined, {
+    resourceRoots: roots,
+  });
   const path = validateDeliverableTargetPath(
     opts.repoRoot,
     opts.targetId,
@@ -185,26 +193,31 @@ export function resolveRegisterDeliverableTarget(
   };
   const kataIds: string[] = [];
   const kataTargets: { id: string; path: string }[] = [];
+  const resolveIndexedFsPath = (refPath: string): string =>
+    isRepoQualifiedPath(refPath)
+      ? resolveCatalogFilePath(
+          repoResolverContextForProject(opts.repoRoot, opts.projectId || undefined),
+          refPath,
+        )
+      : resolve(opts.repoRoot, refPath);
   const findKata = (kind: (typeof AUTHORING_KINDS)[number], id: string): string | undefined => {
     const entry = entries[id]?.replace(/:\d+$/, "");
     if (entry) {
-      const absolutePath = resolve(opts.repoRoot, entry);
+      const absolutePath = resolveIndexedFsPath(entry);
       if (kind !== "sample" && metadata(absolutePath).type !== kind)
         throw new Error(`Kata ${id} must have type ${kind}`);
-      return specdojoReferencePath(absolutePath, { repositoryRoot: opts.repoRoot });
+      return specdojoReferencePath(absolutePath, roots);
     }
     for (const extension of kind === "rulebook" || kind === "recipe"
       ? ["md"]
       : ["md", "yaml", "yml", "json"]) {
-      const found = resolveKataDocumentPathIfExists(kind, id, extension, {
-        repositoryRoot: opts.repoRoot,
-      });
+      const found = resolveKataDocumentPathIfExists(kind, id, extension, roots);
       if (
         found &&
         metadata(found).id === id &&
         (kind === "sample" || metadata(found).type === kind)
       )
-        return specdojoReferencePath(found, { repositoryRoot: opts.repoRoot });
+        return specdojoReferencePath(found, roots);
     }
     return undefined;
   };
@@ -245,7 +258,7 @@ export function resolveRegisterDeliverableTarget(
       kataIds.push(rulebook);
       kataTargets.push({ id: rulebook, path: rulebookPath });
     } else if (opts.approach !== "freeform") missing.push("rulebook");
-    const rb = rulebookPath ? metadata(resolve(opts.repoRoot, rulebookPath)) : {};
+    const rb = rulebookPath ? metadata(resolveIndexedFsPath(rulebookPath)) : {};
     for (const kind of ["recipe", "sample", "template"] as const) {
       const declaration = rb[kind];
       const ids = Array.isArray(declaration) ? declaration : [declaration];

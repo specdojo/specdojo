@@ -4,6 +4,9 @@ import { collectResolvedDeliverables, loadCatalogDocs } from "../catalog/build.j
 import { resolveBasePath } from "../catalog/paths.js";
 import { collectDocIndexEntries } from "../docs/doc-index.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { isBundledPackagePath } from "../shared/package-paths.js";
+import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
 import {
   getProjectCatalogPath,
   loadConfig,
@@ -24,8 +27,14 @@ const MAINTENANCE_TARGET_KIND: Partial<Record<Approach, string>> = {
   "template-maintenance": "template",
 };
 
-function resolvedIndexPath(repoRoot: string, indexedPath: string): string {
+function resolvedIndexPath(repoRoot: string, projectId: string, indexedPath: string): string {
   const withoutLine = indexedPath.replace(/:\d+$/, "");
+  if (isRepoQualifiedPath(withoutLine)) {
+    return resolveCatalogFilePath(
+      repoResolverContextForProject(repoRoot, projectId || undefined),
+      withoutLine,
+    );
+  }
   return resolve(isAbsolute(withoutLine) ? withoutLine : resolve(repoRoot, withoutLine));
 }
 
@@ -48,8 +57,18 @@ function catalogDeliverableDocIds(
       // register の対象指定では、PJR-H72A が定める成果物 local_id の canonical 形式も
       // 受け付ける。文書が既にあれば、その frontmatter の実 ID も同じ成果物として扱う。
       ids.add(`${projectId}:${deliverable.item.local_id}`);
-      const path = resolve(repoRoot, deliverable.resolvedPath);
-      if (existsSync(path)) {
+      let path: string | undefined;
+      try {
+        path = isRepoQualifiedPath(deliverable.resolvedPath)
+          ? resolveCatalogFilePath(
+              repoResolverContextForProject(repoRoot, projectId || undefined),
+              deliverable.resolvedPath,
+            )
+          : resolve(repoRoot, deliverable.resolvedPath);
+      } catch {
+        path = undefined;
+      }
+      if (path && existsSync(path)) {
         try {
           const id = readSpecdojoNamespace(readFileSync(path, "utf8")).id;
           if (typeof id === "string" && id.trim()) {
@@ -150,7 +169,9 @@ export function validateRegisterApproachTargets(opts: RegisterApproachValidation
     return;
   }
 
-  const entries = collectDocIndexEntries(resolve(opts.repoRoot, "docs"), opts.repoRoot);
+  const entries = collectDocIndexEntries(resolve(opts.repoRoot, "docs"), opts.repoRoot, undefined, {
+    resourceRoots: { repositoryRoot: opts.repoRoot, projectId: opts.projectId },
+  });
   if (!approach) {
     for (const target of targets) {
       if (!entries[target]) {
@@ -166,8 +187,8 @@ export function validateRegisterApproachTargets(opts: RegisterApproachValidation
     if (!kataId) {
       throw new Error(`Approach "${approach}" requires the new kata id as the first --target`);
     }
-    assertAuthorableKataId(kataId, authoringTargetKind, opts.repoRoot);
-    if (entries[kataId] || authoredKataExists(kataId, opts.repoRoot)) {
+    assertAuthorableKataId(kataId, authoringTargetKind, opts.repoRoot, opts.projectId);
+    if (entries[kataId] || authoredKataExists(kataId, opts.repoRoot, opts.projectId)) {
       throw new Error(
         `Kata id ${kataId} already exists; use ${authoringTargetKind}-maintenance instead`,
       );
@@ -187,6 +208,16 @@ export function validateRegisterApproachTargets(opts: RegisterApproachValidation
     if (!indexedPath) {
       throw new Error(`Target document id is not resolvable via the document index: ${targetId}`);
     }
+    const withoutLine = indexedPath.replace(/:\d+$/, "");
+    if (
+      !isRepoQualifiedPath(withoutLine) &&
+      (withoutLine.replaceAll("\\", "/").startsWith("node_modules/") ||
+        isBundledPackagePath(opts.repoRoot, withoutLine))
+    ) {
+      throw new Error(
+        `Approach "${approach}" cannot edit bundled package kata ${targetId} (${withoutLine}); eject it with "specdojo kata eject --id ${targetId}" or declare the SpecDojo repository in projects.<id>.repos`,
+      );
+    }
     // sample は見本にする成果物の type を持つため、種類は ID の命名で判定する。
     if (expectedKind === "sample") {
       if (!targetId.endsWith("-sample")) {
@@ -196,7 +227,9 @@ export function validateRegisterApproachTargets(opts: RegisterApproachValidation
       }
       return;
     }
-    const actualKind = targetDocumentType(resolvedIndexPath(opts.repoRoot, indexedPath));
+    const actualKind = targetDocumentType(
+      resolvedIndexPath(opts.repoRoot, opts.projectId, indexedPath),
+    );
     if (actualKind !== expectedKind) {
       throw new Error(
         `Approach "${approach}" requires a ${expectedKind} document target, but ${targetId} has type "${actualKind ?? "unknown"}"`,

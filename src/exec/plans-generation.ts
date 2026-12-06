@@ -8,6 +8,8 @@ import { registerInputSection } from "../register/input.js";
 import { isPlanningApproach } from "../register/planning.js";
 import type { ReviewGradeOutcome } from "../review/grade.js";
 import type { ReviewViewpoint } from "../review/types.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { isBundledPackagePath } from "../shared/package-paths.js";
 import { DEFAULT_PROJECT_CONTEXT, specdojoRootDir } from "../shared/specdojo-config.js";
 import { formatMarkdownFile } from "./format.js";
 import { assertPlanMarkdownlint } from "./plan-markdownlint.js";
@@ -60,6 +62,35 @@ import type { RoleDefinition } from "./role-types.js";
 import { isRunRecordPath, resultForPlan, taskRecordPaths } from "./run-records.js";
 import { expandTemplate } from "./shared.js";
 import type { Approach, ExecPlanMeta, ReadyTaskView, TaskMode, TaskOrigin } from "./types.js";
+
+const EDITABLE_KATA_KINDS_BY_APPROACH: Partial<Record<Approach, readonly (keyof KataRefs)[]>> = {
+  bootstrap: ["rulebook", "recipe", "sample", "template"],
+  "rulebook-maintenance": ["rulebook"],
+  "recipe-maintenance": ["recipe"],
+  "sample-maintenance": ["sample"],
+  "template-maintenance": ["template"],
+};
+
+function assertEditableKataRefs(
+  taskId: string,
+  approach: Approach | undefined,
+  refs: KataRefs,
+): void {
+  const kinds = approach ? EDITABLE_KATA_KINDS_BY_APPROACH[approach] : undefined;
+  if (!kinds) return;
+  const rootDir = specdojoRootDir();
+  for (const kind of kinds) {
+    const refPath = refs[kind];
+    if (refPath === MISSING || isRepoQualifiedPath(refPath)) continue;
+    const normalized = refPath.replaceAll("\\", "/");
+    if (normalized.startsWith("node_modules/") || isBundledPackagePath(rootDir, refPath)) {
+      throw new Error(
+        `${taskId}: approach ${approach} cannot edit bundled package kata (${refPath}); ` +
+          `eject it with "specdojo kata eject" or declare the SpecDojo repository in projects.<id>.repos`,
+      );
+    }
+  }
+}
 
 function buildEditPlanMarkdown(
   template: string,
@@ -122,7 +153,8 @@ function buildEditPlanMarkdown(
 
   const criteria: CriteriaItem[] = deliverable?.deliverable.done_criteria ?? [];
   const ownerRole = ownerRoleFields(task.owner, roleMap, vpMap, deliverable?.deliverable.rulebook);
-  const refs = planOverrides?.refs ?? deliverableKataRefs(deliverable, task.approach);
+  const refs = planOverrides?.refs ?? deliverableKataRefs(deliverable, task.approach, projectId);
+  assertEditableKataRefs(task.id, task.approach, refs);
   const usesOptionalImplementationEvidence =
     task.approach === "draft" ||
     task.approach === "fully-guided" ||
@@ -156,17 +188,18 @@ function buildEditPlanMarkdown(
     _DELIVERABLE_PATH_: deliverablePath(deliverable),
     _RESULT_REF_: resultRef,
     _RULEBOOK_REF_: refs.rulebook,
-    _RULEBOOK_STATE_: kataRefState(refs.rulebook),
+    _RULEBOOK_STATE_: kataRefState(refs.rulebook, projectId),
     _RULEBOOK_INCLUDES_: rulebookIncludesText(
       deliverable?.deliverable.rulebook,
       kataRefTargetKind(deliverable?.deliverable.kind, task.approach),
+      projectId,
     ),
     _RECIPE_REF_: refs.recipe,
-    _RECIPE_STATE_: kataRefState(refs.recipe),
+    _RECIPE_STATE_: kataRefState(refs.recipe, projectId),
     _SAMPLE_REF_: refs.sample,
-    _SAMPLE_STATE_: kataRefState(refs.sample),
+    _SAMPLE_STATE_: kataRefState(refs.sample, projectId),
     _TEMPLATE_REF_: refs.template,
-    _TEMPLATE_STATE_: kataRefState(refs.template),
+    _TEMPLATE_STATE_: kataRefState(refs.template, projectId),
     _OWNER_ROLE_LABEL_: ownerRole.label,
     _OWNER_ROLE_NOTE_: ownerRole.note,
     _OWNER_ROLE_VIEWPOINTS_: ownerRole.viewpoints,
@@ -294,7 +327,7 @@ function buildReviewPlanMarkdown(
     ...(targets.length > 0 ? { targets } : {}),
   };
 
-  const refs = deliverableKataRefs(deliverable, task.approach);
+  const refs = deliverableKataRefs(deliverable, task.approach, projectId);
   const applicableCriteria = applicableReviewCriteria(
     criteria,
     vpMap,
@@ -319,6 +352,7 @@ function buildReviewPlanMarkdown(
     _RULEBOOK_INCLUDES_: rulebookIncludesText(
       deliverable?.deliverable.rulebook,
       kataRefTargetKind(deliverable?.deliverable.kind, task.approach),
+      projectId,
     ),
     _RECIPE_REF_: refs.recipe,
     _SAMPLE_REF_: refs.sample,
@@ -489,7 +523,9 @@ async function writeTaskPlan(
           crossDeliverables,
           override,
         );
-  const schemaRef = resolveDeliverableSchemaRef(deliverable?.resolvedPath);
+  const schemaRef = resolveDeliverableSchemaRef(deliverable?.resolvedPath, {
+    projectId: ctx.projectId,
+  });
   const content = `${injectCommonConventions(body, schemaRef, ctx.templateCache, mode, { executionPath: ctx.executionPath, planPath: outPath }).replace(/[\r\n]+$/u, "")}\n`;
 
   if (task.schedule_file && override?.origin !== "register") {

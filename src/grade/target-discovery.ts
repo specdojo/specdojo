@@ -25,6 +25,7 @@ import {
   currentSourceHashes,
   dependencySourceKeys,
   gradedComparisonSources,
+  gradeWorkingKataRoot,
   isGeneratedGradeTarget,
   isTrashedGradeTarget,
   loadDeliverableCatalog,
@@ -45,7 +46,7 @@ import { getProjectExecutionPath, specdojoRootDir } from "../shared/specdojo-con
 function noTargetsError(target: GradeTarget): Error {
   return new Error(
     target === "kata"
-      ? "No kata documents to grade were found under docs/ja/specdojo; eject kata or pass --path"
+      ? "No kata documents to grade were found under docs/ja/specdojo (or the declared SpecDojo repository); eject kata or pass --path"
       : "No deliverables to grade were found in the catalog; check catalog_path, the deliverable paths and the declared repos",
   );
 }
@@ -92,12 +93,25 @@ export function discoverGradeTargets(
       opts.kind === undefined ? undefined : (kind as KataDocumentKind),
     ).allDocuments.map((path) => resolve(rootDir, path));
   } else if (opts.target === "kata") {
-    // 対象の列挙は利用リポジトリ限定。eject されていない kata は評価対象にしない。
-    candidates = KATA_DIRS.flatMap((dir) =>
+    // 対象の列挙は利用リポジトリと、`repos` で宣言した本体のリポジトリの作業中の型に限る。
+    // npm 同梱の kata（node_modules）は評価対象にしない。同じ相対パスは利用リポジトリを優先する。
+    const workingRoot = gradeWorkingKataRoot(rootDir, opts.project);
+    const local = KATA_DIRS.flatMap((dir) =>
       listFilesRecursive(join(rootDir, "docs/ja/specdojo", dir)).filter((entry) =>
         isGradeDocument(entry),
       ),
     );
+    const localRelative = new Set(local.map((path) => relativePathFromRoot(path, rootDir)));
+    const working = workingRoot
+      ? KATA_DIRS.flatMap((dir) =>
+          listFilesRecursive(join(workingRoot, "docs/ja/specdojo", dir)).filter(
+            (entry) =>
+              isGradeDocument(entry) &&
+              !localRelative.has(relativePathFromRoot(entry, workingRoot)),
+          ),
+        )
+      : [];
+    candidates = [...local, ...working];
   } else {
     candidates = [...loadDeliverableCatalog(opts.project, rootDir).keys()];
   }
@@ -179,7 +193,11 @@ export function discoverGradeTargets(
   function getRulebookPath(rulebookId: string) {
     if (rulebookId.startsWith("specdojo:")) {
       const id = rulebookId.slice("specdojo:".length);
-      return join(rootDir, "docs/ja/specdojo/rulebooks", `${id}.md`);
+      const local = join(rootDir, "docs/ja/specdojo/rulebooks", `${id}.md`);
+      const workingRoot = existsSync(local)
+        ? undefined
+        : gradeWorkingKataRoot(rootDir, opts.project);
+      return workingRoot ? join(workingRoot, "docs/ja/specdojo/rulebooks", `${id}.md`) : local;
     }
     return undefined;
   }
