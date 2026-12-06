@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T06:31:37Z"
   due_on: "2026-12-17"
+  block_reason: "executor reported incomplete: 文書サイトのプロジェクトの入口を external_projects の相手の概要へ向ける project-nav.ts を足し、specdojo-cli の形でのリンク解決と未 checkout の警告、配る文書のリンク境界、npm pack の中身、配布物だけでの空リポジトリの init・記帳・参照をテストにした。構成のガイドと設定リ…"
   derived_from:
     - PJR-DK3Q
   depends_on:

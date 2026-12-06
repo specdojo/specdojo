@@ -57,3 +57,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_19921fbf569d4bdd88020ca4ddd42dc3
+- v: 1
+  id: reg_118dffbafb144cda906f861954475ea8
+  ts: "2026-12-06T09:13:26Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 文書サイトのプロジェクトの入口を external_projects の相手の概要へ向ける project-nav.ts を足し、specdojo-cli の形でのリンク解決と未 checkout の警告、配る文書のリンク境界、npm pack の中身、配布物だけでの空リポジトリの init・記帳・参照をテストにした。構成のガイドと設定リ…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 文書サイトのプロジェクトの入口を external_projects の相手の概要へ向ける project-nav.ts を足し、specdojo-cli の形でのリンク解決と未 checkout の警告、配る文書のリンク境界、npm pack の中身、配布物だけでの空リポジトリの init・記帳・参照をテストにした。構成のガイドと設定リ…"
+  previous_event_id: reg_321afea7b35f4320ae30fab40a83adca
