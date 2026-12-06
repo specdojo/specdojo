@@ -54,3 +54,19 @@
       from: open
       to: in-progress
   previous_event_id: reg_3b032188b8564f6dbeff696fccc9e4c8
+- v: 1
+  id: reg_212fedfa8fe74d11b83bb8f459add08a
+  ts: "2026-12-06T09:15:43Z"
+  action: wait
+  actor: opus-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: run ID を `<項目の ID>-<UTC>-<識別子>` にそろえ（register は PJR-XXXX-、job は `<Job の定義の ID>-<予定の時刻>-<ハッシュ 12 桁>`）、Job の記録を runs/job/`<job-id>`/`<UTC>-<ハッシュ>`/ に置くようにした。昔の記録（小文字の `pjr-xxxx-`、J…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: run ID を `<項目の ID>-<UTC>-<識別子>` にそろえ（register は PJR-XXXX-、job は `<Job の定義の ID>-<予定の時刻>-<ハッシュ 12 桁>`）、Job の記録を runs/job/`<job-id>`/`<UTC>-<ハッシュ>`/ に置くようにした。昔の記録（小文字の `pjr-xxxx-`、J…"
+  previous_event_id: reg_793bb0765a0f4599bcc7fa424c0993a0
