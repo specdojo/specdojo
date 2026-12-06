@@ -345,7 +345,8 @@ describe("periodic grade Jobs of prj-0001", () => {
   ];
 
   function realJob(name: string): JobDefinition {
-    const file = join(originalCwd, "docs/ja/projects/prj-0001/jobs", `${name}.yaml`);
+    // PJR-WW5X: fixed copies, because the project's Jobs move to the project repository.
+    const file = join(originalCwd, "tests/fixtures/project-docs/prj-0001/jobs", `${name}.yaml`);
     const parsed = parseJobDefinition(load(readFileSync(file, "utf8")), `${name}.yaml`);
     if (!parsed.job) throw new Error(parsed.errors.join("\n"));
     return parsed.job;

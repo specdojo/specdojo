@@ -5,10 +5,14 @@ import { AGENT_ROLE_ENV } from "../shared/agent-role.js";
 import { CrossProcessMutex } from "../shared/cross-process-lock.js";
 import { gitEnvironment } from "../shared/git-environment.js";
 import { registerLifecyclePoolPath } from "../register/lifecycle-lock.js";
+import { resolveProjectIntegrationBranch } from "../register/cross-project.js";
+import { getProjectRepos, loadConfig, requireRepoRoot } from "../shared/specdojo-config.js";
 import { gitExecutionPath, runGitChild } from "./git.js";
 
 export type GuardedPushOptions = {
   project: string;
+  /** Declared product repository (`projects.<id>.repos[].name`); omitted means the project repository. */
+  repo?: string;
   branch?: string;
   remote?: string;
   expect?: string;
@@ -16,10 +20,25 @@ export type GuardedPushOptions = {
   cwd?: string;
 };
 
-function assertBranch(project: string, branch: string): void {
+/** The two integration branch names the branching standard allows (PJR-DK3Q, PJR-WW5X). */
+function integrationBranchShapes(project: string): string[] {
+  return ["develop", `project/${project}/develop`];
+}
+
+function hasTopic(branch: string, prefix: string): boolean {
+  return branch.startsWith(prefix) && branch.length > prefix.length;
+}
+
+/**
+ * Shape check that runs before Git and the config: the integration branch (`develop` or
+ * `project/<project-id>/develop`), `feature/<project-id>/<topic>`, and for a product repository
+ * `hotfix/<topic>`. `main`, `release/*`, `exec/*` and other projects' branches never match.
+ */
+function assertBranchShape(project: string, branch: string, isProductRepo: boolean): void {
   if (
-    branch !== `project/${project}/develop` &&
-    !(branch.startsWith(`feature/${project}/`) && branch.length > `feature/${project}/`.length)
+    !integrationBranchShapes(project).includes(branch) &&
+    !hasTopic(branch, `feature/${project}/`) &&
+    !(isProductRepo && hasTopic(branch, "hotfix/"))
   ) {
     throw new Error(`Branch outside guarded-push scope: ${branch}`);
   }
@@ -29,6 +48,57 @@ function assertBranch(project: string, branch: string): void {
     [...branch].some((character) => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127)
   ) {
     throw new Error(`Invalid branch: ${branch}`);
+  }
+}
+
+type PushTarget = { root: string; label: string; integrationBranch: string };
+
+/**
+ * Resolve the repository to push and its integration branch from the project's config. The
+ * project repository uses `projects.<id>.integration_branch` (default `project/<id>/develop`);
+ * a product repository uses `repos[].integration_branch` (default `develop`).
+ */
+function resolvePushTarget(projectRoot: string, options: GuardedPushOptions): PushTarget {
+  const { config, configPath } = loadConfig(projectRoot);
+  const project = config?.projects[options.project];
+  if (!project) throw new Error(`Unknown project in ${configPath}: ${options.project}`);
+  if (options.repo === undefined) {
+    return {
+      root: projectRoot,
+      label: "project repository",
+      integrationBranch: resolveProjectIntegrationBranch(options.project, project),
+    };
+  }
+  const repo = getProjectRepos(project).find((candidate) => candidate.name === options.repo);
+  if (!repo) {
+    throw new Error(
+      `guarded-push --repo must name a repository declared in projects.${options.project}.repos: ${options.repo}`,
+    );
+  }
+  return {
+    root: git(requireRepoRoot(projectRoot, repo), ["rev-parse", "--show-toplevel"]),
+    label: `repository ${repo.name}`,
+    integrationBranch: repo.integration_branch?.trim() || "develop",
+  };
+}
+
+function assertBranchInScope(
+  project: string,
+  branch: string,
+  target: PushTarget,
+  isProductRepo: boolean,
+): void {
+  assertBranchShape(project, branch, isProductRepo);
+  if (!integrationBranchShapes(project).includes(target.integrationBranch)) {
+    throw new Error(
+      `guarded-push only pushes an integration branch named develop or project/${project}/develop; ` +
+        `the ${target.label} declares ${target.integrationBranch}`,
+    );
+  }
+  if (integrationBranchShapes(project).includes(branch) && branch !== target.integrationBranch) {
+    throw new Error(
+      `Branch outside guarded-push scope: ${branch} (the ${target.label} integrates into ${target.integrationBranch})`,
+    );
   }
 }
 
@@ -157,14 +227,22 @@ export async function runGuardedPush(options: GuardedPushOptions): Promise<numbe
   if (!/^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/u.test(remote)) {
     throw new Error("guarded-push requires a named remote, not a URL or Git options");
   }
-  if (options.branch !== undefined) assertBranch(options.project, options.branch);
+  if (options.repo !== undefined && !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/u.test(options.repo)) {
+    throw new Error("guarded-push --repo requires a declared repository name");
+  }
+  const isProductRepo = options.repo !== undefined;
+  if (options.branch !== undefined)
+    assertBranchShape(options.project, options.branch, isProductRepo);
   if (options.expect !== undefined && !COMMIT_ID.test(options.expect)) {
     throw new Error(
       "guarded-push --expect requires a full lowercase commit SHA (40 or 64 hex digits)",
     );
   }
-  const root = git(options.cwd ?? process.cwd(), ["rev-parse", "--show-toplevel"]);
-  const executionPath = gitExecutionPath(root, options.project);
+  const projectRoot = git(options.cwd ?? process.cwd(), ["rev-parse", "--show-toplevel"]);
+  // The lifecycle lock always belongs to the project repository, also when pushing a product one.
+  const executionPath = gitExecutionPath(projectRoot, options.project);
+  const target = resolvePushTarget(projectRoot, options);
+  const root = target.root;
   const mutex = new CrossProcessMutex(
     registerLifecyclePoolPath(executionPath),
     { actor: "specdojo-guarded-push", label: "guarded push" },
@@ -175,7 +253,7 @@ export async function runGuardedPush(options: GuardedPushOptions): Promise<numbe
   );
   return mutex.runExclusive(async () => {
     const branch = options.branch ?? git(root, ["symbolic-ref", "--quiet", "--short", "HEAD"]);
-    assertBranch(options.project, branch);
+    assertBranchInScope(options.project, branch, target, isProductRepo);
     const ref = `refs/heads/${branch}`;
     git(root, ["check-ref-format", ref]);
     const tip = git(root, ["rev-parse", "--verify", `${ref}^{commit}`]);
@@ -219,7 +297,7 @@ export async function runGuardedPush(options: GuardedPushOptions): Promise<numbe
         }
       : newBranchRange(root, endpoint, remote, tip);
     process.stdout.write(
-      `Branch: ${branch}\nRemote: ${remote}\nRange: ${range}\nCommits: ${count}\n`,
+      `${isProductRepo ? `Repository: ${options.repo}\n` : ""}Branch: ${branch}\nRemote: ${remote}\nRange: ${range}\nCommits: ${count}\n`,
     );
     if (options.dryRun) {
       process.stdout.write(`Tip: ${tip}\nDry run: nothing pushed\n`);
@@ -249,8 +327,12 @@ export function registerGuardedPushCommand(program: Command): void {
   program
     .command("guarded-push")
     .allowExcessArguments(false)
-    .description("Push one project develop/feature branch without rewriting remote history")
+    .description("Push one develop/feature/hotfix branch without rewriting remote history")
     .requiredOption("--project <id>", "Project whose branch scope and lifecycle lock are used")
+    .option(
+      "--repo <name>",
+      "Push a product repository declared in the project's repos (allows hotfix/<topic>)",
+    )
     .option("--branch <branch>", "Local and remote branch (defaults to current branch)")
     .option("--remote <name>", "Configured remote with exactly one push URL", "origin")
     .option("--expect <sha>", "Refuse to push unless the local tip equals this full commit SHA")

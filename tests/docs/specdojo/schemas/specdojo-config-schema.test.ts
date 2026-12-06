@@ -18,7 +18,7 @@ const schemaPath = join(
   "v1",
   "specdojo-config.schema.yaml",
 );
-const configPath = join(repoRoot, ".specdojo", "specdojo.config.json");
+const proposedConfigDir = join(repoRoot, "tests", "fixtures", "project-docs");
 
 function compileConfigSchema(): ValidateFunction {
   const schema = load(readFileSync(schemaPath, "utf8")) as Record<string, unknown>;
@@ -58,14 +58,19 @@ describe("specdojo-config.schema.yaml", () => {
     expect(validate({ ...configWithRepos([]), references })).toBe(false);
   });
 
-  it("accepts the repository's own config, which declares no repos", () => {
-    const config = JSON.parse(readFileSync(configPath, "utf8")) as unknown;
+  // PJR-WW5X: the project config moves to the project repository (PJR-DK3Q), so check the
+  // proposed configs of both repositories instead of this repository's own one.
+  it.each(["specdojo-specdojo.config.json", "specdojo-cli.config.json"])(
+    "accepts the proposed split repository config %s",
+    (name) => {
+      const config = JSON.parse(readFileSync(join(proposedConfigDir, name), "utf8")) as unknown;
 
-    const valid = validate(config);
+      const valid = validate(config);
 
-    expect(validate.errors ?? []).toEqual([]);
-    expect(valid).toBe(true);
-  });
+      expect(validate.errors ?? []).toEqual([]);
+      expect(valid).toBe(true);
+    },
+  );
 
   it("accepts a fully specified repository declaration", () => {
     const valid = validate(

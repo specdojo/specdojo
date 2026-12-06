@@ -368,7 +368,11 @@ describe("strategy generator", () => {
       expect(validateStrategySchema(generated.doc, root)).toEqual([]);
       const wave = load(
         readFileSync(
-          join(originalRoot, "docs/ja/projects/prj-0001/schedule/sch-strategy-kata-wave-1.yaml"),
+          // PJR-WW5X: a fixed copy, because the project's schedule moves to the project repository.
+          join(
+            originalRoot,
+            "tests/fixtures/project-docs/prj-0001/schedule/sch-strategy-kata-wave-1.yaml",
+          ),
           "utf8",
         ),
       ) as {

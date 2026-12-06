@@ -276,6 +276,98 @@ describe("cross-repository register add", () => {
     expect(existsSync(join(fixture.source, "docs"))).toBe(false);
   });
 
+  // PJR-WW5X: after PJR-DK3Q the project repository keeps both projects on one `develop` and
+  // publishes bookkeeping through the `sync` branches. Filing from another repository and from the
+  // other project on the same `develop` must reach the target's register branch, not `develop`.
+  it("files into a project that shares develop with another project through its sync branch", async () => {
+    fixture = createFixture(true);
+    const { parent, source, target } = fixture;
+    const remote = join(parent, "target.git");
+    const syncRegister = (project: string): string => `project/${project}/sync/register`;
+    const syncEvents = (project: string): string => `project/${project}/sync/exec-events`;
+    const project = (id: string): Record<string, unknown> => ({
+      base_path: `docs/${id}`,
+      integration_branch: "develop",
+      project_register_path: "project-register",
+      execution_path: "execution",
+      sync: { enabled: true },
+    });
+    writeFileSync(
+      join(target, ".specdojo/specdojo.config.json"),
+      `${JSON.stringify(
+        {
+          version: 1,
+          current_project: "prj-host",
+          projects: { "prj-host": project("prj-host"), "prj-target": project("prj-target") },
+        },
+        null,
+        2,
+      )}\n`,
+    );
+    git(target, "branch", "-M", "develop");
+    git(target, "commit", "-am", "test: share develop between two projects");
+    git(parent, "init", "--bare", remote);
+    git(target, "remote", "add", "origin", remote);
+    const syncBranches = ["prj-host", "prj-target"].flatMap((id) => [
+      syncRegister(id),
+      syncEvents(id),
+    ]);
+    for (const branch of syncBranches) git(target, "branch", branch);
+    git(target, "push", "--quiet", "origin", "develop", ...syncBranches);
+    const developHead = git(target, "rev-parse", "develop");
+    const sourceHead = git(source, "rev-parse", "HEAD");
+    vi.spyOn(process.stdout, "write").mockReturnValue(true);
+
+    process.chdir(source);
+    await runRegister([
+      "add",
+      "--project",
+      "customer",
+      "--type",
+      "todo",
+      "--title",
+      "外部から起票する",
+      "--topic",
+      "external-item",
+      "--id",
+      "PJR-NEW1",
+      "--commit",
+    ]);
+    process.chdir(target);
+    await runRegister([
+      "add",
+      "--project",
+      "prj-target",
+      "--type",
+      "todo",
+      "--title",
+      "同じ develop の別の project から起票する",
+      "--topic",
+      "sibling-item",
+      "--id",
+      "PJR-NEW2",
+      "--commit",
+    ]);
+
+    expect(process.exitCode).toBeUndefined();
+    expect(git(source, "rev-parse", "HEAD")).toBe(sourceHead);
+    // develop には直接書かず、prj-target の登録簿の専用ブランチだけが進む。
+    expect(git(target, "rev-parse", "develop")).toBe(developHead);
+    expect(git(remote, "rev-parse", "develop")).toBe(developHead);
+    const register = `docs/prj-target/project-register`;
+    expect(
+      git(remote, "ls-tree", "--name-only", `${syncRegister("prj-target")}`, `${register}/`),
+    ).toBe(
+      [
+        `${register}/events`,
+        `${register}/pjr-new1-external-item.md`,
+        `${register}/pjr-new2-sibling-item.md`,
+      ].join("\n"),
+    );
+    expect(git(remote, "rev-parse", syncRegister("prj-host"))).toBe(developHead);
+    expect(git(remote, "rev-parse", syncEvents("prj-target"))).toBe(developHead);
+  });
+
   it("directs external-project state transitions to the target repository", async () => {
     fixture = createFixture(false);
     const stderr = vi.spyOn(process.stderr, "write").mockReturnValue(true);

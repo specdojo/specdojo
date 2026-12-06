@@ -61,9 +61,10 @@ describe("job.schema.yaml task.review", () => {
     ).toBe(false);
   });
 
+  // PJR-WW5X: the project's Jobs move to the project repository, so read fixed copies of them.
   it.each([
-    "docs/ja/projects/prj-0001/jobs/job-grade-kata.yaml",
-    "docs/ja/projects/prj-0001/jobs/job-grade-deliverable.yaml",
+    "tests/fixtures/project-docs/prj-0001/jobs/job-grade-kata.yaml",
+    "tests/fixtures/project-docs/prj-0001/jobs/job-grade-deliverable.yaml",
   ])("validates the grade Job %s that nominates the review agents", (jobPath) => {
     const job = load(readFileSync(jobPath, "utf8")) as { task?: { review?: unknown } };
 
