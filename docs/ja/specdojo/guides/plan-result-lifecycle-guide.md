@@ -97,15 +97,15 @@ specdojo exec validate --project <project-id> --records-only --commit <rev>
 
 run の外の記録も、実行記録と同じ規則（項目ごとのディレクトリの下に `<UTC>-<乱数>`、時刻は ISO 8601 の基本形式で秒まで、乱数は16進8桁）で置きます。置き場は `execution/` からの相対です。
 
-| 記録                | 置き場と名前の形                                           | 中身                                                 | 昔の置き場（読み続ける）                                     |
-| ------------------- | ---------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------ |
-| Job の状態          | `runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>/job-run.json` | run の状態・試行・checkpoint（`job-run` の schema）  | `jobs/runs/<run ID>.json`。そこにある run は続きもそこへ書く |
-| 朝報告              | `reports/<種類>/<種類>-<UTC>.md`                           | 文書。id は `<project>:<種類>-report-<UTC を小文字>` | ミリ秒付き（`...T142811594Z`）と日付だけ（`...-20261206`）   |
-| watch-scan の朝報告 | `reports/watch-scan/watch-scan-<その日の始まりの UTC>.md`  | 登録簿の日付の時間帯で 1 日 1 つを書き直す           | `watch-scan-<YYYYMMDD>.md`                                   |
-| routine の失敗      | `routines/failures/<routine-id>/<UTC>-<乱数>.json`         | 失敗した回の履歴。`run_id` はファイル名と同じ        | `<routine-id>/<UUID>.json`                                   |
-| 止めた記録          | `exec/stops/<対象>/<UTC>-<乱数>.json`                      | `exec stop` の対象・理由・止めた時刻                 | `exec/stops/<UTC>-<対象>.json`                               |
-| 見張りの event      | `watch/events/<UTC>-<乱数>[-<連番>].json`                  | 1 件の event（`stalled`・`cleared`・`paused` など）  | `watch/watch-events.jsonl`（1 行 1 件の追記）                |
-| 予約の列            | `queues/<queue の ID>.json`                                | 列の段と状態                                         | ID の付け方の前の ID もそのまま使う                          |
+| 記録                | 置き場と名前の形                                           | 中身                                                                                                | 昔の置き場（読み続ける）                                     |
+| ------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Job の状態          | `runs/job/<Job の定義の ID>/<UTC>-<ハッシュ>/job-run.json` | run の状態・試行・checkpoint（`job-run` の schema）                                                 | `jobs/runs/<run ID>.json`。そこにある run は続きもそこへ書く |
+| 朝報告              | `reports/<種類>/<種類>-<UTC>.md`                           | 文書。新しく書く id は `<project>:<種類>-report-<UTC を小文字>`。移した記録の id は移す前の値を保つ | ミリ秒付き（`...T142811594Z`）と日付だけ（`...-20261206`）   |
+| watch-scan の朝報告 | `reports/watch-scan/watch-scan-<その日の始まりの UTC>.md`  | 登録簿の日付の時間帯で 1 日 1 つを書き直す                                                          | `watch-scan-<YYYYMMDD>.md`                                   |
+| routine の失敗      | `routines/failures/<routine-id>/<UTC>-<乱数>.json`         | 失敗した回の履歴。`run_id` はファイル名と同じ                                                       | `<routine-id>/<UUID>.json`                                   |
+| 止めた記録          | `exec/stops/<対象>/<UTC>-<乱数>.json`                      | `exec stop` の対象・理由・止めた時刻                                                                | `exec/stops/<UTC>-<対象>.json`                               |
+| 見張りの event      | `watch/events/<UTC>-<乱数>[-<連番>].json`                  | 1 件の event（`stalled`・`cleared`・`paused` など）                                                 | `watch/watch-events.jsonl`（1 行 1 件の追記）                |
+| 予約の列            | `queues/<queue の ID>.json`                                | 列の段と状態                                                                                        | ID の付け方の前の ID もそのまま使う                          |
 
 - `<対象>` は `project`・`track-<名前>`・`queue-<ID>`・`grade-<run ID>` です。
 - 見張りの event の連番は、同じ秒の中で書いた順です（1 件目は付けず、2 件目から `-2`、`-3`…）。読むときは時刻・連番・乱数の順に並べ、昔の `watch-events.jsonl` の行をその前に読みます。`exec watch` は待ち始めたときにあったファイルと昔の記録の終わりを覚え、その後に足された event だけを返します。
@@ -284,7 +284,7 @@ node node_modules/specdojo/dist/migrations/migrate-records.js --dry-run
 - 入口の JSON では、`watch-events.jsonl` から分けるファイルも `moves` に 1 件ずつ出ます（段だけを流したときは `splits`）。移す先が既にあれば段が失敗して止まります。
 - 追跡済みの記録は `git mv`、追跡していない記録は rename で移し、移した先を `git add` します。`watch-events.jsonl` は 1 件ずつのファイルに分けて stage し、元を `git rm` します。
 - `JBR-` の Job の run の状態は `run-dirs` 段が新しい run ID へ改名してから移すため、この段だけを先に流すと `skipped` に出て残ります。
-- 朝報告は文書の id もファイル名の時刻に合わせます。日付だけの watch-scan の朝報告は、設定の `run.register_date_timezone` の時間帯でその日の始まりを UTC にします。
+- 朝報告は名前だけを変え、文書の id は移す前の値を保ちます（ファイル名を変えても id は変えないため、wikilink が切れません）。日付だけの watch-scan の朝報告は、設定の `run.register_date_timezone` の時間帯でその日の始まりを UTC にします。
 - routine の失敗は `run_id` をファイル名に合わせます。乱数は移す元のパスのハッシュから決めるため、`--dry-run` と本番で同じ名前になります。
 - `watch-events.jsonl` に読めない行があれば分けずに残し、`skipped` に行番号を出します。
 - ログ・evidence・個票の本文に残る昔のパスと文書 id は書き換えません。

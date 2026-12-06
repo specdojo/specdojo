@@ -1,0 +1,12 @@
+3 回目の対応を終えました。移行の道具は朝報告を移すとき、ファイル名だけを変え、文書の id は移す前のまま残すようになりました。手元で流したテスト、markdownlint、ESLint、履歴リンクの検査はどれも通っています。`npm test` に当たる検査は、親の runner がこのあと流します。
+
+- **道具**: `src/migrations/migrate-record-layout.ts` から、朝報告の文書 id をファイル名の時刻に合わせて書き換える処理を外しました。冒頭のコメントも「文書 id は変えない」に直しています。新しく書く朝報告の id は、今の決まりのままです。
+- **テスト**: `tests/src/migrations/migrate-record-layout.integration.test.ts` の、移した後の id の期待値を移す前の値に直しました。さらに、移した後でも文書の索引（`collectDocIndexEntries`）が移す前の id から移した先のファイルを引けることを確かめる例を足しました。この索引で引けることを、wikilink が解決する根拠にしています。このファイルの 4 件は通りました。
+- **ガイド**: plan/resultライフサイクルガイドの「記録の置き場と名前の一覧」の朝報告の行を「移した記録の id は移す前の値を保つ」に直しました。「記録の置き場と名前の移行」の朝報告の説明も同じ内容にしています。
+- **個票**: 作業内容に 13 行目を `done` で足し、対応結果に「3 回目」を書きました。CHANGELOG に書く事項の移行の道具の行と、関連ドキュメントも直しています。
+
+prj-0001 の朝報告 12 件は、オーケストレーターが `89c3dbdad9` で id を戻し済みなので、記録には手を付けていません。`pipeline-state.json` の差分は runner によるもので、私は触っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"3 回目: migrate-record-layout が朝報告を移すときに文書 id を書き換えないようにし、ガイドの一覧・移行の説明を「id は移す前の値を保つ」に直し、移した後も文書の索引で移す前の id が移した先へ解決するテストを足した。個票の作業内容 No.13 と対応結果を更新した。","handoff":["作業内容 No.10（prj-0001 の記録の移行）と No.11（`npm test` 相当）は引き続き specdojo-orchestrator の担当で open のまま。No.11 は親の検証の `test:unit`・`test:integration`・`typecheck` を result の evidence で確かめてから done にする。","prj-0001 の朝報告 12 件はオーケストレーターが id を戻し済み（`89c3dbdad9`）のため、本 run では記録を書き換えていない。"],"validations":[{"command":"npx vitest run --config vitest.integration.config.ts tests/src/migrations/migrate-record-layout.integration.test.ts","status":"passed","summary":"4 tests passed（id を保つ・索引で解決する例を含む）"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-nkm7-record-layout-alignment.md docs/ja/specdojo/guides/plan-result-lifecycle-guide.md","status":"passed","summary":"0 issues"},{"command":"npx prettier --write docs/ja/specdojo/guides/plan-result-lifecycle-guide.md src/migrations/migrate-record-layout.ts tests/src/migrations/migrate-record-layout.integration.test.ts docs/ja/projects/prj-0001/controls/project-register/pjr-nkm7-record-layout-alignment.md","status":"passed","summary":"整形済み"},{"command":"npx eslint src/migrations/migrate-record-layout.ts tests/src/migrations/migrate-record-layout.integration.test.ts","status":"passed","summary":"エラーなし"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし（個票を含む全履歴ファイルが valid）"}]}
+</specdojo_executor_evidence>
