@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-nkm7-record-layout-alignment
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T11:53:26Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T13:53:46Z"
+  conclusion: Job の状態・reports・routines・stops・watch・queue の記録を実行記録と同じ規則にそろえ、移す道具 migrate-record-layout を作った。prj-0001 の記録を移し（875ff91720）、2 回目で試行ごとに記録が分かれた昔の Job の run を検査で通し、3 回目で朝報告を移すときに文書の id を変えないようにした（12 件の id は 89c3dbdad9 で戻した）。記録の置き場と名前の一覧をガイドに書いた
   derived_from:
     - PJR-HXZ9
     - PJR-S3PZ
