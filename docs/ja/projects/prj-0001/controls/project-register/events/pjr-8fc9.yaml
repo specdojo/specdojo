@@ -99,3 +99,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_98766b50e35b4080915ad660ebda1741
+- v: 1
+  id: reg_4ab46b64612d4729862d5a0dd7727607
+  ts: "2026-12-06T23:06:10Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 7 件を実物で確認（--dry-run を手元で流し件数を確かめた）。親の検証（test-unit・test-integration・test-docs など）がすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: specdojo catalog rewrite-repo-paths を作った。prj-0001 への --dry-run はカタログ 22 ファイル・270 件の書き換えと grade の結果 427 件の移動、skipped 0 件。2 回目は 0 件（テストで確認）。当てるのは PJR-S3PZ
+  previous_event_id: reg_f00a06bd461b4830a59b94b3e86a4dd0
