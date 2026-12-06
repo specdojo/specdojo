@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-4gab-split-job-routine-repos
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-06T06:31:12Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T08:40:35Z"
+  conclusion: Job の最上位の repo で宣言したリポジトリを調べる対象にし、revision の入力・template・Run と checkpoint をそのリポジトリで扱うようにした。checkpoint のリポジトリが違えば止め、job checkpoint seed --carry-from で旧 checkpoint からの未処理の分を新しい側へ引き継げる。orchestrator integration-tests に --repo を足し、job-grade-kata の種別の絞り込みが作業版の型も通すようにした
   derived_from:
     - PJR-DK3Q
   depends_on:

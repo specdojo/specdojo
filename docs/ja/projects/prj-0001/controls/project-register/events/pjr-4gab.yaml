@@ -70,3 +70,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_d011b92fc55a4043b887f659d87d4dfc
+- v: 1
+  id: reg_f92a2a08fdb844a1ae4660a12df00b87
+  ts: "2026-12-06T08:40:35Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 差分（c7b9df43b4）・統合テスト（job-repository）・個票の対応結果で完了条件を確かめ、job-grade-kata の新しい絞り込みを手元の awk で確かめ、親の検証が通り、統合後の dist で job list が動くことを確かめたため
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: Job の最上位の repo で宣言したリポジトリを調べる対象にし、revision の入力・template・Run と checkpoint をそのリポジトリで扱うようにした。checkpoint のリポジトリが違えば止め、job checkpoint seed --carry-from で旧 checkpoint からの未処理の分を新しい側へ引き継げる。orchestrator integration-tests に --repo を足し、job-grade-kata の種別の絞り込みが作業版の型も通すようにした
+  previous_event_id: reg_8177bd02351149a98fedf9c76db0ff82
