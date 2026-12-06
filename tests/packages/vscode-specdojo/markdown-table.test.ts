@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatMarkdownTable } from "../packages/vscode-specdojo/src/markdown-table.js";
+import { formatMarkdownTable } from "../../../packages/vscode-specdojo/src/markdown-table.js";
 
 describe("formatMarkdownTable", () => {
   it("formats only the table containing the cursor", () => {

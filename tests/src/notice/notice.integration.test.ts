@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { noticeDoctorChecks } from "../../../src/commands/doctor.js";
+import { noticeDoctorChecks } from "../../../src/doctor/doctor.js";
 import {
   applyNotices,
   evaluateRepositoryNotices,

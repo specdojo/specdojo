@@ -1,7 +1,8 @@
 import * as childProcess from "node:child_process";
 import { Command } from "commander";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { registerGuardedPushCommand, runGuardedPush } from "../../../src/commands/guarded-push.js";
+import { registerGuardedPushCommand } from "../../../src/commands/guarded-push.js";
+import { runGuardedPush } from "../../../src/git/guarded-push.js";
 import { AGENT_ROLE_ENV } from "../../../src/shared/agent-role.js";
 
 vi.mock("node:child_process", async (importOriginal) => ({

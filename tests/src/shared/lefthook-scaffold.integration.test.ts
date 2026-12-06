@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { runInit } from "../../../src/commands/init.js";
+import { runInit } from "../../../src/init/init.js";
 import { runLefthookScaffold } from "../../../src/shared/lefthook-scaffold.js";
 import { gitEnvironment } from "../../../src/shared/git-environment.js";
 import type { SpecDojoConfig } from "../../../src/shared/specdojo-config.js";

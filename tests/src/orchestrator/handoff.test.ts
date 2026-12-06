@@ -14,7 +14,7 @@ import {
   type HandoffQueue,
   type HandoffItem,
   type HandoffSnapshot,
-} from "../../../src/commands/orchestrator-handoff.js";
+} from "../../../src/orchestrator/handoff.js";
 
 function item(id: string, overrides: Partial<HandoffItem> = {}): HandoffItem {
   return {

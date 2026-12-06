@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { buildOrchestratorLaunch } from "../../../src/commands/orchestrator.js";
+import { buildOrchestratorLaunch } from "../../../src/orchestrator/launch.js";
 import { gitEnvironment } from "../../../src/shared/git-environment.js";
 import { load } from "../../../src/shared/yaml.js";
 import { TEST_GIT_ENVIRONMENT } from "../../helpers/git-environment.js";

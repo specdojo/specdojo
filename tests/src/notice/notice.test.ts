@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { noticeDoctorChecks } from "../../../src/commands/doctor.js";
+import { noticeDoctorChecks } from "../../../src/doctor/doctor.js";
 import {
   evaluateNoticeCondition,
   evaluateNotices,

@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { mkdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { resolveSteps } from "../../../src/commands/build.js";
+import { resolveSteps } from "../../../src/build/build.js";
 import {
   collectStepOutputs,
   freshnessScanRoots,
@@ -12,12 +12,12 @@ import {
   readFreshnessState,
   scanFileStats,
   writeFreshnessState,
-} from "../../../src/commands/build-freshness.js";
+} from "../../../src/build/freshness.js";
 import type {
   FreshStepDecision,
   FreshnessContext,
   FreshnessState,
-} from "../../../src/commands/build-freshness.js";
+} from "../../../src/build/freshness.js";
 import type { SpecDojoConfig } from "../../../src/shared/specdojo-config.js";
 
 const PROJECT_BASE = "docs/ja/projects/prj-0001";

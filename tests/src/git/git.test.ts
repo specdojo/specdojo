@@ -4,14 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { Command } from "commander";
+import { registerGitCommand } from "../../../src/commands/git.js";
 import {
   commitPathspecs,
   gitExecutionPath,
   inspectGitArguments,
-  registerGitCommand,
   runSerializedGit,
   unlockedGitWarning,
-} from "../../../src/commands/git.js";
+} from "../../../src/git/git.js";
 import { registerLifecyclePoolPath } from "../../../src/register/lifecycle-lock.js";
 import {
   acquirePoolSlot,

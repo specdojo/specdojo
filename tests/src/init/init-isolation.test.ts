@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import ts from "typescript";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { runInit } from "../../../src/commands/init.js";
+import { runInit } from "../../../src/init/init.js";
 import { hasMarkdownlintConfig } from "../../../src/shared/markdownlint-config.js";
 import { registerConfigCommands, specdojoRootDir } from "../../../src/shared/specdojo-config.js";
 
@@ -18,8 +18,8 @@ afterEach(() => {
 describe("init isolation and temporary directory boundary", () => {
   describe("静的検査: init を実行するテストが mkdtemp の一時ディレクトリに閉じていること", () => {
     const targetFiles = [
-      "tests/src/commands/init.test.ts",
-      "tests/src/commands/init-agent-roster.integration.test.ts",
+      "tests/src/init/init.test.ts",
+      "tests/src/init/init-agent-roster.integration.test.ts",
       "tests/src/shared/lefthook-scaffold.integration.test.ts",
     ];
 
