@@ -27,6 +27,8 @@ specdojo:
     - PJR-4N8Z
     - PJR-QY7M
     - PJR-CVP6
+    - PJR-R2R4
+    - PJR-3EYP
 ---
 
 # PJR-S3PZ prj-0001・prj-0002 を specdojo-specdojo へ、CLI を specdojo-cli へ実際に移す
@@ -41,6 +43,7 @@ PJR-DK3Q（案 E、v0.15.0 に組み込む）の後続 G: prj-0001・prj-0002 �
 - 利用者の決定（2026-12-06）: プロダクトリポジトリの名前は specdojo-cli のまま（specdojo-core にしない）。repos の名前は cli とし、repos の名前はリポジトリ名から specdojo- を除いたものにする規則とする（後で分ける拡張は specdojo-vscode → vscode）。E・F の案の core は cli に読み替える
 - 利用者の決定（2026-12-06）: docs/ja/product は specdojo-cli に置く。specdojo-lp の文書を文書サイトに出し続けるかは、移した後に決める。GitHub のリポジトリ specdojo/specdojo-cli と specdojo/specdojo-specdojo は利用者が作る
 - 利用者の決定（2026-12-06）: 実装者は specdojo-orchestrator（会話の中で手順に沿って進める）。移す前に PJR-G2CC・PJR-NKM7 で記録の置き場と名前をそろえ、昔の長いパスの実行記録 230 件は改名せず Windows 向けの注意書き（core.longpaths か WSL）を書く。移すのは 2026-12-07 の午後か 12-08
+- 利用者の決定（2026-12-06）: VS Code の拡張も specdojo-vscode へ分ける（repos の名前は vscode、リポジトリは利用者が作る）。分ける前に PJR-R2R4 で見落としを洗い出す。移すのは 12/8 になってよい
 
 ## 3. 完了条件
 
