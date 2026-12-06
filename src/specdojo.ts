@@ -30,6 +30,7 @@ import { registerOrchestratorCommands } from "./commands/orchestrator.js";
 import { registerGitCommand } from "./commands/git.js";
 import { registerGuardedPushCommand } from "./commands/guarded-push.js";
 import { registerUpdateCommand } from "./commands/update.js";
+import { registerNoticeCommands } from "./notice/command.js";
 import { registerProjectMoveCommand } from "./project/command.js";
 import { registerTestDocsCommands } from "./test-docs/command.js";
 import { registerTraceCommands } from "./trace/command.js";
@@ -93,6 +94,7 @@ async function main(): Promise<void> {
   registerGitCommand(program);
   registerGuardedPushCommand(program);
   registerUpdateCommand(program);
+  registerNoticeCommands(program);
 
   await program.parseAsync(process.argv);
 }

@@ -8,7 +8,10 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import type { Command } from "commander";
 import { detectHostOs, hostOsLabel, type HostOs } from "../init/environment.js";
+import { defaultNoticeSource, evaluateRepositoryNotices } from "../notice/command.js";
+import { pendingNotices, type NoticeEvaluation } from "../notice/notice.js";
 import { platformSpawn, platformSpawnOptions } from "../shared/platform-spawn.js";
+import { specdojoRootDir } from "../shared/specdojo-config.js";
 
 export type CheckStatus = "ok" | "missing" | "warn" | "info";
 
@@ -192,6 +195,33 @@ export function runDoctorChecks(options: DoctorOptions, context: DoctorContext):
   return checks;
 }
 
+/**
+ * 当てはまる移行のお知らせを、project ごとの警告として示す（PJR-XDAY）。
+ * 前提の不足ではないため、終了コードは変えない。起票済みと当てはまらないものは出さない。
+ */
+export function noticeDoctorChecks(evaluations: readonly NoticeEvaluation[]): DoctorCheck[] {
+  return pendingNotices(evaluations).map(({ projectId, notice }) => ({
+    name: `notice ${projectId}`,
+    status: "warn",
+    detail: `${notice.id}: ${notice.title}`,
+    hint: `npx specdojo notice apply --project ${projectId} --dry-run, then without --dry-run to file it as a todo`,
+  }));
+}
+
+function collectNoticeChecks(): DoctorCheck[] {
+  try {
+    return noticeDoctorChecks(evaluateRepositoryNotices(specdojoRootDir(), defaultNoticeSource()));
+  } catch (error) {
+    return [
+      {
+        name: "notices",
+        status: "warn",
+        detail: `cannot evaluate migration notices: ${error instanceof Error ? error.message : String(error)}`,
+      },
+    ];
+  }
+}
+
 const MARK: Record<CheckStatus, string> = { ok: "ok", missing: "NG", warn: "!!", info: "--" };
 
 export function formatDoctorReport(checks: DoctorCheck[]): string {
@@ -216,7 +246,10 @@ export function registerDoctorCommand(program: Command): void {
     .option("--devcontainer", "Check Docker and the Dev Container CLI", false)
     .option("--tmux", "Check tmux", false)
     .action((options: DoctorOptions) => {
-      const checks = runDoctorChecks(options, defaultDoctorContext());
+      const checks = [
+        ...runDoctorChecks(options, defaultDoctorContext()),
+        ...collectNoticeChecks(),
+      ];
       process.stdout.write(formatDoctorReport(checks));
       if (checks.some((check) => check.status === "missing")) process.exitCode = 1;
     });

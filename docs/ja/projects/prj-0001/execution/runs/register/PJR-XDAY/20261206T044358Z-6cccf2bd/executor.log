@@ -1,0 +1,14 @@
+再開の指示にあった修正は済みましたが、全件の `npm run test:unit` はまだ流していません。この指示は全件を通すことを求めているので、全件の結果は親 runner の `test-unit` で確かめます。
+
+**修正内容:** `src/notice/notice.ts` の `filedNoticeIds` を直しました。`git rev-parse` と `git grep` を起動する 2 か所の `spawnSync` には、共通の `options` 変数で `env: gitEnvironment()` を渡していました。これを呼び出しごとに `env: gitEnvironment()` を直接書く形に変えました。ほかの実装は変えていません。
+
+**確認したこと:**
+- 落ちていた `tests/src/shared/git-environment-isolation.test.ts` と `tests/src/notice` 配下だけを流し、20 件すべて通りました。
+- `npx tsc -p tsconfig.json --noEmit` は何も出力せずに終わりました。
+- 個票に `_TODO_` や未完了の行は残っていません。
+
+`completion_status` は `complete` としています。そのほかの検査も、すべて親 runner の結果を正とします。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`src/notice/notice.ts` の `filedNoticeIds` で、git を起動する 2 か所の `spawnSync` に `env: gitEnvironment()` を直接書く形へ直した。落ちていた分離の検査と notice のテストだけを流して通った。全件の `npm run test:unit` は sandbox で流しておらず、親 runner の `test-unit` の結果を正とする。","handoff":[],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/shared/git-environment-isolation.test.ts tests/src/notice","status":"passed","summary":"2 ファイル・20 件が通った。全件の `npm run test:unit` は親 runner が流す"},{"command":"npx tsc -p tsconfig.json --noEmit","status":"passed","summary":"何も出力せずに終わった"}],"target_coverage":[{"target":"docs/ja/projects/prj-0001/controls/project-register/pjr-xday-migration-notices.md","status":"changed","path":"docs/ja/projects/prj-0001/controls/project-register/pjr-xday-migration-notices.md"},{"target":"docs/ja/specdojo/guides/quick-start-guide.md","status":"changed","path":"docs/ja/specdojo/guides/quick-start-guide.md"},{"target":"docs/ja/specdojo/references/command-reference.md","status":"changed","path":"docs/ja/specdojo/references/command-reference.md"},{"target":"src/commands/doctor.ts","status":"changed","path":"src/commands/doctor.ts"},{"target":"src/commands/update.ts","status":"changed","path":"src/commands/update.ts"},{"target":"src/specdojo.ts","status":"changed","path":"src/specdojo.ts"},{"target":"src/update/run.ts","status":"changed","path":"src/update/run.ts"},{"target":"tests/src/update/run.test.ts","status":"changed","path":"tests/src/update/run.test.ts"},{"target":"docs/specdojo/schemas/v1/notice.schema.yaml","status":"changed","path":"docs/specdojo/schemas/v1/notice.schema.yaml"},{"target":"src/notice/command.ts","status":"changed","path":"src/notice/command.ts"},{"target":"src/notice/notice.ts","status":"changed","path":"src/notice/notice.ts"},{"target":"templates/notices/run-records-relocation.yaml","status":"changed","path":"templates/notices/run-records-relocation.yaml"},{"target":"tests/src/notice/notice.integration.test.ts","status":"changed","path":"tests/src/notice/notice.integration.test.ts"},{"target":"tests/src/notice/notice.test.ts","status":"changed","path":"tests/src/notice/notice.test.ts"}]}
+</specdojo_executor_evidence>

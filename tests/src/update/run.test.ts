@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -109,6 +109,40 @@ describe("runUpdate", () => {
     expect(output).toMatch(
       /Settings to review by hand[^\n]*\n {2}\[0\.9\.2\] - `exec-defaults\.yaml`/u,
     );
+  });
+
+  it("shows the migration notices of the new version after reviewing the files", async () => {
+    const seen: { version: string; packageVersion: string }[] = [];
+    const deps = fakeDeps(["n", "n", "n"], {
+      reportNotices: (packageRoot, version) => {
+        const manifest = JSON.parse(
+          readFileSync(path.join(packageRoot, "package.json"), "utf8"),
+        ) as { version: string };
+        seen.push({ version, packageVersion: manifest.version });
+        return "Migration notices that apply to your projects:\n  - prj-0001: sample\n";
+      },
+    });
+
+    await runUpdate({ repoRoot, dryRun: true, interactive: true }, deps);
+
+    expect(seen).toEqual([{ version: "0.9.2", packageVersion: "0.9.2" }]);
+    expect(deps.output.join("")).toContain("Migration notices that apply to your projects:");
+  });
+
+  it("warns and continues when the migration notices cannot be evaluated", async () => {
+    const deps = fakeDeps(["n", "n", "n"], {
+      reportNotices: () => {
+        throw new Error("Invalid migration notice definitions");
+      },
+    });
+
+    await runUpdate({ repoRoot, dryRun: true, interactive: true }, deps);
+
+    const output = deps.output.join("");
+    expect(output).toContain(
+      "WARN: cannot evaluate migration notices: Invalid migration notice definitions",
+    );
+    expect(output).toContain("[dry-run] No files were changed.");
   });
 
   it("updates specdojo and installed companions keeping each spec form", async () => {

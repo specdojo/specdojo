@@ -1,0 +1,31 @@
+PJR-XDAY の作業は完了です。移行のお知らせを package で配り、当てはまる project に示して、その project の登録簿へ todo として 1 回だけ起票できるようにしました。追加したテストは単体・統合とも通っています。
+
+**仕組みの決めたこと**
+- **置き場と形:** お知らせは `templates/notices/<id>.yaml` に置き、`docs/specdojo/schemas/v1/notice.schema.yaml` で形を決めました。どちらの置き場もすでに `package.json` の `files` に入っているので、`files` は変えていません。
+- **判定:** ファイルやディレクトリの有無・設定のキーの有無を `all` / `any` で組む宣言的な条件だけです。コマンドを流す判定はありません。リポジトリの外を指すパスは止め、symlink は辿りません。
+- **起票済みの見分け:** 起票した個票の「入力」に `` `notice:<id>` `` の印を残します。印は作業ツリーの登録簿から探し、同期を使う project ではローカルの同期ブランチと、`git fetch` で取り込んだ追跡ブランチも見ます。移行を終えた project は判定に当てはまらなくなるので、示しません。
+- **コマンド名:** `specdojo notice list` / `notice apply` にしました。`register`・`routine`・`job` と同じ「単数の名詞＋動詞」の付け方に合わせています。`apply` は `register add --batch` の 1 回の記帳で起票し、`--dry-run` で起票の中身を示します。
+- **示す場所:** `doctor` では `[!!] notice <project-id>` の警告として出し、終了コードは変えません。`update` では上げた先の版のお知らせを、配ったファイルの確かめの後に出します。
+
+**最初のお知らせ `run-records-relocation`（0.14.0 以上）**
+- 当てはまる条件は、古い置き場（`exec/plans`・`results`・`evidence`）にファイルがあることです。
+- することは `migrate-run-records.js --project <id> --dry-run` から始める手順です。
+- 確かめ方は `exec validate --records-only` と、移せない記録が `missing` に出て古い置き場に残ることの説明です。
+- prj-0001 自身は当てはまらないこと（`does not apply`）を確かめました。
+
+**変えたファイル**
+- 新規: `src/notice/notice.ts`、`src/notice/command.ts`、`templates/notices/run-records-relocation.yaml`、`docs/specdojo/schemas/v1/notice.schema.yaml`、`tests/src/notice/notice.test.ts`、`tests/src/notice/notice.integration.test.ts`
+- 変更: `src/specdojo.ts`、`src/commands/doctor.ts`、`src/commands/update.ts`、`src/update/run.ts`、`tests/src/update/run.test.ts`
+- 文書: コマンドリファレンスに `18.1. 移行のお知らせ（notice）` と `doctor` の説明、`quick-start-guide.md` の版を上げる段落、個票の作業内容・対応結果・関連ドキュメント
+
+**検証**
+- executor で通したもの: 新しい単体テスト 69 件、統合テスト 6 件（示す・`--dry-run`・起票・2 回目は起票しない・当てはまらない project・同期ブランチ／追跡ブランチ）、変更ファイルへの ESLint とテストの型チェック、notice の schema 検証、`validate:history-links`、変更ファイルへの prettier と markdownlint。
+- 全体の `typecheck`・`lint:ts`・`test:unit`・`lint:md` などは、まだ流していません。親 runner の結果を正とします。
+
+**判断が要ること**
+- オーケストレーターの定義と skill `specdojo-onboarding` は保護された設定なので、変更していません。全文の案を個票の 5.3・5.4 と `handoff` に書いたので、承認をお願いします。
+- `CHANGELOG.md` は変えていません。書く事項（区分は「追加」）は個票の 5.5 にあります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"移行のお知らせの仕組みを実装した: notice.schema.yaml と templates/notices/run-records-relocation.yaml、specdojo notice list / apply（register add --batch で 1 回だけ起票、`--dry-run` 対応、`notice:<id>` の印で 2 回は起票しない）、doctor の警告と update の後の表示、単体・統合テスト、コマンドリファレンスと quick-start ガイド。個票の作業内容・対応結果（保護された設定の変更案と CHANGELOG に書く事項を含む）を更新した。","handoff":["保護された設定の変更案（承認の後に反映）: `.agents/specdojo-orchestrator.agent.md` の「セッションの始めと終わり」に、次の箇条を「始めるとき」の後へ足す（本文をバイト一致で保つ薄いラッパーと配る原本にも同じ変更が要る）。\n- 始めるとき（移行のお知らせ）: `npx specdojo doctor` を流す。担当する project の `[!!] notice <project-id>` の行があれば、`npx specdojo notice apply --project <project-id> --dry-run` で起票する todo の題・完了条件・作業内容を確かめ、「承認の聞き方」の順で起票を提案する。承認を得たら `--dry-run` を外し、`--by specdojo-orchestrator --commit` で起票する。起票済みのお知らせは `doctor` に出ないため、同じ提案を繰り返さない。ほかの project のお知らせは起票せず、出ていることだけを伝える。\n節全体の全文案は個票の対応結果「オーケストレーターの定義の変更案」にある。","保護された設定の変更案（承認の後に反映）: skill `specdojo-onboarding`（配る原本 `templates/agent-skills/specdojo-onboarding/SKILL.md` と `.agents/skills/specdojo-onboarding/SKILL.md`）の「1. 状況を読む（聞かない）」の箇条の最後に次を足す。\n- `npx specdojo doctor` の出力。`[!!] notice <project-id>` の行（版を上げた後の移行のお知らせ）があれば、手順 2 の前に、`npx specdojo notice apply --project <project-id> --dry-run` で示す起票の中身を添えて、todo として起票するかを聞く。承認を得てから `--dry-run` を外して `--commit` で起票する。\n節の全文案は個票の対応結果「skill `specdojo-onboarding` の変更案」にある。","CHANGELOG に書く事項（`CHANGELOG.md` は未変更）。区分: 追加。文案: `specdojo notice list` / `notice apply` を追加しました。版に付けて配る移行のお知らせ（`templates/notices/<id>.yaml`、形は `notice.schema.yaml`）のうち、設定の各 project に当てはまるものを、`specdojo update` の後と `specdojo doctor` が示します。`notice apply --project <id> --dry-run` で起票の中身を確かめ、自分の登録簿へ todo として起票できます。起票した個票に残す `notice:<id>` の印で、同じお知らせは 2 回は起票しません。判定はファイルやディレクトリの有無、設定のキーの有無といった宣言的な条件だけで、お知らせからコマンドを流すことはありません。最初のお知らせは、古い置き場（`execution/exec/plans`・`results`・`evidence`）の実行記録を `dist/migrations/migrate-run-records.js` で移す手順です（PJR-XDAY）。","決めたこと: コマンド名は `notice list` / `notice apply`（既存の単数名詞＋動詞の群に合わせた）。起票済みは個票の `notice:<id>` の印（作業ツリーの登録簿、同期を使う project ではローカルの同期ブランチと追跡ブランチも `git grep`）で、完了は判定に当てはまらなくなることで見分ける。`package.json` の `files` は既に `templates` と `docs/specdojo` を含むため変更不要。","既知の制約: 同期を使う project で、ほかの clone が起票した個票をまだ `git fetch` していないと、起票済みのお知らせがもう一度示されることがある（`git fetch` してから `notice apply` する）。登録簿の template は日本語固定のため、起票する個票の章名（完了条件・作業内容）も日本語で書いている。"],"validations":[{"command":"npx vitest run --config vitest.unit.config.ts tests/src/notice tests/src/update tests/src/commands/doctor.test.ts","status":"passed","summary":"69 tests passed (new notice unit tests, update notices hook, doctor)"},{"command":"npx vitest run --config vitest.integration.config.ts tests/src/notice","status":"passed","summary":"6 tests passed: show, dry-run, file once, no second filing, not-applicable project, sync and remote-tracking branch markers"},{"command":"npx eslint src/notice src/commands/doctor.ts src/commands/update.ts src/update/run.ts src/specdojo.ts tests/src/notice tests/src/update/run.test.ts","status":"passed","summary":"no lint errors on changed TypeScript files"},{"command":"npx tsc -p tsconfig.test.json --noEmit","status":"passed","summary":"no type errors in tests project"},{"command":"npm run validate:schema:file -- --schema docs/specdojo/schemas/v1/notice.schema.yaml --data templates/notices/run-records-relocation.yaml","status":"passed","summary":"templates/notices/run-records-relocation.yaml: valid"},{"command":"npm run validate:history-links","status":"passed","summary":"all history files valid including the PJR-XDAY ticket"},{"command":"npx prettier --check (changed files)","status":"passed","summary":"all changed ts/md/yaml files use Prettier code style"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-xday-migration-notices.md docs/ja/specdojo/references/command-reference.md docs/ja/specdojo/guides/quick-start-guide.md","status":"passed","summary":"0 issues"}]}
+</specdojo_executor_evidence>

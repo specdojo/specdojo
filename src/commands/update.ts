@@ -1,6 +1,8 @@
 import { createInterface } from "node:readline/promises";
 import type { Command } from "commander";
 import { specdojoRootDir } from "../shared/specdojo-config.js";
+import { evaluateRepositoryNotices } from "../notice/command.js";
+import { formatPendingNotices } from "../notice/notice.js";
 import { runUpdate } from "../update/run.js";
 import {
   materializePackage,
@@ -31,9 +33,10 @@ export function registerUpdateCommand(program: Command): void {
           ? createInterface({ input: process.stdin, output: process.stdout })
           : undefined;
       try {
+        const repoRoot = specdojoRootDir();
         await runUpdate(
           {
-            repoRoot: specdojoRootDir(),
+            repoRoot,
             to: opts.to,
             dryRun: !!opts.dryRun,
             interactive: opts.interactive !== false,
@@ -47,6 +50,8 @@ export function registerUpdateCommand(program: Command): void {
             runCommand,
             ask: (question) => (readline ? readline.question(question) : Promise.resolve("")),
             isInteractiveTerminal: readline !== undefined,
+            reportNotices: (packageRoot, version) =>
+              formatPendingNotices(evaluateRepositoryNotices(repoRoot, { packageRoot, version })),
           },
         );
       } catch (error) {
