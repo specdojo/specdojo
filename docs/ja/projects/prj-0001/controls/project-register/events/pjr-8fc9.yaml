@@ -41,3 +41,32 @@
     - field: derived_from
       from: ""
       to: '["PJR-R2R4"]'
+- v: 1
+  id: reg_0ad57a533cd14f69b6ccf96514269d82
+  ts: "2026-12-06T22:45:20Z"
+  action: start
+  actor: terra-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_6e5effa76686428f8160d2ffd9c32ffa
+- v: 1
+  id: reg_7f59eebdf8fa437b9cb31bf4ae247925
+  ts: "2026-12-06T22:46:49Z"
+  action: wait
+  actor: terra-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor reported incomplete: 移行ツールの実装と検証は未完了。個票・共通規約・運用メモを確認したが、成果物は変更していない。"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor reported incomplete: 移行ツールの実装と検証は未完了。個票・共通規約・運用メモを確認したが、成果物は変更していない。"
+  previous_event_id: reg_0ad57a533cd14f69b6ccf96514269d82
