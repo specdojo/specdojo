@@ -1,0 +1,32 @@
+監査を終え、結果を個票の対応結果に書きました。移す前に止めるべき不具合は見つかっていません。残りは PJR-S3PZ の作業表に行を足せば扱えるものです。
+
+## 監査の結果
+
+- **R2R4 の 46 件**: 直った 15 件、移すときの手順に入った 8 件、未対応 23 件です。
+  - 未対応のうち重さが高いのは 9 件（STR-04・URL-01・URL-02・URL-03・POL-01・POL-07・SEC-03・BRK-05・BRK-06）で、どれも時期は「移すとき」です。
+  - この 9 件は PJR-S3PZ の作業表にまだ行がありません。
+- **記録の置き場と名前**: ガイドの規則と、昔の形を読み続ける範囲に収まっています。合わないのは次の 4 run です。
+  - NAM-07 の項目 ID を繰り返す 1 run（195 文字）。PJR-S3PZ の作業 1 は `done` ですが残っています。
+  - 項目 ID が `T-...` の形でない `runs/schedule/stsd-register-entry/` の 3 run。
+- **新しい指摘**: 14 件（高 1・中 5・低 8）です。
+  - 高は NEW-01 です。`specdojo-specdojo` の試しは 3 コマンドだけで、`package.json`・`.gitignore`・hook・workflow・agent の設定を持たない形のままです。`exec run`・`grade run`・lint は確かめられていません。
+- **試しの結果**: `specdojo-cli` と `specdojo-vscode` に、分けた後に壊れる箇所は見つかりませんでした。ただし root には拡張を指す箇所が `tsconfig.json` のほかにも残っています（NEW-03）。
+
+## 変更ファイル
+
+- `docs/ja/projects/prj-0001/controls/project-register/pjr-6mvw-pre-split-reaudit-fable.md`: 作業内容の表（6 行すべて `done`）、対応結果（46 件の判定表、記録の置き場の表、置き場の一覧、試しから見た残り、新しい指摘、残課題）、関連ドキュメントを記入しました。
+- 成果物・コード・設定は変えていません。
+
+## 検証
+
+- 個票の Prettier 整形と markdownlint、`npm run validate:history-links`、`npm run validate:catalog` は通りました。
+- `npm run lint:md` は親の検証に任せています。
+
+## 申し送り
+
+- 作業用の `tmp/audit/a1.sh` と `/tmp/pjr6mvw-runs.txt` は、削除コマンドが承認待ちになり消せていません。
+- 確かめていないものは、`@specdojo/docs-lint`・`@specdojo/docs-site` の tarball の中身、`dist` を含めた root の tarball、文書サイトの外部リンクの生死、GitHub 側の設定です。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"R2R4 の 46 件を今の develop の実物で判定し（直った 15・手順に入った 8・未対応 23）、記録の置き場と名前、ソース・テスト・文書・設定の置き場、試しの結果から見た残り、新しい指摘 14 件（高 1・中 5・低 8）を個票の対応結果に書いた。監査だけで、個票のほかは変えていない。移す前に止めるべき不具合は見つからなかった。","handoff":["PJR-S3PZ の作業表に行が無い 16 件（STR-04・STR-06・URL-01・URL-02・URL-04・POL-01・POL-03・POL-04・POL-07・SEC-02・SEC-03・BRK-05・BRK-06・OTH-02・NEW-02・NEW-12）を作業表へ足すかを、利用者とオーケストレーターが決める。本項目は監査だけのため PJR-S3PZ の個票は変えていない。","未対応で重さが高いのは 9 件（STR-04 `tools/release/publish.mjs` の統合ブランチ固定、URL-01 `GITHUB_SOURCE`、URL-02 3 つの `package.json` の `repository`、URL-03 文書サイトの URL、POL-01 全件を流す CI、POL-07 ブランチの保護、SEC-03 下書きの取り出し方、BRK-05 Job の定義 4 件、BRK-06 `.devcontainer/` の固定パス）。どれも時期は移すとき。","NEW-01（高・移すとき）: `specdojo-specdojo` の試しは `docs/ja/projects`・`.specdojo`・`CLAUDE.md`・`AGENTS.md` だけで、`package.json`・`.gitignore`・`lefthook.yml`・workflow・agent の設定・lint の設定を持たない。PJR-S3PZ の作業 3 の下書きにこれらを置き、hook・`lint:md`・`exec run`・`grade run` を 1 回ずつ流してから作業 4 へ進むことを推す。","NEW-03（中・移すとき）: root に拡張を指す箇所が残る（`tsconfig.json` の references、`package.json` の `vscode:*`、`.github/dependabot.yml`、`.prettierignore`、`.gitignore`、`.devcontainer/`）。`tsconfig.json` を外さないと `specdojo-cli` の `npm run typecheck` が止まる。","NEW-14・NAM-07（中・移す前）: PJR-S3PZ の作業 1 は `done` だが、`runs/schedule/T-KATA-WAVE-6-PROJECT-pm-change-request-log-sample-060/` の下に項目 ID を繰り返す run が 1 件残る（195 文字）。PJR-S3PZ の入力の「長いパス 230 件」は今は 183 件。","利用者の決定が要るもの: URL-03（文書サイトの URL の方式）と NEW-10（個票 1 件にある個人のメールアドレスの形の文字列と、3 ファイル 7 か所の手元のホームのパスを、新しいリポジトリへそのまま持ち込むか）。","移した後でよい低の指摘（NAM-08・NAM-10・URL-05・POL-05・OTH-04・NEW-05〜NEW-09・NEW-11）を、まとめて 1 つの項目に起こすかを決める。","確かめていないもの: `@specdojo/docs-lint`・`@specdojo/docs-site` の tarball の中身、`dist` を含めた root の tarball、文書サイトの外部リンクの生死、GitHub 側の設定。","作業用の `tmp/audit/a1.sh`（worktree の `tmp/`、commit の対象外）と `/tmp/pjr6mvw-runs.txt` は、削除コマンドが承認待ちになり消せていない。"],"validations":[{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-6mvw-pre-split-reaudit-fable.md","status":"passed","summary":"個票を整形した"},{"command":"node packages/docs-lint/bin/specdojo-docs-lint.js markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-6mvw-pre-split-reaudit-fable.md","status":"passed","summary":"終了コード 0、指摘なし"},{"command":"npm run validate:history-links","status":"passed","summary":"終了コード 0、valid でない行は無い"},{"command":"npm run validate:catalog","status":"passed","summary":"終了コード 0、ERROR 0 件（既存の WARN のみ）"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-6MVW",
+  "run_id": "PJR-6MVW-20261206T234951Z-87ba5ebb",
+  "updated_at": "2026-12-06T23:59:47.063Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "fable-executor",
+      "attempts": 1,
+      "started_at": "2026-12-06T23:51:07.123Z",
+      "completed_at": "2026-12-06T23:59:21.958Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-6MVW/20261206T234951Z-87ba5ebb/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-06T23:59:27.246Z",
+      "completed_at": "2026-12-06T23:59:27.246Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-6MVW/20261206T234951Z-87ba5ebb/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "fable-executor",
+      "attempts": 1,
+      "started_at": "2026-12-06T23:50:19.461Z",
+      "completed_at": "2026-12-06T23:51:07.120Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "fable-executor",
+      "attempts": 1,
+      "started_at": "2026-12-06T23:59:27.258Z",
+      "completed_at": "2026-12-06T23:59:47.063Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-6MVW/20261206T234951Z-87ba5ebb/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-6MVW/20261206T234951Z-87ba5ebb/result.md"
+  }
+}
