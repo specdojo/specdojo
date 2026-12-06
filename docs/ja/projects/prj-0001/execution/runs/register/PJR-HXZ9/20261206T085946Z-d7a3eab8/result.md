@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-HXZ9/20261206T085946Z-d7a3eab8/plan.md
   started_at: "2026-12-06T08:59:53.039Z"
-  completed_at: "2026-12-06T09:15:40.382Z"
+  completed_at: "2026-12-06T09:23:32.724Z"
   agent: opus-executor
-  block_reason: "executor reported incomplete: run ID を `<項目の ID>-<UTC>-<識別子>` にそろえ（register は PJR-XXXX-、job は `<Job の定義の ID>-<予定の時刻>-<ハッシュ 12 桁>`）、Job の記録を runs/job/`<job-id>`/`<UTC>-<ハッシュ>`/ に置くようにした。昔の記録（小文字の `pjr-xxxx-`、J…"
+  block_reason: "executor reported incomplete: 前回の実装（register・job の run ID、Job の記録の配置、昔の記録の互換、schema、shorten-run-dirs の移行、prj-0001 の移行、ガイド、テスト）は worktree のまま残した。今回は個票を直し、対応結果に「据え置き・申し送り」として JBR-nightly-integration-tes…"
 ---
 
 # Edit Result

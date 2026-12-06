@@ -2,14 +2,14 @@
   "schema_version": 1,
   "task_id": "PJR-HXZ9",
   "run_id": "pjr-hxz9-20261206T085946Z-d7a3eab8",
-  "updated_at": "2026-12-06T09:15:40.378Z",
+  "updated_at": "2026-12-06T09:23:28.463Z",
   "stages": {
     "executor": {
       "status": "blocked",
       "actor": "opus-executor",
       "attempts": 1,
-      "started_at": "2026-12-06T09:00:57.595Z",
-      "completed_at": "2026-12-06T09:15:40.378Z",
+      "started_at": "2026-12-06T09:18:36.873Z",
+      "completed_at": "2026-12-06T09:23:28.463Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HXZ9/20261206T085946Z-d7a3eab8/evidence.json"
     },
     "reporter": {
@@ -19,18 +19,20 @@
       "started_at": null,
       "completed_at": null,
       "artifact_ref": null
-    },
-    "prepare": {
-      "status": "succeeded",
-      "actor": "opus-executor",
-      "attempts": 1,
-      "started_at": "2026-12-06T09:00:10.563Z",
-      "completed_at": "2026-12-06T09:00:57.593Z",
-      "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HXZ9/20261206T085946Z-d7a3eab8/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-HXZ9/20261206T085946Z-d7a3eab8/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-06T09:18:36.847Z",
+      "notes": [
+        "前回の変更は worktree に残っている。作り直さず、次の扱いで完了として報告する。",
+        "全件の test:unit・test:integration・typecheck は親 runner の検証で流すので、executor では流さなくてよい。",
+        "commit から外した JBR-nightly-integration-tests-21cc17f82b57 の記録は元の作業ツリーにだけあるため、統合の後にオーケストレーターが元の作業ツリーで移行の道具（--dry-run の後に本番）を流して新しい配置へ移し、commit する。その手順を個票の対応結果の「据え置き・申し送り」に書き、この完了条件はオーケストレーターが統合後に確かめるものとして扱う。"
+      ]
+    }
+  ]
 }
