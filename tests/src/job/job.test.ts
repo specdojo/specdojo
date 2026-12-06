@@ -268,6 +268,55 @@ afterEach(() => {
   delete process.env.SPECDOJO_PROJECT;
 });
 
+describe("Job repo", () => {
+  const job = (repo: unknown) => ({
+    id: "job-translate",
+    name: "Translate",
+    repo,
+    task: { mode: "edit", description: "translate {{repo}}", paths: ["core:docs/ja"] },
+    run: { idempotency_key: "{{job_id}}" },
+  });
+  const context = {
+    job_id: "job-translate",
+    project_id: "test",
+    specdojo: "specdojo",
+    scheduled_at: "2026-12-06T00:00:00.000Z",
+    inputs: {},
+    checkpoint: {},
+  };
+
+  it("keeps a repository name declared at the top level", () => {
+    const parsed = parseJobDefinition(job("core"), "job-translate.yaml");
+
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.job?.repo).toBe("core");
+  });
+
+  it("rejects a repo value that cannot be a repository name", () => {
+    const parsed = parseJobDefinition(job("../core"), "job-translate.yaml");
+
+    expect(parsed.job).toBeUndefined();
+    expect(parsed.errors).toContain(
+      "job-translate.yaml: repo must be a repository name declared in the project's repos",
+    );
+  });
+
+  it("expands repo and repo_root from the resolved repository", () => {
+    const actual = renderJobTemplate("{{repo}} at {{repo_root}}", {
+      ...context,
+      repo: { name: "core", root: "/work/core" },
+    });
+
+    expect(actual).toBe("core at /work/core");
+  });
+
+  it("refuses repo template values in a Job without repo", () => {
+    expect(() => renderJobTemplate("cd {{repo_root}}", context)).toThrow(
+      "Job template value repo_root requires the Job to declare repo",
+    );
+  });
+});
+
 describe("Job Definition", () => {
   it("validates id, task, inputs and idempotency key", () => {
     const parsed = parseJobDefinition(

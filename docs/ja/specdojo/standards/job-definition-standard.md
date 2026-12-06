@@ -116,26 +116,35 @@ Job Definition Standard
 
 例と routine / cron の接続は [[specdojo:job-sequence-guide|順次実行 Job の例]] を参照する。
 
+### 3.8. 調べるリポジトリと checkpoint
+
+- プロダクトがプロジェクトリポジトリと別のリポジトリにある場合、そのリポジトリを調べる Job は最上位の `repo` に `projects.<id>.repos` で宣言した名前を書く。リポジトリのパスを command や description に直接書かない。
+- `repo` を書いた Job では、`resolve: git_head` と `git_revision: true` の入力はそのリポジトリの Git で解決し、`{{repo}}`（名前）と `{{repo_root}}`（ルートの絶対パス）を template で参照できる。宣言のない名前、手元に無いリポジトリは Run を作る前に誤りにする。`repo` を書かない Job で `{{repo}}` を参照しても誤りにする。
+- Run は調べたリポジトリを `repo` に記録し、checkpoint はそのリポジトリに属する。Job の `repo` と最新の checkpoint のリポジトリが違う場合、Run を作らずに止める。古い revision を別のリポジトリで読み替えたり、入力の既定値から始め直したりして未処理の分を落とさないためである。
+- リポジトリを移した Job は `specdojo job checkpoint seed` で新しい checkpoint を記録してから再開する。移す前の checkpoint から未処理の分を引き継ぐ場合は `--carry-from <旧リポジトリ>` を付ける。新しい側の基点の tree の `task.paths`（`<repo>:` を外した部分）を旧 checkpoint の内容に置き換えた親なしの commit を作り、それを checkpoint の revision にする。次の Run の差分は、旧 checkpoint から移した時点までの変更と、その後の新しい側の変更を合わせたものになる。
+- 定期の grade の Job は、`grade list` が出すパス（宣言したリポジトリの文書は `../<repo>/...`）をそのまま `--path` に渡す。種別などでパスを絞る場合は、利用リポジトリのパスと `../<repo>/` で始まるパスの両方を通す。
+
 ## 4. 値制約・判定基準
 
-| 項目                     | 必須 | 判定基準                                                                        |
-| ------------------------ | ---- | ------------------------------------------------------------------------------- |
-| `id`                     | ○    | `job-<slug>` 形式で、ファイル名の拡張子を除いた部分と一致する                   |
-| `task.mode`              | ○    | `edit` / `review` / `command`                                                   |
-| `task.description`       | 条件 | `edit` / `review` で必須。決定論的手順の列挙を含まない                          |
-| `task.command`           | 条件 | `command` で `task.steps` といずれか一方が必須。入力展開後も非空                |
-| `task.steps`             | 条件 | `command` の順次実行。第3.7節に従う                                             |
-| `task.partial_exit_code` | 任意 | `command` だけで使用する1〜255の終了コード。明示した値だけを`partial`とする     |
-| `task.precondition`      | 任意 | `command` と `empty-output` または 0〜255 の終了コードを指定                    |
-| `task.analysis`          | 任意 | command 結果の判断が必要な場合だけ agent と description を指定                  |
-| `task.targets` `paths`   | 条件 | `edit` / `review` はいずれか必須。`command` では任意                            |
-| `task.agent.executor`    | 任意 | `.specdojo/agent-members.yaml` の nickname 書式（`^[a-z0-9][a-z0-9_-]{0,62}$`） |
-| `task.agent.reporter`    | 任意 | 同上。executor が result を書かない構成では必須                                 |
-| `task.review`            | 任意 | mapping。存在すれば統合前 review の宣言。`agent` 以外のキーを持たない           |
-| `task.review.agent`      | 任意 | `executor` 必須・`reporter` 任意。書式は `task.agent` と同じ nickname 書式      |
-| `inputs.*.enum`          | 任意 | scalar の値または list の各要素に対する非空の許容値集合                         |
-| `minimum` / `maximum`    | 任意 | integer input だけに指定でき、`minimum <= maximum`                              |
-| `run.idempotency_key`    | ○    | 空文字へ解決されず、同じ論理実行を一意に判別できる                              |
+| 項目                     | 必須 | 判定基準                                                                              |
+| ------------------------ | ---- | ------------------------------------------------------------------------------------- |
+| `id`                     | ○    | `job-<slug>` 形式で、ファイル名の拡張子を除いた部分と一致する                         |
+| `repo`                   | 任意 | `projects.<id>.repos` で宣言したリポジトリ名。「調べるリポジトリと checkpoint」に従う |
+| `task.mode`              | ○    | `edit` / `review` / `command`                                                         |
+| `task.description`       | 条件 | `edit` / `review` で必須。決定論的手順の列挙を含まない                                |
+| `task.command`           | 条件 | `command` で `task.steps` といずれか一方が必須。入力展開後も非空                      |
+| `task.steps`             | 条件 | `command` の順次実行。第3.7節に従う                                                   |
+| `task.partial_exit_code` | 任意 | `command` だけで使用する1〜255の終了コード。明示した値だけを`partial`とする           |
+| `task.precondition`      | 任意 | `command` と `empty-output` または 0〜255 の終了コードを指定                          |
+| `task.analysis`          | 任意 | command 結果の判断が必要な場合だけ agent と description を指定                        |
+| `task.targets` `paths`   | 条件 | `edit` / `review` はいずれか必須。`command` では任意                                  |
+| `task.agent.executor`    | 任意 | `.specdojo/agent-members.yaml` の nickname 書式（`^[a-z0-9][a-z0-9_-]{0,62}$`）       |
+| `task.agent.reporter`    | 任意 | 同上。executor が result を書かない構成では必須                                       |
+| `task.review`            | 任意 | mapping。存在すれば統合前 review の宣言。`agent` 以外のキーを持たない                 |
+| `task.review.agent`      | 任意 | `executor` 必須・`reporter` 任意。書式は `task.agent` と同じ nickname 書式            |
+| `inputs.*.enum`          | 任意 | scalar の値または list の各要素に対する非空の許容値集合                               |
+| `minimum` / `maximum`    | 任意 | integer input だけに指定でき、`minimum <= maximum`                                    |
+| `run.idempotency_key`    | ○    | 空文字へ解決されず、同じ論理実行を一意に判別できる                                    |
 
 ## 5. 記述例
 

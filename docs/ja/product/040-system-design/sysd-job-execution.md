@@ -247,6 +247,8 @@ routineはJobごとに次の方針を指定できるようにする。
 
 checkpointはRun開始時ではなく成功確定時に更新する。失敗時は前回成功値を維持し、次回またはretryで同じ範囲を再処理する。更新はRun結果と同じ排他境界で行い、「成果物更新済みだがcheckpoint未更新」などの不整合を検出可能にする。
 
+Job が最上位の `repo` で `repos` のリポジトリを宣言すると、revision の入力はそのリポジトリで解決し、Run と checkpoint はそのリポジトリを記録する。checkpoint のリポジトリが Job の `repo` と違う場合は Run を作らない。リポジトリを移した Job は `job checkpoint seed` で新しい側の checkpoint を記録する。`--carry-from` では、新しい側の基点の tree の `task.paths` を旧 checkpoint の内容に置き換えた親なしの commit を checkpoint にし、旧 checkpoint から移した時点までの未処理の変更を次の Run の差分に残す。seed は `execution/jobs/seeds/` に置き、成功した Run と同じく時刻の新しいものを最新の checkpoint とする。
+
 ## 6. ユースケース
 
 ### 6.1. 週報作成
@@ -347,6 +349,7 @@ projects/<prj-id>/
 └─ execution/
    └─ jobs/
       ├─ runs/                    # 解決済み入力・task・状態
+      ├─ seeds/                   # job checkpoint seed で記録した checkpoint
       └─ generated/
          └─ job-state.json        # Job別checkpointの派生ビュー
 ```

@@ -78,6 +78,16 @@ describe("renderNightlyIntegrationReport", () => {
     expect(actual).toContain("| `tests/a.integration.test.ts` | a breaks \\| pipe ");
   });
 
+  it("names the declared repository whose suite ran only when one is given", () => {
+    const product = renderNightlyIntegrationReport({ ...base, exitCode: 0, repo: "cli" });
+    const project = renderNightlyIntegrationReport({ ...base, exitCode: 0 });
+
+    expect(product).toContain(
+      "- コマンド: `npm run test:integration`\n- 対象のリポジトリ: `cli`\n",
+    );
+    expect(project).not.toContain("対象のリポジトリ");
+  });
+
   it.each([1, 2, 3, 4])("preserves %i backslashes before each pipe in a failure cell", (count) => {
     const value = `${"\\".repeat(count)}|first ${"\\".repeat(count)}|second`;
     const actual = renderNightlyIntegrationReport({

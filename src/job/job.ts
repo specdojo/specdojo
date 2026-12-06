@@ -39,6 +39,16 @@ import {
   type MaterializedJobRun,
 } from "./definition.js";
 import { jobNoopDirectory, localJobNoopPath } from "./noop.js";
+import { resolveJobRepository, type JobRepository } from "./repository.js";
+import {
+  buildCarryOverSnapshot,
+  jobCheckpointRevisionKeys,
+  loadJobCheckpointSeeds,
+  resolveCommit,
+  writeJobCheckpointSeed,
+  type JobCheckpointCarryOver,
+  type JobCheckpointSeed,
+} from "./checkpoint-seed.js";
 
 export {
   jobCommandText,
@@ -55,6 +65,9 @@ export {
   resolveJobPaths,
   resolveJobReviewAgentNominations,
 } from "./definition.js";
+export { resolveJobRepository } from "./repository.js";
+export type { JobRepository } from "./repository.js";
+export type { JobCheckpointCarryOver, JobCheckpointSeed } from "./checkpoint-seed.js";
 export type {
   JobCommandStepDefinition,
   JobStepResult,
@@ -100,6 +113,7 @@ export function deriveJobState(paths: JobPaths): JobStateFile {
           checkpoint: run.checkpoint_after,
           last_run_id: run.run_id,
           updated_at: run.updated_at,
+          ...(run.repo ? { repo: run.repo } : {}),
         };
       }
     } catch {
@@ -107,13 +121,50 @@ export function deriveJobState(paths: JobPaths): JobStateFile {
       // checkpoints that can still be derived from other valid history entries.
     }
   }
+  // An operator seed acts like a succeeded Run at its time, so a later Run still advances past it.
+  for (const seed of loadJobCheckpointSeeds(paths.executionPath)) {
+    const current = state.jobs[seed.job_id];
+    if (!current || current.updated_at < seed.seeded_at) {
+      state.jobs[seed.job_id] = {
+        checkpoint: seed.checkpoint,
+        last_run_id: seed.seed_id,
+        updated_at: seed.seeded_at,
+        ...(seed.repo ? { repo: seed.repo } : {}),
+      };
+    }
+  }
   return state;
+}
+
+function describeRepository(repo: string | undefined): string {
+  return repo ? `repository "${repo}"` : "the project repository";
+}
+
+/**
+ * Refuses a checkpoint recorded for another repository. Its revisions do not identify commits of
+ * the repository the Job now examines, and silently restarting from the input default would
+ * drop the changes the old checkpoint had not processed.
+ */
+export function assertJobCheckpointRepository(
+  definition: Pick<JobDefinition, "id" | "checkpoint">,
+  entry: JobStateFile["jobs"][string] | undefined,
+  repo: JobRepository | undefined,
+): void {
+  if (!definition.checkpoint || !entry) return;
+  if ((entry.repo ?? undefined) === (repo?.name ?? undefined)) return;
+  throw new Error(
+    `${definition.id}: the checkpoint (${entry.last_run_id}) was recorded for ${describeRepository(entry.repo)}, ` +
+      `but the Job now examines ${describeRepository(repo?.name)}. ` +
+      `Carry it over with \`specdojo job checkpoint seed ${definition.id} --carry-from <old-repository>\` ` +
+      `or start fresh with \`specdojo job checkpoint seed ${definition.id} --revision <revision>\``,
+  );
 }
 
 function resolveInputs(
   definition: JobDefinition,
   raw: Record<string, string>,
   checkpoint: Record<string, unknown>,
+  gitRoot: string,
 ): Record<string, unknown> {
   const definitions = definition.inputs ?? {};
   for (const key of Object.keys(raw)) {
@@ -126,11 +177,12 @@ function resolveInputs(
       value = getPath(checkpoint, input.from_checkpoint);
     if (value === undefined && input.resolve === "git_head") {
       const result = spawnSync("git", ["rev-parse", "HEAD"], {
-        cwd: specdojoRootDir(),
+        cwd: gitRoot,
         encoding: "utf8",
         env: gitEnvironment(),
       });
-      if (result.status !== 0) throw new Error(`Unable to resolve git HEAD for input ${key}`);
+      if (result.status !== 0)
+        throw new Error(`Unable to resolve git HEAD for input ${key} in ${gitRoot}`);
       value = result.stdout.trim();
     }
     if (value === undefined && input.default !== undefined) value = input.default;
@@ -143,13 +195,19 @@ function resolveInputs(
     if (input.git_revision) {
       if (input.type !== "string")
         throw new Error(`Input ${key} with git_revision must be a string`);
-      const result = spawnSync("git", ["rev-parse", String(parsed)], {
-        cwd: specdojoRootDir(),
-        encoding: "utf8",
-        env: gitEnvironment(),
-      });
+      const result = spawnSync(
+        "git",
+        ["rev-parse", "--verify", "--quiet", `${String(parsed)}^{commit}`],
+        {
+          cwd: gitRoot,
+          encoding: "utf8",
+          env: gitEnvironment(),
+        },
+      );
       if (result.status !== 0)
-        throw new Error(`Unable to resolve git revision for input ${key}: ${parsed}`);
+        throw new Error(
+          `Unable to resolve git revision for input ${key}: ${parsed} (in ${gitRoot})`,
+        );
       values[key] = result.stdout.trim();
     } else {
       values[key] = parsed;
@@ -481,11 +539,19 @@ export async function materializeJobRun(opts: {
 }): Promise<MaterializedJobRun> {
   const paths = resolveJobPaths(opts.projectId);
   const definition = loadJobDefinition(paths, opts.jobId);
-  const checkpoint = jobCheckpoint(paths, definition.id);
+  const repo = resolveJobRepository(paths, definition);
+  const checkpointEntry = deriveJobState(paths).jobs[definition.id];
+  assertJobCheckpointRepository(definition, checkpointEntry, repo);
+  const checkpoint = checkpointEntry?.checkpoint ?? {};
   const scheduledAt = opts.scheduledAt
     ? new Date(opts.scheduledAt).toISOString()
     : new Date().toISOString();
-  const inputs = resolveInputs(definition, parseJobInputs(opts.inputs), checkpoint);
+  const inputs = resolveInputs(
+    definition,
+    parseJobInputs(opts.inputs),
+    checkpoint,
+    repo?.root ?? paths.rootDir,
+  );
   const identityContext = {
     job_id: definition.id,
     project_id: paths.projectId,
@@ -493,6 +559,7 @@ export async function materializeJobRun(opts: {
     scheduled_at: scheduledAt,
     inputs,
     checkpoint,
+    ...(repo ? { repo } : {}),
   };
   const idempotencyKey = renderJobTemplate(definition.run.idempotency_key, identityContext);
   if (!idempotencyKey.trim())
@@ -572,6 +639,7 @@ export async function materializeJobRun(opts: {
       inputs,
       task,
       checkpoint_before: checkpoint,
+      ...(repo ? { repo: repo.name } : {}),
       plan_ref: recordRef(
         paths.executionPath,
         taskRecordPaths(paths.executionPath, runId, runId, "job").plan,
@@ -671,6 +739,9 @@ export function completeJobRun(opts: {
       scheduled_at: record.scheduled_at,
       inputs: record.inputs,
       checkpoint: record.checkpoint_before,
+      ...(record.repo
+        ? { repo: resolveJobRepository(paths, { id: definition.id, repo: record.repo }) }
+        : {}),
     };
     checkpointAfter = Object.fromEntries(
       Object.entries(definition.checkpoint.values).map(([key, value]) => [
@@ -693,11 +764,121 @@ export function completeJobRun(opts: {
       checkpoint: checkpointAfter,
       last_run_id: record.run_id,
       updated_at: completedAt,
+      ...(record.repo ? { repo: record.repo } : {}),
     };
     mkdirSync(resolve(paths.statePath, ".."), { recursive: true });
     writeJson(paths.statePath, state);
   }
   return updated;
+}
+
+export type SeedJobCheckpointOptions = {
+  projectId?: string;
+  jobId: string;
+  /** Revision of the examined repository the new checkpoint starts from (default HEAD). */
+  revision?: string;
+  /** Root of the repository the current checkpoint revisions belong to (the old repository). */
+  carryFrom?: string;
+  /** Old checkpoint revision; defaults to the value in the current checkpoint. */
+  carryRevision?: string;
+  /** Paths whose unprocessed changes are carried over; defaults to the Job's task.paths. */
+  paths?: string[];
+  reason?: string;
+  dryRun?: boolean;
+  now?: Date;
+};
+
+function carryOverPaths(definition: JobDefinition, repo: JobRepository | undefined): string[] {
+  return (definition.task.paths ?? []).flatMap((value) => {
+    const colon = value.indexOf(":");
+    if (colon < 0) return repo ? [] : [value];
+    return repo && value.slice(0, colon) === repo.name ? [value.slice(colon + 1)] : [];
+  });
+}
+
+/**
+ * Records a checkpoint for the repository the Job now examines. With `carryFrom`, each revision
+ * key is set to a snapshot commit built from the old checkpoint, so the next Run's diff covers the
+ * changes the old checkpoint had not processed. Without it the checkpoint starts at `revision`.
+ */
+export function seedJobCheckpoint(opts: SeedJobCheckpointOptions): {
+  seed: JobCheckpointSeed;
+  seedPath?: string;
+} {
+  const paths = resolveJobPaths(opts.projectId);
+  const definition = loadJobDefinition(paths, opts.jobId);
+  if (!definition.checkpoint) throw new Error(`${definition.id} does not declare a checkpoint`);
+  const keys = jobCheckpointRevisionKeys(definition);
+  if (keys.length === 0) {
+    throw new Error(
+      `${definition.id} has no input that reads a Git revision from the checkpoint (from_checkpoint with git_revision)`,
+    );
+  }
+  const repo = resolveJobRepository(paths, definition);
+  const targetRoot = repo?.root ?? paths.rootDir;
+  const base = resolveCommit(targetRoot, opts.revision ?? "HEAD", "revision");
+  const current = deriveJobState(paths).jobs[definition.id];
+  const checkpoint: Record<string, string> = {};
+  for (const [key, value] of Object.entries(current?.checkpoint ?? {}))
+    if (typeof value === "string") checkpoint[key] = value;
+  const carryOver: JobCheckpointCarryOver[] = [];
+  for (const key of keys) {
+    if (!opts.carryFrom) {
+      checkpoint[key] = base;
+      continue;
+    }
+    const oldRevision = opts.carryRevision ?? current?.checkpoint[key];
+    if (typeof oldRevision !== "string" || !oldRevision) {
+      throw new Error(
+        `${definition.id}: no checkpoint value ${key} to carry over; pass --carry-revision`,
+      );
+    }
+    const sourceRoot = resolve(opts.carryFrom);
+    const sourceRevision = resolveCommit(sourceRoot, oldRevision, `checkpoint ${key}`);
+    const carryPaths = opts.paths?.length ? opts.paths : carryOverPaths(definition, repo);
+    if (carryPaths.length === 0) {
+      throw new Error(
+        `${definition.id}: carry-over needs --path or task.paths in the examined repository`,
+      );
+    }
+    const snapshot = opts.dryRun
+      ? "(dry-run)"
+      : buildCarryOverSnapshot({
+          jobId: definition.id,
+          key,
+          sourceRoot,
+          sourceRevision,
+          targetRoot,
+          baseRevision: base,
+          paths: carryPaths,
+        });
+    checkpoint[key] = snapshot;
+    carryOver.push({
+      key,
+      source_repository: sourceRoot,
+      source_revision: sourceRevision,
+      base_revision: base,
+      snapshot_revision: snapshot,
+      paths: carryPaths,
+    });
+  }
+  const seededAt = (opts.now ?? new Date()).toISOString();
+  const seed: JobCheckpointSeed = {
+    version: 1,
+    seed_id: `${definition.id}-${seededAt.replace(/[-:.]/g, "")}`,
+    job_id: definition.id,
+    project_id: paths.projectId,
+    ...(repo ? { repo: repo.name } : {}),
+    seeded_at: seededAt,
+    ...(opts.reason ? { reason: opts.reason } : {}),
+    checkpoint,
+    ...(carryOver.length ? { carry_over: carryOver } : {}),
+  };
+  if (opts.dryRun) return { seed };
+  const seedPath = writeJobCheckpointSeed(paths.executionPath, seed);
+  mkdirSync(resolve(paths.statePath, ".."), { recursive: true });
+  writeJson(paths.statePath, deriveJobState(paths));
+  return { seed, seedPath };
 }
 
 /** Persist each step immediately so a stopped runner retains its last known progress. */
@@ -746,6 +927,83 @@ export function registerJobCommands(program: Command): void {
         process.exitCode = 1;
       }
     });
+
+  const checkpointCommand = command
+    .command("checkpoint")
+    .description("Show or seed the checkpoint a Job resumes from");
+
+  checkpointCommand
+    .command("show <jobId>")
+    .description("Print the current checkpoint and the repository it belongs to")
+    .option("--project <projectId>", "Project id")
+    .action((jobId: string, opts: { project?: string }) => {
+      try {
+        const paths = resolveJobPaths(opts.project);
+        const definition = loadJobDefinition(paths, jobId);
+        const entry = deriveJobState(paths).jobs[definition.id];
+        const shown = {
+          job_id: definition.id,
+          repo: definition.repo ?? null,
+          checkpoint_repo: entry ? (entry.repo ?? null) : null,
+          source: entry?.last_run_id ?? null,
+          checkpoint: entry?.checkpoint ?? {},
+        };
+        process.stdout.write(`${JSON.stringify(shown, null, 2)}\n`);
+      } catch (error) {
+        process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+        process.exitCode = 1;
+      }
+    });
+
+  checkpointCommand
+    .command("seed <jobId>")
+    .description("Record a checkpoint for the repository the Job examines")
+    .option("--project <projectId>", "Project id")
+    .option("--revision <revision>", "Revision of the examined repository to start from", "HEAD")
+    .option(
+      "--carry-from <path>",
+      "Old repository holding the current checkpoint revision; carries its unprocessed changes",
+    )
+    .option("--carry-revision <revision>", "Old checkpoint revision (default: current checkpoint)")
+    .option(
+      "--path <path>",
+      "Path to carry over (repeatable; default: task.paths)",
+      (value: string, previous: string[] = []) => [...previous, value],
+    )
+    .option("--reason <text>", "Reason recorded with the seed")
+    .option("--dry-run", "Print the seed without writing it", false)
+    .action(
+      (
+        jobId: string,
+        opts: {
+          project?: string;
+          revision?: string;
+          carryFrom?: string;
+          carryRevision?: string;
+          path?: string[];
+          reason?: string;
+          dryRun?: boolean;
+        },
+      ) => {
+        try {
+          const { seed, seedPath } = seedJobCheckpoint({
+            ...(opts.project ? { projectId: opts.project } : {}),
+            jobId,
+            ...(opts.revision ? { revision: opts.revision } : {}),
+            ...(opts.carryFrom ? { carryFrom: opts.carryFrom } : {}),
+            ...(opts.carryRevision ? { carryRevision: opts.carryRevision } : {}),
+            ...(opts.path?.length ? { paths: opts.path } : {}),
+            ...(opts.reason ? { reason: opts.reason } : {}),
+            dryRun: opts.dryRun === true,
+          });
+          process.stdout.write(`${JSON.stringify(seed, null, 2)}\n`);
+          if (seedPath) process.stdout.write(`seed: ${repoRelative(seedPath)}\n`);
+        } catch (error) {
+          process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+          process.exitCode = 1;
+        }
+      },
+    );
 
   command
     .command("list")

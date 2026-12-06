@@ -84,8 +84,10 @@ task:
           fi
         fi
       )
+      # 種別の絞り込みは、利用リポジトリの型（docs/ja/specdojo/…）と、repos で宣言した本体の
+      # 作業版の型（grade list が出す ../<repo>/docs/ja/specdojo/…）の両方を通す（PJR-4GAB）。
       printf '%s\n' "$selection" | LC_ALL=C sort -u | awk -v kind="{{inputs.kind}}" -v limit="{{inputs.limit}}" '
-        NF && (kind == "all" || index($0, "docs/ja/specdojo/" kind "s/") == 1) {
+        NF && (kind == "all" || $0 ~ ("^(\\.\\./[^/]+/)?docs/ja/specdojo/" kind "s/")) {
           if (limit == 0 || selected < limit) {
             print
             selected++
@@ -140,7 +142,7 @@ task:
         fi
       ) || exit 1
       printf '%s\n' "$selection" | LC_ALL=C sort -u | awk -v kind="{{inputs.kind}}" -v limit="{{inputs.limit}}" '
-        NF && (kind == "all" || index($0, "docs/ja/specdojo/" kind "s/") == 1) && (limit == 0 || selected < limit) {
+        NF && (kind == "all" || $0 ~ ("^(\\.\\./[^/]+/)?docs/ja/specdojo/" kind "s/")) && (limit == 0 || selected < limit) {
           print
           selected++
         }
@@ -211,4 +213,4 @@ task:
       reporter: claude-reporter
 run:
   # scheduled_at は routine の論理実行枠を表す。同じ枠の再試行は同じ Run、次の枠は別 Run にする。
-  idempotency_key: "{{job_id}}:command-v10:{{scheduled_at}}:{{inputs.kind}}:{{inputs.limit}}:{{inputs.dependency_changed}}:{{inputs.rulebook_changed}}:{{inputs.unreviewed}}:{{inputs.changed_only}}:{{inputs.ungraded}}:{{inputs.incomplete}}:{{inputs.rubric_outdated}}"
+  idempotency_key: "{{job_id}}:command-v11:{{scheduled_at}}:{{inputs.kind}}:{{inputs.limit}}:{{inputs.dependency_changed}}:{{inputs.rulebook_changed}}:{{inputs.unreviewed}}:{{inputs.changed_only}}:{{inputs.ungraded}}:{{inputs.incomplete}}:{{inputs.rubric_outdated}}"

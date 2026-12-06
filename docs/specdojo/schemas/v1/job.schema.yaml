@@ -12,6 +12,13 @@ properties:
     minLength: 1
   description:
     type: string
+  repo:
+    description: >-
+      Name of a repository declared in the project's repos. Git revision inputs resolve there,
+      {{repo}} and {{repo_root}} expand to it, and the checkpoint is bound to it. Omit for the
+      project repository.
+    type: string
+    pattern: "^[a-z0-9-]+$"
   inputs:
     type: object
     propertyNames:

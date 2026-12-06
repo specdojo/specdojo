@@ -55,6 +55,10 @@ properties:
     type: object
   checkpoint_after:
     type: object
+  repo:
+    description: Declared repository the Run examined; absent for the project repository.
+    type: string
+    pattern: "^[a-z0-9-]+$"
   plan_ref:
     type: string
     minLength: 1
