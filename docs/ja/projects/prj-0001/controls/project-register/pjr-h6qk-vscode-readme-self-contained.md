@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: easy
   owner: DEV
@@ -38,14 +38,21 @@ PJR-4KJE（移す前の下書きの監査）の No.8 の一部（Fable AUD-08・
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                             | 担当 | 状態 | メモ                                                                            |
+| --- | -------------------------------------------------------------------------------- | ---- | ---- | ------------------------------------------------------------------------------- |
+| 1   | 拡張 README の導入手順を拡張のディレクトリで完結させる                           | DEV  | done | `npm ci` → `compile` → `test` → `package` → VSIX 導入。Node・VS Code の版を追記 |
+| 2   | `npx vsce package` を `npm run package` へ、wikilink を文書サイトの URL へ替える | DEV  | done | `https://docs.specdojo.org/`                                                    |
+| 3   | docs-editing-guide の拡張導入手順をそろえる                                      | DEV  | done | `cd` をやめ、拡張のディレクトリで完結する形にした                               |
+| 4   | `reinstall`・`rebuild` の版読み取り案を書く                                      | DEV  | done | 対応結果と `handoff` に記載。反映はオーケストレーター                           |
+| 5   | `npm run format:check`（拡張）を確かめる                                         | DEV  | done | 通過。`npm run lint:md` は親の検証                                              |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `packages/vscode-specdojo/README.md`: 導入を拡張のディレクトリで完結する手順にし、必要な版（Node 22.17 以上、VS Code 1.85 以上）を追記した。`npx vsce package` は `npm run package` に、wikilink は文書サイトの URL に替えた。
+- `docs/ja/specdojo/guides/docs-editing-guide.md`: 拡張の導入を `packages/vscode-specdojo` に移ってから実行する形にそろえた。
+- 拡張の `package.json` に `engines.node` は無いため、Node の版は本体の `engines.node`（`>=22.17`）に合わせた。
+- 残課題（オーケストレーターが反映）: `reinstall`・`rebuild` は VSIX 名が `0.1.0` 決め打ちである。`reinstall` は `code --uninstall-extension specdojo.vscode-specdojo; code --install-extension "vscode-specdojo-$npm_package_version.vsix"` のように `$npm_package_version` を使う形にする。`rebuild` も同様にする。`$npm_package_version` は Windows の cmd では使えないため、そこが要るなら小さな Node スクリプトで版を読む。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `PJR-4KJE`（移す前の下書きの監査）
