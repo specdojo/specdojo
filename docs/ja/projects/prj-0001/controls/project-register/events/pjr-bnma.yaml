@@ -57,3 +57,29 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_c6985a531c86419fb53e51c9d0bebf8d
+- v: 1
+  id: reg_b4700549c27a4b128abce300588c4a8f
+  ts: "2026-12-07T00:00:45Z"
+  action: start
+  actor: sol-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_e4ec93e3e12145cca62cf8ae92d5cd03
+- v: 1
+  id: reg_0a0be3cbd76a4c7da8ad9f86c0a09ffb
+  ts: "2026-12-07T00:21:37Z"
+  action: review
+  actor: sol-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_b4700549c27a4b128abce300588c4a8f
