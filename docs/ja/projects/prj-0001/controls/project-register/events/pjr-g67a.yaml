@@ -256,3 +256,16 @@
       from: "resumed executor target path is absent from the cumulative worktree diff: packages/vscode-specdojo/LICENSE (packages/vscode-specdojo/LICENSE); specdojo exec run --register PJR-G67A --worktree --resume…"
       to: "-"
   previous_event_id: reg_e895f86dfc584e9a9b1c7651e0b2c529
+- v: 1
+  id: reg_ae190899ed7e4abb8fb077506a7c2ecd
+  ts: "2026-12-07T13:51:06Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_7da6dc093eab49f39a17990ed1ea7d0b
