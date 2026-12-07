@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-v0m7-catalog-build-repo-paths
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-07T21:31:49Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-07T22:16:38Z"
+  conclusion: buildCatalog が catalog validate と同じ repo の文脈と repoRoot を validateDctDoc に渡すようにし、repos に宣言した `<repo>`:`<path>` を catalog build でエラーにしない。生成物はパスをコード表記で出すため壊れない
   derived_from:
     - PJR-S3PZ
     - PJR-VNK4
