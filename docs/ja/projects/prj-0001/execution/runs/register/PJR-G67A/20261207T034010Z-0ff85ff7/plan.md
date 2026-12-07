@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-07T03:49:48.976Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- オーケストレーターが worktree の packages/vscode-specdojo で検査を流した。npm run compile と npm run lint は通った。npm test は tsc -p tsconfig.test.json の段で次の 2 件の型エラーで止まった。test/chat.test.ts(219,39) error TS2554 Expected 2 arguments, but got 5。test/chat.test.ts(238,21) error TS2352 Conversion of type '{ fence?: undefined; }' to type '{ fence: ... }' may be a mistake（unknown を経由するか、代役オブジェクトの型を合わせる）。npm run format:check は test/chat.test.ts の整形の差分を 1 件出した。この 3 つを直す。npm を流せない場合は、直した後の検査はオーケストレーターが流すと result に書き、完了として報告してよい。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`
