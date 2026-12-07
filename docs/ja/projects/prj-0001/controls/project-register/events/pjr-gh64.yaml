@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-BNMA"]'
+- v: 1
+  id: reg_081be4a348d94e5286dbbdebedb65176
+  ts: "2026-12-07T03:38:59Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_149528d939c148b88b081fc83dde171a
