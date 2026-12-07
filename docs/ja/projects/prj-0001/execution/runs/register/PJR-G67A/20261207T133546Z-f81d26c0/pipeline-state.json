@@ -2,35 +2,35 @@
   "schema_version": 1,
   "task_id": "PJR-G67A",
   "run_id": "PJR-G67A-20261207T133546Z-f81d26c0",
-  "updated_at": "2026-12-07T13:39:35.816Z",
+  "updated_at": "2026-12-07T13:44:34.013Z",
   "stages": {
     "executor": {
-      "status": "succeeded",
+      "status": "blocked",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-07T13:37:15.988Z",
-      "completed_at": "2026-12-07T13:37:39.353Z",
+      "started_at": "2026-12-07T13:44:25.277Z",
+      "completed_at": "2026-12-07T13:44:34.013Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T133546Z-f81d26c0/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "pending",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-07T13:39:27.999Z",
-      "completed_at": "2026-12-07T13:39:35.816Z",
-      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T133546Z-f81d26c0/result.md"
-    },
-    "prepare": {
-      "status": "succeeded",
-      "actor": "sonnet-executor",
-      "attempts": 1,
-      "started_at": "2026-12-07T13:36:25.707Z",
-      "completed_at": "2026-12-07T13:37:15.984Z",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
       "artifact_ref": null
     }
   },
   "artifacts": {
     "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T133546Z-f81d26c0/plan.md",
     "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T133546Z-f81d26c0/result.md"
-  }
+  },
+  "resume_notes": [
+    {
+      "at": "2026-12-07T13:44:25.232Z",
+      "notes": [
+        "コードはもう直さない。オーケストレーターが worktree で tests/repo/vscode-fixture-sync.test.ts に prettier --write をかけ、npx prettier --check が通ることと、npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts が 2 件通ることを確かめた。この 2 つの validations は、オーケストレーターが流した結果として status を passed にし、summary にその旨を書いて、完了として報告する。npm run test:unit と npm test の全件は親の検証で確かめる。"
+      ]
+    }
+  ]
 }

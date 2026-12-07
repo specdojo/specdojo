@@ -64,4 +64,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 - 標準エラー出力に理由を出力する（例: `blocked: <reason>; need=<next action>; ref=<path>`）。
 - agent 自身は登録簿の状態を変更せず、終了コードと標準エラー出力で runner に結果を返す。
 
+## 再開の指示（2026-12-07T13:44:25.232Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- コードはもう直さない。オーケストレーターが worktree で tests/repo/vscode-fixture-sync.test.ts に prettier --write をかけ、npx prettier --check が通ることと、npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts が 2 件通ることを確かめた。この 2 つの validations は、オーケストレーターが流した結果として status を passed にし、summary にその旨を書いて、完了として報告する。npm run test:unit と npm test の全件は親の検証で確かめる。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

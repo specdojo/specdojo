@@ -9,9 +9,9 @@ specdojo:
   origin: register
   plan_ref: runs/register/PJR-G67A/20261207T133546Z-f81d26c0/plan.md
   started_at: "2026-12-07T13:36:01.422Z"
-  completed_at: "2026-12-07T13:39:35.823Z"
+  completed_at: "2026-12-07T13:44:45.490Z"
   agent: sonnet-executor
-  block_reason: "executor validation failed or not run: npx prettier --write tests/repo/vscode-fixture-sync.test.ts, npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts"
+  block_reason: "resumed executor target path is absent from the cumulative worktree diff: packages/vscode-specdojo/LICENSE (packages/vscode-specdojo/LICENSE); specdojo exec run --register PJR-G67A --worktree --resume…"
 ---
 
 # Edit Result
