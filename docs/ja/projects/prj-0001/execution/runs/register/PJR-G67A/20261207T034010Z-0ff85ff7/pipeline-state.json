@@ -2,23 +2,31 @@
   "schema_version": 1,
   "task_id": "PJR-G67A",
   "run_id": "PJR-G67A-20261207T034010Z-0ff85ff7",
-  "updated_at": "2026-12-07T03:52:51.147Z",
+  "updated_at": "2026-12-07T03:58:24.354Z",
   "stages": {
     "executor": {
       "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-07T03:49:48.989Z",
-      "completed_at": "2026-12-07T03:50:08.390Z",
+      "started_at": "2026-12-07T03:55:16.920Z",
+      "completed_at": "2026-12-07T03:55:34.552Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T034010Z-0ff85ff7/evidence.json"
     },
     "reporter": {
-      "status": "failed",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
-      "attempts": 1,
-      "started_at": "2026-12-07T03:52:40.803Z",
-      "completed_at": "2026-12-07T03:52:51.147Z",
+      "attempts": 0,
+      "started_at": "2026-12-07T03:58:01.562Z",
+      "completed_at": "2026-12-07T03:58:01.562Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T034010Z-0ff85ff7/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-07T03:58:04.846Z",
+      "completed_at": "2026-12-07T03:58:24.354Z",
+      "artifact_ref": null
     }
   },
   "artifacts": {
@@ -30,6 +38,12 @@
       "at": "2026-12-07T03:49:48.976Z",
       "notes": [
         "オーケストレーターが worktree の packages/vscode-specdojo で検査を流した。npm run compile と npm run lint は通った。npm test は tsc -p tsconfig.test.json の段で次の 2 件の型エラーで止まった。test/chat.test.ts(219,39) error TS2554 Expected 2 arguments, but got 5。test/chat.test.ts(238,21) error TS2352 Conversion of type '{ fence?: undefined; }' to type '{ fence: ... }' may be a mistake（unknown を経由するか、代役オブジェクトの型を合わせる）。npm run format:check は test/chat.test.ts の整形の差分を 1 件出した。この 3 つを直す。npm を流せない場合は、直した後の検査はオーケストレーターが流すと result に書き、完了として報告してよい。"
+      ]
+    },
+    {
+      "at": "2026-12-07T03:55:16.906Z",
+      "notes": [
+        "コードはもう直さない。オーケストレーターが worktree の packages/vscode-specdojo で、直した後の状態の検査を流し、すべて通った。npm run compile は終了コード 0。npm test は tsc の後に node --test で 41 件すべて通った（既存の repo-path 16 件と移した 3 ファイルの 25 件）。npm run lint は終了コード 0。npm run format:check は All matched files use Prettier code style。この 4 つの validations は、オーケストレーターが流した結果として status を passed にし、summary にその旨と件数を書いて、完了として報告する。root の typecheck・lint:ts・test:unit と npm test の全件は親の検証で確かめる。"
       ]
     }
   ]

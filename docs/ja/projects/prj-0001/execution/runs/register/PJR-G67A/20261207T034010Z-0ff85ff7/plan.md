@@ -70,4 +70,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - オーケストレーターが worktree の packages/vscode-specdojo で検査を流した。npm run compile と npm run lint は通った。npm test は tsc -p tsconfig.test.json の段で次の 2 件の型エラーで止まった。test/chat.test.ts(219,39) error TS2554 Expected 2 arguments, but got 5。test/chat.test.ts(238,21) error TS2352 Conversion of type '{ fence?: undefined; }' to type '{ fence: ... }' may be a mistake（unknown を経由するか、代役オブジェクトの型を合わせる）。npm run format:check は test/chat.test.ts の整形の差分を 1 件出した。この 3 つを直す。npm を流せない場合は、直した後の検査はオーケストレーターが流すと result に書き、完了として報告してよい。
 
+## 再開の指示（2026-12-07T03:55:16.906Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- コードはもう直さない。オーケストレーターが worktree の packages/vscode-specdojo で、直した後の状態の検査を流し、すべて通った。npm run compile は終了コード 0。npm test は tsc の後に node --test で 41 件すべて通った（既存の repo-path 16 件と移した 3 ファイルの 25 件）。npm run lint は終了コード 0。npm run format:check は All matched files use Prettier code style。この 4 つの validations は、オーケストレーターが流した結果として status を passed にし、summary にその旨と件数を書いて、完了として報告する。root の typecheck・lint:ts・test:unit と npm test の全件は親の検証で確かめる。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

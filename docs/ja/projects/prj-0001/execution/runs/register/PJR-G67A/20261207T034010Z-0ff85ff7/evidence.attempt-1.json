@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-G67A",
+  "run_id": "PJR-G67A-20261207T034010Z-0ff85ff7",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-07T03:41:27.198Z",
+    "completed_at": "2026-12-07T03:43:22.402Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-g67a-vscode-tests-into-extension.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/LICENSE",
+      "status": "M"
+    },
+    {
+      "path": "tests/fixtures/doc-index/extension-read-keys.json",
+      "status": "M"
+    },
+    {
+      "path": "tests/helpers/chat-renderer-suite.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/docs-site/chat.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/chat.test.ts",
+      "status": "D"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/doc-index-contract.test.ts",
+      "status": "D"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/markdown-table.test.ts",
+      "status": "D"
+    },
+    {
+      "path": "vitest.unit.config.ts",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/chat.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/doc-index-contract.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/fixtures/chat/renderer-parity.json",
+      "status": "??"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/fixtures/doc-index/extension-read-keys.json",
+      "status": "??"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/markdown-table.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/repo/vscode-fixture-sync.test.ts",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-g67a-vscode-tests-into-extension.md",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/LICENSE",
+      "status": "M"
+    },
+    {
+      "path": "tests/fixtures/doc-index/extension-read-keys.json",
+      "status": "M"
+    },
+    {
+      "path": "tests/helpers/chat-renderer-suite.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/docs-site/chat.test.ts",
+      "status": "M"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/chat.test.ts",
+      "status": "D"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/doc-index-contract.test.ts",
+      "status": "D"
+    },
+    {
+      "path": "tests/packages/vscode-specdojo/markdown-table.test.ts",
+      "status": "D"
+    },
+    {
+      "path": "vitest.unit.config.ts",
+      "status": "M"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/chat.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/doc-index-contract.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/fixtures/chat/renderer-parity.json",
+      "status": "??"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/fixtures/doc-index/extension-read-keys.json",
+      "status": "??"
+    },
+    {
+      "path": "packages/vscode-specdojo/test/markdown-table.test.ts",
+      "status": "??"
+    },
+    {
+      "path": "tests/repo/vscode-fixture-sync.test.ts",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 15,
+    "summary": ".../pjr-g67a-vscode-tests-into-extension.md        | 17 +++++--\n .../20261207T034010Z-0ff85ff7/pipeline-state.json  | 10 ++--\n packages/vscode-specdojo/LICENSE                   |  2 +-\n tests/fixtures/doc-index/extension-read-keys.json  |  2 +-\n tests/helpers/chat-renderer-suite.ts               |  4 +-\n tests/packages/docs-site/chat.test.ts              |  2 +-\n tests/packages/vscode-specdojo/chat.test.ts        |  9 ----\n .../vscode-specdojo/doc-index-contract.test.ts     | 23 ---------\n .../vscode-specdojo/markdown-table.test.ts         | 57 ----------------------\n vitest.unit.config.ts                              |  1 -\n 10 files changed, 24 insertions(+), 103 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npm --prefix packages/vscode-specdojo run compile",
+      "status": "not_run",
+      "summary": "sandbox で npm の実行が承認されず未実行"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix packages/vscode-specdojo test",
+      "status": "not_run",
+      "summary": "sandbox で npm の実行が承認されず未実行"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix packages/vscode-specdojo run lint",
+      "status": "not_run",
+      "summary": "sandbox で npm の実行が承認されず未実行"
+    },
+    {
+      "source": "executor",
+      "command": "npm --prefix packages/vscode-specdojo run format:check",
+      "status": "not_run",
+      "summary": "sandbox で npm の実行が承認されず未実行"
+    }
+  ],
+  "final_message": "拡張のテスト 3 件を Node のテストへ書き直して拡張の test/ へ移し、fixture の写し、root の写し一致テスト、LICENSE の年、個票の更新まで完了した。拡張の compile・test・lint・format:check は sandbox で npm の実行が承認されず未実行のため、完了とはしない。",
+  "completion_status": "incomplete",
+  "handoff": [
+    "拡張の package.json の変更は不要（Node のテストへ書き直したため依存・scripts は据え置き）。",
+    "オーケストレーターが packages/vscode-specdojo で npm run compile、npm test（移した 3 件と既存の repo-path.test.ts の件数を確認）、npm run lint、npm run format:check を実行する。prettier の整形差分や型エラーが出たら直す。",
+    "chat テストの fence 差し替えは markdown-it の代わりに最小の代役オブジェクトで確かめている。Vue のコンパイラを通す確認は docs-site 側（root の tests/helpers/chat-renderer-suite.ts）に残した。",
+    "PJR-S3PZ の作業 14 は、拡張のテストと fixture の写しがすべて packages/vscode-specdojo/ の中にあるため、そのまま写すだけで済む。作業表の更新はオーケストレーターが行う。",
+    "root の npm run typecheck・lint:ts・test:unit と npm test の全件は親の検証で確かめる。"
+  ],
+  "block_reason": "executor reported incomplete: 拡張のテスト 3 件を Node のテストへ書き直して拡張の test/ へ移し、fixture の写し、root の写し一致テスト、LICENSE の年、個票の更新まで完了した。拡張の compile・test・lint・format:check は sandbox で npm の実行が承認されず未実行のため、完了とはしない。",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T034010Z-0ff85ff7/executor.attempt-1.log",
+      "bytes": 4157,
+      "truncated": false
+    }
+  ]
+}

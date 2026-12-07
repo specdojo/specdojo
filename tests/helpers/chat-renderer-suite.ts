@@ -3,8 +3,8 @@ import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 
 // docs-site と VS Code 拡張は chat 記法のレンダラーを別々に持つ（PJR-AV74）。分けた後も同じ振る舞いを
-// 保つため、振る舞いのテストをこの helper に置き、両者の一致は fixture の期待出力との一致で確かめる。
-// 拡張のテスト（tests/packages/vscode-specdojo/）は PJR-3EYP で、この helper と fixture の写しとともに拡張へ移る。
+// 保つため、両者の一致は fixture の期待出力との一致で確かめる。この helper は docs-site のテストが使い、
+// 拡張のテストは packages/vscode-specdojo/test/chat.test.ts に fixture の写しで持つ（写しの一致は tests/repo/vscode-fixture-sync.test.ts）。
 
 export interface ChatMessage {
   speaker: string;
