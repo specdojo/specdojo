@@ -222,3 +222,29 @@
       from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA"]'
       to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS"]'
   previous_event_id: reg_cb39bf2f2a0b43b183351fcc783dfd72
+- v: 1
+  id: reg_79451d79f57141beb7cd9e6a5b4ceceb
+  ts: "2026-12-07T03:41:18Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 再監査（PJR-6MVW・PJR-BNMA）の未対応と新しい指摘を作業表に足す
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_991695a49f804269832be869c6bb7805
+- v: 1
+  id: reg_409c5c5ab3cb4afbae81ac49bf365b85
+  ts: "2026-12-07T03:41:35Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 移す前に直す GH64・G67A を前提に足す
+  changes:
+    - field: depends_on
+      from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS"]'
+      to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS","PJR-GH64","PJR-G67A"]'
+  previous_event_id: reg_79451d79f57141beb7cd9e6a5b4ceceb
