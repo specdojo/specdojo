@@ -6,6 +6,10 @@ import Ajv2020Module from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
 import type { ExecEvidence } from "../../../src/exec/evidence.js";
 import {
+  formatRepoSuffixedCommand,
+  parseRepoSuffixedCommand,
+} from "../../../src/exec/parent-validation.js";
+import {
   buildReporterPrompt,
   deriveReporterFacts,
   evidenceForReporter,
@@ -1940,6 +1944,66 @@ describe("reporter structured output", () => {
         outcome: "complete",
         block_reason: "",
       });
+    });
+
+    it("accepts a not_run line in the plan's `(in <repo>)` form when the runner passed it in that repository", () => {
+      const input = evidence();
+      input.validations = [
+        {
+          source: "executor",
+          command: formatRepoSuffixedCommand("npm run test:unit", "app1"),
+          status: "not_run",
+          summary: "app1 の親検証へ委譲",
+        },
+        {
+          id: "test-unit",
+          source: "runner",
+          repo: "app1",
+          command: "npm run test:unit",
+          status: "passed",
+          summary: "exit 0",
+        },
+      ];
+
+      expect(deriveReporterFacts(input, options)).toMatchObject({
+        outcome: "complete",
+        block_reason: "",
+      });
+    });
+
+    it("blocks a `(in <repo>)` not_run line when the runner failed it in that repository", () => {
+      const input = evidence();
+      input.validations = [
+        {
+          source: "executor",
+          command: formatRepoSuffixedCommand("npm run test:unit", "app1"),
+          status: "not_run",
+          summary: "app1 の親検証へ委譲",
+        },
+        {
+          id: "test-unit",
+          source: "runner",
+          repo: "app1",
+          command: "npm run test:unit",
+          status: "failed",
+          summary: "1 failed",
+        },
+      ];
+
+      expect(deriveReporterFacts(input, options)).toMatchObject({
+        outcome: "blocked",
+        block_reason: "parent validation failed: app1:test-unit",
+      });
+    });
+
+    it("round-trips the repository suffix between plan display and the runner's parser", () => {
+      const displayed = formatRepoSuffixedCommand("npm run lint:md:changed", "cli");
+
+      expect(parseRepoSuffixedCommand(displayed)).toEqual({
+        command: "npm run lint:md:changed",
+        repo: "cli",
+      });
+      expect(parseRepoSuffixedCommand("npm run lint:md:changed")).toBeUndefined();
     });
 
     it("does not accept the same command passed in a different product repository", () => {

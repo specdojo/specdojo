@@ -13,6 +13,7 @@ import {
   PARENT_VALIDATION_PROJECT_REPO,
   failedParentValidationReason,
   isAggregatedParentValidationSatisfied,
+  parseRepoSuffixedCommand,
 } from "./parent-validation.js";
 import {
   MAX_TEXT_LENGTH,
@@ -962,6 +963,14 @@ function productRepoCommand(
   command: string,
   repos: readonly SpecDojoRepoConfig[],
 ): { repo: SpecDojoRepoConfig; command: string } | undefined {
+  // plan が表示する `<command> (in <repo>)` の形。宣言の無い repo は project のコマンドのまま扱う。
+  const suffixed = parseRepoSuffixedCommand(command);
+  if (suffixed !== undefined) {
+    const suffixRepo = repos.find((candidate) => candidate.name === suffixed.repo);
+    if (suffixRepo) {
+      return { repo: suffixRepo, command: normalizeValidationCommand(suffixed.command) };
+    }
+  }
   const prefix = PREFIX_OPTION_PATTERN.exec(command)?.[1];
   if (prefix !== undefined) {
     const value = normalizeRepoPathText(prefix);
