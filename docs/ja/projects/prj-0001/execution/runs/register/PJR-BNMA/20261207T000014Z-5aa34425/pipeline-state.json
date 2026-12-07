@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-BNMA",
+  "run_id": "PJR-BNMA-20261207T000014Z-5aa34425",
+  "updated_at": "2026-12-07T00:21:43.971Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-07T00:01:48.932Z",
+      "completed_at": "2026-12-07T00:21:19.816Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BNMA/20261207T000014Z-5aa34425/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": "2026-12-07T00:21:24.903Z",
+      "completed_at": "2026-12-07T00:21:24.903Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BNMA/20261207T000014Z-5aa34425/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-07T00:01:00.080Z",
+      "completed_at": "2026-12-07T00:01:48.929Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-12-07T00:21:24.914Z",
+      "completed_at": "2026-12-07T00:21:43.971Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BNMA/20261207T000014Z-5aa34425/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-BNMA/20261207T000014Z-5aa34425/result.md"
+  }
+}
