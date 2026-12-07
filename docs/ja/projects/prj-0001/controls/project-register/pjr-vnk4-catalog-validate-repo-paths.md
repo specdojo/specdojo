@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vnk4-catalog-validate-repo-paths
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-07T14:17:56Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-07T14:45:32Z"
+  conclusion: catalog validate の based_on の確かめが `<repo>`:`<path>` を repos の宣言で解決するようにし、解決できないときは原因の分かる警告にした。洗い出しで deliverable generate の書き出し先と plan の文書の有無の確かめも直した
   derived_from:
     - PJR-S3PZ
     - PJR-GH64

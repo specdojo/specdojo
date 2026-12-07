@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_ff67ae451cc640149329427b3368ac77
+- v: 1
+  id: reg_48e50933f9174d74afcecd16ab92d9a9
+  ts: "2026-12-07T14:45:32Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた下書き（staging6）で、道具を当てた後の based_on の警告が書き換える前と同じ 121 件（未作成の文書）に戻り、repo を解決できない警告は 0 件だった。親の検証もすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: catalog validate の based_on の確かめが `<repo>`:`<path>` を repos の宣言で解決するようにし、解決できないときは原因の分かる警告にした。洗い出しで deliverable generate の書き出し先と plan の文書の有無の確かめも直した
+  previous_event_id: reg_a9ef5a2de3cc49688b1c33054b8d9681
