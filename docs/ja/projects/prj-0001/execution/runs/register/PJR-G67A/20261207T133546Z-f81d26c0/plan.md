@@ -70,4 +70,10 @@ plan に展開された finding は、message と同じ viewpoint ID の判定�
 
 - コードはもう直さない。オーケストレーターが worktree で tests/repo/vscode-fixture-sync.test.ts に prettier --write をかけ、npx prettier --check が通ることと、npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts が 2 件通ることを確かめた。この 2 つの validations は、オーケストレーターが流した結果として status を passed にし、summary にその旨を書いて、完了として報告する。npm run test:unit と npm test の全件は親の検証で確かめる。
 
+## 再開の指示（2026-12-07T13:48:10.842Z）
+
+利用者が再開の前に足した指示である。これまでの申し送りとあわせて、この指示に従って作業を続ける。
+
+- コードはもう直さない。前回の再開は target_coverage で止まった（packages/vscode-specdojo/LICENSE を changed と報告したが、LICENSE は 1 回目で統合済みのため今回の worktree の差分に無い）。target_coverage では、今回の差分に無い対象（LICENSE、拡張の test/ の 3 ファイルと fixture、tests/fixtures、tests/helpers など 1 回目で統合した対象）を status unchanged にし、reason に「1 回目（PJR-G67A の前の run）で統合済み」と書く。今回変えた tests/repo/vscode-fixture-sync.test.ts と個票だけを changed にする。validations は、オーケストレーターが worktree で npx prettier --check と npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts（2 件通過）を流した結果として passed にし、その旨を summary に書いて、完了として報告する。
+
 `共通規約 sha256:c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1` `docs/ja/projects/prj-0001/execution/conventions/c62c698c4ff37cafa4ef082f8732ea1afd7b0bd12fa59f8e3b539fbcc9861eb1.txt`

@@ -1,0 +1,9 @@
+`tests/repo/vscode-fixture-sync.test.ts` に飛ばす条件を足し、個票の対応結果を更新しました。このセッションでは Prettier も Vitest も実行できていません。コマンドをまとめて渡したところ承認が要る扱いになり、承認が得られず実行に進めなかったためです。
+
+- **テストの変更:** `describe.skipIf(!hasExtension)` を足しました。`packages/vscode-specdojo/test/fixtures` が無いリポジトリ（分けた後の `specdojo-cli`）では、2 件のテストを飛ばします。テスト名は「VS Code extension fixture copies (skipped when packages/vscode-specdojo is absent)」で、飛ばす理由が名前から読めます。拡張があるリポジトリでは、今までどおり 2 件が流れます。
+- **個票:** 完了条件 8・9 の対応結果を追記しました。分けた後に 2 つの写しのずれを確かめる案も書いています。`specdojo-cli` の fixture を正本にし、拡張側の CI でそれを取得して拡張の写しとバイト比較する案です。取得が重ければ、拡張の写しを消して CI で取得したものを読む形にする案もあります。どちらにするかはオーケストレーターの判断に委ねます。
+- **未確認:** 整形後の書式と、`npm run test:unit` で 2 件が通ることです。後者は親の検証で確かめます。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`tests/repo/vscode-fixture-sync.test.ts` に、拡張のディレクトリが無いときに飛ばす `describe.skipIf` を足した。個票の対応結果に、完了条件 8・9 の対応と、分けた後のずれの確かめ方の案を追記した。`prettier` と単体のテスト実行はこのセッションでは実行できなかった。親の検証で確かめる。","handoff":["分けた後のずれの確かめ方の案を個票の対応結果に記載した。`specdojo-cli` の fixture を正本にして拡張側の CI で取得して比べる案と、拡張の写しを無くして CI で取得したものを読む案がある。判断はオーケストレーターに委ねる。","`prettier --write` と `vitest run tests/repo/vscode-fixture-sync.test.ts` は承認が得られず実行できなかった。describe の行が長いので、`npm run lint:ts` や整形の検査で指摘された場合は `prettier --write` で整形すること。"],"validations":[{"command":"npx prettier --write tests/repo/vscode-fixture-sync.test.ts","status":"not_run","summary":"sandbox で承認が得られず実行できなかった。親の lint 系の検証で確かめる。"},{"command":"npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts","status":"not_run","summary":"sandbox で承認が得られず実行できなかった。親の `npm run test:unit` で確かめる。"}]}
+</specdojo_executor_evidence>

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-G67A",
+  "run_id": "PJR-G67A-20261207T133546Z-f81d26c0",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-07T13:44:25.277Z",
+    "completed_at": "2026-12-07T13:44:33.787Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-g67a-vscode-tests-into-extension.md",
+      "status": "M"
+    },
+    {
+      "path": "tests/repo/vscode-fixture-sync.test.ts",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": ".../pjr-g67a-vscode-tests-into-extension.md        |  2 ++\n .../20261207T133546Z-f81d26c0/pipeline-state.json  | 38 +++++++++++-----------\n .../PJR-G67A/20261207T133546Z-f81d26c0/plan.md     |  6 ++++\n tests/repo/vscode-fixture-sync.test.ts             | 30 ++++++++++-------\n 4 files changed, 45 insertions(+), 31 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check tests/repo/vscode-fixture-sync.test.ts",
+      "status": "passed",
+      "summary": "オーケストレーターが worktree で流した結果です。prettier --write の後に --check が通ることを確認済みです。"
+    },
+    {
+      "source": "executor",
+      "command": "npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts",
+      "status": "passed",
+      "summary": "オーケストレーターが worktree で流した結果です。2 件が通ることを確認済みです。"
+    }
+  ],
+  "target_coverage": [
+    {
+      "target": "docs/ja/projects/prj-0001/controls/project-register/pjr-g67a-vscode-tests-into-extension.md",
+      "status": "changed",
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-g67a-vscode-tests-into-extension.md",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/LICENSE",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/LICENSE",
+      "reason": ""
+    },
+    {
+      "target": "tests/fixtures/doc-index/extension-read-keys.json",
+      "status": "changed",
+      "path": "tests/fixtures/doc-index/extension-read-keys.json",
+      "reason": ""
+    },
+    {
+      "target": "tests/helpers/chat-renderer-suite.ts",
+      "status": "changed",
+      "path": "tests/helpers/chat-renderer-suite.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/packages/docs-site/chat.test.ts",
+      "status": "changed",
+      "path": "tests/packages/docs-site/chat.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "vitest.unit.config.ts",
+      "status": "changed",
+      "path": "vitest.unit.config.ts",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/test/chat.test.ts",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/test/chat.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/test/doc-index-contract.test.ts",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/test/doc-index-contract.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/test/fixtures/chat/renderer-parity.json",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/test/fixtures/chat/renderer-parity.json",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/test/fixtures/doc-index/extension-read-keys.json",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/test/fixtures/doc-index/extension-read-keys.json",
+      "reason": ""
+    },
+    {
+      "target": "packages/vscode-specdojo/test/markdown-table.test.ts",
+      "status": "changed",
+      "path": "packages/vscode-specdojo/test/markdown-table.test.ts",
+      "reason": ""
+    },
+    {
+      "target": "tests/repo/vscode-fixture-sync.test.ts",
+      "status": "changed",
+      "path": "tests/repo/vscode-fixture-sync.test.ts",
+      "reason": ""
+    }
+  ],
+  "final_message": "再開指示に従いコードは変更していません。オーケストレーターが worktree で `tests/repo/vscode-fixture-sync.test.ts` に prettier --write をかけ、確認を済ませています。親の検証（`npm run test:unit` と `npm test` の全件）で最終確認します。",
+  "completion_status": "incomplete",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T133546Z-f81d26c0/executor.attempt-2.log",
+      "bytes": 2797,
+      "truncated": false
+    }
+  ],
+  "excluded_coverage_targets": [
+    {
+      "target": "tests/packages/vscode-specdojo/chat.test.ts",
+      "reason": "changed by an earlier attempt, but absent from the working tree and the cumulative diff at resume"
+    },
+    {
+      "target": "tests/packages/vscode-specdojo/doc-index-contract.test.ts",
+      "reason": "changed by an earlier attempt, but absent from the working tree and the cumulative diff at resume"
+    },
+    {
+      "target": "tests/packages/vscode-specdojo/markdown-table.test.ts",
+      "reason": "changed by an earlier attempt, but absent from the working tree and the cumulative diff at resume"
+    }
+  ],
+  "block_reason": "resumed executor target path is absent from the cumulative worktree diff: packages/vscode-specdojo/LICENSE (packages/vscode-specdojo/LICENSE); specdojo exec run --register PJR-G67A --worktree --resume --resume-from executor (add --executor-by <nickname> to switch the executor agent)"
+}
