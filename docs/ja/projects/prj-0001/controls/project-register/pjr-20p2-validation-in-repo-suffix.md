@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: review
   priority: high
   difficulty: easy
   owner: DEV
@@ -36,14 +36,19 @@ S3PZ の分けた下書き（staging8、手元だけ）で `exec run` を試し�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                               | 担当               | 状態 | メモ                                                              |
+| --- | ---------------------------------------------------------------------------------- | ------------------ | ---- | ----------------------------------------------------------------- |
+| 1   | `parent-validation.ts` に表示と解釈の対の関数を追加し、`productRepoCommand` で使う | DEV                | done | 表示 `formatRepoSuffixedCommand`、解釈 `parseRepoSuffixedCommand` |
+| 2   | `reporter.test.ts` に通る・落ちる・往復の単体テストを追加                          | DEV                | done | 宣言の無い repo は従来どおり project のコマンド扱い               |
+| 3   | 統合後に分けた下書きで cli を変える `exec run` を確かめる                          | オーケストレーター | open | executor は実行できない                                           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `src/exec/parent-validation.ts` に `formatRepoSuffixedCommand` / `parseRepoSuffixedCommand` を追加し、`parentValidationDisplayCommands` の表示が前者を使う。
+- `src/exec/reporter.ts` の `productRepoCommand` が末尾の `(in <repo>)` を後者で解釈し、`repos` に宣言した repo のコマンドとして扱う。宣言の無い repo は project のコマンドのまま。`--prefix` と `<repo>:` の形は変更なし。
+- `tests/src/exec/reporter.test.ts` に、cli 相当の repo で通る場合・runner が落とした場合に止まる場合・表示と解釈の往復のテストを追加した。
+- 残課題: `npm test` の全件は親の検証で、統合後の分けた下書きでの `exec run` はオーケストレーターが確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `PJR-S3PZ`（派生元）
