@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: in-progress
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-07T03:38:02Z"
   due_on: "2026-12-08"
-  block_reason: "executor reported incomplete: 拡張のテスト 3 件を Node のテストへ書き直して拡張の test/ へ移し、fixture の写し、root の写し一致テスト、LICENSE の年、個票の更新まで完了した。拡張の compile・test・lint・format:check は sandbox で npm の実行が承認されず未実行のため、完了とはしない。"
   derived_from:
     - PJR-BNMA
 ---

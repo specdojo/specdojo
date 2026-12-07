@@ -70,3 +70,19 @@
       from: "-"
       to: "executor reported incomplete: 拡張のテスト 3 件を Node のテストへ書き直して拡張の test/ へ移し、fixture の写し、root の写し一致テスト、LICENSE の年、個票の更新まで完了した。拡張の compile・test・lint・format:check は sandbox で npm の実行が承認されず未実行のため、完了とはしない。"
   previous_event_id: reg_e143f896e1354ddcb6dcd72fc197a4cc
+- v: 1
+  id: reg_e71771d87f2d4cfc9b2f1aa0e66d2370
+  ts: "2026-12-07T03:49:31Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor reported incomplete: 拡張のテスト 3 件を Node のテストへ書き直して拡張の test/ へ移し、fixture の写し、root の写し一致テスト、LICENSE の年、個票の更新まで完了した。拡張の compile・test・lint・format:check は sandbox で npm の実行が承認されず未実行のため、完了とはしない。"
+      to: "-"
+  previous_event_id: reg_90e9063ceab648b685d3c1ab56193ccf
