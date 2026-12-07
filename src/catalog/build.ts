@@ -974,7 +974,15 @@ export function buildDctIndexMarkdown(doc: DctIndexDoc, templateRaw: string): st
   return `${injectDctIndexSlot(template, tables).trimEnd()}\n`;
 }
 
-export function buildCatalog(catalogPath: string): { generated: string[]; errors: string[] } {
+// Pass the same repository context as `catalog validate` so `<repo>:<path>` values in
+// base_path / path / evidence_refs resolve against the project's declared `repos`.
+export function buildCatalog(
+  catalogPath: string,
+  options: {
+    repoRoot?: string;
+    repoContext?: Pick<RepoResolverContext, "repos" | "externalProjects">;
+  } = {},
+): { generated: string[]; errors: string[] } {
   const outputDir = join(catalogPath, "generated");
   mkdirSync(outputDir, { recursive: true });
 
@@ -998,7 +1006,13 @@ export function buildCatalog(catalogPath: string): { generated: string[]; errors
       errors.push(`${filePath}: ${err instanceof Error ? err.message : String(err)}`);
       continue;
     }
-    const validation = validateDctDoc(doc, filePath, knownLocalIds);
+    const validation = validateDctDoc(
+      doc,
+      filePath,
+      knownLocalIds,
+      options.repoRoot,
+      options.repoContext,
+    );
     if (!validation.ok) {
       errors.push(...validation.errors);
       if (doc?.domain) invalidDomains.add(doc.domain);

@@ -297,6 +297,64 @@ describe("buildCatalog", () => {
     expect(errors.some((e) => /duplicate local_id 'dup'/.test(e))).toBe(true);
   });
 
+  describe("repos に宣言したリポジトリの <repo>:<path>", () => {
+    // project と cli の 2 つのリポジトリを並べ、カタログは project 側に置く。
+    function makeTwoRepoCatalog(basePath: string): { projectRoot: string; catalogPath: string } {
+      root = mkdtempSync(join(tmpdir(), "specdojo-catalog-repos-"));
+      const projectRoot = join(root, "project");
+      mkdirSync(join(root, "cli", "src"), { recursive: true });
+      writeFileSync(join(root, "cli", "src", "core.ts"), "export const core = 1;\n", "utf8");
+      const catalogPath = join(projectRoot, "catalog");
+      mkdirSync(catalogPath, { recursive: true });
+      writeFileSync(
+        join(catalogPath, "dct-glossary.yaml"),
+        // 節の base_path は生成物に「配置先」として描画される。
+        dctYaml("glossary", ["term-a"], { basePath, groupName: "用語" }).replace(
+          "  - name: 用語\n",
+          `  - name: 用語\n    base_path: ${basePath}/terms\n`,
+        ),
+        "utf8",
+      );
+      return { projectRoot, catalogPath };
+    }
+
+    it("宣言した repo 付きのパスをエラーにせず、配置先をコード表記で描画する", () => {
+      const { projectRoot, catalogPath } = makeTwoRepoCatalog("cli:docs/glossary");
+
+      const { generated, errors } = buildCatalog(catalogPath, {
+        repoRoot: projectRoot,
+        repoContext: { repos: [{ name: "cli", path: "../cli" }] },
+      });
+
+      expect(errors).toEqual([]);
+      expect(generated.map((path) => basename(path))).toEqual(["dct-glossary.md"]);
+      const md = readFileSync(generated[0], "utf8");
+      expect(md).toContain("- 配置先: `cli:docs/glossary/terms`");
+      expect(md).not.toMatch(/\]\([^)]*cli:/);
+    });
+
+    it("宣言していない repo 付きのパスはエラーにして生成しない", () => {
+      const { projectRoot, catalogPath } = makeTwoRepoCatalog("app9:docs/glossary");
+
+      const { generated, errors } = buildCatalog(catalogPath, {
+        repoRoot: projectRoot,
+        repoContext: { repos: [{ name: "cli", path: "../cli" }] },
+      });
+
+      expect(generated).toEqual([]);
+      expect(errors.some((error) => error.includes('Undeclared repository "app9"'))).toBe(true);
+    });
+
+    it("repo の文脈を渡さなければ従来どおり repo 付きのパスを未宣言として扱う", () => {
+      const { catalogPath } = makeTwoRepoCatalog("cli:docs/glossary");
+
+      const { generated, errors } = buildCatalog(catalogPath);
+
+      expect(generated).toEqual([]);
+      expect(errors.some((error) => error.includes('Undeclared repository "cli"'))).toBe(true);
+    });
+  });
+
   it("builds the six kind-split data-model templates as two chapters", () => {
     root = mkdtempSync(join(tmpdir(), "specdojo-template-merge-"));
     const catalogPath = join(root, "catalog");
