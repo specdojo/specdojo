@@ -105,7 +105,28 @@ PJR-DK3Q（案 E、v0.15.0 に組み込む）の後続 G: prj-0001・prj-0002 �
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+### 5.1. 戻し方で決めておくこと（作業 12）
+
+PJR-4KJE の No.6（Fable AUD-15・sol AUD-10）への対応。新しい 3 つのリポジトリは旧リポジトリと履歴が別のため、merge では戻せない。移した後の commit を、旧リポジトリへ patch で写して戻す。
+
+- 凍結点: 作業 4 で止めた時点の旧 `project/prj-0001/develop` の commit を、この節に SHA で書く（利用者が旧リポジトリにタグを付けてもよい）。旧リポジトリはこの時点のまま残し、archive は移してから 2 週間後に、戻さないと決めた後で行う。
+- 戻すと決める条件: 新しい側で、記帳・`exec run`・`grade run`・routine のどれかが回らず、直すのに 2 日以上かかる見込みのとき。決めるのは利用者で、期限は旧リポジトリの archive の前まで。
+- 戻れなくなる時点: npm の v0.15.0 の公開（同じ版は出し直せない。戻した後は旧リポジトリから 0.15.1 以降を出す）、旧リポジトリの archive、DNS の付け替え（`docs.specdojo.org`、付け替え直せば戻る）。
+
+### 5.2. 戻す手順
+
+1. 新しい側の cron を止め、記帳を止める（`exec run`・queue が動いていないことを確かめる）。
+2. 新しい側の 3 つのリポジトリの全ブランチを `git bundle create <名前>.bundle --all` で保全する。
+3. 移した後の commit を patch にする。各リポジトリで、最初の commit と移す作業の commit（設定の commit、作業 18 のカタログの書き換え）の後から `git format-patch -o <置き場> <移す作業の最後の commit>..develop`。merge の commit は飛ばされるが、中身は前の commit に入っている。
+4. 旧リポジトリの凍結点で、`specdojo-cli` と `specdojo-specdojo` の patch は `git am`、`specdojo-vscode` の patch は `git am --directory=packages/vscode-specdojo` で当てる。
+5. 移した後に変わったカタログ（`dct-*.yaml`）と grade の結果は、作業 18 の対応表の逆（`cli:docs/ja/product/` → `/docs/ja/product/`、`vscode:` → `packages/vscode-specdojo/` など）を当て、凍結点のカタログと突き合わせて残りのずれを手で直す。逆の書き換えは完全には戻らない（下の試しの結果）。grade の結果は `grade/results/<repo>/` から `grade/results/` へ戻し、本文の `path` と 1 行目の `$schema=` の深さを戻す。
+6. 旧リポジトリの同期ブランチ（`project/prj-0001/sync/register`・`sync/exec-events`）を `register branch-merge` で取り込み、cron・運用メモ・オーケストレーターのメモを旧パスへ戻す。文書サイトの独自ドメインと npm の trusted publisher は利用者が旧リポジトリへ戻す。
+7. 戻した後の確かめ: `exec validate --project prj-0001 --records-only`・`register build`・`catalog validate`・`npm test`。
+
+### 5.3. 戻し方を下書きで試した結果（2026-12-08、staging8）
+
+- `specdojo-cli`・`specdojo-vscode` に移した後の commit を 1 つずつ作り、`specdojo-specdojo` の記帳の commit 2 つと合わせて、旧リポジトリの写し（`9e21fab2c8` の一時的な worktree）へ `git am` で当てた。3 つとも当たり、写しで `exec validate --records-only` と `register build` が通った。
+- カタログの逆の書き換えは、22 ファイルのうち 20 ファイルが元と一致した。ずれた 2 ファイルは、`dct-kata.yaml` の `base_path`（元は末尾の `/` の無い `/docs/ja/specdojo`）と、`dct-system-design.yaml` の `.github/instructions/...`（元は先頭に `/` が付いていた）で、書き換えたときに形の情報が失われる。手順 5 の突き合わせで直す。
 
 ## 6. 関連ドキュメント
 

@@ -365,3 +365,16 @@
       from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS","PJR-GH64","PJR-G67A","PJR-VNK4","PJR-V0M7","PJR-207X","PJR-H6QK"]'
       to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS","PJR-GH64","PJR-G67A","PJR-VNK4","PJR-V0M7","PJR-207X","PJR-H6QK","PJR-20P2"]'
   previous_event_id: reg_1067d13cf8a7443599e68867acb9cfd6
+- v: 1
+  id: reg_64a9af1e1f5d47a1b9a6f6aaa9895666
+  ts: "2026-12-07T23:38:09Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 戻し方（作業 12）を書き、下書きで 1 回試した
+  changes:
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_e3c5f0c438904bc3b80e14219a0f3e0a
