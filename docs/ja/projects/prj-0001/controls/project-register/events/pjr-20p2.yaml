@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-S3PZ"]'
+- v: 1
+  id: reg_aae8d748eb87467883accff88623887f
+  ts: "2026-12-07T23:34:53Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_76454545d229419e8507d3cbf691e1f8
