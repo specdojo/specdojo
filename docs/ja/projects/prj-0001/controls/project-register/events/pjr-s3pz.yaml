@@ -248,3 +248,16 @@
       from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS"]'
       to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS","PJR-GH64","PJR-G67A"]'
   previous_event_id: reg_79451d79f57141beb7cd9e6a5b4ceceb
+- v: 1
+  id: reg_99d305185f01476897929c135d798ae9
+  ts: "2026-12-07T03:52:56Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 完成した下書きの監査を作業 7 の前に足し、作業 18 に repos の宣言を書く
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_409c5c5ab3cb4afbae81ac49bf365b85
