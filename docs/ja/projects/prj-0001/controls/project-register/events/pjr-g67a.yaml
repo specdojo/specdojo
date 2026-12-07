@@ -131,3 +131,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b343eaabc8924a9ab5cb10bfb0f5a85e
+- v: 1
+  id: reg_c1abfddfe57548c6b34ff8962ae2be45
+  ts: "2026-12-07T13:11:24Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: develop で拡張の npm test が 41 件すべて通り（依存を package.json のとおり入れ直した後）、compile・lint・format:check もオーケストレーターが流して通った。親の検証（typecheck・lint:ts・test-unit・test-integration など）もすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: 拡張のテスト 3 件を Node のテストへ書き直して packages/vscode-specdojo/test/ へ移し、chat と doc-index の fixture の写しを拡張の中に置いた。写しのずれは root の tests/repo/vscode-fixture-sync.test.ts で確かめる。拡張の LICENSE の年をそろえた。root の tests/packages/vscode-specdojo/ は無くなり、S3PZ の作業 14 は拡張のディレクトリを写すだけになった
+  previous_event_id: reg_97744aec1bdd4d36a4cd0a3d18dc4806
