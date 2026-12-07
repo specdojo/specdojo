@@ -352,3 +352,16 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_fb0a59c5588946ff86371f681bcbdb1f
+- v: 1
+  id: reg_e3c5f0c438904bc3b80e14219a0f3e0a
+  ts: "2026-12-07T23:34:02Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 移す前に直す 20P2 を前提に足す
+  changes:
+    - field: depends_on
+      from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS","PJR-GH64","PJR-G67A","PJR-VNK4","PJR-V0M7","PJR-207X","PJR-H6QK"]'
+      to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS","PJR-GH64","PJR-G67A","PJR-VNK4","PJR-V0M7","PJR-207X","PJR-H6QK","PJR-20P2"]'
+  previous_event_id: reg_1067d13cf8a7443599e68867acb9cfd6
