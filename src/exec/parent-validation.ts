@@ -577,6 +577,21 @@ export function parentValidationLabels(entries: readonly unknown[] | undefined):
   return resolveParentValidationAssignments(entries).map((assignment) => assignment.label);
 }
 
+/** Appends the repository suffix plans display for product assignments (`<command> (in <repo>)`). */
+export function formatRepoSuffixedCommand(command: string, repo: string): string {
+  return `${command} (in ${repo})`;
+}
+
+/** Inverse of `formatRepoSuffixedCommand`; undefined when the command has no repository suffix. */
+export function parseRepoSuffixedCommand(
+  command: string,
+): { command: string; repo: string } | undefined {
+  const match = /^(.*\S)\s+\(in ([^()\s]+)\)$/u.exec(command.trim());
+  return match?.[1] !== undefined && match[2] !== undefined
+    ? { command: match[1], repo: match[2] }
+    : undefined;
+}
+
 /** Display command with the repository for product assignments (`npm run test:unit (in app1)`). */
 export function parentValidationDisplayCommands(entries: readonly unknown[] | undefined): string[] {
   return resolveParentValidationAssignments(entries).map((assignment) =>
