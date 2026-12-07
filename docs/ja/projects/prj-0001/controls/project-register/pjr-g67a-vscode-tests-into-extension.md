@@ -60,6 +60,8 @@ PJR-BNMA（sol の再監査）の SOL-01 と、PJR-6MVW の NEW-04 への対応�
 - `LICENSE` の著作権の年を `2025-2026` にした。
 - 拡張の `npm test` の件数: 実行できず未確認。移した 3 件のほか既存の `repo-path.test.ts` が対象。
 - PJR-S3PZ の作業 14: 拡張のテストと fixture の写しはすべて `packages/vscode-specdojo/` の中にあるため、`packages/vscode-specdojo/` をそのまま写すだけで済む。作業表の更新はオーケストレーターが行う。
+- 2 回目（完了条件 8・9）: `tests/repo/vscode-fixture-sync.test.ts` に `describe.skipIf(!hasExtension)` を足した。`packages/vscode-specdojo/test/fixtures` が無いリポジトリ（分けた後の `specdojo-cli`）では、テスト名「skipped when packages/vscode-specdojo is absent」のとおり飛ばす。拡張がある今のリポジトリでは今までどおり 2 件が流れる。
+- 分けた後のずれの確かめ方（案）: `specdojo-cli` の fixture を正本にし、拡張側の CI で `specdojo-cli` の該当 fixture 2 件を取得して拡張の写しとバイト比較する。取得が重ければ、拡張の写しを消して CI で取得したものを読む形にして写しを無くす案もある。判断はオーケストレーターに委ねる。
 - 残課題: 拡張の `compile`・`test`・`lint`・`format:check` が未実行（executor の sandbox で承認されなかった）。root の `typecheck`・`lint:ts`・`test:unit` は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
