@@ -46,11 +46,12 @@ SpecDojo 文書そのものを VS Code 以外のエディタで編集するこ�
 現時点では SpecDojo 拡張を Marketplace で公開していないため、VSIX を作成して VS Code へインストールします。
 次の手順は `packages/vscode-specdojo` を含む SpecDojo 本体のリポジトリでだけ動きます。
 本体のリポジトリを持たない利用者向けの導入手順は、Marketplace 公開まで用意していません。
-本体のリポジトリのルートで次を実行します。
+拡張のディレクトリ（`packages/vscode-specdojo`）に移ってから、次を実行します。
 
 ```bash
-cd packages/vscode-specdojo
 npm ci
+npm run compile
+npm test
 npm run package
 code --install-extension vscode-specdojo-0.1.0.vsix
 ```

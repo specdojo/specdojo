@@ -1,0 +1,19 @@
+拡張の README と編集ガイドを、拡張のディレクトリの中で完結する手順に直しました。拡張の `npm run format:check` は通りました。`npm run lint:md` などの親の検証は、この環境では流していません。
+
+- **`packages/vscode-specdojo/README.md`**
+  - 導入は `npm ci`、`npm run compile`、`npm test`、`npm run package`、VSIX の導入の順にしました。
+  - 「リポジトリの中では `packages/vscode-specdojo` に移ってから」の 1 行を添えました。
+  - `npx vsce package` は `npm run package` にそろえました。
+  - GitHub で読めない wikilink は、文書サイト（`https://docs.specdojo.org/`）の案内に替えました。
+  - Node 22.17 以上、VS Code 1.85 以上を書きました。
+- **`docs/ja/specdojo/guides/docs-editing-guide.md`**: `cd` をやめ、拡張のディレクトリに移ってから同じ手順を実行する形にしました。
+- **個票**: 作業内容の表、対応結果、関連ドキュメントを埋めました。
+
+- **Node の版**: 拡張の `package.json` に `engines.node` は無いので、本体の `engines.node`（`>=22.17`）に合わせました。
+- **`reinstall`・`rebuild` の案**: VSIX 名が `0.1.0` 決め打ちのままです。`$npm_package_version` を使う形にする案を個票の対応結果と `handoff` に書きました。`packages/*/package.json` は executor が編集できないため、反映はオーケストレーターが行ってください。Windows の cmd では使えないので、そこが要るなら小さな Node スクリプトで版を読む形にします。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"拡張 README と docs-editing-guide を拡張のディレクトリで完結する手順にし、個票を更新した。拡張の format:check は通過。","handoff":["packages/vscode-specdojo/package.json の reinstall・rebuild は VSIX 名が 0.1.0 決め打ち。`code --install-extension \"vscode-specdojo-$npm_package_version.vsix\"` のように $npm_package_version を使う形にする案。Windows の cmd では使えないため、そこが要るなら小さな Node スクリプトで版を読む。packages/*/package.json は executor が編集できないため、反映はオーケストレーターが行う。","拡張の package.json に engines.node は無いため、README の Node 22.17 以上は本体の engines.node に合わせた。拡張側に engines.node を足すかはオーケストレーターが判断する。"],"validations":[{"command":"npm run format:check (packages/vscode-specdojo)","status":"passed","summary":"All matched files use Prettier code style"},{"command":"npm run lint:md","status":"not_applicable","reason":"親 runner の検証（pipeline.parent_validations 相当の allowlist）で実行されるため、executor では流さない"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

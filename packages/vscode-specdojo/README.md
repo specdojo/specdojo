@@ -4,15 +4,19 @@ SpecDojo 文書の ID による移動、Markdown 表の整形、対話のプレ�
 
 ## 1. 導入
 
-リポジトリのルートから次を実行します。
+必要な版は Node 22.17 以上、VS Code 1.85 以上です（`package.json` の `engines.vscode` に合わせています。Node は SpecDojo 本体の `engines.node` に合わせています）。
+
+拡張のディレクトリ（SpecDojo 本体のリポジトリの中では `packages/vscode-specdojo` に移ってから）で次を実行します。
 
 ```sh
-npm --prefix packages/vscode-specdojo ci
-npm --prefix packages/vscode-specdojo run package
-code --install-extension packages/vscode-specdojo/vscode-specdojo-0.1.0.vsix
+npm ci
+npm run compile
+npm test
+npm run package
+code --install-extension vscode-specdojo-0.1.0.vsix
 ```
 
-更新時も VSIX を作り直してインストールし、VS Code のウィンドウを再読み込みしてください。
+更新時も `npm run package` で VSIX を作り直してインストールし、VS Code のウィンドウを再読み込みしてください。版が変わったときは、`npm run package` が出力した VSIX のファイル名を指定します。
 
 ## 2. 依存する CLI と schema
 
@@ -53,11 +57,11 @@ AI: 完了しました。
 
 発言の間には 1 行空けます。空行なしでも描画できます。空白・タブだけの行を含む空行は、続き行の間でも読み飛ばし、空行の後の続き行は直前の発言に含めます。それ以外の改行・字下げは維持し、バッククォートで囲んだ箇所はインラインコードとして表示します。HTML は文字列として表示します。
 
-文書サイトと同じ対話記法を使えます。GitHub や拡張を導入していない環境では、元のコードブロックとして読めます。詳しくは [[specdojo:docs-editing-guide|ドキュメント編集ガイド]] を参照してください。
+文書サイトと同じ対話記法を使えます。GitHub や拡張を導入していない環境では、元のコードブロックとして読めます。詳しくは文書サイト（<https://docs.specdojo.org/>）のドキュメント編集ガイドを参照してください。
 
 ## 5. 開発
 
-拡張のディレクトリで次を実行します。
+拡張のディレクトリで、導入の手順に続けて次を実行します。
 
 ```sh
 npm ci
@@ -65,7 +69,7 @@ npm run compile
 npm test
 npm run lint
 npm run format:check
-npx vsce package
+npm run package
 ```
 
 `npm test` は `test/` の単体テストを `tsconfig.test.json` で `out-test/` へコンパイルし、Node の test runner で流します。変更は `CHANGELOG.md` に記録します。
