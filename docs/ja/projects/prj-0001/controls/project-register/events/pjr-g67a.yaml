@@ -41,3 +41,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-BNMA"]'
+- v: 1
+  id: reg_e143f896e1354ddcb6dcd72fc197a4cc
+  ts: "2026-12-07T03:40:29Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_4d6d5dbda8ec4ef7a8e6af1306c7cdf3
