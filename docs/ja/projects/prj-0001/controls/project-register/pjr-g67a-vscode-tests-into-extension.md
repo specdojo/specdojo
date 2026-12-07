@@ -39,14 +39,25 @@ PJR-BNMA（sol の再監査）の SOL-01 と、PJR-6MVW の NEW-04 への対応�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                         | 担当 | 状態 | メモ                                                                                                                                                                                               |
+| --- | ------------------------------------------------------------ | ---- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 拡張のテスト 3 件を Node のテストへ書き直して `test/` へ移す | DEV  | done | `chat`・`markdown-table`・`doc-index-contract`。root の `tests/packages/vscode-specdojo/` は空                                                                                                     |
+| 2   | fixture の写しを拡張へ置き、root に写しの一致テストを足す    | DEV  | done | `tests/repo/vscode-fixture-sync.test.ts`                                                                                                                                                           |
+| 3   | `LICENSE` の年を `2025-2026` にそろえる                      | DEV  | done | NEW-04                                                                                                                                                                                             |
+| 4   | 拡張の `compile`・`test`・`lint`・`format:check` を実行する  | DEV  | done | オーケストレーターが worktree で実行し、`compile` 終了コード 0、`test` は tsc の後に `node --test` 41 件すべて通過（既存 16 件と移した 25 件）、`lint` 終了コード 0、`format:check` 通過を確認した |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 選択: Node のテストへの書き直し。理由は、拡張の `npm test` が既に Node のテストの仕組みで、依存を足さずに済み、拡張の `package.json` を変える必要がないため。Vitest を足すと依存と scripts が増える。
+- 移したテストは `test/chat.test.ts`・`test/markdown-table.test.ts`・`test/doc-index-contract.test.ts`。`packages/docs-site` は読まない。`markdown-it` は使わず、fence の差し替えは最小の代役オブジェクトで確かめる。Vue のコンパイラを通す確認（`@vue/compiler-dom`）は docs-site の描画に固有のため、root の `tests/packages/docs-site/chat.test.ts`（共通の `tests/helpers/chat-renderer-suite.ts`）に残した。
+- fixture の写しは `packages/vscode-specdojo/test/fixtures/chat/renderer-parity.json` と `.../doc-index/extension-read-keys.json`。2 つの `description` を、新しいテストの場所に合わせて両方同じ文面に直した。root の `tests/repo/vscode-fixture-sync.test.ts` が、写しと root の fixture がバイト一致することを確かめる。CLI 側の schema との突き合わせ（`tests/src/docs/doc-index-schema.test.ts`）は root に残る。
+- `vitest.unit.config.ts` の Windows 除外一覧から、移した `tests/packages/vscode-specdojo/chat.test.ts` を外した。
+- 拡張の `package.json` の依存と scripts は変更不要（Node のテストで `tsconfig.test.json` が `test/` を対象にする）。
+- `LICENSE` の著作権の年を `2025-2026` にした。
+- 拡張の `npm test` の件数: 実行できず未確認。移した 3 件のほか既存の `repo-path.test.ts` が対象。
+- PJR-S3PZ の作業 14: 拡張のテストと fixture の写しはすべて `packages/vscode-specdojo/` の中にあるため、`packages/vscode-specdojo/` をそのまま写すだけで済む。作業表の更新はオーケストレーターが行う。
+- 残課題: 拡張の `compile`・`test`・`lint`・`format:check` が未実行（executor の sandbox で承認されなかった）。root の `typecheck`・`lint:ts`・`test:unit` は親の検証で確かめる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- `prj-0001:pjr-index`
