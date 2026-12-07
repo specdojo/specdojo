@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_149528d939c148b88b081fc83dde171a
+  ts: "2026-12-07T03:37:54Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 再監査の高い指摘（SOL-02・SOL-04）
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 移した grade の結果を読めるようにする（結果の path と計画の扱い）
+    - field: description
+      from: ""
+      to: PJR-BNMA（sol の再監査）の SOL-02 と SOL-04 への対応。PJR-8FC9 の `specdojo catalog rewrite-repo-paths` は grade の結果を `grade/results/<repo>/` へ移し `$schema` の深さを直すが、結果の本文の `path` を変えない。grade の読み手（`src/grade/markdown.ts`・`result.ts`）は project root からの相対パスを文字列一致で検査するため、移した後の結果が読めなくなる（sol が実物で再現）。あわせて、カタログの計画 `010-deliverables-catalog/plans/` は道具の対象外になっている。
+    - field: input
+      from: ""
+      to: '["利用者が 2026-12-07 に、移す前に直す項目として起票を承認した（担当 DEV・期限 12/8）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-07"
+    - field: due
+      from: ""
+      to: "2026-12-08"
+    - field: derived_from
+      from: ""
+      to: '["PJR-BNMA"]'
