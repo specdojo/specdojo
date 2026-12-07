@@ -1,0 +1,15 @@
+拡張のテスト 3 件を Node のテストに書き直して `packages/vscode-specdojo/test/` へ移しましたが、移したテストを実行できていません。拡張の `compile`・`test`・`lint`・`format:check` は、sandbox で `npm --prefix` の実行が承認されず動かせませんでした。そのため、型エラーや prettier の整形差分が残っている可能性があります。
+
+- **選択**: Vitest を足さず、Node のテストへ書き直しました。拡張の `npm test` が既に Node のテストの仕組みなので、`package.json` の依存と scripts は変更不要です。理由は個票の対応結果にも書きました。
+- **移したテスト**: `chat`・`markdown-table`・`doc-index-contract` の 3 件です。いずれも `packages/docs-site` は読みません。
+- **chat の差し替え**: `markdown-it` を使わず、最小の代役オブジェクトで fence の差し替えを確かめます。
+- **Vue のコンパイラを通す確認**: `@vue/compiler-dom` を使う項目は docs-site の描画に固有なので、root の docs-site 側テスト（`tests/helpers/chat-renderer-suite.ts` 経由）に残しました。
+- **fixture の写し**: `chat/renderer-parity.json` と `doc-index/extension-read-keys.json` を `packages/vscode-specdojo/test/fixtures/` に置きました。`doc-index` の方は `description` のテストの場所を新しい配置に直し、root 側と同じ文面にしています。
+- **root のテスト**: `tests/repo/vscode-fixture-sync.test.ts` を足しました。写しと root の fixture がバイト一致することを確かめます。
+- **root の後始末**: `tests/packages/vscode-specdojo/` の 3 件を削除し、`vitest.unit.config.ts` の Windows 除外一覧から移した chat テストを外しました。
+- **LICENSE**: 著作権の年を `2025-2026` にしました。
+- 個票の対応結果と作業内容は更新済みです。作業 4（拡張の検証）は、理由を書いて `open` のまま残しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"incomplete","final_message":"拡張のテスト 3 件を Node のテストへ書き直して拡張の test/ へ移し、fixture の写し、root の写し一致テスト、LICENSE の年、個票の更新まで完了した。拡張の compile・test・lint・format:check は sandbox で npm の実行が承認されず未実行のため、完了とはしない。","handoff":["拡張の package.json の変更は不要（Node のテストへ書き直したため依存・scripts は据え置き）。","オーケストレーターが packages/vscode-specdojo で npm run compile、npm test（移した 3 件と既存の repo-path.test.ts の件数を確認）、npm run lint、npm run format:check を実行する。prettier の整形差分や型エラーが出たら直す。","chat テストの fence 差し替えは markdown-it の代わりに最小の代役オブジェクトで確かめている。Vue のコンパイラを通す確認は docs-site 側（root の tests/helpers/chat-renderer-suite.ts）に残した。","PJR-S3PZ の作業 14 は、拡張のテストと fixture の写しがすべて packages/vscode-specdojo/ の中にあるため、そのまま写すだけで済む。作業表の更新はオーケストレーターが行う。","root の npm run typecheck・lint:ts・test:unit と npm test の全件は親の検証で確かめる。"],"validations":[{"command":"npm --prefix packages/vscode-specdojo run compile","status":"not_run","summary":"sandbox で npm の実行が承認されず未実行","reason":""},{"command":"npm --prefix packages/vscode-specdojo test","status":"not_run","summary":"sandbox で npm の実行が承認されず未実行","reason":""},{"command":"npm --prefix packages/vscode-specdojo run lint","status":"not_run","summary":"sandbox で npm の実行が承認されず未実行","reason":""},{"command":"npm --prefix packages/vscode-specdojo run format:check","status":"not_run","summary":"sandbox で npm の実行が承認されず未実行","reason":""}]}
+</specdojo_executor_evidence>

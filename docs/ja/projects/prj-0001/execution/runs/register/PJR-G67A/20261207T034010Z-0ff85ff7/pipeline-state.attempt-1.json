@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-G67A",
+  "run_id": "PJR-G67A-20261207T034010Z-0ff85ff7",
+  "updated_at": "2026-12-07T03:43:22.564Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-07T03:41:27.198Z",
+      "completed_at": "2026-12-07T03:43:22.564Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T034010Z-0ff85ff7/evidence.json"
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "sonnet-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-07T03:40:39.823Z",
+      "completed_at": "2026-12-07T03:41:27.195Z",
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T034010Z-0ff85ff7/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T034010Z-0ff85ff7/result.md"
+  }
+}
