@@ -269,3 +269,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_7da6dc093eab49f39a17990ed1ea7d0b
+- v: 1
+  id: reg_38416dc52b5a48b5b772d61e7287fa04
+  ts: "2026-12-07T13:54:53Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた下書き（staging5）の specdojo-cli で直した後のテストが 2 件とも skip になり、今のリポジトリでは 2 件通ることを確かめた。親の検証もすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: 拡張のテスト 3 件を Node のテストへ書き直して packages/vscode-specdojo/test/ へ移し、chat と doc-index の fixture の写しを拡張の中に置いた。写しのずれは root の tests/repo/vscode-fixture-sync.test.ts で確かめる。拡張の LICENSE の年をそろえた。root の tests/packages/vscode-specdojo/ は無くなり、S3PZ の作業 14 は拡張のディレクトリを写すだけになった
+      to: 拡張のテスト 3 件を Node のテストへ書き直して拡張の test/ へ移した（1 回目）。2 回目で、写しのずれを確かめる tests/repo/vscode-fixture-sync.test.ts を、拡張のディレクトリが無いとき（分けた後の specdojo-cli）は飛ばすようにした。分けた後は specdojo-cli の fixture を正本にし、拡張の CI で取得して比べる案を個票に書いた
+  previous_event_id: reg_ae190899ed7e4abb8fb077506a7c2ecd
