@@ -150,3 +150,32 @@
       from: "-"
       to: 拡張のテスト 3 件を Node のテストへ書き直して packages/vscode-specdojo/test/ へ移し、chat と doc-index の fixture の写しを拡張の中に置いた。写しのずれは root の tests/repo/vscode-fixture-sync.test.ts で確かめる。拡張の LICENSE の年をそろえた。root の tests/packages/vscode-specdojo/ は無くなり、S3PZ の作業 14 は拡張のディレクトリを写すだけになった
   previous_event_id: reg_97744aec1bdd4d36a4cd0a3d18dc4806
+- v: 1
+  id: reg_c2abcc96a70a476a814ce1280000aefb
+  ts: "2026-12-07T13:34:30Z"
+  action: reopen
+  actor: specdojo-orchestrator
+  from_status: done
+  to_status: open
+  reason: 分けた下書きで tests/repo/vscode-fixture-sync.test.ts が拡張のディレクトリを読めず落ちたため
+  changes:
+    - field: status
+      from: done
+      to: open
+    - field: completed
+      from: "2026-12-07"
+      to: "-"
+  previous_event_id: reg_c1abfddfe57548c6b34ff8962ae2be45
+- v: 1
+  id: reg_77ca546c796b4f63b37135fee4c7655c
+  ts: "2026-12-07T13:34:42Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 2 回目の完了条件を足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c2abcc96a70a476a814ce1280000aefb
