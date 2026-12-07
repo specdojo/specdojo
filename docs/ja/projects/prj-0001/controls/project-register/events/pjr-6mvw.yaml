@@ -83,3 +83,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_24317cf4c84847e98628d9b782325d30
+- v: 1
+  id: reg_58d6ccb5677149589777dc13082df34d
+  ts: "2026-12-07T00:22:53Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 7 件を満たすことを確認し、指摘の一部（NEW-04・NEW-05・NEW-07・NEW-11・SOL-04）を実物で抜き取って確かめた。executor は指定どおり（Fable）で、代わりへの切り替えは無い
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: Fable による移す前の再監査。R2R4 の 46 件は 直った 15・手順に入った 8・未対応 23、新しい指摘 14 件（高 1・中 5・低 8）。移す前に止める不具合は無く、残りは PJR-S3PZ の手順に行を足せば扱える
+  previous_event_id: reg_3c2bb94399a34f0eabca630ca1ae339d
