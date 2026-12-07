@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ff9911af90524c54bc1120c4d67fdb29
+  ts: "2026-12-07T14:17:59Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 分けた下書きで based_on の確かめが効かなくなることが分かったため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: カタログの検査が repo 付きのパスを解決するようにする
+    - field: description
+      from: ""
+      to: S3PZ 作業 18 を分けた下書き（staging5、手元だけ）で試したときに見つかった不具合。`catalog rewrite-repo-paths` でカタログのパスを `cli:docs/...` にした後、`specdojo catalog validate` の `based_on` の確かめ（`src/catalog/build-references.ts` の `validateBasedOn`）が `join(rootDir, node.resolvedDocPath)` で repo 付きのパスを解決せず、`specdojo-cli` に実在する 225 件の文書を「based\_on を検証する文書が見つかりません」と警告した（書き換える前の同じ警告は 121 件で、すべて未作成の文書）。分けた後は based\_on の確かめが事実上効かなくなる。
+    - field: input
+      from: ""
+      to: '["S3PZ 作業 18 を分けた下書き（staging5）で試して見つけた。利用者の『今進められることは進めて』の範囲で、移す前に直す項目として起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-07"
+    - field: due
+      from: ""
+      to: "2026-12-08"
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ","PJR-GH64"]'
