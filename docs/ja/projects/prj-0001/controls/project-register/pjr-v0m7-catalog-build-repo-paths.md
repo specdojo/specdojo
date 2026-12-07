@@ -38,14 +38,27 @@ S3PZ 作業 17・18 を分けた下書き（staging6、手元だけ）で試し�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                    | 担当               | 状態 | メモ                                                     |
+| --- | ----------------------------------------------------------------------- | ------------------ | ---- | -------------------------------------------------------- |
+| 1   | `buildCatalog` に `repoRoot`・repo の文脈を渡す                         | DEV                | done | `src/catalog/build.ts`・`src/catalog/catalog.ts`         |
+| 2   | 生成物での repo 付きのパスの表示を確かめる                              | DEV                | done | 対応結果に記載                                           |
+| 3   | repo の文脈なしでカタログを検査する箇所を洗い出す                       | DEV                | done | 対応結果に記載                                           |
+| 4   | 2 つのリポジトリでの `buildCatalog` のテストを足す                      | DEV                | done | `tests/src/catalog/merge.test.ts`                        |
+| 5   | `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm test` | 親の runner        | open | executor の sandbox では流さず、親の検証の結果を正とする |
+| 6   | 分けた下書きを作り直し、`specdojo build` と `exec run` が通ることを確認 | オーケストレーター | open | 統合の後にオーケストレーターが行う。executor の担当外    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 完了条件 1: `buildCatalog(catalogPath, options)` に省略可能な `repoRoot`・`repoContext` を足し、`validateDctDoc` へそのまま渡すようにした。`catalog build`（`specdojo build` の catalog の段）は `catalog validate` と同じく `specdojoRootDir()` と `resolveCatalogRepoContext(opts)` を渡す。宣言の無い repo は `Undeclared repository` のエラーのまま。`repoRoot` を渡すため、build でも `evidence_refs` の存在確認と rulebook の宣言の確認が `catalog validate` と同じく効くようになった。prj-0001 のカタログで `catalog validate --project prj-0001` を流し、ERROR が 0 件であることを確かめた（build が新たに止まらない）。
+- 完了条件 2: 生成物（`010-deliverables-catalog/generated/` の Markdown）は、パスを節の `base_path` の「配置先」としてコード表記で出すだけで、成果物の `path` や `evidence_refs` は描画せず、リンクも作らない。repo 付きのパスも `- 配置先: \`cli:docs/...\`` のようにコード表記で出るため壊れない。描画は変えず、テストで確かめた。
+- 完了条件 3: 洗い出しの結果。
+  - `src/catalog/plan-generate.ts` の `validateDctDoc`、`catalog validate` の `validateDctDoc`・`validateBasedOn` は既に repo の文脈を渡している。
+  - `validateCatalogDomains`・`validateCatalogIndex`・`validateCatalogLocalIds`（`src/exec/commands.ts` からの呼び出しを含む）はパスを扱わないため、直さない。
+  - `tools/catalog-validate-if-configured.mjs` は `catalog validate` の命令をそのまま起動し、命令側が `resolveCatalogRepoContext` で文脈を解決する（project は `resolveCatalogPath` と同じく `SPECDOJO_PROJECT` か先頭の project）ため、直さない。
+  - `src/catalog/document-target.ts`・`src/catalog/generate.ts` は検査ではなくパス解決で、`repoResolverContextForProject` から文脈を得ているため対象外とした。
+- 完了条件 4: `tests/src/catalog/merge.test.ts` に、一時ディレクトリへ project と `cli` を並べ、`cli:` 付きの `base_path` を持つカタログで `buildCatalog` が通ること、宣言の無い repo（`app9:`）がエラーになること、文脈を渡さなければ従来どおり未宣言として扱うことのテストを足した。
+- 完了条件 5: `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm test` は親の runner の検証で確かめる。分けた下書きでの `specdojo build`・`exec run` の確認は、統合の後にオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 派生元: PJR-S3PZ、PJR-VNK4（登録簿の項目）。
