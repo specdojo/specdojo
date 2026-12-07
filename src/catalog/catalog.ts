@@ -365,6 +365,12 @@ export function registerCatalogCommands(program: Command): void {
         resolveCatalogPath(opts),
         resolveGradeResultsDirectory(opts.project, root),
         mappings,
+        {
+          rootDir: root,
+          repoPaths: new Map(
+            resolveCatalogRepoContext(opts).repos.map((repo) => [repo.name, repo.path]),
+          ),
+        },
       );
       const rel = (path: string): string => relative(root, path).split("\\").join("/");
       process.stdout.write(
@@ -380,10 +386,15 @@ export function registerCatalogCommands(program: Command): void {
               from,
               to,
             })),
-            gradeResultMoves: plan.gradeResults.length,
-            gradeResults: plan.gradeResults.map(({ from, to }) => ({
+            gradeResultMoves: plan.gradeResults.filter(({ from, to }) => from !== to).length,
+            gradeResultPathRewrites: plan.gradeResults.filter(
+              ({ pathFrom, pathTo }) => pathFrom !== pathTo,
+            ).length,
+            gradeResults: plan.gradeResults.map(({ from, to, pathFrom, pathTo }) => ({
               from: rel(from),
               to: rel(to),
+              pathFrom,
+              pathTo,
             })),
             skipped: plan.skipped.map(({ path, reason }) => ({
               path: path.startsWith(root) ? path.slice(root.length).replace(/^[\\/]/, "") : path,
