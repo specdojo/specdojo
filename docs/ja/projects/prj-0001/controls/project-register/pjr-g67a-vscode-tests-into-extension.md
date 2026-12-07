@@ -38,6 +38,9 @@ PJR-BNMA（sol の再監査）の SOL-01 と、PJR-6MVW の NEW-04 への対応�
 6. 拡張の中で `npm run compile`・`npm test`（移した 3 件を含む件数を対応結果に書く）・`npm run lint`・`npm run format:check` が通る。root の `npm run typecheck`・`npm run lint:ts`・`npm run test:unit` が通る。`npm test` の全件は親の検証で確かめる。
 7. PJR-S3PZ の作業 14（拡張のテストを `specdojo-vscode` へ移す段）は、この項目で拡張の中へ移した後は「`packages/vscode-specdojo/` をそのまま写す」だけで済む。そのことを対応結果に書く（作業表の更新はオーケストレーターが行う）。
 
+8. 2 回目: リポジトリを分けた下書き（`specdojo-cli` に `packages/vscode-specdojo` が無い形）で、`tests/repo/vscode-fixture-sync.test.ts` の 2 件が `ENOENT`（`packages/vscode-specdojo/test/fixtures/...` が無い）で落ちた。分けた後も `specdojo-cli` の `npm run test:unit` が通るようにする。拡張のディレクトリが無いときは、このテストを飛ばす（飛ばす理由をテストの名前か `it.skipIf` の条件で読めるようにする）。分けた後に 2 つの写しのずれをどこで確かめるか（例: 拡張の CI で `specdojo-cli` の fixture を取得して比べる、どちらかを正本にして片方を消す）の案を、個票の対応結果に書く。
+9. 2 回目: 拡張のディレクトリがある今のリポジトリでは、このテストは今までどおり流れて通る。`npm run test:unit` が通る。`npm test` の全件は親の検証で確かめる。
+
 ## 4. 作業内容
 
 | No  | 作業                                                         | 担当 | 状態 | メモ                                                                                                                                                                                               |

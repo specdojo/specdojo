@@ -166,3 +166,16 @@
       from: "2026-12-07"
       to: "-"
   previous_event_id: reg_c1abfddfe57548c6b34ff8962ae2be45
+- v: 1
+  id: reg_77ca546c796b4f63b37135fee4c7655c
+  ts: "2026-12-07T13:34:42Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 2 回目の完了条件を足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_c2abcc96a70a476a814ce1280000aefb
