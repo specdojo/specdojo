@@ -179,3 +179,32 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_c2abcc96a70a476a814ce1280000aefb
+- v: 1
+  id: reg_799b58a5c8f54b838a45df920bee9bc6
+  ts: "2026-12-07T13:36:12Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_77ca546c796b4f63b37135fee4c7655c
+- v: 1
+  id: reg_df9d8f43f8a1413388e81f7b1b9e3cc6
+  ts: "2026-12-07T13:39:41Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "executor validation failed or not run: npx prettier --write tests/repo/vscode-fixture-sync.test.ts, npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "executor validation failed or not run: npx prettier --write tests/repo/vscode-fixture-sync.test.ts, npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts"
+  previous_event_id: reg_799b58a5c8f54b838a45df920bee9bc6
