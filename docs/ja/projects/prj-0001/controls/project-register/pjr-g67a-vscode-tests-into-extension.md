@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: in-progress
+  item_status: waiting
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-07T03:38:02Z"
   due_on: "2026-12-08"
+  block_reason: "resumed executor target path is absent from the cumulative worktree diff: packages/vscode-specdojo/LICENSE (packages/vscode-specdojo/LICENSE); specdojo exec run --register PJR-G67A --worktree --resume…"
   conclusion: 拡張のテスト 3 件を Node のテストへ書き直して packages/vscode-specdojo/test/ へ移し、chat と doc-index の fixture の写しを拡張の中に置いた。写しのずれは root の tests/repo/vscode-fixture-sync.test.ts で確かめる。拡張の LICENSE の年をそろえた。root の tests/packages/vscode-specdojo/ は無くなり、S3PZ の作業 14 は拡張のディレクトリを写すだけになった
   derived_from:
     - PJR-BNMA

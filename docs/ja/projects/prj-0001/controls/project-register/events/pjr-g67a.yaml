@@ -224,3 +224,19 @@
       from: "executor validation failed or not run: npx prettier --write tests/repo/vscode-fixture-sync.test.ts, npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts"
       to: "-"
   previous_event_id: reg_df9d8f43f8a1413388e81f7b1b9e3cc6
+- v: 1
+  id: reg_e895f86dfc584e9a9b1c7651e0b2c529
+  ts: "2026-12-07T13:44:49Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "resumed executor target path is absent from the cumulative worktree diff: packages/vscode-specdojo/LICENSE (packages/vscode-specdojo/LICENSE); specdojo exec run --register PJR-G67A --worktree --resume…"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "resumed executor target path is absent from the cumulative worktree diff: packages/vscode-specdojo/LICENSE (packages/vscode-specdojo/LICENSE); specdojo exec run --register PJR-G67A --worktree --resume…"
+  previous_event_id: reg_4ab9428351dd4a93b0193b7fe2e0afee
