@@ -41,3 +41,29 @@
     - field: derived_from
       from: ""
       to: '["PJR-S3PZ","PJR-VNK4"]'
+- v: 1
+  id: reg_57e4d9dade02496fa65524ed63da2303
+  ts: "2026-12-07T21:33:04Z"
+  action: start
+  actor: opus-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_7b6da0afcdc1493b8f446eb825957046
+- v: 1
+  id: reg_190f21746feb4326883c2cafbdd24f8c
+  ts: "2026-12-07T21:39:00Z"
+  action: review
+  actor: opus-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_57e4d9dade02496fa65524ed63da2303
