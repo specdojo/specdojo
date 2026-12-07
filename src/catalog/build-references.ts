@@ -11,6 +11,8 @@ import type {
 } from "./types.js";
 import { isDctCatalogFileName } from "./types.js";
 import { readSpecdojoNamespace } from "../docs/frontmatter-namespace.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import { resolveRepoPathValue, type RepoResolverContext } from "../shared/repo-resolver.js";
 
 export type ResolvedDeliverable = {
   item: DctDeliverableItem;
@@ -146,6 +148,41 @@ function isForeignNamespaceDocument(id: string | undefined, projectId: string): 
   return !!id && id.includes(":") && !id.startsWith(`${projectId}:`);
 }
 
+type DocumentLocation = { kind: "file"; path: string } | { kind: "unresolvable"; reason: string };
+
+// Locates a deliverable document for reading. A `<repo>:<path>` value resolves inside its
+// declared repository; an undeclared repository or a checkout missing locally is reported with
+// its cause instead of as a missing document, so the based_on check does not silently lapse.
+function locateDocument(
+  resolvedDocPath: string,
+  rootDir: string,
+  repoContext: Pick<RepoResolverContext, "repos" | "externalProjects"> | undefined,
+): DocumentLocation {
+  if (!isRepoQualifiedPath(resolvedDocPath)) {
+    return { kind: "file", path: join(rootDir, resolvedDocPath) };
+  }
+  const context: RepoResolverContext = {
+    rootDir,
+    repos: repoContext?.repos ?? [],
+    externalProjects: repoContext?.externalProjects,
+  };
+  try {
+    const location = resolveRepoPathValue(context, resolvedDocPath);
+    if (!location.available) {
+      const repoName = location.identity.kind === "repo" ? location.identity.name : resolvedDocPath;
+      return {
+        kind: "unresolvable",
+        reason:
+          `リポジトリ "${repoName}" が手元にありません（${location.root} に解決）。` +
+          "clone するか、SpecDojo の設定の repos の path を直してください",
+      };
+    }
+    return { kind: "file", path: location.absolutePath };
+  } catch (error) {
+    return { kind: "unresolvable", reason: error instanceof Error ? error.message : String(error) };
+  }
+}
+
 // Validates the invariant: every same-project catalog deliverable referenced in
 // a document's based_on must lie within that deliverable's transitive depends_on
 // closure (project-global). A basis document must be produced before the document
@@ -157,10 +194,12 @@ function isForeignNamespaceDocument(id: string | undefined, projectId: string): 
 // `knownIds` is the universe of valid document ids (from the doc index); a
 // reference that resolves to neither a catalog deliverable nor a known id is
 // reported as an error (typo detection / resolve-or-error).
+// `repoContext` declares the repositories that `<repo>:<path>` document paths resolve into.
 export function validateBasedOn(
   catalogPath: string,
   rootDir: string,
   knownIds: Set<string>,
+  repoContext?: Pick<RepoResolverContext, "repos" | "externalProjects">,
 ): DctValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -170,7 +209,14 @@ export function validateBasedOn(
   for (const node of nodes.values()) {
     if (node.kind !== "work" || !node.resolvedDocPath) continue;
 
-    const doc = readBasedOn(join(rootDir, node.resolvedDocPath));
+    const location = locateDocument(node.resolvedDocPath, rootDir, repoContext);
+    if (location.kind === "unresolvable") {
+      warnings.push(
+        `${node.filePath}: ${node.localId}: based_on を検証する文書のリポジトリを解決できません (${node.resolvedDocPath}): ${location.reason}`,
+      );
+      continue;
+    }
+    const doc = readBasedOn(location.path);
     if (doc === null) {
       warnings.push(
         `${node.filePath}: ${node.localId}: based_on を検証する文書が見つかりません (${node.resolvedDocPath})`,

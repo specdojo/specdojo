@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { validateBasedOn } from "../../../src/catalog/build.js";
 
@@ -213,5 +213,120 @@ describe("validateBasedOn", () => {
 
     expect(result.ok).toBe(false);
     expect(result.errors[0]).toContain("自分自身");
+  });
+});
+
+describe("validateBasedOn with repository-qualified document paths", () => {
+  // <rootDir>/project is the SpecDojo root; <rootDir>/cli is the declared repository beside it.
+  const repoContext = { repos: [{ name: "cli", path: "../cli" }] };
+
+  function writeDocument(path: string, id: string, basedOn: string[]): void {
+    mkdirSync(dirname(path), { recursive: true });
+    const based =
+      basedOn.length > 0 ? ["  based_on:", ...basedOn.map((ref) => `    - ${ref}`)] : [];
+    const lines = ["---", "specdojo:", `  id: ${id}`, "  type: project", "  status: draft"];
+    writeFileSync(path, [...lines, ...based, "---", "", "# doc", ""].join("\n"), "utf8");
+  }
+
+  // Catalog with the given base_path: `b` depends on `a`; `c` lies outside b's closure.
+  function setupRepos(
+    basePath: string,
+    bBasedOn: string[],
+  ): { projectRoot: string; catalogPath: string } {
+    rootDir = mkdtempSync(join(tmpdir(), "specdojo-based-on-repo-"));
+    const projectRoot = join(rootDir, "project");
+    const catalogPath = join(projectRoot, "catalog");
+    mkdirSync(join(projectRoot, ".git"), { recursive: true });
+    mkdirSync(catalogPath, { recursive: true });
+    const yaml = [
+      `id: ${PROJECT_ID}:dct-a`,
+      "type: project",
+      "status: draft",
+      `project_id: ${PROJECT_ID}`,
+      "domain: d",
+      `base_path: "${basePath}"`,
+      "groups:",
+      "  - deliverables:",
+      deliverableYaml({ local_id: "a" }),
+      deliverableYaml({ local_id: "b", depends_on: ["a"] }),
+      deliverableYaml({ local_id: "c" }),
+      "",
+    ].join("\n");
+    writeFileSync(join(catalogPath, "dct-a.yaml"), yaml, "utf8");
+    const docs = join(rootDir, "cli", "docs");
+    writeDocument(join(docs, "a.md"), `${PROJECT_ID}:a`, []);
+    writeDocument(join(docs, "b.md"), `${PROJECT_ID}:b`, bBasedOn);
+    writeDocument(join(docs, "c.md"), `${PROJECT_ID}:c`, []);
+    return { projectRoot, catalogPath };
+  }
+
+  it("reads documents of a declared repository and accepts based_on inside the closure", () => {
+    const { projectRoot, catalogPath } = setupRepos("cli:docs", ["a"]);
+
+    const result = validateBasedOn(catalogPath, projectRoot, new Set(), repoContext);
+
+    expect(result).toEqual({ ok: true, errors: [], warnings: [] });
+  });
+
+  it("reports based_on outside the depends_on closure for a declared repository document", () => {
+    const { projectRoot, catalogPath } = setupRepos("cli:docs", ["c"]);
+
+    const result = validateBasedOn(catalogPath, projectRoot, new Set(), repoContext);
+
+    expect(result.ok).toBe(false);
+    expect(result.errors).toEqual([
+      expect.stringContaining(
+        "b: based_on 'c' (prj-test:c) が depends_on の推移閉包に含まれていません",
+      ),
+    ]);
+  });
+
+  it("reports a self reference in a declared repository document", () => {
+    const { projectRoot, catalogPath } = setupRepos("cli:docs", ["b"]);
+
+    const result = validateBasedOn(catalogPath, projectRoot, new Set(), repoContext);
+
+    expect(result.errors).toEqual([
+      expect.stringContaining("b: based_on が自分自身を参照しています"),
+    ]);
+  });
+
+  it("warns with the repository name and config when the repository is not declared", () => {
+    const { projectRoot, catalogPath } = setupRepos("cli:docs", ["a"]);
+
+    const result = validateBasedOn(catalogPath, projectRoot, new Set(), { repos: [] });
+
+    expect(result.ok).toBe(true);
+    expect(result.warnings).toHaveLength(3);
+    expect(result.warnings[0]).toContain(
+      'a: based_on を検証する文書のリポジトリを解決できません (cli:docs/a.md): Undeclared repository "cli"',
+    );
+    expect(result.warnings[0]).toContain("projects.<project-id>.repos");
+    expect(result.warnings[0]).not.toContain("見つかりません");
+  });
+
+  it("warns that the checkout is missing when the declared repository directory does not exist", () => {
+    const { projectRoot, catalogPath } = setupRepos("cli:docs", ["a"]);
+
+    const result = validateBasedOn(catalogPath, projectRoot, new Set(), {
+      repos: [{ name: "cli", path: "../cli-missing" }],
+    });
+
+    expect(result.warnings).toHaveLength(3);
+    expect(result.warnings[0]).toContain(
+      `リポジトリ "cli" が手元にありません（${join(rootDir, "cli-missing")} に解決）`,
+    );
+  });
+
+  it("keeps resolving un-prefixed paths in the project repository", () => {
+    const { projectRoot, catalogPath } = setupRepos("/docs", []);
+    const docs = join(projectRoot, "docs");
+    writeDocument(join(docs, "a.md"), `${PROJECT_ID}:a`, []);
+    writeDocument(join(docs, "b.md"), `${PROJECT_ID}:b`, ["c"]);
+    writeDocument(join(docs, "c.md"), `${PROJECT_ID}:c`, []);
+
+    const result = validateBasedOn(catalogPath, projectRoot, new Set(), repoContext);
+
+    expect(result.errors).toEqual([expect.stringContaining("b: based_on 'c' (prj-test:c)")]);
   });
 });

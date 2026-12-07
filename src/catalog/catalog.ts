@@ -457,7 +457,7 @@ export function registerCatalogCommands(program: Command): void {
       const knownIds = new Set(
         Object.keys(collectDocIndexEntries(resolve(repoRoot, "docs"), repoRoot)),
       );
-      const basedOnResult = validateBasedOn(catalogPath, repoRoot, knownIds);
+      const basedOnResult = validateBasedOn(catalogPath, repoRoot, knownIds, repoContext);
       for (const err of basedOnResult.errors) {
         process.stdout.write(`ERROR: ${err}\n`);
       }

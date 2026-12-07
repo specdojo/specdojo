@@ -478,7 +478,7 @@ export function kataRefState(
 
 // 成果物の解決済みパス（`<repo>:<path>` を含む）を、読む・有無を確かめるための絶対パスへ解決する。
 // 宣言したリポジトリの文書はそのリポジトリの中で探し、手元に無いリポジトリは誤りにする。
-function deliverableFilePath(resolvedPath: string, projectId?: string): string {
+export function deliverableFilePath(resolvedPath: string, projectId?: string): string {
   const rootDir = specdojoRootDir();
   if (!isRepoQualifiedPath(resolvedPath)) return resolve(rootDir, resolvedPath);
   return resolveCatalogFilePath(

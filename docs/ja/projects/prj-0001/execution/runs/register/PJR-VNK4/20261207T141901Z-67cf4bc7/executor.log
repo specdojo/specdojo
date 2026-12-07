@@ -1,0 +1,29 @@
+PJR-VNK4 は直し終えました。`catalog validate` の `based_on` の確かめが、`cli:docs/...` のようなリポジトリ名付きのパスを宣言どおりのリポジトリの中で読むようになりました。残りは 1 つで、統合の後にオーケストレーターが分けた下書き（staging5）で `catalog validate` を流し、警告が書き換える前と同じ 121 件に戻るのを確かめることです。この下書きは手元にないため、executor からは確かめられません。`npm run typecheck`・`npm run test:unit`・`npm run lint:ts` の全件は、このあと親の runner が流します。
+
+**主な修正（`src/catalog/build-references.ts`・`src/catalog/catalog.ts`）**
+- `validateBasedOn` に省略できる引数 `repoContext` を足し、`catalog validate` から `repos` の宣言を渡すようにしました。
+- リポジトリ名付きのパスは `resolveRepoPathValue` で解決します。接頭辞の無いパスは今までどおりです。
+- 解決できないときは「文書が見つかりません」とは別の警告にしました。宣言の無いリポジトリは `Undeclared repository "cli"` と `projects.<project-id>.repos` の案内、手元に無いリポジトリは「リポジトリ "cli" が手元にありません」と解決先・直し方を出します。
+
+**`src/` を洗い出して、ほかに直したもの**
+- `deliverable generate`（`src/catalog/generate.ts`）: project の中に `cli:docs` という名前のディレクトリを作って書き出していました。宣言したリポジトリの中へ書くようにし、書き込みの権限と手元にあることを確かめます。
+- condense の「文書がある」の確かめ（`src/exec/plans-generation.ts`）: リポジトリ名付きの文書を「無い」と判断していました。`plans-core.ts` の `deliverableFilePath` を export して使うように直しました。
+- `catalog plan`・`trace`・`exec plan --deliverable`・`register`・`schedule`・`grade`・`review` は、すでに正しく解決していたので変えていません。`dashboard` は、別のリポジトリの文書を意図してリンクにせずコード表記にしているため、そのままです。理由は個票の対応結果に書きました。
+
+**テスト（`tests/src/catalog/based-on.test.ts` に 6 件）**
+一時ディレクトリに project と `cli` の 2 つのリポジトリを作り、次を確かめます。
+- リポジトリ名付きの文書で、`depends_on` の閉包の内側の参照は通る。
+- 閉包の外の参照と、自分自身への参照はエラーになる。
+- 宣言の無いリポジトリ、手元に無いリポジトリで、それぞれの警告が出る。
+- 接頭辞の無いパスは今までどおり動く。
+
+**検証**
+- 関連する単体テストは通りました（`tests/src/catalog`・`tests/src/exec/plans`・`tests/src/exec/condense.test.ts`）。
+- 変えたファイルへの ESLint はエラーなしです。警告 2 件は `catalog.ts` の関数の長さで、もとからあるものです。
+- 個票の markdownlint と `npm run validate:history-links` も問題ありませんでした。
+
+個票（`pjr-vnk4-catalog-validate-repo-paths.md`）は、作業内容の表・対応結果・関連ドキュメントを埋めました。作業内容 6（下書きでの確かめ）は理由を書いて `open` のままです。`pipeline-state.json` の差分は runner によるもので、私は触っていません。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`validateBasedOn` が `<repo>:<path>` を `repos` の宣言で解決するようにした。宣言の無いリポジトリや手元に無いリポジトリは、原因の分かる別の警告にした。洗い出しで見つけた `deliverable generate` の書き出し先と condense の存在の確かめも直し、2 リポジトリのテストを 6 件足した。個票の作業内容と対応結果を更新した。","handoff":["統合の後、オーケストレーターが分けた下書き（staging5）で `specdojo catalog validate` を流し、`based_on` の警告が書き換える前と同じ 121 件（未作成の文書）に戻ることを確かめる（個票の作業内容 6。executor は下書きに届かないため `open` のまま）。","`deliverable generate` の `<repo>:<path>` への書き出しは `repoResolverContextForProject` と `assertRepoWritable` を通す。単一リポジトリの task worktree からは書き込みを拒否する。この経路の専用テストは足していない（既存の `tests/src/catalog/generate.test.ts` は通過）。"],"validations":[{"command":"npx vitest run tests/src/catalog/based-on.test.ts","status":"passed","summary":"16 tests passed (6 new repository-qualified cases)"},{"command":"npx vitest run tests/src/catalog tests/src/exec/plans","status":"passed","summary":"15 files, 418 tests passed"},{"command":"npx vitest run tests/src/exec/condense.test.ts","status":"passed","summary":"20 tests passed"},{"command":"npx eslint src/catalog/build-references.ts src/catalog/generate.ts src/exec/plans-generation.ts src/exec/plans-core.ts src/catalog/catalog.ts tests/src/catalog/based-on.test.ts","status":"passed","summary":"0 errors; 2 pre-existing max-lines-per-function warnings in catalog.ts"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-vnk4-catalog-validate-repo-paths.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"no invalid history files"},{"command":"specdojo catalog validate","status":"not_applicable","reason":"成果物の変更は `docs/ja/projects/` の catalog 対象の文書に届かず、変えたのは `src/`・`tests/` と登録簿の個票だけのため"}]}
+</specdojo_executor_evidence>

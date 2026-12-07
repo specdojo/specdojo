@@ -18,6 +18,30 @@ import {
 } from "../docs/template-resolution.js";
 import { deliverableDocId, resolveDeliverableByDocId } from "./document-target.js";
 import { validateDeliverableTargetPath } from "../register/deliverable-target.js";
+import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
+import {
+  repoResolverContextForProject,
+  requireAvailable,
+  resolveRepoPathValue,
+} from "../shared/repo-resolver.js";
+
+// Absolute path that a scaffolded deliverable is written to. A `<repo>:<path>` document is written
+// inside its declared repository (write access, checkout required) instead of under a literal
+// `<repo>:` directory of the project repository.
+function deliverableOutputPath(
+  repoRoot: string,
+  projectId: string | null | undefined,
+  resolvedPath: string,
+): string {
+  if (!isRepoQualifiedPath(resolvedPath)) return join(repoRoot, resolvedPath);
+  const location = resolveRepoPathValue(
+    repoResolverContextForProject(repoRoot, projectId || undefined),
+    resolvedPath,
+    { access: "write" },
+  );
+  requireAvailable(location, resolvedPath);
+  return location.absolutePath;
+}
 
 const PROJECT_ID_PLACEHOLDER = "_PROJECT_ID_";
 const LOCAL_ID_PLACEHOLDER = "_LOCAL_ID_";
@@ -400,7 +424,13 @@ export function runGenerate(opts: {
     for (const { item, resolvedPath } of resolved) {
       if (item.kind !== "work" || !item.path) continue;
 
-      const outputPath = join(repoRoot, resolvedPath);
+      let outputPath: string;
+      try {
+        outputPath = deliverableOutputPath(repoRoot, projectId, resolvedPath);
+      } catch (err) {
+        errors.push(`${resolvedPath}: ${err instanceof Error ? err.message : String(err)}`);
+        continue;
+      }
       if (existsSync(outputPath) && !force) {
         skipped.push(resolvedPath);
         continue;
@@ -553,7 +583,13 @@ export function runGenerateTarget(opts: GenerateTargetOptions): {
     return { written, skipped, errors };
   }
 
-  const outputPath = join(repoRoot, resolvedPath);
+  let outputPath: string;
+  try {
+    outputPath = deliverableOutputPath(repoRoot, projectId, resolvedPath);
+  } catch (err) {
+    errors.push(`${resolvedPath}: ${err instanceof Error ? err.message : String(err)}`);
+    return { written, skipped, errors };
+  }
   if (existsSync(outputPath) && !force) {
     skipped.push(resolvedPath);
     return { written, skipped, errors };
