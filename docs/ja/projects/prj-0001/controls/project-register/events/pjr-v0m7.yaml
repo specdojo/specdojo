@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_57e4d9dade02496fa65524ed63da2303
+- v: 1
+  id: reg_cdf4e30c32724fa6883ae57ee89b77e2
+  ts: "2026-12-07T22:16:38Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: "分けた下書き（staging7）で、カタログを cli: 付きに書き換えた後の specdojo build が通り、exec run（cli の README を変える試し）が準備から統合まで通った。親の検証もすべて通った"
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-08"
+    - field: conclusion
+      from: "-"
+      to: buildCatalog が catalog validate と同じ repo の文脈と repoRoot を validateDctDoc に渡すようにし、repos に宣言した `<repo>`:`<path>` を catalog build でエラーにしない。生成物はパスをコード表記で出すため壊れない
+  previous_event_id: reg_190f21746feb4326883c2cafbdd24f8c
