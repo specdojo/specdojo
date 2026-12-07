@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_a2cf3ca31172462c93766a280304d9a5
+  ts: "2026-12-07T22:34:22Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: S3PZ 作業 27 の監査の記録
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 移す前の下書きの監査（作業 27）の結果
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: input
+      from: ""
+      to: '["Fable は claude -p --model fable（読み取り専用の道具だけ）、sol は codex exec --sandbox read-only で、staging7 を cwd にして起動した。報告の原文は tmp/orchestrator/logs/staging7/audit-fable.md・audit-sol.md（git の管理外）"]'
+    - field: type
+      from: ""
+      to: note
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: _TODO_
+    - field: registered
+      from: ""
+      to: "2026-12-08"
+    - field: due
+      from: ""
+      to: _TODO_
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ"]'
