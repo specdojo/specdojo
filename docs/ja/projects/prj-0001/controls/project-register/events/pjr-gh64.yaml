@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_081be4a348d94e5286dbbdebedb65176
+- v: 1
+  id: reg_90dfe3dad21448d383e5d3d5393842cd
+  ts: "2026-12-07T03:49:22Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 7 件を確認し、--dry-run を手元で流して件数（repos 未宣言で skipped 427）が個票と一致した。親の検証がすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: rewrite-repo-paths が grade の結果を移すとき、本文の path を repos の path を起点にした project root からの相対パスへ書き換える。2 つのリポジトリの fixture で読み手（readGradeResult・validateGradeResult）が読めることをテストで確かめた。カタログの計画は履歴として対象外。当てる前に prj-0001 の設定へ repos の cli を宣言する必要がある
+  previous_event_id: reg_da352113b2264c1b80120df2718fe2c5

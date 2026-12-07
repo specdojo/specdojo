@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-gh64-grade-result-path-after-split
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-07T03:37:51Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-07T03:49:22Z"
+  conclusion: rewrite-repo-paths が grade の結果を移すとき、本文の path を repos の path を起点にした project root からの相対パスへ書き換える。2 つのリポジトリの fixture で読み手（readGradeResult・validateGradeResult）が読めることをテストで確かめた。カタログの計画は履歴として対象外。当てる前に prj-0001 の設定へ repos の cli を宣言する必要がある
   derived_from:
     - PJR-BNMA
 ---
