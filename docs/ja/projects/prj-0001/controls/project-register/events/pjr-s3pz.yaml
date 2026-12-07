@@ -261,3 +261,16 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_409c5c5ab3cb4afbae81ac49bf365b85
+- v: 1
+  id: reg_cc1aa5524dd847a285e77c07485d9e1f
+  ts: "2026-12-07T14:14:46Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 文書サイトの URL を docs.specdojo.org に決め、下書きで見つけた設定の漏れを作業 19 に書く
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_99d305185f01476897929c135d798ae9
