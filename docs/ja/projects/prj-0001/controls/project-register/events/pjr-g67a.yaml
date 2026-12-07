@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_4d6d5dbda8ec4ef7a8e6af1306c7cdf3
+  ts: "2026-12-07T03:38:05Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 再監査の高い指摘（SOL-01・NEW-04）
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 拡張のテストを拡張の中で動く形にする
+    - field: description
+      from: ""
+      to: PJR-BNMA（sol の再監査）の SOL-01 と、PJR-6MVW の NEW-04 への対応。root の `tests/packages/vscode-specdojo/` の拡張のテスト 3 件（`chat`・`markdown-table`・`doc-index-contract`）は Vitest で書かれ、`tests/helpers/chat-renderer-suite.ts` は `packages/docs-site` の依存（`markdown-it`・`@vue/compiler-dom`）を相対パスで読む。一方、拡張の `npm test` は Node のテストの仕組みで `test/` だけを対象にする。PJR-S3PZ の作業 14 で写すだけでは動かないため、移す前に拡張の中で動く形にする。
+    - field: input
+      from: ""
+      to: '["利用者が 2026-12-07 に、移す前に直す項目として起票を承認した（担当 DEV・期限 12/8）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-07"
+    - field: due
+      from: ""
+      to: "2026-12-08"
+    - field: derived_from
+      from: ""
+      to: '["PJR-BNMA"]'
