@@ -287,3 +287,16 @@
       from: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS","PJR-GH64","PJR-G67A"]'
       to: '["PJR-WAXV","PJR-2H8W","PJR-4GAB","PJR-WW5X","PJR-W008","PJR-FDSH","PJR-G2CC","PJR-NKM7","PJR-4N8Z","PJR-QY7M","PJR-CVP6","PJR-R2R4","PJR-3EYP","PJR-AV74","PJR-8FC9","PJR-AR0N","PJR-GYVS","PJR-6MVW","PJR-BNMA","PJR-T9ZS","PJR-GH64","PJR-G67A","PJR-VNK4"]'
   previous_event_id: reg_cc1aa5524dd847a285e77c07485d9e1f
+- v: 1
+  id: reg_ef2ef6a361834abbafea341a194c430a
+  ts: "2026-12-07T14:45:21Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 作業 18 の --map を下書きで確かめた形に決める
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_3f942103e2ac4d9782816ff9f0e3314e
