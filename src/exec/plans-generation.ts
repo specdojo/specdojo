@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { expandPlanConventions } from "../shared/plan-conventions.js";
-import { dirname, resolve } from "node:path";
+import { dirname } from "node:path";
 import type { CriteriaItem } from "../catalog/types.js";
 import { isAuthoringApproach, type AuthoringKind } from "../kata/authoring.js";
 import { resolveDeliverableSchemaRef, type KataRefs } from "../kata/kata.js";
@@ -21,6 +21,7 @@ import {
   deliverableBrief,
   deliverableCatalogDomain,
   deliverableDependsOn,
+  deliverableFilePath,
   deliverableKataRefs,
   deliverableName,
   deliverableOverview,
@@ -402,6 +403,16 @@ type PlanGenContext = {
   reviewGradeOutcome?: ReviewGradeOutcome;
 };
 
+// A `<repo>:<path>` deliverable is looked up inside its declared repository; an undeclared or
+// missing repository counts as a missing document.
+function deliverableFileExists(resolvedPath: string, projectId: string): boolean {
+  try {
+    return existsSync(deliverableFilePath(resolvedPath, projectId));
+  } catch {
+    return false;
+  }
+}
+
 export type AuthoringPlanFields = {
   id: string;
   kind: AuthoringKind;
@@ -482,7 +493,7 @@ async function writeTaskPlan(
     task.approach === "condense" &&
     (mode !== "edit" ||
       !deliverable?.resolvedPath ||
-      !existsSync(resolve(specdojoRootDir(), deliverable.resolvedPath)) ||
+      !deliverableFileExists(deliverable.resolvedPath, ctx.projectId) ||
       (
         override?.targets ??
         targetDocIdsForTask(ctx.projectId, task, deliverable, crossDeliverables)
