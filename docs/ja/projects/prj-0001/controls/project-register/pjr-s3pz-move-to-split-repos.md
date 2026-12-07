@@ -36,6 +36,8 @@ specdojo:
     - PJR-6MVW
     - PJR-BNMA
     - PJR-T9ZS
+    - PJR-GH64
+    - PJR-G67A
 ---
 
 # PJR-S3PZ prj-0001・prj-0002 を specdojo-specdojo へ、CLI を specdojo-cli へ実際に移す
