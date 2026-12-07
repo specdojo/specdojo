@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-bnma-pre-split-reaudit-sol
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T22:38:10Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-07T00:23:02Z"
+  conclusion: sol による移す前の再監査。R2R4 の 46 件は 直った 13・手順に入った 10・未対応 23、新しい指摘 6 件（高 2・中 4）。高は拡張のテストの移管（SOL-01）と grade の結果の path の不一致（SOL-02）
   derived_from:
     - PJR-R2R4
     - PJR-6MVW

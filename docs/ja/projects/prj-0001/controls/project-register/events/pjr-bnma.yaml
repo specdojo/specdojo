@@ -83,3 +83,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_b4700549c27a4b128abce300588c4a8f
+- v: 1
+  id: reg_649af0e512224275b0fe36566954c9bd
+  ts: "2026-12-07T00:23:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 7 件を満たすことを確認し、指摘の一部（NEW-04・NEW-05・NEW-07・NEW-11・SOL-04）を実物で抜き取って確かめた。executor は指定どおり（sol）で、代わりへの切り替えは無い
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-07"
+    - field: conclusion
+      from: "-"
+      to: sol による移す前の再監査。R2R4 の 46 件は 直った 13・手順に入った 10・未対応 23、新しい指摘 6 件（高 2・中 4）。高は拡張のテストの移管（SOL-01）と grade の結果の path の不一致（SOL-02）
+  previous_event_id: reg_0a0be3cbd76a4c7da8ad9f86c0a09ffb
