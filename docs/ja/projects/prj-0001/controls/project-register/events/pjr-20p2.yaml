@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_76454545d229419e8507d3cbf691e1f8
+  ts: "2026-12-07T23:31:36Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 分けた下書きで cli を変える exec run が止まったため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: runner が (in `<repo>`) の形の検証を解釈するようにする
+    - field: description
+      from: ""
+      to: "S3PZ の分けた下書き（staging8、手元だけ）で `exec run` を試したときに見つかった不具合。plan は、`repos` のリポジトリに割り当てた親の検証を `npm run lint:md:changed (in cli)` の形で表示する（`src/exec/parent-validation.ts` の `parentValidationDisplayCommands`）。executor がこの形のまま `not_run`（親が流す）と報告すると、runner の `src/exec/reporter.ts` の `productRepoCommand` が `(in <repo>)` を解釈できず、cli で親の検証が通っていても「executor validation failed or not run: npm run lint:md:changed (in cli)」で止まる。分けた後は、cli を変える run が executor の書き方しだいで止まる。"
+    - field: input
+      from: ""
+      to: '["S3PZ の分けた下書き（staging8）の exec run で見つけた。利用者の『進めてください』（12/8）の範囲で、移す前に直す項目として起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-08"
+    - field: due
+      from: ""
+      to: "2026-12-09"
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ"]'
