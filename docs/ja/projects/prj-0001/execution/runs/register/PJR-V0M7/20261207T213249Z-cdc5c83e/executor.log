@@ -1,0 +1,27 @@
+`catalog build`（`specdojo build` の catalog の段）が、宣言した `repos` の `<repo>:<path>` を解決するようになりました。宣言の無い repo は従来どおり `Undeclared repository` のエラーで止まります。`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm test` は手順どおり流しておらず、親の runner の結果待ちです。
+
+**変更点**
+- `src/catalog/build.ts`: `buildCatalog(catalogPath, options)` に省略可能な `repoRoot`・`repoContext` を足し、`validateDctDoc` にそのまま渡すようにしました。
+- `src/catalog/catalog.ts`: `catalog build` から、`catalog validate` と同じ `specdojoRootDir()` と `resolveCatalogRepoContext(opts)` を渡すようにしました。
+- `tests/src/catalog/merge.test.ts`: 一時ディレクトリに project と `cli` を並べたテストを 3 件足しました。
+  - `cli:` 付きのパスで通り、配置先がコード表記で出てリンクにならないこと。
+  - 宣言の無い `app9:` がエラーになること。
+  - repo の文脈を渡さない呼び出しは従来どおり未宣言として扱うこと。
+
+**注意点**: `repoRoot` を渡すため、build でも `evidence_refs` の存在確認と rulebook の宣言の確認が `catalog validate` と同じく効くようになりました。prj-0001 で `catalog validate --project prj-0001` を流し、ERROR が 0 件（WARN のみ）なので、この確認で build が新たに止まることはありません。
+
+**確認したこと**（完了条件 2・3 の詳細は個票の対応結果に書きました）
+- **生成物の表示**: 生成される Markdown はパスを節の「配置先」としてコード表記で出すだけで、リンクは作りません。`cli:` 付きのパスも壊れないため、描画は変えていません。
+- **ほかの呼び出し箇所**:
+  - `plan-generate.ts` と `catalog validate` は、もともと repo の文脈を渡しています。
+  - `validateCatalogDomains` などはパスを扱いません。
+  - hook 用の `tools/catalog-validate-if-configured.mjs` は `catalog validate` を起動するだけで、文脈は命令側が解決します。
+  - いずれも直していません。
+
+**検証**: `npx vitest run tests/src/catalog/` は 290 件すべて通りました。個票は prettier と markdownlint で 0 件、`npm run validate:history-links` も違反なしです。
+
+**残り**: 統合の後、オーケストレーターが分けた下書きを作り直し、`specdojo build` と `exec run` が通るかを確かめる必要があります。個票の作業内容の表では、この行と親の検証の行を `open` のまま残しています。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"`buildCatalog` が `catalog validate` と同じ `repoRoot`・repo の文脈を `validateDctDoc` に渡すようにし、宣言した `<repo>:<path>` で `catalog build` が通るようにした。2 リポジトリのテストを追加し、個票の作業内容・対応結果を更新した。","handoff":["統合の後、オーケストレーターが S3PZ 作業 17・18 の分けた下書き（staging6）を作り直し、`catalog rewrite-repo-paths` 後の `specdojo build` と `exec run` が通ることを確かめる（個票の作業内容 No 6 は open のまま）。","`buildCatalog` に `repoRoot` を渡すため、build でも `evidence_refs` の存在確認と rulebook の宣言確認が `catalog validate` と同等に効くようになった。prj-0001 では `catalog validate --project prj-0001` の ERROR が 0 件であることを確認済み。","`npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm test` は親の runner の検証で確かめる（個票の作業内容 No 5 は open のまま）。"],"validations":[{"command":"npx vitest run tests/src/catalog/","status":"passed","summary":"12 files / 290 tests passed（追加した repo 付きパスのテスト 3 件を含む）"},{"command":"npx tsx src/specdojo.ts catalog validate --project prj-0001","status":"passed","summary":"ERROR 0 件（WARN のみ）。build に repoRoot を渡しても実カタログで新たなエラーが出ないことを確認"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-v0m7-catalog-build-repo-paths.md src/catalog/build.ts src/catalog/catalog.ts tests/src/catalog/merge.test.ts","status":"passed","summary":"整形済み（個票のみ表の整形差分）"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-v0m7-catalog-build-repo-paths.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"違反なし"}]}
+</specdojo_executor_evidence>

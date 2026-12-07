@@ -511,7 +511,10 @@ export function registerCatalogCommands(program: Command): void {
   bcmd.action((opts) => {
     try {
       const catalogPath = resolveCatalogPath(opts);
-      const { generated, errors } = buildCatalog(catalogPath);
+      const { generated, errors } = buildCatalog(catalogPath, {
+        repoRoot: specdojoRootDir(),
+        repoContext: resolveCatalogRepoContext(opts),
+      });
 
       for (const err of errors) {
         process.stdout.write(`ERROR: ${err}\n`);
