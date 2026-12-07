@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-6mvw-pre-split-reaudit-fable
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-06T22:26:56Z"
   due_on: "2026-12-08"
+  completed_at: "2026-12-07T00:22:53Z"
+  conclusion: Fable による移す前の再監査。R2R4 の 46 件は 直った 15・手順に入った 8・未対応 23、新しい指摘 14 件（高 1・中 5・低 8）。移す前に止める不具合は無く、残りは PJR-S3PZ の手順に行を足せば扱える
   derived_from:
     - PJR-R2R4
   depends_on:
