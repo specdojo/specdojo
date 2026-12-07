@@ -145,6 +145,8 @@ build した変更の確認には、対象機能が変わる読み取りコマ�
 
 version は `develop` 上で上げます。`npm version` が作るタグは `develop` の commit を指すため、`--no-git-tag-version` を付けてタグを作らせません。`main` への直接 push は `protect-main` hook が禁止するため、Pull Request で昇格します。
 
+次のコマンドは、統合ブランチがこのリポジトリの `project/prj-0001/develop` の場合で書いています。CLI を分けた後の `specdojo-cli` では `develop` に読み替えます。リリースの道具 `tools/release/publish.mjs` は、現在のブランチが `develop` か `project/<id>/develop`（`<id>` は `.specdojo/specdojo.config.json` の `projects` にある ID）なら統合ブランチとして受け付けます。ほかの名前のブランチから出す場合は `--develop-branch <ブランチ>` で指定します。
+
 ```sh
 git switch project/prj-0001/develop
 git merge origin/main          # 前回昇格分の取り込み。省くと履歴が分岐する

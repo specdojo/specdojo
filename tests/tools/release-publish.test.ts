@@ -1,7 +1,6 @@
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
-  DEFAULT_DEVELOP_BRANCH,
   classifyWorktreeChanges,
   checksFromStatusRollup,
   evaluatePrChecks,
@@ -10,6 +9,7 @@ import {
   main,
   parseArgs,
   parseRemoteTags,
+  resolveDevelopBranch,
   resolveReleasePackages,
   runPublish,
   selectWorkflowRun,
@@ -17,6 +17,9 @@ import {
   type ExecCommandResult,
   type PublishDeps,
 } from "../../tools/release/publish.mjs";
+
+/** makeReadFile の設定にある project `one` の統合ブランチ。 */
+const PROJECT_DEVELOP_BRANCH = "project/one/develop";
 
 /** gh pr checks 相当の簡単な形を、gh pr view --json statusCheckRollup の CheckRun の形にする。 */
 function rollupOf(checks: { name: string; workflow?: string; bucket: string; link?: string }[]) {
@@ -100,6 +103,7 @@ describe("tools/release/publish.mjs pure helpers", () => {
     expect(parseArgs(["--version", "0.14.0", "--body", "pr.md", "--yes", "--dry-run"])).toEqual({
       version: "0.14.0",
       body: "pr.md",
+      developBranch: null,
       yes: true,
       dryRun: true,
       help: false,
@@ -108,6 +112,7 @@ describe("tools/release/publish.mjs pure helpers", () => {
     expect(parseArgs(["--version=v0.14.0-rc.1", "--body=tmp/pr.md"])).toEqual({
       version: "0.14.0-rc.1",
       body: "tmp/pr.md",
+      developBranch: null,
       yes: false,
       dryRun: false,
       help: false,
@@ -116,6 +121,7 @@ describe("tools/release/publish.mjs pure helpers", () => {
     expect(parseArgs(["--help"])).toEqual({
       version: null,
       body: null,
+      developBranch: null,
       yes: false,
       dryRun: false,
       help: true,
@@ -124,6 +130,46 @@ describe("tools/release/publish.mjs pure helpers", () => {
     expect(() => parseArgs([])).toThrow(/--version/);
     expect(() => parseArgs(["--version", "not-a-semver"])).toThrow(/不正/);
     expect(() => parseArgs(["--version", "0.14.0", "--unknown"])).toThrow(/不明な引数/);
+  });
+
+  it("parses --develop-branch in both separated and joined forms", () => {
+    expect(parseArgs(["--version", "0.15.0", "--develop-branch", "develop"]).developBranch).toBe(
+      "develop",
+    );
+    expect(parseArgs(["--version", "0.15.0", "--develop-branch=release/x"]).developBranch).toBe(
+      "release/x",
+    );
+    expect(() => parseArgs(["--version", "0.15.0", "--develop-branch"])).toThrow(
+      /--develop-branch にはブランチ名/,
+    );
+  });
+
+  it("accepts develop and project/<id>/develop for configured projects as the integration branch", () => {
+    expect(resolveDevelopBranch({ currentBranch: "develop", projectIds: [] })).toBe("develop");
+    expect(
+      resolveDevelopBranch({ currentBranch: "project/prj-0001/develop", projectIds: ["prj-0001"] }),
+    ).toBe("project/prj-0001/develop");
+  });
+
+  it("rejects other branches and project branches of unconfigured projects", () => {
+    expect(() => resolveDevelopBranch({ currentBranch: "main", projectIds: ["prj-0001"] })).toThrow(
+      /main は統合ブランチではありません。develop、project\/prj-0001\/develop のいずれか/,
+    );
+    expect(() =>
+      resolveDevelopBranch({ currentBranch: "project/prj-0002/develop", projectIds: ["prj-0001"] }),
+    ).toThrow(/統合ブランチではありません/);
+    expect(() =>
+      resolveDevelopBranch({ currentBranch: "feature/prj-0001/x", projectIds: ["prj-0001"] }),
+    ).toThrow(/--develop-branch で指定/);
+  });
+
+  it("requires the current branch to match an explicitly requested branch", () => {
+    expect(
+      resolveDevelopBranch({ currentBranch: "release/x", requested: "release/x", projectIds: [] }),
+    ).toBe("release/x");
+    expect(() =>
+      resolveDevelopBranch({ currentBranch: "develop", requested: "release/x", projectIds: [] }),
+    ).toThrow(/現在のブランチは develop です。release\/x に切り替えて/);
   });
 
   it("parses remote tags and prefers peeled SHAs for annotated tags", () => {
@@ -346,7 +392,7 @@ describe("tools/release/publish.mjs orchestration", () => {
       calls.push(key);
 
       if (key === "git rev-parse --abbrev-ref HEAD") {
-        return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
+        return { status: 0, stdout: `${PROJECT_DEVELOP_BRANCH}\n`, stderr: "" };
       }
       if (key === "git status --porcelain -z --untracked-files=all") {
         return { status: 0, stdout: "", stderr: "" };
@@ -558,7 +604,7 @@ describe("tools/release/publish.mjs orchestration", () => {
       const key = `${command} ${args.join(" ")}`;
       calls.push(key);
       if (key === "git rev-parse --abbrev-ref HEAD") {
-        return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
+        return { status: 0, stdout: `${PROJECT_DEVELOP_BRANCH}\n`, stderr: "" };
       }
       if (key === "git status --porcelain -z --untracked-files=all") {
         return { status: 0, stdout: "", stderr: "" };
@@ -597,7 +643,7 @@ describe("tools/release/publish.mjs orchestration", () => {
       "git rev-parse --abbrev-ref HEAD",
       "git status --porcelain -z --untracked-files=all",
       "git ls-remote --tags origin",
-      "gh pr list --base main --head project/prj-0001/develop --state all --limit 20 --json number,url,state,title,mergeCommit,headRefOid",
+      "gh pr list --base main --head project/one/develop --state all --limit 20 --json number,url,state,title,mergeCommit,headRefOid",
       "npm view specdojo dist-tags.latest",
     ]);
     expect(logs.some((l) => l.includes("[dry-run] gh pr create"))).toBe(true);
@@ -612,7 +658,7 @@ describe("tools/release/publish.mjs orchestration", () => {
       const key = `${command} ${args.join(" ")}`;
       calls.push(key);
       if (key === "git rev-parse --abbrev-ref HEAD") {
-        return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
+        return { status: 0, stdout: `${PROJECT_DEVELOP_BRANCH}\n`, stderr: "" };
       }
       if (key === "git status --porcelain -z --untracked-files=all") {
         return { status: 0, stdout: "", stderr: "" };
@@ -705,7 +751,7 @@ describe("tools/release/publish.mjs orchestration", () => {
             stderr: "",
             stdout:
               args[0] === "rev-parse"
-                ? `${DEFAULT_DEVELOP_BRANCH}\n`
+                ? `${PROJECT_DEVELOP_BRANCH}\n`
                 : "?? docs/ja/projects/one/execution/watch/events.jsonl\0 M README.md\0",
           }),
         },
@@ -737,7 +783,7 @@ describe("tools/release/publish.mjs orchestration", () => {
           execCommand: () => ({ status: 0, stdout: "main\n", stderr: "" }),
         },
       ),
-    ).rejects.toThrow(/project\/prj-0001\/develop/);
+    ).rejects.toThrow(/統合ブランチではありません/);
 
     await expect(
       runPublish(
@@ -746,7 +792,7 @@ describe("tools/release/publish.mjs orchestration", () => {
           ...baseDeps,
           execCommand: (_cmd, args) => {
             if (args[0] === "rev-parse") {
-              return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
+              return { status: 0, stdout: `${PROJECT_DEVELOP_BRANCH}\n`, stderr: "" };
             }
             return { status: 0, stdout: " M README.md\0", stderr: "" };
           },
@@ -762,7 +808,7 @@ describe("tools/release/publish.mjs orchestration", () => {
           confirm: async () => false,
           execCommand: (cmd, args) => {
             if (cmd === "git" && args[0] === "rev-parse") {
-              return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
+              return { status: 0, stdout: `${PROJECT_DEVELOP_BRANCH}\n`, stderr: "" };
             }
             if (cmd === "git" && args[0] === "status") {
               return { status: 0, stdout: "", stderr: "" };
@@ -783,7 +829,7 @@ describe("tools/release/publish.mjs orchestration", () => {
           ...baseDeps,
           execCommand: (cmd, args) => {
             if (cmd === "git" && args[0] === "rev-parse") {
-              return { status: 0, stdout: `${DEFAULT_DEVELOP_BRANCH}\n`, stderr: "" };
+              return { status: 0, stdout: `${PROJECT_DEVELOP_BRANCH}\n`, stderr: "" };
             }
             if (cmd === "git" && args[0] === "status") {
               return { status: 0, stdout: "", stderr: "" };
