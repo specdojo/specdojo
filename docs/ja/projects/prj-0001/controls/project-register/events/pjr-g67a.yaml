@@ -208,3 +208,19 @@
       from: "-"
       to: "executor validation failed or not run: npx prettier --write tests/repo/vscode-fixture-sync.test.ts, npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts"
   previous_event_id: reg_799b58a5c8f54b838a45df920bee9bc6
+- v: 1
+  id: reg_4ab9428351dd4a93b0193b7fe2e0afee
+  ts: "2026-12-07T13:43:55Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: executor resumed
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "executor validation failed or not run: npx prettier --write tests/repo/vscode-fixture-sync.test.ts, npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts"
+      to: "-"
+  previous_event_id: reg_df9d8f43f8a1413388e81f7b1b9e3cc6
