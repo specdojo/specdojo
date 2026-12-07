@@ -405,8 +405,11 @@ project の `repos` に SpecDojo 本体のリポジトリ（型のディレク�
 `catalog rewrite-repo-paths` は、リポジトリを分ける日に一度だけ流す移行の道具です（PJR-8FC9）。`--map <prefix>=<repo>[:<replacement>]`（繰り返し可）で対応表を渡します。`<repo>` は `repos` の名前で、`cli`・`vscode` は決め打ちしません。`<replacement>` を省くと接頭辞を含むパスをそのまま `<repo>:` の後ろに残し、空（`vscode:`）にすると接頭辞を取り除きます。長い接頭辞を優先します。
 
 - カタログの `base_path`・`path`・`trash`・`trash_path`（`evidence_refs[].path` を含む）のうち、接頭辞に当たる値を `<repo>:<path>` へ書き換えます。コメントと書式は保ちます。対応表に当たらない値と、すでに対応表の repo で修飾された値は変えません。対応表にない `<name>:` の接頭辞は変えず、`skipped` に出します。
-- `execution/grade/results/` 直下の結果のうち、`path` が対応表に当たるものを `grade/results/<repo>/` へ移し、1 行目の `$schema=` の相対パスを 1 階層深く直します。
-- `--dry-run` は、書き換え・移動の件数と対象を JSON で出し、ファイルは変えません。2 回目は 0 件です。移す先に同名のファイルがあるときは、何も変えずに終了コード 1 で止まります。stage と commit はしません。
+- `execution/grade/results/` 直下の結果のうち、`path` が対応表に当たるものを `grade/results/<repo>/` へ移し、1 行目の `$schema=` の相対パスを 1 階層深く直します。あわせて結果の本文の `path` を、`repos` で宣言した `path` を起点にした project root からの相対パス（例: `../specdojo-cli/docs/ja/specdojo/samples/bdd-sample.yaml`）へ書き換えます。grade の読み手（`grade validate`・結果の一覧・再評価の選び方など）はこの形で照合するためです（PJR-GH64）。文書の内容のハッシュ（`content_hash`）とほかの項目は変えません。
+- 対応表の repo が `repos` で宣言されていない結果は、本文の `path` を作れないため移さず、`skipped` に出します。先に `repos` を宣言します。
+- `grade/results/<repo>/` に移し終えていて、本文の `path` が古い形のまま残る結果（PJR-GH64 より前の道具で移したもの）は、その場で本文の `path` だけを直します。
+- カタログの計画（`plans/dct-plan-*.yaml`）は対象外です。計画の `inputs[].path`・`template.path` は判定したときに読んだ入力の記録で、計画からカタログを作る `catalog scaffold`・`catalog plan validate` はこれらのパスを開かないため、履歴として当時の形のまま残します（PJR-GH64）。
+- `--dry-run` は、書き換え・移動の件数と対象を JSON で出し、ファイルは変えません。`gradeResultMoves` は移す件数、`gradeResultPathRewrites` は本文の `path` を書き換える件数で、`gradeResults[]` の各要素に `pathFrom`・`pathTo` を出します。2 回目は 0 件です。移す先に同名のファイルがあるときは、何も変えずに終了コード 1 で止まります。stage と commit はしません。
 - 入口は、リポジトリ分割の一度きりの作業が `catalog` のパスを直す作業であるため、カタログを扱う `catalog` の下に置きました。記録の置き場を移す `migrate-records.js` の段は版を上げるたびに流す段であり、対応表を引数で受ける道具とは性質が違うため、段へは加えません。
 
 `deliverable` はカタログが指す、人が編集する成果物ファイル本体を扱います。

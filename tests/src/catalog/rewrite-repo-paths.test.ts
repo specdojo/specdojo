@@ -35,6 +35,8 @@ groups:
 const GRADE = (path: string): string =>
   `# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/grade-result.schema.yaml\nversion: 1\ndocument: d\npath: ${path}\n`;
 
+const CONTEXT = { rootDir: "/project", repoPaths: new Map([["cli", "../cli"]]) };
+
 const directories: string[] = [];
 afterEach(() => {
   for (const directory of directories.splice(0))
@@ -105,7 +107,7 @@ describe("planRepoPathRewrite and applyRepoPathRewrite", () => {
   it("lists catalog rewrites and grade results to move without changing files", () => {
     const { catalog, grade } = fixture();
 
-    const plan = planRepoPathRewrite(catalog, grade, MAPPINGS);
+    const plan = planRepoPathRewrite(catalog, grade, MAPPINGS, CONTEXT);
 
     expect(plan.catalog.map(({ key, to }) => [key, to])).toEqual([
       ["base_path", "cli:docs/ja/product/010"],
@@ -120,7 +122,7 @@ describe("planRepoPathRewrite and applyRepoPathRewrite", () => {
 
   it("rewrites in place keeping comments, moves the result and fixes the schema depth", () => {
     const { catalog, grade } = fixture();
-    applyRepoPathRewrite(planRepoPathRewrite(catalog, grade, MAPPINGS), MAPPINGS);
+    applyRepoPathRewrite(planRepoPathRewrite(catalog, grade, MAPPINGS, CONTEXT), MAPPINGS);
 
     const text = readFileSync(join(catalog, "dct-sample.yaml"), "utf8");
     expect(text).toContain("base_path: cli:docs/ja/product/010");
@@ -136,9 +138,9 @@ describe("planRepoPathRewrite and applyRepoPathRewrite", () => {
 
   it("finds nothing to do on a second run", () => {
     const { catalog, grade } = fixture();
-    applyRepoPathRewrite(planRepoPathRewrite(catalog, grade, MAPPINGS), MAPPINGS);
+    applyRepoPathRewrite(planRepoPathRewrite(catalog, grade, MAPPINGS, CONTEXT), MAPPINGS);
 
-    const plan = planRepoPathRewrite(catalog, grade, MAPPINGS);
+    const plan = planRepoPathRewrite(catalog, grade, MAPPINGS, CONTEXT);
 
     expect(plan.catalog).toEqual([]);
     expect(plan.gradeResults).toEqual([]);
@@ -150,7 +152,7 @@ describe("planRepoPathRewrite and applyRepoPathRewrite", () => {
     writeFileSync(join(grade, "cli", "prod.yaml"), "x\n", "utf8");
 
     expect(() =>
-      applyRepoPathRewrite(planRepoPathRewrite(catalog, grade, MAPPINGS), MAPPINGS),
+      applyRepoPathRewrite(planRepoPathRewrite(catalog, grade, MAPPINGS, CONTEXT), MAPPINGS),
     ).toThrow(/destination already exists/);
     expect(readFileSync(join(catalog, "dct-sample.yaml"), "utf8")).toBe(CATALOG);
   });

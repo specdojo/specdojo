@@ -321,9 +321,11 @@ specdojo catalog rewrite-repo-paths --project <project-id> --map '/docs/ja/produ
 specdojo catalog rewrite-repo-paths --project <project-id> --map '/docs/ja/product/=<repo>'
 ```
 
-1. `repos` に分けた後のリポジトリを宣言し、`--map` を接頭辞ごとに足して `--dry-run` を流します。`catalogRewrites`・`gradeResultMoves`・`skipped` を確かめます。
+1. `repos` に分けた後のリポジトリを宣言し、`--map` を接頭辞ごとに足して `--dry-run` を流します。`catalogRewrites`・`gradeResultMoves`・`gradeResultPathRewrites`・`skipped` を確かめます。`repos` を宣言していないと、grade の結果は本文の `path` を作れないため移さず `skipped` に出ます。
 2. `--dry-run` を外して流します。stage と commit はしません。
 3. もう一度 `--dry-run` を流して 0 件であることと、`specdojo catalog validate --project <project-id>` が通ることを確かめてから commit します。
+
+移した結果は、本文の `path` が `repos` の `path` を起点にした形（例: `../specdojo-cli/docs/...`）になり、grade の読み手がそのまま読めます。カタログの計画（`plans/dct-plan-*.yaml`）は判定時の入力の記録として対象外です。
 
 ## 3. 生成とテンプレート
 
