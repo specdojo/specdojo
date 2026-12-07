@@ -2,22 +2,30 @@
   "schema_version": 1,
   "task_id": "PJR-G67A",
   "run_id": "PJR-G67A-20261207T133546Z-f81d26c0",
-  "updated_at": "2026-12-07T13:44:34.013Z",
+  "updated_at": "2026-12-07T13:51:13.878Z",
   "stages": {
     "executor": {
-      "status": "blocked",
+      "status": "succeeded",
       "actor": "sonnet-executor",
       "attempts": 1,
-      "started_at": "2026-12-07T13:44:25.277Z",
-      "completed_at": "2026-12-07T13:44:34.013Z",
+      "started_at": "2026-12-07T13:48:10.892Z",
+      "completed_at": "2026-12-07T13:48:20.740Z",
       "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T133546Z-f81d26c0/evidence.json"
     },
     "reporter": {
-      "status": "pending",
+      "status": "succeeded",
       "actor": "sonnet-reporter",
       "attempts": 0,
-      "started_at": null,
-      "completed_at": null,
+      "started_at": "2026-12-07T13:50:11.708Z",
+      "completed_at": "2026-12-07T13:50:11.708Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T133546Z-f81d26c0/result.md"
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-07T13:50:47.562Z",
+      "completed_at": "2026-12-07T13:51:13.878Z",
       "artifact_ref": null
     }
   },
@@ -30,6 +38,12 @@
       "at": "2026-12-07T13:44:25.232Z",
       "notes": [
         "コードはもう直さない。オーケストレーターが worktree で tests/repo/vscode-fixture-sync.test.ts に prettier --write をかけ、npx prettier --check が通ることと、npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts が 2 件通ることを確かめた。この 2 つの validations は、オーケストレーターが流した結果として status を passed にし、summary にその旨を書いて、完了として報告する。npm run test:unit と npm test の全件は親の検証で確かめる。"
+      ]
+    },
+    {
+      "at": "2026-12-07T13:48:10.842Z",
+      "notes": [
+        "コードはもう直さない。前回の再開は target_coverage で止まった（packages/vscode-specdojo/LICENSE を changed と報告したが、LICENSE は 1 回目で統合済みのため今回の worktree の差分に無い）。target_coverage では、今回の差分に無い対象（LICENSE、拡張の test/ の 3 ファイルと fixture、tests/fixtures、tests/helpers など 1 回目で統合した対象）を status unchanged にし、reason に「1 回目（PJR-G67A の前の run）で統合済み」と書く。今回変えた tests/repo/vscode-fixture-sync.test.ts と個票だけを changed にする。validations は、オーケストレーターが worktree で npx prettier --check と npx vitest run --config vitest.unit.config.ts tests/repo/vscode-fixture-sync.test.ts（2 件通過）を流した結果として passed にし、その旨を summary に書いて、完了として報告する。"
       ]
     }
   ]
