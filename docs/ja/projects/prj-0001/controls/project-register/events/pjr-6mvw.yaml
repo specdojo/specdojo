@@ -57,3 +57,29 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_857577894b7e48a7a7798513bea5cf07
+- v: 1
+  id: reg_24317cf4c84847e98628d9b782325d30
+  ts: "2026-12-06T23:50:08Z"
+  action: start
+  actor: fable-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_f97c21a804664b04adc510e0e5f51fd3
+- v: 1
+  id: reg_3c2bb94399a34f0eabca630ca1ae339d
+  ts: "2026-12-06T23:59:40Z"
+  action: review
+  actor: fable-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_24317cf4c84847e98628d9b782325d30
