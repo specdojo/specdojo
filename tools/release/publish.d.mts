@@ -1,5 +1,5 @@
 export const DEFAULT_BASE_BRANCH: string;
-export const DEFAULT_DEVELOP_BRANCH: string;
+export const DEVELOP_BRANCH: string;
 export const DEFAULT_REMOTE: string;
 export const PAGES_WORKFLOW_FILE: string;
 export const PAGES_WORKFLOW_NAME: string;
@@ -18,6 +18,7 @@ export const RELEASE_PACKAGES: readonly ReleasePackageDefinition[];
 export interface ParsedArgs {
   version: string | null;
   body: string | null;
+  developBranch?: string | null;
   yes: boolean;
   dryRun: boolean;
   help: boolean;
@@ -115,6 +116,12 @@ export function classifyWorktreeChanges(
 export function formatUsage(): string;
 export function normalizeVersion(raw: string): string;
 export function parseArgs(argv: string[]): ParsedArgs;
+/** 現在のブランチを統合ブランチとして受け付けるか確かめ、PR の head にするブランチ名を返す。 */
+export function resolveDevelopBranch(input: {
+  currentBranch: string;
+  requested?: string | null;
+  projectIds?: readonly string[];
+}): string;
 export function formatCommand(command: string, args?: string[]): string;
 export function parseRemoteTags(lsRemoteOutput: string): Map<string, string>;
 export function resolveReleasePackages(input: {

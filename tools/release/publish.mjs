@@ -6,7 +6,7 @@ import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 export const DEFAULT_BASE_BRANCH = "main";
-export const DEFAULT_DEVELOP_BRANCH = "project/prj-0001/develop";
+export const DEVELOP_BRANCH = "develop";
 export const DEFAULT_REMOTE = "origin";
 export const PAGES_WORKFLOW_FILE = "deploy.yml";
 export const PAGES_WORKFLOW_NAME = "Deploy VitePress site to GitHub Pages";
@@ -43,21 +43,24 @@ const ANSI_ESCAPE_PATTERN = /\u001b\[[0-9;]*[A-Za-z]/g;
 
 export function formatUsage() {
   return [
-    "使い方: node tools/release/publish.mjs --version <版> [--body <PR本文ファイル>] [--yes] [--dry-run] [--help]",
+    "使い方: node tools/release/publish.mjs --version <版> [--body <PR本文ファイル>] [--develop-branch <ブランチ>] [--yes] [--dry-run] [--help]",
     "",
-    "prj-0001（specdojo）のリリースの PR 作成から公開後の確認までを順に進めます。",
+    "specdojo のリリースの PR 作成から公開後の確認までを順に進めます。",
     "npm の公開承認（npm stage approve）は 2FA が必要なため利用者が手動で行います。",
     "途中で止まった場合は、同じコマンドをそのまま再実行すると済んだ段を飛ばして再開できます。",
     "",
     "オプション:",
     "  --version <版>    公開する specdojo の版（例: 0.14.0。先頭の v は省略可）",
     "  --body <ファイル> PR の本文を読み込む Markdown ファイル（PR 新規作成時に必須）",
+    "  --develop-branch <ブランチ>",
+    "                    PR の head にする統合ブランチ。省略時は現在のブランチが develop か",
+    "                    project/<id>/develop（<id> は .specdojo/specdojo.config.json の projects）なら受け付ける",
     "  --yes, -y         各段の実行前確認を省略する",
     "  --dry-run         GitHub・npm 等の状態を読み取り、実行予定を表示する（変更しない）",
     "  --help, -h        このヘルプを表示する",
     "",
     "実行する段:",
-    "  1. package.json の版・ブランチ（project/prj-0001/develop）・clean 状態の確認",
+    "  1. package.json の版・統合ブランチ（develop または project/<id>/develop）・clean 状態の確認",
     "  2. main への PR 作成（既存の open / merged PR があれば再利用）",
     "  3. gh pr view --json statusCheckRollup で CI 完了を待機（CodeQL 等の止めない扱いの確認は除外）",
     "  4. merge commit での PR マージ（gh pr merge --merge）",
@@ -81,6 +84,7 @@ export function parseArgs(argv) {
   const options = {
     version: null,
     body: null,
+    developBranch: null,
     yes: false,
     dryRun: false,
     help: false,
@@ -116,6 +120,19 @@ export function parseArgs(argv) {
         throw new Error("--body にはファイルパスを指定してください。");
       }
       options.body = value;
+    } else if (arg === "--develop-branch") {
+      const value = argv[i + 1];
+      if (!value || value.startsWith("-")) {
+        throw new Error("--develop-branch にはブランチ名を指定してください。");
+      }
+      options.developBranch = value;
+      i += 1;
+    } else if (arg.startsWith("--develop-branch=")) {
+      const value = arg.slice("--develop-branch=".length).trim();
+      if (!value) {
+        throw new Error("--develop-branch にはブランチ名を指定してください。");
+      }
+      options.developBranch = value;
     } else {
       throw new Error(`不明な引数です: ${arg}`);
     }
@@ -126,6 +143,33 @@ export function parseArgs(argv) {
   }
 
   return options;
+}
+
+/**
+ * リリースの PR の head にする統合ブランチを決める。
+ * 指定があれば現在のブランチと一致することだけを確かめる。指定がなければ、分けた後の
+ * リポジトリの `develop` と、project ごとに統合ブランチを持つリポジトリの
+ * `project/<id>/develop`（`<id>` は設定の projects にある ID）を受け付ける。
+ */
+export function resolveDevelopBranch({ currentBranch, requested = null, projectIds = [] }) {
+  if (requested) {
+    if (currentBranch !== requested) {
+      throw new Error(
+        `現在のブランチは ${currentBranch} です。${requested} に切り替えてから実行してください。`,
+      );
+    }
+    return requested;
+  }
+  const accepted = [
+    DEVELOP_BRANCH,
+    ...[...projectIds].sort().map((id) => `project/${id}/${DEVELOP_BRANCH}`),
+  ];
+  if (accepted.includes(currentBranch)) {
+    return currentBranch;
+  }
+  throw new Error(
+    `現在のブランチ ${currentBranch} は統合ブランチではありません。${accepted.join("、")} のいずれかに切り替えるか、--develop-branch で指定してください。`,
+  );
 }
 
 export function formatCommand(command, args = []) {
@@ -518,7 +562,6 @@ export async function runPublish(options, deps = {}) {
   const maxPollAttempts = deps.maxPollAttempts ?? 180;
   const checksGraceAttempts = deps.checksGraceAttempts ?? 6;
   const baseBranch = deps.baseBranch ?? DEFAULT_BASE_BRANCH;
-  const developBranch = deps.developBranch ?? DEFAULT_DEVELOP_BRANCH;
   const remote = deps.remote ?? DEFAULT_REMOTE;
 
   const { version, body, yes, dryRun } = options;
@@ -533,21 +576,20 @@ export async function runPublish(options, deps = {}) {
   };
 
   // --- 段 1: package.json の版・ブランチ・clean 状態の確認 ---
-  log(`[1/8] 事前確認（version=${version}, branch=${developBranch}）`);
-  const packageVersions = readPackageVersions(cwd, readFile);
   const currentBranch = execCommand("git", ["rev-parse", "--abbrev-ref", "HEAD"], {
     cwd,
   }).stdout.trim();
-  if (currentBranch !== developBranch) {
-    throw new Error(
-      `現在のブランチは ${currentBranch} です。${developBranch} に切り替えてから実行してください。`,
-    );
-  }
-
   const config = parseJsonOrThrow(
     readFile(path.resolve(cwd, ".specdojo/specdojo.config.json")),
     "設定",
   );
+  const developBranch = resolveDevelopBranch({
+    currentBranch,
+    requested: options.developBranch ?? deps.developBranch ?? null,
+    projectIds: Object.keys(config?.projects ?? {}),
+  });
+  log(`[1/8] 事前確認（version=${version}, branch=${developBranch}）`);
+  const packageVersions = readPackageVersions(cwd, readFile);
   const statusOutput = execCommand(
     "git",
     ["status", "--porcelain", "-z", "--untracked-files=all"],

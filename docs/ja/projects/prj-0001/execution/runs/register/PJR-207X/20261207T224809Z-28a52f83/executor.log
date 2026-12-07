@@ -1,0 +1,40 @@
+`publish.mjs` no longer hardcodes `project/prj-0001/develop`, and the first-publish procedure for `specdojo-cli` is now in the ticket. One condition isn't checked yet: I couldn't run `--dry-run` against the real repo, so it's still open for you.
+
+**How the branch is chosen**
+- **With `--develop-branch <ブランチ>`:** the tool only checks that the current branch matches it.
+- **Without it:** the current branch is accepted if it is `develop` or `project/<id>/develop`, where `<id>` must be a project listed in `.specdojo/specdojo.config.json`. Any other branch stops with the list of accepted names and a pointer to `--develop-branch`.
+- **Why limit `<id>`:** it stops a release from going out by mistake from another project's branch such as `project/prj-0002/develop`. The tool already reads that config, so no new setting was added.
+- **Removed constant:** `DEFAULT_DEVELOP_BRANCH` is gone; `DEVELOP_BRANCH = "develop"` replaces it. Only the tests used the old one.
+- **Effect on the current repo:** on `project/prj-0001/develop` the dry-run should print exactly what it did before. Only the error message on a wrong branch changes. That is reasoning from the code, not a real run.
+
+**Other changes**
+- `tools/release/publish.d.mts`: types for the new function and option.
+- Usage text: describes the new option and the two accepted branch names.
+- `CONTRIBUTING.md`: one paragraph in the release section saying the example commands use `project/prj-0001/develop`, `specdojo-cli` uses `develop`, and other branch names need `--develop-branch`.
+- `tests/tools/release-publish.test.ts`: tests that `develop` and `project/<id>/develop` are accepted, and that other branches, unlisted projects and a mismatched `--develop-branch` are rejected. Existing tests now use the test config's project `one`. Running this file alone gave 19/19 passing.
+
+**Ticket**
+- **Work table:** Rows 1–5 are `done`. Row 6, the real `--dry-run`, stays `open` for you: it needs `gh` login and network access, and my worktree is on an `exec/` branch.
+- **`SKILL.md`:** I didn't edit it because it's protected; the proposed fix is in the ticket.
+- **First-publish procedure:** seven steps, each with who does it and how to check it.
+- **CHANGELOG:** "なし", because `tools/release/` isn't in the published package.
+
+**First publish on the new repo**
+- `publish.mjs` can't do the very first release, because it opens a PR from `develop` to `main` and there is no `main` yet. It works from the second release on.
+- `main` has to be created from the same commit as `develop`. If it starts from a separate first commit, the two branches share no history and later release PRs can't be opened.
+- The `v0.15.0` tag must come after `main` exists: `publish-*.yml` needs the tagged commit to be on `origin/main`, and `deploy.yml` needs a `v*` tag on `main` (SOL-05).
+
+**Checks:** Prettier and `npm run validate:history-links` passed. Typecheck, lint and the full test suites are left to the parent runner.
+
+**For you or the orchestrator**
+- Run `node tools/release/publish.mjs --version <版> --dry-run` on `project/prj-0001/develop` and confirm the output matches what it showed before.
+- Apply the proposed fix to `.agents/skills/prj-0001-release/SKILL.md`:
+  - Steps 8–9: replace `project/prj-0001/develop` with "the integration branch" and mention `--develop-branch`.
+  - Add to the prerequisites: the first publish on a repo created without history doesn't use `publish.mjs` and follows the procedure in this ticket.
+- Before the first publish on `specdojo-cli`, confirm `guarded-push` can push its `develop`. If it can't, you push it yourself.
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"publish.mjs の統合ブランチの決め打ちをやめ、`--develop-branch` と自動判定（`develop` と、設定の projects にある `<id>` の `project/<id>/develop`）を追加した。型定義・使い方の表示・CONTRIBUTING.md のリリースの節を合わせ、単体テストを追加した。個票の作業内容と対応結果に、選んだ方式と理由、SKILL.md を直す案、新しい specdojo-cli での最初の公開の手順、CHANGELOG の事項（なし）を書いた。今のリポジトリでの実物の --dry-run は利用者の確認として残した。","handoff":["今のリポジトリの `project/prj-0001/develop` で `node tools/release/publish.mjs --version <版> --dry-run` を流し、段 1 以降の表示が前と変わらないことを利用者が確かめる（個票の作業内容 No.6、open）。","`.agents/skills/prj-0001-release/SKILL.md` を直す案（保護された設定のため未反映）: 手順 8・9 の `project/prj-0001/develop` を『統合ブランチ（今のリポジトリでは `project/prj-0001/develop`、specdojo-cli では `develop`）』に替える。手順 9 に『publish.mjs は統合ブランチを自動で判定し、ほかの名前からは `--develop-branch <ブランチ>` を足す』を加える。前提に『履歴なしで作った新しいリポジトリの最初の公開は publish.mjs を使わず、PJR-207X の対応結果の手順に従い、2 回目のリリースからこの skill に戻る』を加える。","最初の公開の手順（個票の対応結果「最初の公開の手順」）では、main を develop と同じ commit から作ることを要件にした。別の初期 commit から作ると develop と共通の履歴が無くなり、2 回目以降の publish.mjs の PR が作れないためである。","新しいリポジトリの `develop` を `guarded-push` が対象にできるかは未確認。できない場合は利用者が push する前提で手順を書いた。"],"validations":[{"command":"npx vitest run tests/tools/release-publish.test.ts","status":"passed","summary":"19 tests passed（統合ブランチの受け付け・拒否・明示指定の新規テストを含む）"},{"command":"npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-207x-release-tool-integration-branch.md CONTRIBUTING.md tools/release/publish.mjs tools/release/publish.d.mts tests/tools/release-publish.test.ts","status":"passed","summary":"整形済み（個票の表のみ整形で更新）"},{"command":"npm run validate:history-links","status":"passed","summary":"exit 0、違反なし"},{"command":"node tools/release/publish.mjs --version <版> --dry-run","status":"requires_human","summary":"今のリポジトリの project/prj-0001/develop 上で、gh の認証とネットワークを使って dry-run の表示が前と同じことを利用者が確かめる"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.
