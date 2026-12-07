@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_2f376a5f544d441eaf279f7504b3b653
+- v: 1
+  id: reg_f59ea2a675be473eb6a571246585f058
+  ts: "2026-12-07T22:57:10Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 5 件を確認（テストで受け付けと拒否、手順書の段と担当と確かめ方）。親の検証がすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-08"
+    - field: conclusion
+      from: "-"
+      to: publish.mjs が統合ブランチを develop か project/`<id>`/develop（設定の projects にある ID）から自動で判定し、--develop-branch で指定もできるようにした。最初の公開（main が無い新しいリポジトリ）の 7 段の手順書と、SKILL.md を直す案を個票に書いた
+  previous_event_id: reg_2de6bb8c8818408bb0e84d799945bc27

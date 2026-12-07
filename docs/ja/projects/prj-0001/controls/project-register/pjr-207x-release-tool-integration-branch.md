@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-207x-release-tool-integration-branch
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-07T22:47:01Z"
   due_on: "2026-12-09"
+  completed_at: "2026-12-07T22:57:10Z"
+  conclusion: publish.mjs が統合ブランチを develop か project/`<id>`/develop（設定の projects にある ID）から自動で判定し、--develop-branch で指定もできるようにした。最初の公開（main が無い新しいリポジトリ）の 7 段の手順書と、SKILL.md を直す案を個票に書いた
   derived_from:
     - PJR-4KJE
 ---
