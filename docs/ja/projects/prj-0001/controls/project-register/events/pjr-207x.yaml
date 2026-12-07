@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_31a6047fa9494acfa8ce32f81432d9f4
+  ts: "2026-12-07T22:47:04Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 下書きの監査の指摘（No.4）
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: リリースの道具が統合ブランチを決め打ちしないようにし、最初の公開の手順を書く
+    - field: description
+      from: ""
+      to: PJR-4KJE（移す前の下書きの監査）の No.4（Fable AUD-06・sol AUD-06）への対応。リリースの道具 `tools/release/publish.mjs` は統合ブランチを `project/prj-0001/develop` に決め打ちしていて（`DEFAULT_DEVELOP_BRANCH`）、分けた後の `specdojo-cli`（統合ブランチは `develop`）では事前確認の段で止まる。また、履歴なしで作る新しいリポジトリでの最初の main・タグ・`site/next`・npm の公開の順番が決まっていない。依存の方式は、利用者の決定（2026-12-08）で「先に `specdojo-cli` を push して v0.15.0 を npm に公開し、`specdojo-specdojo` はその版に依存する」とした。
+    - field: input
+      from: ""
+      to: '["利用者が 2026-12-08 に、監査の指摘のうち今の develop で直すもの（A）として起票を承認した（担当 DEV・期限 12/9）"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-08"
+    - field: due
+      from: ""
+      to: "2026-12-09"
+    - field: derived_from
+      from: ""
+      to: '["PJR-4KJE"]'
