@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-h6qk-vscode-readme-self-contained
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-07T22:47:13Z"
   due_on: "2026-12-09"
+  completed_at: "2026-12-07T22:57:26Z"
+  conclusion: 拡張の README を拡張のディレクトリで完結する導入・開発・パッケージの手順にし、必要な版を書いた。文書の編集ガイドの拡張の導入もそろえた。reinstall・rebuild の VSIX 名の決め打ちを直す案を個票に書いた（package.json はオーケストレーターが移す日の差分で扱う）
   derived_from:
     - PJR-4KJE
 ---

@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_e90915122d6e4c2d8b6c7e653f36414e
+- v: 1
+  id: reg_d0f1ed610f064760877fd02d60f05345
+  ts: "2026-12-07T22:57:26Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 完了条件 6 件を確認し、拡張の format:check をオーケストレーターが流して通った。親の検証（lint-md-changed・test-docs など）もすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-08"
+    - field: conclusion
+      from: "-"
+      to: 拡張の README を拡張のディレクトリで完結する導入・開発・パッケージの手順にし、必要な版を書いた。文書の編集ガイドの拡張の導入もそろえた。reinstall・rebuild の VSIX 名の決め打ちを直す案を個票に書いた（package.json はオーケストレーターが移す日の差分で扱う）
+  previous_event_id: reg_4d05813188d646e19e46485fa19b0caa
