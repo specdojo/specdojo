@@ -38,3 +38,16 @@
     - field: derived_from
       from: ""
       to: '["PJR-S3PZ"]'
+- v: 1
+  id: reg_a9698cbf4d7541288fba6003f0a28eed
+  ts: "2026-12-08T03:51:02Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 最後の監査（staging10）の結果を書き足す
+  changes:
+    - field: section
+      from: ""
+      to: フォローアップ
+  previous_event_id: reg_a2cf3ca31172462c93766a280304d9a5
