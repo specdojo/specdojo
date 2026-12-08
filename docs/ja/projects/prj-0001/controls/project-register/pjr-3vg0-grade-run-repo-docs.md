@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-3vg0-grade-run-repo-docs
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: hard
   owner: DEV
   registered_at: "2026-12-08T04:31:19Z"
   due_on: "2026-12-09"
+  completed_at: "2026-12-08T09:08:12Z"
+  conclusion: grade run が ../`<repo の path>`/... の形を worktree の中でも repos のリポジトリの文書として解決し、評価者の agent の起動に repos の root を読み取り専用で足す（claude は --add-dir と Edit の拒否、copilot・opencode も同様、codex・antigravity は足さない）ようにした。grade list の出力の形は変えない
   derived_from:
     - PJR-S3PZ
 ---
