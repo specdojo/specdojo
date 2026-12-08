@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_41bbe31cda2845cba1d1b2332c3a78b1
+- v: 1
+  id: reg_36751276b66c498d9385f29898208002
+  ts: "2026-12-08T09:08:12Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた下書き（staging11）で、grade list の形の --path のまま cli の kata の文書 1 件を opus で評価でき（pass・95 点）、結果が execution/grade/results/cli/ に統合された。親の検証もすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-08"
+    - field: conclusion
+      from: "-"
+      to: grade run が ../`<repo の path>`/... の形を worktree の中でも repos のリポジトリの文書として解決し、評価者の agent の起動に repos の root を読み取り専用で足す（claude は --add-dir と Edit の拒否、copilot・opencode も同様、codex・antigravity は足さない）ようにした。grade list の出力の形は変えない
+  previous_event_id: reg_d31c9dc18a154c458887976389f546a0
