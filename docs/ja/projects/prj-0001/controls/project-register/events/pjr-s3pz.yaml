@@ -378,3 +378,29 @@
       from: ""
       to: 対応結果
   previous_event_id: reg_e3c5f0c438904bc3b80e14219a0f3e0a
+- v: 1
+  id: reg_b61ea42c3e564edd88729f6af7d93cf2
+  ts: "2026-12-08T03:09:19Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 作業 22 に Job の直し方を書く
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_64a9af1e1f5d47a1b9a6f6aaa9895666
+- v: 1
+  id: reg_db34a5e233364649b808d5025ad1ef63
+  ts: "2026-12-08T03:32:58Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: devcontainer を specdojo-specdojo に置くため、作業 18 の対応表から外す
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+  previous_event_id: reg_b61ea42c3e564edd88729f6af7d93cf2
