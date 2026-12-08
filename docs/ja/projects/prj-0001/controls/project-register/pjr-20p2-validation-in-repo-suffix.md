@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-20p2-validation-in-repo-suffix
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: high
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-07T23:31:33Z"
   due_on: "2026-12-09"
+  completed_at: "2026-12-08T03:04:47Z"
+  conclusion: plan の表示（parentValidationDisplayCommands）と runner の照合（productRepoCommand）を formatRepoSuffixedCommand・parseRepoSuffixedCommand で結び付け、末尾の (in `<repo>`) を repos の宣言のリポジトリのコマンドとして解釈するようにした
   derived_from:
     - PJR-S3PZ
 ---

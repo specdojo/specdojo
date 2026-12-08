@@ -67,3 +67,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_aae8d748eb87467883accff88623887f
+- v: 1
+  id: reg_bd086cdf4a6347b5ae7edd9538734a60
+  ts: "2026-12-08T03:04:47Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: 分けた下書き（staging9）で、executor が npm run lint:md:changed (in cli) を親が流すとして報告した run が止まらずに統合まで通った（staging8 では同じ報告で止まっていた）。親の検証もすべて通った
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-08"
+    - field: conclusion
+      from: "-"
+      to: plan の表示（parentValidationDisplayCommands）と runner の照合（productRepoCommand）を formatRepoSuffixedCommand・parseRepoSuffixedCommand で結び付け、末尾の (in `<repo>`) を repos の宣言のリポジトリのコマンドとして解釈するようにした
+  previous_event_id: reg_bc473f1e868345b9b31890af5586d0b2
