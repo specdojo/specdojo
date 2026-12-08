@@ -43,6 +43,7 @@ specdojo:
     - PJR-207X
     - PJR-H6QK
     - PJR-20P2
+    - PJR-3VG0
 ---
 
 # PJR-S3PZ prj-0001・prj-0002 を specdojo-specdojo へ、CLI を specdojo-cli へ実際に移す

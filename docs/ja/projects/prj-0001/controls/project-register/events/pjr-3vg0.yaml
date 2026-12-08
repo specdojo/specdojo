@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_ba17c8bfd4364a0f98a6e48753159881
+  ts: "2026-12-08T04:31:22Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: 分けた下書きで grade run が止まったため
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 分けた後の grade run で cli の文書を評価できるようにする
+    - field: description
+      from: ""
+      to: S3PZ の分けた下書き（staging11、手元だけ）で `grade run` を試したときに見つかった不具合 2 つ。
+    - field: input
+      from: ""
+      to: '["S3PZ の分けた下書き（staging11）の grade run で見つけた。利用者の『お願いします』（12/8）の段取り（直した下書きで grade run を 1 回流す）の中で、移す前に直す項目として起票した"]'
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: high
+    - field: difficulty
+      from: ""
+      to: hard
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-08"
+    - field: due
+      from: ""
+      to: "2026-12-09"
+    - field: derived_from
+      from: ""
+      to: '["PJR-S3PZ"]'
