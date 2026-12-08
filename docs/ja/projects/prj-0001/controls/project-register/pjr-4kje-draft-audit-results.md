@@ -62,7 +62,12 @@ PJR-S3PZ 作業 27 の結果。2026-12-08 に、完成形の下書き（staging7
 
 ## 4. フォローアップ
 
-_TODO_: 対応が必要な場合は内容を記載する。参照のみの場合は `-` とする。
+2026-12-08 夜に、指摘を直した下書き（staging10）を同じ観点で Fable と sol に再監査させた（報告の原文は `tmp/orchestrator/logs/staging10/audit-*.md`、git の管理外）。
+
+- 前回の 18 件のうち、No.2・10・12・13・14・15 は 2 つの監査とも「直った」と判定した。No.1・4・5 は移す日の手順（公開を先にする順番・URL）で扱う。No.3・7・8・9 は一部が残った。
+- 新しい指摘のうち 2 つで一致したもの: devcontainer の `post-create.sh` が project で `npm run build` と `npm link` を流す、cli の `deploy.yml` が移した `.devcontainer/install-d2.sh` を呼ぶ、volume の準備に旧パスと拡張の漏れ（下書きのスクリプトの `zip` の切り捨て）、release の skill の作業の場所、戻し方の同期ブランチの増分と merge の差分、agent の指示の残り（copilot の英語の文・cli の `CLAUDE.md`・`AGENTS.md`）、拡張の親の検証が無い。
+- 片方だけで採ったもの: translate の Job が新しい cli の履歴に `HEAD~1` が無く止まる（sol）、VSIX に `.github/` が入る（sol）、作業表の clone が公開より先にある（Fable）。
+- 対応: 下書きのスクリプト（`tmp/orchestrator/draft/make_drafts.py`）と PJR-S3PZ の作業表・戻し方に入れた。release の skill の直しは移す日の設定の差分で示す。拡張の親の検証は PJR-4FZY（移した後）に回す。
 
 ## 5. 関連ドキュメント
 
