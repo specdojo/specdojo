@@ -7,7 +7,7 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: review
   priority: high
   difficulty: hard
   owner: DEV
@@ -39,14 +39,36 @@ S3PZ の分けた下書き（staging11、手元だけ）で `grade run` を試�
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                                                                               | 担当               | 状態 | メモ                                                                         |
+| --- | ------------------------------------------------------------------------------------------------------------------ | ------------------ | ---- | ---------------------------------------------------------------------------- |
+| 1   | `grade run --path` が worktree の中でも `../<repo の path>/...` を `repos` の文書として解決する                    | DEV                | done | `src/grade/targets.ts` の `resolveSafeMarkdownPath`                          |
+| 2   | 評価者の agent に `repos` のリポジトリを読み取り専用で渡す                                                         | DEV                | done | `src/exec/agent-read-roots.ts`・`src/exec/agent-plan.ts`・`src/grade/run.ts` |
+| 3   | 2 つのリポジトリと linked worktree を一時ディレクトリに作るテストを足す                                            | DEV                | done | `tests/src/grade/repo-worktree-paths.test.ts`（12 件が通る）                 |
+| 4   | `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm test` の確認                                     | 親の runner        | open | executor の sandbox では流さない。親の検証の結果を正とする                   |
+| 5   | 分けた下書きで `cli` の kata の文書 1 件の `grade run` を流し、`grade/results/cli/` に結果が書かれることを確かめる | オーケストレーター | open | 統合の後に行う。agent の起動と利用枠を使うため executor は行わない           |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- パスの解決: `resolveSafeMarkdownPath` は、相対パスがリポジトリの root とどの `repos` の root の外にも出るとき、本体の checkout（`repositoryIdentityRoot`）からの相対パスとして読み直す。宣言された `repos[].path` の下にあれば、worktree の中で解決する `repos` の root（`resolveRepoRoot`）へ置き換える。どの `repos` にも当たらないパスは、今までどおり「Path is outside repository or declared project.repos」で止まる。`cli:` の形は今までどおり解決する。
+- `grade list` の出力の形: `../<repo の path>/...` のままにし、`cli:` の形には変えない。理由は次のとおり。`grade run` が worktree の中でもこの形を解決するようになり、Job が `grade list` の出力を `grade run` へ渡す流れはそのまま通る。出力の形を変えると、`grade list` の出力を使う Job やスクリプト、実行の状態に残るパスの形が変わる。`cli:` の形は `--path` で今までどおり受け付ける。
+- 評価者の読む範囲: 隣に読み取り用の worktree を作らず、agent の起動に読む範囲を足す方式を選んだ。理由は次のとおり。`grade run` は本体の checkout にある作業中の文書（分けた下書きなど）を評価する。隣に worktree を作ると、commit 済みの状態を評価することになり、ブランチの選び方と後始末も増える。また、評価者が書く先は project の worktree の評価の結果だけなので、ほかのリポジトリは読めれば足りる。
+- 読む範囲の渡し方: `grade run` は、存在する `repos` の root で作業ツリーの外にあるもの（`gradeAgentReadRoots`）を `executePlan` の `readRoots` に渡す。`runAgentPlan` は `withAgentReadOnlyRoots` で起動のコマンドへ足す。provider ごとの方法は次のとおり。
+  - claude: `--add-dir <root>` と `--disallowedTools 'Edit(/<root>/**)'` を足す。
+  - copilot: `--add-dir <root>` と `--deny-tool 'write(<root>/**)'` を足す。
+  - opencode: `OPENCODE_CONFIG_CONTENT` で `external_directory` を許し、`edit` を拒む。
+  - codex・antigravity: 何も足さない。codex の workspace-write はもともと外を読める。どちらも `--add-dir` を足すと書き込みまで許すため使わない。
+- 評価者が書き込めるのは、今までどおり評価の結果だけにした。`repos` の root には、読み取りだけを許すか、引数を何も足さない。
+- テスト: `tests/src/grade/repo-worktree-paths.test.ts`。一時ディレクトリに project の本体の checkout、`specdojo-cli`、linked worktree（`.git` ファイルで本体を指す）を作る。worktree から次を確かめる。
+  - `../specdojo-cli/...` の形と `cli:` の形の両方が `cli` の文書へ解決される。
+  - 宣言の無いパスは拒まれる。
+  - `grade run` が `readRoots` に `cli` の root を渡し、結果を `execution/grade/results/cli/` に書く。
+  - provider ごとの起動の引数が組み立てられる。
+- 確認済み: 変更したファイルで `prettier --check` と `eslint` を流し、エラーは無い。`run.ts` の `max-lines-per-function` の warn は前からある。`tsc --noEmit -p tsconfig.test.json` も通った。`npx vitest run tests/src/grade` は 259 件が通った。
+- 残課題:
+  - `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm test` は親の検証で確かめる。
+  - 分けた下書きで `cli` の kata の文書 1 件を `grade run` し、評価の結果が `grade/results/cli/` に書かれることは、統合の後にオーケストレーターが確かめる。
+  - _ASSUMPTION_: 起票時の「`.claude/settings.json` の許可も無視された」は、文書が作業ディレクトリの外にあったためと見ている。`--add-dir` で読めるようになるかは、この確認で決まる。
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- 派生元: PJR-S3PZ（`derived_from`）
