@@ -1,0 +1,48 @@
+PJR-3VG0 の 2 つの不具合を直しました。追加したテストは 12 件すべて通ります。`src/grade` 配下のテストもあわせて 259 件通りました。`cli` の文書の本番の `grade run` はまだ流していません。agent の起動と利用枠を使うため、統合の後にオーケストレーターが流す必要があります。
+
+**不具合 1: worktree の中で `../specdojo-cli/...` が「外のパス」として止まる**
+
+- `resolveSafeMarkdownPath`（`src/grade/targets.ts`）を直しました。相対パスが作業ツリーと宣言済みの `repos` のどれからも外れるとき、本体の checkout から見た相対パスとして読み直します。宣言された `repos[].path` の下にあれば、そのリポジトリの文書として解決します。
+- どの `repos` にも当たらないパスは、今までどおり止まります。`cli:` の形も今までどおり使えます。
+- `grade list` の出力は `../<repo の path>/...` のままにし、`cli:` の形には変えません。`grade run` がこの形を worktree でも解決するようになったので、Job の流れはそのまま通ります。出力の形を変えると、それを使う Job や、実行の状態に残るパスまで変わってしまいます。
+
+**不具合 2: 評価者が `cli` の文書を読めない**
+
+- 隣に読み取り用の worktree を作る方式ではなく、agent の起動時に読み取り専用のディレクトリを足す方式にしました。評価するのは本体の checkout にある作業中の下書きです。隣の worktree では commit 済みの状態を評価することになり、ブランチの選び方と後始末も増えます。
+- `grade run` が宣言済みの `repos` の root を `readRoots` として渡し、新しく作った `src/exec/agent-read-roots.ts` が provider ごとの引数に変えます。
+  - claude: `--add-dir` で読めるようにし、`--disallowedTools Edit(...)` で書き込みを禁じます。
+  - copilot: `--add-dir` で読めるようにし、`--deny-tool write(...)` で書き込みを禁じます。
+  - opencode: `OPENCODE_CONFIG_CONTENT` で読み取りを許し、編集を拒みます。
+  - codex・antigravity: 何も足しません。どちらも `--add-dir` を足すと書き込みまで許してしまうためです。codex はもともと作業ディレクトリの外を読めます。
+- 評価者が書けるのは、今までどおり評価の結果だけです。
+
+**テスト**
+
+`tests/src/grade/repo-worktree-paths.test.ts` を追加しました。一時ディレクトリに project、`specdojo-cli`、linked worktree を作り、次を確かめます。
+
+- `../specdojo-cli/...` と `cli:` の両方の形が解決されること。
+- 宣言の無いパスは拒まれること。
+- `grade run` が `readRoots` を渡し、結果を `execution/grade/results/cli/` に書くこと。
+- provider ごとの起動の引数が組み立てられること。
+
+**変更したファイル**
+
+- 新規: `src/exec/agent-read-roots.ts`、`tests/src/grade/repo-worktree-paths.test.ts`
+- 変更: `src/exec/agent-plan.ts`、`src/shared/agent-plan.ts`、`src/grade/targets.ts`、`src/grade/run.ts`
+- 個票 `pjr-3vg0-grade-run-repo-docs.md` の作業内容と対応結果
+
+**確認したこと**
+
+変更したファイルの prettier と eslint はエラーなしです。eslint の warn が 1 件残っていますが、`run.ts` の関数が長すぎるという前からあるものです。テスト用の設定での `tsc --noEmit`、個票の markdownlint、履歴リンクの検査も通りました。
+
+**残っていること**
+
+- `npm run typecheck`・`npm run lint:ts`・`npm run test:unit`・`npm test` は、親の検証の結果を正とします。
+- 分けた下書きで `cli` の kata の文書 1 件の `grade run` を流し、結果が `grade/results/cli/` に書かれることの確認。
+- 起票時の「`.claude/settings.json` の許可が無視された」は、文書が作業ディレクトリの外にあったためと見ています（仮定）。`--add-dir` で解消するかは、上の確認で分かります。
+
+<specdojo_executor_evidence>
+{"completion_status":"complete","final_message":"grade run --path が worktree の中でも `../<repo>/...` を宣言済みの repos の文書として解決するようにした。評価者の agent には repos の root を provider ごとに読み取り専用で渡す。一時ディレクトリの 2 リポジトリ＋linked worktree のテストを追加し、個票の作業内容と対応結果を更新した。","handoff":["統合の後、オーケストレーターが分けた下書き（staging11）で cli の kata の文書 1 件の `grade run` を流し、評価の結果が `grade/results/cli/` に書かれることを確かめる（agent の起動と利用枠を使うため executor は行わない。個票の作業内容 No 5 を open のまま残した）。","_ASSUMPTION_: 起票時の『`.claude/settings.json` の許可も無視された』は、評価対象が作業ディレクトリの外にあったためと見ている。claude には `--add-dir <root>` と `--disallowedTools Edit(/<root>/**)` を足した。上の確認で読めるかどうかが決まる。","`grade list` の出力は `../<repo の path>/...` のままにした（`cli:` に変えない）。`grade run` が worktree でも解決するので Job の流れは通る。出力の形を変えると、それを使う Job・スクリプトや実行の状態に残るパスが変わるため。","codex・antigravity には読み取り範囲の引数を足していない（`--add-dir` は書き込みを許すため）。codex の workspace-write はもともと外を読める。antigravity で cli の文書を評価する場合の読み取りは未確認。"],"validations":[{"command":"npx vitest run tests/src/grade/repo-worktree-paths.test.ts","status":"passed","summary":"12 tests passed"},{"command":"npx vitest run tests/src/grade","status":"passed","summary":"19 files / 259 tests passed"},{"command":"npx tsc --noEmit -p tsconfig.test.json","status":"passed","summary":"no type errors"},{"command":"npx eslint src/exec/agent-read-roots.ts src/exec/agent-plan.ts src/shared/agent-plan.ts src/grade/targets.ts src/grade/run.ts tests/src/grade/repo-worktree-paths.test.ts","status":"passed","summary":"0 errors; 1 pre-existing max-lines-per-function warning in run.ts"},{"command":"npx prettier --check src/exec/agent-read-roots.ts src/exec/agent-plan.ts src/shared/agent-plan.ts src/grade/targets.ts src/grade/run.ts tests/src/grade/repo-worktree-paths.test.ts","status":"passed","summary":"formatted"},{"command":"npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-3vg0-grade-run-repo-docs.md","status":"passed","summary":"0 issues"},{"command":"npm run validate:history-links","status":"passed","summary":"no violations"}]}
+</specdojo_executor_evidence>
+
+Permission allow rule (.specdojo/claude/settings.edit.json): Bash(npm --prefix * run *) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.

@@ -7,6 +7,7 @@ import { collectResolvedDeliverables, loadCatalogDocs } from "../catalog/build.j
 import { isTrashedPath, resolveBasePath } from "../catalog/paths.js";
 import { isRepoQualifiedPath } from "../shared/catalog-paths.js";
 import { repoResolverContextForProject, resolveCatalogFilePath } from "../shared/repo-resolver.js";
+import { repositoryIdentityRoot } from "../shared/local-config.js";
 import { listFilesRecursive } from "../shared/fs.js";
 import type { EvidenceRef } from "../shared/catalog-render.js";
 import { gradeContentHash } from "./result.js";
@@ -390,6 +391,49 @@ function gradePathProject(
   return projectId ? config?.projects[projectId] : undefined;
 }
 
+function isInsidePath(base: string, path: string): boolean {
+  const rel = relative(base, path);
+  return (
+    rel !== ".." &&
+    !rel.startsWith(`..${process.platform === "win32" ? "\\" : "/"}`) &&
+    !isAbsolute(rel)
+  );
+}
+
+/**
+ * `grade list` prints a document of a declared repository relative to the main checkout
+ * (`../<repo path>/...`). Inside a linked worktree (for example `grade run --worktree`) that path
+ * leaves the worktree, so read it against the main checkout and map it to the repository root
+ * the worktree resolves (PJR-3VG0). Returns undefined when no declared repository contains it.
+ */
+function declaredRepositoryPathFromMainCheckout(
+  root: string,
+  input: string,
+  project: SpecDojoProjectConfig | undefined,
+): string | undefined {
+  if (isAbsolute(input)) return undefined;
+  const mainRoot = repositoryIdentityRoot(root);
+  const candidate = resolve(mainRoot, input);
+  const repos = [...(project?.repos ?? [])].sort((a, b) => b.path.length - a.path.length);
+  for (const repo of repos) {
+    const declared = resolve(mainRoot, repo.path);
+    if (!isInsidePath(declared, candidate)) continue;
+    return resolve(resolveRepoRoot(root, repo), relative(declared, candidate));
+  }
+  return undefined;
+}
+
+/**
+ * Existing roots of the declared repositories outside the working tree. The grader is given them
+ * read-only, so it can read a repository document and its dependencies (PJR-3VG0).
+ */
+export function gradeAgentReadRoots(projectOption?: string, root = specdojoRootDir()): string[] {
+  const roots = (gradePathProject(root, projectOption)?.repos ?? [])
+    .map((repo) => resolveRepoRoot(root, repo))
+    .filter((repoRoot) => existsSync(repoRoot) && !isInsidePath(root, repoRoot));
+  return [...new Set(roots)].sort();
+}
+
 export function resolveSafeMarkdownPath(
   input: string,
   root = specdojoRootDir(),
@@ -399,19 +443,14 @@ export function resolveSafeMarkdownPath(
   // targets (PJR-WAXV). An undeclared prefix stays a project-relative path.
   const project = isRepoQualifiedPath(input) ? gradePathProject(root, projectOption) : undefined;
   const qualified = project ? resolveRepoQualifiedPath(root, project, input) : null;
-  const absolute = qualified ? qualified.absolutePath : resolve(root, input);
-  const inside = (base: string, path: string): boolean => {
-    const rel = relative(base, path);
-    return (
-      rel !== ".." &&
-      !rel.startsWith(`..${process.platform === "win32" ? "\\" : "/"}`) &&
-      !isAbsolute(rel)
-    );
-  };
+  let absolute = qualified ? qualified.absolutePath : resolve(root, input);
+  const inside = isInsidePath;
   const roots = [root];
   if (!inside(root, absolute)) {
-    for (const repo of gradePathProject(root, projectOption)?.repos ?? [])
-      roots.push(resolveRepoRoot(root, repo));
+    const pathProject = gradePathProject(root, projectOption);
+    for (const repo of pathProject?.repos ?? []) roots.push(resolveRepoRoot(root, repo));
+    if (!qualified && !roots.some((base) => inside(base, absolute)))
+      absolute = declaredRepositoryPathFromMainCheckout(root, input, pathProject) ?? absolute;
   }
   if (!roots.some((base) => inside(base, absolute)))
     throw new Error(`Path is outside repository or declared project.repos: ${input}`);

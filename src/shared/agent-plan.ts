@@ -35,6 +35,11 @@ export type GradeAgentRuntime = {
     quiet?: boolean;
     /** Aborted on SIGINT / SIGTERM; the agent is stopped and the execution marked `aborted`. */
     signal?: AbortSignal;
+    /**
+     * Roots of declared repositories outside the working directory. The grader reads the
+     * document and its dependencies there but writes only the grade result (PJR-3VG0).
+     */
+    readRoots?: readonly string[];
   }) => Promise<{
     command: string;
     actor: string;

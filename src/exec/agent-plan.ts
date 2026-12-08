@@ -13,6 +13,7 @@ import {
 import { resolveProjectPaths } from "./project.js";
 import { selectCandidates, type AgentExecution } from "./run/shared.js";
 import { executeAgent, loadRosterForExecutionPath } from "./run/agent.js";
+import { withAgentReadOnlyRoots } from "./agent-read-roots.js";
 import { gitEnvironment } from "../shared/git-environment.js";
 import {
   resolveAgentMember as resolveRosterAgentMember,
@@ -130,6 +131,8 @@ export async function runAgentPlan(opts: {
   quiet?: boolean;
   /** Stop the agent's process group when aborted; the execution is then marked `aborted`. */
   signal?: AbortSignal;
+  /** Directories outside the working directory the agent may read but not write. */
+  readRoots?: readonly string[];
 }): Promise<{ execution?: AgentExecution; command: string; actor: string }> {
   const prompt = readAgentPlan(opts.planPath);
   const paths = resolveProjectPaths({ project: opts.project });
@@ -145,7 +148,12 @@ export async function runAgentPlan(opts: {
   );
   const commandResult = resolveAgentCommand(execDefaults, member);
   if ("error" in commandResult) throw new Error(commandResult.error);
-  const { command } = commandResult;
+  const command = withAgentReadOnlyRoots(
+    commandResult.command,
+    member.provider,
+    opts.readRoots ?? [],
+    { cwd: specdojoRootDir() },
+  );
 
   if (opts.dryRun) {
     process.stdout.write(`${command}\n`);
