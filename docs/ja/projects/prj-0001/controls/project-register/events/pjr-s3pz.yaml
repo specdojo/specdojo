@@ -404,3 +404,19 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_b61ea42c3e564edd88729f6af7d93cf2
+- v: 1
+  id: reg_eff49bb5bb1548c88373f5d3a7a1deff
+  ts: "2026-12-08T03:50:38Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 最後の監査の指摘（順番・translate の checkpoint・戻し方の同期ブランチと merge の差分・archive の時期）を作業表と戻し方に入れる
+  changes:
+    - field: section
+      from: ""
+      to: 作業内容
+    - field: section
+      from: ""
+      to: 対応結果
+  previous_event_id: reg_db34a5e233364649b808d5025ad1ef63
