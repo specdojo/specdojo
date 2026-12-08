@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-V0M7:review:2026-12-07T21:39:00Z",
+  "target": { "kind": "register-item", "id": "PJR-V0M7" },
+  "night": "2026-12-07",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-07T22:02:15.172Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-V0M7 は review の判断待ちですが、現時点では close を勧められません。** 実装と統合は成功と記録されています。一方、統合後に元の不具合を再現した下書きで確認する完了条件が、未実施の申し送りとして残っています。\n\n**根拠**\n\n- [イベント記録](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-v0m7.yaml)の最新状態は、2026-12-07 21:39 UTC から `review` です。\n- [実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-V0M7/20261207T213249Z-cdc5c83e/pipeline-state.json)では executor と統合が `succeeded` です。[検証証跡](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-V0M7/20261207T213249Z-cdc5c83e/evidence.json)では typecheck、lint:ts、unit・integration テストが合格しています。ただし、`npm test` 全件をそのコマンドとして実行した証跡は確認できません。\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-v0m7-catalog-build-repo-paths.md)の作業 No. 6 は `open` です。分けた下書きを作り直し、パス書き換え後の `specdojo build` と `exec run` を統合後に確かめる必要があります。\n- 指定の「post-review」の独立した結果は、確認した対象の実行記録内には見当たりません。[result.md](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-V0M7/20261207T213249Z-cdc5c83e/result.md)は実装結果であり、post-review の判定としては扱えません。\n\n**次の手の案：** 担当者が post-review 結果の所在を確認し、差分・完了条件・検証証跡を照合する。そのうえで、統合後の下書きで `build` と `exec run` を確認し、全件テストの要件も証跡と照らして判定する。確認で不具合が出た場合は、その内容に応じて差し戻しを検討する。\n\n**人が決める点：** post-review 結果が別に存在するか、全件テストの要件を現在の親の検証結果で満たすと判断できるか、残る統合後確認を誰が実施するか。これらが解消してから close または差し戻しを判断する。"
+}

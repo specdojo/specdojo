@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "ts": "2026-12-06T15:01:05Z",
+  "event": "cleared",
+  "key": "register-item:PJR-3EYP:waiting:2026-12-06T13:48:38Z",
+  "target": { "kind": "register-item", "id": "PJR-3EYP" },
+  "state": "done",
+  "by": "watch-scan"
+}

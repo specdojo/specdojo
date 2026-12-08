@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-G67A:review:2026-12-07T03:58:17Z",
+  "target": { "kind": "register-item", "id": "PJR-G67A" },
+  "night": "2026-12-07",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-07T04:00:51.498Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-G67A は review で判断待ちです。現時点では close を保留し、個票の記録の矛盾と残る確認を解消する案を勧めます。** 実装・統合と検査の成功記録はありますが、完了条件が求めるテスト件数が個票の対応結果に記載されていません。\n\n**根拠**\n\n- [登録イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-g67a.yaml)は、2026-12-07 03:58:17 UTC に `review` へ移っています。[pipeline-state](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T034010Z-0ff85ff7/pipeline-state.json)は統合成功を示し、統合 commit `e960770324` は develop に含まれています。\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-g67a-vscode-tests-into-extension.md)の作業表は拡張側の検査成功と **41 件**を記す一方、対応結果には「件数未確認」「4 検査未実行」と残っています。完了条件は件数を対応結果に書くよう求めています。\n- [検証証跡](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-G67A/20261207T034010Z-0ff85ff7/evidence.json)では、拡張側の 4 検査はオーケストレーターによる成功報告、root の `typecheck`・`lint:ts`・`test:unit` は親の検証成功です。拡張側の結果は実行出力そのものではなく報告に基づきます。root の `npm test` 全件については、今回確認した証跡からは成否を断定できません。\n- G67A の実行記録に post-review の結果は見当たりませんでした。また、個票には運用メモで求める「CHANGELOG に書く事項」の小節がありません。[PJR-S3PZ の作業表](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-s3pz-move-to-split-repos.md)には、G67A 移行後の「拡張をそのまま写す」内容が記載されています。\n\n**次の手の案**\n\n担当者が post-review の有無と root の `npm test` 全件の証跡を確認し、完了条件を差分・個票・result と照合する。個票の対応結果に検査件数と現在の検査結果を整理し、CHANGELOG の申し送りを補う。未確認の検査があれば、その結果を得てから close 可否を判断する。\n\n**人が決める点**\n\n証跡と照合結果を踏まえて close するか、修正が必要として差し戻すか。あわせて CHANGELOG に載せる利用者向け事項の有無を判断する。\n\n今回の診断は読み取りのみで行いました。"
+}

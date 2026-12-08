@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-07T04:00:49Z",
+  "event": "stalled",
+  "key": "register-item:PJR-G67A:review:2026-12-07T03:58:17Z",
+  "target": { "kind": "register-item", "id": "PJR-G67A" },
+  "state": "review",
+  "since": "2026-12-07T03:58:17Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-g67a.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

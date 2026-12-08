@@ -1,0 +1,548 @@
+
+> specdojo@0.14.0 test:integration
+> vitest run --config vitest.integration.config.ts --reporter=default --reporter=json --outputFile.json=/tmp/specdojo-integration-RHdXXw/vitest.json
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/workspaces/specdojo-workspace/specdojo[39m
+
+Written: .markdownlint.yaml
+Already exists: /tmp/specdojo-register-pipeline-e2e-TIqAji/.specdojo/specdojo.config.json
+Created: /tmp/specdojo-register-pipeline-e2e-TIqAji/.gitignore
+  Added: node_modules/
+  Added: .specdojo/doc-index.json
+  Added: .specdojo/specdojo.local.config.json
+  Added: docs/**/generated/*
+  Added: !docs/**/generated/.gitkeep
+  Added: docs/**/execution/exec/.locks/
+  Added: docs/**/execution/runs/**/post-integration.log
+  Added: /.vitepress/dist/
+  Added: /.vitepress/cache/
+  Added: /.vitepress/mermaid/
+  Added: /.vitepress/d2/
+  Added: /.vitepress/kata-staging/
+If node_modules/ or specdojo outputs are already tracked by git, untrack them once and commit:
+  git ls-files -ci --exclude-standard -z | xargs -0 -r git rm -r --cached --quiet
+Created: /tmp/specdojo-register-pipeline-e2e-TIqAji/.gitattributes
+  Added: * text=auto eol=lf
+  Added: *.cmd text eol=crlf
+  Added: *.bat text eol=crlf
+  Added: *.ps1 text eol=crlf
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+Updated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → in-progress)
+Updated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → open)
+Updated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Committed: 3a20152 (PJR-AB12)
+Updated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → in-progress)
+Updated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-EoWtmR/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/.sync/da1375fd4a962eec/register/2d90363570e269f8/worktree/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/.sync/da1375fd4a962eec/register/2d90363570e269f8/worktree/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Committed: 3134f2e (PJR-AB12)
+Updated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → waiting)
+Updated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-qUIttE/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Register item: PJR-AB12 — pipeline test item  [todo]
+  Agent: exec-1
+Updated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → waiting)
+Updated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-3YdK7s/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → waiting)
+Updated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/job/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → waiting)
+Updated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-kzMBbo/docs/ja/projects/test/controls/generated/pm-decision-log.md
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+
+Generated: /tmp/specdojo-pipeline-e2e-fwD3wd/execution/generated
+
+Generated: /tmp/specdojo-pipeline-e2e-Q0wZnw/execution/generated
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+
+Generated: /tmp/specdojo-pipeline-e2e-JF63VX/execution/generated
+
+Generated: /tmp/specdojo-pipeline-e2e-GlROn5/execution/generated
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/.sync/da1375fd4a962eec/register/2d90363570e269f8/worktree/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → waiting)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/.sync/da1375fd4a962eec/register/2d90363570e269f8/worktree/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Committed: d2263ec (PJR-AB12)
+Updated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-4JYjva/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Skipping worktree dependencies: no tracked package-lock.json in /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12
+Skipping worktree artifact generation: no SpecDojo CLI in /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12
+  [run] setup: worktree /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12 (exec/test-PJR-AB12)
+Running PJR-AB12 in worktree (executor/reporter pipeline)
+  CWD: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/generated/pm-decision-log.md
+<specdojo_executor_evidence>{"final_message":"pipeline-artifact.md を更新した。","validations":[{"command":"npm test","status":"passed","summary":"全テスト成功。"}]}</specdojo_executor_evidence>
+  Executor evidence: docs/ja/projects/test/execution/runs/register/PJR-AB12/20261207T190104Z-f120ebf3/evidence.json
+  Running parent validations (PJR-AB12): test-integration
+  Parent validation test-integration: passed
+Updated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → waiting)
+Updated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+  Running reporter: node /tmp/specdojo-register-pipeline-e2e-I33vTy/fake-agent.mjs --nickname report-1 --settings .specdojo/claude/settings.report.json
+{"schema_version":1,"mode":"edit","summary":["register 項目を pipeline 経由で処理した。"],"changed_files":[],"handoff":[],"approach":"plan と executor evidence だけを根拠に結果を構成した。"}Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-iNOGrI/docs/ja/projects/test/controls/generated/pm-decision-log.md
+  Reporter complete: report-1 (format attempts: 1)
+Updated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → in-progress)
+Updated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+OK: run record layout validation passed (0df82b3657afa9231d339b10eb1fe9372759c963)
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-decision-log.md
+commit-targets:
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261207T190104Z-f120ebf3/pipeline-state.json
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261207T190104Z-f120ebf3/result.md
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261207T190104Z-f120ebf3/evidence.json
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261207T190104Z-f120ebf3/executor.log
+  docs/ja/projects/test/execution/runs/register/PJR-AB12/20261207T190104Z-f120ebf3/parent-validation-metrics.jsonl
+/tmp/specdojo-pipeline-e2e-Q0wZnw/execution/exec/events/T-TEST-doc-010/20261207T190106Z-328bbc50.json
+/tmp/specdojo-pipeline-e2e-fwD3wd/execution/exec/events/T-TEST-doc-010/20261207T190106Z-a6603961.json
+/tmp/specdojo-pipeline-e2e-JF63VX/execution/exec/events/T-TEST-doc-010/20261207T190106Z-f9335579.json
+/tmp/specdojo-pipeline-e2e-GlROn5/execution/exec/events/T-TEST-doc-010/20261207T190106Z-d1201a23.json
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/.sync/da1375fd4a962eec/register/2d90363570e269f8/worktree/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/.sync/da1375fd4a962eec/register/2d90363570e269f8/worktree/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Committed: 86bacf7 (PJR-AB12)
+Updated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → in-progress)
+Updated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-decision-log.md
+OK: run record layout validation passed (c0623606827430ea0c4127a00c44c053116bbb01)
+Updated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-XA8gV2/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-0NRMVz/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-decision-log.md
+/tmp/specdojo-pipeline-e2e-Q0wZnw/execution/exec/events/T-TEST-doc-010/20261207T190107Z-5830a409.json
+/tmp/specdojo-pipeline-e2e-fwD3wd/execution/exec/events/T-TEST-doc-010/20261207T190108Z-eb4586bd.json
+/tmp/specdojo-pipeline-e2e-GlROn5/execution/exec/events/T-TEST-doc-010/20261207T190108Z-712ec75a.json
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+/tmp/specdojo-pipeline-e2e-JF63VX/execution/exec/events/T-TEST-doc-010/20261207T190108Z-5656f686.json
+  [integrate] folded exec branch exec/test-PJR-AB12 into 7962a2d5a42e
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-gpgLkn/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-TIqAji/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → review)
+Updated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-wt-Mbluxh/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-AX1Xre/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-tjrAmd/test-PJR-AB12/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-7HO4X7/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/pjr-ed0k-pipeline-test.md (PJR-ED0K → in-progress)
+Updated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/events/pjr-ed0k.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-m6d6tW/docs/ja/projects/test/controls/generated/pm-decision-log.md
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+OK: validation passed
+stats: events=0, event_files=0, schedule_ids=3, schedule_files=1
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-I33vTy/docs/ja/projects/test/controls/generated/pm-decision-log.md
+run done: PJR-AB12 (status: review — confirm and close with "register close")
+Register run summary:
+  PJR-AB12  success  transition=review  commit=committed abf465ba0f43
+[smoke:targets] Record PJR-CD34 in PJR-AB12
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-decision-log.md
+/tmp/specdojo-pipeline-e2e-GlROn5/execution/exec/events/T-TEST-doc-010/20261207T190110Z-692495a4.json
+[smoke:targets] Record PJR-CD34 in PJR-AB12
+Committed: 7882b3d (PJR-AB12)
+[smoke:reopen] Open PJR-AB12 if terminal
+/tmp/specdojo-pipeline-e2e-fwD3wd/execution/exec/events/T-TEST-doc-010/20261207T190110Z-bb8633a6.json
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/.sync/da1375fd4a962eec/register/2d90363570e269f8/worktree/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/.sync/da1375fd4a962eec/register/2d90363570e269f8/worktree/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Committed: 04531a8 (PJR-AB12)
+Updated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → review)
+Updated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-wt-cK4jGI/test-PJR-CD34/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/pjr-ed0k-pipeline-test.md (PJR-ED0K → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/events/pjr-ed0k.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-a0Iqzb/test-PJR-ED0K/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/pjr-cd34-resume-test.md (PJR-CD34 → in-progress)
+Updated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/events/pjr-cd34.yaml
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-change-request-log.md
+Generated: /tmp/specdojo-register-resume-e2e-7a2178/docs/ja/projects/test/controls/generated/pm-decision-log.md
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/pjr-ab12-pipeline-test.md (PJR-AB12 → review)
+Updated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/events/pjr-ab12.yaml
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-index.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-status.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-priority.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-views-by-owner.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-derived-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-dependent-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-epic-items.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/project-register/generated/pjr-handoffs.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-risk-register.md
+Generated: /tmp/specdojo-register-pipeline-e2e-wt-fr07aR/test-PJR-AB12/project/docs/ja/projects/test/controls/generated/pm-issue-log.md
+Generated: /tmp/spe

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-06T14:01:54Z",
+  "event": "stalled",
+  "key": "register-item:PJR-3EYP:waiting:2026-12-06T13:48:38Z",
+  "target": { "kind": "register-item", "id": "PJR-3EYP" },
+  "state": "waiting",
+  "since": "2026-12-06T13:48:38Z",
+  "category": "needs_decision",
+  "detail": "validation_failure",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-3eyp.yaml",
+    "excerpt": "parent validation failed: lint-md-changed"
+  },
+  "next_action": "失敗した検査のログを読み、成果物を直すか検査を直すかを決める",
+  "by": "watch-scan"
+}

@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-3VG0:review:2026-12-08T04:40:58Z",
+  "target": { "kind": "register-item", "id": "PJR-3VG0" },
+  "night": "2026-12-08",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-08T05:01:13.694Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-3VG0 は review のまま、close を見送る案です。** 実装は develop に統合されていますが、完了条件が求める統合後の実環境での grade run と、全件テストの成功は確認できていません。現時点で差し戻しが必要な不具合が確定したわけでもありません。\n\n**根拠**\n\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-3vg0-grade-run-repo-docs.md)は、分割した下書きで cli の kata 文書を評価し、`grade/results/cli/` に結果が書かれることを統合後に確認するよう求めています。この作業は個票上も `open` です。[result](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-3VG0/20261208T043248Z-332f190e/result.md)も実行を申し送っており、Claude が実際に対象を読めるかは未確認です。\n- [親の検証証跡](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-3VG0/20261208T043248Z-332f190e/evidence.json)では `typecheck` と `lint:ts` は成功しています。unit・integration テストも成功していますが、いずれも関連テストの選択実行で、完了条件にある `npm test` 全件の成功証跡は確認できません。\n- 実行記録には post-review の結果が見当たりません。result は編集結果を機械的にまとめたものです。変更には `src/exec/` のコードも含まれるため、提示された運用メモに照らすと、統合後の JSEY 確認も必要です。今回、PJR-3VG0 を対象とした実施証跡は確認できませんでした。\n\n**次の手の案**\n\n1. 担当者が分割した下書きで指定の grade run を実施し、対象と依存文書の読み取り、結果ファイルの生成を確認する。\n2. `npm test` 全件と統合後の JSEY の証跡を確認し、不足分を実施する。\n3. 完了条件を差分・個票・result と照合する。問題が見つかれば同じ項目の手直しを検討し、条件を満たせば close を判断する。\n\n**人が決める点：** 上記の確認結果を受け入れて close するか、見つかった問題を同じ項目で手直しするか。今回は読み取りのみで、ファイルや状態は変更していません。"
+}

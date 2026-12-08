@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-20P2:review:2026-12-07T23:39:19Z",
+  "target": { "kind": "register-item", "id": "PJR-20P2" },
+  "night": "2026-12-08",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-08T03:00:52.923Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-20P2 は review のまま差し戻して手直しするのが妥当です。** 完了条件 3 を満たしていない箇所があり、統合後の実動確認も未完了です。実行自体が失敗して止まったというより、review 後の判断を待っている状態です。\n\n**根拠**\n\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-20p2-validation-in-repo-suffix.md)は、表示と解釈を共通の定数か関数で結び、片方だけの変更でテストが落ちることを求めています。しかし [parent-validation.ts](/workspaces/specdojo-workspace/specdojo/src/exec/parent-validation.ts:594) の実際の表示は `formatRepoSuffixedCommand` を使わず、文字列を直接組み立てています。[テスト](/workspaces/specdojo-workspace/specdojo/tests/src/exec/reporter.test.ts:1999)は formatter と parser の往復を確かめていますが、実際の表示関数との連動は確かめていません。個票と [result](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-20P2/20261207T233435Z-6e6fd89a/result.md) の報告も、この実装と食い違っています。\n- 親の検証記録では typecheck と lint は成功していますが、unit は 328 ファイル中 82、integration は 101 ファイル中 63 の関連テストのみです。個票が求める `npm test` 全件の成功は、この証跡では確認できません。詳細は [evidence.json](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-20P2/20261207T233435Z-6e6fd89a/evidence.json) にあります。\n- 個票の統合後確認は **open** です。分けた下書きで cli を変える `exec run` の成功は確認できていません。runner の変更なので、提示された運用メモ上は統合後の JSEY 確認も必要ですが、その成功証跡も今回確認できていません。\n- 実行記録には独立した post-review の結果は見当たりません。result は機械的に作成されたもので、`complete` は上記の条件を個別に確認した証拠にはなりません。また、個票には運用メモが求める「CHANGELOG に書く事項」の小節がありません。\n\n**次の手の案**\n\n1. 表示関数と parser を結び、実際の表示から解釈までを検証するよう手直しする。個票・result の報告と CHANGELOG の申し送りも実態に合わせる。\n2. 必要な全件検証を確認し、統合後に分けた下書きでの `exec run` と JSEY を確認する。その証跡と完了条件を照合してから close を判断する。\n\n**人が決める点**は、この手直しと統合後確認を差し戻しの範囲として進めるか、また `npm test` 全件の条件を現状のまま求めるかです。今回の診断では、状態変更や検証の再実行はしていません。"
+}

@@ -1,0 +1,286 @@
+To /tmp/specdojo-register-pipeline-e2e-wt-7K7dSa/remote.git
+ * [new branch]      project/test/register -> project/test/register
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:08.245Z","operation":"root-merge","duration_ms":11,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+To /tmp/specdojo-register-pipeline-e2e-wt-Tzv6Br/remote.git
+ * [new branch]      project/test/register -> project/test/register
+Invalid register item files:
+pjr-1gcd-pipeline-test.md: PJR-1GCD must match frontmatter id "test:pjr-1gcd-topic" (expected *:pjr-1gcd-pipeline-test)
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+pjr-ed0k-pipeline-test.md: PJR-ED0K must match frontmatter id "test:pjr-ed0k-topic" (expected *:pjr-ed0k-pipeline-test)
+pjr-1gcd-pipeline-test.md: missing register event file events/pjr-1gcd.yaml
+pjr-ab12-pipeline-test.md: missing register event file events/pjr-ab12.yaml
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+rate limit reached
+To /tmp/specdojo-register-pipeline-e2e-wt-yiTtGP/remote.git
+ * [new branch]      project/test/register -> project/test/register
+Invalid register item files:
+pjr-1gcd-pipeline-test.md: PJR-1GCD must match frontmatter id "test:pjr-1gcd-topic" (expected *:pjr-1gcd-pipeline-test)
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+pjr-ed0k-pipeline-test.md: PJR-ED0K must match frontmatter id "test:pjr-ed0k-topic" (expected *:pjr-ed0k-pipeline-test)
+pjr-ab12-pipeline-test.md: missing register event file events/pjr-ab12.yaml
+Invalid register item files:
+events/pjr-cd34.yaml: event reg_a4b53e72aac14d4e9b370cae64518104 starts at open, expected review
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:21.535Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+To /tmp/specdojo-register-pipeline-e2e-wt-fKiuwp/remote.git
+ * [new branch]      project/test/register -> project/test/register
+To /tmp/specdojo-register-pipeline-e2e-wt-HVoCRC/remote.git
+ * [new branch]      project/test/register -> project/test/register
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+pjr-cd34-pipeline-test.md: PJR-CD34 must match frontmatter id "test:pjr-cd34-topic" (expected *:pjr-cd34-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+To /tmp/specdojo-register-pipeline-e2e-wt-S0mYpq/remote.git
+ * [new branch]      project/test/register -> project/test/register
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+pjr-cd34-pipeline-test.md: PJR-CD34 must match frontmatter id "test:pjr-cd34-topic" (expected *:pjr-cd34-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+events/pjr-cd34.yaml: event reg_c2a2a45a2d114e9fa6fbb8360fae1445 starts at open, expected review
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+To /tmp/specdojo-register-pipeline-e2e-wt-AkTW53/remote.git
+ * [new branch]      project/test/register -> project/test/register
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:35.973Z","operation":"root-merge","duration_ms":10,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+pjr-cd34-pipeline-test.md: PJR-CD34 must match frontmatter id "test:pjr-cd34-topic" (expected *:pjr-cd34-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Warning: root index has unrelated staged changes; preserving them while preparing the checkpoint:
+  README.md
+Warning: root index has unrelated staged changes; preserving them while preparing the checkpoint:
+  README.md
+Warning: root index has unrelated staged changes; preserving them while preparing the checkpoint:
+  README.md
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:45.243Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+events/pjr-cd34.yaml: event reg_1a004ad6349c4b949feaaf9e12bfca34 starts at open, expected review
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:45.617Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+[grade] attempt 1/3 failed; retrying: docs/ja/specdojo/rulebooks/other-rulebook.md: exit 1: docs/ja/specdojo/rulebooks/other-rulebook.md: agent actual-grader: failure exit=1
+[grade] attempt 2/3 failed; retrying: docs/ja/specdojo/rulebooks/other-rulebook.md: exit 1: docs/ja/specdojo/rulebooks/other-rulebook.md: agent actual-grader: failure exit=1
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:46.162Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:46.363Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:46.746Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+To /tmp/specdojo-register-pipeline-e2e-wt-n6xMZH/remote.git
+ * [new branch]      project/test/register -> project/test/register
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:46.902Z","operation":"root-merge","duration_ms":1008,"event_loop_delay_max_ms":3}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:48.335Z","operation":"root-merge","duration_ms":10,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:48.594Z","operation":"root-merge","duration_ms":14,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:49.535Z","operation":"root-merge","duration_ms":13,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:50.271Z","operation":"root-merge","duration_ms":10,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:50.710Z","operation":"root-merge","duration_ms":8,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:51.125Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:51.500Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:51.957Z","operation":"root-merge","duration_ms":10,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:51.994Z","operation":"build-if-stale","duration_ms":17,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:52.426Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:52.855Z","operation":"root-merge","duration_ms":8,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:53.425Z","operation":"specdojo-build","duration_ms":15,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:53.783Z","operation":"root-merge","duration_ms":8,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:54.057Z","operation":"npm-ci","duration_ms":2,"event_loop_delay_max_ms":0}
+Warning: forcing worktree removal; uncommitted changes may be lost.
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:55.378Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:55.770Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:55.884Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:57.379Z","operation":"product-merge","duration_ms":5,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:57.541Z","operation":"product-merge","duration_ms":5,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:57.634Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:58.448Z","operation":"product-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:58.539Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:58.970Z","operation":"product-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:59.067Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:59.488Z","operation":"product-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:59.581Z","operation":"root-merge","duration_ms":8,"event_loop_delay_max_ms":0}
+Preparing worktree (new branch 'exec/parent-job')
+{"event":"worktree-operation-timing","at":"2026-12-07T19:01:59.992Z","operation":"product-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:00.035Z","operation":"product-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:00.206Z","operation":"product-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:00.293Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+To /tmp/specdojo-register-pipeline-e2e-wt-dUXTGM/remote.git
+ * [new branch]      project/test/register -> project/test/register
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:00.716Z","operation":"product-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:00.809Z","operation":"root-merge","duration_ms":5,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:01.005Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:01.444Z","operation":"product-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:01.549Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+To /tmp/specdojo-pipeline-e2e-sync-SROD5U/remote.git
+ * [new branch]      HEAD -> main
+ * [new branch]      project/test/sync/register -> project/test/sync/register
+ * [new branch]      project/test/sync/exec-events -> project/test/sync/exec-events
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:02.391Z","operation":"root-merge","duration_ms":11,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:02.578Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:02.938Z","operation":"root-merge","duration_ms":5,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:03.091Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:03.528Z","operation":"root-merge","duration_ms":10,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:04.063Z","operation":"product-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:04.156Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:04.744Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+Discarding regenerated files in worktree: .specdojo/doc-index.json
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:05.502Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:05.616Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+To /tmp/specdojo-register-pipeline-e2e-wt-CG1A0v/remote.git
+ * [new branch]      develop -> develop
+ * [new branch]      project/test/sync/register -> project/test/sync/register
+ * [new branch]      project/test/sync/exec-events -> project/test/sync/exec-events
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:06.025Z","operation":"product-merge","duration_ms":4,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:06.120Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:06.322Z","operation":"root-merge","duration_ms":7,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:06.871Z","operation":"root-merge","duration_ms":8,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:07.072Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:08.117Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:08.683Z","operation":"product-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:08.710Z","operation":"product-merge","duration_ms":5,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:08.854Z","operation":"product-merge","duration_ms":5,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:08.921Z","operation":"root-merge","duration_ms":5,"event_loop_delay_max_ms":0}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Warning: forcing worktree removal; uncommitted changes may be lost.
+To /tmp/specdojo-pipeline-e2e-sync-JPm4Ya/remote.git
+ * [new branch]      HEAD -> main
+ * [new branch]      project/test/sync/register -> project/test/sync/register
+ * [new branch]      project/test/sync/exec-events -> project/test/sync/exec-events
+To /tmp/specdojo-register-pipeline-e2e-wt-MbkZz9/remote.git
+ * [new branch]      project/test/register -> project/test/register
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:05.006Z","operation":"specdojo-build","duration_ms":8030,"event_loop_delay_max_ms":6}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:14.668Z","operation":"npm-ci","duration_ms":2020,"event_loop_delay_max_ms":3}
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:16.693Z","operation":"specdojo-build","duration_ms":2018,"event_loop_delay_max_ms":3}
+To /tmp/specdojo-guarded-push-k3gpY3/remote.git
+ * [new branch]      76266b5e6eeaef78cdf9dfc9742b23a605bf8d03 -> project/p/develop
+To /tmp/specdojo-guarded-push-k3gpY3/remote.git
+   76266b5..729ca87  729ca87c034776179aa699c2e48172765e7ce755 -> project/p/develop
+To /tmp/specdojo-guarded-push-Ac3UPW/remote.git
+ * [new branch]      76266b5e6eeaef78cdf9dfc9742b23a605bf8d03 -> project/p/develop
+To /tmp/specdojo-guarded-push-hICwQt/remote.git
+ * [new branch]      76266b5e6eeaef78cdf9dfc9742b23a605bf8d03 -> project/p/develop
+To /tmp/specdojo-guarded-push-hICwQt/remote.git
+ * [new branch]      4b45f3cd246296eb860786cb12845f119c09ee8a -> feature/p/topic
+To /tmp/specdojo-guarded-push-hICwQt/remote.git
+   4b45f3c..52fc1ac  52fc1ac3d4d954a52996fbceff82bb14ec39a8ea -> feature/p/topic
+To /tmp/specdojo-guarded-push-VRwoOI/remote.git
+ * [new branch]      d7fc725cbf0be3b2834d8314ad21dda6d14c8fbf -> project/p/develop
+blocked: agent timed out after 2s (providers.claude.agent_timeout_seconds); the runner stopped its process group with SIGTERM, then SIGKILL
+To /tmp/specdojo-register-pipeline-e2e-wt-qLmQxW/remote.git
+ * [new branch]      develop -> develop
+ * [new branch]      project/test/sync/register -> project/test/sync/register
+ * [new branch]      project/test/sync/exec-events -> project/test/sync/exec-events
+To /tmp/specdojo-guarded-push-2duFJT/remote.git
+ * [new branch]      e9ba74a122410bd4836314532c5800bf4151c85e -> project/p/develop
+To /tmp/specdojo-guarded-push-bcnzZM/remote.git
+ * [new branch]      e9ba74a122410bd4836314532c5800bf4151c85e -> project/p/develop
+To /tmp/specdojo-guarded-push-pTtE8q/remote.git
+ * [new branch]      e9ba74a122410bd4836314532c5800bf4151c85e -> project/p/develop
+To /tmp/specdojo-guarded-push-sDuf2R/remote.git
+ * [new branch]      e9ba74a122410bd4836314532c5800bf4151c85e -> project/p/develop
+To /tmp/specdojo-guarded-push-sDuf2R/remote.git
+   e9ba74a..b1aa654  b1aa6543cb501d89c0ed29d500bbf728d3148f8e -> project/p/develop
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:18.715Z","operation":"build-if-stale","duration_ms":2016,"event_loop_delay_max_ms":2}
+To /tmp/specdojo-guarded-push-hRXHV5/local/second.git
+ * [new branch]      e9ba74a122410bd4836314532c5800bf4151c85e -> project/p/develop
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:20.734Z","operation":"yaml-pages-build","duration_ms":2019,"event_loop_delay_max_ms":2}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:22.754Z","operation":"fixture","duration_ms":2,"event_loop_delay_max_ms":0}
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:22.756Z","operation":"fixture","duration_ms":17,"event_loop_delay_max_ms":0}
+Warning: forcing worktree removal; uncommitted changes may be lost.
+Preparing worktree (new branch 'exec/job')
+To /tmp/specdojo-guarded-push-repos-pcONMy/project.git
+ * [new branch]      6549b41542c57bee6346c8dc9853c1c0246bedb1 -> develop
+warning: git command failed with dubious ownership; retrying in 2s (attempt 1/3, cwd: /tmp/specdojo-worktree-repo-usMeNX, args: worktree add /tmp/specdojo-worktree-base-j7gQia/PJR-… -b exec/PJR-DT3Q-branch-only)
+To /tmp/specdojo-guarded-push-repos-Zl6ZZS/core.git
+ * [new branch]      a528849642d306619386a6069eaed41c987b3f91 -> develop
+To /tmp/specdojo-guarded-push-repos-Zl6ZZS/core.git
+ * [new branch]      8d12f94778af3ad47219f9ebf252f85d1a21b96a -> feature/p/topic
+To /tmp/specdojo-guarded-push-repos-Zl6ZZS/core.git
+ * [new branch]      a8edf656fb2d845153a9f3eb70f6e111ac6b5e19 -> hotfix/urgent
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:26.244Z","operation":"root-merge","duration_ms":9,"event_loop_delay_max_ms":0}
+[watch-diagnosis] 1 晩 1 回の診断上限。残りは人が確認するか次の晩に診断する。
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:26.564Z","operation":"root-merge","duration_ms":6,"event_loop_delay_max_ms":0}
+[watch-diagnosis] 1 晩 2 回の診断上限。残りは人が確認するか次の晩に診断する。
+[watch-diagnosis] 1 晩 1 回の診断上限。残りは人が確認するか次の晩に診断する。
+WARN: projects.prj-test.repos[2].path "../app3" does not exist (repository "app3", resolved to /tmp/specdojo-repo-resolver-it-yVw6gn/app3). Operations using this repository will fail.
+WARN: projects.prj-test.repos[1].path "../app2" does not exist (repository "app2", resolved to /tmp/specdojo-repo-resolver-it-yVw6gn/wt/PJR-MULTI/app2). Operations using this repository will fail.
+WARN: projects.prj-test.repos[2].path "../app3" does not exist (repository "app3", resolved to /tmp/specdojo-repo-resolver-it-yVw6gn/wt/PJR-MULTI/app3). Operations using this repository will fail.
+WARN: projects.test.repos[0].path "../app1" does not exist (repository "app1", resolved to /tmp/specdojo-trace-stale-tRqV9q/app1). Operations using this repository will fail.
+{"event":"worktree-operation-timing","at":"2026-12-07T19:02:28.967Z","operation":"root-merge","duration_ms":8,"event_loop_delay_max_ms":0}
+Preparing worktree (new branch 'worktree/codex-work')
+Preparing worktree (new branch 'exec/pjr-44cw-runner-transition')
+Preparing worktree (checking out 'worktree/codex-work')
+Preparing worktree (new branch 'exec/pjr-44cw-agent-change')
+Preparing worktree (new branch 'worktree/codex-work')
+Preparing worktree (new branch 'codex-work')
+Invalid register item files:
+pjr-ab12-pipeline-test.md: PJR-AB12 must match frontmatter id "test:pjr-ab12-topic" (expected *:pjr-ab12-pipeline-test)

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-08T00:01:43Z",
+  "event": "stalled",
+  "key": "register-item:PJR-20P2:review:2026-12-07T23:39:19Z",
+  "target": { "kind": "register-item", "id": "PJR-20P2" },
+  "state": "review",
+  "since": "2026-12-07T23:39:19Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-20p2.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

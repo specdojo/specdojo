@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "ts": "2026-12-06T23:01:12Z",
+  "event": "stalled",
+  "key": "register-item:PJR-AR0N:review:2026-12-06T22:44:09Z",
+  "target": { "kind": "register-item", "id": "PJR-AR0N" },
+  "state": "review",
+  "since": "2026-12-06T22:44:09Z",
+  "category": "needs_decision",
+  "detail": "review_pending",
+  "basis": {
+    "source": "docs/ja/projects/prj-0001/controls/project-register/events/pjr-ar0n.yaml",
+    "excerpt": "ready for review"
+  },
+  "next_action": "post-review の結果を読み、close するか差し戻すかを決める",
+  "by": "watch-scan"
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "task_id": "job-nightly-integration-tests-20261206T190000Z-ceb533bc3035",
+  "run_id": "job-nightly-integration-tests-20261206T190000Z-ceb533bc3035",
+  "stage": {
+    "role": "executor",
+    "actor": "specdojo-runner",
+    "status": "succeeded",
+    "started_at": "2026-12-06T19:00:59.479Z",
+    "completed_at": "2026-12-06T19:02:40.272Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/execution/reports/watch-scan/watch-scan-20261205T150000Z.md",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/reports/nightly-integration-tests/nightly-integration-tests-20261206T190059Z.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/reports/watch-scan/watch-scan-20261206T150000Z.md",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-10.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-2.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-3.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-4.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-5.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-6.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-7.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-8.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77-9.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T140154Z-5d6add77.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T150105Z-6c31ce42-2.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T150105Z-6c31ce42-3.json",
+      "status": "??"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/execution/watch/events/20261206T150105Z-6c31ce42.json",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 16,
+    "summary": ".../watch-scan/watch-scan-20261205T150000Z.md      | 4336 +++++++++++++++++++-\n 1 file changed, 4244 insertions(+), 92 deletions(-)"
+  },
+  "validations": [
+    {
+      "id": "job-command",
+      "source": "runner",
+      "command": "# integration-tests\n'/usr/local/bin/node' '/workspaces/specdojo-workspace/specdojo/dist/specdojo.js' orchestrator integration-tests --project \"prj-0001\" --scheduled-at \"2026-12-06T19:00:00.000Z\"",
+      "status": "passed",
+      "summary": "exit 0"
+    }
+  ],
+  "final_message": "Runner command exit 0.",
+  "command": {
+    "shell": "/bin/sh -eu",
+    "value": "# integration-tests\n'/usr/local/bin/node' '/workspaces/specdojo-workspace/specdojo/dist/specdojo.js' orchestrator integration-tests --project \"prj-0001\" --scheduled-at \"2026-12-06T19:00:00.000Z\"",
+    "exit_code": 0,
+    "stdout_ref": "docs/ja/projects/prj-0001/execution/runs/job/job-nightly-integration-tests/20261206T190000Z-ceb533bc3035/command.stdout.log",
+    "stderr_ref": "docs/ja/projects/prj-0001/execution/runs/job/job-nightly-integration-tests/20261206T190000Z-ceb533bc3035/command.stderr.log",
+    "stdout": "{\"steps\":[{\"id\":\"integration-tests\",\"status\":\"succeeded\",\"reason\":\"command exited 0\",\"started_at\":\"2026-12-06T19:00:59.481Z\",\"completed_at\":\"2026-12-06T19:02:38.010Z\",\"exit_code\":0,\"evidence_ref\":\"docs/ja/projects/prj-0001/execution/runs/job/job-nightly-integration-tests/20261206T190000Z-ceb533bc3035/evidence.step-attempt-1-integration-tests.json\"}]}",
+    "stderr": ""
+  },
+  "log_refs": [
+    {
+      "kind": "command-stdout",
+      "path": "docs/ja/projects/prj-0001/execution/runs/job/job-nightly-integration-tests/20261206T190000Z-ceb533bc3035/command.stdout.log",
+      "bytes": 352,
+      "truncated": false
+    },
+    {
+      "kind": "command-stderr",
+      "path": "docs/ja/projects/prj-0001/execution/runs/job/job-nightly-integration-tests/20261206T190000Z-ceb533bc3035/command.stderr.log",
+      "bytes": 0,
+      "truncated": false
+    }
+  ]
+}

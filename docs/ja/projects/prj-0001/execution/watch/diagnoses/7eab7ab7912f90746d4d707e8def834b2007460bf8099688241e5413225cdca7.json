@@ -1,0 +1,9 @@
+{
+  "key": "register-item:PJR-5TZS:review:2026-11-30T15:39:41Z",
+  "target": { "kind": "register-item", "id": "PJR-5TZS" },
+  "night": "2026-12-07",
+  "by": "watch-diagnoser",
+  "started_at": "2026-12-07T03:00:50.993Z",
+  "status": "proposed",
+  "proposal": "**診断：PJR-5TZS は案の作成と統合を終え、review の判断待ちです。現時点では close の判断を保留し、案と変更範囲を確認するのが妥当です。**\n\n根拠は次のとおりです。\n\n- [個票](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/pjr-5tzs-kata-presets-by-scale.md)には、小・中・大の組、それぞれの対象・型・選ぶ目安・広げる目安が記載されています。小の5種は[シビックテック入門ガイド](/workspaces/specdojo-workspace/specdojo/docs/ja/specdojo/guides/civic-tech-starter-guide.md:72)の組と一致します。個票は案の作成を完了条件とし、採用する組は indie が決めるとしています。\n- [実行状態](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-5TZS/20261130T153735Z-f81884d4/pipeline-state.json)では executor と統合が成功し、[検証証跡](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-5TZS/20261130T153735Z-f81884d4/evidence.json)では変更ファイル対象の Markdown・frontmatter 検査などが通っています。全体 lint などは変更種別により省略されています。\n- [result](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/execution/runs/register/PJR-5TZS/20261130T153735Z-f81884d4/result.md)は個票を更新したと報告する一方、変更ファイル欄は「なし」です。証跡には個票の変更が記録されており、この不一致を差分で確かめる必要があります。対象の実行記録には post-review の結果を確認できませんでした。\n- [イベント](/workspaces/specdojo-workspace/specdojo/docs/ja/projects/prj-0001/controls/project-register/events/pjr-5tzs.yaml)の最新状態は、2026年11月30日 15:39 UTC の `review` です。大の組の各 rulebook の依存関係は未確認で、定義の配置と初期化機能の実装も未起票と申し送られています。\n\n**次の手の案：** 担当者が統合時の差分と個票・result を照合し、完了条件を一つずつ確認する。post-review が別の場所にあればその結果も確認し、条件を満たしていれば close、修正が必要なら差し戻す。採用する場合は、大の組の依存関係を確認し、実装の追跡先を決める。\n\n**人が決める点：** indie が小・中・大のどの案を採るか、特に中の組に `bac` を含めるかを判断する。その採否と、差分・完了条件の確認結果を踏まえ、担当者が close または差し戻しを決める。採否は案作成の完了とは分けて判断できるが、未決事項の追跡先は明確にする。\n\n調査は読み取りのみで行い、ファイルや登録簿の状態は変更していません。"
+}
