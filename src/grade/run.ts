@@ -20,6 +20,7 @@ import { registerLifecyclePoolPath } from "../register/lifecycle-lock.js";
 import { commitGradePaths } from "./commit.js";
 import { GRADE_RUN_STOP_EXIT_CODE, GradeRunInterruption } from "./interruption.js";
 import {
+  gradeAgentReadRoots,
   loadViewpoints,
   repoRelativePath,
   resolveDeliverableDoneCriteria,
@@ -462,6 +463,8 @@ async function runGradeUnlocked(
   let rateLimited = false;
   let rateLimitedActor: string | undefined;
   let currentActor = actor;
+  // Documents of declared repositories and their dependencies live outside the working tree.
+  const readRoots = gradeAgentReadRoots(projectId);
   for (const [index, document] of state.documents.entries()) {
     const reference = references.get(document.path);
     const pipelinePath = repoRelativePath(
@@ -555,6 +558,7 @@ async function runGradeUnlocked(
           execDefaultsPath,
           quiet: true,
           ...(control ? { signal: control.signal } : {}),
+          ...(readRoots.length > 0 ? { readRoots } : {}),
         });
       let { execution, actor: actualActor } = await execute();
       if (
